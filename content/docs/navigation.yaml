@@ -1651,6 +1651,8 @@
                   slug: guides/logical-replication-kafka-confluent
                 - title: Databricks
                   slug: guides/logical-replication-databricks
+                - title: DBConvert Streams
+                  slug: guides/logical-replication-dbconvert-streams
                 - title: Estuary
                   slug: guides/logical-replication-estuary-flow
                 - title: Fivetran
