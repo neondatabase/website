@@ -101,6 +101,12 @@ export default {
     pathname: LINKS.objectStorage,
     markdownPath: `${LINKS.objectStorage}.md`,
   },
+  realtime: {
+    title: 'Neon Realtime — Live SQL queries in Lakebase Postgres',
+    description:
+      'Build reactive apps with live SQL queries in Lakebase Postgres. Query results stay up to date as your data changes, without a separate service to run.',
+    pathname: LINKS.realtimePage,
+  },
   mcpServerStats: {
     title: 'Neon MCP leaderboard: which AI agents use Neon',
     description:

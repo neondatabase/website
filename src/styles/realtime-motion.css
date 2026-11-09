@@ -1,0 +1,67 @@
+@theme {
+  --ease-realtime-hero: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-realtime-hero-signal: realtime-hero-signal 240ms linear both;
+  --animate-realtime-hero-update: realtime-hero-update 200ms var(--ease-realtime-hero);
+  --animate-realtime-hero-click: realtime-hero-click 220ms var(--ease-realtime-hero) both;
+  --animate-realtime-access-signal: realtime-access-signal 200ms linear both;
+  --animate-realtime-access-signal-mobile: realtime-access-signal-mobile 200ms linear both;
+
+  @keyframes realtime-hero-signal {
+    from {
+      transform: translateX(0);
+      opacity: 0;
+    }
+
+    16%,
+    70% {
+      opacity: 1;
+    }
+
+    to {
+      transform: translateX(calc(100cqw - 6px));
+      opacity: 0;
+    }
+  }
+
+  @keyframes realtime-hero-click {
+    from {
+      transform: scale(0.55);
+      opacity: 0.85;
+    }
+
+    to {
+      transform: scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes realtime-hero-update {
+    from {
+      opacity: 0.4;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes realtime-access-signal {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(calc(100cqw - 5px));
+    }
+  }
+
+  @keyframes realtime-access-signal-mobile {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(27px);
+    }
+  }
+}
