@@ -46,6 +46,20 @@ const frame =
 const resourceLink =
   'flex min-h-7 items-center gap-3 text-sm leading-normal text-gray-new-60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-1 max-[901px]:min-h-11 max-[601px]:text-[.8125rem] [&_svg]:size-[1.125rem] [&_svg]:shrink-0';
 
+const DetailRow = ({ label, children }) => (
+  <div className="flex flex-col gap-2.5 border-t border-gray-new-20 py-4 last:pb-0">
+    <dt className="font-mono text-xs leading-none font-medium tracking-tight text-gray-new-50 uppercase">
+      {label}
+    </dt>
+    <dd className="text-[15px] leading-snug tracking-extra-tight text-white">{children}</dd>
+  </div>
+);
+
+DetailRow.propTypes = {
+  label: PropTypes.string.isRequired,
+  children: PropTypes.node.isRequired,
+};
+
 const TemplateDetail = async ({ template, templates, readme = null, installs = [] }) => {
   const installCommand = `neon functions new ${template.id}`;
   const cliTooltipId = `registry-cli-${template.id}`;
@@ -86,15 +100,6 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
           <p className="mt-5 max-w-[42rem] text-lg leading-[1.55] tracking-[-.02em] text-gray-new-80 max-[601px]:mt-4 max-[601px]:text-base max-[601px]:leading-[1.6]">
             {template.description}
           </p>
-          <div className="mt-[1.125rem] flex items-center gap-2 text-xs leading-normal text-gray-new-50 max-[601px]:mt-3.5">
-            <span className="inline-flex shrink-0" aria-hidden="true">
-              <FunctionRegistryTemplateLogo template={template} eager variant="tile-sm" />
-            </span>
-            By{' '}
-            <FunctionRegistryWebsiteLink template={template} className="text-xs">
-              {registryProviderLabel(template) || 'Neon'}
-            </FunctionRegistryWebsiteLink>
-          </div>
         </header>
         <aside
           className="sticky top-28 col-start-2 row-span-2 row-start-1 mt-[4.25rem] min-w-0 max-[1201px]:mt-16 max-[901px]:static max-[901px]:col-start-1 max-[901px]:row-span-1 max-[901px]:row-start-2 max-[901px]:mt-0 max-[901px]:max-w-[38rem]"
@@ -150,27 +155,39 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
               declares the function in <code>neon.ts</code>.
             </Tooltip>
           </p>
-          {categories.length > 0 && (
-            <nav aria-label="Template categories" className="mt-5 flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <a
-                  key={category}
-                  href={`${LINKS.functionsTemplates}?category=${encodeURIComponent(category)}#library`}
-                  className="border border-gray-new-20 px-2 py-1 font-mono text-xs leading-none tracking-tight text-gray-new-60 uppercase hover:border-gray-new-40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-1"
-                >
-                  {registryCategoryLabel(category)}
-                </a>
-              ))}
-            </nav>
-          )}
-          {features.length > 0 && (
-            <section className="mt-6 border-t border-gray-new-20 pt-5 max-[601px]:mt-5 max-[601px]:pt-4">
-              <h2 className="mb-3 font-mono text-xs leading-none font-medium tracking-tight text-gray-new-50 uppercase">
-                Built with
-              </h2>
-              <BuiltWithList features={features} />
-            </section>
-          )}
+          <dl className="mt-5">
+            <DetailRow label="Built by">
+              <span className="flex items-center gap-3">
+                <FunctionRegistryTemplateLogo template={template} eager variant="title" />
+                <span className="min-w-0 truncate">
+                  <FunctionRegistryWebsiteLink template={template}>
+                    {registryProviderLabel(template) || 'Neon'}
+                  </FunctionRegistryWebsiteLink>
+                </span>
+              </span>
+            </DetailRow>
+            {categories.length > 0 && (
+              <DetailRow label="Categories">
+                <ul className="flex flex-wrap gap-2">
+                  {categories.map((category) => (
+                    <li key={category}>
+                      <a
+                        href={`${LINKS.functionsTemplates}?category=${encodeURIComponent(category)}#library`}
+                        className="inline-flex h-6 items-center border border-gray-new-20 px-2 font-mono text-xs leading-none tracking-tight text-gray-new-60 uppercase hover:border-gray-new-40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-1"
+                      >
+                        {registryCategoryLabel(category)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </DetailRow>
+            )}
+            {features.length > 0 && (
+              <DetailRow label="Built with">
+                <BuiltWithList features={features} />
+              </DetailRow>
+            )}
+          </dl>
           <div className="mt-6 flex flex-col gap-1 border-t border-gray-new-20 pt-5 max-[901px]:flex-row max-[901px]:flex-wrap max-[901px]:gap-x-5 max-[901px]:gap-y-2 max-[601px]:mt-5 max-[601px]:gap-x-4 max-[601px]:gap-y-1 max-[601px]:pt-4">
             {sourceUrl && (
               <a className={resourceLink} href={sourceUrl}>
