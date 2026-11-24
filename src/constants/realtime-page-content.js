@@ -1,4 +1,4 @@
-// Content source: the supplied realtime.md. Keep messaging and section order intact.
+// Content sources: realtime.md and the client feedback supplied on November 20, 2026.
 export const realtimePageContent = {
   hero: {
     label: 'Realtime for Lakebase Postgres',
@@ -22,7 +22,7 @@ export const realtimePageContent = {
     title: 'Your apps always stay live and in sync',
     description:
       'Subscribe to the exact query your screen shows. Results stay correct as data changes, including joins, aggregates, window functions, and subqueries.',
-    code: 'SELECT c.id, c.name, count(m.id) AS unread\n  FROM memberships mb\n  JOIN channels c ON c.id = mb.channel_id\n  LEFT JOIN messages m\n    ON m.channel_id = c.id\n   AND m.created_at > mb.last_read_at\n WHERE mb.user_id = $1\n GROUP BY c.id, c.name',
+    code: 'SELECT c.id, c.name, count(m.id) AS unread\n  FROM memberships mb\n  JOIN channels c ON c.id = mb.channel_id\n  LEFT JOIN messages m\n    ON m.channel_id = c.id AND m.created_at > mb.last_read_at\n WHERE mb.user_id = $1\n GROUP BY c.id, c.name',
   },
   benefits: [
     {
@@ -42,30 +42,30 @@ export const realtimePageContent = {
     },
   ],
   queryBenefitsV2: {
-    title:
-      'Most realtime systems report row changes. Your app works out what they mean for the screen.',
-    highlightedTitle: 'With Neon Realtime, the query result itself stays live.',
+    title: 'Subscribe to any SQL query and the result stays live as your data changes.',
+    highlightedTitle:
+      'It all runs inside Lakebase Postgres, so there’s no separate realtime service to run or keep in sync.',
     items: [
       {
         id: 'live-query',
         label: 'Live queries',
-        title: 'Your app always stays live',
+        title: 'Joins and aggregates stay live',
         description:
-          'Subscribe to the exact query your screen shows, and the result stays correct as data changes. Joins, aggregates, window functions, and subqueries all work.',
+          'Any read-only, deterministic query works, including joins, aggregates, window functions, and subqueries. The result updates on its own, so there’s no refetch logic to write.',
+      },
+      {
+        id: 'agent-ready',
+        label: 'Your agent',
+        title: 'Your agent gets it right',
+        description:
+          'Live queries are plain SQL, the kind of code your agent already writes well. It can enable Realtime and test a live query from the terminal in two commands.',
       },
       {
         id: 'neon-backend',
         label: 'Your stack',
-        title: 'Built into your Neon backend',
+        title: 'Works with your stack',
         description:
-          'In Lakebase Postgres, Realtime branches and scales to zero with the rest of the Neon backend. Write live queries in the raw SQL, Drizzle, or Kysely code your app already has.',
-      },
-      {
-        id: 'agent-ready',
-        label: 'Plain SQL',
-        title: 'Realtime your agent gets right',
-        description:
-          'Live queries are plain SQL in the code your agent already writes, with no extra realtime service to configure. Your agent can enable Realtime and test a live query from the terminal.',
+          'Write live queries in the raw SQL, Drizzle, or Kysely code you already have. Realtime branches and scales to zero with the rest of your Neon backend.',
       },
     ],
   },
@@ -104,7 +104,7 @@ export const realtimePageContent = {
   reactive: {
     label: 'Live state',
     title: 'Your app becomes reactive',
-    highlightedTitle: 'Live updates for shared boards, chats, and more.',
+    highlightedTitle: 'Type-safe, end-to-end reactivity for your apps and agents.',
     stack: [
       'Next.js',
       'TanStack DB',
@@ -130,23 +130,28 @@ export const realtimePageContent = {
     ],
   },
   postgres: {
-    title: 'All inside',
-    highlightedTitle: 'Lakebase Postgres',
-    titleAfterHighlight: '. No separate service to deploy, sync, or point at the right branch.',
+    title: 'Backed by the',
+    highlightedTitle: 'Lakebase architecture.',
+    titleAfterHighlight: 'Separate storage and compute let live queries branch and',
+    titleEnding: 'scale to zero.',
     caption: 'Your data and live queries, on one Postgres foundation.',
-    secondaryCaption: 'Keep your existing stack while Realtime handles updates.',
+    secondaryCaption: 'Keep your schema, SQL, ORM, auth, and client state, with',
+    captionEnding: 'live updates.',
     items: [
       {
-        title: 'No second system',
-        description: 'Keep schema, SQL, ORM, auth and client state. No sync-engine limits.',
-      },
-      {
         title: 'Your primary stays fast',
-        description: 'Replica work protects primary write latency, throughput and compute.',
+        description:
+          'Live queries use a replica. Clients use the API, keeping work off your primary.',
       },
       {
         title: 'Cut the cost of polling',
-        description: 'Cut polling load and compute costs. Work only when writes change results.',
+        description:
+          'Work only when writes change results, reducing polling load and compute costs.',
+      },
+      {
+        title: 'Branches and scales to zero',
+        description:
+          'Child branches inherit Realtime. Idle users stay subscribed; new queries wake compute.',
       },
     ],
   },
@@ -155,29 +160,12 @@ export const realtimePageContent = {
     highlightedTitle:
       'Live queries run on Lakebase Postgres, alongside auth, Functions, Object Storage, and AI Gateway.',
   },
-  builtForAgents: {
-    description:
-      'Build live apps with your coding agent on the same Neon backend you already use. Realtime follows your branches, scales to zero when idle, and works with the rest of your stack.',
-    items: [
-      {
-        id: 'branchable',
-        title: 'Branches with your data',
-        description:
-          'Enable Realtime per branch. Child branches inherit it, so previews and agents get live queries against their own data.',
-      },
-      {
-        id: 'serverless',
-        title: 'Scales to zero',
-        description:
-          'Starting a live query wakes Postgres. Idle users can stay subscribed while the database automatically scales to zero.',
-      },
-      {
-        id: 'agent-ready',
-        title: 'Works with your backend',
-        description:
-          'Run live queries on Lakebase Postgres with your Managed Better Auth. Serve via Functions and branch with Object Storage and AI Gateway.',
-      },
-    ],
+  cta: {
+    title: 'Start building with Realtime.',
+    description: 'Enable Realtime, run your first live query, and build a reactive app.',
+    label: 'Get started',
+    buttonText: 'Read the docs',
+    buttonUrl: '/docs/realtime/quickstart',
   },
   faqItems: [
     {

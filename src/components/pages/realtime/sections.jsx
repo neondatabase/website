@@ -1,18 +1,14 @@
 import parse from 'html-react-parser';
 import Image from 'next/image';
 
-import LakebaseArchitectureAnimation from 'components/pages/lakebase/architecture/animation';
 import CodeBlock from 'components/shared/code-block';
 import Container from 'components/shared/container';
 import NumberedSteps from 'components/shared/numbered-steps';
 import SectionLabel from 'components/shared/section-label';
 import { realtimePageContent as content } from 'constants/realtime-page-content';
-import connectionsIcon from 'icons/pricing/features/connections.svg';
-import schemaMobileImage from 'images/pages/home/architecture/schema-mobile.png';
 import { cn } from 'utils/cn';
 
-import costDescendingIcon from './images/cost-descending.svg';
-import lightningBoltIcon from './images/lightning-bolt.svg';
+import InsidePostgres from './architecture';
 import QueryBenefits from './query-benefits';
 import ReactiveDemo from './reactive-demo';
 import TemplatePattern from './template-pattern';
@@ -27,9 +23,6 @@ const STACK_ICONS = {
   // Official mark from better-auth/better-auth, docs/public/branding/svg.
   'Managed Better Auth': '/images/technology-logos/better-auth-dark.svg',
 };
-
-// Pricing's connections icon, the supplied bolt, and a descending-bar adaptation.
-const POSTGRES_FEATURE_ICONS = [connectionsIcon, lightningBoltIcon, costDescendingIcon];
 
 // Page-local adaptations of Functions' branching/compute columns and Configuration.
 // Shared Neon components, tokens and responsive breakpoints stay in use.
@@ -132,71 +125,6 @@ const ReactiveApp = () => (
             </ul>
           </div>
         </div>
-      </div>
-    </Container>
-  </section>
-);
-
-const InsidePostgres = () => (
-  <section
-    className="mt-20 scroll-mt-16 overflow-hidden bg-[#E4F1EB] py-30 safe-paddings text-black-pure xl:py-24 lg:mt-16 lg:scroll-mt-0 lg:py-20 md:mt-10 md:py-16"
-    id="realtime-postgres"
-    aria-labelledby="realtime-postgres-heading"
-    data-component-source="Neon Lakebase Architecture layout (adapted copy); original animation and mobile diagram (reused unchanged)"
-  >
-    <Container size="1344">
-      <h2
-        className="max-w-420 indent-24 text-[3.5rem] leading-dense font-normal tracking-tighter text-balance text-black-pure xl:max-w-240 xl:indent-16 xl:text-5xl lg:max-w-180 lg:text-[2.25rem] md:max-w-full md:indent-0 md:text-[2rem] sm:text-[1.75rem]"
-        id="realtime-postgres-heading"
-      >
-        {content.postgres.title}{' '}
-        <mark className="-mr-[0.15em] -ml-[0.1em] bg-transparent bg-[linear-gradient(to_bottom,transparent_0.15em,rgba(57,165,125,0.6)_0.15em)] box-decoration-clone pr-[0.15em] pl-[0.1em]">
-          {content.postgres.highlightedTitle}
-        </mark>
-        {content.postgres.titleAfterHighlight}
-      </h2>
-      <figure
-        className="mt-56 2xl:mt-38 md:mt-10"
-        aria-label="Lakebase architecture: Postgres compute connected to shared versioned storage"
-        role="img"
-      >
-        <div className="mx-auto 2xl:max-w-[85%] md:hidden">
-          <LakebaseArchitectureAnimation />
-        </div>
-        <Image
-          className="hidden h-auto w-full md:block"
-          src={schemaMobileImage}
-          quality={100}
-          width={280}
-          height={256}
-          alt=""
-        />
-      </figure>
-
-      <div className="mt-14 grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-x-48 xl:gap-x-20 lg:grid-cols-1 lg:gap-y-10 md:mt-8 md:gap-y-10">
-        <p className="text-[40px] leading-dense tracking-extra-tight text-gray-new-40 xl:text-[32px] lg:max-w-180 lg:text-[1.75rem] md:text-[1.375rem] sm:text-xl/dense">
-          <span className="text-black-new">{content.postgres.caption}</span>{' '}
-          {content.postgres.secondaryCaption}
-        </p>
-        <ul className="flex flex-col gap-8 pt-2.5 lg:grid lg:grid-cols-3 lg:gap-6 lg:pt-0 md:grid-cols-1 md:gap-8">
-          {content.postgres.items.map(({ title, description }, index) => (
-            <li className="text-base tracking-extra-tight" key={title}>
-              <h3 className="flex items-center gap-2 leading-none font-medium text-black-pure">
-                <span className="flex size-4 shrink-0 items-center justify-center" aria-hidden>
-                  <Image
-                    src={POSTGRES_FEATURE_ICONS[index]}
-                    width={16}
-                    height={16}
-                    className="brightness-0"
-                    alt=""
-                  />
-                </span>
-                {title}
-              </h3>
-              <p className="mt-2 leading-normal text-gray-new-40">{description}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </Container>
   </section>

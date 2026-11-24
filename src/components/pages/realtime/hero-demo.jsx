@@ -7,7 +7,6 @@ import { useInView } from 'react-intersection-observer';
 import { useMedia } from 'react-use';
 
 import cursorIcon from 'icons/lakebase/dynamic-databases/backend.svg';
-import arrowImage from 'images/pages/functions/hero/arrow.svg';
 import noiseImage from 'images/pages/home/backed-by/bg-noise.jpg';
 import { cn } from 'utils/cn';
 
@@ -94,19 +93,11 @@ BoardCard.propTypes = {
   title: PropTypes.string.isRequired,
 };
 
-const BoardColumn = ({ children, title, count, color, changed = false }) => (
+const BoardColumn = ({ children, title, color }) => (
   <div className="min-w-0 rounded-xs border border-gray-new-15 bg-[#111213] px-1.5 pb-1.5 sm:px-1">
     <div className="flex h-[32px] items-center gap-1.5 px-0.5 whitespace-nowrap sm:gap-1 sm:px-0">
       <span className={cn('size-1.5 shrink-0 rounded-full', color)} />
       <span className="text-[clamp(9px,1.8cqw,14px)] font-medium text-gray-new-80">{title}</span>
-      <span
-        className={cn(
-          'ml-auto font-mono text-[clamp(9px,1.5cqw,12px)] text-gray-new-60 tabular-nums',
-          changed && 'text-green-52 motion-safe:animate-realtime-hero-update'
-        )}
-      >
-        {count}
-      </span>
     </div>
     <div className="flex flex-col gap-2">{children}</div>
   </div>
@@ -115,9 +106,7 @@ const BoardColumn = ({ children, title, count, color, changed = false }) => (
 BoardColumn.propTypes = {
   children: PropTypes.node.isRequired,
   title: PropTypes.string.isRequired,
-  count: PropTypes.number.isRequired,
   color: PropTypes.string.isRequired,
-  changed: PropTypes.bool,
 };
 
 const BoardCursor = ({ name, position, active, clicked, alternate = false }) => {
@@ -231,13 +220,7 @@ const HeroDemo = () => {
         aria-hidden="true"
       >
         <div className="@container relative h-full w-full md:absolute md:top-1/2 md:left-1/2 md:h-2 md:w-14 md:-translate-1/2 md:rotate-90">
-          <Image
-            className="absolute top-1/2 left-0 h-auto w-full -translate-y-1/2"
-            src={arrowImage}
-            width={122}
-            height={6}
-            alt=""
-          />
+          <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-gray-new-40" />
           {change && (
             <span
               className="absolute top-1/2 left-0 size-1.5 -translate-y-1/2 bg-green-52 shadow-[0_0_9px_#34d59a66] motion-safe:animate-realtime-hero-signal motion-reduce:hidden"
@@ -256,7 +239,7 @@ const HeroDemo = () => {
             <span className="size-1.5 rounded-full bg-gray-new-30" />
             <span className="size-1.5 rounded-full bg-green-44" />
           </div>
-          <span className="font-mono text-[10px] text-gray-new-70">my-app</span>
+          <span className="font-mono text-[10px] text-gray-new-70">https://my-app</span>
         </div>
         <div className="p-4 md:p-2.5">
           <div className="mb-3 text-lg leading-none font-medium tracking-tight text-white md:mb-2 md:text-base">
@@ -264,11 +247,11 @@ const HeroDemo = () => {
           </div>
           <div className="transition-opacity duration-180 ease-realtime-hero group-data-[realtime-hero-phase=reset]/hero:opacity-0 motion-reduce:transition-none">
             <div className="@container relative grid grid-cols-3 gap-2 pb-5 [--card-height:72px] [--column-step:calc((100cqw+8px)/3)]">
-              <BoardColumn title="To do" count={2} color="bg-gray-new-50">
+              <BoardColumn title="To do" color="bg-gray-new-50">
                 <BoardCard title="Review launch copy">
                   <span
                     className={cn(
-                      'w-fit shrink-0 rounded-xs px-1 font-mono text-[10px] leading-4 text-gray-new-80 tabular-nums',
+                      'w-fit shrink-0 rounded-xs bg-gray-new-15 px-1.5 font-mono text-[10px] leading-4 text-gray-new-80 tabular-nums',
                       phase === 'select-estimate' && 'bg-gray-new-20 ring-1 ring-green-44',
                       completed >= 3 && 'bg-green-52/10 text-green-52',
                       change === 'estimate' && 'motion-safe:animate-realtime-hero-update'
@@ -279,12 +262,7 @@ const HeroDemo = () => {
                 </BoardCard>
                 <BoardCard title="Update help docs" />
               </BoardColumn>
-              <BoardColumn
-                title="In progress"
-                count={moved ? 1 : 2}
-                color="bg-blue-70"
-                changed={change === 'status'}
-              >
+              <BoardColumn title="In progress" color="bg-blue-70">
                 <BoardCard title="Fix signup error">
                   <span
                     className={cn(
@@ -305,24 +283,10 @@ const HeroDemo = () => {
                       (pickingUp || dragging) && 'z-5 border-green-44 shadow-lg',
                       moved && 'border-green-44/70'
                     )}
-                  >
-                    <span
-                      className={cn(
-                        'text-[10px] leading-4 text-gray-new-60',
-                        moved && 'text-green-52'
-                      )}
-                    >
-                      {status}
-                    </span>
-                  </BoardCard>
+                  />
                 </div>
               </BoardColumn>
-              <BoardColumn
-                title="Done"
-                count={moved ? 2 : 1}
-                color="bg-green-52"
-                changed={change === 'status'}
-              >
+              <BoardColumn title="Done" color="bg-green-52">
                 <BoardCard title="Publish release notes" />
                 <div
                   className={cn(
