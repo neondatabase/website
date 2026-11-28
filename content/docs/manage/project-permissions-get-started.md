@@ -8,7 +8,7 @@ summary: >-
   verify the result on the Project permissions page. Includes the same setup
   through the Neon API for orchestrators and agents.
 enableTableOfContents: true
-updatedOn: '2026-11-21T21:02:53.765Z'
+updatedOn: '2026-11-28T16:15:44.964Z'
 ---
 
 By default, everyone you invite to your Neon organization can reach every project in it. That's fine until it isn't: a contractor you brought in for one reporting project can open your production database, and an agent you gave a credential to can modify any project instead of the one you meant. Project permissions fix that, so a mistake or a leaked credential affects one project rather than everything you have.
@@ -164,7 +164,7 @@ neon api-keys create --name analytics-agent --project-id $PROJECT_ID
 <details>
 <summary>**Do the whole setup through the API**</summary>
 
-If you provision projects programmatically, the same two layers are available through the [Neon API](/docs/reference/api). These calls need a [personal API key](/docs/manage/api-keys) from an organization Admin. Organization API keys are rejected with the message "Project permissions can only be managed by user-backed requests." Roles are sent lowercase and returned uppercase.
+If you provision projects programmatically, the same two layers are available through the [Neon API](/docs/reference/api). These calls need a [personal API key](/docs/manage/api-keys) from an organization Admin. Organization API keys are rejected with the message "Project permissions can only be managed by user-backed requests." Send roles in lowercase. Responses report permission levels in uppercase, such as `EDITOR`.
 
 Grant a member Editor on one project:
 
