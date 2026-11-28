@@ -496,7 +496,7 @@ When you're done, delete the branch webhook. Then switch back to your production
 curl -s -X DELETE "https://api.autosend.com/v1/webhooks/$(jq -r .data.webhook.id webhook-preview.json)" \
   -H "Authorization: Bearer $AUTOSEND_API_KEY"
 
-neon checkout production
+neon checkout main
 neon branches delete preview/agent-inbox
 ```
 
