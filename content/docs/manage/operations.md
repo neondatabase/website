@@ -10,7 +10,7 @@ summary: >-
   failed, error, and cancelled for unsuccessful completion.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-11-28T16:33:20.279Z'
 ---
 
 An operation is an action performed by the Neon Control Plane on a Neon object or resource. Operations are typically initiated by user actions, such as creating a branch or deleting a database. Other operations may be initiated by the Neon Control Plane, such as suspending a [compute](/docs/reference/glossary#compute) after a period of inactivity or checking its availability. You can monitor operations to keep an eye on the overall health of your Neon project or to check the status of specific operations. When working with the Neon API, you can poll the status of operations to ensure that an API request is completed before issuing the next API request. For more information, see [Poll operation status](#poll-operation-status).
@@ -28,8 +28,8 @@ An operation is an action performed by the Neon Control Plane on a Neon object o
 | `Tenant attach`        | Attaches a Neon project to storage.                                                                                                                                                                                                                                                                                              |
 | `Tenant detach`        | Detaches a Neon project from storage after the project as been idle for an extended period.                                                                                                                                                                                                                                      |
 | `Tenant reattach`      | Reattaches a detached Neon project to storage when a detached project receives a request.                                                                                                                                                                                                                                        |
-| `Timeline archive`     | The time when a branch archive operation was initiated.                                                                                                                                                                                                                                                                          |
-| `Timeline unarchive`   | The time when the branch unarchive operation was initiated.                                                                                                                                                                                                                                                                      |
+| `Timeline archive`     | Archives a branch.                                                                                                                                                                                                                                                                                                               |
+| `Timeline unarchive`   | Unarchives a branch.                                                                                                                                                                                                                                                                                                             |
 
 ## View operations
 
@@ -99,7 +99,7 @@ This section describes how to work with operations using the [Neon API](/docs/re
 - [Poll operation status](#poll-operation-status): Describes how to poll an operation for its status, which may be necessary to avoid failed requests due to in-progress operations when using the Neon API programmatically.
 
 <Admonition type="note">
-Operation names have underscores when view using the API; for example: 
+Operation names have underscores when viewed using the API. For example, the Console's **Check availability** operation appears as `check_availability`.
 </Admonition>
 
 ### List operations
@@ -354,30 +354,28 @@ Neon limits overlapping operations on a project. One API response can still list
 
 This can happen when:
 
-- Your own API requests overlap. For example, creating a branch before a previous branch creation has finished.
+- Your own API requests overlap. For example, two restart requests for the same compute sent at the same time.
 - A system-initiated operation is running, such as a [platform maintenance](/docs/manage/platform-maintenance) task or a periodic [availability check](#view-operations).
 
 Following [Poll operation status](#poll-operation-status) limits conflicts from your own overlapping requests. You can still get `423` if a system-initiated operation starts between your poll and your next call, so keep [retry handling](#retry-with-exponential-backoff) as a fallback.
 
 ### Retry with exponential backoff
 
-If the API returns **`423 Locked`**, retry the same request after a short wait, increasing the delay between attempts (exponential backoff), and stop after a maximum number of tries. The example below starts at 0.1 seconds and doubles the wait on each attempt, up to five attempts.
+If the API returns **`423 Locked`**, retry the same request after a short wait, increasing the delay between attempts (exponential backoff), and stop after a maximum number of tries. The example below restarts a compute. It starts at 0.1 seconds, doubles the wait on each attempt, and makes up to eight attempts, which is about 13 seconds of waiting in total. A restart can hold the lock for a few seconds, so fewer attempts can fail while the first restart is still running.
 
 ```bash
 #!/usr/bin/env bash
-# Retries a create-branch request when the response is 423 Locked.
-# Set PROJECT_ID and NEON_API_KEY. Replace br-main-abc123 with a parent branch id from your project.
+# Retries a compute restart when the response is 423 Locked.
+# Set PROJECT_ID, ENDPOINT_ID, and NEON_API_KEY. To find ENDPOINT_ID, run `neon postgres computes list --project-id $PROJECT_ID`.
 
-MAX_RETRIES=5
+MAX_RETRIES=8
 DELAY=0.1  # 100 msec
 
 for ATTEMPT in $(seq 1 "$MAX_RETRIES"); do
-  response=$(curl -s -w "\n%{http_code}" \
-    "https://console.neon.tech/api/v2/projects/${PROJECT_ID}/branches" \
+  response=$(curl -s -w "\n%{http_code}" -X POST \
+    "https://console.neon.tech/api/v2/projects/${PROJECT_ID}/endpoints/${ENDPOINT_ID}/restart" \
     -H 'Accept: application/json' \
-    -H "Authorization: Bearer ${NEON_API_KEY}" \
-    -H 'Content-Type: application/json' \
-    -d '{"endpoints":[{"type":"read_write"}],"branch":{"parent_id":"br-main-abc123"}}')
+    -H "Authorization: Bearer ${NEON_API_KEY}")
 
   http_code=$(echo "$response" | tail -n1)
   body=$(echo "$response" | sed '$d')
@@ -395,7 +393,5 @@ done
 echo "Max retries reached" >&2
 exit 1
 ```
-
-Replace `br-main-abc123` with a branch id from your project. See [Create a branch with the API](/docs/manage/branches#create-a-branch-with-the-api) for the full request shape.
 
 <NeedHelp/>
