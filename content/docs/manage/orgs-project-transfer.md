@@ -5,7 +5,7 @@ summary: >-
   connection strings, via the Console or API. The destination organization's
   plan must be the same tier or higher than the source.
 enableTableOfContents: true
-updatedOn: '2026-11-26T20:47:47.556Z'
+updatedOn: '2026-11-28T16:16:42.100Z'
 ---
 
 Move projects between organizations you belong to in the Neon Console or via the Neon API. You can also hand a project to a different Neon account with a claim link.
@@ -99,7 +99,7 @@ As an alternative, to hand a project to a different Neon account, create a claim
 
 If a transfer fails:
 
-- **Plan or capacity** (API `406`): the destination organization has a lower plan than the source, no free project slots, or doesn't allow a project's region. Upgrade the destination organization, free up slots, or choose a different organization.
+- **Plan or capacity** (API `406`): the destination organization has a lower plan than the source, no free project slots, or doesn't allow a project's region. A project's settings can also exceed the destination plan's limits. For example, a history window longer than 6 hours fails on a Free organization. Upgrade the destination organization, change the project's settings, free up slots, or choose a different organization.
 - **Integrations** (API `422`): one or more projects still have active integrations (for example, GitHub or Vercel). Remove them and retry.
 
 <NeedHelp/>
