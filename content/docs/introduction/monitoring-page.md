@@ -7,7 +7,7 @@ summary: >-
   connection saturation, cache misses, or replication lag, and decide whether
   to scale up or enable pooling. Historical data retention depends on your plan.
 enableTableOfContents: true
-updatedOn: '2026-11-21T19:17:23.207Z'
+updatedOn: '2026-11-28T16:14:05.555Z'
 ---
 
 The **Monitoring** dashboard in the Neon console provides several graphs for monitoring system and database metrics. You can access the **Monitoring** dashboard from the sidebar in the Neon Console.
@@ -222,4 +222,4 @@ For optimal performance your compute cache should be larger than your working se
 
 If your workload pattern doesn't change much over time it is recommended to compare the 1h time interval working set size with the compute cache size and make sure that working set size is smaller than the compute cache size.
 
-To read these values from the terminal, see [`neon inspect db working-set`](/docs/cli/inspect#db-working-set) and [`neon inspect db lfc-hit-rate`](/docs/cli/inspect#db-lfc-hit-rate).
+To read these values from the terminal, see [`neon inspect db working-set`](/docs/cli/inspect#db-working-set) and [`neon inspect db lfc-hit-rate`](/docs/cli/inspect#db-lfc-hit-rate). Both commands need the [`neon`](/docs/extensions/neon) extension installed in the database you inspect.
