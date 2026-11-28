@@ -9,10 +9,10 @@ summary: >-
   are not superusers. Repacking temporarily doubles storage and increases WAL
   history for the duration of your PITR window.
 enableTableOfContents: true
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-11-28T16:53:33.645Z'
 ---
 
-Postgres, like any database system, can accumulate bloat over time due to frequent updates and deletes. Bloat refers to wasted space within your tables and indexes, which can lead to decreased query performance and increased storage usage. `pg_repack` is a powerful Postgres extension that allows you to efficiently remove this bloat by rewriting tables and indexes online, with minimal locking. Unlike `VACUUM FULL` or `CLUSTER`, `pg_repack` avoids exclusive locks, ensuring your applications remain available during the reorganization process.
+Postgres, like any database system, can accumulate bloat over time due to frequent updates and deletes. Bloat refers to wasted space within your tables and indexes, which can lead to decreased query performance and increased storage usage. `pg_repack` is a Postgres extension that allows you to efficiently remove this bloat by rewriting tables and indexes online, with minimal locking. Unlike `VACUUM FULL` or `CLUSTER`, `pg_repack` avoids exclusive locks, ensuring your applications remain available during the reorganization process.
 
 <CTA />
 
@@ -38,7 +38,7 @@ Please refer to the [list of all extensions](/docs/extensions/pg-extensions) ava
 
 Before using `pg_repack`, it's helpful to understand what causes bloat and how `pg_repack` addresses it.
 
-### What is Bloat?
+### What is bloat?
 
 In Postgres, when rows in a table are updated or deleted, the space they occupied isn't immediately reclaimed. Instead, Postgres uses a mechanism called Multi-Version Concurrency Control (MVCC). While MVCC is essential for concurrency and transactional integrity, it can lead to **dead tuples** – outdated row versions that are no longer needed but still occupy space. Indexes also become bloated as they point to these dead tuples or become fragmented over time. This unused space is known as bloat.
 
@@ -63,15 +63,15 @@ Key features of `pg_repack` include:
 - **Index repack:** You can repack indexes independently of the table, which can be useful for index-specific bloat issues.
 
 <Admonition type="important">
-`pg_repack` requires the target table to have a `PRIMARY KEY` or at least a `UNIQUE` index on a `NOT NULL` column. Ensure your table meets this requirement before running `pg_repack`.
+`pg_repack` requires the target table to have a `PRIMARY KEY` or at least a `UNIQUE` index on a `NOT NULL` column. If it doesn't, `pg_repack` skips the table and prints `WARNING: relation "public.<table>" must have a primary key or not-null unique keys`. Ensure your table meets this requirement before running `pg_repack`.
 </Admonition>
 
-## Understanding `pg_repack` Syntax
+## Understanding `pg_repack` syntax
 
 While `psql` allows you to run commands directly within the SQL environment, `pg_repack` is a command-line tool that you execute from your terminal. If you haven't installed it yet, you'll find installation instructions on the [pg_repack GitHub repository](https://reorg.github.io/pg_repack/#download). The general syntax is as follows:
 
 <Admonition type="note">
-Make sure to install the correct version of `pg_repack` that is being used in your Neon environment. Currently, Neon uses `pg_repack` version 1.5.2
+Make sure to install the correct version of `pg_repack` that is being used in your Neon environment. Currently, Neon uses `pg_repack` version 1.5.2. A client with a different version stops with `does not match database library`.
 </Admonition>
 
 ```bash
@@ -107,7 +107,7 @@ Let's break down the key components:
 These options specify how `pg_repack` connects to your database. You can often omit the `DBNAME` from the main command if you provide these connection options.
 
 - **`-d DBNAME`, `--dbname=DBNAME`**: Specifies the database name to connect to.
-- **`-h HOSTNAME`, `--host=HOSTNAME`**: Specifies the hostname of your Neon endpoint. You can find this by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal.
+- **`-h HOSTNAME`, `--host=HOSTNAME`**: Specifies the hostname of your Neon endpoint. Use the unpooled hostname, as described in [Connection pooling](#connect-to-your-neon-database). You can find this by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal.
 - **`-p PORT`, `--port=PORT`**: Specifies the port. For Neon, this is always `5432`.
 - **`-U USERNAME`, `--username=USERNAME`**: Specifies your Neon username. You can find this by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal.
 - **`-W`, `--password`**: Forces `pg_repack` to prompt for your password.
@@ -125,30 +125,30 @@ These options specify how `pg_repack` connects to your database. You can often o
 
 ### Reclaim space from bloated tables
 
-    Over time, tables can accumulate bloat from updates and deletes, wasting storage and impacting performance. `pg_repack` rewrites tables to remove dead rows and reclaim unused space, similar to `VACUUM FULL`, but crucially, **without blocking write operations**. This is essential for maintaining application availability.
+Over time, tables can accumulate bloat from updates and deletes, wasting storage and impacting performance. `pg_repack` rewrites tables to remove dead rows and reclaim unused space, similar to `VACUUM FULL`, but crucially, **without blocking write operations**. This is essential for maintaining application availability.
 
-    ```bash
-    -- Repack a single table (performs online VACUUM FULL)
-    pg_repack --no-order --table orders;
-    ```
+```bash
+# Repack a single table (performs online VACUUM FULL)
+pg_repack --no-order --table orders;
+```
 
 ### Reorder data by an index for optimized queries
 
-    If you frequently query your data based on a specific index, physically reordering the table rows according to that index can significantly improve query performance. This is similar to the `CLUSTER` command, but `pg_repack` performs this reordering **online**, minimizing disruption.
+If you frequently query your data based on a specific index, physically reordering the table rows according to that index can significantly improve query performance. This is similar to the `CLUSTER` command, but `pg_repack` performs this reordering **online**, minimizing disruption.
 
-    ```bash
-    -- Reorder the 'orders' table by 'order_date' in descending order
-    pg_repack --table orders --order-by "order_date DESC";
-    ```
+```bash
+# Reorder the 'orders' table by 'order_date' in descending order
+pg_repack --table orders --order-by "order_date DESC";
+```
 
 ### Rebuild indexes online to improve scan performance
 
-    Indexes can become fragmented over time, leading to less efficient index scans. `pg_repack` can rebuild indexes **online**, creating fresh, optimized indexes to improve query performance without locking the table for writes.
+Indexes can become fragmented over time, leading to less efficient index scans. `pg_repack` can rebuild indexes **online**, creating fresh, optimized indexes to improve query performance without locking the table for writes.
 
-    ```bash
-    -- Rebuild all indexes of the 'orders' table
-    pg_repack --table orders --only-indexes;
-    ```
+```bash
+# Rebuild all indexes of the 'orders' table
+pg_repack --table orders --only-indexes;
+```
 
 ### Example syntax
 
@@ -156,27 +156,27 @@ Here are a few examples of how to use `pg_repack` with different options:
 
 ### Basic repack of a table
 
-    ```bash shouldWrap
-    pg_repack -k -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_username> --table your_table_name
-    ```
+```bash shouldWrap
+pg_repack -k -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_username> --table your_table_name
+```
 
 ### Reordering a table by a column
 
-    ```bash shouldWrap
-    pg_repack -k -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_username> --table your_table_name --order-by "indexed_column DESC"
-    ```
+```bash shouldWrap
+pg_repack -k -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_username> --table your_table_name --order-by "indexed_column DESC"
+```
 
 ### Repacking only indexes of a table
 
-    ```bash shouldWrap
-    pg_repack -k -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_username> --table your_table_name --only-indexes
-    ```
+```bash shouldWrap
+pg_repack -k -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_username> --table your_table_name --only-indexes
+```
 
 ### Dry run to preview repack operations
 
-    ```bash shouldWrap
-    pg_repack -k -N -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_username> --table your_table_name
-    ```
+```bash shouldWrap
+pg_repack -k -N -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_username> --table your_table_name
+```
 
 ## Using `pg_repack` to reorganize tables
 
@@ -185,6 +185,8 @@ Let's walk through a practical example of using `pg_repack` to reorganize a tabl
 ### Connect to your Neon Database
 
 Ensure you are connected to your Neon database using [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or from a client such as [psql](/docs/connect/query-with-psql-editor). You can find your connection details by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal.
+
+For `pg_repack`, use the unpooled hostname. Turn off the **Connection pooling** toggle in the **Connect to your branch** modal to get it. In testing, a `pg_repack` run through the pooled hostname exited without an error, but it left a session-level advisory lock on a pooled connection. Later runs on the table then failed with `Another pg_repack command may be running on the table. Please try again later.`
 
 ### Create a sample table with bloat (Optional)
 
@@ -234,7 +236,7 @@ pg_repack -k -h <your_neon_host> -p 5432 -d <your_neon_database> -U <your_neon_u
 Replace the placeholders with your Neon connection details.
 
 - `-h <your_neon_host>`: Your Neon hostname.
-- `-p 5432`: The port (always 5432 for Lakebase Postgres).
+- `-p 5432`: The port (always 5432 for Neon).
 - `-d <your_neon_database>`: Your Neon database name.
 - `-U <your_neon_username>`: Your Neon username.
 - `--table bloated_table`: Specifies the table to repack.
@@ -251,24 +253,24 @@ You should observe a reduction in the table size, indicating that `pg_repack` ha
 Before `pg_repack`:
 
 ```text
- Schema |      Name       | Type  |    Owner     | Persistence | Access method |   Size   | Description
---------+-----------------+-------+--------------+-------------+---------------+----------+-------------
- public | bloated_table   | table | neondb_owner | permanent   | heap          | 8192 kB  |
+ Schema |     Name      | Type  |    Owner     | Persistence | Access method |  Size   | Description
+--------+---------------+-------+--------------+-------------+---------------+---------+-------------
+ public | bloated_table | table | neondb_owner | permanent   | heap          | 6704 kB |
 (1 row)
 ```
 
 After `pg_repack`:
 
 ```text
- Schema |      Name       | Type  |    Owner     | Persistence | Access method |   Size   | Description
---------+-----------------+-------+--------------+-------------+---------------+----------+-------------
- public | bloated_table   | table | neondb_owner | permanent   | heap          | 4096 kB  |
+ Schema |     Name      | Type  |    Owner     | Persistence | Access method |  Size   | Description
+--------+---------------+-------+--------------+-------------+---------------+---------+-------------
+ public | bloated_table | table | neondb_owner | permanent   | heap          | 3368 kB |
 (1 row)
 ```
 
-In this example, the table size was reduced from 8MB to 4MB after running `pg_repack`. The actual size reduction will depend on the amount of bloat present in your table.
+In this example, the table size dropped from 6704 kB to 3368 kB after running `pg_repack`. The actual size reduction will depend on the amount of bloat present in your table.
 
-## Best Practices and Considerations
+## Best practices and considerations
 
 While `pg_repack` generally works well with Neon, here are a few things to keep in mind:
 
@@ -295,7 +297,7 @@ Running `pg_repack` can temporarily **increase** your Neon project's storage siz
 
 ## Conclusion
 
-`pg_repack` is an invaluable tool for maintaining the health and performance of your database. By enabling you to remove bloat online and with minimal locking, it helps ensure your database remains efficient, responsive, and cost-effective. Regularly using `pg_repack`, especially on tables with frequent updates and deletes, can help you reclaim disk space, improve query performance, and optimize your database.
+`pg_repack` is a useful tool for maintaining the health and performance of your database. By enabling you to remove bloat online and with minimal locking, it helps ensure your database remains efficient, responsive, and cost-effective. Regularly using `pg_repack`, especially on tables with frequent updates and deletes, can help you reclaim disk space, improve query performance, and optimize your database.
 
 ## References
 
