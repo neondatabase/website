@@ -450,7 +450,7 @@ Each Neon branch has its own database, bucket, and function URL, so you can chan
 Create a branch and switch to it. The CLI pulls the branch's `DATABASE_URL` into your local env file:
 
 ```bash
-neon branches create --name preview/agent-inbox
+neon branches create --name preview/agent-inbox --no-secrets
 neon checkout preview/agent-inbox
 ```
 
