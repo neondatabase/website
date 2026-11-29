@@ -7,7 +7,7 @@ summary: >-
   details that go stale, the Core Neon terms section, and aliases for
   renamed terms.
 enableTableOfContents: true
-updatedOn: '2026-11-29T12:34:52.103Z'
+updatedOn: '2026-11-29T23:08:21.389Z'
 ---
 
 The [glossary](/docs/reference/glossary) is a reference that AI agents load often, so each entry has to be correct on its own and cheap to keep correct. These rules apply on top of the [style guide](/docs/community/style-guide).
@@ -39,10 +39,11 @@ The [glossary](/docs/reference/glossary) is a reference that AI agents load ofte
 
 The glossary opens with a "Core Neon terms" section, before the alphabetical entries. Some agent fetch tools shorten long pages, so the terms that matter most come first.
 
-- List 10 to 15 terms where Neon's meaning differs from the common one, or that most Neon tasks depend on, such as branch, compute, and project.
+- Include the terms from the [Neon object model](/docs/concepts/the-object-model) and each top-level product area, such as branch, compute, Object Storage, and snapshot. Leave out features that most tasks don't depend on, such as Schema Diff or protected branches. They belong only in the alphabetical entries.
+- Group the terms under bold labels, not headings, so they don't crowd the page outline: Structure, Backend services, Compute, Connecting, Data recovery, and Tools.
 - Give each term one line: the term, linked to its full entry, then a one-sentence definition. For example: "[Branch](#branch): A copy-on-write clone of your data that ...".
 - Keep each line consistent with the first sentence of the full entry, and update both in the same change.
-- Keep the section short. Add a term only when it meets the bar above.
+- When a new product area launches, add its main term to the matching group.
 
 ## Aliases and renamed terms
 
