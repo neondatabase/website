@@ -10,7 +10,7 @@ summary: >-
   failed, error, and cancelled for unsuccessful completion.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-28T16:33:20.279Z'
+updatedOn: '2026-11-29T23:19:06.385Z'
 ---
 
 An operation is an action performed by the Neon Control Plane on a Neon object or resource. Operations are typically initiated by user actions, such as creating a branch or deleting a database. Other operations may be initiated by the Neon Control Plane, such as suspending a [compute](/docs/reference/glossary#compute) after a period of inactivity or checking its availability. You can monitor operations to keep an eye on the overall health of your Neon project or to check the status of specific operations. When working with the Neon API, you can poll the status of operations to ensure that an API request is completed before issuing the next API request. For more information, see [Poll operation status](#poll-operation-status).
@@ -43,16 +43,15 @@ You can view system operations via the **Monitoring** page in the Neon Console.
 
 ![System operations](/docs/changelog/operations_monitoring.png)
 
-Operation details include:
+The table shows operations for the branch you select. Its columns are:
 
 - **Operation**: The action performed by the operation.
-- **Branch**: The branch on which the operation was performed.
 - **Compute**: The compute on which the operation occurred.
 - **Operation status**: The status of the operation.
-- **Duration**: The duration of the operation.
+- **Duration**: The duration of the operation. Shown for finished and failed operations.
 - **Date**: The date and time the operation occurred.
 
-Possible **Status** values are `OK`, `Scheduling`, `In progress`, and `Error`.
+Possible **Operation status** values are `OK`, `Scheduling`, `In progress`, `Error`, `Cancelling`, `Cancelled`, and `Skipped`.
 
 </TabItem>
 
