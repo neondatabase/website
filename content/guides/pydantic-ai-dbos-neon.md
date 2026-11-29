@@ -4,7 +4,7 @@ subtitle: 'Learn how to build AI agents that recover from crashes and API failur
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-04-22T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-29T03:33:34.848Z'
 ---
 
 AI agents now research topics, call APIs, and coordinate multi-step workflows that look more like full applications than single prompts.
@@ -13,7 +13,7 @@ That makes them fragile. Multi-step agents depend on a chain of external service
 
 Running agents in production requires **durable execution**: persisting state so an agent can recover from interruptions and resume work without repeating steps.
 
-This guide shows how to build a fault-tolerant agent using [**Pydantic AI**](https://pydantic.dev/pydantic-ai) for agent orchestration, [**DBOS**](https://www.dbos.dev/) for durable execution, and [**Neon**](https://neon.com) as the Postgres backend to store execution state. By the end, you'll have an AI agent that survives crashes, rate limits, and network failures by resuming where it left off.
+This guide shows how to build a fault-tolerant agent using [**Pydantic AI**](https://pydantic.dev/pydantic-ai) for agent orchestration, [**DBOS**](https://www.dbos.dev/) for durable execution, and [**Neon**](https://neon.com) for both the Postgres backend that stores execution state and the AI Gateway that serves model requests. By the end, you'll have an AI agent that survives crashes, rate limits, and network failures by resuming where it left off.
 
 ## Architecture overview
 
@@ -34,26 +34,18 @@ A durable AI agent needs three components: a framework to define and orchestrate
 
 Before you begin, make sure you have:
 
-- **Python 3.10+** installed locally. Follow the official [Python installation guide](https://www.python.org/downloads/) if you need to set this up.
-- **Neon account:** A Neon account to create a Postgres database for DBOS. Sign up at [console.neon.tech](https://console.neon.tech) to get started.
-- **OpenRouter API key:** (Or an OpenAI or Anthropic API key) to use as your LLM provider. Sign up at [OpenRouter](https://openrouter.ai/) and create an API key.
+1. **Python 3.12+** installed locally. Follow the official [Python installation guide](https://www.python.org/downloads/) if you need to set this up.
+2. **A Neon account with AI Gateway credits:** The AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan, including the Free plan. Sign up at [console.neon.tech](https://console.neon.tech/signup).
+3. The **Neon CLI**, installed and authenticated:
 
-<Steps>
-
-## Create a Neon project
-
-You need a database on Neon to store DBOS execution state:
-
-1. Log in to the [Neon Console](https://console.neon.tech) and create a new project.
-2. Click **Connect** in the Console nav to view your connection details.
-   ![Connection details in Neon Console](/docs/connect/connect_to_branch_modal.png)
-3. Copy the Postgres connection string. It looks something like this:
-
-   ```text
-   postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/postgres?sslmode=require&channel_binding=require
+   ```bash filename="Terminal"
+   npm i -g neon@latest
+   neon login
    ```
 
-   You'll use this connection string in the [Configure environment variables](#configure-environment-variables) step.
+   See the [Neon CLI quickstart](/docs/cli/quickstart) for more details.
+
+<Steps>
 
 ## Create a Python environment and install dependencies
 
@@ -66,7 +58,7 @@ mkdir pydantic-ai-dbos-neon && cd pydantic-ai-dbos-neon
 python -m venv .venv
 source .venv/bin/activate  # On Windows use: .venv\Scripts\activate
 
-pip install pydantic-ai "pydantic-ai[dbos]" python-dotenv
+pip install "pydantic-ai==2.77.0" "pydantic-ai[dbos]==2.77.0" "python-dotenv==1.2.4"
 ```
 
 ```bash
@@ -74,23 +66,53 @@ mkdir pydantic-ai-dbos-neon && cd pydantic-ai-dbos-neon
 uv init
 uv venv
 
-uv add pydantic-ai "pydantic-ai[dbos]" python-dotenv
+uv add "pydantic-ai==2.77.0" "pydantic-ai[dbos]==2.77.0" "python-dotenv==1.2.4"
 ```
 
 </CodeTabs>
 
-## Configure environment variables
+<Admonition type="note" title="Pydantic AI version">
+The example code in this guide uses Pydantic AI v2.77.0. If you are using a different version, check the [Pydantic AI changelog](https://pydantic.dev/docs/ai/project/changelog/#_top) for any breaking changes that may affect your code.
+</Admonition>
 
-Create a `.env` file in the root of your project and add the following environment variables, replacing the placeholders with your actual OpenRouter API key and Neon database URL:
+## Create a Neon project and enable AI Gateway
 
-```env
-OPENROUTER_API_KEY="sk-xxxx"
-NEON_DATABASE_URL="your_neon_connection_string_here"
+You need a database on Neon to store DBOS execution state and serve model requests through the AI Gateway. Run the following command to create a new project:
+
+```bash filename="Terminal"
+neon link
 ```
 
-<Admonition type="note" title="Using OpenAI or Anthropic APIs?">
-If you're using a different LLM provider, set the appropriate environment variables, for example `OPENAI_API_KEY` for OpenAI or `ANTHROPIC_API_KEY` for Anthropic, and adjust the agent configuration accordingly in the code. Learn more about configuring LLM providers in the [Pydantic AI documentation](https://pydantic.dev/docs/ai/models/overview/).
-</Admonition>
+Follow the prompts:
+
+1. **Organization**: Select your Neon organization.
+2. **Project**: Choose **Create new project** and name it `pydantic-ai-dbos`.
+3. **Region**: Choose **AWS US East (Ohio)** (`aws-us-east-2`), **AWS US East (N. Virginia)** (`aws-us-east-1`), **AWS Europe (Frankfurt)** (`aws-eu-central-1`), or **AWS Asia Pacific (Singapore)** (`aws-ap-southeast-1`). This guide uses US East (Ohio). The AI Gateway is currently available in these regions.
+4. **Setup as code**: Accept **Manage this project's Neon setup as code**, then select **AI Gateway**. Postgres is always included.
+
+You'll see output similar to this:
+
+```text
+$ neon link
+✔ Which organization would you like to link? › MyOrg (org-example-12345678)
+✔ Which project would you like to link? › ＋ Create new project…
+✔ Name for the new project: … pydantic-ai-dbos
+✔ Which region should the new project run in? › AWS US East 2 (Ohio) (aws-us-east-2)
+Created project pydantic-ai-dbos in aws-us-east-2
+Linked .neon
+  Project         pydantic-ai-dbos (quiet-fog-09491284)
+  Branch          main
+  Org             org-example-12345678
+
+Pulled 5 Neon variables into .env.local
+✔ Manage this project's Neon setup as code? Adds a neon.ts you can edit and apply with `neon config apply`. … yes
+✔ Which Neon services should neon.ts declare? (space to toggle, enter to confirm) › AI Gateway
+Created neon.ts declaring ai-gateway.
+Created package.json.
+Installing @neon/config, @neon/env with npm…
+```
+
+The command also creates a `.env.local` file in your project root with `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN`. You'll use these variables in your Python code to connect to Neon Postgres and the AI Gateway.
 
 ## Build the durable agent
 
@@ -111,7 +133,7 @@ This example simulates those conditions with a "reliable" tool and a "flaky" too
 
 Create a file named `agent.py` and add the following code:
 
-```python
+```python filename="agent.py"
 import os
 import asyncio
 import random
@@ -119,21 +141,29 @@ from dotenv import load_dotenv
 
 from dbos import DBOS, DBOSConfig, SetWorkflowID
 from pydantic_ai import Agent, RunContext
-from pydantic_ai.durable_exec.dbos import DBOSAgent
+from pydantic_ai.durable_exec.dbos import DBOSDurability
+from pydantic_ai.models.openai import OpenAIResponsesModel
+from pydantic_ai.providers.openai import OpenAIProvider
 
-# 1. Load environment variables
-load_dotenv()
+# 1. Load the variables
+load_dotenv(".env.local")
 
 # 2. Configure DBOS to use Neon Postgres
 dbos_config: DBOSConfig = {
     "name": "neon-research-agent",
-    "system_database_url": os.environ.get("NEON_DATABASE_URL"),
+    "system_database_url": os.environ["DATABASE_URL"],
 }
 DBOS(config=dbos_config)
 
-# 3. Initialize the Pydantic AI Agent
+# 3. Route Pydantic AI model requests through Neon AI Gateway
+gateway_provider = OpenAIProvider(
+    base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/openai/v1",
+    api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
+)
+
+# 4. Initialize the Pydantic AI Agent with DBOS durability
 base_agent = Agent(
-    model="openrouter:openai/gpt-5.4-mini",
+    model=OpenAIResponsesModel("gpt-6-1-terra", provider=gateway_provider),
     name="Financial Research Agent",
     system_prompt=(
         "You are an expert financial analyst. To write your report, you MUST "
@@ -141,12 +171,15 @@ base_agent = Agent(
         "Gather the data from both, then write a concise summary."
     ),
     retries=3,
+    capabilities=[DBOSDurability()],
 )
 
-# 4. Wrap the agent with DBOS for Durable Execution
-durable_agent = DBOSAgent(base_agent)
+# 5. Run the agent inside a DBOS workflow to make the run durable
+@DBOS.workflow()
+async def run_agent(prompt: str):
+    return await base_agent.run(prompt)
 
-# 5. Define Tool 1: Reliable API call
+# 6. Define Tool 1: Reliable API call
 # Wrapped in @DBOS.step so its result is durably checkpointed in Neon.
 @base_agent.tool
 @DBOS.step()
@@ -157,7 +190,7 @@ async def fetch_company_overview(ctx: RunContext, company_name: str) -> str:
     print(f"✅ [Tool 1] Overview fetched successfully.")
     return f"{company_name} is a leading technology company founded in 2010."
 
-# 6. Define Tool 2: Flaky API call with delay
+# 7. Define Tool 2: Flaky API call with delay
 @base_agent.tool
 @DBOS.step(retries_allowed=True, max_attempts=10, backoff_rate=2.0)
 async def fetch_financial_metrics(ctx: RunContext, company_name: str) -> str:
@@ -172,7 +205,7 @@ async def fetch_financial_metrics(ctx: RunContext, company_name: str) -> str:
     print("✅ [Tool 2] Financial metrics fetched successfully.")
     return f"{company_name} reported a Q3 revenue of $4.2 Billion with a 15% profit margin."
 
-# 7. Define the main entry point
+# 8. Define the main entry point
 async def main():
     # Launch DBOS to ensure database connections are ready
     DBOS.launch()
@@ -182,7 +215,7 @@ async def main():
     # Run the agent using a deterministic Workflow ID for idempotency.
     # If the app crashes and restarts, it will reconnect to this exact run.
     with SetWorkflowID("quantum-research-run-001"):
-        result = await durable_agent.run('Research the company "Quantum Compute Corp".')
+        result = await run_agent('Research the company "Quantum Compute Corp".')
 
     print("\n📝 Final Report:")
     print(result.output)
@@ -204,8 +237,9 @@ This gives you consistent idempotency keys across environments and prevents dupl
 The code sets up a durable agent with Pydantic AI and DBOS:
 
 - **The tools are simple on purpose**: `fetch_company_overview` and `fetch_financial_metrics` are demo tools, not production research tools. They keep the example easy to follow so you can see how recovery works. In a real app, replace them with tools that call your own APIs and data sources.
-- **`DBOSConfig` defines the Neon connection**: The `system_database_url` points DBOS to your database on Neon, where it stores workflow state and checkpoints.
-- **`DBOSAgent(base_agent)` makes the run durable**: Wrapping the Pydantic AI agent with `DBOSAgent` means that any call to `durable_agent.run()` is now a durable workflow. DBOS will automatically checkpoint progress to Neon and recover from crashes.
+- **`DBOSConfig` defines the Neon connection**: The `system_database_url` reads `DATABASE_URL` from the `.env.local` file that `neon link` wrote. DBOS stores workflow state and checkpoints there.
+- **`OpenAIProvider` routes model calls through the AI Gateway**: `base_url` appends `/openai/v1` to `NEON_AI_GATEWAY_BASE_URL`, the [Responses endpoint](/docs/ai-gateway/openai-responses) for your branch, and `api_key` reads `NEON_AI_GATEWAY_TOKEN`. `OpenAIResponsesModel` sends `gpt-6-1-terra` requests through that provider, so model usage is deducted from your Neon AI Gateway credits.
+- **`DBOSDurability()` makes the run durable**: Adding the capability to the agent routes model requests and tool calls through DBOS steps. Calling `base_agent.run()` inside the `@DBOS.workflow()` function makes each run a durable workflow. DBOS checkpoints progress to Neon and recovers from crashes.
 - **`@DBOS.step()` checkpoints tool execution**: Most external I/O happens inside tools. Marking tools as steps means successful results are persisted, so completed calls are reused after a crash instead of re-executed.
 - **Retry settings handle transient failures**: `retries_allowed=True` with `max_attempts` and `backoff_rate` tells DBOS to retry a failing step with backoff. This helps with temporary issues like API timeouts or short outages. Update these settings based on the expected failure modes of your tools.
 
@@ -224,12 +258,12 @@ Because the `fetch_financial_metrics` tool is designed to fail 70% of the time, 
 ```text
 🚀 Starting durable agent run...
 🏢 [Tool 1] Fetching overview for Quantum Compute Corp...
-✅ [Tool 1] Overview fetched successfully.
 📊 [Tool 2] Fetching financial metrics for Quantum Compute Corp...
 ❌ [Tool 2] Network error! The financial API crashed.
-06:30:09 [ WARNING] (dbos:_core.py:1547) Step being automatically retried (attempt 1 of 10)
+06:30:09 [ WARNING] (dbos:_core.py:2516) Step being automatically retried (attempt 1 of 10)
 
 # other DBOS retry logs...
+✅ [Tool 1] Overview fetched successfully.
 📊 [Tool 2] Fetching financial metrics for Quantum Compute Corp...
 ✅ [Tool 2] Financial metrics fetched successfully.
 
@@ -239,7 +273,7 @@ Based on my research of Quantum Compute Corp, here's what I found...
 
 When `Tool 2` failed, the agent didn't crash or restart from the beginning. DBOS intercepted the error, waited, and re-executed _only_ the failed step.
 
-Since `Tool 1` had already completed successfully, its result was cached durably in Neon. The agent didn't call it again, which saved time and tokens. The final report was generated after `Tool 2` succeeded.
+`Tool 1` completed successfully during the retries, so its result was cached durably in Neon. The agent didn't call it again, which saved time and tokens. The final report was generated after `Tool 2` succeeded.
 
 ## Test a hard crash and durable recovery
 
@@ -262,7 +296,7 @@ python agent.py
 ✅ [Tool 1] Overview fetched successfully.
 📊 [Tool 2] Fetching financial metrics for Quantum Compute Corp...
 ❌ [Tool 2] Network error! The financial API crashed.
-06:30:09 [ WARNING] (dbos:_core.py:1547) Step being automatically retried (attempt 1 of 10)
+06:30:09 [ WARNING] (dbos:_core.py:2516) Step being automatically retried (attempt 1 of 10)
 ^C
 06:30:10 [ WARNING] Asyncio task cancelled...
 KeyboardInterrupt
@@ -279,9 +313,9 @@ python agent.py
 Look at the logs this time:
 
 ```text
-06:32:44 [    INFO] (dbos:_dbos.py:455) Initializing DBOS (v2.19.0)
+06:32:44 [    INFO] (dbos:_dbos.py:809) Initializing DBOS (v3.7.0)
 ...
-06:33:01 [    INFO] (dbos:_dbos.py:604) Recovering 1 workflows from application version ebc2e36ebc584c6628494a7a8198404a
+06:33:01 [    INFO] (dbos:_dbos.py:1013) Recovering 1 workflows from application version ebc2e36ebc584c6628494a7a8198404a
 ...
 🚀 Starting durable agent run...
 📊 [Tool 2] Fetching financial metrics for Quantum Compute Corp...
