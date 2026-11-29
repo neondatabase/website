@@ -94,7 +94,7 @@ You can toggle Time Travel in the SQL Editor to switch from querying your curren
 
 For more details about using Time Travel queries, see:
 
-- [Time Travel](/docs/guides/time-travel-assist)
+- [Time Travel](/docs/postgres/backup-restore/time-travel-assist)
 - [Time Travel tutorial](/docs/guides/time-travel-tutorial)
 
 ## Export or copy query results

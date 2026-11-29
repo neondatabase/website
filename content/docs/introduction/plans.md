@@ -295,7 +295,7 @@ Neon stores a change history to support point-in-time restore (instant restore).
 - **Launch**: Up to 7 days, billed at $0.20/GB-month
 - **Scale**: Up to 30 days, billed at $0.20/GB-month
 
-You can change your [history window](#history-window) to control how much change history you retain for **instant restore**. See [Instant restore](/docs/introduction/branch-restore) for how to use the feature.
+You can change your [history window](#history-window) to control how much change history you retain for **instant restore**. See [Instant restore](/docs/postgres/backup-restore/branch-restore) for how to use the feature.
 
 > The change history is a log of write operations in the form of Postgres [Write-Ahead Logs](/docs/reference/glossary#write-ahead-logging-wal).
 

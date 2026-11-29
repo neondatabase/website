@@ -91,7 +91,7 @@ Storage in Lakebase Postgres is also [history-preserving](/blog/get-page-at-lsn)
 
 **Instant restores**
 
-In Lakebase Postgres, [Instant Restore](/docs/introduction/branch-restore#how-instant-restore-works) allows you to restore your database to a precise point in time in a few clicks or a single API call. Restore operations are near-instant because Lakebase Postgres doesn’t copy data or rebuild the database, it simply re-anchors the database state to a known point in its history.
+In Lakebase Postgres, [Instant Restore](/docs/postgres/backup-restore/branch-restore#how-instant-restore-works) allows you to restore your database to a precise point in time in a few clicks or a single API call. Restore operations are near-instant because Lakebase Postgres doesn’t copy data or rebuild the database, it simply re-anchors the database state to a known point in its history.
 
 **Snapshots as checkpoints**
 

@@ -181,9 +181,9 @@ The `btree_gist` extension provides a vital bridge, allowing standard B-tree-ind
 ## Resources
 
 - [PostgreSQL `btree_gist` documentation](https://www.postgresql.org/docs/current/btree-gist.html)
-- [PostgreSQL Indexes](/postgresql/postgresql-indexes)
+- [PostgreSQL Indexes](/postgresql/indexes)
 - [How and when to use btree_gist](/blog/btree_gist)
-- [PostgreSQL Index Types](/postgresql/postgresql-indexes/postgresql-index-types)
+- [PostgreSQL Index Types](/postgresql/indexes/index-types)
 - [`postgis` extension](/docs/extensions/postgis)
 
 <NeedHelp/>

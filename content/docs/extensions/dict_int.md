@@ -15,7 +15,7 @@ enableTableOfContents: true
 updatedOn: '2026-10-09T15:55:57.334Z'
 ---
 
-[Postgres Full-Text Search (FTS)](/postgresql/postgresql-indexes/postgresql-full-text-search) is a powerful tool for searching through textual data. However, when this data includes a significant number of integers like product IDs, serial numbers, or document codes, default FTS behavior can sometimes lead to inefficient indexes and slower search performance.
+[Postgres Full-Text Search (FTS)](/postgresql/indexes/full-text-search) is a powerful tool for searching through textual data. However, when this data includes a significant number of integers like product IDs, serial numbers, or document codes, default FTS behavior can sometimes lead to inefficient indexes and slower search performance.
 
 The `dict_int` extension is designed to address this issue by providing a specialized dictionary template that optimizes how integers are tokenized and indexed. This can lead to more compact indexes and faster, more relevant searches.
 
@@ -292,7 +292,7 @@ The `dict_int` dictionary template is a valuable tool in Postgres for fine-tunin
 
 - [PostgreSQL `dict_int` documentation](https://www.postgresql.org/docs/current/dict-int.html)
 - [Dictionary Testing with `ts_lexize`](https://www.postgresql.org/docs/current/textsearch-debugging.html#TEXTSEARCH-DICTIONARY-TESTING)
-- [PostgreSQL Full Text Search](/postgresql/postgresql-indexes/postgresql-full-text-search)
+- [PostgreSQL Full Text Search](/postgresql/indexes/full-text-search)
 - [Full Text Search using tsvector with Neon Postgres](/guides/full-text-search)
 - [Postgres tsvector data type](/docs/data-types/tsvector)
 

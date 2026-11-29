@@ -108,7 +108,7 @@ Branches with expiration work well for:
 
 ## Restore and recover data
 
-If you lose data due to an unintended deletion or some other event, you can use **[instant restore](/docs/introduction/branch-restore)** to recover: roll the branch back to any point in time that still falls within your project's **history window** (the retention you configure under **Settings → Postgres**). You can also create a new restore branch for historical analysis or any other reason.
+If you lose data due to an unintended deletion or some other event, you can use **[instant restore](/docs/postgres/backup-restore/branch-restore)** to recover: roll the branch back to any point in time that still falls within your project's **history window** (the retention you configure under **Settings → Postgres**). You can also create a new restore branch for historical analysis or any other reason.
 
 ![Recover from data loss using restore branching](/docs/introduction/branching_data_loss.png)
 
@@ -124,10 +124,10 @@ Learn how to use these data recovery features:
 
 <DetailIconCards>
 
-<a href="/docs/guides/branch-restore" description="Restore a branch to an earlier point in its history" icon="invert">Instant restore</a>
+<a href="/docs/postgres/backup-restore/branch-restore" description="Restore a branch to an earlier point in its history" icon="invert">Instant restore</a>
 
 <a href="/docs/guides/reset-from-parent" description="Reset a branch to match its parent" icon="split-branch">Reset from parent</a>
 
-<a href="/docs/guides/time-travel-assist" description="Run SQL queries against your database's past state" icon="queries">Time Travel queries</a>
+<a href="/docs/postgres/backup-restore/time-travel-assist" description="Run SQL queries against your database's past state" icon="queries">Time Travel queries</a>
 
 </DetailIconCards>

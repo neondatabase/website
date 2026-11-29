@@ -23,7 +23,7 @@ If you're on a legacy paid plan, you will automatically be switched to a new pla
 <Admonition type="important">
 You cannot upgrade or downgrade to a legacy plan. See our [current usage-based plans](/docs/introduction/plans) for options.
 
-If you signed up through **Azure Marketplace**, you remain on a [legacy plan](/docs/introduction/legacy-plans), including both Free and paid tiers.
+If you signed up through **Azure Marketplace**, you remain on a [legacy plan](/docs/introduction/plans), including both Free and paid tiers.
 </Admonition>
 
 ---
@@ -250,7 +250,7 @@ This section describes [Storage](#storage), [Archive storage](#archive-storage),
 
 ### Storage
 
-Neon's storage engine is designed to support a serverless architecture and enable features such as [instant restore](/docs/introduction/branch-restore), [time travel](/docs/guides/time-travel-assist), and [branching](/docs/concepts/branch-your-backend). For this reason, storage in Neon differs somewhat from other database services.
+Neon's storage engine is designed to support a serverless architecture and enable features such as [instant restore](/docs/postgres/backup-restore/branch-restore), [time travel](/docs/postgres/backup-restore/time-travel-assist), and [branching](/docs/concepts/branch-your-backend). For this reason, storage in Neon differs somewhat from other database services.
 
 In Neon, storage consists of your total **data size** and **history**.
 
@@ -278,7 +278,7 @@ If you use Neon's branching feature, you should be aware that it can also affect
 The **Storage** and **Archive storage** amounts you see under **Usage** on the **Billing** page in the Neon Console takes all of these factors into account.
 
 <Admonition type="note">
-Each Neon plan comes with an allowance of **Storage** and **Archive storage** that's included in your plan's monthly fee. See [Neon plans](/docs/introduction/plans). To learn how extra storage is allocated and billed, see [Extra usage](/docs/introduction/extra-usage).
+Each Neon plan comes with an allowance of **Storage** and **Archive storage** that's included in your plan's monthly fee. See [Neon plans](/docs/introduction/plans). To learn how extra storage is allocated and billed, see [Extra usage](/docs/introduction/plans).
 </Admonition>
 
 #### Storage FAQs
@@ -335,7 +335,7 @@ Here are some strategies to consider:
 Your storage limit varies depending on your Neon plan.
 
 - **Free plan**: If you reach your storage limit on the Free plan (0.5 GB-month), any further database operations that would increase storage (inserts, updates, and deletes) will fail, and you will receive an error message.
-- **Launch, Scale, and Business Plans**: For users on a paid plan (Launch, Scale, or Business), exceeding your storage limit will result in [extra usage](/docs/introduction/extra-usage).
+- **Launch, Scale, and Business Plans**: For users on a paid plan (Launch, Scale, or Business), exceeding your storage limit will result in [extra usage](/docs/introduction/plans).
 
 </details>
 
@@ -419,7 +419,7 @@ Additionally, these conditions apply:
 No action is required to unarchive a branch. It happens automatically. Connecting to an archived branch, querying it, or performing some other action that accesses it will trigger the unarchive process. It's important to note that when a branch is unarchived, its parent branches, all the way up to the root branch, are also unarchived.
 
 <Admonition type="note">
-Each Neon plan comes with an allowance of **Archive storage** that's included in your plan's monthly fee. See [Neon plans](/docs/introduction/plans). Extra archive storage is billed per GB-month. To learn how extra archive storage is allocated and billed, see [Extra usage](/docs/introduction/extra-usage).
+Each Neon plan comes with an allowance of **Archive storage** that's included in your plan's monthly fee. See [Neon plans](/docs/introduction/plans). Extra archive storage is billed per GB-month. To learn how extra archive storage is allocated and billed, see [Extra usage](/docs/introduction/plans).
 </Admonition>
 
 For more about how Neon automatically archives inactive branches, see [Branch archiving](/docs/guides/branch-archiving). To understand how archive storage is implemented in Neon's architecture, refer to [Archive storage](/docs/introduction/architecture-overview#archive-storage) in our architecture documentation.
@@ -522,7 +522,7 @@ To estimate what your compute hour usage might be per month:
    compute hours = average compute size * active hours
    ```
 
-   To estimate an average compute size, start with a minimum compute size that can hold your data or working set (see [How to size your compute](/docs/manage/endpoints#how-to-size-your-compute)). Pick a maximum compute size that can handle your peak loads. Try estimating an average compute size between those thresholds based on your workload profile for a typical day.
+   To estimate an average compute size, start with a minimum compute size that can hold your data or working set (see [How to size your compute](/docs/manage/computes#how-to-size-your-compute)). Pick a maximum compute size that can handle your peak loads. Try estimating an average compute size between those thresholds based on your workload profile for a typical day.
 
    </Admonition>
 
@@ -546,7 +546,7 @@ compute hours = compute size * active hours
 
 If you're noticing an unexpectedly high number of compute hours, consider the following steps:
 
-- **Check your compute size:** Compute sizes range from 0.25 CU to 56 CUs. Larger compute sizes will consume more compute hours for the same active period. The formula for compute hour usage is: `compute hours = compute size * active hours`. If your application can operate effectively with a smaller compute size (less RAM), you can reduce compute hours by configuring a smaller compute. See [Edit a compute](/docs/manage/endpoints#edit-a-compute) for instructions.
+- **Check your compute size:** Compute sizes range from 0.25 CU to 56 CUs. Larger compute sizes will consume more compute hours for the same active period. The formula for compute hour usage is: `compute hours = compute size * active hours`. If your application can operate effectively with a smaller compute size (less RAM), you can reduce compute hours by configuring a smaller compute. See [Edit a compute](/docs/manage/computes#edit-a-compute) for instructions.
 - **Check for active applications or clients**: Some applications or clients might be polling or querying to your compute regularly, preventing it from scaling to zero. For instance, if you're replicating data from Neon to another service, that service may poll your compute endpoint at regular intervals to detect changes for replication. This behavior is often configurable.
 
   To investigate database activity, you can run the following query to check connections:
