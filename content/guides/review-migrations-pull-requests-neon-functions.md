@@ -4,7 +4,7 @@ subtitle: Dry-run each pull request's migration against a branch of your product
 author: neon-team
 enableTableOfContents: true
 createdAt: '2026-11-28T00:00:00.000Z'
-updatedOn: '2026-11-29T11:19:22.522Z'
+updatedOn: '2026-11-29T11:46:20.470Z'
 ---
 
 A migration that runs in milliseconds on a developer's laptop can lock a production table for minutes. The risk depends on how big the table is, so a review only catches it when it can see real data.
@@ -281,31 +281,38 @@ Add a migration and open a pull request:
 
 ```sql filename="migrations/0002_orders_region.sql"
 ALTER TABLE orders ADD COLUMN region text NOT NULL DEFAULT 'us';
-ALTER TABLE orders ALTER COLUMN total TYPE numeric(12,2);
+ALTER TABLE orders ALTER COLUMN total TYPE numeric(12,4);
 CREATE INDEX orders_customer_id_idx ON orders (customer_id);
 ```
 
-On an `orders` table with 2 million rows, the comment looks like this (shortened):
+On an `orders` table with 2 million rows, the comment starts like this (shortened):
 
 ```md
 ### Migration review
 
-Branch `preview/pr-43`. Dry run succeeded in 4649 ms, then rolled back.
+Branch `preview/pr-2`. Dry run succeeded in 3666 ms, then rolled back.
 
-**Statement 1** `ALTER TABLE orders ADD COLUMN region text NOT NULL DEFAULT 'us';`
-In Postgres 11+, adding a column with a constant default is a metadata-only change.
-Version 18 qualifies, so this statement is safe.
+**2 M rows / 173 MB.** Here are the findings.
 
-**Statement 2** `ALTER TABLE orders ALTER COLUMN total TYPE numeric(12,2);`
-Changing a column's type rewrites every row while holding ACCESS EXCLUSIVE,
-blocking all reads and writes on a 173 MB table. Use an expand/contract pattern: ...
+#### Finding 1: `ALTER COLUMN … TYPE` causes a full table rewrite
 
-**Statement 3** `CREATE INDEX orders_customer_id_idx ON orders (customer_id);`
-Without CONCURRENTLY, the build blocks INSERT, UPDATE, and DELETE until it finishes.
-Use `CREATE INDEX CONCURRENTLY` as a standalone statement.
+**Risk:** Changing the type of `total` rewrites every row in the table. On a 173 MB / 2 M-row
+table this will hold an `ACCESS EXCLUSIVE` lock for a significant amount of time ...
+
+#### Finding 2: `CREATE INDEX` without `CONCURRENTLY` blocks writes
+
+**Safer rewrite:** Use `CONCURRENTLY` so the build happens without blocking writes ...
+
+| Statement                                   | Risk level                                                  |
+| ------------------------------------------- | ----------------------------------------------------------- |
+| `ALTER COLUMN total TYPE numeric(12,4)`     | **High**: full table rewrite + long `ACCESS EXCLUSIVE` lock |
+| `CREATE INDEX … ON orders (customer_id)`    | **High**: blocks writes during index build                  |
+| `ADD COLUMN region … NOT NULL DEFAULT 'us'` | Low: safe on Postgres 11+                                   |
 ```
 
 The review found the table rewrite and the blocking index build, two problems that only matter at production size. It also cleared the `ADD COLUMN`, which is fast on current Postgres versions.
+
+Changing a `numeric` column's scale, as this migration does, rewrites the table. Raising only the precision, for example from `numeric(10,2)` to `numeric(12,2)`, doesn't. That's the kind of detail a model can get wrong, which is why the comment also reports the measured dry-run time.
 
 ## Limitations
 
