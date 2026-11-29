@@ -12,27 +12,56 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/conceptual-guides/glossary
   - /docs/cloud/concepts
-updatedOn: '2026-11-29T22:39:17.983Z'
+updatedOn: '2026-11-29T22:51:09.613Z'
 ---
 
 ## Core Neon terms
 
-The terms most Neon tasks depend on. Each links to its full entry below.
+The terms most Neon tasks depend on: the Neon object model and each product area. Each links to its full entry below.
+
+**Structure**
 
 - [Neon](#neon): The backend for apps and agents.
-- [Lakebase Postgres](#lakebase-postgres): The serverless Postgres database at the core of [Neon](#neon), built on the [lakebase architecture](#lakebase-architecture).
+- [Organization](#organization): A shared account that lets a team manage projects, billing, and members together.
 - [Project](#project): A collection of branches, databases, roles, and other project resources and settings.
 - [Branch](#branch): An isolated copy of your data, similar to a Git branch, that includes databases, schemas, tables, and roles.
+- [Region](#region): The geographic location that hosts a Neon project's resources.
+
+**Backend services**
+
+- [Lakebase Postgres](#lakebase-postgres): The serverless Postgres database at the core of [Neon](#neon), built on the [lakebase architecture](#lakebase-architecture).
+- [Managed Better Auth](#managed-better-auth): Neon's authentication service, built on Better Auth, that stores users and sessions in your database and branches with it.
+- [Object Storage](#object-storage): Branch-aware file storage built into your Neon project, so each branch can have its own files.
+- [Neon Functions](#neon-functions): Long-running serverless Node.js functions that you deploy to a branch, next to your data.
+- [Realtime](#realtime): Neon's realtime service, with live SQL and reactive DX for building apps and agents on standard Postgres.
+- [AI Gateway](#ai-gateway): A Neon service built into your project that gives your app one API for models from multiple AI providers.
+- [Data API](#data-api): A REST interface to your Neon database, compatible with PostgREST, where Postgres roles and row-level security control access.
+- [Lakebase Search](#lakebase-search): Vector, keyword, and hybrid search that runs inside your Lakebase Postgres database.
+
+**Compute**
+
 - [Compute](#compute): The Postgres server that runs your workloads in Neon, with its supporting components and extensions.
 - [Compute Unit (CU)](#compute-unit-cu): A unit of compute capacity in Neon.
 - [Autoscaling](#autoscaling): A Neon feature that adjusts a compute's resources with load, between a minimum and maximum size that you set.
 - [Scale to Zero](#scale-to-zero): A Neon feature that suspends a compute after a period of inactivity, so an idle compute uses no compute resources.
+- [Read replica](#read-replica): A read-only compute that uses the same storage as the branch's primary compute, so you can move read queries off the primary.
+
+**Connecting**
+
 - [Connection string](#connection-string): A string with the details for connecting to a database: role, password, compute hostname, and database name.
+- [Connection pooling](#connection-pooling): A method of keeping a pool of database connections open for reuse. Neon uses PgBouncer in transaction mode.
+
+**Data recovery**
+
+- [Instant restore](#instant-restore): Restoring a branch to its state at an earlier point in time, using Neon's change history.
+- [Snapshot](#snapshot): A point-in-time copy of a root branch's schema and data.
+
+**Tools**
+
 - [Neon Console](#neon-console): The browser-based interface for managing Neon projects and resources.
 - [Neon CLI](#neon-cli): The command-line tool for managing Neon projects, branches, and other resources, installed as the `neon` package.
+- [Neon API](#neon-api): The Neon REST API, for any operation you can perform in the Neon Console.
 - [Neon MCP Server](#neon-mcp-server): A Model Context Protocol server that lets AI assistants manage Neon projects, run queries, and make schema changes.
-- [AI Gateway](#ai-gateway): A Neon service built into your project that gives your app one API for models from multiple AI providers.
-- [Managed Better Auth](#managed-better-auth): Neon's authentication service, built on Better Auth, that stores users and sessions in your database and branches with it.
 
 ## Access token
 
