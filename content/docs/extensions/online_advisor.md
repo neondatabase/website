@@ -11,7 +11,7 @@ summary: >-
   thresholds control when recommendations surface, and system-level settings
   like `max_index_proposals` use fixed defaults on Neon.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T12:13:38.634Z'
 ---
 
 The `online_advisor` extension recommends **indexes**, **extended statistics**, and **prepared statements** based on your actual query workload. It uses the same executor hook mechanism as [`auto_explain`](https://www.postgresql.org/docs/current/auto-explain.html) to collect and analyze execution data.
@@ -70,7 +70,7 @@ For information about using the Neon SQL Editor, see [Query with Neon's SQL Edit
 
 ## Apply accepted recommendations
 
-Run the `create_index` or `create_statistics` statement from the views, then analyze the table:
+Run the `create_index` or `create_statistics` statement from the views, then analyze the table. After you create an index, its proposal no longer appears in `proposed_indexes`.
 
 ```sql
 CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_orders_customer_date ON orders(customer_id, order_date);
@@ -124,7 +124,7 @@ SELECT * FROM propose_indexes(false);
 
 - Does not check operator ordering for compound indexes
 - Does not suggest indexes for joins or `ORDER BY` clauses
-- Does not estimate the benefit of adding an index; pair with [HypoPG](https://github.com/HypoPG/hypopg#) if you want to simulate usage
+- Does not estimate the benefit of adding an index; pair with [HypoPG](https://github.com/HypoPG/hypopg) if you want to simulate usage
 - Recommendations are per database
 
 ## Remove the extension
@@ -133,7 +133,7 @@ SELECT * FROM propose_indexes(false);
 DROP EXTENSION IF EXISTS online_advisor;
 ```
 
-If you're not using it anywhere, remove it from `shared_preload_libraries` and restart.
+On Neon, `online_advisor` isn't in `shared_preload_libraries`, and you can't change that setting. Dropping the extension is enough.
 
 ## Example workflow
 
