@@ -11,7 +11,7 @@ summary: >-
   thresholds control when recommendations surface, and system-level settings
   like `max_index_proposals` use fixed defaults on Neon.
 enableTableOfContents: true
-updatedOn: '2026-11-29T12:13:38.634Z'
+updatedOn: '2026-11-29T23:18:53.491Z'
 ---
 
 The `online_advisor` extension recommends **indexes**, **extended statistics**, and **prepared statements** based on your actual query workload. It uses the same executor hook mechanism as [`auto_explain`](https://www.postgresql.org/docs/current/auto-explain.html) to collect and analyze execution data.
@@ -21,7 +21,7 @@ The `online_advisor` extension recommends **indexes**, **extended statistics**, 
 ## What it does
 
 - Suggests **indexes** when queries filter many rows
-- Suggests **extended statistics** when the planner's row estimates are far off from actuals
+- Suggests **extended statistics** when the planner's row estimates are far off from actuals. A query must return at least `online_advisor.min_rows` rows (1,000 by default) before its misestimation is recorded.
 - Identifies queries that could benefit from **prepared statements** when planning time is high
 
 <Admonition type="note">
