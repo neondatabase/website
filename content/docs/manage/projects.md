@@ -14,7 +14,7 @@ summary: >-
   projects can be recovered within a 7-day window using the Console, CLI, or API.
 redirectFrom:
   - /docs/get-started/projects
-updatedOn: '2026-11-29T15:01:13.613Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 In Neon, the project is your main workspace. Within a project, you create branches for different workflows, like environments, features, or previews. Each branch contains its own databases, roles, computes, and replicas. Your [Neon Plan](/docs/introduction/plans) determines how many projects you can create and the resource limits within those projects.

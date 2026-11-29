@@ -1,5 +1,5 @@
 ---
-updatedOn: '2026-05-12T14:01:17.544Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 ## Logical replication tips

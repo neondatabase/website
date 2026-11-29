@@ -25,7 +25,7 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-11-24T16:48:31.962Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.

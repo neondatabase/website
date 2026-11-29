@@ -9,7 +9,7 @@ summary: >-
   queries without PostGIS. It requires the `cube` extension and supports
   GiST indexing via `earth_box` for efficient radius searches.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T23:12:36.879Z'
 ---
 
 The `earthdistance` extension for Postgres provides functions to calculate great-circle distances between points on the Earth's surface. This is essential for applications requiring geospatial distance calculations, such as location-based services, mapping applications, logistics, and any system that needs to find nearby points or calculate travel distances.
@@ -215,6 +215,15 @@ For applications with many locations that require frequent radius searches or ne
             ll_to_earth(37.7749, -122.4194)
         ) < 1000 * 1000 -- Radius in meters
     ORDER BY distance_from_sf_km;
+    ```
+
+    Output:
+
+    ```text
+    | name          | distance_from_sf_km |
+    |---------------|---------------------|
+    | San Francisco | 0                   |
+    | Los Angeles   | 559.749642560906    |
     ```
 
     **Explanation of the indexed query:**

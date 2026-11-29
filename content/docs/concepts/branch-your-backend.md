@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/branching-intro
-updatedOn: '2026-09-24T07:04:24.872Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 A **branch** is an isolated copy of your whole Neon backend. Like a Git branch, you create it from an existing branch and make changes freely on that child branch, without affecting the original.

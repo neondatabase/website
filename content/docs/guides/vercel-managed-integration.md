@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-11-18T15:22:49.000Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 <InfoBlock>
