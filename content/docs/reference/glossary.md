@@ -12,8 +12,27 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/conceptual-guides/glossary
   - /docs/cloud/concepts
-updatedOn: '2026-11-29T22:36:56.017Z'
+updatedOn: '2026-11-29T22:39:17.983Z'
 ---
+
+## Core Neon terms
+
+The terms most Neon tasks depend on. Each links to its full entry below.
+
+- [Neon](#neon): The backend for apps and agents.
+- [Lakebase Postgres](#lakebase-postgres): The serverless Postgres database at the core of [Neon](#neon), built on the [lakebase architecture](#lakebase-architecture).
+- [Project](#project): A collection of branches, databases, roles, and other project resources and settings.
+- [Branch](#branch): An isolated copy of your data, similar to a Git branch, that includes databases, schemas, tables, and roles.
+- [Compute](#compute): The Postgres server that runs your workloads in Neon, with its supporting components and extensions.
+- [Compute Unit (CU)](#compute-unit-cu): A unit of compute capacity in Neon.
+- [Autoscaling](#autoscaling): A Neon feature that adjusts a compute's resources with load, between a minimum and maximum size that you set.
+- [Scale to Zero](#scale-to-zero): A Neon feature that suspends a compute after a period of inactivity, so an idle compute uses no compute resources.
+- [Connection string](#connection-string): A string with the details for connecting to a database: role, password, compute hostname, and database name.
+- [Neon Console](#neon-console): The browser-based interface for managing Neon projects and resources.
+- [Neon CLI](#neon-cli): The command-line tool for managing Neon projects, branches, and other resources, installed as the `neon` package.
+- [Neon MCP Server](#neon-mcp-server): A Model Context Protocol server that lets AI assistants manage Neon projects, run queries, and make schema changes.
+- [AI Gateway](#ai-gateway): A Neon service built into your project that gives your app one API for models from multiple AI providers.
+- [Managed Better Auth](#managed-better-auth): Neon's authentication service, built on Better Auth, that stores users and sessions in your database and branches with it.
 
 ## Access token
 
@@ -30,6 +49,14 @@ A Neon process that watches a compute for activity, suspends it after a period o
 ## Admin
 
 An [organization](#organization) role with full access to all projects, permissions, invitations, and billing. Admins manage members, assign roles, and can delete the organization. See [Organizations](/docs/manage/organizations).
+
+## Agent plan
+
+A Neon plan for platforms that provision and manage databases for their users or agents at scale. See [Agent plan](/docs/introduction/agent-plan).
+
+## AI Gateway
+
+A Neon service built into your project that gives your app one API for models from multiple AI providers. See [AI Gateway](/docs/ai-gateway/overview).
 
 ## API
 
@@ -71,6 +98,10 @@ An isolated copy of your data, similar to a Git branch, that includes databases,
 
 The automatic move of inactive branches to [archive storage](#archive-storage). See [Branch archiving](/docs/guides/branch-archiving).
 
+## Branch expiration
+
+A setting that deletes a [branch](#branch) automatically at a time you choose, so temporary branches clean themselves up. See [Branch expiration](/docs/guides/branch-expiration).
+
 ## Branching
 
 A Neon feature that creates [branches](#branch), isolated copies of your data for development, testing, and other workflows. See [Branching](/docs/introduction/branching).
@@ -91,6 +122,10 @@ A [branch](#branch) created from a [root branch](#root-branch) or another branch
 
 Continuous integration and continuous delivery or continuous deployment.
 
+## Claimable Neon
+
+A way for an agent to create a Neon project before the user has an account. The user can claim the project later to keep it. See [Claimable Neon](/docs/reference/claimable-neon).
+
 ## Collaborator
 
 An [organization](#organization) role with no access by default. A Collaborator sees only the projects they're granted. See [Organizations](/docs/manage/organizations).
@@ -110,6 +145,10 @@ The network access point for a [compute](#compute), represented by a hostname su
 ## Compute hours
 
 See [CU-hours](#cu-hours).
+
+## Compute lifecycle
+
+The states a [compute](#compute) moves through, active and idle, including suspension after inactivity by [Scale to Zero](#scale-to-zero). See [Compute lifecycle](/docs/introduction/compute-lifecycle).
 
 ## Compute size
 
@@ -159,6 +198,10 @@ A Neon [Control Plane](#control-plane) operation that sets up storage and create
 
 A usage metric for compute: the compute size in CU multiplied by the hours it runs. For example, a 0.25 CU compute that runs for 4 hours uses 1 CU-hour. See [Neon plans](/docs/introduction/plans).
 
+## Data API
+
+A REST interface to your Neon database, compatible with PostgREST, where Postgres roles and row-level security control access. See [Data API](/docs/data-api/overview).
+
 ## Data transfer
 
 See [Public network transfer](#public-network-transfer).
@@ -191,6 +234,10 @@ The organization the Neon CLI uses when you don't pass `--org-id`, stored in a [
 
 A Neon [Control Plane](#control-plane) operation that deletes stored data when you delete a project. See [System operations](/docs/manage/operations).
 
+## Editor
+
+An [organization](#organization) role with access to all projects that can't change organization settings, delete projects, or transfer them out of the organization. Formerly called Member. See [Organizations](/docs/manage/organizations).
+
 ## Egress
 
 See [Public network transfer](#public-network-transfer).
@@ -207,9 +254,17 @@ A legacy paid plan offered by Neon. See [Neon plans](/docs/introduction/plans).
 
 A Neon plan with no monthly cost that includes usage allowances. See [Neon plans](/docs/introduction/plans).
 
+## Function trigger
+
+A cron schedule or an [Object Storage](#object-storage) event that makes Neon call one of your [Neon Functions](#neon-functions) with an HTTP POST. See [Function Triggers](/docs/compute/functions/triggers/overview).
+
 ## GB-month
 
 A unit of storage usage: 1 gigabyte stored for one month. Storing 10 GB for a full month is 10 GB-months, and storing it for half a month is 5 GB-months. See [Usage calculations](/docs/introduction/usage-calculations).
+
+## High Availability
+
+Neon's design for keeping your database available when infrastructure fails, including WAL replicated across availability zones by [Safekeepers](#safekeeper). See [High Availability](/docs/introduction/high-availability).
 
 ## History
 
@@ -218,6 +273,10 @@ The record of data changes for all branches in a project, which powers [instant 
 ## History window
 
 The project setting, under **Settings** > **Postgres** in the Neon Console, that controls how long Neon keeps change [history](#history). It sets how far back [instant restore](#instant-restore) and [Time Travel](#time-travel) can reach, and it affects history storage on your bill. See [History window](/docs/postgres/backup-restore/history-window).
+
+## Import Data Assistant
+
+A Neon Console tool that imports an existing Postgres database into Neon from its connection string. See [Import Data Assistant](/docs/import/import-data-assistant).
 
 ## Instant restore
 
@@ -230,6 +289,18 @@ A Neon feature that blocks Postgres connections from IP addresses that aren't on
 ## IP allowlist
 
 The list of IP addresses and ranges that [IP Allow](#ip-allow) lets connect to a project. See [Configure IP Allow](/docs/manage/projects#configure-ip-allow).
+
+## Lakebase architecture
+
+A database architecture that separates compute from storage and keeps data on cloud object storage. It's what lets Neon branch, scale, and recover data quickly. See [Architecture overview](/docs/introduction/architecture-overview).
+
+## Lakebase Postgres
+
+The serverless Postgres database at the core of [Neon](#neon), built on the [lakebase architecture](#lakebase-architecture). See [Why Neon?](/docs/get-started/why-neon).
+
+## Lakebase Search
+
+Vector, keyword, and hybrid search that runs inside your [Lakebase Postgres](#lakebase-postgres) database. See [Lakebase Search](/docs/ai/lakebase-search).
 
 ## Launch plan
 
@@ -259,9 +330,13 @@ A method of replicating data between databases or platforms by sending transacti
 
 Log Sequence Number. A byte offset to a location in the [WAL stream](#wal-stream). You can create a Neon branch with data up to a specific LSN.
 
+## Managed Better Auth
+
+Neon's authentication service, built on Better Auth, that stores users and sessions in your database and branches with it. See [Managed Better Auth](/docs/auth/overview).
+
 ## Member
 
-Former name for the Editor [organization](#organization) role, which has access to all projects but can't change organization settings, delete projects, or transfer them out of the organization. See [Organizations](/docs/manage/organizations).
+Former name for the [Editor](#editor) organization role.
 
 ## Monitoring page
 
@@ -275,6 +350,10 @@ The backend for apps and agents. Includes Lakebase Postgres, Managed Better Auth
 
 The Neon REST API. Any operation you can perform in the Neon Console, you can also perform with the API. See [Neon API](/docs/reference/api).
 
+## Neon CLI
+
+The command-line tool for managing Neon projects, branches, and other resources, installed as the `neon` package. See [Neon CLI](/docs/cli).
+
 ## Neon Console
 
 The browser-based interface for managing Neon projects and resources.
@@ -283,6 +362,14 @@ The browser-based interface for managing Neon projects and resources.
 
 See [Free plan](#free-plan).
 
+## Neon Functions
+
+Long-running serverless Node.js functions that you deploy to a [branch](#branch), next to your data. See [Neon Functions](/docs/compute/functions/overview).
+
+## Neon MCP Server
+
+A Model Context Protocol server that lets AI assistants manage Neon projects, run queries, and make schema changes. See [Neon MCP Server](/docs/ai/neon-mcp-server).
+
 ## Neon org
 
 See [Organization](#organization).
@@ -290,6 +377,14 @@ See [Organization](#organization).
 ## Neon Proxy
 
 A Neon component that sits between connecting clients and the computes where Postgres runs. It handles connection routing, authentication, and metrics collection.
+
+## Neon serverless driver
+
+The `@neondatabase/serverless` JavaScript driver for connecting to Neon over HTTP or WebSockets from serverless and edge environments. See [Neon serverless driver](/docs/serverless/serverless-driver).
+
+## Neon Twin
+
+A full or partial copy of a production or staging database, kept in sync, for isolated development. See [Neon Twin](/docs/guides/neon-twin-intro).
 
 ## Neon user
 
@@ -302,6 +397,10 @@ A QEMU-based tool that Neon uses to create and manage compute VMs in Kubernetes,
 ## Non-default branch
 
 Any branch in a Neon project that isn't the [default branch](#default-branch). See [Non-default branch](/docs/manage/branches#non-default-branch).
+
+## Object Storage
+
+Branch-aware file storage built into your Neon project, so each [branch](#branch) can have its own files. See [Object Storage](/docs/storage/overview).
 
 ## Organization
 
@@ -343,6 +442,10 @@ An entity that can own database objects and has privileges to perform database a
 
 An open-source relational database management system (RDBMS) emphasizing extensibility and SQL compliance.
 
+## Prepaid credits
+
+Credits you buy in advance to pay for [AI Gateway](#ai-gateway) usage. See [Prepaid credits](/docs/ai-gateway/prepaid-credits).
+
 ## Private Networking
 
 A Neon feature that connects your app to Neon databases through AWS PrivateLink, so traffic stays off the public internet. See [Private Networking](/docs/guides/neon-private-networking).
@@ -358,6 +461,10 @@ Project sharing, a deprecated way to give other Neon users access to a single pr
 ## Project ID
 
 A string that identifies a Neon project, such as `cool-forest-86753099`. You can find it under **Settings** in the Neon Console, or in the Console URL for the project.
+
+## Project permissions
+
+Per-project grants that give an organization member more access to a specific project than their organization role allows. See [User permissions](/docs/manage/user-permissions).
 
 ## Project storage
 
@@ -403,6 +510,10 @@ The geographic location that hosts a Neon project's resources. See [Regions](/do
 
 In logical replication, a record on the publisher that tracks replication progress, so WAL isn't removed before the subscriber has received it. See [Postgres logical replication concepts](/docs/guides/logical-replication-concepts).
 
+## Reset from parent
+
+An operation that replaces a child branch's databases with the latest schema and data from its parent branch, discarding changes on the child. See [Reset from parent](/docs/guides/reset-from-parent).
+
 ## Root branch
 
 A branch with no parent. Each project starts with one, named `production` in the Console or `main` from the API and CLI, which is also the [default branch](#default-branch). [Backup branches](#backup-branch) and [schema-only branches](#schema-only-branch) are also root branches. See [Root branch](/docs/manage/branches#root-branch).
@@ -426,6 +537,10 @@ A Neon feature that compares database schemas between branches, for debugging, c
 ## Schema-only branch
 
 A [root branch](#root-branch) that copies only the database schema from a source branch, without its data. Use it to work with the structure of a database that holds sensitive data. See [Schema-only branches](/docs/guides/branching-schema-only).
+
+## Scoped credential
+
+A credential tied to a [branch](#branch) and limited to its scopes, such as Object Storage, AI Gateway, or function invocation, for your running app to use. See [Credentials & access](/docs/concepts/credentials-access).
 
 ## Serverless
 
@@ -494,6 +609,10 @@ A connection string that connects directly to your compute, without [connection 
 ## User
 
 See [Neon user](#neon-user) and [Postgres role](#postgres-role).
+
+## Viewer
+
+An [organization](#organization) role with read-only access to organization and project metadata. A Viewer can create projects but can't see connection strings or run SQL on projects they didn't create. See [Organizations](/docs/manage/organizations).
 
 ## vm-monitor
 
