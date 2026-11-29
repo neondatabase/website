@@ -9,7 +9,7 @@ summary: >-
   are not superusers. Repacking temporarily doubles storage and increases WAL
   history for the duration of your PITR window.
 enableTableOfContents: true
-updatedOn: '2026-11-28T16:53:33.645Z'
+updatedOn: '2026-11-29T23:23:24.140Z'
 ---
 
 Postgres, like any database system, can accumulate bloat over time due to frequent updates and deletes. Bloat refers to wasted space within your tables and indexes, which can lead to decreased query performance and increased storage usage. `pg_repack` is a Postgres extension that allows you to efficiently remove this bloat by rewriting tables and indexes online, with minimal locking. Unlike `VACUUM FULL` or `CLUSTER`, `pg_repack` avoids exclusive locks, ensuring your applications remain available during the reorganization process.
@@ -186,7 +186,7 @@ Let's walk through a practical example of using `pg_repack` to reorganize a tabl
 
 Ensure you are connected to your Neon database using [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or from a client such as [psql](/docs/connect/query-with-psql-editor). You can find your connection details by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal.
 
-For `pg_repack`, use the unpooled hostname. Turn off the **Connection pooling** toggle in the **Connect to your branch** modal to get it. In testing, a `pg_repack` run through the pooled hostname exited without an error, but it left a session-level advisory lock on a pooled connection. Later runs on the table then failed with `Another pg_repack command may be running on the table. Please try again later.`
+For `pg_repack`, use the unpooled hostname. Turn off the **Connection pooling** toggle in the **Connect to your branch** modal to get it. In testing, a `pg_repack` run through the pooled hostname exited without an error, but it left a session-level advisory lock on a pooled connection. Later runs on the table then failed with `Another pg_repack command may be running on the table. Please try again later.` [Transaction mode doesn't support session-level advisory locks](/docs/connect/connection-pooling#connection-pooling-in-transaction-mode).
 
 ### Create a sample table with bloat (Optional)
 
