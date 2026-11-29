@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/extensions/pg_embedding
-updatedOn: '2026-11-21T12:03:25.240Z'
+updatedOn: '2026-11-29T10:20:51.671Z'
 ---
 
 <LakebaseVectorTip />
@@ -319,7 +319,7 @@ Like other index types, it’s faster to create an index after loading your init
 
   The `max_parallel_maintenance_workers` sets the maximum number of parallel workers that can be started by a single utility command such as `CREATE INDEX`. By default, the `max_parallel_maintenance_workers` setting is `2`. For efficient parallel index creation, you can increase this setting. Parallel workers are taken from the pool of processes set by `max_worker_processes`, limited by `max_parallel_workers` (`8`).
 
-  You can increase the `maintenance_work_mem` setting for the current session with a command similar to the following:
+  You can increase the `max_parallel_maintenance_workers` setting for the current session with a command similar to the following:
 
   ```sql
   SET max_parallel_maintenance_workers = 7;
@@ -341,6 +341,8 @@ The phases for HNSW are:
 
 1. initializing
 2. loading tuples
+
+After `initializing`, the `phase` column shows each phase with a `building index:` prefix, such as `building index: loading tuples`.
 
 For related information, see [CREATE INDEX Progress Reporting](https://www.postgresql.org/docs/current/progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING), in the _Postgres documentation_.
 
@@ -443,7 +445,7 @@ Like other index types, it’s faster to create an index after loading your init
 
   The `max_parallel_maintenance_workers` sets the maximum number of parallel workers that can be started by a single utility command such as `CREATE INDEX`. By default, the `max_parallel_maintenance_workers` setting is `2`. For efficient parallel index creation, you can increase this setting. Parallel workers are taken from the pool of processes set by `max_worker_processes`, limited by `max_parallel_workers` (`8`).
 
-  You can increase the `maintenance_work_mem` setting for the current session with a command similar to the following:
+  You can increase the `max_parallel_maintenance_workers` setting for the current session with a command similar to the following:
 
   ```sql
   SET max_parallel_maintenance_workers = 7;
@@ -453,7 +455,7 @@ Like other index types, it’s faster to create an index after loading your init
 
   For a large number of workers, you may also need to increase the Postgres `max_parallel_workers`, which is `8` by default.
 
-#### Check indexing progress
+#### Check indexing progress (#check-indexing-progress-2)
 
 You can check indexing progress with the following query:
 
@@ -467,6 +469,8 @@ The phases for IVFFlat are:
 2. performing k-means
 3. assigning tuples
 4. loading tuples
+
+After `initializing`, the `phase` column shows each phase with a `building index:` prefix, such as `building index: loading tuples`.
 
 For related information, see [CREATE INDEX Progress Reporting](https://www.postgresql.org/docs/current/progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING), in the _Postgres documentation_.
 
