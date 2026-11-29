@@ -46,10 +46,10 @@ Let’s explore some examples of using the `DROP TABLESPACE` statement.
 
 ### 1\) Basic DROP TABLESPACE statement example
 
-First, open the Command Prompt or Terminal on a Unix\-like system and create a new directory for the tablespace such as `C:\pgdata\demo`:
+First, open the Command Prompt or Terminal on a Unix\-like system and create a new directory for the tablespace such as `C:\pgdata\sample`:
 
 ```bash
-mkdir C:\pgdata\demo
+mkdir C:\pgdata\sample
 ```
 
 Next, connect to the PostgreSQL server:
@@ -62,7 +62,7 @@ Then, create a new tablespace called sample_ts:
 
 ```sql
 CREATE TABLESPACE sample_ts
-LOCATION 'C:/pgdata/demo';
+LOCATION 'C:\pgdata\sample';
 ```
 
 After that, drop the `sample_ts` tablespace using the `DROP TABLESPACE` statement:
@@ -150,7 +150,7 @@ Instead of [dropping the database](postgresql-drop-database 'PostgreSQL DROP DAT
 
 ```sql
 ALTER DATABASE demodb
-SET TABLESPACE = pg_default;
+SET TABLESPACE pg_default;
 ```
 
 And then delete the `demo_ts` tablespace again:
