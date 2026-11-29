@@ -25,7 +25,7 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-11-24T16:48:31.962Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -311,7 +311,7 @@ The maximum history window per plan:
 
 > The history window defaults are 6 hours for Free plan projects and 1 day for paid plan projects.
 
-Shortening the history window can reduce [instant restore](#instant-restore) storage costs but limits how far back you can restore. See [History window](/docs/introduction/history-window) for configuration details and more information.
+Shortening the history window can reduce [instant restore](#instant-restore) storage costs but limits how far back you can restore. See [History window](/docs/postgres/backup-restore/history-window) for configuration details and more information.
 
 ### Snapshots
 

@@ -10,7 +10,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/manage/backups-pg-dump
   - /docs/guides/backup-pg-dump
-updatedOn: '2026-11-04T20:10:08.844Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 This topic describes how to create a backup of your Neon database using the Postgres `pg_dump` utility and how to restore a backup using `pg_restore`.
@@ -89,7 +89,7 @@ Following this procedure will create a database backup locally, where you're run
 
    For more command options, see [Advanced pg_dump and pg_restore options](/docs/import/migrate-from-postgres#advanced-pgdump-and-pgrestore-options).
 
-For most accidental-delete recoveries you don't need a local file. Neon keeps a change history that supports [instant restore](/docs/introduction/branch-restore) (point-in-time restore) within your project's [history window](/docs/introduction/history-window), which is usually faster. Reach for a local `pg_dump` backup when you need off-platform redundancy, archival beyond your history window, an external copy for compliance, or a copy to move into a different Postgres instance.
+For most accidental-delete recoveries you don't need a local file. Neon keeps a change history that supports [instant restore](/docs/introduction/branch-restore) (point-in-time restore) within your project's [history window](/docs/postgres/backup-restore/history-window), which is usually faster. Reach for a local `pg_dump` backup when you need off-platform redundancy, archival beyond your history window, an external copy for compliance, or a copy to move into a different Postgres instance.
 
 ## Restoring a backup with `pg_restore`
 

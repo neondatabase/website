@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/concepts/branching
   - /docs/guides/branching
   - /docs/introduction/point-in-time-restore
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 With Neon, you can quickly branch your data for development, testing, and various other purposes, enabling you to improve developer productivity and optimize continuous integration and delivery (CI/CD) pipelines.
@@ -118,7 +118,7 @@ If you lose data due to an unintended deletion or some other event, you can use 
 
 Neon retains a history of changes for your branches, with defaults of 6 hours on Free plan and 1 day on paid plans. Increasing the history window expands recovery options but also increases storage costs, as more history is kept. You can configure it up to 7 days on Launch or 30 days on Scale plans.
 
-For limits, billing, and how to change the setting, see [History window](/docs/introduction/history-window).
+For limits, billing, and how to change the setting, see [History window](/docs/postgres/backup-restore/history-window).
 
 Learn how to use these data recovery features:
 

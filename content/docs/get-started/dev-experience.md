@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/dev-experience
-updatedOn: '2026-10-08T19:31:47.306Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 The developer experience across Neon is rooted in the lakebase architecture and anchored around four core pillars:
@@ -95,7 +95,7 @@ In Lakebase Postgres, [Instant Restore](/docs/introduction/branch-restore#how-in
 
 **Snapshots as checkpoints**
 
-In addition to continuous history, Lakebase Postgres exposes [snapshots](/docs/guides/backup-restore), explicit checkpoints that capture your database state at a moment in time. Snapshots are useful when you want long-lived restore points independent of the [history window](/docs/introduction/history-window), a known rollback point before a risky change, or versioned checkpoints for environments or [agent workflows](/docs/ai/ai-database-versioning).
+In addition to continuous history, Lakebase Postgres exposes [snapshots](/docs/guides/backup-restore), explicit checkpoints that capture your database state at a moment in time. Snapshots are useful when you want long-lived restore points independent of the [history window](/docs/postgres/backup-restore/history-window), a known rollback point before a risky change, or versioned checkpoints for environments or [agent workflows](/docs/ai/ai-database-versioning).
 
 **What this means for DX**
 
