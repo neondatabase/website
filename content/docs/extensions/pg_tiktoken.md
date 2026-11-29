@@ -10,7 +10,7 @@ summary: >-
   cl100k_base (ChatGPT, text-embedding-ada-002), p50k_base (Codex,
   text-davinci-002/003), and r50k_base (GPT-3/davinci).
 enableTableOfContents: true
-updatedOn: '2026-11-29T12:50:50.771Z'
+updatedOn: '2026-11-29T23:25:39.191Z'
 ---
 
 The `pg_tiktoken` extension enables fast and efficient tokenization of data in your Postgres database using OpenAI's [tiktoken](https://github.com/openai/tiktoken) library.
@@ -87,7 +87,7 @@ The following models are supported:
 | p50k_edit           | Use for edit models like text-davinci-edit-001, code-davinci-edit-001 |
 | r50k_base (or gpt2) | GPT-3 models like davinci                                             |
 
-The extension recognizes only the names in this table. Other names, such as `gpt-4`, `gpt-4o`, and the `o200k_base` encoding, return `unknown model or encoder`.
+The extension recognizes only the names in this table. Other names, such as `gpt-4`, `gpt-4o`, and the `o200k_base` encoding, return `unknown model or encoder`. Most models in this table are older OpenAI models that are no longer current, so the examples in this guide use them as legacy references. Current OpenAI models use `o200k_base`, which this extension doesn't support.
 
 ## Integrate `pg_tiktoken` with ChatGPT models
 
