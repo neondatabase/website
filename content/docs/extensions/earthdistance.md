@@ -67,7 +67,7 @@ The `earthdistance` extension offers two main ways to represent geographic point
 
 - `earth_box(location earth, radius_meters double precision)` returns `cube`
 
-  Computes a bounding box (as a `cube` type) that encloses all points within the specified `radius_meters` from the given `location`. This is primarily used for optimizing radius searches with [GiST indexes](/postgresql/postgresql-indexes/postgresql-index-types#gist-indexes).
+  Computes a bounding box (as a `cube` type) that encloses all points within the specified `radius_meters` from the given `location`. This is primarily used for optimizing radius searches with [GiST indexes](/postgresql/indexes/index-types#gist-indexes).
 
   ```sql
   -- Create a bounding box for a 10km radius around London

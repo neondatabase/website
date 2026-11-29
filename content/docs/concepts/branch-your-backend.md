@@ -118,7 +118,7 @@ Branch creation is fast and does not grow with the size of your data, because no
 - A Postgres branch adds storage primarily for what it changes, not a second full copy.
 - Your changes stay on the branch and do not affect the parent or sibling branches.
 
-You can create a branch from the parent's current state, or from an earlier point within the project's [history window](/docs/introduction/history-window). To pick up later changes from the parent, [reset the branch from its parent](/docs/guides/reset-from-parent).
+You can create a branch from the parent's current state, or from an earlier point within the project's [history window](/docs/postgres/backup-restore/history-window). To pick up later changes from the parent, [reset the branch from its parent](/docs/guides/reset-from-parent).
 
 This works because storage is separate from compute: durable data can start a new branch without being copied first, and each branch runs its own compute against that data. See [The lakebase architecture](/docs/introduction/architecture-overview).
 

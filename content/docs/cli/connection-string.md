@@ -65,7 +65,7 @@ postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbna
   postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require&connect_timeout=30
   ```
 
-- Get a connection string to a specific point in a branch's history by appending `@timestamp` or `@lsn`. Availability depends on your configured [history window](/docs/introduction/history-window). For additional examples, see [How to use Time Travel](/docs/guides/time-travel-assist#how-to-use-time-travel).
+- Get a connection string to a specific point in a branch's history by appending `@timestamp` or `@lsn`. Availability depends on your configured [history window](/docs/postgres/backup-restore/history-window). For additional examples, see [How to use Time Travel](/docs/postgres/backup-restore/time-travel-assist#how-to-use-time-travel).
 
   ```bash
   neon connection-string @2024-04-21T00:00:00Z

@@ -78,7 +78,7 @@ Once you open a project, you use the **Settings** page to manage the project and
 The **Settings** page includes these tabs:
 
 - **General**: View the project and branch IDs, rename the project or branch, protect a branch, set branch expiration, change the project's default branch, and transfer or delete the project.
-- **Postgres**: Configure project-wide database defaults (all labeled **Applies to all branches**): compute defaults (size and scale to zero) for new computes, the history window for [instant restore](/docs/introduction/branch-restore) and [Time Travel](/docs/guides/time-travel-assist), your [update schedule](/docs/manage/updates), [logical replication](/docs/guides/logical-replication-guide), and the [Data API](/docs/data-api/overview).
+- **Postgres**: Configure project-wide database defaults (all labeled **Applies to all branches**): compute defaults (size and scale to zero) for new computes, the history window for [instant restore](/docs/postgres/backup-restore/branch-restore) and [Time Travel](/docs/postgres/backup-restore/time-travel-assist), your [update schedule](/docs/manage/updates), [logical replication](/docs/guides/logical-replication-guide), and the [Data API](/docs/data-api/overview).
 - **Networking**: Control **Public internet access** (allow any IP address or restrict to an [IP allowlist](/docs/introduction/ip-allow)) and **VPC access** ([Private Networking](/docs/guides/neon-private-networking)).
 - **Credentials**: Manage branch-scoped, per-service credentials, used as S3 access keys for [Object Storage](/docs/storage/overview) and as Bearer API tokens for the [AI Gateway](/docs/ai-gateway/overview).
 - **Auth**: Configure [Managed Better Auth](/docs/auth/overview): application info and URLs, trusted redirect domains, email sign-up and sign-in, OAuth providers, the email provider, and webhooks.
@@ -113,10 +113,10 @@ Neon supports two compute configurations:
 
 By default, Neon retains a history of changes for all branches in your project, enabling features like:
 
-- [Instant restore](/docs/introduction/branch-restore) for recovering lost data
-- [Time Travel](/docs/guides/time-travel-assist) queries for investigating data issues
+- [Instant restore](/docs/postgres/backup-restore/branch-restore) for recovering lost data
+- [Time Travel](/docs/postgres/backup-restore/time-travel-assist) queries for investigating data issues
 
-For plan limits, billing, and how retention works, see [History window](/docs/introduction/history-window).
+For plan limits, billing, and how retention works, see [History window](/docs/postgres/backup-restore/history-window).
 
 If you extend the history window, you expand how far back **instant restore** and Time Travel can go, but you also increase **History** usage (change history billed for instant restore) on your project.
 
@@ -970,7 +970,7 @@ For attribute definitions, find the [Delete project](/docs/reference/api/project
 If you accidentally delete a project, you can recover it within 7 days. This **deletion recovery period** restores the resources and settings listed below. Some integrations and Data API configuration require setup again after recovery.
 
 <Admonition type="note">
-The deletion recovery period is different from the [history window](/docs/introduction/history-window) used for **instant restore** on branch data. The history window enables point-in-time recovery (PITR) for branch data, while the deletion recovery period allows you to recover (undelete) an entire deleted project.
+The deletion recovery period is different from the [history window](/docs/postgres/backup-restore/history-window) used for **instant restore** on branch data. The history window enables point-in-time recovery (PITR) for branch data, while the deletion recovery period allows you to recover (undelete) an entire deleted project.
 </Admonition>
 
 ### What's recovered

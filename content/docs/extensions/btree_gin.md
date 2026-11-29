@@ -166,7 +166,7 @@ The `btree_gin` extension provides a valuable mechanism for optimizing complex q
 ## Resources
 
 - [PostgreSQL `btree_gin` documentation](https://www.Postgres.org/docs/current/btree-gin.html)
-- [PostgreSQL Indexes](/postgresql/postgresql-indexes)
-- [PostgreSQL Index Types](/postgresql/postgresql-indexes/postgresql-index-types)
+- [PostgreSQL Indexes](/postgresql/indexes)
+- [PostgreSQL Index Types](/postgresql/indexes/index-types)
 
 <NeedHelp/>

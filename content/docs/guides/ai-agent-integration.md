@@ -339,7 +339,7 @@ AI agents and codegen platforms need database versioning to manage schema evolut
 
 ### Point-in-time recovery (PITR)
 
-Use PITR for recent history. The [history window](/docs/introduction/history-window) differs between your two organizations:
+Use PITR for recent history. The [history window](/docs/postgres/backup-restore/history-window) differs between your two organizations:
 
 - **Free organization (sponsored by Neon)**: 1 day of point-in-time history (included at no charge)
 - **Paid organization**: Up to 7 days of point-in-time history (billed at $0.20/GB-month for change history)
@@ -366,7 +366,7 @@ curl --request POST \
 
 ### Snapshots for longer retention
 
-Use snapshots (branches) for versions you want to keep beyond the [history window](/docs/introduction/history-window):
+Use snapshots (branches) for versions you want to keep beyond the [history window](/docs/postgres/backup-restore/history-window):
 
 - **Persistent versions**: Keep snapshots as long as needed
 - **Named versions**: Give meaningful names to important database states

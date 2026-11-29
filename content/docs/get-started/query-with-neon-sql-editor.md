@@ -88,13 +88,13 @@ Understanding the information provided by the **Explain** and **Explain (Analyze
 
 ## Time Travel
 
-You can toggle Time Travel in the SQL Editor to switch from querying your current data to querying against a selected point within your [history window](/docs/introduction/history-window).
+You can toggle Time Travel in the SQL Editor to switch from querying your current data to querying against a selected point within your [history window](/docs/postgres/backup-restore/history-window).
 
 ![time travel in SQL Editor](/docs/get-started/time_travel_sql_editor.png)
 
 For more details about using Time Travel queries, see:
 
-- [Time Travel](/docs/guides/time-travel-assist)
+- [Time Travel](/docs/postgres/backup-restore/time-travel-assist)
 - [Time Travel tutorial](/docs/guides/time-travel-tutorial)
 
 ## Export or copy query results

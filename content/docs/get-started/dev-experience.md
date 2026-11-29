@@ -91,11 +91,11 @@ Storage in Lakebase Postgres is also [history-preserving](/blog/get-page-at-lsn)
 
 **Instant restores**
 
-In Lakebase Postgres, [Instant Restore](/docs/introduction/branch-restore#how-instant-restore-works) allows you to restore your database to a precise point in time in a few clicks or a single API call. Restore operations are near-instant because Lakebase Postgres doesn’t copy data or rebuild the database, it simply re-anchors the database state to a known point in its history.
+In Lakebase Postgres, [Instant Restore](/docs/postgres/backup-restore/branch-restore#how-instant-restore-works) allows you to restore your database to a precise point in time in a few clicks or a single API call. Restore operations are near-instant because Lakebase Postgres doesn’t copy data or rebuild the database, it simply re-anchors the database state to a known point in its history.
 
 **Snapshots as checkpoints**
 
-In addition to continuous history, Lakebase Postgres exposes [snapshots](/docs/guides/backup-restore), explicit checkpoints that capture your database state at a moment in time. Snapshots are useful when you want long-lived restore points independent of the [history window](/docs/introduction/history-window), a known rollback point before a risky change, or versioned checkpoints for environments or [agent workflows](/docs/ai/ai-database-versioning).
+In addition to continuous history, Lakebase Postgres exposes [snapshots](/docs/guides/backup-restore), explicit checkpoints that capture your database state at a moment in time. Snapshots are useful when you want long-lived restore points independent of the [history window](/docs/postgres/backup-restore/history-window), a known rollback point before a risky change, or versioned checkpoints for environments or [agent workflows](/docs/ai/ai-database-versioning).
 
 **What this means for DX**
 
