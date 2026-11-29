@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a semantic and full-text search application with N
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-06-15T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-29T17:17:46.943Z'
 ---
 
 When building an AI application, like a knowledge base, a support agent, or a retrieval-augmented generation (RAG) pipeline, you typically need two types of search:
@@ -27,9 +27,16 @@ In this guide, you’ll build a small knowledge base application with Next.js th
 
 Before you begin, make sure you have the following:
 
-- **Node.js:** Version `18` or later installed.
-- **Neon account:** A free Neon account. If you don't have one, sign up at [Neon](https://console.neon.tech/signup).
-- **OpenAI API key:** Required for generating vector embeddings. You can generate one in the [OpenAI dashboard](https://platform.openai.com/api-keys).
+1. **Node.js:** Version `22` or later installed on your machine. You can download it from [nodejs.org](https://nodejs.org/).
+2. **A Neon account with AI Gateway credits:** This guide uses the [Neon AI Gateway](/docs/ai-gateway/overview) to generate vector embeddings. The AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan, including the Free plan. Sign up at [console.neon.tech](https://console.neon.tech/signup).
+3. **The Neon CLI**, installed and authenticated:
+
+   ```bash filename="Terminal"
+   npm i -g neon@latest
+   neon login
+   ```
+
+   See the [Neon CLI quickstart](/docs/cli/quickstart) for more details.
 
 ## Core concepts
 
@@ -54,7 +61,7 @@ You'll work with two Lakebase Search extensions. Each adds index types and opera
 ### Operator classes
 
 - **`vector_cosine_ops`**: Used with `lakebase_ann`. Indexes vectors for cosine similarity search.
-- **`bm25_ops`**: Used with `lakebase_bm25`. Enables BM25 relevance scoring on `tsvector` columns.
+- **`tsvector_bm25_ops`**: Used with `lakebase_bm25`. Enables BM25 relevance scoring on `tsvector` columns.
 
 ### Examples
 
@@ -95,20 +102,30 @@ For more detailed reference on these concepts, see [lakebase_vector extension](/
 
 ## Create a Neon project
 
-You will need a Neon database to store your knowledge base articles and the associated vector and text indexes.
+You’ll need a Neon database to store your knowledge base articles, along with the associated vector and full-text indexes. Additionally, you’ll need the Neon AI Gateway to generate vector embeddings for semantic search.
 
-1. Log in to the [Neon Console](https://console.neon.tech).
-2. Click **New Project**.
-3. Choose a name for your project and select the region closest to you. Choose Postgres 16 or later, which both extensions require.
-4. Click **Create**.
-5. The Console shows the connection details for your new database. Copy the connection string. You'll need it later to connect your Next.js application to the database.
-   ![Neon Console Connection String](/docs/connect/connect_to_branch_modal.png)
+Create the Next.js project and link it to a Neon project by running the following commands in your terminal:
+
+```bash filename="Terminal"
+npx create-next-app@16.4.6 next-lakebase-search --yes
+cd next-lakebase-search
+neon link
+```
+
+Follow the prompts:
+
+1. **Organization**: Select your Neon organization.
+2. **Project**: Choose **Create new project** and name it `next-lakebase-search`.
+3. **Region**: Choose **AWS US East (Ohio)** (`aws-us-east-2`), **AWS US East (N. Virginia)** (`aws-us-east-1`), **AWS Europe (Frankfurt)** (`aws-eu-central-1`), or **AWS Asia Pacific (Singapore)** (`aws-ap-southeast-1`). This guide uses US East (Ohio).
+4. **Setup as code**: Accept **Manage this project's Neon setup as code**, then select **AI Gateway**. Postgres is always included.
+
+The `neon link` command creates a `.env.local` file in your project root with `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN`. You'll use these variables in your code to connect to the database and the AI Gateway.
 
 ## Enable the Lakebase extensions
 
 Enable the `lakebase_vector` and `lakebase_text` extensions in your database. They provide the index types for vector and BM25 search.
 
-1. Open the **SQL Editor** from the left sidebar in your Neon project dashboard.
+1. Open the [**SQL Editor**](/docs/get-started/query-with-neon-sql-editor) from the left sidebar in your Neon project dashboard.
 2. Run the following command to enable both extensions:
 
 ```sql
@@ -116,34 +133,30 @@ CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;
 CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;
 ```
 
+You can also enable the extensions from your terminal using `neon psql`:
+
+```bash filename="Terminal"
+neon psql -- -c "CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE; CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;"
+```
+
+[`neon psql`](/docs/cli/psql) uses your `DATABASE_URL` from `.env.local` to connect to the database and run the SQL command.
+
 <Admonition type="note">
 The `CASCADE` keyword on `lakebase_vector` automatically installs the standard `pgvector` extension if it isn't already present, since `lakebase_vector` relies on standard `pgvector` data types.
 </Admonition>
 
 ## Initialize the Next.js project
 
-Now that your database is set up, create a new Next.js application that will serve as the frontend for your knowledge base search.
+Now that your database is set up, run the following commands to install dependencies and configure the project:
 
-In your terminal, run the following commands to create and navigate into a new Next.js project:
-
-```bash
-npx create-next-app@latest next-lakebase-search --yes
-cd next-lakebase-search
+```bash filename="Terminal"
+npm install "@neondatabase/serverless@1.2.2" "openai@7.65.0" "dotenv@18.0.10"
+npm install -D "tsx@4.23.15"
 ```
 
-Install the necessary dependencies:
-
-```bash
-npm install @neondatabase/serverless openai dotenv
-npm install -D tsx
-```
-
-Create a `.env` file in the root of your project and add your database and OpenAI credentials:
-
-```env
-DATABASE_URL="postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=require&channel_binding=require"
-OPENAI_API_KEY="sk-..."
-```
+<Admonition type="note" title="Package versions">
+The example code in this guide uses `openai@7.65.0`, `next@16.4.6`, and `@neondatabase/serverless@1.2.2`. If you use a different version, check for any breaking changes in the APIs.
+</Admonition>
 
 ## Create the database schema and seed script
 
@@ -155,13 +168,18 @@ Both `lakebase_ann` and `lakebase_bm25` compute statistics at index build time. 
 
 Create a `scripts` folder in the root of your project, and add a `seed.ts` file:
 
-```typescript shouldWrap
-import 'dotenv/config';
+```typescript shouldWrap filename="scripts/seed.ts"
+import { config } from 'dotenv';
 import { neon } from '@neondatabase/serverless';
 import OpenAI from 'openai';
 
+config({ path: '.env.local' });
+
 const sql = neon(process.env.DATABASE_URL!);
-const openai = new OpenAI();
+const openai = new OpenAI({
+  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
+  baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
+});
 
 const articles = [
   {
@@ -194,7 +212,7 @@ async function seed() {
       title TEXT NOT NULL,
       content TEXT NOT NULL,
       category TEXT NOT NULL,
-      embedding VECTOR(1536),
+      embedding VECTOR(1024),
       content_tsv TSVECTOR GENERATED ALWAYS AS (to_tsvector('english', title || ' ' || content)) STORED
     );
   `;
@@ -205,8 +223,9 @@ async function seed() {
   console.log('Embedding and inserting articles...');
   for (const article of articles) {
     const { data } = await openai.embeddings.create({
-      model: 'text-embedding-3-small',
+      model: 'qwen3-embedding-0-6b',
       input: article.title + ' ' + article.content,
+      encoding_format: 'float',
     });
 
     await sql`
@@ -231,7 +250,7 @@ async function seed() {
   // Create lakebase_bm25 text index for BM25 relevance scoring
   await sql`
     CREATE INDEX IF NOT EXISTS kb_articles_bm25_idx
-    ON kb_articles USING lakebase_bm25 (content_tsv bm25_ops)
+    ON kb_articles USING lakebase_bm25 (content_tsv tsvector_bm25_ops)
     WITH (default_limit = 10);
   `;
 
@@ -243,7 +262,7 @@ seed().catch(console.error);
 
 Run the script to populate your database:
 
-```bash
+```bash filename="Terminal"
 npx tsx scripts/seed.ts
 ```
 
@@ -255,14 +274,17 @@ You will create two server actions: one for vector search and one for keyword se
 
 Create a file named `app/actions.ts` and add the following code:
 
-```typescript shouldWrap
+```typescript shouldWrap filename="app/actions.ts"
 'use server';
 
 import { neon } from '@neondatabase/serverless';
 import OpenAI from 'openai';
 
 const sql = neon(process.env.DATABASE_URL!);
-const openai = new OpenAI();
+const openai = new OpenAI({
+  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
+  baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
+});
 
 export type SearchResult = {
   id: number;
@@ -277,8 +299,9 @@ export async function vectorSearch(query: string, limit = 3): Promise<SearchResu
 
   // Convert user query to vector embedding
   const { data } = await openai.embeddings.create({
-    model: 'text-embedding-3-small',
+    model: 'qwen3-embedding-0-6b',
     input: query,
+    encoding_format: 'float',
   });
   const queryEmbedding = data[0].embedding;
 
@@ -299,13 +322,16 @@ export async function keywordSearch(query: string, limit = 3): Promise<SearchRes
 
   // Query using the lakebase_text <@> operator and to_bm25query function
   const results = await sql`
-    SELECT id, title, category, content,
-           (content_tsv <@> to_bm25query(
-             to_tsvector('english', ${query}),
-             'kb_articles_bm25_idx'
-           )) AS score
-    FROM kb_articles
-    ORDER BY score ASC
+    SELECT id, title, category, content, score FROM (
+      SELECT id, title, category, content,
+             (content_tsv <@> to_bm25query(
+               to_tsvector('english', ${query}),
+               'kb_articles_bm25_idx'
+             )) AS score
+      FROM kb_articles
+    ) AS scored
+    WHERE score < 0 -- Drop articles with no matching terms
+    ORDER BY score ASC, id
     LIMIT ${limit}
   `;
 
@@ -319,21 +345,22 @@ When a user submits a search query, the application decides whether to use `vect
 
 #### Vector search
 
-1. **Embedding generation:** The server action creates an embedding for the user’s query using OpenAI’s embedding API.
+1. **Embedding generation:** The server action creates an embedding for the user's query using the `qwen3-embedding-0-6b` model served through the Neon AI Gateway's OpenAI-compatible endpoint.
 2. **Similarity calculation:** The `<=>` operator computes the cosine distance between the query embedding and the stored document embeddings.
 3. **Result ordering:** Results are sorted by `score ASC`, meaning documents with the lowest distance (highest similarity) appear first.
 
 #### Keyword search
 
 1. **BM25 scoring:** The server action uses the `<@>` operator from the `lakebase_text` extension to calculate BM25 relevance between the query and the `content_tsv` column.
-2. **Query conversion:** The `to_bm25query()` function transforms the user’s query into a format optimized for BM25 scoring.
-3. **Result ordering:** Results are sorted by `score ASC`. This is necessary because `<@>` returns a **negative BM25 score** where lower (more negative) values indicate higher relevance.
+2. **Query conversion:** The `to_bm25query()` function transforms the user's query into a format optimized for BM25 scoring.
+3. **Filtering:** Articles that share no terms with the query score exactly `0`, so `WHERE score < 0` drops them. This is required because a `lakebase_bm25` index scan is allowed to omit rows that score `0`, so you cannot depend on those rows being returned.
+4. **Result ordering:** Results are sorted by `score ASC`. This is necessary because `<@>` returns a **negative BM25 score** where lower (more negative) values indicate higher relevance.
 
 ## Build the Next.js frontend
 
 Create a simple user interface in `app/page.tsx` that allows users to enter a search query, select the search mode (vector or keyword), and display the results.
 
-```tsx shouldWrap
+```tsx shouldWrap filename="app/page.tsx"
 'use client';
 
 import { useState } from 'react';
@@ -469,7 +496,7 @@ The UI consists of a search input, a toggle for selecting the search mode (vecto
 
 Start your Next.js development server:
 
-```bash
+```bash filename="Terminal"
 npm run dev
 ```
 
@@ -477,13 +504,13 @@ Open `http://localhost:3000` in your browser. You can now test how the two diffe
 
 1. **Test Semantic vector search:**
    Select _Semantic Vector Search_ and search for: `"How do I safely duplicate my database?"`
-   Even though the exact words "duplicate" and "safely" might not be in the articles, the vector search understands the _meaning_ and will successfully return the "Understanding Database Branching" article.
+   Even though the exact words "duplicate" and "safely" might not be in the articles, the vector search understands the _meaning_ and returns the "Understanding Database Branching" article first. The remaining results are weaker matches, which is why their cosine distances are higher.
 
    ![Vector Search Result](/docs/guides/lakebase-vector-search-result.png)
 
 2. **Test BM25 keyword search:**
    Select _BM25 Keyword Search_ and search for: `"password reset"`
-   Keyword search is good at exact term matches. It skips unrelated articles and return the "How to reset your password" article with a strong BM25 score, while ignoring the branching and billing articles that don't contain those keywords.
+   Keyword search is good at exact term matches. It skips unrelated articles and returns the "How to reset your password" article with a strong BM25 score, while ignoring the branching and billing articles that don't contain those keywords.
 
    ![BM25 Search Result](/docs/guides/lakebase-bm25-search-result.png)
 
@@ -515,6 +542,7 @@ The complete source code for this example is on GitHub. It adds styling and Shad
 - [Get started with Lakebase Search](/docs/ai/lakebase-search-get-started)
 - [The `lakebase_vector` extension](/docs/extensions/lakebase-vector)
 - [The `lakebase_text` extension](/docs/extensions/lakebase-text)
-- [OpenAI Embeddings](https://platform.openai.com/docs/guides/embeddings)
+- [Neon AI Gateway](/docs/ai-gateway/overview)
+- [Embeddings](/docs/ai-gateway/embeddings)
 
 <NeedHelp />
