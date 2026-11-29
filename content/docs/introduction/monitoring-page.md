@@ -179,7 +179,7 @@ Deadlocks occur in a database when two or more transactions simultaneously block
 
 ![Monitoring page rows graph](/docs/introduction/monitor_rows.png)
 
-The **Rows** graph shows the number of rows deleted, updated, and inserted over time across all user databases on the selected compute. This graph isn't shown for read replica computes. Row metrics are reset to zero whenever your compute restarts.
+The **Rows** graph shows the number of rows deleted, updated, and inserted over time across all user databases on the selected compute. Each point is the number of rows changed in that interval, not a running total, so a compute restart doesn't affect the graph. This graph isn't shown for read replica computes.
 
 Tracking rows inserted, updated, and deleted over time provides insights into your database's activity patterns. You can use this data to identify trends or irregularities, such as insert spikes or an unusual number of deletions.
 
