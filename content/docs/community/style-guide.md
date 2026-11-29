@@ -9,7 +9,7 @@ summary: >-
   string format), plus the rules for glossary entries. Every other contribution guide, command, and agent references
   this page instead of restating the rules.
 enableTableOfContents: true
-updatedOn: '2026-11-29T11:40:08.348Z'
+updatedOn: '2026-11-29T12:26:39.808Z'
 ---
 
 This page is the single source of truth for how Neon documentation reads. The contribution guide, the doc AI commands, and the writing agents all point here instead of repeating these rules, so there is one place to read and one place to change.
@@ -136,6 +136,15 @@ The [glossary](/docs/reference/glossary) is a reference that AI agents load ofte
 - Keep it to one to three sentences. Don't use code blocks, tables, lists, or images. Put the detail on the linked page.
 - Leave out facts that change: limits, prices, plan availability, version numbers, and release status. Link to the page that owns them.
 - Link each full entry to the docs page that explains the concept. Link other glossary terms where the definition uses them: `[compute](#compute)`.
+
+### Core Neon terms
+
+The glossary opens with a "Core Neon terms" section, before the alphabetical entries. Some agent fetch tools shorten long pages, so the terms that matter most come first.
+
+- List 10 to 15 terms where Neon's meaning differs from the common one, or that most Neon tasks depend on, such as branch, compute, and project.
+- Give each term one line: the term, linked to its full entry, then a one-sentence definition. For example: "[Branch](#branch): A copy-on-write clone of your data that ...".
+- Keep each line consistent with the first sentence of the full entry, and update both in the same change.
+- Keep the section short. Add a term only when it meets the bar above.
 
 ### Aliases and renamed terms
 
