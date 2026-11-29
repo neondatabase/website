@@ -11,7 +11,7 @@ summary: >-
   accelerate ancestor/descendant lookups; B-tree indexes suit equality
   comparisons on `ltree` columns.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T10:59:40.547Z'
 ---
 
 The `ltree` extension provides a data type for representing labels of data stored in a hierarchical tree-like structure. It offers specialized functions and operators for efficiently traversing and searching through these tree structures, making it ideal for modeling hierarchical relationships in your data.
@@ -40,7 +40,7 @@ For information about using the Neon SQL Editor, see [Query with Neon's SQL Edit
 
 ## Understanding ltree data
 
-The `ltree` data type represents a path of labels separated by dots, similar to file system paths. Each label consists of alphanumeric characters and underscores, with a maximum length of 255 characters.
+The `ltree` data type represents a path of labels separated by dots, similar to file system paths. Each label consists of alphanumeric characters and underscores, with a maximum length of 1,000 characters.
 
 Here are some examples of valid `ltree` values:
 
@@ -96,7 +96,7 @@ The `ltree` extension provides several operators and functions for querying hier
 
 **Finding all descendants of a node**
 
-To find all subcategories under "Computers", we can use the `<@` operator, which checks if the path on the right is an ancestor of the path on the left:
+To find "Computers" and all of its subcategories, we can use the `<@` operator, which checks if the path on the left is a descendant of, or equal to, the path on the right:
 
 ```sql
 SELECT id, name, path
@@ -175,9 +175,12 @@ This query returns:
 ```text
 | id | name             | path                                   |
 |----|------------------|----------------------------------------|
+| 3  | Laptops          | electronics.computers.laptops          |
 | 4  | Gaming Laptops   | electronics.computers.laptops.gaming   |
 | 5  | Business Laptops | electronics.computers.laptops.business |
 ```
+
+The `*` matches zero or more labels, so the `Laptops` node itself matches as well.
 
 You can also use more complex patterns:
 
@@ -293,6 +296,6 @@ By using `ltree`, you can simplify complex hierarchical data operations, improve
 ## Resources
 
 - [PostgreSQL ltree documentation](https://www.postgresql.org/docs/current/ltree.html)
-- [Indexing strategies for ltree](https://www.postgresql.org/docs/current/ltree.html#id-1.11.7.31.7)
+- [Indexing strategies for ltree](https://www.postgresql.org/docs/current/ltree.html#LTREE-INDEXES)
 
 <NeedHelp/>
