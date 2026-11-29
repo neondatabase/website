@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to building AI agents with LangGraph and Neon
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-21T00:00:00.000Z'
-updatedOn: '2026-11-29T13:06:23.483Z'
+updatedOn: '2026-11-29T13:08:56.969Z'
 ---
 
 This guide shows how to integrate LangGraph with Neon. [LangGraph](https://www.langchain.com/langgraph) is a library in the [LangChain](https://www.langchain.com/langchain) ecosystem for building multi-agent LLM applications. It models the application as a directed graph, which handles coordination and state management between steps.
@@ -245,14 +245,14 @@ The graph shows the agent's cyclical workflow. Its components are:
 
 - **`__start__` node:** The entry point of the graph. Execution begins here when a task starts.
 
-- **`agent` node:** This node represents the core reasoning component of the agent, powered by the Gemini model.
-  - **Decision point:** The `agent` node is responsible for processing user input and deciding the next course of action. It determines whether to:
-    - **Engage tools:** If the task requires database operations (like listing tables or running SQL), the agent decides to use the available tools. This is represented by the dotted line leading to the `tools` node.
-    - **Respond directly:** If the agent can directly answer the user or has completed the task without needing further tool use, it can proceed to the `__end__` node. This is represented by the dotted line leading directly to the `__end__` node.
+- **`model` node:** This node represents the core reasoning component of the agent, powered by the Gemini model.
+  - **Decision point:** The `model` node is responsible for processing user input and deciding the next course of action. It determines whether to:
+    - **Engage tools:** If the task requires database operations (like listing tables or running SQL), the model decides to use the available tools. This is represented by the dotted line leading to the `tools` node.
+    - **Respond directly:** If the model can directly answer the user or has completed the task without needing further tool use, it can proceed to the `__end__` node. This is represented by the dotted line leading directly to the `__end__` node.
 
-- **`tools` node:** This node is activated when the `agent` node decides to use a tool.
-  - **Tool execution:** Within the `tools` node, the appropriate tool (either `list_tables` or `execute_sql` in this example) is executed based on the agent's decision.
-  - **Feedback loop:** After executing the tool and obtaining results, the workflow loops back to the `agent` node (solid line). This allows the agent to process the tool's output, reason further, and decide on the next step based on the new information. This loop is the core of the ReAct (Reason and Act) pattern.
+- **`tools` node:** This node is activated when the `model` node decides to use a tool. It lists the tools the model can call: `list_tables` and `execute_sql`.
+  - **Tool execution:** Within the `tools` node, the appropriate tool is executed based on the model's decision.
+  - **Feedback loop:** After executing the tool and obtaining results, the workflow loops back to the `model` node (solid line). This allows the model to process the tool's output, reason further, and decide on the next step based on the new information. This loop is the core of the ReAct (Reason and Act) pattern.
 
 - **`__end__` node:** The termination point of the graph. Reaching it means the agent has completed its task.
 
