@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-11-27T01:32:36.472Z'
+updatedOn: '2026-11-29T10:08:24.860Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -182,6 +182,8 @@ The slug is assigned at first deploy: either the key in `neon.ts` or the positio
 | `building`  | Source is being compiled and bundled    |
 | `completed` | Function is live and accepting requests |
 | `failed`    | Build or deployment error               |
+
+When you redeploy a function, the previous version can keep answering some requests for up to about a minute after the new deployment reaches `completed`. During that window, requests can reach either version. If a change has to take effect at a known time, such as rotating a secret the function checks, wait a minute after the deploy before you rely on it.
 
 ## Manage functions
 
