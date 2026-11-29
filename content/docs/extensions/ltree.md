@@ -11,7 +11,7 @@ summary: >-
   accelerate ancestor/descendant lookups; B-tree indexes suit equality
   comparisons on `ltree` columns.
 enableTableOfContents: true
-updatedOn: '2026-11-29T10:59:40.547Z'
+updatedOn: '2026-11-29T23:08:44.389Z'
 ---
 
 The `ltree` extension provides a data type for representing labels of data stored in a hierarchical tree-like structure. It offers specialized functions and operators for efficiently traversing and searching through these tree structures, making it ideal for modeling hierarchical relationships in your data.
@@ -40,7 +40,7 @@ For information about using the Neon SQL Editor, see [Query with Neon's SQL Edit
 
 ## Understanding ltree data
 
-The `ltree` data type represents a path of labels separated by dots, similar to file system paths. Each label consists of alphanumeric characters and underscores, with a maximum length of 1,000 characters.
+The `ltree` data type represents a path of labels separated by dots, similar to file system paths. Each label consists of alphanumeric characters and underscores, with a maximum length of 1,000 characters. Starting with Postgres 16, labels can also contain hyphens (`-`). On Postgres 14 and 15, a hyphen in a label causes a syntax error.
 
 Here are some examples of valid `ltree` values:
 
