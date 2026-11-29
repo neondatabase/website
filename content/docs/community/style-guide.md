@@ -6,15 +6,15 @@ summary: >-
   principles (plain, developer-first, direct) and the mechanical rules
   (sentence-case titles, no em dashes, consistent terminology,
   Postgres vs PostgreSQL, product-name casing, fake example data, and connection
-  string format), plus the rules for glossary entries. Every other contribution guide, command, and agent references
+  string format). Every other contribution guide, command, and agent references
   this page instead of restating the rules.
 enableTableOfContents: true
-updatedOn: '2026-11-29T12:26:39.808Z'
+updatedOn: '2026-11-29T12:34:52.103Z'
 ---
 
 This page is the single source of truth for how Neon documentation reads. The contribution guide, the doc AI commands, and the writing agents all point here instead of repeating these rules, so there is one place to read and one place to change.
 
-If you are contributing a page, read [Voice principles](#voice-principles) and [Mechanical rules](#mechanical-rules) once, then write. The reviewer tooling checks your page against the same rules.
+If you are contributing a page, read [Voice principles](#voice-principles) and [Mechanical rules](#mechanical-rules) once, then write. The reviewer tooling checks your page against the same rules. For glossary entries, also see [Glossary guidelines](/docs/community/glossary-guide).
 
 ## Voice principles
 
@@ -109,48 +109,6 @@ Include `?sslmode=require&channel_binding=require` in examples, which matches th
 ### Commands, parameters, and filenames
 
 Enclose commands, parameters, values, filenames, error messages, and connection strings in backticks. For example: "Run the `neon projects list` command" and "Execute `git clone` to clone a repository". A command such as `git clone` stays lowercase even though Git the product is capitalized.
-
-## Glossary entries
-
-The [glossary](/docs/reference/glossary) is a reference that AI agents load often, so each entry has to be correct on its own and cheap to keep correct. These rules apply on top of the voice principles and mechanical rules above.
-
-### What belongs in the glossary
-
-- Include terms that are specific to Neon, and common terms that Neon uses with a specific meaning, such as branch, compute, endpoint, and project.
-- Leave out general Postgres, cloud, and computing terms that Neon uses in the usual way, such as Kubernetes, RAM, or CIDR notation. Link to the Postgres docs or another reference from the page that uses the term instead.
-- Include only terms the docs use. Remove an entry when its feature is no longer documented.
-
-### Headings
-
-- Use sentence case, as for any heading. Write a [Neon feature name](#product-name-casing) the way `.claude/neon-terminology.md` capitalizes it: "Root branch", "Scale to Zero", "IP Allow".
-- Use the singular noun form: "Read replica", not "Read replicas".
-- Put an acronym in parentheses after the full name: "Point-in-time restore (PITR)". Add an alias entry under the acronym if readers search for it.
-- Keep entries in alphabetical order, ignoring case.
-- Renaming a heading changes its anchor. Update the links to the old anchor in the same change.
-
-### Definitions
-
-- Start with the category, then say what sets the term apart: "A copy-on-write clone of your data that ...". Don't open by repeating the term ("A branch is ...").
-- Write a definition that makes sense on its own, without "this", "above", or "see below", because agents and search results often show one entry out of context.
-- When Neon's meaning differs from the common one, say how in one sentence.
-- Keep it to one to three sentences. Don't use code blocks, tables, lists, or images. Put the detail on the linked page.
-- Leave out facts that change: limits, prices, plan availability, version numbers, and release status. Link to the page that owns them.
-- Link each full entry to the docs page that explains the concept. Link other glossary terms where the definition uses them: `[compute](#compute)`.
-
-### Core Neon terms
-
-The glossary opens with a "Core Neon terms" section, before the alphabetical entries. Some agent fetch tools shorten long pages, so the terms that matter most come first.
-
-- List 10 to 15 terms where Neon's meaning differs from the common one, or that most Neon tasks depend on, such as branch, compute, and project.
-- Give each term one line: the term, linked to its full entry, then a one-sentence definition. For example: "[Branch](#branch): A copy-on-write clone of your data that ...".
-- Keep each line consistent with the first sentence of the full entry, and update both in the same change.
-- Keep the section short. Add a term only when it meets the bar above.
-
-### Aliases and renamed terms
-
-- Use one entry per concept. For a synonym or an acronym, add a short alias entry that points to the main one: "See [Token](#token)."
-- When a term is renamed, keep an alias under the old name so readers who search for it find the new one: "Former name for [Realtime](#realtime)."
-- Use "Also see [Term](#anchor)." only when a related entry helps the reader.
 
 ## How the doc tooling uses this page
 
