@@ -12,7 +12,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/conceptual-guides/glossary
   - /docs/cloud/concepts
-updatedOn: '2026-11-29T15:01:13.613Z'
+updatedOn: '2026-11-29T22:36:56.017Z'
 ---
 
 ## Access token
@@ -525,4 +525,4 @@ A standard Postgres mechanism that makes your data durable by logging every chan
 
 ## Written data
 
-A usage metric for the volume of data written from compute to storage in a billing period. See [Usage calculations](/docs/introduction/usage-calculations#usage-metrics-and-units).
+A legacy usage metric for the volume of data written from compute to storage in a billing period. It's billed only on custom contracts signed before 2025. See [Monitor usage](/docs/introduction/monitor-usage).
