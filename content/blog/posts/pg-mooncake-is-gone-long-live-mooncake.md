@@ -55,8 +55,8 @@ Then one Sunday, Nikita called again. [Neon had just joined Databricks](https://
 
 The journey since has been more exciting than I imagined. It's rare luck to work on something meaningful ([Lakebase](https://neon.com/lakebase)), something you're good at (TP + AP), and something you're genuinely interested in (Data + AI), all at once.
 
-<Admonition type="note">
-**Context:** Neon joined Databricks in May 2025 ([announcement](https://neon.com/blog/neon-and-databricks)), and [Mooncake Labs followed in October 2025](https://www.databricks.com/blog/mooncake-labs-joins-databricks-accelerate-vision-lakebase). Neon's storage architecture is the foundation of Lakebase, and the database you run on Neon today is [Lakebase Postgres](https://neon.com/lakebase).
+<Admonition type="note" title="Context">
+Neon joined Databricks in May 2025 ([announcement](https://neon.com/blog/neon-and-databricks)), and [Mooncake Labs followed in October 2025](https://www.databricks.com/blog/mooncake-labs-joins-databricks-accelerate-vision-lakebase). Neon's storage architecture is the foundation of Lakebase, and the database you run on Neon today is [Lakebase Postgres](https://neon.com/lakebase).
 </Admonition>
 
 ## HTAP is really, really dead
@@ -102,8 +102,8 @@ You don't set it up, the same way you don't set up a [checkpoint](https://www.po
 
 HTAP tried to build one engine that does everything. CDC built a second database. LTAP is neither. It's Postgres, with smarter storage.
 
-<Admonition type="note">
-**Go deeper:** Reynold Xin's [From monolith to Lakebase to LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) walks through the architecture from the storage layer up. [Dispelling LTAP myths](https://www.databricks.com/blog/dispelling-ltap-myths) covers the common objections: whether one copy of the data means slow lookups or slow scans, whether lake tables are always stale, and why logical replication is a different thing.
+<Admonition type="note" title="Go deeper">
+Reynold Xin's [From monolith to Lakebase to LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) walks through the architecture from the storage layer up. [Dispelling LTAP myths](https://www.databricks.com/blog/dispelling-ltap-myths) covers the common objections: whether one copy of the data means slow lookups or slow scans, whether lake tables are always stale, and why logical replication is a different thing.
 </Admonition>
 
 ## The future is agent native
