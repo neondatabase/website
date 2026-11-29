@@ -8,10 +8,10 @@ summary: >-
   configurations. Use it when multilingual users search without consistent
   accent usage, such as typing "cafe" to find "café", so queries return
   relevant results regardless of diacritic variations. Creating indexes on
-  `unaccent()` requires an IMMUTABLE wrapper function; on Neon, customizing
-  `unaccent.rules` requires opening a support ticket.
+  `unaccent()` requires an IMMUTABLE wrapper function. On Neon, you can't add
+  custom `unaccent.rules` files, so only the default rules are available.
 enableTableOfContents: true
-updatedOn: '2026-11-29T10:53:21.914Z'
+updatedOn: '2026-11-29T23:22:37.579Z'
 ---
 
 The `unaccent` extension for Postgres enables handling of text data in a more user-friendly and language-tolerant way. It allows you to remove [accents/stress](<https://en.wikipedia.org/wiki/Stress_(linguistics)>) ([diacritic signs](https://en.wikipedia.org/wiki/Diacritic)) from text strings, making it easier to perform searches and comparisons that are insensitive to accents. Use it in multilingual applications where users might not consistently use accents when typing search queries.
@@ -157,7 +157,7 @@ SELECT to_tsvector('public.unaccent_english', 'Hôtel café') @@ to_tsquery('pub
 ```
 
 <Admonition type="note" title="Configuration Modifications in Neon">
-It's important to note that because `unaccent` is managed by Neon, modifying the default `unaccent.rules` file or other configuration settings requires administrative privileges that Neon users don't have. If you have specific needs for customized `unaccent` rules or configurations, please [open a support ticket](https://console.neon.tech/app/projects?modal=support) to discuss your requirements with Neon support.
+Neon manages `unaccent`, so you can't add or change the `unaccent.rules` file. The extension uses the default rules, and `CREATE TEXT SEARCH DICTIONARY` with a custom `RULES` name fails. If you need different transliterations, apply them in your application or in a SQL function that calls `unaccent()`.
 </Admonition>
 
 ## Performance and Indexing Considerations
