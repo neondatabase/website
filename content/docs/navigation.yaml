@@ -1109,8 +1109,8 @@
                   items:
                     - title: Manage organizations via API
                       slug: manage/orgs-api
-                    - title: Query organization metrics via API
-                      slug: manage/orgs-api-consumption
+                    - title: Query consumption metrics via API
+                      slug: guides/consumption-metrics
                 - title: CLI
                   items:
                     - title: CLI actions
@@ -1609,6 +1609,8 @@
                       slug: guides/loops
                     - title: Store Loops webhook events
                       slug: guides/loops-webhooks
+                - title: AutoSend
+                  slug: guides/autosend
             - title: File & media storage
               items:
                 - title: File storage
