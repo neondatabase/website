@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to building AI agents with LangGraph and Neon
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-21T00:00:00.000Z'
-updatedOn: '2026-11-29T13:08:56.969Z'
+updatedOn: '2026-11-29T13:21:00.878Z'
 ---
 
 This guide shows how to integrate LangGraph with Neon. [LangGraph](https://www.langchain.com/langgraph) is a library in the [LangChain](https://www.langchain.com/langchain) ecosystem for building multi-agent LLM applications. It models the application as a directed graph, which handles coordination and state management between steps.
@@ -343,9 +343,8 @@ To go further, look at these LangGraph features:
 ## Resources
 
 - [LangGraph GitHub](https://github.com/langchain-ai/langgraph)
-- [LangGraph documentation](https://python.langchain.com/docs/langgraph)
-- [LangGraph conceptual guide](https://langchain-ai.github.io/langgraph/concepts)
-- [LangGraph glossary](https://langchain-ai.github.io/langgraph/concepts/low_level/#langgraph-glossary)
+- [LangGraph documentation](https://docs.langchain.com/oss/python/langgraph/overview)
+- [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api#langgraph-glossary)
 - [Neon documentation](/docs)
 - [Neon AI Gateway](/docs/ai-gateway/overview)
 
