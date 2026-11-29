@@ -4,7 +4,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/introduction/extra-usage
-updatedOn: '2026-09-01T21:19:48.000Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 summary: >-
   Neon legacy plans (Free, Launch, Scale, Business, and Enterprise) are
   discontinued pricing tiers no longer available to new signups. Existing paid
@@ -313,7 +313,7 @@ Here are some strategies to consider:
 
 - **Optimize your history window**
 
-  Your history window setting controls how much change history your project retains. Decreasing history reduces how far back **instant restore** and time travel can go. Retaining no history at all would make branches expensive, as a branch can only share data with its parent if history is retained. Your goal should be a balanced history window configuration; one that supports the features you need but does not consume too much storage. See [Configure the history window for instant restore](/docs/manage/projects#configure-the-history-window-for-instant-restore) and [History window](/docs/introduction/history-window).
+  Your history window setting controls how much change history your project retains. Decreasing history reduces how far back **instant restore** and time travel can go. Retaining no history at all would make branches expensive, as a branch can only share data with its parent if history is retained. Your goal should be a balanced history window configuration; one that supports the features you need but does not consume too much storage. See [Configure the history window for instant restore](/docs/manage/projects#configure-the-history-window-for-instant-restore) and [History window](/docs/postgres/backup-restore/history-window).
 
 - **Use branches instead of duplicating data**
 
@@ -321,7 +321,7 @@ Here are some strategies to consider:
 
 - **Consider the impact of deletions**
 
-  It may seem counterintuitive, but deleting rows from a table temporarily increases storage because delete operations are logged as part of your change history. The records for those deletions remain part of your history until they age out of your [history window](/docs/introduction/history-window). For mass deletions, `DELETE TABLE` and `TRUNCATE TABLE` operations are more storage-efficient since they log a single operation rather than a record for each deleted row.
+  It may seem counterintuitive, but deleting rows from a table temporarily increases storage because delete operations are logged as part of your change history. The records for those deletions remain part of your history until they age out of your [history window](/docs/postgres/backup-restore/history-window). For mass deletions, `DELETE TABLE` and `TRUNCATE TABLE` operations are more storage-efficient since they log a single operation rather than a record for each deleted row.
 
 - **Delete or reset branches before they age out**
 
@@ -347,7 +347,7 @@ These factors could be contributing to your high storage consumption:
 - **Frequent data modifications:** If you are performing a lot of writes (inserts, updates, deletes), each operation generates WAL records, which are added to your history. For instance, rewriting your entire database daily can lead to a storage amount that is a multiple of your database size, depending on the number of days of history your Neon project retains.
 - **History window:** The length of your history window plays a significant role. If you perform many data modifications daily and your history window is set to 7 days, you will accumulate a 7-day history of those changes, which can increase your storage significantly.
 
-To mitigate this issue, consider adjusting your [history window](/docs/introduction/history-window) setting. Perhaps you can do with a shorter window for instant restore, for example. Retaining less history should reduce your future storage consumption.
+To mitigate this issue, consider adjusting your [history window](/docs/postgres/backup-restore/history-window) setting. Perhaps you can do with a shorter window for instant restore, for example. Retaining less history should reduce your future storage consumption.
 
 Also, make sure you don't have old branches lying around. If you created a bunch of branches and let those age out of your history window, that could also explain why your storage is so large.
 
