@@ -6,10 +6,12 @@ summary: >-
   Gateway, store datasets and scores in Neon Postgres, and isolate experiments on
   Neon branches.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 Neon AI Gateway doesn't expose a hosted `/v1/evals` or `/v1/batches` endpoint. Evals are an application pattern. You run the loop in your own code, call any catalog model through one gateway credential, and write the dataset, outputs, and scores to Neon Postgres. A [Neon branch](/docs/introduction/branching) gives each experiment its own copy of the data, so you can compare runs and delete the branch when you're done.
+
+Because every model answers through the same credential, one eval run can compare models from different providers on the same dataset. Switching the model under test is a change to one string.
 
 This recipe builds three pieces: a Postgres schema for cases and runs, a branch-isolated workflow, and two graders. The first grader is an LLM judge that returns typed `{ score, passed, reason }` JSON. The second uses System One decision models, which bill on input tokens only and return calibrated scores instead of generated text.
 
@@ -739,9 +741,9 @@ Promptfoo resolves `{{ env.* }}` at config load time. Swap the model after `open
 
 ## Gateway limits
 
-Large eval suites are bounded by the gateway's account-level limits: 200,000 input tokens per minute, 200,000 output tokens per minute, and a $20 per day spend cap by default. A suite that runs many cases across several models in parallel can reach the input limit quickly, especially when each judge prompt includes a full rubric and expected answer.
+Large eval suites run into the account-level limits first. A suite that runs many cases across several models in parallel can reach the input token limit quickly, especially when each judge prompt includes a full rubric and expected answer.
 
-Keep concurrency low, add a retry with backoff for `429` responses, and run one model at a time when you're close to the cap. The TPM limits are soft limits you can ask to raise, and the daily cap can vary by account. See [Rate limits](/docs/ai-gateway/models#rate-limits) for details.
+Keep concurrency low, add a retry with backoff for `429` responses, and run one model at a time when you're close to the cap. See [Rate limits](/docs/ai-gateway/models#rate-limits) for the current limits and how to raise them.
 
 ## Next steps
 

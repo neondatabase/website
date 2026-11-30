@@ -6,16 +6,18 @@ summary: >-
   responses, honor Retry-After, fall back on per-model limits, and stop on
   account-wide blocks in the Vercel AI SDK, the OpenAI SDK, Python, and Mastra.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 A fallback chain usually means a second provider API key, a second SDK, and adapter code for each provider. On Neon AI Gateway, the credential is already cross-provider. One `NEON_AI_GATEWAY_TOKEN` and one base URL, either `/v1/chat/completions` or [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider), reach OpenAI, Anthropic, Google, and open-weight models. Falling back is a change to the `model` string.
 
 Every model in the chain bills to the same prepaid credit balance. You don't need an OpenAI, Anthropic, or Google account to run any of them.
 
+This page builds a chain of three models from three providers. It retries an error that is specific to one model, moves to the next entry when that model stays unavailable, and stops when the block is account-wide, such as an exhausted daily cap.
+
 ## How fallback works
 
-A fallback chain is an ordered list of models. When a model returns a transient error, you try the next entry. This example uses one model from each of three providers:
+A fallback chain is an ordered list of models. When one entry fails in a way the next entry can fix, you move down the list. Which failures qualify depends on the error, and the [next section](#decide-what-to-do-with-an-error) sorts them out. The chain on this page takes one model from each of three providers:
 
 ```ts
 const CHAIN = ['gpt-5-4', 'claude-sonnet-4-6', 'gemini-3-flash'];
@@ -47,24 +49,6 @@ Two details in that table are easy to miss:
 - `Retry-After` is usually a number of seconds, but the RFC allows an HTTP date. Parse both.
 
 Log the model, attempt number, status, `Retry-After`, and `x-request-id` on every failure. The request ID is what Support needs to trace a gateway error.
-
-## Run the fallback chain
-
-Each example uses the same loop: try a model, classify the failure, retry when the error is transient, and move to the next model when the model itself is the problem. The SDK's own retry is disabled with `maxRetries: 0` / `max_retries=0` so the loop is the only retry layer. Otherwise a single request can become several slow generations.
-
-Install the packages for your language:
-
-```bash
-npm install ai @neon/ai-sdk-provider openai @mastra/core dotenv
-pip install openai python-dotenv
-```
-
-Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
-
-```bash
-NEON_AI_GATEWAY_TOKEN=nt_live_...
-NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
-```
 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "Mastra"]}>
 
@@ -744,7 +728,7 @@ With the AI SDK, `streamText` doesn't throw from `textStream`. It reports the fa
 
 ## Next steps
 
-- [Task recipes](/docs/ai-gateway/recipes): more recipes for common tasks
+- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
 - [AI Gateway troubleshooting](/docs/ai-gateway/troubleshooting): every error message and its fix
 - [Rate limits](/docs/ai-gateway/models#rate-limits): current TPM limits and the daily spend cap
 - [Switch between OpenAI, Anthropic, and Gemini models with one base URL](/guides/switch-openai-anthropic-gemini-models-one-base-url): the single-client setup behind this chain

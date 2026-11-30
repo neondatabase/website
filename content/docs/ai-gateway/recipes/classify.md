@@ -6,7 +6,7 @@ summary: >-
   a chat model, or with System One decision models that return calibrated
   probabilities and bill only for input tokens.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 Two endpoints on Neon AI Gateway classify text. A chat model with structured output returns the labels you define, plus any fields you ask for. A [System One decision model](/docs/ai-gateway/decisions) answers a fixed set of questions with probabilities and bills only for input tokens. Both examples use the same support ticket, so you can compare the two.
@@ -28,7 +28,7 @@ Install the SDK for the examples you plan to run:
 - OpenAI SDK: `npm install openai dotenv`
 - TypeSafe SDK: `npm install @typesafe-ai/sdk dotenv` or `pip install typesafe-sdk python-dotenv`
 
-## Option 1: Structured classification with a chat model
+## Classify with a chat model
 
 Send the ticket and a schema that lists the allowed values for each field. Enums keep the output inside the set, and `strict: true` makes the provider enforce the schema.
 
@@ -222,9 +222,9 @@ The response is a JSON object you can store or route on:
 
 Write the label definitions in the system prompt. "Urgent when the customer is blocked or has a deadline within two days" gives the model something to apply, where "urgent" alone leaves it guessing.
 
-If you want a confidence number next to the label, add a numeric field to the schema and ask for a value between 0 and 1. Treat it as the model's estimate rather than a calibrated probability. When you need calibrated numbers, use option 2.
+If you want a confidence number next to the label, add a numeric field to the schema and ask for a value between 0 and 1. Treat it as the model's estimate rather than a calibrated probability. When you need calibrated numbers, use a decision model instead.
 
-## Option 2: Classification with System One decision models
+## Classify with System One decision models
 
 A decision model doesn't write a reply. You send the ticket as the `state` and a set of named questions, and it returns numbers: the option it picked with per-option probabilities, an expected level on a scale, or the probability of a yes.
 
@@ -422,7 +422,7 @@ Use a chat model when the classification needs a reason, a summary, or extracted
 
 ## Next steps
 
-- [Task recipes](/docs/ai-gateway/recipes): more recipes for common tasks
+- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
 - [Decisions](/docs/ai-gateway/decisions): question types, response fields, and image input
 - [Build a content moderation pipeline with Jev](/guides/jev-content-moderation): thresholds for a full moderation flow
 - [Models](/docs/ai-gateway/models): model catalog, rate limits, and pricing

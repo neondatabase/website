@@ -6,7 +6,7 @@ summary: >-
   Introspect the schema, generate a typed query, validate it in your app, and run
   it as a read-only role inside a read-only transaction.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 Text-to-SQL lets people ask questions about data in plain language and get an answer without writing a query. A model can draft the SQL, but it should never receive a connection that can change data. The pipeline on this page introspects the live schema, generates a typed `{ sql, explanation }` object, validates the SQL in your app, and executes it with layered read-only guardrails.
@@ -601,7 +601,7 @@ Keep the model's user-facing role separate from the role that writes to your app
 
 ## Gateway notes
 
-Neon AI Gateway enforces a 200,000 token-per-minute soft limit for input and output tokens, and a $20 per day spend cap by default. Large text-to-SQL prompts with a full schema can hit the input limit when several requests run at once. If you receive a `429`, queue or retry the request, and see [Rate limits](/docs/ai-gateway/models#rate-limits) for the current limits.
+Large text-to-SQL prompts with a full schema can hit the input token limit when several requests run at once. If you receive a `429`, queue or retry the request. See [Rate limits](/docs/ai-gateway/models#rate-limits) for the current limits.
 
 Structured output support varies by model. Check the `features.structured_output` field in the [model catalog](/docs/ai-gateway/models) before you switch models.
 

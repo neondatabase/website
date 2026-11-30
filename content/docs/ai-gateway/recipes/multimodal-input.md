@@ -6,7 +6,7 @@ summary: >-
   completions endpoint handles images and PDFs, the Anthropic and Gemini
   endpoints add native blocks, and audio input is available on Gemini models.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 Models on Neon AI Gateway accept more than text. Send an image for a vision task, a PDF for document extraction, or an audio file for transcription. Each input type has endpoints that accept it and a set of models that support it. This page maps the combinations, then shows the same requests through the AI SDK, the OpenAI SDKs, and the provider-native SDKs.
@@ -762,7 +762,7 @@ When a request still fails, check the body size after base64 encoding rather tha
 
 ## Next steps
 
-- [Task recipes](/docs/ai-gateway/recipes): more recipes for common tasks
+- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
 - [Extract invoice data](/docs/ai-gateway/recipes/invoice-extraction): pull typed fields from a PDF
 - [Audio transcription](/docs/ai-gateway/recipes/audio-transcription): store and search transcripts in Postgres
 - [Caption images](/docs/ai-gateway/recipes/caption): generate alt text with a vision model

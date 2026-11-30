@@ -7,12 +7,14 @@ summary: >-
   neon.com/models.json, with complete examples for the AI SDK, TypeScript, and
   Python.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 Neon AI Gateway enforces limits per account: 200,000 input tokens per minute, 200,000 output tokens per minute, and a $20 per day spend cap by default. Both TPM values are soft limits you can ask to raise, and the daily cap can vary by account. Those limits stop one runaway integration from draining your prepaid credits. They can't tell your users apart, so a single user can use the whole daily cap before anyone else sends a request.
 
 This recipe adds a per-user layer on top of the account limits: a requests-per-minute limit, a monthly USD budget, and a ledger of what each request actually cost. You check the quota before inference and record the measured cost after it, so the next request sees the spend. The pattern is framework-agnostic: any server that can reach Postgres and the gateway can run it.
+
+The limits the code enforces have the same shape as the account caps above, but they count per user instead of per account. One busy user's spend no longer eats into everyone else's headroom or blocks their requests.
 
 For a full proxy on [Neon Functions](/docs/compute/functions/overview) with Managed Better Auth, JWT verification, Hono routes, and streamed responses, see [Build an LLM proxy with Neon Functions, Neon AI Gateway, and Managed Better Auth](/guides/llm-proxy-neon-functions). That guide covers authentication and streaming. This page covers the quota math and the cost ledger.
 

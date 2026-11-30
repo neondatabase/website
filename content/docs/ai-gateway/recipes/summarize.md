@@ -7,7 +7,7 @@ summary: >-
   summary as it's written, and use a map-reduce loop for documents that don't
   fit in one request.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 A chat model can compress a document into a paragraph and pull out the points that matter. This page shows the same task with the AI SDK, the OpenAI SDK in TypeScript and Python, and cURL, then adds streaming and a map-reduce loop for documents that are too long for one request.
@@ -22,8 +22,6 @@ Then set these environment variables. See [Get started](/docs/ai-gateway/get-sta
 NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
-
-You can also copy both from the **AI Gateway** tab of the **Connect** panel. Inside Neon Functions they're injected automatically. See [Authentication](/docs/ai-gateway/authentication) for credential scopes and branch binding.
 
 Install the SDK for the examples you plan to run:
 
@@ -461,7 +459,7 @@ If you send the same long document again with different questions, the Anthropic
 
 ## Next steps
 
-- [Task recipes](/docs/ai-gateway/recipes): more recipes for common tasks
+- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
 - [Classify text](/docs/ai-gateway/recipes/classify): route text into categories instead of summarizing it
 - [Chat completions](/docs/ai-gateway/chat-completions): the endpoint reference
 - [Models](/docs/ai-gateway/models): model catalog, rate limits, and pricing

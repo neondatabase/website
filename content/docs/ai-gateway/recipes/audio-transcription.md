@@ -6,10 +6,10 @@ summary: >-
   route. Send audio to a Gemini model on the Gemini endpoint, get structured
   JSON back, and store and search the transcript in Neon Postgres.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
-Neon AI Gateway doesn't expose OpenAI's `/v1/audio/transcriptions` endpoint or its `/v1/audio/speech` endpoint. A request to either path returns `404 page not found`, and no model in the catalog lists audio as an output modality, so text-to-speech isn't available.
+Neon AI Gateway doesn't expose OpenAI's `/v1/audio/transcriptions` endpoint or its `/v1/audio/speech` endpoint. A request to either path returns `404 page not found`, and no model in the catalog lists audio as an output modality, so text-to-speech isn't available. If you need spoken output, generate it with a provider outside AI Gateway.
 
 For speech-to-text, send the audio to one of the 10 Gemini models on the Gemini endpoint. The model can return plain text or structured JSON. This page transcribes a recording into a JSON object, stores it in a Neon Postgres table with a generated `tsvector` column, and searches it with `websearch_to_tsquery`.
 
@@ -447,12 +447,11 @@ for row in rows:
 
 - **Request size.** The gateway caps every request body at 32 MiB, before and after decompression. A larger request returns `413`. Base64 adds about a third to the file size, so chunk a long recording before the encoded body reaches the cap.
 - **Long recordings.** Split the audio into chunks, transcribe each chunk, and merge the segments. Shift each chunk's `start` and `end` values by the chunk's offset so the merged timeline stays in order.
-- **Text-to-speech.** The gateway has no `/v1/audio/speech` route, and no model in the catalog lists audio as an output modality. Generate speech with a provider outside AI Gateway if you need it.
 - **Language.** The table's generated column uses the `english` configuration. Change it in the column definition and in the queries when you transcribe another language.
 
 ## Next steps
 
-- [Task recipes](/docs/ai-gateway/recipes): more recipes for common tasks
+- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
 - [Vision, PDF, and audio input](/docs/ai-gateway/recipes/multimodal-input): the input formats and endpoints in one place
 - [Gemini API](/docs/ai-gateway/gemini): the endpoint reference for `generateContent`, including `inlineData` and `responseSchema`
 - [Full-text search](/guides/full-text-search): index and query text in Postgres

@@ -7,7 +7,7 @@ summary: >-
   local file as a base64 data URL or a remote HTTPS image, through the
   OpenAI-compatible endpoint or the Anthropic and Gemini SDKs.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 Vision models on the gateway read images as well as text. Send a PNG or JPEG and ask for alt text, a few tags, and a one-line scene description. The same request works for an upload flow, a design review, or a moderation queue.
@@ -441,7 +441,7 @@ print(response.text)
 
 ## Next steps
 
-- [Task recipes](/docs/ai-gateway/recipes): more recipes for common tasks
+- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
 - [Multimodal input](/docs/ai-gateway/recipes/multimodal-input): images, PDFs, and audio in one request
 - [Anthropic Messages API](/docs/ai-gateway/anthropic-messages): the endpoint reference for the Claude examples
 - [Gemini API](/docs/ai-gateway/gemini): the endpoint reference for the google-genai examples

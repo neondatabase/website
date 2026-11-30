@@ -6,7 +6,7 @@ summary: >-
   structured JSON output to keep keys, {placeholders}, and glossary terms
   intact when you localize an app.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 Chat models translate text without extra setup. For prose, a prompt with the target language is enough. For UI strings, the translation is the easy part: the response also has to keep JSON keys, `{placeholder}` tokens, and glossary terms exactly as your app expects them. Structured JSON output enforces that shape.
@@ -356,7 +356,7 @@ Translated strings can be longer than the English source, so check the layout wi
 
 ## Next steps
 
-- [Task recipes](/docs/ai-gateway/recipes): more recipes for common tasks
+- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
 - [Summarize text](/docs/ai-gateway/recipes/summarize): the same structured output pattern for summaries
 - [Prompt caching](/docs/ai-gateway/anthropic-messages#prompt-caching): reuse a glossary or style guide across requests
 - [Models](/docs/ai-gateway/models): model catalog, rate limits, and pricing

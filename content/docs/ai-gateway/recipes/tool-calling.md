@@ -6,26 +6,18 @@ summary: >-
   model request it, execute the function, and send the result back for a final
   answer using the AI SDK, the OpenAI SDK, Mastra, or a provider-native SDK.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T08:59:09.307Z'
 ---
 
 Tool calling lets a model ask your code to run a function. The model returns a tool call with a name and JSON arguments, your code runs the function, and you send the result back so the model can answer.
 
-## How it works
+## What is a tool?
 
 Tools let the model interact with functionality you define in your application. Each tool consists of a name, a description, and a JSON schema that defines its arguments. The model uses this information to understand when a tool is relevant and what arguments to provide, so clear, precise descriptions and schemas are essential.
 
 Your application owns the tools and executes them. The model can request a tool call, but it never executes your code directly. You decide how each tool works, what it has access to, and what happens when it is called.
 
-Each tab demonstrates a different integration and API endpoint:
-
-- **AI SDK and Mastra:** Use `/v1/chat/completions` through `@neon/ai-sdk-provider`.
-- **OpenAI SDK:** Calls `/v1/chat/completions` directly.
-- **Provider-native integrations:** Use `/anthropic` and `/gemini` to demonstrate each provider's native tool-calling format.
-
-Most examples use `gpt-5-mini`. The exceptions are the provider-native and DeepSeek tabs, which use `claude-sonnet-4-6`, `gemini-3-flash`, and `deepseek-v4-1-flash`, respectively. The same tool definitions can be reused across models without changing their structure.
-
-For more details on the request format used in these examples, see [Chat completions](/docs/ai-gateway/chat-completions).
+For example, a weather tool might have a name of `get_weather`, a description of "Get the current weather for a city," and an input schema that requires a `city` string. The model can then call this tool when the user asks about the weather, and your code can return the current temperature and conditions for that city.
 
 ## Setup
 
@@ -74,7 +66,7 @@ NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
 
-## How the loop works
+## Run the loop
 
 1. Send the user message and the tool definitions to the model.
 2. The model returns an assistant message with one or more `tool_calls`, each with a name and JSON arguments.
@@ -87,13 +79,13 @@ Each example caps the loop at five turns or steps, so a model that keeps calling
 
 ## Run the full loop
 
-The AI SDK and Mastra run the loop for you when a tool has an `execute` function. The OpenAI SDK examples, including the DeepSeek tab, show the loop explicitly so you can see each request and tool result.
+The AI SDK and Mastra run the loop for you when a tool has an `execute` function. The OpenAI SDK examples show the loop explicitly so you can see each request and tool result.
 
-<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "TypeScript (DeepSeek)", "Mastra"]}>
+<CodeTabs labels={["AI SDK", "AI SDK (ToolLoopAgent)", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "Mastra"]}>
 
 ```typescript shouldWrap
 import { neon } from '@neon/ai-sdk-provider';
-import { generateText, stepCountIs, tool } from 'ai';
+import { generateText, isStepCount, tool } from 'ai';
 import { z } from 'zod';
 
 const weather: Record<string, { temperatureC: number; condition: string }> = {
@@ -112,11 +104,46 @@ const getWeather = tool({
 });
 
 const result = await generateText({
-  model: neon('gpt-5-mini'),
+  model: neon('gpt-5-mini'), // or any catalog model, e.g. 'glm-5-3-flash'
   system: 'You are a concise assistant. Use tools when they help.',
   prompt: 'What is the weather in Paris?',
   tools: { getWeather },
-  stopWhen: stepCountIs(5),
+  stopWhen: isStepCount(5),
+});
+
+console.log(result.text);
+console.log(`Steps: ${result.steps.length}, tool calls: ${result.toolCalls.length}`);
+```
+
+```typescript shouldWrap
+import { neon } from '@neon/ai-sdk-provider';
+import { isStepCount, tool, ToolLoopAgent } from 'ai';
+import { z } from 'zod';
+
+const weather: Record<string, { temperatureC: number; condition: string }> = {
+  Paris: { temperatureC: 18, condition: 'Partly cloudy' },
+  Tokyo: { temperatureC: 24, condition: 'Clear' },
+};
+
+const agent = new ToolLoopAgent({
+  model: neon('gpt-5-mini'),
+  instructions: 'You are a concise assistant. Use tools when they help.',
+  tools: {
+    getWeather: tool({
+      description: 'Get the current weather for a city.',
+      inputSchema: z.object({
+        city: z.string().describe('City name, such as Paris or Tokyo'),
+      }),
+      execute: async ({ city }) => {
+        return weather[city] ?? { temperatureC: 20, condition: 'Unknown' };
+      },
+    }),
+  },
+  stopWhen: isStepCount(5),
+});
+
+const result = await agent.generate({
+  prompt: 'What is the weather in Paris?',
 });
 
 console.log(result.text);
@@ -165,13 +192,16 @@ const messages: ChatCompletionMessageParam[] = [
 
 for (let turn = 0; turn < 5; turn++) {
   const response = await client.chat.completions.create({
-    model: 'gpt-5-mini',
+    model: 'gpt-5-mini', // or any catalog model, e.g. 'glm-5-3-flash'
     messages,
     tools,
     max_tokens: 1000,
   });
 
-  const message = response.choices[0].message;
+  const message = response.choices[0]?.message;
+  if (!message) {
+    throw new Error('No message returned from the model.');
+  }
   messages.push(message);
 
   if (!message.tool_calls?.length) {
@@ -235,7 +265,7 @@ messages = [
 
 for _ in range(5):
     response = client.chat.completions.create(
-        model='gpt-5-mini',
+        model='gpt-5-mini',  # or any catalog model, e.g. 'glm-5-3-flash'
         messages=messages,
         tools=tools,
         max_tokens=1000,
@@ -258,78 +288,6 @@ for _ in range(5):
                 'content': json.dumps(result),
             }
         )
-```
-
-```typescript shouldWrap
-import OpenAI from 'openai';
-import type {
-  ChatCompletionMessageParam,
-  ChatCompletionTool,
-} from 'openai/resources/chat/completions';
-
-// DeepSeek goes through the same OpenAI-compatible endpoint as the other tabs.
-const client = new OpenAI({
-  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
-  baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
-});
-
-const weather: Record<string, { temperatureC: number; condition: string }> = {
-  Paris: { temperatureC: 18, condition: 'Partly cloudy' },
-  Tokyo: { temperatureC: 24, condition: 'Clear' },
-};
-
-const tools: ChatCompletionTool[] = [
-  {
-    type: 'function',
-    function: {
-      name: 'get_weather',
-      description: 'Get the current weather for a city.',
-      parameters: {
-        type: 'object',
-        properties: {
-          city: { type: 'string', description: 'City name, such as Paris or Tokyo' },
-        },
-        required: ['city'],
-        additionalProperties: false,
-      },
-    },
-  },
-];
-
-const messages: ChatCompletionMessageParam[] = [
-  { role: 'system', content: 'You are a concise assistant. Use tools when they help.' },
-  { role: 'user', content: 'What is the weather in Tokyo?' },
-];
-
-for (let turn = 0; turn < 5; turn++) {
-  const response = await client.chat.completions.create({
-    model: 'deepseek-v4-1-flash',
-    messages,
-    tools,
-    max_tokens: 1000,
-  });
-
-  const message = response.choices[0].message;
-  messages.push(message);
-
-  if (!message.tool_calls?.length) {
-    console.log(message.content);
-    break;
-  }
-
-  for (const call of message.tool_calls) {
-    if (call.type !== 'function') continue;
-
-    const args = JSON.parse(call.function.arguments) as { city: string };
-    const result = weather[args.city] ?? { temperatureC: 20, condition: 'Unknown' };
-
-    messages.push({
-      role: 'tool',
-      tool_call_id: call.id,
-      content: JSON.stringify(result),
-    });
-  }
-}
 ```
 
 ```typescript shouldWrap
@@ -358,7 +316,7 @@ const agent = new Agent({
   id: 'weather-agent',
   name: 'Weather agent',
   instructions: 'You are a concise assistant. Use tools when they help.',
-  model: neon('gpt-5-mini'),
+  model: neon('gpt-5-mini'), // or any catalog model, e.g. 'glm-5-3-flash'
   tools: { getWeather },
 });
 
@@ -371,7 +329,7 @@ console.log(result.text);
 
 ## Provider-native SDKs
 
-Use the native endpoints when you need the provider's own tool format or features that the unified endpoint doesn't forward. The loops below run the same weather tool against `claude-sonnet-4-6` and `gemini-3-flash`.
+Use the native endpoints when you need the provider's own tool format or features that the unified endpoint doesn't forward. The loops below run the same weather tool against `claude-sonnet-4-6` and `gemini-3-8-flash`.
 
 <CodeTabs labels={["TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
 
@@ -528,7 +486,7 @@ const contents: Content[] = [
 
 for (let turn = 0; turn < 5; turn++) {
   const response = await client.models.generateContent({
-    model: 'gemini-3-flash',
+    model: 'gemini-3-8-flash',
     contents,
     config: {
       systemInstruction: 'You are a concise assistant. Use tools when they help.',
@@ -601,7 +559,7 @@ contents = [{'role': 'user', 'parts': [{'text': 'What is the weather in Paris?'}
 
 for _ in range(5):
     response = client.models.generate_content(
-        model='gemini-3-flash',
+        model='gemini-3-8-flash',
         contents=contents,
         config=types.GenerateContentConfig(
             system_instruction='You are a concise assistant. Use tools when they help.',
@@ -653,15 +611,13 @@ for _ in range(5):
 
 </CodeTabs>
 
-## Parallel tool calls and gateway notes
+## Handle parallel tool calls
 
-The chat completions endpoint can return several tool calls in one assistant message. Run every call before you send the next request, then add one tool result for each `tool_call_id`. The OpenAI SDK examples, including the DeepSeek tab, loop over the whole `tool_calls` array.
+A model can return more than one tool call in a single assistant message, for example a weather request for Paris and Tokyo at once. When that happens, run every call before you send the next request, then add one tool result for each `tool_call_id`. The OpenAI SDK examples loop over the full `tool_calls` array.
 
-Gemini models on `/v1/chat/completions` reject `parallel_tool_calls: false`. The request returns `400 Bad Request` with `Invalid JSON payload received. Unknown name "parallel_tool_calls" at 'generation_config': Cannot find field.` Leave the field out. Gemini makes parallel tool calls by default, so your code needs to handle more than one call per turn.
+Send every result in one request. If you send a turn that ends on the assistant message, or reply with only some of the results, the next request fails with `400` and `Requests ending with a model turn are not supported`.
 
-Gemini 3 models also return a `thoughtSignature` on each tool call. On `/v1/chat/completions`, the signature sits next to the call in the assistant message. Keep it when you append the message to the conversation. If you rebuild the message and drop the field, the next request returns `400` with ``function call `get_weather` in the 2. content block is missing a `thought_signature` ``. Pushing the message object from the response back into `messages` keeps the field intact. On the native endpoint, append `response.candidates[0].content`, as the google-genai examples do.
-
-For a tool loop that streams for minutes, run it on [Neon Functions](/docs/compute/functions/agents). A serverless host often caps a request at 10 to 60 seconds, while a Neon Function can stay open while the agent calls models and tools. The function also gets the gateway credentials injected at runtime.
+Gemini models reject `parallel_tool_calls: false` on `/v1/chat/completions` with a `400`. Leave the field out. See [Switching models](/docs/ai-gateway/chat-completions#switching-models) for other parameters that Gemini models don't accept.
 
 ## Next steps
 
