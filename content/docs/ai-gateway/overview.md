@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-gateway
-updatedOn: '2026-11-05T23:41:12.000Z'
+updatedOn: '2026-11-28T14:52:46.851Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -52,6 +52,8 @@ For full request paths and when to prefer each endpoint, see [Which endpoint to 
 <a href="/docs/ai-gateway/decisions" description="Ask yes/no, choice, and score questions about text and get back probabilities." icon="code">Decisions</a>
 
 <a href="/docs/ai-gateway/authentication" description="Understand how Neon credentials work with AI Gateway." icon="lock-landscape">Authentication</a>
+
+<a href="/docs/ai-gateway/data-retention" description="Where models run, and what Databricks and model providers retain." icon="lock-landscape">Data retention</a>
 
 </DetailIconCards>
 

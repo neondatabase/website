@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/reference/cli-snapshots
-updatedOn: '2026-09-29T21:04:10.398Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 The `snapshots` command creates, lists, updates, deletes, and restores snapshots of your Neon branches, and manages the automatic backup schedule of a branch. A snapshot captures the state of a branch at a point in time, so you can restore it later. For background on the feature, plans, and limits, see [Backup and restore](/docs/guides/backup-restore).
@@ -22,7 +22,7 @@ If `--project-id` is omitted, the CLI resolves it from your [context file](/docs
 
 ## neon snapshots create (#create)
 
-Creates a snapshot from a branch. By default, it snapshots the head of the branch from your context or the project's default branch. Use `--lsn` or `--timestamp` to capture an earlier point within the branch's [history window](/docs/introduction/history-window); the two options are mutually exclusive.
+Creates a snapshot from a branch. By default, it snapshots the head of the branch from your context or the project's default branch. Use `--lsn` or `--timestamp` to capture an earlier point within the branch's [history window](/docs/postgres/backup-restore/history-window); the two options are mutually exclusive.
 
 <CliUsage command="snapshots create" />
 

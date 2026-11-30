@@ -95,7 +95,7 @@ Here’s a high-level overview of how it can be done:
 
 - Create a branch without a compute endpoint from a previous point in time.
 - Assign the compute endpoint you want to use to that newly created branch.
-- Set the new branch as the primary branch. (This ensures that access to data is never interrupted since the primary branch has no limit on [Active time](https://neon.com/docs/reference/glossary#active-time).)
+- Set the new branch as the primary branch. (This ensures that access to data is never interrupted since the primary branch has no limit on [Active time](https://neon.com/docs/reference/glossary#active-hours).)
 
 Here’s an example script using TypeScript. It’s [available on GitHub](https://github.com/neondatabase/restore-neon-branch), along with setup and usage instructions.
 

@@ -5,7 +5,7 @@
   },
   "carlota-soto": {
     "name": "Carlota Soto",
-    "position": "Neon",
+    "position": "Product Team",
     "link": {
       "title": "GitHub",
       "url": "https://github.com/carlotas19"
@@ -113,6 +113,22 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/MichielMAnalytics"
+    }
+  },
+  "tony-dang": {
+    "name": "Tony Dang",
+    "position": "Developer Advocate",
+    "link": {
+      "title": "GitHub",
+      "url": "https://github.com/thisistonydang"
+    }
+  },
+  "ashish-sinha": {
+    "name": "Ashish Sinha",
+    "position": "Maintainer of schemagate",
+    "link": {
+      "title": "GitHub",
+      "url": "https://github.com/ashishsinha1602"
     }
   }
 }
