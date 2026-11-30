@@ -29,7 +29,7 @@ seo:
 <Admonition type="note" title="TL;DR">
 
 - pg_mooncake and pg_duckdb are now deprecated on Neon. Existing projects will keep working as they do today, but new projects can't install them.
-- [pg_mooncake v0.3](https://github.com/Mooncake-Labs/pg_mooncake) is out and will be driven by the community from here. It's built on [Moonlink](https://github.com/Mooncake-Labs/moonlink) and keeps a columnstore copy of your Postgres tables in [Iceberg](https://iceberg.apache.org/).
+- [pg_mooncake](https://github.com/Mooncake-Labs/pg_mooncake) has been upgraded and is now open to the community. The new version is built on [Moonlink](https://github.com/Mooncake-Labs/moonlink) and keeps a columnstore copy of your Postgres tables in [Iceberg](https://iceberg.apache.org/).
 - [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing) enables analytics on the latest Postgres data without replication. It's a key part of [Lakebase](https://neon.com/lakebase) on the Databricks platform and will soon come to Neon.
 
 </Admonition>
@@ -38,7 +38,7 @@ Almost three years ago, we started Mooncake with a bet that Postgres and the [la
 
 So we built [pg_mooncake](https://neon.com/docs/extensions/pg_mooncake), a Postgres extension that adds columnstore tables for analytics. It keeps a columnstore copy of your data with very little lag. At its core, though, it's still a replication engine, and we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication isn't the right way to bridge OLTP and OLAP (read more below).
 
-That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better. Over the last year we've been building LTAP, which combines the Postgres rowstore and an Iceberg columnstore at the storage layer. Postgres keeps reading and writing pages as it always has, and the storage layer also writes that data in a columnar format that analytics engines can read directly. There's no CDC pipeline and no second copy to keep in sync, so you can run fast analytics queries on your Postgres tables as soon as the data is committed. We're bringing LTAP's storage foundation to Neon next. It's analytics in Postgres done right.
+That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better. Over the last year we've been building LTAP, which lets you run fast analytics directly on your Postgres tables with no CDC pipeline and no lag. We explain how it works below, and we're bringing it to Neon next. It's analytics in Postgres done right.
 
 ## The mooncake story
 
@@ -68,14 +68,14 @@ That post ended with a question: how do we CDC from our [OLTP](https://www.datab
 
 Mooncake was our attempt to answer it.
 
-[pg_mooncake v1](https://github.com/Mooncake-Labs/pg_mooncake) was a columnstore table in Postgres, arguably the first system to put metadata in a database and data in [Parquet](https://parquet.apache.org/). We're glad to see [DuckLake](https://ducklake.select/) take that design to another level.
+The first [pg_mooncake](https://github.com/Mooncake-Labs/pg_mooncake) was a columnstore table in Postgres, arguably the first system to put metadata in a database and data in [Parquet](https://parquet.apache.org/). We're glad to see [DuckLake](https://ducklake.select/) take that design to another level.
 
-v1 taught us two hard lessons:
+It taught us two hard lessons:
 
 - Cloud providers won't let you install your own Postgres extension.
 - For OLTP, customers want Postgres semantics. 100% of them.
 
-So we started pg_mooncake v2 and [Moonlink](https://github.com/Mooncake-Labs/moonlink), the best (maybe the only) OSS zero-ETL solution between Postgres and Iceberg.
+So we built [Moonlink](https://github.com/Mooncake-Labs/moonlink), the best (maybe the only) OSS zero-ETL solution between Postgres and Iceberg, and rebuilt pg_mooncake on top of it.
 
 Then we stopped. A year ago, we were preparing a [CH-benCHmark](https://db.in.tum.de/research/projects/CHbenCHmark/) run for a Postgres conference talk. We ran [TPC-C](https://www.tpc.org/tpcc/) and started watching our Iceberg table.
 
@@ -93,11 +93,11 @@ That's the curse of HTAP. It turns out the curse follows you into CDC.
 
 At Databricks, we got another chance to look at the OLTP/OLAP divide from first principles, with the best possible team.
 
-In classic Postgres, your data lives in files on one machine, and the only way out is through the database: a query, or [the replication stream](https://www.postgresql.org/docs/current/logical-replication.html). That's why every analytics-on-Postgres product is really an extraction tool. pg_mooncake v1 extracted from the inside, as an extension. Moonlink extracted from the outside, as CDC.
+In classic Postgres, your data lives in files on one machine, and the only way out is through the database: a query, or [the replication stream](https://www.postgresql.org/docs/current/logical-replication.html). That's why every analytics-on-Postgres product is really an extraction tool. The original pg_mooncake extracted from the inside, as an extension. Moonlink extracted from the outside, as CDC.
 
 Lakebase changes the premise. [The WAL](https://www.postgresql.org/docs/current/wal-intro.html) and data files are no longer on a single machine; they live in [separate, scalable storage](https://neon.com/docs/introduction/architecture-overview). Your data is already out, all of it, for every table. There is nothing to extract.
 
-So the columnstore moves into storage. The storage layer was already compacting pages in the background. Now it writes them in a columnar format too. The conversion is lossless, so the original pages can be rebuilt from the columns. Postgres keeps reading pages, and analytical engines read columns.
+So the columnstore moves into storage. The storage layer was already compacting pages in the background. Now it also writes them to the lake in an open columnar format. The conversion is lossless, so the original pages can be rebuilt from the columns. Postgres keeps reading pages, and analytical engines read columns.
 
 You don't set it up, the same way you don't set up a [checkpoint](https://www.postgresql.org/docs/current/wal-configuration.html). There is no list of tables to opt into. A query sees everything committed before it started. And our 10-row table? Tiny hot tables just stay in the page cache. The storage layer decides what's worth columnarizing. The workload that broke our CDC approach becomes a non-event.
 
