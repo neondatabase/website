@@ -41,7 +41,7 @@ In 2024, we looked at Iceberg for the first time and immediately realized that a
 
 The "operational" layer had to be rebuilt on the lake.
 
-We called [Nikita](https://www.linkedin.com/in/nikitashamgunov/). One week later, we were on a Zoom with [Khosla](https://www.khoslaventures.com/) investors. After the meeting, we got a message: "It's a 5/10 pitch, but here's some money."
+We called [Nikita](https://www.linkedin.com/in/nikitashamgunov/). One week later, we were on a Zoom with [Khosla Ventures](https://www.khoslaventures.com/) investors. After the meeting, we got a message: "It's a 5/10 pitch, but here's some money."
 
 At Mooncake, we bet that Postgres and the lakehouse would be the data stack for the next generation of apps and companies.
 
@@ -88,7 +88,7 @@ That's the curse of HTAP. It turns out the curse follows you into CDC.
 
 ## LTAP: columnstore is a storage optimization
 
-Luckily, we had just joined Databricks. With the most talented team we've worked with, we started again from first principles.
+At Databricks, we got another chance to look at the OLTP/OLAP divide from first principles, with the best possible team.
 
 In classic Postgres, your data lives in files on one machine, and the only way out is through the database: a query, or [the replication stream](https://www.postgresql.org/docs/current/logical-replication.html). That's why every analytics-on-Postgres product is really an extraction tool. pg_mooncake v1 extracted from the inside, as an extension. Moonlink extracted from the outside, as CDC.
 
