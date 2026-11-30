@@ -2,9 +2,8 @@
 title: 'pg_mooncake is gone, long live mooncake'
 description: 'And the case for the LTAP dream'
 excerpt: >-
-  We started pg_mooncake on a bet: analytics on Postgres data matters, and
-  Postgres plus the lakehouse would be the data stack for the next generation
-  of apps...
+  Almost three years ago, we started Mooncake with a bet that Postgres and the
+  lakehouse would be the data stack for the next generation of apps...
 date: '2026-11-29T09:00:00'
 category: product
 categories:
@@ -37,7 +36,7 @@ seo:
 
 Almost three years ago, we started Mooncake with a bet that Postgres and the [lakehouse](https://www.databricks.com/glossary/data-lakehouse) would be the data stack for the next generation of apps. We had spent most of the last decade working on bringing OLTP and OLAP databases together, and Postgres plus the lakehouse felt like the right combination.
 
-So we built [pg_mooncake](https://neon.com/docs/extensions/pg_mooncake), a Postgres extension that brings columnstore tables to Postgres for analytics. It keeps a columnstore copy of your data with very little lag. At its core, though, it's still a replication engine, and we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication isn't the right way to bridge OLTP and OLAP (read more below).
+So we built [pg_mooncake](https://neon.com/docs/extensions/pg_mooncake), a Postgres extension that adds columnstore tables for analytics. It keeps a columnstore copy of your data with very little lag. At its core, though, it's still a replication engine, and we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication isn't the right way to bridge OLTP and OLAP (read more below).
 
 That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better. Over the last year we've been building LTAP, which combines the Postgres rowstore and an Iceberg columnstore at the storage layer. Postgres keeps reading and writing pages as it always has, and the storage layer also writes that data in a columnar format that analytics engines can read directly. There's no CDC pipeline and no second copy to keep in sync, so you can run fast analytics queries on your Postgres tables as soon as the data is committed. We're bringing LTAP's storage foundation to Neon next. It's analytics in Postgres done right.
 
@@ -47,7 +46,7 @@ In 2024, we looked at Iceberg for the first time and immediately realized that a
 
 The "operational" layer had to be rebuilt on the lake.
 
-We called [Nikita](https://www.linkedin.com/in/nikitashamgunov/). One week later, we were on a Zoom with [Khosla Ventures](https://www.khoslaventures.com/) investors. After the meeting, we got a message: "It's a 5/10 pitch, but here's some money."
+We called [Nikita](https://www.linkedin.com/in/nikitashamgunov/). One week later, we were on a Zoom with [Khosla Ventures](https://www.khoslaventures.com/) investors. After the meeting, we got a message saying, "It's a 5/10 pitch, but here's some money."
 
 The bet was right. But we were struggling anyway.
 
@@ -73,12 +72,12 @@ Mooncake was our attempt to answer it.
 
 v1 taught us two hard lessons:
 
-- Cloud giants never allow your Postgres extension.
+- Cloud providers won't let you install your own Postgres extension.
 - For OLTP, customers want Postgres semantics. 100% of them.
 
 So we started pg_mooncake v2 and [Moonlink](https://github.com/Mooncake-Labs/moonlink), the best (maybe the only) OSS zero-ETL solution between Postgres and Iceberg.
 
-Then we stopped. Here is why: Exactly one year ago, we were preparing a [CH-benCHmark](https://db.in.tum.de/research/projects/CHbenCHmark/) run for a Postgres conference talk. We ran [TPC-C](https://www.tpc.org/tpcc/) and started watching our Iceberg table.
+Then we stopped. A year ago, we were preparing a [CH-benCHmark](https://db.in.tum.de/research/projects/CHbenCHmark/) run for a Postgres conference talk. We ran [TPC-C](https://www.tpc.org/tpcc/) and started watching our Iceberg table.
 
 It blew up on a tiny table: 10 rows, overwritten again and again.
 
@@ -86,7 +85,7 @@ Rapidly rewriting a small table, or a small part of a big one, is a common OLTP 
 
 "Damn, we are building a niche system again."
 
-A system for the 0.1% who know they need a fast dashboard on their freshest data, and are willing to set up a whole system around it.
+A system for the 0.1% who know they need a fast dashboard on their freshest data, and are willing to set up a whole stack around it.
 
 That's the curse of HTAP. It turns out the curse follows you into CDC.
 
@@ -98,7 +97,7 @@ In classic Postgres, your data lives in files on one machine, and the only way o
 
 Lakebase changes the premise. [The WAL](https://www.postgresql.org/docs/current/wal-intro.html) and data files are no longer on a single machine; they live in [separate, scalable storage](https://neon.com/docs/introduction/architecture-overview). Your data is already out, all of it, for every table. There is nothing to extract.
 
-So the columnstore moves into storage. The storage layer was already compacting pages in the background. Now it writes them in a columnar format too. Nothing is lost in the translation, so the original pages can be rebuilt from it. Postgres keeps reading pages, and analytical engines read columns.
+So the columnstore moves into storage. The storage layer was already compacting pages in the background. Now it writes them in a columnar format too. The conversion is lossless, so the original pages can be rebuilt from the columns. Postgres keeps reading pages, and analytical engines read columns.
 
 You don't set it up, the same way you don't set up a [checkpoint](https://www.postgresql.org/docs/current/wal-configuration.html). There is no list of tables to opt into. A query sees everything committed before it started. And our 10-row table? Tiny hot tables just stay in the page cache. The storage layer decides what's worth columnarizing. The workload that broke our CDC approach becomes a non-event.
 
@@ -116,9 +115,9 @@ Every agent gets a database. Every session, every app an agent spins up, every [
 
 Now ask a simple question: what happened across all of those sessions?
 
-You can never build a pipeline for that. Nobody is going to create [a publication and a slot](https://www.postgresql.org/docs/current/logical-replication.html) for a database that was born four seconds ago and may be gone in an hour. Either the data is in the lake the moment the table exists, or it's invisible.
+You can't build a pipeline for that. Nobody is going to create [a publication and a slot](https://www.postgresql.org/docs/current/logical-replication.html) for a database that was born four seconds ago and may be gone in an hour. Either the data is in the lake the moment the table exists, or it's invisible.
 
-And analytics is only one access path. Agents need search too, which used to mean a separate search engine and another pipeline. So we built it in: [Lakebase Search](https://neon.com/docs/ai/lakebase-search) gives you [vector](https://github.com/pgvector/pgvector) and [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) search directly in Postgres. Multi-modal is next. One table, many ways to read it, nothing to sync.
+And analytics is only one access path. Agents need search too, which used to mean a separate search engine and another pipeline. So we built it in: [Lakebase Search](https://neon.com/docs/ai/lakebase-search) gives you [vector](https://github.com/pgvector/pgvector) and [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) search directly in Postgres. Multimodal is next. One table, many ways to read it, nothing to sync.
 
 That's the LTAP dream.
 
