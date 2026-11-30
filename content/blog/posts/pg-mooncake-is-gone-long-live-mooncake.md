@@ -88,7 +88,7 @@ That's the curse of HTAP. It turns out the curse follows you into CDC.
 
 ## LTAP: columnstore is a storage optimization
 
-Luckily, by then we knew we were going to join Databricks. With the most talented team we've worked with, we started again from first principles.
+Luckily, we had just joined Databricks. With the most talented team we've worked with, we started again from first principles.
 
 In classic Postgres, your data lives in files on one machine, and the only way out is through the database: a query, or [the replication stream](https://www.postgresql.org/docs/current/logical-replication.html). That's why every analytics-on-Postgres product is really an extraction tool. pg_mooncake v1 extracted from the inside, as an extension. Moonlink extracted from the outside, as CDC.
 
