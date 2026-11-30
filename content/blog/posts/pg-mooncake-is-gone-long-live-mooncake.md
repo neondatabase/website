@@ -33,7 +33,7 @@ pg_mooncake itself is not going away. [pg_mooncake v0.3](https://github.com/Moon
 
 Now the longer story. Mooncake was the right direction: Postgres plus the [lakehouse](https://www.databricks.com/glossary/data-lakehouse) is the data stack for the next generation of apps and agents. But we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication between the two isn't the right approach. It [builds a second database](https://www.databricks.com/blog/dispelling-ltap-myths), with a pipeline that always has to keep up.
 
-Below is what building Mooncake, and a decade of trying to connect OLTP and OLAP, taught us. It led us to [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing): a single table that serves both transactional and analytical workloads without compromise. LTAP is live in [Lakebase](https://neon.com/lakebase) on Databricks and is coming soon to Neon.
+Below is what building Mooncake, and a decade of trying to connect OLTP and OLAP, taught us. It led us to [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing). LTAP offers a single table, and the ability to pick the best-in-class engine for each workload without compromise. LTAP is live in [Lakebase](https://neon.com/lakebase) on Databricks and is coming soon to Neon.
 
 ## The mooncake story
 
