@@ -27,13 +27,19 @@ seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/pg-mooncake-is-gone-long-live-mooncake/social.png
 ---
 
-First, the news: we are deprecating [pg_mooncake](https://neon.com/docs/extensions/pg_mooncake) and [pg_duckdb](https://github.com/duckdb/pg_duckdb) on Neon. The extensions can't be installed on new projects, and existing projects that use them won't be affected.
+<Admonition type="note" title="TL;DR">
 
-pg_mooncake itself is not going away. [pg_mooncake v0.3](https://github.com/Mooncake-Labs/pg_mooncake), powered by [Moonlink](https://github.com/Mooncake-Labs/moonlink), is live, and it will be community driven from here. Give it a try. It's a great way to get started with analytics on Postgres: pick a Postgres table, query its [Iceberg](https://iceberg.apache.org/) mirror, and see changes in under a second.
+- **pg_mooncake and pg_duckdb on Neon:** existing projects keep working as they do today. New projects can't install either extension.
+- **The pg_mooncake code:** open source and community driven. [pg_mooncake v0.3](https://github.com/Mooncake-Labs/pg_mooncake), powered by Moonlink, is in the pg_mooncake repo, and [Moonlink](https://github.com/Mooncake-Labs/moonlink) has its own repo.
+- **LTAP:** live in [Lakebase](https://neon.com/lakebase) on Databricks today, and coming to Neon next. We'll announce it in the [Neon changelog](https://neon.com/docs/changelog) when it's available.
+
+</Admonition>
+
+pg_mooncake v0.3 is a great way to get started with analytics on Postgres: pick a Postgres table, query its [Iceberg](https://iceberg.apache.org/) mirror, and see changes in under a second. Give it a try.
 
 Now the longer story. Mooncake was the right direction: Postgres plus the [lakehouse](https://www.databricks.com/glossary/data-lakehouse) is the data stack for the next generation of apps and agents. But we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication between the two isn't the right approach. It [builds a second database](https://www.databricks.com/blog/dispelling-ltap-myths), with a pipeline that always has to keep up.
 
-Below is what building Mooncake, and a decade of trying to connect OLTP and OLAP, taught us. It led us to [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing). LTAP offers a single table, and the ability to pick the best-in-class engine for each workload without compromise. LTAP is live in [Lakebase](https://neon.com/lakebase) on Databricks and is coming soon to Neon.
+Below is what building Mooncake, and a decade of trying to connect OLTP and OLAP, taught us. It led us to [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing). LTAP offers a single table, and the ability to pick the best-in-class engine for each workload without compromise. It's live in Lakebase on Databricks and is coming soon to Neon.
 
 ## The mooncake story
 
@@ -120,12 +126,7 @@ That's the LTAP dream.
 
 ## What's next
 
-Where each piece stands today:
-
-- **pg_mooncake and pg_duckdb on Neon:** existing projects keep working as they do today. New projects can't install either extension.
-- **The pg_mooncake code:** open source and community driven. pg_mooncake v0.3, powered by Moonlink, is in the [pg_mooncake repo](https://github.com/Mooncake-Labs/pg_mooncake), and [Moonlink](https://github.com/Mooncake-Labs/moonlink) has its own repo.
 - **Lakebase Search:** available on Neon now. The [get started guide](https://neon.com/docs/ai/lakebase-search-get-started) covers vector, keyword, and hybrid search in Lakebase Postgres.
-- **LTAP:** live in Lakebase on Databricks today, and coming to Neon next. We'll announce it in the [Neon changelog](https://neon.com/docs/changelog) when it's available.
 - **Questions:** ask us in the [Neon Discord](https://neon.com/discord).
 
 pg_mooncake is gone. Long live mooncake. 🥮
