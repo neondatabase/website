@@ -240,6 +240,6 @@ ID    br-flat-forest-123456
 Name  production_restore_backup_2026-05-06
 ```
 
-For full details about the different restore options available with this command, see [Restoring using the CLI](/docs/introduction/branch-restore#how-to-use-instant-restore).
+For full details about the different restore options available with this command, see [Restoring using the CLI](/docs/postgres/backup-restore/branch-restore#how-to-use-instant-restore).
 
 <NeedHelp/>

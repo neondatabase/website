@@ -18,7 +18,7 @@ Thanks for helping improve Neon content. This page explains ways to contribute, 
 
 We welcome contributions of many kinds. Some common ones:
 
-- **Docs and tutorial updates:** Improve existing pages in the [Neon docs](/docs) or [PostgreSQL tutorials](/postgresql), from fixing a typo to clarifying a confusing section.
+- **Docs and tutorial updates:** Improve existing pages in the [Neon docs](/docs) or [PostgreSQL tutorials](/postgresql/tutorial), from fixing a typo to clarifying a confusing section.
 - **Community guides:** Share a walkthrough of building something with Neon. New guides are generally considered for the [community guides](#contribute-a-community-guide) section rather than the main documentation.
 - **Function templates:** Add a reusable function to the Neon Function Registry. See [Contribute a function template](/docs/compute/functions/registry).
 - **Examples:** Add a sample app or code example to the [neondatabase/examples](https://github.com/neondatabase/examples) repository.

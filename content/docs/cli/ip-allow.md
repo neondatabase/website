@@ -9,12 +9,12 @@ summary: >-
   through the Neon console. The `add` subcommand accepts a `--protected-only`
   flag to scope the allowlist to protected branches only.
 enableTableOfContents: true
-updatedOn: '2026-09-18T04:16:26.638Z'
+updatedOn: '2026-11-29T15:01:13.613Z'
 redirectFrom:
   - /docs/reference/cli-ip-allow
 ---
 
-The `ip-allow` command lists, adds, removes, and resets the IP allowlist for your Neon project. An allowlist can contain individual IP addresses, IP ranges, or [CIDR notation](/docs/reference/glossary#cidr-notation). For information about Neon's IP Allow feature, see [Configure IP Allow](/docs/manage/projects#configure-ip-allow).
+The `ip-allow` command lists, adds, removes, and resets the IP allowlist for your Neon project. An allowlist can contain individual IP addresses, IP ranges, or [CIDR notation](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing). For information about Neon's IP Allow feature, see [Configure IP Allow](/docs/manage/projects#configure-ip-allow).
 
 <CliSubcommands command="ip-allow" />
 
