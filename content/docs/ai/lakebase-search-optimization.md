@@ -10,7 +10,7 @@ summary: >-
   then hand-tune only where you need to. For exact ranges and defaults, it
   links to the lakebase_vector and lakebase_text reference pages.
 enableTableOfContents: true
-updatedOn: '2026-11-30T15:20:08.916Z'
+updatedOn: '2026-11-30T15:34:20.771Z'
 ---
 
 Lakebase Search performs well on its defaults, so you typically don't need to tune it. When tuning helps (for example, searches miss relevant results or run slower than you want), it trades off three things: recall (getting the right rows back), latency (how fast the query returns), and cost (how much compute you use).
@@ -32,7 +32,7 @@ Each goal has one main setting. Changing it improves that goal at the expense of
 
 ## Start with the advisor
 
-Before you hand-tune anything, run `lakebase_ann_advise` and let it recommend a `probes` value for your workload. It runs a set of sample queries against your index and returns candidate `probes` values across a range of recall, each with its measured latency. You pick the fastest row that meets your recall target and apply its value, so you tune with your own data instead of by guessing.
+Before you hand-tune anything, run `lakebase_ann_advise`. It runs sample queries against your index and returns candidate `probes` values across a range of recall, each with its measured latency. Pick the fastest row that meets your recall target.
 
 Pass real query vectors if you have them, or sample from the indexed table with `lakebase_ann_sample`:
 
@@ -53,11 +53,11 @@ Then set the `probes` value from the row you chose:
 SET lakebase_ann.probes TO '10';
 ```
 
-The advisor recommends and measures; it doesn't change your index. On a large index the call can take a while, and its recall and latency are estimates, so verify a value on your real workload before you rely on it in production. Because the advisor runs real queries on your compute, run it when the database isn't under heavy load, or its latency numbers can skew. `lakebase_ann_advise` is built on `lakebase_ann_tune` and `lakebase_ann_latency`, which you can also run on their own. For the full inputs, column meanings, and version requirements, see [Get recommended probes values](/docs/extensions/lakebase-vector#get-recommended-probes-values).
+The advisor recommends and measures; it doesn't change your index. The call can take a while on a large index, and its recall and latency are estimates, so verify a value on your workload before relying on it. Run it when the database isn't under heavy load, since it runs real queries on your compute and load can skew the latency numbers. It's built on `lakebase_ann_tune` and `lakebase_ann_latency`, which you can also run on their own. For the full inputs, column meanings, and version requirements, see [Get recommended probes values](/docs/extensions/lakebase-vector#get-recommended-probes-values).
 
 ## Improve recall
 
-The main dial for recall is **`lakebase_ann.probes`**, the number of IVF partitions the query scans. Raising it searches more of the index, so you get more of the true nearest neighbors back, at the cost of latency. Check your index's partition layout with `lakebase_ann_index_info` first, because the shape of `probes` has to match the `lists` array it reports (one value for a one-level index, two for a two-level one).
+The main setting for recall is **`lakebase_ann.probes`**, the number of IVF partitions the query scans. Raising it searches more of the index, so you get more of the true nearest neighbors back, at the cost of latency. Check your index's partition layout with `lakebase_ann_index_info` first, because the shape of `probes` has to match the `lists` array it reports (one value for a one-level index, two for a two-level one).
 
 ```sql
 -- Find your lists array, then set probes to match its shape.
@@ -72,7 +72,7 @@ Two secondary settings help once probes alone stop improving recall. `lakebase_a
 
 The fastest way to cut latency is to **scan less of the index**: lower `lakebase_ann.probes`. That's the direct inverse of raising it for recall, so move it in small steps and watch recall as you go. The advisor's latency columns show you the cost of each value before you commit to one.
 
-For a filtered query, `lakebase_ann.prefilter` evaluates your `WHERE` conditions before full-precision reranking instead of after, which avoids reranking rows the filter would throw away. It helps when the filter is cheap and removes most rows, and it can add overhead when the filter matches many rows or is expensive, so measure it on your own query. See [Prefilter](/docs/extensions/lakebase-vector#prefilter).
+For a filtered query, `lakebase_ann.prefilter` evaluates your `WHERE` conditions before full-precision reranking instead of after, which avoids reranking rows the filter would remove. It helps when the filter is cheap and removes most rows, and it can add overhead when the filter matches many rows or is expensive, so measure it on your own query. See [Prefilter](/docs/extensions/lakebase-vector#prefilter).
 
 One thing to get right from application code: these settings are session GUCs, so the `SET` and the query have to run on the same connection. With a connection pool or the [Neon serverless driver](/docs/serverless/serverless-driver), where each statement can land on a different connection, issue the `SET` and the query together in a single transaction.
 
@@ -80,7 +80,7 @@ One thing to get right from application code: these settings are session GUCs, s
 
 Cost tracks index size and how much compute you run, and the biggest factor in index size is **RaBitQ quantization**. The `rabitq8` and `rabitq4` operator classes store vectors in a smaller, quantized form, which shrinks the index in exchange for some loss of precision that you can offset with `lakebase_ann.epsilon`. See the [operator classes](/docs/extensions/lakebase-vector#operator-classes) table for the full set and the metric each one supports.
 
-Compute scales to zero when the database is idle, so an idle search database stops paying for compute, though storage still bills (see [how Lakebase Search works](/docs/ai/lakebase-search#how-lakebase-search-works)). The tradeoff is the first query after a wake, which is slower while the index loads into memory. Run `lakebase_ann_prewarm` after the compute starts and before traffic arrives to absorb that work up front:
+Compute scales to zero when the database is idle, so an idle search database stops paying for compute, though storage still bills (see [how Lakebase Search works](/docs/ai/lakebase-search#how-lakebase-search-works)). The tradeoff is the first query after a wake, which is slower while the index loads into memory. Run `lakebase_ann_prewarm` after the compute starts and before traffic arrives:
 
 ```sql
 -- Full search scope: prewarm everything the search path reads.
@@ -94,7 +94,7 @@ Use `routing` scope for a large index when you want most of the cold-start benef
 
 ## Tune full-text (BM25)
 
-For BM25 search, the first setting is **`lakebase_bm25.default_limit`**, the number of results the index returns before your query's `LIMIT` applies. Setting it to match your `LIMIT` stops the index from doing top-K work you throw away:
+For BM25 search, the first setting is **`lakebase_bm25.default_limit`**, the number of results the index returns before your query's `LIMIT` applies. Setting it to match your `LIMIT` stops the index from doing top-K work you discard:
 
 ```sql
 SET lakebase_bm25.default_limit TO 10;
@@ -108,7 +108,7 @@ If you change tokenization (stop words, synonyms, or the language analyzer), fol
 
 Hybrid search has no single index setting; you tune it in the query that fuses the two result lists. The two things you tune are the **candidate count** each search contributes and the **RRF constant** that weights rank positions. Fewer candidates run faster and can drop borderline matches; the RRF constant shifts how much a high rank in one list counts. The [hybrid search example](/docs/ai/lakebase-search-get-started#fuse-ranks-with-rrf) is the place to adjust both, since it owns the full query.
 
-Reranking with Jev is an optional step: it reads each candidate alongside the query and reorders by relevance, which can lift quality but adds one AI Gateway call per query. Weigh that call against your latency and cost budget, and keep the plain [RRF path](/docs/ai/lakebase-search-get-started#fuse-ranks-with-rrf) as a fallback. See [Combine results with hybrid search](/docs/ai/lakebase-search-get-started#combine-results-with-hybrid-search).
+Reranking with Jev is an optional step: it reads each candidate alongside the query and reorders by relevance, which can improve quality but adds one AI Gateway call per query. Weigh that call against your latency and cost budget, and keep the plain [RRF path](/docs/ai/lakebase-search-get-started#fuse-ranks-with-rrf) as a fallback. See [Combine results with hybrid search](/docs/ai/lakebase-search-get-started#combine-results-with-hybrid-search).
 
 ## Advanced: force a plan for a slow filtered query
 
@@ -116,9 +116,9 @@ Reranking with Jev is an optional step: it reads each candidate alongside the qu
 The techniques below are standard Postgres, not Lakebase Search settings, and they help only in specific situations. They can make the common case slower. Treat them as last resorts, test them against your own queries, and keep them only if you measure a clear win.
 </Admonition>
 
-Sometimes a filtered query picks a plan that ignores the ANN index or scans more than it needs, and no amount of index tuning fixes the plan choice itself. Two Postgres-level tricks that teams reach for in that case:
+Sometimes a filtered query picks a plan that ignores the ANN index or scans more than it needs, and no amount of index tuning fixes the plan choice itself. Two Postgres-level techniques for that case:
 
-- **Force the planner's hand.** Turning off a scan type the planner keeps choosing, with `SET enable_bitmapscan = off`, or forcing a custom plan for a parameterized query, with `SET plan_cache_mode = force_custom_plan`, can push it toward the index scan you want. These are blunt, so scope them as tightly as you can.
+- **Override the planner.** Turning off a scan type the planner keeps choosing, with `SET enable_bitmapscan = off`, or forcing a custom plan for a parameterized query, with `SET plan_cache_mode = force_custom_plan`, can push it toward the index scan you want. These are broad, so scope them as tightly as you can.
 - **One vector index per tenant.** For a multi-tenant table where every query filters to one tenant, a separate index per tenant can beat a single shared index with a tenant filter, at the cost of more indexes to build and maintain.
 
 Both depend entirely on your data and query shapes. Measure the plan before and after on your own queries before you adopt either one.
