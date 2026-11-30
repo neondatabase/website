@@ -124,10 +124,6 @@ And analytics is only one access path. Agents need search too, which used to mea
 
 That's the LTAP dream.
 
-## What's next
-
-- **Lakebase Search:** available on Neon now. The [get started guide](https://neon.com/docs/ai/lakebase-search-get-started) covers vector, keyword, and hybrid search in Lakebase Postgres.
-
 Mooncake was a community effort. Thank you to everyone who used it, and especially to our open source contributors. We've been quiet for a while because we were building LTAP. We're still around on the [Neon Discord](https://neon.com/discord).
 
 pg_mooncake is gone. Long live mooncake. 🥮
