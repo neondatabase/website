@@ -11,6 +11,8 @@ categories:
   - product
 authors:
   - pranav-aurora
+  - zhou-sun
+  - cheng-chen
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/pg-mooncake-is-gone-long-live-mooncake/cover.jpg
   alt: pg_mooncake is gone, long live mooncake
