@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-11-20T13:31:17.623Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -234,7 +234,9 @@ Retrieves the current session in Server Components, Server Actions, and API Rout
 - Automatically refreshes expired tokens
 - Returns null if no active session
 
-Session data depends on cookies, so a Server Component that calls `auth.getSession()` renders at request time. Wrap it in `<Suspense>`, as in the example. This works with and without Next.js Cache Components. Don't export `dynamic = 'force-dynamic'`, which fails the build when Cache Components is enabled.
+Session data depends on cookies, so a Server Component that calls `auth.getSession()` must render at request time. Read the session in a component wrapped in `<Suspense>`, as in the example. This works whether or not your app enables Next.js [Cache Components](https://nextjs.org/docs/app/getting-started/caching), which current `create-next-app` projects enable by default.
+
+Without `<Suspense>`, `next build` fails with a "Dynamic server usage" error. Don't fix it by exporting `dynamic = 'force-dynamic'`. With Cache Components enabled, that export fails the build with `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`.
 
 ### Returns (#returns-2)
 

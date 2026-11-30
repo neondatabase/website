@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/quickstart
-updatedOn: '2026-11-20T13:31:17.623Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -313,29 +313,7 @@ aws s3 cp s3://my-bucket/hello.txt ./downloaded.txt \
 
 ## Deploy to Vercel
 
-`neon deploy` and `neon env pull` write storage variables to your local env file only, and the [Vercel integrations](/docs/guides/vercel-overview) don't set them. Give your Vercel project its own credential, so you can revoke it without affecting your local setup. Run these commands in a project directory linked to Neon and to Vercel (`vercel link`). They use [jq](https://jqlang.org) to read the credential:
-
-```bash
-CREDENTIAL="$(neon credentials create --branch main --name vercel-production \
-  --scope storage:read --scope storage:write -o json)"
-KEY_ID="$(printf '%s' "$CREDENTIAL" | jq -r .token_id)"
-SECRET="$(printf '%s' "$CREDENTIAL" | jq -r .s3_secret_access_key)"
-
-# The credential doesn't include the endpoint or region, so pull them separately
-neon env pull --branch main --env AWS_ENDPOINT_URL_S3,AWS_REGION --file .env.storage
-ENDPOINT="$(grep '^AWS_ENDPOINT_URL_S3=' .env.storage | cut -d= -f2- | tr -d '"')"
-REGION="$(grep '^AWS_REGION=' .env.storage | cut -d= -f2- | tr -d '"')"
-rm .env.storage
-
-printf '%s' "$KEY_ID" | vercel env add AWS_ACCESS_KEY_ID --environment production --sensitive --yes
-printf '%s' "$SECRET" | vercel env add AWS_SECRET_ACCESS_KEY --environment production --sensitive --yes
-printf '%s' "$ENDPOINT" | vercel env add AWS_ENDPOINT_URL_S3 --environment production --yes
-printf '%s' "$REGION" | vercel env add AWS_REGION --environment production --yes
-```
-
-Replace `main` with the branch your production data lives on, then redeploy. Run each block once: every `neon credentials create` issues a new credential.
-
-Buckets are branch-scoped, so preview deployments that should use a different branch need their own values. Repeat the commands with that branch and `--environment preview`. Each preview deployment doesn't get its own branch's storage automatically.
+`neon deploy` and `neon env pull` write storage variables to your local env file only, and the [Vercel integrations](/docs/guides/vercel-overview) don't set them. To add them to your Vercel project from a terminal, see [Add Object Storage variables](/docs/guides/vercel-manual#add-object-storage-variables).
 
 ## Next steps
 

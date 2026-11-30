@@ -10,7 +10,7 @@ summary: >-
   monorepo, or any setup requiring direct control over branch naming, seeding, and
   migrations.
 enableTableOfContents: true
-updatedOn: '2026-11-20T12:32:58.582Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 <InfoBlock>
@@ -18,6 +18,7 @@ updatedOn: '2026-11-20T12:32:58.582Z'
 <a href="#when-to-choose-this-path">When to use manual connections over integrations</a>
 <a href="#connection-steps">How to connect using environment variables</a>
 <a href="#connect-with-the-neon-and-vercel-clis">How to connect from a terminal with the Neon and Vercel CLIs</a>
+<a href="#add-object-storage-variables">How to add Object Storage and AI Gateway variables</a>
 <a href="#cicd-based-preview-branching-github-actions">Advanced CI/CD automation options</a>
 </DocsList>
 
@@ -45,7 +46,7 @@ If you simply want Neon and Vercel with minimal setup, stick to the managed inte
 ## Prerequisites
 
 - Neon project with database (get a connection string via **Connect** in the Console, or with [`neon connection-string`](/docs/cli/connection-string))
-- Vercel project. To use the [CLI steps](#connect-with-the-neon-and-vercel-clis), link your project directory to it with `vercel link`.
+- Vercel project. To use the [CLI steps](#connect-with-the-neon-and-vercel-clis), link your project directory to it with `vercel link`. The CLI steps need Vercel CLI 64.7.0 or later, the first release where `vercel env add` accepts `--environment`.
 
 ---
 
@@ -123,6 +124,53 @@ printf '%s' "$DIRECT_URL" | vercel env add DATABASE_URL_UNPOOLED --environment p
 ```
 
 Every preview deployment shares this one branch. To give each preview deployment its own branch, use one of the [managed integrations](/docs/guides/vercel-overview) or [GitHub Actions](/docs/guides/branching-github-actions).
+
+### Add Object Storage variables
+
+The integrations don't set [Object Storage](/docs/storage/get-started) variables. Give your Vercel project its own credential, so you can revoke it without affecting your local setup. These commands use [jq](https://jqlang.org) to read the credential:
+
+```bash
+CREDENTIAL="$(neon credentials create --branch main --name vercel-production \
+  --scope storage:read --scope storage:write -o json)"
+KEY_ID="$(printf '%s' "$CREDENTIAL" | jq -r .token_id)"
+SECRET="$(printf '%s' "$CREDENTIAL" | jq -r .s3_secret_access_key)"
+
+# The credential doesn't include the endpoint or region, so pull them separately
+neon env pull --branch main --env AWS_ENDPOINT_URL_S3,AWS_REGION --file .env.storage
+ENDPOINT="$(grep '^AWS_ENDPOINT_URL_S3=' .env.storage | cut -d= -f2- | tr -d '"')"
+REGION="$(grep '^AWS_REGION=' .env.storage | cut -d= -f2- | tr -d '"')"
+rm .env.storage
+
+printf '%s' "$KEY_ID" | vercel env add AWS_ACCESS_KEY_ID --environment production --sensitive --yes
+printf '%s' "$SECRET" | vercel env add AWS_SECRET_ACCESS_KEY --environment production --sensitive --yes
+printf '%s' "$ENDPOINT" | vercel env add AWS_ENDPOINT_URL_S3 --environment production --yes
+printf '%s' "$REGION" | vercel env add AWS_REGION --environment production --yes
+```
+
+Replace `main` with the branch your production data lives on, then redeploy. Run each block once: every `neon credentials create` issues a new credential.
+
+Buckets are branch-scoped, so preview deployments that should use a different branch need their own values. Repeat the commands with that branch and `--environment preview`. Preview deployments don't get their own branch's storage automatically.
+
+These are the standard AWS variable names, so if your app also calls AWS itself, read [Using AWS services in the same app?](/docs/storage/get-started#recommended-enable-storage-with-neonts) before you add them.
+
+### Add AI Gateway variables
+
+The integrations don't set [AI Gateway](/docs/ai-gateway/get-started) variables. Give your Vercel project its own credential, so you can revoke it without affecting your local setup. These commands use [jq](https://jqlang.org) to read the credential:
+
+```bash
+TOKEN="$(neon credentials create --branch main --name vercel-production \
+  --scope ai_gateway:invoke -o json | jq -r .api_token)"
+
+# The credential doesn't include the gateway host, so pull it separately
+neon env pull --branch main --env NEON_AI_GATEWAY_BASE_URL --file .env.gateway
+BASE_URL="$(grep '^NEON_AI_GATEWAY_BASE_URL=' .env.gateway | cut -d= -f2- | tr -d '"')"
+rm .env.gateway
+
+printf '%s' "$TOKEN" | vercel env add NEON_AI_GATEWAY_TOKEN --environment production --sensitive --yes
+printf '%s' "$BASE_URL" | vercel env add NEON_AI_GATEWAY_BASE_URL --environment production --yes
+```
+
+Replace `main` with the branch you want production to use, then redeploy. Each branch has its own gateway host, so preview deployments that use another branch need that branch's values under `--environment preview`.
 
 ---
 

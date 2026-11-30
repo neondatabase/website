@@ -9,7 +9,7 @@ summary: >-
   reference when you need custom sign-up and sign-in forms. Requires Next.js
   App Router.
 enableTableOfContents: true
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/nextjs
@@ -404,7 +404,7 @@ export default function SignInForm() {
 
 Finally, create the home page and show whether the user is signed in.
 
-Reading the session reads cookies, so the part of the page that does it renders at request time inside `<Suspense>`. This works whether or not [Cache Components](https://nextjs.org/docs/app/getting-started/caching) is enabled. Current `create-next-app` projects enable it by default. Don't add `export const dynamic = 'force-dynamic'`: with Cache Components enabled, the build fails with `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`.
+Reading the session reads cookies, so the part of the page that does it renders at request time inside `<Suspense>`. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession) for why, and why not to use `force-dynamic`.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>
@@ -487,7 +487,7 @@ npm run dev
 
 Managed Better Auth only accepts requests from [trusted domains](/docs/auth/guides/configure-domains). Localhost is pre-approved, which is why sign-up works locally. Before your first deploy, add your production origin to the branch that production uses. Otherwise sign-up and sign-in fail with `Invalid origin`.
 
-In your hosting provider, set `NEON_AUTH_BASE_URL` to the Auth URL of that same branch (each branch has its own) and set a new `NEON_AUTH_COOKIE_SECRET`. The commands here do this for a Vercel project linked with `vercel link`. Then work through the [production checklist](/docs/auth/production-checklist).
+In your hosting provider, set `NEON_AUTH_BASE_URL` to the Auth URL of that same branch (each branch has its own) and set a new `NEON_AUTH_COOKIE_SECRET`. The commands here do this for a Vercel project linked with `vercel link`, and need Vercel CLI 64.7.0 or later. Then work through the [production checklist](/docs/auth/production-checklist).
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>
