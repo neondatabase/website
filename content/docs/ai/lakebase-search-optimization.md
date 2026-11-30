@@ -10,12 +10,12 @@ summary: >-
   then hand-tune only where you need to. For exact ranges and defaults, it
   links to the lakebase_vector and lakebase_text reference pages.
 enableTableOfContents: true
-updatedOn: '2026-11-30T15:15:07.048Z'
+updatedOn: '2026-11-30T15:20:08.916Z'
 ---
 
-Lakebase Search performs well on its defaults, so most projects never need to tune it. When you do, tuning is a tradeoff between three things: recall (getting the right rows back), latency (how fast the query returns), and cost (how much compute you use). For each goal, this page names the setting that matters most, which way to change it, and a concrete starting point. For exact ranges and defaults, it links to the [lakebase_vector](/docs/extensions/lakebase-vector) and [lakebase_text](/docs/extensions/lakebase-text) reference pages rather than repeating them.
+Lakebase Search performs well on its defaults, so you typically don't need to tune it. When tuning helps (for example, searches miss relevant results or run slower than you want), it trades off three things: recall (getting the right rows back), latency (how fast the query returns), and cost (how much compute you use).
 
-Set up Lakebase Search before tuning it. The [Lakebase Search](/docs/ai/lakebase-search) overview covers the architecture, and the [Get started guide](/docs/ai/lakebase-search-get-started) covers setting up a working search.
+This page covers the settings you can tune and the tradeoff each one makes. For exact ranges and defaults, it links to the [lakebase_vector](/docs/extensions/lakebase-vector) and [lakebase_text](/docs/extensions/lakebase-text) reference pages.
 
 ## At a glance
 
