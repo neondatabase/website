@@ -12,7 +12,7 @@ summary: >-
   database. Advice stashes aren't saved across compute restarts yet.
 enableTableOfContents: true
 tag: new
-updatedOn: '2026-11-29T12:57:58.284Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 Postgres usually picks a good query plan, but not always. When the planner chooses a slow plan for an important query, the usual fixes are better statistics, a new index, or a rewritten query. Postgres 19 adds a more direct option with two modules that work together:
@@ -389,6 +389,12 @@ ALTER DATABASE neondb RESET pg_stash_advice.stash_name;
 - **New branches start with no stashes.** Stash contents aren't copied to child branches.
 - **Advice can be visible to other users.** Any role can set `pg_stash_advice.stash_name`, and the PostgreSQL documentation advises assuming that advice strings may become visible to non-privileged users. Don't put sensitive information in advice strings.
 - **Stashes use shared memory.** Keep stashes small, and store advice only for the queries that need it.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={111} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 1:51, the video shows when plan advice helps, using a skewed customers-and-orders example, and how pg_stash_advice applies advice by query ID without changing application SQL.
 
 ## Resources
 

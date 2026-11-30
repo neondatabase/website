@@ -2,7 +2,7 @@
 title: "How do I add realtime updates to a Postgres app without running a separate realtime service?"
 subtitle: "Neon Realtime (public beta) runs live queries inside Lakebase Postgres, so you keep your schema, ORM, and auth, and there's no second system to mirror the database. It's enabled per branch and doesn't stop the database from scaling to zero."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: ''
@@ -60,5 +60,11 @@ Realtime is free during the beta. Compute that a live query wakes and outbound d
 </Admonition>
 
 If you need a custom protocol instead, such as typing indicators that never touch the database, you can run a WebSocket server on a [Neon Function](/docs/compute/functions/websockets) next to the same branch.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="DgdKM5SHG8M" title="Neon Realtime: live SQL queries in Postgres" />
+
+This 2-minute video adds live updates to a Kanban board with Neon Realtime: seal a query, subscribe with useLiveQuery, and turn Realtime on with one click in the Console or one CLI command.
 
 <CTA title="Add Realtime to your app" description="Enable Realtime on a branch and subscribe to your first live query." buttonText="Realtime quickstart" buttonUrl="/docs/realtime/quickstart" />
