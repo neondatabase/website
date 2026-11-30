@@ -31,7 +31,7 @@ seo:
 
 - pg_mooncake and pg_duckdb are now deprecated on Neon. Existing projects will keep working as they do today, but new projects can't install them.
 - [pg_mooncake v0.3](https://github.com/Mooncake-Labs/pg_mooncake) is out and will be driven by the community from here. It's built on [Moonlink](https://github.com/Mooncake-Labs/moonlink) and keeps a columnstore copy of your Postgres tables in [Iceberg](https://iceberg.apache.org/).
-- We've been building [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing). LTAP combines the Postgres rowstore and an Iceberg columnstore at the storage layer, without CDC-style replication, so fresh transactional data is ready for analytics right away. It's live in [Lakebase](https://neon.com/lakebase) on Databricks and is coming to Neon next.
+- [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing) enables analytics on the latest Postgres data without replication. It's a key part of [Lakebase](https://neon.com/lakebase) on the Databricks platform and will soon come to Neon.
 
 </Admonition>
 
@@ -39,7 +39,7 @@ Almost three years ago, we started Mooncake with a bet that Postgres and the [la
 
 So we built [pg_mooncake](https://neon.com/docs/extensions/pg_mooncake), a Postgres extension that brings columnstore tables to Postgres for analytics. It keeps a columnstore copy of your data with very little lag. At its core, though, it's still a replication engine, and we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication isn't the right way to bridge OLTP and OLAP (read more below).
 
-That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better. You'll be able to run fast analytics queries directly on your Postgres tables, with no lag and no replication. It's one of the key capabilities we've been building with LTAP over the last year, and we're bringing LTAP's storage foundation to Neon next. It's analytics in Postgres done right.
+That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better. Over the last year we've been building LTAP, which combines the Postgres rowstore and an Iceberg columnstore at the storage layer. Postgres keeps reading and writing pages as it always has, and the storage layer also writes that data in a columnar format that analytics engines can read directly. There's no CDC pipeline and no second copy to keep in sync, so you can run fast analytics queries on your Postgres tables as soon as the data is committed. We're bringing LTAP's storage foundation to Neon next. It's analytics in Postgres done right.
 
 ## The mooncake story
 
