@@ -5,8 +5,8 @@ createdAt: '2026-11-02T00:00:00.000Z'
 updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
-  title: 'How do I let an AI agent change my database schema safely?'
-  slug: let-ai-agent-change-database-schema-safely
+  title: 'How do I get my MCP server listed in the ChatGPT or Claude directories?'
+  slug: list-mcp-server-chatgpt-claude-directory
 nextLink:
   title: 'Is there an LLM gateway that charges provider prices and puts all model usage on one bill?'
   slug: llm-gateway-provider-prices-single-bill

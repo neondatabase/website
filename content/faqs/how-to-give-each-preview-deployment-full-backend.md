@@ -5,8 +5,8 @@ createdAt: '2026-11-02T00:00:00.000Z'
 updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
-  title: 'How do I add file uploads to a Postgres app?'
-  slug: how-to-add-file-uploads-postgres-app
+  title: 'How do I build a remote MCP server?'
+  slug: how-to-build-remote-mcp-server
 nextLink:
   title: 'How do I let other apps sign in with my app''s accounts?'
   slug: how-to-let-other-apps-sign-in-with-your-app
