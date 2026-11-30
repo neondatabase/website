@@ -310,7 +310,7 @@ SELECT cube_subset('(1,2,3),(4,5,6)', ARRAY[3]) AS subset_cube;
 
 ## Indexing `cube` data
 
-For efficient querying of `cube` data, especially on large tables, [GiST indexes](/postgresql/postgresql-indexes/postgresql-index-types#gist-indexes) are highly recommended. They can make queries faster when using operators like `&&`, `@>`, `<@`, and the distance operators.
+For efficient querying of `cube` data, especially on large tables, [GiST indexes](/postgresql/indexes/index-types#gist-indexes) are highly recommended. They can make queries faster when using operators like `&&`, `@>`, `<@`, and the distance operators.
 
 ```sql
 CREATE INDEX idx_items_location_bounds_gist ON items USING GIST (location_or_bounds);

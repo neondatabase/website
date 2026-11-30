@@ -26,7 +26,7 @@ Alternatively, you can also use the Neon API to create a branch, as described be
 
 ## Create a branch using the API
 
-Using the Neon API requires an API key. For information about how to obtain an API key for your Project, refer to [Using API keys](/docs/..//get-started/using-api-keys/).
+Using the Neon API requires an API key. For information about how to obtain an API key for your Project, refer to [Using API keys](/docs/manage/api-keys).
 
 To create a branch, use the following API method:
 
@@ -56,4 +56,4 @@ All data in the parent project when you create the branch will be available in t
 
 Future changes to the data in the parent and the branch are independent, so you can make changes to the branch without affecting the parent project.
 
-To learn more about Neon's branching feature, see [Branching](/docs/../conceptual-guides/branching).
+To learn more about Neon's branching feature, see [Branching](/docs/introduction/branching).
