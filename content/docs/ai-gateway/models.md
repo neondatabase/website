@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-11-24T01:54:06.575Z'
+updatedOn: '2026-11-30T07:55:33.158Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -66,7 +66,7 @@ See the [model catalog](/docs/ai-gateway/overview#available-models) for per-mode
 
 `gemini-3-pro-image` and `gemini-3-1-flash-image` bill each generated image as image output tokens, at a separate rate: the **Image output /M** price in the model catalog, also published as `cost.output_image` in [`/models.json`](https://neon.com/models.json). The prompt bills at the input rate, and text output, including thinking, at the output rate.
 
-The number of image tokens depends on the image size. Set it with `imageConfig.imageSize` on the [Gemini endpoint](/docs/ai-gateway/gemini). Requests that don't set it, including every chat completions request, generate a `1K` image.
+The number of image tokens depends on the image size. Set it with `imageConfig.imageSize` on the [Gemini endpoint](/docs/ai-gateway/gemini). Requests that don't set it, including every chat completions request, generate a `1K` image. For complete examples across OpenAI Responses and Gemini image models, see [Image generation](/docs/ai-gateway/image-generation).
 
 | Model                    | Image output /M | Image size     | Image tokens | Cost per image |
 | ------------------------ | --------------- | -------------- | ------------ | -------------- |
