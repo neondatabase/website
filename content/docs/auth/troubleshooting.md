@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-11-30T20:49:30.082Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -38,7 +38,7 @@ export default async function Page() {
 }
 ```
 
-This is required because `getSession()` reads cookies, which are only available at request time. See [getSession](/docs/auth/reference/nextjs-server#get-session) in the Next.js Server SDK reference.
+This is required because `getSession()` reads cookies, which are only available at request time. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession) in the Next.js Server SDK reference.
 
 ## Managed Better Auth server logging in the terminal
 
