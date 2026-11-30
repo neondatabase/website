@@ -94,7 +94,7 @@ In classic Postgres, your data lives in files on one machine, and the only way o
 
 Lakebase changes the premise. [The WAL](https://www.postgresql.org/docs/current/wal-intro.html) and data files are no longer on a single machine; they live in [separate, scalable storage](https://neon.com/docs/introduction/architecture-overview). Your data is already out, all of it, for every table. There is nothing to extract.
 
-Once that's true, a columnstore stops being a product and becomes an optimization. The storage layer was already compacting pages in the background. Now it writes them in a columnar format too. Nothing is lost in the translation, so the original pages can be rebuilt from it. Postgres keeps reading pages, and analytical engines read columns.
+So the columnstore moves into storage. The storage layer was already compacting pages in the background. Now it writes them in a columnar format too. Nothing is lost in the translation, so the original pages can be rebuilt from it. Postgres keeps reading pages, and analytical engines read columns.
 
 You don't set it up, the same way you don't set up a [checkpoint](https://www.postgresql.org/docs/current/wal-configuration.html). There is no list of tables to opt into. A query sees everything committed before it started. And our 10-row table? Tiny hot tables just stay in the page cache. The storage layer decides what's worth columnarizing. The workload that broke our CDC approach becomes a non-event.
 
