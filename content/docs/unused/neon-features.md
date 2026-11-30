@@ -37,7 +37,7 @@ Branch data the same way you branch your code.
 
 <a href="/docs/introduction/branching" description="With Neon, you can instantly branch your data in the same way that you branch your code" icon="branching">Learn about branching</a>
 
-<a href="/docs/guides/branching-pitr" description="Restore your data to a past state with database branching" icon="invert">Instant restore</a>
+<a href="/docs/postgres/backup-restore/branch-restore" description="Restore your data to a past state with database branching" icon="invert">Instant restore</a>
 
 <a href="/docs/guides/branching-test-queries" description="Use branching to test queries before running them in production" icon="queries">Test queries on a branch</a>
 
@@ -47,7 +47,7 @@ Branch data the same way you branch your code.
 
 <a href="/docs/guides/branching-github-actions" description="Automate branching with GitHub Actions" icon="split-branch">Branching with GitHub Actions</a>
 
-<a href="/docs/guides/branch-refresh" description="Refresh a development branch with the Neon API" icon="split-branch">Refresh a branch</a>
+<a href="/docs/postgres/backup-restore/branch-restore" description="Refresh a development branch with the Neon API" icon="split-branch">Refresh a branch</a>
 
 </DetailIconCards>
 
@@ -93,7 +93,7 @@ Travel back in time to view your database's history.
 
 <DetailIconCards>
 
-<a href="/docs/guides/time-travel-assist" description="Learn how to query point-in-time connections against your data's history" icon="scale-up">Learn about Time Travel</a>
+<a href="/docs/postgres/backup-restore/time-travel-assist" description="Learn how to query point-in-time connections against your data's history" icon="scale-up">Learn about Time Travel</a>
 
 <a href="/docs/guides/time-travel-tutorial" description="Use Time Travel to analyze changes made to your database over time" icon="scale-up">Time Travel tutorial</a>
 
