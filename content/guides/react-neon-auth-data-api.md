@@ -143,7 +143,7 @@ This guide uses Drizzle ORM to define **Row-Level Security (RLS)** policies decl
 Drizzle is used only for **managing the database** (migrations). The React application itself uses the **Neon JS SDK** to query data via the Data API.
 </Admonition>
 
-You'll use Drizzle ORM to define the schema for the `todos` table and to reference the Managed Better Auth tables. You'll also configure [Row-Level Security (RLS)](/postgresql/postgresql-administration/postgresql-row-level-security) policies so users can only access their own data.
+You'll use Drizzle ORM to define the schema for the `todos` table and to reference the Managed Better Auth tables. You'll also configure [Row-Level Security (RLS)](/postgresql/administration/row-level-security) policies so users can only access their own data.
 
 ### Create Drizzle config
 

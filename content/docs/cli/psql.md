@@ -19,7 +19,7 @@ If `--project-id` is omitted, the CLI resolves it from your [context file](/docs
 
 <CliUsage command="psql" />
 
-The `[branch]` is the branch name or ID. If omitted, the default branch from your context (or the project's default branch) is used. You can also use the point-in-time format `branch@timestamp` or `branch@lsn` for [time travel](/docs/guides/time-travel-assist) connections. Arguments after `--` are forwarded to `psql`.
+The `[branch]` is the branch name or ID. If omitted, the default branch from your context (or the project's default branch) is used. You can also use the point-in-time format `branch@timestamp` or `branch@lsn` for [time travel](/docs/postgres/backup-restore/time-travel-assist) connections. Arguments after `--` are forwarded to `psql`.
 
 ## Options
 

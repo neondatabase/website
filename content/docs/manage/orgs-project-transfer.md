@@ -2,17 +2,18 @@
 title: Transfer projects
 summary: >-
   Move Neon projects between organizations without changing credentials or
-  connection strings, via the Console or API. The destination organization's
-  plan must be the same tier or higher than the source.
+  connection strings, via the Console or API. When you move projects between
+  your organizations, the destination plan must be the same tier or higher than
+  the source plan.
 enableTableOfContents: true
-updatedOn: '2026-11-26T20:47:47.556Z'
+updatedOn: '2026-11-29T23:18:31.932Z'
 ---
 
 Move projects between organizations you belong to in the Neon Console or via the Neon API. You can also hand a project to a different Neon account with a claim link.
 
 Transferring a project does not change its credentials or connection string, so connected applications keep working. Billing and usage move to the destination organization, and project limits follow the destination organization's [plan](/docs/introduction/plans).
 
-Before you transfer, review [Limits and requirements](#limits-and-requirements). In particular, disconnect any project integrations first, and make sure the destination organization's plan is the same tier or higher than the source organization's. Projects can't be transferred into or out of [Vercel-managed organizations](/docs/guides/vercel-managed-integration).
+Before you transfer, review [Limits and requirements](#limits-and-requirements). In particular, disconnect any project integrations first, and, when you transfer between your organizations, make sure the destination organization's plan is the same tier or higher than the source organization's. Projects can't be transferred into or out of [Vercel-managed organizations](/docs/guides/vercel-managed-integration).
 
 ## Ways to transfer
 
@@ -77,6 +78,8 @@ Where:
 
 A `200` response with an empty object (`{}`) means the transfer succeeded. A `406` (plan or capacity) or `422` (active integrations) means it failed. To resolve it, see [Limits and requirements](#limits-and-requirements).
 
+A `404` means you aren't a member of the destination organization, or the key you used can't act on the source organization. An organization API key can only act on its own organization, so it gets a `404` for both the source and destination.
+
 An empty `project_ids` array, or more than 400 IDs, returns a `400` before any project moves.
 
 For the full request and response schema, see the [API reference](/docs/reference/api/organizations/transfer-projects-from-org-to-org).
@@ -91,7 +94,7 @@ As an alternative, to hand a project to a different Neon account, create a claim
 
 - Transfer up to **200** projects at a time in the Console, or **400** via the API.
 - Destination organization must have capacity for the projects under its [plan](/docs/introduction/plans) (for example, project count limits).
-- Destination organization plan must be the **same tier or higher** than the source organization plan (for example, Launch to Scale works; Scale to Launch does not). This is a plan-level check, independent of the project's settings.
+- For transfers between your organizations, the destination plan must be the **same tier or higher** than the source plan (for example, Launch to Scale works; Scale to Launch does not). This is a plan-level check, independent of the project's settings. Claim links don't apply this check. They check the project's settings against the destination plan instead.
 - Requires **Admin** in the source organization, since transferring a project out of an organization is Admin-only. In the destination organization you need any role that can create projects: **Admin**, **Editor**, or **Viewer**. Collaborators can't receive transfers. See [User permissions](/docs/manage/user-permissions).
 - Disconnect project integrations before you transfer. Open the project's **Integrations** page and remove any added integrations (for example, GitHub or Vercel). See [Manage integrations](/docs/manage/integrations).
 - [Vercel-managed organizations](/docs/guides/vercel-managed-integration) can't be the source or destination of a transfer. This restriction applies to the whole organization, not to individual projects. Removing a project's integrations on its [Integrations](/docs/guides/integrations) page, or disconnecting its database from Vercel, doesn't make the project transferable. To move data out of a Vercel-managed organization, [migrate it to a new project](/docs/guides/vercel-managed-integration#move-a-database-to-a-neon-managed-organization).
@@ -99,7 +102,7 @@ As an alternative, to hand a project to a different Neon account, create a claim
 
 If a transfer fails:
 
-- **Plan or capacity** (API `406`): the destination organization has a lower plan than the source, no free project slots, or doesn't allow a project's region. Upgrade the destination organization, free up slots, or choose a different organization.
+- **Plan or capacity** (API `406`): the destination organization has a lower plan than the source, no free project slots, or doesn't allow a project's region. A project's settings can also exceed the destination plan's limits. For example, a history window longer than 6 hours fails on a Free organization. Upgrade the destination organization, change the project's settings, free up slots, or choose a different organization.
 - **Integrations** (API `422`): one or more projects still have active integrations (for example, GitHub or Vercel). Remove them and retry.
 
 <NeedHelp/>

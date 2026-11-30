@@ -602,4 +602,4 @@ There are other packages and tools available to help you build multi-tenant appl
 
 - [Laravel documentation](https://laravel.com/docs)
 - [stancl/tenancy documentation](https://tenancyforlaravel.com/)
-- [Neon documentation](/docs/)
+- [Neon documentation](/docs)

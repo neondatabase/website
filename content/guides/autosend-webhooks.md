@@ -4,7 +4,7 @@ subtitle: Receive AutoSend delivery, bounce, spam, and unsubscribe events in a N
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-27T00:00:00.000Z'
-updatedOn: '2026-11-27T05:28:08.327Z'
+updatedOn: '2026-11-29T11:02:09.358Z'
 ---
 
 [AutoSend](https://autosend.com) can send a [webhook](https://docs.autosend.com/others/webhooks/introduction) when an email is delivered, bounces, or is reported as spam, when a recipient unsubscribes, and when a contact changes. In this guide, you'll receive those webhooks in a [Neon Function](/docs/compute/functions/overview) and write each one to Postgres. With the events in your database, you can join email outcomes with your own users and stop emailing addresses that bounce or complain.
@@ -278,7 +278,7 @@ Each Neon branch has its own database and its own function URLs, so you can test
 Create a branch and switch to it. The CLI pulls the branch's `DATABASE_URL` into your local env file:
 
 ```bash
-neon branches create --name preview/autosend-webhooks
+neon branches create --name preview/autosend-webhooks --no-secrets
 neon checkout preview/autosend-webhooks
 ```
 
@@ -310,9 +310,11 @@ Send a test event to the branch webhook with the Resend Webhook API. The row app
 When you're done, delete the branch webhook in AutoSend, or with `DELETE /v1/webhooks/<webhook-id>`. Then switch back to your production branch and delete the test branch, which also deletes its copy of `autosend_events`:
 
 ```bash
-neon checkout production
+neon checkout main
 neon branches delete preview/autosend-webhooks
 ```
+
+If you created the project in the Neon Console, its default branch is `production`, so run `neon checkout production` instead.
 
 `neon checkout` pulls the production `DATABASE_URL` back into your local env file. Set `AUTOSEND_WEBHOOK_SECRET` in `.env.local` back to your production webhook's secret before you deploy to production again.
 
