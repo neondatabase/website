@@ -4,7 +4,7 @@ updatedOn: '2026-11-26T19:22:59.526Z'
 
 # Docs
 
-Welcome to Neon docs! This folder contains the source code of the [Neon docs](/docs/).
+Welcome to Neon docs! This folder contains the source code of the [Neon docs](/docs).
 
 ## Basic information
 

@@ -154,7 +154,7 @@ Here's the step-by-step workflow for testing an RLS change with a Neon branch:
 
 ## Create a branch from production
 
-Use the [Neon CLI](/docs/reference/cli-branches) to branch off your production database.
+Use the [Neon CLI](/docs/cli/branches) to branch off your production database.
 
 ```bash
 neon branches create --name pr-1234 --parent production
@@ -162,7 +162,7 @@ neon branches create --name pr-1234 --parent production
 
 ## Get a restricted connection string
 
-Grab a [connection string](/docs/reference/cli-connection-string) for the `app_user` role, not the owner. Add `--pooled` so you test through the same pooled endpoint your app uses.
+Grab a [connection string](/docs/cli/connection-string) for the `app_user` role, not the owner. Add `--pooled` so you test through the same pooled endpoint your app uses.
 
 ```bash
 neon connection-string pr-1234 --role-name app_user --database-name dbname --pooled
