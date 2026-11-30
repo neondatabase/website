@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: 'How do I give each preview deployment its own database, file storage, auth, and API endpoints?'
   slug: how-to-give-each-preview-deployment-full-backend
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-11-30T14:57:29.105Z'
 ---
 
 A remote MCP server is a web service that AI apps like ChatGPT, Claude, and Cursor call over the internet. It needs three things: a public HTTPS URL that speaks the MCP [Streamable HTTP transport](https://modelcontextprotocol.io/specification/latest/basic/transports), tools with clear names, schemas, and annotations, and OAuth sign-in if the tools touch a user's account ([MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)). ChatGPT and Claude both connect to remote servers from their own cloud, so `localhost` won't work ([ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt), [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).
@@ -33,6 +33,12 @@ If your server doesn't need per-user sign-in, start from the [`mcp-postgres` fun
 - ChatGPT's custom MCP servers are limited by plan: Business and Enterprise/Edu get full support, including write tools ([OpenAI Help Center](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)). Claude's custom connectors are available on every plan, with one on Free ([Claude Help Center](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).
 
 Not sure you need a remote server at all? See [Local or remote MCP server: which do I need?](/faqs/local-vs-remote-mcp-server)
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" title="Every app needs an MCP server: here's how to build one" />
+
+This 15-minute video builds the mcp/place server end to end: installing the Neon agent skills, turning on Managed Better Auth and its OAuth provider, having a coding agent build the server on Neon Functions, testing it with MCPJam and Manufact, and connecting it to ChatGPT.
 
 ## Learn more
 

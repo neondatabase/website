@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: 'How do I create a new database in my Neon project?'
   slug: create-new-database-neon-project
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-11-30T14:57:29.105Z'
 ---
 
 Add it from **Plugins** on ChatGPT's website. You no longer need to turn on Developer Mode first ([OpenAI Help Center](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)):
@@ -37,6 +37,12 @@ Full MCP support, including write actions, is available on ChatGPT Business and 
 ## Build the server first
 
 If you don't have a server yet, the guide [Build an MCP server for your app](/guides/mcp-server-neon-functions) builds one on a [Neon Function](/docs/compute/functions/overview), protects it with [Managed Better Auth](/docs/auth/overview), and ends with ChatGPT painting squares on a live grid. To connect the same server to Claude, add it as a custom connector under **Customize** > **Connectors**, which works on every Claude plan ([Claude Help Center](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)).
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" start={856} title="Every app needs an MCP server: here's how to build one" />
+
+From 14:16, the video adds the mcp/place server under Plugins in ChatGPT, completes the OAuth sign-in, and asks ChatGPT to paint two squares.
 
 ## Learn more
 

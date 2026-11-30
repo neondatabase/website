@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: 'How do I migrate from Electric to Neon Realtime?'
   slug: migrate-from-electric-sql
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-11-30T14:57:29.105Z'
 ---
 
 Tool annotations are optional fields on an MCP tool that describe its behavior to the client. The MCP spec defines five, and treats all of them as hints, not guarantees ([MCP schema](https://modelcontextprotocol.io/specification/latest/schema#toolannotations)):
@@ -61,6 +61,12 @@ server.registerTool(
 ```
 
 Annotations don't replace security. Clients must treat them as untrusted unless they trust the server ([MCP tools](https://modelcontextprotocol.io/specification/latest/server/tools)), and your server still has to check the user's token and scope every query. To check a server against both stores before you submit, see [How do I test an MCP server across ChatGPT, Claude, and Cursor?](/faqs/test-mcp-server-chatgpt-claude-cursor)
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" start={783} title="Every app needs an MCP server: here's how to build one" />
+
+From 13:03, the video adds annotations to the paint_square tool and explains each one: readOnlyHint is false and destructiveHint is true because the tool overwrites a square, idempotentHint is true because repeating a call gives the same result, and openWorldHint is true because the canvas is public.
 
 ## Learn more
 

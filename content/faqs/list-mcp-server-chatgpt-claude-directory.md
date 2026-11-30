@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: 'How do I build a live dashboard on Postgres without polling the database?'
   slug: live-dashboard-postgres-without-polling
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-11-30T14:57:29.105Z'
 ---
 
 Both directories accept remote MCP servers, and both check the same basics before review: a production HTTPS URL, OAuth for tools that act on a user's account, accurate tool annotations, and a server you've already tested in their client. Each also asks for listing materials and runs its own review.
@@ -40,6 +40,12 @@ Anyone on a paid Claude plan can submit from Claude's developer portal by choosi
 [Manufact](https://manufact.com) runs a checklist of ChatGPT and Claude store requirements against your server. The first run of the [mcp/place demo](/guides/mcp-server-neon-functions#check-plugin-store-requirements-with-manufact) scored 88 out of 100 because its one tool had no annotations, and it passed after the annotations were added. For the rest of the testing path, see [How do I test an MCP server across ChatGPT, Claude, and Cursor?](/faqs/test-mcp-server-chatgpt-claude-cursor)
 
 On Neon, the server runs as a [Neon Function](/docs/compute/functions/overview) on a public HTTPS URL, [Managed Better Auth](/docs/auth/guides/plugins/oauth-provider) provides OAuth, and you can serve it from your own domain with a [custom domain](/docs/compute/functions/custom-domains), which helps with OpenAI's domain verification and Claude's check that the server's domain matches your service.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" start={783} title="Every app needs an MCP server: here's how to build one" />
+
+From 13:03, the video adds the tool annotations that Manufact's checklist flagged as missing for both plugin stores, then reruns the checklist until everything passes.
 
 ## Learn more
 

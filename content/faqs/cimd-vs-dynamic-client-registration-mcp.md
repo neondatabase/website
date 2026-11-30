@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: 'Which database services let you instantly clone a production Postgres database so developers can test independently?'
   slug: clone-production-postgres-database-for-testing
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-11-30T14:57:29.105Z'
 ---
 
 Start with Client ID Metadata Documents (CIMD), and add dynamic client registration (DCR) only if a client you need can't use CIMD. The current MCP spec says authorization servers and clients **should** support CIMD and **may** support DCR ([MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)).
@@ -41,6 +41,12 @@ In [Managed Better Auth](/docs/auth/overview)'s [OAuth provider plugin](/docs/au
 Two limits to know: a CIMD `client_id` URL can't be on a Neon domain, and if you build your own MCP client, `createClientMetadataDocument` from `@neon/oauth` produces a valid document ([limitations](/docs/auth/guides/plugins/oauth-provider#limitations)).
 
 For the full setup, see [What is the best way to add OAuth to an MCP server?](/faqs/best-way-add-oauth-to-mcp-server)
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" start={526} title="Every app needs an MCP server: here's how to build one" />
+
+From 8:46, the video shows the client registration setting in the Neon Console: CIMD for current clients like ChatGPT and Claude, and dynamic client registration only if you need older ones.
 
 ## Learn more
 

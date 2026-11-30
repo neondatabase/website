@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: 'How do I test cron jobs in staging or a preview environment without running them twice against production?'
   slug: test-scheduled-jobs-preview-branch-without-double-running
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-11-30T14:57:29.105Z'
 ---
 
 Test in layers, from the protocol up to the real clients. That way a failure tells you where the problem is: your server, your OAuth setup, one client's quirks, or a store requirement.
@@ -48,6 +48,12 @@ Sign in as two different users. Have user B call a tool with the ID of user A's 
 ## Test on a branch, not production
 
 On Neon, run all of this against a [branch](/docs/introduction/branching). Each branch has its own copy of your data, its own users and OAuth settings, and its own function URL, so test sign-ins and writes don't touch production. Tokens from one branch don't work on another ([Branching authentication](/docs/auth/branching-authentication)).
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" start={610} title="Every app needs an MCP server: here's how to build one" />
+
+From 10:10, the video tests the mcp/place server in layers: MCP Inspector and mcporter for the protocol, MCPJam to run the tool in Claude, GPT, and Cursor side by side, and Manufact's publishing checklist.
 
 ## Learn more
 

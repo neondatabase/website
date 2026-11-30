@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: 'How do I get my MCP server listed in the ChatGPT or Claude directories?'
   slug: list-mcp-server-chatgpt-claude-directory
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-11-30T14:57:29.105Z'
 ---
 
 Build an MCP server for your app and protect it with OAuth. That's how ChatGPT and Claude act as a signed-in user: the user signs in to your app and approves the agent, the agent receives an access token issued for that user, and it sends the token with every tool call. Your server checks the token and uses its `sub` claim, the user's ID, to decide whose data a tool can touch ([MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)).
@@ -40,6 +40,12 @@ Signing the user in is only half of it. Each tool must filter by the token's use
 - The OAuth provider plugin and `@neon/oauth` are in beta.
 - Every token is issued for a signed-in user. There's no `client_credentials` grant for machine-to-machine access ([limitations](/docs/auth/guides/plugins/oauth-provider#limitations)).
 - In ChatGPT, adding a custom MCP server with write tools requires a Business or Enterprise/Edu workspace; Pro can connect with read and fetch permissions only ([OpenAI Help Center](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)). Claude's custom connectors work on every plan ([Claude Help Center](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" start={280} title="Every app needs an MCP server: here's how to build one" />
+
+From 4:40, the video explains how OAuth lets an agent act for one user: on the first request, the user signs in and approves the agent, and the agent gets an access token it sends with every later call.
 
 ## Learn more
 
