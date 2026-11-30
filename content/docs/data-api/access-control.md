@@ -11,7 +11,7 @@ summary: >-
   configure GRANT statements, enable RLS, and write per-row policies with
   `auth.user_id()`, which extracts the `sub` claim from the request JWT.
 enableTableOfContents: true
-updatedOn: '2026-09-14T11:31:53.481Z'
+updatedOn: '2026-11-28T14:52:46.851Z'
 ---
 
 <InfoBlock>
@@ -186,3 +186,7 @@ CREATE TABLE posts (
     ```
 
 Now, even though the `authenticated` role has `SELECT` permission on the table, the database will only return rows where the `user_id` column matches the ID in the user's token.
+
+<Admonition type="warning" title="Don't allow a missing user in a policy">
+`auth.user_id()` returns `NULL` when the request's token has no `sub` claim, for example an anonymous request. A policy that allows that case, such as `USING (auth.user_id() IS NULL OR auth.user_id() = user_id)`, returns every row in the table to those requests. Compare `user_id` to `auth.user_id()` directly, as in the policy above: the comparison is never true for `NULL`, so a request without a user sees no rows.
+</Admonition>

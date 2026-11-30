@@ -36,6 +36,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/auth0.svg',
     darkIconPath: null,
   },
+  autosend: {
+    name: 'autosend',
+    lightIconPath: '/images/technology-logos/autosend.svg',
+    darkIconPath: '/images/technology-logos/autosend-dark.svg',
+  },
   'aws-lambda': {
     name: 'aws-lambda',
     lightIconPath: '/images/technology-logos/aws-lambda.svg',
@@ -156,6 +161,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/datadog.svg',
     darkIconPath: '/images/technology-logos/datadog-dark.svg',
   },
+  'dbconvert-streams': {
+    name: 'dbconvert-streams',
+    lightIconPath: '/images/technology-logos/dbconvert-streams.svg',
+    darkIconPath: null,
+  },
   decodable: {
     name: 'decodable',
     lightIconPath: '/images/technology-logos/decodable.svg',
@@ -225,6 +235,11 @@ const ICONS_CONFIG = {
     name: 'fivetran',
     lightIconPath: '/images/technology-logos/fivetran.svg',
     darkIconPath: null,
+  },
+  fly: {
+    name: 'fly',
+    lightIconPath: '/images/technology-logos/fly.svg',
+    darkIconPath: '/images/technology-logos/fly-dark.svg',
   },
   flyway: {
     name: 'flyway',
@@ -360,6 +375,11 @@ const ICONS_CONFIG = {
     name: 'liquibase',
     lightIconPath: '/images/technology-logos/liquibase.svg',
     darkIconPath: '/images/technology-logos/liquibase-dark.svg',
+  },
+  loops: {
+    name: 'loops',
+    lightIconPath: '/images/technology-logos/loops.svg',
+    darkIconPath: null,
   },
   mastra: {
     name: 'mastra',

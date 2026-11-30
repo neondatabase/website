@@ -10,7 +10,7 @@ summary: >-
   RFC 3339 timestamp up to 30 days in the future. Schema-only branch creation
   via init_source=schema-only is in beta.
 enableTableOfContents: true
-updatedOn: '2026-10-14T11:21:37.306Z'
+updatedOn: '2026-11-10T14:15:06.000Z'
 ---
 
 The examples in this guide demonstrate creating, viewing, and deleting branches using the Neon API. For other branch-related API methods, refer to the [Neon API Reference](/docs/reference/api).
@@ -247,7 +247,7 @@ To revert changes or recover lost data, you can use the branch restore endpoint 
 POST /projects/{project_id}/branches/{branch_id_to_restore}/restore
 ```
 
-For details on how to use this endpoint to restore a branch to its own or another branch's history, restore a branch to the head of its parent, and other restore options, see [Instant restore using the API](/docs/introduction/branch-restore#how-to-use-instant-restore).
+For details on how to use this endpoint to restore a branch to its own or another branch's history, restore a branch to the head of its parent, and other restore options, see [Instant restore using the API](/docs/postgres/backup-restore/branch-restore#how-to-use-instant-restore).
 
 ## Creating a schema-only branch using the API
 

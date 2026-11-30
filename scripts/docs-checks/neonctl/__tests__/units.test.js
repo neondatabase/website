@@ -47,6 +47,33 @@ describe('tokenize', () => {
     expect(tokenize('foo "a b" \'c d\' bar')).toEqual(['foo', 'a b', 'c d', 'bar']);
   });
 
+  it('stops at an unquoted shell operator', () => {
+    expect(tokenize("connection-string main --pooled | sed -E 's#a#b#'")).toEqual([
+      'connection-string',
+      'main',
+      '--pooled',
+    ]);
+    expect(tokenize('branches list -o json|jq -r .name')).toEqual([
+      'branches',
+      'list',
+      '-o',
+      'json',
+    ]);
+    expect(tokenize('projects list && echo done')).toEqual(['projects', 'list']);
+    expect(tokenize('env pull ; cat .env')).toEqual(['env', 'pull']);
+    expect(tokenize('branches list > out.txt')).toEqual(['branches', 'list']);
+    expect(tokenize('branches list 2>&1')).toEqual(['branches', 'list']);
+    expect(tokenize('branches get <branch> > out.txt')).toEqual(['branches', 'get', '<branch>']);
+  });
+
+  it('keeps shell operators inside quotes', () => {
+    expect(tokenize('connection-string "a|b" \'c;d\'')).toEqual([
+      'connection-string',
+      'a|b',
+      'c;d',
+    ]);
+  });
+
   it('keeps placeholders intact', () => {
     expect(tokenize('branches create --project-id <project-id> --name ${NAME}')).toEqual([
       'branches',
@@ -524,6 +551,50 @@ describe('parseCommandFile: enum-member arrays and template-literal consts', () 
   });
 });
 
+describe('parseCommandFile: .slice() and .at() on const string arrays in describes', () => {
+  const sourceFor = (noteExpr) => `
+    import type yargs from "yargs";
+    const NO_SHARED = ["microsoft", "apple", "discord"] as const;
+    const NOTE = \`${noteExpr} always need your own credentials\`;
+    export const command = "auth";
+    export const describe = "Manage auth";
+    export const builder = (argv: yargs.Argv) =>
+      argv.options({ "client-id": { describe: \`Client ID; \${NOTE}.\`, type: "string" } });
+  `;
+
+  it('resolves the list-with-"and" note built in neon_auth.ts at 9.5.0', () => {
+    // 9.4.0 built this note with NO_SHARED.join(" and "); 9.5.0 builds it with
+    // .slice(0, -1).join(", ") and .at(-1). Without .slice()/.at() support the
+    // whole describe was dropped and the coverage test failed.
+    const note = '${NO_SHARED.slice(0, -1).join(", ")} and ${NO_SHARED.at(-1)}';
+    const parsed = parseCommandFile(writeTempSource(sourceFor(note)), new Map());
+    expect(parsed.options['client-id'].describe).toBe(
+      'Client ID; microsoft, apple and discord always need your own credentials.'
+    );
+  });
+
+  it('handles a one-argument slice and a positive .at() index', () => {
+    const note = '${NO_SHARED.slice(1).join("/")} ${NO_SHARED.at(0)}';
+    const parsed = parseCommandFile(writeTempSource(sourceFor(note)), new Map());
+    expect(parsed.options['client-id'].describe).toBe(
+      'Client ID; apple/discord microsoft always need your own credentials.'
+    );
+  });
+
+  it('still drops the describe when an argument or the array is unresolvable', () => {
+    // A wrong describe is worse than a dropped one: the coverage test only
+    // catches the drop.
+    for (const note of [
+      '${NO_SHARED.slice(0, someVar).join(", ")}',
+      '${UNKNOWN.slice(0, -1).join(", ")}',
+      '${NO_SHARED.at(9)}',
+    ]) {
+      const parsed = parseCommandFile(writeTempSource(sourceFor(note)), new Map());
+      expect(parsed.options['client-id'].describe).toBeUndefined();
+    }
+  });
+});
+
 describe('parseCommandFile: curried builderFor(usage) builders', () => {
   // neon-pkgs #1022 changed databases, roles, psql, connection-string, and
   // computes to export `builderFor(usage)` so postgres.ts can re-mount them.
@@ -712,5 +783,53 @@ describe('parseCommandFile: shorthand describe from an option factory', () => {
     `);
     const parsed = parseCommandFile(file, new Map());
     expect(parsed.commands.update.options.role.describe).toBeUndefined();
+  });
+});
+
+describe('parseCommandFile: const positional specs and Object.keys choices', () => {
+  it('resolves a positional spec held in a module const (like docs.ts)', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      export const command = "docs [query]";
+      export const describe = "Search";
+      const QUERY_POSITIONAL = { describe: "What to search for", type: "string" } as const;
+      export const builder = (argv: yargs.Argv) =>
+        argv
+          .positional("query", QUERY_POSITIONAL)
+          .command("search <query>", "Search", (yargs) =>
+            yargs.positional("query", QUERY_POSITIONAL),
+          );
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.positionals[0]).toMatchObject({
+      name: 'query',
+      describe: 'What to search for',
+      type: 'string',
+    });
+    expect(parsed.commands.search.positionals[0]).toMatchObject({
+      name: 'query',
+      required: true,
+      describe: 'What to search for',
+      type: 'string',
+    });
+  });
+
+  it('resolves choices built with Object.keys({...}) (like logs.ts LOG_SOURCES)', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      export const command = "logs";
+      export const describe = "Logs";
+      const LOG_SOURCES = Object.keys({
+        function: true,
+        storage: true,
+        "neon_auth": true,
+      } satisfies Record<string, true>) as readonly string[];
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({
+          source: { describe: "Source", type: "string", choices: LOG_SOURCES },
+        });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.source.choices).toEqual(['function', 'storage', 'neon_auth']);
   });
 });

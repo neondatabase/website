@@ -4,8 +4,7 @@ subtitle: >-
   Control how long Neon keeps change history for instant restore, Time Travel,
   and branching from past states
 summary: >-
-  The history window is a per-project setting (Console: Settings → Instant
-  restore) that controls how far back Neon retains WAL records for instant
+  The history window is a per-project setting (Console: Settings → Postgres) that controls how far back Neon retains WAL records for instant
   restore, Time Travel queries, and branching from past states. Free plans cap
   retention at 6 hours (1 GB), Launch plans allow up to 7 days, and Scale
   plans allow up to 30 days. Retained WAL is billed as History storage at
@@ -18,7 +17,7 @@ redirectFrom:
   - /docs/introduction/history-window
   - /docs/introduction/history-retention
   - /docs/manage/history-window
-updatedOn: '2026-08-24T17:32:35.016Z'
+updatedOn: '2026-11-29T15:01:13.613Z'
 ---
 
 **Instant restore** is Neon's point-in-time recovery feature: you can roll a root branch's database timeline back to an earlier state without copying the whole database. Instant restore (and Time Travel queries, branching from past states, and snapshots) rely on Neon retaining a **history** of changes. The **history window** is the Console control—on **Settings → Postgres**—that sets how long that change history is kept, which defines how far back instant restore and the other features can reach.
