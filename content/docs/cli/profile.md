@@ -9,7 +9,7 @@ summary: >-
 redirectFrom:
   - /docs/cli/profiles
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-11-30T22:10:54.457Z'
 ---
 
 A profile is a pointer to a credentials file, so one machine can hold logins for several Neon accounts and pick between them per command.
@@ -126,7 +126,7 @@ Pass `-o json` to also get two more fields: `file`, which reports whether the cr
 
 ## neon profile rotate-key (#rotate-key)
 
-Mints a fresh API key for a profile, at the same scope, and revokes the one it replaces. Anything using the old key stops working immediately.
+Mints a fresh API key for a profile, at the same scope, and revokes the one it replaces. Anything using the old key stops working immediately. If you supplied the old key with `--api-key` rather than letting the CLI mint it, the CLI can't identify it, so it stays live and the command warns you. Find it with [`neon api-keys list`](/docs/cli/api-keys#list) and revoke it with [`neon api-keys revoke`](/docs/cli/api-keys#revoke).
 
 <CliUsage command="profile rotate-key" />
 
@@ -146,7 +146,7 @@ The `rotate-key` error names the exact command to run for the profile's scope.
 
 ## neon profile remove (#remove)
 
-Revokes the profile's token, then removes the profile. Anything using that token stops working immediately.
+Revokes the profile's token, then removes the profile. Anything using that token stops working immediately. An API key you supplied with `--api-key` isn't revoked: the command warns that it stays live, and you revoke it with [`neon api-keys revoke`](/docs/cli/api-keys#revoke).
 
 Pass `--yes` to skip the confirmation prompt. In CI, a removal without `--yes` is refused rather than assumed.
 
