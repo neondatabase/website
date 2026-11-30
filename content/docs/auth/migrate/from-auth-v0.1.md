@@ -10,7 +10,7 @@ summary: >-
   API route and middleware changes, the updated `getSession()` return format,
   and a complete migration checklist.
 enableTableOfContents: true
-updatedOn: '2026-07-15T00:08:00.682Z'
+updatedOn: '2026-11-30T21:05:49.521Z'
 ---
 
 This guide helps you migrate from Managed Better Auth SDK v0.1.x to v0.2.x, which introduces a unified API and performance improvements through session caching.
@@ -352,9 +352,9 @@ You need to add `NEON_AUTH_COOKIE_SECRET` to your environment variables:
 NEON_AUTH_COOKIE_SECRET=$(openssl rand -base64 32)
 ```
 
-### Error: "Server Component functions should be marked with 'force-dynamic'"
+### Error: "Dynamic server usage"
 
-Add this to any server component that uses auth methods:
+If `next build` fails with a "Dynamic server usage" error on a page that uses auth methods, add this to the server component. See [Missing force-dynamic on server components](/docs/auth/troubleshooting#missing-force-dynamic-on-server-components).
 
 ```typescript
 export const dynamic = 'force-dynamic';
