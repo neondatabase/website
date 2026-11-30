@@ -31,9 +31,9 @@ First, the news: we are deprecating [pg_mooncake](https://neon.com/docs/extensio
 
 pg_mooncake itself is not going away. [pg_mooncake v0.3](https://github.com/Mooncake-Labs/pg_mooncake), powered by [Moonlink](https://github.com/Mooncake-Labs/moonlink), is live, and it will be community driven from here. Give it a try. It's a great way to get started with analytics on Postgres: pick a Postgres table, query its [Iceberg](https://iceberg.apache.org/) mirror, and see changes in under a second.
 
-The bigger story: Postgres plus the [lakehouse](https://www.databricks.com/glossary/data-lakehouse) is the data stack for the next generation of apps, and the goal is a data platform that feels like one system. We learned the hard way that a [CDC](https://www.databricks.com/glossary/change-data-capture) pipeline between the two can't get there. So we're building [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage), which joins Postgres and the lakehouse at the storage layer. It's live in [Lakebase](https://neon.com/lakebase) on Databricks today and comes to Neon next.
+Now the longer story. Mooncake was the right direction: Postgres plus the [lakehouse](https://www.databricks.com/glossary/data-lakehouse) is the data stack for the next generation of apps and agents. But we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication between the two isn't the right approach. It [builds a second database](https://www.databricks.com/blog/dispelling-ltap-myths), with a pipeline that always has to keep up.
 
-Now, the longer story: what Mooncake taught us about [HTAP](https://en.wikipedia.org/wiki/Hybrid_transactional/analytical_processing) and CDC, and why we ended up putting the columnstore in the storage layer.
+Below is what building Mooncake, and a decade of trying to connect OLTP and OLAP, taught us. It led us to [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing): a single table that serves both transactional and analytical workloads without compromise. LTAP is live in [Lakebase](https://neon.com/lakebase) on Databricks and is coming soon to Neon.
 
 ## The mooncake story
 
