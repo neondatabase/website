@@ -6,7 +6,7 @@ summary: >-
   PDFs are supported across Chat Completions, Anthropic Messages, Gemini, and
   the Responses API. Audio input is supported on Gemini models only.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:42:53.759Z'
+updatedOn: '2026-11-30T12:43:20.782Z'
 ---
 
 Neon AI Gateway supports images, PDFs, and audio as inputs alongside text. You can send images for visual analysis, PDFs for document extraction, or audio files for transcription.
@@ -808,7 +808,5 @@ Base64 adds about a third to the file size, so a 24 MiB file becomes a 32 MiB bo
 - **Audio.** Split long recordings into chunks under the cap, transcribe each chunk, and merge the segments. Keep a small overlap between chunks so a word split at the boundary still lands in one of them.
 
 If a request fails, check the body size after base64 encoding.
-
-## Next steps
 
 <NeedHelp/>
