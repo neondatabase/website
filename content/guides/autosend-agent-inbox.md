@@ -4,7 +4,7 @@ subtitle: Receive email on an AutoSend address, store each conversation in Lakeb
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-28T00:00:00.000Z'
-updatedOn: '2026-11-28T10:21:06.728Z'
+updatedOn: '2026-11-29T11:02:09.358Z'
 ---
 
 Email remains one of the main channels between businesses and their customers. Gartner predicts that by 2029, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290" target="_blank" rel="nofollow noopener noreferrer">agentic AI will resolve 80% of common customer service issues without human intervention</a>. To answer those requests, an AI agent needs an email address that it can receive messages on and reply from.
@@ -15,6 +15,8 @@ Email remains one of the main channels between businesses and their customers. G
 - [Object Storage](/docs/storage/overview) that stores the attachments of each email.
 - [AI Gateway](/docs/ai-gateway/overview) that writes the answer from the conversation history.
 - Lakebase Postgres that stores the agents, conversations, and messages.
+
+The webhook signature check and the branch workflow are the same ones [Store AutoSend webhook events in Neon](/guides/autosend-webhooks) uses for sending events, such as deliveries and bounces.
 
 ## Prerequisites
 
@@ -499,6 +501,8 @@ curl -s -X DELETE "https://api.autosend.com/v1/webhooks/$(jq -r .data.webhook.id
 neon checkout main
 neon branches delete preview/agent-inbox
 ```
+
+If you created the project in the Neon Console, its default branch is `production`, so run `neon checkout production` instead.
 
 `neon checkout` pulls the production `DATABASE_URL` back into `.env.local`. Put the production webhook's secret back before you deploy to production again:
 
