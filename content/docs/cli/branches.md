@@ -248,7 +248,7 @@ Create an instant restore branch by specifying the `--parent` option with a time
 neon branches create --name data_recovery --parent 2023-07-11T10:00:00Z
 ```
 
-The timestamp must be in RFC 3339 format (this [timestamp converter](https://it-tools.tech/date-converter) can help). For more about instant restore, see [Instant restore](/docs/guides/branch-restore).
+The timestamp must be in RFC 3339 format (this [timestamp converter](https://it-tools.tech/date-converter) can help). For more about instant restore, see [Instant restore](/docs/postgres/backup-restore/branch-restore).
 
 Create a branch and connect to it with `psql` immediately. Arguments after `--` are passed through to psql, so you can run an `.sql` file or a query on creation:
 
