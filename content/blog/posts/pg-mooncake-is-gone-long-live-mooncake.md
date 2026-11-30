@@ -29,17 +29,19 @@ seo:
 
 <Admonition type="note" title="TL;DR">
 
-- **pg_mooncake and pg_duckdb on Neon:** existing projects keep working as they do today. New projects can't install either extension.
-- **The pg_mooncake code:** open source and community driven. [pg_mooncake v0.3](https://github.com/Mooncake-Labs/pg_mooncake), powered by Moonlink, is in the pg_mooncake repo, and [Moonlink](https://github.com/Mooncake-Labs/moonlink) has its own repo.
-- **LTAP:** live in [Lakebase](https://neon.com/lakebase) on Databricks today, and coming to Neon next. We'll announce it in the [Neon changelog](https://neon.com/docs/changelog) when it's available.
+- pg_mooncake and pg_duckdb are deprecated on Neon. Existing projects keep working as they do today, and new projects can't install either extension.
+- [pg_mooncake v0.3](https://github.com/Mooncake-Labs/pg_mooncake) is out, and the community drives it from here. Built on [Moonlink](https://github.com/Mooncake-Labs/moonlink), it keeps a columnstore copy of your Postgres tables in [Iceberg](https://iceberg.apache.org/).
+- We've been building [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing), which brings OLTP and OLAP together at the storage layer. It's live in [Lakebase](https://neon.com/lakebase) on Databricks and coming to Neon next.
 
 </Admonition>
 
-pg_mooncake v0.3 is a great way to get started with analytics on Postgres: pick a Postgres table, query its [Iceberg](https://iceberg.apache.org/) mirror, and see changes in under a second. Give it a try.
+Almost three years ago, we started Mooncake on a bet: Postgres plus the [lakehouse](https://www.databricks.com/glossary/data-lakehouse) would be the data stack for the next generation of apps. We had spent most of the previous decade working on bringing OLTP and OLAP databases together, and Postgres plus the lakehouse felt like the right stack.
 
-Now the longer story. Mooncake was the right direction: Postgres plus the [lakehouse](https://www.databricks.com/glossary/data-lakehouse) is the data stack for the next generation of apps and agents. But we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication between the two isn't the right approach. It [builds a second database](https://www.databricks.com/blog/dispelling-ltap-myths), with a pipeline that always has to keep up.
+So we built [pg_mooncake](https://neon.com/docs/extensions/pg_mooncake), a Postgres extension that brings columnstore tables to Postgres for analytics. It keeps a columnstore copy of your data with very little lag. But at its core, it's still a replication engine, and we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication isn't the right way to bridge OLTP and OLAP.
 
-Below is what building Mooncake, and a decade of trying to connect OLTP and OLAP, taught us. It led us to [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing). LTAP offers a single table, and the ability to pick the best-in-class engine for each workload without compromise. It's live in Lakebase on Databricks and is coming soon to Neon.
+That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better: fast analytics queries directly on your Postgres tables, with no lag and no replication. It's one of the key capabilities we've been building with LTAP over the last year.
+
+We're bringing LTAP's storage foundation to Neon. Analytics in Postgres, done right.
 
 ## The mooncake story
 
@@ -49,9 +51,7 @@ The "operational" layer had to be rebuilt on the lake.
 
 We called [Nikita](https://www.linkedin.com/in/nikitashamgunov/). One week later, we were on a Zoom with [Khosla Ventures](https://www.khoslaventures.com/) investors. After the meeting, we got a message: "It's a 5/10 pitch, but here's some money."
 
-At Mooncake, we bet that Postgres and the lakehouse would be the data stack for the next generation of apps and companies.
-
-We were so damn right. But we were struggling anyway.
+The bet was right. But we were struggling anyway.
 
 We were a connector between Postgres and the lakehouse, and a connector doesn't own either side. The only way to survive was to become a CDC tool.
 
