@@ -139,7 +139,7 @@ For general-purpose encryption needs, `pgcrypto` implements the encryption part 
 
 - **`gen_random_uuid()`**:
 
-  The `gen_random_uuid()` function generates a version 4 universally unique identifier (UUID) based on random numbers. Postgres 13 and later include a built-in `gen_random_uuid()` function with the same behavior, and the built-in version takes precedence in the default `search_path`. You rarely need the `pgcrypto` version on those versions. See [generating UUID values](/postgresql/postgresql-tutorial/postgresql-uuid#generating-uuid-values).
+  The `gen_random_uuid()` function generates a version 4 universally unique identifier (UUID) based on random numbers. Postgres 13 and later include a built-in `gen_random_uuid()` function with the same behavior, and the built-in version takes precedence in the default `search_path`. You rarely need the `pgcrypto` version on those versions. See [generating UUID values](/postgresql/tutorial/uuid#generating-uuid-values).
 
   ```sql
   SELECT gen_random_uuid();
