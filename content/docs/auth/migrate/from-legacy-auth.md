@@ -9,7 +9,7 @@ summary: >-
   SPA project off Stack Auth, or when ejecting to a self-managed Stack Auth
   project.
 enableTableOfContents: true
-updatedOn: '2026-10-30T15:07:38.000Z'
+updatedOn: '2026-11-30T21:08:32.039Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/neon-auth/quick-start/react
@@ -39,7 +39,7 @@ If you're using legacy Neon Auth with Stack Auth, you can continue using it. We'
 
 - **Simplified Configuration**
 
-  One environment variable instead of four. Easier setup, fewer moving parts.
+  Fewer environment variables: two for Next.js and one for a React SPA, instead of three for Stack Auth. Easier setup, fewer moving parts.
 
 - **Open-Source Foundation**
 
