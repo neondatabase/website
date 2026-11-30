@@ -1,185 +1,96 @@
 ---
-title: Back up Neon to S3 with pg_dump and test every restore
-subtitle: A nightly GitHub Actions workflow that dumps your database to S3-compatible storage, restores the dump into a throwaway Postgres, and compares row counts table by table
+title: Test every nightly pg_dump backup by restoring it
+subtitle: Use GitHub Actions to restore each nightly pg_dump from S3 into a temporary Postgres database and compare row counts table by table
 author: super-lede
 enableTableOfContents: true
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-11-13T00:00:00.000Z'
+updatedOn: '2026-11-30T00:00:00.000Z'
 ---
 
-Neon keeps a history of changes for instant restore, and on paid plans it can take scheduled snapshots. Both live inside your Neon project. Some teams also want a copy somewhere else, in their own bucket and under their own retention rules. `pg_dump` makes that copy as a portable archive. To know the copy is good, you restore it and check what comes back.
+Neon's [Automate pg_dump backups](/docs/manage/backup-pg-dump-automate) guide sets up nightly backups in two parts. [Part 1](/docs/manage/backups-aws-s3-backup-part-1) creates the S3 bucket and the IAM role, and [part 2](/docs/manage/backups-aws-s3-backup-part-2) adds a GitHub Actions workflow that runs `pg_dump` and uploads a gzipped SQL file every night.
 
-This guide sets up a GitHub Actions workflow that does both every night. The first job dumps your database and uploads the archive to Amazon S3 or any S3-compatible service, such as Cloudflare R2, Backblaze B2, Wasabi, or MinIO. The second job downloads that same file, restores it into a temporary Postgres, and fails if any table comes back with a different number of rows than the dump holds.
+This guide adds a restore check to that workflow. After each upload, the job downloads the same `.sql.gz` file from S3, restores it into a temporary Postgres database, and compares each table's row count with the dump.
 
 ## What Neon already covers
 
-- **Instant restore.** Neon retains a change history for your project and can restore a root branch to any point inside the [history window](/docs/postgres/backup-restore/history-window). The window is 6 hours on the Free plan. On Launch and Scale it defaults to 1 day and can be raised to 7 and 30 days.
+- **Instant restore.** Neon retains a change history for your project and can restore a root branch to any point inside the [history window](/docs/postgres/backup-restore/history-window). The window is 6 hours on the Free plan, capped at 1 GB of history. On the Launch and Scale plans, it defaults to 1 day and can be raised to 7 days on Launch or 30 days on Scale.
 - **Snapshots.** You can [snapshot a root branch](/docs/guides/backup-restore) before a risky change, and paid plans can schedule daily, weekly, or monthly snapshots.
-- **Deleted projects.** A deleted project can be [recovered for 7 days](/docs/manage/projects#recover-a-deleted-project).
+- **Deleted projects.** You have 7 days to [recover a deleted project](/docs/manage/projects#recover-a-deleted-project). Projects with HIPAA compliance enabled can't be recovered.
 
-For a bad migration or an accidental `DELETE`, instant restore is the faster fix, and you don't need a dump file for it. A `pg_dump` archive covers a different case. It sits outside your Neon account, it stays as long as your own retention policy says, and you can restore it into another Neon project, a container on your laptop, or a different host, as long as that server runs the same Postgres major version and has the extensions your database uses. Neon's [Backups](/docs/postgres/backup-restore/backups) page lists business continuity, disaster recovery, and compliance as the reasons to keep one.
+For a bad migration or an accidental `DELETE` inside the history window, try instant restore first. You don't need a dump file for it. A `pg_dump` file covers a different case. It sits outside your Neon account and stays as long as your own retention policy says. You can restore it into another Neon project, a local container, or another compatible Postgres server that has the extensions your database uses.
 
 ## Why the backup job needs a restore step
 
 A green backup job tells you that `pg_dump` exited 0 and the upload finished. It doesn't tell you the file in the bucket will restore. A few ways it can fail without a single red run:
 
-- The archive is cut short, for example because the upload was piped from a `pg_dump` that died halfway.
+- The file in the bucket is incomplete or corrupted, and nothing in the backup job reads it back.
 - The connection string points at the wrong database. A new Neon project's first database is named `neondb` unless you pick another name. If your app's tables live in a database you created later, a dump of `neondb` is valid and nearly empty.
 - The dump needs an extension that the restore target doesn't have.
 
-Restoring catches the first and the third. The script below also fails on a dump with no table data, but it can't tell whether you picked the right database, so read the table list in the job log after the first run. The scripts in this guide are short and specific to Neon. For a host-agnostic version of [pg_dump to S3](https://backupdrill.com/guides/pg-dump-to-s3) with checksums, client-side encryption, and storage cost comparisons, see that walkthrough.
+Restoring catches the first and the third. The check also fails if the dump has no `COPY` blocks at all, but a dump of the wrong database with a few empty tables can still pass, so read the table list in the job log after the first run. If you also back up Postgres outside Neon, this host-agnostic guide to [pg_dump to S3](https://backupdrill.com/guides/pg-dump-to-s3) shows how to add checksums and encrypt the dump before upload, and compares storage costs.
 
 ## Prerequisites
 
-- A project on Neon, and the name of the database you want to back up.
-- An S3 bucket, or a bucket on an S3-compatible service, with an access key that can write, read, and list objects under one prefix.
-- A GitHub repository where you can add Actions secrets.
+- The backup workflow from part 2, running and uploading `.sql.gz` files to your bucket.
+- The bucket policy from part 1. It already allows `s3:GetObject`, which the check needs to download the file.
 
-To run the scripts locally as well, you need `pg_dump`, `pg_restore`, and `psql` of your Postgres major version, plus AWS CLI v2. The workflow installs the Postgres tools itself, and GitHub's Ubuntu runners come with AWS CLI v2.
+## Add the restore check script
 
-## Get the direct connection string
-
-Open your project in the Neon Console and click **Connect** to open the **Connect to your branch** modal. Choose the branch, database, and role, then turn **Connection pooling** off. The direct connection string looks like this:
-
-```bash shouldWrap
-postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-```
-
-The pooled string has `-pooler` after the endpoint ID (`ep-cool-darkness-123456-pooler`). Neon's pooler runs PgBouncer in transaction mode and hands the server connection back to the pool after every transaction. `pg_dump` depends on session settings made with `SET`, so Neon's [connection pooling](/docs/connect/connection-pooling) docs say to use a direct connection for `pg_dump` and `pg_restore`.
-
-<Admonition type="important">
-Use the direct connection string. The backup script below stops with an error if `DATABASE_URL` contains `-pooler.`.
-</Admonition>
-
-If your compute [scales to zero](/docs/introduction/scale-to-zero), the nightly connection wakes it up, and it stays active while the dump runs. That time counts toward your compute usage like any other connection.
-
-## Match pg_dump to your Postgres version
-
-Check the major version your project runs with `SELECT version();` in the SQL Editor. Then use client tools of that same major version, in both jobs. Version mismatches can cause errors like these.
-
-An older `pg_dump` refuses to dump a newer server. This is `pg_dump` 16 against a Postgres 17 server:
-
-```text
-pg_dump: error: aborting because of server version mismatch
-```
-
-A newer `pg_dump` can dump an older server, but its archive may need a newer `pg_restore`. A dump made with `pg_dump` 17 and read with `pg_restore` 16 gives:
-
-```text
-pg_restore: error: unsupported version (1.16) in file header
-```
-
-In the workflow below, set both `PG_VERSION` and the `postgres:` image tag to your project's major version. The backup script also compares the client and server major versions before it dumps anything.
-
-## Step 1: Add the backup script
-
-Save this as `scripts/neon-backup.sh` in your repository:
+Save this as `scripts/restore-check.sh` in the repository that holds the backup workflow:
 
 ```bash
 #!/usr/bin/env bash
-# Dump a Neon database with pg_dump and upload the archive to S3-compatible storage.
-set -euo pipefail
-
-: "${DATABASE_URL:?set DATABASE_URL to the direct (non-pooled) connection string}"
-: "${S3_BUCKET:?set S3_BUCKET}"
-prefix="${S3_PREFIX:-neon}"
-
-# pg_dump needs a session, which the PgBouncer endpoint (-pooler) does not keep.
-case "$DATABASE_URL" in
-  *-pooler.*)
-    echo "DATABASE_URL uses the pooled host. Use the direct connection string." >&2
-    exit 1
-    ;;
-esac
-
-# The client must match the server's major version. An older pg_dump refuses
-# to dump a newer server; a newer one may write an archive older pg_restore can't read.
-server_major="$(psql "$DATABASE_URL" -Atc 'show server_version_num')"
-server_major="${server_major:0:2}"
-client_major="$(pg_dump --version | awk '{print $3}' | cut -d. -f1)"
-if [ "$server_major" != "$client_major" ]; then
-  echo "pg_dump is version $client_major, the server runs Postgres $server_major." >&2
-  exit 1
-fi
-
-key="$prefix/$(date -u +%Y-%m-%dT%H-%M-%SZ).dump"
-file="$(mktemp)"
-trap 'rm -f "$file"' EXIT
-
-# Write to a local file first, so a dump that fails halfway is never uploaded.
-pg_dump --format=custom --file="$file" "$DATABASE_URL"
-aws s3 cp "$file" "s3://$S3_BUCKET/$key" --only-show-errors
-
-echo "uploaded s3://$S3_BUCKET/$key ($(wc -c < "$file" | tr -d ' ') bytes)"
-if [ -n "${GITHUB_OUTPUT:-}" ]; then
-  echo "key=$key" >> "$GITHUB_OUTPUT"
-fi
-```
-
-A few choices in this script:
-
-- `--format=custom` writes a compressed archive that `pg_restore` can restore whole, in parallel, or one table at a time.
-- The dump goes to a temporary file before anything is uploaded. With `set -e`, a failed `pg_dump` ends the script before `aws s3 cp` runs, so a partial dump never lands in the bucket.
-- Object names are UTC timestamps, so they sort by date and the newest is easy to find.
-- When the script runs in GitHub Actions, it writes the object key to `GITHUB_OUTPUT` so the restore job checks the exact file this run uploaded.
-
-## Step 2: Add the restore check script
-
-Save this as `scripts/restore-check.sh`:
-
-```bash
-#!/usr/bin/env bash
-# Restore a dump from S3 into an empty database and compare each table's
-# row count with the number of rows the dump holds for it.
-# Usage: restore-check.sh [object key]   (default: newest .dump under S3_PREFIX)
+# Restore a gzipped plain-SQL dump from S3 into an empty database and compare
+# each table's row count with the number of rows the dump holds for it.
+# Usage: restore-check.sh s3://<bucket>/<folder>/<file>.sql.gz
 set -euo pipefail
 
 : "${RESTORE_URL:?set RESTORE_URL to an empty scratch database}"
-: "${S3_BUCKET:?set S3_BUCKET}"
-prefix="${S3_PREFIX:-neon}"
-key="${1:-}"
+src="${1:?pass the s3:// path of the dump to check}"
 
 workdir="$(mktemp -d)"
 trap 'rm -rf "$workdir"' EXIT
+aws s3 cp "$src" "$workdir/backup.sql.gz" --only-show-errors
 
-if [ -z "$key" ]; then
-  newest="$(aws s3 ls "s3://$S3_BUCKET/$prefix/" | awk '{print $4}' | grep '\.dump$' | sort | tail -n 1 || true)"
-  [ -n "$newest" ] || { echo "no dumps under s3://$S3_BUCKET/$prefix/" >&2; exit 1; }
-  key="$prefix/$newest"
-fi
-aws s3 cp "s3://$S3_BUCKET/$key" "$workdir/backup.dump" --only-show-errors
+# 1. A file cut short in transit fails here, before anything is restored.
+gzip -t "$workdir/backup.sql.gz"
 
-# 1. Restore. --exit-on-error turns the first failed statement into a failed job.
-pg_restore --no-owner --no-privileges --exit-on-error \
-  --dbname="$RESTORE_URL" "$workdir/backup.dump"
+# 2. Restore. The roles from your Neon project, such as neondb_owner, don't
+#    exist in the scratch server, so skip ownership and privilege statements
+#    (outside COPY data only). ON_ERROR_STOP turns any other error into a failed job.
+gunzip -c "$workdir/backup.sql.gz" | awk '
+  /^COPY .* FROM stdin;$/ { in_copy = 1 }
+  in_copy { if ($0 == "\\.") in_copy = 0; print; next }
+  /^ALTER .* OWNER TO .*;$/ || /^(GRANT|REVOKE) .*;$/ || /^ALTER DEFAULT PRIVILEGES .*;$/ { next }
+  { print }
+' | psql --quiet --no-psqlrc -v ON_ERROR_STOP=1 --dbname="$RESTORE_URL" > /dev/null
 
-# 2. Count the rows stored in the dump. As SQL, each table's data is one
-#    COPY block with one line per row, ending in a line that is just "\.".
-pg_restore --data-only --file=- "$workdir/backup.dump" | awk '
+# 3. Count the rows stored in the dump. Each table's data is one COPY block
+#    with one line per row, ending in a line that is just "\.".
+gunzip -c "$workdir/backup.sql.gz" | awk '
   BEGIN { OFS = "\t" }
+  in_copy && $0 == "\\." { in_copy = 0; next }
+  in_copy { rows[table]++; next }
   /^COPY .* FROM stdin;$/ {
-    table = substr($0, 6)
-    sub(/ +FROM stdin;$/, "", table)
-    sub(/ \(.*$/, "", table)
+    # schema.table right after COPY; either part may be a quoted identifier
+    match($0, /^COPY ("([^"]|"")*"|[^ ".]+)\.("([^"]|"")*"|[^ ".]+)/)
+    table = substr($0, 6, RLENGTH - 5)
     rows[table] += 0
     in_copy = 1
-    next
   }
-  in_copy && $0 == "\\." { in_copy = 0; next }
-  in_copy { rows[table]++ }
   END { for (t in rows) print t, rows[t] }
 ' | sort > "$workdir/expected.tsv"
 
 if [ ! -s "$workdir/expected.tsv" ]; then
-  echo "FAIL: $key contains no table data" >&2
+  echo "FAIL: $src contains no table data" >&2
   exit 1
 fi
 
-# 3. Count the rows that came back and compare.
+# 4. Count the rows that came back and compare.
 failed=0
 printf '%-32s %10s %10s\n' "table" "in dump" "restored"
 while IFS=$'\t' read -r table expected; do
-  restored="$(psql "$RESTORE_URL" -Atc "select count(*) from $table" 2> /dev/null)" || restored="missing"
+  restored="$(psql --no-psqlrc "$RESTORE_URL" -Atc "select count(*) from only $table" 2> /dev/null)" || restored="missing"
   mark=""
   if [ "$restored" != "$expected" ]; then
     mark="  <-- mismatch"
@@ -190,80 +101,32 @@ done < "$workdir/expected.tsv"
 
 tables="$(wc -l < "$workdir/expected.tsv" | tr -d ' ')"
 if [ "$failed" -ne 0 ]; then
-  echo "FAIL: $key restored, but row counts differ"
+  echo "FAIL: $src restored, but row counts differ"
   exit 1
 fi
-echo "PASS: $key restored, $tables tables match"
+echo "PASS: $src restored, $tables tables match"
 ```
 
 How it works:
 
-- **Restore.** `--no-owner` and `--no-privileges` skip `ALTER ... OWNER` and `GRANT` statements. The roles from your Neon project, such as `neondb_owner`, don't exist in the temporary Postgres, so those statements would fail. `--exit-on-error` stops at the first error. Without it, `pg_restore` keeps going and only reports an error count at the end.
-- **Expected row counts come from the dump itself.** `pg_restore --data-only --file=-` prints the archive's data as SQL, one `COPY` block per table. Inside a block, every row is one line, because the `COPY` text format writes newlines in values as `\n`. Counting those lines gives the exact number of rows the dump holds, and the check never queries your production database.
-- **Comparison.** For each table in the dump, the script counts rows in the restored database. If the count query for a table fails, the script prints `missing` for it. Any difference fails the job.
+- **Integrity.** `gzip -t` reads the whole file and checks the gzip trailer, so a file that was cut short fails before anything is restored.
+- **Restore.** Part 2 saves a plain SQL dump, so the script restores it with `psql`, as part 2's restore section does. The dump includes `ALTER ... OWNER TO` and `GRANT` statements for roles from your Neon project, such as `neondb_owner`. Those roles don't exist in the temporary Postgres, so the first `awk` removes those single-line statements and passes `COPY` data through unchanged. `ON_ERROR_STOP=1` stops at the first error. Without it, `psql` keeps going after errors and still exits 0.
+- **Expected row counts come from the dump itself.** The dump stores each table's data as one `COPY` block. Inside a block, every row is one line, because the `COPY` text format writes newlines in values as `\n`. The script counts those lines per block, and it treats every line inside a block as data, even one that looks like a `COPY` header. It restores and counts rows only in the database named by `RESTORE_URL`, so point that at an empty test database, never at production.
+- **Comparison.** For each table that has a `COPY` block, the script counts rows in the restored database with `select count(*) from only`, so a parent table that uses `INHERITS` isn't credited with its children's rows. If the count query for a table fails, the script prints `missing` for it. Any difference fails the job.
 
-The table names come from the `COPY` lines exactly as `pg_dump` wrote them, already quoted where needed, so names like `"Audit Log"` work as is. Partitioned tables are listed per partition, because that's how `pg_dump` stores their data.
+The table names come from the `COPY` lines as `pg_dump` wrote them, already quoted where needed, so names like `"Audit Log"` or `"Audit (old)"` work as is. Partitioned tables are listed per partition, because that's how `pg_dump` stores their data.
 
-## Step 3: Add the workflow
+## Add the check to the workflow
 
-Add these secrets under **Settings** > **Secrets and variables** > **Actions** in your repository:
-
-| Secret                  | Value                                                             |
-| ----------------------- | ----------------------------------------------------------------- |
-| `NEON_DATABASE_URL`     | The direct connection string from earlier                         |
-| `S3_BUCKET`             | The bucket name                                                   |
-| `AWS_ACCESS_KEY_ID`     | Access key for the bucket                                         |
-| `AWS_SECRET_ACCESS_KEY` | Secret for that key                                               |
-| `AWS_ENDPOINT_URL`      | Only for R2, B2, Wasabi, or MinIO: the provider's S3 endpoint URL |
-
-Then save this as `.github/workflows/neon-backup.yml`:
+The check needs three additions to the `db-backup` job from part 2: a `postgres` service to restore into, a checkout step so the job can find the script, and a final step that runs it.
 
 ```yaml
-name: neon-backup
-
-on:
-  schedule:
-    - cron: '30 3 * * *' # daily at 03:30 UTC
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-env:
-  PG_VERSION: '17' # your Neon project's Postgres major version
-  S3_BUCKET: ${{ secrets.S3_BUCKET }}
-  S3_PREFIX: neon/production
-  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-  AWS_DEFAULT_REGION: us-east-1
-  # R2, B2, Wasabi, MinIO: the provider's S3 endpoint. Leave the secret unset for AWS S3.
-  AWS_ENDPOINT_URL: ${{ secrets.AWS_ENDPOINT_URL }}
-
 jobs:
-  backup:
-    runs-on: ubuntu-24.04
-    outputs:
-      key: ${{ steps.dump.outputs.key }}
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: Install Postgres client
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-common
-          yes '' | sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
-          sudo apt-get install -y "postgresql-client-${PG_VERSION}"
-          echo "/usr/lib/postgresql/${PG_VERSION}/bin" >> "$GITHUB_PATH"
-
-      - name: Dump and upload
-        id: dump
-        run: bash scripts/neon-backup.sh
-        env:
-          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
-
-  restore-check:
-    needs: backup
-    runs-on: ubuntu-24.04
+  db-backup:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     services:
       postgres:
         image: postgres:17 # same major version as PG_VERSION
@@ -276,57 +139,51 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
+    env:
+      # unchanged from part 2
     steps:
       - uses: actions/checkout@v5
 
-      - name: Install Postgres client
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-common
-          yes '' | sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
-          sudo apt-get install -y "postgresql-client-${PG_VERSION}"
-          echo "/usr/lib/postgresql/${PG_VERSION}/bin" >> "$GITHUB_PATH"
+      # the steps from part 2, from Install PostgreSQL to Upload to bucket
 
-      - name: Restore and compare row counts
-        run: bash scripts/restore-check.sh "$BACKUP_KEY"
+      - name: Restore check
+        run: PATH="$POSTGRES:$PATH" bash scripts/restore-check.sh "$UPLOAD_PATH"
         env:
-          BACKUP_KEY: ${{ needs.backup.outputs.key }}
           RESTORE_URL: postgresql://postgres:postgres@localhost:5432/postgres
 ```
 
-Notes on the workflow:
+Notes on the changes:
 
-- **Two jobs, one file.** `restore-check` runs only after `backup` succeeds, and it checks the object the backup job just uploaded, downloaded back from the bucket. That proves the stored copy restores, not just the file that was on the runner.
-- **Postgres version.** `PG_VERSION` and the `postgres:` image tag must name the same major version as your project. The install step adds the PostgreSQL apt repository and puts that version's client first on `PATH`, because the runner image ships its own Postgres client, currently version 16.
-- **Runner image.** The jobs use `ubuntu-24.04` rather than `ubuntu-latest`, to avoid an automatic move to a newer Ubuntu release. GitHub still updates the image itself, usually every week.
+- **Same file.** `UPLOAD_PATH` is the object the previous step uploaded, and the check downloads it back from the bucket. The AWS credentials from part 2's **Configure AWS credentials** step are still set, so no new secrets are needed.
+- **Permissions.** Once a job sets `permissions`, every scope it leaves out is denied. `contents: read` lets `actions/checkout` read the repository in a private repo.
+- **Postgres version.** The `postgres:` image tag must name the same major version as `PG_VERSION`. `$POSTGRES` points at the client part 2 installs, so the check uses that version's `psql`.
 - **Health check.** The `postgres` image runs a temporary server during initialization that only listens on a Unix socket. Checking over TCP with `-h 127.0.0.1` means the job starts only when the real server accepts connections.
-- **Endpoint.** With `AWS_ENDPOINT_URL` empty, AWS CLI v2 talks to AWS S3. Set it for any other provider.
-- **Schedule.** GitHub may start scheduled runs late when it's busy. In public repositories, it also disables scheduled workflows after 60 days without repository activity, so check the **Actions** tab now and then.
+- **Order.** The check is the last step. If it fails, the retention and upload steps have already run, the file stays in the bucket for you to inspect, and the run turns red in the **Actions** tab. If the `postgres` service fails to start, the job stops before any step runs, so that night's backup is skipped too.
 
-## Step 4: Run it and read the result
+## Run it and read the result
 
-Commit the two scripts and the workflow, then start a run from the **Actions** tab with **Run workflow**. A passing `restore-check` job prints one line per table:
+Commit and push the script and the workflow changes. In the **Actions** tab, open the backup workflow, choose **Run workflow**, and select the branch you pushed. A passing check prints one line per table:
 
 ```text
 table                               in dump   restored
 billing.invoices                       9000       9000
 public."Audit Log"                      300        300
 public.empty_queue                        0          0
-public.events_2026_10                  3446       3446
-public.events_2026_11                  1554       1554
+public.events_2026_10                  2541       2541
+public.events_2026_11                  2459       2459
 public.orders                         12000      12000
 public.users                           2000       2000
-PASS: neon/production/2026-11-12T17-30-24Z.dump restored, 7 tables match
+PASS: s3://neon-s3-backup/acme-co-prod-backup/November-30-2026@05:00:41.sql.gz restored, 7 tables match
 ```
 
 An empty table shows `0` on both sides and passes. That's correct for a queue that drains, but if a table that should have data shows zeros, look at the source database.
 
 Here is what the failures from earlier look like.
 
-A truncated archive stops the restore:
+A file that was cut short fails the integrity check:
 
 ```text
-pg_restore: error: could not read from input file: end of file
+gzip: /tmp/tmp.1f6hAUURi3/backup.sql.gz: unexpected end of file
 ```
 
 When the restore succeeds but a table's row count differs from the dump, the line is flagged and the job fails:
@@ -334,43 +191,38 @@ When the restore succeeds but a table's row count differs from the dump, the lin
 ```text
 billing.invoices                       9000       8990  <-- mismatch
 ...
-FAIL: neon/production/2026-11-12T17-30-24Z.dump restored, but row counts differ
+FAIL: s3://neon-s3-backup/acme-co-prod-backup/November-30-2026@05:00:41.sql.gz restored, but row counts differ
 ```
 
 An extension the restore target doesn't have stops the restore at `CREATE EXTENSION`. With `pgvector` and the stock `postgres:17` image:
 
 ```text
-pg_restore: error: could not execute query: ERROR:  extension "vector" is not available
-Command was: CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public;
+ERROR:  extension "vector" is not available
+HINT:  The extension must first be installed on the system where PostgreSQL is running.
 ```
 
 <Admonition type="note" title="Extensions">
-The stock `postgres` image ships only the extensions that come with Postgres itself. If your database uses `pgvector`, change the service image to `pgvector/pgvector:pg17` (with your major version). For extensions that no public image carries, restore into a Neon branch instead, as described below.
+The stock `postgres` image ships only the extensions that come with Postgres itself. If your database uses `pgvector`, change the service image to `pgvector/pgvector:pg17` (with your major version). If no public image carries an extension you use, and Neon supports it on your Postgres version, restore into a Neon branch instead, as described below.
 </Admonition>
 
 ## Restore into a Neon branch instead
 
-A temporary container is quick to set up, but it isn't Neon. To run the same check on Neon itself, create a branch, add an empty database to it with [`neon databases create`](/docs/cli/databases), and get that database's direct connection string with [`neon connection-string`](/docs/cli/connection-string). Pass it to the script as `RESTORE_URL`, run `scripts/restore-check.sh`, and delete the branch when the check is done. The branch gets its own compute, so the restore doesn't compete with production for CPU, and every extension Neon supports is available to it.
-
-## Retention and access
-
-- Let the bucket delete old dumps with a lifecycle rule. S3, R2, and B2 all support one. The key in GitHub can then leave out delete permission.
-- A key that can write can still overwrite an existing dump. Turn on bucket versioning where your provider has it, so an overwritten dump stays recoverable as an older version.
-- If you want tighter keys, give the `backup` job a key that can only write to the prefix and the `restore-check` job a key that can only read and list it. Move the two `AWS_*` key variables from the workflow `env` into each job's `env`.
+If the container lacks an extension that Neon supports, restore into a temporary Neon branch. Create the branch, then add an empty database to it with [`neon databases create`](/docs/cli/databases) `--branch <branch> --name restore_check`. Add `--owner-name <role>` if the branch has more than one role. Get its direct connection string with [`neon connection-string`](/docs/cli/connection-string) `<branch> --database-name restore_check`. Pass that string to the script as `RESTORE_URL`, run `scripts/restore-check.sh` with the `s3://` path of the dump, and delete the branch when the check is done. The branch gets its own compute, so the restore doesn't compete with production for CPU.
 
 ## Summary
 
-You now have a nightly workflow that dumps your database over a direct connection with a matching `pg_dump`, uploads the archive to S3-compatible storage, and proves the uploaded file restores by comparing every table's row count with what the dump holds. Instant restore remains the quickest fix for mistakes inside the history window. The dump in your bucket is the copy you can take anywhere.
+The part 2 workflow now checks each night's upload: it downloads the file it just stored, restores it into a temporary Postgres, and compares each table's row count with what the dump holds. A green run means the copy in S3 loaded into the test database and the row counts matched. Instant restore remains the quickest fix for mistakes inside the history window.
 
 ## Resources
 
-- [Backups with pg_dump](/docs/manage/backup-pg-dump)
 - [Automate pg_dump backups](/docs/manage/backup-pg-dump-automate)
+- [Part 1: Create an S3 bucket to store backups](/docs/manage/backups-aws-s3-backup-part-1)
+- [Part 2: Automate with GitHub Actions](/docs/manage/backups-aws-s3-backup-part-2)
+- [Backups with pg_dump](/docs/manage/backup-pg-dump)
 - [Instant restore](/docs/postgres/backup-restore/branch-restore)
 - [History window](/docs/postgres/backup-restore/history-window)
-- [Connection pooling](/docs/connect/connection-pooling)
 - [PostgreSQL documentation: pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
-- [PostgreSQL documentation: pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html)
+- [PostgreSQL documentation: psql](https://www.postgresql.org/docs/current/app-psql.html)
 - [GitHub Docs: the schedule event](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule)
 
 <NeedHelp/>
