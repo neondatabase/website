@@ -123,6 +123,6 @@ That's the LTAP dream.
 
 ## Thank you for sharing the mooncake with us
 
-Mooncake was a community effort. Thank you to everyone who used it, and especially to our open source contributors. We've been quiet for a while because we were building LTAP. We're still around on the [Neon Discord](https://neon.com/discord).
+Mooncake was a community effort. Thank you to everyone who used it, and especially to our open source contributors. We've been quiet for a while as we figured out the right direction and building blocks for LTAP. We're still around on the [Neon Discord](https://neon.com/discord).
 
 pg_mooncake is gone. Long live mooncake. 🥮
