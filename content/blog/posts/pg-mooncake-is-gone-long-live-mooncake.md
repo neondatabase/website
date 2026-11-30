@@ -30,7 +30,7 @@ seo:
 
 - pg_mooncake and pg_duckdb are now deprecated on Neon. Existing projects will keep working as they do today, but new projects can't install them.
 - [pg_mooncake](https://github.com/Mooncake-Labs/pg_mooncake) has been upgraded, and is now open to the community for contributions. Feel free to reach out in the [Neon Discord](https://neon.com/discord).
-- [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing) enables analytics on the latest Postgres data without replication. It's a key part of [Lakebase](https://neon.com/lakebase) on the Databricks platform and will soon come to Neon.
+- With [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing) we can deliver analytics on Postgres tables without any replication or lag. It's a key part of [Lakebase Postgres](https://neon.com/lakebase) on the Databricks platform and will soon come to Neon.
 
 </Admonition>
 
@@ -38,7 +38,7 @@ Almost three years ago, we started Mooncake with a bet that Postgres and the [la
 
 So we built [pg_mooncake](https://neon.com/docs/extensions/pg_mooncake), a Postgres extension that adds columnstore tables for analytics. It keeps a columnstore copy of your data with very little lag. At its core, though, it's still a replication engine, and we learned the hard way that [CDC](https://www.databricks.com/glossary/change-data-capture) replication isn't the right way to bridge OLTP and OLAP (read more below).
 
-That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better. Over the last year we've been building LTAP, which lets you run fast analytics directly on your Postgres tables with no CDC pipeline and no lag. We explain how it works below, and we're bringing it to Neon next. It's analytics in Postgres done right.
+That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better. Over the last year we've been building LTAP, which lets you run fast analytics directly on your Postgres tables with no CDC pipeline and no lag. LTAP is coming to Neon. Analytics in Postgres done the right way.
 
 ## The mooncake story
 
