@@ -127,8 +127,7 @@ That's the LTAP dream.
 ## What's next
 
 - **Lakebase Search:** available on Neon now. The [get started guide](https://neon.com/docs/ai/lakebase-search-get-started) covers vector, keyword, and hybrid search in Lakebase Postgres.
-- **Questions:** ask us in the [Neon Discord](https://neon.com/discord).
 
-Mooncake was a community effort from the start. Thank you to everyone who tried it, filed issues, and answered questions in our Slack, and especially to the open source contributors who sent code. We know it's been quiet for a while: few commits, and not much word from us on where pg_mooncake was going. That's because we were heads down building the pieces of LTAP. We're sorry for the silence, and grateful you stuck with us.
+Mooncake was a community effort. Thank you to everyone who used it, and especially to our open source contributors. We've been quiet for a while because we were building LTAP. We're still around on the [Neon Discord](https://neon.com/discord).
 
 pg_mooncake is gone. Long live mooncake. 🥮
