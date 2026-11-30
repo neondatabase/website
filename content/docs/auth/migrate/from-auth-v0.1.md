@@ -10,7 +10,7 @@ summary: >-
   API route and middleware changes, the updated `getSession()` return format,
   and a complete migration checklist.
 enableTableOfContents: true
-updatedOn: '2026-07-15T00:08:00.682Z'
+updatedOn: '2026-11-30T20:51:25.389Z'
 ---
 
 This guide helps you migrate from Managed Better Auth SDK v0.1.x to v0.2.x, which introduces a unified API and performance improvements through session caching.
@@ -335,7 +335,7 @@ export const auth = createNeonAuth({
 
 The v0.2 SDK includes automatic session caching that reduces API calls by 95-99%:
 
-- Session data is cached in a signed cookie (`__Secure-neon-auth.next.session_data`)
+- Session data is cached in a signed cookie (`__Secure-neon-auth.local.session_data`)
 - Cache is valid for 5 minutes by default (configurable via `sessionDataTtl`)
 - Automatically refreshed when the session token is refreshed
 - Falls back to API calls if cache is stale or missing
