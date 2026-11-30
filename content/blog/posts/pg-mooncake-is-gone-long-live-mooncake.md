@@ -4,7 +4,7 @@ description: 'And the case for the LTAP dream'
 excerpt: >-
   Almost three years ago, we started Mooncake with a bet that Postgres and the
   lakehouse would be the data stack for the next generation of apps...
-date: '2026-11-29T09:00:00'
+date: '2026-12-01T09:00:00'
 category: product
 categories:
   - product
