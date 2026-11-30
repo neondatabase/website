@@ -6,7 +6,7 @@ summary: >-
   fields from a PDF or image with a strict schema, validate the line item math in
   code, and insert the invoice and line items into Postgres in one transaction.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-30T11:35:39.486Z'
 ---
 
 Accounts payable teams get invoices as PDFs, phone photos, and scanned receipts. This recipe turns any of them into a row in Postgres. A vision model extracts the header fields and line items into a strict JSON schema, your code checks that the line items add up to the subtotal and that the subtotal plus tax equals the total, and a single transaction writes the invoice and its line items.
@@ -192,7 +192,7 @@ const mediaType = lower.endsWith('.pdf')
 const { output } = await generateText({
   model: neon('gpt-5-4'),
   output: Output.object({ schema: invoiceSchema }),
-  system: `Extract the invoice fields from the document.
+  instructions: `Extract the invoice fields from the document.
 Return every amount as an integer number of cents, so $144.00 is 14400.
 Use ISO 8601 for issueDate and the ISO 4217 code for currency.
 Copy the vendor name and invoice number exactly as printed.
