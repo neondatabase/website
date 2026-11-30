@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/postgresql/postgres-compatibility
   - /docs/introduction/compatibility
   - /docs/introduction/postgres-compatibility
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-11-30T23:09:49.376Z'
 ---
 
 **Neon is Postgres**. However, as a managed Postgres service, there are some differences you should be aware of.
@@ -69,7 +69,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | `log_temp_files`                      | 1048576       |                                                                                                                                                                                                                         |
 | `maintenance_work_mem`                | 65536         | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
 | `max_connections`                     | 112           | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
-| `max_parallel_workers`                | 8             |                                                                                                                                                                                                                         |
+| `max_parallel_workers`                | 8             | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
 | `max_replication_flush_lag`           | 10240         |                                                                                                                                                                                                                         |
 | `max_replication_slots`               | 10            |                                                                                                                                                                                                                         |
 | `max_replication_write_lag`           | 500           |                                                                                                                                                                                                                         |
@@ -88,7 +88,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 ### Parameter settings that differ by compute size
 
 Of the parameter settings listed above, the `max_connections`, `maintenance_work_mem`,
-`shared_buffers`, `max_worker_processes`, and `effective_cache_size` differ by your compute size (defined in [Compute Units (CU)](/docs/reference/glossary#compute-unit-cu)) or by your autoscaling configuration, which has a minimum and maximum compute size. To understand how values are set, see the formulas below.
+`shared_buffers`, `max_worker_processes`, `max_parallel_workers`, and `effective_cache_size` differ by your compute size (defined in [Compute Units (CU)](/docs/reference/glossary#compute-unit-cu)) or by your autoscaling configuration, which has a minimum and maximum compute size. To understand how values are set, see the formulas below.
 
 - The formula for `max_connections` is:
 
@@ -184,6 +184,14 @@ _For most applications, we recommend using connection pooling, which supports up
   ```
 
   For example, if your `max_compute_size` is 4 CU, your `max_worker_processes` setting would be 21.
+
+- The formula for `max_parallel_workers` is:
+
+  ```go
+  max_parallel_workers := max(floor(min_compute_size / 2), 8)
+  ```
+
+  The result is 8 unless your minimum compute size is 18 CU or more. For example, a fixed 32 CU compute gets 16.
 
 - The formula for `shared_buffers` is:
 
