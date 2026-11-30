@@ -232,6 +232,6 @@ The `xml2` extension lets you parse, query, and transform XML documents using XP
 ## Resources
 
 - [PostgreSQL `xml2` documentation](https://www.Postgres.org/docs/current/xml2.html)
-- [PostgreSQL XML Data Type](/postgresql/postgresql-tutorial/postgresql-xml-data-type)
+- [PostgreSQL XML Data Type](/postgresql/tutorial/xml-data-type)
 
 <NeedHelp />

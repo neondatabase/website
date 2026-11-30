@@ -12,7 +12,7 @@ summary: >-
   database. Advice stashes aren't saved across compute restarts yet.
 enableTableOfContents: true
 tag: new
-updatedOn: '2026-11-23T20:25:35.944Z'
+updatedOn: '2026-11-29T12:57:58.284Z'
 ---
 
 Postgres usually picks a good query plan, but not always. When the planner chooses a slow plan for an important query, the usual fixes are better statistics, a new index, or a rewritten query. Postgres 19 adds a more direct option with two modules that work together:
@@ -151,7 +151,7 @@ LIMIT 10;
 
 The planner reads `orders` backward through its primary key, newest order first, and stops after it finds 10 orders for customer 50. It expects to find them quickly, because it assumes customer 50's orders are spread evenly through the table. They aren't. They all have low order IDs, so Postgres reads and throws away 700,942 rows first.
 
-A better plan is to use `orders_customer_id_idx` to fetch customer 50's 3,000 orders and sort them. The planner already picks that plan for most customers. Customer 5,000, a self-serve customer, gets it and runs in about 1 ms.
+A better plan is to use `orders_customer_id_idx` to fetch customer 50's 3,000 orders and sort them. The planner already picks that plan for most customers. Customer 5,000, a self-serve customer, gets it and runs in about 0.1 ms.
 
 To see the planner's choices written as advice, add the `PLAN_ADVICE` option to `EXPLAIN`:
 
