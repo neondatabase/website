@@ -9,7 +9,7 @@ summary: >-
   reference when you need custom sign-up and sign-in forms. Requires Next.js
   App Router.
 enableTableOfContents: true
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-11-30T20:49:30.082Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/nextjs
@@ -486,7 +486,7 @@ The `auth` instance also includes `.handler()` for API routes and `.middleware()
 ## Next steps
 
 - [Next.js Server SDK reference](/docs/auth/reference/nextjs-server) — logging, cookie options, and upstream error codes
-- [Auth troubleshooting](/docs/auth/troubleshooting#neon-auth-server-logging-in-the-terminal) — server logging, `NETWORK_*` errors, iframe cookies
+- [Auth troubleshooting](/docs/auth/troubleshooting#managed-better-auth-server-logging-in-the-terminal) — server logging, `NETWORK_*` errors, iframe cookies
 - [Add email verification](/docs/auth/guides/email-verification)
 - [Branching authentication](/docs/auth/branching-authentication)
 - [Getting started with Managed Better Auth and Next.js](/guides/neon-auth-nextjs), a step-by-step tutorial
