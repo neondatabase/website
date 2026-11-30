@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-11-18T08:10:37.191Z'
+updatedOn: '2026-11-30T19:47:50.205Z'
 ---
 
 ## Authentication errors
@@ -24,9 +24,14 @@ The credential exists but lacks the `ai_gateway:invoke` scope.
 
 ### `403 credential not authorized for this branch`
 
-The credential was issued on a branch that is not an ancestor of the branch in the request hostname.
+The gateway couldn't match the credential to the branch in the request hostname. Common causes:
 
-**Fix:** Use a credential issued on the current branch or an ancestor branch. See [Authentication](/docs/ai-gateway/authentication#how-branch-binding-works) for how branch lineage works.
+- The credential was issued on a branch that is not an ancestor of the branch in the request hostname.
+- The request host isn't a branch AI Gateway host. For example, it doesn't end with a trusted suffix (`.neon.tech` in production).
+
+A mistyped host usually returns `404` with an empty body before the request reaches the gateway, so you might see that instead of this error.
+
+**Fix:** Use a credential issued on the current branch or an ancestor branch. See [Authentication](/docs/ai-gateway/authentication#how-branch-binding-works) for how branch lineage works. Use the AI Gateway host from the Neon Console or API. The host format for production is `<branch-id>-api.ai.<cell>.<region>.aws.neon.tech`. Don't construct the host manually.
 
 ### `503 authorization temporarily unavailable`
 
@@ -104,22 +109,6 @@ The action in the Gemini endpoint URL is unsupported. The AI Gateway supports Ge
 The `{modelAction}` segment in the Gemini URL path is malformed. It must follow the format `<model>:<action>` where both parts are non-empty.
 
 **Fix:** Ensure the URL path contains exactly one colon separating the model ID and action, e.g. `gemini-3-flash:generateContent`.
-
----
-
-## Workspace resolution errors
-
-### `403`: `could not resolve workspace from host`
-
-The request host does not match the expected format.
-
-**Common cause:**
-
-- The host does not end with a trusted suffix (`.neon.tech` in production).
-
-A mistyped host usually returns `404` with an empty body before the request reaches the gateway, so you might see that instead of this error.
-
-**Fix:** Verify that you are using the correct AI Gateway host from the Neon Console or API. The host format for production is `<branch-id>-api.ai.<cell>.<region>.aws.neon.tech`. Do not construct the host manually.
 
 ---
 
