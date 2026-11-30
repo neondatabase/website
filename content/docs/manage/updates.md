@@ -12,7 +12,7 @@ summary: >-
   retry logic to handle the brief disruption.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-27T16:58:56.313Z'
+updatedOn: '2026-11-30T20:48:30.367Z'
 ---
 
 To keep your Neon [computes](/docs/reference/glossary#compute) and Postgres instances up to date with the latest patches and features, Neon applies updates to your project's computes. We notify you of updates in advance so that you can plan for them if necessary. On Neon's paid plans, you can select an update window (a specific day and hour for updates).
@@ -161,7 +161,11 @@ If there's a planned update, you'll also find a `maintenance_scheduled_for` fiel
 
 ## Applying updates ahead of schedule
 
-Computes receive available updates immediately upon restart. For example, if Neon notifies you about an upcoming update, you can apply it right away by restarting the compute. However, the notification won't be cleared in this case. When the planned update time arrives, no further action will be taken since the compute is already updated.
+Computes receive available updates as soon as they restart. If Neon notifies you about an upcoming update, you can restart the compute to apply it right away.
+
+<Admonition type="note">
+After you restart a compute, the planned update still appears in your project settings and in `maintenance_scheduled_for` until its scheduled time. When that time arrives, Neon doesn't restart a compute that you've already restarted.
+</Admonition>
 
 If a compute regularly scales to zero, it will receive updates when it starts up again. In such cases, you may not need to pay much attention to update notifications, as updates will be applied naturally through your compute's stop/start cycles.
 
@@ -192,7 +196,7 @@ A single restart can't cover an event longer than 27 days, so a scheduled update
 ### Steps for any event
 
 - If the computes the event depends on scale to zero, disable scale to zero until the event ends (paid plans). A compute that scales to zero restarts when it wakes up, so it can restart during the event if it goes idle. See [Configuring scale to zero for Neon computes](/docs/guides/scale-to-zero-guide).
-- In the Neon Console, open your project and select **Settings** > **Postgres**, or check the `maintenance_scheduled_for` field with the API. Confirm nothing is planned during the event. See [Check for updates using the Neon API](#check-for-updates-using-the-neon-api).
+- In the Neon Console, open your project and select **Settings** > **Postgres**, or check the `maintenance_scheduled_for` field with the API. Confirm nothing is planned during the event. If you restarted your computes, an update that was planned before the restart might still appear, but Neon doesn't restart those computes again. See [Check for updates using the Neon API](#check-for-updates-using-the-neon-api) and [Applying updates ahead of schedule](#applying-updates-ahead-of-schedule).
 
 <Admonition type="note" title="These steps don't cover every restart">
 Urgent maintenance, security fixes, and hardware failures can still restart a compute at any time. Make sure your application retries dropped connections. See [Handling connection disruptions during compute updates](#handling-connection-disruptions-during-compute-updates).
