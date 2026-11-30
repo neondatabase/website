@@ -1,29 +1,65 @@
 ---
 title: Vision, PDF, and audio input
-subtitle: Send images, documents, and audio to models on Neon AI Gateway
+subtitle: Send images, PDFs, and audio to models on Neon AI Gateway
 summary: >-
-  Send images, PDFs, and audio to models on Neon AI Gateway. The chat
-  completions endpoint handles images and PDFs, the Anthropic and Gemini
-  endpoints add native blocks, and audio input is available on Gemini models.
+  Send images, PDFs, and audio files to models on Neon AI Gateway. Images and
+  PDFs are supported across Chat Completions, Anthropic Messages, Gemini, and
+  the Responses API. Audio input is supported on Gemini models only.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
-Models on Neon AI Gateway accept more than text. Send an image for a vision task, a PDF for document extraction, or an audio file for transcription. Each input type has endpoints that accept it and a set of models that support it. This page maps the combinations, then shows the same requests through the AI SDK, the OpenAI SDKs, and the provider-native SDKs.
+Neon AI Gateway supports images, PDFs, and audio as inputs alongside text. You can send images for visual analysis, PDFs for document extraction, or audio files for transcription.
 
-## Compatibility
+Supported inputs vary by endpoint and model. The examples in this guide cover the AI SDK, OpenAI SDKs, provider-native SDKs, and cURL.
 
-| Input | Chat completions                           | Anthropic Messages | Gemini       | Responses API | Models                                                                           |
-| ----- | ------------------------------------------ | ------------------ | ------------ | ------------- | -------------------------------------------------------------------------------- |
-| Image | `image_url`                                | `image` block      | `inlineData` | `input_image` | 53 released models (OpenAI, Anthropic, Google, Meta, Moonshot AI, xAI, Zhipu AI) |
-| PDF   | `file` block (`gpt-5-4`, `gemini-3-flash`) | `document` block   | `inlineData` | `input_file`  | 40 released models (16 Anthropic, 12 Google, 12 OpenAI)                          |
-| Audio | Not supported                              | Not supported      | `inlineData` | Not supported | 10 Gemini models                                                                 |
+## Supported inputs
 
-The counts come from the `released: true` entries in [`neon.com/models.json`](https://neon.com/models.json). The catalog changes as models are added, so check it before you build around a specific model.
+The following table shows how each input type is handled across the supported endpoints and which models accept it.
 
-Audio input is available on these Gemini models: `gemini-3-flash`, `gemini-3-1-flash-lite`, `gemini-3-1-pro`, `gemini-3-5-flash`, `gemini-3-5-flash-lite`, `gemini-3-6-flash`, `gemini-3-7-flash`, `gemini-3-8-flash`, `gemini-4-argon`, and `gemini-4-carbon`.
+| Input | Chat Completions                           | Anthropic Messages | Gemini       | Responses API | Models                                                          |
+| ----- | ------------------------------------------ | ------------------ | ------------ | ------------- | --------------------------------------------------------------- |
+| Image | `image_url`                                | `image` block      | `inlineData` | `input_image` | OpenAI, Anthropic, Google, Meta, Moonshot AI, xAI, and Zhipu AI |
+| PDF   | `file` block (`gpt-5-4`, `gemini-3-flash`) | `document` block   | `inlineData` | `input_file`  | Anthropic, Google, and OpenAI                                   |
+| Audio | Not supported                              | Not supported      | `inlineData` | Not supported | Gemini only                                                     |
+
+The [Neon model catalog](https://neon.com/models.json) lists every model with `released: true` and is updated as new models are added, so check it before choosing a model.
 
 ## Setup
+
+Install the dependencies for your language and SDK:
+
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
+
+```bash
+npm install ai@7 @neon/ai-sdk-provider
+```
+
+```bash
+npm install openai zod
+```
+
+```bash
+pip install openai
+```
+
+```bash
+npm install @anthropic-ai/sdk
+```
+
+```bash
+pip install anthropic
+```
+
+```bash
+npm install @google/genai
+```
+
+```bash
+pip install google-genai
+```
+
+</CodeTabs>
 
 Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
 
@@ -32,26 +68,13 @@ NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
 
-You can also copy both from the **AI Gateway** tab of the **Connect** panel. Inside Neon Functions they're injected automatically. See [Authentication](/docs/ai-gateway/authentication) for credential scopes and branch binding.
+## Images
 
-Install the SDK for the examples you plan to run:
-
-| SDK           | Install                                                    |
-| ------------- | ---------------------------------------------------------- |
-| AI SDK        | `npm install ai@7 @neon/ai-sdk-provider dotenv`            |
-| OpenAI SDK    | `npm install openai dotenv`                                |
-| Python        | `pip install openai python-dotenv`                         |
-| Anthropic SDK | `npm install @anthropic-ai/sdk` or `pip install anthropic` |
-| google-genai  | `npm install @google/genai` or `pip install google-genai`  |
-
-## Image input
-
-Send an image as a base64 `data:` URL in an `image_url` part, next to the text prompt. The OpenAI SDK and cURL accept a public HTTPS URL too, so you can skip the download for a remote image.
+Send an image alongside your text prompt using an `image_url` part with a base64-encoded `data:` URL.
 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText } from 'ai';
@@ -73,7 +96,6 @@ console.log(text);
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import OpenAI from 'openai';
 
@@ -105,10 +127,8 @@ console.log(response.choices[0].message.content);
 import base64
 import os
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -160,16 +180,15 @@ EOF
 
 </CodeTabs>
 
-Set the MIME type in the `data:` URL to match the file. The gateway can still decode some mismatched labels, but a correct type avoids relying on detection. Image tokens depend on resolution, so resize a large photo before you encode it when you don't need the detail.
+Match the MIME type to the file, whether you set it in a `data:` URL, `mediaType`, `media_type`, or `mimeType`. The gateway forwards each input to the model provider, so a wrong label can fail the request before the model sees the file. To send several images in one request, add an image part for each one.
 
-### Provider-native SDKs
+### Provider-native SDKs (#image-provider-native-sdks)
 
 The Anthropic Messages and Gemini endpoints accept images in their own format. Use these when your code already runs on those SDKs.
 
 <CodeTabs labels={["TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 
@@ -203,9 +222,7 @@ import base64
 import os
 
 import anthropic
-from dotenv import load_dotenv
 
-load_dotenv()
 
 client = anthropic.Anthropic(
     auth_token=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -240,7 +257,6 @@ print(message.content[0].text)
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { GoogleGenAI } from '@google/genai';
 
@@ -276,11 +292,9 @@ console.log(response.text);
 ```python shouldWrap
 import os
 
-from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
 
 client = genai.Client(
     api_key="placeholder",
@@ -307,16 +321,63 @@ print(response.text)
 
 </CodeTabs>
 
-Decision models accept images through a different field. See [Ask about an image](/docs/ai-gateway/decisions#ask-about-an-image) for the `assets` shape and the pixel-size rules.
+### Structured output from an image (#image-structured-output)
 
-## PDF input
+Combine an image with a JSON schema to get typed fields back instead of prose. This example reads a receipt with the OpenAI SDK and parses the result into a typed object. The schema and parsing helpers work the same way with the other endpoints; see [Structured output](/docs/ai-gateway/recipes/structured-output) for the full set of examples.
 
-Send a PDF as a `file` part on the chat completions endpoint. The examples use `gpt-5-4`, which reads the document directly. `gemini-3-flash` accepts the same part, so you can switch the `model` field without changing the request.
+```typescript shouldWrap
+import { readFileSync } from 'node:fs';
+import OpenAI from 'openai';
+import { zodResponseFormat } from 'openai/helpers/zod';
+import { z } from 'zod';
+
+const client = new OpenAI({
+  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
+  baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
+});
+
+const receiptSchema = z.object({
+  merchant: z.string().describe('Name of the business that issued the receipt'),
+  total: z.number().describe('Total amount charged, as a number without a currency symbol'),
+  currency: z.string().describe('Three-letter currency code, such as USD'),
+  date: z.string().describe('Receipt date in ISO 8601 format, such as 2026-03-14'),
+});
+
+const imageUrl = `data:image/png;base64,${readFileSync('receipt.png').toString('base64')}`;
+
+const completion = await client.chat.completions.parse({
+  model: 'gpt-5-mini', // or any catalog model that accepts images and structured output
+  messages: [
+    {
+      role: 'user',
+      content: [
+        { type: 'text', text: 'Extract the receipt fields from this image.' },
+        { type: 'image_url', image_url: { url: imageUrl } },
+      ],
+    },
+  ],
+  response_format: zodResponseFormat(receiptSchema, 'receipt'),
+  max_tokens: 500,
+});
+
+const choice = completion.choices[0];
+if (!choice) {
+  throw new Error('The model returned no completion choice.');
+}
+if (choice.message.refusal) {
+  throw new Error(choice.message.refusal);
+}
+
+console.log(choice.message.parsed);
+```
+
+## PDFs
+
+Send a PDF alongside your text prompt using a `file` part.
 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText } from 'ai';
@@ -338,7 +399,6 @@ console.log(text);
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import OpenAI from 'openai';
 
@@ -370,10 +430,8 @@ console.log(response.choices[0].message.content);
 import base64
 import os
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -428,18 +486,17 @@ EOF
 
 </CodeTabs>
 
-<Admonition type="warning">
-Claude models reject the `file` part on `/v1/chat/completions` with a `400` whose message is `Content type in user messages can only be 'text', 'image_url', or 'document'.` Send a PDF to Claude through the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) with a `document` block, or through `@neon/ai-sdk-provider`, which routes Claude models to that endpoint. The `file` part works on `gpt-5-4` and `gemini-3-flash`.
+<Admonition type="note">
+Claude models reject the `file` part on `/v1/chat/completions` with a `400` error: `Content type in user messages can only be 'text', 'image_url', or 'document'.` Send a PDF to Claude through the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) with a `document` block, or through `@neon/ai-sdk-provider`, which routes Claude models to that endpoint.
 </Admonition>
 
-### Provider-native SDKs
+### Provider-native SDKs (#pdf-provider-native-sdks)
 
 The Anthropic and Gemini endpoints take PDFs as native blocks. Anthropic reads a `document` block, and Gemini reads `application/pdf` with `inlineData`.
 
 <CodeTabs labels={["TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 
@@ -476,9 +533,7 @@ import base64
 import os
 
 import anthropic
-from dotenv import load_dotenv
 
-load_dotenv()
 
 client = anthropic.Anthropic(
     auth_token=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -513,7 +568,6 @@ print(message.content[0].text)
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { GoogleGenAI } from '@google/genai';
 
@@ -549,11 +603,9 @@ console.log(response.text);
 ```python shouldWrap
 import os
 
-from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
 
 client = genai.Client(
     api_key="placeholder",
@@ -587,7 +639,6 @@ The Responses endpoint takes a PDF as an `input_file` part with a `data:` URL in
 <CodeTabs labels={["TypeScript (OpenAI SDK)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import OpenAI from 'openai';
 
@@ -638,16 +689,21 @@ EOF
 
 </CodeTabs>
 
-## Audio input
+### Structured output from a PDF (#pdf-structured-output)
 
-Audio input is available on the 10 Gemini models listed in [Compatibility](#compatibility). Send the file as an `inlineData` part with an audio MIME type to the Gemini endpoint, with a prompt that transcribes the speech or asks about the recording.
+PDF extraction works particularly well with structured outputs. You can define a schema for the fields you want to extract, then have the model return the PDF's contents as structured data that can be parsed into a typed object. This is useful for extracting information from invoices, receipts, and other structured documents.
 
-The OpenAI-style `input_audio` part on `/v1/chat/completions` returns `400 Invalid message format`, and Anthropic models don't accept audio. Use the Gemini endpoint for audio input.
+For a complete example that stores the extracted data in Postgres, see [Extract invoice data](/docs/ai-gateway/recipes/invoice-extraction).
+
+## Audio
+
+Audio input is available on Gemini models only. [Audio transcription](/docs/ai-gateway/recipes/audio-transcription#supported-models-and-formats) lists the supported models and the audio formats they accept. Send the file as an `inlineData` part with an audio MIME type to the Gemini endpoint, and ask for a transcript or a description of the recording.
+
+Use the provider-native SDKs or HTTP to send audio.
 
 <CodeTabs labels={["TypeScript (google-genai)", "Python (google-genai)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { GoogleGenAI } from '@google/genai';
 
@@ -683,11 +739,9 @@ console.log(response.text);
 ```python shouldWrap
 import os
 
-from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
 
 client = genai.Client(
     api_key="placeholder",
@@ -735,11 +789,7 @@ EOF
 
 </CodeTabs>
 
-<Admonition type="note">
-`@neon/ai-sdk-provider` 1.6.0 sends an audio file part to `/v1/chat/completions` as `input_audio`, which the gateway rejects with `400`. Use the google-genai SDK or HTTP for audio until the provider routes audio to the Gemini endpoint.
-</Admonition>
-
-## Files larger than 32 MiB
+## Large files
 
 Every request body is capped at 32 MiB, before and after decompression. A body over the cap returns `413 Request Entity Too Large`:
 
@@ -751,21 +801,14 @@ Every request body is capped at 32 MiB, before and after decompression. A body o
 }
 ```
 
-Base64 adds about a third to the file size, so a 24 MiB file becomes a 32 MiB body. Keep the raw file well under the cap. A few ways to do that:
+Base64 adds about a third to the file size, so a 24 MiB file becomes a 32 MiB body. Keep the raw file well under the cap. To stay under the cap:
 
 - **Images.** Resize to the resolution the task needs before you encode. A smaller image lowers input tokens and keeps the request under the cap.
 - **PDFs.** Split multi-page documents into page ranges and send each range as its own request. Extract the pages you need rather than sending the whole file.
 - **Audio.** Split long recordings into chunks under the cap, transcribe each chunk, and merge the segments. Keep a small overlap between chunks so a word split at the boundary still lands in one of them.
-- **Originals.** Store the full file in [Neon Object Storage](/docs/storage/objects) and send the model a resized image, a page range, or a chunk. The original stays available for download and audit.
 
-When a request still fails, check the body size after base64 encoding rather than the file size on disk.
+If a request fails, check the body size after base64 encoding.
 
 ## Next steps
-
-- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
-- [Extract invoice data](/docs/ai-gateway/recipes/invoice-extraction): pull typed fields from a PDF
-- [Audio transcription](/docs/ai-gateway/recipes/audio-transcription): store and search transcripts in Postgres
-- [Caption images](/docs/ai-gateway/recipes/caption): generate alt text with a vision model
-- [Gemini API](/docs/ai-gateway/gemini): the endpoint reference for the audio examples
 
 <NeedHelp/>

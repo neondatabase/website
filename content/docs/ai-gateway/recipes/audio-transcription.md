@@ -6,7 +6,7 @@ summary: >-
   route. Send audio to a Gemini model on the Gemini endpoint, get structured
   JSON back, and store and search the transcript in Neon Postgres.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 Neon AI Gateway doesn't expose OpenAI's `/v1/audio/transcriptions` endpoint or its `/v1/audio/speech` endpoint. A request to either path returns `404 page not found`, and no model in the catalog lists audio as an output modality, so text-to-speech isn't available. If you need spoken output, generate it with a provider outside AI Gateway.
@@ -56,12 +56,12 @@ DATABASE_URL=postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.n
 Install the SDKs for the examples you plan to run:
 
 ```bash
-npm install @google/genai pg dotenv
+npm install @google/genai pg
 npm install -D @types/pg
 ```
 
 ```bash
-pip install google-genai "psycopg[binary]" python-dotenv
+pip install google-genai "psycopg[binary]"
 ```
 
 The cURL examples need `curl`, `base64`, and `jq`.
@@ -102,7 +102,6 @@ Ask the model for a schema instead of parsing prose. The response schema here re
 <CodeTabs labels={["TypeScript (google-genai)", "Python (google-genai)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { GoogleGenAI, Type } from '@google/genai';
 
@@ -167,11 +166,9 @@ console.log('Wrote transcript.json');
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
 
 client = genai.Client(
     api_key="placeholder",
@@ -304,7 +301,6 @@ The insert reads `transcript.json`, so it runs after the transcription step. Bot
 <CodeTabs labels={["TypeScript (pg)", "Python (psycopg)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { Pool } from 'pg';
 
@@ -342,9 +338,7 @@ import json
 import os
 
 import psycopg
-from dotenv import load_dotenv
 
-load_dotenv()
 
 with open("transcript.json", encoding="utf-8") as f:
     transcript = json.load(f)
@@ -391,7 +385,6 @@ The same query from an application:
 <CodeTabs labels={["TypeScript (pg)", "Python (psycopg)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { Pool } from 'pg';
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
@@ -416,9 +409,7 @@ await pool.end();
 import os
 
 import psycopg
-from dotenv import load_dotenv
 
-load_dotenv()
 
 with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
     rows = conn.execute(

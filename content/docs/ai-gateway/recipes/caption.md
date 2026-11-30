@@ -7,7 +7,7 @@ summary: >-
   local file as a base64 data URL or a remote HTTPS image, through the
   OpenAI-compatible endpoint or the Anthropic and Gemini SDKs.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 Vision models on the gateway read images as well as text. Send a PNG or JPEG and ask for alt text, a few tags, and a one-line scene description. The same request works for an upload flow, a design review, or a moderation queue.
@@ -27,9 +27,9 @@ Install the SDK for the examples you plan to run:
 
 | SDK           | Install                                                    |
 | ------------- | ---------------------------------------------------------- |
-| AI SDK        | `npm install ai@7 @neon/ai-sdk-provider zod dotenv`        |
-| OpenAI SDK    | `npm install openai dotenv`                                |
-| Python        | `pip install openai python-dotenv`                         |
+| AI SDK        | `npm install ai@7 @neon/ai-sdk-provider zod`               |
+| OpenAI SDK    | `npm install openai`                                       |
+| Python        | `pip install openai`                                       |
 | Anthropic SDK | `npm install @anthropic-ai/sdk` or `pip install anthropic` |
 | google-genai  | `npm install @google/genai` or `pip install google-genai`  |
 
@@ -48,7 +48,6 @@ Read the file, encode it as base64, and put the result in a `data:` URL. The mod
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
@@ -87,7 +86,6 @@ console.log(output.scene);
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import OpenAI from 'openai';
 
@@ -149,10 +147,8 @@ import base64
 import json
 import os
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -288,7 +284,6 @@ The Anthropic Messages and Gemini endpoints accept images in their own format. U
 <CodeTabs labels={["TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 
@@ -325,9 +320,7 @@ import base64
 import os
 
 import anthropic
-from dotenv import load_dotenv
 
-load_dotenv()
 
 client = anthropic.Anthropic(
     auth_token=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -365,7 +358,6 @@ print(message.content[0].text)
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { GoogleGenAI } from '@google/genai';
 
@@ -401,11 +393,9 @@ console.log(response.text);
 ```python shouldWrap
 import os
 
-from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
 
 client = genai.Client(
     api_key="placeholder",

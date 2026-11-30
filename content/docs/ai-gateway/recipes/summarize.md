@@ -7,7 +7,7 @@ summary: >-
   summary as it's written, and use a map-reduce loop for documents that don't
   fit in one request.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 A chat model can compress a document into a paragraph and pull out the points that matter. This page shows the same task with the AI SDK, the OpenAI SDK in TypeScript and Python, and cURL, then adds streaming and a map-reduce loop for documents that are too long for one request.
@@ -25,9 +25,9 @@ NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aw
 
 Install the SDK for the examples you plan to run:
 
-- AI SDK: `npm install ai@7 @neon/ai-sdk-provider zod dotenv`
-- OpenAI SDK: `npm install openai dotenv`
-- Python: `pip install openai python-dotenv`
+- AI SDK: `npm install ai@7 @neon/ai-sdk-provider zod`
+- OpenAI SDK: `npm install openai`
+- Python: `pip install openai`
 
 ## Recommended models
 
@@ -46,7 +46,6 @@ Ask for JSON when you need the summary and the bullets as separate fields. With 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
@@ -71,7 +70,6 @@ for (const bullet of output.bullets) console.log(`- ${bullet}`);
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import OpenAI from 'openai';
 
 const client = new OpenAI({
@@ -120,10 +118,8 @@ for (const bullet of bullets) console.log(`- ${bullet}`);
 import json
 import os
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -213,7 +209,6 @@ Streaming sends the summary as the model writes it, which keeps a UI responsive 
 <CodeTabs labels={["TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import OpenAI from 'openai';
 
 const client = new OpenAI({
@@ -240,10 +235,8 @@ for await (const chunk of stream) {
 ```python shouldWrap
 import os
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -276,7 +269,6 @@ Split the document into chunks, summarize each chunk (the map step), then summar
 <CodeTabs labels={["TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import OpenAI from 'openai';
 
 const client = new OpenAI({
@@ -360,10 +352,8 @@ console.log(final.choices[0].message.content);
 import os
 from concurrent.futures import ThreadPoolExecutor
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],

@@ -6,7 +6,7 @@ summary: >-
   Introspect the schema, generate a typed query, validate it in your app, and run
   it as a read-only role inside a read-only transaction.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 Text-to-SQL lets people ask questions about data in plain language and get an answer without writing a query. A model can draft the SQL, but it should never receive a connection that can change data. The pipeline on this page introspects the live schema, generates a typed `{ sql, explanation }` object, validates the SQL in your app, and executes it with layered read-only guardrails.
@@ -18,11 +18,11 @@ This recipe focuses on the query pipeline itself. For a complete Slack bot that 
 Install the SDKs for the tabs you want to run:
 
 ```bash
-npm install ai@7 @neon/ai-sdk-provider openai @mastra/core zod pg dotenv
+npm install ai@7 @neon/ai-sdk-provider openai @mastra/core zod pg
 ```
 
 ```bash
-pip install openai psycopg[binary] pydantic python-dotenv
+pip install openai psycopg[binary] pydantic
 ```
 
 Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
@@ -205,7 +205,6 @@ Each tab runs the full pipeline: introspect, generate, validate, execute, and pr
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "Mastra"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
@@ -292,7 +291,6 @@ await pool.end();
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import OpenAI from 'openai';
 import pg from 'pg';
 
@@ -413,11 +411,9 @@ import os
 import re
 
 import psycopg
-from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
@@ -499,7 +495,6 @@ for row in rows:
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { Agent } from '@mastra/core/agent';
 import { neon } from '@neon/ai-sdk-provider';
 import { z } from 'zod';

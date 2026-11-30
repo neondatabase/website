@@ -7,7 +7,7 @@ summary: >-
   neon.com/models.json, with complete examples for the AI SDK, TypeScript, and
   Python.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 Neon AI Gateway enforces limits per account: 200,000 input tokens per minute, 200,000 output tokens per minute, and a $20 per day spend cap by default. Both TPM values are soft limits you can ask to raise, and the daily cap can vary by account. Those limits stop one runaway integration from draining your prepaid credits. They can't tell your users apart, so a single user can use the whole daily cap before anyone else sends a request.
@@ -257,16 +257,15 @@ Keep the last good catalog in memory when a refresh fails. A stale price is bett
 
 Install the client for the examples you plan to run:
 
-- AI SDK: `npm install ai @neon/ai-sdk-provider pg dotenv`
-- OpenAI SDK: `npm install openai pg dotenv`
-- Python: `pip install openai "psycopg[binary]" python-dotenv`
+- AI SDK: `npm install ai @neon/ai-sdk-provider pg`
+- OpenAI SDK: `npm install openai pg`
+- Python: `pip install openai "psycopg[binary]"`
 
 Each example reads `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN` from the environment. See [Get started](/docs/ai-gateway/get-started) for how to obtain the gateway values, and the [connection string docs](/docs/connect/connect-from-any-app) for `DATABASE_URL`.
 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText } from 'ai';
 import { Pool } from 'pg';
@@ -395,7 +394,6 @@ main()
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import OpenAI from 'openai';
 import { Pool } from 'pg';
 
@@ -529,10 +527,8 @@ import time
 import urllib.request
 
 import psycopg
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 MODEL = "gpt-5-mini"
 USER_ID = "alex@example.com"

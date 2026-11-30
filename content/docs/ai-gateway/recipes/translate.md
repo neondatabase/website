@@ -6,7 +6,7 @@ summary: >-
   structured JSON output to keep keys, {placeholders}, and glossary terms
   intact when you localize an app.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 Chat models translate text without extra setup. For prose, a prompt with the target language is enough. For UI strings, the translation is the easy part: the response also has to keep JSON keys, `{placeholder}` tokens, and glossary terms exactly as your app expects them. Structured JSON output enforces that shape.
@@ -24,9 +24,9 @@ You can also copy both from the **AI Gateway** tab of the **Connect** panel. Ins
 
 Install the SDK for the examples you plan to run:
 
-- AI SDK: `npm install ai@7 @neon/ai-sdk-provider zod dotenv`
-- OpenAI SDK: `npm install openai dotenv`
-- Python: `pip install openai python-dotenv`
+- AI SDK: `npm install ai@7 @neon/ai-sdk-provider zod`
+- OpenAI SDK: `npm install openai`
+- Python: `pip install openai`
 
 ## Recommended models
 
@@ -45,7 +45,6 @@ Name the target language and tell the model what to leave alone. Product names, 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText } from 'ai';
 
@@ -62,7 +61,6 @@ console.log(translation);
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import OpenAI from 'openai';
 
 const client = new OpenAI({
@@ -91,10 +89,8 @@ console.log(response.choices[0].message.content);
 ```python shouldWrap
 import os
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -159,7 +155,6 @@ Source strings:
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
@@ -192,7 +187,6 @@ console.log(output.strings);
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import OpenAI from 'openai';
 
 const client = new OpenAI({
@@ -254,10 +248,8 @@ console.log(strings);
 import json
 import os
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],

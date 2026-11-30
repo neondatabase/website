@@ -6,7 +6,7 @@ summary: >-
   fields from a PDF or image with a strict schema, validate the line item math in
   code, and insert the invoice and line items into Postgres in one transaction.
 enableTableOfContents: true
-updatedOn: '2026-11-30T11:35:39.486Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 Accounts payable teams get invoices as PDFs, phone photos, and scanned receipts. This recipe turns any of them into a row in Postgres. A vision model extracts the header fields and line items into a strict JSON schema, your code checks that the line items add up to the subtotal and that the subtotal plus tax equals the total, and a single transaction writes the invoice and its line items.
@@ -18,11 +18,11 @@ The sample document is from Northwind Cloud Ltd, invoice `INV-2026-1042`, with t
 Install the SDKs for the tabs you want to run:
 
 ```bash
-npm install ai@7 @neon/ai-sdk-provider openai @anthropic-ai/sdk @google/genai zod pg dotenv tsx
+npm install ai@7 @neon/ai-sdk-provider openai @anthropic-ai/sdk @google/genai zod pg tsx
 ```
 
 ```bash
-pip install openai anthropic google-genai pydantic "psycopg[binary]" python-dotenv
+pip install openai anthropic google-genai pydantic "psycopg[binary]"
 ```
 
 Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain the gateway values, and the [connection string docs](/docs/connect/connect-from-any-app) for `DATABASE_URL`.
@@ -78,7 +78,6 @@ Each example takes the file path as an optional argument, builds a `data:` URL f
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
@@ -215,7 +214,6 @@ console.log(JSON.stringify({ invoiceId, ...output }, null, 2));
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import OpenAI from 'openai';
 import pg from 'pg';
@@ -420,12 +418,10 @@ import os
 import sys
 
 import psycopg
-from dotenv import load_dotenv
 from openai import OpenAI
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -648,7 +644,6 @@ These examples reuse `assertTotals` and `saveInvoice` from the primary examples.
 <CodeTabs labels={["TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 import { assertTotals, saveInvoice, type Invoice } from './save-invoice.js';
@@ -744,11 +739,9 @@ import os
 import sys
 
 import anthropic
-from dotenv import load_dotenv
 
 from save_invoice import Invoice, assert_totals, save_invoice
 
-load_dotenv()
 
 client = anthropic.Anthropic(
     auth_token=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -842,7 +835,6 @@ print(json.dumps({"invoiceId": invoice_id, **invoice.model_dump()}, indent=2))
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { GoogleGenAI, Type } from '@google/genai';
 import { assertTotals, saveInvoice, type Invoice } from './save-invoice.js';
@@ -930,13 +922,11 @@ import json
 import os
 import sys
 
-from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
 from save_invoice import Invoice, assert_totals, save_invoice
 
-load_dotenv()
 
 client = genai.Client(
     api_key="placeholder",

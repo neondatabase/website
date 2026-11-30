@@ -6,7 +6,7 @@ summary: >-
   a chat model, or with System One decision models that return calibrated
   probabilities and bill only for input tokens.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 Two endpoints on Neon AI Gateway classify text. A chat model with structured output returns the labels you define, plus any fields you ask for. A [System One decision model](/docs/ai-gateway/decisions) answers a fixed set of questions with probabilities and bills only for input tokens. Both examples use the same support ticket, so you can compare the two.
@@ -24,9 +24,9 @@ You can also copy both from the **AI Gateway** tab of the **Connect** panel. Ins
 
 Install the SDK for the examples you plan to run:
 
-- AI SDK: `npm install ai@7 @neon/ai-sdk-provider zod dotenv`
-- OpenAI SDK: `npm install openai dotenv`
-- TypeSafe SDK: `npm install @typesafe-ai/sdk dotenv` or `pip install typesafe-sdk python-dotenv`
+- AI SDK: `npm install ai@7 @neon/ai-sdk-provider zod`
+- OpenAI SDK: `npm install openai`
+- TypeSafe SDK: `npm install @typesafe-ai/sdk` or `pip install typesafe-sdk`
 
 ## Classify with a chat model
 
@@ -35,7 +35,6 @@ Send the ticket and a schema that lists the allowed values for each field. Enums
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
@@ -64,7 +63,6 @@ console.log(output);
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import OpenAI from 'openai';
 
 const client = new OpenAI({
@@ -119,10 +117,8 @@ console.log(classification.needsEscalation);
 import json
 import os
 
-from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
@@ -233,7 +229,6 @@ Use `typesafeai-jev-1-14-0` (Jev 1.14) or `openjev-qwen35-4b` (OpenJev). Both ar
 <CodeTabs labels={["AI SDK", "TypeScript (TypeSafe SDK)", "Python (TypeSafe SDK)", "cURL"]}>
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { neon } from '@neon/ai-sdk-provider';
 import { experimental_decide as decide } from 'ai';
 
@@ -273,7 +268,6 @@ console.log(answers.needsEscalation.probability); // 0.97
 ```
 
 ```typescript shouldWrap
-import 'dotenv/config';
 import { choice, noul, score, TypeSafeClient } from '@typesafe-ai/sdk';
 
 const client = new TypeSafeClient({
@@ -310,10 +304,8 @@ console.log(usage); // { input_tokens: 440, output_tokens: 71 }
 ```python shouldWrap
 import os
 
-from dotenv import load_dotenv
 from typesafe_sdk import Choice, Noul, Score, TypeSafeClient
 
-load_dotenv()
 
 ticket = """Subject: Charged twice for the Team plan
 

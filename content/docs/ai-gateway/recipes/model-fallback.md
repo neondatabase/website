@@ -6,7 +6,7 @@ summary: >-
   responses, honor Retry-After, fall back on per-model limits, and stop on
   account-wide blocks in the Vercel AI SDK, the OpenAI SDK, Python, and Mastra.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 A fallback chain usually means a second provider API key, a second SDK, and adapter code for each provider. On Neon AI Gateway, the credential is already cross-provider. One `NEON_AI_GATEWAY_TOKEN` and one base URL, either `/v1/chat/completions` or [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider), reach OpenAI, Anthropic, Google, and open-weight models. Falling back is a change to the `model` string.
@@ -55,7 +55,6 @@ Log the model, attempt number, status, `Retry-After`, and `x-request-id` on ever
 ```typescript shouldWrap
 import { neon } from '@neon/ai-sdk-provider';
 import { APICallError, generateText } from 'ai';
-import 'dotenv/config';
 
 const CHAIN = ['gpt-5-4', 'claude-sonnet-4-6', 'gemini-3-flash'];
 const MAX_ATTEMPTS = 3;
@@ -194,7 +193,6 @@ try {
 
 ```typescript shouldWrap
 import OpenAI from 'openai';
-import 'dotenv/config';
 
 const CHAIN = ['gpt-5-4', 'claude-sonnet-4-6', 'gemini-3-flash'];
 const MAX_ATTEMPTS = 3;
@@ -352,10 +350,7 @@ import random
 import time
 from email.utils import parsedate_to_datetime
 
-from dotenv import load_dotenv
 from openai import APIStatusError, OpenAI
-
-load_dotenv()
 
 CHAIN = ["gpt-5-4", "claude-sonnet-4-6", "gemini-3-flash"]
 MAX_ATTEMPTS = 3
@@ -494,7 +489,6 @@ except GatewayStopError as error:
 import { Agent } from '@mastra/core/agent';
 import { neon } from '@neon/ai-sdk-provider';
 import { APICallError } from 'ai';
-import 'dotenv/config';
 
 const CHAIN = ['gpt-5-4', 'claude-sonnet-4-6', 'gemini-3-flash'];
 const MAX_ATTEMPTS = 3;

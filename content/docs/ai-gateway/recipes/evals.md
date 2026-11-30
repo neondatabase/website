@@ -6,7 +6,7 @@ summary: >-
   Gateway, store datasets and scores in Neon Postgres, and isolate experiments on
   Neon branches.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-11-30T12:42:53.759Z'
 ---
 
 Neon AI Gateway doesn't expose a hosted `/v1/evals` or `/v1/batches` endpoint. Evals are an application pattern. You run the loop in your own code, call any catalog model through one gateway credential, and write the dataset, outputs, and scores to Neon Postgres. A [Neon branch](/docs/introduction/branching) gives each experiment its own copy of the data, so you can compare runs and delete the branch when you're done.
@@ -20,11 +20,11 @@ This recipe builds three pieces: a Postgres schema for cases and runs, a branch-
 Install the SDKs for the tabs you want to run:
 
 ```bash
-npm install ai@7 @neon/ai-sdk-provider openai @mastra/core @typesafe-ai/sdk zod pg dotenv
+npm install ai@7 @neon/ai-sdk-provider openai @mastra/core @typesafe-ai/sdk zod pg
 ```
 
 ```bash
-pip install openai typesafe-sdk pydantic psycopg[binary] python-dotenv
+pip install openai typesafe-sdk pydantic psycopg[binary]
 ```
 
 Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain the gateway values, and the [connection string docs](/docs/connect/connect-from-any-app) for `DATABASE_URL`.
@@ -152,9 +152,6 @@ The judge prompt includes the original input, the expected answer, the rubric, a
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "Mastra"]}>
 
 ```typescript shouldWrap
-import dotenv from 'dotenv';
-dotenv.config({ path: process.env.DOTENV_CONFIG_PATH ?? '.env' });
-
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
@@ -234,9 +231,6 @@ await pool.end();
 ```
 
 ```typescript shouldWrap
-import dotenv from 'dotenv';
-dotenv.config({ path: process.env.DOTENV_CONFIG_PATH ?? '.env' });
-
 import OpenAI from 'openai';
 import pg from 'pg';
 
@@ -356,11 +350,8 @@ import os
 import time
 
 import psycopg
-from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel
-
-load_dotenv(os.environ.get('DOTENV_CONFIG_PATH', '.env'))
 
 client = OpenAI(
     api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
@@ -461,9 +452,6 @@ with psycopg.connect(os.environ['DATABASE_URL']) as conn:
 ```
 
 ```typescript shouldWrap
-import dotenv from 'dotenv';
-dotenv.config({ path: process.env.DOTENV_CONFIG_PATH ?? '.env' });
-
 import { Agent } from '@mastra/core/agent';
 import { neon } from '@neon/ai-sdk-provider';
 import { z } from 'zod';
