@@ -3,23 +3,23 @@ title: Optimize Lakebase Search
 subtitle: Tune search to hit your recall, latency, and cost targets
 summary: >-
   A goal-oriented guide to tuning Lakebase Search on Neon. For each target, it
-  names the main lever and a concrete starting move: lakebase_ann.probes for
+  names the setting that matters most and a concrete starting point: lakebase_ann.probes for
   recall, prefilter and fewer probes for latency, RaBitQ operator classes for
   index size, lakebase_ann_prewarm for cold starts, and the lakebase_bm25
   parameters for full-text and hybrid search. Start with lakebase_ann_advise,
   then hand-tune only where you need to. For exact ranges and defaults, it
   links to the lakebase_vector and lakebase_text reference pages.
 enableTableOfContents: true
-updatedOn: '2026-11-26T20:46:09.624Z'
+updatedOn: '2026-11-30T15:09:02.508Z'
 ---
 
-Lakebase Search performs well on its defaults, so most projects never need to tune it. When you do, tuning is a tradeoff between three things: recall (getting the right rows back), latency (how fast the query returns), and cost (how much compute you use). This page names the main lever for each goal, says which way it moves things, and gives you one concrete move. For exact ranges and defaults, it links to the [lakebase_vector](/docs/extensions/lakebase-vector) and [lakebase_text](/docs/extensions/lakebase-text) reference pages rather than repeating them.
+Lakebase Search performs well on its defaults, so most projects never need to tune it. When you do, tuning is a tradeoff between three things: recall (getting the right rows back), latency (how fast the query returns), and cost (how much compute you use). For each goal, this page names the setting that matters most, which way to change it, and a concrete starting point. For exact ranges and defaults, it links to the [lakebase_vector](/docs/extensions/lakebase-vector) and [lakebase_text](/docs/extensions/lakebase-text) reference pages rather than repeating them.
 
-If you're still setting up, start with [Lakebase Search](/docs/ai/lakebase-search) for the architecture and the [Get started guide](/docs/ai/lakebase-search-get-started) for a working search before you tune it.
+Set up Lakebase Search before tuning it. The [Lakebase Search](/docs/ai/lakebase-search) overview covers the architecture, and the [Get started guide](/docs/ai/lakebase-search-get-started) covers setting up a working search.
 
 ## At a glance
 
-Each goal has one main lever. Changing it trades one of recall, latency, or cost for another.
+Each goal has one main setting to change. Changing it trades one of recall, latency, or cost for another.
 
 | Goal                    | What to change                                                      | The tradeoff                           |
 | :---------------------- | :------------------------------------------------------------------ | :------------------------------------- |
@@ -66,7 +66,7 @@ SELECT lakebase_ann_index_info('items_embedding_idx');
 SET lakebase_ann.probes TO '20';
 ```
 
-Two secondary levers help once probes alone stops paying off. `lakebase_ann.epsilon` controls how many candidates get reranked with full-precision distances, so a higher value recovers precision that quantization gave up, and it takes longer. It only helps on a quantized (RaBitQ) index; on a plain vector index there's no precision to recover, so leave it at the default. At index build time, `build_mode = 'quality'` improves recall in exchange for a much longer build (use it only for tables up to 50 million vectors), and setting `lists` explicitly lets you override the automatic partition layout. The reference covers the ranges and defaults for all three: see [Index tuning](/docs/extensions/lakebase-vector#index-tuning).
+Two secondary settings help once probes alone stop improving recall. `lakebase_ann.epsilon` controls how many candidates get reranked with full-precision distances, so a higher value recovers precision that quantization gave up, and it takes longer. It only helps on a quantized (RaBitQ) index; on a plain vector index there's no precision to recover, so leave it at the default. At index build time, `build_mode = 'quality'` improves recall in exchange for a much longer build (use it only for tables up to 50 million vectors), and setting `lists` explicitly lets you override the automatic partition layout. The reference covers the ranges and defaults for all three: see [Index tuning](/docs/extensions/lakebase-vector#index-tuning).
 
 ## Lower query latency
 
@@ -78,7 +78,7 @@ One thing to get right from application code: these settings are session GUCs, s
 
 ## Lower cost and speed up cold starts
 
-Cost tracks index size and how much compute you run, and the main lever on size is **RaBitQ quantization**. The `rabitq8` and `rabitq4` operator classes store vectors in a smaller, quantized form, which shrinks the index in exchange for some loss of precision that you can offset with `lakebase_ann.epsilon`. See the [operator classes](/docs/extensions/lakebase-vector#operator-classes) table for the full set and the metric each one supports.
+Cost tracks index size and how much compute you run, and the biggest factor in index size is **RaBitQ quantization**. The `rabitq8` and `rabitq4` operator classes store vectors in a smaller, quantized form, which shrinks the index in exchange for some loss of precision that you can offset with `lakebase_ann.epsilon`. See the [operator classes](/docs/extensions/lakebase-vector#operator-classes) table for the full set and the metric each one supports.
 
 Compute scales to zero when the database is idle, so an idle search database stops paying for compute, though storage still bills (see [how Lakebase Search works](/docs/ai/lakebase-search#how-lakebase-search-works)). The tradeoff is the first query after a wake, which is slower while the index loads into memory. Run `lakebase_ann_prewarm` after the compute starts and before traffic arrives to absorb that work up front:
 
@@ -94,7 +94,7 @@ Use `routing` scope for a large index when you want most of the cold-start benef
 
 ## Tune full-text (BM25)
 
-For BM25 search, the first lever is **`lakebase_bm25.default_limit`**, the number of results the index returns before your query's `LIMIT` applies. Setting it to match your `LIMIT` stops the index from doing top-K work you throw away:
+For BM25 search, the first setting is **`lakebase_bm25.default_limit`**, the number of results the index returns before your query's `LIMIT` applies. Setting it to match your `LIMIT` stops the index from doing top-K work you throw away:
 
 ```sql
 SET lakebase_bm25.default_limit TO 10;
@@ -106,9 +106,9 @@ If you change tokenization (stop words, synonyms, or the language analyzer), fol
 
 ## Tune hybrid search
 
-Hybrid search has no single index knob; you tune it in the query that fuses the two result lists. The two levers are the **candidate count** each search contributes and the **RRF constant** that weights rank positions. Fewer candidates run faster and can drop borderline matches; the RRF constant shifts how much a high rank in one list counts. The [hybrid search example](/docs/ai/lakebase-search-get-started#fuse-ranks-with-rrf) is the place to adjust both, since it owns the full query.
+Hybrid search has no single index setting; you tune it in the query that fuses the two result lists. The two things you tune are the **candidate count** each search contributes and the **RRF constant** that weights rank positions. Fewer candidates run faster and can drop borderline matches; the RRF constant shifts how much a high rank in one list counts. The [hybrid search example](/docs/ai/lakebase-search-get-started#fuse-ranks-with-rrf) is the place to adjust both, since it owns the full query.
 
-Reranking with Jev is an optional third lever: it reads each candidate alongside the query and reorders by relevance, which can lift quality but adds one AI Gateway call per query. Weigh that call against your latency and cost budget, and keep the plain [RRF path](/docs/ai/lakebase-search-get-started#fuse-ranks-with-rrf) as a fallback. See [Combine results with hybrid search](/docs/ai/lakebase-search-get-started#combine-results-with-hybrid-search).
+Reranking with Jev is an optional step: it reads each candidate alongside the query and reorders by relevance, which can lift quality but adds one AI Gateway call per query. Weigh that call against your latency and cost budget, and keep the plain [RRF path](/docs/ai/lakebase-search-get-started#fuse-ranks-with-rrf) as a fallback. See [Combine results with hybrid search](/docs/ai/lakebase-search-get-started#combine-results-with-hybrid-search).
 
 ## Advanced: force a plan for a slow filtered query
 
