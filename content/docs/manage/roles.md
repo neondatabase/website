@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-11-27T17:05:15.260Z'
+updatedOn: '2026-11-30T22:52:03.738Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -506,5 +506,6 @@ The following names are reserved and cannot be given to a role:
 - `none`
 - `web_access`
 - `token_roles`
+- `neon_extension_manager`
 
 <NeedHelp/>
