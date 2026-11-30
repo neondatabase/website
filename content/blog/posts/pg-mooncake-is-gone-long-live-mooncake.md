@@ -12,8 +12,8 @@ categories:
 authors:
   - pranav-aurora
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/pg-mooncake-is-gone-long-live-mooncake/cover.jpg
+  alt: pg_mooncake is gone, long live mooncake
 isFeatured: false
 seo:
   title: 'pg_mooncake is gone, long live mooncake - Neon'
@@ -22,7 +22,7 @@ seo:
   noindex: false
   ogTitle: 'pg_mooncake is gone, long live mooncake - Neon'
   ogDescription: 'And the case for the LTAP dream'
-  image: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/pg-mooncake-is-gone-long-live-mooncake/social.png
 ---
 
 We started pg_mooncake on a bet: analytics on Postgres data matters, and Postgres plus the [lakehouse](https://www.databricks.com/glossary/data-lakehouse) would be the data stack for the next generation of apps.
