@@ -29,7 +29,7 @@ seo:
 <Admonition type="note" title="TL;DR">
 
 - pg_mooncake and pg_duckdb are now deprecated on Neon. Existing projects will keep working as they do today, but new projects can't install them.
-- [pg_mooncake](https://github.com/Mooncake-Labs/pg_mooncake) has been upgraded and is now open to the community. The new version is built on [Moonlink](https://github.com/Mooncake-Labs/moonlink) and keeps a columnstore copy of your Postgres tables in [Iceberg](https://iceberg.apache.org/).
+- [pg_mooncake](https://github.com/Mooncake-Labs/pg_mooncake) has been upgraded, and is now open to the community for contributions. Feel free to reach out in the [Neon Discord](https://neon.com/discord).
 - [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing) enables analytics on the latest Postgres data without replication. It's a key part of [Lakebase](https://neon.com/lakebase) on the Databricks platform and will soon come to Neon.
 
 </Admonition>
@@ -42,11 +42,11 @@ That's why we're deprecating pg_mooncake on Neon. What's coming is a lot better.
 
 ## The mooncake story
 
-In 2024, we looked at Iceberg for the first time and immediately realized that any system that wants to own its storage is doomed.
+In 2024, we looked at [Iceberg](https://iceberg.apache.org/) for the first time and immediately realized that any system that wants to own its storage is doomed.
 
 The "operational" layer had to be rebuilt on the lake.
 
-We called [Nikita](https://www.linkedin.com/in/nikitashamgunov/). One week later, we were on a Zoom with [Khosla Ventures](https://www.khoslaventures.com/) investors. After the meeting, we got a message saying, "It's a 5/10 pitch, but here's some money."
+We called [Nikita](https://www.linkedin.com/in/nikitashamgunov/). One week later, we were on a Zoom with Khosla Ventures investors. After the meeting, we got a message saying, "It's a 5/10 pitch, but here's some money."
 
 The bet was right. But we were struggling anyway.
 
