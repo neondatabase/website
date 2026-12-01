@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-11-30T20:49:30.082Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -25,24 +25,25 @@ openssl rand -base64 32
 
 See the [Next.js Server SDK reference](/docs/auth/reference/nextjs-server) for the full list of required environment variables.
 
-## Missing force-dynamic on server components
+## Build fails on a page that calls getSession()
 
-If `next build` fails with a "Dynamic server usage" error on a page that calls `auth.getSession()`, the server component needs to opt out of static rendering:
+`next build` fails on a page that calls `auth.getSession()` with one of these errors:
 
-```typescript
-export const dynamic = 'force-dynamic';
+- `Dynamic server usage`
+- `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`, if the page exports `dynamic = 'force-dynamic'` and the app enables Cache Components
 
-export default async function Page() {
-  const { data: session } = await auth.getSession();
-  // ...
-}
-```
-
-This is required because `getSession()` reads cookies, which are only available at request time. See [getSession](/docs/auth/reference/nextjs-server#get-session) in the Next.js Server SDK reference.
+`getSession()` reads cookies, so the page must render at request time. Remove any `force-dynamic` export and read the session in a component wrapped in `<Suspense>`. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession) in the Next.js Server SDK reference for the full pattern.
 
 ## Managed Better Auth server logging in the terminal
 
 You may see structured **`warn`** or **`error`** lines in the Next.js server console when the auth proxy cannot reach Managed Better Auth or when session cookies fail validation. This is expected: the SDK defaults to **`logLevel: 'warn'`** (opt-out).
+
+You may also see these lines during `next build`, and in production logs when Next.js prerenders a page:
+
+- `[neon-auth] Cookie validation error before getSession upstream call`
+- `[neon-auth] Server API unexpected fetch error`
+
+The detail reads `During prerendering, cookies() rejects when the prerender is complete` (or `fetch() rejects`). Next.js stops the prerender at the session read, which is how request-time rendering works. These lines aren't failures, and the build still succeeds.
 
 To mute Managed Better Auth console output:
 
