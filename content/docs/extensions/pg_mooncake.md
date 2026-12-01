@@ -21,7 +21,7 @@ Queries on `pg_mooncake` columnstore tables are executed by DuckDB.
 The extension is maintained by [Mooncake Labs](https://www.mooncake.dev/).
 
 <Admonition type="warning" title="pg_mooncake is deprecated">
-Neon no longer allows `CREATE EXTENSION pg_mooncake`. The command fails with `extension "pg_mooncake" is deprecated and no longer allowed`. This page describes the extension for reference only.
+Neon no longer allows new installs of `pg_mooncake`. `CREATE EXTENSION pg_mooncake` fails with `extension "pg_mooncake" is deprecated and no longer allowed`. Databases that already installed the extension keep working as they do today. This page describes the extension for reference only. To learn why it was deprecated and what comes next, read [pg_mooncake is gone, long live mooncake](/blog/pg-mooncake-is-gone-long-live-mooncake).
 </Admonition>
 
 <CTA />
