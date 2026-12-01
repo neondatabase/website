@@ -4,7 +4,7 @@ subtitle: Receive email on an AutoSend address, store each conversation in Lakeb
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-28T00:00:00.000Z'
-updatedOn: '2026-11-29T11:02:09.358Z'
+updatedOn: '2026-12-01T11:12:17.314Z'
 ---
 
 Email remains one of the main channels between businesses and their customers. Gartner predicts that by 2029, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290" target="_blank" rel="nofollow noopener noreferrer">agentic AI will resolve 80% of common customer service issues without human intervention</a>. To answer those requests, an AI agent needs an email address that it can receive messages on and reply from.
@@ -334,21 +334,22 @@ Deploy the function, the bucket, and AI Gateway:
 neon deploy --env .env.local
 ```
 
-Create a webhook for `email.received` with the [Create Webhook API](https://docs.autosend.com/api-reference/webhooks/create-webhook), and append its secret to `.env.local`. If AutoSend rejects the request, `jq` prints the error and writes nothing:
+The output lists the function URL under **Function URLs**. Create a webhook for `email.received` at that URL with the [Create Webhook API](https://docs.autosend.com/api-reference/webhooks/create-webhook):
 
 ```bash shouldWrap
 export AUTOSEND_API_KEY=your-autosend-api-key
-FUNCTION_URL=$(neon functions get agentinbox -o json | jq -r .invocation_url)
 
 curl -s https://api.autosend.com/v1/webhooks \
   -H "Authorization: Bearer $AUTOSEND_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d "{ \"url\": \"$FUNCTION_URL\", \"events\": [\"email.received\"] }" > webhook.json
-
-jq -r '"AUTOSEND_WEBHOOK_SECRET=" + (.data.webhook.secret // error(.error.message))' webhook.json >> .env.local
+  -d '{ "url": "https://<function-url>/", "events": ["email.received"] }'
 ```
 
-`webhook.json` holds the webhook's ID and secret, and `.gitignore` excludes it.
+The response has the webhook's ID in `data.webhook.id` and its secret in `data.webhook.secret`. Add the secret to `.env.local`:
+
+```bash filename=".env.local"
+AUTOSEND_WEBHOOK_SECRET=your-webhook-secret
+```
 
 Deploy again so the function has the secret:
 
@@ -380,9 +381,11 @@ neon buckets object list inbox-attachments --recursive
 If no reply arrives, check the inbound message's `status` and `error` in `messages`. If there's no row, list the webhook's recent attempts with the [List Delivery Logs API](https://docs.autosend.com/api-reference/webhooks/list-delivery-logs):
 
 ```bash shouldWrap
-curl -s "https://api.autosend.com/v1/webhooks/$(jq -r .data.webhook.id webhook.json)/logs" \
-  -H "Authorization: Bearer $AUTOSEND_API_KEY" | jq '.data.logs[] | {event, statusCode, errorMessage}'
+curl -s "https://api.autosend.com/v1/webhooks/<webhook-id>/logs" \
+  -H "Authorization: Bearer $AUTOSEND_API_KEY"
 ```
+
+Each entry in `data.logs` has the `event`, its `statusCode`, and an `errorMessage`.
 
 A `401` means `AUTOSEND_WEBHOOK_SECRET` belongs to a different webhook, and a `500` means the secret isn't set on the deployment. Read the function's logs with [`neon logs`](/docs/cli/logs):
 
@@ -470,19 +473,15 @@ The production function ignores these addresses, because its `agents` table does
 
 ---
 
-Remove the production secret, deploy to the branch, and create a webhook for the branch's function URL:
+Deploy to the branch:
 
-```bash shouldWrap collapse={5-8}
-sed -i.bak '/^AUTOSEND_WEBHOOK_SECRET=/d' .env.local
+```bash
 neon deploy --env .env.local
+```
 
-FUNCTION_URL=$(neon functions get agentinbox -o json | jq -r .invocation_url)
-curl -s https://api.autosend.com/v1/webhooks \
-  -H "Authorization: Bearer $AUTOSEND_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d "{ \"url\": \"$FUNCTION_URL\", \"events\": [\"email.received\"] }" > webhook-preview.json
-jq -r '"AUTOSEND_WEBHOOK_SECRET=" + (.data.webhook.secret // error(.error.message))' webhook-preview.json >> .env.local
+Create a webhook for the branch's function URL with the same request as in [Deploy and register the webhook](#deploy-and-register-the-webhook). Set `AUTOSEND_WEBHOOK_SECRET` in `.env.local` to the new webhook's secret, and deploy again:
 
+```bash
 neon deploy --env .env.local
 ```
 
@@ -492,10 +491,10 @@ Wait a minute after the deploy, then email the preview address, such as `support
 
 ---
 
-When you're done, delete the branch webhook. Then switch back to your production branch and delete the test branch, which also deletes its tables and bucket:
+When you're done, delete the branch webhook with its ID. Then switch back to your production branch and delete the test branch, which also deletes its tables and bucket:
 
 ```bash shouldWrap
-curl -s -X DELETE "https://api.autosend.com/v1/webhooks/$(jq -r .data.webhook.id webhook-preview.json)" \
+curl -s -X DELETE "https://api.autosend.com/v1/webhooks/<branch-webhook-id>" \
   -H "Authorization: Bearer $AUTOSEND_API_KEY"
 
 neon checkout main
@@ -504,12 +503,7 @@ neon branches delete preview/agent-inbox
 
 If you created the project in the Neon Console, its default branch is `production`, so run `neon checkout production` instead.
 
-`neon checkout` pulls the production `DATABASE_URL` back into `.env.local`. Put the production webhook's secret back before you deploy to production again:
-
-```bash shouldWrap
-sed -i.bak '/^AUTOSEND_WEBHOOK_SECRET=/d' .env.local
-jq -r '"AUTOSEND_WEBHOOK_SECRET=" + .data.webhook.secret' webhook.json >> .env.local
-```
+`neon checkout` pulls the production `DATABASE_URL` back into `.env.local`. Set `AUTOSEND_WEBHOOK_SECRET` back to the production webhook's secret before you deploy to production again. To copy it, open the webhook's menu on the [Webhooks](https://autosend.com/webhooks) page, select **Edit**, and click **Reveal** next to **Secret Token**.
 
 </Steps>
 
