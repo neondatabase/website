@@ -244,11 +244,11 @@ If sign-up metadata is present and passes validation, it is included as `event_d
 
 ### Populating signup_metadata from the client
 
-Client-supplied `signup_metadata` is not currently supported for email/password signup. The `signUp.email()` method accepts only `email`, `password`, and `name` — any extra fields are ignored and will not appear in the webhook payload.
+Client-supplied `signup_metadata` is not currently supported for email/password signup. The `signUp.email()` method accepts only `email`, `password`, `name`, `image`, and `rememberMe`. Any extra fields are ignored and will not appear in the webhook payload.
 
-For invitation-code validation at the `user.before_create` stage, validate the code server-side before calling `signUp.email()`, or use the `ip_address` and `user_agent` fields already present in the event payload.
+For invitation-code validation at the `user.before_create` stage, validate the code on your server before calling `signUp.email()`.
 
-For OAuth signup (`signIn.social`), `auth_provider` in `user.before_create` currently reports `"credential"` regardless of the OAuth provider used. Use the `auth_provider` field in the `user.created` event for accurate provider information after user creation.
+For OAuth signup (`signIn.social`), `auth_provider` in `user.before_create` currently reports `"credential"` regardless of the OAuth provider used.
 
 ### `phone_number.verified` event data
 
