@@ -16,7 +16,7 @@ layout: wide
 redirectFrom:
   - /docs/auth/reference/javascript-sdk
   - /docs/auth/reference/nextjs-client
-updatedOn: '2026-11-18T13:16:43.503Z'
+updatedOn: '2026-12-01T22:04:40.081Z'
 ---
 
 This page documents `@neon/neon-js`, which combines Managed Better Auth and the Data API in a single client. Neon also publishes standalone packages:
@@ -300,7 +300,7 @@ try {
 ```typescript
 const { data } = await client.auth.getSession()
 
-if (data.session) {
+if (data?.session) {
 console.log('User is logged in:', data.user.email)
 } else {
 console.log('No active session')
