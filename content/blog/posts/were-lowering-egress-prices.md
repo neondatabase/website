@@ -37,17 +37,60 @@ The egress price cut is the latest in a series of price drops and Free plan expa
 
 **Evolution of Neon pricing: more allowances, less costs**
 
-|                               | **August 2025**     | **December 2026**              |
-| ----------------------------- | ------------------- | ------------------------------ |
-| **Allowances**                |                     |                                |
-| Free plan projects            | 10                  | 100 (10x)                      |
-| Free plan compute             | 50 CU-hours/project | 100 CU-hours/project (2x)      |
-| Free plan storage             | 0.5 GB/project      | 1 GB/project, 20 GB total (2x) |
-| Egress included on paid plans | 100 GB/month        | 500 GB/project/month (5x)      |
-| **Prices**                    |                     |                                |
-| Launch plan compute           | $0.14/CU-hour       | $0.106/CU-hour (−24%)          |
-| Scale plan compute            | $0.26/CU-hour       | $0.222/CU-hour (−15%)          |
-| Egress above the allowance    | $0.10/GB            | $0.09/GB (−10%)                |
+<div className="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>August 2025</th>
+        <th>December 2026</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr className="bg-gray-new-10">
+        <td colSpan={3}><strong>Allowances</strong></td>
+      </tr>
+      <tr>
+        <td>Free plan projects</td>
+        <td>10</td>
+        <td>100 <span className="font-medium text-green-45">(10x)</span></td>
+      </tr>
+      <tr>
+        <td>Free plan compute</td>
+        <td>50 CU-hours/project</td>
+        <td>100 CU-hours/project <span className="font-medium text-green-45">(2x)</span></td>
+      </tr>
+      <tr>
+        <td>Free plan storage</td>
+        <td>0.5 GB/project</td>
+        <td>1 GB/project, 20 GB total <span className="font-medium text-green-45">(2x)</span></td>
+      </tr>
+      <tr>
+        <td>Egress included on paid plans</td>
+        <td>100 GB/month</td>
+        <td>500 GB/project/month <span className="font-medium text-green-45">(5x)</span></td>
+      </tr>
+      <tr className="bg-gray-new-10">
+        <td colSpan={3}><strong>Prices</strong></td>
+      </tr>
+      <tr>
+        <td>Launch plan compute</td>
+        <td>$0.14/CU-hour</td>
+        <td>$0.106/CU-hour <span className="font-medium text-green-45">(−24%)</span></td>
+      </tr>
+      <tr>
+        <td>Scale plan compute</td>
+        <td>$0.26/CU-hour</td>
+        <td>$0.222/CU-hour <span className="font-medium text-green-45">(−15%)</span></td>
+      </tr>
+      <tr>
+        <td>Egress above the allowance</td>
+        <td>$0.10/GB</td>
+        <td>$0.09/GB <span className="font-medium text-green-45">(−10%)</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ### Lowering storage prices and increased storage allowances
 
