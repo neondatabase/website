@@ -206,15 +206,15 @@ The `user` object uses a fixed allowlist. Fields are optional and vary by event;
 
 ### `send.otp` event data
 
-| Field                 | Type               | Description                                                                 |
-| --------------------- | ------------------ | --------------------------------------------------------------------------- |
-| `otp_code`            | string             | 6-digit OTP code                                                            |
-| `otp_type`            | string             | `"sign-in"`, `"email-verification"`, or `"forget-password"`                 |
-| `delivery_preference` | string (optional)  | `"email"` or `"sms"`                                                        |
+| Field                 | Type               | Description                                                                                                                 |
+| --------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `otp_code`            | string             | 6-digit OTP code                                                                                                            |
+| `otp_type`            | string             | `"sign-in"`, `"email-verification"`, or `"forget-password"`                                                                 |
+| `delivery_preference` | string (optional)  | `"email"` or `"sms"`                                                                                                        |
 | `user_exists`         | boolean (optional) | Whether an account exists for the recipient. Omitted for SMS OTPs (`delivery_preference: "sms"`) and when the lookup fails. |
-| `expires_at`          | ISO datetime       | Expiry time                                                                 |
-| `ip_address`          | string             | Requester's IP address                                                      |
-| `user_agent`          | string             | Requester's user agent                                                      |
+| `expires_at`          | ISO datetime       | Expiry time                                                                                                                 |
+| `ip_address`          | string             | Requester's IP address                                                                                                      |
+| `user_agent`          | string             | Requester's user agent                                                                                                      |
 
 `send.otp` fires for first-time sign-ins too. Email OTP sign-in creates the account when the code is verified, so when a new user requests a code there is no account yet: `user` contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing account, `user` carries the full allowlisted user and `user_exists` is `true`. Don't rely on `user.id` or `user.name` for `sign-in` codes.
 
