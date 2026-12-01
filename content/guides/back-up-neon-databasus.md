@@ -4,7 +4,7 @@ subtitle: Schedule Neon backups with Databasus, keep them in Neon Object Storage
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-23T00:00:00.000Z'
-updatedOn: '2026-11-23T08:17:16.852Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 [Databasus](https://databasus.com) is an open-source PostgreSQL backup tool with restore verification, point-in-time recovery, and Slack or Discord alerts, and it takes a few minutes to set up. On top of Neon's [instant restore](/docs/guides/backup-restore#instantly-restore-a-branch) and [snapshots](/docs/guides/backup-restore#create-backup-schedules), it adds `pg_dump` files that you keep for as long as you want, in storage outside the project you back up.
@@ -99,7 +99,7 @@ AWS_SECRET_ACCESS_KEY=nsk_live_...
 
 In Databasus, open **Storages** and click **Add storage**. Enter a name, choose **Neon Object Storage** as the type, copy the contents of `databasus-storage.env`, and click **Paste from clipboard**. Databasus fills in **Endpoint**, **Region**, **Access key**, and **Secret key**. Type `neon-backups` into **S3 Bucket**.
 
-![Neon Object Storage form in Databasus with the pasted endpoint, region, and keys, and the bucket name](/guides/images/back-up-neon-databasus/databasus-neon-object-storage-form.png)
+![Neon Object Storage form in Databasus with the pasted endpoint, region, and keys, and the bucket name](https://cdn.neonapi.io/public/guides/images/back-up-neon-databasus/databasus-neon-object-storage-form.png)
 
 Click **Test connection**, then **Save**. Delete both local files once the storage is saved, since they hold the secret key.
 
@@ -141,7 +141,7 @@ If you'd rather not manage the role yourself, connect Databasus with the `neondb
 
 In Databasus, click **Add database**, enter a name, choose **Neon**, and click **Continue**.
 
-![Add database window in Databasus with the Neon type selected](/guides/images/back-up-neon-databasus/databasus-choose-neon.png)
+![Add database window in Databasus with the Neon type selected](https://cdn.neonapi.io/public/guides/images/back-up-neon-databasus/databasus-choose-neon.png)
 
 Click **Paste from clipboard** to fill in the connection details from the `databasus_backup` connection string, click **Test connection**, and then **Continue**. If Databasus offers to create a read-only user, click **Skip**, because `databasus_backup` already is one.
 
@@ -153,11 +153,11 @@ Then choose the backup settings:
 - **Retention policy**: **GFS (calendar retention)**, with 7 daily, 4 weekly, and 12 monthly backups.
 - **Notifications**: at least **Backup failed**.
 
-![Backup schedule, storage, encryption, and retention settings in Databasus](/guides/images/back-up-neon-databasus/databasus-schedule-storage-retention.png)
+![Backup schedule, storage, encryption, and retention settings in Databasus](https://cdn.neonapi.io/public/guides/images/back-up-neon-databasus/databasus-schedule-storage-retention.png)
 
 Click **Continue**, choose notifiers such as Slack if you want them, and click **Complete**. Databasus starts the first backup right away and shows it on the **Backups** tab.
 
-![First successful Neon backup on the Backups tab in Databasus](/guides/images/back-up-neon-databasus/databasus-first-neon-backup.png)
+![First successful Neon backup on the Backups tab in Databasus](https://cdn.neonapi.io/public/guides/images/back-up-neon-databasus/databasus-first-neon-backup.png)
 
 <Admonition type="note" title="Health checks and scale to zero">
 Neon [scales a compute to zero](/docs/introduction/scale-to-zero) after 5 minutes without activity and doesn't bill compute time while it's suspended. A Databasus health check connects every minute, which would keep the compute running all day, so Databasus turns health checks off for Neon databases and asks you to confirm if you turn them on. A scheduled backup starts the compute only for as long as the backup runs, and Neon suspends it again when it's inactive.
@@ -236,7 +236,7 @@ neon connection-string restore-check --project-id $APP_PROJECT_ID --database-nam
 
 In Databasus, open the **Backups** tab and click the restore icon (a cloud with an arrow) next to a backup. Click **Paste from clipboard** to fill in the branch's connection details, then click **Restore to this DB**.
 
-![Restore from backup window in Databasus with the target Neon database](/guides/images/back-up-neon-databasus/databasus-restore-neon-backup.png)
+![Restore from backup window in Databasus with the target Neon database](https://cdn.neonapi.io/public/guides/images/back-up-neon-databasus/databasus-restore-neon-backup.png)
 
 When the status changes to **Successful**, connect to the branch and check the data. For example, compare row counts with production:
 

@@ -130,14 +130,14 @@ D1's Time Travel restores a database to any minute in its window by overwriting 
 
 D1 is a database. On Cloudflare, file storage, compute, and other services are separate products, such as R2 for files and Workers for code, each with its own pricing and limits. User authentication isn't part of D1.
 
-| Feature                        | Neon                                                                                         | Cloudflare D1                       |
-| :----------------------------- | :------------------------------------------------------------------------------------------- | :---------------------------------- |
-| **Auth**                       | [Managed Better Auth](/docs/auth/overview), with users stored in your database               | Not part of D1                      |
-| **File storage**               | S3-compatible [Object Storage](/docs/storage/overview) that branches with the database       | Separate product (R2)               |
-| **Functions**                  | [Functions](/docs/compute/functions/overview) next to the data, up to 15 minutes per request | Separate product (Workers)          |
+| Feature                        | Neon                                                                                                                                                  | Cloudflare D1                       |
+| :----------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Auth**                       | [Managed Better Auth](/docs/auth/overview), with users stored in your database                                                                        | Not part of D1                      |
+| **File storage**               | S3-compatible [Object Storage](/docs/storage/overview) that branches with the database                                                                | Separate product (R2)               |
+| **Functions**                  | [Functions](/docs/compute/functions/overview) next to the data, up to 15 minutes per request                                                          | Separate product (Workers)          |
 | **Functions**                  | [Functions](/docs/compute/functions/overview) next to the data, which start responding within 15 minutes and can keep streaming as long as data flows | Separate product (Workers)          |
-| **HTTP API with access rules** | PostgREST-compatible [Data API](/docs/data-api/overview) that enforces row-level security    | HTTP API without row-level security |
-| **AI models**                  | [AI Gateway](/docs/ai-gateway/overview) with one credential for several providers            | Separate product                    |
+| **HTTP API with access rules** | PostgREST-compatible [Data API](/docs/data-api/overview) that enforces row-level security                                                             | HTTP API without row-level security |
+| **AI models**                  | [AI Gateway](/docs/ai-gateway/overview) with one credential for several providers                                                                     | Separate product                    |
 
 On Neon, these services live in the same project as the database, so a branch carries all of them. A preview branch gets its own auth users and files, and an AI agent working on a branch can't change production users or uploads.
 

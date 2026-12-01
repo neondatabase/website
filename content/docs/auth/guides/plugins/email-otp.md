@@ -12,7 +12,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/email-otp
-updatedOn: '2026-11-27T14:33:00.634Z'
+updatedOn: '2026-11-30T20:49:30.082Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and provides full support for Email OTP plugin APIs through the Neon SDK. You do not need to manually install or configure the Better Auth Email OTP plugin.
@@ -102,7 +102,7 @@ export async function signInWithOtp(email: string, otp: string) {
 }
 ```
 
-> For more details, see the [Sign in with OTP code](/docs/reference/javascript-sdk#auth-signinwithemailotp) in Neon SDK.
+> For more details, see the [Sign in with OTP code](/docs/reference/javascript-sdk#auth-signinwithotp) in Neon SDK.
 
 ### Verify email with OTP
 

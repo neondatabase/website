@@ -4,7 +4,7 @@ subtitle: A step-by-step guide for building a RAG chatbot in an Astro applicatio
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-06-11T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 This guide builds a RAG chatbot in Astro that uses LlamaIndex to store and query vector embeddings in a Postgres database on Neon, then deploys it to Amazon ECS with GitHub Actions.
@@ -61,7 +61,7 @@ To get started, go to the [Neon Console](https://console.neon.tech/app/projects)
 
 Click the **Connect** button on your project dashboard to open the **Connect to your branch** modal, which shows the connection string for your database. The **Connection pooling** toggle is on by default, which gives you a pooled connection string.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/c200c4ed-f62d-469c-9690-c572c482c536.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/c200c4ed-f62d-469c-9690-c572c482c536.png)
 
 All Neon connection strings have the following format:
 
@@ -620,11 +620,11 @@ In this section, you will learn how to create an Amazon ECR repository for your 
 
 - Open the [Amazon ECR console](https://console.aws.amazon.com/ecr/repositories), and click **Get started**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/bf86c622-e7b2-4d43-80d0-140757512e7d.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/bf86c622-e7b2-4d43-80d0-140757512e7d.png)
 
 - Enter a repository name, say `astro-repo`, for example. Scroll down and choose **Create repository**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/9c566960-540a-448e-880e-97ec16ba4f0f.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/9c566960-540a-448e-880e-97ec16ba4f0f.png)
 
 You are now done setting up an Amazon ECR repository.
 
@@ -632,35 +632,35 @@ You are now done setting up an Amazon ECR repository.
 
 - Open the [IAM console](https://console.aws.amazon.com/iam/), and click **Create role**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/7fdeea5f-f2f6-4115-9f55-0b904b510944.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/7fdeea5f-f2f6-4115-9f55-0b904b510944.png)
 
 - Select **AWS Service** and choose **Elastic Container Service** as the Service or use case.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/fd0ce7ed-21f7-492c-ac01-9c4cff96d590.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/fd0ce7ed-21f7-492c-ac01-9c4cff96d590.png)
 
 - Filter the large set of permissions policies, select **AmazonECS_FullAccess** only, and click **Next**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/202bcbe5-5614-404a-ac45-562ef580ede6.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/202bcbe5-5614-404a-ac45-562ef580ede6.png)
 
 - Enter `ecsTaskRole` as the **Role name**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/6f33848c-8d6a-42eb-922a-2a4916a430c3.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/6f33848c-8d6a-42eb-922a-2a4916a430c3.png)
 
 - Go back to the IAM Console, and click **Create role**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/25510e84-f354-47fc-8bdd-0380e0480477.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/25510e84-f354-47fc-8bdd-0380e0480477.png)
 
 - Select **AWS Service** and choose **Elastic Container Service Task** as the Service or use case.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/325c52ce-dbc4-4906-97e0-5f29ba510560.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/325c52ce-dbc4-4906-97e0-5f29ba510560.png)
 
 - Filter the large set of permissions policies, select **AmazonECSTaskExecutionRolePolicy** only, and click **Next**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/6fbb4748-9380-4264-9d81-d36f2d6f83aa.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/6fbb4748-9380-4264-9d81-d36f2d6f83aa.png)
 
 - Enter `ecsTaskExecutionRole` as the **Role name**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/c6f45124-7441-4562-81d4-d45e93f9a567.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/c6f45124-7441-4562-81d4-d45e93f9a567.png)
 
 You are now done setting up IAM roles for your account.
 
@@ -668,7 +668,7 @@ You are now done setting up IAM roles for your account.
 
 - Open the [Amazon ECS Console](https://console.aws.amazon.com/ecs/v2) and choose **Task Definitions**. Further, select **Create new task definition with JSON**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/afdc546d-2214-45b0-916d-bd0868fbe2dc.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/afdc546d-2214-45b0-916d-bd0868fbe2dc.png)
 
 - Copy the following JSON in the field, and click **Create**.
 
@@ -699,7 +699,7 @@ You are now done setting up IAM roles for your account.
 }
 ```
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/b812ef9a-df98-4d46-aa0a-71711a967eeb.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/b812ef9a-df98-4d46-aa0a-71711a967eeb.png)
 
 You are now done setting up an Amazon ECS task definition for your service.
 
@@ -707,25 +707,25 @@ You are now done setting up an Amazon ECS task definition for your service.
 
 - Open [Amazon ECS Console](https://console.aws.amazon.com/ecs/v2) and click **Create cluster**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/fe2342b6-fd6e-4f6f-8e0d-39aff8a87060.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/fe2342b6-fd6e-4f6f-8e0d-39aff8a87060.png)
 
 - Enter a name for your cluster, say `astro-cluster`, and choose **Create**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/cb8e6d74-5745-4c2a-88c7-2598ac85e286.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/cb8e6d74-5745-4c2a-88c7-2598ac85e286.png)
 
 You are now done setting up an Amazon ECS cluster for your service.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/9a88a385-3ff9-496c-8ec0-7389fc4c69b0.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/9a88a385-3ff9-496c-8ec0-7389fc4c69b0.png)
 
 ### Create an Amazon ECS service
 
 - Click on the Cluster created in the section earlier, and click on **Create** in the Services section.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/9a88a385-3ff9-496c-8ec0-7389fc4c69b0.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/9a88a385-3ff9-496c-8ec0-7389fc4c69b0.png)
 
 - Enter a name for your service, say `astro-service`, and expand the **Networking** section.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/eccf2a66-c1e8-43e4-95dc-4e8550488a8d.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/eccf2a66-c1e8-43e4-95dc-4e8550488a8d.png)
 
 - Select the **VPC** created earlier (or the default one). Select **Create a new security group** option and enter the following details for it:
   - Security group name: `astro-sg`
@@ -734,7 +734,7 @@ You are now done setting up an Amazon ECS cluster for your service.
     - Type: `HTTP`
     - Source: `Anywhere`
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/7dc7a5ea-e593-40a0-adb3-f9519536bdea.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/7dc7a5ea-e593-40a0-adb3-f9519536bdea.png)
 
 You are now done creating an ECS service in your ECS cluster.
 
@@ -742,45 +742,45 @@ You are now done creating an ECS service in your ECS cluster.
 
 - In the navigation bar in your AWS account, choose your user name, and then choose **Security credentials**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/75769ba6-07ee-48d3-9421-4f7005c9127d.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/75769ba6-07ee-48d3-9421-4f7005c9127d.png)
 
 - Scroll down to **Access keys** and click on **Create access key**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/780854a9-c705-4a86-9c16-f4a54fec02fa.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/780854a9-c705-4a86-9c16-f4a54fec02fa.png)
 
 - Again, click on **Create access key**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/68d86de4-ab60-4a94-bd10-a9492a458f0e.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/68d86de4-ab60-4a94-bd10-a9492a458f0e.png)
 
 - Copy the **Access key** and **Secret access key** generated to be used as `AWS_ACCESS_KEY_ID` and `AWS_ACCESS_KEY_SECRET` respectively.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/8586ea3d-d5b2-43dc-b81c-38c1a991b593.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/8586ea3d-d5b2-43dc-b81c-38c1a991b593.png)
 
 ## Configure GitHub Actions for Continuous Deployment (CD) workflow
 
 First, add the required environment variables obtained in the AWS steps above to your GitHub repo as repository Secrets. Go to your GitHub repository's Settings, and click on **Secrets and Variables**. Then, click on **New repository secret**.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/c95dacdf-987c-4a78-97e3-68668f0e1ad5.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/c95dacdf-987c-4a78-97e3-68668f0e1ad5.png)
 
 - Enter **AWS_ACCOUNT_ID** as the value obtained earlier.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/357f312c-af9d-4f11-991c-71b7df20a285.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/357f312c-af9d-4f11-991c-71b7df20a285.png)
 
 - Enter **AWS_ACCESS_KEY_ID** as the value obtained earlier.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/816e7d04-5723-4e11-bde1-5debcd788e1a.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/816e7d04-5723-4e11-bde1-5debcd788e1a.png)
 
 - Enter **AWS_ACCESS_KEY_SECRET** as the value obtained earlier.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/bd5e7d9a-ea81-464a-8949-1f65d292c10b.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/bd5e7d9a-ea81-464a-8949-1f65d292c10b.png)
 
 - Enter **POSTGRES_URL** as the value obtained earlier.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/80e9eb62-3ffa-4ab9-a6cd-ed0190692ae6.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/80e9eb62-3ffa-4ab9-a6cd-ed0190692ae6.png)
 
 - Enter **OPENAI_API_KEY** as the value obtained earlier.
 
-![](/guides/images/chatbot-astro-postgres-llamaindex/6848ea49-3eb5-4201-927c-183fdf9cb0d7.png)
+![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/6848ea49-3eb5-4201-927c-183fdf9cb0d7.png)
 
 Next, to automate deployments of your Astro application, you are going to use [GitHub Actions](https://github.com/features/actions). Create a `.github/workflows/deploy.yml` with the following code:
 
@@ -889,19 +889,19 @@ Now, push the added GitHub workflow file to your GitHub repo. Follow the steps b
 
 - Once the action is completed, open [ECS Console](https://console.aws.amazon.com/ecs/v2) and select your service.
 
-![image](/guides/images/chatbot-astro-postgres-llamaindex/932be3bf-f3b1-43d9-b465-828b72a8cd4c.png)
+![image](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/932be3bf-f3b1-43d9-b465-828b72a8cd4c.png)
 
 - Click on the **Tasks** tab.
 
-![image (1)](/guides/images/chatbot-astro-postgres-llamaindex/b1904935-d5e3-411f-9e57-922d450ed26a.png)
+![image (1)](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/b1904935-d5e3-411f-9e57-922d450ed26a.png)
 
 - Click on the completed **Task**.
 
-![image (2)](/guides/images/chatbot-astro-postgres-llamaindex/3b6f3c70-ee7f-4d80-b1b8-c73cb7d649a0.png)
+![image (2)](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/3b6f3c70-ee7f-4d80-b1b8-c73cb7d649a0.png)
 
 - Click **open address** to open your deployment.
 
-![image (3)](/guides/images/chatbot-astro-postgres-llamaindex/d4c77bfb-83ab-46e1-a70c-02f25e6c6314.png)
+![image (3)](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/d4c77bfb-83ab-46e1-a70c-02f25e6c6314.png)
 
 ## Summary
 
