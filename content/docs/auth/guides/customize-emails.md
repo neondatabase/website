@@ -44,7 +44,7 @@ Using webhooks, you can customize every aspect of the email experience:
 
 ## Event payloads
 
-When your webhook receives a `send.otp` or `send.magic_link` event, the payload includes the user's email and name, the OTP code or magic link URL, the type of email being sent, and the expiration time.
+When your webhook receives a `send.otp` or `send.magic_link` event, the payload includes the user's email, the OTP code or magic link URL, the type of email being sent, and the expiration time. For existing accounts, `user` also includes the name and other profile fields.
 
 ### `send.otp`
 

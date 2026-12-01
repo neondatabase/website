@@ -66,7 +66,7 @@ Managed Better Auth validates `webhook_url` when you configure webhooks to reduc
 - **Hostname required** — Use a domain name (for example `https://your-app.com/webhooks/neon-auth`). Raw IP addresses (for example `https://93.184.216.34/webhook`) are rejected, including public IPs.
 - **No internal targets** — Localhost, private IP addresses, link-local addresses (including cloud metadata endpoints), and encoded IP bypass formats (octal, decimal, hex) are blocked.
 - **No redirects** — Webhook delivery does not follow HTTP `3xx` redirects. Configure the final HTTPS endpoint directly.
-- **No other Neon-hosted domains** — Hostnames under `neon.tech` and `neon.com` are rejected with `Webhook URL cannot target Neon infrastructure`. The one exception is a [Neon Function](/docs/compute/functions/overview) invocation URL, which has the form `https://br-<branch>-<slug>.compute.c-<N>.<region>.aws.neon.tech/<path>` and is accepted as long as it has no explicit port. See [Use a Neon Function as the receiver](#use-a-neon-function-as-the-receiver).
+- **No other Neon-hosted domains:** Hostnames under `neon.tech` and `neon.com` are rejected with `Webhook URL cannot target Neon infrastructure`. The one exception is a [Neon Function](/docs/compute/functions/overview) invocation URL, which has the form `https://br-<branch>-<slug>.compute.c-<N>.<region>.aws.neon.tech/<path>` and is accepted as long as it has no explicit port. See [Use a Neon Function as the receiver](#use-a-neon-function-as-the-receiver).
 - **DNS pinning during delivery** — Managed Better Auth validates the hostname's resolved IP addresses and only connects to that validated set. If DNS later resolves the same hostname to a different IP during delivery, the delivery is blocked as a DNS rebinding attempt.
 
 Digit-prefixed domains such as `1password.com` are allowed. If configuration fails validation, the API returns an error with code `INVALID_WEBHOOK_URL_FORMAT`.
@@ -211,7 +211,7 @@ The `user` object uses a fixed allowlist. Fields are optional and vary by event;
 | `otp_code`            | string             | 6-digit OTP code                                                            |
 | `otp_type`            | string             | `"sign-in"`, `"email-verification"`, or `"forget-password"`                 |
 | `delivery_preference` | string (optional)  | `"email"` or `"sms"`                                                        |
-| `user_exists`         | boolean (optional) | Whether an account exists for the recipient. Omitted when the lookup fails. |
+| `user_exists`         | boolean (optional) | Whether an account exists for the recipient. Omitted for SMS OTPs (`delivery_preference: "sms"`) and when the lookup fails. |
 | `expires_at`          | ISO datetime       | Expiry time                                                                 |
 | `ip_address`          | string             | Requester's IP address                                                      |
 | `user_agent`          | string             | Requester's user agent                                                      |
@@ -466,8 +466,8 @@ export default handler;
 `Object.fromEntries(request.headers)` yields lowercase header names, which is what `verifyWebhook` looks up. `request.text()` returns the raw body bytes the signature was computed over, so don't parse the body before verifying.
 
 ```bash shouldWrap
-neon functions deploy neon-auth-webhook --src functions/neon-auth-webhook.ts
-neon neon-auth config webhook update --enabled --url "$(neon functions get neon-auth-webhook -o json | jq -r .invocation_url)" --enabled-events send.otp
+neon functions deploy authhook --src functions/neon-auth-webhook.ts
+neon neon-auth config webhook update --enabled --url "$(neon functions get authhook -o json | jq -r .invocation_url)" --enabled-events send.otp
 ```
 
 ## Expected responses
