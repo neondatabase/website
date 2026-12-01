@@ -7,11 +7,12 @@ summary: >-
   restart. Paid plan users can schedule a preferred update window via the
   console or API. Free plan updates are scheduled by Neon with advance notice.
   Computes larger than 16 CU are excluded from automatic
-  updates and must be restarted manually. Configure connection retry logic
-  to handle the brief disruption.
+  updates and must be restarted manually. Restart computes shortly before a
+  critical event to keep scheduled updates out of it. Configure connection
+  retry logic to handle the brief disruption.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-04T20:40:59.376Z'
+updatedOn: '2026-11-30T20:48:30.367Z'
 ---
 
 To keep your Neon [computes](/docs/reference/glossary#compute) and Postgres instances up to date with the latest patches and features, Neon applies updates to your project's computes. We notify you of updates in advance so that you can plan for them if necessary. On Neon's paid plans, you can select an update window (a specific day and hour for updates).
@@ -38,7 +39,7 @@ Updates to Neon computes may include some or all of the following:
 - Neon features and enhancements
 - Updates to other tools and components included in Neon compute images
 
-Neon compute updates do not include [Neon platform maintenance](/docs/manage/platform-maintenance).
+Neon also restarts computes for planned [platform maintenance](/docs/manage/platform-maintenance). Planned maintenance restarts happen in your update window.
 
 ## How often are updates applied?
 
@@ -46,7 +47,7 @@ Updates are typically released weekly but may occur more or less frequently, as 
 
 Neon applies updates to computes based on the following rules:
 
-- Computes that have been active for 30 days or more receive updates.
+- Computes that have been active for 28 days or more receive updates.
 - Computes that are restarted receive available updates immediately.
 - Computes in a transition state (for example, shutting down or restarting) at the time of an update are not updated.
 - Computes **larger than 16 CU** are not updated automatically. Autoscaling computes, which have a maximum of 16 CU, and fixed-size computes up to 16 CU receive scheduled updates. See [Updating large computes](#updating-large-computes).
@@ -87,9 +88,9 @@ In the Neon Console:
 
    ![Paid plan updates UI](/docs/manage/paid_plan_updates.png)
 
-You can check your project's settings for upcoming updates. On all paid plans, we post a notice there at least **3 days** ahead of a planned update, letting you know when it's coming.
+You can check your project's settings for upcoming updates. On all paid plans, we post a notice there at least **1 day** ahead of a planned update, letting you know when it's coming.
 
-> On the **Scale** and **Enterprise** plans, you also receive an **email notification** 3 days in advance of a planned update, in addition to the in-console notice. On the **Launch** plan, advance notice is provided in the console only, with no email.
+> On the **Scale** and **Enterprise** plans, you also receive an **email notification** at least 1 day in advance of a planned update, in addition to the in-console notice. On the **Launch** plan, advance notice is provided in the console only, with no email.
 
 </TabItem>
 
@@ -160,11 +161,48 @@ If there's a planned update, you'll also find a `maintenance_scheduled_for` fiel
 
 ## Applying updates ahead of schedule
 
-Computes receive available updates immediately upon restart. For example, if Neon notifies you about an upcoming update, you can apply it right away by restarting the compute. However, the notification won't be cleared in this case. When the planned update time arrives, no further action will be taken since the compute is already updated.
+Computes receive available updates as soon as they restart. If Neon notifies you about an upcoming update, you can restart the compute to apply it right away.
+
+<Admonition type="note">
+After you restart a compute, the planned update still appears in your project settings and in `maintenance_scheduled_for` until its scheduled time. When that time arrives, Neon doesn't restart a compute that you've already restarted.
+</Admonition>
 
 If a compute regularly scales to zero, it will receive updates when it starts up again. In such cases, you may not need to pay much attention to update notifications, as updates will be applied naturally through your compute's stop/start cycles.
 
 For compute restart instructions, see [Restart a compute](/docs/manage/computes#restart-a-compute).
+
+## Avoid restarts during a critical period
+
+If a brief restart would disrupt an event, such as a product launch or a sales peak, you can keep scheduled updates out of it. Neon applies scheduled updates only in your project's update window, and only after a compute has been active for 28 days. What to do depends on how long the event lasts.
+
+These steps apply to computes up to 16 CU. Larger computes aren't updated automatically, so they restart only when you restart them. See [Updating large computes](#updating-large-computes).
+
+### Events shorter than a week
+
+On paid plans, change your project's update window to a day and hour outside the event, a few days before it starts. Scheduled updates and planned maintenance both happen in the update window, so neither falls during the event. See [Updates on paid plans](#updates-on-paid-plans).
+
+On the Free plan, Neon sets the update window, so restart your computes instead, as described in the next section.
+
+### Events from one week to 27 days
+
+A few days before the event, at a quiet time, restart every compute the event depends on, including read replicas. The restart applies any available updates and starts the 28-day count again, so the next scheduled update falls after the event. Each compute has its own update schedule, so a compute you don't restart can still be updated during the event. See [Restart a compute](/docs/manage/computes#restart-a-compute).
+
+Planned maintenance can still happen in the update window during the event. To limit the impact on paid plans, set your update window to the quietest hour of your week.
+
+### Events longer than 27 days
+
+A single restart can't cover an event longer than 27 days, so a scheduled update might happen during it. To limit the impact on paid plans, set your update window to the quietest hour of your week.
+
+### Steps for any event
+
+- If the computes the event depends on scale to zero, disable scale to zero until the event ends (paid plans). A compute that scales to zero restarts when it wakes up, so it can restart during the event if it goes idle. See [Configuring scale to zero for Neon computes](/docs/guides/scale-to-zero-guide).
+- In the Neon Console, open your project and select **Settings** > **Postgres**, or check the `maintenance_scheduled_for` field with the API. Confirm nothing is planned during the event. If you restarted your computes, an update that was planned before the restart might still appear, but Neon doesn't restart those computes again. See [Check for updates using the Neon API](#check-for-updates-using-the-neon-api) and [Applying updates ahead of schedule](#applying-updates-ahead-of-schedule).
+
+<Admonition type="note" title="These steps don't cover every restart">
+Urgent maintenance, security fixes, and hardware failures can still restart a compute at any time. Make sure your application retries dropped connections. See [Handling connection disruptions during compute updates](#handling-connection-disruptions-during-compute-updates).
+</Admonition>
+
+If the timing of an upcoming update is a problem for your business, [contact Neon Support](/docs/introduction/support).
 
 ## Updating large computes
 

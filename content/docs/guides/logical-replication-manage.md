@@ -11,7 +11,7 @@ summary: >-
   require manual intervention on the subscriber.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-11-29T22:57:09.240Z'
 ---
 
 This topic provides commands for managing publications, subscriptions, and replication slots.
@@ -217,6 +217,8 @@ Additionally, the [pg_replication_slots](https://www.postgresql.org/docs/current
 ```sql
 SELECT * FROM pg_replication_slots;
 ```
+
+The results also include the internal physical slots `wal_proposer_slot` and `wal_retention_slot`. Neon manages these slots, and they aren't part of logical replication.
 
 It's important to keep an eye on replication lag, which indicates how far behind the subscriber is from the publisher. A significant replication lag could mean that the subscriber isn't receiving updates in a timely manner, which could lead to data inconsistencies.
 

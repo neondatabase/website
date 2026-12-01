@@ -15,6 +15,7 @@ enableTableOfContents: true
 layout: wide
 redirectFrom:
   - /docs/auth/reference/javascript-sdk
+  - /docs/auth/reference/nextjs-client
 updatedOn: '2026-11-18T13:16:43.503Z'
 ---
 
