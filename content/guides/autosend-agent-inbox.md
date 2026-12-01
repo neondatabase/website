@@ -4,7 +4,7 @@ subtitle: Receive email on an AutoSend address, store each conversation in Lakeb
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-28T00:00:00.000Z'
-updatedOn: '2026-12-01T11:12:17.314Z'
+updatedOn: '2026-12-01T14:47:29.606Z'
 ---
 
 Email remains one of the main channels between businesses and their customers. Gartner predicts that by 2029, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290" target="_blank" rel="nofollow noopener noreferrer">agentic AI will resolve 80% of common customer service issues without human intervention</a>. To answer those requests, an AI agent needs an email address that it can receive messages on and reply from.
@@ -503,7 +503,7 @@ neon branches delete preview/agent-inbox
 
 If you created the project in the Neon Console, its default branch is `production`, so run `neon checkout production` instead.
 
-`neon checkout` pulls the production `DATABASE_URL` back into `.env.local`. Set `AUTOSEND_WEBHOOK_SECRET` back to the production webhook's secret before you deploy to production again. To copy it, open the webhook's menu on the [Webhooks](https://autosend.com/webhooks) page, select **Edit**, and click **Reveal** next to **Secret Token**.
+`neon checkout` pulls the production `DATABASE_URL` back into `.env.local`. Set `AUTOSEND_WEBHOOK_SECRET` back to the production webhook's secret before you deploy to production again. [Deploy and create the webhook](/guides/autosend-webhooks#deploy-and-create-the-webhook) in the AutoSend webhooks guide shows where to copy it.
 
 </Steps>
 

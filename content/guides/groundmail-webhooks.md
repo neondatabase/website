@@ -4,7 +4,7 @@ subtitle: Receive Groundmail webhooks in a Neon Function, store each email event
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-01T00:00:00.000Z'
-updatedOn: '2026-12-01T11:12:17.314Z'
+updatedOn: '2026-12-01T14:47:29.606Z'
 ---
 
 Gmail's [email sender guidelines](https://support.google.com/mail/answer/81126) ask senders to keep their spam rate below 0.3%, and [since November 2025](https://support.google.com/mail/answer/14229414) Gmail rejects more email from senders that don't follow them. To stay under that limit, your app needs to know which users bounced or marked your email as spam. [Groundmail](https://groundmail.dev) sends a [webhook](https://docs.groundmail.dev/webhooks) for each such outcome, and for each email that arrives on a [receiving domain](https://docs.groundmail.dev/inbound).
@@ -325,7 +325,7 @@ Deploy again so the function has the secret:
 neon deploy --env .env.local
 ```
 
-Wait two minutes before you send a test email. Until then, requests can reach the previous deployment.
+Wait a minute before you send a test email. Until then, requests can reach the previous deployment.
 
 ## Send test events
 
@@ -447,7 +447,7 @@ If you [tag your emails](https://docs.groundmail.dev/webhooks#email-event-exampl
 
 ## Test on a branch
 
-Each Neon branch has its own database, bucket view, and function URL, so you can test changes without touching production data. The branch gets its own Groundmail webhook.
+Each Neon branch has its own database, bucket, and function URL, so you can test changes without touching production data. The branch gets its own Groundmail webhook.
 
 <Steps>
 
@@ -478,7 +478,7 @@ neon deploy --env .env.local
 
 ---
 
-Wait two minutes, then send to a simulator address. The row appears in the branch's table.
+Wait a minute, then send to a simulator address. The row appears in the branch's table.
 
 Groundmail sends each event to every subscribed webhook, so while the branch webhook exists, each branch also receives the other's events. The bounce and daily queries filter out simulated events with `test`.
 
