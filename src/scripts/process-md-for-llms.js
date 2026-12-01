@@ -2600,8 +2600,9 @@ function buildPageHeader(slug, navMap, relativePath) {
     }
   }
 
-  // Index line (always) and agent skills line (not on changelog markdown)
-  lines.push(...agentHeaderLines({ skills: !isChangelogPath(relativePath) }));
+  // Index line (always); platform summary and agent skills line (not on changelog markdown)
+  const agentLines = !isChangelogPath(relativePath);
+  lines.push(...agentHeaderLines({ platform: agentLines, skills: agentLines }));
 
   return `${lines.join('\n')}\n\n`;
 }

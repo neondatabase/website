@@ -13,9 +13,9 @@ const AGENT_SKILLS_NOTE = toText(render(skillsNote));
 
 // The lines under a page's location line: what Neon offers and where pricing lives, the docs
 // index, then the skills note as its own paragraph in the same blockquote. Every generated .md
-// page builds its header from this. Changelog markdown passes { skills: false }.
-const agentHeaderLines = ({ skills = true } = {}) => [
-  `> ${AGENT_PLATFORM_NOTE}`,
+// page builds its header from this. Changelog markdown passes { platform: false, skills: false }.
+const agentHeaderLines = ({ platform = true, skills = true } = {}) => [
+  ...(platform ? [`> ${AGENT_PLATFORM_NOTE}`] : []),
   '> Full Neon documentation index: https://neon.com/docs/llms.txt',
   ...(skills ? ['>', `> ${AGENT_SKILLS_NOTE}`] : []),
 ];

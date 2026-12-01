@@ -990,7 +990,8 @@ Built for apps${NBSP}and${NBSP}agents.
   });
 
   describe('Page header', () => {
-    const INDEX_LINE = `> ${AGENT_PLATFORM_NOTE}\n> Full Neon documentation index: https://neon.com/docs/llms.txt\n`;
+    const BARE_INDEX_LINE = '> Full Neon documentation index: https://neon.com/docs/llms.txt\n';
+    const INDEX_LINE = `> ${AGENT_PLATFORM_NOTE}\n${BARE_INDEX_LINE}`;
     const SKILLS_LINE = `>\n> ${AGENT_SKILLS_NOTE}\n\n`;
 
     it('should include location and index for pages in nav map', () => {
@@ -1045,9 +1046,11 @@ Built for apps${NBSP}and${NBSP}agents.
 
     it('should give changelog markdown the index line only', () => {
       const navMap = new Map();
-      expect(buildPageHeader(null, navMap, 'changelog/2026-01-01.md')).toBe(`${INDEX_LINE}\n`);
+      expect(buildPageHeader(null, navMap, 'changelog/2026-01-01.md')).toBe(`${BARE_INDEX_LINE}\n`);
       // The combined changelog page, which aggregates every entry
-      expect(buildPageHeader('changelog', navMap, 'docs/changelog.md')).toBe(`${INDEX_LINE}\n`);
+      expect(buildPageHeader('changelog', navMap, 'docs/changelog.md')).toBe(
+        `${BARE_INDEX_LINE}\n`
+      );
     });
 
     it('should skip the skills line and feedback footer on the combined changelog', () => {
