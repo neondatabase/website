@@ -22,9 +22,7 @@ seo:
   title: >-
     Postgres for Everything: Why Vecstore Replaced Pinecone and RDS with Neon -
     Neon
-  description: >-
-    Vectstore unified relational and vector data in Neon, simplifying their
-    stack while boosting performance and developer experience.
+  description: 'Vecstore is an AI search API built on Rust that replaced Pinecone and AWS RDS with Neon and pgvector for vectors and relational data.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -36,6 +34,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Vecstore is an AI search API built on Rust that replaced Pinecone and AWS RDS with Neon and pgvector for vectors and relational data.
+
+- **Use case:** [Full-stack apps](/use-cases/full-stack-apps)
+- **Neon features:** Lakebase Postgres, pgvector, branching, autoscaling
+- **From the story:**
+  - In Vecstore’s case, they saw latencies that often hit the 200ms range, since every search required two separate calls – one to RDS and one to Pinecone.
+  - Vectsore operates across four global regions. For each one, they’ve provisioned a separate Neon project (the equivalent of a logical Postgres instance).
+</Admonition>
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/neon-vectsore-1-1024x576-660b5a37.jpg)
 

@@ -21,9 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: How Axess Intelligence Simplified Their Backend With Neon’s Data API - Neon
-  description: >-
-    How a data-driven rewards app built a fast, low-maintenance backend using
-    Neon’s Data API and branching, no CRUD endpoints required.
+  description: 'Axess Intelligence gives GTM teams competitive CRM insights and runs its mobile rewards app on Neon''s Data API with branch-based environments.'
   keywords: []
   noindex: false
   ogTitle: How Axess Intelligence Simplified Their Backend With Neon’s Data API - Neon
@@ -33,6 +31,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Axess Intelligence gives GTM teams competitive CRM insights and runs its mobile rewards app on Neon's Data API with branch-based environments.
+
+- **Use case:** [Full-stack apps](/use-cases/full-stack-apps)
+- **Neon features:** Lakebase Postgres, Data API, branching
+- **From the story:**
+  - Each Neon branch automatically gets its own Data API URL. The team maintains a production branch, a development branch, and feature-specific branches for testing new ideas.
+  - The Data API replaces hundreds of lines of repetitive CRUD logic.
+</Admonition>
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api/neon-axess-intelligence-1-1024x576-d1eed9f9.jpg)
 

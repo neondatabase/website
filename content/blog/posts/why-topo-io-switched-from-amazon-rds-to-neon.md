@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Why Topo.io Switched From Amazon RDS to Neon - Neon
-  description: >-
-    Compared to Amazon RDS, Neon improves their developer experience and
-    engineering velocity—especially thanks to database branching.
+  description: 'Topo.io builds an AI sales assistant and moved from Amazon RDS to Neon for per-developer branches, staging, and safer Prisma migrations.'
   keywords: []
   noindex: false
   ogTitle: Why Topo.io Switched From Amazon RDS to Neon - Neon
@@ -34,6 +32,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Topo.io builds an AI sales assistant and moved from Amazon RDS to Neon for per-developer branches, staging, and safer Prisma migrations.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - After switching to Neon, every developer at Topo.io could get an isolated development environment with up-to-date production data in seconds.
+  - “I use Branch Reset at least once a day”, Leo told us.
+</Admonition>
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/neon-topoio-case-study-1-1024x576-31212ea6.jpg)
 

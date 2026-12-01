@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Bringing Postgres to Replit with Neon - Neon
-  description: >-
-    Learn how Replit, a collaborative cloud-based IDE, added support for
-    Postgres databases by leveraging Neon's API.
+  description: 'Replit is a collaborative cloud IDE that added Postgres databases for its users powered by Neon, relying on fast provisioning and scale-to-zero.'
   keywords: []
   noindex: false
   ogTitle: Bringing Postgres to Replit with Neon - Neon
@@ -34,6 +32,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-replit-integration/social.png
 ---
+
+<Admonition type="info" title="At a glance">
+Replit is a collaborative cloud IDE that added Postgres databases for its users powered by Neon, relying on fast provisioning and scale-to-zero.
+
+- **Use case:** [Platforms](/platforms)
+- **Neon features:** Lakebase Postgres, Neon API, scale to zero
+- **From the story:**
+  - Since some of the apps only have episodic usage they really benefit from the ability of Neon to scale serverless Postgres to 0.
+  - Since Replit has millions of users, adding Postgres support meant managing and scaling potentially millions of databases.
+</Admonition>
 
 ![Neon, Replit](https://cdn.neonapi.io/public/images/pages/blog/neon-replit-integration/neon-replit-1024x538-88307aaf.png)
 

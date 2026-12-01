@@ -21,7 +21,7 @@ cover:
 isFeatured: true
 seo:
   title: "Meet Fimo.ai, the AI-Native CMS from Strapi - Neon"
-  description: "Finally: a vibe coding tool optimized for live websites, not prototypes"
+  description: 'Strapi built Fimo.ai, an AI-native CMS for live websites, which runs one Neon database per app with dev and prod branches.'
   keywords: []
   noindex: false
   ogTitle: "Meet Fimo.ai, the AI-Native CMS from Strapi - Neon"
@@ -34,6 +34,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/meet-fimo-ai-the-ai-native-cms-from-strapi/social.png
 ---
+
+<Admonition type="info" title="At a glance">
+Strapi built Fimo.ai, an AI-native CMS for live websites, which runs one Neon database per app with dev and prod branches.
+
+- **Use case:** [Agents](/use-cases/ai-agents)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - With two branches per app: a dev branch for building and iteration, and a prod branch for live traffic.
+  - Fimo also uses snapshots for promotion and rollbacks.
+</Admonition>
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/meet-fimo-ai-the-ai-native-cms-from-strapi/screenshot-2026-01-21-at-102105-am-1024x665-42eaefa0.png)
 
