@@ -6,7 +6,7 @@ summary: >-
   directory to a Neon project, including interactive and non-interactive
   workflows for CI, scripts, and AI agents.
 enableTableOfContents: true
-updatedOn: '2026-10-09T12:00:08.310Z'
+updatedOn: '2026-11-30T23:26:47.325Z'
 redirectFrom:
   - /docs/reference/cli-link
 ---
@@ -79,6 +79,8 @@ Agents find the IDs with `neon orgs list --output json` and `neon projects list 
 ## The `.neon` context file
 
 `link` is a thin wrapper around [`set-context`](/docs/cli/set-context): both write to the same `.neon` file, so anything `link` can write, `set-context` can write too. `link` writes the file into the current working directory by default. If an existing `.neon` is found in any parent directory, that file is reused, so commands run from a subdirectory of a linked project still pick up the project's context. To pin the location explicitly, pass the global `--context-file <path>` option. See [Using a named context file](/docs/cli/set-context#using-a-named-context-file).
+
+To target a project without a `.neon` file, for example in a CI job or a script, set the `NEON_PROJECT_ID` environment variable. Commands that take `--project-id` read it when the flag is omitted, and it wins over the project in `.neon`. `link`, `init`, `set-context`, `api-keys`, `profile`, `mcp`, and `git` don't read it.
 
 Example `.neon` file:
 

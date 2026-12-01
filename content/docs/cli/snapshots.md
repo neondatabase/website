@@ -11,12 +11,12 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/reference/cli-snapshots
-updatedOn: '2026-11-29T23:19:20.702Z'
+updatedOn: '2026-11-30T23:26:47.325Z'
 ---
 
 The `snapshots` command creates, lists, updates, deletes, and restores snapshots of your Neon branches, and manages the automatic backup schedule of a branch. A snapshot captures the state of a branch at a point in time, so you can restore it later. For background on the feature, plans, and limits, see [Backup and restore](/docs/guides/backup-restore).
 
-If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
+If `--project-id` is omitted, the CLI reads the `NEON_PROJECT_ID` environment variable, then your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
 
 <CliSubcommands command="snapshots" />
 
