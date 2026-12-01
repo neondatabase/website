@@ -3,7 +3,7 @@ title: 'TypeScript SDK: Client'
 subtitle: Subscribe to sealed queries from the browser with @neon/realtime/client
 summary: Reference for the Realtime Client module, @neon/realtime/client, which subscribes to sealed live queries over one shared WebSocket, materializes their results and runs in browsers and React Native.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-01T17:06:52.522Z'
 ---
 
 Import the Client module from `@neon/realtime/client`. It runs in the browser, where it subscribes to sealed queries over one shared WebSocket and keeps their results up to date. It's taught in the [Subscribing to queries](/docs/realtime/guides/subscribing) guide.
@@ -40,7 +40,18 @@ The third `WebSocket` argument is a React Native extension and isn't available i
 
 ## Renewing sealed queries
 
-Most apps pass a `refreshQuery` function to the [React or TanStack DB bindings](/docs/realtime/guides/reactivity), which renew for them. To renew a subscription yourself, see [Renew the sealed query](/docs/realtime/guides/subscribing#renew-the-sealed-query). Integration authors can build on [`QueryRefreshController`](#client-queryrefreshcontroller).
+With `@neon/realtime` 0.3.0 or later, raw and materialized subscriptions can renew automatically:
+
+```ts
+const subscription = client.subscribe(sealedQuery, {
+  sealer: { seal: () => fetchSealedQuery() },
+})
+const stopRenewing = subscription.autoRenew()
+```
+
+`fetchSealedQuery` is your application function. It controls authentication and transport. Calling `stopRenewing()` pauses automatic renewal; `unsubscribe()` also stops it. Manual `renew()` remains available. See [Renew the sealed query](/docs/realtime/guides/subscribing#renew-the-sealed-query) for the full lifecycle.
+
+The [React and TanStack DB bindings](/docs/realtime/guides/reactivity) retain their `refreshQuery` option and delegate renewal to the same subscription layer.
 
 ## API reference
 
