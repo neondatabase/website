@@ -51,6 +51,23 @@ Pull a specific branch into a specific file:
 neon env pull --branch preview --file .env.preview
 ```
 
+In a monorepo, list each app's env file in [`envFiles`](/docs/reference/neon-ts#envfiles) in `neon.ts`, and `neon env pull` writes the same variables to all of them. `--file` still writes only the file it names, and `--service` and `--env` write the default file:
+
+```ts filename="neon.ts"
+export default defineConfig({
+  envFiles: ["apps/api/.env.local", "apps/web/.env.local"],
+});
+```
+
+```text filename="Output"
+Pulled 5 Neon variables into 2 files from branch feat (br-steep-math-aiu3vve7)
+  Files           apps/api/.env.local
+                  apps/web/.env.local
+  Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
+```
+
 Pull only the variables for the services you name, ignoring `neon.ts`. Repeat `--service` or comma-separate the values (`postgres`, `auth`, `data-api`, `functions`, `object-storage`, `ai-gateway`, `realtime`):
 
 ```bash
