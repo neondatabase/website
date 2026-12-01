@@ -6,7 +6,7 @@ summary: >-
   your organizations, the destination plan must be the same tier or higher than
   the source plan.
 enableTableOfContents: true
-updatedOn: '2026-11-29T23:18:31.932Z'
+updatedOn: '2026-12-01T21:18:05.498Z'
 ---
 
 Move projects between organizations you belong to in the Neon Console or via the Neon API. You can also hand a project to a different Neon account with a claim link.
@@ -76,7 +76,7 @@ Where:
 - `destination_org_id` is the organization receiving the projects
 - `project_ids` is an array of up to 400 project IDs to transfer
 
-A `200` response with an empty object (`{}`) means the transfer succeeded. A `406` (plan or capacity) or `422` (active integrations) means it failed. To resolve it, see [Limits and requirements](#limits-and-requirements).
+A `200` response with an empty object (`{}`) means the transfer succeeded. A `406` (plan or capacity) or `422` (active integrations) means it failed. The `406` response names the limit that failed. For a plan mismatch, it's `subscription_type`. To resolve it, see [Limits and requirements](#limits-and-requirements).
 
 A `404` means you aren't a member of the destination organization, or the key you used can't act on the source organization. An organization API key can only act on its own organization, so it gets a `404` for both the source and destination.
 
@@ -102,7 +102,7 @@ As an alternative, to hand a project to a different Neon account, create a claim
 
 If a transfer fails:
 
-- **Plan or capacity** (API `406`): the destination organization has a lower plan than the source, no free project slots, or doesn't allow a project's region. A project's settings can also exceed the destination plan's limits. For example, a history window longer than 6 hours fails on a Free organization. Upgrade the destination organization, change the project's settings, free up slots, or choose a different organization.
+- **Plan or capacity** (API `406`): the destination organization has a lower plan than the source, no free project slots, or doesn't allow a project's region. Between your organizations, the plan check runs first, so a project's settings don't change the result. For claim links, a project's settings can exceed the destination plan's limits. For example, a history window longer than 6 hours doesn't fit a Free organization. Upgrade the destination organization, change the project's settings, free up slots, or choose a different organization.
 - **Integrations** (API `422`): one or more projects still have active integrations (for example, GitHub or Vercel). Remove them and retry.
 
 <NeedHelp/>
