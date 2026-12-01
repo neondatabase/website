@@ -4,7 +4,7 @@ subtitle: 'Give your Mastra AI agents long-term memory by storing it in Lakebase
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-30T00:00:00.000Z'
-updatedOn: '2026-11-29T10:39:56.007Z'
+updatedOn: '2026-12-01T23:07:08.667Z'
 ---
 
 AI agents are increasingly used to create conversational assistants, customer support bots, and productivity tools. A common limitation, however, is their lack of memory. Most agents are stateless, meaning each interaction begins without awareness of past conversations or user preferences. Without the ability to recall prior exchanges, agents struggle to manage multi-turn dialogues or maintain continuity across sessions.
@@ -17,7 +17,7 @@ This guide connects Mastra’s Memory module to a Postgres database on Neon and 
 
 Before you begin, make sure you have:
 
-1. **Node.js:** Version `22` or later installed on your machine. You can download it from [nodejs.org](https://nodejs.org/).
+1. **Node.js:** Version `22.13.0` or later installed on your machine. You can download it from [nodejs.org](https://nodejs.org/).
 2. **A Neon account with AI Gateway credits:** The AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan, including the Free plan. Sign up at [console.neon.tech](https://console.neon.tech/signup).
 3. The **Neon CLI**, installed and authenticated:
 
@@ -150,7 +150,7 @@ Create a simple agent that uses Mastra's Memory module to remember user interact
    });
    ```
 
-   The above code defines a simple agent that uses the `claude-haiku-5-5` model and has a memory module that stores interactions in your Lakebase Postgres database. The `messageHistory` option limits the amount of conversation history retained to 10,000 tokens.
+   The above code defines a simple agent that uses the `claude-haiku-5-5` model and has a memory module that stores interactions in your Lakebase Postgres database. The `messageHistory` option caps the conversation history sent to the model, set here to 10,000 tokens.
 
    The agent is powered by the `claude-haiku-5-5` model through the [Neon AI Gateway](/docs/ai-gateway/overview). When you use a `neon/<model-id>` identifier such as `neon/claude-haiku-5-5`, Mastra's model router reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` from the `.env.local` file that `neon link` wrote and routes requests through your branch's AI Gateway. You can use any model from the [Neon model catalog](/docs/ai-gateway/overview#available-models) with the same setup.
 
