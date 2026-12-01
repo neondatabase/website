@@ -10,7 +10,7 @@ summary: >-
   module and a +page.server.ts load function. Covers SvelteKit 3, with a note for SvelteKit 2, plus deployment,
   troubleshooting, and Neon's other backend services from SvelteKit.
 enableTableOfContents: true
-updatedOn: '2026-11-16T22:42:39.598Z'
+updatedOn: '2026-11-28T14:52:46.851Z'
 ---
 
 <PromptBlock src="/prompts/sveltekit-prompt.md" labels={["Set up your agent and follow this guide", "Use Svelte's official skills (optional)", "Connect your SvelteKit app"]} />
@@ -278,6 +278,7 @@ Set `DATABASE_URL`, and any other variable you declare in `src/env.ts`, everywhe
 
 - Use your default branch for production. Get its connection string with `neon connection-string main --pooled` (or `production`), or from **Connect** in the Console.
 - The default `adapter-auto` supports Vercel, Netlify, Cloudflare Pages, and a few other hosts. For a Node.js server, install [`@sveltejs/adapter-node`](https://svelte.dev/docs/kit/adapter-node), change the adapter import in `vite.config.ts`, and pass the variable when you start the server, for example `DATABASE_URL=... node build`.
+- On Cloudflare Workers, Postgres.js can't connect directly with `channel_binding=require`: sign-in fails, and the error shows as `CONNECTION_CLOSED`. Connect through [Hyperdrive](/docs/guides/cloudflare-hyperdrive), which works with Postgres.js, or use the [Neon serverless driver](/docs/serverless/serverless-driver).
 - On Vercel, the [Neon integration](/docs/guides/vercel-overview) sets `DATABASE_URL` for you and can create a Neon branch for each preview deployment.
 
 ## Add more of your backend
@@ -297,7 +298,7 @@ SvelteKit doesn't load `.env` or `.env.local` into `process.env`, so pass values
 
 Managed Better Auth
 : Sign-up, sign-in, and sessions stored in your database.
-: Add it with `neon config add auth`. Neon doesn't have a SvelteKit quick start for Auth yet. Start from [Managed Better Auth](/docs/auth/overview).
+: Add it with `neon config add auth`. See [Managed Better Auth](/docs/auth/overview).
 
 Object Storage
 : S3-compatible buckets for uploads and files.

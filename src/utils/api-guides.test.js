@@ -31,7 +31,7 @@ describe('getGuideAuthors', () => {
     expect(authors.map(({ slug }) => slug)).toEqual(['bobbyiliev', 'rishi-raj-jain']);
     expect(authors[1]).toMatchObject({
       name: 'Rishi Raj Jain',
-      photo: '/guides/authors/rishi-raj-jain.jpg',
+      photo: 'https://cdn.neonapi.io/public/guides/authors/rishi-raj-jain.jpg',
     });
   });
 

@@ -15,7 +15,7 @@ summary: >-
   agent's shell or a script, commands other than `neon login` fail with a
   sign-in hint instead of starting the browser login.
 enableTableOfContents: true
-updatedOn: '2026-11-18T02:36:19.467Z'
+updatedOn: '2026-11-19T18:35:00.025Z'
 redirectFrom:
   - /docs/reference/cli-auth
   - /docs/cli/auth

@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/functions
   - /docs/functions/overview
   - /docs/compute/functions
-updatedOn: '2026-11-12T07:04:55.193Z'
+updatedOn: '2026-11-27T02:52:35.356Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -78,30 +78,6 @@ Functions run on Neon's own compute platform, the same infrastructure that runs 
 Neon Functions currently run JavaScript or TypeScript on the Node.js runtime. Deploy JS/TS handlers, or code that bundles to JS for Node.js 24. Other runtimes and language targets aren't currently supported.
 </Admonition>
 
-## Request/response, not background jobs
-
-A function always runs in response to a request and returns a web response: JSON, an HTTP stream, an SSE feed, or a WebSocket upgrade. The request usually comes from a client (a `fetch`, a browser, an agent), but it can also come from Neon: a [Function Trigger](/docs/compute/functions/triggers/overview) invokes the function on a cron schedule.
-
-Functions fit request/response work, including scheduled runs with [Function Triggers](/docs/compute/functions/triggers/overview). They aren't a job queue. Queued, retryable, cancellable work with its own lifecycle, like sending a welcome email after signup, still needs a queue or workflow engine to own that lifecycle. You can pair a function with a third-party queue like [Upstash QStash](https://upstash.com/docs/qstash) or [Inngest](https://www.inngest.com), which owns the queue and retries and invokes your function over HTTP. A native Neon job queue and workflow engine is a separate, upcoming offering.
-
-Any module whose default export provides a `fetch(request)` method that returns a `Response` is a function. It embraces the web platform standards: the Fetch API's `Request` and `Response` interface, the same handler shape used by other serverless runtimes and standardized by [WinterTC](https://wintertc.org/). That can be an object with a `fetch` method:
-
-```ts
-export default {
-  fetch: (request: Request) => new Response('Hello world'),
-};
-```
-
-Or a bare async function:
-
-```ts
-export default async function handler(request: Request) {
-  return new Response('Hello world');
-}
-```
-
-A [Hono](https://hono.dev) app exports the object shape, so `export default app` works directly. Hono is the recommended framework. Other frameworks with a built-in `fetch` method work the same way: see [Run an h3 app on Neon Functions](/guides/h3-neon-functions).
-
 ## When to use Neon Functions
 
 - **REST APIs and CRUD backends**: request in, JSON out, queries running next to Postgres. See [Quickstart](/docs/compute/functions/get-started).
@@ -110,7 +86,22 @@ A [Hono](https://hono.dev) app exports the object shape, so `export default app`
 - **MCP servers**: expose database-backed tools to AI clients over a single `fetch` endpoint. See the [with-mcp example](https://github.com/neondatabase/examples/tree/main/with-mcp).
 - **File upload APIs**: receive a file, write it to [Object Storage](/docs/storage/overview), return a result.
 - **Webhook handlers and bots**: receive events and query Postgres in the same region.
+- **Server-side calls for a frontend**: call paid APIs and models from a function so their keys never reach the browser.
 - **Scheduled and event-driven jobs**: run a function on a cron schedule or when a file lands in Object Storage, with no external scheduler. See [Function Triggers](/docs/compute/functions/triggers/overview).
+
+## Use your other Neon services from a function
+
+A function is where the rest of your Neon backend comes together. Each service you enable on the branch is a few lines of code away, and for most of them Neon injects the credentials into the function at runtime, so there are no keys to copy.
+
+| Service                                      | What a function does with it                                                                                                           | Credentials                                                                                                                   |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [Lakebase Postgres](/docs/postgres/overview) | Reads and writes your data in the same region                                                                                          | `DATABASE_URL`, injected                                                                                                      |
+| [Object Storage](/docs/storage/overview)     | Accepts uploads, hands out presigned URLs, and processes new files with a [storage trigger](/docs/compute/functions/triggers/overview) | `AWS_*`, injected                                                                                                             |
+| [AI Gateway](/docs/ai-gateway/overview)      | Calls LLMs and embedding models and streams the response back, keeping model keys off the client                                       | `NEON_AI_GATEWAY_*`, injected                                                                                                 |
+| [Managed Better Auth](/docs/auth/overview)   | Verifies the signed-in user's JWT before doing any work                                                                                | `NEON_AUTH_JWKS_URL`, injected                                                                                                |
+| [Realtime](/docs/realtime/overview)          | Seals live queries for your frontend; rows the function writes show up live in subscribed clients                                      | Add `NEON_REALTIME_SECRET` as an [environment variable](/docs/compute/functions/environment-variables#user-defined-variables) |
+
+For example, one function can verify the user, save an uploaded image to Object Storage, ask a vision model on AI Gateway to describe it, and store the description in Postgres. The [image analysis template](/functions/templates/image-analysis) shows the AI Gateway step. Declare the services in [`neon.ts`](/docs/reference/config-runtime), run `neon deploy`, and the function picks up the credentials on every branch. See [Environment variables](/docs/compute/functions/environment-variables) for the full list.
 
 ## How Functions fit with your app
 
@@ -122,6 +113,32 @@ Functions are backend primitives, not full-stack app hosting. Host your app on V
 <Admonition type="note">
 Neon Functions do not support hosting websites.
 </Admonition>
+
+## Request/response, not background jobs
+
+A function always runs in response to a request and returns a web response: JSON, an HTTP stream, an SSE feed, or a WebSocket upgrade. The request usually comes from a client (a `fetch`, a browser, an agent), but it can also come from Neon: a [Function Trigger](/docs/compute/functions/triggers/overview) invokes the function on a cron schedule.
+
+Functions fit request/response work, including scheduled runs with [Function Triggers](/docs/compute/functions/triggers/overview). They aren't a job queue. Queued, retryable, cancellable work with its own lifecycle, like sending a welcome email after signup, still needs a queue or workflow engine to own that lifecycle. You can pair a function with a third-party queue like [Upstash QStash](https://upstash.com/docs/qstash) or [Inngest](https://www.inngest.com), which owns the queue and retries and invokes your function over HTTP. A native Neon job queue and workflow engine is a separate, upcoming offering.
+
+Any module whose default export provides a `fetch(request)` method that returns a `Response` is a function. It embraces the web platform standards: the Fetch API's `Request` and `Response` interface, the same handler shape used by other serverless runtimes and standardized by [WinterTC](https://wintertc.org/). That can be an object with a `fetch` method, assigned to a name before it is exported so that Next.js's ESLint config (`import/no-anonymous-default-export`) accepts it:
+
+```ts
+const handler = {
+  fetch: (request: Request) => new Response('Hello world'),
+};
+
+export default handler;
+```
+
+Or a bare async function:
+
+```ts
+export default async function handler(request: Request) {
+  return new Response('Hello world');
+}
+```
+
+A [Hono](https://hono.dev) app exports the object shape, so `export default app` works directly. Hono is the recommended framework. Other frameworks with a built-in `fetch` method work the same way: see [Run an h3 app on Neon Functions](/guides/h3-neon-functions).
 
 ## Starter templates
 

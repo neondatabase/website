@@ -23,6 +23,18 @@ For search and RAG on Neon, use these instead:
 
 The `pgrag` extension was an experimental way to build end-to-end Retrieval-Augmented Generation (RAG) pipelines in SQL, using local models for embedding and reranking alongside `pgvector` for storage. It remains available on existing projects, but it's no longer recommended for new work.
 
+## Install the extension
+
+The extension is installed as `rag`, not `pgrag`. Neon requires an opt-in for it, and `rag` depends on `vector`:
+
+```sql
+SET neon.allow_unstable_extensions = 'true';
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS rag;
+```
+
+The models are separate extensions, `rag_bge_small_en_v15` for embeddings and `rag_jina_reranker_v1_tiny_en` for reranking. Install each one the same way if you need it.
+
 ## Source code
 
 The `pgrag` source remains available in the [pgrag GitHub repository](https://github.com/neondatabase-labs/pgrag).
