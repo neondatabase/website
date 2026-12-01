@@ -4,6 +4,15 @@
     "position": "Neon",
     "photo": "https://cdn.neonapi.io/public/guides/authors/neon-team.jpg"
   },
+  "carlota-soto": {
+    "name": "Carlota Soto",
+    "position": "Product Team",
+    "link": {
+      "title": "GitHub",
+      "url": "https://github.com/carlotas19"
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/carlota-soto.jpg"
+  },
   "rishi-raj-jain": {
     "name": "Rishi Raj Jain",
     "position": "Solutions Engineer",
@@ -120,11 +129,6 @@
       "url": "https://github.com/MichielMAnalytics"
     },
     "photo": "https://cdn.neonapi.io/public/guides/authors/michiel-voortman.jpg"
-  },
-  "carlota-soto": {
-    "name": "Carlota Soto",
-    "position": "Product Team",
-    "photo": "https://cdn.neonapi.io/public/guides/authors/carlota-soto.jpg"
   },
   "tony-dang": {
     "name": "Tony Dang",
