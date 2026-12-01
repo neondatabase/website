@@ -284,9 +284,9 @@ Available only on the **Scale** plan.
 
 ### Spending notifications
 
-Get email alerts when your organization's monthly Neon charges reach 80% and 100% of a threshold you set, so you can act before the bill grows. Available on the **Launch** and **Scale** plans.
+Set a monthly spending limit for your organization. Neon emails organization admins at 80% and 100% of the limit and can suspend services when you reach it. Available on paid plans.
 
-See [Spending notifications](/docs/introduction/spending-notifications) for how to set a threshold.
+See [Spending limits](/docs/introduction/spending-limits) to set one up.
 
 ### Instant restore
 
