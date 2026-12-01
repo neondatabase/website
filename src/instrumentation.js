@@ -1,3 +1,6 @@
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
 // Next.js calls register() once when the server process starts. We use it to
 // boot the content live-reload watcher in-process during development.
 //
@@ -7,6 +10,8 @@
 export async function register() {
   if (process.env.NODE_ENV !== 'development') return;
   if (process.env.NEXT_RUNTIME !== 'nodejs') return;
-  const watcherUrl = new URL('../scripts/watch-content.mjs', import.meta.url).href;
+  const watcherUrl = pathToFileURL(
+    join(fileURLToPath(import.meta.url), '..', '..', 'scripts', 'watch-content.mjs')
+  ).href;
   await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ watcherUrl);
 }
