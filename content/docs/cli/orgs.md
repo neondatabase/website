@@ -196,7 +196,7 @@ neon orgs invitations create --email dana@example.com --email zhang@example.com 
 
 ## neon orgs spending-limit (#spending-limit)
 
-Gets, sets, and removes the organization's monthly spending limit, which the Console calls the [spending notification](/docs/introduction/spending-notifications) threshold. Available on the Launch and Scale plans.
+Gets, sets, disables, and removes the organization's monthly [spending limit](/docs/introduction/spending-limits). Available on paid plans. Setting, disabling, or removing the limit requires an organization admin.
 
 <CliUsage command="orgs spending-limit" />
 
@@ -206,7 +206,7 @@ Gets, sets, and removes the organization's monthly spending limit, which the Con
 
 ### neon orgs spending-limit get (#spending-limit-get)
 
-Shows the monthly spending limit, or `Not set`. JSON and YAML output keep the API's `spending_limit_cents` field.
+Shows the monthly spending limit, or `Not set`, along with current-invoice usage, the suspension setting, and the limit and enforcement status. JSON and YAML output keep the API response fields.
 
 <CliUsage command="orgs spending-limit get" />
 
@@ -223,14 +223,15 @@ Monthly Limit  $500.00
 
 ### neon orgs spending-limit set (#spending-limit-set)
 
-Sets the monthly spending limit in US dollars, with up to two decimal places. Neon emails organization Admins at 80% and 100% of the limit. Reaching the limit doesn't suspend computes.
+Sets the monthly spending limit in US dollars, with up to two decimal places. Neon emails organization admins at 80% and 100% of the limit. Use `--suspend-on-limit` to suspend services when the limit is reached, or `--suspend-on-limit=false` for notifications only. If you leave the option out, a new limit suspends services by default and an existing limit keeps its current setting.
 
 <CliUsage command="orgs spending-limit set" />
 
 <CliOptions command="orgs spending-limit set" />
 
 ```bash
-neon orgs spending-limit set 500
+neon orgs spending-limit set --amount 500
+neon orgs spending-limit set --amount 500 --suspend-on-limit=false
 ```
 
 ### neon orgs spending-limit delete (#spending-limit-delete)
