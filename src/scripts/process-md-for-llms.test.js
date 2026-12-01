@@ -5,7 +5,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { describe, it, expect, vi } from 'vitest';
 
-import { AGENT_SKILLS_NOTE } from '../constants/agent-directives.js';
+import { AGENT_PLATFORM_NOTE, AGENT_SKILLS_NOTE } from '../constants/agent-directives.js';
 
 import {
   processFile,
@@ -990,7 +990,7 @@ Built for apps${NBSP}and${NBSP}agents.
   });
 
   describe('Page header', () => {
-    const INDEX_LINE = '> Full Neon documentation index: https://neon.com/docs/llms.txt\n';
+    const INDEX_LINE = `> ${AGENT_PLATFORM_NOTE}\n> Full Neon documentation index: https://neon.com/docs/llms.txt\n`;
     const SKILLS_LINE = `>\n> ${AGENT_SKILLS_NOTE}\n\n`;
 
     it('should include location and index for pages in nav map', () => {
@@ -1376,7 +1376,9 @@ describe('FAQ markdown', () => {
     const index = await fs.readFile(path.join(outputDir, 'faqs.md'), 'utf-8');
     expect(index).toContain('- [Can I change regions?](https://neon.com/faqs/a.md): No.');
     expect(index).toContain('- [No summary](https://neon.com/faqs/b.md)\n');
-    expect(index).toMatch(/^> Full Neon documentation index: [^\n]*\n>\n> Agent skills: /);
+    expect(index).toMatch(
+      /^> Neon is a [^\n]*\n> Full Neon documentation index: [^\n]*\n>\n> Agent skills: /
+    );
     await fs.rm(outputDir, { recursive: true, force: true });
   });
 });
