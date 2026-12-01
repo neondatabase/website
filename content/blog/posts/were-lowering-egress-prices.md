@@ -12,8 +12,8 @@ categories:
 authors:
   - brad-van-vugt
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/were-lowering-egress-prices/cover.jpg
+  alt: 'We''re lowering egress prices'
 isFeatured: false
 seo:
   title: 'We''re lowering egress prices - Neon'
