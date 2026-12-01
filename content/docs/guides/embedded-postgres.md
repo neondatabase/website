@@ -11,7 +11,7 @@ summary: >-
   quota enforcement, and usage monitoring via the metrics endpoint.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-08-27T15:07:41.821Z'
+updatedOn: '2026-11-13T14:28:33.000Z'
 ---
 
 Neon makes it easy to embed Postgres into your platform with one-second provisioning, autoscaling, and scale-to-zero, so each user gets an isolated database without the overhead. Databases are provisioned via API and fully integrated into your product, with no Neon signup or setup required by your users.
@@ -47,7 +47,7 @@ In Neon, resources such as branches, databases, roles, computes, and backend ser
 
 - **Regional compliance**: Each project can be deployed in a specific region, making it easy to host customer data closer to their location or meet data residency requirements.
 
-- **Independent recovery**: Operations like instant [point-in-time restore](/docs/guides/branch-restore) work at the branch level. In a project-per-user model, you can restore individual customer databases without impacting others.
+- **Independent recovery**: Operations like instant [point-in-time restore](/docs/postgres/backup-restore/branch-restore) work at the branch level. In a project-per-user model, you can restore individual customer databases without impacting others.
 
 - **Simpler to manage**: Following Neon's established project-based structure is easier than working against it. The Neon API is designed around this model.
 

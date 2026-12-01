@@ -24,7 +24,7 @@ In 2025, Neon joined Databricks. The serverless Postgres architecture that Neon 
 At the broadest level, a lakebase is a type of OLTP database where storage and compute are separated and the source of truth for storage is cheap, durable object storage. That architectural choice has consequences that traditional Postgres deployments can't match:
 
 - **Compute is stateless and elastic.** Because no compute node owns the data, compute can scale up under load, scale down when idle, and [scale to zero](/docs/introduction/scale-to-zero) entirely. Read replicas spin up without copying data.
-- **History is cheap.** Object storage is inexpensive enough to retain a full history of changes, which makes [instant point-in-time restore](/docs/introduction/branch-restore) practical instead of a slow backup-and-restore exercise.
+- **History is cheap.** Object storage is inexpensive enough to retain a full history of changes, which makes [instant point-in-time restore](/docs/postgres/backup-restore/branch-restore) practical instead of a slow backup-and-restore exercise.
 - **Copies are virtual.** [Branches](/docs/introduction/branching) are copy-on-write views over shared storage, so a full copy of your database for development, testing, or an agent workflow is created in seconds and costs nothing until it diverges.
 - **Operational data is lake-native.** Data lives in the same storage layer as the lakehouse, so analytics and AI can reach it without ETL pipelines or fragile sync jobs.
 
@@ -50,19 +50,19 @@ The database itself doesn't change between them. What surrounds it differs, beca
 
 Because Neon and Databricks run the same infrastructure, the core feature set is the same. The links below go to the Neon and Databricks documentation for the same underlying capability. Databricks availability is based on the [Lakebase documentation](https://docs.databricks.com/aws/en/oltp/projects/).
 
-| Feature                             | On Neon                                                | On Databricks                                                                                      |
-| ----------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| **Branching**                       | [Branching](/docs/introduction/branching)              | [Branches](https://docs.databricks.com/aws/en/oltp/projects/branches)                              |
-| **Autoscaling**                     | [Autoscaling](/docs/introduction/autoscaling)          | [Autoscaling](https://docs.databricks.com/aws/en/oltp/projects/autoscaling)                        |
-| **Scale to zero**                   | [Scale to zero](/docs/introduction/scale-to-zero)      | [Scale to zero](https://docs.databricks.com/aws/en/oltp/projects/scale-to-zero)                    |
-| **Read replicas**                   | [Read replicas](/docs/introduction/read-replicas)      | [Read replicas](https://docs.databricks.com/aws/en/oltp/projects/read-replicas)                    |
-| **Instant restore (point-in-time)** | [Instant restore](/docs/introduction/branch-restore)   | [Point-in-time restore](https://docs.databricks.com/aws/en/oltp/projects/point-in-time-restore)    |
-| **Connection pooling**              | [Connection pooling](/docs/connect/connection-pooling) | Built-in PgBouncer ([Connect](https://docs.databricks.com/aws/en/oltp/projects/connect))           |
-| **Data API (REST)**                 | [Data API](/docs/data-api/overview)                    | [Lakebase Data API](https://docs.databricks.com/aws/en/oltp/projects/data-api)                     |
-| **Management API**                  | [Neon API](/docs/reference/api)                        | [Lakebase API guide](https://docs.databricks.com/aws/en/oltp/projects/api-usage)                   |
-| **CLI**                             | [Neon CLI](/docs/cli/install)                          | [Databricks CLI for Lakebase](https://docs.databricks.com/aws/en/oltp/projects/cli)                |
-| **Terraform**                       | [Terraform provider](/docs/reference/terraform)        | [Terraform for Lakebase](https://docs.databricks.com/aws/en/oltp/projects/automate-with-terraform) |
-| **MCP server**                      | [Neon MCP Server](/docs/ai/neon-mcp-server)            | [MCP on Databricks](https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp)              |
+| Feature                             | On Neon                                                         | On Databricks                                                                                      |
+| ----------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Branching**                       | [Branching](/docs/introduction/branching)                       | [Branches](https://docs.databricks.com/aws/en/oltp/projects/branches)                              |
+| **Autoscaling**                     | [Autoscaling](/docs/introduction/autoscaling)                   | [Autoscaling](https://docs.databricks.com/aws/en/oltp/projects/autoscaling)                        |
+| **Scale to zero**                   | [Scale to zero](/docs/introduction/scale-to-zero)               | [Scale to zero](https://docs.databricks.com/aws/en/oltp/projects/scale-to-zero)                    |
+| **Read replicas**                   | [Read replicas](/docs/introduction/read-replicas)               | [Read replicas](https://docs.databricks.com/aws/en/oltp/projects/read-replicas)                    |
+| **Instant restore (point-in-time)** | [Instant restore](/docs/postgres/backup-restore/branch-restore) | [Point-in-time restore](https://docs.databricks.com/aws/en/oltp/projects/point-in-time-restore)    |
+| **Connection pooling**              | [Connection pooling](/docs/connect/connection-pooling)          | Built-in PgBouncer ([Connect](https://docs.databricks.com/aws/en/oltp/projects/connect))           |
+| **Data API (REST)**                 | [Data API](/docs/data-api/overview)                             | [Lakebase Data API](https://docs.databricks.com/aws/en/oltp/projects/data-api)                     |
+| **Management API**                  | [Neon API](/docs/reference/api)                                 | [Lakebase API guide](https://docs.databricks.com/aws/en/oltp/projects/api-usage)                   |
+| **CLI**                             | [Neon CLI](/docs/cli/install)                                   | [Databricks CLI for Lakebase](https://docs.databricks.com/aws/en/oltp/projects/cli)                |
+| **Terraform**                       | [Terraform provider](/docs/reference/terraform)                 | [Terraform for Lakebase](https://docs.databricks.com/aws/en/oltp/projects/automate-with-terraform) |
+| **MCP server**                      | [Neon MCP Server](/docs/ai/neon-mcp-server)                     | [MCP on Databricks](https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp)              |
 
 ## Features around the database
 

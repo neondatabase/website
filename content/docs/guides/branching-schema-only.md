@@ -11,7 +11,7 @@ summary: >-
   independent root branches with plan-specific storage limits; reset-from-parent
   is not available until the branch is restored.
 enableTableOfContents: true
-updatedOn: '2026-10-14T10:50:40.535Z'
+updatedOn: '2026-11-10T14:01:14.000Z'
 ---
 
 <FeatureBeta />
@@ -158,8 +158,8 @@ Schema-only branches are independent [root branches](/docs/reference/glossary#ro
 
 - **No parent branch**: Schema-only branches are root branches. They do not have a parent branch.
 - **No shared history**: Data added to a schema-only branch is independent and adds to your storage. There is no shared history with a parent.
-- **Reset from parent is not supported**: With no parent branch, [reset from parent](/docs/manage/branches#reset-a-branch-from-parent) operations are not supported. A schema-only branch gets a parent only after you [restore](/docs/guides/branch-restore) it, and reset from parent works after that.
-- **Restore is supported**: A [restore](/docs/guides/branch-restore) on a schema-only branch copies both schema and data from the source branch, and it sets the source branch as the parent.
+- **Reset from parent is not supported**: With no parent branch, [reset from parent](/docs/manage/branches#reset-a-branch-from-parent) operations are not supported. A schema-only branch gets a parent only after you [restore](/docs/postgres/backup-restore/branch-restore) it, and reset from parent works after that.
+- **Restore is supported**: A [restore](/docs/postgres/backup-restore/branch-restore) on a schema-only branch copies both schema and data from the source branch, and it sets the source branch as the parent.
 - **Branch protection is supported**: Like any other branch, you can enable [branch protection](/docs/guides/protected-branches) for schema-only branches.
 
 ## Schema-only branch allowances

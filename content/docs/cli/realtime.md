@@ -7,12 +7,12 @@ summary: >-
   to connect, `disable` to remove it, `rotate-secret` to replace its shared
   secret, and `subscribe` to stream a live SQL query.
 enableTableOfContents: true
-updatedOn: '2026-11-18T02:47:24.620Z'
+updatedOn: '2026-11-19T18:35:00.025Z'
 redirectFrom:
   - /docs/cli/subscribe
 ---
 
-The `realtime` command enables and disables [Neon Realtime](/docs/realtime/overview) on a branch and rotates the branch's Realtime secret. Once Realtime is on, you can stream a live SQL query's results with `neon realtime subscribe`, and [`neon env pull`](/docs/cli/env) writes the branch's `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` to your `.env`. To manage Realtime declaratively instead, add it to your `neon.ts` with [`neon config add realtime`](/docs/cli/config#add-realtime).
+The `realtime` command enables and disables [Neon Realtime](/docs/realtime/overview) on a branch and rotates the branch's Realtime secret. Once Realtime is on, you can stream a live SQL query's results with `neon realtime subscribe`, and [`neon env pull`](/docs/cli/env) writes the branch's `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` to `.env.local`, or to `.env` if one already exists. To manage Realtime declaratively instead, add it to your `neon.ts` with [`neon config add realtime`](/docs/cli/config#add-realtime).
 
 <CliSubcommands command="realtime" />
 
@@ -20,9 +20,11 @@ If `--project-id` is omitted, the CLI reads it from your [context file](/docs/cl
 
 ## neon realtime enable (#enable)
 
-Enables Realtime on a branch. Run it again on a branch that already has Realtime to replace its allowed origins with the ones you pass. Without `--allowed-origin`, a re-run keeps the existing origins.
+Enables Realtime on a branch and waits until the branch applies it, for up to 60 seconds. Pass `--no-wait` to return as soon as the request is accepted; provisioning then finishes in the background, usually within a few seconds. If the wait times out, the command exits with an error, but the change may still be in progress; run the command again to keep waiting. Run it again on a branch that already has Realtime to replace its allowed origins with the ones you pass. Without `--allowed-origin`, a re-run keeps the existing origins. To check a branch's Realtime state later, run [`neon status`](/docs/cli/status): it lists Realtime and its allowed origins when Realtime is enabled.
 
-By default, the command waits up to a minute for the branch to apply the change, usually a few seconds, then confirms that Realtime is enabled. If the wait times out, the command exits with an error, but the change may still be in progress; run the command again to keep waiting. With `--no-wait`, it prints only the "enable requested" line and returns right away. To check a branch's Realtime state later, run [`neon status`](/docs/cli/status): it lists Realtime and its allowed origins when Realtime is enabled.
+<Admonition type="important" title="Enabling Realtime restarts your computes">
+Enabling Realtime turns on [logical replication](/docs/guides/logical-replication-neon) for the whole project. This restarts all computes in the project, on all branches, so active connections drop and reconnect. See [Before you enable Realtime](/docs/realtime/overview#get-started).
+</Admonition>
 
 <CliUsage command="realtime enable" />
 
@@ -39,6 +41,8 @@ neon realtime enable --allowed-origin https://app.example.com --allowed-origin h
 ```text
 Realtime is enabled on branch br-cool-darkness-123456.
 ```
+
+With `--no-wait`, it prints `Realtime enable requested for branch br-cool-darkness-123456.` instead.
 
 ## neon realtime disable (#disable)
 

@@ -1,16 +1,18 @@
 ---
 title: The pg_mooncake extension
-subtitle: Fast analytics in Postgres with columnstore tables and DuckDB execution
+subtitle: Deprecated columnstore and DuckDB extension
 summary: >-
-  pg_mooncake is a Postgres extension that adds native columnstore tables with
-  DuckDB-powered vectorized execution, storing data as Parquet files in S3, R2,
-  or GCP object storage with Iceberg or Delta Lake metadata. Use it to run
-  analytical queries on large datasets directly from Postgres without a
-  separate OLAP system. The extension requires
-  `SET neon.allow_unstable_extensions='true'` before installation.
+  pg_mooncake is a deprecated Postgres extension for columnstore tables with
+  DuckDB-powered execution. Neon rejects new installs of pg_mooncake. This page
+  is kept for reference.
 enableTableOfContents: true
-updatedOn: '2026-10-14T11:21:37.306Z'
+tag: deprecated
+updatedOn: '2026-11-21T19:21:16.214Z'
 ---
+
+<Admonition type="warning" title="pg_mooncake is deprecated">
+Neon no longer allows new installs of `pg_mooncake`. `CREATE EXTENSION pg_mooncake` fails with `extension "pg_mooncake" is deprecated and no longer allowed`. Databases that already installed the extension keep working as they do today. This page describes the extension for reference only. To learn why it was deprecated and what comes next, read [pg_mooncake is gone, long live mooncake](/blog/pg-mooncake-is-gone-long-live-mooncake).
+</Admonition>
 
 The [pg_mooncake](https://github.com/Mooncake-Labs/pg_mooncake) extension enables fast analytic workloads in Postgres by adding native columnstore tables and vectorized execution (DuckDB).
 
@@ -21,8 +23,6 @@ Columnstore tables improve analytical queries by storing data vertically, enabli
 Queries on `pg_mooncake` columnstore tables are executed by DuckDB.
 
 The extension is maintained by [Mooncake Labs](https://www.mooncake.dev/).
-
-<CTA />
 
 You can create and use `pg_mooncake` columnstore tables like regular Postgres heap tables to run:
 
@@ -37,9 +37,6 @@ In addition, you can:
 - Read existing Iceberg and Delta Lake tables
 - Write Delta Lake tables from Postgres tables
 
-<Admonition type="note">
-`pg_mooncake` is an open-source extension for Postgres that can be installed on any Neon Project using the instructions below.
-</Admonition>
 
 ## Use cases for pg_mooncake
 
@@ -57,20 +54,10 @@ This guide provides a quickstart to the `pg_mooncake` extension.
 ## Enable the extension
 
 <Admonition type="note">
-The `pg_mooncake` extension is experimental in Neon. A separate, dedicated Neon project is recommended when using an experimental extension. For additional guidance, see [Experimental extensions](/docs/extensions/pg-extensions#experimental-extensions).
+`pg_mooncake` is available on Postgres 14 to 17. It isn't available on Postgres 18 or 19, so select an earlier Postgres version when you create your project.
 </Admonition>
 
-Because the `pg_mooncake` extension is experimental, you need to explicitly allow it to be used on Neon before you can install it. To do so, connect to your Neon database via an SQL client like [psql](/docs/connect/query-with-psql-editor) or the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) and run the `SET` command shown below.
-
-```sql
-SET neon.allow_unstable_extensions='true';
-```
-
-Install the extension:
-
-```sql
-CREATE EXTENSION pg_mooncake;
-```
+`pg_mooncake` is deprecated on Neon, so you can't install it on a project. The steps that follow are kept for reference.
 
 ## Set up your object store
 

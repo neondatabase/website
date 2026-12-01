@@ -8,7 +8,7 @@ summary: >-
   Neon database using the pg library, the Serverless Framework CLI, and
   DATABASE_URL with SSL enabled via sslmode=require.
 enableTableOfContents: true
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-11-22T09:08:00.969Z'
 ---
 
 AWS Lambda is a serverless, event-driven compute service that allows you to run code without provisioning or managing servers. It is a convenient and cost-effective solution for running various types of workloads, including those that require a database.
@@ -21,7 +21,7 @@ This guide describes how to set up a Neon database and connect to it from an AWS
 
 ## Prerequisites
 
-- A Neon account. If you do not have one, see [Sign up](/docs/get-started/signing-up/) for instructions.
+- A Neon account. If you do not have one, see [Sign up](/docs/get-started/signing-up) for instructions.
 - An AWS account. You can create a free AWS account at [AWS Free plan](https://aws.amazon.com/free/). An [IAM User and Access Key](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html) are required to programmatically interact with your AWS account. You must provide these credentials when deploying the Serverless Framework project.
 - A Serverless Framework account. You can sign up at [Serverless Framework](https://www.serverless.com/).
 
@@ -210,7 +210,7 @@ Create the Lambda function using the [Serverless Framework](https://www.serverle
 6. Add the `DATABASE_URL` environment variable and the function definition to the `serverless.yml` file, which is located in your `aws-node-project` directory.
 
    <Admonition type="note">
-   Environment variables can also be added to a `.env` file and loaded automatically with the help of the [dotenv](https://www.npmjs.com/package/dotenv) package. For more information, see [Resolution of environment variables](https://www.serverless.com/framework/docs/environment-variables).
+   Environment variables can also be added to a `.env` file and loaded automatically with the help of the [dotenv](https://www.npmjs.com/package/dotenv) package. For more information, see [Resolution of environment variables](https://www.serverless.com/framework/docs/guides/variables/env-vars).
    </Admonition>
 
    You can find your database connection details by clicking the **Connect** button in the Console nav. Add the `DATABASE_URL` under `environment`, and replace `sslmode=require` in the connection string with `sslmode=verify-full`. This enables SSL and verifies the server's certificate. The `sslmode=require` option triggers a security warning in node-postgres 8.23 and later.

@@ -11,7 +11,7 @@ summary: >-
   providers.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-10-09T18:09:06.000Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 ## Before you start
@@ -206,7 +206,7 @@ INSERT INTO posts (author, content, is_published) VALUES
 <TwoColumnLayout.Step title="List posts in a Server Component">
 <TwoColumnLayout.Block>
 
-Create the Drizzle client and a `/posts` page. The page is a Server Component, so the Drizzle query runs on the server at request time. `dynamic = 'force-dynamic'` keeps the data fresh on every request.
+Create the Drizzle client and a `/posts` page. The page is a Server Component, so the Drizzle query runs on the server. `connection()` waits for a request, so the list renders at request time inside `<Suspense>` and stays fresh. This works whether or not your app enables Cache Components.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>
@@ -224,10 +224,11 @@ export const db = drizzle(sql, { schema });
 import { db } from '@/lib/db/client';
 import { posts } from '@/lib/db/schema';
 import { desc, eq } from 'drizzle-orm';
+import { connection } from 'next/server';
+import { Suspense } from 'react';
 
-export const dynamic = 'force-dynamic';
-
-export default async function PostsPage() {
+async function PostList() {
+  await connection();
   const allPosts = await db
     .select()
     .from(posts)
@@ -236,16 +237,24 @@ export default async function PostsPage() {
     .limit(10);
 
   return (
+    <ul className="space-y-2">
+      {allPosts.map((post) => (
+        <li key={post.id} className="rounded border p-3">
+          <p>{post.content}</p>
+          <p className="mt-1 text-xs text-gray-500">by {post.author}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function PostsPage() {
+  return (
     <main className="p-8">
       <h1 className="mb-4 text-2xl font-bold">Published posts</h1>
-      <ul className="space-y-2">
-        {allPosts.map((post) => (
-          <li key={post.id} className="rounded border p-3">
-            <p>{post.content}</p>
-            <p className="mt-1 text-xs text-gray-500">by {post.author}</p>
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<p>Loading…</p>}>
+        <PostList />
+      </Suspense>
     </main>
   );
 }
