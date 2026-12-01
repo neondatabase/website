@@ -10,7 +10,7 @@ summary: >-
   API route and middleware changes, the updated `getSession()` return format,
   and a complete migration checklist.
 enableTableOfContents: true
-updatedOn: '2026-07-15T00:08:00.682Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 This guide helps you migrate from Managed Better Auth SDK v0.1.x to v0.2.x, which introduces a unified API and performance improvements through session caching.
@@ -173,11 +173,10 @@ export default async function DashboardPage() {
 ```typescript
 // app/dashboard/page.tsx
 import { auth } from '@/lib/auth/server';
+import { Suspense } from 'react';
 
-// Server components using auth methods must be rendered dynamically
-export const dynamic = 'force-dynamic';
-
-export default async function DashboardPage() {
+// Reading the session reads cookies, so it renders at request time inside Suspense
+async function Greeting() {
   const { data: session } = await auth.getSession();
 
   if (!session?.user) {
@@ -186,10 +185,18 @@ export default async function DashboardPage() {
 
   return <div>Hello {session.user.name}</div>;
 }
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div>Loading…</div>}>
+      <Greeting />
+    </Suspense>
+  );
+}
 ```
 
 <Admonition type="important">
-Server components that use `auth` methods must set `export const dynamic = 'force-dynamic'` because session data depends on cookies that can only be read at request time.
+Session data depends on cookies that can only be read at request time, so read it in a component wrapped in `<Suspense>`. Don't use `export const dynamic = 'force-dynamic'`, which fails the build when your app enables Cache Components. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession).
 </Admonition>
 
 ### 7. Update server actions
@@ -352,13 +359,9 @@ You need to add `NEON_AUTH_COOKIE_SECRET` to your environment variables:
 NEON_AUTH_COOKIE_SECRET=$(openssl rand -base64 32)
 ```
 
-### Error: "Server Component functions should be marked with 'force-dynamic'"
+### Error: "Dynamic server usage" on a page that calls getSession()
 
-Add this to any server component that uses auth methods:
-
-```typescript
-export const dynamic = 'force-dynamic';
-```
+Read the session in a component wrapped in `<Suspense>`, as in [Update server components](#6-update-server-components). See [Build fails on a page that calls getSession()](/docs/auth/troubleshooting#build-fails-on-a-page-that-calls-getsession).
 
 ### Session not persisting
 
@@ -387,7 +390,7 @@ npm run dev
 - [ ] Update `proxy.ts` to use `auth.middleware()`
 - [ ] Replace all `neonAuth()` calls with `auth.getSession()`
 - [ ] Replace all `authServer` imports with `auth`
-- [ ] Add `export const dynamic = 'force-dynamic'` to server components
+- [ ] Wrap server components that read the session in `<Suspense>`
 - [ ] Update return value destructuring from `{ session, user }` to `{ data: session }`
 - [ ] Test authentication flow in development
 - [ ] Deploy with new environment variable
