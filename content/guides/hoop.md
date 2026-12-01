@@ -1,29 +1,22 @@
 ---
 title: Add guardrails, data masking and audit to Lakebase Postgres with Hoop
 subtitle: Run the Hoop Sidecar in front of your Neon branches and control what AI agents and people can run
-summary: >-
-  Hoop is a self-hosted sidecar that sits between Postgres clients and a
-  Lakebase Postgres database. It blocks destructive statements, masks sensitive
-  values in query results and records every statement, with no change to
-  application code. Use this guide to run the Sidecar in Docker with one
-  listener per Neon branch, point psql, drivers and AI agents at it, verify
-  masking and denials, and combine it with IP Allow so that only the Sidecar can
-  reach a protected branch. Covers why clients drop channel_binding=require and
-  use sslmode=disable on the hop to the Sidecar.
+author: luan-lorenzo
 enableTableOfContents: true
-updatedOn: '2026-11-03T12:00:00.000Z'
+createdAt: '2026-12-01T00:00:00.000Z'
+updatedOn: '2026-12-01T00:00:00.000Z'
 ---
 
-[Hoop](https://hoop.dev/?utm_source=neon&utm_medium=docs&utm_campaign=integrations) is a self-hosted sidecar for databases. It runs in your infrastructure, between your Postgres clients and your Lakebase Postgres database, and applies three things to every connection: guardrails that block statements, data masking on query results, and an audit trail of every statement. Clients keep their Postgres driver and only change the host and port in the connection string.
+[Hoop](https://hoop.dev/?utm_source=neon&utm_medium=docs&utm_campaign=integrations) is a self-hosted sidecar for databases. It runs in your infrastructure, between your Postgres clients and your Lakebase Postgres database. It applies three things to every connection: guardrails that block statements, data masking on query results, and an audit trail of every statement. Clients keep their Postgres driver and only change the host and port in the connection string.
 
-This guide shows how to run the Hoop Sidecar in front of a Neon project with one listener per branch, how to point AI agents, developers and applications at it, and how to use Neon's IP Allow so that the Sidecar is the only way into a protected branch.
+This guide shows how to run the Hoop Sidecar in front of a Neon project with one listener per branch. It also covers how to point AI agents, developers and applications at the Sidecar. The last part uses Neon's IP Allow so that the Sidecar is the only way into a protected branch.
 
 ## How it works
 
 The Sidecar is one container. Each listener in its config fronts one Neon branch: it accepts Postgres connections on a local port, inspects every statement and result, and opens a TLS connection to that branch's host on Neon. The Sidecar holds no database password. It relays the login from the client to Neon, so Neon still authenticates every user.
 
 <Admonition type="important">
-The Sidecar sees Postgres connections only. The Neon serverless driver over HTTP and WebSocket, the Data API, the Neon MCP server and the SQL Editor in the Neon Console reach the database inside Neon, so their traffic does not pass through the Sidecar. See [Allow only the Sidecar with IP Allow](#allow-only-the-sidecar-with-ip-allow) for how to close the direct path to a protected branch.
+The Sidecar sees Postgres connections only. The Neon serverless driver over HTTP and WebSocket, the Data API, the Neon MCP Server and the SQL Editor in the Neon Console reach the database inside Neon, so their traffic does not pass through the Sidecar. See [Allow only the Sidecar with IP Allow](#allow-only-the-sidecar-with-ip-allow) for how to close the direct path to a protected branch.
 </Admonition>
 
 ## Prerequisites
@@ -40,7 +33,7 @@ Each Neon branch has its own host, so each branch gets its own Sidecar listener.
 
 In the Neon Console, select the branch and click **Connect**. The host is the part of the connection string between `@` and `/`.
 
-![Neon Connect dialog with the connection string for the production branch](/docs/guides/hoop-neon-connect.png)
+![Neon Connect dialog with the connection string for the production branch](/guides/images/hoop/hoop-neon-connect.png)
 
 Or use the Neon CLI:
 
@@ -127,7 +120,7 @@ before: postgresql://neondb_owner:[PASSWORD]@ep-<production-id>.<region>.aws.neo
 after:  postgresql://neondb_owner:[PASSWORD]@127.0.0.1:15432/neondb?sslmode=disable
 ```
 
-Every client with a Postgres connection string takes the same change: a Postgres MCP server or `psql` that an AI agent uses, a developer's `psql`, and application drivers and ORMs. The Neon MCP server uses Neon's API instead of a connection string, so it stays outside the Sidecar.
+Every client with a Postgres connection string takes the same change: a Postgres MCP server or `psql` that an AI agent uses, a developer's `psql`, and application drivers and ORMs. The Neon MCP Server uses Neon's API instead of a connection string, so it stays outside the Sidecar.
 
 </Steps>
 
@@ -201,7 +194,7 @@ The protected-branches shape keeps development branches open while the Sidecar f
    ```
 
 <Admonition type="note">
-IP Allow also applies to the serverless driver and the Neon MCP server, which connect from other IPs. The Data API is not available on projects with IP Allow. For a VPC, [Private Networking](/docs/guides/neon-private-networking) over AWS PrivateLink is the alternative, also on the Scale plan.
+IP Allow also applies to the serverless driver and the Neon MCP Server, which connect from other IPs. The Data API is not available on projects with IP Allow. For a VPC, [Private Networking](/docs/guides/neon-private-networking) over AWS PrivateLink is the alternative, also on the Scale plan.
 </Admonition>
 
 A new branch is a new host. Add a listener for it and restart the Sidecar, because a config reload does not add listeners. With IP Allow on protected branches only, the new branch stays open to direct connections until you protect it, like any other development branch.
@@ -210,10 +203,10 @@ A new branch is a new host. Add a listener for it and restart the Sidecar, becau
 
 By default every client connects as `neondb_owner`, so the audit shows one shared user. Two ways give each statement a name.
 
-**A role per person.** Create a Postgres role for each person in the Neon Console or with the Neon CLI, grant it what it needs, and connect as that role. The audit records it as the principal. Roles belong to a branch, and child branches copy them.
+**A role per person.** Create a Postgres role for each person with the Neon CLI, grant it what it needs, and connect as that role. Pass `--access read_write`, or the role joins `neon_superuser`. The audit records it as the principal. Roles belong to a branch, and child branches copy them.
 
 ```bash shouldWrap
-neon roles create --project-id <project-id> --branch production --name alice
+neon roles create --project-id <project-id> --branch production --name alice --access read_write
 psql "postgresql://alice:[PASSWORD]@127.0.0.1:15432/neondb?sslmode=disable"
 ```
 
