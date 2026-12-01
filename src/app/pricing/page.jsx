@@ -208,7 +208,7 @@ const faqItems = [
       <p>Public network transfer is counted per project, not per account:</p>
       <ul>
         <li>Free plan: 5 GB per project per month, across up to 100 projects</li>
-        <li>Launch and Scale: 500 GB per project per month, then $0.10 per GB</li>
+        <li>Launch and Scale: 500 GB per project per month, then $0.09 per GB</li>
       </ul>
       <p>Each project's allowance is shared by everything in it: Postgres, Object Storage, and Functions. Eligible startups can apply for up to $100k in credits through the <a href="${LINKS.startups}">Startup Program</a>. <a href="${LINKS.docs}/introduction/network-transfer">Learn how to reduce network transfer.</a></p>
     `,
