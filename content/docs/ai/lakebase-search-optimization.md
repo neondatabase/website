@@ -10,7 +10,7 @@ summary: >-
   then hand-tune only where you need to. For exact ranges and defaults, it
   links to the lakebase_vector and lakebase_text reference pages.
 enableTableOfContents: true
-updatedOn: '2026-11-30T15:34:20.771Z'
+updatedOn: '2026-12-01T18:31:57.959Z'
 ---
 
 Lakebase Search performs well on its defaults, so you typically don't need to tune it. When tuning helps (for example, searches miss relevant results or run slower than you want), it trades off three things: recall (getting the right rows back), latency (how fast the query returns), and cost (how much compute you use).
@@ -100,7 +100,7 @@ For BM25 search, the first setting is **`lakebase_bm25.default_limit`**, the num
 SET lakebase_bm25.default_limit TO 10;
 ```
 
-Relevance itself is tuned at the index with two storage parameters: `k1` controls term-frequency saturation and `b` controls document-length normalization. Because BM25 scores depend on corpus-wide statistics that are computed at build time and refreshed by `VACUUM`, keeping `VACUUM` current is what keeps scores accurate; after a bulk load, run it manually. For a table dedicated to search, setting `autovacuum_vacuum_insert_scale_factor` to `0` keeps the insert-triggered threshold from drifting as the table grows. As with vector search, `lakebase_bm25.prefilter` helps a strict, cheap filter and can hurt a loose or expensive one. See [Configure default_limit](/docs/extensions/lakebase-text#configure-default_limit), [Keep the index accurate](/docs/extensions/lakebase-text#keep-the-index-accurate), and [Prefilter](/docs/extensions/lakebase-text#prefilter).
+Relevance itself is tuned at the index with two storage parameters: `k1` controls term-frequency saturation and `b` controls document-length normalization. Run `VACUUM` after a bulk load to give the index a chance to incorporate buffered rows into its scoring statistics. Small batches can remain buffered until they reach the index's merge threshold; if you need the statistics to reflect those writes immediately, rebuild the index with `REINDEX`. For a table dedicated to search, setting `autovacuum_vacuum_insert_scale_factor` to `0` keeps the insert-triggered threshold from drifting as the table grows. As with vector search, `lakebase_bm25.prefilter` helps a strict, cheap filter and can hurt a loose or expensive one. See [Configure default_limit](/docs/extensions/lakebase-text#configure-default_limit), [Keep the index accurate](/docs/extensions/lakebase-text#keep-the-index-accurate), and [Prefilter](/docs/extensions/lakebase-text#prefilter).
 
 If you change tokenization (stop words, synonyms, or the language analyzer), follow the full procedure in [lakebase_tokenizer](/docs/extensions/lakebase-tokenizer): reload the dictionary, then regenerate the stored `tsvector` values so old and new rows tokenize the same way. Otherwise your scores mix two tokenizations.
 
