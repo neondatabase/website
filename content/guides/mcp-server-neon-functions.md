@@ -4,13 +4,16 @@ subtitle: Add an OAuth-protected MCP server to your app so ChatGPT, Claude, and 
 author: tony-dang
 enableTableOfContents: true
 createdAt: '2026-11-18T00:00:00.000Z'
+updatedOn: '2026-11-30T14:57:48.808Z'
 ---
 
 Your users already ask agents like ChatGPT and Claude to do work for them. An MCP server lets those agents use your app too: they call the tools you expose, signed in as the user they act for.
 
 This guide shows you how to build an MCP server for an existing app. The server runs on [Neon Functions](/docs/compute/functions/overview), and [Managed Better Auth](/docs/auth/overview) secures it with OAuth, so users sign in with the account they already have. A coding agent with the Neon agent skills writes most of the code. You'll read what it built at each step, test the server, and connect it to ChatGPT.
 
-<YoutubeIframe embedId="xwgdvbpVMG8" />
+<YoutubeIframe embedId="xwgdvbpVMG8" title="Every app needs an MCP server: here's how to build one" />
+
+The 15-minute video follows the same build: installing the Neon agent skills, turning on Managed Better Auth and its OAuth provider, having a coding agent build the MCP server, deploying the frontend, testing with MCPJam and Manufact, and connecting ChatGPT.
 
 The example app is [mcp/place](https://github.com/thisistonydang/mcp-place-demo), a shared 5 by 5 grid with no controls in the UI. The only way to paint a square is to ask an agent. If you'd rather write every file by hand, [Build an MCP server with Managed Better Auth](/docs/compute/functions/mcp-server) covers the same setup with the Neon CLI and Next.js.
 
