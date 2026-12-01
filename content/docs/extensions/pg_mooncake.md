@@ -10,6 +10,10 @@ tag: deprecated
 updatedOn: '2026-11-21T19:21:16.214Z'
 ---
 
+<Admonition type="warning" title="pg_mooncake is deprecated">
+Neon no longer allows new installs of `pg_mooncake`. `CREATE EXTENSION pg_mooncake` fails with `extension "pg_mooncake" is deprecated and no longer allowed`. Databases that already installed the extension keep working as they do today. This page describes the extension for reference only. To learn why it was deprecated and what comes next, read [pg_mooncake is gone, long live mooncake](/blog/pg-mooncake-is-gone-long-live-mooncake).
+</Admonition>
+
 The [pg_mooncake](https://github.com/Mooncake-Labs/pg_mooncake) extension enables fast analytic workloads in Postgres by adding native columnstore tables and vectorized execution (DuckDB).
 
 Columnstore tables improve analytical queries by storing data vertically, enabling compression and efficient column-specific retrieval with vectorized execution.
@@ -19,12 +23,6 @@ Columnstore tables improve analytical queries by storing data vertically, enabli
 Queries on `pg_mooncake` columnstore tables are executed by DuckDB.
 
 The extension is maintained by [Mooncake Labs](https://www.mooncake.dev/).
-
-<Admonition type="warning" title="pg_mooncake is deprecated">
-Neon no longer allows new installs of `pg_mooncake`. `CREATE EXTENSION pg_mooncake` fails with `extension "pg_mooncake" is deprecated and no longer allowed`. Databases that already installed the extension keep working as they do today. This page describes the extension for reference only. To learn why it was deprecated and what comes next, read [pg_mooncake is gone, long live mooncake](/blog/pg-mooncake-is-gone-long-live-mooncake).
-</Admonition>
-
-<CTA />
 
 You can create and use `pg_mooncake` columnstore tables like regular Postgres heap tables to run:
 
