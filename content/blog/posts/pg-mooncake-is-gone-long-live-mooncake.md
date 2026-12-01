@@ -30,7 +30,7 @@ seo:
 
 - pg_mooncake and pg_duckdb are now deprecated on Neon. Existing projects will keep working as they do today, but new projects can't install them.
 - [pg_mooncake](https://github.com/Mooncake-Labs/pg_mooncake) has been upgraded, and is now open to the community for contributions. Feel free to reach out in the [Neon Discord](https://neon.com/discord).
-- With [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing) we can deliver analytics on Postgres tables without any replication or lag. It's a key part of [Lakebase Postgres](https://neon.com/lakebase) on the Databricks platform and will soon come to Neon.
+- With [LTAP](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) (Lake Transactional/Analytical Processing) we can deliver [analytics on Postgres tables without any replication or lag](https://docs.databricks.com/aws/en/oltp/projects/query-lakehouse-rt). It's a key part of [Lakebase Postgres](https://neon.com/lakebase) on the Databricks platform and will soon come to Neon.
 
 </Admonition>
 
