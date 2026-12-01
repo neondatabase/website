@@ -2,7 +2,7 @@
 title: "How do I subscribe to a Postgres query and get its results live as the data changes?"
 subtitle: "Neon Realtime (public beta) turns any read-only, deterministic SQL query into a live query on Lakebase Postgres. You subscribe to the query once and get the updated result every time a write changes it, with no polling or LISTEN/NOTIFY plumbing."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'How do I store private user files and share them with expiring links?'
@@ -62,5 +62,11 @@ Clients connect to the Live SQL API, which talks to the live query engine over a
 <Admonition type="note" title="Beta scope">
 Realtime is free during the beta. Compute that a live query wakes and outbound data transfer still bill as usual. It's available in AWS us-east-1, us-east-2, eu-central-1, and ap-southeast-1, with support expanding toward [all regions](/docs/introduction/regions), doesn't support row-level security yet (authorize in your backend before sealing), and isn't available on claimable projects until they're claimed ([what's in the beta](/docs/realtime/overview#frequently-asked-questions)).
 </Admonition>
+
+## Watch it in the video
+
+<YoutubeIframe embedId="DgdKM5SHG8M" start={31} title="Neon Realtime: live SQL queries in Postgres" />
+
+From 0:31, the video explains live queries, subscribing to a standard SQL query whose results stay live as data changes, and shows it on a multiplayer Kanban board.
 
 <CTA title="Run your first live query" description="Enable Realtime on a branch and subscribe to a query from the terminal in a few minutes." buttonText="Realtime quickstart" buttonUrl="/docs/realtime/quickstart" />

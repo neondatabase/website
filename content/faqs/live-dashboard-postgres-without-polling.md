@@ -2,7 +2,7 @@
 title: "How do I build a live dashboard on Postgres without polling the database?"
 subtitle: "With Neon Realtime (public beta), you subscribe to the dashboard's aggregate SQL query and Lakebase Postgres pushes the new result only when a write changes it. The incremental work runs on a replica, so the primary isn't affected."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'How do I get my MCP server listed in the ChatGPT or Claude directories?'
@@ -63,5 +63,11 @@ For an internal dashboard, sign-in can live in the same project with [Managed Be
 <Admonition type="note" title="Beta scope">
 Realtime is free during the beta. Compute that a live query wakes and outbound data transfer still bill as usual. It's available in AWS us-east-1, us-east-2, eu-central-1, and ap-southeast-1, with support expanding toward [all regions](/docs/introduction/regions), and the beta makes no performance guarantees ([what's in the beta](/docs/realtime/overview#frequently-asked-questions)).
 </Admonition>
+
+## Watch it in the video
+
+<YoutubeIframe embedId="DgdKM5SHG8M" start={93} title="Neon Realtime: live SQL queries in Postgres" />
+
+From 1:33, the video shows that live queries work with aggregates, GROUP BY, and window functions, the queries behind most dashboard tiles.
 
 <CTA title="Make a dashboard live" description="Enable Realtime on a branch and subscribe to your first aggregate query." buttonText="Realtime quickstart" buttonUrl="/docs/realtime/quickstart" />

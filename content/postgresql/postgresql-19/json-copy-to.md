@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 JSON Format for COPY TO'
 page_title: 'PostgreSQL 19 JSON COPY TO - Native JSON Data Export'
 page_description: 'Learn how to use PostgreSQL 19 COPY TO with FORMAT JSON to export data as NDJSON or JSON arrays, replacing workarounds with native streaming JSON output.'
 ogImage: ''
-updatedOn: '2026-06-04T14:03:00.799Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 Logical Replication Improvements'
@@ -242,6 +242,12 @@ SQL NULL and JSON null are indistinguishable in the output. If your application 
 - **COPY TO only.** There is no `COPY FROM` with `FORMAT JSON` in PostgreSQL 19.
 - **No pretty printing.** Output is compact JSON with no indentation.
 - **Incompatible options.** JSON format cannot be combined with `HEADER`, `DELIMITER`, `QUOTE`, `ESCAPE`, `NULL`, `DEFAULT`, `FORCE QUOTE`, `FORCE NOT NULL`, or `FORCE NULL`. These options are specific to text and CSV formats.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={289} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 4:49, the developer experience chapter covers COPY TO with JSON output, one object per line or a single array with FORCE_ARRAY, alongside ON CONFLICT DO SELECT and IGNORE NULLS.
 
 ## Summary
 
