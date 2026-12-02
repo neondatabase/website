@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-02T11:48:43.535Z'
+updatedOn: '2026-12-02T21:05:19.232Z'
 ---
 
 <InfoBlock>
@@ -53,14 +53,14 @@ Neon checks usage periodically, and it can take 1 to 2 hours to detect that you'
 Neon compares the limit with the latest observed usage on your organization's current invoice:
 
 - The limit is monthly, based on the calendar month in UTC. It isn't a rolling 30-day window, and it doesn't depend on when you set the limit.
-- Usage counted toward the limit resets at the start of each calendar month. Any suspension from the previous month ends at the same time.
+- Usage counted toward the limit resets at midnight UTC on the first day of each month. Services suspended in the previous month then recover in the background, as described in [Restore services](#restore-services).
 - Only the current invoice counts. If you change plans during the month and a new invoice starts, usage on the earlier invoice is still billed but no longer counts toward the limit. Your total bill for that month can be higher than the limit.
 
 ## Notifications
 
 In both modes, Neon emails organization admins when usage reaches 80% and 100% of the limit. When suspension is on, the emails also say which services will be suspended. Each email links to the spending limit settings on the **Billing** page.
 
-After usage crosses a threshold, reminders continue weekly until you raise the limit or the month resets. The Neon Console also shows a banner when usage is approaching or has reached the limit.
+While usage stays above a threshold, you can get a repeat email about once a day until you raise the limit or the month resets. The Neon Console also shows a banner when usage is approaching or has reached the limit.
 
 ## What happens when you reach the limit
 
@@ -118,16 +118,20 @@ If you lower the limit or turn suspension on while your usage is already at or a
 
 ## Manage a spending limit in the Console
 
+To set a limit:
+
 1. In the [Neon Console](https://console.neon.tech), select your organization from the profile menu.
 1. Select **Billing**.
-1. On the spending limit card, select **Enable** (or **Edit** to change an existing limit).
-1. Enter a monthly amount in US dollars.
-1. Choose whether to suspend services or send email alerts only.
-1. Review the preview, which shows whether saving will suspend or restore services, and save the change.
+1. On the **Spending limit** card, select **Set spending limit**.
+1. In the **Enable spending limit** dialog, enter a **Monthly limit** in US dollars.
+1. Under **When limit is reached**, select **Suspend projects** or **Only send email alerts**.
+1. Select **Enable**.
 
-The card shows the configured limit, your current usage with markers at 80% and 100%, and the limit's status. While Neon applies a change, the card shows that suspension or recovery is pending. When services are suspended, the card and a banner across the Console show **Projects suspended**.
+The card shows the configured limit, your current-invoice usage with markers at 80% and 100%, and the limit's status. While Neon applies a change, the card shows that suspension or recovery is pending. When services are suspended, the card and a banner across the Console say your projects are suspended.
 
-To remove the limit, select **Disable** on the card and confirm.
+To change a limit, select **Edit** on the card. If the limit has been reached, the button is **Raise limit**. You can change the amount, or switch between **Suspend projects** and **Only send email alerts**. The dialog warns you before saving if the change will suspend or restore services.
+
+To remove the limit and its email alerts, select **Disable** on the card and confirm. To keep the alerts and stop suspending services, edit the limit and select **Only send email alerts** instead.
 
 ## Manage a spending limit with the Neon CLI
 
@@ -181,19 +185,22 @@ curl -X PUT "https://console.neon.tech/api/v2/organizations/$ORG_ID/billing/spen
 
 `GET`, `PUT`, and `POST .../disable` return the current configuration and status:
 
-| Field                    | Description                                                                                |
-| ------------------------ | ------------------------------------------------------------------------------------------ |
-| `spending_limit_cents`   | The monthly limit in cents, or `null` when no limit is set.                                |
-| `spending_limit_enabled` | Whether services are suspended at the limit.                                               |
-| `current_usage_cents`    | The latest observed usage on the current invoice, or `null` before Neon has observed it.   |
-| `usage_observed_at`      | When Neon last observed current-invoice usage.                                             |
-| `status`                 | `off`, `pending` (waiting for a usage observation), `active`, `approaching`, or `reached`. |
-| `enforcement_status`     | `off`, `pending` (suspension or recovery is still being applied), or `applied`.            |
-| `period_ends_at`         | The start of the next UTC calendar month, when usage resets and any suspension ends.       |
-| `monitoring_delay`       | The expected delay in detecting usage, currently 1 to 2 hours.                             |
-| `warning`                | Present when you save a limit that's already at or below your current usage.               |
+| Field                    | Description                                                                                                                                                                                                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `spending_limit_cents`   | The monthly limit in cents, or `null` when no limit is set.                                                                                                                                                                                                             |
+| `spending_limit_enabled` | Whether services are suspended at the limit.                                                                                                                                                                                                                            |
+| `current_usage_cents`    | The latest observed usage on the current invoice, or `null` before Neon has observed it.                                                                                                                                                                                |
+| `usage_observed_at`      | When Neon last observed current-invoice usage.                                                                                                                                                                                                                          |
+| `status`                 | `off`, `pending` (waiting for a usage observation), `active`, `approaching`, or `reached`.                                                                                                                                                                              |
+| `enforcement_status`     | `pending` while suspension or recovery is being applied. `applied` when suspension is on and every service has accepted the current decision, whether that decision blocks or allows access. `off` when suspension is off and any earlier restriction has been cleared. |
+| `period_ends_at`         | The start of the next UTC calendar month, when usage resets. Recovery of suspended services follows in the background.                                                                                                                                                  |
+| `monitoring_delay`       | The expected delay in detecting usage, currently 1 to 2 hours.                                                                                                                                                                                                          |
+| `warning`                | Present when you save a limit that's already at or below your current usage.                                                                                                                                                                                            |
 
-Changes are saved right away, and suspension or recovery is applied in the background. Call `GET` to check `enforcement_status`. A value of `applied` means every service has accepted the change, which can be slightly before every running workload has stopped or resumed.
+Changes are saved right away, and suspension or recovery is applied in the background. Call `GET` to check `enforcement_status`:
+
+- With suspension on, wait for `applied`. It means every service has accepted the current decision, which can be slightly before every running workload has stopped or resumed.
+- After you turn suspension off with `POST .../disable` or remove the limit with `DELETE`, wait for `off`. That's the completed state for a cleared restriction; `applied` doesn't appear.
 
 See the linked API reference pages for response codes, schemas, and **Try it** examples.
 
