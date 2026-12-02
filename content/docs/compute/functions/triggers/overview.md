@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/triggers
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 A Function Trigger tells Neon to invoke a deployed [Neon Function](/docs/compute/functions/overview) in response to an event, so recurring or event-driven work runs as your own code next to your data. There's no scheduler or queue to operate and no compute kept running to watch for the event. Functions are long-running, so one trigger handles a quick health check or a table-scanning batch, and it fires even when the compute is scaled to zero.
@@ -22,6 +22,12 @@ Trigger types available today:
 ![Both trigger types invoke one Neon Function, which can reach Postgres, external HTTP APIs, the AI Gateway, and Object Storage](/docs/compute/functions/triggers/types-fan-in.png 'priority')
 
 The API uses a `type` discriminator, so more types can be added later without changing existing triggers. Manage triggers from the [Neon Console](https://console.neon.tech), the [`neon triggers`](/docs/cli/triggers) CLI, the Neon API, or [`neon.ts`](/docs/reference/neon-ts); each guide shows which of these its type supports.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="MUZrvlObbYQ" title="Event-Driven Architecture is Simpler Than You Think" />
+
+This 8-minute video explains event-driven architecture with a photo app: an object upload trigger runs AI tagging in the background after each upload, and a schedule trigger empties the trash every night.
 
 ## Trigger fields
 

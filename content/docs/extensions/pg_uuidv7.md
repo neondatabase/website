@@ -12,15 +12,15 @@ summary: >-
   `uuid_timestamptz_to_v7()`. The last function supports zeroed random bits for
   boundary UUID generation in range scans.
 enableTableOfContents: true
-updatedOn: '2026-08-11T11:35:03.765Z'
+updatedOn: '2026-11-29T23:26:55.716Z'
 ---
 
 The `pg_uuidv7` extension allows you to generate and work with version 7 Universally Unique Identifiers (UUIDs) in Postgres. UUIDv7 is a newer UUID format designed to be time-ordered and sortable, which offers significant benefits for database performance, especially when used as primary keys or in time-series data.
 
 Unlike traditional random UUIDs (like Version 4), UUIDv7 embeds a Unix timestamp in its leading bits, followed by random bits. This structure ensures that newly generated UUIDs are roughly sequential, which is highly beneficial for database indexing (for example, B-trees) and can improve data locality, leading to faster queries and insertions.
 
-<Admonition type="note" title="PostgreSQL 18 includes native UUIDv7 support">
-PostgreSQL 18 and later include the built-in `uuidv7()` function for generating UUIDv7 values. If you're using PostgreSQL 18 or later and only need to generate UUIDv7 values, you don't need to install the `pg_uuidv7` extension. See [Native UUIDv7 support in PostgreSQL 18](#native-uuidv7-support-in-postgresql-18) for differences between the native implementation and this extension.
+<Admonition type="note" title="Postgres 18 includes native UUIDv7 support">
+Postgres 18 and later include the built-in `uuidv7()` function, which covers UUIDv7 generation. If you only need to generate UUIDv7 values on Postgres 18 or later, you don't need to install the `pg_uuidv7` extension. The extension adds functions that convert between UUIDs and timestamps. See [Native UUIDv7 support in Postgres 18](#native-uuidv7-support-in-postgres-18) for differences between the native implementation and this extension.
 </Admonition>
 
 <CTA />
@@ -94,7 +94,7 @@ Example output (random part will be fixed):
 ```text
  uuid_timestamptz_to_v7
 --------------------------------------
-  0196ce6d-f5d8-7000-8000-000000000000
+ 0196ce6d-f5d8-7000-8000-000000000000
 (1 row)
 ```
 
@@ -102,7 +102,7 @@ Example output (random part will be fixed):
 
 Using version 7 UUIDs in your database schema can provide several advantages over traditional UUIDs, especially in scenarios where time-based ordering is important. Here are some key benefits:
 
-1.  **Improved Indexing performance:** Because UUIDv7s are time-ordered, new entries are typically inserted towards the end of an index (for example, a B-tree index on a UUIDv7 primary key). This leads to better data locality, reduced page splits, and less index fragmentation compared to random UUIDs (like v4). This can significantly boost insert performance and make range scans more efficient.
+1.  **Improved indexing performance:** Because UUIDv7s are time-ordered, new entries are typically inserted towards the end of an index (for example, a B-tree index on a UUIDv7 primary key). This leads to better data locality, reduced page splits, and less index fragmentation compared to random UUIDs (like v4). This can significantly boost insert performance and make range scans more efficient.
 2.  **Natural sortability:** UUIDv7s can be sorted chronologically by their value, which is useful for ordering records by creation time without needing a separate timestamp column for this purpose.
 3.  **Distributed systems friendliness:** Like all UUIDs, v7 can be generated independently across multiple nodes without coordination, ensuring global uniqueness. The time-ordered property adds benefits for distributed databases that might later need to merge or sort data by generation time.
 
@@ -112,7 +112,7 @@ Let's explore some common use cases for `pg_uuidv7`.
 
 ### Using UUIDv7 as a primary key
 
-UUIDv7 is an excellent candidate for primary keys, especially for tables where data is often queried or inserted based on time.
+UUIDv7 works well as a primary key, especially for tables where data is often queried or inserted based on time.
 
 ```sql
 CREATE TABLE events (
@@ -131,7 +131,7 @@ RETURNING event_id, event_type;
 Example output:
 
 ```text
-               event_id                              | event_type
+               event_id               | event_type
 --------------------------------------+------------
  0196e801-a0d6-7af7-a308-13057189ef3f | user_login
  0196e801-a0ec-7cf7-a4f2-2a4a73c58688 | page_view
@@ -158,9 +158,9 @@ WHERE
 
 This query can efficiently use an index on `event_id` to find matching records.
 
-## Native UUIDv7 support in PostgreSQL 18
+## Native UUIDv7 support in Postgres 18
 
-PostgreSQL 18 introduced native support for UUIDv7. The built-in `uuidv7()` function generates time-ordered UUIDv7 values without requiring an extension.
+Postgres 18 introduced native support for UUIDv7. The built-in `uuidv7()` function generates time-ordered UUIDv7 values without requiring an extension.
 
 For example:
 
@@ -169,9 +169,9 @@ SELECT uuidv7();
 -- 019ff097-80cb-7d78-8694-93b9e1a973d2 (example output; the random bits vary)
 ```
 
-PostgreSQL 18 also provides `uuid_extract_timestamp()` for extracting the timestamp from a UUIDv7 value.
+Postgres 18 also provides `uuid_extract_timestamp()` for extracting the timestamp from a UUIDv7 value.
 
-The native PostgreSQL implementation doesn't provide everything `pg_uuidv7` does. In particular, `pg_uuidv7` provides `uuid_timestamptz_to_v7()`, which lets you construct a UUIDv7 value from a timestamp. It can also zero the UUID's random bits, which is useful for constructing UUID boundaries for time-based range queries.
+The native Postgres implementation doesn't provide everything `pg_uuidv7` does. In particular, `pg_uuidv7` provides `uuid_timestamptz_to_v7()`, which lets you construct a UUIDv7 value from a timestamp. It can also zero the UUID's random bits, which is useful for constructing UUID boundaries for time-based range queries.
 
 For example:
 
@@ -191,11 +191,11 @@ With the random bits zeroed, this returns the same boundary UUID every time:
 (1 row)
 ```
 
-If you only need to generate UUIDv7 values on PostgreSQL 18 or later, use the built-in `uuidv7()` function. Use `pg_uuidv7` if your application depends on its additional functions or if you need the same UUIDv7 API across PostgreSQL versions that don't provide native UUIDv7 generation.
+If you only need to generate UUIDv7 values on Postgres 18 or later, use the built-in `uuidv7()` function. Use `pg_uuidv7` if your application depends on its additional functions or if you need the same UUIDv7 API across Postgres versions that don't provide native UUIDv7 generation.
 
 ## Comparison with UUID4
 
-UUIDv4 is purely random. While excellent for uniqueness, its randomness leads to poor index locality and fragmentation when used as a primary key for time-sensitive data. UUIDv7 directly addresses this by being time-ordered.
+UUIDv4 is purely random. While it's good for uniqueness, its randomness leads to poor index locality and fragmentation when used as a primary key for time-sensitive data. UUIDv7 directly addresses this by being time-ordered.
 
 ## Conclusion
 
@@ -204,7 +204,7 @@ The `pg_uuidv7` extension gives you a clean way to work with version 7 UUIDs in 
 ## Resources
 
 - [fboulnois/pg_uuidv7 GitHub repository](https://github.com/fboulnois/pg_uuidv7)
-- [UUID version 7](https://datatracker.ietf.org/doc/html/draft-ietf-uuidrev-rfc4122bis#name-uuid-version-7).
+- [UUID version 7](https://datatracker.ietf.org/doc/html/draft-ietf-uuidrev-rfc4122bis#name-uuid-version-7)
 - [uuid-ossp](/docs/extensions/uuid-ossp)
 
 <NeedHelp />
