@@ -43,7 +43,7 @@ Here's what the workflow looks like on a regular day:
 
 - **Two Neon projects:**
   - Orchestrator state: the orchestrator's own Postgres database, with one row per request in `work_items` and every decision in an append-only `events` table. You can [branch](https://neon.com/docs/introduction/branching) this project to test a new version of the orchestrator against past requests.
-  - Your app: production lives here, set as a [protected branch](https://neon.com/docs/guides/protected-branches). Only the deploy pipeline has its credentials.
+  - Your app: production lives here, set as a [protected branch](https://neon.com/docs/guides/protected-branches). Only the deploy pipeline can write to it.
 - **A branch per request:** when a plan is approved, the orchestrator creates a [branch](https://neon.com/docs/introduction/branching) of production for that request. It's a copy-on-write clone with real data, ready in seconds, with its own password. The build agent gets only that branch's connection string.
 - **Expiration:** every request's branch [expires](https://neon.com/docs/guides/branch-expiration) after 7 days unless it's extended, so abandoned work cleans itself up.
 - **Scale to zero:** a branch waiting on review [uses no compute](https://neon.com/docs/introduction/scale-to-zero).
@@ -138,6 +138,7 @@ create table work_items (
   branch_id     text,                            -- the request's branch in your app's project
   checkpoint_at timestamptz,                     -- the last point it's safe to roll back to
   attempts      int not null default 0,          -- attempts at the current stage
+  waiting_on    text,                            -- set while a person needs to act (plan_approval, review), null otherwise
   claimed_until timestamptz,
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
@@ -160,6 +161,7 @@ set claimed_until = now() + interval '30 minutes', attempts = attempts + 1, upda
 where id = (
   select id from work_items
   where stage not in ('done', 'stopped')
+    and waiting_on is null
     and attempts < 3
     and (claimed_until is null or claimed_until < now())
   order by updated_at
@@ -169,7 +171,7 @@ where id = (
 returning *;
 ```
 
-When a step succeeds, the request moves to its next stage and `attempts` resets to 0. A request that runs out of attempts, or that someone stops, moves to `stopped` for a person to look at. The orchestrator renews `claimed_until` during long sessions, and its Postgres role can insert into `events` but not update or delete it.
+When a step succeeds, the request moves to its next stage and `attempts` resets to 0. A request that runs out of attempts, or that someone stops, moves to `stopped` for a person to look at. When the orchestrator posts a plan or opens a PR, it sets `waiting_on` and releases the claim, and the reply in the thread clears it. A request waiting on a person isn't claimed again, so it doesn't use up its attempts. The orchestrator renews `claimed_until` during long sessions, and its Postgres role can insert into `events` but not update or delete it.
 
 Because this state is in Neon, you can branch the factory itself: run a new version of the orchestrator against a branch with last week's requests, and compare its decisions with the ones in `events`.
 
@@ -217,7 +219,13 @@ neon branches schema-diff production work/req-42 --database neondb --no-color
 
 While it waits, the request's compute [scales to zero](https://neon.com/docs/introduction/scale-to-zero), so a queue of waiting requests doesn't mean a fleet of running databases.
 
-Agents still never touch production. Planning agents only read: with the [Neon MCP Server](https://neon.com/docs/ai/neon-mcp-server), connect in read-only mode (`https://mcp.neon.tech/mcp?readonly=true`) and set `roleName=` to a Postgres role that can read only what the agent needs. Build agents get their own request's branch. Only the deploy pipeline holds production's credentials.
+Agents never write to production. Planning agents read it through the [Neon MCP Server](https://neon.com/docs/ai/neon-mcp-server) in read-only mode, scoped to the app's project, as a Postgres role that can read only what the plan needs:
+
+```
+https://mcp.neon.tech/mcp?readonly=true&projectId=<app-project-id>&roleName=planner
+```
+
+Create that role with SQL and grant it only the tables it needs. Roles created in the Console or API can read all data, so pinning one of those doesn't limit anything. Build agents get their own request's branch. Only the deploy pipeline can write to production.
 
 ### Ship: a snapshot, then cleanup
 
@@ -281,14 +289,15 @@ Schema diff: https://neon.com/docs/guides/schema-diff.md
 
 1. Orchestrator database. Create a Neon project for the orchestrator, separate from the app.
    Add a migration with two tables: work_items (id, request, stage, branch_id, checkpoint_at,
-   attempts, claimed_until, created_at, updated_at) and an append-only events table
+   attempts, waiting_on, claimed_until, created_at, updated_at) and an append-only events table
    (work_item, kind, body jsonb, at). Stages: intake, plan, build, verify, ship, measure, done, stopped.
 2. Orchestrator. Write a tick() function that takes a Postgres advisory lock (so ticks take
    turns and the caps hold) and, in the same transaction, claims one work item with
    UPDATE ... WHERE id = (SELECT ... FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING *, enforces
    configurable caps in code (active items, attempts per stage), records every decision in
    events with its inputs, and calls a stub startAgentSession(item, step). Each claim counts an
-   attempt, and items that run out of attempts move to stopped.
+   attempt, and items that run out of attempts move to stopped. Skip items with waiting_on set.
+   Set it when posting a plan or opening a PR, and clear it when a person replies.
 3. Neon helpers, using the Neon API with NEON_API_KEY and NEON_PROJECT_ID from the environment:
    createWorkBranch (a branch named work/<requestId> with a read_write compute and expires_at
    7 days out), restoreToCheckpoint (restore the branch to its own history with
