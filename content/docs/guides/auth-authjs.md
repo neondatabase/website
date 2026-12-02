@@ -11,7 +11,7 @@ summary: >-
   @auth/neon-adapter, @neondatabase/serverless, and Resend as the email provider
   for magic link delivery.
 enableTableOfContents: true
-updatedOn: '2026-11-16T20:53:35.000Z'
+updatedOn: '2026-12-02T15:33:24.366Z'
 ---
 
 <Admonition type="important" title="Start here: pick your auth setup">
@@ -441,6 +441,10 @@ npm run dev
 This will start the Next.js development server. Open your browser and navigate to `http://localhost:3000` to see the application in action. When running for the first time, you'll see a `Sign In` link which will redirect you to the `Auth.js` widget, prompting you to input your email address. Enter your email to receive a magic link. Once authenticated, you'll be able to add and manage your todos.
 
 Note that if you are using the test email address (`onboarding@resend.dev`) to send emails, you won't be able to sign in from other email accounts.
+
+### Run a production build outside Vercel
+
+`npm run dev` works without extra settings. To serve a production build with `npm run build` and `npm run start` on a host other than Vercel or Cloudflare Pages, add `AUTH_TRUST_HOST=true` to your `.env` file. Set it only when your hosting platform or reverse proxy controls the `Host` header, so untrusted clients can't change it.
 
 ## Conclusion
 
