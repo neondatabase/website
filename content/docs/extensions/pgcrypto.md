@@ -12,7 +12,7 @@ summary: >-
   function groups, and security best practices for key management and algorithm
   selection.
 enableTableOfContents: true
-updatedOn: '2026-11-28T15:27:00.975Z'
+updatedOn: '2026-12-02T14:57:34.837Z'
 ---
 
 The `pgcrypto` extension offers a range of cryptographic functions within Postgres. These functions enable encryption, decryption, and hashing operations through standard SQL queries. This can reduce reliance on external cryptographic tools for data security tasks in a Postgres environment.
@@ -224,7 +224,7 @@ While `pgcrypto` provides strong security features, consider the performance imp
 - **Computational overhead**: Encryption, decryption, and hashing operations inherently require computational resources. The extent of the overhead depends on the chosen algorithms, data size, and frequency of operations.
 - **Password hashing**: Password hashing algorithms, like those used in `crypt()`, are intentionally designed to be slow to resist brute-force attacks. This can introduce a slight delay during user authentication processes.
 
-## Security Considerations
+## Security considerations
 
 When using `pgcrypto`, it's crucial to adhere to security best practices:
 
