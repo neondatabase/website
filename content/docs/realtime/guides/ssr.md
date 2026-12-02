@@ -4,7 +4,7 @@ subtitle: 'Render sealed queries and initial query results on the server.'
 summary: >-
   Server-render pages that use live queries. Read and seal the same query for each request, send both to the browser, render the initial rows straight away and let the first result bring the page live.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-02T14:20:03.499Z'
 ---
 
 [Server-side rendering (SSR)](https://developer.mozilla.org/en-US/docs/Glossary/SSR) lets a page arrive with its rows already in the HTML, then subscribe to ongoing changes as soon as it hydrates.
@@ -500,6 +500,8 @@ Make sign-in and sign-out full page loads too. With the Managed Better Auth UI c
 
 ## With TanStack DB
 
+The client factory below requires `@neon/realtime-tanstack` 0.4.0 or later. See [client setup](../sdks/typescript/tanstack-db#create-the-client) for its parser defaults.
+
 With [TanStack&nbsp;DB](./reactivity#tanstack-db), the collection carries the initial rows instead of the hook's `initialData`:
 
 1. a route loader reads and seals the inbox and seeds the collection in the router's `DbClient`
@@ -520,7 +522,7 @@ TanStack&nbsp;Start calls `getRouter()` once per request on the server and once 
 import { DbClient } from "@tanstack/react-db"
 import { createRouter } from "@tanstack/react-router"
 import { routerWithDbClient } from "@tanstack/react-router-with-db"
-import { createRealtimeClient } from "@neon/realtime/client"
+import { createRealtimeClient } from "@neon/realtime-tanstack"
 import { drizzleParsers } from "@neon/realtime-drizzle/client"
 
 import { routeTree } from "./routeTree.gen"
