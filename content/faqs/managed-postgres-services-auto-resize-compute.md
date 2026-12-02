@@ -43,7 +43,7 @@ You're billed per CU-hour at the actual size the compute ran at. On the Launch p
 - 1 hour at 4 CU during a spike = 4 CU-hours = $0.424
 - 1 hour scaled to zero = $0 compute (storage still bills)
 
-Set up [spending notifications](/docs/introduction/spending-notifications) on Launch or Scale plans to get alerts on total spend across all projects in the organization.
+Set up [spending notifications](/docs/introduction/spending-limits) on Launch or Scale plans to get alerts on total spend across all projects in the organization.
 
 <Admonition type="tip" title="Don't over-provision the minimum">
 You pay for the minimum whenever the compute is active, even under light load. Start with a 0.25 CU (≈1 GB RAM) minimum and let compute scale up under load. Raise the minimum if your working set doesn't fit in memory at the low end and queries slow down after a scale-down.
