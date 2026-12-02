@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-11-20T15:53:09.183Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 <div className="mb-6">
@@ -22,6 +22,12 @@ updatedOn: '2026-11-20T15:53:09.183Z'
 Build apps and agents whose UIs update the moment your data changes. Realtime makes [any SQL query](/docs/realtime/guides/queries) live, so you can [subscribe](/docs/realtime/guides/subscribing) to your [Lakebase Postgres](/docs/postgres/overview) database and get end-to-end, type-safe reactivity with [live queries](/docs/realtime/guides/reactivity) and [optimistic mutations](/docs/realtime/guides/mutations).
 
 <AgentPrompt title="Set up with your agent" src="/prompts/realtime-landing.md" buttonText="Copy prompt" />
+
+## Watch it in the video
+
+<YoutubeIframe embedId="DgdKM5SHG8M" title="Neon Realtime: live SQL queries in Postgres" />
+
+This 2-minute video introduces Neon Realtime with a live Kanban board, then shows the pattern: define a query, seal it, subscribe from React with useLiveQuery, and update the UI optimistically.
 
 ## Get started
 

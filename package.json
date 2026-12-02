@@ -64,7 +64,8 @@
     "test:unit:coverage": "vitest run --coverage",
     "check:docs": "vitest run scripts/docs-checks/**/__tests__/*.test.js",
     "check:docs:access-path-titles": "vitest run scripts/docs-checks/access-path-titles/__tests__/access-path-titles-docs.test.js",
-    "cli-docs": "node scripts/docs-checks/neonctl/cli.js"
+    "cli-docs": "node scripts/docs-checks/neonctl/cli.js",
+    "update:youtube-videos": "node src/scripts/update-youtube-videos.js"
   },
   "dependencies": {
     "@codemirror/lang-sql": "^6.9.1",
@@ -81,7 +82,7 @@
     "@radix-ui/react-tooltip": "^1.1.4",
     "@react-hook/throttle": "^2.2.0",
     "@rive-app/react-canvas": "^4.32.0",
-    "@rive-app/react-webgl2": "4.24.0",
+    "@rive-app/react-webgl2": "4.41.0",
     "@supabase/sql-to-rest": "^0.1.8",
     "@tailwindcss/postcss": "^4.2.1",
     "@tailwindcss/typography": "^0.5.19",

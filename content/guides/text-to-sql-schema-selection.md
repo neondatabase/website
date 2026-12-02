@@ -122,7 +122,7 @@ Your numbers depend on your schema. The more tables you have, the larger the sha
 
 Select again for each question, so every question gets its own tables, then run the generated SQL in a read-only session:
 
-```python
+````python
 def ask(question: str, principal: Principal) -> tuple[str, list]:
     schema = cat.select(question, top_k=6, principal=principal).prompt_fragment()
     msg = client.messages.create(
@@ -140,7 +140,7 @@ def ask(question: str, principal: Principal) -> tuple[str, list]:
 sql, rows = ask(QUESTION, analyst)
 print(sql)
 print(len(rows), "rows; first three:", rows[:3])
-```
+````
 
 On the demo schema, Claude joined `crm_customer`, `core_party` and the `v_customer_balance` view and returned 17 customers, largest balance first. `conn.read_only = True` makes Postgres reject any write in that session, as a second guard next to the read replica.
 
@@ -168,10 +168,10 @@ The analyst's prompt never contains `hr_compensation`, so the model cannot query
 
 The schemagate project measured the same comparison (full schema against selection, no model call) on public benchmark databases. The median saving per database:
 
-| Schemas                                         | Median tables | Median saving |
-| ----------------------------------------------- | ------------- | ------------- |
-| BIRD dev                                        | 7             | 8.8%          |
-| Spider 2.0-lite BigQuery and Snowflake          | 11            | 44.3%         |
+| Schemas                                          | Median tables | Median saving |
+| ------------------------------------------------ | ------------- | ------------- |
+| BIRD dev                                         | 7             | 8.8%          |
+| Spider 2.0-lite BigQuery and Snowflake           | 11            | 44.3%         |
 | Spider 2.0-lite databases with 50 or more tables | 141.5         | 91.1%         |
 
 A seven-table database is already small, so there is little to cut. Selection pays off on large schemas. It has a cost too: a table the question needs can be left out. On the Spider 2.0 warehouses, every table the reference SQL uses was selected for 86.7% of questions. Test with your own questions before relying on it, and raise `top_k` if the selection misses tables. The script and per-database results are in the project's [BENCHMARKS.md](https://github.com/ashishsinha1602/schemagate/blob/main/BENCHMARKS.md#prompt-tokens-on-public-schemas-the-saving-grows-with-the-schema).

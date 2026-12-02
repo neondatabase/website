@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-11-27T17:05:15.260Z'
+updatedOn: '2026-12-01T22:52:39.079Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -433,6 +433,24 @@ A password reset takes effect immediately. The old password stops working on the
 
 Resetting a password is also how you rotate the credential behind a connection string. To rotate after a leak or as routine security practice, see [Rotate credentials](/docs/security/security-overview#rotate-credentials).
 
+### Set a first password on a role created with SQL
+
+A role created with SQL without a password, such as `CREATE ROLE app_user LOGIN` or a `NOLOGIN` role, has no password, and the Console, CLI, and API can't reset it:
+
+```txt
+ERROR: cannot update password for role without password
+```
+
+Set a first password with SQL, then reset it from the Console, CLI, or API:
+
+```sql
+ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
+```
+
+Setting or resetting a password doesn't change the role's other attributes. A `NOLOGIN` role stays `NOLOGIN`, and its memberships and grants stay as they were.
+
+The [Query performance](/docs/introduction/monitor-query-performance) view is built on `pg_stat_statements`, which records the text of `ALTER ROLE ... PASSWORD`, including the password you typed. A reset from the Console, CLI, or API applies the new password as a SCRAM verifier, so the plaintext password never appears there. To keep the password a role actually uses out of the statement history, set a temporary password with SQL, then reset it from the Console, CLI, or API. The [SQL Editor](/docs/get-started/query-with-neon-sql-editor) also keeps the statements you run in its query history, so run `ALTER ROLE ... PASSWORD` from a client such as [psql](/docs/connect/query-with-psql-editor).
+
 ## Manage roles with SQL
 
 Roles created with SQL have the same basic `public` schema privileges as newly created roles in a standalone Postgres installation. Unlike roles created in the Neon Console or API, or with `neon roles create` by default, these roles are not granted membership in the [neon_superuser](#the-neonsuperuser-role) role. You must grant these roles the privileges you want them to have.
@@ -462,7 +480,7 @@ CREATE ROLE <name> WITH LOGIN PASSWORD 'password';
 
   Example password: `T3sting!23Ab` (DO NOT USE THIS EXAMPLE PASSWORD)
 
-  Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported.
+  Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported. A SCRAM or MD5 hash, including the one psql's `\password` command computes on your machine, fails with `Neon only supports being given plaintext passwords`. Use `ALTER ROLE <name> WITH PASSWORD '<password>'` instead of `\password`.
 
   The guidelines should help you create a password with approximately 60 bits of entropy. However, depending on the exact characters used, the actual entropy might vary slightly. Always aim for a longer and more complex password if you're uncertain. It's also recommended to use a trusted password manager to create and store your complex passwords safely.
   </Admonition>

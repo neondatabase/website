@@ -29,6 +29,15 @@ export const agentSetup = definePrompt({
     t`Set me up for Neon. Fetch ${url} and follow it.${pageNote ? ` ${pageNote}` : ''}`,
 });
 
+// What Neon offers and where to find pricing, near the top of every generated .md page.
+export const platformNote = definePrompt({
+  id: 'website.llms.platform-note',
+  title: 'Neon platform summary in Markdown docs pages',
+  placements: ['docs/markdown-header'],
+  template: (t) =>
+    t`Neon is a serverless backend platform for apps and agents: Lakebase Postgres, Managed Better Auth, a Data API, S3-compatible Object Storage, long-running Functions, an AI Gateway for LLMs, and Realtime, all branching together with your data. Pricing: https://neon.com/pricing.md. Plans and limits: https://neon.com/docs/introduction/plans.md.`,
+});
+
 // The agent skills note under the location line of every generated .md docs page.
 export const skillsNote = definePrompt({
   id: 'website.llms.skills-note',

@@ -20,7 +20,7 @@ If `--project-id` is omitted, the CLI reads it from your [context file](/docs/cl
 
 ## neon realtime enable (#enable)
 
-Enables Realtime on a branch and waits until the branch applies it, for up to 60 seconds. Pass `--no-wait` to return as soon as the request is accepted; provisioning then finishes in the background, usually within a few seconds. If the wait times out, the change may still be in progress, so run the command again to keep waiting. Run it again on a branch that already has Realtime to replace its allowed origins with the ones you pass. Without `--allowed-origin`, a re-run keeps the existing origins.
+Enables Realtime on a branch and waits until the branch applies it, for up to 60 seconds. Pass `--no-wait` to return as soon as the request is accepted; provisioning then finishes in the background, usually within a few seconds. If the wait times out, the command exits with an error, but the change may still be in progress; run the command again to keep waiting. Run it again on a branch that already has Realtime to replace its allowed origins with the ones you pass. Without `--allowed-origin`, a re-run keeps the existing origins. To check a branch's Realtime state later, run [`neon status`](/docs/cli/status): it lists Realtime and its allowed origins when Realtime is enabled.
 
 <Admonition type="important" title="Enabling Realtime restarts your computes">
 Enabling Realtime turns on [logical replication](/docs/guides/logical-replication-neon) for the whole project. This restarts all computes in the project, on all branches, so active connections drop and reconnect. See [Before you enable Realtime](/docs/realtime/overview#get-started).
