@@ -4,7 +4,7 @@ subtitle: 'Define live SQL queries that you can subscribe to.'
 summary: >-
   Define live queries in your backend with raw SQL or Drizzle, fill in their parameters from the authenticated request, and seal them so clients can subscribe without being able to read or change them.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-11-30T23:24:27.528Z'
 ---
 
 Realtime works by defining and [subscribing](./subscribing) to live SQL queries. Queries are designed to be [defined&nbsp;securely](#defining-live-queries) in your backend code and [subscribed&#8209;to&nbsp;safely](#exposing-queries) in your frontend.
@@ -181,7 +181,7 @@ export const allMessages = rawSql<Message>(
 )
 ```
 
-A raw SQL query has to be a single `SELECT` statement with no `;`. With at most 32&nbsp;KiB of SQL and at most 256 parameters of up to 16&nbsp;KiB each.
+A raw SQL query has to be a single `SELECT` statement with no `;`. It can have at most 128&nbsp;KiB of SQL and at most 256 parameters of up to 16&nbsp;KiB each.
 
 #### Query parameters
 
