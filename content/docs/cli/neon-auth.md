@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/reference/cli-neon-auth
-updatedOn: '2026-11-26T23:29:57.687Z'
+updatedOn: '2026-12-02T13:37:46.861Z'
 ---
 
 The `neon-auth` command manages [Managed Better Auth](/docs/auth/overview) on a database branch from the terminal. You can enable or disable Managed Better Auth, configure OAuth providers, trusted domains, email settings, and webhooks, and manage auth users.
@@ -28,7 +28,7 @@ If `--project-id` or `--branch` are omitted, the CLI resolves them from your [co
 
 ### neon neon-auth enable (#enable)
 
-Provisions Managed Better Auth on the current branch.
+Provisions Managed Better Auth on the current branch. Google sign-in is enabled with shared credentials. Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Google is the only provider with shared credentials. Use your own credentials for production.
 
 <CliUsage command="neon-auth enable" />
 
@@ -88,7 +88,7 @@ neon neon-auth oauth-provider list
 
 ### neon neon-auth oauth-provider add (#oauth-provider-add)
 
-Adds an OAuth provider.
+Adds an OAuth provider. If you omit `--oauth-client-id` and `--oauth-client-secret` for Google, the provider uses shared credentials. Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Google is the only provider with shared credentials. Use your own credentials for production.
 
 <CliUsage command="neon-auth oauth-provider add" />
 

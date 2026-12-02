@@ -8,7 +8,7 @@ summary: >-
   gets its own isolated auth environment, so you can test sign-up, login, and
   OAuth flows in preview or CI branches without touching production.
 enableTableOfContents: true
-updatedOn: '2026-09-29T21:04:10.398Z'
+updatedOn: '2026-12-02T13:37:46.861Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/auth/migrate/from-stack-auth
@@ -34,6 +34,10 @@ hideCopyPage: true
 />
 
 </div>
+
+<Admonition type="important" title="Shared Google credentials are for development only">
+Don't use the Neon Google client for your production apps. Google sign-in with shared credentials is for development and pre-production testing only. Use it only for your own team to build and test your application, not for sign-in by your application's end users. Shared credentials use a Google OAuth app that Neon owns, so Google's consent screen shows Neon's name and logo. Before you go live, replace them with your own Google OAuth credentials. See [Production setup](/docs/auth/guides/setup-oauth#production-setup).
+</Admonition>
 
 ## Quick start guides
 

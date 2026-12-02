@@ -4,7 +4,7 @@ subtitle: 'Build a React and Capacitor todo app with email, password, and Google
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-10-26T00:00:00.000Z'
-updatedOn: '2026-11-30T15:38:54.685Z'
+updatedOn: '2026-12-02T13:37:46.861Z'
 ---
 
 Capacitor runs your web app inside a WebView on iOS and Android, where the [Managed Better Auth](/docs/auth/overview) browser SDK doesn't work well, because it depends on an HTTP-only session cookie and browser redirects.
@@ -483,7 +483,7 @@ At this point, email and password sign-in works end to end, and the next step se
 
 ## Configure the Google sign-in redirect
 
-Google sign-in works during development without creating an OAuth app, because Managed Better Auth enables it with [shared credentials](/docs/auth/guides/setup-oauth#about-shared-credentials), so the only setup left is the redirect back into your app.
+Google sign-in works during development without creating an OAuth app, because Managed Better Auth enables it with [shared credentials](/docs/auth/guides/setup-oauth#about-shared-credentials), so the only setup left is the redirect back into your app. Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Before you ship, add your own Google OAuth credentials (see [Production setup](/docs/auth/guides/setup-oauth#production-setup)).
 
 Managed Better Auth only redirects to `http` or `https` URLs on a [trusted domain](/docs/auth/guides/configure-domains), so it rejects a custom scheme such as `com.example.neontodos://`. You have two ways to get back into the app:
 

@@ -16,7 +16,7 @@ layout: wide
 redirectFrom:
   - /docs/auth/reference/javascript-sdk
   - /docs/auth/reference/nextjs-client
-updatedOn: '2026-12-01T22:04:40.081Z'
+updatedOn: '2026-12-02T13:37:46.861Z'
 ---
 
 This page documents `@neon/neon-js`, which combines Managed Better Auth and the Data API in a single client. Neon also publishes standalone packages:
@@ -218,6 +218,8 @@ try {
 <TwoColumnLayout.Block>
 
 Sign in with an OAuth provider like Google, GitHub, etc.
+
+Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Google is the only provider with shared credentials. Use your own credentials for production. See [Set up OAuth](/docs/auth/guides/setup-oauth#production-setup).
 
 - Redirects user to provider's authorization page
 - User is redirected back after authorization

@@ -10,7 +10,7 @@ summary: >-
   rate-limited and does not support verification links. A custom SMTP provider
   is required for both.
 enableTableOfContents: true
-updatedOn: '2026-11-09T18:18:56.726Z'
+updatedOn: '2026-12-02T13:37:46.861Z'
 ---
 
 Complete these steps before taking your application to production with Managed Better Auth.
@@ -30,7 +30,7 @@ Complete these steps before taking your application to production with Managed B
 </CheckItem>
 
 <CheckItem title="4. Configure OAuth credentials (if using OAuth)" href="/docs/auth/guides/setup-oauth#production-setup">
-  Set up your own OAuth apps (Google, GitHub, Vercel, Microsoft, Apple, or Discord). Google is the only provider with shared development credentials, so replace those with your own before launch.
+  Set up your own OAuth apps (Google, GitHub, Vercel, Microsoft, Apple, or Discord). Google is the only provider with shared credentials. Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Replace them with your own before launch.
 </CheckItem>
 
 <CheckItem title="5. Enable email verification (recommended)" href="/docs/auth/guides/email-verification">

@@ -15,14 +15,18 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-11-20T13:31:17.623Z'
+updatedOn: '2026-12-02T13:37:46.861Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
 
 ## Development mode
 
-Google OAuth is enabled by default with shared credentials for development and testing. You can start using Google sign-in immediately without any configuration.
+<Admonition type="important" title="Shared Google credentials are for development only">
+Don't use the Neon Google client for your production apps. Google sign-in with shared credentials is for development and pre-production testing only. Use it only for your own team to build and test your application, not for sign-in by your application's end users. Shared credentials use a Google OAuth app that Neon owns, so Google's consent screen shows Neon's name and logo. Before you go live, replace them with your own Google OAuth credentials. See [Production setup](/docs/auth/guides/setup-oauth#production-setup).
+</Admonition>
+
+Google OAuth is enabled by default with shared credentials, so you can test Google sign-in while you build without creating your own OAuth app.
 
 ### About shared credentials
 
@@ -30,7 +34,7 @@ Shared credentials let you add Google sign-in with no setup, using a Google OAut
 
 When someone signs in, Google shows them Neon's name and logo, not your app's, because the sign-in runs through Neon's app rather than one you own. Your users are effectively trusting Neon, and you don't control the app's branding, its permission scopes, or the credentials.
 
-This is safe for development and testing. An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. The reason not to use it in production is trust and control. Real users should see your app on the consent screen, and you should own the credentials.
+Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. Production needs your own credentials for trust and control. Real users should see your app on the consent screen, and you should own the credentials.
 
 For production, add your own Google Client ID and secret. See [Production setup](#production-setup).
 
@@ -41,6 +45,8 @@ GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials a
 ## Sign in with OAuth
 
 Call `signIn.social()` with your provider (`"google"`, `"github"`, `"vercel"`, `"microsoft"`, `"apple"`, or `"discord"`). The SDK sends the user to the provider's sign-in page. After the user authorizes, the provider redirects to Managed Better Auth's OAuth callback route (see [Production setup](#production-setup)), then Managed Better Auth redirects the browser to your **`callbackURL`** (must use a [trusted domain](/docs/auth/guides/configure-domains) in production).
+
+Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Google is the only provider with shared credentials.
 
 <CodeTabs labels={["Google","GitHub","Vercel","Microsoft","Apple","Discord"]}>
 
@@ -168,7 +174,7 @@ await authClient.signIn.social({
 
 ## Production setup
 
-For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials, while Google OAuth works with shared credentials for development but should use custom credentials in production.
+For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials. Google is the only provider with shared credentials. Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in.
 
 ### 1. Register redirect URIs with each provider
 
