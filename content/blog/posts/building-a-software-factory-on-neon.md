@@ -64,7 +64,7 @@ We call this pipeline a software factory because it works like a production line
 - No single agent carries a request from start to finish
 - Each stage has its own job, and the request moves on when that job is done
 
-**[ADD DIAGRAM with 6 stages]**
+![The software factory floor: requests from Slack threads, GitHub issues and alerts move through six stages: intake, plan, build, verify, ship and measure](https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/software-factory-stages.png)
 
 Every request goes through the same six stages:
 
@@ -86,7 +86,7 @@ Our factory has four parts:
 3. **The agents:** each one runs in a sandbox and works on one request. Its model calls go through [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), so we can see what each request cost
 4. **The app's database**: a second Neon project holds production. Every request gets its own branch, a copy of production that agents can change freely. Only our deploy pipeline can touch production itself
 
-**[ADD architecture diagram]**
+![How our software factory is built: the orchestrator picks up requests, starts an agent per request and keeps state in one Neon project, while each request gets its own branch of production in the app's Neon project](https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/software-factory-architecture.png)
 
 ### The orchestrator code runs the factory, agents do the work
 
@@ -124,7 +124,7 @@ The software factory needs data that works like code: a copy per request, a diff
 
 ## A detailed view: how a request moves through Neon
 
-**[ADD DIAGRAM request flow]**
+![The life of one request's branch: create branch, connect, checkpoint, restore on failure, schema diff, snapshot production and delete](https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/request-branch-lifecycle.png)
 
 ### A request comes in: a row in Postgres
 
