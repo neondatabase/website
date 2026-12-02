@@ -25,6 +25,8 @@ seo:
   image: null
 ---
 
+**[ADD CLIP]**
+
 A software factory is an agent pipeline that takes requests from Slack, GitHub issues or alerts through fixed stages (plan, build, verify, ship) and turns each one into a PR that an engineer reviews and merges. We run several at Neon, for our docs, our CLI, SDKs and MCP server, and UI changes. Each one keeps its state in Postgres and gives every request its own branch of the production database.
 
 Here's what the workflow looks like on a regular day:
@@ -59,6 +61,8 @@ We call this pipeline a software factory because it works like a production line
 - No single agent carries a request from start to finish
 - Each stage has its own job, and the request moves on when that job is done
 
+**[ADD DIAGRAM with 6 stages]**
+
 Every request goes through the same six stages:
 
 - Intake. A request arrives from Slack, an issue, or an alert, and is accepted, declined, or sent back with a question.
@@ -78,6 +82,8 @@ Our factory has four parts:
 2. **The orchestrator**: this is plain code that runs on a schedule, picks up the next request, decides what happens to it, and starts an agent (more about it down below). It keeps its own state (every request and every decision) in Postgres, in a [Neon project](https://neon.com/docs/manage/projects) of its own
 3. **The agents:** each one runs in a sandbox and works on one request. Its model calls go through [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview), so we can see what each request cost
 4. **The app's database**: a second Neon project holds production. Every request gets its own branch, a copy of production that agents can change freely. Only our deploy pipeline can touch production itself
+
+**[ADD architecture diagram]**
 
 ### The orchestrator code runs the factory, agents do the work
 
@@ -114,6 +120,8 @@ Most requests also touch data. Take the "show the last-active date on the projec
 The software factory needs data that works like code: a copy per request, a diff, an undo, and cleanup. [Neon branches](https://neon.com/docs/introduction/branching) give you all four, plus scale to zero, so a request waiting on review costs nothing. The TL;DR at the top lists each feature, and the next section shows where each one comes in.
 
 ## A detailed view: how a request moves through Neon
+
+**[ADD DIAGRAM request flow]**
 
 ### A request comes in: a row in Postgres
 
