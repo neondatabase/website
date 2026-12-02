@@ -4,7 +4,7 @@ subtitle: Run Nhost's GraphQL, Auth, and Storage services on Lakebase Postgres a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-29T00:00:00.000Z'
-updatedOn: '2026-12-01T06:50:19.151Z'
+updatedOn: '2026-12-02T00:01:24.534Z'
 ---
 
 [Nhost](https://github.com/nhost/nhost) is an open source backend built from three services: Hasura GraphQL Engine, Nhost Auth, and Nhost Storage. You can self-host it on Neon. Lakebase Postgres stores the data, Neon Object Storage stores the files, and a Neon branch copies both for each preview environment.
@@ -425,7 +425,7 @@ No. Hasura keeps querying the database even when nobody is using your app. It ch
 </FaqItem>
 
 <FaqItem question="Which Postgres extensions from Nhost's image aren't available?">
-`http`, `pgmq`, `pg_ivm`, `pg_squeeze`, `pg_durable`, and `file_fdw`. The [Neon Functions guide](/guides/nhost-neon-functions) replaces `http`, `file_fdw`, and `pgmq`. If you use `pg_ivm` to keep a dashboard current, use a [Realtime](/guides/nhost-neon-realtime) live query on an aggregate instead. `pg_squeeze` and `pg_durable` have no direct replacement. Nhost's migrations only need `pgcrypto` and `citext`. See [Supported extensions](/docs/extensions/pg-extensions).
+These six aren't available on new Postgres 17 and 18 projects: `http`, `pgmq`, `pg_ivm`, `pg_squeeze`, `pg_durable`, and `file_fdw`. The [Neon Functions guide](/guides/nhost-neon-functions) replaces `http`, `file_fdw`, and `pgmq`. If you use `pg_ivm` to keep a dashboard current, use a [Realtime](/guides/nhost-neon-realtime) query on an aggregate instead. `pg_squeeze` and `pg_durable` have no direct replacement. Nhost's migrations only need `pgcrypto` and `citext`. See [Supported extensions](/docs/extensions/pg-extensions).
 </FaqItem>
 
 </Faq>
@@ -433,8 +433,8 @@ No. Hasura keeps querying the database even when nobody is using your app. It ch
 ## Next steps
 
 - **Preview environments:** give each preview environment its own branch of users and files with [Run preview environments for self-hosted Nhost on Neon branches](/guides/nhost-neon-preview-branches).
-- **Neon Functions:** replace the `http`, `file_fdw`, and `pgmq` extensions with Hasura event triggers, actions, and a storage trigger in [Call Neon Functions from self-hosted Nhost](/guides/nhost-neon-functions).
-- **Live queries:** push rows to signed-in Nhost users as they change with [Push live queries to Nhost users with Neon Realtime](/guides/nhost-neon-realtime).
+- **Neon Functions:** replace the `http`, `file_fdw`, and `pgmq` extensions with Hasura event triggers, actions, a storage trigger, and a scheduled trigger in [Call Neon Functions from self-hosted Nhost](/guides/nhost-neon-functions).
+- **Realtime:** push rows to signed-in Nhost users as they change with [Push database changes to Nhost users with Neon Realtime](/guides/nhost-neon-realtime).
 - **Nhost Dashboard:** manage users, tables, and files from your browser with [Manage self-hosted Nhost on Neon with the Nhost Dashboard](/guides/nhost-neon-dashboard).
 - **Nhost SDK:** point [`@nhost/nhost-js`](https://docs.nhost.io/reference/javascript/nhost-js/main) at your Auth, Storage, and GraphQL URLs instead of an Nhost Cloud subdomain.
 - **Production:** turn off `HASURA_GRAPHQL_DEV_MODE` and the console, require email verification, and replace Mailhog with a real SMTP provider.

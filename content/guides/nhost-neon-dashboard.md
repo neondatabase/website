@@ -3,8 +3,8 @@ title: Manage self-hosted Nhost on Neon with the Nhost Dashboard
 subtitle: Run the Nhost Dashboard next to a self-hosted Nhost backend on Lakebase Postgres and Neon Object Storage, and manage users, tables, files, and GraphQL from your browser.
 author: rishi-raj-jain
 enableTableOfContents: true
-createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-01T06:50:19.151Z'
+createdAt: '2026-11-30T12:00:00.000Z'
+updatedOn: '2026-12-02T00:01:24.534Z'
 ---
 
 The [Nhost Dashboard](https://github.com/nhost/nhost/tree/main/dashboard) is Nhost's admin UI for users, tables, files, and GraphQL. When you self-host, it runs as a container next to your stack. A second container runs the Hasura CLI console, which the Dashboard uses to create and edit tables.
@@ -126,7 +126,7 @@ The **Settings**, **Logs**, **Metrics**, and **Deployments** pages depend on Nho
 
 ## Next steps
 
-- **Neon Functions:** replace the `http`, `file_fdw`, and `pgmq` extensions with Hasura event triggers, actions, and a storage trigger in [Call Neon Functions from self-hosted Nhost](/guides/nhost-neon-functions).
+- **Neon Functions:** replace the `http`, `file_fdw`, and `pgmq` extensions with Hasura event triggers, actions, a storage trigger, and a scheduled trigger in [Call Neon Functions from self-hosted Nhost](/guides/nhost-neon-functions).
 - **Preview environments:** give each preview environment its own branch of users and files with [Run preview environments for self-hosted Nhost on Neon branches](/guides/nhost-neon-preview-branches).
 - **Core setup:** go back to [Self-host Nhost with Lakebase Postgres and Neon Object Storage](/guides/self-host-nhost-neon) to change the stack itself.
 

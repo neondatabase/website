@@ -4,7 +4,7 @@ subtitle: Give each preview environment of a self-hosted Nhost backend its own N
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-30T00:00:00.000Z'
-updatedOn: '2026-12-01T06:50:19.151Z'
+updatedOn: '2026-12-02T00:01:24.534Z'
 ---
 
 A Neon [branch](/docs/introduction/branching) is a copy of your database, with its own view of your bucket. If you self-host Nhost on Neon, each preview environment can get its own branch. It starts with production's users, Hasura permissions, and files, and changes on the branch don't affect production.
@@ -13,7 +13,7 @@ In this guide, you'll:
 
 - Create a branch with the Neon CLI
 - Start a second Nhost stack against the branch
-- Check that the branch inherited users and files, and that its changes stay on the branch
+- Check that the branch inherited users and files, and that changes on each side remain separate
 
 By the end, the same query returns different results on each branch. On `main`:
 
@@ -116,13 +116,41 @@ Key                                   Size  Last Modified         Etag
 a8a1d9d7-a42e-4bcb-a890-520320a2aa37  25    2026-11-30T14:38:04Z  cd22bdaa4b8c109d9248dc83c1036995
 ```
 
+## Sign up a user on main
+
+It works the other way too: a change on `main` doesn't show up on the branch. Sign up a second user on the main stack:
+
+```bash shouldWrap
+curl -s http://localhost:4000/v1/signup/email-password \
+  -H 'content-type: application/json' \
+  -d '{"email":"zhang.kai@example.com","password":"AbC123dEf-nhost"}' | jq -r .session.user.email
+```
+
+```text filename="Output"
+zhang.kai@example.com
+```
+
+Sign in as that user on the preview stack:
+
+```bash shouldWrap
+curl -s http://localhost:4001/v1/signin/email-password \
+  -H 'content-type: application/json' \
+  -d '{"email":"zhang.kai@example.com","password":"AbC123dEf-nhost"}'
+```
+
+The branch doesn't have the user, so Nhost Auth rejects the sign-in:
+
+```json filename="Output" shouldWrap
+{"error":"invalid-email-password","message":"Incorrect email or password","status":401}
+```
+
 When you're done, stop the stack with `docker compose -p nhost-preview down` and delete the branch with `neon branches delete preview/feature-x`.
 
 </Steps>
 
 ## Next steps
 
-- **Neon Functions:** replace the `http`, `file_fdw`, and `pgmq` extensions with Hasura event triggers, actions, and a storage trigger in [Call Neon Functions from self-hosted Nhost](/guides/nhost-neon-functions).
+- **Neon Functions:** replace the `http`, `file_fdw`, and `pgmq` extensions with Hasura event triggers, actions, a storage trigger, and a scheduled trigger in [Call Neon Functions from self-hosted Nhost](/guides/nhost-neon-functions).
 - **Nhost Dashboard:** manage users, tables, and files from your browser with [Manage self-hosted Nhost on Neon with the Nhost Dashboard](/guides/nhost-neon-dashboard).
 - **Core setup:** go back to [Self-host Nhost with Lakebase Postgres and Neon Object Storage](/guides/self-host-nhost-neon) to change the stack itself.
 

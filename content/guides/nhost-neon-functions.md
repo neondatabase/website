@@ -3,8 +3,8 @@ title: Call Neon Functions from self-hosted Nhost
 subtitle: Replace the http, file_fdw, and pgmq Postgres extensions in a self-hosted Nhost backend with a Neon Function that Hasura and Neon triggers call.
 author: rishi-raj-jain
 enableTableOfContents: true
-createdAt: '2026-12-01T00:00:00.000Z'
-updatedOn: '2026-12-01T06:50:19.151Z'
+createdAt: '2026-11-30T06:00:00.000Z'
+updatedOn: '2026-12-02T00:01:24.534Z'
 ---
 
 Self-hosted Nhost apps use Postgres extensions to call APIs from triggers, queue jobs, and read files. Lakebase Postgres doesn't support `http`, `file_fdw`, or `pgmq`, so this guide replaces them with a [Neon Function](/docs/compute/functions/overview) that Hasura and Neon triggers call.
@@ -14,6 +14,7 @@ In this guide, you'll:
 - Write one Neon Function with a route per caller
 - Call it from a Hasura event trigger and a Hasura action
 - Import CSV files uploaded through Nhost Storage with a [storage trigger](/docs/compute/functions/triggers/object-storage)
+- Process a job queue with a [scheduled trigger](/docs/compute/functions/triggers/schedule)
 
 By the end, a CSV file uploaded through Nhost Storage is imported into a Lakebase Postgres table:
 
@@ -50,7 +51,12 @@ export ACCESS_TOKEN=$(curl -s http://localhost:4000/v1/signin/email-password \
 
 ## Create the app tables
 
-`todos` holds each user's todos, `todo_events` records the event trigger calls, and `contacts` holds rows imported from CSV files:
+The app uses four tables:
+
+- `todos` holds each user's todos.
+- `todo_events` records each call from the event trigger.
+- `contacts` holds the rows imported from CSV files.
+- `jobs` is the queue that replaces `pgmq`.
 
 ```sql filename="app.sql"
 CREATE TABLE IF NOT EXISTS public.todos (
@@ -74,6 +80,13 @@ CREATE TABLE IF NOT EXISTS public.contacts (
   email text NOT NULL,
   PRIMARY KEY (file_id, line)
 );
+
+CREATE TABLE IF NOT EXISTS public.jobs (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  payload jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  done_at timestamptz
+);
 ```
 
 ```bash
@@ -82,20 +95,22 @@ neon psql -- -f app.sql
 
 ## Write the function
 
-Install the Postgres driver and the S3 client:
+Install the Postgres driver, the Neon Functions package, and the S3 client:
 
 ```bash
-npm install pg @aws-sdk/client-s3
+npm install pg @neon/functions @aws-sdk/client-s3
 ```
 
-The function has one route per caller. Function URLs are public, so each route checks that Hasura or a Neon trigger sent the request:
+The function has one route for each caller. Function URLs are public, so each route first checks that Hasura or a Neon trigger sent the request. The `attachDatabasePool` call keeps the function running when Postgres closes an idle connection, for example after the compute scales to zero:
 
-```ts filename="functions/hooks.ts" collapse={28-33, 49-57, 77-80} shouldWrap
+```ts filename="functions/hooks.ts" collapse={30-35, 51-59, 79-84, 105-108} shouldWrap
 import pg from 'pg';
+import { attachDatabasePool } from '@neon/functions';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 
 // Neon injects DATABASE_URL and the AWS_* Object Storage variables into every function.
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 });
+attachDatabasePool(pool);
 const s3 = new S3Client({
   region: process.env.AWS_REGION,
   endpoint: process.env.AWS_ENDPOINT_URL_S3,
@@ -151,11 +166,35 @@ async function importContacts(body: any) {
   return json({ imported: lines.length });
 }
 
+// Scheduled trigger: process the queued jobs, as a pgmq consumer would.
+async function processJobs() {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    // SKIP LOCKED lets two runs work at the same time without taking the same job.
+    const { rows } = await client.query(
+      `SELECT id, payload FROM jobs WHERE done_at IS NULL ORDER BY id LIMIT 20
+       FOR UPDATE SKIP LOCKED`
+    );
+    for (const job of rows) {
+      // Do the job's work here, for example call an API with fetch().
+      await client.query(`UPDATE jobs SET done_at = now() WHERE id = $1`, [job.id]);
+    }
+    await client.query('COMMIT');
+    return json({ processed: rows.length });
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
 export default {
   async fetch(request: Request): Promise<Response> {
     const path = new URL(request.url).pathname;
     // Hasura sends the shared secret. Neon strips X-Neon-* headers from outside callers,
-    // so this header proves that a Neon trigger sent the request.
+    // so only a Neon trigger can send this header.
     const fromHasura = request.headers.get('x-hook-secret') === process.env.HOOK_SECRET;
     const fromTrigger = request.headers.has('x-neon-trigger-invocation-id');
 
@@ -166,6 +205,8 @@ export default {
         return await todoSummary(await request.json());
       if (request.method === 'POST' && fromTrigger && path === '/storage/import-contacts')
         return await importContacts(await request.json());
+      if (request.method === 'POST' && fromTrigger && path === '/cron/process-jobs')
+        return await processJobs();
       return json({ error: 'unauthorized' }, 401);
     } catch (err) {
       console.error(`hooks ${path} failed: ${(err as Error).message}`);
@@ -175,7 +216,7 @@ export default {
 };
 ```
 
-## Declare the function and the storage trigger
+## Declare the function and the triggers
 
 Add a shared secret for Hasura to `.env`, generated with `openssl rand -hex 32`:
 
@@ -183,9 +224,12 @@ Add a shared secret for Hasura to `.env`, generated with `openssl rand -hex 32`:
 HOOK_SECRET=<random-hex>
 ```
 
-Declare the function and the trigger in `neon.ts`. Nhost Storage names each object by its file id, so the trigger can't filter by file name. It runs on every upload to the `nhost` bucket, and the function skips files that aren't CSV files:
+Declare the function and its two triggers in `neon.ts`:
 
-```ts filename="neon.ts" {7-23}
+- The storage trigger runs on every upload to the `nhost` bucket. Nhost Storage names each file by its id, so the trigger can't filter by file name. Instead, the function skips files that aren't CSV files.
+- The schedule trigger calls the function once a minute to process the queue.
+
+```ts filename="neon.ts" {7-29}
 import { defineConfig } from '@neon/config/v1';
 
 export default defineConfig({
@@ -208,6 +252,12 @@ export default defineConfig({
       bucket: 'nhost',
       functionPath: '/storage/import-contacts',
     },
+    'process-jobs': {
+      type: 'schedule',
+      function: 'hooks',
+      cron: '* * * * *',
+      functionPath: '/cron/process-jobs',
+    },
   },
 });
 ```
@@ -220,9 +270,12 @@ neon deploy --env .env
 
 ```text filename="Output" shouldWrap
 → Applying to branch main (br-icy-feather-bd73bdqp)
+Waiting for Function builds to finish: hooks…
 Applied changes
   + function hooks
+      env set    HOOK_SECRET
   + trigger:hooks:import-contacts
+  + trigger:hooks:process-jobs
 
 Function URLs
   • hooks: https://br-icy-feather-bd73bdqp-hooks.compute.c-8.us-east-2.aws.neon.tech/
@@ -351,6 +404,10 @@ todo_id     | da10b832-5ab8-4196-9e87-69909b50db6e
 received_at | 2026-11-30 14:44:28.296405+00
 ```
 
+In the [Nhost Dashboard](/guides/nhost-neon-dashboard), the **Events** page for `todo_created` lists each delivery to the function:
+
+![Nhost Dashboard Events page for the todo_created event trigger, with each delivery to the Neon Function marked delivered after one try](/guides/images/self-host-nhost-neon/nhost-dashboard-event-trigger.png)
+
 Call the action. Hasura forwards the caller's session, so the function returns that user's summary:
 
 ```bash shouldWrap
@@ -395,13 +452,51 @@ curl -s http://localhost:8080/v1/graphql -H "authorization: Bearer $ACCESS_TOKEN
 }
 ```
 
+## Process a job queue
+
+With `pgmq`, you send a message to a queue and a worker reads it. Here, you insert a row into `jobs`, and the schedule trigger processes it within a minute:
+
+```bash shouldWrap
+neon psql -- -c "INSERT INTO jobs (payload) VALUES (jsonb_build_object('task', 'send-digest'));"
+```
+
+After a minute, check the job:
+
+```bash shouldWrap
+neon psql -- -x -c 'SELECT payload, done_at IS NOT NULL AS done FROM jobs;'
+```
+
+```text filename="Output"
+-[ RECORD 1 ]--------------------
+payload | {"task": "send-digest"}
+done    | t
+```
+
+With more jobs in the queue, the Dashboard's SQL Console shows when the function processed each one:
+
+![Nhost Dashboard SQL Console listing three jobs, each with a created_at and a done_at time set by the schedule trigger](/guides/images/self-host-nhost-neon/nhost-dashboard-jobs.png)
+
+If a job fails, the function rolls back, so the job stays in the queue and the next run tries it again.
+
 </Steps>
 
-Each branch you create from now on gets its own copy of the `hooks` function, which works with that branch's data. The storage trigger [starts out disabled](/docs/compute/functions/triggers/overview#triggers-and-branching) on new branches. Turn it on with `neon triggers enable <trigger-id> --branch <branch>`. For a branch created before you added the function, run `neon deploy --branch <branch>` first.
+Each branch you create from now on gets its own copy of the `hooks` function, which works with that branch's data. Both triggers [start out disabled](/docs/compute/functions/triggers/overview#triggers-and-branching) on new branches. Turn them on with `neon triggers enable <trigger-id> --branch <branch>`.
+
+If a branch was created before you added the function, deploy the function to it:
+
+```bash
+neon deploy --branch <branch> --env .env
+```
+
+This also replaces the connection details in `.env` with the branch's, so your main stack would connect to the branch the next time it starts. Point `.env` back at `main` afterward:
+
+```bash
+neon env pull --branch main --file .env
+```
 
 ## Next steps
 
-- **Live queries:** push rows to signed-in Nhost users as they change with [Push live queries to Nhost users with Neon Realtime](/guides/nhost-neon-realtime).
+- **Realtime:** push rows to signed-in Nhost users as they change with [Push database changes to Nhost users with Neon Realtime](/guides/nhost-neon-realtime).
 - **Preview environments:** give each preview environment its own branch of users and files with [Run preview environments for self-hosted Nhost on Neon branches](/guides/nhost-neon-preview-branches).
 - **Nhost Dashboard:** manage users, tables, and files from your browser with [Manage self-hosted Nhost on Neon with the Nhost Dashboard](/guides/nhost-neon-dashboard).
 
