@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-gateway
-updatedOn: '2026-11-28T14:52:46.851Z'
+updatedOn: '2026-12-02T20:41:12.576Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -32,6 +32,8 @@ hideCopyPage: true
 ## Available models
 
 Browse the full catalog below. Switch between the **Text**, **Image**, **Embeddings**, and **Decisions** tabs, filter by lab or open weights, sort any column, and click a model for a copy-paste quickstart. Chat and image models get AI SDK, Mastra, Python, TypeScript, and cURL; embedding models get Python, TypeScript, and cURL; System One decision models get AI SDK, TypeScript, Python, and cURL. The endpoint each snippet targets is baked into its base URL: `/v1` for chat completions and embeddings, `/openai/v1` for the Responses API (image generation), `/typesafe/v1/systemone` for decisions.
+
+The per-token prices in the catalog are each provider's published list prices. Neon passes them through with no markup. See [Pricing](/docs/ai-gateway/models#pricing).
 
 <AiGatewayModelIndex/>
 
