@@ -8,7 +8,7 @@ summary: >-
   organization's monthly spending limit. Use it to look up an org ID before
   running org-scoped commands, or to manage an organization from the terminal.
 enableTableOfContents: true
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-12-02T16:19:22.687Z'
 redirectFrom:
   - /docs/reference/cli-orgs
   - /docs/cli/org
@@ -217,8 +217,8 @@ neon orgs spending-limit get
 ```
 
 ```text filename="Output"
-Spending limit for org-xxxxxxxx-xxxxxxxx
-Monthly Limit  $500.00
+Spending notification threshold for org-xxxxxxxx-xxxxxxxx
+Monthly Threshold  $500.00
 ```
 
 ### neon orgs spending-limit set (#spending-limit-set)
@@ -246,5 +246,5 @@ neon orgs spending-limit delete
 ```
 
 ```text filename="Output"
-Spending limit removed from org-xxxxxxxx-xxxxxxxx
+Spending notification threshold removed from org-xxxxxxxx-xxxxxxxx
 ```
