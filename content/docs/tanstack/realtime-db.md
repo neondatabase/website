@@ -9,7 +9,7 @@ summary: >-
   common mistakes.
 enableTableOfContents: true
 noindex: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-02T14:20:03.499Z'
 ---
 
 <FeatureBetaProps feature_name="Realtime" />
@@ -24,6 +24,8 @@ updatedOn: '2026-11-18T00:59:49.148Z'
 - For SSR in TanStack Start, `@tanstack/react-router-with-db` requires `@tanstack/react-db` 1.0.0-rc.1 or later.
 
 ## Install
+
+The client factory used below requires `@neon/realtime-tanstack` 0.4.0 or later. See [client setup](/docs/realtime/sdks/typescript/tanstack-db#create-the-client) for its parser defaults.
 
 ```bash filename="Terminal"
 npm install @neon/realtime @neon/realtime-tanstack @tanstack/react-db pg zod
@@ -218,7 +220,7 @@ export const createTodos = createServerFn({ method: 'POST' })
 Create the `DbClient` in `getRouter()`, which TanStack Start calls once per server request and once per page load in the browser:
 
 ```tsx filename="src/router.tsx"
-import { createRealtimeClient } from '@neon/realtime/client';
+import { createRealtimeClient } from '@neon/realtime-tanstack';
 import { DbClient } from '@tanstack/react-db';
 import { createRouter } from '@tanstack/react-router';
 import { routerWithDbClient } from '@tanstack/react-router-with-db';

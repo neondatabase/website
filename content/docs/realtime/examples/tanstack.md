@@ -4,7 +4,7 @@ subtitle: 'Full-stack example app using Realtime with TanStack.'
 summary: >-
   Build a per-user todo app with TanStack Start, TanStack DB, Drizzle and Managed Better Auth on Neon Realtime: seal live queries in server functions, seed a Realtime collection in a route loader, and settle optimistic writes by txid.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-02T14:20:03.499Z'
 ---
 
 This example shows how to use Neon Realtime with [TanStack&nbsp;Start](https://tanstack.com/start), [TanStack&nbsp;DB](https://tanstack.com/db), Drizzle and Neon's [Managed Better Auth](/docs/auth/overview), with support for [auth](#authorize-with-the-session), [SSR](#server-side-rendering), [client-side reactivity](#client-side-reactivity) and [optimistic mutations](#optimistic-mutations).
@@ -16,6 +16,8 @@ The complete app is in the [`realtime/with-tanstack`](https://github.com/neondat
 </Admonition>
 
 ## Setup
+
+Use `@neon/realtime-tanstack` 0.4.0 or later for the [TanStack client factory](../sdks/typescript/tanstack-db#create-the-client).
 
 Install the Realtime SDK with its Drizzle and TanStack&nbsp;DB bindings, Drizzle ORM and Zod, plus TanStack&nbsp;DB's React package and its router integration:
 
@@ -258,7 +260,7 @@ export const Route = createFileRoute("/_authed")({
 A TanStack&nbsp;DB `DbClient` holds the collections, so on the server it has to belong to one request. Create it in `getRouter()`, which TanStack&nbsp;Start calls once per server request and once per page load in the browser. Create the Realtime client next to it and pass it to the `DbClient` as a dependency, so collections can read it:
 
 ```tsx filename="src/router.tsx"
-import { createRealtimeClient } from "@neon/realtime/client"
+import { createRealtimeClient } from "@neon/realtime-tanstack"
 import { drizzleParsers } from "@neon/realtime-drizzle/client"
 import { DbClient } from "@tanstack/react-db"
 import { createRouter } from "@tanstack/react-router"
