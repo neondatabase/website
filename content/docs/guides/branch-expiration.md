@@ -12,12 +12,14 @@ summary: >-
   default, or parent branches, and deletion is permanent and also removes
   associated compute endpoints.
 enableTableOfContents: true
-updatedOn: '2026-11-10T13:11:19.000Z'
+updatedOn: '2026-12-02T15:29:33.672Z'
 ---
 
 ## Overview
 
 Branch expiration allows you to set automatic deletion timestamps on branches. When a branch reaches its expiration time, it is automatically deleted.
+
+<EarlyAccessProps feature_name="Branch expiration" />
 
 <Admonition type="tip" title="Quick guide">
 **Console:** When creating a branch, **Automatically delete branch after** is checked by default with 1 day selected. You can choose 1 hour, 1 day, or 7 days, or uncheck to disable. When updating an existing branch, you can select a custom date and time.
