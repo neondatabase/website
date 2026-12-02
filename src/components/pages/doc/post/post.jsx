@@ -10,12 +10,34 @@ import MODALS from 'components/pages/doc/modal/data';
 import selectModal from 'components/pages/doc/modal/select-modal';
 import Content from 'components/shared/content';
 import DocFooter from 'components/shared/doc-footer';
+import LastUpdatedDate from 'components/shared/doc-footer/last-updated-date';
 import NavigationLinks from 'components/shared/navigation-links';
 import { DOCS_BASE_PATH } from 'constants/docs';
 import { cn } from 'utils/cn';
 
+import AgentSetupButton from '../agent-setup-button';
 import DropdownMenu from '../dropdown-menu';
 import Tag from '../tag';
+
+// "View as Markdown" glyph for the page actions row (15px, stroke 1.6).
+const MarkdownViewIcon = (props) => (
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    <rect x="3" y="6" width="18" height="12" rx="1" />
+    <path d="M6 15v-6l3 3 3-3v6" />
+    <path d="M16 9v6M14 13l2 2 2-2" />
+  </svg>
+);
 
 const Changelog = ({ posts }) => (
   <>
@@ -39,14 +61,17 @@ const Post = ({
     tag = null,
     tagTheme = 'gray',
     layout = null,
+    titleWidth = null,
     contentLayout = null,
+    hideCopyPage = false,
+    agentPrompt = null,
+    updatedOn = null,
   },
   content,
   breadcrumbs,
   breadcrumbsBaseUrl = DOCS_BASE_PATH,
   navigationLinks: { previousLink, nextLink },
   navigationLinksBasePath = DOCS_BASE_PATH,
-  isDocsIndex = false,
   isChangelog = false,
   isPostgres = false,
   changelogPosts = [],
@@ -54,8 +79,9 @@ const Post = ({
   gitHubPath,
   markdownPath,
   tableOfContents,
-  author,
+  authors = [],
   aboveContent = null,
+  titleLeading = null,
   isFaq = false,
   className = 'max-w-208 lg:max-w-none',
 }) => {
@@ -67,6 +93,81 @@ const Post = ({
 
   // Check if split content layout is enabled (2-column grid for SDK reference style)
   const isSplitLayout = contentLayout === 'split';
+
+  const heading = (
+    <h1
+      className={cn(
+        eyebrow
+          ? 'text-[40px]! leading-[1.15]! font-semibold! tracking-tight text-balance md:text-[28px]!'
+          : 'text-[36px] leading-tight font-medium tracking-tighter text-balance md:text-[28px]',
+        tag && 'inline'
+      )}
+    >
+      {title}
+    </h1>
+  );
+
+  // The docs route doesn't pass markdownPath, so derive it from gitHubPath the
+  // same way DropdownMenu does (e.g. content/docs/x.md -> /docs/x.md).
+  const docMarkdownPath =
+    markdownPath || (gitHubPath ? `/${gitHubPath.replace('content/', '')}` : null);
+
+  // Page actions row: Copy page (menu) · View as Markdown · Set up agent.
+  // Text-only, left-aligned, with 1px dividers between items.
+  // A page with its own prompt (a <PromptBlock>) already gives the reader a prompt to copy, so
+  // skip the generic Set up agent button rather than offer two different prompts.
+  // content is an empty object on the changelog index, so check the type first.
+  const showAgentSetup = !(typeof content === 'string' && content.includes('<PromptBlock'));
+  // Hide the dividers once the row is too narrow to fit every action on one line. A divider is
+  // its own flex item, so when the row wraps it would be left dangling at the end of a line.
+  // Thresholds are the measured one-line widths: about 460px with all three actions and about
+  // 320px with two.
+  const hasAllActions = !hideCopyPage && Boolean(docMarkdownPath) && showAgentSetup;
+  const actionsDivider = (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'h-4 w-px shrink-0 bg-gray-new-85 dark:bg-gray-new-20',
+        hasAllActions ? '@max-[464px]:hidden' : '@max-[324px]:hidden'
+      )}
+    />
+  );
+  // The actions and the date are separate groups, so on narrow columns the date wraps to its
+  // own line (kept right-aligned by ml-auto) instead of sitting next to Set up agent.
+  const pageActionsRow = (
+    <div className="@container mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+      <div className="flex flex-wrap items-center gap-3.5">
+        {!hideCopyPage && (
+          <>
+            <DropdownMenu variant="inline" gitHubPath={gitHubPath} markdownPath={docMarkdownPath} />
+            {(docMarkdownPath || showAgentSetup) && actionsDivider}
+          </>
+        )}
+        {docMarkdownPath && (
+          <>
+            {/* Plain <a>, not <Link>: the .md isn't a Next.js route, so <Link> only
+              adds a prefetch and an extra RSC fetch on click. */}
+            <a
+              className="flex items-center gap-[7px] text-sm leading-none text-gray-new-20 transition-colors duration-[120ms] ease-out hover:text-black-new dark:text-gray-new-94 dark:hover:text-white"
+              href={docMarkdownPath}
+            >
+              <MarkdownViewIcon />
+              View as Markdown
+            </a>
+            {showAgentSetup && actionsDivider}
+          </>
+        )}
+        {showAgentSetup && <AgentSetupButton agentPrompt={agentPrompt} />}
+      </div>
+      {updatedOn && (
+        <LastUpdatedDate
+          className="ml-auto text-gray-new-40 dark:text-gray-new-60"
+          updatedOn={updatedOn}
+          monthFormat="short"
+        />
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -92,9 +193,11 @@ const Post = ({
           <article>
             {isFaq ? (
               <>
-                <div className="mb-5 flex justify-end sm:mb-3">
-                  <DropdownMenu gitHubPath={gitHubPath} markdownPath={markdownPath} />
-                </div>
+                {!hideCopyPage && (
+                  <div className="mb-5 flex justify-end sm:mb-3">
+                    <DropdownMenu gitHubPath={gitHubPath} markdownPath={markdownPath} />
+                  </div>
+                )}
                 <div>
                   <h1
                     className={cn(
@@ -112,50 +215,52 @@ const Post = ({
                       {subtitle}
                     </p>
                   )}
+                  {updatedOn && <LastUpdatedDate className="mt-4" updatedOn={updatedOn} />}
                 </div>
               </>
             ) : (
-              <div className="flex items-start justify-between gap-6 sm:flex-col sm:items-stretch sm:gap-4">
-                <div
-                  className={cn(
-                    !isChangelog && 'max-w-xl 2xl:max-w-[520px]',
-                    !isChangelog && isWideLayout && 'max-w-[860px]! 2xl:max-w-[860px]!',
-                    eyebrow && 'max-w-[1100px]! 2xl:max-w-[1100px]!'
-                  )}
-                >
-                  {eyebrow && (
-                    <div className="mb-3.5 text-xs leading-none font-semibold tracking-wider text-gray-new-50 uppercase dark:text-gray-new-70">
-                      {eyebrow}
+              // Title block: H1, subtitle, and the actions row as the last child,
+              // over a bottom rule. Full content width (no narrow max-width), so
+              // the H1 and subtitle no longer wrap early.
+              <div
+                className={cn(
+                  'grid gap-2.5',
+                  'mb-3 border-b border-gray-new-90 pb-[18px] dark:border-gray-new-15',
+                  !isChangelog && isWideLayout && 'max-w-[860px]! 2xl:max-w-[860px]!',
+                  eyebrow && 'max-w-[1100px]! 2xl:max-w-[1100px]!',
+                  titleWidth === '530' && '2xl:max-w-[530px]! xl:max-w-[700px]!'
+                )}
+              >
+                {eyebrow && (
+                  <div className="text-xs leading-none font-semibold tracking-wider text-gray-new-50 uppercase dark:text-gray-new-70">
+                    {eyebrow}
+                  </div>
+                )}
+                <div>
+                  {titleLeading ? (
+                    <div className="flex items-center gap-3">
+                      {titleLeading}
+                      {heading}
                     </div>
+                  ) : (
+                    heading
                   )}
-                  <h1
-                    className={cn(
-                      eyebrow
-                        ? 'text-[40px]! leading-[1.15]! font-semibold! tracking-tight text-balance md:text-[28px]!'
-                        : 'text-[36px] leading-tight font-medium tracking-tighter text-balance md:text-[28px]',
-                      tag && 'inline'
-                    )}
-                  >
-                    {title}
-                  </h1>
                   {tag && (
                     <Tag className="relative -top-1.5 ml-3 inline" label={tag} theme={tagTheme} />
                   )}
-                  {subtitle && (
-                    <p
-                      className={cn(
-                        eyebrow
-                          ? 'text-[40px]! leading-[1.15]! font-semibold! tracking-tight text-gray-new-50 dark:text-gray-new-70 md:text-[28px]!'
-                          : 'mt-[1.125rem] text-xl leading-tight tracking-extra-tight text-gray-new-40 dark:text-gray-new-70 md:mt-1.5 md:text-lg'
-                      )}
-                    >
-                      {subtitle}
-                    </p>
-                  )}
                 </div>
-                {!isChangelog && !isDocsIndex && (
-                  <DropdownMenu gitHubPath={gitHubPath} markdownPath={markdownPath} />
+                {subtitle && (
+                  <p
+                    className={cn(
+                      eyebrow
+                        ? 'text-[40px]! leading-[1.15]! font-semibold! tracking-tight text-gray-new-50 dark:text-gray-new-70 md:text-[28px]!'
+                        : 'max-w-[64ch] text-xl leading-tight tracking-extra-tight text-gray-new-40 dark:text-gray-new-70 md:text-lg'
+                    )}
+                  >
+                    {subtitle}
+                  </p>
                 )}
+                {pageActionsRow}
               </div>
             )}
             {aboveContent}
@@ -166,11 +271,11 @@ const Post = ({
             />
           </article>
         )}
-        {!isDocsIndex && <DocFooter slug={currentSlug} gitHubPath={gitHubPath} />}
+        <DocFooter slug={currentSlug} gitHubPath={gitHubPath} />
 
         {!isChangelog && (
           <NavigationLinks
-            className={cn(isDocsIndex ? 'mt-14' : 'mt-6')}
+            className="mt-6"
             previousLink={previousLink}
             nextLink={nextLink}
             basePath={navigationLinksBasePath}
@@ -178,16 +283,15 @@ const Post = ({
         )}
       </div>
 
-      {/* Regular pages: Show standard right sidebar (hide for docs index, wide layout, and changelog) */}
-      {!isDocsIndex && !isWideLayout && !isChangelog && (
+      {/* Regular pages: Show standard right sidebar (hide for wide layout and changelog) */}
+      {!isWideLayout && !isChangelog && (
         <Aside
           className="ml-0! w-78 shrink-0 xl:hidden"
-          isDocsIndex={isDocsIndex}
           isChangelog={isChangelog}
           enableTableOfContents={enableTableOfContents}
           tableOfContents={tableOfContents}
           gitHubPath={gitHubPath}
-          author={author}
+          authors={authors}
         />
       )}
       {modal && <Modal {...modal} />}
@@ -203,9 +307,12 @@ Post.propTypes = {
     enableTableOfContents: PropTypes.bool,
     tag: PropTypes.string,
     tagTheme: PropTypes.string,
-    updatedOn: PropTypes.string,
     layout: PropTypes.oneOf(['wide', null]),
+    titleWidth: PropTypes.oneOf(['530', null]),
     contentLayout: PropTypes.oneOf(['split', null]),
+    hideCopyPage: PropTypes.bool,
+    agentPrompt: PropTypes.string,
+    updatedOn: PropTypes.string,
   }).isRequired,
   content: PropTypes.string.isRequired,
   breadcrumbs: PropTypes.arrayOf(PropTypes.shape({})),
@@ -217,7 +324,6 @@ Post.propTypes = {
   navigationLinksBasePath: PropTypes.string,
   isChangelog: PropTypes.bool,
   isPostgres: PropTypes.bool,
-  isDocsIndex: PropTypes.bool,
   changelogPosts: PropTypes.arrayOf(
     PropTypes.shape({
       slug: PropTypes.string,
@@ -228,18 +334,21 @@ Post.propTypes = {
   gitHubPath: PropTypes.string.isRequired,
   markdownPath: PropTypes.string,
   tableOfContents: PropTypes.arrayOf(PropTypes.shape({})),
-  author: PropTypes.shape({
-    slug: PropTypes.string,
-    name: PropTypes.string.isRequired,
-    position: PropTypes.string,
-    bio: PropTypes.string,
-    link: PropTypes.shape({
-      url: PropTypes.string,
-      title: PropTypes.string,
-    }),
-    photo: PropTypes.string,
-  }),
+  authors: PropTypes.arrayOf(
+    PropTypes.shape({
+      slug: PropTypes.string,
+      name: PropTypes.string.isRequired,
+      position: PropTypes.string,
+      bio: PropTypes.string,
+      link: PropTypes.shape({
+        url: PropTypes.string,
+        title: PropTypes.string,
+      }),
+      photo: PropTypes.string,
+    })
+  ),
   aboveContent: PropTypes.node,
+  titleLeading: PropTypes.node,
   isFaq: PropTypes.bool,
   className: PropTypes.string,
 };

@@ -56,6 +56,11 @@ const GROUP_OF = {
   credentials: 'surfaces',
   triggers: 'surfaces',
   git: 'setup',
+  feedback: 'setup',
+  realtime: 'surfaces',
+  docs: 'setup',
+  postgres: 'core',
+  incidents: 'debugging',
 };
 
 // Commands documented as a section of another command's page instead of a

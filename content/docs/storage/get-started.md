@@ -6,7 +6,9 @@ summary: >-
   a client, creating a bucket, and uploading and downloading your first file.
   Use the Files SDK or any AWS S3-compatible SDK. Just point it at your branch endpoint.
 enableTableOfContents: true
-updatedOn: '2026-09-17T21:40:25.774Z'
+redirectFrom:
+  - /docs/storage/quickstart
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -25,7 +27,7 @@ To follow this guide, you need:
 
 ## Recommended: enable storage with neon.ts
 
-The recommended way to enable storage and get credentials is via `neon.ts`, Neon's infrastructure-as-code config file. Install the config package, link your local app to the Neon project and branch you want to target, declare buckets under the top-level `buckets` key, then run `neon deploy` to provision them on the linked branch and pull credentials into `.env.local` automatically:
+The recommended way to enable storage and get credentials is via `neon.ts`, Neon's infrastructure-as-code config file. Install the config package, link your local app to the Neon project and branch you want to target, declare buckets under the top-level `buckets` key, then run `neon deploy` to provision them on the linked branch and pull credentials into your env file automatically (an existing `.env`, otherwise `.env.local`):
 
 ```bash
 npm install @neon/config
@@ -44,11 +46,17 @@ export default defineConfig({
 });
 ```
 
+To declare a bucket without editing `neon.ts` by hand, run `neon config add bucket my-bucket` (add `--access public_read` for anonymous reads). See [`neon config add`](/docs/cli/config#add).
+
 ```bash
-neon deploy          # provisions buckets and writes AWS_* vars to .env.local
+neon deploy          # provisions buckets and writes AWS_* vars to .env (or .env.local)
 ```
 
-After deploy, your `.env.local` contains `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Skip to [Configure your client](#configure-your-client) below.
+After deploy, your env file (`.env` if you have one, otherwise `.env.local`) contains `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Skip to [Configure your client](#configure-your-client) below.
+
+<Admonition type="note" title="Using AWS services in the same app?">
+These are the standard AWS variable names, so every AWS SDK client in the app reads them, not only your storage client. If the app also calls AWS itself (for example, Amazon SES or your own S3 buckets), those calls would sign with your Neon credential. In that case, store the Neon values under your own names and pass them to the storage client explicitly: the Files SDK `neon()` adapter accepts `endpoint`, `region`, `accessKeyId`, and `secretAccessKey`.
+</Admonition>
 
 Already deployed? Pull the vars again with:
 
@@ -131,7 +139,7 @@ export AWS_SECRET_ACCESS_KEY=nsk_live_...   # s3_secret_access_key
 
 ```bash shouldWrap
 # files-sdk uses @aws-sdk/* packages as peer dependencies; install them alongside it
-npm install files-sdk @aws-sdk/client-s3 @aws-sdk/s3-request-presigner @aws-sdk/s3-presigned-post dotenv
+npm install files-sdk @aws-sdk/client-s3 @aws-sdk/lib-storage @aws-sdk/s3-request-presigner @aws-sdk/s3-presigned-post dotenv
 ```
 
 ```bash
@@ -302,6 +310,10 @@ aws s3 cp s3://my-bucket/hello.txt ./downloaded.txt \
 </CodeTabs>
 
 </Steps>
+
+## Deploy to Vercel
+
+`neon deploy` and `neon env pull` write storage variables to your local env file only, and the [Vercel integrations](/docs/guides/vercel-overview) don't set them. To add them to your Vercel project from a terminal, see [Add Object Storage variables](/docs/guides/vercel-manual#add-object-storage-variables).
 
 ## Next steps
 

@@ -26,9 +26,15 @@
     - title: "Add domain to redirect_uri whitelist"
       slug: reference/api/auth/add-branch-neon-auth-trusted-domain
       method: POST
+    - title: "Create an OAuth client"
+      slug: reference/api/auth/create-neon-auth-o-auth-client
+      method: POST
     - title: "Create new auth user"
       slug: reference/api/auth/create-branch-neon-auth-new-user
       method: POST
+    - title: "Delete an OAuth client"
+      slug: reference/api/auth/delete-neon-auth-o-auth-client
+      method: DELETE
     - title: "Delete auth user"
       slug: reference/api/auth/delete-branch-neon-auth-user
       method: DELETE
@@ -47,8 +53,14 @@
     - title: "List domains in redirect_uri whitelist"
       slug: reference/api/auth/list-branch-neon-auth-trusted-domains
       method: GET
+    - title: "List OAuth clients"
+      slug: reference/api/auth/list-neon-auth-o-auth-clients
+      method: GET
     - title: "List OAuth providers for the branch"
       slug: reference/api/auth/list-branch-neon-auth-oauth-providers
+      method: GET
+    - title: "Retrieve an OAuth client"
+      slug: reference/api/auth/get-neon-auth-o-auth-client
       method: GET
     - title: "Retrieve email and password configuration"
       slug: reference/api/auth/get-neon-auth-email-and-password-config
@@ -68,12 +80,21 @@
     - title: "Retrieve Neon Auth webhook configuration"
       slug: reference/api/auth/get-neon-auth-webhook-config
       method: GET
+    - title: "Retrieve OAuth provider plugin configuration"
+      slug: reference/api/auth/get-neon-auth-o-auth-provider-plugin
+      method: GET
     - title: "Retrieve phone number plugin configuration"
       slug: reference/api/auth/get-neon-auth-phone-number-plugin
       method: GET
+    - title: "Rotate an OAuth client secret"
+      slug: reference/api/auth/rotate-neon-auth-o-auth-client-secret
+      method: POST
     - title: "Send test email using the saved email provider"
       slug: reference/api/auth/send-neon-auth-email-provider-test
       method: POST
+    - title: "Update an OAuth client"
+      slug: reference/api/auth/update-neon-auth-o-auth-client
+      method: PATCH
     - title: "Update auth configuration"
       slug: reference/api/auth/update-neon-auth-config
       method: PATCH
@@ -92,11 +113,17 @@
     - title: "Update magic link plugin configuration"
       slug: reference/api/auth/update-neon-auth-magic-link-plugin
       method: PATCH
+    - title: "Update Neon Auth logs export setting"
+      slug: reference/api/auth/update-neon-auth-logs-export
+      method: PATCH
     - title: "Update Neon Auth webhook configuration"
       slug: reference/api/auth/update-neon-auth-webhook-config
       method: PUT
     - title: "Update OAuth provider"
       slug: reference/api/auth/update-branch-neon-auth-oauth-provider
+      method: PATCH
+    - title: "Update OAuth provider plugin configuration"
+      slug: reference/api/auth/update-neon-auth-o-auth-provider-plugin
       method: PATCH
     - title: "Update organization plugin configuration"
       slug: reference/api/auth/update-neon-auth-organization-plugin
@@ -394,7 +421,7 @@
     - title: "Remove organization member"
       slug: reference/api/organizations/remove-organization-member
       method: DELETE
-    - title: "Remove organization spending limit"
+    - title: "Remove organization spending notification threshold"
       slug: reference/api/organizations/delete-organization-spending-limit
       method: DELETE
     - title: "Retrieve organization details"
@@ -403,7 +430,7 @@
     - title: "Retrieve organization member details"
       slug: reference/api/organizations/get-organization-member
       method: GET
-    - title: "Retrieve organization spending limit"
+    - title: "Retrieve organization spending notification threshold"
       slug: reference/api/organizations/get-organization-spending-limit
       method: GET
     - title: "Retrieve VPC endpoint details"
@@ -412,7 +439,7 @@
     - title: "Revoke organization API key"
       slug: reference/api/organizations/revoke-org-api-key
       method: DELETE
-    - title: "Set organization spending limit"
+    - title: "Set organization spending notification threshold"
       slug: reference/api/organizations/set-organization-spending-limit
       method: PUT
     - title: "Transfer projects between organizations"
@@ -481,6 +508,9 @@
     - title: "Retrieve project details"
       slug: reference/api/projects/get-project
       method: GET
+    - title: "Retrieve projects count"
+      slug: reference/api/projects/count-projects
+      method: GET
     - title: "Revoke project access"
       slug: reference/api/projects/revoke-permission-from-project
       method: DELETE
@@ -493,11 +523,32 @@
     - title: "Update project"
       slug: reference/api/projects/update-project
       method: PATCH
+- title: "Realtime"
+  slug: reference/api/realtime
+  items:
+    - title: "Disable Realtime"
+      slug: reference/api/realtime/disable-project-branch-realtime
+      method: DELETE
+    - title: "Enable Realtime"
+      slug: reference/api/realtime/enable-project-branch-realtime
+      method: POST
+    - title: "Retrieve Realtime state"
+      slug: reference/api/realtime/get-project-branch-realtime
+      method: GET
+    - title: "Retrieve the Realtime shared secret"
+      slug: reference/api/realtime/get-project-branch-realtime-secret
+      method: GET
+    - title: "Rotate the Realtime shared secret"
+      slug: reference/api/realtime/rotate-project-branch-realtime-secret
+      method: POST
 - title: "Regions"
   slug: reference/api/regions
   items:
     - title: "List supported regions"
       slug: reference/api/regions/get-active-regions
+      method: GET
+    - title: "List VPC endpoint service names for a region"
+      slug: reference/api/regions/get-region-vpc-endpoint-services
       method: GET
 - title: "Snapshots"
   slug: reference/api/snapshots

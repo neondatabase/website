@@ -2,12 +2,18 @@
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2025-01-07T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 title: Building real-time comments with serverless Postgres
 subtitle: Build real-time comments in a Next.js application with Ably LiveSync and Postgres.
 ---
 
 A serverless Postgres database can back a real-time application when you pair it with a publish-subscribe service. In this guide, you'll combine Ably LiveSync with Lakebase Postgres on Neon to build a comment system with optimistic updates in a Next.js application.
+
+<Admonition type="tip" title="Neon now has realtime built in">
+
+[Neon Realtime](/docs/realtime/overview) turns any SQL query into a live query that stays up to date as your data changes. It runs directly from Lakebase Postgres, with no second realtime system to run, and it works with scale to zero and branching.
+
+</Admonition>
 
 ## Prerequisites
 
@@ -69,27 +75,27 @@ Add this connection string to your `.env` file as `DATABASE_URL`.
 
 Sign in to the [Ably Dashboard](https://ably.com/login) and click `+ Create new app`.
 
-![](/guides/images/real-time-comments/create.png)
+![](https://cdn.neonapi.io/public/guides/images/real-time-comments/create.png)
 
 Next, name the application and select `Data Sync` as the type of application you are building.
 
-![](/guides/images/real-time-comments/name.png)
+![](https://cdn.neonapi.io/public/guides/images/real-time-comments/name.png)
 
 Next, go to the **Integrations** tab and click `+ New integration rule`.
 
-![](/guides/images/real-time-comments/rule.png)
+![](https://cdn.neonapi.io/public/guides/images/real-time-comments/rule.png)
 
 Next, click the `Choose` button in the **Postgres (Alpha)** card.
 
-![](/guides/images/real-time-comments/postgres.png)
+![](https://cdn.neonapi.io/public/guides/images/real-time-comments/postgres.png)
 
 Next, in the integration rule, enter your database connection string and proceed. The Ably integration listens for the `pg_notify` events sent by the outbox trigger (see the schema below), and Neon's connection pooler runs PgBouncer in transaction mode, which doesn't support `LISTEN`/`NOTIFY`. Use the direct connection string here: turn off the **Connection pooling** toggle in the **Connect to your branch** modal. See [Connection pooling](/docs/connect/connection-pooling).
 
-![](/guides/images/real-time-comments/values.png)
+![](https://cdn.neonapi.io/public/guides/images/real-time-comments/values.png)
 
 Finally, go to the **API Keys** tab and copy the API key that has the capabilities `channel metadata, history, presence, privileged headers, publish, push admin, push subscribe, statistics, subscribe`.
 
-![](/guides/images/real-time-comments/api_keys.png)
+![](https://cdn.neonapi.io/public/guides/images/real-time-comments/api_keys.png)
 
 Add this API key to your `.env` file as `NEXT_PUBLIC_ABLY_API_KEY`.
 

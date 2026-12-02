@@ -4,14 +4,16 @@ subtitle: Claude commands available when working on Neon docs
 summary: >-
   Claude slash commands in the Neon website repo automate common documentation
   tasks. Includes writing and rewriting pages, quality checks, MDX validation,
-  PR descriptions, changelog generation, and glossary audits. Use this reference
+  PR descriptions, and glossary audits. Use this reference
   to choose the right command for each task. Commands are stored in
   .claude/commands/ and their sub-agents in .claude/agents/.
 enableTableOfContents: true
-updatedOn: '2026-08-27T14:02:21.025Z'
+updatedOn: '2026-11-28T12:15:15.795Z'
 ---
 
 The Neon website repo includes Claude commands for common documentation tasks. All changes are reviewed by humans via pull requests.
+
+The voice and mechanical rules these commands apply are defined once in the [Style guide](/docs/community/style-guide). The commands enforce that guide; they don't define their own rules.
 
 Run `/list-doc-tools` in Claude to see the full list with descriptions, or browse the files under `.claude/commands/` in the [website repository](https://github.com/neondatabase/website).
 
@@ -32,7 +34,6 @@ Run `/list-doc-tools` in Claude to see the full list with descriptions, or brows
 | -------------------- | ------------------------------------------------------------------------------------------------- |
 | `/validate`          | Pre-commit check: frontmatter, stray h1 headings, navigation entry, image paths, em dashes, lint. |
 | `/check-consistency` | Find other pages that say the same thing; surface duplication and drift.                          |
-| `/update-glossary`   | Find glossary gaps in a doc file (Mode A), or audit the glossary itself (Mode B).                 |
 | `/redirect-update`   | After moving or renaming a file: add `redirectFrom`, update links and navigation.                 |
 
 ## Pull requests
@@ -41,13 +42,6 @@ Run `/list-doc-tools` in Claude to see the full list with descriptions, or brows
 | -------------------- | ---------------------------------------------------------------------------- |
 | `/update-pr`         | Draft or update a PR title and description from changed files and commits.   |
 | `/add-preview-links` | Add Vercel preview links to a PR description for every changed content file. |
-
-## Changelog and roadmap
-
-| Command             | Description                                                                                                        |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `/create-changelog` | Generate next Friday's changelog draft (or a specific date) with placeholder content and titled dropdown sections. |
-| `/update-roadmap`   | Sync the introduction roadmap with recent changelog entries.                                                       |
 
 ## Reference and navigation
 

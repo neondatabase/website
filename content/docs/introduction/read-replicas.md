@@ -11,7 +11,7 @@ summary: >-
   Autoscaling and Scale to Zero. Cross-region replicas require logical
   replication to a separate Neon project.
 enableTableOfContents: true
-updatedOn: '2026-08-26T13:16:52.511Z'
+updatedOn: '2026-11-09T21:11:59.000Z'
 ---
 
 Neon read replicas are independent computes designed to perform read operations on the same data as your primary read-write compute. Neon's read replicas do not replicate or duplicate data. Instead, read requests are served from the same storage, as shown in the diagram below. While your read-write queries are directed through your primary compute, read queries can be offloaded to one or more read replicas.
@@ -32,7 +32,7 @@ You can instantly create read replicas for any branch in your Neon project and c
 You can create read replicas using the Neon Console, [Neon CLI](/docs/cli), or [Neon API](/docs/reference/api), providing the flexibility required to integrate read replicas into your workflow or CI/CD processes.
 
 <Admonition type="note">
-You can add read replicas to a branch as needed to accommodate your workload. The Free plan is limited to a maximum of 3 read replica computes per project.
+You can add up to 6 read replicas per branch on any plan. The Free plan is also limited to 3 read replica computes per project, and the [Agent plan](/docs/introduction/agent-plan) allows up to 3 read replicas per project. If a branch already has more than 6 read replicas, they keep running, but you can't add another until the branch is below the limit. See [Read replicas](/docs/introduction/plans#read-replicas) on the plans page.
 </Admonition>
 
 <Tabs labels={["Console", "CLI", "API"]}>

@@ -11,12 +11,16 @@ summary: >-
   levels INFO, WARN, or ERROR, and are accessible via the Neon Console or the
   REST API.
 enableTableOfContents: true
-updatedOn: '2026-07-15T00:08:00.682Z'
+updatedOn: '2026-11-11T12:30:27.000Z'
 ---
 
 The Data API Advisors analyze your database schema and configuration to detect security and performance issues for tables and objects exposed by the [Data API](/docs/data-api/overview) feature. They run a set of checks against your database and report issues with severity levels and recommended fixes.
 
 Because the Data API exposes your database schema directly over HTTP, security misconfigurations that would normally be hidden behind an application server become directly exploitable. Missing RLS policies and overly permissive views are especially dangerous in this context. The advisors also check for common performance issues like unindexed foreign keys and table bloat, helping you catch issues before they reach production.
+
+<Admonition type="important" title="Secure your data before exposing it">
+The Data API has no permission layer of its own. Every request is authorized entirely by your PostgreSQL `GRANT` statements and [Row-Level Security (RLS)](/docs/guides/row-level-security) policies, so a missing or misconfigured policy can expose a table to anyone with the endpoint URL. Before exposing data, follow [Access control & security](/docs/data-api/access-control) and [Secure your app with RLS](/docs/guides/rls-tutorial).
+</Admonition>
 
 ## Prerequisites
 
@@ -195,7 +199,7 @@ Alternatively, move sensitive columns to a separate table with its own RLS polic
 
 Views default to SECURITY DEFINER in PostgreSQL, meaning they execute with the permissions of the view creator rather than the querying user. This bypasses RLS policies on the underlying tables and can expose more data than intended through the Data API.
 
-See [PostgreSQL views](/postgresql/postgresql-views/managing-postgresql-views) for background.
+See [PostgreSQL views](/postgresql/views/managing-postgresql-views) for background.
 
 <details>
 <summary>Show resolution</summary>
@@ -220,16 +224,20 @@ Note: The `security_invoker` option requires PostgreSQL 15 or later. This check 
 
 **Severity:** ERROR
 
-Views or materialized views that reference `neon_auth.user` can expose sensitive user data to API roles. Views in PostgreSQL default to SECURITY DEFINER mode, which means they bypass [row-level security](/postgresql/postgresql-administration/postgresql-row-level-security) policies on the underlying tables.
+Views or materialized views that reference `neon_auth.user` can expose sensitive user data to API roles. Views in PostgreSQL default to SECURITY DEFINER mode, which means they bypass [row-level security](/postgresql/administration/row-level-security) policies on the underlying tables.
 
 See [Managed Better Auth overview](/docs/auth/overview) and [Data API access control](/docs/data-api/access-control) for background.
 
 <details>
 <summary>Show resolution</summary>
 
-**Option 1: Use a profiles table with a trigger**
+<Admonition type="note">
+Managed Better Auth manages the `neon_auth` schema. You can read its tables and reference them in foreign keys, but you can't add triggers to them or alter them.
+</Admonition>
 
-Create a `public.profiles` table with only the user fields your application needs, and populate it via a trigger on `neon_auth.user`:
+**Option 1: Use a profiles table**
+
+Create a `public.profiles` table with only the user fields your application needs, and insert a row for each new user:
 
 ```sql
 CREATE TABLE public.profiles (
@@ -237,39 +245,23 @@ CREATE TABLE public.profiles (
   display_name text,
   PRIMARY KEY (id)
 );
-
-CREATE FUNCTION public.handle_new_user()
-RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER SET search_path = ''
-AS $$
-BEGIN
-  INSERT INTO public.profiles (id)
-  VALUES (new.id);
-  RETURN new;
-END;
-$$;
-
-CREATE TRIGGER on_auth_user_created
-  AFTER INSERT ON neon_auth.user
-  FOR EACH ROW EXECUTE PROCEDURE public.handle_new_user();
 ```
+
+Insert the row from your application right after a successful sign-up, using the new user's ID:
+
+```sql
+INSERT INTO public.profiles (id, display_name)
+VALUES ($1, $2)
+ON CONFLICT (id) DO NOTHING;
+```
+
+To populate profiles asynchronously instead, subscribe to the `user.created` webhook. See [Sync users to your own tables](/docs/auth/guides/webhooks#sync-users-to-your-own-tables).
 
 Then enable RLS on `public.profiles` and create policies to control access.
 
-**Option 2: Use a security invoker view**
+**Option 2: Query user data from your server**
 
-Create a view with `security_invoker=on` so it respects the querying user's permissions:
-
-```sql
-CREATE VIEW public.members
-  WITH (security_invoker=on)
-AS
-SELECT id, created_at
-FROM neon_auth.user;
-```
-
-Note: For this approach to work, RLS must also be enabled on the `neon_auth.user` table with appropriate policies. Otherwise, the security invoker view still exposes all rows.
+A `security_invoker` view of `neon_auth.user` only protects rows if RLS is enabled on `neon_auth.user`, and you can't enable RLS on `neon_auth` tables. Drop the view and read `neon_auth.user` from your server over a connection that isn't exposed through the Data API. Return only the fields your client needs, or use the profiles table from Option 1 for data that clients read directly.
 
 </details>
 
@@ -379,7 +371,7 @@ CREATE POLICY restrict_writes ON <schema>.<table>
 
 Functions without an explicit `search_path` inherit the calling user's session `search_path`. This can lead to inconsistent behavior and potential security issues if a user manipulates their `search_path` to resolve unqualified names to unexpected objects.
 
-See [PostgreSQL schemas and search_path](/postgresql/postgresql-administration/postgresql-schema) for background.
+See [PostgreSQL schemas and search_path](/postgresql/administration/schema) for background.
 
 <details>
 <summary>Show resolution</summary>
@@ -464,7 +456,7 @@ ALTER EXTENSION <extension_name> UPDATE;
 
 Materialized views cannot be protected with RLS. If a materialized view is accessible to API roles (`anonymous` or `authenticated`), all rows are visible to any API user.
 
-See [PostgreSQL materialized views](/postgresql/postgresql-views/postgresql-materialized-views).
+See [PostgreSQL materialized views](/postgresql/views/materialized-views).
 
 <details>
 <summary>Show resolution</summary>
@@ -623,7 +615,7 @@ This applies to `auth.uid()`, `auth.role()`, `auth.jwt()`, `auth.email()`, and `
 
 When multiple permissive RLS policies apply to the same table for the same role and action, PostgreSQL must evaluate all of them (they combine with `OR` logic). This increases query overhead and can also lead to unintentionally broad access.
 
-See [row-level security](/postgresql/postgresql-administration/postgresql-row-level-security) for background on policy types.
+See [row-level security](/postgresql/administration/row-level-security) for background on policy types.
 
 <details>
 <summary>Show resolution</summary>
@@ -676,7 +668,7 @@ DROP INDEX <schema_name>.<duplicate_index_name>;
 
 Foreign key columns without a covering index can lead to slow joins and increased resource usage, especially as tables grow. Adding an index on foreign key columns improves join performance.
 
-See [PostgreSQL foreign keys](/postgresql/postgresql-tutorial/postgresql-foreign-key) and [index types](/docs/postgresql/index-types) for background.
+See [PostgreSQL foreign keys](/postgresql/tutorial/foreign-key) and [index types](/docs/postgresql/index-types) for background.
 
 <details>
 <summary>Show resolution</summary>
@@ -707,7 +699,7 @@ Indexes that have never been used by any query still add overhead on every write
 
 **Important:** PostgreSQL tracks index usage in `pg_stat_user_indexes`, but these statistics are local to the compute and do not persist across compute restarts (including suspend/resume cycles and failovers). An index showing zero scans may simply not have been used since the last compute start, not since it was created. Allow enough time for representative traffic before treating an index as truly unused.
 
-See [PostgreSQL indexes](/postgresql/postgresql-indexes/postgresql-create-index) for background.
+See [PostgreSQL indexes](/postgresql/indexes/create-index) for background.
 
 <details>
 <summary>Show resolution</summary>
@@ -728,7 +720,7 @@ Consider testing in a development branch first to verify no performance regressi
 
 **Severity:** INFO
 
-Tables without a primary key lack a guaranteed unique row identifier. This can degrade query performance and prevents establishing [foreign key](/postgresql/postgresql-tutorial/postgresql-foreign-key) relationships with other tables.
+Tables without a primary key lack a guaranteed unique row identifier. This can degrade query performance and prevents establishing [foreign key](/postgresql/tutorial/foreign-key) relationships with other tables.
 
 <details>
 <summary>Show resolution</summary>

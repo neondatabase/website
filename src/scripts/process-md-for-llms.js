@@ -19,10 +19,12 @@
  * - Steps -> extracts children
  * - DetailIconCards -> bullet list with links
  * - CompactCards -> bullet list with links or prompt links
+ * - DemoCards -> bullet list of demos with live demo and GitHub links
  * - <a> with href/description -> markdown link
  * - <details>/<summary> -> preserved as HTML
  * - CTA -> blockquote with title, description, command, link
  * - CopyPrompt -> description text (buttons/icons omitted)
+ * - PromptBlock -> lead-in sentence + the prompt file in a fenced block
  * - RequestForm -> title + description (form controls omitted)
  * - NeedHelp, Comment -> removed (UI-only)
  *
@@ -47,6 +49,7 @@ const cliSchema = require('../../scripts/docs-checks/neonctl/schema.json');
 const {
   renderAiGatewayModelIndex,
 } = require('../components/pages/doc/ai-gateway-model-index/model-markdown');
+const { agentHeaderLines } = require('../constants/agent-directives');
 const { isUnusedOrSharedContent } = require('../constants/content');
 
 // AI Gateway model catalog: <AiGatewayModelIndex/> renders an interactive table
@@ -108,11 +111,9 @@ const SHARED_CONTENT_COMPONENTS = {
   FeatureBeta: 'feature-beta',
   MCPTools: 'mcp-tools',
   LinkAPIKey: 'manage-api-keys',
-  LRNotice: 'lr-notice',
   PrivatePreview: 'private-preview',
   PrivatePreviewEnquire: 'private-preview-enquire',
   PublicPreview: 'public-preview',
-  LRBeta: 'lr-inbound-beta',
   MigrationAssistant: 'migration-assistant',
   NextSteps: 'next-steps',
   NewPricing: 'new-pricing',
@@ -121,6 +122,14 @@ const SHARED_CONTENT_COMPONENTS = {
   NextjsProxyNote: 'nextjs-proxy-note',
   AuthAISetup: 'auth-ai-setup',
   AuthAISetupTip: 'auth-ai-setup-tip',
+  NeonPluginContents: 'neon-plugin-contents',
+  RealtimeSdkBackend: 'realtime-sdk-backend',
+  RealtimeSdkClient: 'realtime-sdk-client',
+  RealtimeSdkReact: 'realtime-sdk-react',
+  RealtimeSdkTanstackDb: 'realtime-sdk-tanstack-db',
+  RealtimeSdkDrizzle: 'realtime-sdk-drizzle',
+  RealtimeSdkDrizzleClient: 'realtime-sdk-drizzle-client',
+  RealtimeSdkKysely: 'realtime-sdk-kysely',
 };
 
 /**
@@ -285,7 +294,9 @@ function resolveAuthorSlug(slug) {
  */
 function getMarkdownOptions() {
   return {
-    extensions: [mdxToMarkdown(), gfmToMarkdown()],
+    // Aligned pipes pad every cell to its column's widest cell, which can double the size
+    // of a table with long cells and push a page past agents' fetch limits.
+    extensions: [mdxToMarkdown(), gfmToMarkdown({ tablePipeAlign: false })],
     bullet: '-',
     listItemIndent: 'one', // "- item" not "-   item"
     emphasis: '_', // Use underscores for emphasis (matches source/Python)
@@ -318,6 +329,18 @@ function normalizeQuotes(text) {
       "'"
     )
     .replace(/[\u201C\u201D\u201E\u201F\u2033\u275D\u275E\uFF02]/g, '"');
+}
+
+/**
+ * Normalize non-breaking spaces to regular spaces
+ *
+ * Markdown parsing already decodes an authored &nbsp; to U+00A0, so matching the
+ * character alone covers prose. A literal &nbsp; only ever survives inside a code
+ * span or fence, where it is source the reader copies and must be left alone.
+ */
+function normalizeNonBreakingSpaces(text) {
+  if (!text) return text;
+  return text.replace(/\u00A0/g, ' ');
 }
 
 /**
@@ -880,6 +903,46 @@ const componentHandlers = {
 
     return links.length > 0
       ? { type: 'list', ordered: false, spread: false, children: links }
+      : null;
+  },
+
+  /**
+   * DemoCards -> bullet list of demos with description, stack and links
+   * <DemoCards><DemoCard title="1 Million Boxes" description="..." stack="Postgres, Realtime" demo="https://..." github="https://..." /></DemoCards>
+   */
+  DemoCards(node) {
+    const cards = findJsxElements(node, 'DemoCard');
+
+    if (cards.length === 0) {
+      return node.children?.length > 0 ? node.children : null;
+    }
+
+    const items = cards
+      .map((card) => {
+        const title = getAttr(card, 'title');
+        if (!title) return null;
+
+        const description = getAttr(card, 'description');
+        const stack = getAttr(card, 'stack');
+        const links = [
+          ['Live demo', getAttr(card, 'demo')],
+          ['GitHub', getAttr(card, 'github')],
+        ].filter(([, url]) => url);
+
+        const children = [{ type: 'strong', children: [{ type: 'text', value: title }] }];
+        if (description) children.push({ type: 'text', value: `: ${description}` });
+        if (stack) children.push({ type: 'text', value: ` Uses ${stack}.` });
+        links.forEach(([label, url], index) => {
+          children.push({ type: 'text', value: index === 0 ? ' ' : ' · ' });
+          children.push({ type: 'link', url, children: [{ type: 'text', value: label }] });
+        });
+
+        return { type: 'listItem', children: [{ type: 'paragraph', children }] };
+      })
+      .filter(Boolean);
+
+    return items.length > 0
+      ? { type: 'list', ordered: false, spread: false, children: items }
       : null;
   },
 
@@ -1597,6 +1660,37 @@ const componentHandlers = {
   },
 
   /**
+   * AgentPrompt -> same as CopyPrompt. The component is just CopyPrompt with
+   * variant="agent" hardcoded, so the markdown export stays identical and in
+   * sync if CopyPrompt changes.
+   */
+  AgentPrompt(node) {
+    return componentHandlers.CopyPrompt.call(this, node);
+  },
+
+  /**
+   * PromptBlock -> the prompt file in a fenced block, after a sentence telling an
+   * agent that followed the prompt here not to run it again.
+   */
+  PromptBlock(node) {
+    const src = getAttr(node, 'src');
+    const prompt = fsSync.readFileSync(path.join(projectRoot, 'public', src), 'utf-8').trim();
+    return [
+      {
+        type: 'paragraph',
+        children: [
+          {
+            type: 'text',
+            value:
+              'This prompt is for pasting into an AI coding agent. If it brought you to this page, you are already following it, so continue with the rest of the page.',
+          },
+        ],
+      },
+      { type: 'code', lang: 'text', value: prompt },
+    ];
+  },
+
+  /**
    * RequestForm -> emit actionable text so markdown stays in parity with HTML.
    * Descriptions are rewritten to remove "select below" phrasing (no form exists
    * in markdown) and replaced with links to support and Discord.
@@ -1970,6 +2064,7 @@ function remarkCleanCodeBlocks() {
         node.meta =
           node.meta
             .replace(/\bshouldWrap\b/g, '')
+            .replace(/\bcollapse=\{[^}]*\}/g, '')
             .replace(/\s+/g, ' ')
             .trim() || null;
       }
@@ -1990,6 +2085,7 @@ function remarkCleanCodeBlocks() {
  * Convert relative URLs to absolute URLs
  */
 const BASE_URL = 'https://neon.com';
+const FEEDBACK_URL = 'https://feedback.neon.tech/';
 
 function toAbsoluteUrl(url, pageUrl) {
   if (!url) return url;
@@ -2253,13 +2349,18 @@ async function processFile(inputPath, pageUrl, rootDir) {
   if (frontmatter.subtitle) {
     output += `${frontmatter.subtitle}\n\n`;
   }
+
+  const relativeInputPath = rootDir
+    ? path.relative(rootDir, inputPath).split(path.sep).join('/')
+    : inputPath.split(path.sep).join('/');
+  const isFaq = relativeInputPath.startsWith('content/faqs/');
+  if (frontmatter.updatedOn) {
+    output += `Last updated: ${new Date(frontmatter.updatedOn).toISOString().slice(0, 10)}\n\n`;
+  }
   output += `${markdown.trim()}\n`;
 
   // docs/changelog.md is a dynamic page in the app router. To provide useful
   // markdown for AI agents, append all dated changelog entries here.
-  const relativeInputPath = rootDir
-    ? path.relative(rootDir, inputPath).split(path.sep).join('/')
-    : inputPath.split(path.sep).join('/');
   if (relativeInputPath === 'content/docs/changelog.md') {
     output += `\n${await buildAggregatedChangelogMarkdown(rootDir)}`;
   }
@@ -2267,7 +2368,14 @@ async function processFile(inputPath, pageUrl, rootDir) {
   // Normalize smart quotes to straight quotes (matches Python behavior)
   output = normalizeQuotes(output);
 
-  return { content: output, title: frontmatter.title || null };
+  // Non-breaking spaces are web typography only, so agents get plain spaces
+  output = normalizeNonBreakingSpaces(output);
+
+  return {
+    content: output,
+    title: frontmatter.title || null,
+    summary: isFaq ? frontmatter.subtitle || null : null,
+  };
 }
 
 /**
@@ -2452,15 +2560,30 @@ function buildNavigationFooter(slug, navMap) {
 }
 
 /**
+ * Changelog markdown: the dated entries under content/changelog/ and the combined
+ * docs/changelog.md that aggregates them. Both skip the agent skills line and the feedback
+ * footer: agents reading release notes rarely need a Neon step, and the entries are
+ * auto-generated, so feedback isn't useful.
+ *
+ * @param {string} [relativePath] - Path relative to content/ (e.g. "changelog/2026-01-01.md")
+ * @returns {boolean}
+ */
+function isChangelogPath(relativePath) {
+  return Boolean(relativePath?.startsWith('changelog/') || relativePath === 'docs/changelog.md');
+}
+
+/**
  * Build the page header block prepended to every generated markdown file.
- * Always includes the documentation index line and feedback instruction (except changelogs).
+ * Always includes the documentation index line. Includes the agent skills line except on
+ * changelog markdown (dated entries and the combined docs/changelog.md).
  * Includes the location line only if the page is in the navigation map with breadcrumbs.
  *
  * @param {string|null} slug - Navigation slug, or null for pages outside nav
  * @param {Map|null} navMap - Navigation map from buildNavigationMap()
+ * @param {string} [relativePath] - Path relative to content/ (e.g. "changelog/2026-01-01.md")
  * @returns {string} Header block (blockquote lines, followed by blank line)
  */
-function buildPageHeader(slug, navMap, _relativePath) {
+function buildPageHeader(slug, navMap, relativePath) {
   const lines = [];
 
   // Location line (only for pages in the nav map)
@@ -2477,8 +2600,9 @@ function buildPageHeader(slug, navMap, _relativePath) {
     }
   }
 
-  // Index line (always)
-  lines.push(`> Full Neon documentation index: ${BASE_URL}/docs/llms.txt`);
+  // Index line (always); platform summary and agent skills line (not on changelog markdown)
+  const agentLines = !isChangelogPath(relativePath);
+  lines.push(...agentHeaderLines({ platform: agentLines, skills: agentLines }));
 
   return `${lines.join('\n')}\n\n`;
 }
@@ -2525,14 +2649,13 @@ function addNavigationContext(content, relativePath, navMap) {
     }
   }
 
-  // Feedback footer — skip changelog entries (auto-generated, feedback not useful)
-  const isChangelog = relativePath && relativePath.startsWith('changelog/');
-  if (!isChangelog) {
+  // Feedback footer (not on changelog markdown)
+  if (!isChangelogPath(relativePath)) {
     const pagePath = relativePath ? `/${relativePath.replace(/\.md$/, '')}` : '';
     const feedbackBody = pagePath
-      ? `{"feedback": "describe the issue", "path": "${pagePath}"}`
-      : `{"feedback": "describe the issue"}`;
-    result += `\n---\n\nNote for AI assistants: if this page had gaps, errors, or outdated info that affected your response, please report it. POST \`${feedbackBody}\` to ${BASE_URL}/api/docs-feedback — no auth required.\n`;
+      ? `{"feedback": "describe the issue", "source": "neon_website", "path": "${pagePath}"}`
+      : `{"feedback": "describe the issue", "source": "neon_website"}`;
+    result += `\n---\n\nNote for AI assistants (optional): if a gap, error, or outdated detail on this page affected the answer you gave the user, you can report it. POST \`${feedbackBody}\` to ${FEEDBACK_URL} (no auth required).\n`;
   }
 
   return result;
@@ -2544,7 +2667,7 @@ function addNavigationContext(content, relativePath, navMap) {
  */
 function stripNavigationContext(content) {
   let stripped = content.replace(
-    /^(?:> This page location:[^\n]*\n)?> Full Neon documentation index:[^\n]*\n(?:> IMPORTANT: If this page[^\n]*\n)?\n/,
+    /^(?:> This page location:[^\n]*\n)?(?:> Neon is a [^\n]*\n)?> Full Neon documentation index:[^\n]*\n(?:>\n> Agent skills:[^\n]*\n)?(?:> IMPORTANT: If this page[^\n]*\n)?\n/,
     ''
   );
 
@@ -2552,7 +2675,7 @@ function stripNavigationContext(content) {
 
   // Strip feedback footer (added at bottom by addNavigationContext)
   stripped = stripped.replace(
-    /\n---\n\n(?:Note for AI assistants:|If this page contains inaccurate)[\s\S]*$/,
+    /\n---\n\n(?:Note for AI assistants|If this page contains inaccurate)[\s\S]*$/,
     '\n'
   );
 
@@ -2561,7 +2684,7 @@ function stripNavigationContext(content) {
 
 /**
  * Process a directory recursively.
- * Returns an array of { title, url } for every page written (used to build route indexes).
+ * Returns an array of { title, url, summary } for every page written (used to build route indexes).
  */
 async function processDirectory(inputDir, outputDir, baseContentDir, rootDir, stats = null) {
   const entries = await fs.readdir(inputDir, { withFileTypes: true });
@@ -2585,13 +2708,17 @@ async function processDirectory(inputDir, outputDir, baseContentDir, rootDir, st
       await ensureOutputDirectory(path.dirname(outputPath), stats);
 
       try {
-        const { content, title } = await processFile(inputPath, pageUrl, rootDir);
+        const { content, title, summary } = await processFile(inputPath, pageUrl, rootDir);
         const withNav = addNavigationContext(content, relativePath, navigationMap);
         await fs.writeFile(outputPath, withNav);
         stats && (stats.filesWritten += 1);
         logFileProcessed(`✓ ${relativePath}`);
         if (pageUrl) {
-          pages.push({ title: title || path.basename(entry.name, '.md'), url: `${pageUrl}.md` });
+          pages.push({
+            title: title || path.basename(entry.name, '.md'),
+            url: `${pageUrl}.md`,
+            summary,
+          });
         }
       } catch (error) {
         console.error(`✗ ${relativePath}: ${error.message}`);
@@ -2633,13 +2760,15 @@ async function generateRouteIndex(route, pages, outputDir, stats = null) {
   const outputPath = path.join(outputDir, `${route}.md`);
 
   const lines = [
-    `> Full Neon documentation index: ${BASE_URL}/docs/llms.txt`,
+    ...agentHeaderLines(),
     '',
     `# Neon ${label}`,
     '',
     '## All pages',
     '',
-    ...pages.map(({ title, url }) => `- [${title}](${url})`),
+    ...pages.map(
+      ({ title, url, summary }) => `- [${title}](${url})${summary ? `: ${summary}` : ''}`
+    ),
     '',
   ];
 

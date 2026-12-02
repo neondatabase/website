@@ -7,7 +7,7 @@ page_description: >-
 prev_url: >-
   https://www.postgresqltutorial.com/postgresql-administration/postgresql-database-indexes-table-size/
 ogImage: ''
-updatedOn: '2026-06-19T17:44:03.964Z'
+updatedOn: '2026-11-09T13:16:38.000Z'
 enableTableOfContents: true
 previousLink:
   title: PostgreSQL Copy Database Made Easy
@@ -228,7 +228,6 @@ Output:
 - Use the `pg_relation_size()` function to get the size of a table.
 - Use the `pg_total_relation_size()` function to get the total size of a table.
 - Use the `pg_database_size()` function to get the size of a database.
-- Use the `pg_indexes_size()` function to get the size of an index.
-- Use the `pg_total_index_size()` function to get the size of all indexes on a table.
+- Use the `pg_indexes_size()` function to get the size of all indexes on a table.
 - Use the `pg_tablespace_size()` function to get the size of a tablespace.
 - Use the `pg_column_size()` function to obtain the size of a column of a specific type.

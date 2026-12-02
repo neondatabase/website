@@ -12,8 +12,10 @@ const CATALOG = JSON.parse(
 const model = (over = {}) => ({
   id: 'a',
   name: 'A',
-  provider: 'openai',
+  lab: 'openai',
+  provider: 'databricks',
   family: 'gpt',
+  released: true,
   attachment: false,
   reasoning: false,
   tool_call: true,
@@ -33,13 +35,30 @@ const catalog = (models) => ({
 const embeddingModel = (over = {}) => ({
   id: 'a',
   name: 'A',
+  lab: 'alibaba',
   provider: 'alibaba',
   family: 'text-embedding',
+  released: true,
   type: 'embedding',
   dimensions: 1024,
   open_weights: true,
   release_date: '2026-01-01',
   last_updated: '2026-01-01',
+  ...over,
+});
+
+const decisionModel = (over = {}) => ({
+  id: 'a',
+  name: 'A',
+  lab: 'example',
+  provider: 'example',
+  family: 'decision',
+  released: true,
+  type: 'decision',
+  open_weights: true,
+  release_date: '2026-01-01',
+  last_updated: '2026-01-01',
+  cost: { input: 0.1 },
   ...over,
 });
 
@@ -95,6 +114,15 @@ describe('classifyDrift', () => {
     expect(drift.inSync).toBe(true);
   });
 
+  it('does not count an image output rate models.dev cannot carry as drift', () => {
+    const drift = classifyDrift(
+      { a: model({ cost: { input: 2, output: 12, output_image: 120 } }) },
+      { a: model({ cost: { input: 2, output: 12 } }) }
+    );
+
+    expect(drift.inSync).toBe(true);
+  });
+
   it('ignores key order within a compared field', () => {
     const drift = classifyDrift(
       { a: model({ cost: { input: 1, output: 2 } }) },
@@ -114,6 +142,20 @@ describe('classifyDrift', () => {
     expect(drift.missingFromWebsite).toEqual(['z']);
     expect(drift.hasFault).toBe(true);
   });
+
+  it('skips a model we have not released, whether or not models.dev lists it', () => {
+    const drift = classifyDrift(
+      {
+        a: model(),
+        b: model({ id: 'b', name: 'B', released: false }),
+        c: model({ id: 'c', name: 'C', released: false, cost: { input: 1 } }),
+      },
+      { a: model(), c: model({ id: 'c', name: 'C', cost: { input: 2 } }) }
+    );
+
+    expect(drift.inSync).toBe(true);
+    expect(drift.unreleased).toEqual(['b', 'c']);
+  });
 });
 
 describe('validateCatalog', () => {
@@ -129,12 +171,24 @@ describe('validateCatalog', () => {
 
   it.each([
     ['name', { name: '' }],
+    ['lab', { lab: undefined }],
     ['provider', { provider: undefined }],
     ['family', { family: 42 }],
   ])('rejects a missing or malformed %s', (field, over) => {
     const errors = validateCatalog(catalog({ a: model(over) }));
 
     expect(errors).toEqual([expect.stringContaining(`a.${field}`)]);
+  });
+
+  it.each([
+    ['name', { name: "{[]['constructor']['constructor']('return 1')()}" }],
+    ['lab', { lab: '<b>' }],
+    ['provider', { provider: '<script>' }],
+    ['family', { family: 'gpt}' }],
+  ])('rejects MDX syntax in %s, which the detail page would evaluate', (field, over) => {
+    const errors = validateCatalog(catalog({ a: model(over) }));
+
+    expect(errors).toEqual([`a.${field} must not contain {, }, < or >`]);
   });
 
   it('rejects a non-boolean capability flag', () => {
@@ -236,6 +290,17 @@ describe('validateCatalog', () => {
     expect(errors).toEqual([expect.stringContaining('a.cost.per_wish is not a known rate')]);
   });
 
+  it('accepts an image output rate and holds it to the same rules as other rates', () => {
+    const priced = (outputImage) =>
+      validateCatalog(
+        catalog({ a: model({ cost: { input: 2, output: 12, output_image: outputImage } }) })
+      );
+
+    expect(priced(120)).toEqual([]);
+    expect(priced('120')).toEqual([expect.stringContaining('a.cost.output_image')]);
+    expect(priced(-1)).toEqual([expect.stringContaining('a.cost.output_image')]);
+  });
+
   it('rejects a malformed or duplicated tier descriptor', () => {
     const bad = validateCatalog(
       catalog({
@@ -294,6 +359,28 @@ describe('validateCatalog', () => {
     const errors = validateCatalog(catalog({ a: withoutLimit }));
 
     expect(errors).toEqual([expect.stringContaining('a.limit is missing')]);
+  });
+
+  describe('released', () => {
+    it('is required on chat and embedding models alike', () => {
+      const { released: _chat, ...chat } = model();
+      const { released: _embedding, ...embedding } = embeddingModel({ id: 'b' });
+
+      expect(validateCatalog(catalog({ a: chat, b: embedding }))).toEqual([
+        'a.released is missing',
+        'b.released is missing',
+      ]);
+    });
+
+    it('accepts false for a model cataloged ahead of its announcement', () => {
+      expect(validateCatalog(catalog({ a: model({ released: false }) }))).toEqual([]);
+    });
+
+    it('rejects a non-boolean', () => {
+      expect(validateCatalog(catalog({ a: model({ released: 'yes' }) }))).toEqual([
+        'a.released must be a boolean',
+      ]);
+    });
   });
 
   it('rejects an unknown modality or limit key', () => {
@@ -444,6 +531,34 @@ describe('validateCatalog', () => {
       ]);
       expect(validateCatalog(catalog({ a: embeddingModel({ cost: { output: 0 } }) }))).toEqual([
         expect.stringContaining('needs an input rate'),
+      ]);
+    });
+  });
+
+  describe('type: "decision"', () => {
+    it('accepts a decision model with input-only cost and no chat fields, limits or dimensions', () => {
+      expect(validateCatalog(catalog({ a: decisionModel() }))).toEqual([]);
+    });
+
+    it('accepts a context window without an output limit', () => {
+      expect(validateCatalog(catalog({ a: decisionModel({ limit: { context: 65536 } }) }))).toEqual(
+        []
+      );
+      expect(validateCatalog(catalog({ a: decisionModel({ limit: { context: 0 } }) }))).toEqual([
+        expect.stringContaining('a.limit.context must be a positive integer'),
+      ]);
+    });
+
+    it('still rejects an empty cost block', () => {
+      expect(validateCatalog(catalog({ a: decisionModel({ cost: {} }) }))).toEqual([
+        expect.stringContaining('needs an input rate'),
+      ]);
+    });
+
+    it('requires the identifying fields', () => {
+      const { open_weights: _openWeights, ...without } = decisionModel();
+      expect(validateCatalog(catalog({ a: without }))).toEqual([
+        expect.stringContaining('a.open_weights is missing'),
       ]);
     });
   });

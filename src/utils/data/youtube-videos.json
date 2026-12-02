@@ -1,0 +1,366 @@
+{
+  "-UJgFoweXis": {
+    "title": "Demo: Glide + Neon [Glide Classic]",
+    "description": "This video covers Glide Classic. GlideOS is the new Glide for building business software with AI. Learn more → https://www.glideapps.com---Demo of a progress...",
+    "uploadDate": "2024-01-26T08:24:39-08:00",
+    "duration": "PT5M12S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/-UJgFoweXis/maxresdefault.jpg"
+  },
+  "2ND1kPBcu8c": {
+    "title": "Adding Postgres databases on Replit with Agent",
+    "description": "Learn how to effortlessly add PostgreSQL databases to your Replit projects using Agent. Perfect for both beginners and experienced developers looking to add ...",
+    "uploadDate": "2024-12-12T14:18:47-08:00",
+    "duration": "PT9M12S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/2ND1kPBcu8c/maxresdefault.jpg"
+  },
+  "3NSc8rZJkec": {
+    "title": "Why Your App Feels Like Slop: Your Agents Need Better Backend Primitives",
+    "description": "Agent-built apps feel like slop when the agent has to stitch together services that weren't designed to work together. Neon gives coding agents five backend ...",
+    "uploadDate": "2026-09-17T12:14:46-07:00",
+    "duration": "PT6M58S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/3NSc8rZJkec/maxresdefault.jpg"
+  },
+  "5JKcsMI-9AU": {
+    "title": "Neon Labs: Running Logical Replication via Migration Assistant",
+    "description": "Recorded from Neon Labs, a home for experimental tools built around Lakebase Postgres: https://labs.neon.com/",
+    "uploadDate": "2026-08-27T07:37:43-07:00",
+    "duration": "PT2M40S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/5JKcsMI-9AU/maxresdefault.jpg"
+  },
+  "6XezQQJGdjI": {
+    "title": "Ship better apps with this CI/CD flow",
+    "description": "Learn to integrate Postgres into your Software Development Life Cycle with Database Branching. We go over creating database branches for preview deployments ...",
+    "uploadDate": "2024-05-09T08:48:53-07:00",
+    "duration": "PT6M57S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/6XezQQJGdjI/maxresdefault.jpg"
+  },
+  "6ogZTOH4GJg": {
+    "title": "How to Prompt an App in Retool",
+    "description": "Update: In June 2026, we launched our React-based AI app building experience, which allows teams to secure their vibe-coded apps. It's now the default way to...",
+    "uploadDate": "2025-10-07T09:28:27-07:00",
+    "duration": "PT6M46S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/6ogZTOH4GJg/maxresdefault.jpg"
+  },
+  "7Yk5_8oJapo": {
+    "title": "Neon Postgres CDC to ClickHouse using PeerDB",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2024-10-02T09:34:14-07:00",
+    "duration": "PT1M44S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/7Yk5_8oJapo/maxresdefault.jpg"
+  },
+  "DSbf_t_VOuM": {
+    "title": "Building Smarter AI Agents: How Faster Iteration Drives Better Results",
+    "description": "AI agents hold incredible potential, but their usefulness depends on the speed and quality of iteration during development. In this session, we'll explore ho...",
+    "uploadDate": "2024-10-24T12:29:22-07:00",
+    "duration": "PT59M52S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/DSbf_t_VOuM/hqdefault.jpg"
+  },
+  "DgdKM5SHG8M": {
+    "title": "Neon Realtime: Live SQL Queries in Postgres (By ElectricSQL Team)",
+    "description": "Neon Realtime lets you subscribe to a standard SQL query and keeps the results live as your data changes, so every connected user sees updates instantly. It'...",
+    "uploadDate": "2026-10-15T08:26:41-07:00",
+    "duration": "PT2M30S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/DgdKM5SHG8M/maxresdefault.jpg"
+  },
+  "IcoOpnAcO1Y": {
+    "title": "Why your preview deployments aren't production like (probably)",
+    "description": "Learn how to create isolated, anonymized copies of your production data for your Postgres database: https://neon.tech/blog/how-to-create-previews-with-anonym...",
+    "uploadDate": "2024-05-28T10:03:36-07:00",
+    "duration": "PT10M53S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/IcoOpnAcO1Y/maxresdefault.jpg"
+  },
+  "KKz4t2zeUC4": {
+    "title": "Email Marketing Tutorial with SMASHSEND *it takes 5 minutes*",
+    "description": "🚀 Grow your business with a 14-day FREE TRIAL of ZooTools: https://zootools.co/invite/jorgeTimestamps: 00:00 intro - What is a transactional email?00:18 Cre...",
+    "uploadDate": "2025-02-17T16:01:49-08:00",
+    "duration": "PT4M22S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/KKz4t2zeUC4/maxresdefault.jpg"
+  },
+  "LktfnIpTnEg": {
+    "title": "How to Connect ChatGPT to Neon via MCP",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2025-09-11T15:45:35-07:00",
+    "duration": "PT1M50S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/LktfnIpTnEg/maxresdefault.jpg"
+  },
+  "MUZrvlObbYQ": {
+    "title": "Event-Driven Architecture is Simpler Than You Think",
+    "description": "In an event-driven architecture, a producer emits an event and moves on, and a broker delivers it to a consumer that does the work in the background. This vi...",
+    "uploadDate": "2026-09-22T08:12:49-07:00",
+    "duration": "PT8M6S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/MUZrvlObbYQ/maxresdefault.jpg"
+  },
+  "NN251KTjAo8": {
+    "title": "Neon Agent Skills",
+    "description": "In this video, we’ll show you how the Neon Skill distills best practices for Neon, helping your AI agent avoid outdated methods and implement the best soluti...",
+    "uploadDate": "2026-04-07T09:48:15-07:00",
+    "duration": "PT4M24S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/NN251KTjAo8/maxresdefault.jpg"
+  },
+  "OKHYUISDYmk": {
+    "title": "TanStack DB with Sync: Real-time UI and Optimistic Updates",
+    "description": "If it weren’t for AI, I bet frontend Twitter would be all over TanStack DB and sync engines in 2025. This is exciting tech! TanStack DB paired with ElectricS...",
+    "uploadDate": "2025-08-06T14:59:25-07:00",
+    "duration": "PT11M9S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/OKHYUISDYmk/maxresdefault.jpg"
+  },
+  "P65x5LBz-7w": {
+    "title": "Aileen: The Open-Source Codegen Agent",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2025-10-29T11:30:24-07:00",
+    "duration": "PT2M42S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/P65x5LBz-7w/maxresdefault.jpg"
+  },
+  "Qh8MeCoUXYc": {
+    "title": "Build a Full-Stack SaaS App in Seconds (Stripe + Neon)",
+    "description": "In this video, we demo how to use the brand new `stripe projects build` command to provision a complete SaaS starter template. This template includes a Neon ...",
+    "uploadDate": "2026-07-15T14:21:06-07:00",
+    "duration": "PT4M6S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Qh8MeCoUXYc/maxresdefault.jpg"
+  },
+  "Qq6wzfopJ38": {
+    "title": "All-Things-Branching",
+    "description": "In this talk, Stas and Raouf discuss Neon's database branching, time travel capabilities for data recovery, and other use cases, including using Neon's API f...",
+    "uploadDate": "2022-12-07T21:48:15-08:00",
+    "duration": "PT45M8S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Qq6wzfopJ38/maxresdefault.jpg"
+  },
+  "RLeBHG_jC3s": {
+    "title": "Postgres 19 Is Out: Everything You Need to Know",
+    "description": "Postgres 19 can rebuild bloated tables while reads and writes continue, adds query plan advice, and makes replication easier to set up. Here's what changed, ...",
+    "uploadDate": "2026-11-19T08:38:28-08:00",
+    "duration": "PT8M48S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/RLeBHG_jC3s/maxresdefault.jpg"
+  },
+  "T4tMM8cfAWs": {
+    "title": "Database Branching with Camelia Smeria, Lead Engineer at Proposales",
+    "description": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+    "uploadDate": "2022-12-06T16:53:07-08:00",
+    "duration": "PT9M11S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/T4tMM8cfAWs/maxresdefault.jpg"
+  },
+  "TTciDAeBfvc": {
+    "title": "What is Glide? | Create Custom Software Without Coding [Glide Classic]",
+    "description": "This video covers Glide Classic. GlideOS is the new Glide for building business software with AI. Learn more → https://www.glideapps.com---Glide Classic make...",
+    "uploadDate": "2023-11-28T08:07:15-08:00",
+    "duration": "PT1M58S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/TTciDAeBfvc/maxresdefault.jpg"
+  },
+  "Tosp_NsWBF4": {
+    "title": "Meet the New Neon Auth: Branchable and Built on Better Auth",
+    "description": "➡️ More about Neon Auth: https://neon.com/blog/neon-auth-branchable-identity-in-your-database➡️ Try Neon at https://neon.tech➡️ Follow us on X: https://twitt...",
+    "uploadDate": "2025-12-16T17:39:37-08:00",
+    "duration": "PT1M13S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Tosp_NsWBF4/maxresdefault.jpg"
+  },
+  "UuHnFlg66Io": {
+    "title": "Getting Started with Database Branching",
+    "description": "Learn how to use Neon database branching to safely test new features without touching your production data. In this video, we show you how to set up an agent...",
+    "uploadDate": "2026-05-19T08:35:17-07:00",
+    "duration": "PT11M13S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/UuHnFlg66Io/maxresdefault.jpg"
+  },
+  "Xm06FnbH_eE": {
+    "title": "How to Make the Most of Neon's Free Plan",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2025-09-03T10:13:12-07:00",
+    "duration": "PT8M11S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Xm06FnbH_eE/maxresdefault.jpg"
+  },
+  "Y2yrUU-Wt7M": {
+    "title": "Neon Codex Plugin",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2026-04-16T14:46:44-07:00",
+    "duration": "PT0M47S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Y2yrUU-Wt7M/maxresdefault.jpg"
+  },
+  "Y_jDxhX_YJ4": {
+    "title": "Build Google Docs style version history with Neon database branching",
+    "description": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+    "uploadDate": "2026-05-03T13:33:05-07:00",
+    "duration": "PT0M37S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Y_jDxhX_YJ4/maxresdefault.jpg"
+  },
+  "YmILrzDwRnA": {
+    "title": "Build Checkpoints For Your Agent Using Neon Snapshots",
+    "description": "One of the top features in Replit and v0 is the ability to roll back to previous versions and keep iterating. If you’re building your own agent, we just ship...",
+    "uploadDate": "2025-09-16T15:38:34-07:00",
+    "duration": "PT4M42S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/YmILrzDwRnA/maxresdefault.jpg"
+  },
+  "ZnxLCOkb_R0": {
+    "title": "Restore a 1,000GB+ Postgres database in 1 second (literally)",
+    "description": "→ Try Neon at https://neon.tech/youtube→ Neon Discord: https://neon.tech/discord→ Follow us on Twitter: https://twitter.com/neondatabase → Star us on GitHub...",
+    "uploadDate": "2024-04-05T17:47:42-07:00",
+    "duration": "PT3M1S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/ZnxLCOkb_R0/maxresdefault.jpg"
+  },
+  "_Gm1YRlbebw": {
+    "title": "Introducing Enterprise AppGen: AI-Assisted Development from Retool",
+    "description": "Meet enterprise AppGen—AI-assisted development built for the enterprise.Announced live at Retool Summit 2025, Retool’s AppGen capabilities let anyone build p...",
+    "uploadDate": "2025-10-07T09:28:45-07:00",
+    "duration": "PT3M2S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/_Gm1YRlbebw/maxresdefault.jpg"
+  },
+  "_ljQguaGv7s": {
+    "title": "Build Real Apps with v0: Adding a Database in Minutes (Neon)",
+    "description": "Learn how to turn your v0 app into a true fullstack app by connecting it to a real database.➡️ Neon docs: https://neon.com/docs/introduction➡️ Time clock app...",
+    "uploadDate": "2026-02-03T11:38:31-08:00",
+    "duration": "PT3M7S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/_ljQguaGv7s/maxresdefault.jpg"
+  },
+  "a1ZEY3W7sOI": {
+    "title": "Copy a 1,000GB+ Postgres database in 1 second (literally)",
+    "description": "Learn how you can instantly create isolated copies of your Postgres database on Neon Instructor: https://twitter.com/thisismahmoud_ | https://www.linkedin.co...",
+    "uploadDate": "2024-02-23T20:24:05-08:00",
+    "duration": "PT7M15S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/a1ZEY3W7sOI/maxresdefault.jpg"
+  },
+  "c-02mR4IlU8": {
+    "title": "Database Branching for Scenario Analysis with Vasu Narayan, Senior Vice President at ketteQ",
+    "description": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+    "uploadDate": "2022-12-06T06:23:09-08:00",
+    "duration": "PT5M49S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/c-02mR4IlU8/maxresdefault.jpg"
+  },
+  "cA46qyzuuhg": {
+    "title": "Import data from Heroku PostgreSQL to Neon in 3min",
+    "description": "Get started with Neon, the Serverless Postgres, for free at https://neon.techYou can find the step-by-step guide at https://neon.tech/docs/how-to-guides/...F...",
+    "uploadDate": "2022-10-28T23:27:53-07:00",
+    "duration": "PT3M4S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/cA46qyzuuhg/maxresdefault.jpg"
+  },
+  "cRCNESCThsU": {
+    "title": "Vecstore - Smart Search Demo",
+    "description": "This is a demo of our smart search APIs in actionCheck it out - vecstore.app",
+    "uploadDate": "2025-07-06T08:24:46-07:00",
+    "duration": "PT0M49S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/cRCNESCThsU/maxresdefault.jpg"
+  },
+  "gBEZ9SYfFDU": {
+    "title": "Deploy TanStack Start in Less Than A Minute",
+    "description": "Can we deploy TanStack Start to Netlify, with a database, in less than a minute! Heck yes!👉 ProNextJS Course: https://pronextjs.dev👉 Don't forget to subscr...",
+    "uploadDate": "2025-06-30T06:17:27-07:00",
+    "duration": "PT4M37S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/gBEZ9SYfFDU/maxresdefault.jpg"
+  },
+  "giOwMptqexk": {
+    "title": "Neon tech - Separation of storage and compute for Postgres - Bojan Seraﬁmov | Percona Live 2022",
+    "description": "In this talk we will introduce Neon - a new serverless fully managed #Postgres which is #opensource and written in Rust.Like👍 Comment💬 Share🔗 Subscribe✅ a...",
+    "uploadDate": "2022-07-25T10:09:13-07:00",
+    "duration": "PT41M19S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/giOwMptqexk/hqdefault.jpg"
+  },
+  "grJKCH6i3Q8": {
+    "title": "neon mcp revised",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2025-07-03T09:02:21-07:00",
+    "duration": "PT4M15S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/grJKCH6i3Q8/maxresdefault.jpg"
+  },
+  "h0VuXnCuQN4": {
+    "title": "Introducing Neon - Nikita Shamgunov I Prisma Day 2022",
+    "description": "This talk was recorded on #PrismaDay | June 16th, 2022.Prisma Day is a community-focused hybrid conference on modern application development and databases.Da...",
+    "uploadDate": "2022-06-24T03:49:16-07:00",
+    "duration": "PT23M49S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/h0VuXnCuQN4/maxresdefault.jpg"
+  },
+  "j44qwpStk7g": {
+    "title": "Manage Your Neon Databases From ChatGPT",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2025-09-11T15:40:30-07:00",
+    "duration": "PT1M34S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/j44qwpStk7g/maxresdefault.jpg"
+  },
+  "j4Vak4J10KU": {
+    "title": "Code-Like Database Branching for Postgres with Neon",
+    "description": "➡️ Try Neon at https://neon.tech/?utm_source=youtube&utm_medium=neon_%20j4Vak4J10KU&utm_campaign=devrel➡️ Follow us on Twitter https://twitter.com/neondataba...",
+    "uploadDate": "2023-12-20T12:52:53-08:00",
+    "duration": "PT8M31S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/j4Vak4J10KU/maxresdefault.jpg"
+  },
+  "j4Wc0DLLgfI": {
+    "title": "neonctl init: Let Cursor handle your Supabase to Neon migration",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2025-11-04T16:56:50-08:00",
+    "duration": "PT3M48S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/j4Wc0DLLgfI/maxresdefault.jpg"
+  },
+  "m3IE6JygT1o": {
+    "title": "Building Sentry's MCP",
+    "description": "Walking through building Sentry's MCP (Model Context Protocol) provider and the current challenges as of April 7th 2025.Pardon the autozoom my real job is no...",
+    "uploadDate": "2025-04-07T17:48:19-07:00",
+    "duration": "PT36M20S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/m3IE6JygT1o/hqdefault.jpg"
+  },
+  "miTUf5NVMU8": {
+    "title": "Data API on Neon: PostgREST-compatible, written in Rust",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2025-10-02T08:23:12-07:00",
+    "duration": "PT3M1S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/miTUf5NVMU8/maxresdefault.jpg"
+  },
+  "nUGmpnuU9jU": {
+    "title": "Postgres 18: Our favorite new feature",
+    "description": "➡️ Try Neon at https://neon.tech➡️ Follow us on Twitter https://twitter.com/neondatabase➡️ Star us on GitHub https://github.com/neondatabase/neon",
+    "uploadDate": "2025-09-24T10:25:12-07:00",
+    "duration": "PT1M34S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/nUGmpnuU9jU/maxresdefault.jpg"
+  },
+  "nq6rOClFpcE": {
+    "title": "Generate a CMS based on your Neon Postgres schema",
+    "description": "Create a complete CMS for your Neon database using Flashboardhttps://www.getflashboard.comYou created your app with Neon PostgreSQL and love having all your ...",
+    "uploadDate": "2025-05-09T18:53:58-07:00",
+    "duration": "PT3M27S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/nq6rOClFpcE/maxresdefault.jpg"
+  },
+  "pCcrDUBhUwA": {
+    "title": "pgvector v0.7 now available on Neon",
+    "description": "This new version adds the following features and enhancements:- New vector types: halfvec and sparsevec- Support for indexing bit type for binary vectors- Su...",
+    "uploadDate": "2024-05-24T09:41:10-07:00",
+    "duration": "PT4M29S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/pCcrDUBhUwA/maxresdefault.jpg"
+  },
+  "s4vIMI9rXeg": {
+    "title": "A Postgres database for Every Vercel Preview Deployment",
+    "description": "Learn how to create a Postgres database for every preview deployment using the Neon integration on VercelIf you have an existing CI pipeline, check out this ...",
+    "uploadDate": "2024-03-15T17:31:32-07:00",
+    "duration": "PT10M20S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/s4vIMI9rXeg/maxresdefault.jpg"
+  },
+  "sBRI4QAZ-oo": {
+    "title": "AWS Amplify Gen 2 Full stack CI/CD with Postgres (SSR, Web Compute,  Auto-detection, SSM)",
+    "description": "Neon Postgres Branch for each Amplify Hosting app branch.⭐ GitHub repo with example Amplify Hosting Build Settings and Bash script: https://github.com/sieger...",
+    "uploadDate": "2024-02-27T04:13:45-08:00",
+    "duration": "PT22M52S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/sBRI4QAZ-oo/maxresdefault.jpg"
+  },
+  "t-e9DUjsDKo": {
+    "title": "Meet Skydive",
+    "description": "Agents that live in the cloud. Skydive agents take on real work across your company, right inside the tools you already run on.Sign up for Skydive: https://w...",
+    "uploadDate": "2026-08-18T14:53:13-07:00",
+    "duration": "PT2M54S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/t-e9DUjsDKo/maxresdefault.jpg"
+  },
+  "vL6TzgFQ-iU": {
+    "title": "Analyze your Neon data with Fabi.ai: Product analytics made easy",
+    "description": "In this tutorial, we show you how to analyze product data (or any data really) that you have in Neon, a serverless Postgres platform, using Fabi's AI Analyst...",
+    "uploadDate": "2025-10-28T20:56:10-07:00",
+    "duration": "PT12M30S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/vL6TzgFQ-iU/hqdefault.jpg"
+  },
+  "xwgdvbpVMG8": {
+    "title": "Every App Needs an MCP Server: Here’s How to Build One",
+    "description": "Every app needs an MCP server so agents can use it on a user's behalf. This tutorial builds one on Neon Functions, secures it with OAuth from Managed Better ...",
+    "uploadDate": "2026-11-16T11:06:24-08:00",
+    "duration": "PT15M28S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/xwgdvbpVMG8/maxresdefault.jpg"
+  },
+  "yJFY-IZY9nk": {
+    "title": "Setting Up Neon Auth with AI: End-to-End Demo",
+    "description": "From prompt to working Neon Auth in minutes. See how AI wires auth into a real app using MCP and shared rules. ➡️ More about Neon Auth: https://neon.com/blog...",
+    "uploadDate": "2025-12-16T17:40:57-08:00",
+    "duration": "PT4M7S",
+    "thumbnailUrl": "https://i.ytimg.com/vi/yJFY-IZY9nk/maxresdefault.jpg"
+  }
+}

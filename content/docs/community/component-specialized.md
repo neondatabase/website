@@ -10,7 +10,7 @@ summary: >-
   copy-paste MDX syntax, live rendering, dependency requirements, and guidance
   on when to choose a simpler alternative.
 enableTableOfContents: true
-updatedOn: '2026-09-17T16:33:54.884Z'
+updatedOn: '2026-12-01T11:30:30.877Z'
 ---
 
 A comprehensive reference for specialized and less commonly used MDX components in Neon documentation. This guide covers components used in specific scenarios, specialized workflows, and edge cases.
@@ -92,15 +92,19 @@ Components for embedding and displaying multimedia content.
 
 ### YoutubeIframe
 
+Set `title` to a descriptive video name for screen readers. Use `start={seconds}` to begin at a specific time. Existing query parameters in `embedId` are preserved.
+
 Embedded YouTube video player.
 
+The component emits schema.org `VideoObject` structured data from `src/utils/data/youtube-videos.json`. Run `npm run update:youtube-videos` after you embed a new video.
+
 ```mdx
-<YoutubeIframe embedId="IcoOpnAcO1Y" />
+<YoutubeIframe embedId="IcoOpnAcO1Y" title="Create anonymized database previews with Neon and Neosync" />
 ```
 
 **Live preview:**
 
-<YoutubeIframe embedId="IcoOpnAcO1Y" />
+<YoutubeIframe embedId="IcoOpnAcO1Y" title="Create anonymized database previews with Neon and Neosync" />
 
 ---
 
@@ -135,9 +139,7 @@ Status indicators for features in different stages:
 <PrivatePreviewEnquire />
 <PublicPreview />
 <FeatureBeta />
-<LRBeta />
 <NewPricing />
-<LRNotice />
 <MigrationAssistant />
 ```
 
@@ -147,9 +149,7 @@ Status indicators for features in different stages:
 <PrivatePreviewEnquire />
 <PublicPreview />
 <FeatureBeta />
-<LRBeta />
 <NewPricing />
-<LRNotice />
 <MigrationAssistant />
 
 ---

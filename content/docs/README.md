@@ -1,10 +1,10 @@
 ---
-updatedOn: '2026-08-26T16:06:50.814Z'
+updatedOn: '2026-11-26T19:22:59.526Z'
 ---
 
 # Docs
 
-Welcome to Neon docs! This folder contains the source code of the [Neon docs](/docs/).
+Welcome to Neon docs! This folder contains the source code of the [Neon docs](/docs).
 
 ## Basic information
 
@@ -25,6 +25,7 @@ Right now Markdown files accept the following fields:
 5. `isDraft` — flag that says the page is not ready yet. It won't appear in production but will appear in the development mode.
 6. `enableTableOfContents` — flag that turns on the display of the outline for the page. The outline gets built out of second and third-level headings ([`h2`, `h3`]), thus appears as two-level nested max.
 7. `ogImage` - the social preview image of the page.
+8. `docType` — overrides the page type listed in `/docs/sitemap.md`. One of `Tutorial`, `How-to`, `Reference`, or `Conceptual`. Set it only when the inferred type is wrong. Invalid values fail the build.
 
 > ⚠️ Please note that the project won't build if at least one of the Markdown files is missing a required field.
 
@@ -260,6 +261,21 @@ You can use fenced code blocks with three backticks (```) on the lines before an
   export default function App() {
     return <div>Hello</div>;
   }
+  ```
+  ````
+
+- `collapse={X-Y}` - hide lines X to Y (inclusive) behind a clickable "N collapsed lines" row that expands them. Separate several ranges with commas. Collapsed lines are still copied by the copy button and stay in the page HTML.
+
+  Example:
+
+  ````md
+  ```js collapse={1-2, 6}
+  import { neon } from '@neondatabase/serverless';
+  const sql = neon(process.env.DATABASE_URL);
+
+  const rows = await sql`SELECT * FROM todos`;
+  console.log(rows);
+  export default rows;
   ```
   ````
 
@@ -532,7 +548,7 @@ To change text in CTA block, you can pass to the component props `title`, `descr
 ## Steps
 
 To display numbered steps, wrap the content with `Steps` component.  
-Steps will be split by `h2` headings.
+Steps will be split by `h2` headings and by `---` thematic breaks. A `---` line starts a new step, so a step can have prose instead of a heading.
 
 ```md
 <Steps>
@@ -597,7 +613,7 @@ Install the required packages for your project.
 <TwoColumnLayout.Block label="Terminal">
 
 ```bash
-npm install @neondatabase/neon-js
+npm install @neon/neon-js
 ```
 
 </TwoColumnLayout.Block>
@@ -758,6 +774,24 @@ Images load lazily by default. For the one image that sits above the fold at the
 Flags can be combined, separated by a space: `'square priority'`. Use `priority` only for a hero image, never for images further down the page.
 
 With this approach, all images on your doc pages will be displayed both on the production and GitHub preview.
+
+### Image with a copyable command
+
+Use `ImageWithCommand` to pair an image with a native text footer and a command readers can copy. Set `width` and `height` to the source image dimensions. The component preserves image zoom and stacks the footer on small screens.
+
+```mdx
+<ImageWithCommand
+  src="/use-cases/full-stack-apps/neon-init-editor.jpg"
+  alt="Setting up Neon in a code editor"
+  width={1416}
+  height={956}
+  description="Try for yourself, start building with Neon now."
+  command="npx neon@latest init"
+  loading="eager"
+/>
+```
+
+The image fields, `description`, and `command` are required. `loading` accepts `lazy` (the default) or `eager`. Use `eager` for an image at the top of the page. The command uses the same `CopyCommand` component as the `QuickPath` setup card. Clicking anywhere on the command strip copies `command` without the displayed `$` prompt.
 
 ## Definition list
 

@@ -10,6 +10,8 @@ const lakebaseFromFirstLineTitleLines = [
 ];
 
 const functionsPageContent = {
+  // Bump when this page's copy changes; shown on the page and in its Markdown version.
+  updatedOn: '2026-10-13',
   backendServices: {
     title: 'Your functions branch with everything else.',
   },
@@ -137,7 +139,7 @@ const functionsPageContent = {
     {
       question: 'Is there a free allowance for Functions?',
       answer:
-        '<p>The Free plan includes 10 active Capacity-Hours, 400 waiting Capacity-Hours, and 1 million invocations per month. Custom domains and triggers are part of Functions and don&apos;t carry a separate charge.</p>',
+        '<p>The Free plan includes 10 active Capacity-Hours, 400 waiting Capacity-Hours, and 1 million invocations per project per month. Custom domains and triggers are part of Functions and don&apos;t carry a separate charge.</p>',
     },
     {
       question: 'Which languages and runtimes do Functions support?',
@@ -153,6 +155,8 @@ const functionsPageContent = {
 };
 
 const aiGatewayPageContent = {
+  // Bump when this page's copy changes; shown on the page and in its Markdown version.
+  updatedOn: '2026-11-17',
   slug: 'ai-gateway',
   pageLabel: 'AI Gateway',
   hero: {
@@ -235,7 +239,7 @@ const aiGatewayPageContent = {
     {
       question: 'Which models can I call?',
       answer:
-        '<p>AI Gateway includes frontier and open-weight models from Anthropic, OpenAI, Google, Meta, Alibaba, Zhipu AI, Moonshot AI, Thinking Machines, and others. The catalog changes as models are added or retired, and availability can vary by region. Check the <a href="/docs/ai-gateway/models#available-models">live model catalog</a> for current models, prices, and supported endpoints.</p>',
+        '<p>AI Gateway includes frontier and open-weight models from Anthropic, OpenAI, Google, Meta, Alibaba, Zhipu AI, Moonshot AI, and others. The catalog changes as models are added or retired, and availability can vary by region. Check the <a href="/docs/ai-gateway/overview#available-models">live model catalog</a> for current models, prices, and supported endpoints.</p>',
     },
     {
       question: 'What is the difference between Neon AI Gateway and Databricks Unity AI Gateway?',
@@ -263,14 +267,14 @@ const aiGatewayPageContent = {
         '<p>For an OpenAI-compatible client, change the base URL and credential. The request and streaming formats stay the same. AI Gateway also provides provider-specific endpoints when you need features from the OpenAI Responses API, Anthropic Messages API, or Gemini API.</p>',
     },
     {
-      question: 'Who can use AI Gateway after GA?',
+      question: 'Which plans can use AI Gateway?',
       answer:
-        '<p>AI Gateway is available on the Neon Launch and Scale plans. Both plans have the same AI Gateway pricing. You need prepaid AI Gateway credits before you can make inference requests. Model access can also depend on region, availability, and any verification required by provider policies.</p>',
+        '<p>AI Gateway is available on every Neon plan, including Free, with the same pricing on every plan. You need prepaid AI Gateway credits before you can make inference requests. On the Free plan, add a payment card to buy credits; you don&apos;t need to upgrade. Any account with prepaid credits can use every model in the catalog, subject to regional availability.</p>',
     },
     {
       question: 'How does AI Gateway pricing work?',
       answer:
-        '<p>Inference is billed per token at the published rate for each model, with no additional Neon markup. One AI Gateway credit equals $1 USD. The minimum credit purchase is $5, and purchased credits are valid for 12 months. Check the <a href="/docs/ai-gateway/models#available-models">model catalog</a> for current per-model rates.</p>',
+        '<p>Inference is billed per token at the published rate for each model, with no additional Neon markup. One AI Gateway credit equals $1 USD. The minimum credit purchase is $5, and purchased credits are valid for 12 months. Check the <a href="/docs/ai-gateway/overview#available-models">model catalog</a> for current per-model rates.</p>',
     },
     {
       question: 'What are the rate limits?',
@@ -280,7 +284,7 @@ const aiGatewayPageContent = {
     {
       question: 'How do I buy and manage credits?',
       answer:
-        '<p>Buy credits from the Billing page in the Neon Console. Credits are added to your AI Gateway balance after payment and accumulate across purchases. You can see your current balance in the Neon Console. Automatic top-ups can add credits when your balance falls below a threshold.</p>',
+        '<p>Buy credits from the Billing page in the Neon Console. Credits are added to your AI Gateway balance after payment and accumulate across purchases. You can see your current balance in the Neon Console. On paid plans, automatic top-ups can add credits when your balance falls below a threshold.</p>',
     },
     {
       question: 'How are credits deducted?',
@@ -300,12 +304,14 @@ const aiGatewayPageContent = {
     {
       question: "Why can't I access a model in the catalog?",
       answer:
-        '<p>Model access can vary by region and account. Proprietary models may require account verification to meet provider requirements. Use the authenticated <code>GET /v1/models</code> endpoint and check for <code>enabled: true</code> to see which models your account can call.</p>',
+        '<p>Models are locked until your organization has prepaid AI Gateway credits and Neon confirms access. Only organization admins can buy credits. A model can also be locked by account verification, the daily spend limit, or an account restriction. Model availability can vary by region, and the catalog changes as models are added or retired. Use the authenticated <code>GET /v1/models</code> endpoint to see the models available to you, and see <a href="/docs/ai-gateway/troubleshooting#some-models-are-restricted-in-the-console">Troubleshooting</a> for what each lock means.</p>',
     },
   ],
 };
 
 const lakebasePageContent = {
+  // Bump when this page's copy changes; shown on the page and in its Markdown version.
+  updatedOn: '2026-09-16',
   slug: 'lakebase',
   pageLabel: 'Lakebase Postgres',
   hero: {

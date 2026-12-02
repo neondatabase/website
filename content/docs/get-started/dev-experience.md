@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/dev-experience
-updatedOn: '2026-09-15T18:26:27.284Z'
+updatedOn: '2026-11-29T23:19:20.702Z'
 ---
 
 The developer experience across Neon is rooted in the lakebase architecture and anchored around four core pillars:
@@ -91,15 +91,19 @@ Storage in Lakebase Postgres is also [history-preserving](/blog/get-page-at-lsn)
 
 **Instant restores**
 
-In Lakebase Postgres, [Instant Restore](/docs/introduction/branch-restore#how-instant-restore-works) allows you to restore your database to a precise point in time in a few clicks or a single API call. Restore operations are near-instant because Lakebase Postgres doesn’t copy data or rebuild the database, it simply re-anchors the database state to a known point in its history.
+In Lakebase Postgres, [Instant Restore](/docs/postgres/backup-restore/branch-restore#how-instant-restore-works) allows you to restore your database to a precise point in time in a few clicks or a single API call. Restore operations are near-instant because Lakebase Postgres doesn’t copy data or rebuild the database, it simply re-anchors the database state to a known point in its history.
 
 **Snapshots as checkpoints**
 
-In addition to continuous history, Lakebase Postgres exposes [snapshots](/docs/guides/backup-restore), explicit checkpoints that capture your database state at a moment in time. Snapshots are useful when you want long-lived restore points independent of the [history window](/docs/introduction/history-window), a known rollback point before a risky change, or versioned checkpoints for environments or [agent workflows](/docs/ai/ai-database-versioning).
+In addition to continuous history, Lakebase Postgres exposes [snapshots](/docs/guides/backup-restore), explicit checkpoints that capture your database state at a moment in time. Snapshots are useful when you want long-lived restore points independent of the [history window](/docs/postgres/backup-restore/history-window), a known rollback point before a risky change, or versioned checkpoints for environments or [agent workflows](/docs/ai/ai-database-versioning).
 
 **What this means for DX**
 
 When your database keeps a complete, accessible record of its past, developers can work with a fundamentally different mindset: mistakes are reversible. They iterate more confidently, knowing that mistakes can be undone quickly and precisely.
+
+### Realtime live data
+
+Lakebase Postgres builds live data into the database itself. With [Realtime](/docs/realtime/overview), you can subscribe to any SQL query and sync it into the client for end-to-end reactive DX.
 
 ## Workflows
 

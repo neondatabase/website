@@ -10,6 +10,7 @@ summary: >-
 redirectFrom:
   - /docs/introduction/spending-limit
 enableTableOfContents: true
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
 <InfoBlock>
@@ -17,7 +18,7 @@ enableTableOfContents: true
 <p>What spending notifications do</p>
 <p>Who can set them up</p>
 <p>How to enable, edit, and disable notifications in the Console</p>
-<p>How to manage notification thresholds with the Neon Management API</p>
+<p>How to manage notification thresholds with the Neon CLI or Management API</p>
 <p>What happens when the threshold is reached</p>
 </DocsList>
 
@@ -25,7 +26,7 @@ enableTableOfContents: true
 <a href="/docs/introduction/manage-billing">Manage billing</a>
 <a href="/docs/introduction/monitor-usage">Monitor billing and usage</a>
 <a href="/docs/introduction/cost-optimization">Cost optimization</a>
-<a href="/docs/manage/api-keys#create-an-api-key">Neon API keys</a>
+<a href="/docs/manage/api-keys#create-a-personal-api-key">Neon API keys</a>
 </DocsList>
 </InfoBlock>
 
@@ -33,7 +34,7 @@ enableTableOfContents: true
 
 Spending notifications help you keep track of your organization's Neon spending. When charges approach the threshold you set, organization admins receive email alerts so they can take action before the bill grows further.
 
-Spending notifications are available on the Launch and Scale plans. You can manage them from the **Billing** page in the Neon Console or with the [Neon Management API](#manage-spending-notifications-with-the-neon-api).
+Spending notifications are available on the Launch and Scale plans. You can manage them from the **Billing** page in the Neon Console, with the [Neon CLI](#manage-spending-notifications-with-the-neon-cli), or with the [Neon Management API](#manage-spending-notifications-with-the-neon-api).
 
 <Admonition type="comingSoon" title="Automatic project suspension">
 Currently, email alerts are the only available action. Automatic project suspension is coming soon: when the threshold is reached, projects' computes will pause until you raise the threshold or the next monthly billing period begins.
@@ -94,13 +95,23 @@ Spending notifications only send alerts; they don't stop usage. If you need Neon
 A spending notification threshold applies to the organization's total monthly Neon charges across all projects in that organization. If you belong to multiple organizations, set a separate threshold for each.
 </Admonition>
 
+## Manage spending notifications with the Neon CLI
+
+The [`neon orgs spending-limit`](/docs/cli/orgs#spending-limit) commands read, set, and remove the threshold in US dollars. The CLI converts the amount to cents for you:
+
+```bash
+neon orgs spending-limit get --org-id <org_id>
+neon orgs spending-limit set 500 --org-id <org_id>
+neon orgs spending-limit delete --org-id <org_id>
+```
+
 ## Manage spending notifications with the Neon API
 
 You can manage spending notifications through the Management API at:
 
 `https://console.neon.tech/api/v2/organizations/{org_id}/billing/spending_limit`
 
-Replace `{org_id}` with your organization ID (see [Finding your org_id](/docs/manage/orgs-api#finding-your-org_id)). Authenticate with a [personal API key](/docs/manage/api-keys#create-an-api-key) or another allowed credential for the Management API.
+Replace `{org_id}` with your organization ID (see [Finding your org_id](/docs/manage/orgs-api#finding-your-org_id)). Authenticate with a [personal API key](/docs/manage/api-keys#create-a-personal-api-key) or another allowed credential for the Management API.
 
 | Action                      | Method                                                                                                                  | Who can use it                                               |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |

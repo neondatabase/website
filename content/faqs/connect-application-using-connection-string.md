@@ -3,15 +3,15 @@ title: 'How do I connect my application to my Neon database using the connection
 subtitle: 'Read DATABASE_URL from your environment and pass it to a Postgres driver.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-09-23T21:00:25.204Z'
+updatedOn: '2026-11-21T16:25:19.720Z'
 isDraft: false
 redirectFrom: []
 previousLink:
   title: 'Which cloud Postgres services scale down to zero automatically without losing any data?'
   slug: cloud-postgres-services-scale-zero-data
 nextLink:
-  title: 'How do I create a new database in my Neon project?'
-  slug: create-new-database-neon-project
+  title: 'How do I connect a custom MCP server to ChatGPT?'
+  slug: connect-custom-mcp-server-chatgpt
 ---
 
 Click **Connect** in the Neon Console to open the **Connect to your branch** modal and copy the connection string ([docs](/docs/connect/connect-from-any-app)). Save it as an environment variable (usually `DATABASE_URL`) and pass it to a Postgres driver in your code. Lakebase Postgres speaks the standard Postgres wire protocol, so standard clients and ORMs work: `pg`, `psycopg2`, `psql`, Prisma, Drizzle, SQLAlchemy, and others. For serverless and edge runtimes, the [Neon serverless driver](/docs/serverless/serverless-driver) connects over HTTP or WebSockets instead of TCP.
@@ -71,7 +71,7 @@ For Prisma, Drizzle, SQLAlchemy, and other ORMs, see the [framework guides](/doc
 Each connection string comes in two forms:
 
 - **Pooled** (hostname has `-pooler`): routes through PgBouncer in transaction mode and accepts up to 10,000 client connections per compute. Use it for serverless functions, web apps, and other high-concurrency clients.
-- **Direct**: connects straight to Postgres. Use it for migrations, `pg_dump`, `LISTEN`/`NOTIFY`, logical replication, and other session-level features. The `max_connections` limit for direct connections depends on compute size, from 104 at 0.25 CU to 4,000 at 9 CU and above.
+- **Direct**: connects straight to Postgres. Use it for migrations, `pg_dump`, `LISTEN`/`NOTIFY`, logical replication, and other session-level features. The `max_connections` limit for direct connections depends on compute size, from 112 at 0.25 CU to 4,000 at 9 CU and above.
 
 The **Connection pooling** toggle in the modal switches between them, and pooled is the default. A common setup is `DATABASE_URL` for the pooled string and a second variable, such as `DIRECT_URL`, for the direct string that migrations use. See [Connection pooling](/docs/connect/connection-pooling) for when to use which.
 

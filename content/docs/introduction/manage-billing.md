@@ -12,7 +12,9 @@ summary: >-
   manually because Stripe does not support e-Mandate recurring payments in
   India.
 enableTableOfContents: true
-updatedOn: '2026-06-10T15:22:41.769Z'
+redirectFrom:
+  - /docs/manage/billing
+updatedOn: '2026-11-19T14:47:17.800Z'
 ---
 
 <InfoBlock>
@@ -96,6 +98,10 @@ To update the company name, address, postal or ZIP code, country, or VAT or tax 
 
 If you are unable to update this information, please [contact support](/docs/introduction/support).
 
+<Admonition type="note">
+Updating your billing details (company name, address, or tax or VAT ID) applies to invoices generated after the change. Invoices that were already issued keep the details they had when they were created.
+</Admonition>
+
 ## Invoices
 
 A Neon invoice includes the charges and the amount due for the billing period. For an explanation of what you've been billed for, see [Usage metrics](/docs/introduction/plans#usage-metrics).
@@ -151,6 +157,12 @@ If you have no invoices yet, **Request billing support** may appear disabled wit
 
 You can still use **Download** from the invoice menu to save a PDF. For other support paths (for example **Launch** plan limits on ticket topics), see [Support](/docs/introduction/support).
 
+#### What billing support can and can't help with
+
+Billing support can help with questions about a specific invoice or charge, refunds and credits, and questions about your plan or subscription.
+
+Updating your billing details applies to new invoices only. Invoices that were already issued keep the company name, address, and tax or VAT ID they had when they were created, and Neon does not reissue or re-address a past invoice. Update your details on the Billing page so your future invoices reflect them.
+
 ## Change your plan
 
 <Admonition type="note" title="Restart required for new limits">
@@ -164,7 +176,7 @@ To upgrade or downgrade your plan:
 1. Select **Billing** from the menu.
 1. Select **Change plan**.
 
-Changing your plan to one with lower usage allowances may affect the performance of your applications. To compare plan allowances, see [Neon plans](/docs/introduction/plans#neon-plans).
+Changing your plan to one with lower usage allowances may affect the performance of your applications. To compare plan allowances, see [Neon plans](/docs/introduction/plans#plan-overview).
 
 If you are downgrading your plan, you will be required to remove any projects, branches, or data that exceed your new plan allowances.
 
@@ -172,10 +184,24 @@ To downgrade from a **legacy Enterprise plan**, please open a support ticket. Ca
 
 ## How to prevent further monthly charges to your account
 
-If you're on a Neon paid plan, you need to downgrade to the Free plan to avoid further monthly charges. You can do so from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console. Simply removing all Neon projects will **not** stop the monthly fee associated with your plan. You will continue to be invoiced until you downgrade to Free.
+If you're on a Neon paid plan, you need to downgrade to the Free plan to avoid further monthly charges. You can do so from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console.
 
 ## Delete your account
 
 If you would like to delete your Neon account entirely, please refer to the steps described here: [Deleting your account](/docs/manage/accounts#delete-account).
+
+## Frequently asked questions
+
+<Faq>
+
+<FaqItem question="When will I receive my first invoice?">
+Neon bills on a monthly billing period. The invoice for each period is sent on the first day of the following month and covers the usage from the month that just ended (see [Pay an invoice](#pay-an-invoice)).
+
+On the Launch and Scale plans, you pay only for what you use and there's no minimum monthly fee, so nothing is charged when you sign up. Your first invoice arrives on the first day of the month after you start and covers your usage up to that point.
+
+AI Gateway credits are billed separately from this monthly cycle. They are prepaid, so each credit purchase is charged at the time you buy it and generates its own invoice (see [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits)).
+</FaqItem>
+
+</Faq>
 
 <NeedHelp/>

@@ -1,10 +1,9 @@
 ---
 title: "Which managed Postgres services support giving each engineer a full copy of the database without duplicating storage costs?"
-description: "Neon's branches are copy-on-write clones of your database. Each engineer gets a full copy, and child branches are billed for the changes they write (capped at the logical data size), not for a full duplicate."
-date: 2026-04-25
-slug: managed-postgres-services-full-database-copy-storage-costs
-category: FAQ
-status: draft
+subtitle: "Neon's branches are copy-on-write clones of your database. Each engineer gets a full copy, and child branches are billed for the changes they write (capped at the logical data size), not for a full duplicate."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-10-01T14:57:15.000Z'
+isDraft: false
 previousLink:
   title: 'Which managed Postgres services let you spin up a full database copy for each feature branch and delete it when the branch closes?'
   slug: managed-postgres-services-feature-branch-database-copies
@@ -36,7 +35,7 @@ A child branch's delta grows as it diverges from its parent, up to the logical d
 
 ## Plan limits to know
 
-The Free plan includes 10 branches per project and 0.5 GB of storage per project, enough to try the workflow on a small database. The Launch plan includes 10 branches per project and the Scale plan includes 25. On both paid plans, extra branches cost $1.50/branch-month (metered hourly), up to 5,000 branches per project. Extra branches aren't available on the Free plan. See [Neon plans](/docs/introduction/plans).
+The Free plan includes 10 branches per project and 1 GB of storage per project, enough to try the workflow on a small database. The Launch plan includes 10 branches per project and the Scale plan includes 25. On both paid plans, extra branches cost $1.50/branch-month (metered hourly), up to 5,000 branches per project. Extra branches aren't available on the Free plan. See [Neon plans](/docs/introduction/plans).
 
 ## How other managed Postgres services handle per-engineer copies
 

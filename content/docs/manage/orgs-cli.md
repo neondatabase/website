@@ -7,7 +7,7 @@ summary: >-
   repeating `--org-id` on every command, set a persistent org context with
   `set-context`.
 enableTableOfContents: true
-updatedOn: '2026-09-08T15:58:09.171Z'
+updatedOn: '2026-11-28T16:14:49.508Z'
 ---
 
 Neon's CLI provides an expanding set of commands to manage your organizations.
@@ -29,14 +29,32 @@ Example:
 ```bash
 neon orgs list
 Organizations
-┌────────────────────────┬──────────────────┐
-│ Id                     │ Name             │
-├────────────────────────┼──────────────────┤
-│ org-ocean-art-12345678 │ Example Org      │
-└────────────────────────┴──────────────────┘
+ID                      Name         Plan
+org-ocean-art-12345678  Example Org  Launch
 ```
 
 See [Orgs - CLI](/docs/cli/orgs) to learn more.
+
+## Manage members and invitations
+
+The `neon orgs members` commands list, inspect, update, and remove the members of an organization, and `neon orgs invitations` lists and sends invitations. Changing a role or removing a member requires an organization Admin. Organization API keys can't send invitations, so use a personal API key.
+
+```bash
+neon orgs members list --org-id org-xxxx-xxxx
+neon orgs invitations create --email dana@example.com --role editor --org-id org-xxxx-xxxx
+```
+
+See [Orgs - CLI](/docs/cli/orgs#members) to learn more.
+
+## Manage spending notifications
+
+The `neon orgs spending-limit` commands get, set, and delete the organization's monthly [spending notification](/docs/introduction/spending-notifications) threshold, in US dollars. Despite the command name, this isn't a cap: Neon emails your organization's admins at 80% and 100% of the threshold, and your computes keep running. Setting or deleting the threshold requires an organization Admin, and the commands are available on the Launch and Scale plans:
+
+```bash
+neon orgs spending-limit set 500 --org-id org-xxxx-xxxx
+```
+
+See [Orgs - CLI](/docs/cli/orgs#spending-limit) to learn more.
 
 ## Manage projects within an Organization
 
@@ -47,15 +65,10 @@ Example: Listing all projects in an organization:
 ```bash
 neon projects list --org-id org-xxxx-xxxx
 Projects
-┌───────────────────────────┬───────────────────────────┬────────────────────┬──────────────────────┐
-│ Id                        │ Name                      │ Region Id          │ Created At           │
-├───────────────────────────┼───────────────────────────┼────────────────────┼──────────────────────┤
-│ bright-moon-12345678      │ dev-backend-api           │ aws-us-east-2      │ 2024-07-26T11:43:37Z │
-├───────────────────────────┼───────────────────────────┼────────────────────┼──────────────────────┤
-│ silent-forest-87654321    │ test-integration-service  │ aws-eu-central-1   │ 2024-05-30T22:14:49Z │
-├───────────────────────────┼───────────────────────────┼────────────────────┼──────────────────────┤
-│ crystal-stream-23456789   │ staging-web-app           │ aws-us-east-2      │ 2024-05-17T13:47:35Z │
-└───────────────────────────┴───────────────────────────┴────────────────────┴──────────────────────┘
+ID                       Name                      Region ID         Created At
+bright-moon-12345678     dev-backend-api           aws-us-east-2     2026-07-26T11:43:37Z
+silent-forest-87654321   test-integration-service  aws-eu-central-1  2026-05-30T22:14:49Z
+crystal-stream-23456789  staging-web-app           aws-us-east-2     2026-05-17T13:47:35Z
 ```
 
 You can include the `org-id` to apply the following subcommands specifically to your organization:
@@ -87,4 +100,4 @@ The [API key's permissions](/docs/manage/api-keys#types-of-api-keys) determine w
 
 To simplify your workflow, the Neon CLI `set-context` command supports setting an organization context. This means you don't have to specify an organization ID every time you run a CLI command.
 
-Sees [set-context - CLI](/docs/cli/set-context) to learn more.
+See [set-context - CLI](/docs/cli/set-context) to learn more.

@@ -2,8 +2,9 @@
 title: Manage roles
 summary: >-
   Postgres roles in Neon are branch-scoped, with a limit of 500 roles per
-  branch. Roles created via the Console, CLI, or API automatically receive
-  neon_superuser membership (CREATEDB, CREATEROLE, BYPASSRLS, REPLICATION).
+  branch. Roles created via the Console or API, or with the CLI by default,
+  automatically receive neon_superuser membership (CREATEDB, CREATEROLE,
+  BYPASSRLS, REPLICATION).
   Roles created with SQL receive only basic public schema privileges and must
   be granted permissions explicitly. Use this page to create, delete, list,
   and reset passwords for roles using the Console, CLI, API, or SQL.
@@ -11,18 +12,24 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/manage/users
-updatedOn: '2026-09-25T09:40:59.046Z'
+  - /docs/introduction/roles
+  - /docs/postgresql/postgres-roles
+updatedOn: '2026-12-01T22:52:39.079Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
 
-Your Postgres role and roles created in the Neon Console, API, and CLI are granted membership in the [neon_superuser](#the-neonsuperuser-role) role. Roles created with SQL from clients like [psql](/docs/connect/query-with-psql-editor), [pgAdmin](https://www.pgadmin.org/), or the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) are only granted the basic [public schema privileges](/docs/manage/database-access#public-schema-privileges) granted to newly created roles in a standalone Postgres installation. These users must be selectively granted permissions for each database object. For more information, see [Manage database access](/docs/manage/database-access).
+Your Postgres role and roles created in the Neon Console or API are granted membership in the [neon_superuser](#the-neonsuperuser-role) role, and so are roles created with `neon roles create` unless you pass `--access`. Roles created with SQL from clients like [psql](/docs/connect/query-with-psql-editor), [pgAdmin](https://www.pgadmin.org/), or the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) are only granted the basic [public schema privileges](/docs/manage/database-access#public-schema-privileges) granted to newly created roles in a standalone Postgres installation. These users must be selectively granted permissions for each database object. For more information, see [Manage database access](/docs/manage/database-access).
 
 <Admonition type="note">
 Neon is a managed Postgres service, so you cannot access the host operating system, and you can't connect using the Postgres `superuser` account like you can in a standalone Postgres installation.
 </Admonition>
 
-You can create roles in a project's default branch or child branches. Neon enforces a limit of 500 roles per branch.
+<Callout title="Which method should I use?">
+Roles you create in the Neon Console or API are administrator roles with [neon_superuser](#the-neonsuperuser-role) privileges, and so are roles from `neon roles create` by default. For a read-only or read-write role on one database, pass `--access read_only` or `--access read_write` to [`neon roles create`](/docs/cli/roles#create). For any other set of privileges, [use SQL](#manage-roles-with-sql) and grant only the privileges the role needs.
+</Callout>
+
+You can create roles in a project's default branch or child branches. Neon enforces a limit of 500 roles per branch. Internal roles that Neon manages, such as `neon_service`, don't count toward this limit.
 
 In Neon, roles belong to a branch, which could be your production branch or a child branch. When you create a child branch, roles in the parent branch are duplicated in the child branch. For example, if role `alex` exists in the parent branch, role `alex` is copied to the child branch when the child branch is created. The only time this does not occur is when you create a branch that only includes data up to a particular point in time. If the role was created in the parent branch after that point in time, it is not duplicated in the child branch.
 
@@ -33,11 +40,11 @@ Neon supports creating and managing roles from the following interfaces:
 
 ## The neon_superuser role
 
-Roles created in the Neon Console, CLI, or API, including the role created with a Neon project, are granted membership in the `neon_superuser` role. Users cannot login as `neon_superuser`, but they inherit the privileges assigned to this role. The privileges and predefined role memberships granted to `neon_superuser` include:
+Roles created in the Neon Console or API, roles created with `neon roles create` unless you pass `--access`, and the role created with a Neon project are granted membership in the `neon_superuser` role. Users can't log in as `neon_superuser`, but they inherit the privileges assigned to this role. The privileges and predefined role memberships granted to `neon_superuser` include:
 
 - `CREATEDB`: Provides the ability to create databases.
 - `CREATEROLE`: Provides the ability to create new roles (which also means it can alter and drop roles).
-- `BYPASSRLS`: Provides the ability to bypass row-level security (RLS) policies. This attribute is only included in `neon_superuser` roles in projects created after the [August 15, 2023 release](/docs/changelog/2023-08-15-storage-and-compute).
+- `BYPASSRLS`: Provides the ability to bypass row-level security (RLS) policies. This attribute is only included in `neon_superuser` roles in projects created after the [August 15, 2023 release](/docs/changelog/2023-08-15).
 - `NOLOGIN`: The role cannot be used to log in to the Postgres server. Neon is a managed Postgres service, so you cannot access the host operating system directly.
 - `pg_read_all_data`: A predefined Postgres role provides the ability to read all data (tables, views, sequences), as if having `SELECT` rights on those objects, and `USAGE` rights on all schemas.
 - `pg_write_all_data`: A predefined Postgres role that provides the ability to write all data (tables, views, sequences), as if having `INSERT`, `UPDATE`, and `DELETE` rights on those objects, and `USAGE` rights on all schemas.
@@ -52,17 +59,19 @@ Roles created in the Neon Console, CLI, or API, including the role created with 
 - `GRANT ALL ON SEQUENCES` and `WITH GRANT OPTION` on the `public` schema.
 - `CREATE EVENT TRIGGER`, `ALTER EVENT TRIGGER`, `DROP EVENT TRIGGER`. The `ALTER EVENT TRIGGER` command does not allow changing the function associated with the event trigger.
 
-You can think of roles with `neon_superuser` privileges as administrator roles. If you require roles with limited privileges, such as a read-only role, you can create those roles from an SQL client. For more information, see [Manage database access](/docs/manage/database-access).
+You can think of roles with `neon_superuser` privileges as administrator roles. If you require roles with limited privileges, such as a read-only role, you can create those roles from an SQL client, or create a read-only or read-write role with [`neon roles create --access`](/docs/cli/roles#create). For more information, see [Manage database access](/docs/manage/database-access).
 
 <Admonition type="note">
-Creating a database with the `neon_superuser` role, altering a database to have owner `neon_superuser`, and altering the `neon_superuser role` itself are _not_ permitted. This `NOLOGIN` role is not intended to be used directly or modified.
+Creating a database with the `neon_superuser` role, altering a database to have owner `neon_superuser`, and altering the `neon_superuser` role itself are _not_ permitted. This `NOLOGIN` role is not intended to be used directly or modified.
+
+Roles with `neon_superuser` privileges also can't grant or revoke `EXECUTE` on built-in `pg_catalog` functions. See [Built-in function privileges](/docs/manage/database-access#built-in-function-privileges).
 </Admonition>
 
 You may also see internal roles Neon uses to operate your project, such as `neon_service`. They act on your behalf (which is why they can appear with `neon_superuser` membership); their credentials are managed by Neon, and they are not intended for you to use or modify.
 
 ## Manage roles
 
-You can create, list, delete, and reset passwords for roles using the Neon Console, CLI, or API. Roles created through any of these interfaces are granted membership in the [neon_superuser](#the-neonsuperuser-role) role. To create roles with limited privileges, use [SQL](#manage-roles-with-sql).
+You can create, list, delete, and reset passwords for roles using the Neon Console, CLI, or API. Roles created in the Console or API are granted membership in the [neon_superuser](#the-neonsuperuser-role) role, and so are roles from `neon roles create` unless you pass `--access`. To create roles with limited privileges, pass `--access read_only` or `--access read_write` to the CLI, or use [SQL](#manage-roles-with-sql).
 
 ### Create a role
 
@@ -82,10 +91,16 @@ You can create, list, delete, and reset passwords for roles using the Neon Conso
 
 <TabItem>
 
-Create a role with [`neon roles create`](/docs/cli/roles#create). Pass `--no-login` to create a `NOLOGIN` role:
+Create a role with [`neon roles create`](/docs/cli/roles#create). Pass `--no-login` to create a passwordless role:
 
 ```bash
 neon roles create --name alex
+```
+
+By default, the role joins `neon_superuser`. Pass `--access read_only` or `--access read_write` to create a role scoped to one database's tables instead:
+
+```bash
+neon roles create --name reporting --access read_only
 ```
 
 </TabItem>
@@ -114,24 +129,24 @@ For attribute definitions, find the [Create role](/docs/reference/api/branches/c
 ```json
 {
   "role": {
-    "branch_id": "br-morning-meadow-afu2s1jl",
+    "branch_id": "br-morning-meadow-123456",
     "name": "alex",
     "password": "npg_A9xYoejTz6iQ",
     "protected": false,
-    "created_at": "2025-08-04T07:47:05Z",
-    "updated_at": "2025-08-04T07:47:05Z"
+    "created_at": "2026-08-04T07:47:05Z",
+    "updated_at": "2026-08-04T07:47:05Z"
   },
   "operations": [
     {
       "id": "9c61fc28-c89e-4b25-ad5c-8777742e66a3",
       "project_id": "dry-heart-13671059",
-      "branch_id": "br-morning-meadow-afu2s1jl",
-      "endpoint_id": "ep-holy-heart-afbmgcfx",
+      "branch_id": "br-morning-meadow-123456",
+      "endpoint_id": "ep-holy-heart-123456",
       "action": "apply_config",
       "status": "running",
       "failures_count": 0,
-      "created_at": "2025-08-04T07:47:05Z",
-      "updated_at": "2025-08-04T07:47:05Z",
+      "created_at": "2026-08-04T07:47:05Z",
+      "updated_at": "2026-08-04T07:47:05Z",
       "total_duration_ms": 0
     }
   ]
@@ -145,7 +160,7 @@ For attribute definitions, find the [Create role](/docs/reference/api/branches/c
 </Tabs>
 
 <Admonition type="note">
-Role names cannot exceed 63 characters, and some names are not permitted. See [Reserved role names](#reserved-role-names).
+Role names can't exceed 63 bytes, and some names aren't permitted. See [Reserved role names](#reserved-role-names).
 </Admonition>
 
 ### List roles
@@ -167,13 +182,10 @@ neon roles list
 ```
 
 ```text filename="Output"
-┌────────┬──────────────────────┐
-│ Name   │ Created At           │
-├────────┼──────────────────────┤
-│ daniel │ 2023-06-19T18:27:19Z │
-├────────┼──────────────────────┤
-│ alex   │ 2023-07-13T06:42:55Z │
-└────────┴──────────────────────┘
+Roles on main
+Name          Created At
+neondb_owner  2026-06-19T18:27:19Z
+alex          2026-07-13T06:42:55Z
 ```
 
 </TabItem>
@@ -197,18 +209,18 @@ For attribute definitions, find the [List roles](/docs/reference/api/branches/li
 {
   "roles": [
     {
-      "branch_id": "br-morning-meadow-afu2s1jl",
-      "name": "daniel",
+      "branch_id": "br-morning-meadow-123456",
+      "name": "neondb_owner",
       "protected": false,
-      "created_at": "2023-07-09T17:01:34Z",
-      "updated_at": "2023-07-09T17:01:34Z"
+      "created_at": "2026-07-09T17:01:34Z",
+      "updated_at": "2026-07-09T17:01:34Z"
     },
     {
-      "branch_id": "br-morning-meadow-afu2s1jl",
+      "branch_id": "br-morning-meadow-123456",
       "name": "alex",
       "protected": false,
-      "created_at": "2023-07-13T06:42:55Z",
-      "updated_at": "2023-07-13T14:48:29Z"
+      "created_at": "2026-07-13T06:42:55Z",
+      "updated_at": "2026-07-13T14:48:29Z"
     }
   ]
 }
@@ -266,23 +278,23 @@ For attribute definitions, find the [Delete role](/docs/reference/api/branches/d
 ```json
 {
   "role": {
-    "branch_id": "br-morning-meadow-afu2s1jl",
+    "branch_id": "br-morning-meadow-123456",
     "name": "alex",
     "protected": false,
-    "created_at": "2025-08-04T07:47:05Z",
-    "updated_at": "2025-08-04T07:51:10Z"
+    "created_at": "2026-08-04T07:47:05Z",
+    "updated_at": "2026-08-04T07:51:10Z"
   },
   "operations": [
     {
       "id": "722b9f9b-c50e-424c-845e-78b38151b82f",
       "project_id": "dry-heart-13671059",
-      "branch_id": "br-morning-meadow-afu2s1jl",
-      "endpoint_id": "ep-holy-heart-afbmgcfx",
+      "branch_id": "br-morning-meadow-123456",
+      "endpoint_id": "ep-holy-heart-123456",
       "action": "apply_config",
       "status": "running",
       "failures_count": 0,
-      "created_at": "2025-08-04T07:53:22Z",
-      "updated_at": "2025-08-04T07:53:22Z",
+      "created_at": "2026-08-04T07:53:22Z",
+      "updated_at": "2026-08-04T07:53:22Z",
       "total_duration_ms": 0
     }
   ]
@@ -295,11 +307,47 @@ For attribute definitions, find the [Delete role](/docs/reference/api/branches/d
 
 </Tabs>
 
+### Get a role's password
+
+To see the password for an existing role, use the Console, CLI, or API.
+
+<Tabs labels={["Console", "CLI", "API"]}>
+
+<TabItem>
+
+Click **Connect** on your project dashboard, select the branch, database, and role, and copy the connection string. The password is included in the connection string.
+
+</TabItem>
+
+<TabItem>
+
+Get a connection string that includes the role's password with [`neon connection-string`](/docs/cli/connection-string):
+
+```bash
+neon connection-string --role-name alex
+```
+
+</TabItem>
+
+<TabItem>
+
+Get a role's password with the [Reveal role password](/docs/reference/api/branches/get-project-branch-role-password) endpoint:
+
+```bash
+curl 'https://console.neon.tech/api/v2/projects/dry-heart-13671059/branches/br-morning-meadow-afu2s1jl/roles/alex/reveal_password' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer $NEON_API_KEY" | jq
+```
+
+</TabItem>
+
+</Tabs>
+
 ### Reset a password
 
-You can reset a role's password from the Neon Console or API. There's no CLI command for this operation. Resetting in the Console sets a generated password; to set your own value, use [SQL](#manage-roles-with-sql).
+You can reset a role's password from the Neon Console, CLI, or API. Resetting sets a generated password; to set your own value, use [SQL](#manage-roles-with-sql).
 
-<Tabs labels={["Console", "API"]}>
+<Tabs labels={["Console", "CLI", "API"]}>
 
 <TabItem>
 
@@ -309,6 +357,16 @@ You can reset a role's password from the Neon Console or API. There's no CLI com
 4. Under **Postgres database**, select **Roles**.
 5. Select **Reset password** from the role menu.
 6. On the **Reset password** modal, click **Reset**. A reset password modal is displayed with your new password.
+
+</TabItem>
+
+<TabItem>
+
+Reset a role's password with [`neon roles reset-password`](/docs/cli/roles#reset-password). It prints the new password and waits until the compute applies it:
+
+```bash
+neon roles reset-password alex
+```
 
 </TabItem>
 
@@ -331,24 +389,24 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 ```json
 {
   "role": {
-    "branch_id": "br-morning-meadow-afu2s1jl",
+    "branch_id": "br-morning-meadow-123456",
     "name": "alex",
     "password": "npg_iDKnwMW7bUg5",
     "protected": false,
-    "created_at": "2025-08-04T07:47:05Z",
-    "updated_at": "2025-08-04T07:51:10Z"
+    "created_at": "2026-08-04T07:47:05Z",
+    "updated_at": "2026-08-04T07:51:10Z"
   },
   "operations": [
     {
       "id": "23b3db33-d36a-45bf-9fda-0e73b5b272e5",
       "project_id": "dry-heart-13671059",
-      "branch_id": "br-morning-meadow-afu2s1jl",
-      "endpoint_id": "ep-holy-heart-afbmgcfx",
+      "branch_id": "br-morning-meadow-123456",
+      "endpoint_id": "ep-holy-heart-123456",
       "action": "apply_config",
       "status": "running",
       "failures_count": 0,
-      "created_at": "2025-08-04T07:51:10Z",
-      "updated_at": "2025-08-04T07:51:10Z",
+      "created_at": "2026-08-04T07:51:10Z",
+      "updated_at": "2026-08-04T07:51:10Z",
       "total_duration_ms": 0
     }
   ]
@@ -365,7 +423,7 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 Resetting a password in the Neon Console resets the password to a generated value. To set your own password value, you can reset the password using the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or an SQL client like [psql](/docs/connect/query-with-psql-editor) with the following syntax:
 
 ```sql
-ALTER USER user_name WITH PASSWORD 'new_password';
+ALTER ROLE role_name WITH PASSWORD 'new_password';
 ```
 
 For password requirements, see [Manage roles with SQL](/docs/manage/roles#manage-roles-with-sql).
@@ -375,9 +433,27 @@ A password reset takes effect immediately. The old password stops working on the
 
 Resetting a password is also how you rotate the credential behind a connection string. To rotate after a leak or as routine security practice, see [Rotate credentials](/docs/security/security-overview#rotate-credentials).
 
+### Set a first password on a role created with SQL
+
+A role created with SQL without a password, such as `CREATE ROLE app_user LOGIN` or a `NOLOGIN` role, has no password, and the Console, CLI, and API can't reset it:
+
+```txt
+ERROR: cannot update password for role without password
+```
+
+Set a first password with SQL, then reset it from the Console, CLI, or API:
+
+```sql
+ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
+```
+
+Setting or resetting a password doesn't change the role's other attributes. A `NOLOGIN` role stays `NOLOGIN`, and its memberships and grants stay as they were.
+
+The [Query performance](/docs/introduction/monitor-query-performance) view is built on `pg_stat_statements`, which records the text of `ALTER ROLE ... PASSWORD`, including the password you typed. A reset from the Console, CLI, or API applies the new password as a SCRAM verifier, so the plaintext password never appears there. To keep the password a role actually uses out of the statement history, set a temporary password with SQL, then reset it from the Console, CLI, or API. The [SQL Editor](/docs/get-started/query-with-neon-sql-editor) also keeps the statements you run in its query history, so run `ALTER ROLE ... PASSWORD` from a client such as [psql](/docs/connect/query-with-psql-editor).
+
 ## Manage roles with SQL
 
-Roles created with SQL have the same basic `public` schema privileges as newly created roles in a standalone Postgres installation. These roles are not granted membership in the [neon_superuser](#the-neonsuperuser-role) role like roles created with the Neon Console, CLI, or API. You must grant these roles the privileges you want them to have.
+Roles created with SQL have the same basic `public` schema privileges as newly created roles in a standalone Postgres installation. Unlike roles created in the Neon Console or API, or with `neon roles create` by default, these roles are not granted membership in the [neon_superuser](#the-neonsuperuser-role) role. You must grant these roles the privileges you want them to have.
 
 To create a role with SQL, issue a `CREATE ROLE` statement from a client such as [psql](/docs/connect/query-with-psql-editor), [pgAdmin](https://www.pgadmin.org/), or the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor).
 
@@ -400,18 +476,26 @@ CREATE ROLE <name> WITH LOGIN PASSWORD 'password';
       - Sequential patterns (such as `1234`, `abcd`, `qwerty`)
       - Common words or phrases
       - Any words found in a dictionary
-      - **Avoid character repetition**: To maximize randomness, do not use the same character more than twice consecutively.
+    - **Avoid character repetition**: To maximize randomness, do not use the same character more than twice consecutively.
 
   Example password: `T3sting!23Ab` (DO NOT USE THIS EXAMPLE PASSWORD)
 
-  Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported.
+  Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported. A SCRAM or MD5 hash, including the one psql's `\password` command computes on your machine, fails with `Neon only supports being given plaintext passwords`. Use `ALTER ROLE <name> WITH PASSWORD '<password>'` instead of `\password`.
 
   The guidelines should help you create a password with approximately 60 bits of entropy. However, depending on the exact characters used, the actual entropy might vary slightly. Always aim for a longer and more complex password if you're uncertain. It's also recommended to use a trusted password manager to create and store your complex passwords safely.
-
-  Neon also supports the `NOLOGIN` option: `CREATE ROLE role_name NOLOGIN;` This allows you to define roles that cannot authenticate but can be granted privileges.
   </Admonition>
 
-For role creation and access management examples, refer to the [Manage database access](/docs/manage/database-access) guide.
+For example, to create a read-only role for one schema:
+
+```sql
+CREATE ROLE readonly_user WITH LOGIN PASSWORD '<password>';
+GRANT CONNECT ON DATABASE <database> TO readonly_user;
+GRANT USAGE ON SCHEMA <schema> TO readonly_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA <schema> TO readonly_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA <schema> GRANT SELECT ON TABLES TO readonly_user;
+```
+
+`ALTER DEFAULT PRIVILEGES` applies to tables created later by the role that runs it. For read-write and developer roles, and for using group roles to manage many users, see [Manage database access](/docs/manage/database-access).
 
 ## Creating NOLOGIN roles
 
@@ -423,7 +507,7 @@ CREATE ROLE my_role NOLOGIN;
 
 Roles with `NOLOGIN` are commonly used for permission management. For an example, see [Transfer database table ownership between roles](/docs/manage/databases#transfer-database-table-ownership-between-roles).
 
-The Neon API and CLI also support creating `NOLOGIN` roles:
+The Neon API and CLI can also create passwordless roles. These roles aren't `NOLOGIN` roles in Postgres. Postgres still marks them as able to log in (`rolcanlogin` is `true`), but password authentication always fails for a role with no password, so the role can't connect. If you need the role itself marked as unable to log in, create it with SQL, as shown above.
 
 - The Neon API [Create role](/docs/reference/api/branches/create-project-branch-role) endpoint supports a `no_login` attribute.
 - The Neon CLI [`neon roles create`](/docs/cli/roles#create) command supports a `--no-login` option.
@@ -438,5 +522,7 @@ The following names are reserved and cannot be given to a role:
 - `zenith_admin`
 - `public`
 - `none`
+- `web_access`
+- `token_roles`
 
 <NeedHelp/>

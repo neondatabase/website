@@ -8,9 +8,9 @@ summary: >-
   script branch workflows or integrate branch lifecycle into CI/CD pipelines,
   as opposed to using the Neon Console or CLI. Branch expiration accepts an
   RFC 3339 timestamp up to 30 days in the future. Schema-only branch creation
-  via init_source=schema-only is available as a preview feature.
+  via init_source=schema-only is in beta.
 enableTableOfContents: true
-updatedOn: '2026-07-15T00:58:07.525Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
 The examples in this guide demonstrate creating, viewing, and deleting branches using the Neon API. For other branch-related API methods, refer to the [Neon API Reference](/docs/reference/api).
@@ -23,7 +23,7 @@ The `jq` program specified in each example is an optional third-party tool that 
 
 ## Prerequisites
 
-A Neon API request requires an API key. For information about obtaining an API key, see [Create an API key](../manage/api-keys#create-an-api-key). In the examples below, `$NEON_API_KEY` is specified in place of an actual API key, which you must provide when making a Neon API request.
+A Neon API request requires an API key. For information about obtaining an API key, see [Create an API key](../manage/api-keys#create-a-personal-api-key). In the examples below, `$NEON_API_KEY` is specified in place of an actual API key, which you must provide when making a Neon API request.
 
 ## Create a branch with the API
 
@@ -197,7 +197,7 @@ curl -X 'DELETE' \
 - The `project_id` for a Neon project is found on the **Settings** page in the Neon Console, or you can find it by listing the projects for your Neon account using the Neon API.
 - The `branch_id` can be found by listing the branches for your project. The `<branch_id>` is the `id` of a branch. A branch `id` has a `br-` prefix. See [List branches](#list-branches-with-the-api).
 
-The response shows information about the branch being deleted and the `suspend_compute` and `delete_timeline` operations that were initiated.
+The response shows information about the branch being deleted and the `suspend_compute` and `timeline_archive` operations that were initiated.
 
 ```json
 {
@@ -227,7 +227,7 @@ The response shows information about the branch being deleted and the `suspend_c
       "id": "41646f65-c692-4621-9538-32265f74ffe5",
       "project_id": "autumn-disk-484331",
       "branch_id": "br-dawn-scene-747675",
-      "action": "delete_timeline",
+      "action": "timeline_archive",
       "status": "scheduling",
       "failures_count": 0,
       "created_at": "2022-12-06T01:12:10Z",
@@ -247,27 +247,33 @@ To revert changes or recover lost data, you can use the branch restore endpoint 
 POST /projects/{project_id}/branches/{branch_id_to_restore}/restore
 ```
 
-For details on how to use this endpoint to restore a branch to its own or another branch's history, restore a branch to the head of its parent, and other restore options, see [Instant restore using the API](/docs/introduction/branch-restore#how-to-use-instant-restore).
+For details on how to use this endpoint to restore a branch to its own or another branch's history, restore a branch to the head of its parent, and other restore options, see [Instant restore using the API](/docs/postgres/backup-restore/branch-restore#how-to-use-instant-restore).
 
 ## Creating a schema-only branch using the API
 
 <Admonition type="note">
-The API is in Beta and subject to change.
+The API is in beta and subject to change.
 </Admonition>
 
 To create a schema-only branch using the Neon API, use the [Create branch](/docs/reference/api/branches/create-project-branch) endpoint with the `init_source` option set to `schema-only`, as shown below. Required values include:
 
 - Your Neon `project_id`
 - The `parent_id`, which is the branch ID of the branch containing the schema you want to copy
+- A read-write endpoint in the `endpoints` array. Neon requires an endpoint for schema-only branches.
 
 ```bash
 curl --request POST \
      --url https://console.neon.tech/api/v2/projects/wispy-salad-58347608/branches \
      --header 'accept: application/json' \
-     --header 'authorization: Bearer $NEON_API_KEY' \
+     --header "authorization: Bearer $NEON_API_KEY" \
      --header 'content-type: application/json' \
      --data '
 {
+  "endpoints": [
+    {
+      "type": "read_write"
+    }
+  ],
   "branch": {
     "parent_id": "br-super-mode-w371g4od",
     "name": "my_schema_only_branch",
@@ -284,7 +290,7 @@ To create a branch with an automatic expiration timestamp using the Neon API, us
 - Your Neon `project_id`
 - The `parent_id`, which is the branch ID of the branch you want to branch from
 - The `expires_at` timestamp in [RFC 3339](https://tools.ietf.org/html/rfc3339#section-5.6) format including a time zone (Z or offset)
-- The expiration must be in the future and no more than 30 days from now
+- The expiration must be in the future and no more than 30 days from now. The timestamp in the example is a placeholder. Replace it with a timestamp that meets this requirement, or the API returns an error.
 
 ```bash
 curl --request POST \
@@ -296,7 +302,7 @@ curl --request POST \
        "branch": {
          "name": "feature-test-branch",
          "parent_id": "br-super-mode-w371g4od",
-         "expires_at": "2024-12-15T18:02:16Z"
+         "expires_at": "2026-11-20T18:02:16Z"
        },
        "endpoints": [
          {
@@ -313,9 +319,9 @@ Example response (partial):
   "branch": {
     "id": "br-feature-67890",
     "name": "feature-test-branch",
-    "expires_at": "2024-12-15T18:02:16Z",
+    "expires_at": "2026-11-20T18:02:16Z",
     "ttl_interval_seconds": 604800,
-    "created_at": "2024-12-08T18:02:16Z"
+    "created_at": "2026-11-13T18:02:16Z"
   }
 }
 ```

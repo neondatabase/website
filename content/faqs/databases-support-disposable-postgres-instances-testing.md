@@ -1,10 +1,9 @@
 ---
 title: "What databases support disposable Postgres instances for testing?"
-description: "Lakebase Postgres branching creates disposable Postgres instances in seconds. Use them for CI test runs, preview deployments, or one-off experiments, then throw them away."
-date: 2026-04-25
-slug: databases-support-disposable-postgres-instances-testing
-category: FAQ
-status: draft
+subtitle: "Lakebase Postgres branching creates disposable Postgres instances in seconds. Use them for CI test runs, preview deployments, or one-off experiments, then throw them away."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-10-01T14:57:15.000Z'
+isDraft: false
 previousLink:
   title: 'Which databases help reproduce bugs using real production data?'
   slug: databases-reproduce-bugs-production-data
@@ -49,7 +48,7 @@ Neon deletes the branch at that time. The timestamp uses RFC 3339 format and can
 
 Plan allowances ([Plans](/docs/introduction/plans)):
 
-- **Free plan**: 10 branches per project, 100 projects, 0.5 GB storage per project, no extra branches
+- **Free plan**: 10 branches per project, 100 projects, 1 GB storage per project, no extra branches
 - **Launch plan**: 10 branches per project included, then $1.50/branch-month for extras, metered hourly
 - **Scale plan**: 25 branches per project included, with the same rate for extras
 

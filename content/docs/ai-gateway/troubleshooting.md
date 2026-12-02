@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-09-17T09:17:59.291Z'
+updatedOn: '2026-11-18T08:10:37.191Z'
 ---
 
 ## Authentication errors
@@ -61,23 +61,37 @@ The request body does not contain a valid `model` field.
 
 **Fix:** Include `"model": "<model-id>"` in the request body.
 
-### `403 model requires a verified account`
+### `403`: `AI Gateway is not enabled on this account's current plan` (#403-no-ai-gateway-credits)
 
-The model exists in the catalog, but your account can't call it yet. This is a per-model access gate, separate from the credential-scope and branch-lineage `403`s above. It's the same condition the `enabled` field reports in `GET /v1/models`: a model with `"enabled": false` returns this error when called. The response body looks like this:
+Your organization hasn't added a payment card and bought AI Gateway credits, so no model is enabled. Every new Free account starts in this state. The response's `unavailable_reason` is `paid_plan_required`, and `GET /v1/models` lists every model with `enabled: false`, the same `unavailable_reason`, and a `recovery_url` that links to your organization's **Billing** page.
 
-```json
-{
-  "error": {
-    "message": "model requires a verified account"
-  }
-}
-```
+**Fix:** Despite the message and the reason name, an organization billed directly by Neon doesn't need to change its plan, including on Free. An organization admin adds a payment card and buys credits on the **Billing** page. See [Buy or top up credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits). Models unlock once Neon confirms access, usually within a few seconds. If your organization can't buy credits in the Console, for example because it's billed through a marketplace, the padlock on your project's **AI Gateway** page shows what to do instead. See [Locked models in the Console](#some-models-are-restricted-in-the-console).
 
-**Fix:** List `GET /v1/models` and filter on `enabled` to see which models your account can call (see [Check what your account can call](/docs/ai-gateway/models#check-what-your-account-can-call)). If you're on a paid plan and still can't call a model, it's a foundation model you haven't been granted yet. See [Model access](/docs/ai-gateway/overview#model-access) to request access.
+### Locked models in the Console (#some-models-are-restricted-in-the-console)
+
+On your project's **AI Gateway** page, a locked model shows a padlock. Hover over the padlock to see why the model is locked, along with a link to fix it:
+
+| Tooltip                                                        | What to do                                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Add a card to buy AI gateway credits for this model.**       | Your organization is on the Free plan with no payment card on file. Select **Add a card**, add your card, then buy credits. You don't need to upgrade your plan. See [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits). |
+| **AI Gateway credits are required to use this model.**         | Select **Buy credits**. See [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits).                                                                                                                                                                |
+| **A paid plan is required to use this model.**                 | Your organization can't buy credits on its current plan, for example because it's billed through the Vercel Marketplace. Select **Upgrade plan**.                                                                                                          |
+| **Account verification is required to use this model.**        | Neon checks your account after your first credit purchase. Wait a few minutes and reload the page. If the tooltip links to **Complete verification** or **Contact support for verification**, follow that link.                                            |
+| **Your account has reached its daily AI Gateway spend limit.** | You can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. See [Usage limits](/docs/ai-gateway/prepaid-credits#usage-limits).                                |
+| **Your account is restricted from using this model.**          | [Contact Support](/docs/introduction/support).                                                                                                                                                                                                             |
+| **This model is not available to your account.**               | [Contact Support](/docs/introduction/support).                                                                                                                                                                                                             |
+
+Only organization admins can add a card or buy credits. After you buy credits, models unlock once Neon confirms access, usually within a few seconds. Reload the page if a model still shows as locked.
 
 ---
 
 ## Gemini-specific errors
+
+### `404 page not found`
+
+The request didn't reach a gateway route. The Gemini endpoint is served at `/gemini/v1beta/...`, but `google-genai` 3.x defaults to the `v1` API version, so a client configured with only the base URL calls `/gemini/v1/models/...`.
+
+**Fix:** Set `httpOptions.apiVersion` (TypeScript) or `http_options.api_version` (Python) to `v1beta` when you configure the SDK. See [Gemini API](/docs/ai-gateway/gemini#basic-request).
 
 ### `404 unsupported gemini action`
 
@@ -95,15 +109,15 @@ The `{modelAction}` segment in the Gemini URL path is malformed. It must follow 
 
 ## Workspace resolution errors
 
-### `403` or `400`: `could not resolve workspace from host`
+### `403`: `could not resolve workspace from host`
 
-The request host does not match the expected format or region.
+The request host does not match the expected format.
 
-**Common causes:**
+**Common cause:**
 
-- The host does not end with a trusted suffix (`.neon.tech` in production). Returns 403.
-- The host has no parseable AWS region label. Returns 400.
-- The region in the host has no configured workspace. Returns 404.
+- The host does not end with a trusted suffix (`.neon.tech` in production).
+
+A mistyped host usually returns `404` with an empty body before the request reaches the gateway, so you might see that instead of this error.
 
 **Fix:** Verify that you are using the correct AI Gateway host from the Neon Console or API. The host format for production is `<branch-id>-api.ai.<cell>.<region>.aws.neon.tech`. Do not construct the host manually.
 
@@ -119,34 +133,76 @@ The request hit the upstream Databricks/provider rate limit.
 
 ### `429`: account quota exceeded
 
-Your account's AI Gateway quota is blocked. This can happen if you exceed the token-per-minute limits in [Rate limits](/docs/ai-gateway/models#rate-limits), or if your account exceeds its daily spend cap, which is a separate, account-level limit that can block requests. See [Pricing](/docs/ai-gateway/models#pricing). The response body looks like this:
+Your account's AI Gateway quota is blocked. This happens when you exceed a token-per-minute (TPM) rate limit or your account's daily spend limit, or when your prepaid credit balance drops below the $2 minimum. All three return `REQUEST_LIMIT_EXCEEDED`, and the message names the limit that was hit and how to recover.
+
+An account-wide TPM limit:
 
 ```json
 {
   "error_code": "REQUEST_LIMIT_EXCEEDED",
-  "message": "ai gateway daily token limit exceeded"
+  "message": "You've exceeded your AI Gateway account input token limit (<N> input tokens per minute across all models). You can retry once the current minute resets, or ask Neon support to raise it (we review all increases to prevent abuse): https://console.neon.tech/app/projects?modal=support"
 }
 ```
 
-If the block is due to the per-minute token limit specifically rather than the daily cap, the message reads `ai gateway per-minute token limit exceeded for model "<model-id>"` instead.
+A per-model TPM limit names the model instead. Only the `message` value changes:
 
-**Fix:** Check the `Retry-After` header. If present, the block is temporary and will lift at that time. If absent, the block is permanent until resolved. Contact support for a quota increase or to resolve a permanent block. See [Rate limits](/docs/ai-gateway/models#rate-limits) for current per-minute quota values.
+```text
+You've exceeded your AI Gateway input token limit for model "<model-id>" (<N> input tokens per minute). You can retry once the current minute resets, or ask Neon support to raise it (we review all increases to prevent abuse): https://console.neon.tech/app/projects?modal=support
+```
+
+Input and output tokens are limited separately. When the output limit is hit, the same messages say `output` instead of `input`.
+
+A daily spend limit:
+
+```json
+{
+  "error_code": "REQUEST_LIMIT_EXCEEDED",
+  "message": "You've reached your AI Gateway daily spend limit. You can retry after it resets, or ask Neon support to raise it (we review all increases to prevent abuse): https://console.neon.tech/app/projects?modal=support"
+}
+```
+
+A credit balance below the minimum. The response includes a link to add credits:
+
+```json
+{
+  "error_code": "REQUEST_LIMIT_EXCEEDED",
+  "message": "AI Gateway credit balance is below the required minimum. Add credits to continue. <recovery URL>",
+  "unavailable_reason": "credits_required",
+  "recovery_url": "<recovery URL>"
+}
+```
+
+This block has no `Retry-After` header and doesn't clear on its own. [Buy credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits), or turn on [automatic top-up](/docs/ai-gateway/prepaid-credits#automatic-top-up) so it doesn't happen again.
+
+**Fix:** Check the `Retry-After` header. If present, the block is temporary and lifts at that time; retry with exponential backoff. If absent, the block lasts until it's resolved: for a low credit balance, add credits; for a limit, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. See [Rate limits](/docs/ai-gateway/models#rate-limits) for current values.
 
 ---
 
 ## Upstream errors
 
-### `502 upstream request failed`
+When the upstream model provider or Databricks returns an error, the AI Gateway replaces the upstream response body with its own `{"error_code","message"}` envelope and preserves the upstream status code. Upstream internal details, such as endpoints, workspace IDs, Unity Catalog objects, principals, and internal headers, are never exposed to the caller.
 
-The gateway could not reach the upstream Databricks workspace, or the upstream returned an unexpected error.
+The message identifies the condition:
 
-**Fix:** Retry the request. If the error persists, check the [Neon status page](https://neonstatus.com).
+| Condition               | Message                                                                                                                                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Endpoint disabled       | `This model is temporarily disabled. Contact Neon support for help: https://console.neon.tech/app/projects?modal=support`                                              |
+| Timeout                 | `The model took too long to respond. Reduce max_tokens or your input size, or use streaming.`                                                                          |
+| Request too large       | `ai gateway upstream rejected the request: body too large`                                                                                                             |
+| Model unavailable       | `ai gateway upstream model is not available. Contact Neon support`                                                                                                     |
+| Access denied           | `ai gateway upstream denied the request. Contact Neon support`                                                                                                         |
+| Over capacity           | `ai gateway upstream model is temporarily over capacity. Retry later`                                                                                                  |
+| Upstream internal error | `ai gateway upstream model error. Retry later, or contact Neon support if it persists`                                                                                 |
+| Invalid request         | `ai gateway upstream model rejected the request: <provider message>` (redacted to `...rejected the request as invalid` when the provider detail can't be shown safely) |
+| Unknown                 | `ai gateway upstream request failed. Contact Neon support if it persists`                                                                                              |
+
+**Fix:** Follow the guidance in the message. Retry transient conditions (over capacity, upstream internal error) with exponential backoff, respecting any `Retry-After` header. Don't retry a timeout as is: the gateway sends `X-Should-Retry: false` so the OpenAI and Anthropic SDKs skip their automatic retry, because each retry runs the whole slow generation again. Reduce `max_tokens` or the input size, or use streaming. If an error persists, check the [Neon status page](https://neonstatus.com). For paid plan support options, see [Support](/docs/introduction/support).
 
 ---
 
 ## Error response formats
 
-Most AI Gateway errors use the standard OpenAI error envelope:
+Errors the gateway generates itself (authentication, model validation, workspace resolution) use the standard OpenAI error envelope:
 
 ```json
 {
@@ -156,12 +212,12 @@ Most AI Gateway errors use the standard OpenAI error envelope:
 }
 ```
 
-The quota block error uses a different shape:
+Quota blocks and all upstream (non-2xx) errors use a flat envelope, with the upstream status code preserved:
 
 ```json
 {
   "error_code": "REQUEST_LIMIT_EXCEEDED",
-  "message": "ai gateway daily token limit exceeded"
+  "message": "You've reached your AI Gateway daily spend limit. You can retry after it resets, or ask Neon support to raise it (we review all increases to prevent abuse): https://console.neon.tech/app/projects?modal=support"
 }
 ```
 

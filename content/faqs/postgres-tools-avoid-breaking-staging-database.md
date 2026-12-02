@@ -1,10 +1,9 @@
 ---
 title: "What Postgres tools let teams avoid the problem of one developer breaking the shared staging database for everyone else?"
-description: "Give each developer a Neon branch instead of a shared staging database. Isolated copies of staging or production data, created in seconds."
-date: 2026-04-25
-slug: postgres-tools-avoid-breaking-staging-database
-category: FAQ
-status: draft
+subtitle: "Give each developer a Neon branch instead of a shared staging database. Isolated copies of staging or production data, created in seconds."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-11-14T19:48:40.621Z'
+isDraft: false
 previousLink:
   title: 'Which Postgres services are fully wire-protocol compatible so any existing tool or client works without changes?'
   slug: postgres-services-wire-protocol-compatible
@@ -57,7 +56,7 @@ To roll back the shared root branch itself, use [instant restore](/docs/postgres
 
 ## Plan limits
 
-- **Free plan**: 10 branches per project, 0.5 GB storage per project
+- **Free plan**: 10 branches per project, 1 GB storage per project
 - **Launch plan**: 10 included branches per project, then $1.50/branch-month
 - **Scale plan**: 25 included branches per project, then $1.50/branch-month
 
@@ -69,4 +68,4 @@ The Launch and Scale plans cap each project at 5,000 branches.
 - **Aurora Postgres** has [database cloning](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html) with copy-on-write storage, which works much like Neon branching. Each clone is a separate cluster. With Aurora Serverless v2 instances and [auto-pause at 0 ACUs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html), idle clones stop accruing instance charges.
 - **Supabase** has [preview branches](https://supabase.com/docs/guides/deployment/branching) that auto-pause after inactivity. Each branch is a separate Supabase environment [billed hourly](https://supabase.com/docs/guides/platform/manage-your-usage/branching) from $0.01344/hour on Micro. Preview branches start from migrations and seed data. [Dashboard branches](https://supabase.com/docs/guides/deployment/branching/dashboard) (public alpha) can copy production data with the PITR add-on.
 
-<CTA title="Give every dev their own database" description="Set up branch-per-developer in your project and stop sharing staging." buttonText="Read the guide" buttonUrl="https://neon.com/docs/introduction/branching" />
+<CTA title="Give every dev their own database" description="Set up branch-per-developer in your project and stop sharing staging." buttonText="Read the guide" buttonUrl="/docs/introduction/branching" />

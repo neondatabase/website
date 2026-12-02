@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-09-14T11:31:53.481Z'
+updatedOn: '2026-11-24T22:51:03.746Z'
 ---
 
 <InfoBlock>
@@ -21,6 +21,10 @@ updatedOn: '2026-09-14T11:31:53.481Z'
 </InfoBlock>
 
 This page covers managing the Data API after it is enabled. To enable via the Console, see [Getting started with Data API](/docs/data-api/get-started). To enable programmatically, see [Enable via the Neon API](#enable) or [Enable via the CLI](#enable-via-the-cli). To disable from the Console, scroll to **Disable** at the bottom of the **Settings** tab.
+
+<Admonition type="important" title="Secure your data before exposing it">
+The Data API has no permission layer of its own. Every request is authorized entirely by your PostgreSQL `GRANT` statements and [Row-Level Security (RLS)](/docs/guides/row-level-security) policies, so a missing or misconfigured policy can expose a table to anyone with the endpoint URL. Before exposing data, follow [Access control & security](/docs/data-api/access-control) and [Secure your app with RLS](/docs/guides/rls-tutorial), and run the [Data API advisors](/docs/data-api/database-advisor) to catch misconfigurations.
+</Admonition>
 
 ## Manage authentication providers
 
@@ -46,7 +50,7 @@ Add an external authentication provider by registering a JWKS URL:
 
 ```bash
 curl -X POST 'https://console.neon.tech/api/v2/projects/{project_id}/jwks' \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
     "jwks_url": "https://your-provider/.well-known/jwks.json",
@@ -61,14 +65,14 @@ To remove a provider, first list the configured JWKS URLs to find the `jwks_id`:
 
 ```bash
 curl -X GET 'https://console.neon.tech/api/v2/projects/{project_id}/jwks' \
-  -H 'Authorization: Bearer $NEON_API_KEY'
+  -H "Authorization: Bearer $NEON_API_KEY"
 ```
 
 Then delete it:
 
 ```bash
 curl -X DELETE 'https://console.neon.tech/api/v2/projects/{project_id}/jwks/{jwks_id}' \
-  -H 'Authorization: Bearer $NEON_API_KEY'
+  -H "Authorization: Bearer $NEON_API_KEY"
 ```
 
 For the full JWKS specification, see the [Neon API Reference](/docs/reference/api/projects/add-project-jwks).
@@ -180,7 +184,7 @@ Send a POST request to [enable the Data API](/docs/reference/api/dataapi/create-
 
 ```bash
 curl -X POST 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/data-api/{database_name}' \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{}'
 ```
@@ -205,7 +209,7 @@ The empty body enables the Data API without an authentication provider. To confi
 
 Optional fields in the enable request body:
 
-- **`add_default_grants`** (boolean, default `false`): When `true`, grants all permissions on tables in the `public` schema to authenticated users.
+- **`add_default_grants`** (boolean, default `false`): When `true`, grants the `authenticated` role `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on tables in the `public` schema, including tables the database owner creates later. The `anonymous` role gets no grants. Without it, the Data API can't read any table until you grant access yourself.
 - **`settings`**: Include a [settings object](#update-configuration) to configure the Data API in a single request instead of making a separate PATCH call.
 
 ### Get Data API details
@@ -214,7 +218,7 @@ Optional fields in the enable request body:
 
 ```bash
 curl -X GET 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/data-api/{database_name}' \
-  -H 'Authorization: Bearer $NEON_API_KEY'
+  -H "Authorization: Bearer $NEON_API_KEY"
 ```
 
 Response (200 OK):
@@ -234,11 +238,17 @@ Response (200 OK):
   "available_schemas": [
     "auth",
     "public"
-  ]
+  ],
+  "auth_provider": "external",
+  "provider_name": "clerk",
+  "jwks_url": "https://example.clerk.accounts.dev/.well-known/jwks.json",
+  "jwt_audience": "example-audience"
 }
 ```
 
 The `settings` object reflects the current configuration (see [Advanced settings](#advanced-settings) for field descriptions). The `available_schemas` array lists the schemas in your database that can be exposed via the API.
+
+The `auth_provider` field shows how the Data API verifies tokens: `neon_auth` for Managed Better Auth, or `external` for a [custom provider](/docs/data-api/custom-authentication-providers). For `external`, the response also includes the `jwks_url`, `provider_name`, and `jwt_audience` you set at creation. The field is omitted when no provider was recorded, for example for a Data API created before Neon started recording it, or when the compute is suspended. In that case, check `GET /projects/{project_id}/branches/{branch_id}/auth` for Managed Better Auth, or `GET /projects/{project_id}/jwks` for an external provider.
 
 ### Update configuration
 
@@ -246,7 +256,7 @@ Send a PATCH request to [update the configuration](/docs/reference/api/dataapi/u
 
 ```bash
 curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/data-api/{database_name}' \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{}'
 ```
@@ -265,7 +275,7 @@ The `settings` object replaces the existing settings entirely. It is not merged.
 
 ```bash
 curl -X DELETE 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/data-api/{database_name}' \
-  -H 'Authorization: Bearer $NEON_API_KEY'
+  -H "Authorization: Bearer $NEON_API_KEY"
 ```
 
 <Admonition type="warning" title="Immediate effect">
@@ -286,7 +296,7 @@ Provision the Data API for a database. The `--auth-provider` option accepts `neo
 neon data-api create --database neondb --auth-provider neon_auth
 ```
 
-### Get Data API details
+### Get Data API details (#get-data-api-details-2)
 
 Show the current status and configuration:
 
@@ -294,7 +304,7 @@ Show the current status and configuration:
 neon data-api get --database neondb
 ```
 
-### Update configuration
+### Update configuration (#update-configuration-2)
 
 Update settings using [settings flags](/docs/cli/data-api#settings-flags). By default, flags are merged with the current configuration. Pass `--replace` to overwrite all settings with only the provided flags:
 
@@ -308,7 +318,7 @@ To refresh the schema cache without changing settings:
 neon data-api refresh-schema --database neondb
 ```
 
-### Disable
+### Disable (#disable-2)
 
 Remove the Data API from a database:
 

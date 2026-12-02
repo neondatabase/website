@@ -1,10 +1,10 @@
 /**
  * Pure logic for the AI Gateway model catalog published at /models.json.
  *
- * `src/app/models.json/data.json` is the source of truth for that catalog: it is
- * authored and reviewed here, not derived from anywhere else. The `neon` provider
- * on models.dev is a downstream mirror we keep in sync, which is why drift is
- * classified by direction rather than reported as a single equality failure.
+ * `src/app/models.json/data.json` is that catalog. Production builds refresh it
+ * from the Neon AI Gateway (scripts/update-models-from-ai-gateway.mjs). The `neon`
+ * provider on models.dev is a downstream mirror we keep in sync, which is why drift
+ * is classified by direction rather than reported as a single equality failure.
  *
  * Kept free of I/O so both the sync check and the offline validator can use it,
  * and so the classification rules can be tested without a network.
@@ -33,6 +33,7 @@ export const COMPARE_KEYS = [
 ];
 
 const BOOLEAN_KEYS = [
+  'released',
   'attachment',
   'reasoning',
   'tool_call',
@@ -45,8 +46,10 @@ const DATE_KEYS = ['release_date', 'last_updated', 'knowledge'];
 const REQUIRED_KEYS = [
   'id',
   'name',
+  'lab',
   'provider',
   'family',
+  'released',
   'attachment',
   'reasoning',
   'tool_call',
@@ -65,14 +68,28 @@ const REQUIRED_KEYS = [
 const EMBEDDING_REQUIRED_KEYS = [
   'id',
   'name',
+  'lab',
   'provider',
   'family',
+  'released',
   'dimensions',
   'open_weights',
   'release_date',
   'last_updated',
 ];
-const MODEL_TYPES = new Set(['embedding']);
+/**
+ * `type: "decision"` (a System One model: takes a state and questions, returns a choice, a
+ * probability, or a score per question) is likewise its own shape: no chat fields, input-only
+ * billing, and no `dimensions`. It has a context window but no output limit.
+ */
+const DECISION_REQUIRED_KEYS = EMBEDDING_REQUIRED_KEYS.filter((key) => key !== 'dimensions');
+const MODEL_TYPES = new Set(['embedding', 'decision']);
+/**
+ * These strings are interpolated into the MDX of each model's detail page, where `{…}` is
+ * evaluated as JavaScript at build time and `<…>` as JSX. The build-time refresh takes them from
+ * the gateway listing, so they are refused here rather than trusted.
+ */
+const MDX_SYNTAX = /[{}<>]/;
 /** `limit.output` is required upstream; `limit.context` is not, but every entry has it. */
 const REQUIRED_LIMIT_KEYS = ['output'];
 const MODALITIES = new Set(['text', 'image', 'audio', 'video', 'pdf']);
@@ -82,10 +99,14 @@ const STATUSES = new Set(['alpha', 'beta', 'deprecated']);
 /** Nested rate blocks, keyed by the condition under which they apply. */
 const NESTED_COST_KEYS = new Set(['context_over_200k']);
 const ISO_DATE = /^\d{4}-\d{2}(-\d{2})?$/;
-/** Rate keys a `[cost]` block may carry, besides the `tiers` array. */
+/**
+ * Rate keys a `[cost]` block may carry, besides the `tiers` array. `output_image` (image output
+ * tokens, billed apart from text output) is ours: models.dev's cost schema has no image rate.
+ */
 const COST_RATE_KEYS = new Set([
   'input',
   'output',
+  'output_image',
   'cache_read',
   'cache_write',
   'input_audio',
@@ -117,6 +138,11 @@ function canonical(value) {
 function comparable(model) {
   const picked = {};
   for (const key of COMPARE_KEYS) if (model[key] !== undefined) picked[key] = model[key];
+  // The mirror cannot carry `output_image` (see COST_RATE_KEYS), so it is not drift.
+  if (picked.cost) {
+    const { output_image: _outputImage, ...mirroredCost } = picked.cost;
+    picked.cost = mirroredCost;
+  }
   return canonical(picked);
 }
 
@@ -132,10 +158,17 @@ function comparable(model) {
  * A field that differs cannot be attributed to either side from a comparison
  * alone — we may have corrected a price, or upstream may have edited our entry —
  * so it is reported for review rather than blamed.
+ *
+ * A model with `released: false` is cataloged ahead of its announcement, so the mirror is
+ * not expected to match it yet. It is left out of every comparison, on both sides.
  */
 export function classifyDrift(website, modelsDev) {
-  const ours = new Set(Object.keys(website));
-  const theirs = new Set(Object.keys(modelsDev));
+  const unreleased = Object.keys(website)
+    .filter((id) => website[id].released === false)
+    .sort();
+  const skipped = new Set(unreleased);
+  const ours = new Set(Object.keys(website).filter((id) => !skipped.has(id)));
+  const theirs = new Set(Object.keys(modelsDev).filter((id) => !skipped.has(id)));
 
   const awaitingUpstream = [...ours].filter((id) => !theirs.has(id)).sort();
   const missingFromWebsite = [...theirs].filter((id) => !ours.has(id)).sort();
@@ -158,6 +191,7 @@ export function classifyDrift(website, modelsDev) {
     awaitingUpstream,
     missingFromWebsite,
     fieldDrift,
+    unreleased,
     inSync:
       awaitingUpstream.length === 0 && missingFromWebsite.length === 0 && fieldDrift.length === 0,
     /** Expected while an upstream PR is open. Reported, never failed on. */
@@ -175,6 +209,10 @@ export function classifyDrift(website, modelsDev) {
  * `/models`, the docs model index, and the generated per-model markdown — stated
  * once here instead of each reader defaulting around a missing value.
  *
+ * `released` is required on every model, with no default: `false` marks a model cataloged
+ * ahead of its announcement, which consumers that list models to users (the console model
+ * picker) hide. An absent flag would force each consumer to guess.
+ *
  * Deliberately not required: `cost`, `knowledge`, `structured_output`. Real
  * entries legitimately omit them, and demanding them would force a placeholder,
  * which is worse than an absent field.
@@ -182,6 +220,10 @@ export function classifyDrift(website, modelsDev) {
  * `type: "embedding"` swaps the required set entirely (see `EMBEDDING_REQUIRED_KEYS`) — a model
  * on `/v1/embeddings` has no reasoning, tool calls, attachments, or generation limit to report,
  * and `dimensions` (the vector length) is the fact that actually describes it.
+ *
+ * `type: "decision"` (see `DECISION_REQUIRED_KEYS`) is the same idea without `dimensions`: a
+ * decision model generates no text, so it has no chat fields or output limit and is billed on
+ * input only.
  */
 export function validateCatalog(data) {
   const errors = [];
@@ -218,7 +260,13 @@ export function validateCatalog(data) {
       fail(`${at('type')} must be one of ${[...MODEL_TYPES].join(', ')}`);
     }
     const isEmbedding = model.type === 'embedding';
-    for (const field of isEmbedding ? EMBEDDING_REQUIRED_KEYS : REQUIRED_KEYS) {
+    const isDecision = model.type === 'decision';
+    const requiredKeys = isEmbedding
+      ? EMBEDDING_REQUIRED_KEYS
+      : isDecision
+        ? DECISION_REQUIRED_KEYS
+        : REQUIRED_KEYS;
+    for (const field of requiredKeys) {
       if (model[field] === undefined) fail(`${at(field)} is missing`);
     }
     if (
@@ -229,12 +277,14 @@ export function validateCatalog(data) {
         `${at('dimensions')} must be a positive integer, got ${JSON.stringify(model.dimensions)}`
       );
     }
-    for (const field of ['id', 'name', 'provider', 'family']) {
+    for (const field of ['id', 'name', 'lab', 'provider', 'family']) {
       if (
         model[field] !== undefined &&
         (typeof model[field] !== 'string' || model[field].trim() === '')
       ) {
         fail(`${at(field)} must be a non-empty string`);
+      } else if (typeof model[field] === 'string' && MDX_SYNTAX.test(model[field])) {
+        fail(`${at(field)} must not contain {, }, < or >`);
       }
     }
     if (model.status !== undefined && !STATUSES.has(model.status)) {
@@ -273,7 +323,7 @@ export function validateCatalog(data) {
       if (!isPlainObject(model.limit)) {
         fail(`${at('limit')} must be an object`);
       } else {
-        for (const field of REQUIRED_LIMIT_KEYS) {
+        for (const field of model.type === 'decision' ? [] : REQUIRED_LIMIT_KEYS) {
           if (model.limit[field] === undefined) fail(`${at(`limit.${field}`)} is missing`);
         }
         for (const [field, value] of Object.entries(model.limit)) {
@@ -289,10 +339,11 @@ export function validateCatalog(data) {
     }
 
     if (model.cost !== undefined) {
-      // Embedding billing is input-only — there is no completion to charge for, so unlike a
-      // chat model, an embedding model's `cost` block is not missing an `output` rate; it never
-      // had one.
-      errors.push(...costErrors(model.cost, at('cost'), { requireRates: !isEmbedding }));
+      // Embedding and decision billing is input-only — there is no completion to charge for, so
+      // unlike a chat model, their `cost` block is not missing an `output` rate; it never had one.
+      errors.push(
+        ...costErrors(model.cost, at('cost'), { requireRates: !isEmbedding && !isDecision })
+      );
     }
 
     if (model.reasoning_options !== undefined) {

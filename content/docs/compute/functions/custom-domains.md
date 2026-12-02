@@ -7,6 +7,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/custom-domains
+updatedOn: '2026-11-10T21:39:54.000Z'
 ---
 
 Each Neon Function has a native invocation URL. You can also serve it from a
@@ -37,6 +38,7 @@ You need:
 
 - A deployed Neon Function.
 - A domain you control, and access to its DNS settings.
+- The project **Admin** role, if your organization uses [per-project permissions](/docs/manage/user-permissions#per-project-permissions). Registering and deleting custom domains requires Admin. Viewers and Editors can list them.
 - Optional: The latest [Neon CLI](/docs/cli), if you want to manage the domain from the command line.
 - Optional: `@neon/sdk` 5.0.0 or later, if you want to manage the domain with the SDK.
 
@@ -45,7 +47,7 @@ You need:
 <Tabs labels={["Console", "CLI", "SDK", "API"]}>
 <TabItem>
 
-1. In the Neon Console, open your project's **Settings**, then **Functions → Custom Domains**.
+1. In the Neon Console, open your project's **Settings**, then **Functions** > **Custom domains**.
 2. Enter the domain you own.
 3. Select **Function**, then select the function to serve from the domain.
 4. Select **Add custom domain**.
@@ -190,7 +192,7 @@ Encrypt.
 <Tabs labels={["Console", "CLI", "SDK", "API"]}>
 <TabItem>
 
-In the Neon Console, open your project's **Settings**, then **Functions → Custom Domains**. The table lists each domain, its target function, and its CNAME target.
+In the Neon Console, open your project's **Settings**, then **Functions** > **Custom domains**. The table lists each domain, its target function, and its CNAME target.
 
 </TabItem>
 <TabItem>
@@ -304,9 +306,9 @@ native Neon hostname, not the custom hostname. To read the hostname the client
 requested, use the `x-forwarded-host` header; Neon overwrites any client-supplied
 value, so it's safe to trust for tenant routing.
 
-When your `neon.ts` declares the function, `neon env pull` writes its native URL
-as `NEON_FUNCTION_<SLUG>_BASE_URL`. Store the custom URL separately in your
-application configuration.
+[`functionBaseUrl('<slug>')`](/docs/compute/functions/environment-variables#call-another-function)
+from `@neon/env` returns the function's native URL, not the custom one. Store
+the custom URL separately in your application configuration.
 
 If a browser calls the custom domain directly, configure
 [CORS and authentication](/docs/compute/functions/authentication) for that
@@ -324,7 +326,7 @@ dangling CNAME from continuing to point at Neon's custom-domain edge.
 <Tabs labels={["Console", "CLI", "SDK", "API"]}>
 <TabItem>
 
-Under **Settings → Functions → Custom Domains** in the Neon Console, open the actions menu (⋮) for the domain, select **Delete**, then select **Remove domain** to confirm.
+Under **Settings** > **Functions** > **Custom domains** in the Neon Console, open the actions menu (⋮) for the domain, select **Delete**, then select **Remove domain** to confirm.
 
 </TabItem>
 <TabItem>
@@ -376,5 +378,10 @@ no longer serves it before reassigning the hostname.
 
 Deleting a function doesn't remove its custom-domain registration. Remove the
 domain explicitly when deleting a function.
+
+Deleting a project doesn't release its custom domains either. If you want to
+reuse a hostname, delete its custom-domain registration before you delete the
+project. If you've already deleted the project, [contact Support](/docs/introduction/support)
+to release the domain.
 
 <NeedHelp/>

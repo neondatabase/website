@@ -9,7 +9,7 @@ summary: >-
   Editor or psql for custom analysis. Completed queries do not persist in the
   view, and no active queries appear while a compute is scaled to zero.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-13T15:47:21.000Z'
 ---
 
 You can monitor active queries for your Neon project from the **Monitoring** page in the Neon Console.
@@ -27,5 +27,5 @@ The **Active queries** view is powered by the `pg_stat_activity` Postgres system
 For details on `pg_stat_activity`, see [pg_stat_activity](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW) in the PostgreSQL documentation.
 
 <Admonition type="note" title="active queries retention">
-In Neon, the `pg_stat_activity` system view only holds data on currently running queries. Once a query completes, it no longer appears in the **Active queries** view. If your Neon compute scales down to zero due to inactivity, there will be no active queries until a new connection is established and a query is run.
+In Neon, the `pg_stat_activity` system view only holds data on currently running queries. Once a query completes, it no longer appears in the **Active queries** view. If your Neon compute scales down to zero due to inactivity, there will be no active queries until a new connection is established and a query is run. While the compute isn't running, the view shows **Compute is not running** and **Refresh** is disabled.
 </Admonition>

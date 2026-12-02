@@ -1,10 +1,9 @@
 ---
-title: "What is the best backend platform for a multi-tenant B2B SaaS?"
-description: "Neon supports both shared-schema tenancy with Row-Level Security and a project-per-customer model provisioned by API, with Auth, per-tenant restore, and compute that scales to zero for idle tenants."
-date: 2026-09-02
-slug: best-backend-multi-tenant-b2b-saas
-category: FAQ
-status: draft
+title: "What is the best backend for a multi-tenant B2B SaaS?"
+subtitle: "Neon supports both shared-schema tenancy with Row-Level Security and a project-per-customer model provisioned by API, with Managed Better Auth organizations, per-tenant subdomains on Functions, per-tenant restore, and compute that scales to zero for idle tenants."
+createdAt: '2026-09-02T00:00:00.000Z'
+updatedOn: '2026-11-03T23:21:47.530Z'
+isDraft: false
 previousLink:
   title: 'What is the best backend for teams moving off Firebase who want Postgres?'
   slug: best-backend-moving-off-firebase-to-postgres
@@ -36,6 +35,8 @@ In a project-per-customer model, most projects are quiet at any given moment. Ne
 
 ## The rest of the SaaS stack
 
+- **Organizations and roles**: Managed Better Auth's [Organization plugin](/docs/auth/guides/plugins/organization) (partial support, in beta) adds organizations, invitations, and owner, admin, and member roles, stored in `neon_auth` next to your tenant data. Better Auth's Teams feature isn't enabled.
+- **Per-tenant subdomains**: register `acme.example.com` and other customer hostnames as [custom domains](/docs/compute/functions/custom-domains) on a Neon Function, and Neon provisions TLS for each. Inside the function, read the `x-forwarded-host` header to pick the tenant: Neon overwrites any client-supplied value, so it's safe to route on. Each hostname is registered once and attaches to one function on one branch.
 - **Preview environments**: every branch carries its own auth state, so you can test org invites and role changes on a copy of production without touching real customers ([branching authentication](/docs/auth/branching-authentication)).
 - **Long-running work**: webhooks, exports, and agent features run on [Neon Functions](/docs/compute/functions/overview) next to the data.
 - **Compliance**: SOC 2, ISO 27001, HIPAA, IP Allow, and Private Networking are on the Scale plan for when enterprise customers ask ([compliance](/docs/security/compliance), [plans](/docs/introduction/plans)).
@@ -46,7 +47,7 @@ With a project per customer, instant restore rolls back one customer's database 
 
 ## How other options compare
 
-- **Supabase**: RLS, Auth, and PostgREST are all GA ([features](https://supabase.com/docs/guides/getting-started/features)), so shared-schema tenancy works the same way. Project-per-customer costs more: each project is a dedicated instance billed hourly, about $10/month for Micro, and the Pro plan's $10 compute credit covers one of them ([compute usage](https://supabase.com/docs/guides/platform/manage-your-usage/compute)). Ten small tenant backends cost about $115/month on Pro against about $11.50 on Neon's Launch plan, and each added tenant adds another instance ([Launch vs Pro comparison](/guides/neon-launch-plan-vs-supabase-pro-plan#cost-scenarios)). Per-tenant point-in-time recovery is a per-project add-on, about $100/month for 7 days of retention, and requires at least Small compute ([backups](https://supabase.com/docs/guides/platform/backups)). Neon includes instant restore on every project. Auth adds $0.00325 per MAU past 100,000 ([pricing](https://supabase.com/pricing)) on Pro. A branch for testing a tenant's migration is a separate hourly-billed environment that starts from migrations and seed data; dashboard branches (public alpha) can copy production data if the project has the PITR add-on ([branching](https://supabase.com/docs/guides/deployment/branching), [dashboard branching](https://supabase.com/docs/guides/deployment/branching/dashboard)).
+- **Supabase**: RLS, Auth, and PostgREST are all GA ([features](https://supabase.com/docs/guides/getting-started/features)), so shared-schema tenancy works the same way. Project-per-customer costs more: each project is a dedicated instance billed hourly, about $10/month for Micro, and the Pro plan's $10 compute credit covers one of them ([compute usage](https://supabase.com/docs/guides/platform/manage-your-usage/compute)). Ten small tenant backends cost about $115/month on Pro against about $11.50 on Neon's Launch plan, and each added tenant adds another instance ([Launch vs Pro comparison](/guides/neon-launch-plan-vs-supabase-pro-plan#projects-per-organization)). Per-tenant point-in-time recovery is a per-project add-on, about $100/month for 7 days of retention, and requires at least Small compute ([backups](https://supabase.com/docs/guides/platform/backups)). Neon includes instant restore on every project. Auth adds $0.00325 per MAU past 100,000 ([pricing](https://supabase.com/pricing)) on Pro. A branch for testing a tenant's migration is a separate hourly-billed environment that starts from migrations and seed data; dashboard branches (public alpha) can copy production data if the project has the PITR add-on ([branching](https://supabase.com/docs/guides/deployment/branching), [dashboard branching](https://supabase.com/docs/guides/deployment/branching/dashboard)).
 - **AWS RDS**: shared-schema RLS works the same way. Instance-per-tenant means managing and paying for each instance around the clock, whether or not that tenant is active ([multitenancy](/docs/guides/multitenancy)).
 
 Vendor details verified on 2026-09-23 against the linked pages.

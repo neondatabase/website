@@ -6,7 +6,7 @@ summary: >-
   or the AWS CLI. Supports single-part and multipart uploads, range requests,
   batch deletes, and presigned URLs for browser-side access.
 enableTableOfContents: true
-updatedOn: '2026-09-18T17:46:57.332Z'
+updatedOn: '2026-11-25T17:45:27.914Z'
 ---
 
 Objects in Neon Object Storage are files stored inside a bucket. Every object has a key (its path within the bucket), a body, a content type, and optional metadata. Objects branch with your database. Each branch inherits the parent's objects at the moment of forking without copying any data.
@@ -65,12 +65,12 @@ aws s3 cp ./photo.jpg s3://my-bucket/images/photo.jpg \
 </CodeTabs>
 
 <Admonition type="note">
-`neon buckets object put` uploads via a presigned URL and supports files up to the presign size limit. For large or streaming uploads use the AWS SDK with [multipart upload](#multipart-upload).
+`neon buckets object put` uploads via a presigned URL and supports files up to 100 MiB (104,857,600 bytes). For larger files or streaming uploads use the AWS SDK with [multipart upload](#multipart-upload).
 </Admonition>
 
 ## Multipart upload
 
-The maximum object size is currently 5 GiB, whether you upload it in a single request or as a multipart upload. Higher limits are planned: paid plans will follow standard [S3 limits](https://aws.amazon.com/s3/faqs/), with objects up to 5 TB and a 5 GB maximum for a single-request upload, so multipart upload is required for larger objects (AWS recommends it above 100 MB). For large files, the AWS SDK automatically uses multipart upload above a configurable threshold. You can also initiate multipart upload manually for fine-grained control. Multipart upload makes large uploads more reliable because each part is retried independently. For all size and capacity limits, see [Limits](/docs/storage/overview#limits).
+A single-request upload can be up to 5 GiB. With multipart upload, an object can be up to 10 GiB, so use multipart upload for objects larger than 5 GiB (AWS recommends it above 100 MB). Higher limits are planned: paid plans will follow standard [S3 limits](https://aws.amazon.com/s3/faqs/), with objects up to 5 TB. For large files, the AWS SDK automatically uses multipart upload above a configurable threshold. You can also initiate multipart upload manually for fine-grained control. Multipart upload makes large uploads more reliable because each part is retried independently. For all size and capacity limits, see [Limits](/docs/storage/overview#limits).
 
 <CodeTabs labels={["TypeScript", "Python"]}>
 
@@ -109,7 +109,11 @@ client.upload_file(
 
 </CodeTabs>
 
+To upload large files from a browser with pause, resume, and recovery after a page reload, see [Resumable uploads](/docs/storage/uploads/resumable-uploads).
+
 ## Download
+
+In organizations that use [per-project permissions](/docs/manage/user-permissions#per-project-permissions), reading object contents requires the **Editor** role. The Neon Console, CLI, and API check your role on each download or presigned download URL request. S3-compatible SDKs, including the Files SDK, sign requests with a credential, and only Editors and Admins can create or reveal one. Viewers can list buckets and objects but can't read their contents.
 
 <CodeTabs labels={["Files SDK", "neon", "S3 Client", "Python", "AWS CLI"]}>
 
@@ -338,6 +342,10 @@ curl -X DELETE \
 
 Generate a time-limited URL that allows a browser or unauthenticated client to upload or download a specific object, without exposing your credentials.
 
+The Files SDK and S3 clients sign presigned URLs locally with their credential, so there's no role check when you create one that way. A presigned URL works until it expires, for up to 7 days, even if the person who created it loses access to the project.
+
+Browsers can use presigned URLs on a bucket that Neon created without any CORS setup, since its default CORS rule allows every origin. To limit it to your app's origins, or to add CORS to a bucket created with the S3 API, see [CORS](/docs/storage/s3-compatibility#cors).
+
 **Presigned GET (download):**
 
 <CodeTabs labels={["Files SDK", "S3 Client", "Python"]}>
@@ -370,6 +378,36 @@ url = client.generate_presigned_url(
     ExpiresIn=3600,  # 1 hour
 )
 print(url)
+```
+
+</CodeTabs>
+
+To set the filename the browser saves the download under, sign the URL with a `ResponseContentDisposition` override. The override is covered by the URL's signature, so it can't be changed after signing.
+
+<CodeTabs labels={["S3 Client", "Python"]}>
+
+```typescript shouldWrap
+const url = await getSignedUrl(
+  client,
+  new GetObjectCommand({
+    Bucket: 'my-bucket',
+    Key: 'report.pdf',
+    ResponseContentDisposition: 'attachment; filename="report.pdf"',
+  }),
+  { expiresIn: 3600 }, // 1 hour
+);
+```
+
+```python
+url = client.generate_presigned_url(
+    'get_object',
+    Params={
+        'Bucket': 'my-bucket',
+        'Key': 'report.pdf',
+        'ResponseContentDisposition': 'attachment; filename="report.pdf"',
+    },
+    ExpiresIn=3600,  # 1 hour
+)
 ```
 
 </CodeTabs>

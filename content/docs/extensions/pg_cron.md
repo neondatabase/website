@@ -11,7 +11,7 @@ summary: >-
   computes with scale-to-zero disabled. `cron.schedule_in_database()` is not
   supported in Neon.
 enableTableOfContents: true
-updatedOn: '2026-09-18T17:46:57.332Z'
+updatedOn: '2026-11-29T10:17:56.925Z'
 ---
 
 The `pg_cron` extension provides a simple, cron-based job scheduler for Postgres. It operates directly within your database, allowing you to schedule standard SQL commands or calls to stored procedures using familiar cron syntax. This eliminates the need for external cron utilities for many database maintenance and automation tasks.
@@ -38,7 +38,7 @@ The `project_id` and `endpoint_id` values can be obtained from the Neon Console 
 curl --request PATCH \
      --url https://console.neon.tech/api/v2/projects/<project_id>/endpoints/<endpoint_id> \
      --header 'accept: application/json' \
-     --header 'authorization: Bearer $NEON_API_KEY$' \
+     --header "authorization: Bearer $NEON_API_KEY" \
      --header 'content-type: application/json' \
      --data '
 {
@@ -59,11 +59,17 @@ After setting `cron.database_name`, you must restart your compute to apply the n
 curl --request POST \
      --url https://console.neon.tech/api/v2/projects/<project_id>/endpoints/<endpoint_id>/restart \
      --header 'accept: application/json' \
-     --header 'authorization: Bearer $NEON_API_KEY'
+     --header "authorization: Bearer $NEON_API_KEY"
+```
+
+Or restart it with the Neon CLI:
+
+```bash
+neon postgres computes restart <endpoint_id> --project-id <project_id>
 ```
 
 <Admonition type="note">
-The [Restart compute endpoint](/docs/reference/api/endpoints/restart-project-endpoint) API only works on an active compute. If your compute is idle, you can start it by running a query to wake it up or running the [Start compute endpoint](/docs/reference/api/endpoints/start-project-endpoint) API. For more information and other compute restart options, see [Restart a compute](/docs/manage/computes#restart-a-compute).
+The [Restart compute endpoint](/docs/reference/api/endpoints/restart-project-endpoint) API only works on an active compute. If your compute is idle, you can start it by running a query to wake it up, or with the [Start compute endpoint](/docs/reference/api/endpoints/start-project-endpoint) API or [`neon postgres computes start`](/docs/cli/postgres#computes-start). For more information and other compute restart options, see [Restart a compute](/docs/manage/computes#restart-a-compute).
 </Admonition>
 
 You can then install the `pg_cron` extension by running the following `CREATE EXTENSION` statement in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or from a client such as [psql](/docs/connect/query-with-psql-editor) that is connected to your Neon database.
@@ -101,12 +107,12 @@ You can use the following special characters:
 - `-`: Specifies a range of values (for example, `10-12` for hours 10, 11, and 12).
 - `/`: Specifies step values (for example, `*/15` in the minutes field means "every 15 minutes").
 
-Additionally, `pg_cron` supports:
+`pg_cron` also supports:
 
 - Interval scheduling using `'[1-59] seconds'` (for example, `'5 seconds'`).
 - `'$'` to indicate the last day of the month.
 
-Remember that all schedules in `pg_cron` are interpreted in UTC. When scheduling jobs, ensure your cron expressions are set accordingly. You can use tools like [crontab.guru](http://crontab.guru/) and adjust for the UTC timezone.
+Remember that all schedules in `pg_cron` are interpreted in UTC. When scheduling jobs, ensure your cron expressions are set accordingly. You can use tools like [crontab.guru](https://crontab.guru/) and adjust for the UTC timezone.
 
 ## Schedule a job
 
@@ -123,13 +129,12 @@ SELECT cron.schedule(
     'archive-old-orders',
     '0 2 * * 0',  -- Runs every Sunday at 2:00 AM UTC
     $$
-        WITH OldOrders AS (
-            SELECT *
-            FROM orders
+        WITH moved AS (
+            DELETE FROM orders
             WHERE order_date < NOW() - INTERVAL '90 days'
+            RETURNING *
         )
-        INSERT INTO orders_archive SELECT * FROM OldOrders;
-        DELETE FROM orders WHERE order_id IN (SELECT order_id FROM OldOrders);
+        INSERT INTO orders_archive SELECT * FROM moved;
     $$
 );
 ```
@@ -144,9 +149,9 @@ Here's a breakdown of the command:
   - `*`: The job will run every month.
   - `0`: The job will run on Sunday (where 0 represents Sunday).
     Therefore, this job is scheduled to run at 2:00 AM UTC every Sunday.
-- `$$ ... $$`: This is a way to define a string literal in PostgreSQL, especially useful for multi-line commands.
-- `INSERT INTO orders_archive ...`: This is the SQL command that will be executed. It selects all rows from the `orders` table older than 90 days and inserts them into the `orders_archive` table. (A CTE is used to make sure the same rows are used for both the `INSERT` and `DELETE` commands.)
-- `DELETE FROM orders ...`: This command then deletes the archived orders from the main `orders` table.
+- `$$ ... $$`: This is a way to define a string literal in Postgres, especially useful for multi-line commands.
+- `WITH moved AS (DELETE ... RETURNING *)`: Deletes orders older than 90 days from the `orders` table and returns the deleted rows.
+- `INSERT INTO orders_archive SELECT * FROM moved`: Inserts the deleted rows into the `orders_archive` table. Because the delete and insert are one statement, they succeed or fail together, so rows are never lost or duplicated.
 
 This example demonstrates how to automate a common database maintenance task, ensuring your main tables remain manageable and performant.
 
@@ -230,7 +235,7 @@ This table includes details like the job ID, run ID, execution status, start and
 The `pg_cron` extension can only be installed in one database per Postgres cluster (each compute in a Neon project runs a Postgres instance, i.e., a Postgres cluster). If you need to schedule jobs in multiple databases, you can use the `cron.schedule_in_database()` function. This function allows you to create a cron job that runs in a specific database, even if `pg_cron` is installed in a different database.
 
 <Admonition type="warning" title="Function not supported in Neon">
-The `cron.schedule_in_database()` function is currently not supported in Neon.
+The `cron.schedule_in_database()` function is currently not supported in Neon. Calling it returns `permission denied for function schedule_in_database`.
 </Admonition>
 
 ### Example: Scheduling a job in a different database
@@ -264,25 +269,21 @@ Here are a few key `pg_cron` settings and their descriptions:
 | Setting                       | Default   | Description                                                                                                                                                                                                                                      |
 | ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `cron.launch_active_jobs`     | `on`      | When set to `off`, this setting disables all active `pg_cron` jobs without requiring a server restart.                                                                                                                                           |
-| `cron.log_min_messages`       | `WARNING` | This setting determines the minimum severity level of log messages generated by the `pg_cron` launcher background worker.                                                                                                                        |
+| `cron.log_min_messages`       | `warning` | This setting determines the minimum severity level of log messages generated by the `pg_cron` launcher background worker.                                                                                                                        |
 | `cron.log_run`                | `on`      | When enabled (`on`), details of each job run are logged in the `cron.job_run_details` table.                                                                                                                                                     |
 | `cron.log_statement`          | `on`      | If enabled (`on`), the SQL command of each scheduled job is logged before execution.                                                                                                                                                             |
 | `cron.max_running_jobs`       | `32`      | This parameter defines the maximum number of `pg_cron` jobs that can run concurrently.                                                                                                                                                           |
 | `cron.timezone`               | `GMT`     | Specifies the timezone in which the `pg_cron` background worker operates. **Note:** Although this setting exists, `pg_cron` internally interprets all job schedules in UTC. Changing this parameter has no effect on how schedules are executed. |
-| `cron.use_background_workers` | `off`     | When enabled (`on`), `pg_cron` uses background workers instead of direct client connections to execute jobs. This may require adjustments to the `max_worker_processes` PostgreSQL setting.                                                      |
+| `cron.use_background_workers` | `off`     | When enabled (`on`), `pg_cron` uses background workers instead of direct client connections to execute jobs. This may require adjustments to the `max_worker_processes` Postgres setting.                                                        |
 
 <Admonition type="note" title="Important: Setting Modifications in Neon">
-It's important to note that because `pg_cron` is managed by Neon, modifying these settings requires superuser privileges. Therefore, you cannot directly alter these `pg_cron` configuration parameters yourself. If you have a specific need to adjust any of these settings, please [open a support ticket](https://console.neon.tech/app/projects?modal=support). **After Neon support implements the requested configuration change, you will need to [restart your Neon compute](/docs/manage/computes#restart-a-compute) for the new settings to take effect.**
+Because Neon manages `pg_cron`, changing these settings requires superuser privileges, so you cannot alter these `pg_cron` configuration parameters yourself. If you have a specific need to adjust any of these settings, please [open a support ticket](https://console.neon.tech/app/projects?modal=support). **After Neon support implements the requested configuration change, you will need to [restart your Neon compute](/docs/manage/computes#restart-a-compute) for the new settings to take effect.**
 
 </Admonition>
-
-## Conclusion
-
-You have successfully learned how to enable and use the `pg_cron` extension within your Lakebase Postgres environment. You can now schedule routine database tasks directly within your database, simplifying automation and maintenance. Remember that `pg_cron` schedules are interpreted in UTC and will only run when your compute is active.
 
 ## Resources
 
 - [pg_cron GitHub Repository](https://github.com/citusdata/pg_cron)
-- [crontab.guru](http://crontab.guru/)
+- [crontab.guru](https://crontab.guru/)
 
 <NeedHelp/>

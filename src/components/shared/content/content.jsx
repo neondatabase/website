@@ -23,6 +23,7 @@ import CodeTabs from 'components/pages/doc/code-tabs';
 import CommunityBanner from 'components/pages/doc/community-banner';
 import { CompactCards } from 'components/pages/doc/compact-cards';
 import DefinitionList from 'components/pages/doc/definition-list';
+import DemoCards, { DemoCard } from 'components/pages/doc/demo-cards';
 import DetailIconCards from 'components/pages/doc/detail-icon-cards';
 import DocsLink from 'components/pages/doc/docs-link';
 import DocsList from 'components/pages/doc/docs-list';
@@ -31,6 +32,7 @@ import IncludeBlock from 'components/pages/doc/include-block';
 import InfoBlock from 'components/pages/doc/info-block';
 import LinkPreview from 'components/pages/doc/link-preview';
 import McpSetupConfigurator from 'components/pages/doc/mcp-setup-configurator';
+import PromptBlock from 'components/pages/doc/prompt-block';
 import Steps from 'components/pages/doc/steps';
 import StickyTable from 'components/pages/doc/sticky-table';
 import Tabs from 'components/pages/doc/tabs';
@@ -52,11 +54,12 @@ import AutoscalingViz from 'components/shared/autoscaling-viz';
 import Button from 'components/shared/button';
 import CodeBlock from 'components/shared/code-block';
 import ComputeCalculator from 'components/shared/compute-calculator';
-import CopyPrompt from 'components/shared/copy-prompt';
+import CopyPrompt, { AgentPrompt } from 'components/shared/copy-prompt';
 // import CtaBlock from 'components/shared/cta-block';
 import DocCta from 'components/shared/doc-cta';
 import ExternalCode from 'components/shared/external-code';
 import GradientBorder from 'components/shared/gradient-border';
+import ImageWithCommand from 'components/shared/image-with-command';
 import ImageZoom from 'components/shared/image-zoom';
 import InlineSvg from 'components/shared/inline-svg';
 import LatencyCalculator from 'components/shared/latency-calculator';
@@ -68,6 +71,8 @@ import SqlToRestConverter from 'components/shared/sql-to-rest-converter';
 import StatBlock from 'components/shared/stat-block';
 import SubprocessorsForm from 'components/shared/subprocessors-form';
 import getCodeProps from 'lib/rehype-code-props';
+import openDetails from 'lib/rehype-open-details';
+import rehypeTaskListLabels from 'lib/rehype-task-list-labels';
 import { cn } from 'utils/cn';
 
 import sharedMdxComponents from '../../../../content/docs/shared-content';
@@ -200,6 +205,8 @@ const getComponents = (withoutAnchorHeading, isReleaseNote, isPostgres, isTempla
   Callout,
   CodeTabs,
   DetailIconCards,
+  DemoCards,
+  DemoCard,
   Faq,
   FaqItem,
   TechCards,
@@ -245,6 +252,9 @@ const getComponents = (withoutAnchorHeading, isReleaseNote, isPostgres, isTempla
   InlineSvg,
   MegaLink,
   CopyPrompt,
+  PromptBlock,
+  AgentPrompt,
+  ImageWithCommand,
   McpSetupConfigurator,
   SqlToRestConverter,
   StatBlock,
@@ -260,6 +270,7 @@ const Content = ({
   isReleaseNote = false,
   isPostgres = false,
   isTemplate = false,
+  expandDetails = false,
 }) => {
   const rootClassName = cn(
     'prose-doc post-content prose dark:prose-invert xs:prose-code:break-words',
@@ -281,7 +292,9 @@ const Content = ({
               // Adds support for GitHub Flavored Markdown
               remarkGfm,
             ],
-            rehypePlugins: [getCodeProps],
+            rehypePlugins: expandDetails
+              ? [getCodeProps, rehypeTaskListLabels, openDetails]
+              : [getCodeProps, rehypeTaskListLabels],
           },
           blockJS: false,
           blockDangerousJS: true,
@@ -298,6 +311,7 @@ Content.propTypes = {
   isReleaseNote: PropTypes.bool,
   isPostgres: PropTypes.bool,
   isTemplate: PropTypes.bool,
+  expandDetails: PropTypes.bool,
 };
 
 export default Content;
