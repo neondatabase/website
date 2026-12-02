@@ -7,7 +7,7 @@ summary: >-
   account is active and how it's authenticated. JSON output (`-o json`) exposes
   additional fields, such as the account id, plan, and linked auth accounts.
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-12-02T04:05:10.757Z'
 redirectFrom:
   - /docs/reference/cli-me
 ---
@@ -53,7 +53,7 @@ When you're signed out, `me` doesn't start a browser sign-in. It prints a notice
 ```text filename="Output"
 Not signed in: profile "DEFAULT" has no stored credential.
 Sign in with a browser on this machine: `neon login`
-Or save an API key you already have: `echo "$KEY" | neon profile create DEFAULT --api-key -`
+Or create an API key in any browser at https://console.neon.tech/app/settings/api-keys and save it: `echo "$KEY" | neon profile create DEFAULT --api-key -`
 Or create a temporary project without an account: `neon claim create` (it expires in 72 hours unless claimed)
 ```
 
