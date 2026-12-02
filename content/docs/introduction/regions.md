@@ -11,7 +11,7 @@ isDraft: false
 redirectFrom:
   - /docs/conceptual-guides/regions
   - /docs/manage/regions
-updatedOn: '2026-11-21T12:35:41.819Z'
+updatedOn: '2026-12-02T15:49:25.839Z'
 ---
 
 Neon offers project deployment in multiple AWS regions. To minimize latency between your Neon database and application, we recommend choosing the region closest to your application server.
@@ -54,7 +54,7 @@ For the latest details and usage limits, see each product's overview: [Lakebase 
 
 ## Request a region
 
-<RequestForm type="region" />
+To ask for a region that isn't listed, [contact Neon support](/docs/introduction/support).
 
 ## Select a region for your Neon project
 
