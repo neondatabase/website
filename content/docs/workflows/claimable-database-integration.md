@@ -10,7 +10,7 @@ summary: >-
   creation. The feature is in private preview and does not support
   transferring projects into Vercel-managed Neon organizations.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-02T15:32:05.232Z'
 ---
 
 ## Overview
@@ -170,7 +170,7 @@ When sharing the claim URL, inform your user that:
 - They'll need a Neon account to claim the project (they can create one during the claim process)
 - The link will expire at the time shown in the `expires_at` field
 - After claiming, they'll have full ownership of the project
-- The database connection string remains unchanged (though they should update the password for security)
+- Claiming revokes the database password, so the app needs a new `DATABASE_URL` from the destination organization
 
 ## User claims the project
 
@@ -229,7 +229,7 @@ Without the `org_id` parameter, the project transfers to the user's personal acc
 
 ### Technical details
 
-- **Connection persistence**: Database connection strings remain valid after transfer
+- **Connection strings**: Claiming revokes the database password. The old `DATABASE_URL` stops working, so fetch a new one from the destination organization
 - **Organization transfers**: Users must be members of the target organization
 - **Organization ID format**: `org-[descriptive-term]-[numeric-id]` (for example, `org-cool-breeze-12345678`)
 - **Vercel organization limitation**: Projects cannot be claimed into Vercel organizations
