@@ -4,7 +4,7 @@ subtitle: 'Define live SQL queries that you can subscribe to.'
 summary: >-
   Define live queries in your backend with raw SQL or Drizzle, fill in their parameters from the authenticated request, and seal them so clients can subscribe without being able to read or change them.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-11-30T23:44:16.570Z'
 ---
 
 Realtime works by defining and [subscribing](./subscribing) to live SQL queries. Queries are designed to be [defined&nbsp;securely](#defining-live-queries) in your backend code and [subscribed&#8209;to&nbsp;safely](#exposing-queries) in your frontend.
@@ -58,7 +58,7 @@ neon link
 neon deploy
 ```
 
-`neon deploy` enables Managed Better Auth and Realtime, waits until they're ready, and writes the four server variables below to `.env.local`. If Realtime isn't ready before the deploy stops waiting, run `neon env pull` once it is.
+`neon deploy` enables Managed Better Auth and Realtime, waits until they're ready, and writes the four server variables below to your env file (`.env` if one exists in your project directory, otherwise `.env.local`). If Realtime isn't ready before the deploy stops waiting, run `neon env pull` once it is.
 
 These are the environment variables on the server:
 
