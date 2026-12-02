@@ -12,7 +12,7 @@ summary: >-
   `NEON_API_KEY` env var, then the credentials file, then triggers browser
   login if none are found.
 enableTableOfContents: true
-updatedOn: '2026-12-02T17:15:49.684Z'
+updatedOn: '2026-12-02T17:59:38.815Z'
 redirectFrom:
   - /docs/reference/cli-auth
   - /docs/cli/auth
@@ -44,7 +44,7 @@ The Neon CLI resolves authentication in this order:
 - The `NEON_API_KEY` environment variable, if set.
 - The `credentials.json` file created by `neon login`.
 - If none are found, the CLI starts the `neon login` web authentication flow. `neon me` is the exception: it reports that you're signed out instead. When stdin, stdout, and stderr are all pipes or files, as in a coding agent's shell or a script, the command exits with an error that names `neon login` and the API key options instead of waiting for a browser. `neon login` itself still starts the browser sign-in there.
-- If the saved sign-in has expired and Neon no longer accepts its refresh token, a command run in a terminal prints `Profile "DEFAULT" holds a session that has expired. Signing in again.`, starts the browser sign-in, and then finishes. In CI, in a shell with no terminal, or in a coding agent's shell, the command exits with `Not signed in: profile "DEFAULT" holds a session that has expired` (in CI, `Cannot run interactive auth in CI`) and the same `neon login`, API key, or `NEON_API_KEY` options. The expired credential stays in `credentials.json` until `neon login` replaces it.
+- If the saved sign-in has expired and Neon no longer accepts its refresh token, a command run in a terminal, including a coding agent's shell that has one, prints `Profile "DEFAULT" holds a session that has expired. Signing in again.`, starts the browser sign-in, and then finishes. In CI, or when stdin, stdout, and stderr are all pipes or files, the command exits with `Not signed in: profile "DEFAULT" holds a session that has expired` (in CI, `Cannot run interactive auth in CI`) and the same `neon login`, API key, or `NEON_API_KEY` options. The expired credential stays in `credentials.json` until `neon login` replaces it.
 
 </Admonition>
 
