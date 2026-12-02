@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/guides/connection-pooling
   - /docs/introduction/connection-pooling
   - /docs/manage/connection-pooling
-updatedOn: '2026-11-26T17:18:03.547Z'
+updatedOn: '2026-12-02T11:03:41.616Z'
 ---
 
 For most apps, use a pooled connection. It reuses database connections to help you avoid connection limits. Direct connections are typically used for schema migrations, backups, and other work that needs a single continuous session.
@@ -228,7 +228,7 @@ For compute sizes 9 CU and above, `max_connections` is capped at 4000 regardless
 </Admonition>
 
 <Admonition type="note">
-Seven connections are reserved for the Neon superuser account. For a 0.25 CU compute, this means 105 connections are available for your application (112 total - 7 reserved).
+Four connections are reserved for the Neon superuser account. For a 0.25 CU compute, this means 108 connections are available for your application (112 total - 4 reserved).
 </Admonition>
 
 Workloads that commonly exceed `max_connections` on a direct connection:
@@ -271,7 +271,7 @@ The 10,000 client connection limit is not 10,000 concurrent queries. For a 1 CU 
 
 - **Per-user, per-database pool full**: on a 1 CU compute (`default_pool_size` = 405), if `user1` holds 405 active connections to `database1` with long-running queries, connection 406 waits in the queue and fails with `query_wait_timeout` after 2 minutes. Keep transactions short, or move to a larger compute to raise the pool size. A second database user gets its own pool, but all pools share `max_connections`, so it helps only when `max_connections` still has headroom. After a full pool, the remaining headroom is small and varies (Neon's own sessions also use connection slots), so a second user's pool helps only a little.
 - **Client connection limit reached**: the 10,001st client connection to PgBouncer fails with `no more connections allowed (max_client_conn)`. Fix connection leaks, add client-side pooling, or reduce the number of application instances.
-- **`max_connections` reached on a direct connection**: on a 0.25 CU compute (112 `max_connections`), connection 106 on a non-pooled string fails with `FATAL: remaining connection slots are reserved`. Switch to the pooled connection string (add `-pooler` to the hostname), increase the compute size, or add connection pooling in your application.
+- **`max_connections` reached on a direct connection**: on a 0.25 CU compute (112 `max_connections`), connection 109 on a non-pooled string fails with `FATAL: remaining connection slots are reserved`. Switch to the pooled connection string (add `-pooler` to the hostname), increase the compute size, or add connection pooling in your application.
 
 ## Reference
 
