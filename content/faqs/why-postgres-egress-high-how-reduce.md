@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: ''
   slug: ''
-updatedOn: '2026-11-20T14:29:56.440Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 Egress is the data your database sends out to clients. Every row and column a query returns counts, so high egress usually means your app fetches more data than it shows, or fetches the same data again and again. Backups and replication streams count too. The fixes below work on any Postgres, and the Neon-specific ones are marked.
@@ -49,7 +49,7 @@ Sort by `avg_rows_per_call` to find queries that are missing pagination, and by 
 - **Cache data that rarely changes** instead of reading it on every request.
 - **Back up without `pg_dump` (Neon).** [Snapshots](/docs/guides/backup-restore) and [scheduled backups](/docs/guides/backup-restore#create-backup-schedules) keep the copy inside Neon instead of sending the whole database over the network. When you do need a dump, use `-t`, `--exclude-table`, or `--schema-only` to send less.
 - **Replicate only what you need.** Use row filters and column lists in `CREATE PUBLICATION` (Postgres 15 and later), and avoid dropping replication slots, which forces a new full sync.
-- **Route internal traffic privately (Neon Scale).** If your app runs in AWS, [Private Networking](/docs/guides/neon-private-networking) carries traffic over PrivateLink at $0.01/GB instead of $0.10/GB for public transfer beyond the allowance.
+- **Route internal traffic privately (Neon Scale).** If your app runs in AWS, [Private Networking](/docs/guides/neon-private-networking) carries traffic over PrivateLink at $0.01/GB instead of $0.09/GB for public transfer beyond the allowance.
 
 Source: [how to reduce network transfer](/docs/introduction/network-transfer#how-to-reduce-network-transfer).
 
@@ -65,7 +65,7 @@ Without the Neon CLI, run `npx skills add neondatabase/agent-skills -s neon-post
 
 ## How much egress you get before you pay
 
-On Neon, egress is counted per project: 5 GB a month on Free, and 500 GB a month on Launch and Scale, then $0.10/GB, shared by Postgres, Object Storage, and Functions in the project ([plans](/docs/introduction/plans#public-network-transfer)). If a legitimate app runs into the limit, [reach out to Neon](/contact-sales) about credits: the limits are there to prevent abuse, not to push you onto a bigger plan.
+On Neon, egress is counted per project: 5 GB a month on Free, and 500 GB a month on Launch and Scale, then $0.09/GB, shared by Postgres, Object Storage, and Functions in the project ([plans](/docs/introduction/plans#public-network-transfer)). If a legitimate app runs into the limit, [reach out to Neon](/contact-sales) about credits: the limits are there to prevent abuse, not to push you onto a bigger plan.
 
 On Supabase, Pro includes 250 GB of uncached egress for the whole organization, then $0.09/GB ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). For a full comparison, see [Is egress cheaper on Neon than on Supabase?](/faqs/is-egress-cheaper-neon-than-supabase), and for what happens at the limit, see [What happens when I go over my egress quota on Supabase, and how does Neon handle it?](/faqs/exceed-egress-quota-supabase-vs-neon)
 

@@ -8,7 +8,7 @@ summary: >-
   cost-tracking tooling. Plan-specific rates, transfer allowances, and
   granularity lookback limits are documented here.
 enableTableOfContents: true
-updatedOn: '2026-10-31T12:33:31.190Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 This guide helps you use the Neon API to fetch your consumption data, convert raw metrics into human-readable numbers, and understand how your bill is calculated. To monitor usage in the Neon Console instead, see [Monitor billing and usage](/docs/introduction/monitor-usage).
@@ -90,7 +90,7 @@ For priced metrics, sum each metric's cost to get the total. Rates differ by pla
 | Child storage         | GB-months x rate                | $0.35/GB-mo          | $0.35/GB-mo         |
 | Instant restore       | GB-months x rate                | $0.20/GB-mo          | $0.20/GB-mo         |
 | Snapshots             | GB-months x rate                | $0.09/GB-mo          | $0.09/GB-mo         |
-| Public transfer       | max(0, project_GB - 500) x rate | $0.10/GB             | $0.10/GB            |
+| Public transfer       | max(0, project_GB - 500) x rate | $0.09/GB             | $0.09/GB            |
 | Private transfer      | GB x rate                       | n/a                  | $0.01/GB            |
 | Extra branches        | branch-months x rate            | $1.50/mo             | $1.50/mo            |
 | Functions active      | Capacity-Hours x rate           | $0.10/Capacity-Hour  | $0.12/Capacity-Hour |
