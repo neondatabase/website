@@ -7,7 +7,7 @@ placements:
   - docs/markdown-header
 params: {}
 embeds: []
-hash: sha256:0bdfc8b90bc772e8
+hash: sha256:0a0c968dedaa822f
 ---
 
-Neon is a serverless backend platform for apps and agents: Lakebase Postgres, Managed Better Auth, a Data API, S3-compatible Object Storage, long-running Functions, an AI Gateway for LLMs, and Realtime, all branching together with your data. Pricing: https://neon.com/pricing.md. Plans and limits: https://neon.com/docs/introduction/plans.md.
+Neon is a serverless backend platform for apps and agents: Postgres for transactional data, user authentication for letting your users log in to your app, a Data API for querying your database directly from the browser, S3-compatible object storage for files and artifacts, long-running functions for flexible backend operations, an AI gateway for calling LLMs, and realtime for automatically syncing browser state with your backend. All Neon backend features support branching for dev, test, and preview environments. Pricing: https://neon.com/pricing.md. Plans and limits: https://neon.com/docs/introduction/plans.md.
