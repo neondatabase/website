@@ -12,8 +12,8 @@ categories:
 authors:
   - russ-dias
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/cover.jpg
+  alt: Our software factory runs on Neon
 isFeatured: false
 seo:
   title: 'Building a software factory on Neon - Neon'
@@ -25,7 +25,10 @@ seo:
   image: null
 ---
 
-**[ADD CLIP]**
+<video autoPlay muted loop playsInline width="708" height="398" aria-label="A software factory turns Slack requests into pull requests that engineers review and approve">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/software-factory.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/software-factory.mp4" type="video/mp4" />
+</video>
 
 A software factory is an agent pipeline that takes requests from Slack, GitHub issues or alerts through fixed stages (plan, build, verify, ship) and turns each one into a PR that an engineer reviews and merges. We run several at Neon, for our docs, our CLI, SDKs and MCP server, and UI changes. Each one keeps its state in Postgres and gives every request its own branch of the production database.
 
