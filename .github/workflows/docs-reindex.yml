@@ -50,6 +50,12 @@ jobs:
         uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: '22'
+          cache: 'npm'
+
+      # The mapper loads the llms catalog config, which requires npm packages
+      # (@copybook/core via src/constants/agent-directives.js).
+      - name: Install dependencies
+        run: npm ci
 
       - name: Map changed files
         id: map
