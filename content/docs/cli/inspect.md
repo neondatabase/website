@@ -9,7 +9,7 @@ summary: >-
   performance and understand what a database is doing without leaving the
   terminal.
 enableTableOfContents: true
-updatedOn: '2026-11-30T23:48:24.881Z'
+updatedOn: '2026-12-02T16:13:33.202Z'
 ---
 
 The `inspect` command runs a set of read-only diagnostic queries against a branch's Postgres and prints the results. Each query targets a common operational question, such as which tables are largest, which indexes go unused, what is holding locks, or how the cache is performing. Nothing is modified, so the command is safe to run against any branch.
@@ -24,7 +24,7 @@ Run a single diagnostic query against a branch's Postgres. Pick the query with a
 
 <CliOptions command="inspect db" />
 
-By default the command resolves the project, branch, database, and role from your [context](/docs/cli/link) and connects through the Neon API. For the project, the `NEON_PROJECT_ID` environment variable is read before the context file. Pass `--db-url` to inspect any Postgres directly from a connection string, which bypasses API resolution and lets you point `inspect` at a database outside Neon without being logged in to Neon.
+By default the command resolves the project, branch, database, and role from your [context](/docs/cli/link) and connects through the Neon API. For the project, the CLI falls back to the `NEON_PROJECT_ID` environment variable when the context file names none. Pass `--db-url` to inspect any Postgres directly from a connection string, which bypasses API resolution and lets you point `inspect` at a database outside Neon without being logged in to Neon.
 
 Without `--role-name`, `inspect` connects as the same role as [`neon connection-string`](/docs/cli/connection-string): the branch's only role, or `neondb_owner` on branches with several roles. If there's no `neondb_owner`, it uses the only role left after skipping the Data API and Managed Better Auth roles (`authenticator`, `anonymous`, and `authenticated`).
 

@@ -9,7 +9,7 @@ summary: >-
   through the Neon console. The `add` subcommand accepts a `--protected-only`
   flag to scope the allowlist to protected branches only.
 enableTableOfContents: true
-updatedOn: '2026-11-30T23:26:47.325Z'
+updatedOn: '2026-12-02T16:13:33.202Z'
 redirectFrom:
   - /docs/reference/cli-ip-allow
 ---
@@ -18,7 +18,7 @@ The `ip-allow` command lists, adds, removes, and resets the IP allowlist for you
 
 <CliSubcommands command="ip-allow" />
 
-The `--project-id` option is required only if your Neon account has more than one project and no project is set in the `NEON_PROJECT_ID` environment variable or your [context file](/docs/cli/link). If you belong to more than one organization, pass `--project-id`, or pass `--org-id` to use that organization's only project.
+The `--project-id` option is required only if your Neon account has more than one project and no project is set in your [context file](/docs/cli/link) or the `NEON_PROJECT_ID` environment variable. If you belong to more than one organization, pass `--project-id`, or pass `--org-id` to use that organization's only project.
 
 ## neon ip-allow list (#list)
 

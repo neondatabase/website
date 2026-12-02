@@ -9,14 +9,14 @@ summary: >-
   default branch. Each subcommand accepts `--project-id` (required only for
   accounts with multiple projects) and `--context-file` for reusable context.
 enableTableOfContents: true
-updatedOn: '2026-11-30T23:26:47.325Z'
+updatedOn: '2026-12-02T16:13:33.202Z'
 redirectFrom:
   - /docs/reference/cli-databases
   - /docs/cli/database
   - /docs/cli/db
 ---
 
-The `databases` command lists, creates, and deletes databases in a Neon project from the terminal. It's also available as [`neon postgres databases`](/docs/cli/postgres#databases). For information about databases in Neon, see [Manage databases](/docs/manage/databases). If `--project-id` is omitted, the CLI reads the `NEON_PROJECT_ID` environment variable, then your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
+The `databases` command lists, creates, and deletes databases in a Neon project from the terminal. It's also available as [`neon postgres databases`](/docs/cli/postgres#databases). For information about databases in Neon, see [Manage databases](/docs/manage/databases). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
 
 <CliSubcommands command="databases" />
 

@@ -7,7 +7,7 @@ summary: >-
   to connect, `disable` to remove it, `rotate-secret` to replace its shared
   secret, and `subscribe` to stream a live SQL query.
 enableTableOfContents: true
-updatedOn: '2026-11-30T23:26:47.325Z'
+updatedOn: '2026-12-02T16:13:33.202Z'
 redirectFrom:
   - /docs/cli/subscribe
 ---
@@ -16,7 +16,7 @@ The `realtime` command enables and disables [Neon Realtime](/docs/realtime/overv
 
 <CliSubcommands command="realtime" />
 
-If `--project-id` is omitted, the CLI reads the `NEON_PROJECT_ID` environment variable, then your [context file](/docs/cli/link), or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
+If `--project-id` is omitted, the CLI reads it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
 
 ## neon realtime enable (#enable)
 
@@ -100,7 +100,7 @@ Runs a `SELECT` query as a live subscription and prints its results as they chan
 
 <CliOptions command="realtime subscribe" />
 
-The CLI resolves the branch's Realtime URL, secret, and database name for you, the same values [`neon env pull`](/docs/cli/env) writes, so you don't need a `.env` file first. If Realtime is still provisioning, it waits until it's ready. Quote the query so your shell passes it as one argument. If `--project-id` is omitted, it reads the `NEON_PROJECT_ID` environment variable, then your [context file](/docs/cli/link), or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
+The CLI resolves the branch's Realtime URL, secret, and database name for you, the same values [`neon env pull`](/docs/cli/env) writes, so you don't need a `.env` file first. If Realtime is still provisioning, it waits until it's ready. Quote the query so your shell passes it as one argument. If `--project-id` is omitted, it reads it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
 
 The subscription runs until you press Ctrl+C, or until the server closes it or reports an error.
 
