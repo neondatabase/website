@@ -11,7 +11,7 @@ summary: >-
   tree to the project root, supports multiple independent named files, and
   persists until reset with `neon set-context` or deleted manually.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:17:33.920Z'
+updatedOn: '2026-12-02T16:19:06.690Z'
 redirectFrom:
   - /docs/reference/cli-set-context
 ---
@@ -24,6 +24,8 @@ The `set-context` command sets a background context for your CLI sessions, so yo
 
 <Admonition type="tip" title="How the CLI finds your `.neon` file">
 When you run a command, the CLI starts in your current directory and checks for a `.neon` file. If it does not find one, it checks the parent directory, then the parent of that, and so on until it finds a `.neon` file or reaches your home directory. This means you can run commands from any subdirectory of a linked project without re-specifying `--project-id`.
+
+In an app directory with its own `package.json` and `neon.ts` but no `.neon`, commands that read the context still use the parent's `.neon` and print a warning. `set-context` run there also writes the parent's file. Run `neon link` in the app directory to give it its own `.neon`. See [Apps nested in a linked directory](/docs/cli/link#nested-apps).
 
 To write context to a specific file or location, use `--context-file`.
 </Admonition>
