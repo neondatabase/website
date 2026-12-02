@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/extensions/pg_extensions
   - /docs/extensions/overview
   - /docs/postgresql/extensions
-updatedOn: '2026-11-30T10:49:03.153Z'
+updatedOn: '2026-12-02T12:39:30.036Z'
 ---
 
 Neon supports the Postgres extensions shown below. Extension versions may differ by Postgres version. A dash (`-`) indicates an extension is not yet supported for that version.
