@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-01T22:52:39.340Z'
+updatedOn: '2026-12-02T15:34:44.788Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -52,7 +52,7 @@ This section describes how to create a read-only role with access to a specific 
 To skip the SQL, create the role with the Neon CLI instead. [`neon roles create --access read_only`](/docs/cli/roles#create) grants `SELECT` on the tables the database owner owns, now and later, in the `public` schema or the schemas you pass with `--schema`:
 
 ```bash
-neon roles create --name readonly_user1 --access read_only --database neondb
+neon roles create --name readonly_user1 --access read_only --database neondb --project-id <project-id>
 ```
 
 <Admonition type="info">
