@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-01T14:57:07.709Z'
+updatedOn: '2026-12-02T11:48:43.535Z'
 ---
 
 <InfoBlock>
@@ -68,14 +68,14 @@ With notifications only, nothing stops. Admins get the 100% email, and your proj
 
 With suspension on, Neon starts suspending services once it detects that usage on the current invoice has reached the limit:
 
-| Service             | When the limit is reached                                                                                                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Postgres compute    | All computes are suspended, and you can't create new ones. You can't connect to, read from, or write to your databases.                                                   |
-| Snapshots           | You can't create or restore snapshots.                                                                                                                                    |
-| Neon Functions      | Running functions stop. You can't deploy new functions or invoke existing ones. Scheduled triggers that come due during the suspension are discarded and don't run later. |
-| Object Storage      | Reads, writes, and deletes are blocked.                                                                                                                                   |
-| AI Gateway          | Not affected. AI Gateway uses your [prepaid credit balance](/docs/ai-gateway/prepaid-credits) as its own limit.                                                           |
-| Metrics/logs export | Not affected. Exports continue for any telemetry that's still produced.                                                                                                   |
+| Service             | When the limit is reached                                                                                                                                                                                 |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Postgres compute    | All computes are suspended, and you can't create new ones. You can't connect to, read from, or write to your databases.                                                                                   |
+| Snapshots           | You can't create or restore snapshots.                                                                                                                                                                    |
+| Neon Functions      | Running functions stop, including open streams and WebSocket connections. You can't deploy or invoke functions. Scheduled triggers that come due during the suspension are discarded and don't run later. |
+| Object Storage      | Reads, writes, and deletes are blocked.                                                                                                                                                                   |
+| AI Gateway          | Not affected. AI Gateway uses your [prepaid credit balance](/docs/ai-gateway/prepaid-credits) as its own limit.                                                                                           |
+| Metrics/logs export | Not affected. Exports continue for any telemetry that's still produced.                                                                                                                                   |
 
 Suspension doesn't delete anything. Your databases, branches, snapshots, and stored objects stay in place, and storage charges continue to accrue while they're stored. You can't delete data while services are suspended, so to delete data and reduce storage charges, raise or disable the limit first.
 
@@ -85,8 +85,15 @@ You can always reach the **Billing** page and the spending limit settings while 
 
 Requests that are blocked by the spending limit fail with an error that names the limit as the cause, so you can tell it apart from a compute or network failure. Don't retry these requests until you've raised or disabled the limit.
 
-- **Neon API, CLI, and MCP:** the error code is `SPENDING_LIMIT_EXCEEDED`.
-- **Postgres connections:** the connection fails with SQLSTATE `57P03` (`cannot_connect_now`), and the message says the organization has reached its spending limit.
+| Where                                  | Error                                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Neon API, CLI, and MCP Server          | HTTP `403` with error code `SPENDING_LIMIT_EXCEEDED`                                        |
+| Postgres connections                   | SQLSTATE `57P03` (`cannot_connect_now`), with `SPENDING_LIMIT_EXCEEDED` in the error detail |
+| SQL over HTTP (Neon serverless driver) | HTTP `403` with `SPENDING_LIMIT_EXCEEDED`, marked as not retryable                          |
+| Neon Functions                         | HTTP `403` with `SPENDING_LIMIT_EXCEEDED` when you invoke or deploy a function              |
+| Object Storage (S3 API)                | HTTP `403` with the S3 error code `SPENDING_LIMIT_EXCEEDED`                                 |
+
+The [SQL Editor](/docs/get-started/query-with-neon-sql-editor) recognizes the Postgres error and stops trying to start the compute.
 
 ## Restore services
 
@@ -96,11 +103,18 @@ To restore suspended services, do one of the following:
 - Turn suspension off. Notifications stay on at the same amount.
 - Remove the limit.
 
-Neon lifts the restrictions without waiting for the next usage check. Recovery takes a short time to reach every service. Raising or disabling the limit only lifts restrictions caused by the spending limit. If a project is also suspended for another reason, such as a [consumption limit](/docs/guides/consumption-limits), that restriction stays in place.
+Neon starts lifting the restrictions as soon as you save the change, without waiting for the next usage check. Recovery takes a short time to reach every service. At the start of a new month, restrictions lift automatically, which can take up to about 15 minutes.
+
+Lifting the restrictions doesn't restart anything. Computes start the next time you connect, and functions run on their next invocation.
+
+Raising or disabling the limit only lifts restrictions caused by the spending limit. If a project is also suspended for another reason, such as a [consumption limit](/docs/guides/consumption-limits), that restriction stays in place.
 
 If you lower the limit or turn suspension on while your usage is already at or above the new amount, Neon saves the change and warns you that services will be suspended.
 
-If your organization moves to the Free plan, Neon turns suspension off and lifts any spending limit restrictions.
+## Plan changes and removed limits
+
+- If your organization moves to the Free plan, Neon turns suspension off and lifts any spending limit restrictions. Suspension stays off if you move back to a paid plan, until an admin turns it on again.
+- If you remove a limit and set a new one later, the new limit suspends services by default, like any new limit.
 
 ## Manage a spending limit in the Console
 
@@ -108,10 +122,12 @@ If your organization moves to the Free plan, Neon turns suspension off and lifts
 1. Select **Billing**.
 1. On the spending limit card, select **Enable** (or **Edit** to change an existing limit).
 1. Enter a monthly amount in US dollars.
-1. Choose whether to suspend services when the limit is reached.
-1. Save the change.
+1. Choose whether to suspend services or send email alerts only.
+1. Review the preview, which shows whether saving will suspend or restore services, and save the change.
 
-The card shows the configured limit, your current usage, and whether the limit is active, approaching, or reached. To remove the limit, select **Disable** on the card and confirm.
+The card shows the configured limit, your current usage with markers at 80% and 100%, and the limit's status. While Neon applies a change, the card shows that suspension or recovery is pending. When services are suspended, the card and a banner across the Console show **Projects suspended**.
+
+To remove the limit, select **Disable** on the card and confirm.
 
 ## Manage a spending limit with the Neon CLI
 
@@ -135,6 +151,8 @@ neon orgs spending-limit delete --org-id <org_id>
 ```
 
 If you change the amount without `--suspend-on-limit`, the limit keeps its current suspension setting.
+
+The [Neon MCP Server](/docs/ai/neon-mcp-server) has matching tools: `get_organization_spending_limit`, `set_organization_spending_limit`, and `disable_organization_spending_limit`.
 
 ## Manage a spending limit with the Neon API
 
