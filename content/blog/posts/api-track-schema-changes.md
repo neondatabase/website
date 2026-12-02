@@ -8,8 +8,8 @@ excerpt: >-
   compare_schema. You can use it in all your Neon projects, including the Free
   Plan. Schema Diff allows you to easily compare schemas between Neon databases.
   It was first made available via the Neon Consol...
-date: '2025-01-09T17:08:23'
-updatedOn: '2026-11-06T12:00:00.000Z'
+date: "2025-01-09T17:08:23"
+updatedOn: "2026-11-06T12:00:00.000Z"
 category: postgres
 categories:
   - postgres
