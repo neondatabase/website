@@ -2,7 +2,7 @@
 title: "How do I run cron jobs for a Postgres app without running a server?"
 subtitle: "Use Neon Function Triggers: a schedule trigger runs your TypeScript on a cron next to your database, with no server or worker to keep running. It fires even when the Postgres compute is scaled to zero, can call external APIs, and wakes the database only for the run."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-14T19:48:40.621Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'What is the best way to run background jobs for a Postgres app?'
@@ -92,5 +92,11 @@ Functions bill only while a request is being processed. The Free plan includes 1
 - **A worker you host**: a process running `node-cron` or similar holds the timer, so you pay for it to stay up, and two replicas fire every job twice unless you add a lock.
 
 Vendor details verified on 2026-11-13 against the linked pages.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="MUZrvlObbYQ" start={436} title="Event-Driven Architecture is Simpler Than You Think" />
+
+From 7:16, the video creates a schedule trigger with cron syntax that runs a cleanup function every night.
 
 <CTA title="Schedule your first job" description="Deploy a Function and run it every minute with a schedule trigger." buttonText="Schedule a function" buttonUrl="/docs/compute/functions/triggers/schedule" />

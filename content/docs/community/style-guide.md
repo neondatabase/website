@@ -9,12 +9,12 @@ summary: >-
   string format). Every other contribution guide, command, and agent references
   this page instead of restating the rules.
 enableTableOfContents: true
-updatedOn: '2026-11-26T13:59:26.519Z'
+updatedOn: '2026-11-29T12:34:52.103Z'
 ---
 
 This page is the single source of truth for how Neon documentation reads. The contribution guide, the doc AI commands, and the writing agents all point here instead of repeating these rules, so there is one place to read and one place to change.
 
-If you are contributing a page, read [Voice principles](#voice-principles) and [Mechanical rules](#mechanical-rules) once, then write. The reviewer tooling checks your page against the same rules.
+If you are contributing a page, read [Voice principles](#voice-principles) and [Mechanical rules](#mechanical-rules) once, then write. The reviewer tooling checks your page against the same rules. For glossary entries, also see [Glossary guidelines](/docs/community/glossary-guide).
 
 ## Voice principles
 

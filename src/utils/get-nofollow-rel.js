@@ -2,7 +2,7 @@
 // when a page cites them as a source. Matches each competitor's domains (and
 // any subdomain) plus its GitHub organizations.
 const NOFOLLOW_URL_PATTERN =
-  /^(?:https?:)?\/\/(?:(?:[a-z0-9-]+\.)*(?:supabase\.(?:com|co|io)|planetscale\.com)(?:[:/?#]|$)|(?:www\.)?github\.com\/(?:supabase|supabase-community|planetscale)(?:[/?#]|$))/i;
+  /^(?:https?:)?\/\/(?:(?:[a-z0-9-]+\.)*(?:supabase\.(?:com|co|io)|planetscale\.com|nhost\.(?:io|run)|hasura\.(?:io|app))(?:[:/?#]|$)|(?:www\.)?github\.com\/(?:supabase|supabase-community|planetscale|nhost|hasura)(?:[/?#]|$))/i;
 
 /**
  * Returns `rel` with `nofollow` added when `href` points to a site that must

@@ -202,6 +202,13 @@
     "photo": "https://cdn.neonapi.io/public/images/pages/blog/authors/carlota-soto.jpg",
     "photoAlt": "Carlota Soto"
   },
+  "cheng-chen": {
+    "name": "Cheng Chen",
+    "role": "Co-founder, Mooncake",
+    "url": null,
+    "photo": "/apple-touch-icon.png",
+    "photoAlt": "Cheng Chen"
+  },
   "charly-poly": {
     "name": "Charly Poly",
     "role": "Product Marketing at Inngest",
@@ -624,7 +631,7 @@
   },
   "pranav-aurora": {
     "name": "Pranav Aurora",
-    "role": "Product Manager",
+    "role": "Co-founder, Mooncake",
     "url": null,
     "photo": "https://cdn.neonapi.io/public/images/pages/blog/authors/pranav-aurora.jpg",
     "photoAlt": "Pranav Aurora"
@@ -876,7 +883,7 @@
   },
   "zhou-sun": {
     "name": "Zhou Sun",
-    "role": "Founder, Mooncake",
+    "role": "Co-founder and CEO, Mooncake",
     "url": null,
     "photo": "https://cdn.neonapi.io/public/images/pages/blog/authors/zhou-sun.jpg",
     "photoAlt": "Zhou Sun"

@@ -2,7 +2,7 @@
 title: "What is the best backend for a real-time app with chat, presence, or live updates?"
 subtitle: "Neon Realtime makes any SQL query live on Postgres, with type-safe reactivity and no second realtime system. For custom protocols, Neon Functions host WebSocket and server-sent event servers next to your data."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-18T09:35:46.942Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a Python app built with Django or FastAPI?'
@@ -69,6 +69,12 @@ Functions are available in AWS US East (Ohio), US East (N. Virginia), Europe (Fr
 ## Keep the front end where it is
 
 Your Next.js or TanStack Start app stays on Vercel or Netlify. Realtime subscriptions go from the browser to the Live SQL API, so your host doesn't hold any connections open. If you run a custom WebSocket or SSE server, move only that piece to a Neon Function and connect to it from the client ([how Functions fit with your app](/docs/compute/functions/overview#how-functions-fit-with-your-app)).
+
+## Watch it in the video
+
+<YoutubeIframe embedId="DgdKM5SHG8M" title="Neon Realtime: live SQL queries in Postgres" />
+
+This 2-minute video shows Neon Realtime keeping a multiplayer Kanban board in sync across users with a live SQL query and the useLiveQuery React hook.
 
 ## How other options compare
 

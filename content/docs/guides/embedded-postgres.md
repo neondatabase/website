@@ -47,7 +47,7 @@ In Neon, resources such as branches, databases, roles, computes, and backend ser
 
 - **Regional compliance**: Each project can be deployed in a specific region, making it easy to host customer data closer to their location or meet data residency requirements.
 
-- **Independent recovery**: Operations like instant [point-in-time restore](/docs/guides/branch-restore) work at the branch level. In a project-per-user model, you can restore individual customer databases without impacting others.
+- **Independent recovery**: Operations like instant [point-in-time restore](/docs/postgres/backup-restore/branch-restore) work at the branch level. In a project-per-user model, you can restore individual customer databases without impacting others.
 
 - **Simpler to manage**: Following Neon's established project-based structure is easier than working against it. The Neon API is designed around this model.
 

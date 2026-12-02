@@ -1,7 +1,17 @@
 {
   "neon-team": {
     "name": "Team Neon",
-    "position": "Neon"
+    "position": "Neon",
+    "photo": "https://cdn.neonapi.io/public/guides/authors/neon-team.jpg"
+  },
+  "carlota-soto": {
+    "name": "Carlota Soto",
+    "position": "Product Team",
+    "link": {
+      "title": "GitHub",
+      "url": "https://github.com/carlotas19"
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/carlota-soto.jpg"
   },
   "rishi-raj-jain": {
     "name": "Rishi Raj Jain",
@@ -9,7 +19,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/rishi-raj-jain"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/rishi-raj-jain.jpg"
   },
   "bobbyiliev": {
     "name": "Bobby Iliev",
@@ -17,7 +28,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/bobbyiliev"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/bobbyiliev.jpg"
   },
   "boburmirzo": {
     "name": "Bobur Umurzokov",
@@ -25,7 +37,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/Boburmirzo"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/boburmirzo.jpg"
   },
   "vkarpov15": {
     "name": "Valeri Karpov",
@@ -33,7 +46,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/vkarpov15"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/vkarpov15.jpg"
   },
   "sam-harri": {
     "name": "Samuel Harrison",
@@ -41,7 +55,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/sam-harri"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/sam-harri.jpg"
   },
   "dhanush-reddy": {
     "name": "Dhanush Reddy",
@@ -49,7 +64,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/dhanushreddy291"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/dhanush-reddy.jpg"
   },
   "pedro-figueiredo": {
     "name": "Pedro Figueiredo",
@@ -57,7 +73,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/pffigueiredo"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/pedro-figueiredo.jpg"
   },
   "adalbert-pungu": {
     "name": "Adalbert Pungu",
@@ -65,7 +82,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/AdalbertPungu"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/adalbert-pungu.jpg"
   },
   "jess-chadwick": {
     "name": "Jess Chadwick",
@@ -73,7 +91,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/jchadwick"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/jess-chadwick.jpg"
   },
   "paul-scanlon": {
     "name": "Paul Scanlon",
@@ -81,7 +100,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/PaulieScanlon"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/paul-scanlon.jpg"
   },
   "nagesh-bansal": {
     "name": "Nagesh Bansal",
@@ -89,7 +109,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/Nageshbansal"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/nagesh-bansal.jpg"
   },
   "anthony-giuliano": {
     "name": "Anthony Giuliano",
@@ -97,7 +118,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/a-giuliano"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/anthony-giuliano.jpg"
   },
   "michiel-voortman": {
     "name": "Michiel Voortman",
@@ -105,7 +127,8 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/MichielMAnalytics"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/michiel-voortman.jpg"
   },
   "tony-dang": {
     "name": "Tony Dang",
@@ -113,6 +136,16 @@
     "link": {
       "title": "GitHub",
       "url": "https://github.com/thisistonydang"
-    }
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/tony-dang.jpg"
+  },
+  "ashish-sinha": {
+    "name": "Ashish Sinha",
+    "position": "Maintainer of schemagate",
+    "link": {
+      "title": "GitHub",
+      "url": "https://github.com/ashishsinha1602"
+    },
+    "photo": "https://cdn.neonapi.io/public/guides/authors/ashish-sinha.jpg"
   }
 }

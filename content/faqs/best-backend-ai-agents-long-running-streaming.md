@@ -2,7 +2,7 @@
 title: "What is the best backend for AI agents that stream responses and call tools for minutes at a time?"
 subtitle: "Neon runs agents on Neon Functions with a 15-minute time to first byte, streams that stay open while data flows, an AI Gateway credential injected at deploy, and Postgres next to the code."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'What is the best auth for a Postgres app that keeps users in your own database?'
@@ -63,5 +63,11 @@ Functions and AI Gateway are available in AWS US East (Ohio), US East (N. Virgin
 - **Cloudflare Workers**: 10 ms of CPU per request on the Free plan and up to 5 minutes on paid (30 seconds by default), with no hard wall-clock limit on HTTP requests while the client stays connected ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/)).
 
 Vendor limits verified on 2026-09-23 against the linked pages.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="3NSc8rZJkec" start={199} title="Why Your App Still Feels Like Slop: backend primitives for coding agents" />
+
+From 3:19, the video covers Neon Functions: compute next to the database with credentials already wired up, and long-running connections for APIs, WebSockets, and agents that stream their responses.
 
 <CTA title="Run an agent next to your data" description="Scaffold the AI SDK agent template and deploy it to a Neon Function." buttonText="Get started with Functions" buttonUrl="/docs/compute/functions/get-started" />

@@ -142,12 +142,14 @@ export default function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = isSignUp
-      ? await authClient.signUp.email({ name: email.split('@')[0] || 'User', email, password })
-      : await authClient.signIn.email({ email, password });
-
-    if (result.error) {
-      alert(result.error.message);
+    try {
+      if (isSignUp) {
+        await authClient.signUp.email({ name: email.split('@')[0] || 'User', email, password });
+      } else {
+        await authClient.signIn.email({ email, password });
+      }
+    } catch (error) {
+      alert(error.message);
       return;
     }
 
