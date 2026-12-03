@@ -19,7 +19,7 @@ redirectFrom:
   - /docs/integrations/draxlr
   - /docs/guides/logical-replication-decodable
   - /docs/guides/logical-replication-stacksync
-updatedOn: '2026-11-27T05:28:08.327Z'
+updatedOn: '2026-12-03T10:02:02.226Z'
 ---
 
 ## Authentication
@@ -65,6 +65,8 @@ updatedOn: '2026-11-27T05:28:08.327Z'
 ## Develop
 
 <TechCards>
+
+<a href="/guides/codeless-sync" title="Codeless Sync" description="Sync Stripe, QuickBooks, Xero, and Paddle data to Neon with Codeless Sync" icon="codeless-sync"></a>
 
 <a href="/guides/convex-neon" title="Convex" description="Integrate Convex with Neon" icon="convex"></a>
 
@@ -181,8 +183,6 @@ updatedOn: '2026-11-27T05:28:08.327Z'
 <a href="/docs/guides/logical-replication-rds-to-neon" title="AWS RDS" description="Replicate data from AWS RDS PostgreSQL to Neon" icon="aws-rds"></a>
 
 <a href="/docs/guides/logical-replication-cloud-sql" title="Cloud SQL" description="Replicate data from Cloud SQL to Neon" icon="google-cloud-sql"></a>
-
-<a href="/docs/guides/codeless-sync" title="Codeless Sync" description="Sync Stripe, QuickBooks, Xero, and Paddle data to Neon with Codeless Sync" icon="codeless-sync"></a>
 
 <a href="/docs/guides/logical-replication-lakebase-to-neon" title="Lakebase to Neon" description="Replicate data from Lakebase Postgres on Databricks to Neon" icon="databricks"></a>
 
