@@ -20,9 +20,7 @@ cover:
 isFeatured: true
 seo:
   title: 'Building the Future of On-Call: Why Velocity Moved from RDS to Neon - Neon'
-  description: >-
-    Velocity is building an AI-powered Production Engineer to help software
-    teams investigate and resolve incidents faster. Powered by Neon.
+  description: 'Velocity builds an AI production engineer for incident response and moved from RDS to Neon for multi-cloud scaling, branching, and pgvector.'
   keywords: []
   noindex: false
   ogTitle: 'Building the Future of On-Call: Why Velocity Moved from RDS to Neon - Neon'
@@ -32,6 +30,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/velocity-future-on-call/social.png
 ---
+
+<Admonition type="info" title="At a glance">
+Velocity builds an AI production engineer for incident response and moved from RDS to Neon for multi-cloud scaling, branching, and pgvector.
+
+- **Use case:** [Full-stack apps](/use-cases/full-stack-apps)
+- **Neon features:** Lakebase Postgres, branching, autoscaling, pgvector, Azure
+- **From the story:**
+  - Switching to Neon’s serverless, multi-cloud architecture solved all of these issues, allowing Velocity to scale effortlessly without having to provision or manage dedicated infrastructure per cloud.
+  - Before running migrations in production, the team creates branches from prod to test the impact and ensure nothing breaks.
+</Admonition>
 
 <blockquote>
 <p><strong>“We used RDS before, but the cost and manual effort of scaling it up and down was a pain. I also wanted one database solution across clouds—and Neon gave us that”</strong> (<a href="https://x.com/talkain">Tal Kain</a>, Founder and CEO at <a href="https://velocity.tech/">Velocity</a>)</p>

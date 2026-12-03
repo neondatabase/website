@@ -20,9 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: How Proposales integrated Neon in their Postgres development workflow - Neon
-  description: >-
-    Smoothly migrating dev infra from RDS to Neon, reducing costs in the
-    process.
+  description: 'Proposales builds proposal tools for hoteliers and uses Neon branches for development and testing while keeping production on RDS.'
   keywords: []
   noindex: false
   ogTitle: How Proposales integrated Neon in their Postgres development workflow - Neon
@@ -36,6 +34,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/frictionless-development-experience-with-neon-branching/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Proposales builds proposal tools for hoteliers and uses Neon branches for development and testing while keeping production on RDS.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - They decided to keep RDS on production but use Neon and its database branching capabilities for development, replacing Postgres with Docker and RDS.
+  - Proposales used RDS for their development environment, but it was an expensive choice.
+</Admonition>
 
 Switching databases is like a heart transplant, and migrating all your database’s production, staging, and development environments across providers is a risky process that requires significant effort and expertise, all of which can be quite intimidating.
 

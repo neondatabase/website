@@ -21,9 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: "xpander.ai Brings AI Agents to Slack, With Neon Powering the Backend - Neon"
-  description: >-
-    Xpander brings AI agents to Slack, using Neon to power their per-tenant
-    memory architecture with full isolation.
+  description: 'xpander.ai is a backend for building and running AI agents, and it stores each tenant''s agent memory in a dedicated Neon project.'
   keywords: []
   noindex: false
   ogTitle: "xpander.ai Brings AI Agents to Slack, With Neon Powering the Backend - Neon"
@@ -33,6 +31,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/xpander-ai-agents-slack-neon-backend/cover.png
 ---
+
+<Admonition type="info" title="At a glance">
+xpander.ai is a backend for building and running AI agents, and it stores each tenant's agent memory in a dedicated Neon project.
+
+- **Use case:** [Agents](/use-cases/ai-agents)
+- **Neon features:** Lakebase Postgres, Neon API, scale to zero
+- **From the story:**
+  - When a new tenant is created, xpander automatically provisions a Neon project for them, complete with agent memory, tool configurations, and session history.
+  - Cost stays low – each project can be assigned a small compute unit, and when idle, they autosuspend automatically.
+</Admonition>
 
 <blockquote>
 <p><strong>“The entire memory layer of our agent, all its session data, is stored in Neon. It’s the backend for everything the agent remembers.” </strong>(Ran Sheinberg, co-founder and CPO of <a href="https://xpander.ai/">xpander.ai)</a></p>

@@ -22,9 +22,7 @@ seo:
   title: >-
     How Retool uses Retool (and the Neon API) to manage 300K+ Postgres databases
     - Neon
-  description: >-
-    RetoolDB is powered by Neon, which streamlines the management of massive
-    database fleets while keeping costs in check.
+  description: 'Retool, a tool for building internal apps, powers RetoolDB with one Neon project per end user, managed through the Neon API.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -36,6 +34,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/cover.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Retool, a tool for building internal apps, powers RetoolDB with one Neon project per end user, managed through the Neon API.
+
+- **Use case:** [Platforms](/platforms)
+- **Neon features:** Lakebase Postgres, Neon API, scale to zero
+- **From the story:**
+  - Retool creates one Neon project per every end user, each project with one Postgres database.
+  - When a new Retool user signs up, they’re automatically assigned a pre-created, unclaimed database from a pool of Neon projects.
+</Admonition>
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/how-retool-manages-300k-databases-1024x538-c7fa744a.jpg)
 

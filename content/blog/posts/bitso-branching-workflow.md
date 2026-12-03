@@ -20,9 +20,7 @@ cover:
 isFeatured: true
 seo:
   title: Inside Bitso’s Branch-Based Workflow - Neon
-  description: >-
-    Bitso uses Neon branching to give 250+ engineers an isolated,
-    production-like sandbox, eliminating staging bottlenecks at scale.
+  description: 'Bitso, a Latin American digital financial services company, pairs Signadot sandboxes with Neon branches so each engineer gets an isolated production-like database.'
   keywords: []
   noindex: false
   ogTitle: Inside Bitso’s Branch-Based Workflow - Neon
@@ -32,6 +30,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/bitso-branching-workflow/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Bitso, a Latin American digital financial services company, pairs Signadot sandboxes with Neon branches so each engineer gets an isolated production-like database.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching, autoscaling, scale to zero
+- **From the story:**
+  - Runs a large engineering organization with hundreds of developers and microservices, and a mission-critical system that processes millions of transactions.
+  - Bitso’s platform is built on hundreds of Java microservices communicating asynchronously through Kafka, making it impossible for a developer to reproduce the entire stack locally.
+</Admonition>
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/bitso-branching-workflow/screenshot-2026-01-07-at-95244-am-1024x572-1861da62.png)
 
