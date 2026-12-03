@@ -9,10 +9,10 @@ previousLink:
 nextLink:
   title: 'How do I export or download my Neon database as a SQL file?'
   slug: export-database-sql-file
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-03T15:22:49.434Z'
 ---
 
-On Supabase, egress is one quota for the whole organization: 5 GB uncached and 5 GB cached on Free, and 250 GB of each on Pro ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). On Neon, egress is counted per project: 5 GB on Free and 500 GB on Launch and Scale, then $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). That changes both how quickly you hit the limit and what happens when you do.
+On Supabase, egress is one quota for the whole organization: 5 GB uncached and 5 GB cached on Free, and 250 GB of each on Pro ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). On Neon, egress is counted per project: 5 GB on Free and 500 GB on Launch and Scale, then $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). In October 2026, over 95% of Neon customers stayed within the included 500 GB in every project ([We're lowering egress prices](/blog/were-lowering-egress-prices)). That changes both how quickly you hit the limit and what happens when you do.
 
 ## On Supabase
 
@@ -29,7 +29,7 @@ A few details matter if you're in this situation:
 
 **On the Free plan,** each project has its own 5 GB a month, shared by Postgres, Object Storage, and Functions in that project. When a project uses it up, that project's compute is suspended until the next billing period or until you upgrade. Your other projects keep running, and no data is deleted ([network transfer](/docs/introduction/network-transfer), [pricing](https://neon.com/pricing)).
 
-**On Launch and Scale,** nothing stops. Each project includes 500 GB a month, then egress bills at $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). If you want a ceiling, [spending notifications](/docs/introduction/spending-notifications) email you at 80% and 100% of a monthly amount you set, and [consumption limits](/docs/guides/consumption-limits) can suspend a project's compute when it reaches a data transfer quota you choose.
+**On Launch and Scale,** nothing stops. Each project includes 500 GB a month, then egress bills at $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). If you want a ceiling, [spending notifications](/docs/introduction/spending-limits) email you at 80% and 100% of a monthly amount you set, and [consumption limits](/docs/guides/consumption-limits) can suspend a project's compute when it reaches a data transfer quota you choose.
 
 **If you run into the limit with a real app,** [reach out to Neon](/contact-sales) about credits before you change plans. The limits are there to prevent abuse, not to push you onto a bigger plan, and Neon is generous with credits when egress is the problem, on Free and on paid plans ([pricing](https://neon.com/pricing)).
 
