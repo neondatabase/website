@@ -16,8 +16,8 @@ categories:
 authors:
   - tony-dang
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/how-to-safely-collect-product-feedback-from-coding-agents/cover.jpg
+  alt: How to safely collect product feedback from coding agents
 isFeatured: false
 seo:
   title: How to safely collect product feedback from coding agents - Neon
@@ -54,7 +54,13 @@ At Neon, agents reach us mainly through these:
 - The [docs](https://neon.com/docs) (agents fetch docs pages constantly while they work, often starting from `llms.txt`)
 - Our [agent skills](https://neon.com/docs/ai/agent-skills) (many agents install them before they start using Neon)
 
-**[ADD CHART where agent feedback comes from, plus caption: Agent feedback by channel for Neon. Most reports come through the CLI]**
+<figure>
+<video autoPlay muted loop playsInline width="708" height="188" aria-label="Where agent feedback comes from: CLI 66%, MCP 24%, docs 10%">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/how-to-safely-collect-product-feedback-from-coding-agents/feedback-channels.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/how-to-safely-collect-product-feedback-from-coding-agents/feedback-channels.mp4" type="video/mp4" />
+</video>
+<figcaption>Agent feedback by channel for Neon. Most reports come through the CLI</figcaption>
+</figure>
 
 ## Adding feedback channels to the Neon CLI, MCP server, docs, and agent skills
 
@@ -86,7 +92,7 @@ The note includes the page's path, so each report arrives tied to the page it's 
 
 We added a "When you run into issues" section to the [Neon agent skills](https://github.com/neondatabase/agent-skills/blob/main/skills/neon/SKILL.md#when-you-run-into-issues). This one is optional to add. Agents are surprisingly good at discovering the CLI feedback command and MCP send_feedback tool by themselves, but it does not hurt to give additional guidance.
 
-**[ADD SCREENSHOT]**
+![The "When You Run Into Issues" section of the Neon agent skill: report upstream issues, ask the user before sending, and never send secrets](https://cdn.neonapi.io/public/images/pages/blog/how-to-safely-collect-product-feedback-from-coding-agents/skill-md-screenshot.png)
 
 ## How to collect agent feedback safely
 
@@ -116,7 +122,13 @@ In short:
 
 Agents write detailed reports which makes very good feedback, but those reports may also include things like connection strings, a file path with a username in it, or a snippet of the user's data.
 
-**[ADD FIGURE agent report, plus caption "If things are set up right, agents give you very good feedback. They already collect a detailed report as they work, so they know exactly what they ran, what failed, and what they tried".]**
+<figure>
+<video autoPlay muted loop playsInline width="708" height="210" aria-label="A support ticket that says only 'It didn't work' next to an agent report listing the command it ran, the error it got, and what it tried">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/how-to-safely-collect-product-feedback-from-coding-agents/agent-report.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/how-to-safely-collect-product-feedback-from-coding-agents/agent-report.mp4" type="video/mp4" />
+</video>
+<figcaption>If things are set up right, agents give you very good feedback. They already collect a detailed report as they work, so they know exactly what they ran, what failed, and what they tried.</figcaption>
+</figure>
 
 If things are set up right, agents give you very good feedback. They already collect a detailed report as they work, so they know exactly what they ran, what failed, and what they tried.
 
@@ -132,7 +144,10 @@ For example, we use agents to read and sort feedback, which puts us at risk of p
 
 So, we handle every report as unsanitized and untrusted input that must never be treated as instructions. This matters even more once agents also act on the feedback, which is the next step.
 
-**[ADD ANIMATION treat feedback as untrusted input]** 
+<video autoPlay muted loop playsInline width="708" height="214" aria-label="Feedback is untrusted input: agents use the product, send feedback, sort and filter it, and propose fixes that pass checks and guardrails before they ship">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/how-to-safely-collect-product-feedback-from-coding-agents/feedback-loop.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/how-to-safely-collect-product-feedback-from-coding-agents/feedback-loop.mp4" type="video/mp4" />
+</video>
 
 ## Turning agent feedback into fixes
 
