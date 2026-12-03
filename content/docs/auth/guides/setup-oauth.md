@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-12-02T13:37:46.861Z'
+updatedOn: '2026-12-03T18:18:25.175Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
@@ -34,7 +34,7 @@ Shared credentials let you add Google sign-in with no setup, using a Google OAut
 
 When someone signs in, Google shows them Neon's name and logo, not your app's, because the sign-in runs through Neon's app rather than one you own. Your users are effectively trusting Neon, and you don't control the app's branding, its permission scopes, or the credentials.
 
-Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. Production needs your own credentials for trust and control. Real users should see your app on the consent screen, and you should own the credentials.
+An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. The reason to replace it before launch is trust and control. Real users should see your app on the consent screen, and you should own the credentials.
 
 For production, add your own Google Client ID and secret. See [Production setup](#production-setup).
 
@@ -45,8 +45,6 @@ GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials a
 ## Sign in with OAuth
 
 Call `signIn.social()` with your provider (`"google"`, `"github"`, `"vercel"`, `"microsoft"`, `"apple"`, or `"discord"`). The SDK sends the user to the provider's sign-in page. After the user authorizes, the provider redirects to Managed Better Auth's OAuth callback route (see [Production setup](#production-setup)), then Managed Better Auth redirects the browser to your **`callbackURL`** (must use a [trusted domain](/docs/auth/guides/configure-domains) in production).
-
-Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Google is the only provider with shared credentials.
 
 <CodeTabs labels={["Google","GitHub","Vercel","Microsoft","Apple","Discord"]}>
 
@@ -174,7 +172,7 @@ await authClient.signIn.social({
 
 ## Production setup
 
-For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials. Google is the only provider with shared credentials. Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in.
+For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials. Replace Google's shared credentials with your own too, because the Neon Google client isn't for production apps.
 
 ### 1. Register redirect URIs with each provider
 

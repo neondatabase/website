@@ -8,7 +8,7 @@ summary: >-
   gets its own isolated auth environment, so you can test sign-up, login, and
   OAuth flows in preview or CI branches without touching production.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:15:54.697Z'
+updatedOn: '2026-12-03T18:18:25.175Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/auth/migrate/from-stack-auth
@@ -34,6 +34,10 @@ hideCopyPage: true
 />
 
 </div>
+
+<Admonition type="note">
+Google sign-in works without setup using Neon's shared Google client, which is for development and pre-production testing only. Don't use it for your production apps. See [Set up OAuth](/docs/auth/guides/setup-oauth#development-mode).
+</Admonition>
 
 ## Quick start guides
 
