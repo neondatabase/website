@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-02T21:05:19.232Z'
+updatedOn: '2026-12-03T13:56:53.110Z'
 ---
 
 <InfoBlock>
@@ -42,10 +42,14 @@ A spending limit is a monthly dollar amount for your organization. It applies to
 
 When you create a new limit, suspension is on by default. To get emails without suspension, turn suspension off when you set the limit. Limits created before suspension was available stay notification-only until an admin turns suspension on.
 
+<Admonition type="warning" title="Suspension takes your apps offline">
+When services are suspended, your databases, Functions, and Object Storage stop serving requests until you raise the limit or the month resets. For production organizations, consider setting a higher limit or using notifications only.
+</Admonition>
+
 Spending limits are available on all paid plans. Only organization admins can set, change, or remove a limit. Other members can view it. If you belong to more than one organization, set a limit for each one.
 
-<Admonition type="important" title="A spending limit isn't a hard cap">
-Neon checks usage periodically, and it can take 1 to 2 hours to detect that you've reached the limit. Emails and suspension can arrive after your spending has already passed the limit. To allow for this delay, set your limit below the most you're willing to spend.
+<Admonition type="important" title="A spending limit doesn't guarantee a maximum bill">
+Neon checks usage periodically, and it can take 1 to 2 hours to detect that you've reached the limit. Emails and suspension can arrive after your spending has already passed the limit. Storage charges also continue while services are suspended. To allow for both, set your limit below the most you're willing to spend.
 </Admonition>
 
 ## How Neon counts spending
