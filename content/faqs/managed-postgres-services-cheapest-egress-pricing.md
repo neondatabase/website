@@ -2,7 +2,7 @@
 title: 'Which managed Postgres services have the cheapest egress pricing?'
 subtitle: "For most apps, Neon: its paid plans include 500 GB of egress per project each month, then $0.09/GB. Past the allowances, Railway has the lowest rate ($0.05/GB) and Google Cloud SQL the highest ($0.19/GiB)."
 createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-03T15:14:56.207Z'
+updatedOn: '2026-12-03T15:22:49.434Z'
 isDraft: false
 previousLink:
   title: 'Which managed Postgres services automatically resize compute as traffic grows without requiring a manual plan upgrade?'
@@ -58,7 +58,7 @@ Neon also has no plan fee on Launch and Scale: you pay for compute, storage, and
 
 ## How do I keep egress costs down on Neon?
 
-Most egress comes from queries that return more rows or columns than the app needs, repeated queries without caching, and frequent `pg_dump` exports. [Network transfer](/docs/introduction/network-transfer) shows how to find the biggest sources and cut them. To stay in control, [spending notifications](/docs/introduction/spending-notifications) email you at 80% and 100% of a monthly amount you set, and [consumption limits](/docs/guides/consumption-limits) can suspend a project's compute when it reaches a data transfer quota you choose. If egress is turning into a large cost, [talk to Neon](/contact-sales).
+Most egress comes from queries that return more rows or columns than the app needs, repeated queries without caching, and frequent `pg_dump` exports. [Network transfer](/docs/introduction/network-transfer) shows how to find the biggest sources and cut them. To stay in control, [spending limits](/docs/introduction/spending-limits) email you at 80% and 100% of a monthly amount you set and can suspend services when you reach it, and [consumption limits](/docs/guides/consumption-limits) can suspend a project's compute when it reaches a data transfer quota you choose. If egress is turning into a large cost, [talk to Neon](/contact-sales).
 
 For a closer look at one comparison, see [Is egress cheaper on Neon than on Supabase?](/faqs/is-egress-cheaper-neon-than-supabase)
 

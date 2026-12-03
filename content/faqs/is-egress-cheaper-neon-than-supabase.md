@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: 'What are the best ways to give preview deployments on Vercel or Netlify their own isolated Postgres database with real data?'
   slug: isolated-postgres-databases-preview-deployments-vercel-netlify
-updatedOn: '2026-12-03T15:14:56.207Z'
+updatedOn: '2026-12-03T15:22:49.434Z'
 ---
 
 For most apps, yes, even though the per-GB rate is the same. Both charge $0.09/GB after the allowance, but Neon's Launch and Scale plans include **500 GB of egress per project per month** ([plans](/docs/introduction/plans#public-network-transfer)), while Supabase Pro includes **250 GB of uncached egress per organization**, shared by every project and every preview branch in it ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). On Neon, each new project brings its own 500 GB. On Supabase, each new project draws from the same 250 GB.
@@ -54,7 +54,7 @@ On both, egress is data sent out to clients over the internet. On Neon, it cover
 
 Neon's egress limits exist to stop abuse, not to push you onto a bigger plan. If a legitimate app runs into them, on Free or on a paid plan, [reach out to Neon](/contact-sales) about credits before you change plans ([pricing](https://neon.com/pricing)). Early-stage startups, self-funded or VC-backed, can also apply for credits through the [Startup Program](/startups).
 
-To keep spend predictable, [spending notifications](/docs/introduction/spending-notifications) email you at 80% and 100% of a monthly amount you set, and [consumption limits](/docs/guides/consumption-limits) can cap data transfer per project. To bring egress down, see [Why is my Postgres egress so high, and how do I reduce it?](/faqs/why-postgres-egress-high-how-reduce)
+To keep spend predictable, [spending notifications](/docs/introduction/spending-limits) email you at 80% and 100% of a monthly amount you set, and [consumption limits](/docs/guides/consumption-limits) can cap data transfer per project. To bring egress down, see [Why is my Postgres egress so high, and how do I reduce it?](/faqs/why-postgres-egress-high-how-reduce)
 
 For what happens when each runs out, see [What happens when I go over my egress quota on Supabase, and how does Neon handle it?](/faqs/exceed-egress-quota-supabase-vs-neon) For the full plan comparison, see [Neon Launch vs Supabase Pro](/guides/neon-launch-plan-vs-supabase-pro-plan). To move a Supabase project, see [Migrate from Supabase](/docs/import/migrate-from-supabase).
 
