@@ -4,13 +4,13 @@ subtitle: Tune search to hit your recall, latency, and cost targets
 summary: >-
   A goal-oriented guide to tuning Lakebase Search on Neon. For each target, it
   names the setting that matters most and a concrete starting point: lakebase_ann.probes for
-  recall, prefilter and fewer probes for latency, RaBitQ operator classes for
+  recall, prefilter and fewer probes for latency, RaBitQ quantization for
   index size, lakebase_ann_prewarm for cold starts, and the lakebase_bm25
   parameters for full-text and hybrid search. Start with lakebase_ann_advise,
   then hand-tune only where you need to. For exact ranges and defaults, it
   links to the lakebase_vector and lakebase_text reference pages.
 enableTableOfContents: true
-updatedOn: '2026-12-02T15:10:04.459Z'
+updatedOn: '2026-12-03T18:36:44.156Z'
 ---
 
 Lakebase Search performs well on its defaults, so you typically don't need to tune it. When tuning helps (for example, searches miss relevant results or run slower than you want), it trades off three things: recall (getting the right rows back), latency (how fast the query returns), and cost (how much compute you use).
@@ -21,14 +21,14 @@ This page covers the settings you can tune and the tradeoff each one makes. For 
 
 Each goal has one main setting. Changing it improves that goal at the expense of another.
 
-| Goal                    | What to change                                                      | The tradeoff                           |
-| :---------------------- | :------------------------------------------------------------------ | :------------------------------------- |
-| Higher recall           | More probes (`lakebase_ann.probes`)                                 | Slower queries                         |
-| Lower query latency     | Fewer probes (`lakebase_ann.probes`)                                | Lower recall                           |
-| Faster filtered queries | `lakebase_ann.prefilter` on selective filters                       | Overhead on loose or expensive filters |
-| Lower cost              | A smaller index with RaBitQ operator classes (`rabitq8`, `rabitq4`) | Some loss of precision                 |
-| Faster cold starts      | `lakebase_ann_prewarm` before traffic arrives                       | Warming work up front                  |
-| Accurate BM25 ranking   | `VACUUM` after bulk loads                                           | Maintenance work on the table          |
+| Goal                    | What to change                                           | The tradeoff                           |
+| :---------------------- | :------------------------------------------------------- | :------------------------------------- |
+| Higher recall           | More probes (`lakebase_ann.probes`)                      | Slower queries                         |
+| Lower query latency     | Fewer probes (`lakebase_ann.probes`)                     | Lower recall                           |
+| Faster filtered queries | `lakebase_ann.prefilter` on selective filters            | Overhead on loose or expensive filters |
+| Lower cost              | A smaller index with RaBitQ types (`rabitq8`, `rabitq4`) | Some loss of precision                 |
+| Faster cold starts      | `lakebase_ann_prewarm` before traffic arrives            | Warming work up front                  |
+| Accurate BM25 ranking   | `VACUUM` after bulk loads                                | Maintenance work on the table          |
 
 ## Start with the advisor
 
@@ -66,7 +66,7 @@ SELECT lakebase_ann_index_info('items_embedding_idx');
 SET lakebase_ann.probes TO '20';
 ```
 
-Two secondary settings help once probes alone stop improving recall. `lakebase_ann.epsilon` controls how many candidates get reranked, so a higher value reranks more of them for better ranking accuracy, and it takes longer. It applies to the rerank step for every index type (`vector`, `halfvec`, `rabitq4`, and `rabitq8`), not just quantized ones. At index build time, `build_mode = 'quality'` improves recall in exchange for a much longer build (use it only for tables up to 50 million vectors), and setting `lists` explicitly lets you override the automatic partition layout. The reference covers the ranges and defaults for all three: see [Index tuning](/docs/extensions/lakebase-vector#index-tuning).
+Two secondary settings help once probes alone stop improving recall. `lakebase_ann.epsilon` controls how many candidates get reranked, so a higher value reranks more of them for better ranking accuracy, and it takes longer. It applies to the rerank step for every vector data type (`vector`, `halfvec`, `rabitq4`, and `rabitq8`), not just quantized ones. At index build time, `build_mode = 'quality'` improves recall in exchange for a much longer build (use it only for tables up to 50 million vectors), and setting `lists` explicitly lets you override the automatic partition layout. The reference covers the ranges and defaults for all three: see [Index tuning](/docs/extensions/lakebase-vector#index-tuning).
 
 ## Lower query latency
 
@@ -74,11 +74,11 @@ The fastest way to cut latency is to **scan less of the index**: lower `lakebase
 
 For a filtered query, `lakebase_ann.prefilter` evaluates your `WHERE` conditions before full-precision reranking instead of after, which avoids reranking rows the filter would remove. It helps when the filter is cheap and removes most rows, and it can add overhead when the filter matches many rows or is expensive, so measure it on your own query. See [Prefilter](/docs/extensions/lakebase-vector#prefilter).
 
-One thing to get right from application code: these settings are session GUCs, so the `SET` and the query have to run on the same connection. With a connection pool or the [Neon serverless driver](/docs/serverless/serverless-driver), where each statement can land on a different connection, issue the `SET` and the query together in a single transaction.
+One thing to get right from application code: these settings are session GUCs, so the `SET` and the query have to run on the same connection. With a connection pool or the [Neon serverless driver](/docs/serverless/serverless-driver), where each statement can land on a different connection, use `SET LOCAL` in a transaction with the query. Neon's pooler is PgBouncer, so `SET LOCAL` scopes the setting to that transaction, and Postgres resets it automatically on commit or rollback.
 
 ## Lower cost and speed up cold starts
 
-Cost tracks index size and how much compute you run, and the biggest factor in index size is **RaBitQ quantization**. The `rabitq8` and `rabitq4` operator classes store vectors in a smaller, quantized form, which shrinks the index in exchange for some loss of precision. See the [operator classes](/docs/extensions/lakebase-vector#operator-classes) table for the full set and the metric each one supports.
+Cost tracks index size and how much compute you run, and the biggest factor in index size is **RaBitQ quantization**. The `rabitq8` and `rabitq4` types store vectors in a smaller, quantized form, which shrinks the index in exchange for some loss of precision. See the [operator classes](/docs/extensions/lakebase-vector#operator-classes) table for the full set and the metric each one supports.
 
 Compute scales to zero when the database is idle, so an idle search database stops paying for compute, though storage still bills (see [how Lakebase Search works](/docs/ai/lakebase-search#how-lakebase-search-works)). The tradeoff is the first query after a wake, which is slower while the index loads into memory. Run `lakebase_ann_prewarm` after the compute starts and before traffic arrives:
 
@@ -94,13 +94,13 @@ Use `routing` scope for a large index when you want most of the cold-start benef
 
 ## Tune full-text (BM25)
 
-For BM25 search, the first setting is **`lakebase_bm25.default_limit`**, the number of results the index returns before your query's `LIMIT` applies. When your query has no filter, start by setting it to match your `LIMIT`, which stops the index from doing top-K work you discard:
+For BM25-ranked full-text search, the first setting is **`lakebase_bm25.default_limit`**, the number of results the index returns before your query's `LIMIT` applies. When your query has no filter, start by setting it to match your `LIMIT`, which stops the index from doing top-K work you discard:
 
 ```sql
 SET lakebase_bm25.default_limit TO 10;
 ```
 
-When your query does filter, some returned rows get removed by the filter, so matching `LIMIT` can leave you short. Either raise `default_limit` so enough rows survive the filter, or enable `lakebase_bm25.prefilter` so rows the filter rejects don't take up slots.
+When your query does filter, some returned rows get removed by the filter, so matching `LIMIT` can leave you short. Either raise `default_limit` so enough rows survive the filter, or, for a filter predicate the index scan evaluates, enable `lakebase_bm25.prefilter` so rejected rows don't take up slots (joins and later plan filters run after the scan, so they aren't affected).
 
 Relevance itself is tuned at the index with two storage parameters: `k1` controls term-frequency saturation and `b` controls document-length normalization. Run `VACUUM` after a bulk load to give the index a chance to incorporate buffered rows into its scoring statistics. Small batches can remain buffered until they reach the index's merge threshold; if you need the statistics to reflect those writes immediately, rebuild the index with `REINDEX`. For a table dedicated to search, setting `autovacuum_vacuum_insert_scale_factor` to `0` keeps the insert-triggered threshold from drifting as the table grows. As with vector search, `lakebase_bm25.prefilter` helps a strict, cheap filter and can hurt a loose or expensive one. See [Configure default_limit](/docs/extensions/lakebase-text#configure-default_limit), [Keep the index accurate](/docs/extensions/lakebase-text#keep-the-index-accurate), and [Prefilter](/docs/extensions/lakebase-text#prefilter).
 
