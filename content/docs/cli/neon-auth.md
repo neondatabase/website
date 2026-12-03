@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/reference/cli-neon-auth
-updatedOn: '2026-12-03T18:18:25.175Z'
+updatedOn: '2026-12-03T18:26:29.455Z'
 ---
 
 The `neon-auth` command manages [Managed Better Auth](/docs/auth/overview) on a database branch from the terminal. You can enable or disable Managed Better Auth, configure OAuth providers, trusted domains, email settings, and webhooks, and manage auth users.
@@ -88,7 +88,7 @@ neon neon-auth oauth-provider list
 
 ### neon neon-auth oauth-provider add (#oauth-provider-add)
 
-Adds an OAuth provider. If you omit `--oauth-client-id` and `--oauth-client-secret` for Google, the provider uses Neon's shared Google client, which is for development and pre-production testing only. Don't use it for your production apps.
+Adds an OAuth provider. If you omit `--oauth-client-id` and `--oauth-client-secret` for Google, the provider uses Neon's shared Google client, which is for development only ([details](/docs/auth/guides/setup-oauth#development-mode)).
 
 <CliUsage command="neon-auth oauth-provider add" />
 
