@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-01T22:52:39.079Z'
+updatedOn: '2026-12-03T14:01:59.012Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -496,6 +496,33 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA <schema> GRANT SELECT ON TABLES TO readonly_u
 ```
 
 `ALTER DEFAULT PRIVILEGES` applies to tables created later by the role that runs it. For read-write and developer roles, and for using group roles to manage many users, see [Manage database access](/docs/manage/database-access).
+
+### Switch to a role you created
+
+Roles with `neon_superuser` membership, such as `neondb_owner`, have `CREATEROLE` but aren't Postgres superusers. In Postgres 16 and later, when one of them creates a role with SQL, by default it gets the `ADMIN` option on the new role but not the right to switch to it. Until it grants the new role to itself, it can't `SET ROLE` to that role or make that role the owner of an object:
+
+```sql
+SET ROLE app_user;
+-- ERROR:  permission denied to set role "app_user"
+
+ALTER TABLE orders OWNER TO app_user;
+-- ERROR:  must be able to SET ROLE "app_user"
+```
+
+For example, an app that connects as `neondb_owner` and runs `SET ROLE app_user` on each request fails this way if `neondb_owner` created `app_user` with SQL. To fix it, grant the role to the role you're connected as:
+
+```sql
+GRANT app_user TO CURRENT_USER;
+```
+
+The grant only clears the `SET ROLE` check. `ALTER ... OWNER TO` still needs its other privileges, for example `CREATE` on the object's schema for the new owner.
+
+To get this membership automatically for the roles you create in a session, set `createrole_self_grant` before you create them:
+
+```sql
+SET createrole_self_grant = 'set, inherit';
+CREATE ROLE app_user NOLOGIN;
+```
 
 ## Creating NOLOGIN roles
 
