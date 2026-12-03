@@ -42,7 +42,7 @@ The egress price cut is the latest in a series of price drops and Free plan expa
     <thead>
       <tr>
         <th></th>
-        <th>August 2025</th>
+        <th>2025</th>
         <th>December 2026</th>
       </tr>
     </thead>
@@ -75,7 +75,7 @@ The egress price cut is the latest in a series of price drops and Free plan expa
       </tr>
       <tr>
         <td>Storage on paid plans</td>
-        <td>$1.75/GB-month (before August 2025)</td>
+        <td>$1.75/GB-month</td>
         <td>$0.35/GB-month <span className="font-medium text-green-45">(−80%)</span></td>
       </tr>
       <tr>
