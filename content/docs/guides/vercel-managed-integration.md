@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-03T12:44:13.825Z'
+updatedOn: '2026-12-03T13:36:48.497Z'
 ---
 
 <InfoBlock>
@@ -131,6 +131,20 @@ Databases created before token authentication keep using password authentication
 
 ### How token authentication works
 
+```text
+Your app (in a Vercel deployment)
+   │  getIntegrationToken('store_abc123')
+   ▼
+Vercel
+   │  confirms the deployment and returns a short-lived token for the database
+   ▼
+Your app
+   │  connects with the token as the Postgres password
+   ▼
+Neon
+      checks the token's signature, project, branch, and role, then accepts the connection
+```
+
 - The integration creates the `neondb_owner` role as a token role, with no password. In the Neon Console, the role shows an **OIDC token** badge.
 - Your app calls `getIntegrationToken()` from the [`@vercel/integrations`](https://www.npmjs.com/package/@vercel/integrations) package. It uses your deployment's [Vercel OIDC token](https://vercel.com/docs/oidc) to request a short-lived token for the database.
 - Neon checks the token only when a connection opens. A connection that's already open keeps working after its token expires, and new connections need a current token. `getIntegrationToken()` caches the token in memory and refreshes it before it expires, so pass it as a function, not a fixed value.
@@ -147,6 +161,8 @@ The integration sets the [same variables](#environment-variables-set-by-the-inte
 The **Connect** modal in the Neon Console shows the same connection strings without a password, along with a notice that your app must supply a token as the password. Copying a connection string from the modal doesn't give you a working credential on its own.
 
 ### Connect your app with a token
+
+Code that connects with `DATABASE_URL` alone, such as `new Pool({ connectionString: process.env.DATABASE_URL })` or `neon(process.env.DATABASE_URL)`, fails on a database that uses token authentication, because the connection string has no password. Pass a token as the password instead.
 
 Install the package:
 
@@ -202,6 +218,13 @@ export const db = drizzle({ client: pool });
 
 </CodeTabs>
 
+Pass `getIntegrationToken` as a function, as these examples do, so each new connection gets a current token. If you pass a token value instead, new connections start failing when that token expires:
+
+```typescript
+password: () => getIntegrationToken('store_abc123'), // a current token for each new connection
+password: await getIntegrationToken('store_abc123'), // one token, which expires
+```
+
 The Neon serverless driver needs `@neondatabase/serverless` 1.2.0 or later to accept a password function. See [Connection parameters](/docs/serverless/serverless-driver-configuration#connection-parameters).
 
 To write code that works with both token and password authentication, use the password when it's set:
@@ -238,7 +261,7 @@ To connect with `psql` or a GUI tool, use the token as the password. For example
 PGPASSWORD="<token>" psql "postgresql://neondb_owner@ep-cool-darkness-a1b2c3d4.us-east-2.aws.neon.tech/neondb?sslmode=verify-full&sslrootcert=system"
 ```
 
-With libpq 16 or later and your system's CA certificates installed, `sslrootcert=system` tells `psql` to trust them. Tokens expire quickly, so get a new one each time you connect.
+With libpq 16 or later and your system's CA certificates installed, `sslrootcert=system` tells `psql` to trust them. Tokens expire quickly, so get a new one each time you connect. A GUI tool that reconnects later, after its token has expired, fails until you give it a new token.
 
 ### Token authentication on preview branches
 
@@ -246,7 +269,7 @@ Preview branches created by [preview branching](#enable-automated-preview-branch
 
 ### Switch between token and password authentication
 
-For a database created with token authentication, you can switch the `neondb_owner` role between token and password authentication in the Neon Console. Switching doesn't change the role's ownership or grants, and it doesn't update your Vercel environment variables.
+For a database created with token authentication, you can switch the `neondb_owner` role between token and password authentication in the Neon Console. Switching doesn't change the role's ownership or grants, and it doesn't update your Vercel environment variables. It applies to one branch: switching `neondb_owner` on your production branch doesn't change it on preview branches or other branches.
 
 1. In the Neon Console, open your project and select the branch.
 2. Open the **Roles & Databases** tab.
@@ -511,6 +534,7 @@ The database's **Settings** page in Vercel can show **Realtime** as **False** fo
 If your database uses [OIDC token authentication](#oidc-token-authentication-beta), check these first:
 
 - **No password in the connection**: Pass `getIntegrationToken()` as the password. The connection strings in your environment variables don't include one.
+- **Connections fail a few minutes after a deploy**: You're probably passing a token value instead of a function. Pass `() => getIntegrationToken('store_abc123')` so each new connection gets a current token. See [Connect your app with a token](#connect-your-app-with-a-token).
 - **Wrong branch**: A token works only on the branch it was issued for. Get the token in the same deployment that connects, rather than reusing one from another environment.
 - **Channel binding**: Remove `channel_binding=require` if you added it. It requires a stored password.
 - **Certificate errors**: Keep `sslmode=verify-full` and make sure your driver trusts a CA bundle, for example `ssl: { rejectUnauthorized: true }` for node-postgres or `sslrootcert=system` for `psql` with libpq 16 or later.
@@ -531,6 +555,30 @@ If preview deployments start failing to connect while many previews are active, 
 ## Frequently asked questions
 
 <Faq>
+
+<FaqItem question="Why is there no password in my DATABASE_URL?">
+
+Your database uses [OIDC token authentication](#oidc-token-authentication-beta). Instead of a stored password, your app gets a short-lived token from Vercel and passes it as the Postgres password. See [Connect your app with a token](#connect-your-app-with-a-token).
+
+</FaqItem>
+
+<FaqItem question="Why doesn't my token work on a preview branch?">
+
+Each token works only on the branch it was issued for, not on any other branch, including that branch's children. Get the token in the deployment that connects, and `getIntegrationToken()` returns one for that deployment's branch. Don't reuse a token from another environment.
+
+</FaqItem>
+
+<FaqItem question="Can I switch back to a password?">
+
+Yes. In the Neon Console, switch `neondb_owner` to password authentication on the branch. Neon generates a new password and shows it once, and you update your app and Vercel environment variables yourself. See [Switch between token and password authentication](#switch-between-token-and-password-authentication).
+
+</FaqItem>
+
+<FaqItem question="What happens to my existing Vercel database?">
+
+Nothing changes for now. Databases created before token authentication keep using passwords, and you don't need to do anything. See [Existing databases](#existing-databases).
+
+</FaqItem>
 
 <FaqItem question="Why can't I see Vercel team members in the Neon Console?">
 
