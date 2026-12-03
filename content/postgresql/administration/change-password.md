@@ -54,7 +54,7 @@ The `VALID UNTIL` clause is optional. If you omit it, the password will have no 
 The following statement uses the `ALTER ROLE` statement to set the expiration date for the password of  `super` user to `December 31 2050`:
 
 ```sql
-ALTER ROLE bob
+ALTER ROLE super
 VALID UNTIL 'December 31, 2050';
 ```
 
