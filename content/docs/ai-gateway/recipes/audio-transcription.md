@@ -6,7 +6,7 @@ summary: >-
   structured transcript with language, summary, full text, and time-stamped
   speaker segments. Covers supported formats, TypeScript, Python, and cURL.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-03T19:07:11.124Z'
 ---
 
 Send an audio file to a Gemini model on Neon AI Gateway and return a structured transcript with the detected language, a short summary, the full text, and time-stamped speaker segments.
@@ -14,7 +14,7 @@ Send an audio file to a Gemini model on Neon AI Gateway and return a structured 
 Audio input works on Gemini models through two endpoints: send `inlineData` to the [Gemini endpoint](/docs/ai-gateway/gemini) with the `google-genai` SDK or cURL, or send an `audio_url` part to [Chat Completions](/docs/ai-gateway/chat-completions).
 
 <Admonition type="note">
-OpenAI's `/v1/audio/transcriptions` and `/v1/audio/speech` routes aren't exposed on Neon AI Gateway, and Chat Completions rejects OpenAI's `input_audio` parts. Text-to-speech isn't available because no catalog model outputs audio.
+OpenAI's `/v1/audio/transcriptions` and `/v1/audio/speech` routes aren't exposed on Neon AI Gateway, and Chat Completions rejects OpenAI's `input_audio` parts.
 </Admonition>
 
 ## Setup
