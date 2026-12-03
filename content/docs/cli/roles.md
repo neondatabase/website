@@ -10,13 +10,13 @@ summary: >-
   names are capped at 63 bytes; commands require the Neon CLI and either
   browser-based auth or an API key.
 enableTableOfContents: true
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-12-02T16:13:33.202Z'
 redirectFrom:
   - /docs/reference/cli-roles
   - /docs/cli/role
 ---
 
-From the terminal, the `roles` command lists, inspects, creates, and deletes roles in a Neon project, and resets their passwords. It's also available as [`neon postgres roles`](/docs/cli/postgres#roles). For information about roles in Neon, see [Manage roles](/docs/manage/roles). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
+From the terminal, the `roles` command lists, inspects, creates, and deletes roles in a Neon project, and resets their passwords. It's also available as [`neon postgres roles`](/docs/cli/postgres#roles). For information about roles in Neon, see [Manage roles](/docs/manage/roles). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
 
 <CliSubcommands command="roles" />
 

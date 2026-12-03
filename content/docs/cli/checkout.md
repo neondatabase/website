@@ -6,7 +6,7 @@ summary: >-
   active branch in your local context, so subsequent commands target that
   branch without specifying `--branch` on every command.
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-12-02T16:13:33.202Z'
 redirectFrom:
   - /docs/reference/cli-checkout
 ---
@@ -46,7 +46,10 @@ The project is resolved through the standard Neon CLI chain, each entry winning 
 
 1. `--project-id <id>` flag
 2. `projectId` from the closest `.neon` file (found by walking up from the current directory)
-3. If still unresolved and you can access exactly one project, that project is auto-detected (same behavior as `branches` and `connection-string`). If you belong to more than one organization, pass `--org-id` for this step to apply: the CLI auto-detects the project only when that organization has exactly one.
+3. The `NEON_PROJECT_ID` environment variable, unless `--org-id` or `.neon` names an organization
+4. If still unresolved and you can access exactly one project, that project is auto-detected (same behavior as `branches` and `connection-string`). If you belong to more than one organization, pass `--org-id` for this step to apply: the CLI auto-detects the project only when that organization has exactly one.
+
+`checkout` writes the resolved project to `.neon` with the branch, including a project taken from `NEON_PROJECT_ID`, so later commands in that directory use `.neon` even if the variable changes.
 
 If none of those resolve a project, `checkout` prints an error explaining the chain above. In an interactive terminal it then offers to run [`neon link`](/docs/cli/link) in the current folder so you can pick (or create) a project on the spot. In non-interactive contexts, it exits with a non-zero code instead of prompting.
 

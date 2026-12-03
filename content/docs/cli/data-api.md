@@ -5,7 +5,7 @@ summary: >-
   Covers the usage of the `data-api` command in the Neon CLI to create, inspect,
   update, refresh, and delete the Neon Data API for a database.
 enableTableOfContents: true
-updatedOn: '2026-09-18T04:16:26.638Z'
+updatedOn: '2026-12-02T16:13:33.202Z'
 redirectFrom:
   - /docs/reference/cli-data-api
 ---
@@ -14,7 +14,7 @@ The `data-api` command provisions and manages the [Neon Data API](/docs/data-api
 
 <CliSubcommands command="data-api" />
 
-If `--project-id`, `--branch`, or `--database` are omitted, the CLI resolves them from your [context file](/docs/cli/link), auto-selects when there is only one option, and otherwise asks you to pass the flag.
+If `--project-id`, `--branch`, or `--database` are omitted, the CLI resolves them from your [context file](/docs/cli/link), auto-selects when there is only one option, and otherwise asks you to pass the flag. For the project, the CLI falls back to the `NEON_PROJECT_ID` environment variable when the context file names none.
 
 ## Settings flags (#settings-flags)
 

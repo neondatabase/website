@@ -9,14 +9,14 @@ summary: >-
   Neon project. The other subcommands match their top-level forms, such as
   `neon roles` and `neon psql`.
 enableTableOfContents: true
-updatedOn: '2026-11-05T15:36:46.000Z'
+updatedOn: '2026-12-02T16:13:33.202Z'
 ---
 
 The `postgres` command groups the commands that work with Lakebase Postgres in a Neon project: [computes](#computes), [databases](/docs/cli/databases), [roles](/docs/cli/roles), [connection strings](/docs/cli/connection-string), and [psql](/docs/cli/psql). Its aliases are `pg` and `lakebase`, so `neon pg roles list` and `neon lakebase roles list` work too.
 
 `computes` is only available under `postgres`. The other subcommands run the same command as their top-level spelling, so `neon postgres roles list` and `neon roles list` do the same thing. Both spellings work.
 
-If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
+If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
 
 <CliSubcommands command="postgres" />
 
