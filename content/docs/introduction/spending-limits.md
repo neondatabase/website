@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-03T13:56:53.110Z'
+updatedOn: '2026-12-03T15:15:27.352Z'
 ---
 
 <InfoBlock>
@@ -43,7 +43,7 @@ A spending limit is a monthly dollar amount for your organization. It applies to
 When you create a new limit, suspension is on by default. To get emails without suspension, turn suspension off when you set the limit. Limits created before suspension was available stay notification-only until an admin turns suspension on.
 
 <Admonition type="warning" title="Suspension takes your apps offline">
-When services are suspended, your databases, Functions, and Object Storage stop serving requests until you raise the limit or the month resets. For production organizations, consider setting a higher limit or using notifications only.
+When services are suspended, your databases, Functions, and Object Storage stop serving requests until you raise the limit or the month resets. Suspension is recommended for development and test organizations. For production, turn suspension off and use notifications only. See [Getting ready for production](/docs/get-started/production-checklist#use-spending-limits-for-notifications-only-in-production).
 </Admonition>
 
 Spending limits are available on all paid plans. Only organization admins can set, change, or remove a limit. Other members can view it. If you belong to more than one organization, set a limit for each one.
