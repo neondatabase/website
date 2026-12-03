@@ -9,7 +9,7 @@ summary: >-
   SPA project off Stack Auth, or when ejecting to a self-managed Stack Auth
   project.
 enableTableOfContents: true
-updatedOn: '2026-10-30T15:07:38.000Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/neon-auth/quick-start/react
@@ -404,20 +404,27 @@ export default async function ServerComponent() {
 
 ```tsx
 import { auth } from '@/lib/auth/server';
+import { Suspense } from 'react';
 
-// Server components using auth methods must be rendered dynamically
-export const dynamic = 'force-dynamic';
-
-export default async function ServerComponent() {
+// Reading the session reads cookies, so it renders at request time inside Suspense
+async function UserName() {
   const { data: session } = await auth.getSession();
   return <div>{session?.user?.name || session?.user?.email}</div>;
+}
+
+export default function ServerComponent() {
+  return (
+    <Suspense fallback={<div>Loading…</div>}>
+      <UserName />
+    </Suspense>
+  );
 }
 ```
 
 </CodeTabs>
 
 **What changed**  
-Server components now call `auth.getSession()` and read the user from the returned session. Components using auth methods must set `dynamic = 'force-dynamic'`.
+Server components now call `auth.getSession()` and read the user from the returned session. Session data depends on cookies, so read it in a component wrapped in `<Suspense>`. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession).
 
 ## React SPA migration
 

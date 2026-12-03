@@ -368,6 +368,8 @@
                   slug: extensions/pg_graphql
                 - title: pg_mooncake
                   slug: extensions/pg_mooncake
+                  tag: deprecated
+                  tagTheme: gray
                 - title: pg_partman
                   slug: extensions/pg_partman
                 - title: pg_prewarm
@@ -959,6 +961,8 @@
               slug: compute/functions/triggers/object-storage
         - section: Use cases
           items:
+            - title: Backend API for a frontend app
+              slug: compute/functions/frontend-api
             - title: AI agents
               slug: compute/functions/agents
             - title: WebSockets and SSE
@@ -1107,8 +1111,8 @@
                   items:
                     - title: Manage organizations via API
                       slug: manage/orgs-api
-                    - title: Query organization metrics via API
-                      slug: manage/orgs-api-consumption
+                    - title: Query consumption metrics via API
+                      slug: guides/consumption-metrics
                 - title: CLI
                   items:
                     - title: CLI actions
@@ -1598,6 +1602,17 @@
                   slug: guides/prisma
                 - title: TypeORM
                   slug: guides/typeorm
+            - title: Email
+              items:
+                - title: Loops
+                  slug: guides/loops
+                  items:
+                    - title: Send email with Loops
+                      slug: guides/loops
+                    - title: Store Loops webhook events
+                      slug: guides/loops-webhooks
+                - title: AutoSend
+                  slug: guides/autosend
             - title: File & media storage
               items:
                 - title: File storage
@@ -1638,6 +1653,8 @@
                   slug: guides/logical-replication-kafka-confluent
                 - title: Databricks
                   slug: guides/logical-replication-databricks
+                - title: DBConvert Streams
+                  slug: guides/logical-replication-dbconvert-streams
                 - title: Estuary
                   slug: guides/logical-replication-estuary-flow
                 - title: Fivetran
@@ -1771,6 +1788,8 @@
               slug: community/contribution-guide
             - title: Style guide
               slug: community/style-guide
+            - title: Glossary guidelines
+              slug: community/glossary-guide
             - title: Using Mermaid diagrams
               slug: community/mermaid-diagrams
             - title: Component guide

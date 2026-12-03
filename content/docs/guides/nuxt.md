@@ -10,7 +10,7 @@ summary: >-
   with useFetch. Covers Nuxt 4, with a note for Nuxt 3, plus deployment,
   troubleshooting, and Neon's other backend services from Nuxt.
 enableTableOfContents: true
-updatedOn: '2026-11-16T22:42:39.598Z'
+updatedOn: '2026-12-02T16:18:24.756Z'
 ---
 
 <PromptBlock src="/prompts/nuxt-neon-prompt.md" labels={["Set up your agent and follow this guide", "Use Nuxt's docs server (optional)", "Connect your Nuxt app"]} />
@@ -97,14 +97,13 @@ Get a `DATABASE_URL` into `.env`, which Nuxt loads into `process.env` in develop
 
 <TabItem>
 
-From your app's directory, create an empty `.env`, then link it to the Neon project (install the [Neon CLI](/docs/cli/install) and run `neon login` first if you haven't):
+From your app's directory, link it to the Neon project (install the [Neon CLI](/docs/cli/install) and run `neon login` first if you haven't):
 
 ```bash filename="Terminal"
-touch .env
 neon link
 ```
 
-The Neon CLI writes to `.env` only when it exists, and otherwise to `.env.local`, which Nuxt doesn't load. `neon link` prompts you to pick an organization and a project, or to create a new project. It writes a `.neon` file with the project context, pins a branch (pass `--branch` to choose one), and pulls that branch's `DATABASE_URL` into `.env`. It also offers to create a [`neon.ts`](/docs/reference/neon-ts) file; that's optional and covered in [Add more of your backend](#add-more-of-your-backend).
+Because the directory has a `nuxt.config.ts`, the Neon CLI (9.11.4 and later) writes to `.env`. If the directory already has a `.env.local` and no `.env`, the CLI keeps writing to `.env.local`, which Nuxt doesn't load; see [Troubleshooting](#troubleshooting). `neon link` prompts you to pick an organization and a project, or to create a new project. It writes a `.neon` file with the project context, pins a branch (pass `--branch` to choose one), and pulls that branch's `DATABASE_URL` into `.env`. It also offers to create a [`neon.ts`](/docs/reference/neon-ts) file; that's optional and covered in [Add more of your backend](#add-more-of-your-backend).
 
 To skip the prompts, pass `-y` with `--org-id` and `--project-id`. Find IDs with `neon orgs list` and `neon projects list`.
 
@@ -322,7 +321,7 @@ To skip `neon.ts`, use each service's own CLI commands, such as [`neon buckets c
 <DefinitionList>
 
 `NeonDbError (500): Wrong URL scheme or missing user, host or database in connection parameters` in `npm run dev`
-: With the Neon serverless driver, `DATABASE_URL` isn't in `.env`. If `neon link` wrote it to `.env.local`, move the variables to `.env`, or create an empty `.env` and run `neon env pull`.
+: With the Neon serverless driver, `DATABASE_URL` isn't in `.env`. If `neon link` wrote it to `.env.local`, because the directory already had that file or the Neon CLI is older than 9.11.4, move the variables to `.env`, or create an empty `.env` and run `neon env pull`.
 
 `AggregateError [ECONNREFUSED]` in `npm run dev`
 : With postgres.js or node-postgres, `DATABASE_URL` isn't set, so the driver tries a local Postgres server on port 5432. Check that `.env` has `DATABASE_URL`, or create an empty `.env` and run `neon env pull`.
