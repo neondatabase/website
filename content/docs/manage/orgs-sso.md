@@ -8,17 +8,17 @@ summary: >-
   groups to organization roles, and remove people when they leave. Covers how
   Enterprise SSO works, choosing a protocol, group to role rules, enforcing SSO,
   IdP-managed membership, and API keys and the Neon CLI under SSO, with setup
-  guides for Okta and Microsoft Entra ID. Requires the Scale plan or higher and
+  guides for Okta and Microsoft Entra ID. Requires the Scale plan and
   a verified email domain.
 enableTableOfContents: true
-updatedOn: '2026-11-23T23:22:44.728Z'
+updatedOn: '2026-12-03T21:54:18.142Z'
 ---
 
 With Enterprise SSO, members of your Neon organization sign in with their company credentials through your identity provider (IdP). With SCIM provisioning and IdP-managed membership, your IdP decides who's in the organization and with which role, so when someone leaves your directory, they lose access to Neon too. This page explains how it works and how to run it. To connect your IdP, see [Set up with Okta](/docs/manage/orgs-sso-okta) or [Set up with Microsoft Entra ID](/docs/manage/orgs-sso-entra).
 
 ## Before you start
 
-- Your organization is on the **Scale** plan or higher.
+- Your organization is on the **Scale** plan.
 - You're an organization Admin, and you can create applications in your IdP.
 - At least one Admin can sign in through your IdP. If you sign in to Neon with Google, GitHub, or a password, have an IdP user sign in through SSO once you've set it up, then make them an Admin. Only an Admin who signs in through SSO can enforce it.
 - You've verified each email domain your members sign in with, such as `example.com`, under **Settings** > **Verified domains**. See [Add and verify a domain](/docs/manage/orgs-add-members-by-domain#add-and-verify-a-domain).
@@ -55,7 +55,9 @@ After opening the email, they sign in again, including at your IdP. If they open
 
 Neon supports both protocols, and SCIM, group → role rules, enforcement, and IdP-managed membership work the same with either. The main difference is your IdP's app tile. With SAML, the tile signs members in directly. With OIDC, the tile opens Neon's member sign-in link, which sends them back through your IdP.
 
-With OIDC, you create the app in your IdP first, because Neon needs its client ID and secret before it shows the redirect URI. With SAML, you start in Neon.
+With OIDC, you create the app in your IdP first, because Neon needs its client ID and secret before it shows the redirect URI. With SAML, the order depends on your IdP, and each setup guide shows it.
+
+For SAML, connect Neon to your IdP's **Metadata URL** rather than entering its settings by hand. Neon refetches the metadata automatically, so when your IdP rotates its signing certificate, Neon picks up the new one and sign-ins keep working.
 
 OIDC has two more things to plan for. Neon doesn't accept a new client secret while SSO is enforced, so rotating it means stopping enforcement first. And with Microsoft Entra ID, every user needs an email address, because Neon reads only the `email` claim.
 
@@ -156,7 +158,7 @@ When SSO is enforced, access through the Neon API and CLI follows the **Programm
 | What you see                                                                                          | What to do                                                                                                                                                                                |
 | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "metadata URL returned a non-200 status"                                                              | Copy the **Metadata URL** from your IdP again: in Okta, from the app's **Sign On** tab; in Entra, the **App Federation Metadata Url**.                                                    |
-| "Higher-tier plans only"                                                                              | Upgrade to the Scale plan or higher.                                                                                                                                                      |
+| "Higher-tier plans only"                                                                              | Upgrade to the Scale plan.                                                                                                                                                                |
 | "Complete a test sign-in through this SSO connection before enabling enforcement"                     | Sign in through SSO yourself, with the member sign-in link or the app's tile, then click **Enforce SSO** again. The admin who enforces SSO must sign in after the connection's last save. |
 | "This organization requires a one-time SSO authorization…"                                            | Authorize the API key for the organization. See [API keys and the Neon CLI](#api-keys-and-the-neon-cli).                                                                                  |
 | "This organization does not allow personal or OAuth tokens…"                                          | The organization allows only organization API keys.                                                                                                                                       |

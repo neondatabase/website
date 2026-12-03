@@ -6,7 +6,7 @@ summary: >-
   integration in Okta, connect it to your Neon organization, and set up SCIM
   provisioning so Okta sends users and groups to Neon.
 enableTableOfContents: true
-updatedOn: '2026-11-23T23:22:44.728Z'
+updatedOn: '2026-12-03T21:54:18.142Z'
 ---
 
 This page covers the Okta side of [Enterprise SSO and SCIM](/docs/manage/orgs-sso): connecting Okta over SAML or OIDC, and sending users and groups to Neon with SCIM. You need the Scale plan, a verified email domain, and, before you enforce SSO, an Admin who signs in through your IdP. See [Before you start](/docs/manage/orgs-sso#before-you-start). If you haven't picked a protocol yet, see [Choose SAML or OIDC](/docs/manage/orgs-sso#choose-saml-or-oidc).
@@ -67,7 +67,7 @@ New Okta orgs can default apps to a policy that requires phishing-resistant fact
 2. In Neon, back in **Enterprise SSO**, set **Configuration source** to **Metadata URL** and paste the URL.
 3. Select **Enable SSO login for this organization** and click **Save**.
 
-Neon reads the entity ID, sign-in URL, and signing certificates from the metadata, and **Enterprise SSO** shows **Enabled**. Neon doesn't refetch the metadata on its own. After you rotate the signing certificate in Okta, re-enter the metadata URL and save.
+Neon reads the entity ID, sign-in URL, and signing certificates from the metadata, and **Enterprise SSO** shows **Enabled**. Neon refetches the metadata automatically, so it picks up a rotated signing certificate on its own. To pick it up right away, re-enter the metadata URL and save.
 
 ## Test the sign-in
 

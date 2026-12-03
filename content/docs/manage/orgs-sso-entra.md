@@ -6,35 +6,37 @@ summary: >-
   enterprise application for SAML or an app registration for OIDC, connect it
   to your Neon organization, and limit who can sign in.
 enableTableOfContents: true
-updatedOn: '2026-11-23T23:22:44.728Z'
+updatedOn: '2026-12-03T21:54:18.142Z'
 ---
 
 This page covers the Microsoft Entra ID side of [Enterprise SSO and SCIM](/docs/manage/orgs-sso): connecting Entra over SAML or OIDC. You need the Scale plan, a verified email domain, and, before you enforce SSO, an Admin who signs in through your IdP. See [Before you start](/docs/manage/orgs-sso#before-you-start). If you haven't picked a protocol yet, see [Choose SAML or OIDC](/docs/manage/orgs-sso#choose-saml-or-oidc).
 
 ## Set up SSO over SAML
 
-Start in Neon, then continue in the Microsoft Entra admin center.
+Start in the Microsoft Entra admin center, then continue in Neon.
 
 <Steps>
-
-## Save a draft connection in Neon
-
-In the Neon Console, open your organization's **Settings** and go to **Enterprise SSO**.
-
-1. Enter a **Display name**, such as `Microsoft Entra ID`. Members see it when they sign in.
-2. For **Protocol**, choose **SAML**.
-3. Leave the **Metadata URL** empty and **Enable SSO login for this organization** unchecked.
-4. Click **Save**.
-
-Neon saves a draft. Under **Configure your identity provider**, it shows the values your IdP needs, each with a copy button: the **ACS URL**, the **IdP-initiated ACS URL**, and the **SP Entity ID**. Keep this page open.
 
 ## Create the enterprise application
 
 In the Microsoft Entra admin center, go to **Enterprise applications** > **New application** > **Create your own application**, name the app, and choose **Integrate any other application you don't find in the gallery**. Open the app and go to **Single sign-on** > **SAML**.
 
+Under **SAML Certificates**, copy the **App Federation Metadata Url**.
+
+## Save the connection in Neon
+
+In the Neon Console, open your organization's **Settings** and go to **Enterprise SSO**.
+
+1. Enter a **Display name**, such as `Microsoft Entra ID`. Members see it when they sign in.
+2. For **Protocol**, choose **SAML**.
+3. Set **Configuration source** to **Metadata URL** and paste the **App Federation Metadata Url**.
+4. Leave **Enable SSO login for this organization** unchecked and click **Save**.
+
+Under **Configure your identity provider**, Neon shows the values your IdP needs, each with a copy button: the **ACS URL**, the **IdP-initiated ACS URL**, and the **SP Entity ID**. Keep this page open.
+
 ## Enter Neon's values
 
-Under **Basic SAML Configuration**, click **Edit** and enter:
+Back in Entra, under **Basic SAML Configuration**, click **Edit** and enter:
 
 | Entra field                                    | Value                                                                                     |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -48,19 +50,17 @@ Add both reply URLs. The default one, the **IdP-initiated ACS URL**, handles sig
 
 ## Check the email claim
 
-Under **Attributes & Claims**, set the source of the **emailaddress** claim to `user.userprincipalname`. Entra's default source, `user.mail`, is often empty for cloud-only users, and Neon can't sign anyone in without an email.
+Neon signs people in by their email address, so the **emailaddress** claim under **Attributes & Claims** must carry each user's real email. Use the attribute that holds it in your directory: `user.mail`, Entra's default, if it's populated for your users, or `user.userprincipalname` if their principal names are their email addresses.
 
-The claim's value must be on one of your [verified domains](/docs/manage/orgs-sso#before-you-start). Users whose user principal name ends in `onmicrosoft.com` can't sign in.
+The claim's value must be on one of your [verified domains](/docs/manage/orgs-sso#before-you-start). Users whose email ends in `onmicrosoft.com` can't sign in.
 
 ## Assign users
 
 Under **Users and groups**, click **Add user/group** and assign the people or groups who should use Neon. Entra blocks users who aren't assigned.
 
-## Connect Neon to the Entra metadata
+## Enable SSO in Neon
 
-1. Under **SAML Certificates**, copy the **App Federation Metadata Url**.
-2. In Neon, back in **Enterprise SSO**, set **Configuration source** to **Metadata URL** and paste the URL.
-3. Select **Enable SSO login for this organization** and click **Save**.
+In Neon, back in **Enterprise SSO**, select **Enable SSO login for this organization** and click **Save**.
 
 ## Test the sign-in
 
