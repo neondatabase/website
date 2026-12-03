@@ -2,18 +2,21 @@
 title: Image generation
 subtitle: Generate images with OpenAI and Gemini models on Neon AI Gateway
 summary: >-
-  Neon AI Gateway generates images with OpenAI and Google models. OpenAI models
-  call an image generation tool on the Responses API, and the Gemini image
-  models return the image in the response. Covers streaming, image sizes,
-  pricing, and saving results to Neon Object Storage.
+  Generate images from text prompts on Neon AI Gateway with OpenAI and Gemini
+  models. Covers OpenAI's image generation tool on the Responses API, Gemini
+  image models, image sizes, pricing, and saving images to Neon Object Storage.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+redirectFrom:
+  - /docs/ai-gateway/image-generation
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
-Neon AI Gateway generates images with OpenAI and Google models. OpenAI models call an image model as a tool on the [Responses API](/docs/ai-gateway/openai-responses), and the Gemini image models return the image directly in the response.
+You have two ways to generate images on Neon AI Gateway. With OpenAI, a chat model on the [Responses API](/docs/ai-gateway/openai-responses) calls an image generation tool and streams back the image. With Gemini, an image model returns the image directly on the [Gemini](/docs/ai-gateway/gemini) or [chat completions](/docs/ai-gateway/chat-completions) endpoint.
+
+Both sections below generate an image from the same prompt and save it to disk. You can also save generated images to [Neon Object Storage](/docs/storage/objects).
 
 <Admonition type="important">
-AI SDK `generateImage()` is not supported by AI Gateway. With the AI SDK, use `streamText` with the OpenAI image generation tool, or `generateText` with a Gemini image model. The examples below show both.
+AI SDK `generateImage()` isn't supported on AI Gateway. Use `streamText` with the OpenAI image generation tool, or `generateText` with a Gemini image model instead.
 </Admonition>
 
 ## Setup
@@ -57,7 +60,7 @@ NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aw
 
 ## OpenAI image generation
 
-The OpenAI image models run as a tool. You send a prompt to an OpenAI text model such as `gpt-5-mini` or `gpt-5-4` on `/openai/v1/responses`, add an `image_generation` tool, and set the tool's `model` to the image model. The text model decides when to call the tool, and the tool returns the image as base64.
+The OpenAI image models run as a tool. You send a prompt to an OpenAI text model such as `gpt-6-luna` or `gpt-6-sol` on `/openai/v1/responses`, add an `image_generation` tool, and set the tool's `model` to the image model. The text model decides when to call the tool, and the tool returns the image as base64.
 
 | Tool model         | Notes                                                                |
 | ------------------ | -------------------------------------------------------------------- |
@@ -79,7 +82,7 @@ import { streamText } from 'ai';
 import { neon } from '@neon/ai-sdk-provider';
 
 const result = streamText({
-  model: neon('gpt-5-mini'),
+  model: neon('gpt-6-luna'),
   prompt: 'A red apple on a wooden table.',
   tools: {
     image: neon.tools.imageGeneration({
@@ -112,7 +115,7 @@ const client = new OpenAI({
 });
 
 const stream = client.responses.stream({
-  model: 'gpt-5-mini',
+  model: 'gpt-6-luna',
   input: 'A red apple on a wooden table.',
   tools: [{ type: 'image_generation', model: 'gpt-image-2' }],
 });
@@ -141,7 +144,7 @@ client = OpenAI(
 )
 
 with client.responses.stream(
-    model='gpt-5-mini',
+    model='gpt-6-luna',
     input='A red apple on a wooden table.',
     tools=[{'type': 'image_generation', 'model': 'gpt-image-2'}],
 ) as stream:
@@ -169,7 +172,7 @@ const agent = new Agent({
   id: 'image-generator',
   name: 'image-generator',
   instructions: 'Generate the image the user asks for.',
-  model: 'neon/gpt-5-mini',
+  model: 'neon/gpt-6-luna',
   tools: {
     image: neon.tools.imageGeneration({
       model: 'gpt-image-2',
@@ -395,5 +398,11 @@ console.log('Stored', (await download.arrayBuffer()).byteLength, 'bytes');
 The [model catalog](https://neon.com/ai-gateway#models) lists per-model rates. [Image output pricing](/docs/ai-gateway/models#image-output-pricing) covers the Gemini image models: `gemini-3-1-flash-image` and `gemini-3-pro-image` bill each image as image output tokens, and the cost depends on `imageConfig.imageSize`.
 
 At the default `1K` size, an image from `gemini-3-1-flash-image` costs about $0.067 and one from `gemini-3-pro-image` about $0.134. Requests that don't set `imageConfig.imageSize`, including every chat completions request, generate a `1K` image.
+
+## Next steps
+
+- [Caption images](/docs/ai-gateway/recipes/caption): generate alt text, tags, and scene descriptions for generated images
+- [Per-user cost and rate limits](/docs/ai-gateway/recipes/per-user-cost-rate-limits): enforce per-user spend caps for image-generation endpoints
+- [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback): handle rate limits and transient failures across providers
 
 <NeedHelp/>

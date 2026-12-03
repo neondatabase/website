@@ -1,17 +1,37 @@
 ---
 title: Translate text
-subtitle: Translate prose and UI strings without breaking placeholders
+subtitle: Translate plain text and UI strings with a chat model
 summary: >-
-  Translate prose and UI strings with a chat model on Neon AI Gateway. Use
-  structured JSON output to keep keys, {placeholders}, and glossary terms
-  intact when you localize an app.
+  Translate plain text and JSON UI strings with a chat model on Neon AI Gateway.
+  Use a system prompt for tone and glossary terms, and structured output to keep
+  JSON keys and {placeholder} variables intact.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:42:53.759Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
-Chat models translate text without extra setup. For prose, a prompt with the target language is enough. For UI strings, the translation is the easy part: the response also has to keep JSON keys, `{placeholder}` tokens, and glossary terms exactly as your app expects them. Structured JSON output enforces that shape.
+Translate text with a chat model on Neon AI Gateway. Use a system prompt to control tone and glossary terms, and structured output to keep JSON keys and `{placeholder}` variables intact.
+
+The examples use the [chat completions](/docs/ai-gateway/chat-completions) endpoint, so you can switch to any model in the [model catalog](https://neon.com/ai-gateway#models) by changing the `model` field.
 
 ## Setup
+
+Install the dependencies for your language and SDK:
+
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
+
+```bash
+npm install ai@7 @neon/ai-sdk-provider zod
+```
+
+```bash
+npm install openai zod
+```
+
+```bash
+pip install openai
+```
+
+</CodeTabs>
 
 Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
 
@@ -20,27 +40,9 @@ NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
 
-You can also copy both from the **AI Gateway** tab of the **Connect** panel. Inside Neon Functions they're injected automatically. See [Authentication](/docs/ai-gateway/authentication) for credential scopes and branch binding.
+## Translate plain text
 
-Install the SDK for the examples you plan to run:
-
-- AI SDK: `npm install ai@7 @neon/ai-sdk-provider zod`
-- OpenAI SDK: `npm install openai`
-- Python: `pip install openai`
-
-## Recommended models
-
-| Model               | Notes                                                                                                           |
-| ------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `gpt-5-mini`        | The examples use this model. Fast and low cost for batches of strings.                                          |
-| `gemini-3-flash`    | Fast alternative for high-volume translation, also available on the [Gemini endpoint](/docs/ai-gateway/gemini). |
-| `claude-sonnet-4-6` | Use when translation quality matters more than latency or cost.                                                 |
-
-Quality varies by language pair and by domain. Test a sample of strings with the model you plan to use before you localize a full catalog.
-
-## Translate prose
-
-Name the target language and tell the model what to leave alone. Product names, code identifiers, and numbers usually stay as they are, and a short list of exceptions works better than a long style guide.
+Tell the model the target language and ask for only the translation so it skips explanations or preamble.
 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
@@ -48,13 +50,13 @@ Name the target language and tell the model what to leave alone. Product names, 
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText } from 'ai';
 
-const text = `Neon branches let you create a copy of your database in about a second. Run migrations on the branch, test the change, and merge it when the checks pass. Compute scales to zero when nobody is connected, so a branch you forget about costs only storage.`;
+const text =
+  'The morning train leaves Central Station at 7:00 a.m. Buy a ticket online to pick your seat.';
 
 const { text: translation } = await generateText({
-  model: neon('gpt-5-mini'),
-  system:
-    'You translate product and developer documentation. Return only the translated text, with no notes or preamble. Keep product names, code identifiers, and numbers unchanged.',
-  prompt: `Translate from English to German.\n\n${text}`,
+  model: neon('gpt-6-luna'), // or any catalog model, e.g. 'claude-sonnet-5-5'
+  system: 'Translate the text to German. Return only the translation, with no notes or preamble.',
+  prompt: text,
 });
 
 console.log(translation);
@@ -68,22 +70,22 @@ const client = new OpenAI({
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 
-const text = `Neon branches let you create a copy of your database in about a second. Run migrations on the branch, test the change, and merge it when the checks pass. Compute scales to zero when nobody is connected, so a branch you forget about costs only storage.`;
+const text =
+  'The morning train leaves Central Station at 7:00 a.m. Buy a ticket online to pick your seat.';
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-6-luna', // or any catalog model, e.g. 'claude-sonnet-5-5'
   messages: [
     {
       role: 'system',
       content:
-        'You translate product and developer documentation. Return only the translated text, with no notes or preamble. Keep product names, code identifiers, and numbers unchanged.',
+        'Translate the text to German. Return only the translation, with no notes or preamble.',
     },
-    { role: 'user', content: `Translate from English to German.\n\n${text}` },
+    { role: 'user', content: text },
   ],
-  max_tokens: 1200,
 });
 
-console.log(response.choices[0].message.content);
+console.log(response.choices[0]?.message.content);
 ```
 
 ```python shouldWrap
@@ -91,24 +93,22 @@ import os
 
 from openai import OpenAI
 
-
 client = OpenAI(
-    api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
+    api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/v1",
 )
 
-text = """Neon branches let you create a copy of your database in about a second. Run migrations on the branch, test the change, and merge it when the checks pass. Compute scales to zero when nobody is connected, so a branch you forget about costs only storage."""
+text = 'The morning train leaves Central Station at 7:00 a.m. Buy a ticket online to pick your seat.'
 
 response = client.chat.completions.create(
-    model="gpt-5-mini",
+    model='gpt-6-luna',  # or any catalog model, e.g. 'claude-sonnet-5-5'
     messages=[
         {
-            "role": "system",
-            "content": "You translate product and developer documentation. Return only the translated text, with no notes or preamble. Keep product names, code identifiers, and numbers unchanged.",
+            'role': 'system',
+            'content': 'Translate the text to German. Return only the translation, with no notes or preamble.',
         },
-        {"role": "user", "content": f"Translate from English to German.\n\n{text}"},
+        {'role': 'user', 'content': text},
     ],
-    max_tokens=1200,
 )
 
 print(response.choices[0].message.content)
@@ -119,40 +119,33 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-6-luna",
     "messages": [
       {
         "role": "system",
-        "content": "You translate product and developer documentation. Return only the translated text, with no notes or preamble. Keep product names, code identifiers, and numbers unchanged."
+        "content": "Translate the text to German. Return only the translation, with no notes or preamble."
       },
       {
         "role": "user",
-        "content": "Translate from English to German.\n\nNeon branches let you create a copy of your database in about a second. Run migrations on the branch, test the change, and merge it when the checks pass. Compute scales to zero when nobody is connected, so a branch you forget about costs only storage."
+        "content": "The morning train leaves Central Station at 7:00 a.m. Buy a ticket online to pick your seat."
       }
-    ],
-    "max_tokens": 1200
+    ]
   }'
 ```
 
 </CodeTabs>
 
-For a formal or informal register, say which one you want and give one example sentence. "Use formal address" alone leaves the model to guess whether that means the pronoun, the verb forms, or both.
+The response is the translated text:
+
+```text
+Der Morgenzug fährt um 7:00 Uhr vom Hauptbahnhof ab. Kaufen Sie ein Ticket online, um Ihren Sitzplatz zu wählen.
+```
 
 ## Translate UI strings
 
-Send the source as JSON and ask for the same keys back. The response schema lists every key, so a key the model skips or renames fails the parse instead of shipping a blank label.
+When translating app copy, send your strings as JSON and enforce the exact keys with [structured output](/docs/ai-gateway/recipes/structured-output). Use the system prompt to keep `{placeholder}` variables unchanged and define any fixed glossary terms.
 
-Source strings:
-
-```json
-{
-  "greeting": "Hi {name}, your branch {branchId} is ready.",
-  "trial": "Your trial ends in {days} days.",
-  "invite": "{inviter} invited you to the {workspace} workspace."
-}
-```
-
-<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
 ```typescript shouldWrap
 import { neon } from '@neon/ai-sdk-provider';
@@ -160,34 +153,32 @@ import { generateText, Output } from 'ai';
 import { z } from 'zod';
 
 const source = {
-  greeting: 'Hi {name}, your branch {branchId} is ready.',
-  trial: 'Your trial ends in {days} days.',
-  invite: '{inviter} invited you to the {workspace} workspace.',
+  greeting: 'Hi {name}, your order {orderId} is ready for pickup.',
+  reminder: 'Your subscription renews in {days} days.',
+  invite: '{inviter} invited you to the {teamName} team.',
 };
 
+const localizedStringsSchema = z.object({
+  greeting: z.string(),
+  reminder: z.string(),
+  invite: z.string(),
+});
+
 const { output } = await generateText({
-  model: neon('gpt-5-mini'),
-  output: Output.object({
-    schema: z.object({
-      strings: z.object({
-        greeting: z.string(),
-        trial: z.string(),
-        invite: z.string(),
-      }),
-    }),
-  }),
-  system: `You localize UI strings from English to Spanish (es).
-Keep every key in the JSON object and every {placeholder} exactly as it appears.
-Use this glossary: Neon stays "Neon", branch is "rama", workspace is "espacio de trabajo", trial is "prueba".
-Return only the localized strings.`,
+  model: neon('gpt-6-luna'), // or any catalog model, e.g. 'claude-sonnet-5-5'
+  output: Output.object({ schema: localizedStringsSchema }),
+  system: `Translate these UI strings from English to Spanish.
+Keep every {placeholder} unchanged. Use "pedido" for order and "equipo" for team.`,
   prompt: JSON.stringify(source, null, 2),
 });
 
-console.log(output.strings);
+console.log(output);
 ```
 
 ```typescript shouldWrap
 import OpenAI from 'openai';
+import { zodResponseFormat } from 'openai/helpers/zod';
+import { z } from 'zod';
 
 const client = new OpenAI({
   apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
@@ -195,53 +186,40 @@ const client = new OpenAI({
 });
 
 const source = {
-  greeting: 'Hi {name}, your branch {branchId} is ready.',
-  trial: 'Your trial ends in {days} days.',
-  invite: '{inviter} invited you to the {workspace} workspace.',
+  greeting: 'Hi {name}, your order {orderId} is ready for pickup.',
+  reminder: 'Your subscription renews in {days} days.',
+  invite: '{inviter} invited you to the {teamName} team.',
 };
 
-const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+const localizedStringsSchema = z.object({
+  greeting: z.string(),
+  reminder: z.string(),
+  invite: z.string(),
+});
+
+const completion = await client.chat.completions.parse({
+  model: 'gpt-6-luna', // or any catalog model, e.g. 'claude-sonnet-5-5'
   messages: [
     {
       role: 'system',
-      content: `You localize UI strings from English to Spanish (es).
-Keep every key in the JSON object and every {placeholder} exactly as it appears.
-Use this glossary: Neon stays "Neon", branch is "rama", workspace is "espacio de trabajo", trial is "prueba".
-Return only the localized strings.`,
+      content: `Translate these UI strings from English to Spanish.
+Keep every {placeholder} unchanged. Use "pedido" for order and "equipo" for team.`,
     },
     { role: 'user', content: JSON.stringify(source, null, 2) },
   ],
-  response_format: {
-    type: 'json_schema',
-    json_schema: {
-      name: 'localized_strings',
-      strict: true,
-      schema: {
-        type: 'object',
-        properties: {
-          strings: {
-            type: 'object',
-            properties: {
-              greeting: { type: 'string' },
-              trial: { type: 'string' },
-              invite: { type: 'string' },
-            },
-            required: ['greeting', 'trial', 'invite'],
-            additionalProperties: false,
-          },
-        },
-        required: ['strings'],
-        additionalProperties: false,
-      },
-    },
-  },
+  response_format: zodResponseFormat(localizedStringsSchema, 'localized_strings'),
   max_tokens: 1200,
 });
 
-const { strings } = JSON.parse(response.choices[0].message.content ?? '{}');
+const choice = completion.choices[0];
+if (!choice) {
+  throw new Error('The model returned no completion choice.');
+}
+if (choice.message.refusal) {
+  throw new Error(choice.message.refusal);
+}
 
-console.log(strings);
+console.log(choice.message.parsed);
 ```
 
 ```python shouldWrap
@@ -249,108 +227,96 @@ import json
 import os
 
 from openai import OpenAI
-
+from pydantic import BaseModel
 
 client = OpenAI(
-    api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
+    api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/v1",
 )
 
 source = {
-    "greeting": "Hi {name}, your branch {branchId} is ready.",
-    "trial": "Your trial ends in {days} days.",
-    "invite": "{inviter} invited you to the {workspace} workspace.",
+    'greeting': 'Hi {name}, your order {orderId} is ready for pickup.',
+    'reminder': 'Your subscription renews in {days} days.',
+    'invite': '{inviter} invited you to the {teamName} team.',
 }
 
-response = client.chat.completions.create(
-    model="gpt-5-mini",
+
+class LocalizedStrings(BaseModel):
+    greeting: str
+    reminder: str
+    invite: str
+
+
+completion = client.chat.completions.parse(
+    model='gpt-6-luna',  # or any catalog model, e.g. 'claude-sonnet-5-5'
     messages=[
         {
-            "role": "system",
-            "content": """You localize UI strings from English to Spanish (es).
-Keep every key in the JSON object and every {placeholder} exactly as it appears.
-Use this glossary: Neon stays "Neon", branch is "rama", workspace is "espacio de trabajo", trial is "prueba".
-Return only the localized strings.""",
+            'role': 'system',
+            'content': """Translate these UI strings from English to Spanish.
+Keep every {placeholder} unchanged. Use "pedido" for order and "equipo" for team.""",
         },
-        {"role": "user", "content": json.dumps(source, indent=2)},
+        {'role': 'user', 'content': json.dumps(source, indent=2)},
     ],
-    response_format={
-        "type": "json_schema",
-        "json_schema": {
-            "name": "localized_strings",
-            "strict": True,
-            "schema": {
-                "type": "object",
-                "properties": {
-                    "strings": {
-                        "type": "object",
-                        "properties": {
-                            "greeting": {"type": "string"},
-                            "trial": {"type": "string"},
-                            "invite": {"type": "string"},
-                        },
-                        "required": ["greeting", "trial", "invite"],
-                        "additionalProperties": False,
-                    }
-                },
-                "required": ["strings"],
-                "additionalProperties": False,
-            },
-        },
-    },
+    response_format=LocalizedStrings,
     max_tokens=1200,
 )
 
-strings = json.loads(response.choices[0].message.content or "{}")["strings"]
+print(completion.choices[0].message.parsed)
+```
 
-print(strings)
+```bash shouldWrap
+curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
+  -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-6-luna",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Translate these UI strings from English to Spanish. Keep every {placeholder} unchanged. Use \"pedido\" for order and \"equipo\" for team."
+      },
+      {
+        "role": "user",
+        "content": "{\"greeting\":\"Hi {name}, your order {orderId} is ready for pickup.\",\"reminder\":\"Your subscription renews in {days} days.\",\"invite\":\"{inviter} invited you to the {teamName} team.\"}"
+      }
+    ],
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "localized_strings",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "greeting": { "type": "string" },
+            "reminder": { "type": "string" },
+            "invite": { "type": "string" }
+          },
+          "required": ["greeting", "reminder", "invite"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "max_tokens": 1200
+  }'
 ```
 
 </CodeTabs>
 
-Check the result before you ship it. Compare the placeholders in each value with the source, and compare the key sets as well:
+The parsed response keeps every key and placeholder intact:
 
-```typescript
-function placeholders(value: string): string[] {
-  return [...value.matchAll(/{(\w+)}/g)].map((match) => match[1]).sort();
+```json
+{
+  "greeting": "Hola {name}, tu pedido {orderId} está listo para recoger.",
+  "reminder": "Tu suscripción se renueva en {days} días.",
+  "invite": "{inviter} te invitó al equipo {teamName}."
 }
-
-function checkTranslation(
-  source: Record<string, string>,
-  translated: Record<string, string>
-): void {
-  const sourceKeys = Object.keys(source).sort().join(',');
-  const translatedKeys = Object.keys(translated).sort().join(',');
-
-  if (sourceKeys !== translatedKeys) {
-    throw new Error(`Keys changed: expected ${sourceKeys}, got ${translatedKeys}`);
-  }
-
-  for (const [key, value] of Object.entries(source)) {
-    if (placeholders(value).join(',') !== placeholders(translated[key]).join(',')) {
-      throw new Error(`Placeholders changed in "${key}"`);
-    }
-  }
-}
-
-checkTranslation(source, strings);
 ```
-
-A glossary keeps one term for one concept across the app. Put it in the system prompt and let the model apply it: for Spanish, `branch` becomes `rama` and `workspace` becomes `espacio de trabajo`. Keep the list short, because it counts as input tokens on every request. For a fixed glossary that doesn't change, prompt caching on the [Anthropic endpoint](/docs/ai-gateway/anthropic-messages#prompt-caching) removes the repeat cost.
-
-Translated strings can be longer than the English source, so check the layout with the longest translated label rather than the English one.
-
-## Gateway notes
-
-- Batches of strings share one request, so send a whole file at a time. The model sees every string together and keeps terminology consistent within the batch.
-- Request bodies are capped at 32 MiB before and after decompression. Split very large catalogs into several requests.
-- A JSON response that gets cut off fails to parse. Leave room in `max_tokens` for the translated text, which is often longer than the source.
 
 ## Next steps
 
-- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
-- [Summarize text](/docs/ai-gateway/recipes/summarize): the same structured output pattern for summaries
-- [Prompt caching](/docs/ai-gateway/anthropic-messages#prompt-caching): reuse a glossary or style guide across requests
-- [Models](/docs/ai-gateway/models): model catalog, rate limits, and pricing
+- [Evals](/docs/ai-gateway/recipes/evals): compare translation quality, latency, and cost across models
+- [Summarize text](/docs/ai-gateway/recipes/summarize): stream responses and chunk long documents that exceed one prompt
+- [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback): retry rate limits and fall back to another provider during batch localization
 
 <NeedHelp/>

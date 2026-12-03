@@ -9,7 +9,7 @@ summary: >-
   questions about text, JSON, or images and get back probabilities instead of
   generated text, with the same Neon credential you use for chat completions.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
 Decision models don't generate text. You send a piece of text or JSON, called the state, and a set of named questions about it. The model answers each one with numbers: the probability of a yes, the option it picked and how sure it is, or where the input falls on a scale you define. Use them to classify, route, or score input without prompting a chat model and parsing its reply. You can also [ask about an image](#ask-about-an-image).
@@ -358,7 +358,7 @@ For exact error messages and fixes, see [Troubleshooting](/docs/ai-gateway/troub
 ## Next steps
 
 - [Classify text](/docs/ai-gateway/recipes/classify): compare chat structured output and System One decision models
-- [Evals](/docs/ai-gateway/recipes/evals): score prompts and models using System One decision models and Neon branches
+- [Evals](/docs/ai-gateway/recipes/evals): compare models with LLM judges, System One decision models, and Promptfoo
 - [Models](/docs/ai-gateway/models): full model catalog, rate limits, and pricing
 - [Chat completions](/docs/ai-gateway/chat-completions): the OpenAI-compatible chat endpoint
 - [TypeSafe docs](https://docs.typesafe.ai/): System One concepts and the full SDK reference

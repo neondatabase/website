@@ -4,12 +4,12 @@ subtitle: Runnable examples for common AI tasks on AI Gateway
 summary: >-
   Copy-paste recipes for building with Neon AI Gateway across the Vercel AI SDK,
   OpenAI SDK (TypeScript and Python), Mastra, Anthropic SDK, Google GenAI SDK,
-  TypeSafe SDK, and cURL. Covers tool calling, structured output, image
-  generation, model fallback, multimodal input, extraction, cost controls,
-  text-to-SQL, and evals.
+  TypeSafe SDK, and cURL. Covers tool calling, structured output, search
+  grounding, image generation, model fallback, multimodal input, extraction,
+  cost controls, and evals.
 enableTableOfContents: true
 docType: Conceptual
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
 Each recipe covers one task, such as tool calling, structured output, or invoice extraction, and shows the code for it across the Vercel AI SDK, OpenAI SDK (TypeScript and Python), Mastra, provider-native SDKs where useful, and cURL. Every example reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` from your branch's environment.
@@ -18,11 +18,13 @@ Each recipe covers one task, such as tool calling, structured output, or invoice
 
 <DetailIconCards>
 
-<a href="/docs/ai-gateway/image-generation" description="Generate images with OpenAI gpt-image-2 and Google Gemini image models." icon="sparkle">Image generation</a>
+<a href="/docs/ai-gateway/recipes/image-generation" description="Generate images with OpenAI gpt-image-2 and Google Gemini image models." icon="sparkle">Image generation</a>
 
 <a href="/docs/ai-gateway/recipes/tool-calling" description="Give models typed tools and handle multi-step tool loops across providers." icon="wrench">Tool calling</a>
 
 <a href="/docs/ai-gateway/recipes/structured-output" description="Return schema-validated JSON with Zod, Pydantic, and json_schema." icon="code">Structured output</a>
+
+<a href="/docs/ai-gateway/recipes/search-grounding" description="Answer with current sources using Gemini Google Search and OpenAI web search." icon="search">Search grounding</a>
 
 <a href="/docs/ai-gateway/recipes/model-fallback" description="Handle 429 and 503 errors with backoff and cross-provider model fallback." icon="refresh">Model fallback on 429 and 503</a>
 
@@ -48,15 +50,13 @@ Each recipe covers one task, such as tool calling, structured output, or invoice
 
 <DetailIconCards>
 
-<a href="/docs/ai-gateway/recipes/invoice-extraction" description="Extract typed line items from PDF or image invoices and store them in Postgres." icon="cheque">Invoice and receipt extraction</a>
+<a href="/docs/ai-gateway/recipes/invoice-extraction" description="Extract typed line items from PDF or image invoices and validate the totals." icon="cheque">Invoice and receipt extraction</a>
 
-<a href="/docs/ai-gateway/recipes/audio-transcription" description="Transcribe audio files with Gemini models and index transcripts in Postgres." icon="audio-jack">Audio transcription</a>
+<a href="/docs/ai-gateway/recipes/audio-transcription" description="Transcribe audio files into structured JSON with Gemini models." icon="audio-jack">Audio transcription</a>
 
 <a href="/docs/ai-gateway/recipes/per-user-cost-rate-limits" description="Track token spend per user in Postgres and enforce rolling rate and budget caps." icon="wallet">Per-user cost and rate limits</a>
 
-<a href="/docs/ai-gateway/recipes/text-to-sql" description="Turn natural language into safe, read-only SQL queries on Neon Postgres." icon="sql">Text-to-SQL</a>
-
-<a href="/docs/ai-gateway/recipes/evals" description="Score prompts and models with LLM judges, System One, and Neon branches." icon="metrics">Evals</a>
+<a href="/docs/ai-gateway/recipes/evals" description="Compare models with LLM judges, System One decision models, and Promptfoo." icon="metrics">Evals</a>
 
 </DetailIconCards>
 

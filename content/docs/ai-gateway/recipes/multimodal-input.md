@@ -6,22 +6,22 @@ summary: >-
   PDFs are supported across Chat Completions, Anthropic Messages, Gemini, and
   the Responses API. Audio input is supported on Gemini models only.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:43:20.782Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
-Neon AI Gateway supports images, PDFs, and audio as inputs alongside text. You can send images for visual analysis, PDFs for document extraction, or audio files for transcription.
+Payload formats and model support depend on which API you call: images and PDFs work across multiple endpoints, while audio works on Gemini models through Chat Completions and the Gemini endpoint.
 
-Supported inputs vary by endpoint and model. The examples in this guide cover the AI SDK, OpenAI SDKs, provider-native SDKs, and cURL.
+The examples cover the AI SDK, OpenAI SDKs, provider-native SDKs, and cURL.
 
 ## Supported inputs
 
 The following table shows how each input type is handled across the supported endpoints and which models accept it.
 
-| Input | Chat Completions                           | Anthropic Messages | Gemini       | Responses API | Models                                                          |
-| ----- | ------------------------------------------ | ------------------ | ------------ | ------------- | --------------------------------------------------------------- |
-| Image | `image_url`                                | `image` block      | `inlineData` | `input_image` | OpenAI, Anthropic, Google, Meta, Moonshot AI, xAI, and Zhipu AI |
-| PDF   | `file` block (`gpt-5-4`, `gemini-3-flash`) | `document` block   | `inlineData` | `input_file`  | Anthropic, Google, and OpenAI                                   |
-| Audio | Not supported                              | Not supported      | `inlineData` | Not supported | Gemini only                                                     |
+| Input | Chat Completions                               | Anthropic Messages | Gemini       | Responses API | Models                                                          |
+| ----- | ---------------------------------------------- | ------------------ | ------------ | ------------- | --------------------------------------------------------------- |
+| Image | `image_url`                                    | `image` block      | `inlineData` | `input_image` | OpenAI, Anthropic, Google, Meta, Moonshot AI, xAI, and Zhipu AI |
+| PDF   | `file` block (`gpt-6-sol`, `gemini-3-8-flash`) | `document` block   | `inlineData` | `input_file`  | Anthropic, Google, and OpenAI                                   |
+| Audio | `audio_url` (Gemini models)                    | Not supported      | `inlineData` | Not supported | Gemini only                                                     |
 
 The [Neon model catalog](https://neon.com/models.json) lists every model with `released: true` and is updated as new models are added, so check it before choosing a model.
 
@@ -80,7 +80,7 @@ import { neon } from '@neon/ai-sdk-provider';
 import { generateText } from 'ai';
 
 const { text } = await generateText({
-  model: neon('gpt-5-mini'),
+  model: neon('gpt-6-luna'),
   messages: [
     {
       role: 'user',
@@ -107,7 +107,7 @@ const client = new OpenAI({
 const imageUrl = `data:image/png;base64,${readFileSync('diagram.png').toString('base64')}`;
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-6-luna',
   messages: [
     {
       role: 'user',
@@ -139,7 +139,7 @@ with open("diagram.png", "rb") as f:
     image_url = f"data:image/png;base64,{base64.b64encode(f.read()).decode()}"
 
 response = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-6-luna",
     messages=[
         {
             "role": "user",
@@ -163,7 +163,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Content-Type: application/json" \
   -d @- <<EOF
 {
-  "model": "gpt-5-mini",
+  "model": "gpt-6-luna",
   "messages": [
     {
       "role": "user",
@@ -200,7 +200,7 @@ const client = new Anthropic({
 const imageBase64 = readFileSync('diagram.png').toString('base64');
 
 const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: 'claude-sonnet-5-5',
   max_tokens: 512,
   messages: [
     {
@@ -233,7 +233,7 @@ with open("diagram.png", "rb") as f:
     image_base64 = base64.b64encode(f.read()).decode()
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-5",
     max_tokens=512,
     messages=[
         {
@@ -274,7 +274,7 @@ const ai = new GoogleGenAI({
 const imageBase64 = readFileSync('diagram.png').toString('base64');
 
 const response = await ai.models.generateContent({
-  model: 'gemini-3-flash',
+  model: 'gemini-3-8-flash',
   contents: [
     {
       role: 'user',
@@ -309,7 +309,7 @@ with open("diagram.png", "rb") as f:
     image_bytes = f.read()
 
 response = client.models.generate_content(
-    model="gemini-3-flash",
+    model="gemini-3-8-flash",
     contents=[
         types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
         "Describe what this image shows in one sentence.",
@@ -346,7 +346,7 @@ const receiptSchema = z.object({
 const imageUrl = `data:image/png;base64,${readFileSync('receipt.png').toString('base64')}`;
 
 const completion = await client.chat.completions.parse({
-  model: 'gpt-5-mini', // or any catalog model that accepts images and structured output
+  model: 'gpt-6-luna', // or any catalog model that accepts images and structured output
   messages: [
     {
       role: 'user',
@@ -383,7 +383,7 @@ import { neon } from '@neon/ai-sdk-provider';
 import { generateText } from 'ai';
 
 const { text } = await generateText({
-  model: neon('gpt-5-4'),
+  model: neon('gpt-6-sol'),
   messages: [
     {
       role: 'user',
@@ -410,7 +410,7 @@ const client = new OpenAI({
 const fileData = `data:application/pdf;base64,${readFileSync('invoice.pdf').toString('base64')}`;
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-4',
+  model: 'gpt-6-sol',
   messages: [
     {
       role: 'user',
@@ -442,7 +442,7 @@ with open("invoice.pdf", "rb") as f:
     file_data = f"data:application/pdf;base64,{base64.b64encode(f.read()).decode()}"
 
 response = client.chat.completions.create(
-    model="gpt-5-4",
+    model="gpt-6-sol",
     messages=[
         {
             "role": "user",
@@ -469,7 +469,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Content-Type: application/json" \
   -d @- <<EOF
 {
-  "model": "gpt-5-4",
+  "model": "gpt-6-sol",
   "messages": [
     {
       "role": "user",
@@ -508,7 +508,7 @@ const client = new Anthropic({
 const pdfBase64 = readFileSync('invoice.pdf').toString('base64');
 
 const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: 'claude-sonnet-5-5',
   max_tokens: 512,
   messages: [
     {
@@ -544,7 +544,7 @@ with open("invoice.pdf", "rb") as f:
     pdf_base64 = base64.b64encode(f.read()).decode()
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-5",
     max_tokens=512,
     messages=[
         {
@@ -585,7 +585,7 @@ const ai = new GoogleGenAI({
 const pdfBase64 = readFileSync('invoice.pdf').toString('base64');
 
 const response = await ai.models.generateContent({
-  model: 'gemini-3-flash',
+  model: 'gemini-3-8-flash',
   contents: [
     {
       role: 'user',
@@ -620,7 +620,7 @@ with open("invoice.pdf", "rb") as f:
     pdf_bytes = f.read()
 
 response = client.models.generate_content(
-    model="gemini-3-flash",
+    model="gemini-3-8-flash",
     contents=[
         types.Part.from_bytes(data=pdf_bytes, mime_type="application/pdf"),
         "What is the invoice number and the total amount?",
@@ -650,7 +650,7 @@ const client = new OpenAI({
 const fileData = `data:application/pdf;base64,${readFileSync('invoice.pdf').toString('base64')}`;
 
 const response = await client.responses.create({
-  model: 'gpt-5-4',
+  model: 'gpt-6-sol',
   input: [
     {
       role: 'user',
@@ -673,7 +673,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/openai/v1/responses" \
   -H "Content-Type: application/json" \
   -d @- <<EOF
 {
-  "model": "gpt-5-4",
+  "model": "gpt-6-sol",
   "input": [
     {
       "role": "user",
@@ -693,11 +693,11 @@ EOF
 
 PDF extraction works particularly well with structured outputs. You can define a schema for the fields you want to extract, then have the model return the PDF's contents as structured data that can be parsed into a typed object. This is useful for extracting information from invoices, receipts, and other structured documents.
 
-For a complete example that stores the extracted data in Postgres, see [Extract invoice data](/docs/ai-gateway/recipes/invoice-extraction).
+For a complete example that extracts invoice line items and validates the totals, see [Invoice and receipt extraction](/docs/ai-gateway/recipes/invoice-extraction).
 
 ## Audio
 
-Audio input is available on Gemini models only. [Audio transcription](/docs/ai-gateway/recipes/audio-transcription#supported-models-and-formats) lists the supported models and the audio formats they accept. Send the file as an `inlineData` part with an audio MIME type to the Gemini endpoint, and ask for a transcript or a description of the recording.
+Audio input is available on Gemini models only. [Audio transcription](/docs/ai-gateway/recipes/audio-transcription#supported-models-and-formats) lists the supported models and the audio formats they accept, and also includes a [Chat Completions `audio_url` example](/docs/ai-gateway/recipes/audio-transcription#transcribe-over-chat-completions). Send the file as an `inlineData` part with an audio MIME type to the Gemini endpoint, and ask for a transcript or a description of the recording.
 
 Use the provider-native SDKs or HTTP to send audio.
 
@@ -721,7 +721,7 @@ const ai = new GoogleGenAI({
 const audioBase64 = readFileSync('sample.wav').toString('base64');
 
 const response = await ai.models.generateContent({
-  model: 'gemini-3-flash',
+  model: 'gemini-3-8-flash',
   contents: [
     {
       role: 'user',
@@ -756,7 +756,7 @@ with open("sample.wav", "rb") as f:
     audio_bytes = f.read()
 
 response = client.models.generate_content(
-    model="gemini-3-flash",
+    model="gemini-3-8-flash",
     contents=[
         types.Part.from_bytes(data=audio_bytes, mime_type="audio/wav"),
         "Transcribe this audio word for word.",
@@ -769,7 +769,7 @@ print(response.text)
 ```bash shouldWrap
 AUDIO_B64=$(base64 < sample.wav | tr -d '\n')
 
-curl -X POST "$NEON_AI_GATEWAY_BASE_URL/gemini/v1beta/models/gemini-3-flash:generateContent" \
+curl -X POST "$NEON_AI_GATEWAY_BASE_URL/gemini/v1beta/models/gemini-3-8-flash:generateContent" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d @- <<EOF
@@ -808,5 +808,11 @@ Base64 adds about a third to the file size, so a 24 MiB file becomes a 32 MiB bo
 - **Audio.** Split long recordings into chunks under the cap, transcribe each chunk, and merge the segments. Keep a small overlap between chunks so a word split at the boundary still lands in one of them.
 
 If a request fails, check the body size after base64 encoding.
+
+## Next steps
+
+- [Caption images](/docs/ai-gateway/recipes/caption): generate accessible alt text, tags, and scene descriptions from images
+- [Image generation](/docs/ai-gateway/recipes/image-generation): generate images with OpenAI and Gemini models and save them to Neon Object Storage
+- [Build an image processing API with Neon Functions, Sharp, and Neon AI Gateway](/guides/image-processing-api-neon-functions): resize and caption uploaded images in a deployed endpoint
 
 <NeedHelp/>

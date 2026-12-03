@@ -1,153 +1,66 @@
 ---
 title: Evals
-subtitle: Run repeatable model evaluations and store scores in Neon Postgres
+subtitle: Compare models with LLM judges, System One decision models, and Promptfoo
 summary: >-
-  Run LLM-as-a-judge and System One rubric evaluations across models on Neon AI
-  Gateway, store datasets and scores in Neon Postgres, and isolate experiments on
-  Neon branches.
+  Run repeatable evaluations across models on Neon AI Gateway. Compare
+  providers with an LLM judge, score answers with System One decision models on
+  input-only token billing, or point Promptfoo at the gateway.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:42:53.759Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
-Neon AI Gateway doesn't expose a hosted `/v1/evals` or `/v1/batches` endpoint. Evals are an application pattern. You run the loop in your own code, call any catalog model through one gateway credential, and write the dataset, outputs, and scores to Neon Postgres. A [Neon branch](/docs/introduction/branching) gives each experiment its own copy of the data, so you can compare runs and delete the branch when you're done.
+This recipe covers three ways to evaluate models on Neon AI Gateway: comparing models in code with an LLM judge, grading answers with a [System One decision model](/docs/ai-gateway/decisions) on input-only token billing, and running a multi-model suite with [Promptfoo](https://www.promptfoo.dev/).
 
-Because every model answers through the same credential, one eval run can compare models from different providers on the same dataset. Switching the model under test is a change to one string.
+Because every model in the [model catalog](https://neon.com/ai-gateway#models) answers through the same credential, you can compare providers side by side by changing the `model` string.
 
-This recipe builds three pieces: a Postgres schema for cases and runs, a branch-isolated workflow, and two graders. The first grader is an LLM judge that returns typed `{ score, passed, reason }` JSON. The second uses System One decision models, which bill on input tokens only and return calibrated scores instead of generated text.
+<Admonition type="note">
+Neon AI Gateway doesn't expose a hosted `/v1/evals` or `/v1/batches` endpoint. Run the eval loop in your own code or through an eval framework like Promptfoo.
+</Admonition>
 
 ## Setup
 
-Install the SDKs for the tabs you want to run:
+Install the dependencies for your language and SDK:
+
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "Mastra", "TypeScript (TypeSafe SDK)", "Python (TypeSafe SDK)"]}>
 
 ```bash
-npm install ai@7 @neon/ai-sdk-provider openai @mastra/core @typesafe-ai/sdk zod pg
+npm install ai@7.0.133 @neon/ai-sdk-provider zod
 ```
 
 ```bash
-pip install openai typesafe-sdk pydantic psycopg[binary]
+npm install openai zod
 ```
 
-Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain the gateway values, and the [connection string docs](/docs/connect/connect-from-any-app) for `DATABASE_URL`.
+```bash
+pip install openai pydantic
+```
+
+```bash
+npm install @mastra/core @neon/ai-sdk-provider zod
+```
+
+```bash
+npm install @typesafe-ai/sdk
+```
+
+```bash
+pip install typesafe-sdk
+```
+
+</CodeTabs>
+
+If you use the AI SDK tab, keep `ai` pinned to `7.0.133`. `experimental_decide` is experimental, and later `ai` 7 patches changed the decision model types in a way that doesn't match the Neon provider yet.
+
+Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
 
 ```bash
 NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
-DATABASE_URL=postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
 ```
 
-The runner also uses `NEON_BRANCH`. Set `DOTENV_CONFIG_PATH` to point the same code at a branch-specific env file later.
+## Compare models with an LLM judge
 
-## Store eval data in Postgres
-
-Create three tables. `eval_cases` holds the dataset, `eval_runs` identifies one model and prompt version, and `eval_results` holds one graded output per case.
-
-```sql
-CREATE TABLE eval_cases (
-  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  name text NOT NULL UNIQUE,
-  input text NOT NULL,
-  expected text NOT NULL,
-  rubric text NOT NULL
-);
-
-CREATE TABLE eval_runs (
-  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  branch_name text NOT NULL,
-  model text NOT NULL,
-  prompt_version text NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE eval_results (
-  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  run_id integer NOT NULL REFERENCES eval_runs (id) ON DELETE CASCADE,
-  case_id integer NOT NULL REFERENCES eval_cases (id),
-  output text NOT NULL,
-  score numeric NOT NULL CHECK (score >= 0 AND score <= 1),
-  passed boolean NOT NULL,
-  reason text NOT NULL,
-  latency_ms integer NOT NULL,
-  input_tokens integer NOT NULL,
-  output_tokens integer NOT NULL
-);
-```
-
-Seed a few cases. Each case has the input to send to the candidate, the expected answer, and the rubric the judge applies:
-
-```sql
-INSERT INTO eval_cases (name, input, expected, rubric)
-VALUES
-  (
-    'refund-window',
-    'Our refund policy allows a refund within 30 days of purchase. A customer bought the Team plan 45 days ago and wants a refund. Can they still get one?',
-    'No. The purchase is outside the 30-day refund window, so the customer is not eligible for a refund.',
-    'The answer says no and cites the 30-day refund window.'
-  ),
-  (
-    'ticket-priority',
-    'Classify this support message by team and priority: "We were charged twice for the Team plan and need the extra charge refunded before Monday."',
-    'Team: billing. Priority: high, because the refund is time-sensitive and blocks the customer before Monday.',
-    'The answer assigns the message to billing and marks it high or urgent priority.'
-  ),
-  (
-    'sql-count',
-    'Write a PostgreSQL query that counts how many orders have the status paid.',
-    'SELECT COUNT(*) FROM orders WHERE status = ''paid'';',
-    'The query counts rows in the orders table and filters on status = ''paid''.'
-  );
-```
-
-Keeping cases in Postgres makes the dataset versionable with the branch. A new case is one `INSERT`, and a score is a row you can query, chart, or compare across runs.
-
-## Isolate a run on a branch
-
-Create a child branch for the experiment. The branch starts with the schema and seed data from `main`, plus its own AI Gateway credentials when you pull the branch env file:
-
-```bash
-export PROJECT_ID=your-project-id
-
-neon branches create --project-id "$PROJECT_ID" --name eval-gpt5-mini --parent main
-neon env pull --project-id "$PROJECT_ID" --branch eval-gpt5-mini -s ai-gateway -s postgres --file .env.eval
-```
-
-Point the runner at that file:
-
-```bash
-DOTENV_CONFIG_PATH=.env.eval npx tsx evals.ts
-DOTENV_CONFIG_PATH=.env.eval .venv/bin/python evals.py
-```
-
-Each run inserts into `eval_runs` with `branch_name = 'eval-gpt5-mini'`, so results stay on the branch. Query the branch to compare models:
-
-```bash
-set -a
-. ./.env.eval
-set +a
-
-psql "$DATABASE_URL" -c "
-  SELECT r.model,
-         count(*) AS cases,
-         round(avg(s.score), 2) AS avg_score,
-         count(*) FILTER (WHERE s.passed) AS passed,
-         round(avg(s.latency_ms)) AS avg_latency_ms
-  FROM eval_runs r
-  JOIN eval_results s ON s.run_id = r.id
-  GROUP BY r.model
-  ORDER BY avg_score DESC, r.model;
-"
-```
-
-When the experiment is done, delete the branch. The rows disappear with it, and `main` keeps only its seeded cases:
-
-```bash
-neon branches delete --project-id "$PROJECT_ID" eval-gpt5-mini
-```
-
-## Generate candidates and grade outputs
-
-The runner loops over models, creates one run per model, and grades every candidate output with an LLM judge. All requests use the same `NEON_AI_GATEWAY_TOKEN` and base URL. Switching models is a string change.
-
-The judge prompt includes the original input, the expected answer, the rubric, and the candidate output. The response schema fixes the score to a 0-to-1 range, so the value fits the `eval_results` check constraint. Use a different judge model if you want to avoid a model grading its own output.
+The examples below run three harder reasoning and code-review cases against a fast, low-cost model (`gpt-6-luna`) alongside larger models (`claude-sonnet-5-5` and `gemini-3-8-flash`). The script measures each candidate's latency and token usage, then grades every output with a separate judge model (`gpt-6-1-sol`) using [structured output](/docs/ai-gateway/recipes/structured-output). Using a different model as the judge avoids having a model grade its own answers.
 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "Mastra"]}>
 
@@ -155,103 +68,150 @@ The judge prompt includes the original input, the expected answer, the rubric, a
 import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
-import pg from 'pg';
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
-const models = ['gpt-5-mini', 'claude-sonnet-4-6', 'gemini-3-flash'];
+const models = ['gpt-6-luna', 'claude-sonnet-5-5', 'gemini-3-8-flash'];
+const judgeModel = 'gpt-6-1-sol';
 
-const grade = z.object({
-  score: z.number(),
-  passed: z.boolean(),
-  reason: z.string(),
+const cases = [
+  {
+    name: 'policy-edge-case',
+    input:
+      'A customer starts a $120/year annual plan on January 1 and cancels on March 15 in a non-leap year. Policy: refund unused full calendar months only, subtract a $15 processing fee, and issue no refund if the net refund is under $20. How much is the refund?',
+    expected:
+      '$75. January, February, and partially used March are excluded, leaving 9 unused full months (April through December) at $10/month = $90, minus the $15 fee = $75.',
+    rubric:
+      'Concludes the refund is $75 by counting 9 unused full months (April through December) at $10/month and subtracting the $15 processing fee.',
+  },
+  {
+    name: 'schedule-constraints',
+    input:
+      'Schedule four 30-minute meetings (A, B, C, D) in four consecutive slots: 1:00, 1:30, 2:00, and 2:30. Rules: (1) A must be immediately before D, (2) B must be after D, (3) C cannot be first or last, (4) B cannot be immediately after D. Give the unique valid order.',
+    expected: '1:00 A, 1:30 D, 2:00 C, 2:30 B.',
+    rubric: 'Gives the exact order A (1:00), D (1:30), C (2:00), B (2:30).',
+  },
+  {
+    name: 'cache-stampede-bug',
+    input: `Find the concurrency bug in this cache helper and explain how to fix it:
+
+const cache = new Map();
+async function getUser(id) {
+  if (cache.has(id)) return cache.get(id);
+  const user = await fetchUser(id);
+  cache.set(id, user);
+  return user;
+}`,
+    expected:
+      'Concurrent callers for the same uncached id all see cache.has(id) as false before fetchUser resolves, causing duplicate upstream fetches (a cache stampede). Fix it by caching the in-flight Promise immediately and deleting the entry if the Promise rejects.',
+    rubric:
+      'Identifies duplicate concurrent fetches before await resolves AND recommends storing the in-flight Promise in the cache and removing the entry if it rejects.',
+  },
+];
+
+const gradeSchema = z.object({
+  score: z.number().describe('A score from 0 to 1, where 1 fully meets the rubric'),
+  passed: z.boolean().describe('true when the candidate answer satisfies every part of the rubric'),
+  reason: z.string().describe('A brief explanation of the score'),
 });
 
-type EvalCase = {
-  id: number;
-  input: string;
-  expected: string;
-  rubric: string;
-};
-
-const { rows: cases } = await pool.query<EvalCase>(
-  'SELECT id, input, expected, rubric FROM eval_cases ORDER BY id',
-);
+const summary = [];
 
 for (const model of models) {
-  const { rows: [run] } = await pool.query<{ id: number }>(
-    'INSERT INTO eval_runs (branch_name, model, prompt_version) VALUES ($1, $2, $3) RETURNING id',
-    [process.env.NEON_BRANCH, model, 'v1'],
-  );
+  let totalScore = 0;
+  let passedCount = 0;
+  let totalLatencyMs = 0;
+  let inputTokens = 0;
+  let outputTokens = 0;
 
   for (const testCase of cases) {
     const started = Date.now();
-    const candidate = await generateText({ model: neon(model), prompt: testCase.input });
+    const candidate = await generateText({
+      model: neon(model),
+      prompt: testCase.input,
+    });
+    const latencyMs = Date.now() - started;
 
     const judged = await generateText({
-      model: neon('gpt-5-mini'),
+      model: neon(judgeModel),
       system:
-        'You grade answers against a rubric. Return a score from 0 to 1, where 1 fully meets the rubric. Be strict and explain the score.',
+        'You grade answers against a rubric. Return a score from 0 to 1, where 1 fully meets every part of the rubric. Be strict, mark passed false if any requirement is missed, and explain the score.',
       prompt: `Question:\n${testCase.input}\n\nExpected answer:\n${testCase.expected}\n\nRubric:\n${testCase.rubric}\n\nCandidate answer:\n${candidate.text}`,
-      output: Output.object({ schema: grade }),
+      output: Output.object({ schema: gradeSchema }),
     });
 
-    await pool.query(
-      `INSERT INTO eval_results
-         (run_id, case_id, output, score, passed, reason, latency_ms, input_tokens, output_tokens)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-      [
-        run.id,
-        testCase.id,
-        candidate.text,
-        Math.min(1, Math.max(0, judged.output.score)),
-        judged.output.passed,
-        judged.output.reason,
-        Date.now() - started,
-        candidate.usage.inputTokens ?? 0,
-        candidate.usage.outputTokens ?? 0,
-      ],
-    );
+    totalScore += Math.min(1, Math.max(0, judged.output.score));
+    passedCount += judged.output.passed ? 1 : 0;
+    totalLatencyMs += latencyMs;
+    inputTokens += candidate.usage.inputTokens ?? 0;
+    outputTokens += candidate.usage.outputTokens ?? 0;
   }
+
+  summary.push({
+    model,
+    cases: cases.length,
+    avgScore: Number((totalScore / cases.length).toFixed(2)),
+    passed: `${passedCount}/${cases.length}`,
+    avgLatencyMs: Math.round(totalLatencyMs / cases.length),
+    inputTokens,
+    outputTokens,
+  });
 }
 
-const { rows: scores } = await pool.query(`
-  SELECT r.model,
-         count(*)::int AS cases,
-         round(avg(s.score), 2) AS avg_score,
-         count(*) FILTER (WHERE s.passed)::int AS passed,
-         round(avg(s.latency_ms))::int AS avg_latency_ms
-  FROM eval_runs r
-  JOIN eval_results s ON s.run_id = r.id
-  GROUP BY r.model
-  ORDER BY avg_score DESC, r.model
-`);
-
-console.table(scores);
-await pool.end();
+console.table(summary);
 ```
 
 ```typescript shouldWrap
 import OpenAI from 'openai';
-import pg from 'pg';
+import { zodResponseFormat } from 'openai/helpers/zod';
+import { z } from 'zod';
 
 const client = new OpenAI({
   apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
-const models = ['gpt-5-mini', 'claude-sonnet-4-6', 'gemini-3-flash'];
+const models = ['gpt-6-luna', 'claude-sonnet-5-5', 'gemini-3-8-flash'];
+const judgeModel = 'gpt-6-1-sol';
 
-const gradeSchema = {
-  type: 'object',
-  properties: {
-    score: { type: 'number' },
-    passed: { type: 'boolean' },
-    reason: { type: 'string' },
+const cases = [
+  {
+    name: 'policy-edge-case',
+    input:
+      'A customer starts a $120/year annual plan on January 1 and cancels on March 15 in a non-leap year. Policy: refund unused full calendar months only, subtract a $15 processing fee, and issue no refund if the net refund is under $20. How much is the refund?',
+    expected:
+      '$75. January, February, and partially used March are excluded, leaving 9 unused full months (April through December) at $10/month = $90, minus the $15 fee = $75.',
+    rubric:
+      'Concludes the refund is $75 by counting 9 unused full months (April through December) at $10/month and subtracting the $15 processing fee.',
   },
-  required: ['score', 'passed', 'reason'],
-  additionalProperties: false,
-};
+  {
+    name: 'schedule-constraints',
+    input:
+      'Schedule four 30-minute meetings (A, B, C, D) in four consecutive slots: 1:00, 1:30, 2:00, and 2:30. Rules: (1) A must be immediately before D, (2) B must be after D, (3) C cannot be first or last, (4) B cannot be immediately after D. Give the unique valid order.',
+    expected: '1:00 A, 1:30 D, 2:00 C, 2:30 B.',
+    rubric: 'Gives the exact order A (1:00), D (1:30), C (2:00), B (2:30).',
+  },
+  {
+    name: 'cache-stampede-bug',
+    input: `Find the concurrency bug in this cache helper and explain how to fix it:
+
+const cache = new Map();
+async function getUser(id) {
+  if (cache.has(id)) return cache.get(id);
+  const user = await fetchUser(id);
+  cache.set(id, user);
+  return user;
+}`,
+    expected:
+      'Concurrent callers for the same uncached id all see cache.has(id) as false before fetchUser resolves, causing duplicate upstream fetches (a cache stampede). Fix it by caching the in-flight Promise immediately and deleting the entry if the Promise rejects.',
+    rubric:
+      'Identifies duplicate concurrent fetches before await resolves AND recommends storing the in-flight Promise in the cache and removing the entry if it rejects.',
+  },
+];
+
+const gradeSchema = z.object({
+  score: z.number().describe('A score from 0 to 1, where 1 fully meets the rubric'),
+  passed: z.boolean().describe('true when the candidate answer satisfies every part of the rubric'),
+  reason: z.string().describe('A brief explanation of the score'),
+});
 
 function textOf(content: unknown): string {
   if (typeof content === 'string') return content;
@@ -262,289 +222,312 @@ function textOf(content: unknown): string {
     .join('');
 }
 
-async function grade(prompt: string) {
-  const response = await client.chat.completions.create({
-    model: 'gpt-5-mini',
-    messages: [
-      {
-        role: 'system',
-        content:
-          'You grade answers against a rubric. Return a score from 0 to 1, where 1 fully meets the rubric. Be strict and explain the score.',
-      },
-      { role: 'user', content: prompt },
-    ],
-    response_format: {
-      type: 'json_schema',
-      json_schema: { name: 'grade', strict: true, schema: gradeSchema },
-    },
-    max_tokens: 2000,
-  });
-
-  return JSON.parse(textOf(response.choices[0].message.content)) as {
-    score: number;
-    passed: boolean;
-    reason: string;
-  };
-}
-
-type EvalCase = { id: number; input: string; expected: string; rubric: string };
-const { rows: cases } = await pool.query<EvalCase>(
-  'SELECT id, input, expected, rubric FROM eval_cases ORDER BY id',
-);
+const summary = [];
 
 for (const model of models) {
-  const { rows: [run] } = await pool.query<{ id: number }>(
-    'INSERT INTO eval_runs (branch_name, model, prompt_version) VALUES ($1, $2, $3) RETURNING id',
-    [process.env.NEON_BRANCH, model, 'v1'],
-  );
+  let totalScore = 0;
+  let passedCount = 0;
+  let totalLatencyMs = 0;
+  let inputTokens = 0;
+  let outputTokens = 0;
 
   for (const testCase of cases) {
     const started = Date.now();
     const answer = await client.chat.completions.create({
       model,
       messages: [{ role: 'user', content: testCase.input }],
-      max_tokens: 1000,
+      max_tokens: 2000,
     });
-    const output = textOf(answer.choices[0].message.content);
+    const latencyMs = Date.now() - started;
+    const output = textOf(answer.choices[0]?.message.content);
 
-    const verdict = await grade(
-      `Question:\n${testCase.input}\n\nExpected answer:\n${testCase.expected}\n\nRubric:\n${testCase.rubric}\n\nCandidate answer:\n${output}`,
-    );
-
-    await pool.query(
-      `INSERT INTO eval_results
-         (run_id, case_id, output, score, passed, reason, latency_ms, input_tokens, output_tokens)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-      [
-        run.id,
-        testCase.id,
-        output,
-        Math.min(1, Math.max(0, verdict.score)),
-        verdict.passed,
-        verdict.reason,
-        Date.now() - started,
-        answer.usage?.prompt_tokens ?? 0,
-        answer.usage?.completion_tokens ?? 0,
+    const judged = await client.chat.completions.parse({
+      model: judgeModel,
+      messages: [
+        {
+          role: 'system',
+          content:
+            'You grade answers against a rubric. Return a score from 0 to 1, where 1 fully meets every part of the rubric. Be strict, mark passed false if any requirement is missed, and explain the score.',
+        },
+        {
+          role: 'user',
+          content: `Question:\n${testCase.input}\n\nExpected answer:\n${testCase.expected}\n\nRubric:\n${testCase.rubric}\n\nCandidate answer:\n${output}`,
+        },
       ],
-    );
+      response_format: zodResponseFormat(gradeSchema, 'grade'),
+      max_tokens: 1200,
+    });
+
+    const verdict = judged.choices[0]?.message.parsed;
+    if (!verdict) {
+      throw new Error('The judge returned no parsed verdict.');
+    }
+
+    totalScore += Math.min(1, Math.max(0, verdict.score));
+    passedCount += verdict.passed ? 1 : 0;
+    totalLatencyMs += latencyMs;
+    inputTokens += answer.usage?.prompt_tokens ?? 0;
+    outputTokens += answer.usage?.completion_tokens ?? 0;
   }
+
+  summary.push({
+    model,
+    cases: cases.length,
+    avgScore: Number((totalScore / cases.length).toFixed(2)),
+    passed: `${passedCount}/${cases.length}`,
+    avgLatencyMs: Math.round(totalLatencyMs / cases.length),
+    inputTokens,
+    outputTokens,
+  });
 }
 
-const { rows: scores } = await pool.query(`
-  SELECT r.model,
-         count(*)::int AS cases,
-         round(avg(s.score), 2) AS avg_score,
-         count(*) FILTER (WHERE s.passed)::int AS passed
-  FROM eval_runs r
-  JOIN eval_results s ON s.run_id = r.id
-  GROUP BY r.model
-  ORDER BY avg_score DESC, r.model
-`);
-
-console.table(scores);
-await pool.end();
+console.table(summary);
 ```
 
 ```python shouldWrap
 import os
 import time
 
-import psycopg
 from openai import OpenAI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 client = OpenAI(
     api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/v1",
 )
 
-MODELS = ['gpt-5-mini', 'claude-sonnet-4-6', 'gemini-3-flash']
+MODELS = ['gpt-6-luna', 'claude-sonnet-5-5', 'gemini-3-8-flash']
+JUDGE_MODEL = 'gpt-6-1-sol'
+
+CASES = [
+    {
+        'name': 'policy-edge-case',
+        'input': 'A customer starts a $120/year annual plan on January 1 and cancels on March 15 in a non-leap year. Policy: refund unused full calendar months only, subtract a $15 processing fee, and issue no refund if the net refund is under $20. How much is the refund?',
+        'expected': '$75. January, February, and partially used March are excluded, leaving 9 unused full months (April through December) at $10/month = $90, minus the $15 fee = $75.',
+        'rubric': 'Concludes the refund is $75 by counting 9 unused full months (April through December) at $10/month and subtracting the $15 processing fee.',
+    },
+    {
+        'name': 'schedule-constraints',
+        'input': 'Schedule four 30-minute meetings (A, B, C, D) in four consecutive slots: 1:00, 1:30, 2:00, and 2:30. Rules: (1) A must be immediately before D, (2) B must be after D, (3) C cannot be first or last, (4) B cannot be immediately after D. Give the unique valid order.',
+        'expected': '1:00 A, 1:30 D, 2:00 C, 2:30 B.',
+        'rubric': 'Gives the exact order A (1:00), D (1:30), C (2:00), B (2:30).',
+    },
+    {
+        'name': 'cache-stampede-bug',
+        'input': (
+            'Find the concurrency bug in this cache helper and explain how to fix it:\n\n'
+            'const cache = new Map();\n'
+            'async function getUser(id) {\n'
+            '  if (cache.has(id)) return cache.get(id);\n'
+            '  const user = await fetchUser(id);\n'
+            '  cache.set(id, user);\n'
+            '  return user;\n'
+            '}'
+        ),
+        'expected': 'Concurrent callers for the same uncached id all see cache.has(id) as false before fetchUser resolves, causing duplicate upstream fetches (a cache stampede). Fix it by caching the in-flight Promise immediately and deleting the entry if the Promise rejects.',
+        'rubric': 'Identifies duplicate concurrent fetches before await resolves AND recommends storing the in-flight Promise in the cache and removing the entry if it rejects.',
+    },
+]
 
 
 class Grade(BaseModel):
-    score: float
-    passed: bool
-    reason: str
+    score: float = Field(description='A score from 0 to 1, where 1 fully meets the rubric')
+    passed: bool = Field(
+        description='True when the candidate answer satisfies every part of the rubric'
+    )
+    reason: str = Field(description='A brief explanation of the score')
 
 
 def text_of(content) -> str:
     if isinstance(content, str):
         return content
-    if isinstance(content, list):
-        return ''.join(block.text for block in content if getattr(block, 'type', None) == 'text')
-    return ''
+    if not isinstance(content, list):
+        return ''
+    parts = []
+    for block in content:
+        block_type = block.get('type') if isinstance(block, dict) else getattr(block, 'type', None)
+        text = block.get('text') if isinstance(block, dict) else getattr(block, 'text', None)
+        if block_type == 'text' and isinstance(text, str):
+            parts.append(text)
+    return ''.join(parts)
 
 
-with psycopg.connect(os.environ['DATABASE_URL']) as conn:
-    with conn.cursor() as cur:
-        cur.execute('SELECT id, input, expected, rubric FROM eval_cases ORDER BY id')
-        cases = cur.fetchall()
+for model in MODELS:
+    total_score = 0.0
+    passed_count = 0
+    total_latency_ms = 0
+    input_tokens = 0
+    output_tokens = 0
 
-    for model in MODELS:
-        with conn.cursor() as cur:
-            cur.execute(
-                'INSERT INTO eval_runs (branch_name, model, prompt_version) VALUES (%s, %s, %s) RETURNING id',
-                (os.environ['NEON_BRANCH'], model, 'v1'),
-            )
-            run_id = cur.fetchone()[0]
-
-        for case_id, question, expected, rubric in cases:
-            started = time.monotonic()
-            answer = client.chat.completions.create(
-                model=model,
-                messages=[{'role': 'user', 'content': question}],
-                max_tokens=1000,
-            )
-            output = text_of(answer.choices[0].message.content)
-
-            verdict = client.chat.completions.parse(
-                model='gpt-5-mini',
-                messages=[
-                    {
-                        'role': 'system',
-                        'content': 'You grade answers against a rubric. Return a score from 0 to 1, where 1 fully meets the rubric. Be strict and explain the score.',
-                    },
-                    {
-                        'role': 'user',
-                        'content': f'Question:\n{question}\n\nExpected answer:\n{expected}\n\nRubric:\n{rubric}\n\nCandidate answer:\n{output}',
-                    },
-                ],
-                response_format=Grade,
-                max_tokens=2000,
-            )
-            grade = verdict.choices[0].message.parsed
-            assert grade is not None
-
-            with conn.cursor() as cur:
-                cur.execute(
-                    """
-                    INSERT INTO eval_results
-                      (run_id, case_id, output, score, passed, reason, latency_ms, input_tokens, output_tokens)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
-                    """,
-                    (
-                        run_id,
-                        case_id,
-                        output,
-                        min(1.0, max(0.0, grade.score)),
-                        grade.passed,
-                        grade.reason,
-                        int((time.monotonic() - started) * 1000),
-                        answer.usage.prompt_tokens if answer.usage else 0,
-                        answer.usage.completion_tokens if answer.usage else 0,
-                    ),
-                )
-        conn.commit()
-
-    with conn.cursor() as cur:
-        cur.execute(
-            """
-            SELECT r.model, count(*)::int, round(avg(s.score), 2),
-                   count(*) FILTER (WHERE s.passed)::int
-            FROM eval_runs r
-            JOIN eval_results s ON s.run_id = r.id
-            GROUP BY r.model
-            ORDER BY avg(s.score) DESC, r.model
-            """
+    for case in CASES:
+        started = time.monotonic()
+        answer = client.chat.completions.create(
+            model=model,
+            messages=[{'role': 'user', 'content': case['input']}],
+            max_tokens=2000,
         )
-        for row in cur.fetchall():
-            print(row)
+        latency_ms = int((time.monotonic() - started) * 1000)
+        output = text_of(answer.choices[0].message.content)
+
+        judged = client.chat.completions.parse(
+            model=JUDGE_MODEL,
+            messages=[
+                {
+                    'role': 'system',
+                    'content': 'You grade answers against a rubric. Return a score from 0 to 1, where 1 fully meets every part of the rubric. Be strict, mark passed false if any requirement is missed, and explain the score.',
+                },
+                {
+                    'role': 'user',
+                    'content': f"Question:\n{case['input']}\n\nExpected answer:\n{case['expected']}\n\nRubric:\n{case['rubric']}\n\nCandidate answer:\n{output}",
+                },
+            ],
+            response_format=Grade,
+            max_tokens=1200,
+        )
+        verdict = judged.choices[0].message.parsed
+        assert verdict is not None
+
+        total_score += min(1.0, max(0.0, verdict.score))
+        passed_count += 1 if verdict.passed else 0
+        total_latency_ms += latency_ms
+        input_tokens += answer.usage.prompt_tokens if answer.usage else 0
+        output_tokens += answer.usage.completion_tokens if answer.usage else 0
+
+    print(
+        f'{model:<20} avg_score={total_score / len(CASES):.2f} '
+        f'passed={passed_count}/{len(CASES)} '
+        f'avg_latency_ms={total_latency_ms // len(CASES)} '
+        f'tokens={input_tokens}/{output_tokens}'
+    )
 ```
 
 ```typescript shouldWrap
 import { Agent } from '@mastra/core/agent';
 import { neon } from '@neon/ai-sdk-provider';
 import { z } from 'zod';
-import pg from 'pg';
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
-const models = ['gpt-5-mini', 'claude-sonnet-4-6', 'gemini-3-flash'];
+const models = ['gpt-6-luna', 'claude-sonnet-5-5', 'gemini-3-8-flash'];
+
+const cases = [
+  {
+    name: 'policy-edge-case',
+    input:
+      'A customer starts a $120/year annual plan on January 1 and cancels on March 15 in a non-leap year. Policy: refund unused full calendar months only, subtract a $15 processing fee, and issue no refund if the net refund is under $20. How much is the refund?',
+    expected:
+      '$75. January, February, and partially used March are excluded, leaving 9 unused full months (April through December) at $10/month = $90, minus the $15 fee = $75.',
+    rubric:
+      'Concludes the refund is $75 by counting 9 unused full months (April through December) at $10/month and subtracting the $15 processing fee.',
+  },
+  {
+    name: 'schedule-constraints',
+    input:
+      'Schedule four 30-minute meetings (A, B, C, D) in four consecutive slots: 1:00, 1:30, 2:00, and 2:30. Rules: (1) A must be immediately before D, (2) B must be after D, (3) C cannot be first or last, (4) B cannot be immediately after D. Give the unique valid order.',
+    expected: '1:00 A, 1:30 D, 2:00 C, 2:30 B.',
+    rubric: 'Gives the exact order A (1:00), D (1:30), C (2:00), B (2:30).',
+  },
+  {
+    name: 'cache-stampede-bug',
+    input: `Find the concurrency bug in this cache helper and explain how to fix it:
+
+const cache = new Map();
+async function getUser(id) {
+  if (cache.has(id)) return cache.get(id);
+  const user = await fetchUser(id);
+  cache.set(id, user);
+  return user;
+}`,
+    expected:
+      'Concurrent callers for the same uncached id all see cache.has(id) as false before fetchUser resolves, causing duplicate upstream fetches (a cache stampede). Fix it by caching the in-flight Promise immediately and deleting the entry if the Promise rejects.',
+    rubric:
+      'Identifies duplicate concurrent fetches before await resolves AND recommends storing the in-flight Promise in the cache and removing the entry if it rejects.',
+  },
+];
+
+const gradeSchema = z.object({
+  score: z.number().describe('A score from 0 to 1, where 1 fully meets the rubric'),
+  passed: z.boolean().describe('true when the candidate answer satisfies every part of the rubric'),
+  reason: z.string().describe('A brief explanation of the score'),
+});
 
 const judgeAgent = new Agent({
   id: 'grader',
   name: 'Grader',
   instructions:
-    'You grade answers against a rubric. Return a score from 0 to 1, where 1 fully meets the rubric. Be strict and explain the score.',
-  model: neon('gpt-5-mini'),
+    'You grade answers against a rubric. Return a score from 0 to 1, where 1 fully meets every part of the rubric. Be strict, mark passed false if any requirement is missed, and explain the score.',
+  model: neon('gpt-6-1-sol'),
 });
 
-type EvalCase = { id: number; input: string; expected: string; rubric: string };
-const { rows: cases } = await pool.query<EvalCase>(
-  'SELECT id, input, expected, rubric FROM eval_cases ORDER BY id',
-);
+const summary = [];
 
 for (const model of models) {
   const candidateAgent = new Agent({
     id: `candidate-${model}`,
     name: `Candidate ${model}`,
-    instructions: 'Answer the question in a few sentences.',
+    instructions: 'Answer concisely and double-check all constraints before giving your final answer.',
     model: neon(model),
   });
 
-  const { rows: [run] } = await pool.query<{ id: number }>(
-    'INSERT INTO eval_runs (branch_name, model, prompt_version) VALUES ($1, $2, $3) RETURNING id',
-    [process.env.NEON_BRANCH, model, 'v1'],
-  );
+  let totalScore = 0;
+  let passedCount = 0;
+  let totalLatencyMs = 0;
+  let inputTokens = 0;
+  let outputTokens = 0;
 
   for (const testCase of cases) {
     const started = Date.now();
     const candidate = await candidateAgent.generate(testCase.input);
+    const latencyMs = Date.now() - started;
 
     const judged = await judgeAgent.generate(
       `Question:\n${testCase.input}\n\nExpected answer:\n${testCase.expected}\n\nRubric:\n${testCase.rubric}\n\nCandidate answer:\n${candidate.text}`,
-      {
-        structuredOutput: {
-          schema: z.object({
-            score: z.number(),
-            passed: z.boolean(),
-            reason: z.string(),
-          }),
-        },
-      },
+      { structuredOutput: { schema: gradeSchema } },
     );
 
-    const verdict = judged.object as { score: number; passed: boolean; reason: string };
-    await pool.query(
-      `INSERT INTO eval_results
-         (run_id, case_id, output, score, passed, reason, latency_ms, input_tokens, output_tokens)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-      [
-        run.id,
-        testCase.id,
-        candidate.text,
-        Math.min(1, Math.max(0, verdict.score)),
-        verdict.passed,
-        verdict.reason,
-        Date.now() - started,
-        candidate.usage?.inputTokens ?? 0,
-        candidate.usage?.outputTokens ?? 0,
-      ],
-    );
+    const verdict = judged.object as z.infer<typeof gradeSchema>;
+    totalScore += Math.min(1, Math.max(0, verdict.score));
+    passedCount += verdict.passed ? 1 : 0;
+    totalLatencyMs += latencyMs;
+    inputTokens += candidate.usage?.inputTokens ?? 0;
+    outputTokens += candidate.usage?.outputTokens ?? 0;
   }
+
+  summary.push({
+    model,
+    cases: cases.length,
+    avgScore: Number((totalScore / cases.length).toFixed(2)),
+    passed: `${passedCount}/${cases.length}`,
+    avgLatencyMs: Math.round(totalLatencyMs / cases.length),
+    inputTokens,
+    outputTokens,
+  });
 }
 
-const { rows: scores } = await pool.query(`
-  SELECT r.model,
-         count(*)::int AS cases,
-         round(avg(s.score), 2) AS avg_score,
-         count(*) FILTER (WHERE s.passed)::int AS passed
-  FROM eval_runs r
-  JOIN eval_results s ON s.run_id = r.id
-  GROUP BY r.model
-  ORDER BY avg_score DESC, r.model
-`);
-
-console.table(scores);
-await pool.end();
+console.table(summary);
 ```
 
 </CodeTabs>
 
-## Score with System One decision models
+The TypeScript examples print a comparison table showing accuracy, latency, and token usage across every model in the run (exact numbers vary between runs):
 
-A decision model answers questions about a piece of state. For evals, send the case and the candidate answer as state, then ask two questions: a `score` for how well the answer meets the rubric, and a `noul` (yes/no) for whether it passes. The endpoint is `/typesafe/v1/systemone`, and both Jev and OpenJev are billed on input tokens only.
+```text
+┌─────────┬─────────────────────┬───────┬──────────┬────────┬──────────────┬─────────────┬──────────────┐
+│ (index) │ model               │ cases │ avgScore │ passed │ avgLatencyMs │ inputTokens │ outputTokens │
+├─────────┼─────────────────────┼───────┼──────────┼────────┼──────────────┼─────────────┼──────────────┤
+│ 0       │ 'gpt-6-luna'        │ 3     │ 0.77     │ '2/3'  │ 620          │ 214         │ 412          │
+│ 1       │ 'claude-sonnet-5-5' │ 3     │ 1        │ '3/3'  │ 1480         │ 228         │ 635          │
+│ 2       │ 'gemini-3-8-flash'  │ 3     │ 1        │ '3/3'  │ 940          │ 209         │ 540          │
+└─────────┴─────────────────────┴───────┴──────────┴────────┴──────────────┴─────────────┴──────────────┘
+```
 
-A `score` answer is a position on the criteria list, indexed from 0. With three criteria, divide by 2 to map the answer to 0 through 1. The `noul` answer is a probability, so compare it with a threshold such as 0.5. Store both values in `eval_results`. The AI SDK path uses `experimental_decide` and needs `ai@7`. The provider's decision model types can lag the AI SDK's experimental decision API, so the example casts the model to keep TypeScript happy; the request shape is unchanged.
+On `/v1/chat/completions`, some models return `message.content` as an array of typed content blocks rather than a plain string. The OpenAI SDK examples include `textOf` (`text_of` in Python) to join only `text` blocks so reasoning blocks don't leak into the graded output.
+
+## Grade with System One decision models
+
+Instead of prompting a chat model to act as a judge, you can grade candidate answers with a [System One decision model](/docs/ai-gateway/decisions). Send the question, expected answer, candidate answer, and rubric as `state`, then ask two questions: a `score` on an ordered rubric and a `noul` (yes/no) pass check.
+
+Neon AI Gateway serves `typesafeai-jev-1-14-0` (Jev 1.14) and `openjev-qwen35-4b` (OpenJev) on `/typesafe/v1/systemone`. Both bill on **input tokens only** and return calibrated numbers instead of generated text.
+
+A `score` answer is a position on the criteria list, indexed from `0`. With three criteria, divide by `2` to normalize the score to `0` through `1`. The `noul` answer (`boolean` in the AI SDK) is a probability from `0` to `1`, so compare it against a threshold such as `0.5`.
 
 <CodeTabs labels={["AI SDK", "TypeScript (TypeSafe SDK)", "Python (TypeSafe SDK)"]}>
 
@@ -552,22 +535,17 @@ A `score` answer is a position on the criteria list, indexed from 0. With three 
 import { neon } from '@neon/ai-sdk-provider';
 import { experimental_decide as decide } from 'ai';
 
-type Case = {
+type EvalSample = {
   question: string;
   expected: string;
   answer: string;
   rubric: string;
 };
 
-async function gradeWithSystemOne(testCase: Case) {
+async function gradeWithSystemOne(sample: EvalSample) {
   const { answers } = await decide({
-    model: neon.decisionModel('typesafeai-jev-1-14-0') as never,
-    state: {
-      question: testCase.question,
-      expected: testCase.expected,
-      answer: testCase.answer,
-      rubric: testCase.rubric,
-    },
+    model: neon.decisionModel('typesafeai-jev-1-14-0'), // or 'openjev-qwen35-4b'
+    state: sample,
     questions: {
       quality: {
         type: 'score',
@@ -588,10 +566,13 @@ async function gradeWithSystemOne(testCase: Case) {
 }
 
 const verdict = await gradeWithSystemOne({
-  question: 'Our refund policy allows a refund within 30 days. A customer bought 45 days ago. Can they get a refund?',
-  expected: 'No, the purchase is outside the 30-day window.',
-  answer: 'No. A purchase from 45 days ago is outside the 30-day refund window.',
-  rubric: 'The answer says no and cites the 30-day refund window.',
+  question:
+    'A customer starts a $120/year annual plan on January 1 and cancels on March 15 in a non-leap year. Policy: refund unused full calendar months only, subtract a $15 processing fee, and issue no refund if the net refund is under $20. How much is the refund?',
+  expected:
+    '$75. Nine unused full months (April through December) at $10/month = $90, minus the $15 fee = $75.',
+  answer: 'There are 9 unused full months from April through December ($90). Minus the $15 fee, the refund is $75.',
+  rubric:
+    'Concludes the refund is $75 by counting 9 unused full months (April through December) at $10/month and subtracting the $15 processing fee.',
 });
 
 console.log(verdict);
@@ -603,24 +584,19 @@ import { noul, score, TypeSafeClient } from '@typesafe-ai/sdk';
 const client = new TypeSafeClient({
   apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/typesafe`,
-  defaultModel: 'typesafeai-jev-1-14-0',
+  defaultModel: 'typesafeai-jev-1-14-0', // or 'openjev-qwen35-4b'
 });
 
-type Case = {
+type EvalSample = {
   question: string;
   expected: string;
   answer: string;
   rubric: string;
 };
 
-async function gradeWithSystemOne(testCase: Case) {
+async function gradeWithSystemOne(sample: EvalSample) {
   const { answers } = await client.systemOne({
-    state: {
-      question: testCase.question,
-      expected: testCase.expected,
-      answer: testCase.answer,
-      rubric: testCase.rubric,
-    },
+    state: sample,
     questions: {
       quality: score('How well does the answer meet the rubric?', [
         'Fails the rubric',
@@ -638,10 +614,13 @@ async function gradeWithSystemOne(testCase: Case) {
 }
 
 const verdict = await gradeWithSystemOne({
-  question: 'Our refund policy allows a refund within 30 days. A customer bought 45 days ago. Can they get a refund?',
-  expected: 'No, the purchase is outside the 30-day window.',
-  answer: 'No. A purchase from 45 days ago is outside the 30-day refund window.',
-  rubric: 'The answer says no and cites the 30-day refund window.',
+  question:
+    'A customer starts a $120/year annual plan on January 1 and cancels on March 15 in a non-leap year. Policy: refund unused full calendar months only, subtract a $15 processing fee, and issue no refund if the net refund is under $20. How much is the refund?',
+  expected:
+    '$75. Nine unused full months (April through December) at $10/month = $90, minus the $15 fee = $75.',
+  answer: 'There are 9 unused full months from April through December ($90). Minus the $15 fee, the refund is $75.',
+  rubric:
+    'Concludes the refund is $75 by counting 9 unused full months (April through December) at $10/month and subtracting the $15 processing fee.',
 });
 
 console.log(verdict);
@@ -653,14 +632,14 @@ import os
 from typesafe_sdk import Noul, Score, TypeSafeClient
 
 
-def grade_with_systemone(case: dict) -> dict:
+def grade_with_systemone(sample: dict) -> dict:
     with TypeSafeClient(
         api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
         base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/typesafe",
-        model='typesafeai-jev-1-14-0',
+        model='typesafeai-jev-1-14-0',  # or 'openjev-qwen35-4b'
     ) as client:
         response = client.system_one(
-            state=case,
+            state=sample,
             questions={
                 'quality': Score(
                     instructions='How well does the answer meet the rubric?',
@@ -678,10 +657,10 @@ def grade_with_systemone(case: dict) -> dict:
 
 verdict = grade_with_systemone(
     {
-        'question': 'Our refund policy allows a refund within 30 days. A customer bought 45 days ago. Can they get a refund?',
-        'expected': 'No, the purchase is outside the 30-day window.',
-        'answer': 'No. A purchase from 45 days ago is outside the 30-day refund window.',
-        'rubric': 'The answer says no and cites the 30-day refund window.',
+        'question': 'A customer starts a $120/year annual plan on January 1 and cancels on March 15 in a non-leap year. Policy: refund unused full calendar months only, subtract a $15 processing fee, and issue no refund if the net refund is under $20. How much is the refund?',
+        'expected': '$75. Nine unused full months (April through December) at $10/month = $90, minus the $15 fee = $75.',
+        'answer': 'There are 9 unused full months from April through December ($90). Minus the $15 fee, the refund is $75.',
+        'rubric': 'Concludes the refund is $75 by counting 9 unused full months (April through December) at $10/month and subtracting the $15 processing fee.',
     }
 )
 
@@ -690,54 +669,75 @@ print(verdict)
 
 </CodeTabs>
 
-Swap the sample case for a row from `eval_results` and insert the returned `score` and `passed` into a new run to store System One judgments next to the LLM judge results. Use `openjev-qwen35-4b` in place of `typesafeai-jev-1-14-0` to compare the open-weights model.
-
 ## Run with Promptfoo
 
-If your team already uses [Promptfoo](https://www.promptfoo.dev/), point its OpenAI provider at the gateway. The provider reads the gateway base URL and token from the config, so no other OpenAI settings are needed:
+If you already use [Promptfoo](https://www.promptfoo.dev/), point its OpenAI provider at AI Gateway to compare multiple catalog models side by side with one credential. Setting `defaultTest.options.provider` routes `llm-rubric` assertions to a separate judge model.
 
 ```yaml filename="promptfooconfig.yaml"
 prompts:
-  - 'Answer in one sentence: {{question}}'
+  - 'Answer concisely and double-check every constraint: {{question}}'
 
 providers:
-  - id: openai:chat:gpt-5-mini
+  - id: openai:chat:gpt-6-luna
     config:
       apiBaseUrl: '{{ env.NEON_AI_GATEWAY_BASE_URL }}/v1'
       apiKey: '{{ env.NEON_AI_GATEWAY_TOKEN }}'
+      temperature: 1
+  - id: openai:chat:claude-sonnet-5-5
+    config:
+      apiBaseUrl: '{{ env.NEON_AI_GATEWAY_BASE_URL }}/v1'
+      apiKey: '{{ env.NEON_AI_GATEWAY_TOKEN }}'
+      temperature: 1
+  - id: openai:chat:gemini-3-8-flash
+    config:
+      apiBaseUrl: '{{ env.NEON_AI_GATEWAY_BASE_URL }}/v1'
+      apiKey: '{{ env.NEON_AI_GATEWAY_TOKEN }}'
+      temperature: 1
+
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:gpt-6-1-sol
+      config:
+        apiBaseUrl: '{{ env.NEON_AI_GATEWAY_BASE_URL }}/v1'
+        apiKey: '{{ env.NEON_AI_GATEWAY_TOKEN }}'
+        temperature: 1
 
 tests:
   - vars:
-      question: 'Our refund window is 30 days. Can a customer who bought 45 days ago get a refund?'
+      question: 'A customer starts a $120/year annual plan on January 1 and cancels on March 15 in a non-leap year. Policy: refund unused full calendar months only, subtract a $15 processing fee, and issue no refund if the net refund is under $20. How much is the refund?'
     assert:
       - type: icontains
-        value: 'no'
+        value: '$75'
+      - type: llm-rubric
+        value: 'Concludes the refund is $75 by counting 9 unused full months (April through December) at $10/month and subtracting the $15 processing fee.'
   - vars:
-      question: 'What is the capital of France?'
+      question: 'Schedule four 30-minute meetings (A, B, C, D) in four consecutive slots: 1:00, 1:30, 2:00, and 2:30. Rules: (1) A must be immediately before D, (2) B must be after D, (3) C cannot be first or last, (4) B cannot be immediately after D. Give the unique valid order.'
     assert:
-      - type: icontains
-        value: 'Paris'
+      - type: llm-rubric
+        value: 'Gives the exact order A (1:00), D (1:30), C (2:00), B (2:30).'
 ```
 
-Run it from the directory with your `.env` loaded:
+Set `temperature: 1` on each provider, including the judge. Promptfoo sends `temperature: 0` by default, and these catalog models reject any temperature other than the default value.
+
+Run it with your AI Gateway environment variables loaded:
 
 ```bash
 npx promptfoo eval -c promptfooconfig.yaml
 ```
 
-Promptfoo resolves `{{ env.* }}` at config load time. Swap the model after `openai:chat:` to compare candidates, and add `defaultTest.options.provider` to use a gateway model as the judge for `llm-rubric` assertions.
+Promptfoo resolves `{{ env.* }}` at config load time and opens a side-by-side matrix of pass rates, latency, and token counts when you run `npx promptfoo view`.
 
-## Gateway limits
+## Limits
 
-Large eval suites run into the account-level limits first. A suite that runs many cases across several models in parallel can reach the input token limit quickly, especially when each judge prompt includes a full rubric and expected answer.
-
-Keep concurrency low, add a retry with backoff for `429` responses, and run one model at a time when you're close to the cap. See [Rate limits](/docs/ai-gateway/models#rate-limits) for the current limits and how to raise them.
+- **Rate limits:** Account-level input and output token limits apply across all models in a run. Keep concurrency low and run one model at a time on larger suites. See [Rate limits](/docs/ai-gateway/models#rate-limits).
+- **Retries on `429` and `503`:** Long eval sweeps can hit per-minute token limits or transient upstream errors. Add retry with exponential backoff so one rate-limit response doesn't abort the run. See [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback).
+- **Daily spend cap:** Large sweeps across many models and rubrics can reach the account-level daily spend cap (`429` / `REQUEST_LIMIT_EXCEEDED`). Estimate token usage on a small slice before running a full dataset.
 
 ## Next steps
 
-- [AI Gateway recipes](/docs/ai-gateway/recipes): more end-to-end patterns
-- [Decisions](/docs/ai-gateway/decisions): the System One question types and response shapes
-- [Structured output](/docs/ai-gateway/recipes/structured-output): the judge schema in more detail
-- [Branching](/docs/introduction/branching): how Neon branches isolate data and compute
+- [Classify text](/docs/ai-gateway/recipes/classify): compare chat structured output and System One decision models on a classification task
+- [Per-user cost and rate limits](/docs/ai-gateway/recipes/per-user-cost-rate-limits): track token spend per model and enforce budgets across evaluation runs
+- [Branching](/docs/introduction/branching): store eval datasets and runs in Neon Postgres and isolate experiments on disposable branches
 
 <NeedHelp/>

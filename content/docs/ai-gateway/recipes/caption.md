@@ -1,18 +1,53 @@
 ---
 title: Caption images
-subtitle: Generate alt text, tags, and a scene description from an image
+subtitle: Generate accessible alt text, tags, and a scene description from an image
 summary: >-
-  Send an image to a vision model on Neon AI Gateway and get accessible alt
-  text, tags, and a scene description back as structured JSON. Works with a
-  local file as a base64 data URL or a remote HTTPS image, through the
-  OpenAI-compatible endpoint or the Anthropic and Gemini SDKs.
+  Send an image to a vision model on Neon AI Gateway and return accessible alt
+  text, searchable tags, and a scene description as structured JSON. Covers
+  local files, remote HTTPS URLs, and provider-native Anthropic and Gemini SDKs.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:42:53.759Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
-Vision models on the gateway read images as well as text. Send a PNG or JPEG and ask for alt text, a few tags, and a one-line scene description. The same request works for an upload flow, a design review, or a moderation queue.
+Send an image to a vision model on Neon AI Gateway and return accessible alt text, searchable tags, and a scene description.
+
+See [Supported inputs](/docs/ai-gateway/recipes/multimodal-input#supported-inputs) and the [model catalog](https://neon.com/ai-gateway#models) for all vision-capable models.
 
 ## Setup
+
+Install the dependencies for your language and SDK:
+
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
+
+```bash
+npm install ai@7 @neon/ai-sdk-provider zod
+```
+
+```bash
+npm install openai zod
+```
+
+```bash
+pip install openai
+```
+
+```bash
+npm install @anthropic-ai/sdk zod
+```
+
+```bash
+pip install anthropic
+```
+
+```bash
+npm install @google/genai
+```
+
+```bash
+pip install google-genai
+```
+
+</CodeTabs>
 
 Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
 
@@ -21,29 +56,9 @@ NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
 
-You can also copy both from the **AI Gateway** tab of the **Connect** panel. Inside Neon Functions they're injected automatically. See [Authentication](/docs/ai-gateway/authentication) for credential scopes and branch binding.
-
-Install the SDK for the examples you plan to run:
-
-| SDK           | Install                                                    |
-| ------------- | ---------------------------------------------------------- |
-| AI SDK        | `npm install ai@7 @neon/ai-sdk-provider zod`               |
-| OpenAI SDK    | `npm install openai`                                       |
-| Python        | `pip install openai`                                       |
-| Anthropic SDK | `npm install @anthropic-ai/sdk` or `pip install anthropic` |
-| google-genai  | `npm install @google/genai` or `pip install google-genai`  |
-
-## Recommended models
-
-| Model               | Notes                                                                                         |
-| ------------------- | --------------------------------------------------------------------------------------------- |
-| `gpt-5-mini`        | The examples use this model. Low cost per token for captioning at upload time.                |
-| `gemini-3-flash`    | Fast, and available through the [Gemini endpoint](/docs/ai-gateway/gemini) with `inlineData`. |
-| `claude-sonnet-4-6` | Claude vision through the [Anthropic Messages API](/docs/ai-gateway/anthropic-messages).      |
-
 ## Caption an image
 
-Read the file, encode it as base64, and put the result in a `data:` URL. The model gets a text part that says what you want and an image part next to it. The schema returns `altText`, `tags`, and `scene` as separate fields, so the alt text can go straight into an `alt` attribute.
+Send the image bytes alongside a prompt and a strict schema to return structured JSON with alt text, tags, and a scene description:
 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
@@ -53,60 +68,66 @@ import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
 
-// Local file as a base64 data URL. See "Use a remote image URL" for HTTPS images.
-const imageUrl = `data:image/png;base64,${readFileSync('test-image.png').toString('base64')}`;
+const captionSchema = z.object({
+  altText: z
+    .string()
+    .describe(
+      'One sentence under 125 characters conveying what the image shows. Do not start with "Image of".',
+    ),
+  tags: z.array(z.string()).describe('Three to five short lowercase keywords'),
+  scene: z
+    .string()
+    .describe('One sentence describing where the image would appear and what it shows'),
+});
 
 const { output } = await generateText({
-  model: neon('gpt-5-mini'),
-  output: Output.object({
-    schema: z.object({
-      altText: z.string(),
-      tags: z.array(z.string()),
-      scene: z.string(),
-    }),
-  }),
-  system: `You write accessible image descriptions.
-altText: one sentence under 125 characters that conveys the same information as the image. Don't start with "Image of".
-tags: three to five short lowercase keywords.
-scene: one sentence describing where the image would appear and what it shows.`,
+  model: neon('gpt-6-luna'), // or any vision model in the catalog, e.g. 'gemini-3-8-flash'
+  output: Output.object({ schema: captionSchema }),
+  system: 'You write concise, accessible image metadata.',
   messages: [
     {
       role: 'user',
       content: [
         { type: 'text', text: 'Caption this image.' },
-        { type: 'image', image: new URL(imageUrl) },
+        { type: 'file', data: readFileSync('photo.png'), mediaType: 'image/png' },
       ],
     },
   ],
 });
 
-console.log(output.altText);
-console.log(output.tags);
-console.log(output.scene);
+console.log(output);
 ```
 
 ```typescript shouldWrap
 import { readFileSync } from 'node:fs';
 import OpenAI from 'openai';
+import { zodResponseFormat } from 'openai/helpers/zod';
+import { z } from 'zod';
 
 const client = new OpenAI({
   apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 
-// Swap this line for a public HTTPS URL to caption a remote image.
-const imageUrl = `data:image/png;base64,${readFileSync('test-image.png').toString('base64')}`;
+const captionSchema = z.object({
+  altText: z
+    .string()
+    .describe(
+      'One sentence under 125 characters conveying what the image shows. Do not start with "Image of".',
+    ),
+  tags: z.array(z.string()).describe('Three to five short lowercase keywords'),
+  scene: z
+    .string()
+    .describe('One sentence describing where the image would appear and what it shows'),
+});
 
-const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+// Swap this line for a public HTTPS URL to caption a remote image.
+const imageUrl = `data:image/png;base64,${readFileSync('photo.png').toString('base64')}`;
+
+const completion = await client.chat.completions.parse({
+  model: 'gpt-6-luna', // or any vision model in the catalog, e.g. 'gemini-3-8-flash'
   messages: [
-    {
-      role: 'system',
-      content: `You write accessible image descriptions.
-altText: one sentence under 125 characters that conveys the same information as the image. Don't start with "Image of".
-tags: three to five short lowercase keywords.
-scene: one sentence describing where the image would appear and what it shows.`,
-    },
+    { role: 'system', content: 'You write concise, accessible image metadata.' },
     {
       role: 'user',
       content: [
@@ -115,108 +136,80 @@ scene: one sentence describing where the image would appear and what it shows.`,
       ],
     },
   ],
-  response_format: {
-    type: 'json_schema',
-    json_schema: {
-      name: 'caption',
-      strict: true,
-      schema: {
-        type: 'object',
-        properties: {
-          altText: { type: 'string' },
-          tags: { type: 'array', items: { type: 'string' } },
-          scene: { type: 'string' },
-        },
-        required: ['altText', 'tags', 'scene'],
-        additionalProperties: false,
-      },
-    },
-  },
+  response_format: zodResponseFormat(captionSchema, 'image_caption'),
   max_tokens: 1200,
 });
 
-const caption = JSON.parse(response.choices[0].message.content ?? '{}');
+const choice = completion.choices[0];
+if (!choice) {
+  throw new Error('The model returned no completion choice.');
+}
+if (choice.message.refusal) {
+  throw new Error(choice.message.refusal);
+}
 
-console.log(caption.altText);
-console.log(caption.tags);
-console.log(caption.scene);
+console.log(choice.message.parsed);
 ```
 
 ```python shouldWrap
 import base64
-import json
 import os
 
 from openai import OpenAI
-
+from pydantic import BaseModel, Field
 
 client = OpenAI(
-    api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
+    api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/v1",
 )
 
-# Local file as a data URL. For a remote image, set image_url to the HTTPS URL instead.
-with open("test-image.png", "rb") as f:
+
+class ImageCaption(BaseModel):
+    altText: str = Field(
+        description='One sentence under 125 characters conveying what the image shows. Do not start with "Image of".'
+    )
+    tags: list[str] = Field(description='Three to five short lowercase keywords')
+    scene: str = Field(
+        description='One sentence describing where the image would appear and what it shows'
+    )
+
+
+# Local file as a data URL. For a remote image, set image_url to a public HTTPS URL instead.
+with open('photo.png', 'rb') as f:
     image_url = f"data:image/png;base64,{base64.b64encode(f.read()).decode()}"
 
-response = client.chat.completions.create(
-    model="gpt-5-mini",
+completion = client.chat.completions.parse(
+    model='gpt-6-luna',  # or any vision model in the catalog, e.g. 'gemini-3-8-flash'
     messages=[
+        {'role': 'system', 'content': 'You write concise, accessible image metadata.'},
         {
-            "role": "system",
-            "content": """You write accessible image descriptions.
-altText: one sentence under 125 characters that conveys the same information as the image. Don't start with "Image of".
-tags: three to five short lowercase keywords.
-scene: one sentence describing where the image would appear and what it shows.""",
-        },
-        {
-            "role": "user",
-            "content": [
-                {"type": "text", "text": "Caption this image."},
-                {"type": "image_url", "image_url": {"url": image_url}},
+            'role': 'user',
+            'content': [
+                {'type': 'text', 'text': 'Caption this image.'},
+                {'type': 'image_url', 'image_url': {'url': image_url}},
             ],
         },
     ],
-    response_format={
-        "type": "json_schema",
-        "json_schema": {
-            "name": "caption",
-            "strict": True,
-            "schema": {
-                "type": "object",
-                "properties": {
-                    "altText": {"type": "string"},
-                    "tags": {"type": "array", "items": {"type": "string"}},
-                    "scene": {"type": "string"},
-                },
-                "required": ["altText", "tags", "scene"],
-                "additionalProperties": False,
-            },
-        },
-    },
+    response_format=ImageCaption,
     max_tokens=1200,
 )
 
-caption = json.loads(response.choices[0].message.content or "{}")
-
-print(caption["altText"])
-print(caption["tags"])
-print(caption["scene"])
+print(completion.choices[0].message.parsed)
 ```
 
 ```bash shouldWrap
-IMAGE_B64=$(base64 < test-image.png | tr -d '\n')
+IMAGE_B64=$(base64 < photo.png | tr -d '\n')
 
 curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d @- <<EOF
 {
-  "model": "gpt-5-mini",
+  "model": "gpt-6-luna",
   "messages": [
     {
       "role": "system",
-      "content": "You write accessible image descriptions. altText: one sentence under 125 characters that conveys the same information as the image. tags: three to five short lowercase keywords. scene: one sentence describing where the image would appear and what it shows."
+      "content": "You write concise, accessible image metadata."
     },
     {
       "role": "user",
@@ -229,14 +222,24 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   "response_format": {
     "type": "json_schema",
     "json_schema": {
-      "name": "caption",
+      "name": "image_caption",
       "strict": true,
       "schema": {
         "type": "object",
         "properties": {
-          "altText": { "type": "string" },
-          "tags": { "type": "array", "items": { "type": "string" } },
-          "scene": { "type": "string" }
+          "altText": {
+            "type": "string",
+            "description": "One sentence under 125 characters conveying what the image shows. Do not start with \"Image of\"."
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Three to five short lowercase keywords"
+          },
+          "scene": {
+            "type": "string",
+            "description": "One sentence describing where the image would appear and what it shows"
+          }
         },
         "required": ["altText", "tags", "scene"],
         "additionalProperties": false
@@ -250,69 +253,70 @@ EOF
 
 </CodeTabs>
 
-A response looks like this:
+Each example returns a structured object:
 
 ```json
 {
   "altText": "Yellow circle and red rectangle above a large blue rectangle on a pale background.",
   "tags": ["shapes", "geometric", "minimal"],
-  "scene": "Graphic for a design mockup showing three colored shapes and a caption."
+  "scene": "Graphic for a design mockup showing three colored shapes on a clean canvas."
 }
 ```
 
-Keep alt text to one sentence under about 125 characters so it reads well in a screen reader. A JSON schema can't enforce a length, so check the value in code and trim it or ask again when it runs long.
+### Caption a remote image URL
 
-### Use a remote image URL
-
-The `image_url` part accepts an HTTPS URL, so the OpenAI SDK and cURL can skip the download. In the cURL example, replace the `data:` URL with `https://example.com/photo.jpg`.
-
-With `@neon/ai-sdk-provider`, download the image first. The provider sends a remote URL as a file part to the Responses endpoint, and the gateway rejects PNG and JPEG files sent that way.
-
-```typescript
-const photo = await fetch('https://example.com/photo.jpg');
-const imageUrl = `data:image/jpeg;base64,${Buffer.from(
-  await photo.arrayBuffer()
-).toString('base64')}`;
-```
-
-Pass `imageUrl` to the image part as in the example above.
+The OpenAI SDK and cURL examples accept a public HTTPS URL directly in `image_url.url`, so you can skip base64 encoding for hosted assets.
 
 ## Provider-native SDKs
 
-The Anthropic Messages and Gemini endpoints accept images in their own format. Use them when you already have code on those SDKs. These examples print plain alt text; use the chat completions examples above when you need structured JSON.
+If your application already uses the Anthropic or Google GenAI SDK, you can send images and request the same structured caption directly on the native endpoints. Each native endpoint serves only its own provider's models.
 
 <CodeTabs labels={["TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
 
 ```typescript shouldWrap
 import { readFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
+import { z } from 'zod';
 
 const client = new Anthropic({
   authToken: process.env.NEON_AI_GATEWAY_TOKEN,
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/anthropic`,
 });
 
-const imageBase64 = readFileSync('test-image.png').toString('base64');
+const captionSchema = z.object({
+  altText: z
+    .string()
+    .describe(
+      'One sentence under 125 characters conveying what the image shows. Do not start with "Image of".',
+    ),
+  tags: z.array(z.string()).describe('Three to five short lowercase keywords'),
+  scene: z
+    .string()
+    .describe('One sentence describing where the image would appear and what it shows'),
+});
 
-const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
-  max_tokens: 512,
+const imageBase64 = readFileSync('photo.png').toString('base64');
+
+const message = await client.messages.parse({
+  model: 'claude-sonnet-5-5',
+  max_tokens: 1200,
+  system: 'You write concise, accessible image metadata.',
   messages: [
     {
       role: 'user',
       content: [
         { type: 'image', source: { type: 'base64', media_type: 'image/png', data: imageBase64 } },
-        {
-          type: 'text',
-          text: 'Write alt text for this image in one sentence under 125 characters.',
-        },
+        { type: 'text', text: 'Caption this image.' },
       ],
     },
   ],
+  output_config: {
+    format: zodOutputFormat(captionSchema),
+  },
 });
 
-const block = message.content.find((part) => part.type === 'text');
-if (block && block.type === 'text') console.log(block.text);
+console.log(message.parsed_output);
 ```
 
 ```python shouldWrap
@@ -320,48 +324,58 @@ import base64
 import os
 
 import anthropic
-
+from pydantic import BaseModel, Field
 
 client = anthropic.Anthropic(
-    auth_token=os.environ["NEON_AI_GATEWAY_TOKEN"],
+    auth_token=os.environ['NEON_AI_GATEWAY_TOKEN'],
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/anthropic",
 )
 
-with open("test-image.png", "rb") as f:
+
+class ImageCaption(BaseModel):
+    altText: str = Field(
+        description='One sentence under 125 characters conveying what the image shows. Do not start with "Image of".'
+    )
+    tags: list[str] = Field(description='Three to five short lowercase keywords')
+    scene: str = Field(
+        description='One sentence describing where the image would appear and what it shows'
+    )
+
+
+with open('photo.png', 'rb') as f:
     image_base64 = base64.b64encode(f.read()).decode()
 
-message = client.messages.create(
-    model="claude-sonnet-4-6",
-    max_tokens=512,
+message = client.messages.parse(
+    model='claude-sonnet-5-5',
+    max_tokens=1200,
+    system='You write concise, accessible image metadata.',
     messages=[
         {
-            "role": "user",
-            "content": [
+            'role': 'user',
+            'content': [
                 {
-                    "type": "image",
-                    "source": {
-                        "type": "base64",
-                        "media_type": "image/png",
-                        "data": image_base64,
+                    'type': 'image',
+                    'source': {
+                        'type': 'base64',
+                        'media_type': 'image/png',
+                        'data': image_base64,
                     },
                 },
-                {
-                    "type": "text",
-                    "text": "Write alt text for this image in one sentence under 125 characters.",
-                },
+                {'type': 'text', 'text': 'Caption this image.'},
             ],
         }
     ],
+    output_format=ImageCaption,
 )
 
-print(message.content[0].text)
+print(message.parsed_output)
 ```
 
 ```typescript shouldWrap
 import { readFileSync } from 'node:fs';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, Type } from '@google/genai';
 
-const ai = new GoogleGenAI({
+const client = new GoogleGenAI({
   apiKey: 'placeholder',
   httpOptions: {
     apiVersion: 'v1beta',
@@ -372,68 +386,113 @@ const ai = new GoogleGenAI({
   },
 });
 
-const imageBase64 = readFileSync('test-image.png').toString('base64');
+const imageBase64 = readFileSync('photo.png').toString('base64');
 
-const response = await ai.models.generateContent({
-  model: 'gemini-3-flash',
+const response = await client.models.generateContent({
+  model: 'gemini-3-8-flash', // or another Gemini model, e.g. 'gemini-4-carbon'
   contents: [
     {
       role: 'user',
       parts: [
         { inlineData: { mimeType: 'image/png', data: imageBase64 } },
-        { text: 'Write alt text for this image in one sentence under 125 characters.' },
+        { text: 'Caption this image.' },
       ],
     },
   ],
+  config: {
+    systemInstruction: 'You write concise, accessible image metadata.',
+    responseMimeType: 'application/json',
+    responseSchema: {
+      type: Type.OBJECT,
+      properties: {
+        altText: {
+          type: Type.STRING,
+          description:
+            'One sentence under 125 characters conveying what the image shows. Do not start with "Image of".',
+        },
+        tags: {
+          type: Type.ARRAY,
+          items: { type: Type.STRING },
+          description: 'Three to five short lowercase keywords',
+        },
+        scene: {
+          type: Type.STRING,
+          description: 'One sentence describing where the image would appear and what it shows',
+        },
+      },
+      required: ['altText', 'tags', 'scene'],
+    },
+  },
 });
 
-console.log(response.text);
+console.log(JSON.parse(response.text ?? '{}'));
 ```
 
 ```python shouldWrap
+import json
 import os
 
 from google import genai
 from google.genai import types
 
-
 client = genai.Client(
-    api_key="placeholder",
+    api_key='placeholder',
     http_options=types.HttpOptions(
-        api_version="v1beta",
+        api_version='v1beta',
         base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/gemini",
-        headers={"Authorization": f"Bearer {os.environ['NEON_AI_GATEWAY_TOKEN']}"},
+        headers={'Authorization': f"Bearer {os.environ['NEON_AI_GATEWAY_TOKEN']}"},
     ),
 )
 
-with open("test-image.png", "rb") as f:
+with open('photo.png', 'rb') as f:
     image_bytes = f.read()
 
 response = client.models.generate_content(
-    model="gemini-3-flash",
+    model='gemini-3-8-flash',  # or another Gemini model, e.g. 'gemini-4-carbon'
     contents=[
-        types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
-        "Write alt text for this image in one sentence under 125 characters.",
+        types.Part.from_bytes(data=image_bytes, mime_type='image/png'),
+        'Caption this image.',
     ],
+    config=types.GenerateContentConfig(
+        system_instruction='You write concise, accessible image metadata.',
+        response_mime_type='application/json',
+        response_schema=types.Schema(
+            type=types.Type.OBJECT,
+            properties={
+                'altText': types.Schema(
+                    type=types.Type.STRING,
+                    description='One sentence under 125 characters conveying what the image shows. Do not start with "Image of".',
+                ),
+                'tags': types.Schema(
+                    type=types.Type.ARRAY,
+                    items=types.Schema(type=types.Type.STRING),
+                    description='Three to five short lowercase keywords',
+                ),
+                'scene': types.Schema(
+                    type=types.Type.STRING,
+                    description='One sentence describing where the image would appear and what it shows',
+                ),
+            },
+            required=['altText', 'tags', 'scene'],
+        ),
+    ),
 )
 
-print(response.text)
+print(json.loads(response.text))
 ```
 
 </CodeTabs>
 
-## Limits and image size
+## Image size and limits
 
-- Request bodies are capped at 32 MiB before and after decompression. Base64 adds about a third to the file size, so a large photo can reach the limit before the file does.
-- Image tokens depend on resolution, so resizing a large photo before you send it lowers the cost of the request.
-- The Anthropic SDK takes base64 in a `source` block, and `google-genai` takes bytes with a MIME type. Keep the MIME type in step with the file: a JPEG sent as `image/png` can fail before the model sees it.
-- For multi-image requests, PDFs, and video, see [Multimodal input](/docs/ai-gateway/recipes/multimodal-input). To resize and caption uploads in a deployed endpoint, see [Build an image processing API with Neon Functions](/guides/image-processing-api-neon-functions).
+- **32 MiB request limit:** Base64 adds ~33% to file size. Resize images larger than 24 MiB before encoding to stay within the limit.
+- **Reduce token costs:** Downscale high-resolution images before sending them. This lowers vision token usage and latency without compromising caption quality.
+- **Use the correct MIME type:** Match the MIME type to your file (e.g., `image/jpeg` for JPEG). Mismatches can cause upstream validation failures.
 
 ## Next steps
 
-- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
-- [Multimodal input](/docs/ai-gateway/recipes/multimodal-input): images, PDFs, and audio in one request
-- [Anthropic Messages API](/docs/ai-gateway/anthropic-messages): the endpoint reference for the Claude examples
-- [Gemini API](/docs/ai-gateway/gemini): the endpoint reference for the google-genai examples
+- [Structured output](/docs/ai-gateway/recipes/structured-output): schema helpers and model support across endpoints
+- [Image generation](/docs/ai-gateway/recipes/image-generation): generate images and save them to Neon Object Storage
+- [Build an image processing API with Neon Functions, Sharp, and Neon AI Gateway](/guides/image-processing-api-neon-functions): resize and caption uploads in a deployed endpoint
 
 <NeedHelp/>

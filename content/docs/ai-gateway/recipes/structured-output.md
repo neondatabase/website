@@ -6,7 +6,7 @@ summary: >-
   Responses API, the Anthropic Messages API, or the Gemini API, and get a typed
   object back from the official SDK helpers.
 enableTableOfContents: true
-updatedOn: '2026-11-30T11:35:39.486Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
 Structured output makes a model return JSON that matches a schema you provide.
@@ -101,7 +101,7 @@ const ticketSchema = z.object({
 });
 
 const response = await client.responses.parse({
-  model: 'gpt-6-astra', // or another OpenAI model, e.g. 'gpt-5-4'
+  model: 'gpt-6-astra', // or another OpenAI model, e.g. 'gpt-6-1-terra'
   instructions: 'Extract the support ticket fields from the message.',
   input:
     "Hi, I'm Alex Lopez. My email is alex@example.com. My order A-1042 arrived with a cracked screen and I need a replacement. This is urgent for me.",
@@ -139,7 +139,7 @@ class SupportTicket(BaseModel):
 
 
 response = client.responses.parse(
-    model='gpt-6-astra',  # or another OpenAI model, e.g. 'gpt-5-4'
+    model='gpt-6-astra',  # or another OpenAI model, e.g. 'gpt-6-1-terra'
     instructions='Extract the support ticket fields from the message.',
     input="Hi, I'm Alex Lopez. My email is alex@example.com. My order A-1042 arrived with a cracked screen and I need a replacement. This is urgent for me.",
     text_format=SupportTicket,
@@ -200,7 +200,7 @@ const ticketSchema = z.object({
 });
 
 const result = await generateText({
-  model: neon('glm-5-3-flash'), // or any catalog model, e.g. 'gpt-5-mini'
+  model: neon('glm-5-3-flash'), // or any catalog model, e.g. 'gpt-6-luna'
   output: Output.object({ schema: ticketSchema }),
   instructions: 'Extract the support ticket fields from the message.',
   messages: [
@@ -234,7 +234,7 @@ const ticketSchema = z.object({
 });
 
 const completion = await client.chat.completions.parse({
-  model: 'glm-5-3-flash', // or any catalog model, e.g. 'gemini-3-flash'
+  model: 'glm-5-3-flash', // or any catalog model, e.g. 'gemini-3-8-flash'
   messages: [
     { role: 'system', content: 'Extract the support ticket fields from the message.' },
     {
@@ -281,7 +281,7 @@ const schema = {
 };
 
 const response = await client.chat.completions.create({
-  model: 'glm-5-3-flash', // or any catalog model, e.g. 'gemini-3-flash'
+  model: 'glm-5-3-flash', // or any catalog model, e.g. 'gemini-3-8-flash'
   messages: [
     { role: 'system', content: 'Extract the support ticket fields from the message.' },
     {
@@ -349,7 +349,7 @@ class SupportTicket(BaseModel):
 
 
 response = client.chat.completions.parse(
-    model='glm-5-3-flash',  # or any catalog model, e.g. 'gemini-3-flash'
+    model='glm-5-3-flash',  # or any catalog model, e.g. 'gemini-3-8-flash'
     messages=[
         {'role': 'system', 'content': 'Extract the support ticket fields from the message.'},
         {
@@ -373,7 +373,7 @@ const ticketAgent = new Agent({
   id: 'ticket-agent',
   name: 'Ticket agent',
   instructions: 'Extract the support ticket fields from the message.',
-  model: neon('glm-5-3-flash'), // or any catalog model, e.g. 'gpt-5-mini'
+  model: neon('glm-5-3-flash'), // or any catalog model, e.g. 'gpt-6-luna'
 });
 
 const result = await ticketAgent.generate(
@@ -435,7 +435,7 @@ const ticketSchema = z.object({
 });
 
 const message = await client.messages.parse({
-  model: 'claude-sonnet-4-6', // or another Claude model, e.g. 'claude-haiku-4-5'
+  model: 'claude-sonnet-5-5', // or another Claude model, e.g. 'claude-haiku-5-5'
   max_tokens: 2000,
   system: 'Extract the support ticket fields from the message.',
   messages: [
@@ -479,7 +479,7 @@ class SupportTicket(BaseModel):
 
 
 message = client.messages.parse(
-    model='claude-sonnet-4-6',  # or another Claude model, e.g. 'claude-haiku-4-5'
+    model='claude-sonnet-5-5',  # or another Claude model, e.g. 'claude-haiku-5-5'
     max_tokens=2000,
     system='Extract the support ticket fields from the message.',
     messages=[
@@ -509,7 +509,7 @@ const client = new GoogleGenAI({
 });
 
 const response = await client.models.generateContent({
-  model: 'gemini-3-flash', // or another Gemini model, e.g. 'gemini-3-8-flash'
+  model: 'gemini-3-8-flash', // or another Gemini model, e.g. 'gemini-4-carbon'
   contents:
     "Hi, I'm Alex Lopez. My email is alex@example.com. My order A-1042 arrived with a cracked screen and I need a replacement. This is urgent for me.",
   config: {
@@ -556,7 +556,7 @@ client = genai.Client(
 )
 
 response = client.models.generate_content(
-    model='gemini-3-flash',  # or another Gemini model, e.g. 'gemini-3-8-flash'
+    model='gemini-3-8-flash',  # or another Gemini model, e.g. 'gemini-4-carbon'
     contents="Hi, I'm Alex Lopez. My email is alex@example.com. My order A-1042 arrived with a cracked screen and I need a replacement. This is urgent for me.",
     config=types.GenerateContentConfig(
         system_instruction='Extract the support ticket fields from the message.',
@@ -601,5 +601,11 @@ Each native endpoint serves only its own provider's models. Sending a model from
 ## Model support
 
 Most chat models in the [model catalog](/docs/ai-gateway/models) support structured output. Check the `features.structured_output` field on `GET /v1/models` or the catalog entry before you pick a model, since support can differ by endpoint.
+
+## Next steps
+
+- [Classify text](/docs/ai-gateway/recipes/classify): route support tickets and messages using schemas or System One decision models
+- [Invoice and receipt extraction](/docs/ai-gateway/recipes/invoice-extraction): extract structured line items from PDFs and images and validate the totals
+- [Tool calling](/docs/ai-gateway/recipes/tool-calling): define typed tool arguments and run multi-step function loops
 
 <NeedHelp/>

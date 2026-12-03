@@ -1,20 +1,37 @@
 ---
 title: Summarize text
-subtitle: Turn a long document into a summary and a list of key points
+subtitle: Turn a long document into a summary and key points
 summary: >-
   Summarize articles, support threads, and long documents with a chat model on
-  Neon AI Gateway. Get a summary and bullets back as structured JSON, stream the
-  summary as it's written, and use a map-reduce loop for documents that don't
-  fit in one request.
+  Neon AI Gateway. Return a typed summary and bullet points with structured
+  output and stream plain-text summaries
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:42:53.759Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
-A chat model can compress a document into a paragraph and pull out the points that matter. This page shows the same task with the AI SDK, the OpenAI SDK in TypeScript and Python, and cURL, then adds streaming and a map-reduce loop for documents that are too long for one request.
+This recipe covers three summarization patterns: structured output when you need separate fields for storage or UI rendering, streaming for responsive interfaces, and chunked map-reduce for documents that don't fit in one prompt.
 
-Every example uses a model on the [chat completions](/docs/ai-gateway/chat-completions) endpoint, so you can change models by editing the `model` field.
+The examples use the [chat completions](/docs/ai-gateway/chat-completions) endpoint, so you can swap in any model from the [model catalog](https://neon.com/ai-gateway#models) by changing the `model` field.
 
 ## Setup
+
+Install the dependencies for your language and SDK:
+
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
+
+```bash
+npm install ai@7 @neon/ai-sdk-provider zod
+```
+
+```bash
+npm install openai zod
+```
+
+```bash
+pip install openai
+```
+
+</CodeTabs>
 
 Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
 
@@ -23,25 +40,9 @@ NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
 
-Install the SDK for the examples you plan to run:
-
-- AI SDK: `npm install ai@7 @neon/ai-sdk-provider zod`
-- OpenAI SDK: `npm install openai`
-- Python: `pip install openai`
-
-## Recommended models
-
-| Model              | Notes                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `gpt-5-mini`       | The examples use this model. Low cost per token for summaries up to a few pages.                             |
-| `gemini-3-flash`   | Fast responses, and reachable through the [Gemini endpoint](/docs/ai-gateway/gemini) if you prefer that SDK. |
-| `claude-haiku-4-5` | Lower-cost Claude model for high-volume summarization.                                                       |
-
-See [Models](/docs/ai-gateway/models) for rates and the full catalog.
-
 ## Summarize and extract key points
 
-Ask for JSON when you need the summary and the bullets as separate fields. With a schema, the response parses into typed values, so you can render the bullets as a list or store them in Postgres without splitting strings.
+Use structured output when you need the summary paragraph and bullet points as separate fields. The schema returns typed values you can render as a list or store in Postgres without splitting strings.
 
 <CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "cURL"]}>
 
@@ -50,18 +51,18 @@ import { neon } from '@neon/ai-sdk-provider';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
 
-const article = `Neon separates storage and compute. Each project stores data in a shared storage layer, and each branch runs its own compute instance that attaches to that data when a query arrives. Creating a branch copies no data: the new branch starts at the same point in the write-ahead log and diverges only as writes arrive. Compute scales to zero after five minutes without activity, and the next connection wakes it. Point-in-time restore rewinds a branch to any timestamp in the retention window. Read replicas share the same storage layer and serve read-only traffic from a separate compute instance. Because storage is shared, a replica sees new writes as soon as they're committed, and the lag comes only from query routing. The connection pooler in transaction mode keeps a small number of server connections open and multiplexes many client connections onto them.`;
+const article = `Sunlight looks white, but it contains every color in the visible spectrum. When that light enters the atmosphere, it scatters off nitrogen and oxygen molecules that are much smaller than the wavelength of visible light. This produces Rayleigh scattering, which redirects short wavelengths far more strongly than long ones. Blue light at roughly 450 nanometers scatters about six times as much as red light at 700 nanometers. On a clear day, that scattered blue light reaches your eyes from every direction, so the sky appears blue. Near sunset, sunlight travels a much longer path through the atmosphere because the sun is low on the horizon. Most of the blue light is scattered away before it reaches you, leaving the direct light dominated by orange and red. The same effect explains why distant mountains look hazy and blue, and why the sky above the Moon, which has almost no atmosphere, is black even in daylight.`;
+
+const summarySchema = z.object({
+  summary: z.string().describe('Two-sentence summary, 40 words or fewer'),
+  bullets: z.array(z.string()).describe('Exactly three key takeaways, each 15 words or fewer'),
+});
 
 const { output } = await generateText({
-  model: neon('gpt-5-mini'),
-  output: Output.object({
-    schema: z.object({
-      summary: z.string(),
-      bullets: z.array(z.string()),
-    }),
-  }),
+  model: neon('gpt-6-luna'), // or any catalog model, e.g. 'glm-5-3-flash'
+  output: Output.object({ schema: summarySchema }),
   system:
-    'You summarize technical text. Return one summary paragraph of two sentences and three to five bullets. Do not invent details that are not in the text.',
+    'You summarize technical text. Do not invent details that are not present in the source text.',
   prompt: `Summarize this text:\n\n${article}`,
 });
 
@@ -71,95 +72,84 @@ for (const bullet of output.bullets) console.log(`- ${bullet}`);
 
 ```typescript shouldWrap
 import OpenAI from 'openai';
+import { zodResponseFormat } from 'openai/helpers/zod';
+import { z } from 'zod';
 
 const client = new OpenAI({
   apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 
-const article = `Neon separates storage and compute. Each project stores data in a shared storage layer, and each branch runs its own compute instance that attaches to that data when a query arrives. Creating a branch copies no data: the new branch starts at the same point in the write-ahead log and diverges only as writes arrive. Compute scales to zero after five minutes without activity, and the next connection wakes it. Point-in-time restore rewinds a branch to any timestamp in the retention window. Read replicas share the same storage layer and serve read-only traffic from a separate compute instance. Because storage is shared, a replica sees new writes as soon as they're committed, and the lag comes only from query routing. The connection pooler in transaction mode keeps a small number of server connections open and multiplexes many client connections onto them.`;
+const article = `Sunlight looks white, but it contains every color in the visible spectrum. When that light enters the atmosphere, it scatters off nitrogen and oxygen molecules that are much smaller than the wavelength of visible light. This produces Rayleigh scattering, which redirects short wavelengths far more strongly than long ones. Blue light at roughly 450 nanometers scatters about six times as much as red light at 700 nanometers. On a clear day, that scattered blue light reaches your eyes from every direction, so the sky appears blue. Near sunset, sunlight travels a much longer path through the atmosphere because the sun is low on the horizon. Most of the blue light is scattered away before it reaches you, leaving the direct light dominated by orange and red. The same effect explains why distant mountains look hazy and blue, and why the sky above the Moon, which has almost no atmosphere, is black even in daylight.`;
 
-const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+const summarySchema = z.object({
+  summary: z.string().describe('Two-sentence summary, 40 words or fewer'),
+  bullets: z.array(z.string()).describe('Exactly three key takeaways, each 15 words or fewer'),
+});
+
+const completion = await client.chat.completions.parse({
+  model: 'gpt-6-luna', // or any catalog model, e.g. 'glm-5-3-flash'
   messages: [
     {
       role: 'system',
       content:
-        'You summarize technical text. Return one summary paragraph of two sentences and three to five bullets. Do not invent details that are not in the text.',
+        'You summarize technical text. Do not invent details that are not present in the source text.',
     },
     { role: 'user', content: `Summarize this text:\n\n${article}` },
   ],
-  response_format: {
-    type: 'json_schema',
-    json_schema: {
-      name: 'summary',
-      strict: true,
-      schema: {
-        type: 'object',
-        properties: {
-          summary: { type: 'string' },
-          bullets: { type: 'array', items: { type: 'string' } },
-        },
-        required: ['summary', 'bullets'],
-        additionalProperties: false,
-      },
-    },
-  },
+  response_format: zodResponseFormat(summarySchema, 'summary'),
   max_tokens: 1200,
 });
 
-const { summary, bullets } = JSON.parse(response.choices[0].message.content ?? '{}');
+const choice = completion.choices[0];
+if (!choice) {
+  throw new Error('The model returned no completion choice.');
+}
+if (choice.message.refusal) {
+  throw new Error(choice.message.refusal);
+}
 
-console.log(summary);
-for (const bullet of bullets) console.log(`- ${bullet}`);
+const result = choice.message.parsed!;
+console.log(result.summary);
+for (const bullet of result.bullets) console.log(`- ${bullet}`);
 ```
 
 ```python shouldWrap
-import json
 import os
 
 from openai import OpenAI
-
+from pydantic import BaseModel, Field
 
 client = OpenAI(
-    api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
+    api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/v1",
 )
 
-article = """Neon separates storage and compute. Each project stores data in a shared storage layer, and each branch runs its own compute instance that attaches to that data when a query arrives. Creating a branch copies no data: the new branch starts at the same point in the write-ahead log and diverges only as writes arrive. Compute scales to zero after five minutes without activity, and the next connection wakes it. Point-in-time restore rewinds a branch to any timestamp in the retention window. Read replicas share the same storage layer and serve read-only traffic from a separate compute instance. Because storage is shared, a replica sees new writes as soon as they're committed, and the lag comes only from query routing. The connection pooler in transaction mode keeps a small number of server connections open and multiplexes many client connections onto them."""
+article = """Sunlight looks white, but it contains every color in the visible spectrum. When that light enters the atmosphere, it scatters off nitrogen and oxygen molecules that are much smaller than the wavelength of visible light. This produces Rayleigh scattering, which redirects short wavelengths far more strongly than long ones. Blue light at roughly 450 nanometers scatters about six times as much as red light at 700 nanometers. On a clear day, that scattered blue light reaches your eyes from every direction, so the sky appears blue. Near sunset, sunlight travels a much longer path through the atmosphere because the sun is low on the horizon. Most of the blue light is scattered away before it reaches you, leaving the direct light dominated by orange and red. The same effect explains why distant mountains look hazy and blue, and why the sky above the Moon, which has almost no atmosphere, is black even in daylight."""
 
-response = client.chat.completions.create(
-    model="gpt-5-mini",
+
+class ArticleSummary(BaseModel):
+    summary: str = Field(description='Two-sentence summary, 40 words or fewer')
+    bullets: list[str] = Field(description='Exactly three key takeaways, each 15 words or fewer')
+
+
+completion = client.chat.completions.parse(
+    model='gpt-6-luna',  # or any catalog model, e.g. 'glm-5-3-flash'
     messages=[
         {
-            "role": "system",
-            "content": "You summarize technical text. Return one summary paragraph of two sentences and three to five bullets. Do not invent details that are not in the text.",
+            'role': 'system',
+            'content': 'You summarize technical text. Do not invent details that are not present in the source text.',
         },
-        {"role": "user", "content": f"Summarize this text:\n\n{article}"},
+        {'role': 'user', 'content': f'Summarize this text:\n\n{article}'},
     ],
-    response_format={
-        "type": "json_schema",
-        "json_schema": {
-            "name": "summary",
-            "strict": True,
-            "schema": {
-                "type": "object",
-                "properties": {
-                    "summary": {"type": "string"},
-                    "bullets": {"type": "array", "items": {"type": "string"}},
-                },
-                "required": ["summary", "bullets"],
-                "additionalProperties": False,
-            },
-        },
-    },
+    response_format=ArticleSummary,
     max_tokens=1200,
 )
 
-result = json.loads(response.choices[0].message.content or "{}")
-print(result["summary"])
-for bullet in result["bullets"]:
-    print(f"- {bullet}")
+result = completion.choices[0].message.parsed
+print(result.summary)
+for bullet in result.bullets:
+    print(f'- {bullet}')
 ```
 
 ```bash shouldWrap
@@ -167,15 +157,15 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-6-luna",
     "messages": [
       {
         "role": "system",
-        "content": "You summarize technical text. Return one summary paragraph of two sentences and three to five bullets. Do not invent details that are not in the text."
+        "content": "You summarize technical text. Do not invent details that are not present in the source text."
       },
       {
         "role": "user",
-        "content": "Summarize this text:\n\nNeon separates storage and compute. Each project stores data in a shared storage layer, and each branch runs its own compute instance that attaches to that data when a query arrives. Creating a branch copies no data: the new branch starts at the same point in the write-ahead log and diverges only as writes arrive. Compute scales to zero after five minutes without activity, and the next connection wakes it. Read replicas share the same storage layer and serve read-only traffic from a separate compute instance."
+        "content": "Summarize this text:\n\nSunlight looks white, but it contains every color in the visible spectrum. When that light enters the atmosphere, it scatters off nitrogen and oxygen molecules that are much smaller than the wavelength of visible light. This produces Rayleigh scattering, which redirects short wavelengths far more strongly than long ones. Blue light at roughly 450 nanometers scatters about six times as much as red light at 700 nanometers. On a clear day, that scattered blue light reaches your eyes from every direction, so the sky appears blue."
       }
     ],
     "response_format": {
@@ -186,8 +176,12 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
         "schema": {
           "type": "object",
           "properties": {
-            "summary": { "type": "string" },
-            "bullets": { "type": "array", "items": { "type": "string" } }
+            "summary": { "type": "string", "description": "Two-sentence summary, 40 words or fewer" },
+            "bullets": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Exactly three key takeaways, each 15 words or fewer"
+            }
           },
           "required": ["summary", "bullets"],
           "additionalProperties": false
@@ -200,13 +194,43 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
 
 </CodeTabs>
 
-Keep `max_tokens` high enough for the summary and the model's reasoning. With `gpt-5-mini`, a budget of a few hundred tokens or more is enough for this task, while a value like `100` can end the response before the JSON arrives.
+The parsed response looks like this:
+
+```json
+{
+  "summary": "Sunlight scatters off nitrogen and oxygen molecules, and blue light scatters more strongly than red. This makes the sky blue overhead, while sunlight crossing more atmosphere at sunset leaves orange and red.",
+  "bullets": [
+    "Blue light scatters about six times more than red light in air.",
+    "At sunset, light travels farther through the atmosphere, so most blue is scattered away.",
+    "The Moon has almost no atmosphere, so its daytime sky is black."
+  ]
+}
+```
+
+Keep `max_tokens` high enough for both reasoning and output. Reasoning models such as `gpt-6-luna` spend part of `max_tokens` on internal thinking, so a low cap like `100` can truncate the response before the JSON finishes.
 
 ## Stream a summary
 
-Streaming sends the summary as the model writes it, which keeps a UI responsive on long documents. The stream here returns plain text instead of JSON, because partial JSON isn't useful until the last brace arrives.
+Streaming sends tokens as the model writes them, keeping a UI responsive on longer inputs. Stream plain text rather than JSON, because partial JSON can't be parsed until the closing brace arrives.
 
-<CodeTabs labels={["TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
+
+```typescript shouldWrap
+import { neon } from '@neon/ai-sdk-provider';
+import { streamText } from 'ai';
+
+const article = `Sunlight looks white, but it contains every color in the visible spectrum. When that light enters the atmosphere, it scatters off nitrogen and oxygen molecules that are much smaller than the wavelength of visible light. This produces Rayleigh scattering, which redirects short wavelengths far more strongly than long ones. Blue light at roughly 450 nanometers scatters about six times as much as red light at 700 nanometers. On a clear day, that scattered blue light reaches your eyes from every direction, so the sky appears blue. Near sunset, sunlight travels a much longer path through the atmosphere because the sun is low on the horizon. Most of the blue light is scattered away before it reaches you, leaving the direct light dominated by orange and red. The same effect explains why distant mountains look hazy and blue, and why the sky above the Moon, which has almost no atmosphere, is black even in daylight.`;
+
+const result = streamText({
+  model: neon('gpt-6-luna'), // or any catalog model, e.g. 'glm-5-3-flash'
+  system: 'Summarize the text in 40 words or fewer.',
+  prompt: article,
+});
+
+for await (const chunk of result.textStream) {
+  process.stdout.write(chunk);
+}
+```
 
 ```typescript shouldWrap
 import OpenAI from 'openai';
@@ -216,12 +240,12 @@ const client = new OpenAI({
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 
-const article = `Neon separates storage and compute. Each project stores data in a shared storage layer, and each branch runs its own compute instance that attaches to that data when a query arrives. Creating a branch copies no data: the new branch starts at the same point in the write-ahead log and diverges only as writes arrive. Compute scales to zero after five minutes without activity, and the next connection wakes it. Point-in-time restore rewinds a branch to any timestamp in the retention window. Read replicas share the same storage layer and serve read-only traffic from a separate compute instance. Because storage is shared, a replica sees new writes as soon as they're committed, and the lag comes only from query routing. The connection pooler in transaction mode keeps a small number of server connections open and multiplexes many client connections onto them.`;
+const article = `Sunlight looks white, but it contains every color in the visible spectrum. When that light enters the atmosphere, it scatters off nitrogen and oxygen molecules that are much smaller than the wavelength of visible light. This produces Rayleigh scattering, which redirects short wavelengths far more strongly than long ones. Blue light at roughly 450 nanometers scatters about six times as much as red light at 700 nanometers. On a clear day, that scattered blue light reaches your eyes from every direction, so the sky appears blue. Near sunset, sunlight travels a much longer path through the atmosphere because the sun is low on the horizon. Most of the blue light is scattered away before it reaches you, leaving the direct light dominated by orange and red. The same effect explains why distant mountains look hazy and blue, and why the sky above the Moon, which has almost no atmosphere, is black even in daylight.`;
 
 const stream = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-6-luna', // or any catalog model, e.g. 'glm-5-3-flash'
   messages: [
-    { role: 'system', content: 'Summarize the text in two sentences.' },
+    { role: 'system', content: 'Summarize the text in 40 words or fewer.' },
     { role: 'user', content: article },
   ],
   stream: true,
@@ -237,36 +261,102 @@ import os
 
 from openai import OpenAI
 
-
 client = OpenAI(
-    api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
+    api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/v1",
 )
 
-article = """Neon separates storage and compute. Each project stores data in a shared storage layer, and each branch runs its own compute instance that attaches to that data when a query arrives. Creating a branch copies no data: the new branch starts at the same point in the write-ahead log and diverges only as writes arrive. Compute scales to zero after five minutes without activity, and the next connection wakes it. Point-in-time restore rewinds a branch to any timestamp in the retention window. Read replicas share the same storage layer and serve read-only traffic from a separate compute instance. Because storage is shared, a replica sees new writes as soon as they're committed, and the lag comes only from query routing. The connection pooler in transaction mode keeps a small number of server connections open and multiplexes many client connections onto them."""
+article = """Sunlight looks white, but it contains every color in the visible spectrum. When that light enters the atmosphere, it scatters off nitrogen and oxygen molecules that are much smaller than the wavelength of visible light. This produces Rayleigh scattering, which redirects short wavelengths far more strongly than long ones. Blue light at roughly 450 nanometers scatters about six times as much as red light at 700 nanometers. On a clear day, that scattered blue light reaches your eyes from every direction, so the sky appears blue. Near sunset, sunlight travels a much longer path through the atmosphere because the sun is low on the horizon. Most of the blue light is scattered away before it reaches you, leaving the direct light dominated by orange and red. The same effect explains why distant mountains look hazy and blue, and why the sky above the Moon, which has almost no atmosphere, is black even in daylight."""
 
 with client.chat.completions.create(
-    model="gpt-5-mini",
+    model='gpt-6-luna',  # or any catalog model, e.g. 'glm-5-3-flash'
     messages=[
-        {"role": "system", "content": "Summarize the text in two sentences."},
-        {"role": "user", "content": article},
+        {'role': 'system', 'content': 'Summarize the text in 40 words or fewer.'},
+        {'role': 'user', 'content': article},
     ],
     stream=True,
 ) as stream:
     for chunk in stream:
         if chunk.choices and chunk.choices[0].delta.content:
-            print(chunk.choices[0].delta.content, end="", flush=True)
+            print(chunk.choices[0].delta.content, end='', flush=True)
 ```
 
 </CodeTabs>
 
-Deltas arrive in `chunk.choices[0].delta.content`. Some providers end the stream with a chunk that has no choices and carries usage only, so check for an empty list before you read index `0`, as the Python example does.
+## Summarize a long document
 
-## Summarize a document longer than the context window
+When a document exceeds a model's context window or gets too expensive to pass at once, use a map-reduce loop:
 
-Split the document into chunks, summarize each chunk (the map step), then summarize the notes (the reduce step). Chunk on paragraph boundaries so a sentence stays intact, and send the map requests in parallel.
+1. Split the text on paragraph boundaries so sentences stay intact.
+2. Summarize each chunk in parallel into concise notes (the map step).
+3. Merge the notes into one final summary and list of action items (the reduce step).
 
-<CodeTabs labels={["TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)"]}>
+
+```typescript shouldWrap
+import { neon } from '@neon/ai-sdk-provider';
+import { generateText } from 'ai';
+
+const document = `Q3 migration notes. Prepared by Alex Lopez for the October 14 review.
+
+Background. The billing service ran on a single Postgres server in us-east-1 with a 2 TB volume. Read traffic from the reporting service doubled in Q2, and CPU stayed above 80 percent during business hours. Dana Smith proposed moving reporting reads to a read replica and giving each engineer a branch for schema work.
+
+Approach. Zhang Kai split the work into three phases. In phase one, the team moved the primary database to Neon and stored the connection string in a secret named BILLING_DATABASE_URL. In phase two, reporting traffic moved to a read replica in the same region. In phase three, engineers created a branch from main for each task, and Continuous Integration created a branch per pull request.
+
+Results. P95 latency for reporting queries dropped from 4.2 seconds to 900 milliseconds. Primary CPU fell to 45 percent on average. Branch creation took about one second, and the team deleted 212 branches in the quarter without needing a restore. Storage grew by 18 percent because branches retained history for the length of the retention window.
+
+Problems. Two migrations failed because a branch was created before an earlier schema change merged, leaving the branch without a required column. The team added a check to the migration runner that compares the branch parent with main before applying a migration. One reporting query regressed on the read replica because the planner chose a sequential scan on a large table. Adding a composite index on account_id and created_at brought it back under one second.
+
+Recommendations. Keep branch lifetimes short during schema work and delete branches when a task ships. Run the schema check before every migration. Review read replica query plans after moving read traffic, since planner assumptions can differ from the primary. Next, move the analytics warehouse off the nightly export and read directly from a dedicated read replica.`;
+
+const CHUNK_WORDS = 120;
+
+function chunkByParagraph(text: string, maxWords: number): string[] {
+  const chunks: string[] = [];
+  let current: string[] = [];
+  let words = 0;
+
+  for (const paragraph of text.split(/\n{2,}/)) {
+    const count = paragraph.split(/\s+/).length;
+    if (words + count > maxWords && current.length > 0) {
+      chunks.push(current.join('\n\n'));
+      current = [];
+      words = 0;
+    }
+    current.push(paragraph);
+    words += count;
+  }
+
+  if (current.length > 0) chunks.push(current.join('\n\n'));
+  return chunks;
+}
+
+const model = neon('gpt-6-luna'); // or any catalog model, e.g. 'glm-5-3-flash'
+
+const chunks = chunkByParagraph(document, CHUNK_WORDS);
+console.log(`Split the document into ${chunks.length} chunks.`);
+
+const notes = await Promise.all(
+  chunks.map(async (chunk) => {
+    const { text } = await generateText({
+      model,
+      system:
+        'Extract the key facts from this section as a short list of notes. Keep names, numbers, and dates.',
+      prompt: chunk,
+    });
+    return text;
+  }),
+);
+
+const { text: finalSummary } = await generateText({
+  model,
+  system:
+    'Merge these section notes into one summary of no more than 75 words, then list three action items.',
+  prompt: notes.map((note, index) => `Section ${index + 1}:\n${note}`).join('\n\n'),
+});
+
+console.log(finalSummary);
+```
 
 ```typescript shouldWrap
 import OpenAI from 'openai';
@@ -276,17 +366,17 @@ const client = new OpenAI({
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 
-const document = `Q3 platform migration notes. Prepared by Alex Lopez for the platform review on October 14.
+const document = `Q3 migration notes. Prepared by Alex Lopez for the October 14 review.
 
-Background. The billing service ran on a single Postgres instance in us-east-1 with a 2 TB volume. Read traffic from the reporting service doubled in Q2, and the instance spent most of the working day above 80 percent CPU. Dana Smith proposed moving reporting reads to a replica and giving each engineer their own branch for schema work.
+Background. The billing service ran on a single Postgres server in us-east-1 with a 2 TB volume. Read traffic from the reporting service doubled in Q2, and CPU stayed above 80 percent during business hours. Dana Smith proposed moving reporting reads to a read replica and giving each engineer a branch for schema work.
 
-Approach. Zhang Kai split the work into three phases. In phase one, the team moved the primary to Neon and kept the connection string in a single secret named BILLING_DATABASE_URL. In phase two, the reporting service moved to a read replica in the same region. In phase three, each engineer got a branch created from main at the start of a task, and continuous integration created a branch per pull request.
+Approach. Zhang Kai split the work into three phases. In phase one, the team moved the primary database to Neon and stored the connection string in a secret named BILLING_DATABASE_URL. In phase two, reporting traffic moved to a read replica in the same region. In phase three, engineers created a branch from main for each task, and Continuous Integration created a branch per pull request.
 
-Results. P95 latency for the reporting queries dropped from 4.2 seconds to 900 milliseconds. The primary instance CPU average fell to 45 percent. Branch creation took about one second, and the team deleted 212 branches in the quarter without a restore. Storage grew by 18 percent because branches retained old pages for the length of the retention window.
+Results. P95 latency for reporting queries dropped from 4.2 seconds to 900 milliseconds. Primary CPU fell to 45 percent on average. Branch creation took about one second, and the team deleted 212 branches in the quarter without needing a restore. Storage grew by 18 percent because branches retained history for the length of the retention window.
 
-Problems. Two migrations failed because the branch was created before the previous schema change was merged, which left the branch without a required column. The team added a check to the migration runner that compares the branch parent with main before applying a migration. One reporting query regressed after the replica was added because the query planner chose a sequential scan on a large table. Adding a composite index on account_id and created_at brought the query back under one second.
+Problems. Two migrations failed because a branch was created before an earlier schema change merged, leaving the branch without a required column. The team added a check to the migration runner that compares the branch parent with main before applying a migration. One reporting query regressed on the read replica because the planner chose a sequential scan on a large table. Adding a composite index on account_id and created_at brought it back under one second.
 
-Recommendations. Keep branch lifetimes short during schema work and delete them when the task ships. Run the schema check before every migration. Review replica query plans after moving read traffic, since the planner assumptions differ from the primary. The next step is to move the analytics warehouse off the nightly export and read directly from a dedicated replica.`;
+Recommendations. Keep branch lifetimes short during schema work and delete branches when a task ships. Run the schema check before every migration. Review read replica query plans after moving read traffic, since planner assumptions can differ from the primary. Next, move the analytics warehouse off the nightly export and read directly from a dedicated read replica.`;
 
 const CHUNK_WORDS = 120;
 
@@ -312,7 +402,7 @@ function chunkByParagraph(text: string, maxWords: number): string[] {
 
 async function summarizeChunk(chunk: string): Promise<string> {
   const response = await client.chat.completions.create({
-    model: 'gpt-5-mini',
+    model: 'gpt-6-luna', // or any catalog model, e.g. 'glm-5-3-flash'
     messages: [
       {
         role: 'system',
@@ -322,7 +412,7 @@ async function summarizeChunk(chunk: string): Promise<string> {
       { role: 'user', content: chunk },
     ],
   });
-  return response.choices[0].message.content ?? '';
+  return response.choices[0]?.message.content ?? '';
 }
 
 const chunks = chunkByParagraph(document, CHUNK_WORDS);
@@ -331,12 +421,12 @@ console.log(`Split the document into ${chunks.length} chunks.`);
 const notes = await Promise.all(chunks.map(summarizeChunk));
 
 const final = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-6-luna',
   messages: [
     {
       role: 'system',
       content:
-        'You write final summaries. Merge the notes into one summary of no more than 150 words, then list three action items.',
+        'Merge these section notes into one summary of no more than 75 words, then list three action items.',
     },
     {
       role: 'user',
@@ -345,7 +435,7 @@ const final = await client.chat.completions.create({
   ],
 });
 
-console.log(final.choices[0].message.content);
+console.log(final.choices[0]?.message.content);
 ```
 
 ```python shouldWrap
@@ -354,23 +444,22 @@ from concurrent.futures import ThreadPoolExecutor
 
 from openai import OpenAI
 
-
 client = OpenAI(
-    api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
+    api_key=os.environ['NEON_AI_GATEWAY_TOKEN'],
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/v1",
 )
 
-document = """Q3 platform migration notes. Prepared by Alex Lopez for the platform review on October 14.
+document = """Q3 migration notes. Prepared by Alex Lopez for the October 14 review.
 
-Background. The billing service ran on a single Postgres instance in us-east-1 with a 2 TB volume. Read traffic from the reporting service doubled in Q2, and the instance spent most of the working day above 80 percent CPU. Dana Smith proposed moving reporting reads to a replica and giving each engineer their own branch for schema work.
+Background. The billing service ran on a single Postgres server in us-east-1 with a 2 TB volume. Read traffic from the reporting service doubled in Q2, and CPU stayed above 80 percent during business hours. Dana Smith proposed moving reporting reads to a read replica and giving each engineer a branch for schema work.
 
-Approach. Zhang Kai split the work into three phases. In phase one, the team moved the primary to Neon and kept the connection string in a single secret named BILLING_DATABASE_URL. In phase two, the reporting service moved to a read replica in the same region. In phase three, each engineer got a branch created from main at the start of a task, and continuous integration created a branch per pull request.
+Approach. Zhang Kai split the work into three phases. In phase one, the team moved the primary database to Neon and stored the connection string in a secret named BILLING_DATABASE_URL. In phase two, reporting traffic moved to a read replica in the same region. In phase three, engineers created a branch from main for each task, and Continuous Integration created a branch per pull request.
 
-Results. P95 latency for the reporting queries dropped from 4.2 seconds to 900 milliseconds. The primary instance CPU average fell to 45 percent. Branch creation took about one second, and the team deleted 212 branches in the quarter without a restore. Storage grew by 18 percent because branches retained old pages for the length of the retention window.
+Results. P95 latency for reporting queries dropped from 4.2 seconds to 900 milliseconds. Primary CPU fell to 45 percent on average. Branch creation took about one second, and the team deleted 212 branches in the quarter without needing a restore. Storage grew by 18 percent because branches retained history for the length of the retention window.
 
-Problems. Two migrations failed because the branch was created before the previous schema change was merged, which left the branch without a required column. The team added a check to the migration runner that compares the branch parent with main before applying a migration. One reporting query regressed after the replica was added because the query planner chose a sequential scan on a large table. Adding a composite index on account_id and created_at brought the query back under one second.
+Problems. Two migrations failed because a branch was created before an earlier schema change merged, leaving the branch without a required column. The team added a check to the migration runner that compares the branch parent with main before applying a migration. One reporting query regressed on the read replica because the planner chose a sequential scan on a large table. Adding a composite index on account_id and created_at brought it back under one second.
 
-Recommendations. Keep branch lifetimes short during schema work and delete them when the task ships. Run the schema check before every migration. Review replica query plans after moving read traffic, since the planner assumptions differ from the primary. The next step is to move the analytics warehouse off the nightly export and read directly from a dedicated replica."""
+Recommendations. Keep branch lifetimes short during schema work and delete branches when a task ships. Run the schema check before every migration. Review read replica query plans after moving read traffic, since planner assumptions can differ from the primary. Next, move the analytics warehouse off the nightly export and read directly from a dedicated read replica."""
 
 CHUNK_WORDS = 120
 
@@ -380,51 +469,51 @@ def chunk_by_paragraph(text: str, max_words: int) -> list[str]:
     current = []
     words = 0
 
-    for paragraph in text.split("\n\n"):
+    for paragraph in text.split('\n\n'):
         count = len(paragraph.split())
         if words + count > max_words and current:
-            chunks.append("\n\n".join(current))
+            chunks.append('\n\n'.join(current))
             current = []
             words = 0
         current.append(paragraph)
         words += count
 
     if current:
-        chunks.append("\n\n".join(current))
+        chunks.append('\n\n'.join(current))
     return chunks
 
 
 def summarize_chunk(chunk: str) -> str:
     response = client.chat.completions.create(
-        model="gpt-5-mini",
+        model='gpt-6-luna',  # or any catalog model, e.g. 'glm-5-3-flash'
         messages=[
             {
-                "role": "system",
-                "content": "Extract the key facts from this section as a short list of notes. Keep names, numbers, and dates.",
+                'role': 'system',
+                'content': 'Extract the key facts from this section as a short list of notes. Keep names, numbers, and dates.',
             },
-            {"role": "user", "content": chunk},
+            {'role': 'user', 'content': chunk},
         ],
     )
-    return response.choices[0].message.content or ""
+    return response.choices[0].message.content or ''
 
 
 chunks = chunk_by_paragraph(document, CHUNK_WORDS)
-print(f"Split the document into {len(chunks)} chunks.")
+print(f'Split the document into {len(chunks)} chunks.')
 
 with ThreadPoolExecutor(max_workers=4) as pool:
     notes = list(pool.map(summarize_chunk, chunks))
 
 final = client.chat.completions.create(
-    model="gpt-5-mini",
+    model='gpt-6-luna',
     messages=[
         {
-            "role": "system",
-            "content": "You write final summaries. Merge the notes into one summary of no more than 150 words, then list three action items.",
+            'role': 'system',
+            'content': 'Merge these section notes into one summary of no more than 75 words, then list three action items.',
         },
         {
-            "role": "user",
-            "content": "\n\n".join(
-                f"Section {index + 1}:\n{note}" for index, note in enumerate(notes)
+            'role': 'user',
+            'content': '\n\n'.join(
+                f'Section {index + 1}:\n{note}' for index, note in enumerate(notes)
             ),
         },
     ],
@@ -435,23 +524,14 @@ print(final.choices[0].message.content)
 
 </CodeTabs>
 
-Set `CHUNK_WORDS` from the model's context window and the length of your prompt. The example uses 120 words so it finishes quickly on a short document.
+Size `CHUNK_WORDS` to fit your model's context window with room for the system prompt and output, and keep each request body below the 32 MiB gateway cap. The example uses 120 words for demonstration.
 
-If the parallel requests hit an upstream rate limit, lower the concurrency or retry after the interval in the `Retry-After` header. [Rate limits](/docs/ai-gateway/models#rate-limits) lists the headers the gateway forwards.
-
-If you send the same long document again with different questions, the Anthropic endpoint can cache it and bill repeat requests at the cache rate. Put the document in a `cache_control` block as shown in [Prompt caching](/docs/ai-gateway/anthropic-messages#prompt-caching).
-
-## Gateway notes
-
-- Any chat model in the [catalog](/docs/ai-gateway/models) works with these examples. Change `model` and leave the rest of the code alone.
-- Request bodies are capped at 32 MiB before and after decompression, so chunk on your own side before you reach that limit.
-- A few Claude and Gemini models return `message.content` as an array of blocks instead of a string. [Content shape varies by model](/docs/ai-gateway/models#which-endpoint-to-use) lists them and shows how to read plain text.
+If parallel map calls trigger `429` rate limits, lower concurrency or retry after the `Retry-After` header. See [Rate limits](/docs/ai-gateway/models#rate-limits) and [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback) for retry patterns.
 
 ## Next steps
 
-- [AI Gateway recipes](/docs/ai-gateway/recipes): every recipe on one page
-- [Classify text](/docs/ai-gateway/recipes/classify): route text into categories instead of summarizing it
-- [Chat completions](/docs/ai-gateway/chat-completions): the endpoint reference
-- [Models](/docs/ai-gateway/models): model catalog, rate limits, and pricing
+- [Structured output](/docs/ai-gateway/recipes/structured-output): schema helpers and provider-native support across endpoints
+- [Vision, PDF, and audio input](/docs/ai-gateway/recipes/multimodal-input): summarize PDFs, images, and audio files directly
+- [Per-user cost and rate limits](/docs/ai-gateway/recipes/per-user-cost-rate-limits): track token spend and enforce budgets on multi-chunk summarization jobs
 
 <NeedHelp/>

@@ -1062,6 +1062,8 @@
                   slug: ai-gateway/recipes/tool-calling
                 - title: Structured output
                   slug: ai-gateway/recipes/structured-output
+                - title: Search grounding
+                  slug: ai-gateway/recipes/search-grounding
                 - title: Model fallback on 429 and 503
                   slug: ai-gateway/recipes/model-fallback
                 - title: Vision, PDF, and audio input
@@ -1075,7 +1077,7 @@
                 - title: Translate text
                   slug: ai-gateway/recipes/translate
                 - title: Image generation
-                  slug: ai-gateway/image-generation
+                  slug: ai-gateway/recipes/image-generation
                 - title: Caption images
                   slug: ai-gateway/recipes/caption
             - title: Full workflows
@@ -1086,8 +1088,6 @@
                   slug: ai-gateway/recipes/audio-transcription
                 - title: Per-user cost and rate limits
                   slug: ai-gateway/recipes/per-user-cost-rate-limits
-                - title: Text-to-SQL
-                  slug: ai-gateway/recipes/text-to-sql
                 - title: Evals
                   slug: ai-gateway/recipes/evals
         - section: Reference

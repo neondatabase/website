@@ -7,7 +7,7 @@ summary: >-
   neon.com/models.json, with complete examples for the AI SDK, TypeScript, and
   Python.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:42:53.759Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
 Neon AI Gateway enforces limits per account: 200,000 input tokens per minute, 200,000 output tokens per minute, and a $20 per day spend cap by default. Both TPM values are soft limits you can ask to raise, and the daily cap can vary by account. Those limits stop one runaway integration from draining your prepaid credits. They can't tell your users apart, so a single user can use the whole daily cap before anyone else sends a request.
@@ -60,7 +60,7 @@ CREATE INDEX ai_usage_ledger_user_created_idx
   ON ai_usage_ledger (user_id, created_at);
 ```
 
-`NUMERIC(12, 8)` holds a fraction of a cent with room to spare: a 20 input token and 200 output token request on `gpt-5-mini` costs about $0.000405. The index on `(user_id, created_at)` serves both the budget check and the reporting queries.
+`NUMERIC(12, 8)` holds a fraction of a cent with room to spare: a 20 input token and 200 output token request on `gpt-6-luna` costs about $0.000102. The index on `(user_id, created_at)` serves both the budget check and the reporting queries.
 
 Seed a row when a user signs up. This example gives one test user 20 requests per minute and a $5 monthly budget:
 
@@ -162,9 +162,9 @@ The lock covers the reservation only. Don't wrap the model call in the same tran
 {
   "neon": {
     "models": {
-      "gpt-5-mini": {
-        "id": "gpt-5-mini",
-        "cost": { "input": 0.25, "output": 2, "cache_read": 0.025 }
+      "gpt-6-luna": {
+        "id": "gpt-6-luna",
+        "cost": { "input": 0.1, "output": 0.5, "cache_read": 0.01 }
       }
     }
   }
@@ -270,7 +270,7 @@ import { neon } from '@neon/ai-sdk-provider';
 import { generateText } from 'ai';
 import { Pool } from 'pg';
 
-const MODEL = 'gpt-5-mini';
+const MODEL = 'gpt-6-luna';
 const USER_ID = 'alex@example.com';
 const MAX_OUTPUT_TOKENS = 512;
 const PRICING_TTL_MS = 60 * 60 * 1000;
@@ -397,7 +397,7 @@ main()
 import OpenAI from 'openai';
 import { Pool } from 'pg';
 
-const MODEL = 'gpt-5-mini';
+const MODEL = 'gpt-6-luna';
 const USER_ID = 'alex@example.com';
 const MAX_OUTPUT_TOKENS = 512;
 const PRICING_TTL_MS = 60 * 60 * 1000;
@@ -530,7 +530,7 @@ import psycopg
 from openai import OpenAI
 
 
-MODEL = "gpt-5-mini"
+MODEL = "gpt-6-luna"
 USER_ID = "alex@example.com"
 MAX_OUTPUT_TOKENS = 512
 PRICING_TTL_SECONDS = 60 * 60
@@ -751,10 +751,8 @@ Month and minute boundaries use UTC, which is the Neon default. If your billing 
 
 ## Next steps
 
-- [AI Gateway recipes](/docs/ai-gateway/recipes): more end-to-end patterns
-- [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits): balances, top-ups, and the daily cap
-- [Rate limits](/docs/ai-gateway/models#rate-limits): account TPM limits and the `429` response
-- [Build an LLM proxy with Neon Functions](/guides/llm-proxy-neon-functions): the same guard behind Managed Better Auth and Hono
+- [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback): handle upstream rate limits and provider outages on guarded requests
+- [AI Gateway authentication](/docs/ai-gateway/authentication): credential scopes, branch binding, and key rotation
 - [Rate limiting in Postgres](/guides/rate-limiting): advisory locks and counters from first principles
 
 <NeedHelp/>

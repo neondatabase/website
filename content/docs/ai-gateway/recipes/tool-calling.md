@@ -6,7 +6,7 @@ summary: >-
   model request it, execute the function, and send the result back for a final
   answer using the AI SDK, the OpenAI SDK, Mastra, or a provider-native SDK.
 enableTableOfContents: true
-updatedOn: '2026-11-30T08:59:09.307Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 ---
 
 Tool calling lets a model ask your code to run a function. The model returns a tool call with a name and JSON arguments, your code runs the function, and you send the result back so the model can answer.
@@ -104,7 +104,7 @@ const getWeather = tool({
 });
 
 const result = await generateText({
-  model: neon('gpt-5-mini'), // or any catalog model, e.g. 'glm-5-3-flash'
+  model: neon('gpt-6-luna'), // or any catalog model, e.g. 'glm-5-3-flash'
   system: 'You are a concise assistant. Use tools when they help.',
   prompt: 'What is the weather in Paris?',
   tools: { getWeather },
@@ -126,7 +126,7 @@ const weather: Record<string, { temperatureC: number; condition: string }> = {
 };
 
 const agent = new ToolLoopAgent({
-  model: neon('gpt-5-mini'),
+  model: neon('gpt-6-luna'),
   instructions: 'You are a concise assistant. Use tools when they help.',
   tools: {
     getWeather: tool({
@@ -192,7 +192,7 @@ const messages: ChatCompletionMessageParam[] = [
 
 for (let turn = 0; turn < 5; turn++) {
   const response = await client.chat.completions.create({
-    model: 'gpt-5-mini', // or any catalog model, e.g. 'glm-5-3-flash'
+    model: 'gpt-6-luna', // or any catalog model, e.g. 'glm-5-3-flash'
     messages,
     tools,
     max_tokens: 1000,
@@ -265,7 +265,7 @@ messages = [
 
 for _ in range(5):
     response = client.chat.completions.create(
-        model='gpt-5-mini',  # or any catalog model, e.g. 'glm-5-3-flash'
+        model='gpt-6-luna',  # or any catalog model, e.g. 'glm-5-3-flash'
         messages=messages,
         tools=tools,
         max_tokens=1000,
@@ -316,7 +316,7 @@ const agent = new Agent({
   id: 'weather-agent',
   name: 'Weather agent',
   instructions: 'You are a concise assistant. Use tools when they help.',
-  model: neon('gpt-5-mini'), // or any catalog model, e.g. 'glm-5-3-flash'
+  model: neon('gpt-6-luna'), // or any catalog model, e.g. 'glm-5-3-flash'
   tools: { getWeather },
 });
 
@@ -329,7 +329,7 @@ console.log(result.text);
 
 ## Provider-native SDKs
 
-Use the native endpoints when you need the provider's own tool format or features that the unified endpoint doesn't forward. The loops below run the same weather tool against `claude-sonnet-4-6` and `gemini-3-8-flash`.
+Use the native endpoints when you need the provider's own tool format or features that the unified endpoint doesn't forward. The loops below run the same weather tool against `claude-sonnet-5-5` and `gemini-3-8-flash`.
 
 <CodeTabs labels={["TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
 
@@ -366,7 +366,7 @@ const messages: Anthropic.MessageParam[] = [
 
 for (let turn = 0; turn < 5; turn++) {
   const message = await client.messages.create({
-    model: 'claude-sonnet-4-6',
+    model: 'claude-sonnet-5-5',
     max_tokens: 1000,
     system: 'You are a concise assistant. Use tools when they help.',
     tools,
@@ -433,7 +433,7 @@ messages = [{'role': 'user', 'content': 'What is the weather in Paris?'}]
 
 for _ in range(5):
     message = client.messages.create(
-        model='claude-sonnet-4-6',
+        model='claude-sonnet-5-5',
         max_tokens=1000,
         system='You are a concise assistant. Use tools when they help.',
         tools=tools,
@@ -621,9 +621,8 @@ Gemini models reject `parallel_tool_calls: false` on `/v1/chat/completions` with
 
 ## Next steps
 
-- [AI Gateway recipes](/docs/ai-gateway/recipes): more end-to-end patterns
 - [Structured output](/docs/ai-gateway/recipes/structured-output): return typed JSON from the same models
+- [Search grounding](/docs/ai-gateway/recipes/search-grounding): use provider-native web search tools on Gemini and OpenAI
 - [AI agents on Neon Functions](/docs/compute/functions/agents): stream long-running tool loops
-- [Chat completions](/docs/ai-gateway/chat-completions): the unified OpenAI-compatible endpoint
 
 <NeedHelp/>
