@@ -10,7 +10,7 @@ summary: >-
   Security policies via the Data API. All auth state lands directly in your
   Neon database with no sync delay, and each branch holds isolated auth data.
 enableTableOfContents: true
-updatedOn: '2026-12-02T13:37:46.861Z'
+updatedOn: '2026-11-09T18:18:56.726Z'
 ---
 
 This guide explains the authentication flow: how sign-in works from SDK call to session creation.
@@ -150,8 +150,6 @@ await client.auth.signIn.social({
 ```
 
 The SDK redirects to the OAuth provider. After the user authenticates, the provider redirects back with an authorization code. The SDK exchanges the code for an access token, then the Auth service creates or updates the user in `neon_auth.user`, stores OAuth tokens in `neon_auth.account`, and creates a session.
-
-Google works with shared credentials while you build. Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Google is the only provider with shared credentials. Use your own credentials for production. See [Production setup](/docs/auth/guides/setup-oauth#production-setup).
 
 ## Database as source of truth
 

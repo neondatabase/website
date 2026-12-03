@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-12-02T13:37:46.861Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -352,8 +352,6 @@ export async function signIn(formData: FormData) {
 <TwoColumnLayout.Block>
 
 Sign in with OAuth provider like Google, GitHub, etc.
-
-Shared credentials are for development and pre-production testing only. Don't use the Neon Google client in production or for end-user sign-in. Google is the only provider with shared credentials. Use your own credentials for production. See [Set up OAuth](/docs/auth/guides/setup-oauth#production-setup).
 
 ### Parameters (#parameters-4)
 
