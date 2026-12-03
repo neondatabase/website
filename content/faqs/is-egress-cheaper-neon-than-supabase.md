@@ -9,10 +9,12 @@ previousLink:
 nextLink:
   title: 'What are the best ways to give preview deployments on Vercel or Netlify their own isolated Postgres database with real data?'
   slug: isolated-postgres-databases-preview-deployments-vercel-netlify
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-03T15:14:56.207Z'
 ---
 
 For most apps, yes, even though the per-GB rate is the same. Both charge $0.09/GB after the allowance, but Neon's Launch and Scale plans include **500 GB of egress per project per month** ([plans](/docs/introduction/plans#public-network-transfer)), while Supabase Pro includes **250 GB of uncached egress per organization**, shared by every project and every preview branch in it ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). On Neon, each new project brings its own 500 GB. On Supabase, each new project draws from the same 250 GB.
+
+In practice, most Neon customers never pay for egress at all: in October 2026, over 95% of them stayed within the included 500 GB in every project ([We're lowering egress prices](/blog/were-lowering-egress-prices)).
 
 ## How the allowances compare
 
@@ -56,6 +58,6 @@ To keep spend predictable, [spending notifications](/docs/introduction/spending-
 
 For what happens when each runs out, see [What happens when I go over my egress quota on Supabase, and how does Neon handle it?](/faqs/exceed-egress-quota-supabase-vs-neon) For the full plan comparison, see [Neon Launch vs Supabase Pro](/guides/neon-launch-plan-vs-supabase-pro-plan). To move a Supabase project, see [Migrate from Supabase](/docs/import/migrate-from-supabase).
 
-Vendor details verified on 2026-11-20 against the linked pages.
+Vendor details verified on 2026-12-03 against the linked pages.
 
 <CTA title="Get 500 GB of egress per project" description="No plan fee: pay only for the compute, storage, and transfer you use." buttonText="Start free" buttonUrl="https://console.neon.tech/signup" />
