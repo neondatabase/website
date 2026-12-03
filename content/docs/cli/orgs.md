@@ -1,22 +1,22 @@
 ---
 title: 'Neon CLI command: orgs'
-subtitle: List and inspect organizations, and manage members, invitations, and the spending limit
+subtitle: List and inspect organizations, and manage members, invitations, and the spending notification threshold
 summary: >-
   The `neon orgs` CLI command lists the Neon organizations you belong to and
   shows one organization's details. Its subcommands also list, inspect, update,
   and remove members, list and send invitations, and get, set, or remove the
-  organization's monthly spending limit. Use it to look up an org ID before
+  organization's monthly spending notification threshold. Use it to look up an org ID before
   running org-scoped commands, or to manage an organization from the terminal.
 enableTableOfContents: true
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-12-03T23:32:11.857Z'
 redirectFrom:
   - /docs/reference/cli-orgs
   - /docs/cli/org
 ---
 
-The `orgs` command lists the organizations you belong to, shows one organization, and manages its members, invitations, and monthly spending limit. For background, see [Manage organizations](/docs/manage/orgs-manage).
+The `orgs` command lists the organizations you belong to, shows one organization, and manages its members, invitations, and monthly spending notification threshold. For background, see [Manage organizations](/docs/manage/orgs-manage).
 
-Every subcommand except `list` takes `--org-id`. Without it, the CLI uses the organization in your [`.neon` context file](/docs/cli/link#the-neon-context-file), then the only organization you belong to. Otherwise, it fails and asks you to pass `--org-id`. Changing a member's role, removing a member, and setting or removing the spending limit require an organization Admin.
+Every subcommand except `list` takes `--org-id`. Without it, the CLI uses the organization in your [`.neon` context file](/docs/cli/link#the-neon-context-file), then the only organization you belong to. Otherwise, it fails and asks you to pass `--org-id`. Changing a member's role, removing a member, and setting or removing the spending notification threshold require an organization Admin.
 
 <CliSubcommands command="orgs" />
 
@@ -196,7 +196,7 @@ neon orgs invitations create --email dana@example.com --email zhang@example.com 
 
 ## neon orgs spending-limit (#spending-limit)
 
-Gets, sets, and removes the organization's monthly spending limit, which the Console calls the [spending notification](/docs/introduction/spending-notifications) threshold. Available on the Launch and Scale plans.
+Gets, sets, and removes the organization's monthly [spending notification](/docs/introduction/spending-notifications) threshold. Neon emails organization Admins when the month's spend reaches it, and computes keep running. Available on the Launch and Scale plans.
 
 <CliUsage command="orgs spending-limit" />
 
@@ -206,7 +206,7 @@ Gets, sets, and removes the organization's monthly spending limit, which the Con
 
 ### neon orgs spending-limit get (#spending-limit-get)
 
-Shows the monthly spending limit, or `Not set`. JSON and YAML output keep the API's `spending_limit_cents` field.
+Shows the monthly spending notification threshold, or `Not set`. JSON and YAML output keep the API's `spending_limit_cents` field.
 
 <CliUsage command="orgs spending-limit get" />
 
@@ -217,13 +217,13 @@ neon orgs spending-limit get
 ```
 
 ```text filename="Output"
-Spending limit for org-xxxxxxxx-xxxxxxxx
-Monthly Limit  $500.00
+Spending notification threshold for org-xxxxxxxx-xxxxxxxx
+Monthly Threshold  $500.00
 ```
 
 ### neon orgs spending-limit set (#spending-limit-set)
 
-Sets the monthly spending limit in US dollars, with up to two decimal places. Neon emails organization Admins at 80% and 100% of the limit. Reaching the limit doesn't suspend computes.
+Sets the monthly spending notification threshold in US dollars, with up to two decimal places. Neon emails organization Admins at 80% and 100% of the threshold. Reaching it doesn't suspend computes.
 
 <CliUsage command="orgs spending-limit set" />
 
@@ -235,7 +235,7 @@ neon orgs spending-limit set 500
 
 ### neon orgs spending-limit delete (#spending-limit-delete)
 
-Removes the monthly spending limit.
+Removes the monthly spending notification threshold, which stops the emails.
 
 <CliUsage command="orgs spending-limit delete" />
 
@@ -246,5 +246,5 @@ neon orgs spending-limit delete
 ```
 
 ```text filename="Output"
-Spending limit removed from org-xxxxxxxx-xxxxxxxx
+Spending notification threshold removed from org-xxxxxxxx-xxxxxxxx
 ```
