@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-03T12:35:03.611Z'
+updatedOn: '2026-12-03T12:44:13.825Z'
 ---
 
 <InfoBlock>
@@ -143,6 +143,8 @@ The integration sets the [same variables](#environment-variables-set-by-the-inte
 - `PGPASSWORD` and `POSTGRES_PASSWORD` aren't set.
 - Connection strings have no password, for example `postgresql://neondb_owner@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/neondb?sslmode=verify-full`.
 - Connection strings use `sslmode=verify-full` and omit `channel_binding=require`. Keep both that way: channel binding requires a stored password.
+
+The **Connect** modal in the Neon Console shows the same connection strings without a password, along with a notice that your app must supply a token as the password. Copying a connection string from the modal doesn't give you a working credential on its own.
 
 ### Connect your app with a token
 
