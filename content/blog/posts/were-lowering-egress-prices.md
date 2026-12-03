@@ -139,26 +139,22 @@ We're already working on the next round of Free plan expansions. Tell us on X ([
 
 ## Frequently asked questions
 
-<Faq>
+### How much does Neon charge for egress?
 
-<FaqItem question="How much does Neon charge for egress?">
 On the Launch and Scale plans, each project includes 500 GB of public network transfer (egress) per month. Above that, egress costs $0.09/GB. The allowance is per project, so ten projects get 500 GB each. See [Plans](/docs/introduction/plans#public-network-transfer).
-</FaqItem>
 
-<FaqItem question="Does the Neon Free plan charge for egress?">
+### Does the Neon Free plan charge for egress?
+
 No. The Free plan includes 5 GB of egress per project per month and never bills for it. If a project uses up its 5 GB, its compute is suspended until the next billing period or until you upgrade. See [What happens if I exceed my Free plan limits?](/docs/introduction/plans#what-happens-if-i-exceed-my-free-plan-limits)
-</FaqItem>
 
-<FaqItem question="What counts as egress on Neon?">
+### What counts as egress on Neon?
+
 Data sent over the public internet from your databases, [Object Storage](/docs/storage/overview), and [Neon Functions](/docs/compute/functions/overview), including query results, Data API responses, and logical replication to any destination. All three share the project's allowance. To find and cut the biggest sources, see [Network transfer](/docs/introduction/network-transfer).
-</FaqItem>
 
-<FaqItem question="Is egress cheaper on Neon than on Supabase?">
+### Is egress cheaper on Neon than on Supabase?
+
 For most apps, yes. Both charge $0.09/GB for uncached egress after the allowance, but Neon includes 500 GB per project, while Supabase Pro includes 250 GB of uncached egress per organization, shared by every project and preview branch ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress), checked on December 3, 2026). See [Is egress cheaper on Neon than on Supabase?](/faqs/is-egress-cheaper-neon-than-supabase)
-</FaqItem>
 
-<FaqItem question="How do I keep egress from showing up on my bill?">
+### How do I keep egress from showing up on my bill?
+
 Most apps stay inside the 500 GB per project. To keep an eye on it, set a [spending limit](/docs/introduction/spending-limits), which emails you at 80% and 100% and can suspend services when you reach it, or use [consumption limits](/docs/guides/consumption-limits), set with the Neon API, to suspend a project's compute when it reaches a data transfer quota you choose. If egress is turning into a large cost, [talk to us](/contact-sales).
-</FaqItem>
-
-</Faq>
