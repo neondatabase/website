@@ -12,7 +12,7 @@ summary: >-
   `btree_gist`, scalar types cannot participate in a GiST index, so overlap
   exclusion constraints cannot be enforced at the database level.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-11-29T11:30:24.288Z'
 ---
 
 The `btree_gist` extension for Postgres provides a specialized set of **GiST operator classes**. These allow common, "B-tree-like" data types (such as integers, text, or timestamps) to be included in **GiST (Generalized Search Tree) indexes**. This is especially useful when you need to create **multicolumn GiST indexes** that combine GiST-native types (like geometric data or range types) with these simpler B-tree types. `btree_gist` also plays a key role in defining **exclusion constraints** involving standard data types.
@@ -65,10 +65,13 @@ This composite index can then be used by Postgres to optimize queries filtering 
 
 ```sql
 SELECT * FROM scheduled_events
-WHERE ST_DWithin(event_location, ST_SetSRID(ST_MakePoint(-73.985, 40.758), 4326)::geography, 1000) -- Within 1km
+WHERE event_location && ST_Expand(ST_SetSRID(ST_MakePoint(-73.985, 40.758), 4326), 0.012) -- Indexed bounding box, roughly 1 km in degrees
+  AND ST_DWithin(event_location::geography, ST_SetSRID(ST_MakePoint(-73.985, 40.758), 4326)::geography, 1000) -- Exact check within 1 km
   AND event_timestamp >= '2025-03-01 00:00:00Z'
   AND event_timestamp < '2025-04-01 00:00:00Z';
 ```
+
+The `&&` condition uses the GiST index on both columns. The `ST_DWithin` check runs on the rows that remain, because a `geography` cast of `event_location` can't use the geometry index.
 
 Without `btree_gist`, `event_timestamp` could not be directly included in the GiST index alongside `event_location` in this straightforward manner.
 
@@ -129,7 +132,7 @@ The `idx_map_events_geom_date` index allows Postgres to efficiently process both
 
 Room bookings are a classic example: you need to ensure no two bookings overlap for the same room.
 
-#### Table schema (#table-schema-2)
+#### Table schema
 
 ```sql
 CREATE TABLE room_bookings (
@@ -168,7 +171,7 @@ INSERT INTO room_bookings (room_id, booking_period)
 VALUES (102, '[2025-04-10 15:00, 2025-04-10 17:00)');
 ```
 
-## Important considerations and Best practices
+## Important considerations and best practices
 
 - **Use case specificity:** `btree_gist` is not a general replacement for B-tree indexes. It excels when combining B-tree types with GiST-specific types/features in one index or for exclusion constraints.
 - **Performance:** For queries filtering _solely_ on a B-tree-indexable column (for example, `WHERE status = 'active'`), a dedicated B-tree index is typically faster and more space-efficient.

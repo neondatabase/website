@@ -10,7 +10,7 @@ summary: >-
   GiST indexes on `cube` columns enable fast nearest-neighbor ORDER BY queries
   using the `<->`, `<#>`, and `<=>` distance operators.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T11:12:28.305Z'
 ---
 
 The cube extension for Postgres provides a specialized data type for representing multidimensional "cubes", which are, more generally, n-dimensional boxes or points. This makes it useful for applications dealing with multidimensional data, such as geographic information systems (GIS) storing coordinates (latitude, longitude, altitude), business intelligence (BI) applications analyzing data across various dimensions, or scientific computing tasks involving vector operations.
@@ -46,10 +46,10 @@ Syntax:
   ```sql
   -- A 3-dimensional point
   SELECT cube(ARRAY[1.0, 2.5, 3.0]) AS point_from_array;
-  -- Result: (1,2.5,3)
+  -- Result: (1, 2.5, 3)
 
   SELECT '(1.0, 2.5, 3.0)'::cube AS point_from_string;
-  -- Result: (1,2.5,3)
+  -- Result: (1, 2.5, 3)
   ```
 
 ### Multidimensional cubes (ranges/boxes)
@@ -63,14 +63,14 @@ Syntax:
   ```sql
   -- A 2-dimensional cube (a rectangle)
   SELECT cube(ARRAY[1.0, 1.0], ARRAY[5.0, 5.0]) AS cube_from_arrays;
-  -- Result: (1,1),(5,5)
+  -- Result: (1, 1),(5, 5)
 
   SELECT ' (1.0, 1.0), (5.0, 5.0) '::cube AS cube_from_string; -- Whitespace is ignored
-  -- Result: (1,1),(5,5)
+  -- Result: (1, 1),(5, 5)
 
   -- A 3-dimensional cube
   SELECT cube(ARRAY[0,0,0], ARRAY[1,1,1]) AS unit_cube_3d;
-  -- Result: (0,0,0),(1,1,1)
+  -- Result: (0, 0, 0),(1, 1, 1)
   ```
 
 Cube values are stored internally as 64-bit floating-point numbers.
@@ -91,15 +91,15 @@ CREATE TABLE items (
 
 ### Inserting `cube` data
 
-    ```sql
-    INSERT INTO items (name, location_or_bounds) VALUES
-        ('Sensor A', '(10.0, 20.5, 5.0)'),            -- A 3D point location
-        ('Warehouse Zone 1', '(0,0),(50,100)'),       -- A 2D rectangular area
-        ('Temperature Range', '(-10.0), (40.0)'),     -- A 1D cube/interval
-        ('Sensor B', '(-10.0, 40.0)'),                -- A 2D point
-        ('Pressure Sensor', cube(array[15.2, 30.1, 2.3])), -- Another 3D point
-        ('Shipping Box X', cube(array[0,0,0], array[1,2,1.5])); -- A 3D box
-    ```
+```sql
+INSERT INTO items (name, location_or_bounds) VALUES
+    ('Sensor A', '(10.0, 20.5, 5.0)'),            -- A 3D point location
+    ('Warehouse Zone 1', '(0,0),(50,100)'),       -- A 2D rectangular area
+    ('Temperature Range', '(-10.0), (40.0)'),     -- A 1D cube/interval
+    ('Sensor B', '(-10.0, 40.0)'),                -- A 2D point
+    ('Pressure Sensor', cube(array[15.2, 30.1, 2.3])), -- Another 3D point
+    ('Shipping Box X', cube(array[0,0,0], array[1,2,1.5])); -- A 3D box
+```
 
 ### Querying `cube` data
 
@@ -138,15 +138,15 @@ WHERE location_or_bounds <@ '(5,5),(60,120)';
 SELECT name, location_or_bounds
 FROM items
 WHERE location_or_bounds @> '(12.0, 25.0)';
--- Warehouse Zone 1 | (0,0),(50,100)
+-- Warehouse Zone 1 | (0, 0),(50, 100)
 
 -- Find items whose bounds overlap with the 3D cube '(0,0,0),(10,10,10)'
 SELECT name, location_or_bounds
 FROM items
 WHERE location_or_bounds && '(0,0,0),(10,10,10)';
--- Warehouse Zone 1 | (0,0),(50,100)
+-- Warehouse Zone 1 | (0, 0),(50, 100)
 -- Temperature Range | (-10),(40)
--- Shipping Box X | (0,0,0),(1,2,1.5)
+-- Shipping Box X | (0, 0, 0),(1, 2, 1.5)
 ```
 
 > Notice that 'Sensor B' is excluded from the last query's results, while 'Temperature Range' (a 1D interval) is included. 'Sensor B' (a 2D point) does not overlap the 3D query cube, but 'Temperature Range' does when its dimensionality is considered.
@@ -160,11 +160,13 @@ The `cube` extension provides several distance metrics:
 - `<=>`: Chebyshev (L-infinity or maximum coordinate) distance
 
 <Admonition type="note" title="Distance metrics">
-| Distance | Description |
-|----------|-------------|
-Euclidean | The straight-line distance between two points in n-dimensional space. |
-| Taxicab | The sum of the absolute differences of their coordinates. This is the distance a taxi would travel on a grid-like street layout. |
+
+| Distance  | Description                                                                                                                                         |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Euclidean | The straight-line distance between two points in n-dimensional space.                                                                               |
+| Taxicab   | The sum of the absolute differences of their coordinates. This is the distance a taxi would travel on a grid-like street layout.                    |
 | Chebyshev | The maximum absolute difference between the coordinates of the two points. This is useful in chess-like movements where diagonal moves are allowed. |
+
 </Admonition>
 
 The `cube_distance(cube1, cube2)` function is equivalent to the `<->` operator.
@@ -200,7 +202,7 @@ SELECT '(0,0)'::cube <=> '(3,-4)'::cube AS chebyshev_dist;
 
 **Coordinate extraction operators**
 
-- `-> integer`: Extracts the N-th coordinate of a point. Returns `NULL` if the cube is not a point or has fewer than N dimensions.
+- `-> integer`: Extracts the N-th coordinate of the cube. For a cube that isn't a point, it returns the coordinate of the lower-left corner. Raises an error if N is less than 1 or greater than the number of dimensions.
 - `~> integer`: Extracts coordinate from a cube's representation.
   - `N = 2*k - 1`: Lower bound of the k-th dimension.
   - `N = 2*k`: Upper bound of the k-th dimension.
@@ -268,15 +270,15 @@ FROM items WHERE name = 'Warehouse Zone 1';
 ### Union and Intersection
 
 - `cube_union(cube1, cube2)`: Returns the smallest cube enclosing both input cubes.
-- `cube_inter(cube1, cube2)`: Returns the intersection of two cubes. Returns `NULL` if they don't intersect.
+- `cube_inter(cube1, cube2)`: Returns the intersection of two cubes. If the cubes don't overlap, it returns a cube with inverted corners instead of `NULL`. Use the `&&` operator to check for overlap first.
 
   ```sql
   SELECT cube_union('(0,0),(2,2)', '(1,1),(3,3)') AS union_result;
-  -- Output: (0,0),(3,3)
+  -- Output: (0, 0),(3, 3)
 
 
   SELECT cube_inter('(0,0),(2,2)', '(1,1),(3,3)') AS intersection_result;
-  -- Output: (1,1),(2,2)
+  -- Output: (1, 1),(2, 2)
   ```
 
 ### Enlarging cubes
@@ -286,14 +288,14 @@ FROM items WHERE name = 'Warehouse Zone 1';
 ```sql
 -- Enlarge a 2D point (0,0) by radius 1 in 2 dimensions
 SELECT cube_enlarge('(0,0)', 1.0, 2);
--- Output: (-1,-1),(1,1)
+-- Output: (-1, -1),(1, 1)
 
 SELECT cube_enlarge('(0,0)', 1.0, 3);
--- Output: (-1,-1,-1),(1,1,1)
+-- Output: (-1, -1, -1),(1, 1, 1)
 
 -- Enlarge a 1D cube (0),(2) by 0.5, extending to 2 dimensions
 SELECT cube_enlarge('(0),(2)'::cube, 0.5, 2);
--- Output: (-0.5,-0.5),(2.5,0.5)
+-- Output: (-0.5, -0.5),(2.5, 0.5)
 ```
 
 ### Creating cubes from subsets of dimensions
@@ -302,7 +304,7 @@ SELECT cube_enlarge('(0),(2)'::cube, 0.5, 2);
 
 ```sql
 SELECT cube_subset('(1,2,3),(4,5,6)', ARRAY[1,3]) AS subset_cube;
--- Output: (1,3),(4,6) (extracts 1st and 3rd dimensions)
+-- Output: (1, 3),(4, 6) (extracts 1st and 3rd dimensions)
 
 SELECT cube_subset('(1,2,3),(4,5,6)', ARRAY[3]) AS subset_cube;
 -- Output: (3),(6) (extracts only the 3rd dimension)
@@ -326,8 +328,8 @@ SELECT name, location_or_bounds, location_or_bounds <-> '(5,5,5)'::cube AS dista
 FROM items
 ORDER BY location_or_bounds <-> '(5,5,5)'::cube
 LIMIT 3;
--- Warehouse Zone 1 | (0,0),(50,100) | 5.0
--- Shipping Box X | (0,0,0),(1,2,1.5) | 6.103277807866851
+-- Warehouse Zone 1 | (0, 0),(50, 100) | 5
+-- Shipping Box X | (0, 0, 0),(1, 2, 1.5) | 6.103277807866851
 -- Temperature Range | (-10),(40) | 7.0710678118654755
 ```
 

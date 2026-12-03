@@ -4,7 +4,7 @@ subtitle: Let users upload files directly to S3 by creating presigned URLs in Ne
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-05-16T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 In this guide, you will learn how to add a feature to a Next.js app that allows users to upload files to Amazon S3, and insert references to them in a Postgres database on Neon via `pg` and `@neondatabase/serverless`.
@@ -34,7 +34,7 @@ If you do not have one already, create a Neon project.
 
 Open the [Amazon S3 console](https://console.aws.amazon.com/s3), and click **Create bucket**.
 
-![](/guides/images/s3-1.png)
+![](https://cdn.neonapi.io/public/guides/images/s3-1.png)
 
 Enter a bucket name, for example `my-custom-bucket-0`. Copy the bucket name to be used as **AWS_S3_BUCKET_NAME** in your application.
 
@@ -42,7 +42,7 @@ Enter a bucket name, for example `my-custom-bucket-0`. Copy the bucket name to b
 AWS_S3_BUCKET_NAME="my-custom-bucket-0"
 ```
 
-![](/guides/images/s3-2.png)
+![](https://cdn.neonapi.io/public/guides/images/s3-2.png)
 
 In the **Policy** section, use the following JSON to define the actions allowed with the bucket:
 
@@ -81,15 +81,15 @@ Finally, complete the bucket creation process by clicking **Create bucket** at t
 
 In the navigation bar on the upper right in your AWS account, click your name, and then choose **Security credentials**.
 
-![](/guides/images/iam-1.png)
+![](https://cdn.neonapi.io/public/guides/images/iam-1.png)
 
 Scroll down to **Access keys** and click **Create access key**.
 
-![](/guides/images/iam-2.png)
+![](https://cdn.neonapi.io/public/guides/images/iam-2.png)
 
 Again, click on **Create access key**.
 
-![](/guides/images/iam-3.png)
+![](https://cdn.neonapi.io/public/guides/images/iam-3.png)
 
 Copy the access key and secret access key. You'll add them to your Next.js project later.
 
@@ -98,7 +98,7 @@ AWS_KEY_ID="..."
 AWS_SECRET_ACCESS_KEY=".../...+"
 ```
 
-![](/guides/images/iam-4.png)
+![](https://cdn.neonapi.io/public/guides/images/iam-4.png)
 
 ## Create a new Next.js application
 
