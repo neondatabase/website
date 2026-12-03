@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-03T12:33:14.894Z'
+updatedOn: '2026-12-03T12:35:03.611Z'
 ---
 
 <InfoBlock>
@@ -120,10 +120,14 @@ A database you create from the Vercel Marketplace can authenticate with short-li
 OIDC token authentication is in beta:
 
 - You opt in through Vercel when you create the database.
-- It applies to new databases. Existing databases keep password authentication.
+- It applies to new databases. See [Existing databases](#existing-databases).
 - Some Neon features don't work with token authentication yet. See [Token authentication limitations](#token-authentication-limitations).
 
 </Admonition>
+
+### Existing databases
+
+Databases created before token authentication keep using password authentication, and you don't need to change anything now. A way to move an existing database to token authentication is planned. This page will describe it when it's available.
 
 ### How token authentication works
 
@@ -240,7 +244,7 @@ Preview branches created by [preview branching](#enable-automated-preview-branch
 
 ### Switch between token and password authentication
 
-You can switch the `neondb_owner` role between token and password authentication in the Neon Console. Switching doesn't change the role's ownership or grants, and it doesn't update your Vercel environment variables.
+For a database created with token authentication, you can switch the `neondb_owner` role between token and password authentication in the Neon Console. Switching doesn't change the role's ownership or grants, and it doesn't update your Vercel environment variables.
 
 1. In the Neon Console, open your project and select the branch.
 2. Open the **Roles & Databases** tab.
