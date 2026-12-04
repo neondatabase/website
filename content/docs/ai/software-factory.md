@@ -10,7 +10,7 @@ summary: >-
   through a per-request AI Gateway credential, artifacts go to Object Storage,
   and Realtime streams progress to a dashboard.
 enableTableOfContents: true
-updatedOn: '2026-12-04T16:42:08.276Z'
+updatedOn: '2026-12-04T17:04:58.305Z'
 ---
 
 A software factory is an agent pipeline that works like a production line. A teammate asks for a change, an agent posts a plan, another agent writes the code and opens a pull request, and an engineer reviews and merges it. Several requests are on the line at once, and every one goes through the same stages in the same order. People stay in charge at two points: they approve the plan, and they review the pull request.
@@ -147,13 +147,12 @@ To check what each request used, query the [branch consumption API](/docs/guides
 
 ## What to know before you build
 
+These four behaviors shape the code in the tutorial. Operating details, such as extending branches and testing a new orchestrator version, are in [Operate a software factory](/docs/ai/software-factory-operate).
+
 - **Trigger deliveries can repeat.** Neon retries schedule triggers and can deliver the same tick more than once. Take a Postgres advisory lock and claim work with `FOR UPDATE SKIP LOCKED`, so a duplicate tick finds nothing to do. See [Function Triggers](/docs/compute/functions/triggers/overview#delivery-and-retries).
 - **The orchestrator doesn't run agents itself.** A tick dispatches work and returns. Functions shut down when idle and `waitUntil` is capped at 15 minutes, so long-running agents belong in their own function call or in a sandbox. See [Runtime limits](/docs/compute/functions/reference/runtime-limits).
-- **A restore resets the branch's expiration.** After a restore, the expiration is measured again from the restore time.
 - **Side branches block cleanup order.** When you restore a branch to its own checkpoint, the side branch becomes the parent of the request's branch. Delete the request's branch first, then its side branches, newest first.
 - **An AI Gateway credential covers descendants.** A credential works on the branch it was created on and on branches created from it. It returns `403` on production.
-- **Token counts outlive the branch.** The [branch consumption API](/docs/guides/consumption-metrics#branch-metrics) reports each branch's AI Gateway tokens within minutes, and still returns them after the branch is deleted. It reports token counts, not cost or a per-model breakdown.
-- **A branch of the orchestrator keeps its secrets.** A branch inherits the deployed functions with their environment variables, including the Neon API key. Inherited triggers start disabled. To test a new orchestrator version on a branch, redeploy the branch without the key first. See [Operate a software factory](/docs/ai/software-factory-operate#test-a-new-orchestrator-version-on-a-branch).
 
 ## Frequently asked questions
 

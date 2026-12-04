@@ -10,7 +10,7 @@ summary: >-
   starting version for you. The sandbox, chat tool, and code host plug in
   through small interfaces.
 enableTableOfContents: true
-updatedOn: '2026-12-04T16:42:08.276Z'
+updatedOn: '2026-12-04T17:04:58.305Z'
 ---
 
 In this tutorial, you build a software factory that turns requests into pull requests. The factory's ledger, orchestrator, intake endpoint, and plan agent run on Neon, and every request gets its own branch of production. Your sandbox, chat tool, and code host plug in through small interfaces, so you can use the ones your team already has.
@@ -19,7 +19,9 @@ For how the parts fit together, what they cost, and the guardrails, read [Softwa
 
 ## Build it with your coding agent
 
-The prompt below has your coding agent build the starting version of the factory from this page: the ledger, the orchestrator functions, the Neon API helpers, and stub interfaces for your own tools. It asks for your app's project ID and stops if production isn't protected.
+The prompt below has your coding agent build the starting version of the factory from this page: the ledger, the orchestrator functions, the Neon API helpers, and a manual adapter you can replace with your own tools later.
+
+Before you paste it, finish [Create the two projects](#create-the-two-projects) by hand: the agent asks for your app's project ID, its production branch name, and the `planner` role's connection string, and it stops if production isn't protected. It also needs the Neon CLI signed in to your organization, or a Neon API key, to create the orchestrator project and deploy.
 
 <AgentPrompt title="Build a software factory with your agent" src="/prompts/software-factory-prompt.md" buttonText="Copy prompt" />
 
@@ -27,13 +29,36 @@ The rest of this page builds the same thing step by step.
 
 ## Start small
 
-You don't need every part on day one. Start with three pieces:
+You don't need every part on day one. Build it in three passes, and run a request after each one:
 
-1. The `work_items` and `events` tables, and a tick that claims requests.
-2. A branch of production with an expiration for every request.
-3. A preview deployment on the request's branch for every review.
+| Pass                           | What you get                                                                                                      | Steps                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. A request moves             | A request goes from intake to `plan_approval`, driven by `curl` and the manual adapter                            | [Create the two projects](#create-the-two-projects), [Create the ledger](#create-the-ledger), [Claim work safely](#claim-work-safely), [Run the tick](#run-the-tick), [Accept requests and replies](#accept-requests-and-replies), [Add the plan agent](#add-the-plan-agent), [Start with a manual adapter](#start-with-a-manual-adapter), [Configure and deploy](#configure-and-deploy-the-orchestrator) |
+| 2. Every request gets a branch | Approving a plan creates an expiring branch of production, and a sandbox works on it                              | [Write the Neon API helpers](#write-the-neon-api-helpers) (`createWorkBranch`, `connectionString`), [Hand work to a sandbox](#hand-work-to-a-sandbox), [Close the request](#close-the-request)                                                                                                                                                                                                            |
+| 3. Safe retries and review     | Failed attempts restore to a checkpoint, reviewers see a schema diff, and production is snapshotted before a ship | The rest of [Write the Neon API helpers](#write-the-neon-api-helpers), the build and verify steps in [Run the tick](#run-the-tick), and the token budget                                                                                                                                                                                                                                                  |
 
-Then add checkpoints and restores, schema diffs, snapshots, the token budget, and the dashboard as the queue grows. Each step below says which of these it adds.
+Add the [dashboard](#add-a-live-dashboard) and your real chat tool, sandbox, and code host whenever you're ready.
+
+For review, point your preview deployment at the request's branch, so the reviewer clicks through the change on real data. Pass the preview the branch's connection string the same way your CI passes other secrets, never in a URL, and keep previews behind your team's login. If your hosting platform's Neon integration already creates a branch for each preview, it doesn't know about the factory's request branches, so turn it off for factory pull requests or point the preview at the request's branch yourself.
+
+## Use your existing app
+
+The steps create a new app project so you can try the factory safely. To use the app you already have:
+
+- **Keep your production branch's name.** The factory refers to production by branch ID, so it doesn't need to be called `production`. Skip the rename, and set `APP_PRODUCTION_BRANCH_ID` to your branch's ID.
+- **Protecting production doesn't break your app.** Your app's existing connection strings keep working after you protect the branch. Protection stops the branch from being deleted, reset, or archived, and gives every new branch of it its own passwords. See [Protected branches](/docs/guides/protected-branches).
+- **If your app isn't on Neon yet,** migrate its database first. See [Migrate to Neon](/docs/import/migrate-intro).
+
+## Terms used on this page
+
+| Term        | Meaning                                                                                                    |
+| ----------- | ---------------------------------------------------------------------------------------------------------- |
+| Tick        | One run of the orchestrator: claim requests, run each one's next step                                      |
+| Sweep       | The scheduled tick every 15 minutes, which picks up requests whose sandbox went silent                     |
+| Claim       | Taking a request to work on. A claim is a lease that expires after 30 minutes unless the sandbox renews it |
+| Session     | One agent dispatch. Its session token can be exchanged for credentials once                                |
+| Checkpoint  | The time the orchestrator records before a risky step, so it can restore the branch to that moment         |
+| Side branch | The branch a restore leaves behind with the failed state, for inspection                                   |
 
 ## Before you start
 
@@ -61,7 +86,10 @@ In the app project, rename the default branch to `production` and [protect it](/
 
 ```bash filename="Terminal"
 neon branches rename main production --project-id <app-project-id>
+neon branches get production --project-id <app-project-id>   # note the branch ID for APP_PRODUCTION_BRANCH_ID
 ```
+
+Protect it with the Neon API, using your own API key. You can also protect it in the Console.
 
 ```bash shouldWrap filename="Terminal"
 curl -X PATCH "https://console.neon.tech/api/v2/projects/<app-project-id>/branches/<production-branch-id>" \
@@ -77,6 +105,16 @@ CREATE ROLE planner WITH LOGIN PASSWORD 'AbC123dEf';
 GRANT USAGE ON SCHEMA public TO planner;
 GRANT SELECT ON projects TO planner;
 ```
+
+Grants cover tables that exist today. The factory's own migrations add tables, so decide how the planner sees them. To let it read every table the owner creates from now on, run this as the owner:
+
+```sql
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO planner;
+```
+
+To keep tighter control, grant each new table in the migration that creates it instead.
+
+`PLANNER_DATABASE_URL` is production's connection string with the `planner` role and its password in place of the owner's: `postgresql://planner:AbC123dEf@<production-host>/neondb?sslmode=require&channel_binding=require`. Get the host from `neon connection-string production --project-id <app-project-id>`.
 
 Then create a [project-scoped API key](/docs/manage/api-keys#create-project-scoped-organization-api-keys) for the app project. The orchestrator uses it to create, restore, and delete branches. It can't touch other projects, but it can change anything inside the app project, which is why production is protected.
 
@@ -316,15 +354,21 @@ The tick claims requests until it hits the cap or the queue is empty, and runs e
 
 The excerpts below use a few one-query helpers:
 
-| Helper                              | What it does                                                                                   |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `logEvent(id, kind, body)`          | Inserts a row into `events`                                                                    |
-| `getItem(id)`, `update(id, fields)` | Reads or updates a row in `work_items`                                                         |
-| `advance(id, stage, fields)`        | Moves a request to `stage`, resets `attempts` to 0, and clears `claimed_until`                 |
-| `isPaused()`, `assertNotPaused()`   | Reads the `paused` row in `controls`. `assertNotPaused()` throws if the kill switch is on      |
-| `tokensUsed(id)`                    | Sums `usage.input_tokens` and `usage.output_tokens` across the request's `events`              |
-| `sessionToken(id, session)`         | Signs `<id>.<session>` with HMAC-SHA256 and `FACTORY_SECRET`. `verifySessionToken()` checks it |
-| `putArtifact(key, body)`            | Writes a plan, transcript, or schema diff to the `artifacts` bucket, shown below               |
+| Helper                              | What it does                                                                                               |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `logEvent(id, kind, body)`          | Inserts a row into `events`                                                                                |
+| `getItem(id)`, `update(id, fields)` | Reads or updates a row in `work_items`                                                                     |
+| `advance(id, stage, fields)`        | Moves a request to `stage`, resets `attempts` to 0, and clears `claimed_until`                             |
+| `isPaused()`, `assertNotPaused()`   | Reads the `paused` row in `controls`. `assertNotPaused()` throws if the kill switch is on                  |
+| `tokensUsed(id)`                    | Sums `usage.input_tokens` and `usage.output_tokens` across the request's `events`                          |
+| `sessionToken(id, session)`         | Signs `<id>.<session>` with HMAC-SHA256 and `FACTORY_SECRET`. `verifySessionToken()` checks it             |
+| `putArtifact(key, body)`            | Writes a plan, transcript, or schema diff to the `artifacts` bucket, shown below                           |
+| `step(item)`                        | Calls the handler for the request's `stage`: intake, plan, build, verify, ship, or measure                 |
+| `restore(item, reason)`             | Calls `restoreToCheckpoint()` with side branch `<id>-before-restore-<n>`, then increments `restores`       |
+| `buildInstructions(item)`           | Joins the request, the latest `plan_posted` plan, and every `feedback` event into the agent's instructions |
+| `sessionOpened(id, session)`        | Checks `events` for a `session_opened` row for that session                                                |
+| `branchExpiresAt(item)`             | Returns the `expires_at` recorded when the request's branch was created                                    |
+| `json(body, status)`                | Returns `Response.json(body, { status })`                                                                  |
 
 ```ts filename="src/orchestrator.ts"
 export async function tick() {
@@ -383,7 +427,7 @@ The other steps are shorter:
 - **Intake** accepts the request and moves it to `plan`.
 - **Plan** calls the plan agent, stores the plan in Object Storage, posts it to the thread, and sets `waiting_on = 'plan_approval'`.
 - **Verify** stores the schema diff in Object Storage, posts it with the pull request URL, and sets `waiting_on = 'review'`.
-- **Ship** takes a production snapshot if the schema changed, merges the pull request through your code host, and sets `waiting_on = 'confirm'`.
+- **Ship** takes a production snapshot if the schema changed, merges the pull request through your code host, and sets `waiting_on = 'confirm'`. The snapshot comes before the merge, so it predates the migration your deploy pipeline runs. The build agent writes the migration as a file in your repository, so your pipeline applies the same migration to production that the agent tested on the branch.
 - **Measure** closes the request. See [Close the request](#close-the-request).
 
 Plans and schema diffs go to the `artifacts` bucket. On a deployed function, Neon injects S3-compatible credentials for the branch's buckets, so the AWS SDK needs no configuration:
@@ -567,29 +611,43 @@ async function openSession(token: string) {
 
 `/heartbeat` renews `claimed_until`. `/report` takes `{ "status": "pr_opened", "pr_url" }` or `{ "status": "failed" }`, plus an optional `usage` with `input_tokens` and `output_tokens`. On failure, the orchestrator restores the branch to its checkpoint, clears `checkpoint_at`, and releases the claim, so the next tick retries on a clean branch without restoring it a second time.
 
-Inside the sandbox, a small script trades the token, starts your coding agent with the returned values as environment variables, and reports the result:
+Inside the sandbox, a small script trades the token, runs your coding agent as `AGENT_COMMAND` with the returned values as environment variables, and reports the result:
 
 ```js filename="sandbox/run.mjs"
+import { spawn } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const { ORCHESTRATOR_URL, SESSION_TOKEN, AGENT_COMMAND } = process.env;
+
 const call = async (path, body = {}) => {
-  const res = await fetch(`${process.env.ORCHESTRATOR_URL}${path}`, {
+  const res = await fetch(`${ORCHESTRATOR_URL}${path}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ token: process.env.SESSION_TOKEN, ...body }),
+    body: JSON.stringify({ token: SESSION_TOKEN, ...body }),
   });
   if (!res.ok) throw new Error(`${path} ${res.status}`);
   return res.json();
 };
 
 const { env, instructions } = await call('/session');
-const heartbeat = setInterval(() => call('/heartbeat'), 5 * 60_000);
+const dir = mkdtempSync(join(tmpdir(), 'factory-'));
+const files = { INSTRUCTIONS_FILE: join(dir, 'instructions.md'), PR_URL_FILE: join(dir, 'pr_url'), USAGE_FILE: join(dir, 'usage.json') };
+writeFileSync(files.INSTRUCTIONS_FILE, instructions);
+const heartbeat = setInterval(() => call('/heartbeat').catch(() => {}), 5 * 60_000);
 
-// Start your coding agent with env: DATABASE_URL, DATABASE_URL_UNPOOLED,
-// NEON_AI_GATEWAY_BASE_URL, NEON_AI_GATEWAY_TOKEN. It writes code and migrations,
-// applies them to the branch, runs the tests, and opens a pull request.
-const { ok, prUrl, usage } = await runAgent(env, instructions);
-
+// Run your coding agent with the branch's credentials as environment variables. It reads
+// INSTRUCTIONS_FILE, writes the pull request URL to PR_URL_FILE, and can write
+// {"input_tokens": N, "output_tokens": N} to USAGE_FILE for the token budget.
+const code = await new Promise((resolve) =>
+  spawn('sh', ['-c', AGENT_COMMAND], { env: { ...process.env, ...env, ...files, SESSION_TOKEN: '' }, stdio: 'inherit' }).on('close', resolve),
+);
 clearInterval(heartbeat);
-await call('/report', ok ? { status: 'pr_opened', pr_url: prUrl, usage } : { status: 'failed', usage });
+
+const prUrl = existsSync(files.PR_URL_FILE) ? readFileSync(files.PR_URL_FILE, 'utf8').trim() : '';
+const usage = existsSync(files.USAGE_FILE) ? JSON.parse(readFileSync(files.USAGE_FILE, 'utf8')) : undefined;
+await call('/report', code === 0 && prUrl ? { status: 'pr_opened', pr_url: prUrl, usage } : { status: 'failed', usage });
 ```
 
 A coding agent that uses the Anthropic API or the OpenAI API can make all of its model calls through the request's credential. Set the agent's base URL to the gateway host plus the path for its API, and pass the token as its API key or bearer token:
@@ -619,6 +677,33 @@ async function close(item: WorkItem, finalStage: 'done' | 'stopped') {
 ```
 
 If cleanup never runs, the branch still expires on its own, and so does the credential.
+
+## Start with a manual adapter
+
+Before you connect a chat tool, a sandbox, and a code host, run the factory with a manual adapter. It writes everything to `events`, and you play the other parts with `curl` and the sandbox script. Swap in real adapters one at a time once a request goes all the way through. The orchestrator calls whichever `notifier`, `runner`, and `codeHost` you export here.
+
+```ts filename="adapters/manual.ts"
+// Manual adapter: you read messages from events, reply with curl, and start the sandbox yourself.
+export const notifier = {
+  async post(item: WorkItem, message: string) {
+    await logEvent(item.id, 'notified', { thread_ref: item.thread_ref, message });
+  },
+};
+
+export const runner = {
+  async start(item: WorkItem, step: string, session: { token: string; orchestratorUrl: string }) {
+    // For testing only. A real runner hands the token to its sandbox and never logs it.
+    await logEvent(item.id, 'session_ready', { step, token: session.token, orchestrator_url: session.orchestratorUrl });
+    return { runRef: `manual-${item.id}` };
+  },
+};
+
+export const codeHost = {
+  async merge(item: WorkItem) {
+    await logEvent(item.id, 'merge_requested', { pr_url: item.pr_url });
+  },
+};
+```
 
 ## Configure and deploy the orchestrator
 
@@ -663,7 +748,19 @@ export default defineConfig({
 });
 ```
 
-Link the directory to the orchestrator project and deploy. Keep the secrets in an env file that isn't committed:
+Put these values in `.env.deploy`, and keep the file out of git:
+
+| Variable                   | Where it comes from                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| `APP_NEON_API_KEY`         | The project-scoped key from [Create the two projects](#create-the-two-projects)               |
+| `APP_PROJECT_ID`           | The app project's ID, from `neon projects list`                                               |
+| `APP_PRODUCTION_BRANCH_ID` | Production's branch ID, from `neon branches get production --project-id <app-project-id>`     |
+| `PLANNER_DATABASE_URL`     | The `planner` connection string from [Create the two projects](#create-the-two-projects)      |
+| `FACTORY_SECRET`           | A random value you generate, for example with `openssl rand -hex 32`. It signs session tokens |
+| `INTAKE_TOKEN`             | A random value you generate. Give it to your adapters, which send it on every intake call     |
+| `MAX_TOKENS_PER_REQUEST`   | Optional. The per-request token budget, 2,000,000 by default                                  |
+
+Link the directory to the orchestrator project and deploy:
 
 ```bash filename="Terminal"
 neon link --project-id <orchestrator-project-id>
@@ -683,24 +780,67 @@ curl -X POST "https://<branch-id>-intake.<function-host-suffix>/requests" \
   -d '{"source": "chat", "thread_ref": "thread-42", "text": "Show the last-active date on the projects page."}'
 ```
 
-The tick runs right away, and the plan agent posts a plan through your notifier within seconds. Approve the plan with `POST /replies`, and the orchestrator creates the request's branch and starts your sandbox. Follow the request in `events`:
+The response has the request's ID, such as `req-1a2b3c`. The tick runs right away, and within seconds the plan agent's plan is in `events`:
+
+```sql
+SELECT body->>'message' FROM events WHERE work_item = 'req-1a2b3c' AND kind = 'notified' ORDER BY id DESC LIMIT 1;
+```
+
+That's the end of the first pass. To go on, approve the plan as an approver:
+
+```bash shouldWrap filename="Terminal"
+curl -X POST "https://<branch-id>-intake.<function-host-suffix>/replies" \
+  -H "Authorization: Bearer $INTAKE_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"work_item": "req-1a2b3c", "text": "approve", "author": "dana"}'
+```
+
+The orchestrator creates the request's branch and records a session token. `ORCHESTRATOR_DATABASE_URL` below is the orchestrator project's connection string, from `neon connection-string --project-id <orchestrator-project-id>`. Run the sandbox script on your machine with a stand-in agent that applies a migration to the branch and reports a pull request URL:
+
+```bash shouldWrap filename="Terminal"
+export ORCHESTRATOR_URL="https://<branch-id>-intake.<function-host-suffix>"
+export SESSION_TOKEN="$(psql "$ORCHESTRATOR_DATABASE_URL" -Atc "SELECT body->>'token' FROM events WHERE work_item = 'req-1a2b3c' AND kind = 'session_ready' ORDER BY id DESC LIMIT 1")"
+export AGENT_COMMAND='psql "$DATABASE_URL_UNPOOLED" -c "ALTER TABLE projects ADD COLUMN last_active_at timestamptz" && echo https://example.com/pull/1 > "$PR_URL_FILE"'
+node sandbox/run.mjs
+```
+
+The request moves to review, and the newest `notified` event has the schema diff. Reply `approve` to ship it, then `done` to close it. Follow the whole request in `events`:
 
 ```sql
 SELECT kind, body, at FROM events WHERE work_item = 'req-1a2b3c' ORDER BY id;
 ```
 
-A run that fails once and retries looks like this:
+With the manual adapter, a request that goes all the way through looks like this:
 
 ```text
-request_received  claimed  accepted  claimed  plan_posted  reply
-claimed  branch_created  checkpoint  agent_started  session_opened  agent_failed  restored
-claimed  checkpoint  agent_started  session_opened  pr_opened
-claimed  schema_diff  reply
-claimed  snapshot_taken  shipped  reply
+request_received  claimed  accepted  claimed  plan_posted  notified  reply
+claimed  branch_created  checkpoint  session_ready  agent_started  session_opened  pr_opened
+claimed  schema_diff  notified  reply
+claimed  snapshot_taken  merge_requested  shipped  notified  reply
 claimed  cleaned_up  closed
 ```
 
+A failed attempt adds `agent_failed` and `restored`, then a new `checkpoint` and session.
+
 </Steps>
+
+## Troubleshooting
+
+| Symptom                                                       | Cause                                                                       | Fix                                                                                                              |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| The first `neon deploy` stops with a branch settings conflict | `neon.ts` sets a compute size that differs from the branch's current one    | Run `neon deploy --env .env.deploy --update-existing`                                                            |
+| A request stays claimed and doesn't move                      | A step threw an error, or the sandbox stopped without reporting             | Look for `step_failed` in the request's `events`. The sweep retries the request once its 30-minute lease expires |
+| `/session` returns `410`                                      | The token is from an earlier dispatch, or the request is no longer in build | Use the token from the newest `session_ready` event, and check the request's `stage`                             |
+| `/session` returns `409`                                      | The token was already exchanged                                             | Each token works once. Report the attempt as failed, and the next tick dispatches a new session                  |
+| AI Gateway returns `403`                                      | The credential is used outside the request's branch                         | Use the gateway URL and token from `/session`, which belong to the request's branch                              |
+| The plan agent can't read production                          | The `planner` password changed, or the role has no grant on the table       | Test `PLANNER_DATABASE_URL` with `psql`. After a snapshot rollback, set a new password. Check the role's grants  |
+| A request stops as `over_budget`                              | The request used its token budget                                           | Raise `MAX_TOKENS_PER_REQUEST`, or send the request again with a narrower ask                                    |
+
+To see what a function did, query its logs:
+
+```bash filename="Terminal"
+neon logs query --since 30m --service-name neon-function/intake --project-id <orchestrator-project-id>
+```
 
 ## Add a live dashboard
 
