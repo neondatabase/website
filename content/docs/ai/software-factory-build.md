@@ -10,7 +10,7 @@ summary: >-
   starting version for you. The sandbox, chat tool, and code host plug in
   through small interfaces.
 enableTableOfContents: true
-updatedOn: '2026-12-04T15:09:21.595Z'
+updatedOn: '2026-12-04T16:42:08.276Z'
 ---
 
 In this tutorial, you build a software factory that turns requests into pull requests. The factory's ledger, orchestrator, intake endpoint, and plan agent run on Neon, and every request gets its own branch of production. Your sandbox, chat tool, and code host plug in through small interfaces, so you can use the ones your team already has.
@@ -181,6 +181,12 @@ export async function claimNext() {
        RETURNING *`,
       [MAX_ATTEMPTS],
     );
+    if (rows[0]) {
+      await client.query(`INSERT INTO events (work_item, kind, body) VALUES ($1, 'claimed', $2)`, [
+        rows[0].id,
+        { stage: rows[0].stage, attempt: rows[0].attempts },
+      ]);
+    }
     await client.query('COMMIT');
     return rows[0] ?? null;
   } catch (err) {
@@ -209,7 +215,8 @@ async function api(method: string, path: string, body?: unknown) {
     headers: { Authorization: `Bearer ${process.env.NEON_API_KEY}`, 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`Neon API ${method} ${path}: ${res.status} ${await res.text()}`);
+  // Errors end up in events, so keep response bodies out of them.
+  if (!res.ok) throw new Error(`Neon API ${method} ${path.split('?')[0]}: ${res.status}`);
   return res.status === 204 ? undefined : res.json();
 }
 
@@ -305,7 +312,19 @@ Add `--project-id <app-project-id>` to each CLI command. A side branch is the pa
 
 ## Run the tick
 
-The tick claims requests until it hits the cap or the queue is empty, and runs each request's next step. A step that throws leaves its claim in place: the lease expires, and the next tick tries again. `logEvent()` inserts a row into `events`, and `assertNotPaused()` throws if the kill switch is on.
+The tick claims requests until it hits the cap or the queue is empty, and runs each request's next step. A step that throws leaves its claim in place: the lease expires, and the next tick tries again.
+
+The excerpts below use a few one-query helpers:
+
+| Helper                              | What it does                                                                                   |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `logEvent(id, kind, body)`          | Inserts a row into `events`                                                                    |
+| `getItem(id)`, `update(id, fields)` | Reads or updates a row in `work_items`                                                         |
+| `advance(id, stage, fields)`        | Moves a request to `stage`, resets `attempts` to 0, and clears `claimed_until`                 |
+| `isPaused()`, `assertNotPaused()`   | Reads the `paused` row in `controls`. `assertNotPaused()` throws if the kill switch is on      |
+| `tokensUsed(id)`                    | Sums `usage.input_tokens` and `usage.output_tokens` across the request's `events`              |
+| `sessionToken(id, session)`         | Signs `<id>.<session>` with HMAC-SHA256 and `FACTORY_SECRET`. `verifySessionToken()` checks it |
+| `putArtifact(key, body)`            | Writes a plan, transcript, or schema diff to the `artifacts` bucket, shown below               |
 
 ```ts filename="src/orchestrator.ts"
 export async function tick() {
@@ -366,6 +385,21 @@ The other steps are shorter:
 - **Verify** stores the schema diff in Object Storage, posts it with the pull request URL, and sets `waiting_on = 'review'`.
 - **Ship** takes a production snapshot if the schema changed, merges the pull request through your code host, and sets `waiting_on = 'confirm'`.
 - **Measure** closes the request. See [Close the request](#close-the-request).
+
+Plans and schema diffs go to the `artifacts` bucket. On a deployed function, Neon injects S3-compatible credentials for the branch's buckets, so the AWS SDK needs no configuration:
+
+```ts filename="src/storage.ts"
+import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+
+const s3 = new S3Client({ forcePathStyle: true });
+
+export async function putArtifact(key: string, body: string) {
+  await s3.send(new PutObjectCommand({ Bucket: 'artifacts', Key: key, Body: body }));
+  return key;
+}
+```
+
+The plan step calls the `planner` function over HTTP. Authenticate that call with a bearer token derived from `FACTORY_SECRET`, such as an HMAC of a fixed string, and have the planner reject any other caller.
 
 `functionUrl()` builds the URL of another function on the same branch from variables Neon injects into every function:
 
@@ -432,9 +466,11 @@ import { Pool } from 'pg';
 
 const app = new Pool({ connectionString: process.env.PLANNER_DATABASE_URL, max: 2 });
 
+// Every failure, including a failed connection, goes back to the model as a tool result.
 async function readOnlyQuery(sql: string) {
-  const client = await app.connect();
+  let client;
   try {
+    client = await app.connect();
     await client.query('BEGIN READ ONLY');
     await client.query(`SET LOCAL statement_timeout = '5s'`);
     const res = await client.query(sql);
@@ -442,8 +478,10 @@ async function readOnlyQuery(sql: string) {
   } catch (err) {
     return `error: ${String(err)}`;
   } finally {
-    await client.query('ROLLBACK').catch(() => {});
-    client.release();
+    if (client) {
+      await client.query('ROLLBACK').catch(() => {});
+      client.release();
+    }
   }
 }
 
@@ -527,7 +565,7 @@ async function openSession(token: string) {
 }
 ```
 
-`/heartbeat` renews `claimed_until`. `/report` takes `{ "status": "pr_opened", "pr_url" }` or `{ "status": "failed" }`, plus an optional `usage` with `input_tokens` and `output_tokens`. On failure, the orchestrator restores the branch to its checkpoint and releases the claim, so the next tick retries on a clean branch.
+`/heartbeat` renews `claimed_until`. `/report` takes `{ "status": "pr_opened", "pr_url" }` or `{ "status": "failed" }`, plus an optional `usage` with `input_tokens` and `output_tokens`. On failure, the orchestrator restores the branch to its checkpoint, clears `checkpoint_at`, and releases the claim, so the next tick retries on a clean branch without restoring it a second time.
 
 Inside the sandbox, a small script trades the token, starts your coding agent with the returned values as environment variables, and reports the result:
 
@@ -632,7 +670,7 @@ neon link --project-id <orchestrator-project-id>
 neon deploy --env .env.deploy
 ```
 
-`neon deploy` prints each function's URL.
+`neon deploy` prints each function's URL. The first deploy stops with a branch settings conflict, because `neon.ts` sets a compute size that differs from the branch's current one. Run `neon deploy --env .env.deploy --update-existing` to apply it.
 
 ## Run a request
 

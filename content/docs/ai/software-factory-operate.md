@@ -9,7 +9,7 @@ summary: >-
   branch consumption API, and replay past requests against a new orchestrator
   version on a branch of the Lakebase Postgres ledger.
 enableTableOfContents: true
-updatedOn: '2026-12-04T15:09:21.595Z'
+updatedOn: '2026-12-04T16:42:08.276Z'
 ---
 
 This page covers running a software factory after you [build it](/docs/ai/software-factory-build): handling a single request by hand, rolling back production, measuring the factory, and testing changes to the orchestrator. The commands use the [Neon CLI](/docs/cli). Add `--project-id <app-project-id>` to each command that works on a request's branch.
@@ -71,13 +71,17 @@ neon snapshots list
 neon snapshots restore <snapshot-id> --target-branch production --finalize
 ```
 
-Without `--finalize`, the restore creates a branch you can check first, and `neon snapshots finalize` swaps it in. See [Database versioning](/docs/ai/ai-database-versioning). A finalized snapshot restore keeps production's connection string, protected status, and default status, but production gets a new branch ID. The previous branch is renamed `production (old)`, keeps every write since the snapshot, and is no longer protected. To roll back safely:
+Without `--finalize`, the restore creates a branch you can check first, and `neon snapshots finalize` swaps it in. See [Database versioning](/docs/ai/ai-database-versioning). A finalized snapshot restore keeps production's hostname, protected status, and default status, but production gets a new branch ID. The previous branch is renamed `production (old)`, keeps every write since the snapshot, and is no longer protected.
+
+Because production is protected, the restored branch also gets **new passwords for every Postgres role**, including the owner and the `planner` role. Every stored connection string for production stops working until you update it, including your app's. To roll back safely:
 
 1. [Pause the factory](#pause-the-factory), so no request branches from the old production.
 2. Restore the snapshot.
-3. Update `APP_PRODUCTION_BRANCH_ID` in the orchestrator's env file to the new branch ID, and run `neon deploy`. Until you do, the orchestrator creates request branches from `production (old)`.
-4. Delete `production (old)` once you've recovered anything you need from it, or [protect](/docs/guides/protected-branches) it. It holds production data without production's protection.
-5. Resume the factory.
+3. Get the owner's new connection string with `neon connection-string production`, and update it everywhere your app and deploy pipeline store it.
+4. Set a new password for the `planner` role with `ALTER ROLE planner WITH PASSWORD '...'`, and update `PLANNER_DATABASE_URL`.
+5. Update `APP_PRODUCTION_BRANCH_ID` in the orchestrator's env file to the new branch ID, and run `neon deploy`. Until you do, the orchestrator creates request branches from `production (old)`.
+6. Delete `production (old)` once you've recovered anything you need from it, or [protect](/docs/guides/protected-branches) it. It holds production data without production's protection.
+7. Resume the factory.
 
 ## Measure the factory
 
