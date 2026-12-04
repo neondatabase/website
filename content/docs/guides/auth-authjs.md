@@ -444,7 +444,7 @@ Note that if you are using the test email address (`onboarding@resend.dev`) to s
 
 ### Run a production build outside Vercel
 
-`npm run dev` works without extra settings. To serve a production build with `npm run build` and `npm run start` on a host other than Vercel or Cloudflare Pages, add `AUTH_TRUST_HOST=true` to your `.env` file. Set it only when your hosting platform or reverse proxy controls the `Host` header, so untrusted clients can't change it.
+`npm run dev` works without extra settings. To serve a production build with `npm run build` and `npm run start` on a host other than Vercel or Cloudflare Pages, add `AUTH_TRUST_HOST=true` to your `.env` file. Without it, the home page loads, but sign-in fails with a server configuration error and the server logs `UntrustedHost: Host must be trusted`. Set it only when your hosting platform or reverse proxy controls the `Host` header, so untrusted clients can't change it.
 
 ## Conclusion
 
