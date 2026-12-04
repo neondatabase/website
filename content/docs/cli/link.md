@@ -6,7 +6,7 @@ summary: >-
   directory to a Neon project, including interactive and non-interactive
   workflows for CI, scripts, and AI agents.
 enableTableOfContents: true
-updatedOn: '2026-10-09T12:00:08.310Z'
+updatedOn: '2026-12-02T16:19:06.690Z'
 redirectFrom:
   - /docs/reference/cli-link
 ---
@@ -78,7 +78,7 @@ Agents find the IDs with `neon orgs list --output json` and `neon projects list 
 
 ## The `.neon` context file
 
-`link` is a thin wrapper around [`set-context`](/docs/cli/set-context): both write to the same `.neon` file, so anything `link` can write, `set-context` can write too. `link` writes the file into the current working directory by default. If an existing `.neon` is found in any parent directory, that file is reused, so commands run from a subdirectory of a linked project still pick up the project's context. To pin the location explicitly, pass the global `--context-file <path>` option. See [Using a named context file](/docs/cli/set-context#using-a-named-context-file).
+`link` is a thin wrapper around [`set-context`](/docs/cli/set-context): both write the same `.neon` file format, so anything `link` can write, `set-context` can write too. `link` writes the file into the current working directory by default. If an existing `.neon` is found in any parent directory, that file is reused, so commands run from a subdirectory of a linked project still pick up the project's context. The exception is an [app nested in a linked directory](#nested-apps). To pin the location explicitly, pass the global `--context-file <path>` option. See [Using a named context file](/docs/cli/set-context#using-a-named-context-file).
 
 Example `.neon` file:
 
@@ -95,6 +95,24 @@ The first time a `.neon` file is created, the CLI adds `.neon` to `.gitignore` i
 <Admonition type="note">
 Neon does not save confidential information to the context file (for example, auth tokens). You can safely commit this file to your repository or share it with others.
 </Admonition>
+
+### Apps nested in a linked directory (#nested-apps)
+
+From Neon CLI 9.11.4, `neon link` links an app on its own when the app's directory sits inside a linked directory and has its own `package.json` and `neon.ts` (or `neon.mts`, `neon.js`, `neon.mjs`). It writes `.neon` and the pulled env vars into the app's directory, even from a subdirectory of the app, and leaves the parent's files unchanged:
+
+```text filename="Output"
+Linking this directory on its own: it has its own package.json and neon.ts. ../.neon in the parent folder stays as it is; pass --context-file ../.neon to relink that instead.
+```
+
+`neon link --clear`, `neon link --context-file ../.neon`, and `neon link --branch <name>` without `--org-id`, `--project-id`, or `--project-name` still act on the parent's `.neon`.
+
+Until the app has its own `.neon`, other commands that read the context, such as `neon branches list`, keep using the parent's `.neon` and print a warning:
+
+```text filename="Output"
+WARNING: Using ../.neon from a parent folder, but this directory has its own package.json and neon.ts. Run `neon link` in this directory to link it on its own.
+```
+
+A directory with a `package.json` but no `neon.ts`, such as a workspace package, keeps using and relinking the parent's `.neon` without a warning.
 
 ## Organization-scoped API keys
 
