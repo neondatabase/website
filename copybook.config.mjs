@@ -40,6 +40,6 @@ export default defineConfig({
     include: ['src/**/*.{js,jsx,mjs}', 'scripts/**/*.mjs', 'content/**/*.md'],
   },
   verify: ['copybook/**/*.verify.mjs'],
-  // The prompts' eval sets live in the Neon org on hosted Gauge.
+  // Eval sets sync to the hosted Gauge org the CLI is signed in to.
   gauge: { hosted: true },
 });

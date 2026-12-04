@@ -1,9 +1,10 @@
 // Every prompt the site shows, as an eval set on hosted Gauge, one per prompt id.
-// A new prompt in public/prompts needs an entry in `groups`.
+// A new prompt gets no eval until its id is added to `groups`.
 // See https://copybook.dev/docs/guides/gauge.
 import { defineEval } from '@copybook/cli';
 
-// Renaming or rewording this criterion starts a new criterion in every eval set.
+// Renaming this criterion gives it a new id in every eval set, and rewording it
+// starts a new revision of every eval set.
 const criteria = [
   {
     name: 'Prompt outcome',
@@ -138,7 +139,7 @@ export const gaugeEvals = groups.flatMap(({ ids, journey, tag }) =>
       models: ['claude-opus-5-5'],
       criteria,
       tags: [tag],
-      ...(journey ? { journey } : {}),
+      journey,
     })
   )
 );
