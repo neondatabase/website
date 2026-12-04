@@ -9,7 +9,7 @@ summary: >-
   and Object Storage for sealed history. Covers the durable-streams function template,
   database initialization, scheduled maintenance, and connecting an AI SDK chat UI.
 enableTableOfContents: true
-updatedOn: '2026-12-03T21:23:39.558Z'
+updatedOn: '2026-12-04T18:22:30.000Z'
 ---
 
 Most AI apps stream output over a single HTTP response. If the page refreshes or the connection drops, that response is gone, and so is everything it carried. The agent may still be running, but the browser has no way to reconnect and nothing to replay.
@@ -78,10 +78,10 @@ This writes `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` to `.env.local`.
 ## Add the template
 
 ```bash
-neon functions new durable-streams --slug durablestreams
+neon functions new durable-streams --slug durablestreams --install
 ```
 
-The CLI writes `functions/durablestreams/index.ts`, installs the pinned dependencies, and declares the function in `neon.ts`.
+The CLI writes `functions/durablestreams/index.ts`, installs the pinned dependencies, and declares the function in `neon.ts`. `--install` makes it install even when no terminal is attached, for example when a coding agent runs the command.
 
 ## Create an access token
 
