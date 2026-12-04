@@ -4,10 +4,10 @@ subtitle: Save an InstaBox snapshot and a Neon snapshot as one checkpoint before
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-04T15:31:20.457Z'
+updatedOn: '2026-12-04T16:02:33.370Z'
 ---
 
-In EY's [agentic AI survey](https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator) of senior leaders at companies that use AI agents, only 6% have a defined way to detect, halt, and roll back an incorrect action across most or all of their agents. Rolling back is hard, because an agent that works on a machine changes both: the files and data. To undo a task, you have to put them back to the same moment, because if you restore only the files, the code no longer matches the data.
+In EY's [agentic AI survey](https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator) of senior leaders at companies that use AI agents, only 6% have a defined way to detect, halt, and roll back an incorrect action across most or all of their agents. Rolling back is hard, because an agent that works on a machine changes both the files and the data. To undo a task, you have to put them back to the same moment. If you restore only the files, the code no longer matches the data.
 
 [InstaBox](https://instabox.sh) gives each agent a Linux machine that you can [snapshot](https://instabox.sh/docs/machines/snapshots) and restore in place, and Neon gives the database [snapshots](/docs/guides/backup-restore) that restore without changing its connection string. In this guide, you'll combine the two in a small CLI that:
 
