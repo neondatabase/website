@@ -170,7 +170,7 @@ When sharing the claim URL, inform your user that:
 - They'll need a Neon account to claim the project (they can create one during the claim process)
 - The link will expire at the time shown in the `expires_at` field
 - After claiming, they'll have full ownership of the project
-- Their app keeps working after the claim, because claiming doesn't change the database password. Since you created that password, they should [reset it](/docs/manage/roles#reset-a-password) after claiming and update `DATABASE_URL` with the new connection string
+- Their app keeps working after the claim, because claiming doesn't change the database password. You received that password when you created the project, so they should [reset it](/docs/manage/roles#reset-a-password) after claiming and update `DATABASE_URL` with the new connection string
 
 ## User claims the project
 
@@ -225,7 +225,7 @@ Without the `org_id` parameter, the project transfers to the user's personal acc
 ### Security considerations
 
 - **URL security**: Share claim URLs through secure channels as anyone with the URL can claim the project
-- **Password reset**: You know the project's database password because you created it. Instruct users to reset it immediately after claiming, then update their app's `DATABASE_URL`
+- **Password reset**: You have the project's database password from the create project response. Instruct users to reset it immediately after claiming, then update their app's `DATABASE_URL`
 - **Access revocation**: Once transferred, you lose all access to the project unless the new owner grants permissions
 
 ### Technical details
