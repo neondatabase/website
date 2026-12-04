@@ -9,7 +9,7 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-12-04T17:32:02.335Z'
+updatedOn: '2026-12-04T17:44:52.355Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
@@ -69,7 +69,7 @@ Dragging a column header to a new position creates a Postgres view named `<table
 
 To edit or delete existing rows, the table needs a primary key. You can add rows to any table. Views are read-only, and you can't edit generated columns or identity columns defined as `GENERATED ALWAYS`.
 
-Inline editing supports common built-in types and enums. You can't edit `json`, `bytea`, or array values, or extension types such as `vector`.
+Inline editing supports common built-in types. You can't edit `json`, `bytea`, or array values, or extension types such as `vector`.
 
 ### Edit cells
 
@@ -79,8 +79,6 @@ Inline editing supports common built-in types and enums. You can't edit `json`, 
 4. Click **Submit** to save your changes, or **Cancel** to discard them.
 
 Each staged cell is saved separately, so if one fails, the rest can still be saved. A cell fails with a conflict if someone else changed its value after you loaded it. The cells that didn't save stay staged so you can fix and resubmit them.
-
-Enum cells open a list of the type's values. Type to narrow the list, then press `Enter` to stage the value.
 
 `jsonb` cells open in a code editor. Edit the JSON, then press `Cmd/Ctrl + Enter` or click outside the editor to stage it, or press `Escape` to cancel. Nullable columns also have a **Set NULL** button. If the JSON isn't valid, the editor stays open and shows the error.
 
