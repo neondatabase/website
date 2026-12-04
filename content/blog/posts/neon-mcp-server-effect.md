@@ -1,0 +1,126 @@
+---
+title: 'We moved the Neon MCP server to Effect'
+description: >-
+  Moving the Neon MCP server to Effect v4 surfaced two critical OAuth bugs and
+  gave us clearer errors and better tests at no measurable compute cost.
+excerpt: >-
+  Effect is popping off among TypeScript developers. We moved the Neon MCP
+  server to Effect v4 to see what it would fix, improve and help us spot in a
+  production service.
+date: '2026-12-04T09:00:00'
+updatedOn: '2026-12-04T09:00:00'
+draft: true
+category: engineering
+categories:
+  - engineering
+authors:
+  - andre-landgraf
+cover:
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-mcp-server-effect/cover.png'
+  alt: >-
+    Blog cover on a dark charcoal-to-navy dotted background with the Neon logo,
+    the headline "We moved the Neon MCP server to Effect" on white bars and a
+    wireframe illustration of three stacked plates labeled "Effect.gen".
+isFeatured: false
+seo:
+  title: 'We moved the Neon MCP server to Effect - Neon'
+  description: >-
+    Moving the Neon MCP server to Effect v4 surfaced two critical OAuth bugs and
+    gave us clearer errors and better tests at no measurable compute cost.
+  keywords: []
+  noindex: false
+  ogTitle: 'We moved the Neon MCP server to Effect - Neon'
+  ogDescription: >-
+    Moving the Neon MCP server to Effect v4 surfaced two critical OAuth bugs and
+    gave us clearer errors and better tests at no measurable compute cost.
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-mcp-server-effect/social.png'
+---
+
+Effect is really popping off on X right now. Over the past few months, more and more of the people I follow for TypeScript and agent takes have started speaking highly of it.
+
+Dillon Mulroy ([@dillon_mulroy](https://x.com/dillon_mulroy)), who created the original [anti-slop](https://github.com/dmmulroy/anti-slop) lint rules for agent-written TypeScript, [wrote in September](https://x.com/dillon_mulroy/status/2094794450773934085) that he'll never start another TypeScript project without Effect. Matt Pocock ([@mattpocockuk](https://x.com/mattpocockuk)) had been skeptical of Effect for a long time. The same day, he [agreed with Dillon](https://x.com/mattpocockuk/status/2094856026470134082): "use Effect, not just TS" for backend code. When Effect v4 shipped a month later, Matt made the case for agents ([quoted in This Week in Effect](https://effect.website/blog/this-week-in-effect/138)):
+
+> Effect feels insanely good to use with agents: - Typed errors/dependencies power up your type checking - DI makes designing good codebases easy - Built-ins for EVERYTHING, no agent creativity required An outrageous advantage for any non-frontend TS code
+
+Rhys Sullivan ([@RhysSullivan](https://x.com/RhysSullivan)), who's building [Executor](https://github.com/UsefulSoftwareCo/executor) with Effect, [put it more bluntly](https://x.com/RhysSullivan/status/2109349584124449197): "basically every time i write typescript without effect i regret it and end up having to retcon that mistake".
+
+Dex Horthy ([@dexhorthy](https://x.com/dexhorthy)) and Kyle Mistele ([@0xblacklight](https://x.com/0xblacklight)), the founders of HumanLayer (now at [Factory](https://factory.com/news/humanlayer)), have been open-sourcing Effect-native building blocks for software factories, like the [Fold](https://github.com/humanlayer/fold) agent core. Kyle also maintains a [fork of Dillon's anti-slop rules](https://github.com/K-Mistele/anti-slop) with a whole section for Effect code. We vendored it into the Neon MCP server, so shout-out to both of them! And swyx ([@swyx](https://x.com/swyx)) put effect-ts first on his list of ["magic words for better backend"](https://x.com/swyx/status/2128495811449491895).
+
+We've been feeling the same pull at Neon. When Effect v4 shipped, we [announced `@neon/effect`](https://neon.com/blog/announcing-neon-effect), Effect bindings for our TypeScript SDK with typed errors, cancellable requests and Streams for paginated lists. The next step was to use Effect ourselves, so we moved the Neon MCP server onto Effect v4. In this post, I want to share what that move fixed, improved and helped us spot.
+
+## Why try Effect on a real project
+
+I was intrigued to try Effect on an actual big project. The [Neon MCP server](https://github.com/neondatabase/mcp-server-neon) ([mcp.neon.tech](https://mcp.neon.tech)) serves tens of thousands of daily active users and millions of tool calls. It's a big codebase and a service that keeps growing in scale. It also runs its own OAuth server, so a lot of its hard problems live in failure paths: timeouts, dropped connections, a token store that's down or a client that disconnects mid-request.
+
+So I wanted to find out whether Effect could make a production service more production ready and what we'd fix, improve or spot along the way.
+
+Opus 5.5 did most of the work. It sliced the migration into categories (tool calls, the MCP endpoint, the OAuth routes, the OAuth store, configuration and error types) and decided to leave some parts out at first. Not everything is on Effect yet. Some code is still Promise-based behind Effect wrappers, such as the OAuth store's database tables and a few third-party clients. I also didn't feel comfortable yet moving to Effect's own MCP server implementation; serving older MCP clients statelessly on it is still in an [open pull request](https://github.com/Effect-TS/effect/pull/10075). I'll come back to what that costs at the end, but first, the wins.
+
+## Server performance
+
+Performance is the category I was most curious about. As far as we can measure, moving onto Effect cost nothing in compute. We checked twice: after the first Effect slices shipped and again after the rest of the request path moved over. CPU per request stayed flat both times. Today it's about where it was in October, before any Effect code.
+
+We did cut CPU per tool call overnight during the migration, but that came from a plain TypeScript fix. While moving the tool pipeline, we found that our earlier upgrade to the MCP SDK v2 had us compiling every tool's input schema on every request. [#478](https://github.com/neondatabase/mcp-server-neon/pull/478) replaced that with a cache. Effect gets no credit for this one, though the migration work is where we found it.
+
+## Errors and observability
+
+I think this is where Effect paid off the most. Every Effect operation can carry its own span with `Effect.fn` or `Effect.withSpan`. The anti-slop Effect rules require one on service operations, so tracing came almost for free as the code moved. We provide Sentry as a layer and Effect failures reach it through one error reporter.
+
+The bigger change is that failures have names. A store method now says in its signature how it can fail:
+
+```ts
+// mcp/oauth/oauth-store.ts
+readonly findAuthorizationCode: (input: {
+  readonly code: string;
+}) => Effect.Effect<
+  Option.Option<AuthorizationCode>,
+  OAuthStoreUnavailable
+>;
+```
+
+Each route catches those tags in one place and decides which failures are the client's mistake and which are ours. Before, a failed store read or an upstream 5xx in the OAuth routes answered the right status code but only wrote a log line. Now they show up in Sentry as named errors like `OAuthStoreUnavailable` and `UpstreamOAuthFailed`. The same goes for tool calls: tool errors are tagged errors and rendering matches every tag, so adding a new error without handling it is a compile error ([#495](https://github.com/neondatabase/mcp-server-neon/pull/495)). With failures handled through tags, the server source also ended up with about a third as many `try` blocks per thousand lines.
+
+## Testing
+
+Effect's layers give us dependency injection, which made better tests possible. The OAuth route suites now build the same production layers the server runs with, against a real Postgres test database on Neon:
+
+```ts
+// mcp/__tests__/helpers/oauth-app.ts
+export const OAuthTestApp = Layer.mergeAll(OAuthRoutes, AppLayer);
+```
+
+When a test needs a different store, it swaps out that one service. Module mocks in our test suite fell from 87 to 26 while the test code grew by 60%. The integration suite more than doubled, from 275 to 560 tests. Test files that run against a real Neon Postgres database went from 8 to 29.
+
+Testing against the real store paid off right away. A test on the real store confirmed that authorization codes never expired (more on that below), something the mocked tests had hidden because they passed a `Date` where the real store returns a string. Of course, a real test database would have caught that in Promise code too, but I think layers made moving the suites cheap enough that we actually did it.
+
+## Finding bugs
+
+Here's what turned up, split into bugs Effect helped us find and fixes Effect made easy.
+
+### Found because of Effect
+
+| Severity | Title                                              | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                   | PRs                                                                                                                                                |
+| -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Critical | Failed OAuth store writes were reported as success | Keyv catches database errors on writes and returns `false`. The server never checked the result. With the OAuth database down, client registration answered 200 with credentials it never stored and a refresh could lose the rotated token pair while reporting success. The typed store contract promised a failure the implementation never produced.                                                                                                      | [#471](https://github.com/neondatabase/mcp-server-neon/pull/471) (found), [#474](https://github.com/neondatabase/mcp-server-neon/pull/474) (fixed) |
+| Critical | Authorization codes never expired                  | `/callback` stored each code with a 10-minute expiry, but the store returned it as a string. Comparing a string with a `Date` is always false. From our first OAuth release in April 2025 until the fix, a code could be exchanged for tokens at any age. Codes stayed single-use and bound to their client and redirect URI. Indirect link: it surfaced while we moved the OAuth storage onto Effect services and was confirmed by a test on the real store. | [#491](https://github.com/neondatabase/mcp-server-neon/pull/491), [#493](https://github.com/neondatabase/mcp-server-neon/pull/493)                 |
+
+### Fix made easy by Effect
+
+| Severity | Title                                                         | Description                                                                                                                                                                                                                                                                               | PRs                                                                                                                                     |
+| -------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Medium   | Cancellation reaches every request and reads retry            | A read-only tool that loses its connection to the Neon API now retries twice with jittered backoff while mutations are never resent. Cancelling a call interrupts its fiber, which aborts every upstream request in it, including the org lookup that manual signal threading had missed. | [#452](https://github.com/neondatabase/mcp-server-neon/pull/452), [neon-pkgs#1132](https://github.com/neondatabase/neon-pkgs/pull/1132) |
+| Medium   | A dropped connection during API-key checks signed clients out | When the Neon API dropped the connection while the server verified an API key, the server answered 401, which sends OAuth clients back through sign-in. The check now retries twice before giving up, through `Effect.retry` on a jittered `Schedule`.                                    | [#453](https://github.com/neondatabase/mcp-server-neon/pull/453)                                                                        |
+| Medium   | OAuth server failures never reached Sentry                    | A failed store read, an upstream 5xx or a bug in the OAuth routes answered the right status but only wrote a log line. Since the routes moved to Effect, each server failure reaches Sentry once as a named error such as `OAuthStoreUnavailable` or `UpstreamOAuthFailed`.               | [#471](https://github.com/neondatabase/mcp-server-neon/pull/471), [#473](https://github.com/neondatabase/mcp-server-neon/pull/473)      |
+| Minor    | Registration bodies are capped at 16 KiB                      | One `MaxBodySize` setting caps both `content-length` and streamed bodies on the register route. The Promise version of a similar limit needed a hand-written reader loop with a byte counter.                                                                                             | [#502](https://github.com/neondatabase/mcp-server-neon/pull/502)                                                                        |
+
+## What didn't go perfectly
+
+Not everything being on Effect is the biggest downside. Where Effect code calls Promise code, we need adapters. That boundary added complexity and some of the issues we had to fix came from it. Effect also interrupts a request when the client disconnects, which our Promise routes never did, so we had to mark token refresh and revocation as uninterruptible. On top of that comes the usual cost of any migration: bigger PRs, longer reviews, a slower integration suite (about 6.5 minutes in CI, up from about 1.3) and a few Effect defaults we had to override.
+
+## Are we all moving to Rust?
+
+I'm excited to dive deeper into Effect and curious where the next year takes us. Are we all going to move to Rust? Laravel just released [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust), Laravel reimagined in Rust and built with heavy use of agents, arguing that strict compilers and strong guardrails matter more when humans read less of the code. Or are we staying with TypeScript?
+
+I'm more and more convinced that if we stay with TypeScript, we'll stay with Effect. JavaScript to TypeScript to Effect looks like the obvious next step to me, because of what Effect gives agents (typed errors, declared dependencies and built-ins for retries, timeouts and cancellation) and because of what it helped us spot and fix in the Neon MCP server.
+
+Happy coding!
