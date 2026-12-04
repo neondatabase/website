@@ -229,7 +229,7 @@ By default, the integration sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for 
 
 ### Custom environment mappings
 
-Each Vercel custom environment should map to one Neon branch. If two or more Neon branches share the same custom environment, the integration can't tell which branch is current. It then stops updating that environment's variables and keeps the values already set in Vercel. Sync resumes once only one branch maps to the environment.
+Each Vercel custom environment should map to one Neon branch. If two or more Neon branches share the same custom environment, the integration can't tell which branch is current. It then stops updating the variables you selected for that environment and keeps their current values in Vercel. Object Storage variables you deselected are still removed. Sync resumes once only one branch maps to the environment.
 
 Production, Development, and Preview variables, and custom environments that map to one branch, keep syncing as usual.
 
