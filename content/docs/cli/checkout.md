@@ -6,7 +6,7 @@ summary: >-
   active branch in your local context, so subsequent commands target that
   branch without specifying `--branch` on every command.
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-11-30T23:43:04.215Z'
 redirectFrom:
   - /docs/reference/cli-checkout
 ---
@@ -25,7 +25,7 @@ The branch argument is optional. Run `neon checkout` with no branch in an intera
 
 <CliOptions command="checkout" />
 
-By default, `checkout` pulls environment variables into a `.env` file after checking out the branch; use `--no-env-pull` to skip this.
+By default, `checkout` pulls environment variables into a `.env` file after checking out the branch; use `--no-env-pull` to skip this. When `neon.ts` lists [`envFiles`](/docs/reference/neon-ts#envfiles), the pull writes each listed file instead, so every app in a monorepo gets the new branch's variables.
 
 Creating a branch from a [`neon.ts`](/docs/reference/neon-ts) policy evaluates that policy, resolving any `process.env` values it references (such as a function's secrets) from your environment. Pass `--env <file>` to load those values from `<file>` first, so they resolve during the checkout. Checking out an existing branch doesn't re-evaluate the policy, so `--env` is ignored there.
 

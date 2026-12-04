@@ -9,7 +9,7 @@ summary: >-
   --branch to pull from a specific branch, and --service to pull only selected
   services.
 enableTableOfContents: true
-updatedOn: '2026-11-27T01:32:36.472Z'
+updatedOn: '2026-11-30T23:43:04.133Z'
 ---
 
 The `env` command manages a branch's Neon environment variables locally. [`neon link`](/docs/cli/link) and [`neon checkout`](/docs/cli/checkout) pull env variables automatically by default.
@@ -48,6 +48,23 @@ Pull a specific branch into a specific file:
 
 ```bash
 neon env pull --branch preview --file .env.preview
+```
+
+In a monorepo, list each app's env file in [`envFiles`](/docs/reference/neon-ts#envfiles) in `neon.ts`, and `neon env pull` writes the same variables to all of them. `--file` still writes only the file it names, and `--service` and `--env` write the default file:
+
+```ts filename="neon.ts"
+export default defineConfig({
+  envFiles: ["apps/api/.env.local", "apps/web/.env.local"],
+});
+```
+
+```text filename="Output"
+Pulled 5 Neon variables into 2 files from branch feat (br-steep-math-aiu3vve7)
+  Files           apps/api/.env.local
+                  apps/web/.env.local
+  Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
 ```
 
 Pull only the variables for the services you name, ignoring `neon.ts`. Repeat `--service` or comma-separate the values (`postgres`, `auth`, `data-api`, `functions`, `object-storage`, `ai-gateway`, `realtime`):
