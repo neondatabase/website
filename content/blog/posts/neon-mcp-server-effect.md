@@ -50,7 +50,9 @@ We've been feeling the same pull at Neon. When Effect v4 shipped, we [announced 
 
 ## Why try Effect on a real project
 
-I was intrigued to try Effect on an actual big project. The [Neon MCP server](https://github.com/neondatabase/mcp-server-neon) ([mcp.neon.tech](https://mcp.neon.tech)) serves tens of thousands of daily active users and millions of tool calls. It's a big codebase and a service that keeps growing in scale. It also runs its own OAuth server, so a lot of its hard problems live in failure paths: timeouts, dropped connections, a token store that's down or a client that disconnects mid-request.
+I was intrigued to try Effect on an actual big project. The [Neon MCP server](https://github.com/neondatabase/mcp-server-neon) ([mcp.neon.tech](https://mcp.neon.tech)) serves tens of thousands of daily active users and millions of tool calls. It's a big codebase and a service that keeps growing in scale.
+
+It also runs its own OAuth server, which keeps every registered client and token in an OAuth store. What should client registration answer when that store is down? Until this migration, it answered 200 with credentials it never stored.
 
 So I wanted to find out whether Effect could make a production service more production ready and what we'd fix, improve or spot along the way.
 
@@ -115,12 +117,12 @@ Here's what turned up, split into bugs Effect helped us find and fixes Effect ma
 
 ## What didn't go perfectly
 
-Not everything being on Effect is the biggest downside. Where Effect code calls Promise code, we need adapters. That boundary added complexity and some of the issues we had to fix came from it. Effect also interrupts a request when the client disconnects, which our Promise routes never did, so we had to mark token refresh and revocation as uninterruptible. On top of that comes the usual cost of any migration: bigger PRs, longer reviews, a slower integration suite (about 6.5 minutes in CI, up from about 1.3) and a few Effect defaults we had to override.
+Not everything being on Effect is the biggest downside. Where Effect code calls Promise code, we need adapters, and for a while our Postgres connect retry ran an Effect schedule inside a Promise inside an Effect. Effect also interrupts a request when the client disconnects, which our Promise routes never did, so we had to mark token refresh and revocation as uninterruptible. Effect's HTTP server span records request headers and the full URL, so we turned it off and kept Sentry's request span, which leaves both out. Like any migration, it also meant bigger PRs, longer reviews and a slower integration suite (about 6.5 minutes in CI, up from about 1.3).
 
 ## Are we all moving to Rust?
 
 I'm excited to dive deeper into Effect and curious where the next year takes us. Are we all going to move to Rust? Laravel just released [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust), Laravel reimagined in Rust and built with heavy use of agents, arguing that strict compilers and strong guardrails matter more when humans read less of the code. Or are we staying with TypeScript?
 
-I'm more and more convinced that if we stay with TypeScript, we'll stay with Effect. JavaScript to TypeScript to Effect looks like the obvious next step to me, because of what Effect gives agents (typed errors, declared dependencies and built-ins for retries, timeouts and cancellation) and because of what it helped us spot and fix in the Neon MCP server.
+I'm more and more convinced that if we stay with TypeScript, we'll stay with Effect. JavaScript to TypeScript to Effect looks like the obvious next step to me, because of what Effect gives agents (typed errors, declared dependencies and built-ins for retries, timeouts and cancellation) and because it helped us find two critical OAuth bugs in the Neon MCP server.
 
 Happy coding!
