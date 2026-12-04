@@ -89,7 +89,7 @@ Below is an abbreviated example of the response. For brevity, this documentation
   },
   "connection_uris": [
     {
-      "connection_uri": "postgresql://neondb_owner:{password}@ep-cool-shape-123456.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+      "connection_uri": "postgresql://neondb_owner:{password}@ep-cool-shape-123456.us-east-1.aws.neon.tech/neondb?sslmode=require"
     }
   ],
   "branch": {},
@@ -231,6 +231,7 @@ Without the `org_id` parameter, the project transfers to the user's personal acc
 ### Technical details
 
 - **Connection strings**: The transfer doesn't change the database password, so the existing `DATABASE_URL` keeps working until the user resets the password
+- **Project quotas**: [Quotas](/docs/guides/consumption-limits) you set on the project carry over when the user claims it through the API. Claiming in the browser removes the `logical_size_bytes` and `data_transfer_bytes` quotas, and other quotas, such as `compute_time_seconds`, carry over. The new owner can change any quota after the claim
 - **Organization transfers**: Users must be members of the target organization
 - **Organization ID format**: `org-[descriptive-term]-[numeric-id]` (for example, `org-cool-breeze-12345678`)
 - **Vercel organization limitation**: Projects cannot be claimed into Vercel organizations
@@ -243,7 +244,7 @@ Without the `org_id` parameter, the project transfers to the user's personal acc
 - **Demo environments** - Create ready-to-use demo databases that prospects can claim
 - **Team environments** - Provision project databases for team members to claim into their organization
 
-For a working implementation, try [Claimable Neon](/claimable-neon). Agents fetch [`auth.md`](https://neon.com/auth.md), receive project-scoped credentials, and hand a claim link to a human. The registration response provides the project expiration time. Unlike the transfer request flow on this page, claiming a Claimable Neon project revokes its database password, so the app needs a new `DATABASE_URL` after the claim. See the [Claimable Neon reference](/docs/reference/claimable-neon) for CLI commands.
+For a working implementation, try [Claimable Neon](/claimable-neon). Agents fetch [`auth.md`](https://neon.com/auth.md), receive project-scoped credentials, and hand a claim link to a human. The registration response provides the project expiration time. Unlike the transfer request flow on this page, starting a claim on a Claimable Neon project revokes its database password, so the app needs a new `DATABASE_URL` even if the claim isn't completed. See the [Claimable Neon reference](/docs/reference/claimable-neon) for CLI commands.
 
 ## Troubleshooting
 
