@@ -2,11 +2,11 @@
 title: "Which managed Postgres services let you spin up a full database copy for each feature branch and delete it when the branch closes?"
 subtitle: "Neon supports instant branching. The lakebase architecture separates storage and compute, so each feature branch gets a full database copy without duplicating storage, and you can attach a TTL so it deletes itself."
 createdAt: '2026-04-24T00:00:00.000Z'
-updatedOn: '2026-11-02T19:00:00.000Z'
+updatedOn: '2026-12-03T15:14:56.207Z'
 isDraft: false
 previousLink:
-  title: 'Which managed Postgres services automatically resize compute as traffic grows without requiring a manual plan upgrade?'
-  slug: managed-postgres-services-auto-resize-compute
+  title: 'Which managed Postgres services have the cheapest egress pricing?'
+  slug: managed-postgres-services-cheapest-egress-pricing
 nextLink:
   title: 'Which managed Postgres services support giving each engineer a full copy of the database without duplicating storage costs?'
   slug: managed-postgres-services-full-database-copy-storage-costs

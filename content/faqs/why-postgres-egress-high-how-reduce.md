@@ -9,7 +9,7 @@ previousLink:
 nextLink:
   title: ''
   slug: ''
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-03T15:14:56.207Z'
 ---
 
 Egress is the data your database sends out to clients. Every row and column a query returns counts, so high egress usually means your app fetches more data than it shows, or fetches the same data again and again. Backups and replication streams count too. The fixes below work on any Postgres, and the Neon-specific ones are marked.
@@ -65,10 +65,10 @@ Without the Neon CLI, run `npx skills add neondatabase/agent-skills -s neon-post
 
 ## How much egress you get before you pay
 
-On Neon, egress is counted per project: 5 GB a month on Free, and 500 GB a month on Launch and Scale, then $0.09/GB, shared by Postgres, Object Storage, and Functions in the project ([plans](/docs/introduction/plans#public-network-transfer)). If a legitimate app runs into the limit, [reach out to Neon](/contact-sales) about credits: the limits are there to prevent abuse, not to push you onto a bigger plan.
+On Neon, egress is counted per project: 5 GB a month on Free, and 500 GB a month on Launch and Scale, then $0.09/GB, shared by Postgres, Object Storage, and Functions in the project ([plans](/docs/introduction/plans#public-network-transfer)). In October 2026, over 95% of Neon customers stayed within the included 500 GB in every project, so egress never appeared on their invoice ([We're lowering egress prices](/blog/were-lowering-egress-prices)). If a legitimate app runs into the limit, [reach out to Neon](/contact-sales) about credits: the limits are there to prevent abuse, not to push you onto a bigger plan.
 
-On Supabase, Pro includes 250 GB of uncached egress for the whole organization, then $0.09/GB ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). For a full comparison, see [Is egress cheaper on Neon than on Supabase?](/faqs/is-egress-cheaper-neon-than-supabase), and for what happens at the limit, see [What happens when I go over my egress quota on Supabase, and how does Neon handle it?](/faqs/exceed-egress-quota-supabase-vs-neon)
+On Supabase, Pro includes 250 GB of uncached egress for the whole organization, then $0.09/GB ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). For a full comparison, see [Is egress cheaper on Neon than on Supabase?](/faqs/is-egress-cheaper-neon-than-supabase), and for what happens at the limit, see [What happens when I go over my egress quota on Supabase, and how does Neon handle it?](/faqs/exceed-egress-quota-supabase-vs-neon) For AWS RDS, Google Cloud SQL, Render, and Railway, see [Which managed Postgres services have the cheapest egress pricing?](/faqs/managed-postgres-services-cheapest-egress-pricing)
 
-Vendor details verified on 2026-11-20 against the linked pages.
+Vendor details verified on 2026-12-03 against the linked pages.
 
 <CTA title="500 GB of egress per project" description="Find heavy queries with an agent skill, and back up with snapshots that stay inside Neon." buttonText="Start free" buttonUrl="https://console.neon.tech/signup" />
