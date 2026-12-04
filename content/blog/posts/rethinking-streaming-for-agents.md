@@ -218,7 +218,7 @@ Repo: [https://github.com/samwillis/neon-durable-chat-demo](https://github.com/s
 
 ## How to get started
 
-The fastest way to start is the Function template [ADD LINK ONCE PR MERGES]:
+The fastest way to start is the [Function template](/functions/templates/durable-streams):
 
 ```bash
 neon functions new durable-streams
@@ -259,6 +259,6 @@ Add resumable agent output to this app using Durable Streams on Neon.
 
 You can also wire things up yourself. Start here:
 
-- **The package** [ADD LINK ONCE PR MERGES]: the README covers installation and configuration.
+- **[The package](https://github.com/neondatabase/neon-pkgs/tree/main/packages/durable-streams)**: the README covers installation and configuration.
 - [The Durable Chat demo](https://github.com/samwillis/neon-durable-chat-demo): a complete chat app on Neon Functions, with the Vercel AI SDK transport, Neon AI Gateway, and conversations that survive refreshes and move across devices. [Try it live](https://br-frosty-sunset-bgioxtua-chat.compute.c-9.eu-central-1.aws.neon.tech/).
 - [Durable Streams protocol](https://durablestreams.com) (Electric docs): the HTTP protocol from Electric, client libraries, and the [Vercel AI SDK](https://durablestreams.com/vercel-ai-sdk) and [TanStack AI](https://durablestreams.com/tanstack-ai) integrations.
