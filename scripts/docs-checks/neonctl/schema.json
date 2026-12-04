@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.12.4",
+  "neonctlVersion": "9.13.0",
   "binaries": [
     "neonctl",
     "neon"
