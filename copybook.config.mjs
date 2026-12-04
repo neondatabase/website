@@ -39,4 +39,7 @@ export default defineConfig({
     exclude: ['**/*.test.*', '**/__tests__/**'],
     include: ['src/**/*.{js,jsx,mjs}', 'scripts/**/*.mjs', 'content/**/*.md'],
   },
+  verify: ['copybook/**/*.verify.mjs'],
+  // The prompts' eval sets live in the Neon org on hosted Gauge.
+  gauge: { hosted: true },
 });
