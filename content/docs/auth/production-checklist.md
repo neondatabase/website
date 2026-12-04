@@ -30,7 +30,7 @@ Complete these steps before taking your application to production with Managed B
 </CheckItem>
 
 <CheckItem title="4. Configure OAuth credentials (if using OAuth)" href="/docs/auth/guides/setup-oauth#production-setup">
-  Set up your own OAuth apps (Google, GitHub, Vercel, Microsoft, Apple, or Discord). Google is the only provider with shared development credentials, so replace those with your own before launch.
+  Set up your own OAuth apps (Google, GitHub, Vercel, Microsoft, Apple, or Discord). Shared Google credentials are for development only ([details](/docs/auth/guides/setup-oauth#development-mode)). Replace them with your own before launch.
 </CheckItem>
 
 <CheckItem title="5. Enable email verification (recommended)" href="/docs/auth/guides/email-verification">
