@@ -10,12 +10,12 @@ summary: >-
   through a per-request AI Gateway credential, artifacts go to Object Storage,
   and Realtime streams progress to a dashboard.
 enableTableOfContents: true
-updatedOn: '2026-12-02T23:02:58.965Z'
+updatedOn: '2026-12-04T15:09:21.595Z'
 ---
 
 A software factory is an agent pipeline that works like a production line. A teammate asks for a change, an agent posts a plan, another agent writes the code and opens a pull request, and an engineer reviews and merges it. Several requests are on the line at once, and every one goes through the same stages in the same order. People stay in charge at two points: they approve the plan, and they review the pull request.
 
-This page explains how a factory fits together and which Neon service each part uses. To build one step by step, see [Build a software factory](/docs/ai/software-factory-build). For how the Neon team runs its own factories, read [Building a software factory on Neon](/blog/building-a-software-factory-on-neon).
+This page explains how a factory fits together, which Neon service each part uses, and what it costs. To build one, see [Build a software factory](/docs/ai/software-factory-build). To run one day to day, see [Operate a software factory](/docs/ai/software-factory-operate). For how the Neon team runs its own factories, read [Building a software factory on Neon](/blog/building-a-software-factory-on-neon).
 
 ## How a request moves through the factory
 
@@ -30,6 +30,27 @@ Every request goes through six stages:
 
 A reply in the thread moves a request on. "Approve" continues to the next stage, "stop" cancels it, and any other reply sends it back with new instructions: a reply to the plan replans it, and a reply to the review sends it back to build.
 
+The orchestrator tracks this as a `stage` on each request, plus a `waiting_on` value while a person needs to act:
+
+```mermaid
+stateDiagram-v2
+  [*] --> intake: request received
+  intake --> plan: accepted
+  plan --> plan: feedback, replan
+  plan --> build: approve
+  build --> build: agent failed, restore checkpoint
+  build --> verify: pull request opened
+  verify --> build: feedback
+  verify --> ship: approve
+  ship --> measure: snapshot, merge
+  measure --> done: confirmed, clean up
+  build --> stopped: out of attempts
+  done --> [*]
+  stopped --> [*]
+```
+
+A "stop" reply moves a request to `stopped` from any stage, and the orchestrator cleans up its branches.
+
 ## The parts and the Neon services behind them
 
 A factory has five parts. The orchestrator is plain code that decides what happens next. Agents do the work inside a stage, but they never decide which stage comes next.
@@ -37,7 +58,7 @@ A factory has five parts. The orchestrator is plain code that decides what happe
 | Part                 | What it does                                                                            | Neon service                                                                                                                                                                                                  |
 | -------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ledger               | Records every request and every decision, so the factory survives crashes and redeploys | Lakebase Postgres in the orchestrator's own project: a `work_items` table and an append-only `events` table                                                                                                   |
-| Orchestrator         | Claims the next request, enforces limits, and starts the next step                      | A [Neon Function](/docs/compute/functions/overview) invoked by a [schedule trigger](/docs/compute/functions/triggers/schedule)                                                                                |
+| Orchestrator         | Claims the next request, enforces limits, and starts the next step                      | A [Neon Function](/docs/compute/functions/overview) that runs after every write to the ledger, plus a [schedule trigger](/docs/compute/functions/triggers/schedule) that sweeps for expired leases            |
 | Intake               | Accepts requests and replies from your chat tool, issue tracker, or alert router        | A Neon Function with an HTTP endpoint                                                                                                                                                                         |
 | Agents               | Plan and build. Each agent works on one request at a time                               | Model calls go through [AI Gateway](/docs/ai-gateway/overview). The plan agent can run as a Neon Function. The build agent runs in your sandbox                                                               |
 | App database         | Holds production. Every request gets its own copy                                       | A second project with a [protected](/docs/guides/protected-branches) production branch and one [branch](/docs/concepts/branch-your-backend) per request, with an [expiration](/docs/guides/branch-expiration) |
@@ -45,6 +66,25 @@ A factory has five parts. The orchestrator is plain code that decides what happe
 | Dashboard (optional) | Shows every request's stage as it changes                                               | [Realtime](/docs/realtime/overview) live queries over the ledger                                                                                                                                              |
 
 Keep the orchestrator and the app in separate projects. The orchestrator's project holds the factory's own state, and the app's project holds production, which only your deploy pipeline writes to.
+
+```mermaid
+flowchart TB
+  src[Chat, issues, alerts] -->|requests and replies| intake
+  subgraph orch [Orchestrator project]
+    cron[schedule trigger] -->|sweep| tick[tick function]
+    intake[intake function] -->|runs| tick
+    tick --> ledger[(work_items and events)]
+    tick --> planner[planner function]
+  end
+  tick -->|session token| sandbox[Your sandbox]
+  sandbox -->|POST /session| intake
+  tick -->|Neon API| work
+  sandbox -->|branch connection string| work
+  sandbox -->|model calls| gw[AI Gateway]
+  subgraph app [App project]
+    prod[(production, protected)] -.->|branch| work[(work/req-42)]
+  end
+```
 
 ## Why every request gets a branch of production
 
@@ -73,11 +113,11 @@ The session exchange keeps secrets out of the runner's dispatch payload, which m
 
 Coding agents that speak the OpenAI or Anthropic APIs can run entirely on the request's AI Gateway credential. Point the agent's base URL at the gateway and pass the token as its API key. See [AI Gateway authentication](/docs/ai-gateway/authentication) for the endpoints.
 
-## Guardrails
+## Guardrails and safety
 
 A prompt that says "don't spend too much" isn't a limit. The factory enforces its rules in code and in Neon configuration:
 
-- **Caps.** The orchestrator limits how many requests run at once and how many attempts a stage gets. A request that runs out of attempts stops for a person to look at.
+- **Caps.** The orchestrator limits how many requests run at once, how many attempts a stage gets, and how many model tokens a request can use. A request that hits a cap stops for a person to look at.
 - **A kill switch.** A row in a `controls` table pauses the factory. The orchestrator checks it before every message, agent start, and merge.
 - **A decision log.** Every decision is a row in `events` with its inputs. A trigger rejects updates and deletes, so the log stays append-only even for the database owner.
 - **Expirations.** Request branches, snapshots, and AI Gateway credentials all have an expiration, so anything left behind cleans itself up.
@@ -85,23 +125,42 @@ A prompt that says "don't spend too much" isn't a limit. The factory enforces it
   - The orchestrator uses a [project-scoped API key](/docs/manage/api-keys) for the app project. It can't read other projects or create new ones, but it can change anything inside the app project, so protect production.
   - The plan agent reads production through a Postgres role you create with SQL and grant only the tables it needs. Roles created in the Console or API belong to `neon_superuser` and can read everything, so they don't limit an agent. Through the [Neon MCP Server](/docs/ai/neon-mcp-server), use read-only mode with `roleName` set to that role.
   - A build agent gets its own request's branch and AI Gateway credential, and nothing else.
+- **Approvals from approvers only.** Check who sent a reply before it moves a request on. Your intake adapter knows the author's identity in the chat tool or code host, so pass it in and compare it with a list of approvers.
+- **Untrusted requests.** Requests come from chat threads, issues, and alerts, and their text reaches agents that hold credentials. Treat the text as untrusted input. The limits above contain the damage: the plan agent can only read the tables it was granted, a build agent can only change its own branch, and nothing reaches production without a person's approval and your deploy pipeline.
+- **Previews behind a login.** A preview deployment runs on a branch with real production data, so keep previews behind your team's login.
+- **A one-time session token.** The runner's dispatch payload carries a session token, which some sandboxes show in their logs. The token can be exchanged once, only for the latest dispatch, and only while the request is in build, so start the sandbox right away and treat its logs as internal.
+
+## Cost and limits
+
+A factory's cost comes from a few places, and each one has a setting that keeps it down. For current rates, see [Plans](/docs/introduction/plans).
+
+| Cost                 | What drives it                                                                                                                                                                                                 | How to keep it down                                                                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Orchestrator compute | Every tick queries the ledger, and a compute [scales to zero](/docs/introduction/scale-to-zero) only after 5 idle minutes. A tick every minute keeps the compute running all the time, about 730 hours a month | Run the tick after each write to the ledger, keep the schedule trigger as a 15-minute sweep, and size the orchestrator's compute at 0.25 CU                                     |
+| Request branches     | Branch-hours for every open request, compute while an agent works, and storage for the data a request changes                                                                                                  | Expire every branch, give request branches a small compute that can scale up for a backfill, and delete branches when requests close. A branch waiting on review scales to zero |
+| Snapshots            | A manual snapshot of production is a full copy of the branch                                                                                                                                                   | Give every snapshot an expiration                                                                                                                                               |
+| History window       | Restores to a checkpoint need the app project's [history window](/docs/postgres/backup-restore/history-window) to cover the build. History is billed on the root branch, production                            | Keep the window as long as your longest build attempt                                                                                                                           |
+| Model calls          | AI Gateway tokens, paid from [prepaid credits](/docs/ai-gateway/prepaid-credits)                                                                                                                               | Record each request's token usage in `events`, and check it against a per-request budget before every dispatch                                                                  |
+| Functions            | Invocations and capacity hours. An account can run 100 function invocations at once                                                                                                                            | Run the tick on writes, not every minute, and cap how many requests run at once                                                                                                 |
+
+To check what each request used, query the [branch consumption API](/docs/guides/consumption-metrics#branch-metrics) for its branch. See [Operate a software factory](/docs/ai/software-factory-operate#measure-the-factory).
 
 ## What to know before you build
 
 - **Trigger deliveries can repeat.** Neon retries schedule triggers and can deliver the same tick more than once. Take a Postgres advisory lock and claim work with `FOR UPDATE SKIP LOCKED`, so a duplicate tick finds nothing to do. See [Function Triggers](/docs/compute/functions/triggers/overview#delivery-and-retries).
 - **The orchestrator doesn't run agents itself.** A tick dispatches work and returns. Functions shut down when idle and `waitUntil` is capped at 15 minutes, so long-running agents belong in their own function call or in a sandbox. See [Runtime limits](/docs/compute/functions/reference/runtime-limits).
 - **A restore resets the branch's expiration.** After a restore, the expiration is measured again from the restore time.
-- **Side branches block cleanup order.** A restore's side branch becomes the parent of the request's branch. Delete the request's branch first, then its side branches, newest first.
+- **Side branches block cleanup order.** When you restore a branch to its own checkpoint, the side branch becomes the parent of the request's branch. Delete the request's branch first, then its side branches, newest first.
 - **An AI Gateway credential covers descendants.** A credential works on the branch it was created on and on branches created from it. It returns `403` on production.
 - **Token counts outlive the branch.** The [branch consumption API](/docs/guides/consumption-metrics#branch-metrics) reports each branch's AI Gateway tokens within minutes, and still returns them after the branch is deleted. It reports token counts, not cost or a per-model breakdown.
-- **A branch of the orchestrator keeps its secrets.** A branch inherits the deployed functions with their environment variables, including the Neon API key. Inherited triggers start disabled. To test a new orchestrator version on a branch, redeploy the branch without the key first. See [Build a software factory](/docs/ai/software-factory-build#test-a-new-orchestrator-version-on-a-branch).
+- **A branch of the orchestrator keeps its secrets.** A branch inherits the deployed functions with their environment variables, including the Neon API key. Inherited triggers start disabled. To test a new orchestrator version on a branch, redeploy the branch without the key first. See [Operate a software factory](/docs/ai/software-factory-operate#test-a-new-orchestrator-version-on-a-branch).
 
 ## Frequently asked questions
 
 <Faq>
 
 <FaqItem question="Do I need a workflow framework to run a software factory?">
-No. A `tick()` function on a schedule trigger, with an advisory lock and a claim query, is enough to run the factory. A workflow framework that keeps its state in Postgres also works, as long as code decides the next step and not a model. See [Build a durable workflow on Neon Functions](/guides/durable-workflow-on-neon-functions) for one option.
+No. A `tick()` function with an advisory lock and a claim query is enough to run the factory. A workflow framework that keeps its state in Postgres also works, as long as code decides the next step and not a model. See [Build a durable workflow on Neon Functions](/guides/durable-workflow-on-neon-functions) for one option.
 </FaqItem>
 
 <FaqItem question="Can the build agent run on Neon Functions?">

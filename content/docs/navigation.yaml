@@ -1354,6 +1354,8 @@
               items:
                 - title: Build a software factory
                   slug: ai/software-factory-build
+                - title: Operate a software factory
+                  slug: ai/software-factory-operate
             - title: Neon API Reference
               slug: reference/api
         - section: Agent frameworks
