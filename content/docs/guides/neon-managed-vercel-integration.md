@@ -17,7 +17,7 @@ summary: >-
 redirectFrom:
   - /docs/guides/vercel-previews-integration
 enableTableOfContents: true
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-04T13:07:54.836Z'
 ---
 
 <InfoBlock>
