@@ -123,7 +123,7 @@ Wait a minute before you send a test email. Until then, requests can reach the p
 
 ## Test the agent end to end
 
-From your own email account, send a question to the receiving address with a small CSV attached, such as which plan fits a team of 8. After few seconds, you'd get an answer in the same email thread. If you reply to it, the agent reads the whole thread before it answers again.
+From your own email account, send a question to the receiving address with a small CSV attached, such as which plan fits a team of 8. After a few seconds, you'd get an answer in the same email thread. If you reply to it, the agent reads the whole thread before it answers again.
 
 The thread is in Postgres:
 
