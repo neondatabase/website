@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/branching-intro
-updatedOn: '2026-11-29T23:19:20.702Z'
+updatedOn: '2026-12-02T23:02:58.965Z'
 ---
 
 A **branch** is an isolated copy of your whole Neon backend. Like a Git branch, you create it from an existing branch and make changes freely on that child branch, without affecting the original.
@@ -27,7 +27,7 @@ A branch gives you a full backend to work against, so you can make changes witho
 - **Preview environments.** Create one branch for each pull request or preview deployment, so reviewers see the change running against its own data, users, and buckets.
 - **Testing against production-like data.** Test migrations, destructive queries, and schema changes on a branch that starts from production-like data, then delete the branch.
 - **Isolated development.** Use one branch per developer or feature instead of sharing one staging backend.
-- **Temporary environments for CI and agents.** Create a branch for each CI run or AI-agent task, then delete it when the work is done.
+- **Temporary environments for CI and agents.** Create a branch for each CI run or AI-agent task, then delete it when the work is done. A [software factory](/docs/ai/software-factory) gives every request its own branch of production this way.
 
 ## What a branch includes
 

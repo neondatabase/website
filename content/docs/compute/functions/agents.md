@@ -6,7 +6,7 @@ summary: >-
   stream a response for minutes while the agent calls models and tools, with
   the Neon AI Gateway wired in automatically and Postgres next to your code.
 enableTableOfContents: true
-updatedOn: '2026-11-18T13:57:09.109Z'
+updatedOn: '2026-12-02T23:02:58.965Z'
 ---
 
 AI agents make several model and tool calls to answer a single request, then stream the result back. That work can run for minutes, but lambda-style serverless caps execution at roughly 10 to 60 seconds, so a multi-step tool loop or an image-generation run gets cut off mid-stream.
@@ -106,7 +106,7 @@ Call the function directly from the browser, not through your web app's backend.
 
 ## Run on a schedule
 
-An agent doesn't have to wait for a client call. A scheduled [Function Trigger](/docs/compute/functions/triggers/schedule) invokes the function on a cron schedule, so a summarization or cleanup agent runs on its own and fires even when the compute is scaled to zero.
+An agent doesn't have to wait for a client call. A scheduled [Function Trigger](/docs/compute/functions/triggers/schedule) invokes the function on a cron schedule, so a summarization or cleanup agent runs on its own and fires even when the compute is scaled to zero. A [software factory](/docs/ai/software-factory) uses the same pattern for its orchestrator: a scheduled tick claims the next request and hands it to an agent.
 
 ## Persist what matters
 
