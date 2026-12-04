@@ -8,11 +8,11 @@ summary: >-
   and Honeycomb, using HTTP or gRPC transport. Use this page when you need to
   forward connection counts, CPU, memory, replication lag, or Postgres log
   events to an external observability backend. Configuration requires only a
-  base OTLP endpoint URL and auth credentials. Neon automatically appends
-  signal-specific paths (/v1/metrics, /v1/logs) and collects data from all
-  computes in a project.
+  base OTLP endpoint URL and auth credentials. For HTTP, Neon automatically
+  appends signal-specific paths (/v1/metrics, /v1/logs) and collects data from
+  all computes in a project.
 enableTableOfContents: true
-updatedOn: '2026-11-13T14:28:33.000Z'
+updatedOn: '2026-12-02T15:31:14.817Z'
 ---
 
 <FeatureBetaProps feature_name="OpenTelemetry integration" />
@@ -165,10 +165,11 @@ You can enable either or both options based on your monitoring needs.
    - See [New Relic's endpoint documentation](https://docs.newrelic.com/docs/opentelemetry/best-practices/opentelemetry-otlp/#configure-endpoint-port-protocol) for other regions
 
    <Admonition type="note">
-   When you configure an OTLP endpoint URL in Neon, you should provide only the **base URL** of your collector or observability platform. The OpenTelemetry Collector automatically appends the correct signal-specific paths:
+   For the HTTP protocol, provide only the **base URL** of your collector or observability platform. Neon appends the signal-specific paths:
    - `/v1/metrics` for metrics
    - `/v1/logs` for logs
-   - `/v1/traces` for traces
+
+   For gRPC, Neon sends to the URL you enter as is.
 
    For example, if you enter:
 
@@ -176,7 +177,7 @@ You can enable either or both options based on your monitoring needs.
    https://dev-thanos-receive.example.com/api/v1/otlp
    ```
 
-   the Collector will send requests to:
+   Neon will send requests to:
 
    ```
    https://dev-thanos-receive.example.com/api/v1/otlp/v1/metrics
@@ -299,12 +300,11 @@ Additionally, if you are setting up the OpenTelemetry integration for a project 
   Exporting failed. Dropping data. {"error": "not retryable error: Permanent error: rpc error: code = Unimplemented desc = error exporting items, request to https://example.com/otlp/v1/metrics responded with HTTP Status Code 404"}
   ```
 
-  This usually means your observability platform is not accepting data on the signal-specific paths automatically appended by the OpenTelemetry Collector.
+  This usually means your observability platform is not accepting data on the signal-specific paths Neon appends to the base URL.
 
-  The Collector appends these suffixes to the base URL you configure:
+  For the HTTP protocol, Neon appends these suffixes to the base URL you configure:
   - `/v1/metrics` for metrics
   - `/v1/logs` for logs
-  - `/v1/traces` for traces
 
   **How to fix:**
   - Double-check that your platform supports OTLP ingestion on these paths.

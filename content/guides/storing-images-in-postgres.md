@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-10-12T00:00:00.000Z'
-updatedOn: '2026-10-20T15:27:03.000Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 Postgres can store images in a `bytea` column, which works well for a few small files like icons. As uploads grow, images make storage, queries, and backups bigger, so most apps keep them in object storage and save only a key in Postgres.
@@ -412,7 +412,7 @@ Every image a browser downloads counts as egress on both platforms. On Neon, eac
 |             | Neon                                                   | Supabase                                                                              |
 | :---------- | :----------------------------------------------------- | :------------------------------------------------------------------------------------ |
 | Free plan   | 5 GB per project                                       | 5 GB uncached and 5 GB cached per organization                                        |
-| Paid plan   | 500 GB per project, then $0.10/GB                      | 250 GB cached, then $0.03/GB, and 250 GB uncached, then $0.09/GB, per organization    |
+| Paid plan   | 500 GB per project, then $0.09/GB                      | 250 GB cached, then $0.03/GB, and 250 GB uncached, then $0.09/GB, per organization    |
 | Shared with | Postgres, Object Storage, and Functions in the project | Database, Auth, Storage, Edge Functions, Realtime, and Log Drains in the organization |
 
 The gap grows with every project you add. Take a team that runs several apps, or gives each large customer its own project, where each project serves 400 GB of images a month:

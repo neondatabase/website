@@ -10,7 +10,7 @@ summary: >-
   automatic retries, readiness polling, and auto-pagination built in. A raw
   1:1 layer exposes every endpoint and is generated from the Neon OpenAPI spec.
 enableTableOfContents: true
-updatedOn: '2026-11-27T10:44:55.897Z'
+updatedOn: '2026-12-04T00:02:11.026Z'
 ---
 
 <InfoBlock>
@@ -120,16 +120,18 @@ const { data } = await neon.projects.get({ projectId: "my-project" }, { throwOnE
 
 The error channel, and what `throwOnError` throws, is one hierarchy of `Error` subclasses, discriminated on `kind`:
 
-| kind         | Class                | Raised when                                                     |
-| ------------ | -------------------- | --------------------------------------------------------------- |
-| `api`        | `NeonApiError`       | Non-2xx response; carries `status`, `code`, `requestId`, `body` |
-| `not_found`  | `NeonNotFoundError`  | 404 (extends `NeonApiError`)                                    |
-| `auth`       | `NeonAuthError`      | 401 or 403                                                      |
-| `rate_limit` | `NeonRateLimitError` | 429, after retries                                              |
-| `operation`  | `NeonOperationError` | An awaited operation failed; carries `operationId`, `status`    |
-| `timeout`    | `NeonTimeoutError`   | A readiness or wait deadline was exceeded                       |
-| `network`    | `NeonNetworkError`   | Transport failure, no response received                         |
-| `client`     | `NeonError`          | SDK-side error, such as ambiguous connection-string selection   |
+| kind         | Class                | Raised when                                                              |
+| ------------ | -------------------- | ------------------------------------------------------------------------ |
+| `api`        | `NeonApiError`       | Non-2xx response; carries `status`, `code`, `requestId`, `cfRay`, `body` |
+| `not_found`  | `NeonNotFoundError`  | 404 (extends `NeonApiError`)                                             |
+| `auth`       | `NeonAuthError`      | 401 or 403                                                               |
+| `rate_limit` | `NeonRateLimitError` | 429, after retries                                                       |
+| `operation`  | `NeonOperationError` | An awaited operation failed; carries `operationId`, `status`             |
+| `timeout`    | `NeonTimeoutError`   | A readiness or wait deadline was exceeded                                |
+| `network`    | `NeonNetworkError`   | Transport failure, no response received                                  |
+| `client`     | `NeonError`          | SDK-side error, such as ambiguous connection-string selection            |
+
+`cfRay` is the Cloudflare Ray ID from the `CF-Ray` response header. A response that Cloudflare generates itself, such as a 524 timeout, never reaches Neon and has no `requestId`, so include `cfRay`, and `requestId` when present, when you [contact support](/docs/introduction/support).
 
 ```ts
 const { error } = await neon.branches.get({ projectId, branchId: "nope" });
@@ -174,6 +176,35 @@ const { connectionString } = data;
 ```
 
 On any other namespaced mutation, pass `{ waitForReadiness: true }` as the trailing options argument to poll before the call resolves. For raw API calls that return an `operations` array, use [`neon.operations.waitFor`](#neonoperations) instead.
+
+## Scripts that span many resources
+
+[Paginated lists](#lazy-auto-paginated-lists) make it easy to answer questions across your whole organization. This script prints the non-default branches that haven't been updated in 30 days:
+
+```ts
+import { createNeonClient } from "@neon/sdk";
+
+const neon = createNeonClient({
+  apiKey: process.env.NEON_API_KEY!,
+  orgId: process.env.NEON_ORG_ID,
+  throwOnError: true,
+});
+
+const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+const stale = [];
+
+for await (const project of neon.projects.list()) {
+  for await (const branch of neon.branches.list({ projectId: project.id })) {
+    if (!branch.default && Date.parse(branch.updated_at) < cutoff) {
+      stale.push({ project: project.name, branch: branch.name, updated_at: branch.updated_at });
+    }
+  }
+}
+
+console.log(JSON.stringify(stale, null, 2));
+```
+
+This is also a good pattern for AI agents. Instead of calling an [MCP tool](/docs/ai/neon-mcp-server) once per project and reading every response, the agent runs a script like this one and reads only its output.
 
 ## Namespaces
 

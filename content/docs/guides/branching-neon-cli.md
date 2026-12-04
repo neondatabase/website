@@ -10,7 +10,7 @@ summary: >-
   Console and API equivalents for these operations are covered on separate
   pages.
 enableTableOfContents: true
-updatedOn: '2026-11-10T14:13:57.000Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
 The examples in this guide demonstrate creating, viewing, and deleting branches using the Neon CLI. For other branch-related CLI commands, refer to the [Neon CLI branch commands](/docs/cli/branches). This guide also describes how to use the `--api-key` option to authenticate CLI branching commands from the command line.
@@ -123,7 +123,7 @@ Created At     2026-07-24T20:22:42Z
 
 ## Branching automation with the Neon CLI
 
-You can script branching operations with the Neon CLI and run them in your workflows or toolchains. To authenticate to Neon when running a CLI command, you can use an API key. For information about obtaining an API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+You can script branching operations with the Neon CLI and run them in your workflows or toolchains. To authenticate to Neon when running a CLI command, you can use an API key. For information about obtaining an API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 
 To use an API key, you can store it in an environment variable on your system. This prevents the key from being hardcoded into your automation scripts or exposed in another way. For example, you can add the following line to your shell's profile file (`.bashrc` or `.bash_profile` for bash shell):
 
@@ -240,6 +240,6 @@ ID    br-flat-forest-123456
 Name  production_restore_backup_2026-05-06
 ```
 
-For full details about the different restore options available with this command, see [Restoring using the CLI](/docs/introduction/branch-restore#how-to-use-instant-restore).
+For full details about the different restore options available with this command, see [Restoring using the CLI](/docs/postgres/backup-restore/branch-restore#how-to-use-instant-restore).
 
 <NeedHelp/>

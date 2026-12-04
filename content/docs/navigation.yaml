@@ -368,6 +368,8 @@
                   slug: extensions/pg_graphql
                 - title: pg_mooncake
                   slug: extensions/pg_mooncake
+                  tag: deprecated
+                  tagTheme: gray
                 - title: pg_partman
                   slug: extensions/pg_partman
                 - title: pg_prewarm
@@ -1651,6 +1653,8 @@
                   slug: guides/logical-replication-kafka-confluent
                 - title: Databricks
                   slug: guides/logical-replication-databricks
+                - title: DBConvert Streams
+                  slug: guides/logical-replication-dbconvert-streams
                 - title: Estuary
                   slug: guides/logical-replication-estuary-flow
                 - title: Fivetran
@@ -1782,6 +1786,8 @@
               slug: community/contribution-guide
             - title: Style guide
               slug: community/style-guide
+            - title: Glossary guidelines
+              slug: community/glossary-guide
             - title: Using Mermaid diagrams
               slug: community/mermaid-diagrams
             - title: Component guide

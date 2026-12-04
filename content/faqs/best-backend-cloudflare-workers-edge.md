@@ -2,7 +2,7 @@
 title: "What is the best backend for a Cloudflare Workers app or other edge runtime?"
 subtitle: "Neon connects to Cloudflare Workers through Hyperdrive or the Neon serverless driver over HTTP, exposes a PostgREST-compatible Data API for connectionless queries, and pools up to 10,000 client connections per compute."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-10-14T12:40:10.000Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a Discord, Telegram, or WhatsApp bot?'
@@ -50,5 +50,7 @@ Put your Neon project in the AWS region closest to where most of your Workers tr
 - **Supabase**: every project gets an auto-generated PostgREST API and a GraphQL API, both GA ([features](https://supabase.com/docs/guides/getting-started/features)). Neon doesn't offer GraphQL ([Neon Data API](/docs/data-api/overview)). Supavisor's pooled client limit scales with instance size, from 200 on Micro to 12,000 on 16XL, so a Worker fleet opening many short connections can require a larger instance for connections rather than CPU. Each resize usually takes under two minutes of downtime ([compute and disk](https://supabase.com/docs/guides/platform/compute-and-disk)). Neon's pooler accepts up to 10,000 client connections at any compute size. If Workers call PostgREST with the publishable key, every exposed table needs a correct RLS policy ([going into prod](https://supabase.com/docs/guides/deployment/going-into-prod)). The instance bills hourly whether or not the edge is sending traffic ([compute usage](https://supabase.com/docs/guides/platform/manage-your-usage/compute)).
 
 Vendor details verified on 2026-09-23 against the linked pages.
+
+If you're weighing Cloudflare D1 for a Workers app, [Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1) compares the two.
 
 <CTA title="Connect a Worker to Neon" description="Follow the Cloudflare Workers guide with Hyperdrive or the serverless driver." buttonText="Read the guide" buttonUrl="/docs/guides/cloudflare-workers" />
