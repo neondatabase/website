@@ -1,9 +1,9 @@
 ---
 title: Tour the Neon Console
-subtitle: 'Explore Neon''s core Postgres database features: the SQL Editor, branching, the Tables view, and Managed Better Auth'
+subtitle: 'Explore Neon''s core Postgres database features: the SQL Editor, branching, the Tables page, and Managed Better Auth'
 summary: >-
   The Neon Console tour walks you through querying with
-  the SQL Editor and AI assistant, editing rows in the Tables view, enabling
+  the SQL Editor and AI assistant, editing rows on the Tables page, enabling
   Managed Better Auth, and creating an isolated development branch with the Neon CLI.
   Choose this page to understand the object hierarchy (project, branch,
   database, compute) and how branching isolates schema and data from production
@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/cloud/getting-started
   - /docs/cloud/getting_started
   - /docs/get-started-with-neon/signing-up
-updatedOn: '2026-11-25T23:16:01.302Z'
+updatedOn: '2026-12-04T17:32:02.335Z'
 ---
 
 <InfoBlock>

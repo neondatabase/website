@@ -3,7 +3,7 @@ title: "Why does the Neon Console Tables page say it couldn't reach the database
 subtitle: 'Usually a cold-start, an ad-blocker, or an IP Allow misconfiguration. Walk through these in order.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-11-25T23:16:01.302Z'
+updatedOn: '2026-12-04T17:32:02.335Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -14,7 +14,7 @@ nextLink:
   slug: find-connection-details-neon-console
 ---
 
-When the **Tables** page shows "The browser couldn’t reach the database. Check your connection and try again.", the Console's request to your compute didn't complete. The most common causes, in order, are a compute that's still waking up from scale to zero, a browser extension blocking the request, an IP Allow list that doesn't include your current IP address, a DNS problem, and a transient backend error. Click **Retry** first, then work through the checks below. See [Tables page can't reach the database](/docs/connect/connection-errors#tables-page-cant-reach-the-database).
+When the **Tables** page shows `The browser couldn’t reach the database. Check your connection and try again.`, the Console's request to your compute didn't complete. The most common causes, in order, are a compute that's still waking up from scale to zero, a browser extension blocking the request, an IP Allow list that doesn't include your current IP address, a DNS problem, and a transient backend error. Click **Retry** first, then work through the checks below. See [Tables page can't reach the database](/docs/connect/connection-errors#tables-page-cant-reach-the-database).
 
 ## Common causes
 
@@ -38,7 +38,7 @@ Ad-blockers, privacy extensions, and corporate browser security tools sometimes 
 
 If you've configured an **IP Allow** list (Scale plan), the Tables page connects from the IP address you're browsing from, not from a Neon server. When that address isn't on the list, the request is rejected. Add your current IP address under your project's **Settings** > **Networking**.
 
-If you only need IP Allow on protected branches, enable **Restrict IP Access to protected branches only** so Console queries against development branches still work.
+If you only need IP Allow on protected branches, enable **Restrict IP access to protected branches only** so Console queries against development branches still work.
 
 See [Configure IP Allow](/docs/manage/projects#configure-ip-allow).
 

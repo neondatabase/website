@@ -9,12 +9,12 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-11-25T23:16:01.302Z'
+updatedOn: '2026-12-04T17:32:02.335Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
 
-To open it, select **Postgres database** > **Tables** in the sidebar. The page opens on the branch you have selected.
+To open it, select **Postgres database** > **Tables** in the sidebar. The page opens on the branch you have selected. To go back to the previous editor, turn off the **New editor** switch next to the **Tables** heading. You can turn it back on at any time.
 
 ![Tables page in the Neon Console](/docs/guides/tables-overview.png)
 
@@ -67,7 +67,9 @@ Dragging a column header to a new position creates a Postgres view named `<table
 
 ## Edit data
 
-To edit or delete existing rows, the table needs a primary key. You can add rows to any table. Views are read-only, and you can't edit generated columns, identity columns defined as `GENERATED ALWAYS`, or `json` and `bytea` columns. Editing cells isn't available on partitioned tables.
+To edit or delete existing rows, the table needs a primary key. You can add rows to any table. Views are read-only, and you can't edit generated columns or identity columns defined as `GENERATED ALWAYS`.
+
+Inline editing supports common built-in types and enums. You can't edit `json`, `bytea`, or array values, or extension types such as `vector`.
 
 ### Edit cells
 
@@ -78,7 +80,9 @@ To edit or delete existing rows, the table needs a primary key. You can add rows
 
 Each staged cell is saved separately, so if one fails, the rest can still be saved. A cell fails with a conflict if someone else changed its value after you loaded it. The cells that didn't save stay staged so you can fix and resubmit them.
 
-`jsonb` cells open in a code editor instead. Edit the JSON, then press `Cmd/Ctrl + Enter` or click outside the editor to stage it, or press `Escape` to cancel. Nullable columns also have a **Set NULL** button. If the JSON isn't valid, the editor stays open and shows the error.
+Enum cells open a list of the type's values. Type to narrow the list, then press `Enter` to stage the value.
+
+`jsonb` cells open in a code editor. Edit the JSON, then press `Cmd/Ctrl + Enter` or click outside the editor to stage it, or press `Escape` to cancel. Nullable columns also have a **Set NULL** button. If the JSON isn't valid, the editor stays open and shows the error.
 
 ### Add rows
 
@@ -133,7 +137,7 @@ With a table open, use the toolbar and the column headers:
 
 - **Table settings** (the gear icon) renames the table or moves it to another schema.
 - **Insert** > **Column** adds a column. Choose its name and data type, and whether it's **Not null**, **Primary key**, or **Unique**.
-- Each column header's menu has **Rename column**, **Change data type**, **Manage constraints**, and **Delete**. **Manage constraints** sets **Not null**, **Primary key**, and **Unique**. Some data types also offer **Auto increment**, or a **Default value** chosen from a list. Changing a column's data type converts its existing values and clears the column's default.
+- Each column header has a **More actions** button that opens the column's settings, where you can change the **Name** and data type, set **Not null**, **Primary key**, or **Unique**, set **Auto increment** or a **Default value** for some types, or select **Delete column**. Click **Save changes** to apply your edits. Changing a column's data type converts its existing values and clears the column's default.
 - **Manage** > **Constraints** adds check and foreign key constraints, including multi-column keys.
 - **Manage** > **Indexes** adds indexes. Indexes use B-tree by default, and only B-tree indexes can be unique.
 
@@ -169,4 +173,4 @@ When the **Tables** page can't load a table or the object list, it shows the err
 
 If the page reports that it can't reach your database, the cause is often a suspended compute that's starting up, a browser extension blocking the request, or an IP Allow list that doesn't include your address. See [Tables page connection errors](/docs/connect/connection-errors#tables-page-cant-reach-the-database) for these and other causes.
 
-If the issue continues and you're on a paid plan, [open a support ticket](https://console.neon.tech/app/projects?modal=support). Describe what you were doing when the error occurred, and include screenshots if you can. If you're on the Free plan, report the issue on [Discord](https://neon.com/discord).
+If the issue continues, see [Support](/docs/introduction/support) for the help options on your plan. Describe what you were doing when the error occurred, and include screenshots if you can.
