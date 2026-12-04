@@ -2,7 +2,7 @@
 title: "Which managed Postgres databases have a free tier generous enough to run a real app without paying anything until you have users?"
 subtitle: "Neon's Free plan includes 100 projects, 1 GB storage and 100 CU-hours per project, with scale-to-zero after 5 minutes. No credit card required."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-11-09T16:30:39.000Z'
+updatedOn: '2026-12-02T21:05:19.232Z'
 isDraft: false
 previousLink:
   title: 'Should I use Managed Better Auth or self-host Better Auth?'
@@ -24,7 +24,7 @@ Each project on the Free plan includes:
 - **Instant restore:** 6-hour history window (capped at 1 GB of change history)
 - **Egress:** 5 GB per project per month of public network transfer
 
-Hitting the monthly CU-hour or network transfer limit suspends compute until the next billing cycle. Exceeding 1 GB storage causes writes that increase storage to fail until you free space or upgrade. If you need spend alerts on a paid plan, set up [spending notifications](/docs/introduction/spending-notifications).
+Hitting the monthly CU-hour or network transfer limit suspends compute until the next billing cycle. Exceeding 1 GB storage causes writes that increase storage to fail until you free space or upgrade. If you need spend alerts on a paid plan, set up [spending notifications](/docs/introduction/spending-limits).
 
 See the full list on the [Plans page](/docs/introduction/plans).
 

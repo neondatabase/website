@@ -2,7 +2,7 @@
 title: "What Postgres services let you start free and scale to production without migrating to a different provider?"
 subtitle: "Neon's Free, Launch, and Scale plans run on the same lakebase architecture with the same connection strings. Upgrading raises limits and unlocks features without a data migration."
 createdAt: '2026-04-24T00:00:00.000Z'
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-02T21:05:19.232Z'
 isDraft: false
 previousLink:
   title: 'What Postgres services let you cap your maximum monthly spend while still getting autoscaling during traffic spikes?'
@@ -46,7 +46,7 @@ Common signals:
 - You want protected branches to guard production against accidental deletes and resets.
 
 <Admonition type="tip" title="Estimate before you upgrade">
-See [how usage is calculated](/docs/introduction/usage-calculations) to work out what your workload would cost on the Launch or Scale plan. After you upgrade, set up [spending notifications](/docs/introduction/spending-notifications) to get an email as your bill approaches a threshold.
+See [how usage is calculated](/docs/introduction/usage-calculations) to work out what your workload would cost on the Launch or Scale plan. After you upgrade, set up [spending notifications](/docs/introduction/spending-limits) to get an email as your bill approaches a threshold.
 </Admonition>
 
 ## How this compares to other Postgres providers

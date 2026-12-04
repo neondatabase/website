@@ -1259,8 +1259,8 @@
           slug: introduction/agent-plan
         - title: Manage billing
           slug: introduction/manage-billing
-        - title: Spending notifications
-          slug: introduction/spending-notifications
+        - title: Spending limits
+          slug: introduction/spending-limits
         - title: Monitor billing
           slug: introduction/monitor-usage
         - title: Usage and cost calculations
