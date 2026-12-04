@@ -33,7 +33,7 @@ Apps like ChatGPT and Claude do bring you back to your session after a refresh. 
 
 **[VIDEO CLIP PLACEHOLDER: the Durable Chat demo resuming a reply after a page refresh]**
 
-Right above is a clip from [Durable Chat](https://br-frosty-sunset-bgioxtua-chat.compute.c-9.eu-central-1.aws.neon.tech/), a demo that works differently. It's built on Durable Streams, so the agent's output is stored as it's written instead of living in the connection, and any tab or device can pick up the reply where it left off ([here's the code](https://github.com/samwillis/neon-durable-chat-demo).)
+Right above is a clip from [Durable Chat](https://br-frosty-sunset-bgioxtua-chat.compute.c-9.eu-central-1.aws.neon.tech/), a demo that works differently. It's built on [Durable Streams](https://durablestreams.com/), so the agent's output is stored as it's written instead of living in the connection, and any tab or device can pick up the reply where it left off ([here's the code](https://github.com/samwillis/neon-durable-chat-demo).)
 
 But let's not get ahead of ourselves.
 
