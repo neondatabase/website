@@ -1,5 +1,5 @@
 ---
-title: Store Resend webhook events in Postgres
+title: Store Resend webhook events in Lakebase Postgres
 subtitle: Deploy Resend's webhook ingester with its Neon route to keep every delivery, bounce, complaint, and inbound email in Lakebase Postgres on Neon
 summary: >-
   How to store Resend webhook events in Lakebase Postgres on Neon with the
@@ -14,7 +14,7 @@ updatedOn: '2026-12-04T09:46:54.558Z'
 
 To stop emailing addresses that bounce or mark your email as spam, your app needs to know which addresses they are. [Resend](https://resend.com) sends a [webhook](https://resend.com/docs/webhooks/introduction) for each of these outcomes, and for each email that is sent, delivered, or received.
 
-The [Resend webhook ingester](https://github.com/resend/resend-webhooks-ingester) is an open-source Next.js app that verifies each webhook and writes it to your database. Its `/neon` route writes to Postgres on Neon with the [Neon serverless driver](/docs/serverless/serverless-driver) over HTTP, which the ingester's README recommends for serverless hosts such as Vercel. With the events in Postgres, you can join email outcomes with your own users.
+The [Resend webhook ingester](https://github.com/resend/resend-webhooks-ingester) is an open-source Next.js app that verifies each webhook and writes it to your database. Its `/neon` route writes to Lakebase Postgres on Neon with the [Neon serverless driver](/docs/serverless/serverless-driver) over HTTP, which the ingester's README recommends for serverless hosts such as Vercel. With the events in Postgres, you can join email outcomes with your own users.
 
 ## Before you start
 
