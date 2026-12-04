@@ -6,7 +6,7 @@ summary: >-
   with an LLM judge, swap in a System One decision model on input-only token
   billing, or point Promptfoo at the gateway.
 enableTableOfContents: true
-updatedOn: '2026-12-04T12:16:30.911Z'
+updatedOn: '2026-12-04T17:13:05.001Z'
 ---
 
 An eval runs a **dataset** of test cases through a model-agnostic **runner**, then grades each output with a **scorer**. Because every model in the [model catalog](https://neon.com/ai-gateway#models) answers through the same credential, you can compare providers side by side by changing the `model` string.
@@ -46,9 +46,7 @@ The script below separates the three parts of an eval:
 
 1. **Dataset (`cases`):** three reasoning and code-review cases with expected answers and rubrics.
 2. **Scorer (`gradeWithLlmJudge`):** grades each candidate answer with a separate judge model (`gpt-6-1-sol`) using [structured output](/docs/ai-gateway/recipes/structured-output). Using a different model as the judge avoids having a model grade its own answers.
-3. **Runner (`runEval`):** executes every case across a fast, low-cost model (`gpt-6-luna`) and larger models (`claude-sonnet-5-5` and `gemini-3-8-flash`), recording accuracy, latency, and token usage.
-
-The judge schema asks for `reason` before `score` and `passed` so the model evaluates the rubric before committing to a verdict.
+3. **Runner (`runEval`):** executes every case across every model in the `models` array, collects scores, and prints a summary table.
 
 ```typescript shouldWrap
 import { neon } from '@neon/ai-sdk-provider';
@@ -190,9 +188,9 @@ The script prints a comparison table showing accuracy, latency, and token usage 
 
 Chat models acting as judges generate output tokens on every verdict and tend to cluster numeric scores loosely. Instead of prompting a chat model to grade answers, you can swap in a [System One decision model](/docs/ai-gateway/decisions).
 
-Neon AI Gateway serves `typesafeai-jev-1-14-0` (Jev 1.14) and `openjev-qwen35-4b` (OpenJev) on `/typesafe/v1/systemone`. Both bill on **input tokens only** and return calibrated scores and probabilities instead of generated text. Using `experimental_decide` in the AI SDK requires `ai@7.0.133` or later.
+Neon AI Gateway serves `typesafeai-jev-1-14-0` (Jev 1.14) and `openjev-qwen35-4b` (OpenJev) on `/typesafe/v1/systemone`. Both bill on **input tokens only** and return calibrated scores and probabilities instead of generated text.
 
-Send the question, expected answer, candidate answer, and rubric as `state`, then ask two questions: a `score` on an ordered criteria list and a `boolean` pass check. A `score` answer is a zero-indexed position on the criteria list, so divide by `2` for three criteria to normalize it to `0` through `1`. Compare the `boolean` probability against a threshold such as `0.5`.
+Send the question, expected answer, rubric, and candidate answer to the decision model, then ask for a score and a boolean pass/fail. The model returns a structured JSON object with a numeric score from 0 to 1 and a probability that the answer meets the rubric.
 
 ```typescript shouldWrap
 import { neon } from '@neon/ai-sdk-provider';
@@ -249,15 +247,11 @@ const verdict = await gradeWithSystemOne(
 console.log(verdict);
 ```
 
-Because `gradeWithSystemOne` matches the `Scorer` signature from [Compare models with an LLM judge](#compare-models-with-an-llm-judge), pass it to `runEval` to grade the full suite with System One:
-
-```typescript
-console.table(await runEval(models, gradeWithSystemOne));
-```
+You can then pass `gradeWithSystemOne` to the same `runEval` function above to compare models with a System One decision model instead of an LLM judge.
 
 ## Run with Promptfoo
 
-If you prefer a declarative eval runner or CI suite, point [Promptfoo](https://www.promptfoo.dev/) at Neon AI Gateway to compare catalog models side by side with one credential. Setting `defaultTest.options.provider` routes `llm-rubric` assertions to a separate judge model, and you can pair deterministic assertions like `icontains` with rubric checks on the same case.
+If you already have a Promptfoo setup, you can point it at Neon AI Gateway to run a multi-model eval suite. The config below runs the same two reasoning cases as above across three models and grades each answer with an LLM judge.
 
 ```yaml filename="promptfooconfig.yaml"
 prompts:
@@ -304,21 +298,18 @@ tests:
         value: 'Gives the exact order A (1:00), D (1:30), C (2:00), B (2:30).'
 ```
 
-Set `temperature: 1` on each provider, including the judge. Promptfoo sends `temperature: 0` by default, and these catalog models reject any temperature other than the default value.
+Reasoning models support only `temperature: 1`. Promptfoo sends `temperature: 0` by default, so keep `temperature: 1` on every model, including the judge, to avoid errors.
 
-Run it with your AI Gateway environment variables loaded:
+Run the eval with:
 
 ```bash
 npx promptfoo eval -c promptfooconfig.yaml
 ```
 
-Promptfoo resolves `{{ env.* }}` at config load time and opens a side-by-side matrix of pass rates, latency, and token counts when you run `npx promptfoo view`.
-
 ## Limits
 
 - **Rate limits:** Account-level input and output token limits apply across all models in a run. Keep concurrency low and run one model at a time on larger suites. See [Rate limits](/docs/ai-gateway/models#rate-limits).
 - **Retries on `429` and `503`:** Long eval sweeps can hit per-minute token limits or transient upstream errors. Add retry with exponential backoff so one rate-limit response doesn't abort the run. See [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback).
-- **Daily spend cap:** Large sweeps across many models and rubrics can reach the account-level daily spend cap (`429` / `REQUEST_LIMIT_EXCEEDED`). Estimate token usage on a small slice before running a full dataset.
 
 ## Next steps
 
