@@ -112,7 +112,7 @@ Created package.json.
 Installing @neon/config, @neon/env with npm…
 ```
 
-The command also creates a `.env.local` file in your project root with `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN`. You'll use these variables in your Python code to connect to Neon Postgres and the AI Gateway.
+The command also creates a `.env.local` file in your project root with `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN`. You'll use these variables in your Python code to connect to your Lakebase Postgres database and the AI Gateway.
 
 ## Build the durable agent
 
