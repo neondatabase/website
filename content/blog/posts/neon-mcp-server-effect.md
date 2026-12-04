@@ -7,8 +7,8 @@ excerpt: >-
   Effect is popping off among TypeScript developers. We moved the Neon MCP
   server to Effect v4 to see what it would fix, improve and help us spot in a
   production service.
-date: '2026-12-04T09:00:00'
-updatedOn: '2026-12-04T09:00:00'
+date: '2026-12-08T09:00:00'
+updatedOn: '2026-12-08T09:00:00'
 draft: true
 category: engineering
 categories:
@@ -56,17 +56,11 @@ It also runs its own OAuth server, which keeps every registered client and token
 
 So I wanted to find out whether Effect could make a production service more production ready and what we'd fix, improve or spot along the way.
 
-Opus 5.5 did most of the work. It sliced the migration into categories (tool calls, the MCP endpoint, the OAuth routes, the OAuth store, configuration and error types) and decided to leave some parts out at first. Not everything is on Effect yet. Some code is still Promise-based behind Effect wrappers, such as the OAuth store's database tables and a few third-party clients. I also didn't feel comfortable yet moving to Effect's own MCP server implementation; serving older MCP clients statelessly on it is still in an [open pull request](https://github.com/Effect-TS/effect/pull/10075). I'll come back to what that costs at the end, but first, the wins.
-
-## Server performance
-
-Performance is the category I was most curious about. As far as we can measure, moving onto Effect cost nothing in compute. We checked twice: after the first Effect slices shipped and again after the rest of the request path moved over. CPU per request stayed flat both times. Today it's about where it was in October, before any Effect code.
-
-We did cut CPU per tool call overnight during the migration, but that came from a plain TypeScript fix. While moving the tool pipeline, we found that our earlier upgrade to the MCP SDK v2 had us compiling every tool's input schema on every request. [#478](https://github.com/neondatabase/mcp-server-neon/pull/478) replaced that with a cache. Effect gets no credit for this one, though the migration work is where we found it.
+Opus 5.5 did most of the work. It sliced the migration into categories (tool calls, MCP endpoint, OAuth routes, OAuth store, configuration and error types) and decided to leave some parts out at first. Not everything is on Effect yet. Some code is still Promise-based behind Effect wrappers, such as the OAuth store's database tables and a few third-party clients. I also didn't feel comfortable yet moving to Effect's own MCP server implementation; serving older MCP clients statelessly on it is still in an [open pull request](https://github.com/Effect-TS/effect/pull/10075).
 
 ## Errors and observability
 
-I think this is where Effect paid off the most. Every Effect operation can carry its own span with `Effect.fn` or `Effect.withSpan`. The anti-slop Effect rules require one on service operations, so tracing came almost for free as the code moved. We provide Sentry as a layer and Effect failures reach it through one error reporter.
+Errors and observability is the category I was most curious about and I think it's where Effect paid off the most. Every Effect operation can carry its own span with `Effect.fn` or `Effect.withSpan`. The anti-slop Effect rules require one on service operations, so tracing came almost for free as the code moved. We provide Sentry as a layer and Effect failures reach it through one error reporter.
 
 The bigger change is that failures have names. A store method now says in its signature how it can fail:
 
@@ -80,7 +74,7 @@ readonly findAuthorizationCode: (input: {
 >;
 ```
 
-Each route catches those tags in one place and decides which failures are the client's mistake and which are ours. Before, a failed store read or an upstream 5xx in the OAuth routes answered the right status code but only wrote a log line. Now they show up in Sentry as named errors like `OAuthStoreUnavailable` and `UpstreamOAuthFailed`. The same goes for tool calls: tool errors are tagged errors and rendering matches every tag, so adding a new error without handling it is a compile error ([#495](https://github.com/neondatabase/mcp-server-neon/pull/495)). With failures handled through tags, the server source also ended up with about a third as many `try` blocks per thousand lines.
+Each route catches those named errors in one place and decides which failures are the client's mistake and which are ours. Before, a failed store read or an upstream 5xx in the OAuth routes answered the right status code but only wrote a log line. Now they show up in Sentry as named errors like `OAuthStoreUnavailable` and `UpstreamOAuthFailed`. The same goes for tool calls: tool errors are tagged errors and rendering matches every tag, so adding a new error without handling it is a compile error ([#495](https://github.com/neondatabase/mcp-server-neon/pull/495)). With failures handled through tags, the server source also ended up with about a third as many `try` blocks per thousand lines.
 
 ## Testing
 
@@ -91,9 +85,9 @@ Effect's layers give us dependency injection, which made better tests possible. 
 export const OAuthTestApp = Layer.mergeAll(OAuthRoutes, AppLayer);
 ```
 
-When a test needs a different store, it swaps out that one service. Module mocks in our test suite fell from 87 to 26 while the test code grew by 60%. The integration suite more than doubled, from 275 to 560 tests. Test files that run against a real Neon Postgres database went from 8 to 29.
+When a test needs a different store, it swaps out that one service. Module mocks in our test suite fell from 87 to 26 while the test code grew by 60%. The integration suite more than doubled, from 275 to 560 tests. Test files that run against a real Neon Postgres database went from 8 to 29. The trade-off is time: the integration suite now takes about 6.5 minutes in CI, up from about 1.3.
 
-Testing against the real store paid off right away. A test on the real store confirmed that authorization codes never expired (more on that below), something the mocked tests had hidden because they passed a `Date` where the real store returns a string. Of course, a real test database would have caught that in Promise code too, but I think layers made moving the suites cheap enough that we actually did it.
+Testing against the real store paid off right away. A test on the real store confirmed that authorization codes never expired, something the mocked tests had hidden because they passed a `Date` where the real store returns a string. Of course, a real test database would have caught that in Promise code too, but I think layers made moving the suites cheap enough that we actually did it.
 
 ## Finding bugs
 
@@ -115,9 +109,27 @@ Here's what turned up, split into bugs Effect helped us find and fixes Effect ma
 | Medium   | OAuth server failures never reached Sentry                    | A failed store read, an upstream 5xx or a bug in the OAuth routes answered the right status but only wrote a log line. Since the routes moved to Effect, each server failure reaches Sentry once as a named error such as `OAuthStoreUnavailable` or `UpstreamOAuthFailed`.               | [#471](https://github.com/neondatabase/mcp-server-neon/pull/471), [#473](https://github.com/neondatabase/mcp-server-neon/pull/473)      |
 | Minor    | Registration bodies are capped at 16 KiB                      | One `MaxBodySize` setting caps both `content-length` and streamed bodies on the register route. The Promise version of a similar limit needed a hand-written reader loop with a byte counter.                                                                                             | [#502](https://github.com/neondatabase/mcp-server-neon/pull/502)                                                                        |
 
+## Server performance
+
+As far as we can measure, moving onto Effect cost nothing in compute. We checked after the first Effect slices shipped and again after the rest of the request path moved over. CPU per request stayed flat both times. For a change this big, I think that's still a great result.
+
 ## What didn't go perfectly
 
-Not everything being on Effect is the biggest downside. Where Effect code calls Promise code, we need adapters, and for a while our Postgres connect retry ran an Effect schedule inside a Promise inside an Effect. Effect also interrupts a request when the client disconnects, which our Promise routes never did, so we had to mark token refresh and revocation as uninterruptible. Effect's HTTP server span records request headers and the full URL, so we turned it off and kept Sentry's request span, which leaves both out. Like any migration, it also meant bigger PRs, longer reviews and a slower integration suite (about 6.5 minutes in CI, up from about 1.3).
+### Promise code at the edges
+
+Not everything being on Effect is the biggest downside. Where Effect code calls Promise code, we need adapters and for a while our Postgres connect retry ran an Effect schedule inside a Promise inside an Effect. The adapters are also where typed errors leak. `@neon/effect` recognized SDK errors with `instanceof`, so an error thrown by a second copy of `@neon/sdk` skipped the mapping and became a defect, Effect's word for a crash, instead of a typed `NeonNotFoundError` ([neon-pkgs#1131](https://github.com/neondatabase/neon-pkgs/pull/1131)). If you wrap Promise code, test what its errors turn into on the Effect side.
+
+### Interruption by default
+
+Effect stops a request's work when the client disconnects, which our Promise routes never did. That's what you want for a tool call nobody is waiting for anymore. A token refresh or revocation that stops halfway is a problem, though: the refresh can lose the new token pair and the revocation can leave a refresh token behind. We had to mark those parts as uninterruptible ([#471](https://github.com/neondatabase/mcp-server-neon/pull/471), [#473](https://github.com/neondatabase/mcp-server-neon/pull/473)). Decide early which work has to finish once it starts.
+
+### Defaults to check
+
+A few Effect defaults didn't match how our server already worked. Without an error reporter, a failing handler answers an empty 500 and reports nothing, so we registered one that forwards to Sentry. Effect's HTTP server span records request headers and the full URL, so we turned it off and kept Sentry's request span, which leaves both out ([#443](https://github.com/neondatabase/mcp-server-neon/pull/443)). Effect's router also matches `/api/MCP` and `/api//mcp`, so we had to keep both answering 404 like before ([#453](https://github.com/neondatabase/mcp-server-neon/pull/453)). Read the defaults of every Effect module you adopt.
+
+### Caller mistakes counted as server failures
+
+`@neon/tools/effect` failed a tool's span for every `NeonClientError` and our tools threw that error class for the caller's own mistakes too, like `get_doc` for a page that doesn't exist. Tracing counted those as server failures, which inflated failure rates with what are really 4xx outcomes. We gave caller mistakes their own error class, which keeps the span ok ([neon-pkgs#1148](https://github.com/neondatabase/neon-pkgs/pull/1148)). With typed errors, decide early which failures are yours and which are the caller's.
 
 ## Are we all moving to Rust?
 
