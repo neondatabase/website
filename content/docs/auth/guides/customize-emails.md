@@ -11,7 +11,7 @@ summary: >-
   templates are not yet available; webhook-based delivery is the current
   customization path.
 enableTableOfContents: true
-updatedOn: '2026-11-27T14:33:00.634Z'
+updatedOn: '2026-12-04T09:46:54.558Z'
 ---
 
 Managed Better Auth sends verification codes, magic links, and password reset emails using its built-in email provider. By default, emails use shared Neon branding and your Neon project name as the main header. To make emails recognizable to users, update the Application Name in your [Auth settings](/docs/auth/production-checklist#application-name) to match your app’s public-facing name.
@@ -27,7 +27,7 @@ Managed Better Auth fires two events when it needs to send an email to a user:
 | `send.otp`        | A verification code needs delivery                 | Neon sends the code via its default email |
 | `send.magic_link` | A magic link or password reset link needs delivery | Neon sends the link via its default email |
 
-When you subscribe to either event, Managed Better Auth **skips its default email** and calls your webhook handler instead. Your handler receives the code or link in the payload and is responsible for sending it through Resend, [Loops](/docs/guides/loops), SendGrid, Postmark, or any email provider you choose.
+When you subscribe to either event, Managed Better Auth **skips its default email** and calls your webhook handler instead. Your handler receives the code or link in the payload and is responsible for sending it through [Resend](/docs/guides/resend), [Loops](/docs/guides/loops), SendGrid, Postmark, or any email provider you choose.
 
 See the [Webhooks reference](/docs/auth/guides/webhooks) for configuration, payload structure, signature verification, and retry behavior.
 
@@ -177,8 +177,10 @@ export async function POST(request: NextRequest) {
 
   const appName = context.project_name || 'My App';
 
+  let result;
+
   if (event_type === 'send.otp') {
-    await resend.emails.send({
+    result = await resend.emails.send({
       from: 'My App <auth@myapp.com>',
       to: user.email,
       subject: 'Your verification code',
@@ -187,7 +189,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (event_type === 'send.magic_link') {
-    await resend.emails.send({
+    result = await resend.emails.send({
       from: 'My App <auth@myapp.com>',
       to: user.email,
       subject: 'Your sign-in link',
@@ -195,10 +197,15 @@ export async function POST(request: NextRequest) {
     });
   }
 
+  // Resend returns errors instead of throwing them. Return 500 so Neon retries the delivery.
+  if (result?.error) {
+    return NextResponse.json({ error: result.error.message }, { status: 500 });
+  }
+
   return NextResponse.json({ success: true });
 }
 ```
 
-You can customize your emails to reflect your brand by adding your logo and using your brand colors in the HTML templates.
+You can customize your emails to reflect your brand by adding your logo and using your brand colors in the HTML templates. To write each email as a React component instead of an HTML string, see [Design emails with React Email](/guides/neon-auth-webhooks-nextjs#design-emails-with-react-email).
 
 <NeedHelp/>

@@ -1606,6 +1606,13 @@
                   slug: guides/typeorm
             - title: Email
               items:
+                - title: Resend
+                  slug: guides/resend
+                  items:
+                    - title: Send email with Resend
+                      slug: guides/resend
+                    - title: Store Resend webhook events
+                      slug: guides/resend-webhooks
                 - title: Loops
                   slug: guides/loops
                   items:

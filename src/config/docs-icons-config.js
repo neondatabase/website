@@ -536,6 +536,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/render.svg',
     darkIconPath: '/images/technology-logos/render-dark.svg',
   },
+  resend: {
+    name: 'resend',
+    lightIconPath: '/images/technology-logos/resend.svg',
+    darkIconPath: '/images/technology-logos/resend-dark.svg',
+  },
   ruby: {
     name: 'ruby',
     lightIconPath: '/images/technology-logos/ruby.svg',
