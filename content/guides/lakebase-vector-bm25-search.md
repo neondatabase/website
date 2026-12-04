@@ -128,10 +128,10 @@ Enable the `lakebase_vector` and `lakebase_text` extensions in your database. Th
 1. Open the [**SQL Editor**](/docs/get-started/query-with-neon-sql-editor) from the left sidebar in your Neon project dashboard.
 2. Run the following command to enable both extensions:
 
-```sql
-CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;
-CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;
-```
+   ```sql
+   CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;
+   CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;
+   ```
 
 You can also enable the extensions from your terminal using `neon psql`:
 
@@ -139,7 +139,7 @@ You can also enable the extensions from your terminal using `neon psql`:
 neon psql -- -c "CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE; CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;"
 ```
 
-[`neon psql`](/docs/cli/psql) uses your `DATABASE_URL` from `.env.local` to connect to the database and run the SQL command.
+[`neon psql`](/docs/cli/psql) connects to the project that `neon link` saved in your `.neon` file and runs the SQL command. It doesn't read `.env.local`.
 
 <Admonition type="note">
 The `CASCADE` keyword on `lakebase_vector` automatically installs the standard `pgvector` extension if it isn't already present, since `lakebase_vector` relies on standard `pgvector` data types.
