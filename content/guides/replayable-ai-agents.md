@@ -31,7 +31,7 @@ Making an agent replayable requires capturing two pieces of state at the moment 
 
 A [snapshot](/docs/reference/glossary#snapshot) in Neon is a read-only, point-in-time copy of a root branch's schema and data. A branch gives you an isolated environment with its own connection string. A snapshot is for versioning and recovery.
 
-When you call Neon's Restore API, you can restore a snapshot directly to your active branch. This in-place restore replaces the corrupted data while preserving the original database connection string. For an AI application, this means you don't need to restart or reconfigure the app after rolling back: the agent can resume execution against the restored database.
+When you call Neon's Restore API with `finalize_restore`, Neon restores the snapshot to a new branch and moves your active branch's compute and name to it. The restore replaces the corrupted data while preserving the original database connection string, and Neon keeps the previous branch. For an AI application, this means you don't need to restart or reconfigure the app after rolling back: the agent can resume execution against the restored database.
 
 By tying the agent's memory and the database snapshot together, you create a **checkpoint**. If the agent makes a destructive mistake, you can revert the database, load the `RunState` JSON, reject the bad decision, and let the agent choose a different path.
 
@@ -192,7 +192,7 @@ def _wait_for_operation(operation_id: str):
 ```
 
 <Admonition type="note" title="Branch IDs after restore">
-When `finalize_restore` is `True`, Neon preserves your connection string by moving the compute endpoint to the restored branch. The connection string stays stable, but the branch ID changes: the restored data lands on a new branch and the previous one is kept as `<branch_name> (old)`. That is why the helpers resolve the root branch ID on each call instead of reusing a static branch ID. See [Restore snapshot](/docs/reference/api/snapshots/restore-snapshot) in the Neon API reference for details.
+When `finalize_restore` is `True`, Neon preserves your connection string by moving the compute endpoint to the restored branch. The connection string stays stable, but the branch ID changes: the restored data lands on a new branch and the previous one is kept as `<branch_name> (old)`. If that name is already taken, for example after a second restore, Neon adds a number: `<branch_name> (old) (1)`. That is why the helpers resolve the root branch ID on each call instead of reusing a static branch ID. See [Restore snapshot](/docs/reference/api/snapshots/restore-snapshot) in the Neon API reference for details.
 </Admonition>
 
 ## Define the agent and tools
