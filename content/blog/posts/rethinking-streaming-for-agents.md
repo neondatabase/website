@@ -12,8 +12,8 @@ categories:
 authors:
   - sam-willis
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/cover.jpg
+  alt: Rethinking streaming for agents
 isFeatured: false
 seo:
   title: Rethinking streaming for agents - Neon
@@ -31,7 +31,10 @@ The HTTP response that carried the stream is gone, and so is everything that cam
 
 Apps like ChatGPT and Claude do bring you back to your session after a refresh. They can because they keep the session in their own storage, separate from the stream, and wrote the code that reconnects you to it. Most teams building agents have to write that machinery themselves, because the tool they stream with (a single HTTP response) was made for chat, and agent output has outgrown it.
 
-**[VIDEO CLIP PLACEHOLDER: the Durable Chat demo resuming a reply after a page refresh]**
+<video autoPlay muted loop playsInline width="708" height="406" aria-label="The Durable Chat demo keeps streaming a reply after a page refresh and continues the same chat on a laptop and a phone">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/durable-chat-demo.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/durable-chat-demo.mp4" type="video/mp4" />
+</video>
 
 Right above is a clip from [Durable Chat](https://br-frosty-sunset-bgioxtua-chat.compute.c-9.eu-central-1.aws.neon.tech/), a demo that works differently. It's built on [Durable Streams](https://durablestreams.com/), so the agent's output is stored as it's written instead of living in the connection, and any tab or device can pick up the reply where it left off ([here's the code](https://github.com/samwillis/neon-durable-chat-demo).)
 
@@ -72,7 +75,10 @@ Taken together, these mean an agent's stream is much more than a way to show pro
 
 So apps that take agents seriously store that output. Usually that means running two systems side by side: a stream that carries output to the browser, and a database that keeps it. Then there's the code that ties them together: saving each piece of output as it's produced, tracking how far each reader got, and replaying what a reader missed after it reconnects. Durable Streams puts transport and storage in one place. The stream itself is stored, ordered, and addressable, and anyone with permission can read it from wherever they left off.
 
-**[ADD diagram 1: streaming vs durable streams]**
+<video autoPlay muted loop playsInline width="708" height="388" aria-label="Streaming over one connection loses everything when the connection drops, while a durable stream lets a worker, laptop, reviewer agent and phone each read from their own offset">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/streaming-vs-durable-stream.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/streaming-vs-durable-stream.mp4" type="video/mp4" />
+</video>
 
 ## Durable Streams: an open protocol for agents
 
@@ -140,7 +146,10 @@ Specifically, a Durable Streams server needs four things:
 
 So, the Durable Streams server is a library that runs inside your own Neon project. You add it to a Function you already deploy and mount it on a route of your own API. You supply two hooks: `authenticate` checks who's calling, and `authorize` decides whether they can read or write a given stream. Stream data lives in your project's Postgres and bucket, next to the rest of your app's data, and you control access to it with the same auth your app already uses.
 
-**[ADD DIAGRAM architecture]**
+<video autoPlay muted loop playsInline width="708" height="457" aria-label="Architecture: writers and readers call your Neon Function, which stores data in Lakebase Postgres and Neon Object Storage, while Neon Realtime pushes live updates">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/architecture.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/architecture.mp4" type="video/mp4" />
+</video>
 
 A deeper dive of the different components:
 
@@ -152,7 +161,10 @@ Each append is one Postgres transaction. Inside it, the Function checks the call
 
 If every append stayed a Postgres row, the database would grow with every token every agent ever streamed. So history moves through two stages.
 
-**[ADD DIAGRAM one stream's history]**
+<video autoPlay muted loop playsInline width="708" height="183" aria-label="One stream's history: sealed chunks in Object Storage followed by a hot tail in Lakebase Postgres that receives new appends">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/stream-history.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/stream-history.mp4" type="video/mp4" />
+</video>
 
 New appends are hot: they're rows in Postgres. Once a stream's hot tail reaches 4 MiB, 8,192 appends, or an hour old, a maintenance job seals it:
 
@@ -161,7 +173,10 @@ New appends are hot: they're rows in Postgres. Once a stream's hot tail reaches 
 3. It downloads the object again and verifies every byte.
 4. In one Postgres transaction, it records where the object is and deletes the original rows.
 
-**[ADD DIAGRAM sealing a chunk]**
+<video autoPlay muted loop playsInline width="708" height="279" aria-label="Sealing a chunk: claim, upload, verify and publish, with reads falling back to Postgres rows if a worker crashes before publish">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/sealing-a-chunk.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/sealing-a-chunk.mp4" type="video/mp4" />
+</video>
 
 Postgres and Object Storage can't share a transaction, so the order of these steps is what makes it safe. Until step 4 commits, the rows are still in Postgres and reads keep using them. If the worker crashes, another one retries.
 
@@ -191,7 +206,10 @@ Turning those rows into a correct stream takes care in three places:
 
 The rule underneath all three: Realtime is the fast path, and Postgres and Object Storage are the source of truth. Whenever something doesn't line up, such as a dropped WebSocket, a reader too slow to keep up, or an unexpected row, the Function replays from stored history and then subscribes again.
 
-**[ADD DIAGRAM following a stream live]**
+<video autoPlay muted loop playsInline width="708" height="591" aria-label="Following a stream live: the reader catches up from durable history, subscribes to Realtime, checks history again, and receives only contiguous data">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/following-a-stream-live.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/following-a-stream-live.mp4" type="video/mp4" />
+</video>
 
 ### Retries and webhooks
 
