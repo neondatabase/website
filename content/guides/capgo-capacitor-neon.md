@@ -4,7 +4,7 @@ subtitle: 'Build a React and Capacitor todo app with email, password, and Google
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-10-26T00:00:00.000Z'
-updatedOn: '2026-10-26T21:29:26.493Z'
+updatedOn: '2026-12-03T18:26:29.455Z'
 ---
 
 Capacitor runs your web app inside a WebView on iOS and Android, where the [Managed Better Auth](/docs/auth/overview) browser SDK doesn't work well, because it depends on an HTTP-only session cookie and browser redirects.
@@ -19,7 +19,7 @@ In this guide, you'll build a React and Capacitor todo app for iOS and Android w
 
 ## Demo
 
-<Video sources={[{ src: '/guides/images/capgo-capacitor-neon/finished-app.mp4', type: 'video/mp4' }]} width={1674} height={1578} />
+<Video sources={[{ src: 'https://cdn.neonapi.io/public/guides/images/capgo-capacitor-neon/finished-app.mp4', type: 'video/mp4' }]} width={1674} height={1578} />
 
 ## Prerequisites
 
@@ -483,7 +483,7 @@ At this point, email and password sign-in works end to end, and the next step se
 
 ## Configure the Google sign-in redirect
 
-Google sign-in works during development without creating an OAuth app, because Managed Better Auth enables it with [shared credentials](/docs/auth/guides/setup-oauth#about-shared-credentials), so the only setup left is the redirect back into your app.
+Google sign-in works during development without creating an OAuth app, because Managed Better Auth enables it with [shared credentials](/docs/auth/guides/setup-oauth#about-shared-credentials), so the only setup left is the redirect back into your app. Shared credentials are for development only ([details](/docs/auth/guides/setup-oauth#development-mode)).
 
 Managed Better Auth only redirects to `http` or `https` URLs on a [trusted domain](/docs/auth/guides/configure-domains), so it rejects a custom scheme such as `com.example.neontodos://`. You have two ways to get back into the app:
 
@@ -602,11 +602,11 @@ To debug native code, open the project in Xcode or Android Studio with `npx cap 
 
 Create an account with email and password, add a few todos, then sign out and sign in with Google.
 
-![The todo list after signing in, running on an iOS simulator](/guides/images/capgo-capacitor-neon/todo-list-ios.png)
+![The todo list after signing in, running on an iOS simulator](https://cdn.neonapi.io/public/guides/images/capgo-capacitor-neon/todo-list-ios.png)
 
 Google shows Neon's name on the consent screen, since the shared credentials belong to Neon's OAuth app.
 
-![Google sign-in in the system browser, opened by the app on an iOS simulator](/guides/images/capgo-capacitor-neon/google-sign-in.png)
+![Google sign-in in the system browser, opened by the app on an iOS simulator](https://cdn.neonapi.io/public/guides/images/capgo-capacitor-neon/google-sign-in.png)
 
 If you close the app completely and open it again, you stay signed in, because `initialize()` restores the session the plugin stored in the Keychain or in app-private storage.
 

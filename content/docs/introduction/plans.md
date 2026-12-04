@@ -25,7 +25,7 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-11-24T16:48:31.962Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -52,7 +52,7 @@ For AI agent platforms that provision thousands of databases, Neon offers an **A
 | [Scale to zero](#scale-to-zero)                       | After 5 min                                                        | After 5 min, can be disabled               | Configurable (1 minute to always on)                                                              |
 | [Read replicas](#read-replicas)                       | 3/project                                                          | 6/branch                                   | 6/branch                                                                                          |
 | [Storage](#storage)                                   | 1 GB/project, 20 GB account total                                  | $0.35/GB-month                             | $0.35/GB-month                                                                                    |
-| [Public network transfer](#public-network-transfer)   | 5 GB per project included                                          | 500 GB per project included, then $0.10/GB | 500 GB per project included, then $0.10/GB                                                        |
+| [Public network transfer](#public-network-transfer)   | 5 GB per project included                                          | 500 GB per project included, then $0.09/GB | 500 GB per project included, then $0.09/GB                                                        |
 | [Monitoring](#monitoring)                             | 1 day                                                              | 3 days                                     | 14 days                                                                                           |
 | [Metrics/logs export](#metricslogs-export)            | Not available                                                      | Not available                              | ✅                                                                                                |
 | [Spending notifications](#spending-notifications)     | Not available                                                      | ✅                                         | ✅                                                                                                |
@@ -259,8 +259,8 @@ Public network transfer (egress) is the total volume of data sent over the publi
 Allowances per plan:
 
 - **Free**: 5 GB per project per month
-- **Launch**: 500 GB per project per month, then $0.10/GB
-- **Scale**: 500 GB per project per month, then $0.10/GB
+- **Launch**: 500 GB per project per month, then $0.09/GB
+- **Scale**: 500 GB per project per month, then $0.09/GB
 
 > On all plans, the network transfer allowance is per project and shared across all products in that project, including Postgres, [Object Storage](#object-storage), and [Functions](#functions).
 
@@ -295,7 +295,7 @@ Neon stores a change history to support point-in-time restore (instant restore).
 - **Launch**: Up to 7 days, billed at $0.20/GB-month
 - **Scale**: Up to 30 days, billed at $0.20/GB-month
 
-You can change your [history window](#history-window) to control how much change history you retain for **instant restore**. See [Instant restore](/docs/introduction/branch-restore) for how to use the feature.
+You can change your [history window](#history-window) to control how much change history you retain for **instant restore**. See [Instant restore](/docs/postgres/backup-restore/branch-restore) for how to use the feature.
 
 > The change history is a log of write operations in the form of Postgres [Write-Ahead Logs](/docs/reference/glossary#write-ahead-logging-wal).
 
@@ -311,7 +311,7 @@ The maximum history window per plan:
 
 > The history window defaults are 6 hours for Free plan projects and 1 day for paid plan projects.
 
-Shortening the history window can reduce [instant restore](#instant-restore) storage costs but limits how far back you can restore. See [History window](/docs/introduction/history-window) for configuration details and more information.
+Shortening the history window can reduce [instant restore](#instant-restore) storage costs but limits how far back you can restore. See [History window](/docs/postgres/backup-restore/history-window) for configuration details and more information.
 
 ### Snapshots
 
@@ -617,7 +617,7 @@ Each read replica is its own compute and contributes to CU-hours.
 </FaqItem>
 
 <FaqItem question="Do public network transfer limits reset each month?">
-Yes. Free includes 5 GB per project per month. Launch and Scale include 500 GB per project per month, then $0.10/GB.
+Yes. Free includes 5 GB per project per month. Launch and Scale include 500 GB per project per month, then $0.09/GB.
 </FaqItem>
 
 <FaqItem question="How is private network transfer billed?">

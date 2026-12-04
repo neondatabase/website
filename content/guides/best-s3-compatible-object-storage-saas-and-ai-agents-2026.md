@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-09-24T00:00:00.000Z'
-updatedOn: '2026-09-30T23:17:02.000Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 Every SaaS app ends up storing files: avatars, invoices, PDF exports, chat attachments. AI agents add even more of them, like generated images, scraped pages, and tool outputs. Naturally, you'd store those files in an S3-compatible bucket and reference each one from a Postgres row.
@@ -36,7 +36,7 @@ Let's quickly see how the five options compare on price before we go deeper:
 
 | Provider                 | Storage (per GB-month)                    | Requests                           | Egress (per GB)                                                                           | Free tier                                                               |
 | :----------------------- | :---------------------------------------- | :--------------------------------- | :---------------------------------------------------------------------------------------- | :---------------------------------------------------------------------- |
-| **Neon Object Storage**  | $0.023                                    | Free                               | **Per project**: 500 GB included, then $0.10                                              | 5 GB of storage and 5 GB of egress **per project**, up to 100 projects  |
+| **Neon Object Storage**  | $0.023                                    | Free                               | **Per project**: 500 GB included, then $0.09                                              | 5 GB of storage and 5 GB of egress **per project**, up to 100 projects  |
 | **Amazon S3 (Standard)** | $0.023 (first 50 TB)                      | $0.005/1K writes, $0.0004/1K reads | First 100 GB free, then $0.09                                                             | Up to $200 in credits for new accounts                                  |
 | **Cloudflare R2**        | $0.015                                    | $4.50/M Class A, $0.36/M Class B   | Free                                                                                      | 10 GB, 1M Class A, 10M Class B per month                                |
 | **Upstash Blob**         | $0.02                                     | $4.50/M advanced, $0.30/M simple   | First 1 TB free, then $0.02                                                               | 1 GB, 10K simple and 2K advanced ops, 10 GB egress                      |
@@ -95,10 +95,10 @@ On S3, the upload is a PUT request at $5 per million. On R2, it's a Class A oper
 
 #### How Neon bills storage and egress
 
-On the Launch and Scale plans, storage costs $0.023/GB-month. Egress comes out of the project's [public network transfer](/docs/introduction/plans#public-network-transfer) allowance: **500 GB per project per month**, then $0.10/GB. Note that:
+On the Launch and Scale plans, storage costs $0.023/GB-month. Egress comes out of the project's [public network transfer](/docs/introduction/plans#public-network-transfer) allowance: **500 GB per project per month**, then $0.09/GB. Note that:
 
 - **The allowance is per project** (not per organization): Every project you create gets its own 500 GB on Launch and Scale and 5 GB on the Free plan.
-- **The allowance is shared by everything inside the project**: Postgres query results, Object Storage downloads, and Functions responses all count toward the same 500 GB, so a project that serves 400 GB of files and 150 GB of query results pays for (400 + 150 − 500) × $0.10 = $5.00 of egress.
+- **The allowance is shared by everything inside the project**: Postgres query results, Object Storage downloads, and Functions responses all count toward the same 500 GB, so a project that serves 400 GB of files and 150 GB of query results pays for (400 + 150 − 500) × $0.09 = $4.50 of egress.
 - **Projects are cheap to create**: The Free and Launch plans allow up to 100 projects, and Scale allows 1,000 (more on request), with no per-project fee. Giving each app, large customer, or agent workload its own project gives each one its own 500 GB allowance.
 
 **Strengths:**
@@ -247,14 +247,14 @@ Take a SaaS app in one project with 100 GB of files, 500 GB of monthly egress, 1
 <summary>Curious how each total is calculated?</summary>
 
 - **Cloudflare R2:** storage is (100 GB − 10 GB free) × $0.015 = $1.35. The 1M uploads (Class A) and 10M reads (Class B) both fit inside the free 1M and 10M operations, and egress is free.
-- **Neon Object Storage:** storage is 100 GB × $0.023 = $2.30. Requests are free. Egress is (500 GB − 500 GB per-project allowance) × $0.10 = $0.
+- **Neon Object Storage:** storage is 100 GB × $0.023 = $2.30. Requests are free. Egress is (500 GB − 500 GB per-project allowance) × $0.09 = $0.
 - **Upstash Blob:** storage is 100 GB × $0.02 = $2.00. Requests are (1M advanced × $4.50/M) + (10M simple × $0.30/M) = $4.50 + $3.00 = $7.50. Egress is $0, because 500 GB is under the free 1 TB.
 - **Amazon S3:** storage is 100 GB × $0.023 = $2.30. Requests are (1,000K PUTs × $0.005/1K) + (10,000K GETs × $0.0004/1K) = $5.00 + $4.00 = $9.00. Egress is (500 GB − 100 GB free) × $0.09 = $36.00.
 - **Supabase Storage:** the Pro base fee is $25.00, and 100 GB of storage fits inside the included 100 GB. Egress is (500 GB − 250 GB uncached quota) × $0.09 = $22.50, because a fresh signed URL on each download misses the CDN cache.
 
 </details>
 
-Both of the cheapest totals sit right at a limit: R2's free operations and Neon's 500 GB per-project egress allowance. Past those limits, R2 starts charging per request while egress stays free, and Neon starts charging $0.10/GB for egress while requests stay free, however many calls your app or agents make.
+Both of the cheapest totals sit right at a limit: R2's free operations and Neon's 500 GB per-project egress allowance. Past those limits, R2 starts charging per request while egress stays free, and Neon starts charging $0.09/GB for egress while requests stay free, however many calls your app or agents make.
 
 ### Serving files from several projects
 
@@ -363,7 +363,7 @@ Supabase takes the longest here because its branches start with empty buckets. S
 
 <FaqItem question="Is Neon's egress allowance per project or per organization?">
 
-Per project. On the Launch and Scale plans, each project includes 500 GB of egress a month, then $0.10/GB, and everything in the project (Postgres, Object Storage, and Functions) shares that allowance.
+Per project. On the Launch and Scale plans, each project includes 500 GB of egress a month, then $0.09/GB, and everything in the project (Postgres, Object Storage, and Functions) shares that allowance.
 
 </FaqItem>
 

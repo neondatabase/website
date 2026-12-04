@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-gateway
-updatedOn: '2026-11-05T23:41:12.000Z'
+updatedOn: '2026-12-02T20:41:12.576Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -33,6 +33,8 @@ hideCopyPage: true
 
 Browse the full catalog below. Switch between the **Text**, **Image**, **Embeddings**, and **Decisions** tabs, filter by lab or open weights, sort any column, and click a model for a copy-paste quickstart. Chat and image models get AI SDK, Mastra, Python, TypeScript, and cURL; embedding models get Python, TypeScript, and cURL; System One decision models get AI SDK, TypeScript, Python, and cURL. The endpoint each snippet targets is baked into its base URL: `/v1` for chat completions and embeddings, `/openai/v1` for the Responses API (image generation), `/typesafe/v1/systemone` for decisions.
 
+The per-token prices in the catalog are each provider's published list prices. Neon passes them through with no markup. See [Pricing](/docs/ai-gateway/models#pricing).
+
 <AiGatewayModelIndex/>
 
 For full request paths and when to prefer each endpoint, see [Which endpoint to use](/docs/ai-gateway/models#which-endpoint-to-use). For embedding models (dimensions, normalization, and choosing a distance operator), see [Embeddings](/docs/ai-gateway/embeddings). For decision models (question types and answer shapes), see [Decisions](/docs/ai-gateway/decisions).
@@ -52,6 +54,8 @@ For full request paths and when to prefer each endpoint, see [Which endpoint to 
 <a href="/docs/ai-gateway/decisions" description="Ask yes/no, choice, and score questions about text and get back probabilities." icon="code">Decisions</a>
 
 <a href="/docs/ai-gateway/authentication" description="Understand how Neon credentials work with AI Gateway." icon="lock-landscape">Authentication</a>
+
+<a href="/docs/ai-gateway/data-retention" description="Where models run, and what Databricks and model providers retain." icon="lock-landscape">Data retention</a>
 
 </DetailIconCards>
 

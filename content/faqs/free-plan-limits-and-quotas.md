@@ -3,7 +3,7 @@ title: "What are the limits and quotas for Neon's Free plan?"
 subtitle: '100 projects, 10 branches each, 100 CU-hours per project, and 1 GB storage per project.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-03T15:14:56.207Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -52,8 +52,14 @@ None of these limits delete your data. Compute resumes when the next monthly win
 A suspended compute uses no CU-hours, but your data stays in storage. On the Free plan, it counts against the 1 GB cap. On paid plans, storage bills at $0.35/GB-month whether the compute is running or not.
 </Admonition>
 
+## What happens if a Free plan project goes over 5 GB of egress?
+
+You're never charged for it. Egress, the data a project sends over the public internet, is counted per project, and Postgres, [Object Storage](/docs/storage/overview), and [Neon Functions](/docs/compute/functions/overview) in that project share its 5 GB. When a project uses it up, all three are restricted and the project's compute is suspended until the next billing period or until you upgrade. Your other projects keep running on their own 5 GB, and no data is deleted ([plans](/docs/introduction/plans#public-network-transfer), [network transfer](/docs/introduction/network-transfer)).
+
+To get the project back sooner, upgrade to Launch, which includes 500 GB of egress per project per month, then $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). Launch has no monthly minimum. To find what's sending the data, often queries that return more rows than the app shows, or repeated `pg_dump` exports, see [Why is my Postgres egress so high, and how do I reduce it?](/faqs/why-postgres-egress-high-how-reduce) If a real app keeps hitting the limit, [reach out to Neon](/contact-sales) about credits.
+
 ## When to consider the Launch plan
 
-The Launch plan has no monthly minimum. You pay $0.106 per CU-hour and $0.35 per GB-month for what you use. It raises autoscaling to 16 CU (≈64 GB RAM), the history window to 7 days, manual snapshots to 100, and public network transfer to 500 GB per project per month. It also lets you disable scale to zero and adds protected branches and spending notifications. The project and branch allowances stay at 100 projects and 10 branches per project, and extra branches cost $1.50/branch-month. For an example bill, see [Usage-based cost examples](/docs/introduction/plans#usage-based-cost-examples) on the Plans page.
+The Launch plan has no monthly minimum. You pay $0.106 per CU-hour and $0.35 per GB-month for what you use. It raises autoscaling to 16 CU (≈64 GB RAM), the history window to 7 days, manual snapshots to 100, and public network transfer to 500 GB per project per month, then $0.09/GB. It also lets you disable scale to zero and adds protected branches and spending notifications. The project and branch allowances stay at 100 projects and 10 branches per project, and extra branches cost $1.50/branch-month. For an example bill, see [Usage-based cost examples](/docs/introduction/plans#usage-based-cost-examples) on the Plans page.
 
 <CTA title="See the full plan comparison" description="Compare Free, Launch, and Scale across compute, storage, branching, history, and support." buttonText="View plans" buttonUrl="/docs/introduction/plans" />

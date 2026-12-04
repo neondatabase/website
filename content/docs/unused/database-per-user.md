@@ -59,7 +59,7 @@ Now that we’ve reviewed your options, let’s focus on the design choice we re
 
 ![Project per user](/docs/guides/multitenancy/project_per_user.png)
 
-We recommend setting up one project per user, rather than, for example, using a branch per customer. A Neon [project](/docs/manage/overview) serves as the logical equivalent of an "instance" but without the management overhead. Here’s why we suggest this design:
+We recommend setting up one project per user, rather than, for example, using a branch per customer. A Neon [project](/docs/concepts/the-object-model) serves as the logical equivalent of an "instance" but without the management overhead. Here’s why we suggest this design:
 
 - **Straightforward scalability**  
   Instead of learning how to handle large Postgres databases, this model allows you to simply create a new project when a user joins—something that can be handled automatically via the Neon API. This approach is very cost-effective, as we’ll see below. Databases remain small, keeping management at the database level simple.
@@ -74,7 +74,7 @@ We recommend setting up one project per user, rather than, for example, using a 
   Each Neon project can be deployed in a specific region, making it easy to host customer data closer to their location.
 
 - **Per-customer PITR**  
-  Setting up a project per customer allows you to run [PITR on individual customers](/docs/guides/branch-restore) instantly, without risking disruption to your entire fleet.
+  Setting up a project per customer allows you to run [PITR on individual customers](/docs/postgres/backup-restore/branch-restore) instantly, without risking disruption to your entire fleet.
 
 ## Managing many projects
 
@@ -87,7 +87,7 @@ As you scale, following a project-per-user design means eventually managing thou
   New Neon projects are ready in milliseconds. You can set things up to create new projects instantly when new customers join, without the need to manually pre-provision instances.
 
 - **You only pay for active projects**  
-  Empty projects are virtually free thanks to Neon’s [scale-to-zero](/docs/guides/auto-suspend-guide) feature. If, on a given day, you have a few hundred projects that were only active for a few minutes, that’s fine—your bill won’t suffer.
+  Empty projects are virtually free thanks to Neon’s [scale-to-zero](/docs/guides/scale-to-zero-guide) feature. If, on a given day, you have a few hundred projects that were only active for a few minutes, that’s fine—your bill won’t suffer.
 
 - **Subscription plans**  
   To support this usage pattern, our paid plans include a generous number of projects.

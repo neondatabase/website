@@ -14,7 +14,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/security/secure-connections
-updatedOn: '2026-11-14T15:25:33.000Z'
+updatedOn: '2026-12-01T22:52:39.214Z'
 ---
 
 Neon requires that all connections use SSL/TLS encryption to ensure that data sent over the Internet cannot be viewed or manipulated by third parties. Neon rejects connections that do not use SSL/TLS, behaving in the same way as standalone Postgres with only `hostssl` records in a `pg_hba.conf` configuration file.
@@ -86,6 +86,34 @@ conn = psycopg2.connect(
 ```
 
 However, if your client application uses a non-standard Postgres client, SSL/TLS may not be enabled by default. In this case, you must manually configure the client to use SSL/TLS and specify an `sslmode` configuration. Refer to the client or the client's driver documentation for how to configure the path to your operating system's root certificates.
+
+## Check that a connection is encrypted
+
+Neon's proxy terminates SSL/TLS for every connection, direct and pooled. Postgres on your compute sees the connection from the proxy, not from your client, so server-side checks report it as unencrypted:
+
+```sql
+SELECT ssl, version FROM pg_stat_ssl WHERE pid = pg_backend_pid();
+```
+
+```text
+ ssl | version
+-----+---------
+ f   |
+```
+
+`SHOW ssl` returns `off` for the same reason. Neither result means your client connected without encryption. The proxy rejects a client that doesn't use SSL/TLS before it reaches Postgres:
+
+```text
+ERROR:  connection is insecure (try using `sslmode=require`)
+```
+
+Check encryption from the client instead. In `psql`, run `\conninfo`:
+
+```text
+SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: off, ALPN: postgresql)
+```
+
+To also verify the certificate and hostname of the server your client connects to, use `sslmode=verify-full`.
 
 ### Location of system root certificates
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-11-09T00:00:00.000Z'
-updatedOn: '2026-11-10T18:16:57.000Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 ---
 
 A lot of Postgres hosts say they're free, but "free" can mean a lot of things. It can be as generous as 100 databases with no time limit ([yes, really](/pricing)), or as limited as a 30-day trial that needs a credit card.
@@ -468,6 +468,12 @@ Only for AWS accounts created before July 15, 2025, and only for their first 12 
 <FaqItem question="Is it cheaper to put several projects in one database instance?">
 
 On hosts that bill each instance by the hour, yes. Ten side projects in one RDS instance cost about $17.63 a month instead of $176.30. But one project's traffic or a bad migration then affects all of them, and you can't restore or delete one project on its own. On Neon, each project gets its own free allowance, so you can keep projects separate at no extra cost ([see the cost](#ten-side-projects)).
+
+</FaqItem>
+
+<FaqItem question="Is Cloudflare D1 cheaper than a free Postgres plan?">
+
+Both are free to start, but D1 isn't Postgres: it runs SQLite's SQL dialect on Cloudflare Workers. D1's Free plan includes 10 databases of up to 500 MB each and 5 GB in total (<a href="https://developers.cloudflare.com/d1/platform/limits/" target="_blank" rel="nofollow noopener noreferrer">D1 limits</a>), with 5 million rows read and 100,000 rows written per day across the account. Past that, you need the $5 Workers Paid plan (<a href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="nofollow noopener noreferrer">D1 pricing</a>, checked December 3, 2026). Neon's Free plan includes 100 projects with 1 GB of Postgres storage each (20 GB in total) and no daily limit on rows ([plans](/docs/introduction/plans)). For cost examples on both, see [Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1#cost-examples).
 
 </FaqItem>
 

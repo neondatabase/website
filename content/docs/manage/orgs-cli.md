@@ -7,7 +7,7 @@ summary: >-
   repeating `--org-id` on every command, set a persistent org context with
   `set-context`.
 enableTableOfContents: true
-updatedOn: '2026-11-22T11:47:13.601Z'
+updatedOn: '2026-11-28T16:14:49.508Z'
 ---
 
 Neon's CLI provides an expanding set of commands to manage your organizations.
@@ -100,4 +100,4 @@ The [API key's permissions](/docs/manage/api-keys#types-of-api-keys) determine w
 
 To simplify your workflow, the Neon CLI `set-context` command supports setting an organization context. This means you don't have to specify an organization ID every time you run a CLI command.
 
-Sees [set-context - CLI](/docs/cli/set-context) to learn more.
+See [set-context - CLI](/docs/cli/set-context) to learn more.

@@ -15,14 +15,18 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-11-13T23:21:42.611Z'
+updatedOn: '2026-12-03T18:18:25.175Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
 
 ## Development mode
 
-Google OAuth is enabled by default with shared credentials for development and testing. You can start using Google sign-in immediately without any configuration.
+<Admonition type="important" title="Shared Google credentials are for development only">
+Don't use the Neon Google client for your production apps. Google sign-in with shared credentials is for development and pre-production testing only. Use it only for your own team to build and test your application, not for sign-in by your application's end users. Shared credentials use a Google OAuth app that Neon owns, so Google's consent screen shows Neon's name and logo. Before you go live, replace them with your own Google OAuth credentials. See [Production setup](/docs/auth/guides/setup-oauth#production-setup).
+</Admonition>
+
+Google OAuth is enabled by default with shared credentials, so you can test Google sign-in while you build without creating your own OAuth app.
 
 ### About shared credentials
 
@@ -30,7 +34,7 @@ Shared credentials let you add Google sign-in with no setup, using a Google OAut
 
 When someone signs in, Google shows them Neon's name and logo, not your app's, because the sign-in runs through Neon's app rather than one you own. Your users are effectively trusting Neon, and you don't control the app's branding, its permission scopes, or the credentials.
 
-This is safe for development and testing. An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. The reason not to use it in production is trust and control. Real users should see your app on the consent screen, and you should own the credentials.
+An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. The reason to replace it before launch is trust and control. Real users should see your app on the consent screen, and you should own the credentials.
 
 For production, add your own Google Client ID and secret. See [Production setup](#production-setup).
 
@@ -168,7 +172,7 @@ await authClient.signIn.social({
 
 ## Production setup
 
-For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials, while Google OAuth works with shared credentials for development but should use custom credentials in production.
+For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials. Replace Google's shared credentials with your own too, because the Neon Google client isn't for production apps.
 
 ### 1. Register redirect URIs with each provider
 
@@ -317,7 +321,7 @@ Managed Better Auth will use your configured credentials for that branch.
 
 Each branch has its own **`NEON_AUTH_BASE_URL`**. Register **`{NEON_AUTH_BASE_URL}/callback/google`** (and other providers you use) for every branch you test against (for example preview databases).
 
-For preview deployments, trusted domains support **wildcard patterns** (for example `https://*.my-app-preview.vercel.app`), so you can cover many preview hosts without listing each one. See [Configure trusted domains](/docs/auth/guides/configure-domains), [Branching authentication](/docs/auth/branching-authentication), and the API for [trusted domains](/docs/reference/api/auth/add-branch-neon-auth-trusted-domain).
+For preview deployments, trusted domains support **wildcard patterns** on the leftmost label (for example `https://*.preview.example.com`), so you can cover many preview hosts without listing each one. Vercel's generated `*.vercel.app` preview URLs can't be matched safely by a wildcard. See [Wildcard domains for previews](/docs/auth/guides/configure-domains#wildcard-domains-for-previews). See [Configure trusted domains](/docs/auth/guides/configure-domains), [Branching authentication](/docs/auth/branching-authentication), and the API for [trusted domains](/docs/reference/api/auth/add-branch-neon-auth-trusted-domain).
 
 ## Microsoft setup
 
