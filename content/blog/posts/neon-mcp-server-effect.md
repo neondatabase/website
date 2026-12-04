@@ -17,11 +17,11 @@ categories:
 authors:
   - andre-landgraf
 cover:
-  image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-mcp-server-effect/cover.png'
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-mcp-server-effect/cover.jpg'
   alt: >-
-    Blog cover on a dark charcoal-to-navy dotted background with the Neon logo,
-    the headline "We moved the Neon MCP server to Effect" on white bars and a
-    wireframe illustration of three stacked plates labeled "Effect.gen".
+    Blog cover on a blue background with the Neon logo, the headline "We moved
+    the Neon MCP server to Effect" and a suitcase labeled "typed errors" and
+    "87 → 26 mocks".
 isFeatured: false
 seo:
   title: 'We moved the Neon MCP server to Effect - Neon'
@@ -36,7 +36,7 @@ seo:
     We moved the Neon MCP server to Effect v4. It helped us find two critical OAuth
     bugs and gave us named errors and real-database tests at no measurable compute
     cost.
-  image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-mcp-server-effect/social.png'
+  image: null
 ---
 
 Effect is really popping off on X right now. Over the past few months, more and more of the people I follow for TypeScript and agent takes have started speaking highly of it.
