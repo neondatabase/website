@@ -10,7 +10,7 @@ summary: >-
   then hand-tune only where you need to. For exact ranges and defaults, it
   links to the lakebase_vector and lakebase_text reference pages.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:36:44.156Z'
+updatedOn: '2026-12-04T13:59:48.004Z'
 ---
 
 Lakebase Search performs well on its defaults, so you typically don't need to tune it. When tuning helps (for example, searches miss relevant results or run slower than you want), it trades off three things: recall (getting the right rows back), latency (how fast the query returns), and cost (how much compute you use).
@@ -66,7 +66,7 @@ SELECT lakebase_ann_index_info('items_embedding_idx');
 SET lakebase_ann.probes TO '20';
 ```
 
-Two secondary settings help once probes alone stop improving recall. `lakebase_ann.epsilon` controls how many candidates get reranked, so a higher value reranks more of them for better ranking accuracy, and it takes longer. It applies to the rerank step for every vector data type (`vector`, `halfvec`, `rabitq4`, and `rabitq8`), not just quantized ones. At index build time, `build_mode = 'quality'` improves recall in exchange for a much longer build (use it only for tables up to 50 million vectors), and setting `lists` explicitly lets you override the automatic partition layout. The reference covers the ranges and defaults for all three: see [Index tuning](/docs/extensions/lakebase-vector#index-tuning).
+Three secondary settings help once probes alone stop improving recall. `lakebase_ann.epsilon` controls how many candidates get reranked, so a higher value reranks more of them for better ranking accuracy, and it takes longer. It applies to the rerank step for every vector data type (`vector`, `halfvec`, `rabitq4`, and `rabitq8`), not just quantized ones. At index build time, `build_mode = 'quality'` improves recall in exchange for a much longer build (use it only for tables up to 50 million vectors), and setting `lists` explicitly lets you override the automatic partition layout. The reference covers the ranges and defaults for all three: see [Index tuning](/docs/extensions/lakebase-vector#index-tuning).
 
 ## Lower query latency
 
