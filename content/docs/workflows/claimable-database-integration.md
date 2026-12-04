@@ -170,7 +170,7 @@ When sharing the claim URL, inform your user that:
 - They'll need a Neon account to claim the project (they can create one during the claim process)
 - The link will expire at the time shown in the `expires_at` field
 - After claiming, they'll have full ownership of the project
-- Claiming revokes the database password, so the app needs a new `DATABASE_URL` from the destination organization
+- The database connection string and password don't change, so their app keeps working (they should still change the password after claiming)
 
 ## User claims the project
 
@@ -219,6 +219,7 @@ Without the `org_id` parameter, the project transfers to the user's personal acc
 - **Expiration**: Requests expire after the specified `ttl_seconds` (default: 24 hours). Once expired, you must create a new transfer request
 - **One-time use**: Each transfer request can only be used once
 - **Already claimed**: If a project has already been claimed, subsequent attempts will fail with an error
+- **Plan limits**: The claim fails with a `406` if the project's settings exceed the destination organization's plan. For example, a history window longer than 6 hours doesn't fit a Free organization. See [Limits and requirements](/docs/manage/orgs-project-transfer#limits-and-requirements)
 - **Vercel orgs not supported**: Transferring a project into a Vercel-managed Neon [organization](/docs/reference/glossary#organization) via the claim flow is not supported, meaning that if you created your Neon account through the [Vercel-managed integration](/docs/guides/vercel-managed-integration), you cannot claim projects into the Neon organization created by that integration.
 
 ### Security considerations
@@ -229,7 +230,7 @@ Without the `org_id` parameter, the project transfers to the user's personal acc
 
 ### Technical details
 
-- **Connection strings**: Claiming revokes the database password. The old `DATABASE_URL` stops working, so fetch a new one from the destination organization
+- **Connection strings**: Claiming keeps the database password, so the existing `DATABASE_URL` stays valid after the transfer. [Claimable Neon](/docs/reference/claimable-neon) projects (`neon claim`) work differently: claiming one revokes its database password
 - **Organization transfers**: Users must be members of the target organization
 - **Organization ID format**: `org-[descriptive-term]-[numeric-id]` (for example, `org-cool-breeze-12345678`)
 - **Vercel organization limitation**: Projects cannot be claimed into Vercel organizations
