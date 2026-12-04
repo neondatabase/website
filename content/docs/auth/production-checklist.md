@@ -10,7 +10,7 @@ summary: >-
   rate-limited and does not support verification links. A custom SMTP provider
   is required for both.
 enableTableOfContents: true
-updatedOn: '2026-11-09T18:18:56.726Z'
+updatedOn: '2026-12-04T09:46:54.558Z'
 ---
 
 Complete these steps before taking your application to production with Managed Better Auth.
@@ -51,6 +51,19 @@ A custom SMTP provider uses your sender address but still sends Neon's default e
 
 ### Configure custom SMTP
 
+Any SMTP service works. The CLI and API examples on this page use [Resend](/docs/guides/resend). [Verify a domain](https://resend.com/docs/dashboard/domains/introduction) in Resend, create an [API key](https://resend.com/api-keys), and use the values from Resend's [SMTP settings](https://resend.com/docs/send-with-smtp):
+
+| Field        | Resend value                                                   |
+| ------------ | -------------------------------------------------------------- |
+| Host         | `smtp.resend.com`                                              |
+| Port         | `465` (SSL/TLS) or `587` (STARTTLS)                            |
+| Username     | `resend`                                                       |
+| Password     | Your Resend API key                                            |
+| Sender email | An address on your verified domain, such as `auth@example.com` |
+| Sender name  | Your app's name                                                |
+
+For another provider, such as Gmail (`smtp.gmail.com`), use the host, port, username, and password from its SMTP settings.
+
 <Tabs labels={["Console", "CLI", "API"]}>
 
 <TabItem>
@@ -74,25 +87,31 @@ In your project's **Settings** → **Better Auth** page, configure your email pr
 Configure a standard SMTP provider with [`neon neon-auth config email-provider update`](/docs/cli/neon-auth#config-email-provider-update):
 
 ```bash shouldWrap
-neon neon-auth config email-provider update --type standard --host smtp.example.com --port 587 --username example_username --password AbC123dEf --sender-email noreply@example.com --sender-name "Example App"
+neon neon-auth config email-provider update --type standard --host smtp.resend.com --port 465 --username resend --password "$RESEND_API_KEY" --sender-email auth@example.com --sender-name "Example App"
 ```
 
 </TabItem>
 
 <TabItem>
 
-Update the provider with the [Update email provider configuration](/docs/reference/api/auth/update-neon-auth-email-provider) endpoint. Replace `{project_id}` and `{branch_id}` with your project and branch IDs:
+Update the provider with the [Update email provider configuration](/docs/reference/api/auth/update-neon-auth-email-provider) endpoint. Replace `{project_id}` and `{branch_id}` with your project and branch IDs, and `re_123456789` with your Resend API key:
 
 ```bash shouldWrap
 curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/auth/email_provider' \
   -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"type": "standard", "host": "smtp.example.com", "port": 587, "username": "example_username", "password": "AbC123dEf", "sender_email": "noreply@example.com", "sender_name": "Example App"}'
+  -d '{"type": "standard", "host": "smtp.resend.com", "port": 465, "username": "resend", "password": "re_123456789", "sender_email": "auth@example.com", "sender_name": "Example App"}'
 ```
 
 </TabItem>
 
 </Tabs>
+
+To check the settings, send a test email with [`neon neon-auth config email-provider test`](/docs/cli/neon-auth#config-email-provider-test):
+
+```bash
+neon neon-auth config email-provider test --recipient-email you@example.com
+```
 
 ### Email provider requirements
 
