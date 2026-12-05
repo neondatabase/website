@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-05T11:38:29.249Z'
+updatedOn: '2026-12-05T12:02:52.427Z'
 ---
 
 <InfoBlock>
@@ -121,7 +121,7 @@ OIDC token authentication is in beta:
 
 - You opt in through Vercel when you create the database.
 - It applies to new databases. See [Existing databases](#existing-databases).
-- Some Neon features and workflows don't work with token authentication yet. Check [What doesn't work yet](#what-doesnt-work-yet) before you opt in.
+- Some Neon features and workflows don't work with token authentication yet. Check [Token authentication limitations](#token-authentication-limitations) before you opt in.
 
 </Admonition>
 
@@ -280,7 +280,7 @@ When you switch to password authentication, Neon generates a new password and sh
 
 You can't switch roles on [protected branches](/docs/guides/protected-branches).
 
-### What doesn't work yet
+### Token authentication limitations
 
 During the beta, these cases aren't supported or haven't been tested with token authentication. If you depend on one of them, create the database with password authentication instead, or [switch `neondb_owner` to a password](#switch-between-token-and-password-authentication).
 
@@ -334,7 +334,7 @@ Once enabled, the flow looks like this:
 
     This ensures schema changes in your commits are applied to each preview deployment's database branch.
 
-    If your database uses [OIDC token authentication](#oidc-token-authentication-beta), migration commands that read only `DATABASE_URL` fail in the build step, because the connection string has no password. See [What doesn't work yet](#what-doesnt-work-yet).
+    If your database uses [OIDC token authentication](#oidc-token-authentication-beta), migration commands that read only `DATABASE_URL` fail in the build step, because the connection string has no password. See [Token authentication limitations](#token-authentication-limitations).
 
 <Admonition type="note" title="Preview branches count toward your active compute limit">
 Each preview branch gets its own compute, and every running compute counts toward your [concurrently active compute limit](/docs/reference/glossary#concurrently-active-compute-limit). If many preview deployments run at once, computes beyond the limit stay suspended and connections to them fail. Preview computes [scale to zero](/docs/introduction/scale-to-zero) when idle, and [cleaning up stale preview branches](/docs/guides/vercel-branch-cleanup) keeps the count down. If your team regularly runs into the limit, [contact Support](/docs/introduction/support) to request an increase.
@@ -516,7 +516,7 @@ Branches you don't delete are eventually [archived](/docs/guides/branch-archivin
 - Cannot install if you currently use Vercel Postgres (deprecated) - contact Vercel about transitioning
 - **Project transfer**: Neon's [project transfer](/docs/manage/orgs-project-transfer) doesn't work into or out of a Vercel-managed organization. To move between Vercel teams, [transfer the Vercel project to another team](#project-transfers-between-teams). To move out of Vercel billing, [migrate to a Neon-managed organization](#move-a-database-to-a-neon-managed-organization).
 - **Postgres version**: You can't choose a Postgres version when you create a database from Vercel. New databases use Neon's default version.
-- **OIDC token authentication (beta)**: Databases that use token authentication have [their own limitations](#what-doesnt-work-yet).
+- **OIDC token authentication (beta)**: Databases that use token authentication have [their own limitations](#token-authentication-limitations).
 - **Preview deployment environment variables**: Branch-specific connection variables cannot be accessed or viewed in your Vercel project's environment variable settings (they're injected at deployment time only and not stored to avoid manual cleanup when branches are deleted)
 
 ## Troubleshooting
