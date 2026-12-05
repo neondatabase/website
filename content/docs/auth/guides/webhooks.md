@@ -262,6 +262,14 @@ These events fire only when a new user record is created in the database. They d
 
 If sign-up metadata is present and passes validation, it is included as `event_data.signup_metadata`. To limit payload size and prevent oversized egress, Managed Better Auth only includes `signup_metadata` when it is a plain object, serializes to at most 10 KiB of UTF-8 JSON, and is nested no more than 5 levels deep. Oversized, too-deep, array, or primitive metadata is dropped from the webhook payload.
 
+### Populating signup_metadata from the client
+
+Client-supplied `signup_metadata` is not currently supported for email/password signup. The `signUp.email()` method accepts only `email`, `password`, `name`, `image`, and `rememberMe`. Any extra fields are ignored and will not appear in the webhook payload.
+
+For invitation-code validation at the `user.before_create` stage, validate the code on your server before calling `signUp.email()`.
+
+For OAuth signup (`signIn.social`), `auth_provider` in `user.before_create` currently reports `"credential"` regardless of the OAuth provider used.
+
 ### `phone_number.verified` event data
 
 Fires non-blocking after a user successfully verifies a phone number via the [Phone Number plugin](/docs/auth/guides/plugins/phone-number). The `user` object includes the full user context, including `phone_number` and `phone_number_verified`.
