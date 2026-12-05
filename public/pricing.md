@@ -2,7 +2,7 @@
 
 > Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks. Services include Lakebase Postgres, Managed Better Auth, a Data API, Functions, Object Storage, and an AI Gateway, on three plans: Free, Launch, and Scale. Lakebase Postgres on Neon includes autoscaling, instant restore, and scale-to-zero, and works with any language, framework, or ORM that supports Postgres. Storage is unlimited on paid plans and grows with your usage. Pay only for what you use on paid plans; no monthly minimum and no per-project fee. The Free plan includes 100 projects, which with usage-based paid plans suits a database per tenant or per agent (see [How much does a database per tenant or per agent cost?](#how-much-does-a-database-per-tenant-or-per-agent-cost-on-neon)). Typical spend is about $15/month on Launch for a small database and $701/month on Scale for a production workload (see [Typical monthly cost](#typical-monthly-cost)).
 
-Last updated: 2026-11-04
+Last updated: 2026-12-01
 
 ## How billing works
 
@@ -37,7 +37,7 @@ Invoices under $0.50 are not collected.
 | History window                   | 6 hours (1 GB limit)                                   | Up to 7 days                                          | Up to 30 days                                                    |
 | Snapshots (manual)               | 1                                                      | 100                                                   | 100                                                              |
 | Snapshots (scheduled)            | -                                                      | Yes ($0.09/GB-month)                                  | Yes ($0.09/GB-month)                                             |
-| Public network transfer (egress) | 5 GB per project included                              | 500 GB per project included, then $0.10/GB            | 500 GB per project included, then $0.10/GB                       |
+| Public network transfer (egress) | 5 GB per project included                              | 500 GB per project included, then $0.09/GB            | 500 GB per project included, then $0.09/GB                       |
 | Private network transfer         | -                                                      | -                                                     | $0.01/GB                                                         |
 | Auth (MAU)                       | Up to 60k MAU per project                              | Up to 1M MAU per project                              | Up to 1M MAU per project                                         |
 | Object Storage                   | 5 GB per project included                              | $0.023/GB-month                                       | $0.023/GB-month                                                  |
@@ -114,7 +114,7 @@ No. Neon doesn't pause Free projects for inactivity, and there's no restore step
 
 ### How much network transfer (egress) is included?
 
-Public network transfer is counted per project, not per account: 5 GB per project per month on Free (across up to 100 projects), and 500 GB per project per month on Launch and Scale, then $0.10/GB. Each project's allowance is shared by Postgres, Object Storage, and Functions. Eligible startups can apply for up to $100k in credits through the [Startup Program](https://neon.com/startups).
+Public network transfer is counted per project, not per account: 5 GB per project per month on Free (across up to 100 projects), and 500 GB per project per month on Launch and Scale, then $0.09/GB. Each project's allowance is shared by Postgres, Object Storage, and Functions. Eligible startups can apply for up to $100k in credits through the [Startup Program](https://neon.com/startups).
 
 ### How do Neon costs scale as I add projects or traffic?
 

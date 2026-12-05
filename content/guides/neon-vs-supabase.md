@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-05-06T00:00:00.000Z'
-updatedOn: '2026-11-24T16:48:31.962Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 <Admonition type="note">
@@ -172,7 +172,7 @@ On Supabase, **compliance reports start on the Team plan, at least $599 a month*
 | **Free plan**              | 100 projects that scale to zero when idle                                 | 2 active projects that pause after a week of inactivity                                                           |
 | **Projects on paid plans** | 100 on Launch, 1,000 on Scale, with no per-project fee                    | The first is included, then from about $10 a month each                                                           |
 | **Idle compute**           | Not billed, since compute scales to zero                                  | Billed every hour on paid plans                                                                                   |
-| **Egress**                 | 5 GB per project on Free, 500 GB per project on paid plans, then $0.10/GB | Per organization: 5 GB uncached and 5 GB cached on Free, 250 GB of each on paid plans, then $0.09/GB and $0.03/GB |
+| **Egress**                 | 5 GB per project on Free, 500 GB per project on paid plans, then $0.09/GB | Per organization: 5 GB uncached and 5 GB cached on Free, 250 GB of each on paid plans, then $0.09/GB and $0.03/GB |
 
 Neon bills compute in CU-hours (a CU is about 4 GB of RAM), storage in GB-months, and Functions in invocations and Capacity-Hours, with Free plan allowances for each ([source](/docs/introduction/plans)). Supabase charges a subscription that includes quotas, plus each project's instance by the hour, plus any usage beyond the quotas.
 

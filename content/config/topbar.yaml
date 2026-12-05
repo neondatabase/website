@@ -1,4 +1,4 @@
-text: 'Even senior Postgres developers still make these 5 mistakes'
+text: 'Build Durable Streams on Neon: resumable agent streaming that survives refreshes and works across devices'
 link:
-  url: 'https://neon.com/blog/postgres-mistakes-we-all-still-make'
+  url: 'https://neon.com/blog/rethinking-streaming-for-agents'
   target: '_blank'

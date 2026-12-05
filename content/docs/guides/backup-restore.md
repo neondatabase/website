@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-11-09T22:07:35.000Z'
+updatedOn: '2026-12-02T15:19:41.848Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -553,6 +553,8 @@ Parameters:
 
 <Admonition type="note">
 If you plan to apply multiple snapshots in succession, always supply `target_branch_id` so the restore finalizes against the correct branch (typically your current production branch). Without it, a second snapshot may be applied to the previously renamed "(old)" branch.
+
+A snapshot can only be finalized once. If you finalize a restore from a snapshot, then restore that same snapshot again and try to finalize the new branch, the request fails with `old branch was already finalized, can't finalize it again`. To finalize another restore, restore a different snapshot.
 </Admonition>
 
 **Related API references:**

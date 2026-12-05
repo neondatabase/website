@@ -2,8 +2,8 @@
 title: Configure consumption limits
 subtitle: Learn how to set consumption limits per project with the Neon API
 summary: >-
-  Storage is unlimited on paid plans: there's no hard per-branch size limit
-  and storage grows with your usage. The customer-set quotas described here are
+  Storage is unlimited on paid plans: each branch has a default size ceiling
+  far above typical use, and storage grows with your usage. The customer-set quotas described here are
   separate, hard limits you choose. Per-project consumption quotas in Neon let
   you cap active_time_seconds, compute_time_seconds, written_data_bytes, and
   data_transfer_bytes per project, and cap each branch with logical_size_bytes,
@@ -19,7 +19,7 @@ redirectFrom:
   - /docs/guides/partner-billing
   - /docs/guides/partner-consumption-limits
 isDraft: false
-updatedOn: '2026-11-13T19:04:21.000Z'
+updatedOn: '2026-12-02T15:19:32.339Z'
 ---
 
 When setting up your integration's billing solution with Neon, you may want to impose some hard limits on how much storage or compute resources a given project can consume. For example, you may want to cap how much usage your free plan users can consume versus pro or enterprise users. With the Neon API, you can use the `quota` key to set usage limits for a variety of consumption metrics. These limits act as thresholds after which all active computes for a project are [suspended](#suspending-active-computes). The `logical_size_bytes` quota works differently and applies to a single branch. See [Branch size quota](#branch-size-quota).
@@ -76,7 +76,7 @@ There is one additional `quota` parameter, `logical_size_bytes`, which applies t
 
 The `quota` object replaces all existing quota values on each `PATCH`. Include every quota you want to keep in each update. Any quota you leave out is removed.
 
-These customer-set quotas behave differently from Neon's own platform storage. On paid plans there's no hard per-branch size limit; your storage grows with your usage. A `logical_size_bytes` quota you set yourself is a hard limit on writes, as described in [Branch size quota](#branch-size-quota).
+These customer-set quotas behave differently from Neon's own platform storage. On paid plans, each branch has a default size ceiling of 16 TiB on the Scale plan, far above typical use, and your storage grows with your usage. A `logical_size_bytes` quota you set yourself is a hard limit on writes, as described in [Branch size quota](#branch-size-quota).
 
 ### Sample quotas
 
@@ -104,7 +104,7 @@ In addition to the configurable limits that you can set, Neon also sets certain 
 - `branch_logical_size_limit` (MiB)
 - `branch_logical_size_limit_bytes`(Bytes)
 
-These limits are not directly configurable. You can query the limits by running the [Get project details](/docs/reference/api/projects/get-project) or [Get project list](/docs/reference/api/projects/list-projects) endpoints.
+On the Scale plan, `branch_logical_size_limit` is 16 TiB (16777216 MiB) by default. These limits are not directly configurable. You can query the limits by running the [Get project details](/docs/reference/api/projects/get-project) or [Get project list](/docs/reference/api/projects/list-projects) endpoints.
 
 ## Suspending active computes
 
@@ -125,6 +125,8 @@ The `logical_size_bytes` quota limits the size of each branch. When a branch exc
 - Writes to that branch fail with an error that says the project size limit has been exceeded.
 - The branch's compute can still start, and reads still work.
 - Other branches in the project aren't affected.
+
+Neon checks branch size periodically, not on every write. A branch can grow somewhat past its `logical_size_bytes` quota before writes start to fail, and bulk operations such as `CREATE TABLE AS` can briefly pass the limit.
 
 To recover, raise the branch's `logical_size_bytes` quota with a `PATCH` request (writes work again within seconds), or delete data until the branch is below the limit. Neon doesn't reset this quota each billing period.
 
