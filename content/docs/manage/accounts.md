@@ -9,7 +9,7 @@ summary: >-
   and passkey removal both have a 24-hour security delay. Deleted accounts can
   be reactivated within 30 days, after which all data is permanently removed.
 enableTableOfContents: true
-updatedOn: '2026-10-28T20:59:38.000Z'
+updatedOn: '2026-12-05T08:23:05.695Z'
 ---
 
 Your **Neon account** is your personal identity for logging in, managing your profile, and authenticating actions across all organizations you belong to.
@@ -82,7 +82,7 @@ For security, removal is **delayed by 24 hours**. During the cooldown:
 - 2FA remains active until the cooldown expires.
 
 <Admonition type="note">
-Recovery codes are not currently supported. Keep your authenticator app backed up or synced across devices. If you lose access to your authenticator, [contact Support](/docs/introduction/support).
+Recovery codes are not currently supported. Keep your authenticator app backed up or synced across devices. If you lose access to your authenticator, see [Locked out of your account](#locked-out-of-your-account).
 </Admonition>
 
 ## Passkeys
@@ -117,7 +117,7 @@ For security, removal is **delayed by 24 hours**. During the cooldown, the entry
 - The passkey remains active until the cooldown expires.
 
 <Admonition type="note">
-If you lose access to your only passkey and have no other way to sign in, [contact Support](/docs/introduction/support).
+If you lose access to your only passkey and have no other way to sign in, see [Locked out of your account](#locked-out-of-your-account).
 </Admonition>
 
 ## Create personal API keys
@@ -153,6 +153,15 @@ Once you have no orgs left, you can then click **Delete**.
 - After 30 days, your account and all related data will be permanently deleted.
 
 </Steps>
+
+## Locked out of your account
+
+If you lost the authenticator app or passkey for your own account, you can't open a support ticket from the Neon Console, because that needs you to sign in. Instead:
+
+1. Email support@neon.tech from the email address on your Neon account, so Neon Support can confirm the request comes from the account owner. Say which method you lost (authenticator or passkey).
+2. On the Free plan, you can also ask in the **#support** channel on the [Neon Discord Server](https://neon.com/discord). A moderator asks you to send your account email by direct message and passes the request to Neon Support. Don't post your email address or IDs in the public channel.
+
+To recover an account that belonged to someone who left your company, see [Account Recovery](/docs/manage/account-recovery).
 
 ## Need to recover access to an account?
 
