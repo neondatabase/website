@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with any model in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-11-18T13:35:44.977Z'
+updatedOn: '2026-12-07T15:04:49.873Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with every model in the [AI Gateway catalog](/docs/ai-gateway/models). Switch models by changing a single field.
@@ -143,6 +143,12 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
 
 </CodeTabs>
 
+## Tool calling
+
+Tool calling uses the standard OpenAI `tools` format, so code written for OpenAI's [function calling](https://platform.openai.com/docs/guides/function-calling) works unchanged with your Neon base URL and credential. Send `tools` with the request. When the response has `finish_reason: "tool_calls"`, run each call in `message.tool_calls`, send each result back as a `tool` message with the call's `tool_call_id`, and call the model again. A model can make more than one call in a turn.
+
+Most chat models support tools. To check a model, look for `tools` in its `supported_parameters` from [`GET /v1/models`](/docs/ai-gateway/models#list-available-models).
+
 ## Switching models
 
 Change the `model` field to use a different provider. Everything else stays the same.
@@ -165,6 +171,10 @@ Gemini models don't support `parallel_tool_calls: false`, and a request that set
 `gemini-4-argon` and `gemini-4-carbon` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work.
 
 See [Models](/docs/ai-gateway/models) for the full list.
+
+## Reasoning tokens
+
+With `reasoning_effort` set, reasoning tokens count against `max_tokens`, so a small budget can run out before the model answers: the response ends with `finish_reason: "length"` and empty `content`. For example, `gpt-5-mini` at `reasoning_effort: "medium"` can spend a 256-token budget entirely on reasoning, so allow 2000 or more. `usage.completion_tokens_details.reasoning_tokens` shows how much reasoning used.
 
 ## Rate limiting
 
