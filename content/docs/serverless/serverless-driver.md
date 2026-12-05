@@ -13,7 +13,7 @@ summary: >-
   and troubleshooting for common errors. Optional settings are on the Neon
   serverless driver configuration page. Install with
   `npm install @neondatabase/serverless`; TypeScript types are bundled.
-updatedOn: '2026-11-18T16:41:34.386Z'
+updatedOn: '2026-12-02T19:36:11.264Z'
 ---
 
 <CopyPrompt src="/prompts/serverless-driver-prompt.md" 
@@ -53,7 +53,9 @@ Then change your imports from `@neon/serverless` to `@neondatabase/serverless`.
 
 ## Configure your Neon database connection
 
-You can obtain a connection string for your database by clicking the **Connect** button in the Console nav. Your Neon connection string will look something like this:
+If you don't have a Neon account, [create a temporary project with Claimable Neon](/docs/reference/claimable-neon) to get a Postgres connection string.
+
+For an existing Neon project, click the **Connect** button in the Console nav to get the connection string. Your Neon connection string will look something like this:
 
 ```shell
 DATABASE_URL=postgresql://[user]:[password]@[neon_hostname]/[dbname]
