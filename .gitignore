@@ -115,3 +115,5 @@ scripts/docs-checks/neonctl/fragments/
 
 # Copybook test and eval results
 .copybook/
+# Gauge's local state, with every local run's transcript
+.gauge/

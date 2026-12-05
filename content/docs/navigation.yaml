@@ -967,6 +967,8 @@
               slug: compute/functions/agents
             - title: WebSockets and SSE
               slug: compute/functions/websockets
+            - title: Resumable agent streams
+              slug: compute/functions/durable-streams
             - title: Build an MCP server
               slug: compute/functions/mcp-server
         - section: Example apps
@@ -1070,6 +1072,8 @@
           slug: ai/lakebase-search
         - title: Get started
           slug: ai/lakebase-search-get-started
+        - title: Optimize
+          slug: ai/lakebase-search-optimization
         - section: Extension reference
           items:
             - title: lakebase_vector

@@ -10,7 +10,7 @@ summary: >-
   Worker that queries Postgres and needs to choose between Hyperdrive's
   connection pooling and the serverless driver's lightweight setup.
 enableTableOfContents: true
-updatedOn: '2026-11-16T21:04:53.000Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 ---
 
 [Cloudflare Workers](https://workers.cloudflare.com/) is a serverless platform allowing you to deploy your applications globally across Cloudflare's network. It supports running JavaScript, TypeScript, and WebAssembly, making it a great choice for high-performance, low-latency web applications.
@@ -433,6 +433,7 @@ To delete your Neon project, follow the steps outlined in the Neon documentation
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/)
 - [node-postgres](https://node-postgres.com/)
 - [Neon serverless driver](/docs/serverless/serverless-driver)
+- [Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1)
 - [Neon](https://neon.tech)
 
 <NeedHelp/>

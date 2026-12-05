@@ -11,7 +11,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/security/security
   - /docs/security
-updatedOn: '2026-11-29T15:01:13.613Z'
+updatedOn: '2026-12-03T10:34:20.945Z'
 ---
 
 At Neon, security is our highest priority. We are committed to implementing best practices and earning the trust of our users. A key aspect of earning this trust is by ensuring that every touchpoint in our system, from connections, to data storage, to our internal processes, adheres to the highest security standards.
@@ -104,9 +104,9 @@ All systems are hosted on AWS and Azure, where we have implemented specific secu
 
 - **Annual Audits and Penetration Testing**
 
-  Neon undergoes annual SOC 2 audits by an independent firm to verify the integrity and security of our systems, and Neon is covered by Databricks' ISO 27001 and ISO 27701 certifications. Penetration testing is performed by Databricks' central security team, with results feeding into our vulnerability management program. The vulnerabilities are remediated according to the defined SLAs to reduce the risk.
+  Neon undergoes annual SOC 2 audits by an independent firm to verify the integrity and security of our systems, and Neon is covered by Databricks' ISO 27001 and ISO 27701 certifications. Databricks engages an independent third-party firm to penetration test the Neon web application and API, with results feeding into our vulnerability management program. The vulnerabilities are remediated according to the defined SLAs to reduce the risk.
 
-To learn more about how we protect your data and uphold the highest standards of security and privacy, visit our [Trust Center](https://trust.neon.com/). ISO certificates and the annual penetration test confirmation letter are in the due diligence package on the [Databricks Security & Trust Center](https://www.databricks.com/trust/compliance).
+To learn more about how we protect your data and uphold the highest standards of security and privacy, visit our [Trust Center](https://trust.neon.com/), where paid customers can request the SOC 2 report and the latest penetration test report. ISO certificates are in the due diligence package on the [Databricks Security & Trust Center](https://www.databricks.com/trust/compliance).
 
 ## GitHub secret scanning
 
