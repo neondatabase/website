@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-02T20:41:12.576Z'
+updatedOn: '2026-12-04T22:41:45.328Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -105,6 +105,9 @@ and abuse:
   account.
 - **Daily spend cap.** A **$20 per day** limit applies to total usage, but this
   may vary by account.
+
+You can't see your account's current limits in the Console or API yet. A `429`
+response with `REQUEST_LIMIT_EXCEEDED` means you've reached one of them.
 
 Short-window rate limits, the daily spend cap, and balance depletion are distinct:
 
