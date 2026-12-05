@@ -69,12 +69,16 @@ neon roles list --output json
 
 Creates a role. The role name cannot exceed 63 bytes.
 
+<Admonition type="tip" title="Pass --project-id">
+Without `--project-id`, the CLI can act on a different project than you expect when your organization has more than one project. Pass `--project-id` in scripts and automation.
+</Admonition>
+
 <CliUsage command="roles create" />
 
 <CliOptions command="roles create" />
 
 ```bash
-neon roles create --name sally
+neon roles create --name sally --project-id <project-id>
 ```
 
 ```text filename="Output"
@@ -89,11 +93,11 @@ The create output includes the password Neon generated for the new role. Neon re
 By default, a new role joins `neon_superuser`, which makes it an admin on every database. Pass `--access read_only` for a role that can only read, or `--access read_write` for one that can also insert, update, and delete rows. A scoped role applies to one database. Name it with `--database`, or leave it out when the branch has only one. Its access is limited to the `public` schema unless you pass `--schema`, and to tables owned by that database's owner, including tables the owner creates later.
 
 ```bash
-neon roles create --name reporting --access read_only
+neon roles create --name reporting --access read_only --project-id <project-id>
 ```
 
 ```bash
-neon roles create --name app_writer --access read_write --database neondb --schema public
+neon roles create --name app_writer --access read_write --database neondb --schema public --project-id <project-id>
 ```
 
 `--database` and `--schema` work only with `--access read_only` or `--access read_write`.
