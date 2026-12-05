@@ -1,4 +1,4 @@
-text: 'Learn how to build your software factory on Neon'
+text: 'Build Durable Streams on Neon: resumable agent streaming that survives refreshes and works across devices'
 link:
-  url: 'https://neon.com/blog/building-a-software-factory-on-neon'
+  url: 'https://neon.com/blog/rethinking-streaming-for-agents'
   target: '_blank'

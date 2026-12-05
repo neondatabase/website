@@ -741,6 +741,13 @@
     "photo": "https://cdn.neonapi.io/public/images/pages/blog/authors/sam-kleinman.jpg",
     "photoAlt": "Sam Kleinman"
   },
+  "sam-willis": {
+    "name": "Sam Willis",
+    "role": "Engineering at Databricks",
+    "url": "https://github.com/samwillis",
+    "photo": "/apple-touch-icon.png",
+    "photoAlt": "Sam Willis"
+  },
   "savannah-longoria": {
     "name": "Savannah Longoria",
     "role": "Senior Developer Advocate",

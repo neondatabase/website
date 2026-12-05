@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.10.0",
+  "neonctlVersion": "9.13.0",
   "binaries": [
     "neonctl",
     "neon"
@@ -347,7 +347,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -654,7 +654,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -685,7 +685,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {},
@@ -712,7 +712,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {},
@@ -732,7 +732,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {},
@@ -765,7 +765,7 @@
                 },
                 "project-id": {
                   "type": "string",
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 },
                 "recursive": {
                   "type": "boolean",
@@ -799,7 +799,7 @@
                 },
                 "project-id": {
                   "type": "string",
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -838,7 +838,7 @@
                 },
                 "project-id": {
                   "type": "string",
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 },
                 "recursive": {
                   "type": "boolean",
@@ -877,7 +877,7 @@
                 },
                 "project-id": {
                   "type": "string",
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -918,7 +918,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {},
@@ -997,7 +997,7 @@
             },
             "file": {
               "type": "string",
-              "describe": "Target dotenv file. Defaults to an existing .env, otherwise .env.local"
+              "describe": "Target dotenv file. Defaults to an existing .env, else an existing .env.local; with neither, .env in a Nuxt app and .env.local otherwise"
             },
             "project-name": {
               "type": "string",
@@ -1077,7 +1077,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1109,7 +1109,7 @@
                 "project-id": {
                   "type": "string",
                   "hidden": true,
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -1137,7 +1137,7 @@
                 "project-id": {
                   "type": "string",
                   "hidden": true,
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -1196,7 +1196,7 @@
                 "project-id": {
                   "type": "string",
                   "hidden": true,
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -1403,7 +1403,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         },
         "psql": {
           "type": "boolean",
@@ -1456,7 +1456,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1555,7 +1555,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1739,7 +1739,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1814,7 +1814,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         },
         "update-existing": {
           "type": "boolean",
@@ -1894,7 +1894,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {},
@@ -1999,7 +1999,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -2018,7 +2018,7 @@
             },
             "file": {
               "type": "string",
-              "describe": "Target .env file to write, relative to cwd. Defaults to an existing .env, otherwise .env.local, in the project directory (next to .neon, or cwd without one). Only Neon variables are updated; other lines are preserved."
+              "describe": "Target .env file to write, relative to cwd. Defaults to an existing .env, else an existing .env.local, in the project directory (next to .neon, or cwd without one); with neither, .env in a Nuxt app and .env.local otherwise. Only Neon variables are updated; other lines are preserved."
             },
             "role-name": {
               "type": "string",
@@ -2038,7 +2038,7 @@
           "examples": [
             {
               "command": "$0 env pull",
-              "description": "Write the linked branch's Neon vars into .env.local (or .env if present)"
+              "description": "Write the linked branch's Neon vars into the project's .env or .env.local"
             },
             {
               "command": "$0 env pull --branch preview --file .env.preview",
@@ -2108,7 +2108,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -2308,7 +2308,7 @@
             "project-id": {
               "type": "string",
               "hidden": true,
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "slug": {
               "type": "string",
@@ -2345,7 +2345,7 @@
                 "project-id": {
                   "type": "string",
                   "hidden": true,
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -2618,7 +2618,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "role-name": {
               "type": "string",
@@ -2701,7 +2701,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Per-table logical replication progress on this subscriber (pg_subscription_rel)"
+              "describe": "Per-table and per-sequence logical replication progress on this subscriber (pg_subscription_rel)"
             },
             "table-sizes": {
               "aliases": [],
@@ -2745,7 +2745,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -2965,7 +2965,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -3064,7 +3064,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "since": {
               "type": "string",
@@ -3305,7 +3305,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -4202,7 +4202,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID (defaults to the project linked in .neon)"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {},
@@ -4223,7 +4223,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -4429,7 +4429,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Remove the monthly spending limit. Admin only"
+              "describe": "Remove the spending notification threshold, which stops the emails. Admin only"
             },
             "get": {
               "name": "get",
@@ -4437,7 +4437,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Show the monthly spending limit"
+              "describe": "Show the monthly spending notification threshold"
             },
             "set": {
               "name": "set",
@@ -4450,10 +4450,10 @@
               ],
               "options": {},
               "commands": {},
-              "describe": "Set the monthly spending limit. Neon emails at 80% and 100% and keeps computes running. Admin only"
+              "describe": "Set the monthly spending notification threshold. Neon emails organization admins at 80% and 100% and keeps computes running. Admin only"
             }
           },
-          "describe": "Manage the organization's monthly spending limit (Launch and Scale plans)",
+          "describe": "Manage the organization's monthly spending notification threshold (Launch and Scale plans)",
           "usage": "$0 orgs spending-limit <sub-command> [options]"
         }
       },
@@ -4520,7 +4520,7 @@
           "options": {
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {
@@ -4713,7 +4713,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "psql": {
               "type": "boolean",
@@ -4768,7 +4768,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {
@@ -4847,7 +4847,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "role-name": {
               "type": "string",
@@ -4900,7 +4900,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {
@@ -5322,7 +5322,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         },
         "role-name": {
           "type": "string",
@@ -5372,7 +5372,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -5473,7 +5473,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -5714,7 +5714,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -5994,7 +5994,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {},
@@ -6013,7 +6013,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -6258,7 +6258,7 @@
           "options": {
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {

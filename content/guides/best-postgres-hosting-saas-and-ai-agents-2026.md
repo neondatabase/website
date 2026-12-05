@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-10-30T00:00:00.000Z'
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 ---
 
 A growing share of Postgres databases aren't long-running production apps. They're previews, experiments, and apps an AI agent built in a few minutes, and many of them become idle soon. AI agents now create [over 80% of the databases on Neon](https://www.databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems).
@@ -395,6 +395,7 @@ Take a team of 8 developers that opens about 80 pull requests a month, or 2 to 3
 - **Are you worried an agent will run a destructive command on production?** Choose **Neon**, since instant restore puts the database back in seconds on the same connection string ([see how](/docs/postgres/backup-restore/branch-restore)).
 - **Are you building an app builder where most generated apps sit unused after a few days?** Choose **Neon**, since an unused app costs only its storage ([see the cost](#an-ai-app-builder-like-replit)).
 - **Do your developers or coding agents need real data to test each change against?** Choose **Neon**, since a branch copies the database and files in under a second ([see the cost](#a-team-that-reviews-every-pull-request-against-production-data)).
+- **Is your app on Cloudflare Workers, and are you weighing D1 against Postgres?** Choose **Neon** if you want Postgres or a database that can grow past D1's 10 GB limit on paid plans, and connect through Hyperdrive or the serverless driver ([Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1)).
 
 ### Recommendations by team type
 

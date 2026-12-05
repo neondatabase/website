@@ -4,7 +4,7 @@ subtitle: Build a Todo app using React, Managed Better Auth, and the Neon Data A
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-12-24T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-03T18:26:29.455Z'
 ---
 
 This guide walks you through building a Todo application using **React**, [Managed Better Auth](/docs/auth/overview), and the [Neon Data API](/docs/data-api/overview).
@@ -357,7 +357,7 @@ createRoot(document.getElementById('root')!).render(
 ```
 
 <Admonition type="tip" title="Setting up OAuth providers">
-In this example, Google OAuth is enabled for social login using the shared credentials provided by Managed Better Auth. You can customize the setup by adding your own OAuth credentials in the Managed Better Auth settings. You can also configure other providers, such as GitHub and Vercel.
+In this example, Google OAuth is enabled for social login using the shared credentials provided by Managed Better Auth, which are for development only ([details](/docs/auth/guides/setup-oauth#development-mode)). Before you go live, add your own OAuth credentials in the Managed Better Auth settings. You can also configure other providers, such as GitHub and Vercel.
 
 For more details, see [Set up OAuth](/docs/auth/guides/setup-oauth).
 </Admonition>
