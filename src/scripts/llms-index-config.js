@@ -29,7 +29,7 @@ module.exports = {
     '```bash',
     'npm i -g neon',
     '# oauth signup - use --help for other auth options',
-    'neon auth',
+    'neon login',
     '# in the project folder init Neon',
     'neon init',
     '```',

@@ -11,7 +11,7 @@ summary: >-
   providers.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-05T15:32:23.265Z'
 ---
 
 ## Before you start
@@ -271,6 +271,8 @@ Add an `images` bucket to your `neon.ts` and run `neon deploy`. Neon provisions 
 Then add a client upload page that submits the file to a Server Action. The [Files SDK](https://files-sdk.dev) `neon` adapter reads the injected `AWS_*` variables and configures the endpoint for you, so there's no client setup.
 
 The action returns the object's public URL. In a real app you'd store that URL on a row, for example an `image_url` column on `posts`, so a record can reference its file. This step keeps the upload standalone to focus on the storage flow.
+
+`public_read` keeps this tutorial short, but anyone with a file's URL can read it. For files that belong to a user, keep the bucket private (the default) and hand out short-lived links with `files.url()`, as the [backend tour](/docs/get-started/backend-overview#object-storage-the-attachments) shows.
 
 <Admonition type="note">
 `neon deploy` merges credentials into `.env.local` without discarding your own entries.
