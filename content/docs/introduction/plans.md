@@ -49,7 +49,7 @@ For AI agent platforms that provision thousands of databases, Neon offers an **A
 | [Extra branches](#extra-branches)                     | Not available                                                      | $1.50/branch-month (prorated hourly)       | $1.50/branch-month (prorated hourly)                                                              |
 | [Compute](#compute)                                   | 100 CU-hours/project                                               | $0.106/CU-hour                             | $0.222/CU-hour                                                                                    |
 | [Autoscaling](#autoscaling)                           | Up to 2 CU (8 GB RAM)                                              | Up to 16 CU (64 GB RAM)                    | Up to 16 CU autoscaling, or fixed sizes up to 56 CU (224 GB RAM)                                  |
-| [Scale to zero](#scale-to-zero)                       | After 5 min                                                        | After 5 min, can be disabled               | Configurable (1 minute to always on)                                                              |
+| [Scale to zero](#scale-to-zero)                       | After 5 min                                                        | After 5 min, can be disabled               | Configurable (1 minute to 1 week, or always on)                                                   |
 | [Read replicas](#read-replicas)                       | 3/project                                                          | 6/branch                                   | 6/branch                                                                                          |
 | [Storage](#storage)                                   | 1 GB/project, 20 GB account total                                  | $0.35/GB-month                             | $0.35/GB-month                                                                                    |
 | [Public network transfer](#public-network-transfer)   | 5 GB per project included                                          | 500 GB per project included, then $0.09/GB | 500 GB per project included, then $0.09/GB                                                        |
@@ -214,7 +214,7 @@ Suspends computes after inactivity.
 
 - **Free**: 5 min inactivity; cannot disable
 - **Launch**: 5 min inactivity; can disable
-- **Scale**: Fully configurable; 1 minute to always on
+- **Scale**: Fully configurable; 1 minute to 1 week, or always on
 
 ### Read replicas
 
@@ -605,7 +605,7 @@ Only root branches contribute to your billed PITR storage. Child branches can al
 <FaqItem question="Can I disable scale-to-zero?">
 Free: No, it's always enabled (5 min idle timeout).  
 Launch: Yes, you can disable it.  
-Scale: Yes, fully configurable (1 minute to always-on). Learn more: [Scale to zero](/docs/introduction/scale-to-zero)
+Scale: Yes, fully configurable (1 minute to 1 week, or always on). Learn more: [Scale to zero](/docs/introduction/scale-to-zero)
 </FaqItem>
 
 <FaqItem question="What is autoscaling and how does it work?">
