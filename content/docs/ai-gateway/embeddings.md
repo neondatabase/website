@@ -7,7 +7,7 @@ summary: >-
   bge-large-en, or gte-large-en, all 1024-dimensional, with the same Neon
   credential you use for chat completions.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
 Embeddings turn text into vectors that capture meaning, so you can match text by what it means rather than by the exact words. They power semantic search, recommendations, clustering, and retrieval-augmented generation (RAG).
@@ -36,7 +36,7 @@ Use the short model IDs shown above. The `databricks-` prefixed forms (`databric
 
 ## Setup
 
-Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
+Set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
 
 ```bash
 NEON_AI_GATEWAY_TOKEN=nt_live_...

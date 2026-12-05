@@ -4,9 +4,9 @@ subtitle: Turn a long document into a summary and key points
 summary: >-
   Summarize articles, support threads, and long documents with a chat model on
   Neon AI Gateway. Return a typed summary and bullet points with structured
-  output and stream plain-text summaries
+  output and stream plain-text summaries.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
 This recipe covers three summarization patterns: structured output when you need separate fields for storage or UI rendering, streaming for responsive interfaces, and chunked map-reduce for documents that don't fit in one prompt.

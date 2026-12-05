@@ -6,10 +6,10 @@ summary: >-
   AI Gateway. Enforce a strict schema across OpenAI, Anthropic, and Gemini
   endpoints, and verify the line item totals in code.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
-This recipe shows how to extract structured fields from an invoice or receipt PDF or image and validate the line item math in code.
+Extract line items from invoice PDFs or images, then verify that their calculated totals reconcile with the printed subtotal and grand total. The examples below enforce a strict schema to validate the model's extracted output and independently recompute the amounts in code to catch arithmetic errors.
 
 ## Setup
 

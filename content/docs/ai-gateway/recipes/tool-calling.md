@@ -6,7 +6,7 @@ summary: >-
   model request it, execute the function, and send the result back for a final
   answer using the AI SDK, the OpenAI SDK, Mastra, or a provider-native SDK.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
 Tool calling lets a model ask your code to run a function. The model returns a tool call with a name and JSON arguments, your code runs the function, and you send the result back so the model can answer.
@@ -66,7 +66,7 @@ NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
 
-## Run the loop
+## How the loop works
 
 1. Send the user message and the tool definitions to the model.
 2. The model returns an assistant message with one or more `tool_calls`, each with a name and JSON arguments.

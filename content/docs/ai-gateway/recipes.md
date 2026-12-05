@@ -9,7 +9,7 @@ summary: >-
   cost controls, and evals.
 enableTableOfContents: true
 docType: Conceptual
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
 Each recipe covers one task, such as tool calling, structured output, or invoice extraction, and shows the code for it across the Vercel AI SDK, OpenAI SDK (TypeScript and Python), Mastra, provider-native SDKs where useful, and cURL. Every example reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` from your branch's environment.
@@ -17,8 +17,6 @@ Each recipe covers one task, such as tool calling, structured output, or invoice
 ## Core patterns
 
 <DetailIconCards>
-
-<a href="/docs/ai-gateway/recipes/image-generation" description="Generate images with OpenAI gpt-image-2 and Google Gemini image models." icon="sparkle">Image generation</a>
 
 <a href="/docs/ai-gateway/recipes/tool-calling" description="Give models typed tools and handle multi-step tool loops across providers." icon="wrench">Tool calling</a>
 
@@ -41,6 +39,8 @@ Each recipe covers one task, such as tool calling, structured output, or invoice
 <a href="/docs/ai-gateway/recipes/classify" description="Label and route text using structured output or System One decision models." icon="filter">Classify text</a>
 
 <a href="/docs/ai-gateway/recipes/translate" description="Translate prose and keyed UI strings while preserving glossaries and variables." icon="globe">Translate text</a>
+
+<a href="/docs/ai-gateway/recipes/image-generation" description="Generate images with OpenAI gpt-image-2 and Google Gemini image models." icon="sparkle">Image generation</a>
 
 <a href="/docs/ai-gateway/recipes/caption" description="Generate accessible alt text and structured tags from images." icon="search">Caption images</a>
 

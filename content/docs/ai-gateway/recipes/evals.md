@@ -6,7 +6,7 @@ summary: >-
   with an LLM judge, swap in a System One decision model on input-only token
   billing, or point Promptfoo at the gateway.
 enableTableOfContents: true
-updatedOn: '2026-12-04T17:13:05.001Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
 An eval runs a **dataset** of test cases through a model-agnostic **runner**, then grades each output with a **scorer**. Because every model in the [model catalog](https://neon.com/ai-gateway#models) answers through the same credential, you can compare providers side by side by changing the `model` string.
@@ -315,6 +315,6 @@ npx promptfoo eval -c promptfooconfig.yaml
 
 - [Classify text](/docs/ai-gateway/recipes/classify): compare chat structured output and System One decision models on a classification task
 - [Per-user cost and rate limits](/docs/ai-gateway/recipes/per-user-cost-rate-limits): track token spend per model and enforce budgets across evaluation runs
-- [Branching](/docs/introduction/branching): store eval datasets and runs in Neon Postgres and isolate experiments on disposable branches
+- [Branching](/docs/introduction/branching): store eval datasets and runs in Postgres and isolate experiments on disposable branches
 
 <NeedHelp/>

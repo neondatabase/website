@@ -6,7 +6,7 @@ summary: >-
   PDFs are supported across Chat Completions, Anthropic Messages, Gemini, and
   the Responses API. Audio input is supported on Gemini models only.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
 Payload formats and model support depend on which API you call: images and PDFs work across multiple endpoints, while audio works on Gemini models through Chat Completions and the Gemini endpoint.
@@ -182,7 +182,7 @@ EOF
 
 Match the MIME type to the file, whether you set it in a `data:` URL, `mediaType`, `media_type`, or `mimeType`. The gateway forwards each input to the model provider, so a wrong label can fail the request before the model sees the file. To send several images in one request, add an image part for each one.
 
-### Provider-native SDKs (#image-provider-native-sdks)
+### Provider-native SDKs for images (#image-provider-native-sdks)
 
 The Anthropic Messages and Gemini endpoints accept images in their own format. Use these when your code already runs on those SDKs.
 
@@ -487,10 +487,10 @@ EOF
 </CodeTabs>
 
 <Admonition type="note">
-Claude models reject the `file` part on `/v1/chat/completions` with a `400` error: `Content type in user messages can only be 'text', 'image_url', or 'document'.` Send a PDF to Claude through the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) with a `document` block, or through `@neon/ai-sdk-provider`, which routes Claude models to that endpoint.
+Claude models reject the `file` part on `/v1/chat/completions` with a `400` error: `Content type in user messages can only be 'text', 'image_url', or 'document'.` Send a PDF to Claude through the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) with a `document` block. Or use `@neon/ai-sdk-provider`, which routes Claude models to that endpoint.
 </Admonition>
 
-### Provider-native SDKs (#pdf-provider-native-sdks)
+### Provider-native SDKs for PDFs (#pdf-provider-native-sdks)
 
 The Anthropic and Gemini endpoints take PDFs as native blocks. Anthropic reads a `document` block, and Gemini reads `application/pdf` with `inlineData`.
 
