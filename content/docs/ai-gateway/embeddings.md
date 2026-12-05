@@ -7,7 +7,7 @@ summary: >-
   bge-large-en, or gte-large-en, all 1024-dimensional, with the same Neon
   credential you use for chat completions.
 enableTableOfContents: true
-updatedOn: '2026-11-18T08:10:37.191Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
 Embeddings turn text into vectors that capture meaning, so you can match text by what it means rather than by the exact words. They power semantic search, recommendations, clustering, and retrieval-augmented generation (RAG).
@@ -36,14 +36,14 @@ Use the short model IDs shown above. The `databricks-` prefixed forms (`databric
 
 ## Setup
 
-The examples use two environment variables:
+Set these environment variables. See [Get started](/docs/ai-gateway/get-started) for how to obtain them.
 
 ```bash
 NEON_AI_GATEWAY_TOKEN=nt_live_...
-NEON_AI_GATEWAY_BASE_URL=https://br-...
+NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
 
-Run `neon env pull --file .env` to write both to your `.env` for the current branch (`neon deploy` and `neon config apply` also pull them). You can also copy them from the Neon Console's **Connect** panel, on the **AI Gateway** tab. Inside Neon Functions they're injected automatically. See [Authentication](/docs/ai-gateway/authentication) for details.
+Inside Neon Functions they're injected automatically. See [Authentication](/docs/ai-gateway/authentication) for details.
 
 The examples below use the `openai` SDK. Install it with `npm install openai` or `pip install openai`.
 

@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-11-18T08:10:37.191Z'
+updatedOn: '2026-11-30T07:55:33.158Z'
 ---
 
 ## Authentication errors
@@ -129,7 +129,7 @@ A mistyped host usually returns `404` with an empty body before the request reac
 
 The request hit the upstream Databricks/provider rate limit.
 
-**Fix:** Implement exponential backoff. The response includes a `Retry-After` header and provider-specific rate limit headers (`X-Ratelimit-*`). See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting).
+**Fix:** Implement exponential backoff. The response includes a `Retry-After` header and provider-specific rate limit headers (`X-Ratelimit-*`). See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting) and [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback) for automatic backoff and cross-provider fallback patterns.
 
 ### `429`: account quota exceeded
 

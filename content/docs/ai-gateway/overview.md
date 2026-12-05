@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-gateway
-updatedOn: '2026-12-02T20:41:12.576Z'
+updatedOn: '2026-12-03T18:42:43.126Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -52,6 +52,12 @@ For full request paths and when to prefer each endpoint, see [Which endpoint to 
 <a href="/docs/ai-gateway/embeddings" description="Turn text into vectors for search with the OpenAI-compatible embeddings endpoint." icon="database">Embeddings</a>
 
 <a href="/docs/ai-gateway/decisions" description="Ask yes/no, choice, and score questions about text and get back probabilities." icon="code">Decisions</a>
+
+<a href="/docs/ai-gateway/recipes/search-grounding" description="Answer with current sources using Gemini Google Search and OpenAI web search." icon="search">Search grounding</a>
+
+<a href="/docs/ai-gateway/recipes/image-generation" description="Generate images with OpenAI Responses and Google Gemini image models." icon="sparkle">Image generation</a>
+
+<a href="/docs/ai-gateway/recipes" description="Browse multi-SDK recipes for tool calling, structured output, fallback, multimodal input, and more." icon="wrench">Recipes</a>
 
 <a href="/docs/ai-gateway/authentication" description="Understand how Neon credentials work with AI Gateway." icon="lock-landscape">Authentication</a>
 

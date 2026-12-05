@@ -6,7 +6,7 @@ summary: >-
   streamGenerateContent APIs through Neon AI Gateway. Use the google-genai SDK
   with a custom base URL.
 enableTableOfContents: true
-updatedOn: '2026-11-20T16:51:06.128Z'
+updatedOn: '2026-12-05T07:41:27.438Z'
 ---
 
 The Gemini endpoint exposes the [Google Gemini API](https://ai.google.dev/api/generate-content) through Neon AI Gateway. Use it when you're already working with the `google-genai` SDK and want to keep your existing code. For most use cases, the [chat completions](/docs/ai-gateway/chat-completions) endpoint is simpler to set up and works with Gemini models via the OpenAI SDK.
@@ -293,13 +293,13 @@ root_agent = Agent(
 app = App(name="fact_checker", root_agent=root_agent)
 ```
 
-The code above implements a simple fact-checking agent using Google ADK, leveraging the `google_search` tool to ground its responses in relevant web search results.
+The code above implements a fact-checking agent with Google ADK and the `google_search` tool to ground its responses in relevant web search results.
 
 ## URL structure
 
 The gateway uses the model ID and action directly in the URL path. The `google-genai` SDK constructs this from the base URL, API version, and model parameter:
 
-```
+```text
 base_url:    https://<branch-host>/gemini
 api_version: v1beta
 model:       gemini-3-flash
@@ -324,6 +324,9 @@ For authentication, quota, and upstream errors, see [Troubleshooting](/docs/ai-g
 
 ## Next steps
 
+- [Image generation](/docs/ai-gateway/recipes/image-generation): generate images with Gemini image models and OpenAI Responses
+- [Vision, PDF, and audio input](/docs/ai-gateway/recipes/multimodal-input): send multimodal inputs to Gemini and other providers
+- [Audio transcription](/docs/ai-gateway/recipes/audio-transcription): transcribe audio files into structured JSON with Gemini
 - [Models](/docs/ai-gateway/models): full model catalog
 - [Chat completions](/docs/ai-gateway/chat-completions): use Gemini models via the unified OpenAI-compatible endpoint
 - [Authentication](/docs/ai-gateway/authentication): credential scopes and branch binding
