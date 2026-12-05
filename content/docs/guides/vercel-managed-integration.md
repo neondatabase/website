@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-03T13:36:48.497Z'
+updatedOn: '2026-12-05T11:38:29.249Z'
 ---
 
 <InfoBlock>
@@ -121,7 +121,7 @@ OIDC token authentication is in beta:
 
 - You opt in through Vercel when you create the database.
 - It applies to new databases. See [Existing databases](#existing-databases).
-- Some Neon features don't work with token authentication yet. See [Token authentication limitations](#token-authentication-limitations).
+- Some Neon features and workflows don't work with token authentication yet. Check [What doesn't work yet](#what-doesnt-work-yet) before you opt in.
 
 </Admonition>
 
@@ -280,14 +280,27 @@ When you switch to password authentication, Neon generates a new password and sh
 
 You can't switch roles on [protected branches](/docs/guides/protected-branches).
 
-### Token authentication limitations
+### What doesn't work yet
 
-During the beta:
+During the beta, these cases aren't supported or haven't been tested with token authentication. If you depend on one of them, create the database with password authentication instead, or [switch `neondb_owner` to a password](#switch-between-token-and-password-authentication).
 
-- Only `neondb_owner` can use token authentication. You can't create other token roles.
-- A role uses a password or a token, never both.
-- [Neon Functions](/docs/compute/functions/overview) and [Neon Realtime](/docs/realtime/overview) don't work with a database that uses token authentication yet.
-- Tools that need a stored password, such as the [Import Data Assistant](/docs/import/import-data-assistant), need a token or a role with a password instead. See [Move a database to a Neon-managed organization](#move-a-database-to-a-neon-managed-organization).
+| Case                                                                                                                                                                                          | Status            | What to do instead                                                                                                                                                                    |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Neon Functions](/docs/compute/functions/overview) and [Neon Realtime](/docs/realtime/overview)                                                                                               | Not supported yet | Use a database with password authentication. Don't turn on Realtime for a database that uses token authentication.                                                                    |
+| Token roles other than `neondb_owner`                                                                                                                                                         | Not supported     | Connect as `neondb_owner`.                                                                                                                                                            |
+| A role that accepts both a password and a token                                                                                                                                               | Not supported     | Switch the role to the method you need.                                                                                                                                               |
+| Moving an existing database to token authentication                                                                                                                                           | Not available yet | Keep using password authentication. See [Existing databases](#existing-databases).                                                                                                    |
+| Switching authentication on a [protected branch](/docs/guides/protected-branches)                                                                                                             | Not supported     | Switch on an unprotected branch, or use the method the branch already has.                                                                                                            |
+| `channel_binding=require` in the connection string                                                                                                                                            | Not supported     | Leave it out. Channel binding requires a stored password.                                                                                                                             |
+| Migrations in the build step, such as `prisma migrate deploy` or `drizzle-kit migrate`                                                                                                        | Not tested yet    | Migration tools that read only `DATABASE_URL` fail, because it has no password. Run migrations from a database with password authentication until a supported approach is documented. |
+| Apps not written in JavaScript or TypeScript                                                                                                                                                  | Not tested yet    | `getIntegrationToken()` is only available in the `@vercel/integrations` npm package.                                                                                                  |
+| Local development and CI                                                                                                                                                                      | Not tested yet    | See [Connect from outside Vercel](#connect-from-outside-vercel).                                                                                                                      |
+| Branches you create in Neon with the Console, CLI, or API                                                                                                                                     | Not tested yet    | Use the branches that [preview branching](#token-authentication-on-preview-branches) creates.                                                                                         |
+| Restoring or resetting a branch                                                                                                                                                               | Not tested yet    | Redeploy your production and preview deployments afterward so they connect to the restored branch.                                                                                    |
+| Tools that reconnect later or store a connection string, such as GUI clients, `pg_dump`, logical replication subscribers, and the [Import Data Assistant](/docs/import/import-data-assistant) | Works differently | Give the tool a new token each time it connects, or switch to a password. See [Move a database to a Neon-managed organization](#move-a-database-to-a-neon-managed-organization).      |
+| The Neon Console SQL Editor and Tables page                                                                                                                                                   | Not tested yet    | Connect with `psql` and a token. See [Connect from outside Vercel](#connect-from-outside-vercel).                                                                                     |
+| Object Storage, AI Gateway, the Data API, and Managed Better Auth                                                                                                                             | Not tested yet    | Use a database with password authentication if you depend on them.                                                                                                                    |
+| [Transferring the Vercel project to another team](#project-transfers-between-teams)                                                                                                           | Not supported     | Keep the project in its team, or use a database with password authentication.                                                                                                         |
 
 ---
 
@@ -320,6 +333,8 @@ Once enabled, the flow looks like this:
            ```
 
     This ensures schema changes in your commits are applied to each preview deployment's database branch.
+
+    If your database uses [OIDC token authentication](#oidc-token-authentication-beta), migration commands that read only `DATABASE_URL` fail in the build step, because the connection string has no password. See [What doesn't work yet](#what-doesnt-work-yet).
 
 <Admonition type="note" title="Preview branches count toward your active compute limit">
 Each preview branch gets its own compute, and every running compute counts toward your [concurrently active compute limit](/docs/reference/glossary#concurrently-active-compute-limit). If many preview deployments run at once, computes beyond the limit stay suspended and connections to them fail. Preview computes [scale to zero](/docs/introduction/scale-to-zero) when idle, and [cleaning up stale preview branches](/docs/guides/vercel-branch-cleanup) keeps the count down. If your team regularly runs into the limit, [contact Support](/docs/introduction/support) to request an increase.
@@ -410,6 +425,8 @@ This eliminates the need to manually reconfigure integrations when reorganizing 
 
 This is separate from Neon's [project transfer](/docs/manage/orgs-project-transfer) feature, which doesn't support Vercel-managed organizations as a source or destination.
 
+During the beta, you can't transfer a Vercel project whose database uses [OIDC token authentication](#oidc-token-authentication-beta) to another team.
+
 ### Move a database to a Neon-managed organization
 
 You can't transfer a project out of a Vercel-managed organization, for example to move billing from Vercel to Neon. Instead, copy your data into a new project in a Neon-managed organization:
@@ -499,7 +516,7 @@ Branches you don't delete are eventually [archived](/docs/guides/branch-archivin
 - Cannot install if you currently use Vercel Postgres (deprecated) - contact Vercel about transitioning
 - **Project transfer**: Neon's [project transfer](/docs/manage/orgs-project-transfer) doesn't work into or out of a Vercel-managed organization. To move between Vercel teams, [transfer the Vercel project to another team](#project-transfers-between-teams). To move out of Vercel billing, [migrate to a Neon-managed organization](#move-a-database-to-a-neon-managed-organization).
 - **Postgres version**: You can't choose a Postgres version when you create a database from Vercel. New databases use Neon's default version.
-- **OIDC token authentication (beta)**: Databases that use token authentication have [their own limitations](#token-authentication-limitations).
+- **OIDC token authentication (beta)**: Databases that use token authentication have [their own limitations](#what-doesnt-work-yet).
 - **Preview deployment environment variables**: Branch-specific connection variables cannot be accessed or viewed in your Vercel project's environment variable settings (they're injected at deployment time only and not stored to avoid manual cleanup when branches are deleted)
 
 ## Troubleshooting
