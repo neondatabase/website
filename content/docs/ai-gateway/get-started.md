@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-05T13:29:04.140Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -23,13 +23,15 @@ Without the Neon CLI, run `npx skills add neondatabase/agent-skills -s neon -s n
 
 You need a project in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), or AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`). Support is expanding toward [all regions](/docs/introduction/regions). Using the AI Gateway requires prepaid credits, which you can buy on any Neon plan, including Free. Credits give you every model in the catalog. See [Model access](/docs/ai-gateway/models#model-access) for details.
 
-## Create a credential
+## Get a credential
 
-With the [Neon CLI](/docs/cli/credentials), run:
+Every project comes with a default AI Gateway credential. With the [Neon CLI](/docs/cli/env), write it and your branch host to `.env`, where the examples below read them:
 
 ```bash
-neon credentials create --scope ai_gateway:invoke
+neon env pull --service ai-gateway --file .env
 ```
+
+This sets `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`, so you can skip to [Install dependencies](#install-dependencies). Run it in a directory linked with [`neon link`](/docs/cli/link), or add `--project-id`. To create a separate, named credential instead, run `neon credentials create --scope ai_gateway:invoke --name <name>` (see [`neon credentials`](/docs/cli/credentials)).
 
 Or, in the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. Click **Reveal credential** to show `NEON_AI_GATEWAY_TOKEN`, or **Copy snippet** to copy it together with `NEON_AI_GATEWAY_BASE_URL`. Use **Rotate credential** to issue a new token.
 
@@ -46,7 +48,7 @@ curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{b
 If your project has a `neon.ts` file, run [`neon config add ai-gateway`](/docs/cli/config#add) (or declare `aiGateway: true` yourself) and then `neon deploy`. Credentials are provisioned and pulled into your local `.env` automatically, with no manual creation step. See [Authentication](/docs/ai-gateway/authentication) for details.
 </Callout>
 
-Store the credential as an environment variable:
+If you didn't use `neon env pull`, store the credential as an environment variable:
 
 ```bash
 export NEON_AI_GATEWAY_TOKEN=nt_live_...
@@ -54,7 +56,7 @@ export NEON_AI_GATEWAY_TOKEN=nt_live_...
 
 ## Find your branch host
 
-Your branch's AI Gateway host is available in the Neon Console from the **Connect** dialog's **AI Gateway** tab, or via the Neon API. It follows this format:
+`neon env pull` writes your branch's AI Gateway host as `NEON_AI_GATEWAY_BASE_URL`. It's also in the Neon Console, in the **Connect** dialog's **AI Gateway** tab. It follows this format:
 
 ```
 br-<name>-api.ai.<cell>.<region>.aws.neon.tech
