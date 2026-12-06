@@ -6,7 +6,7 @@ summary: >-
   text, searchable tags, and a scene description as structured JSON. Covers
   local files, remote HTTPS URLs, and provider-native Anthropic and Gemini SDKs.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 Send an image to a vision model on Neon AI Gateway and return accessible alt text, searchable tags, and a scene description.
@@ -28,7 +28,7 @@ npm install openai zod
 ```
 
 ```bash
-pip install openai
+pip install openai pydantic
 ```
 
 ```bash
@@ -36,7 +36,7 @@ npm install @anthropic-ai/sdk zod
 ```
 
 ```bash
-pip install anthropic
+pip install anthropic pydantic
 ```
 
 ```bash
@@ -83,7 +83,7 @@ const captionSchema = z.object({
 const { output } = await generateText({
   model: neon('gpt-6-luna'), // or any vision model in the catalog, e.g. 'gemini-3-8-flash'
   output: Output.object({ schema: captionSchema }),
-  system: 'You write concise, accessible image metadata.',
+  instructions: 'You write concise, accessible image metadata.',
   messages: [
     {
       role: 'user',

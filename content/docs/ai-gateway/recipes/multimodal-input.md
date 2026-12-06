@@ -6,7 +6,7 @@ summary: >-
   PDFs are supported across Chat Completions, Anthropic Messages, Gemini, and
   the Responses API. Audio input is supported on Gemini models only.
 enableTableOfContents: true
-updatedOn: '2026-12-05T07:41:27.438Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 Payload formats and model support depend on which API you call: images and PDFs work across multiple endpoints, while audio works on Gemini models through Chat Completions and the Gemini endpoint.
@@ -17,11 +17,11 @@ The examples cover the AI SDK, OpenAI SDKs, provider-native SDKs, and cURL.
 
 The following table shows how each input type is handled across the supported endpoints and which models accept it.
 
-| Input | Chat Completions                               | Anthropic Messages | Gemini       | Responses API | Models                                                          |
-| ----- | ---------------------------------------------- | ------------------ | ------------ | ------------- | --------------------------------------------------------------- |
-| Image | `image_url`                                    | `image` block      | `inlineData` | `input_image` | OpenAI, Anthropic, Google, Meta, Moonshot AI, xAI, and Zhipu AI |
-| PDF   | `file` block (`gpt-6-sol`, `gemini-3-8-flash`) | `document` block   | `inlineData` | `input_file`  | Anthropic, Google, and OpenAI                                   |
-| Audio | `audio_url` (Gemini models)                    | Not supported      | `inlineData` | Not supported | Gemini only                                                     |
+| Input | Chat Completions                                                          | Anthropic Messages | Gemini       | Responses API | Models                                                          |
+| ----- | ------------------------------------------------------------------------- | ------------------ | ------------ | ------------- | --------------------------------------------------------------- |
+| Image | `image_url`                                                               | `image` block      | `inlineData` | `input_image` | OpenAI, Anthropic, Google, Meta, Moonshot AI, xAI, and Zhipu AI |
+| PDF   | `file` block (for example, `gpt-6-sol`, `gpt-6-luna`, `gemini-3-8-flash`) | `document` block   | `inlineData` | `input_file`  | Anthropic, Google, and OpenAI                                   |
+| Audio | `audio_url` (Gemini models)                                               | Not supported      | `inlineData` | Not supported | Gemini only                                                     |
 
 The [Neon model catalog](https://neon.com/models.json) lists every model with `released: true` and is updated as new models are added, so check it before choosing a model.
 
@@ -253,7 +253,7 @@ message = client.messages.create(
     ],
 )
 
-print(message.content[0].text)
+print(next(block.text for block in message.content if block.type == "text"))
 ```
 
 ```typescript shouldWrap
@@ -564,7 +564,7 @@ message = client.messages.create(
     ],
 )
 
-print(message.content[0].text)
+print(next(block.text for block in message.content if block.type == "text"))
 ```
 
 ```typescript shouldWrap
@@ -791,7 +791,7 @@ EOF
 
 ## Large files
 
-Every request body is capped at 32 MiB, before and after decompression. A body over the cap returns `413 Request Entity Too Large`:
+Every request body is capped at 32 MiB, before and after decompression. Chat Completions returns `413 Request Entity Too Large` for larger payloads, while the Gemini endpoint returns an upstream error instead:
 
 ```json
 {

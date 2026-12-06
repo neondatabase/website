@@ -6,7 +6,7 @@ summary: >-
   Responses API, the Anthropic Messages API, or the Gemini API, and get a typed
   object back from the official SDK helpers.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 Structured output makes a model return JSON that matches a schema you provide.
@@ -33,7 +33,7 @@ For example, the following schema could define a support ticket containing a cus
 
 Install the dependencies for your language and SDK:
 
-<CodeTabs labels={["AI SDK", "OpenAI SDK", "Anthropic SDK (TypeScript)", "google-genai", "Python (Anthropic SDK)", "Python (google-genai)", "Mastra"]}>
+<CodeTabs labels={["AI SDK", "TypeScript (OpenAI SDK)", "Python (OpenAI SDK)", "TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)", "Mastra"]}>
 
 ```bash
 npm install ai@7 @neon/ai-sdk-provider zod
@@ -44,7 +44,15 @@ npm install openai zod
 ```
 
 ```bash
+pip install openai pydantic
+```
+
+```bash
 npm install @anthropic-ai/sdk zod
+```
+
+```bash
+pip install anthropic pydantic
 ```
 
 ```bash
@@ -52,15 +60,11 @@ npm install @google/genai
 ```
 
 ```bash
-pip install anthropic
-```
-
-```bash
 pip install google-genai
 ```
 
 ```bash
-npm install @mastra/core zod
+npm install @mastra/core @neon/ai-sdk-provider zod
 ```
 
 </CodeTabs>
@@ -600,7 +604,7 @@ Each native endpoint serves only its own provider's models. Sending a model from
 
 ## Model support
 
-Most chat models in the [model catalog](/docs/ai-gateway/models) support structured output. Check the `features.structured_output` field on `GET /v1/models` or the catalog entry before you pick a model, since support can differ by endpoint.
+Most chat models in the [model catalog](https://neon.com/ai-gateway#models) support structured output. Check the top-level `structured_output` boolean for each model in [`neon.com/models.json`](https://neon.com/models.json) (under `neon.models.<id>.structured_output`) before you pick a model, since support can differ by model and endpoint.
 
 ## Next steps
 

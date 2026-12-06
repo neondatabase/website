@@ -6,7 +6,7 @@ summary: >-
   Neon AI Gateway. Return a typed summary and bullet points with structured
   output and stream plain-text summaries.
 enableTableOfContents: true
-updatedOn: '2026-12-05T07:41:27.438Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 This recipe covers three summarization patterns: structured output when you need separate fields for storage or UI rendering, streaming for responsive interfaces, and chunked map-reduce for documents that don't fit in one prompt.
@@ -28,7 +28,7 @@ npm install openai zod
 ```
 
 ```bash
-pip install openai
+pip install openai pydantic
 ```
 
 </CodeTabs>
@@ -61,7 +61,7 @@ const summarySchema = z.object({
 const { output } = await generateText({
   model: neon('gpt-6-luna'), // or any catalog model, e.g. 'glm-5-3-flash'
   output: Output.object({ schema: summarySchema }),
-  system:
+  instructions:
     'You summarize technical text. Do not invent details that are not present in the source text.',
   prompt: `Summarize this text:\n\n${article}`,
 });
@@ -223,7 +223,7 @@ const article = `Sunlight looks white, but it contains every color in the visibl
 
 const result = streamText({
   model: neon('gpt-6-luna'), // or any catalog model, e.g. 'glm-5-3-flash'
-  system: 'Summarize the text in 40 words or fewer.',
+  instructions: 'Summarize the text in 40 words or fewer.',
   prompt: article,
 });
 
@@ -340,7 +340,7 @@ const notes = await Promise.all(
   chunks.map(async (chunk) => {
     const { text } = await generateText({
       model,
-      system:
+      instructions:
         'Extract the key facts from this section as a short list of notes. Keep names, numbers, and dates.',
       prompt: chunk,
     });
@@ -350,7 +350,7 @@ const notes = await Promise.all(
 
 const { text: finalSummary } = await generateText({
   model,
-  system:
+  instructions:
     'Merge these section notes into one summary of no more than 75 words, then list three action items.',
   prompt: notes.map((note, index) => `Section ${index + 1}:\n${note}`).join('\n\n'),
 });

@@ -6,9 +6,7 @@ summary: >-
   models. Covers OpenAI's image generation tool on the Responses API, Gemini
   image models, image sizes, pricing, and saving images to Neon Object Storage.
 enableTableOfContents: true
-redirectFrom:
-  - /docs/ai-gateway/image-generation
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 You have two ways to generate images on Neon AI Gateway. With OpenAI, a chat model on the [Responses API](/docs/ai-gateway/openai-responses) calls an image generation tool and streams back the image. With Gemini, an image model returns the image directly on the [Gemini](/docs/ai-gateway/gemini) or [chat completions](/docs/ai-gateway/chat-completions) endpoint.
@@ -172,7 +170,7 @@ const agent = new Agent({
   id: 'image-generator',
   name: 'image-generator',
   instructions: 'Generate the image the user asks for.',
-  model: 'neon/gpt-6-luna',
+  model: neon('gpt-6-luna'),
   tools: {
     image: neon.tools.imageGeneration({
       model: 'gpt-image-2',
@@ -302,7 +300,7 @@ curl -sS --fail-with-body "${NEON_AI_GATEWAY_BASE_URL}/v1/chat/completions" \
 
 jq -er '.choices[0].message.content[] | select(.type == "image_url") | .image_url.url' response.json \
   | sed 's/^data:image\/[a-z]*;base64,//' \
-  | base64 --decode > image.png
+  | base64 -d > image.png
 ```
 
 </CodeTabs>

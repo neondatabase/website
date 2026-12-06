@@ -6,7 +6,7 @@ summary: >-
   with an LLM judge, swap in a System One decision model on input-only token
   billing, or point Promptfoo at the gateway.
 enableTableOfContents: true
-updatedOn: '2026-12-05T07:41:27.438Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 An eval runs a **dataset** of test cases through a model-agnostic **runner**, then grades each output with a **scorer**. Because every model in the [model catalog](https://neon.com/ai-gateway#models) answers through the same credential, you can compare providers side by side by changing the `model` string.
@@ -115,7 +115,7 @@ const gradeSchema = z.object({
 async function gradeWithLlmJudge(testCase: EvalCase, answer: string): Promise<Grade> {
   const { output } = await generateText({
     model: neon(judgeModel),
-    system:
+    instructions:
       'You grade answers against a rubric. First explain how the answer compares to the rubric, then return a score from 0 to 1 where 1 fully meets every part of the rubric. Be strict and mark passed false if any requirement is missed.',
     prompt: `Question:\n${testCase.input}\n\nExpected answer:\n${testCase.expected}\n\nRubric:\n${testCase.rubric}\n\nCandidate answer:\n${answer}`,
     output: Output.object({ schema: gradeSchema }),
@@ -190,7 +190,7 @@ Chat models acting as judges generate output tokens on every verdict and tend to
 
 Neon AI Gateway serves `typesafeai-jev-1-14-0` (Jev 1.14) and `openjev-qwen35-4b` (OpenJev) on `/typesafe/v1/systemone`. Both bill on **input tokens only** and return calibrated scores and probabilities instead of generated text.
 
-Send the question, expected answer, rubric, and candidate answer to the decision model, then ask for a score and a boolean pass/fail. The model returns a structured JSON object with a numeric score from 0 to 1 and a probability that the answer meets the rubric.
+Send the question, expected answer, rubric, and candidate answer to the decision model, then ask for a score and a boolean pass/fail. With three rubric levels, the model returns a `score` from 0 to 2 and a `probability` that the answer meets the rubric. `gradeWithSystemOne` divides `score` by 2 to normalize it to the 0–1 scale that `runEval` expects.
 
 ```typescript shouldWrap
 import { neon } from '@neon/ai-sdk-provider';

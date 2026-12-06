@@ -6,7 +6,7 @@ summary: >-
   structured transcript with language, summary, full text, and time-stamped
   speaker segments. Covers supported formats, TypeScript, Python, and cURL.
 enableTableOfContents: true
-updatedOn: '2026-12-03T19:07:11.124Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 Send an audio file to a Gemini model on Neon AI Gateway and return a structured transcript with the detected language, a short summary, the full text, and time-stamped speaker segments.
@@ -344,8 +344,22 @@ if (!response.ok) {
   throw new Error(`Request failed: ${response.status} ${await response.text()}`);
 }
 
-const data = await response.json();
-console.log(data.choices[0].message.content);
+const data = (await response.json()) as {
+  choices: Array<{
+    message: { content: string | Array<{ type: string; text?: string }> | null };
+  }>;
+};
+const content = data.choices[0]?.message?.content;
+const transcript =
+  typeof content === 'string'
+    ? content
+    : Array.isArray(content)
+      ? content
+          .filter((block) => block.type === 'text' && typeof block.text === 'string')
+          .map((block) => block.text)
+          .join('')
+      : '';
+console.log(transcript);
 ```
 
 ```bash shouldWrap
@@ -354,7 +368,7 @@ AUDIO_B64=$(base64 < sample.wav | tr -d '\n')
 curl -fS -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d @- <<EOF | jq -r '.choices[0].message.content'
+  -d @- <<EOF | jq -r '.choices[0].message.content | if type == "array" then [.[] | select(.type == "text") | .text] | join("") else . end'
 {
   "model": "gemini-3-8-flash",
   "messages": [
@@ -375,11 +389,11 @@ EOF
 
 </CodeTabs>
 
-This example returns plain text. To get structured JSON, add a `response_format` with a JSON schema (see [Structured output](/docs/ai-gateway/recipes/structured-output)), or use the Gemini endpoint examples above.
+The examples above return the transcript as a plain text string. To get structured JSON, add a `response_format` with a JSON schema (see [Structured output](/docs/ai-gateway/recipes/structured-output)), or use the Gemini endpoint examples above.
 
 ## Supported models and formats
 
-Audio input is available on Gemini text models. The same models accept `inlineData` on the [Gemini endpoint](/docs/ai-gateway/gemini) and `audio_url` on [Chat Completions](/docs/ai-gateway/chat-completions).
+Audio input works on Gemini text models such as `gemini-3-8-flash`, `gemini-3-7-flash`, `gemini-3-flash`, `gemini-4-argon`, and `gemini-4-carbon` (note that Gemini image models don't accept audio). Check `modalities.input` for `"audio"` in [`neon.com/models.json`](https://neon.com/models.json) for the current list. The same models accept `inlineData` on the [Gemini endpoint](/docs/ai-gateway/gemini) and `audio_url` on [Chat Completions](/docs/ai-gateway/chat-completions).
 
 ## Limits
 

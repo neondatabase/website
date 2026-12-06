@@ -217,7 +217,7 @@ function extensionFor(block) {
 
 function extractModels(text) {
   const pattern =
-    /\b(?:gpt-[0-9][a-z0-9.-]*|claude-[a-z0-9.-]+|gemini-[0-9][a-z0-9.-]*|qwen[0-9][a-z0-9.-]*|typesafeai-[a-z0-9.-]+|openjev-[a-z0-9.-]+)\b/g;
+    /\b(?:gpt-[0-9][a-z0-9.-]*|claude-[a-z0-9.-]+|gemini-[0-9][a-z0-9.-]*|glm-[0-9][a-z0-9.-]*|grok-[0-9][a-z0-9.-]*|kimi-[a-z0-9.-]+|llama-[0-9a-z.-]+|gemma-[0-9][a-z0-9.-]*|qwen[0-9][a-z0-9.-]*|bge-[a-z0-9.-]+|gte-[a-z0-9.-]+|typesafeai-[a-z0-9.-]+|openjev-[a-z0-9.-]+)\b/g;
   const ignore = new Set([
     'gemini-models-one-base-url',
     'gpt-5-mini-vs-gpt-5-4',

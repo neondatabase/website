@@ -90,7 +90,7 @@ Before running the full suite, confirm the throwaway credential and account prep
   curl -sS --fail-with-body "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
     -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
     -H "Content-Type: application/json" \
-    -d '{"model":"gpt-5-mini","messages":[{"role":"user","content":"Reply OK"}],"max_tokens":10}' \
+    -d '{"model":"gpt-5-mini","messages":[{"role":"user","content":"Reply OK"}],"max_tokens":64}' \
     | jq -e '.choices[0]' >/dev/null
 )
 ```

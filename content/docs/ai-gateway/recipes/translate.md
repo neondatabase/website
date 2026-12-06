@@ -6,7 +6,7 @@ summary: >-
   Use a system prompt for tone and glossary terms, and structured output to keep
   JSON keys and {placeholder} variables intact.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 Translate text with a chat model on Neon AI Gateway. Use a system prompt to control tone and glossary terms, and structured output to keep JSON keys and `{placeholder}` variables intact.
@@ -28,7 +28,7 @@ npm install openai zod
 ```
 
 ```bash
-pip install openai
+pip install openai pydantic
 ```
 
 </CodeTabs>
@@ -55,7 +55,7 @@ const text =
 
 const { text: translation } = await generateText({
   model: neon('gpt-6-luna'), // or any catalog model, e.g. 'claude-sonnet-5-5'
-  system: 'Translate the text to German. Return only the translation, with no notes or preamble.',
+  instructions: 'Translate the text to German. Return only the translation, with no notes or preamble.',
   prompt: text,
 });
 
@@ -167,7 +167,7 @@ const localizedStringsSchema = z.object({
 const { output } = await generateText({
   model: neon('gpt-6-luna'), // or any catalog model, e.g. 'claude-sonnet-5-5'
   output: Output.object({ schema: localizedStringsSchema }),
-  system: `Translate these UI strings from English to Spanish.
+  instructions: `Translate these UI strings from English to Spanish.
 Keep every {placeholder} unchanged. Use "pedido" for order and "equipo" for team.`,
   prompt: JSON.stringify(source, null, 2),
 });

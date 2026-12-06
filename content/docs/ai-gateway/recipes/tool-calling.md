@@ -6,7 +6,7 @@ summary: >-
   model request it, execute the function, and send the result back for a final
   answer using the AI SDK, the OpenAI SDK, Mastra, or a provider-native SDK.
 enableTableOfContents: true
-updatedOn: '2026-12-05T07:41:27.438Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 Tool calling lets a model ask your code to run a function. The model returns a tool call with a name and JSON arguments, your code runs the function, and you send the result back so the model can answer.
@@ -30,7 +30,7 @@ npm install ai@7 @neon/ai-sdk-provider zod
 ```
 
 ```bash
-npm install openai zod
+npm install openai
 ```
 
 ```bash
@@ -42,7 +42,7 @@ npm install @google/genai
 ```
 
 ```bash
-npm install @mastra/core zod
+npm install @mastra/core @neon/ai-sdk-provider zod
 ```
 
 ```bash
@@ -105,7 +105,7 @@ const getWeather = tool({
 
 const result = await generateText({
   model: neon('gpt-6-luna'), // or any catalog model, e.g. 'glm-5-3-flash'
-  system: 'You are a concise assistant. Use tools when they help.',
+  instructions: 'You are a concise assistant. Use tools when they help.',
   prompt: 'What is the weather in Paris?',
   tools: { getWeather },
   stopWhen: isStepCount(5),
@@ -195,6 +195,7 @@ for (let turn = 0; turn < 5; turn++) {
     model: 'gpt-6-luna', // or any catalog model, e.g. 'glm-5-3-flash'
     messages,
     tools,
+    reasoning_effort: 'none',
     max_tokens: 1000,
   });
 
@@ -268,6 +269,7 @@ for _ in range(5):
         model='gpt-6-luna',  # or any catalog model, e.g. 'glm-5-3-flash'
         messages=messages,
         tools=tools,
+        reasoning_effort='none',
         max_tokens=1000,
     )
 
@@ -326,6 +328,8 @@ console.log(result.text);
 ```
 
 </CodeTabs>
+
+On `/v1/chat/completions`, `gpt-5-6-*` and `gpt-6-*` models require `reasoning_effort: 'none'` for function tools. Use [`/openai/v1/responses`](/docs/ai-gateway/openai-responses) for reasoning with tools or models like `gpt-6-astra` and `gpt-6-1-sol` that always reason (`@neon/ai-sdk-provider` routes there automatically). Omit `reasoning_effort` for models that don't accept `'none'`, such as `gpt-5-mini` or Gemini.
 
 ## Provider-native SDKs
 

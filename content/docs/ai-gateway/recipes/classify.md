@@ -7,7 +7,7 @@ summary: >-
   fields, or a System One decision model when you need calibrated probabilities
   and input-only token billing.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-06T06:04:24.839Z'
 ---
 
 You have two ways to classify text on AI Gateway. Use a chat model with [structured output](/docs/ai-gateway/recipes/structured-output) when you want typed labels alongside extracted text like a summary or rationale. Use a [System One decision model](/docs/ai-gateway/decisions) when you want calibrated probabilities on fixed questions and billing on input tokens only.
@@ -29,7 +29,7 @@ npm install openai zod
 ```
 
 ```bash
-pip install openai
+pip install openai pydantic
 ```
 
 ```bash
@@ -83,7 +83,7 @@ const classificationSchema = z.object({
 const { output } = await generateText({
   model: neon('gpt-6-luna'), // or any catalog model, e.g. 'glm-5-3-flash'
   output: Output.object({ schema: classificationSchema }),
-  system: 'Classify the support ticket according to the schema definitions.',
+  instructions: 'Classify the support ticket according to the schema definitions.',
   prompt: ticket,
 });
 
