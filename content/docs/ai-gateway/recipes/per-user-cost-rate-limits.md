@@ -1,27 +1,21 @@
 ---
 title: Per-user cost and rate limits
-subtitle: Enforce request and USD budget limits for each user before inference, then record what the request cost
+subtitle: Add per-user RPM limits, monthly USD budgets, and a cost ledger to Neon AI Gateway
 summary: >-
   Add per-user RPM limits, monthly USD budgets, and a cost ledger to Neon AI
-  Gateway with Postgres advisory locks, live model pricing from
+  Gateway with Postgres advisory locks, model pricing from
   neon.com/models.json, and the AI SDK.
 enableTableOfContents: true
-updatedOn: '2026-12-04T18:06:21.938Z'
+updatedOn: '2026-12-06T12:38:55.890Z'
 ---
 
-Neon AI Gateway enforces limits per account: 200,000 input tokens per minute, 200,000 output tokens per minute, and a $20 per day spend cap by default. Both TPM values are soft limits you can ask to raise, and the daily cap can vary by account. Those limits stop a runaway integration from draining your prepaid credits, but they can't tell your users apart, so one busy user can exhaust the account cap for everyone else.
+Neon AI Gateway enforces account-wide usage limits of 200,000 input tokens per minute and 200,000 output tokens per minute, along with a default daily spending cap of $20. These limits are shared across the entire account, so every service or script using the same gateway token draws from the same prepaid balance. As a result, a single user or script can consume the entire allowance, leaving other users blocked.
 
-This recipe adds a per-user layer in Neon Postgres: a requests-per-minute limit, a monthly USD budget, and an append-only usage ledger. Each request follows three steps:
+This recipe introduces a per-user usage and budget enforcement layer backed by Neon Postgres. It provides configurable requests-per-minute (RPM) limits, monthly spending budgets in USD, and an append-only usage ledger. Before each request, the system reserves capacity under a per-user advisory lock to prevent concurrent requests from exceeding configured limits. It then calls the gateway, calculates the actual request cost based on the model's published rates, and records the result in the ledger. The ledger can be queried to report top users, daily spend by model, and users approaching their monthly budget.
 
-1. **Reserve.** A Postgres function takes a per-user advisory lock, checks the current minute's request count and the month's recorded spend, and allows or blocks the request. The lock releases when the statement commits, before you call the model.
-2. **Call the gateway.** Send the request with an output token cap so one response can't spend an unbounded amount of the remaining budget.
-3. **Record.** Price the response from its token counts using live rates from [`neon.com/models.json`](https://neon.com/models.json) and insert a row into the ledger.
-
-The code example uses the [AI SDK](https://ai-sdk.dev/) and [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider), though the Postgres schema and pricing flow work with any server and SDK.
-
-<Callout title="Looking for a full end-to-end proxy?">
-This recipe focuses on per-user quota checks, live model pricing, and a USD cost ledger. To deploy a complete proxy backend on [Neon Functions](/docs/compute/functions/overview) with Managed Better Auth JWT verification, Hono routes, Postgres or Redis rate limiting, and a streaming React frontend, see [Build an LLM proxy with Neon Functions, Neon AI Gateway, and Managed Better Auth](/guides/llm-proxy-neon-functions).
-</Callout>
+<Admonition type="note" title="Starter template">
+This recipe is a quickstart pattern meant for adaptation, not a drop-in production service. It runs as a standalone script without authentication, HTTP error handling, streaming support, or rolling rate-limit windows. Review [Production notes](#production-notes) before deploying it to production.
+</Admonition>
 
 ## Setup
 
@@ -29,6 +23,7 @@ Install the AI SDK, the Neon provider, and `pg`:
 
 ```bash
 npm install ai@7 @neon/ai-sdk-provider pg
+npm install -D @types/pg
 ```
 
 Then set these environment variables. See [Get started](/docs/ai-gateway/get-started) for the gateway values and [Connect from any app](/docs/connect/connect-from-any-app) for `DATABASE_URL`.
@@ -41,7 +36,7 @@ DATABASE_URL=postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.n
 
 ## Create the quota tables
 
-Three tables hold the state: `user_ai_quotas` stores each user's limits, `ai_rate_limit_windows` tracks requests per user per minute, and `ai_usage_ledger` records the cost of every completed request.
+You'll create four tables: `user_ai_quotas` for each user's limits, `ai_rate_limit_windows` for per-minute request counts, `ai_model_pricing` for model token rates, and `ai_usage_ledger` for the cost of completed requests.
 
 ```sql
 CREATE TABLE user_ai_quotas (
@@ -55,6 +50,14 @@ CREATE TABLE ai_rate_limit_windows (
   window_start TIMESTAMPTZ NOT NULL,
   request_count INT NOT NULL,
   PRIMARY KEY (user_id, window_start)
+);
+
+CREATE TABLE ai_model_pricing (
+  model TEXT PRIMARY KEY,
+  input_per_m NUMERIC(12, 8) NOT NULL,
+  output_per_m NUMERIC(12, 8) NOT NULL,
+  cache_read_per_m NUMERIC(12, 8),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE ai_usage_ledger (
@@ -101,8 +104,6 @@ DECLARE
   v_request_count INT;
   v_spent NUMERIC;
 BEGIN
-  -- Serialize reservations per user for this transaction so count and budget
-  -- checks can't race across concurrent requests.
   PERFORM pg_advisory_xact_lock(hashtext(p_user_id));
 
   SELECT q.rpm_limit, q.monthly_budget_usd
@@ -119,7 +120,7 @@ BEGIN
   INTO v_spent
   FROM ai_usage_ledger l
   WHERE l.user_id = p_user_id
-    AND l.created_at >= date_trunc('month', now());
+    AND l.created_at >= date_trunc('month', now(), 'UTC');
 
   IF v_spent >= v_budget THEN
     RETURN QUERY SELECT false, 'budget_exceeded'::TEXT, 0, v_spent, v_budget;
@@ -135,7 +136,6 @@ BEGIN
   RETURNING ai_rate_limit_windows.request_count INTO v_request_count;
 
   IF v_request_count > v_rpm_limit THEN
-    -- Rejected requests don't count against the window.
     v_request_count := v_request_count - 1;
     UPDATE ai_rate_limit_windows
     SET request_count = v_request_count
@@ -150,15 +150,59 @@ END;
 $$;
 ```
 
-How the lock and windows behave:
+Here's how the lock and rate-limit windows work:
 
-- `pg_advisory_xact_lock(hashtext(p_user_id))` serializes reservations for one user without blocking requests for other users. Don't wrap the model call in the same transaction, or every request for a user waits for the previous response to finish.
-- The budget reads `ai_usage_ledger` from `date_trunc('month', now())`, so monthly budgets reset on the first day of the month in UTC.
-- A rejected request decrements the counter so a blocked attempt doesn't consume a slot in the current minute.
+- **Per-user locking:** `pg_advisory_xact_lock(hashtext(p_user_id))` queues concurrent reservations for the same user without blocking anyone else.
+- **Monthly UTC reset:** The budget check sums `ai_usage_ledger` from `date_trunc('month', now(), 'UTC')`, so your users' monthly budgets reset on the first of each month in UTC.
+- **No penalty for blocked requests:** When a request is rejected, the function decrements the counter so a blocked attempt doesn't use up a slot in the current minute.
+
+## Sync model pricing
+
+You can pull per-model token rates (in USD per million tokens) from [`https://neon.com/models.json`](https://neon.com/models.json) under `neon.models.<id>.cost` (`input`, `output`, and optional `cache_read`). Run this script once to populate `ai_model_pricing`, then schedule it daily at midnight (using cron or a [scheduled Function Trigger](/docs/compute/functions/triggers/schedule)) so your local pricing stays current:
+
+```typescript shouldWrap
+import { Pool } from 'pg';
+
+type ModelCost = { input: number; output: number; cache_read?: number };
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 2 });
+
+async function main() {
+  const response = await fetch('https://neon.com/models.json');
+  if (!response.ok) throw new Error(`models.json returned ${response.status}`);
+
+  const body = (await response.json()) as {
+    neon?: { models?: Record<string, { cost?: ModelCost }> };
+  };
+
+  for (const [id, model] of Object.entries(body.neon?.models ?? {})) {
+    const cost = model.cost;
+    if (typeof cost?.input !== 'number' || typeof cost.output !== 'number') continue;
+
+    await pool.query(
+      `INSERT INTO ai_model_pricing (model, input_per_m, output_per_m, cache_read_per_m, updated_at)
+       VALUES ($1, $2, $3, $4, now())
+       ON CONFLICT (model) DO UPDATE
+       SET input_per_m = EXCLUDED.input_per_m,
+           output_per_m = EXCLUDED.output_per_m,
+           cache_read_per_m = EXCLUDED.cache_read_per_m,
+           updated_at = now()`,
+      [id, cost.input, cost.output, cost.cache_read ?? null],
+    );
+  }
+}
+
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => pool.end());
+```
 
 ## Run a guarded request
 
-[`https://neon.com/models.json`](https://neon.com/models.json) publishes per-model rates in USD per million tokens under `neon.models.<id>.cost` (`input`, `output`, and optional `cache_read`). The script below caches the catalog in memory for an hour, keeps the last good copy if a refresh fails, reserves a slot in Postgres, calls the gateway, and records the measured cost.
+For each request, you'll load the model's rates from `ai_model_pricing`, reserve a slot with `reserve_ai_request`, call the gateway, and write the measured cost to `ai_usage_ledger`:
 
 ```typescript shouldWrap
 import { neon } from '@neon/ai-sdk-provider';
@@ -167,10 +211,13 @@ import { Pool } from 'pg';
 
 const MODEL = 'gpt-6-luna';
 const USER_ID = 'alex@example.com';
-const MAX_OUTPUT_TOKENS = 512;
-const PRICING_TTL_MS = 60 * 60 * 1000;
 
-type ModelCost = { input: number; output: number; cache_read?: number };
+type ModelPricing = {
+  input_per_m: string;
+  output_per_m: string;
+  cache_read_per_m: string | null;
+};
+
 type Reservation = {
   allowed: boolean;
   reason: string;
@@ -181,56 +228,29 @@ type Reservation = {
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
 
-let pricingCache: { fetchedAt: number; models: Record<string, ModelCost> } | null = null;
-
-async function loadPricing(): Promise<Record<string, ModelCost>> {
-  if (pricingCache && Date.now() - pricingCache.fetchedAt < PRICING_TTL_MS) {
-    return pricingCache.models;
-  }
-
-  try {
-    const response = await fetch('https://neon.com/models.json');
-    if (!response.ok) throw new Error(`models.json returned ${response.status}`);
-
-    const body = (await response.json()) as {
-      neon?: { models?: Record<string, { cost?: ModelCost }> };
-    };
-    const models: Record<string, ModelCost> = {};
-
-    for (const [id, model] of Object.entries(body.neon?.models ?? {})) {
-      const cost = model.cost;
-      if (typeof cost?.input === 'number' && typeof cost.output === 'number') {
-        models[id] = cost;
-      }
-    }
-
-    if (Object.keys(models).length === 0) throw new Error('models.json had no priced models');
-
-    pricingCache = { fetchedAt: Date.now(), models };
-    return models;
-  } catch (error) {
-    if (pricingCache) return pricingCache.models;
-    throw error;
-  }
-}
-
 function costUsd(
-  price: ModelCost,
+  price: ModelPricing,
   inputTokens: number,
   outputTokens: number,
   cachedInputTokens = 0,
 ): number {
+  const inputRate = Number(price.input_per_m);
+  const outputRate = Number(price.output_per_m);
+  const cacheRate = price.cache_read_per_m !== null ? Number(price.cache_read_per_m) : inputRate;
   const cached = Math.min(cachedInputTokens, inputTokens);
-  const cacheRate = price.cache_read ?? price.input;
+
   return (
-    ((inputTokens - cached) * price.input + cached * cacheRate + outputTokens * price.output) /
+    ((inputTokens - cached) * inputRate + cached * cacheRate + outputTokens * outputRate) /
     1_000_000
   );
 }
 
 async function main() {
-  const models = await loadPricing();
-  const price = models[MODEL];
+  const { rows: priceRows } = await pool.query<ModelPricing>(
+    'SELECT input_per_m, output_per_m, cache_read_per_m FROM ai_model_pricing WHERE model = $1',
+    [MODEL],
+  );
+  const price = priceRows[0];
   if (!price) throw new Error(`No pricing found for ${MODEL}`);
 
   const { rows } = await pool.query<Reservation>('SELECT * FROM reserve_ai_request($1)', [
@@ -246,8 +266,8 @@ async function main() {
 
   const { text, usage } = await generateText({
     model: neon(MODEL),
-    prompt: 'In two sentences, explain what a database branch is.',
-    maxOutputTokens: MAX_OUTPUT_TOKENS,
+    prompt: 'In two sentences, explain why the sky is blue.',
+    maxOutputTokens: 512,
   });
 
   const inputTokens = usage.inputTokens ?? 0;
@@ -280,13 +300,15 @@ main()
   .finally(() => pool.end());
 ```
 
-`reserve_ai_request` returns `reason` as `allowed`, `rate_limited`, `budget_exceeded`, or `no_quota`. In an HTTP handler, map `rate_limited` to `429 Too Many Requests` with a `Retry-After` header for the next minute, and `budget_exceeded` to `402 Payment Required` or `429`.
+Here's what happens on each request:
 
-A blocked request stops before the gateway call, so it costs nothing and writes no ledger row. A request that fails after reservation still keeps its RPM slot so a client retrying a broken request doesn't get unlimited attempts.
+- **Cost calculation:** `costUsd` converts the per-million rates from `ai_model_pricing` into USD using `usage.inputTokens`, `usage.outputTokens`, and `usage.inputTokenDetails?.cacheReadTokens`. Cached input tokens use `cache_read_per_m` when the model defines one, or `input_per_m` otherwise.
+- **HTTP status mapping:** When `allowed` is `false`, `reserve_ai_request` sets `reason` to `rate_limited`, `budget_exceeded`, or `no_quota`. In an HTTP handler, map `rate_limited` to `429 Too Many Requests` with a `Retry-After` header for the next minute, and `budget_exceeded` to `402 Payment Required` or `429`.
+- **Blocked vs. failed calls:** A blocked request stops before calling the gateway, so it costs nothing and writes no ledger row. If the gateway call fails after reservation, the request keeps its RPM slot so a client retrying a broken request can't bypass your rate limit.
 
 ## Report usage
 
-These queries read `ai_usage_ledger` directly using the `(user_id, created_at)` index.
+You can query `ai_usage_ledger` directly for billing dashboards and alerts. All three queries below use the `(user_id, created_at)` index.
 
 Top users by spend this month:
 
@@ -298,7 +320,7 @@ SELECT
   SUM(output_tokens) AS output_tokens,
   ROUND(SUM(cost_usd), 4) AS spend_usd
 FROM ai_usage_ledger
-WHERE created_at >= date_trunc('month', now())
+WHERE created_at >= date_trunc('month', now(), 'UTC')
 GROUP BY user_id
 ORDER BY spend_usd DESC
 LIMIT 10;
@@ -324,7 +346,7 @@ Users at or above 80% of their monthly budget (run on a schedule to warn users b
 WITH monthly_spend AS (
   SELECT user_id, SUM(cost_usd) AS spend_usd
   FROM ai_usage_ledger
-  WHERE created_at >= date_trunc('month', now())
+  WHERE created_at >= date_trunc('month', now(), 'UTC')
   GROUP BY user_id
 )
 SELECT
@@ -341,7 +363,8 @@ ORDER BY pct_used DESC;
 
 ## Production notes
 
-- **Budget overshoot on the last request:** Because actual cost lands after inference, a user at $4.99 of a $5.00 budget can finish slightly over the cap (the same behavior as [prepaid credits](/docs/ai-gateway/prepaid-credits#how-credits-and-pricing-work)). Bound the overshoot by shrinking `maxOutputTokens` to what the remaining budget can afford (`Math.min(tierCap, Math.floor((remainingUsd / price.output) * 1_000_000))`), and reject requests when the remaining allowance drops below a minimum like 64 tokens.
+- **Budget overshoot on the last request:** Because actual cost lands after inference, a user at $4.99 of a $5.00 budget can finish slightly over the cap. Keep `maxOutputTokens` bounded per request if you want to limit how far a single call can overshoot.
+- **Fixed windows allow bursts between minutes:** Because `ai_rate_limit_windows` resets on the clock minute, a user can hit `rpm_limit` right before `:00` and again right after, sending up to 2x the limit within seconds. For a strict rolling limit, update `reserve_ai_request` to log a timestamped row per request and count rows from the last 60 seconds (`created_at >= now() - interval '1 minute'`), or switch to a token bucket.
 - **Streaming:** With `streamText`, insert the `ai_usage_ledger` row inside the `onFinish` callback where `usage` has the final token counts.
 - **Crashes between call and ledger write:** For strict accounting, insert a pending row with a request ID before calling the gateway, then update it idempotently with the final token counts and cost afterward.
 - **Long-context pricing:** Some models publish higher tiered rates (`cost.tiers`, `cost.context_over_200k`) in `models.json` beyond a context threshold. Account for those fields if your app sends very long inputs.
