@@ -4,8 +4,8 @@ description: >-
   A software factory turns your prompts, Sentry errors, GitHub issues and pull requests into tasks for agents and deterministic steps. Here's how I decide which signals start work and which steps wait for a person, with a minimal factory template on Neon to try it.
 excerpt: >-
   A software factory turns signals into tasks for agents and deterministic steps. Should every Sentry error start an agent? Who approves a feature request before an agent builds it? Here's how I answer those questions, plus a minimal factory template on Neon, set up for a todo app.
-date: '2026-12-05T12:00:00'
-updatedOn: '2026-12-05T12:00:00'
+date: '2026-12-11T09:00:00'
+updatedOn: '2026-12-11T09:00:00'
 category: engineering
 categories:
   - engineering
