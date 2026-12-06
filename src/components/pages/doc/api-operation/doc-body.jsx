@@ -9,6 +9,7 @@ import { cn } from 'utils/cn';
 
 import { fieldDefaultLabel, fieldTitle } from './field-label';
 import { API_OPERATION_H2_WITH_MARGIN_CLASS_NAME } from './operation-shared';
+import { PlaygroundFieldControl } from './playground';
 
 export function findNodeByPath(nodes, path) {
   const segs = path.split('.');
@@ -154,10 +155,12 @@ export function DocField({
   depth = 0,
   defaultOpen = depth === 0,
   variant = 'bordered',
+  playground = null,
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const childrenId = useId();
   const hasChildren = node.children?.length > 0;
+  const isEditableLeaf = !hasChildren || node.type === 'array';
   const title = fieldTitle(path, node, labels);
   const defaultLabel = fieldDefaultLabel(path, node, labels);
   const isBare = variant === 'bare';
@@ -271,6 +274,23 @@ export function DocField({
           )}
           <EnumPills node={node} />
           <ConstraintText node={node} />
+          {playground?.isPlayground && isEditableLeaf && (
+            <PlaygroundFieldControl
+              name={node.key}
+              type={node.type}
+              required={!!node.required}
+              enumValues={node.enum ?? node.details?.values ?? null}
+              placeholder={node.placeholder ?? ''}
+              min={node.min}
+              max={node.max}
+              value={playground.getValue(path)}
+              included={playground.isIncluded(path)}
+              error={playground.getError(path)}
+              showError={playground.showValidation}
+              onChange={(val) => playground.onChange(path, val)}
+              onToggleIncluded={(inc) => playground.onToggleIncluded(path, inc)}
+            />
+          )}
         </div>
       </div>
       {hasChildren &&
@@ -296,6 +316,7 @@ export function DocField({
                     depth={depth + 1}
                     defaultOpen={false}
                     variant={variant}
+                    playground={playground}
                   />
                   {index < node.children.length - 1 && <NestedDivider />}
                 </Fragment>
@@ -320,6 +341,7 @@ export function DocField({
                       depth={depth + 1}
                       defaultOpen={false}
                       variant={variant}
+                      playground={playground}
                     />
                     {index < node.children.length - 1 && <Divider />}
                   </Fragment>
@@ -347,6 +369,10 @@ DocField.propTypes = {
     description: PropTypes.string,
     constraints: PropTypes.string,
     enum: PropTypes.array,
+    required: PropTypes.bool,
+    placeholder: PropTypes.string,
+    min: PropTypes.number,
+    max: PropTypes.number,
   }).isRequired,
   path: PropTypes.string.isRequired,
   labels: PropTypes.object,
@@ -358,9 +384,10 @@ DocField.propTypes = {
   depth: PropTypes.number,
   defaultOpen: PropTypes.bool,
   variant: PropTypes.oneOf(['bordered', 'bare']),
+  playground: PropTypes.object,
 };
 
-function SectionCard({ section, bodyTree, labels, isFirst }) {
+function SectionCard({ section, bodyTree, labels, isFirst, playground = null }) {
   const [open, setOpen] = useState(!(section.collapsed || !isFirst));
   const fieldsId = useId();
   const rows = section.rows
@@ -430,6 +457,7 @@ function SectionCard({ section, bodyTree, labels, isFirst }) {
                 labels={labels}
                 row={{ common, outOfObject, schemaPath: section.schemaPath }}
                 variant="bare"
+                playground={playground}
               />
               {index < rows.length - 1 && <Divider />}
             </Fragment>
@@ -459,6 +487,7 @@ SectionCard.propTypes = {
   bodyTree: PropTypes.array.isRequired,
   labels: PropTypes.object,
   isFirst: PropTypes.bool.isRequired,
+  playground: PropTypes.object,
 };
 
 export function getRequiredLeafPaths(nodes, prefix = '', ancestorsRequired = true) {
@@ -512,7 +541,7 @@ RequiredSummary.propTypes = {
   bodyRequired: PropTypes.bool,
 };
 
-export function DocBodySection({ bodyTree, requestBody }) {
+export function DocBodySection({ bodyTree, requestBody, playground = null }) {
   if (!bodyTree.length) return null;
 
   const sections = requestBody?.sections ?? null;
@@ -541,6 +570,7 @@ export function DocBodySection({ bodyTree, requestBody }) {
               bodyTree={bodyTree}
               labels={labels}
               isFirst={index === 0}
+              playground={playground}
             />
           ))}
         </div>
@@ -554,6 +584,7 @@ export function DocBodySection({ bodyTree, requestBody }) {
                 labels={labels}
                 defaultOpen={false}
                 variant="bare"
+                playground={playground}
               />
               {index < bodyTree.length - 1 && <Divider />}
             </Fragment>
@@ -572,4 +603,5 @@ DocBodySection.propTypes = {
     sections: PropTypes.array,
     labels: PropTypes.object,
   }),
+  playground: PropTypes.object,
 };
