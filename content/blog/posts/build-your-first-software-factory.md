@@ -1,9 +1,9 @@
 ---
 title: 'Build your first software factory on Neon'
 description: >-
-  A software factory turns Sentry errors, GitHub issues and pull requests into agent runs. Here's how I decide which signals start agent work and which steps wait for a person, with a minimal factory template on Neon to try it.
+  A software factory turns your prompts, Sentry errors, GitHub issues and pull requests into tasks for agents and deterministic steps. Here's how I decide which signals start work and which steps wait for a person, with a minimal factory template on Neon to try it.
 excerpt: >-
-  A software factory turns signals into agent runs. Should every Sentry error start an agent? Who approves a feature request before an agent builds it? Here's how I answer those questions, plus a minimal factory template on Neon, set up for a todo app.
+  A software factory turns signals into tasks for agents and deterministic steps. Should every Sentry error start an agent? Who approves a feature request before an agent builds it? Here's how I answer those questions, plus a minimal factory template on Neon, set up for a todo app.
 date: '2026-12-05T12:00:00'
 updatedOn: '2026-12-05T12:00:00'
 category: engineering
@@ -19,16 +19,16 @@ isFeatured: false
 seo:
   title: 'Build your first software factory on Neon - Neon'
   description: >-
-    A software factory turns Sentry errors, GitHub issues and pull requests into agent runs. Here's how I decide which signals start agent work and which steps wait for a person, with a minimal factory template on Neon to try it.
+    A software factory turns your prompts, Sentry errors, GitHub issues and pull requests into tasks for agents and deterministic steps. Here's how I decide which signals start work and which steps wait for a person, with a minimal factory template on Neon to try it.
   keywords: []
   noindex: false
   ogTitle: 'Build your first software factory on Neon - Neon'
   ogDescription: >-
-    A software factory turns Sentry errors, GitHub issues and pull requests into agent runs. Here's how I decide which signals start agent work and which steps wait for a person, with a minimal factory template on Neon to try it.
+    A software factory turns your prompts, Sentry errors, GitHub issues and pull requests into tasks for agents and deterministic steps. Here's how I decide which signals start work and which steps wait for a person, with a minimal factory template on Neon to try it.
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
-A software factory turns signals like Sentry errors, GitHub issues and pull requests into agent runs or deterministic flows. You program its assembly lines: which signal starts which line, what an agent does on it and what has to happen before its work ships. In this post, I want to share how I think about designing those lines and show you a minimal factory template that runs entirely on Neon.
+A software factory turns signals like your prompts, Sentry errors, GitHub issues and pull requests into tasks and assigns them to workers. A task can mix agentic steps with deterministic ones. You program its assembly lines: which signal starts which line, what an agent does on it and what has to happen before its work ships. In this post, I want to share how I think about designing those lines and show you a minimal factory template that runs entirely on Neon.
 
 ## Which signals and where's the human?
 
