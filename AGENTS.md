@@ -507,18 +507,15 @@ CI enforces this. On any PR touching `public/docs/ai/skills/**`, `config/skills.
 
 ## Claude Commands
 
-All commands live in `.claude/commands/`. Run with `/command-name`. Run `/list-doc-tools` to see the full list with descriptions.
+All commands live in `.claude/commands/`. Run with `/command-name`. `content/docs/community/ai-tools.md` lists them with descriptions.
 
 ### Writing content
 
-Use `/write-content` for new pages or substantial rewrites. It runs a full multi-agent pipeline: IA specialist determines structure and placement, a drafter writes the content, a refiner reviews it, and a syntax validator checks MDX compliance. It is thorough but heavyweight.
-
-Use `/simple-content` for edits to existing pages, shorter additions, or when you want to stay in control at each step. Claude handles everything in a single thread with a confirmation prompt after each stage (plan, draft, review). No separate agents.
+Use `/simple-content` for new pages, edits to existing pages, and shorter additions. Claude handles everything in a single thread with a confirmation prompt after each stage (plan, draft, review). No separate agents.
 
 | Command           | When to use                                                                            |
 | ----------------- | -------------------------------------------------------------------------------------- |
-| `/write-content`  | New pages or substantial rewrites — full IA → draft → review → validate pipeline       |
-| `/simple-content` | Edits to existing pages, smaller additions, or when you want step-by-step confirmation |
+| `/simple-content` | New pages, edits to existing pages, and smaller additions, with a confirmation per step |
 | `/review-content` | Review an existing page for style, standards, and accuracy without rewriting it        |
 | `/improve-intro`  | Rewrite just the first paragraph of a page to match Neon style                         |
 | `/humanize`       | Remove AI writing patterns and apply Neon voice: contractions, active voice, "you"     |
@@ -538,15 +535,12 @@ Use `/simple-content` for edits to existing pages, shorter additions, or when yo
 | Command              | When to use                                                                 |
 | -------------------- | --------------------------------------------------------------------------- |
 | `/update-pr`         | Draft or update a PR title and description from changed files and commits   |
-| `/add-preview-links` | Add Vercel preview links to a PR description for every changed content file |
 
 ### Reference and navigation
 
 | Command                  | When to use                                                                 |
 | ------------------------ | --------------------------------------------------------------------------- |
 | `/navigation-principles` | Reference for `navigation.yaml` structure and how to add pages and sections |
-| `/docs-prime`            | Load project structure and key paths into context                           |
-| `/list-doc-tools`        | Print the full list of available commands with descriptions                 |
 
 ## Build Process
 
