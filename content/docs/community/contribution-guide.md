@@ -9,7 +9,7 @@ summary: >-
   request, add yourself as a guide author, frontmatter, navigation.yaml,
   Markdown, components, and style rules.
 enableTableOfContents: true
-updatedOn: '2026-11-20T19:38:18.731Z'
+updatedOn: '2026-12-06T11:49:46.763Z'
 ---
 
 Thanks for helping improve Neon content. This page explains ways to contribute, how to submit a contribution, and the Markdown and style conventions we follow.
@@ -344,11 +344,10 @@ See the [Style guide](/docs/community/style-guide) for the full set of rules and
 
 ## Working with doc AI
 
-The Neon website repo includes rules and commands (in Cursor and Claude) to keep documentation consistent. You don't need to memorize them.
+The Neon website repo includes Claude commands to keep documentation consistent. You don't need to memorize them.
 
 - **Open the doc** you're editing so the right rules apply, then describe what you want in plain language.
 - **Optional:** You can ask for specific help (for example "check consistency on this page," "use our style examples," or "walk me through the redirect steps.").
-- **Curious what's available?** Ask: "What doc AI tools are available?" to see the list.
 - All changes go through a pull request and human review.
 
 For the full list of tools, see [AI tools for documentation](/docs/community/ai-tools).
