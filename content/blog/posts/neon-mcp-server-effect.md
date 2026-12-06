@@ -8,8 +8,8 @@ excerpt: >-
   Effect is popping off among TypeScript developers. We moved the Neon MCP
   server to Effect v4 to see what it would fix, improve and help us spot in a
   production service.
-date: '2026-12-08T09:00:00'
-updatedOn: '2026-12-08T09:00:00'
+date: '2026-12-15T09:00:00'
+updatedOn: '2026-12-15T09:00:00'
 draft: true
 category: engineering
 categories:
