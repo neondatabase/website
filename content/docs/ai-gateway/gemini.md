@@ -6,7 +6,7 @@ summary: >-
   streamGenerateContent APIs through Neon AI Gateway. Use the google-genai SDK
   with a custom base URL.
 enableTableOfContents: true
-updatedOn: '2026-12-05T07:41:27.438Z'
+updatedOn: '2026-12-06T07:04:47.307Z'
 ---
 
 The Gemini endpoint exposes the [Google Gemini API](https://ai.google.dev/api/generate-content) through Neon AI Gateway. Use it when you're already working with the `google-genai` SDK and want to keep your existing code. For most use cases, the [chat completions](/docs/ai-gateway/chat-completions) endpoint is simpler to set up and works with Gemini models via the OpenAI SDK.
@@ -324,9 +324,6 @@ For authentication, quota, and upstream errors, see [Troubleshooting](/docs/ai-g
 
 ## Next steps
 
-- [Image generation](/docs/ai-gateway/recipes/image-generation): generate images with Gemini image models and OpenAI Responses
-- [Vision, PDF, and audio input](/docs/ai-gateway/recipes/multimodal-input): send multimodal inputs to Gemini and other providers
-- [Audio transcription](/docs/ai-gateway/recipes/audio-transcription): transcribe audio files into structured JSON with Gemini
 - [Models](/docs/ai-gateway/models): full model catalog
 - [Chat completions](/docs/ai-gateway/chat-completions): use Gemini models via the unified OpenAI-compatible endpoint
 - [Authentication](/docs/ai-gateway/authentication): credential scopes and branch binding
