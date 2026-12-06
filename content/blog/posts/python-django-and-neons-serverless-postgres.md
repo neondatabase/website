@@ -20,15 +20,11 @@ cover:
 isFeatured: false
 seo:
   title: Using Python & Django with Neon’s Serverless Postgres - Neon
-  description: >-
-    Learn how to build a Django application that uses Neon’s serverless
-    Postgres.
+  description: 'Connect a Django app to Neon Postgres with psycopg, run migrations, and deploy with Gunicorn. CONN_MAX_AGE persistent connections raised throughput 8x.'
   keywords: []
   noindex: false
   ogTitle: Using Python & Django with Neon’s Serverless Postgres - Neon
-  ogDescription: >-
-    Learn how to build a Django application that uses Neon’s serverless
-    Postgres.
+  ogDescription: 'Connect a Django app to Neon Postgres with psycopg, run migrations, and deploy with Gunicorn. CONN_MAX_AGE persistent connections raised throughput 8x.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/social.jpg
 ---

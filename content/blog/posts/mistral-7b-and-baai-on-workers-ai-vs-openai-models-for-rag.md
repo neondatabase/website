@@ -21,7 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: Mistral 7B and BAAI on Workers AI vs. OpenAI Models for RAG - Neon
-  description: Which models for your AI-powered applications
+  description: 'A RAG comparison in a Neon docs chatbot: Mistral 7B and BAAI bge-base-en-v1.5 on Cloudflare Workers AI against gpt-3.5-turbo and text-embedding-ada-002.'
   keywords: []
   noindex: false
   ogTitle: Mistral 7B and BAAI on Workers AI vs. OpenAI Models for RAG - Neon

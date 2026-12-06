@@ -23,15 +23,11 @@ cover:
 isFeatured: true
 seo:
   title: 'WAL + S3: Lakebase storage for the era of agents - Neon'
-  description: >-
-    How treating WAL as the source of truth changes the way you work with
-    Postgres (a deep dive)
+  description: 'How Lakebase Postgres makes the WAL the source of truth, with safekeepers, pageservers and S3 enabling branching, instant restore, and time travel queries.'
   keywords: []
   noindex: false
   ogTitle: 'WAL + S3: Lakebase storage for the era of agents - Neon'
-  ogDescription: >-
-    How treating WAL as the source of truth changes the way you work with
-    Postgres (a deep dive)
+  ogDescription: 'How Lakebase Postgres makes the WAL the source of truth, with safekeepers, pageservers and S3 enabling branching, instant restore, and time travel queries.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/wal-s3-lakebase-storage-for-the-era-of-agents/cover.jpg
 ---

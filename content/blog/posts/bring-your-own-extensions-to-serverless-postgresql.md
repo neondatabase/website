@@ -22,7 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Bring Your Own Extensions to Serverless PostgreSQL - Neon
-  description: Announcing Dynamic Extension Loading
+  description: 'Neon''s Dynamic Extension Loading adds private and custom Postgres extensions in beta, storing extension files in S3 and loading them on demand at runtime.'
   keywords: []
   noindex: false
   ogTitle: Bring Your Own Extensions to Serverless PostgreSQL - Neon

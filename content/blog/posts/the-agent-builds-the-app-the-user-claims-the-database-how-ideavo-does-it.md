@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: 'The agent builds the app, the user claims the database: how Ideavo does it - Neon'
-  description: >-
-    The Ideavo agent creates a Neon project for app through the API, and users
-    can claim that database into their own Neon account at any time
+  description: 'How AI app builder Ideavo has its agent create a Neon project per app through the Neon API, then lets users claim the database into their own Neon account.'
   keywords: []
   noindex: false
   ogTitle: 'The agent builds the app, the user claims the database: how Ideavo does it - Neon'
-  ogDescription: >-
-    The Ideavo agent creates a Neon project for app through the API, and users
-    can claim that database into their own Neon account at any time
+  ogDescription: 'How AI app builder Ideavo has its agent create a Neon project per app through the Neon API, then lets users claim the database into their own Neon account.'
   image: https://cdn.neonapi.io/public/images/pages/blog/the-agent-builds-the-app-the-user-claims-the-database-how-ideavo-does-it/social.jpg
 ---
 

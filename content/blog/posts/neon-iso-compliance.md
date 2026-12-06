@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Neon Achieves ISO 27001 and ISO 27701 Compliance
-  description: 'Done: ISO 27001, ISO 27701, CCPA, SOC 2 Type 2, GDPR. Next: HIPAA'
+  description: 'Neon achieved ISO 27001 and ISO 27701 compliance with zero non-conformities, adding to SOC 2 Type 2, GDPR, and CCPA. HIPAA compliance is the goal for 2025.'
   keywords: []
   noindex: false
   ogTitle: Neon Achieves ISO 27001 and ISO 27701 Compliance

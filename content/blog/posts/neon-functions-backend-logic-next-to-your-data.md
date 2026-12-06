@@ -19,11 +19,11 @@ cover:
 isFeatured: true
 seo:
   title: 'Neon Functions: backend logic next to your data - Neon'
-  description: Serverless compute that sits on your Neon branch
+  description: 'Neon Functions run long-lived Node.js 24 handlers on your Neon branch next to Postgres, with DATABASE_URL injected and support for WebSockets and SSE.'
   keywords: []
   noindex: false
   ogTitle: 'Neon Functions: backend logic next to your data - Neon'
-  ogDescription: Serverless compute that sits on your Neon branch
+  ogDescription: 'Neon Functions run long-lived Node.js 24 handlers on your Neon branch next to Postgres, with DATABASE_URL injected and support for WebSockets and SSE.'
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-functions-backend-logic-next-to-your-data/cover.jpg
 ---
 

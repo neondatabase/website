@@ -19,7 +19,7 @@ cover:
 isFeatured: true
 seo:
   title: Neon is now available as an OpenAI Codex Plugin - Neon
-  description: Give your Codex agent Neon superpowers
+  description: 'The official Neon plugin for OpenAI Codex connects Codex to your Neon account over MCP to create projects and branches, run SQL, and reduce egress costs.'
   keywords: []
   noindex: false
   ogTitle: Neon is now available as an OpenAI Codex Plugin - Neon

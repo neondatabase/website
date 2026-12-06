@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Auth setup with Neon, Keycloak and Koyeb - Neon'
-  description: 'Learn how to use Keycloak with Neon, and how to deploy Keycloak on Koyeb.'
+  description: 'How to run Keycloak on a Neon Postgres database, deploy it on Koyeb from a container template, and connect a Next.js app with NextAuth.js for OAuth login.'
   keywords: []
   noindex: false
   ogTitle: 'Auth setup with Neon, Keycloak and Koyeb - Neon'

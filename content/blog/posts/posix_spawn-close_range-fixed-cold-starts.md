@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: How posix_spawn & close_range "fixed" cold starts - Neon
-  description: >-
-    The tale of how we accidentally regressed cold start latency, and how we
-    fixed it
+  description: 'How Neon traced a cold start regression to slow file descriptor closing when spawning pageserver walredo processes, and fixed it with close_range.'
   keywords: []
   noindex: false
   ogTitle: How posix_spawn & close_range "fixed" cold starts - Neon

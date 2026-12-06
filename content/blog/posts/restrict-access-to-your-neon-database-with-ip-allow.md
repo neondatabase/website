@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Restrict Access to Your Neon Database with IP Allow - Neon
-  description: An extra level of security to safeguard your databases
+  description: 'Neon IP Allow limits database access to trusted IP addresses. Add an allowlist in project settings, then test with psql that other IPs are blocked.'
   keywords: []
   noindex: false
   ogTitle: Restrict Access to Your Neon Database with IP Allow - Neon

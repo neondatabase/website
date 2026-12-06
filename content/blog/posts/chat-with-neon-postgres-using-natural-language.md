@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Chat with Neon Postgres using natural language - Neon
-  description: AskYourDatabase is the ChatGPT for SQL databases
+  description: 'Connect AskYourDatabase, a GPT-4 tool for querying SQL databases in plain language, to a Neon dev branch so non-technical teammates stay off production.'
   keywords: []
   noindex: false
   ogTitle: Chat with Neon Postgres using natural language - Neon

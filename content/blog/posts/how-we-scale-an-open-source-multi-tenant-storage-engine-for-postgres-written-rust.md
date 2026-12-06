@@ -25,7 +25,7 @@ seo:
   title: >-
     How we scale an open source, multi-tenant storage engine for Postgres
     written in Rust - Neon
-  description: Higher storage capacity and I/O with storage sharding
+  description: 'How Neon shards its Rust Pageserver storage engine, splitting Postgres blocks into 256MiB stripes across Pageservers for more storage capacity and I/O.'
   keywords: []
   noindex: false
   ogTitle: >-

@@ -24,9 +24,7 @@ cover:
 isFeatured: false
 seo:
   title: Using Neon's Scale to Zero with Long-Running Applications - Neon
-  description: >-
-    Learn how to use Neon's serverless Postgres with your long-running
-    applications.
+  description: 'Use Neon scale to zero with long-running Node.js apps: a node-postgres client-side pool handles dropped connections. With benchmarks and a Fastify example.'
   keywords: []
   noindex: false
   ogTitle: Using Neon's Scale to Zero with Long-Running Applications - Neon

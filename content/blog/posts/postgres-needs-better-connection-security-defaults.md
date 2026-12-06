@@ -20,17 +20,11 @@ cover:
 isFeatured: false
 seo:
   title: Why Postgres needs better connection security defaults - Neon
-  description: >-
-    In this post: why are Postgres connections with sslmode=require insecure?
-    How does Neon ensure secure connections? And what needs to happen to make
-    secure Postgres connections the norm?
+  description: 'Why sslmode=require doesn''t stop MITM attacks on Postgres connections, why sslrootcert=system fails on Windows, and how Neon added channel binding.'
   keywords: []
   noindex: false
   ogTitle: Why Postgres needs better connection security defaults - Neon
-  ogDescription: >-
-    In this post: why are Postgres connections with sslmode=require insecure?
-    How does Neon ensure secure connections? And what needs to happen to make
-    secure Postgres connections the norm?
+  ogDescription: 'Why sslmode=require doesn''t stop MITM attacks on Postgres connections, why sslrootcert=system fails on Windows, and how Neon added channel binding.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-needs-better-connection-security-defaults/social.jpg
 ---

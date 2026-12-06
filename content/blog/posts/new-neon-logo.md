@@ -21,9 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: New Neon Logo - Neon
-  description: >-
-    You might notice a new Neon logo showing up across the site, dashboard, and
-    docs. Same Neon. New mark.
+  description: 'Neon has a refreshed logo that keeps the elephant and N and aligns with Databricks. Download official logo files and usage guidelines at neon.com/brand.'
   keywords: []
   noindex: false
   ogTitle: New Neon Logo - Neon

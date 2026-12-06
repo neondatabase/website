@@ -20,17 +20,11 @@ isFeatured: false
 draft: false
 seo:
   title: "My agent cloned GitHub (sort of) using the Neon backend - Neon"
-  description: >-
-    An experiment building a working Git host on the Neon backend, with every
-    Git object stored as rows in Postgres and large blobs offloaded to object
-    storage, all served from a single function.
+  description: 'How an agent built a working Git host on the Neon backend, storing Git objects as Postgres rows and large blobs in Object Storage, run from one Function.'
   keywords: []
   noindex: false
   ogTitle: "My agent cloned GitHub (sort of) using the Neon backend - Neon"
-  ogDescription: >-
-    An experiment building a working Git host on the Neon backend, with every
-    Git object stored as rows in Postgres and large blobs offloaded to object
-    storage, all served from a single function.
+  ogDescription: 'How an agent built a working Git host on the Neon backend, storing Git objects as Postgres rows and large blobs in Object Storage, run from one Function.'
   image: https://cdn.neonapi.io/public/images/pages/blog/my-agent-cloned-github-using-the-neon-backend/neon-experiment.jpg
 ---
 ![cloning github in neon functions](https://cdn.neonapi.io/public/images/pages/blog/my-agent-cloned-github-using-the-neon-backend/neon-experiment.jpg)

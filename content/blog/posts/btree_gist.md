@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: btree_gist - How and when to use it - Neon
-  description: Be a wizard of space and time with Postgres
+  description: 'Use the btree_gist extension to build one GiST index over PostGIS location and date columns, making a space-and-time query almost 1000x faster.'
   keywords: []
   noindex: false
   ogTitle: btree_gist - How and when to use it - Neon

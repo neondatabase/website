@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Why does Neon use Paxos instead of Raft, and what''s the difference? - Neon'
-  description: Consensus replication in Neon
+  description: 'Why Neon''s safekeepers use a Paxos-based protocol instead of Raft to replicate Postgres WAL, with Raft-style elections and a TLA+ model to check it.'
   keywords: []
   noindex: false
   ogTitle: 'Why does Neon use Paxos instead of Raft, and what''s the difference? - Neon'

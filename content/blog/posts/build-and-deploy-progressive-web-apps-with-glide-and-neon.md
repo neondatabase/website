@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Build and deploy progressive web apps with Glide and Neon - Neon
-  description: >-
-    The easiest way to build custom interfaces and dashboards for managing
-    Postgres data
+  description: 'How to connect Glide to a Neon Postgres database and build a no-code progressive web app with two-way data sync, custom layouts, actions, and hosting.'
   keywords: []
   noindex: false
   ogTitle: Build and deploy progressive web apps with Glide and Neon - Neon

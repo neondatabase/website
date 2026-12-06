@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: How Does psql -h pg.neon.tech Work? - Neon
-  description: >-
-    Many of us here at Neon are big fans of our “passwordless auth” feature.
-    Let’s find out how it works!
+  description: 'How psql -h pg.neon.tech works: a Postgres-protocol Link Proxy sends a login URL via NoticeResponse, then routes you to the Neon endpoint you pick.'
   keywords: []
   noindex: false
   ogTitle: How Does psql -h pg.neon.tech Work? - Neon

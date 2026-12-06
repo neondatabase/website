@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Neon Developer Days: Mark Your Calendars for March 29th, 2023 - Neon'
-  description: >-
-    Join our engineers and team for a day of technical sessions and product
-    announcements
+  description: 'Neon Developer Days on March 29, 2023: talks on the Neon storage engine, Postgres autoscaling, storage costs, and Vercel and GitHub Actions workflows.'
   keywords: []
   noindex: false
   ogTitle: 'Neon Developer Days: Mark Your Calendars for March 29th, 2023 - Neon'

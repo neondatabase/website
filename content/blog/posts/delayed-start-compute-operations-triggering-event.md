@@ -25,11 +25,7 @@ cover:
 isFeatured: false
 seo:
   title: Delayed Start Compute Operations - Triggering Event - Neon
-  description: >-
-    This post is part of a series discussing the Neon outages on 2025-05-16 and
-    2025-05-19 in the AWS us-east-1 region. In this post, we cover the
-    triggering cause of the outage, a change in a Postgres execution plan that
-    ultimately caused idle Computes to be unable to be suspended.
+  description: 'How a Postgres query plan change saturated CPU in Neon''s control plane and kept idle computes from suspending in us-east-1, and the fixes that followed.'
   keywords: []
   noindex: false
   ogTitle: Delayed Start Compute Operations - Triggering Event - Neon

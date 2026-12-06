@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: IP Allow with IPv6 - Neon
-  description: Adding support for IPv6 for access control
+  description: 'Neon''s IP Allow now accepts IPv6 addresses, so you can limit database access to trusted IPv6 clients while keeping IPv4 support. Covers why IPv6 matters.'
   keywords: []
   noindex: false
   ogTitle: IP Allow with IPv6 - Neon

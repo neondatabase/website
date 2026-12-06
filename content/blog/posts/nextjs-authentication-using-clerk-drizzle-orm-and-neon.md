@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Next.js authentication using Clerk, Drizzle ORM, and Neon - Neon'
-  description: >-
-    Learn how to build a Next.js application that uses Clerk for authentication
-    and Neon's Serverless Postgres with Drizzle ORM to store data.
+  description: 'Build a Next.js app with Clerk authentication that stores per-user data in Neon Postgres using Drizzle ORM, the Neon serverless driver, and Drizzle Kit.'
   keywords: []
   noindex: false
   ogTitle: 'Next.js authentication using Clerk, Drizzle ORM, and Neon - Neon'
-  ogDescription: >-
-    Learn how to build a Next.js application that uses Clerk for authentication
-    and Neon's Serverless Postgres with Drizzle ORM to store data.
+  ogDescription: 'Build a Next.js app with Clerk authentication that stores per-user data in Neon Postgres using Drizzle ORM, the Neon serverless driver, and Drizzle Kit.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/social.jpeg
 ---

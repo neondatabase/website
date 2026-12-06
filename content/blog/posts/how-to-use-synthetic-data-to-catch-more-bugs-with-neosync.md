@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: How to use Synthetic Data to catch more bugs with Neosync - Neon
-  description: >-
-    A guide to developing robust, scalable and secure applications with
-    Synthetic Data
+  description: 'Use Neosync synthetic data to catch more bugs: generate 10,000 rows for a Neon database in under 30 seconds for edge-case, CI, and performance testing.'
   keywords: []
   noindex: false
   ogTitle: How to use Synthetic Data to catch more bugs with Neosync - Neon

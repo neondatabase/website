@@ -20,11 +20,11 @@ cover:
 isFeatured: false
 seo:
   title: Neon is now on Discord - Neon
-  description: We're excited to announce that we've created a Neon Discord community!
+  description: 'Neon opened a Discord server for its community, with forum channels for Q&A, webinars and live events on stage channels, and a direct way to give feedback.'
   keywords: []
   noindex: false
   ogTitle: Neon is now on Discord - Neon
-  ogDescription: We're excited to announce that we've created a Neon Discord community!
+  ogDescription: 'Neon opened a Discord server for its community, with forum channels for Q&A, webinars and live events on stage channels, and a direct way to give feedback.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-on-discord/social.jpg
 ---

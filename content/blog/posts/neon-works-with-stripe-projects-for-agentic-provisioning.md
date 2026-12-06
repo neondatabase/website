@@ -20,7 +20,7 @@ cover:
 isFeatured: true
 seo:
   title: Neon works with Stripe Projects for agentic provisioning - Neon
-  description: Agents can provision Neon databases from the CLI
+  description: 'Neon joins Stripe Projects: run stripe projects add neon to provision a Neon Postgres database from the CLI, get its connection string, and rotate keys.'
   keywords: []
   noindex: false
   ogTitle: Neon works with Stripe Projects for agentic provisioning - Neon

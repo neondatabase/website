@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Branching Postgres databases with the Neon API - Neon
-  description: Use Neon API with GitHub Actions
+  description: 'How to create and delete Neon database branches from GitHub Actions with the Neon API, so e2e tests run against a copy of production data.'
   keywords: []
   noindex: false
   ogTitle: Branching Postgres databases with the Neon API - Neon

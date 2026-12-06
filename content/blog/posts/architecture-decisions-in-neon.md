@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Architecture decisions in Neon - Neon
-  description: Decisions we made on Neon architecture
+  description: 'Why Neon separates storage and compute for Postgres: custom storage over SANs, separate safekeepers and pageservers, kept page history, and S3 offload.'
   keywords: []
   noindex: false
   ogTitle: Architecture decisions in Neon - Neon

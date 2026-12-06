@@ -24,7 +24,7 @@ seo:
   title: >-
     20x faster than pgvector: introducing pg_embedding extension for vector
     search in Postgres and LangChain - Neon
-  description: HNSW Index for approximate nearest neighbor search in Postgres
+  description: 'Neon''s 2023 pg_embedding extension brought HNSW vector search to Postgres and LangChain, benchmarked against pgvector IVFFlat. Now replaced by pgvector.'
   keywords: []
   noindex: false
   ogTitle: >-

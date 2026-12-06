@@ -17,11 +17,11 @@ cover:
 isFeatured: false
 seo:
   title: Inside a Kylon room, where people and agents build apps on Neon - Neon
-  description: Kylon gives each workspace its own Neon project and each draft its own branch
+  description: 'How Kylon, where teams and agents work in shared rooms, gives each workspace a Neon project and each app draft a branch, using scale-to-zero and the API.'
   keywords: []
   noindex: false
   ogTitle: Inside a Kylon room, where people and agents build apps on Neon - Neon
-  ogDescription: Kylon gives each workspace its own Neon project and each draft its own branch
+  ogDescription: 'How Kylon, where teams and agents work in shared rooms, gives each workspace a Neon project and each app draft a branch, using scale-to-zero and the API.'
   image: https://cdn.neonapi.io/public/images/pages/blog/inside-a-kylon-room-where-people-and-agents-build-apps-on-neon/social.jpg
 ---
 

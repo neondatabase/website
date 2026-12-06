@@ -20,7 +20,7 @@ cover:
 isFeatured: true
 seo:
   title: Writing Test Evals For Our MCP Server - Neon Blog
-  description: How we test our MCP Server for tool misuse and more with Braintrust
+  description: 'How Neon tests its MCP server with Braintrust evals and an LLM-as-a-judge scorer, raising its database migration tools'' pass rate from about 60% to 100%.'
   keywords: []
   noindex: false
   ogTitle: Writing Test Evals For Our MCP Server - Neon Blog

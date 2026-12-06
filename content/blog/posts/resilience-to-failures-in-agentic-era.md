@@ -22,17 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: How Neon's lakebase architecture stays resilient to cloud failures
-  description: >-
-    How Neon is engineered to withstand cloud failures in the age of
-    agentic workloads, with HA architecture, cell-based isolation, and
-    minimal critical-path dependencies.
+  description: 'How Neon''s lakebase architecture handles cloud failures: stateless Postgres compute, zone-redundant storage, cell isolation, and chaos testing.'
   keywords: []
   noindex: false
   ogTitle: How Neon's lakebase architecture stays resilient to cloud failures
-  ogDescription: >-
-    How Neon is engineered to withstand cloud failures in the age of
-    agentic workloads, with HA architecture, cell-based isolation, and
-    minimal critical-path dependencies.
+  ogDescription: 'How Neon''s lakebase architecture handles cloud failures: stateless Postgres compute, zone-redundant storage, cell isolation, and chaos testing.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/resilience-to-failures-in-agentic-era/neon-cloud-failures.jpg
 ---

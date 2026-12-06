@@ -21,15 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: How to safely collect product feedback from coding agents - Neon
-  description: >-
-    We added feedback channels to our CLI, MCP server, docs, and agent skills to
-    find where agents get stuck, while keeping users in control of what gets sent
+  description: 'How Neon collects feedback from coding agents via its CLI, MCP server, docs, and agent skills, keeping reports optional and treated as untrusted input.'
   keywords: []
   noindex: false
   ogTitle: How to safely collect product feedback from coding agents - Neon
-  ogDescription: >-
-    We added feedback channels to our CLI, MCP server, docs, and agent skills to
-    find where agents get stuck, while keeping users in control of what gets sent
+  ogDescription: 'How Neon collects feedback from coding agents via its CLI, MCP server, docs, and agent skills, keeping reports optional and treated as untrusted input.'
   image: null
 ---
 

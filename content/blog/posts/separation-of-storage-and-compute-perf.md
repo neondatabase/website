@@ -20,7 +20,7 @@ cover:
 isFeatured: true
 seo:
   title: Separation of storage and compute without a performance tradeoff - Neon
-  description: How Neon uses LFC (Local File Cache) to keep reads fast
+  description: 'How Neon''s Local File Cache on NVMe keeps reads fast with separated storage and compute: 17,030 QPS on a TPCC-like benchmark versus 12,512 by default.'
   keywords: []
   noindex: false
   ogTitle: Separation of storage and compute without a performance tradeoff - Neon

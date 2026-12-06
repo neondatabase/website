@@ -21,7 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: When LIMIT 9 works but LIMIT 10 hangs - Neon
-  description: A short debugging story
+  description: 'Why a query over Neon''s serverless driver hung on undici WebSockets: a 126-byte payload exposed a DataView byteOffset bug, fixed in undici 5.22.1.'
   keywords: []
   noindex: false
   ogTitle: When LIMIT 9 works but LIMIT 10 hangs - Neon

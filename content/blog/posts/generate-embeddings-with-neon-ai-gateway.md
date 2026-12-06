@@ -19,11 +19,11 @@ cover:
 isFeatured: true
 seo:
   title: Generate embeddings with Neon AI Gateway - Neon
-  description: The embedding step of your retrieval pipeline now runs on your branch
+  description: 'Neon AI Gateway now serves embedding models like qwen3-embedding-0-6b on an OpenAI-compatible endpoint. Embed, store, and search vectors on one branch.'
   keywords: []
   noindex: false
   ogTitle: Generate embeddings with Neon AI Gateway - Neon
-  ogDescription: The embedding step of your retrieval pipeline now runs on your branch
+  ogDescription: 'Neon AI Gateway now serves embedding models like qwen3-embedding-0-6b on an OpenAI-compatible endpoint. Embed, store, and search vectors on one branch.'
   image: https://cdn.neonapi.io/public/images/pages/blog/generate-embeddings-with-neon-ai-gateway/social.jpg
 ---
 

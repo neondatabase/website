@@ -19,11 +19,11 @@ cover:
 isFeatured: false
 seo:
   title: We Raised another $46M - What’s Next? - Neon
-  description: Neon raises $46 Million to advance serverless Postgres in the Cloud
+  description: 'Neon raised $46M. Nikita Shamgunov explains why Postgres is winning and how Neon plans to become the default for Postgres in the cloud.'
   keywords: []
   noindex: false
   ogTitle: We Raised another $46M - What’s Next? - Neon
-  ogDescription: Neon raises $46 Million to advance serverless Postgres in the Cloud
+  ogDescription: 'Neon raised $46M. Nikita Shamgunov explains why Postgres is winning and how Neon plans to become the default for Postgres in the cloud.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/social.png'
 ---
 

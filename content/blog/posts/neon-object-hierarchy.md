@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Understanding Neon’s object hierarchy - Neon
-  description: >-
-    Learn what projects, branches, and compute endpoints are. This will help you
-    develop the right mental model when working with Neon.
+  description: 'Neon''s object hierarchy explained: projects hold your Postgres databases, branches are copy-on-write copies of your data, and compute endpoints serve them.'
   keywords: []
   noindex: false
   ogTitle: Understanding Neon’s object hierarchy - Neon
-  ogDescription: >-
-    Learn what projects, branches, and compute endpoints are. This will help you
-    develop the right mental model when working with Neon.
+  ogDescription: 'Neon''s object hierarchy explained: projects hold your Postgres databases, branches are copy-on-write copies of your data, and compute endpoints serve them.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-object-hierarchy/social.png
 ---

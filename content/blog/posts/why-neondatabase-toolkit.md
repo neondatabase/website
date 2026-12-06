@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Why we built @neondatabase/toolkit - Neon
-  description: Because AI Agents need especially terse APIs.
+  description: 'Why Neon built @neondatabase/toolkit, one SDK combining the Neon API client and serverless driver so AI agents can create a Postgres project and run SQL.'
   keywords: []
   noindex: false
   ogTitle: Why we built @neondatabase/toolkit - Neon

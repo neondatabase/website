@@ -21,15 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: Introducing the Neon Partner Program - Neon
-  description: >-
-    Learn how you can become a Neon partner and discover the different types of
-    integrations we offer.
+  description: 'The Neon Partner Program lets products embed Neon Postgres through OAuth or the Neon API, with examples from Cloudflare, Hasura, Vercel, and Replit.'
   keywords: []
   noindex: false
   ogTitle: Introducing the Neon Partner Program - Neon
-  ogDescription: >-
-    Learn how you can become a Neon partner and discover the different types of
-    integrations we offer.
+  ogDescription: 'The Neon Partner Program lets products embed Neon Postgres through OAuth or the Neon API, with examples from Cloudflare, Hasura, Vercel, and Replit.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/partner-program/social.jpg'
 ---
 

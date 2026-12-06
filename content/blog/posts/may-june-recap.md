@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: A Recap on May/June Stability - Neon
-  description: Details of incidents and what we did to prevent more in the future
+  description: 'Neon''s recap of May and June 2025 incidents: Kubernetes capacity limits after a 5x jump in database creation, control plane strain from 50x more branches.'
   keywords: []
   noindex: false
   ogTitle: A Recap on May/June Stability - Neon

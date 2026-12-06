@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Scaling serverless Postgres: How we implement autoscaling - Neon'
-  description: How we implement autoscaling
+  description: 'How Neon implements Postgres autoscaling: an autoscaler-agent per Kubernetes node, scheduler checks, NeonVM live migration, and cgroup memory signals.'
   keywords: []
   noindex: false
   ogTitle: 'Scaling serverless Postgres: How we implement autoscaling - Neon'

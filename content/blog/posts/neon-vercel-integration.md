@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Full-Stack Preview Deployments with Vercel and Neon - Neon
-  description: >-
-    Learn how to use the Neon integration on Vercel to create a database branch
-    for every Preview Deployment.
+  description: 'The Neon integration for Vercel creates a database branch for every Preview Deployment, shown with a Next.js and Prisma app that migrates each preview.'
   keywords: []
   noindex: false
   ogTitle: Full-Stack Preview Deployments with Vercel and Neon - Neon
-  ogDescription: >-
-    Learn how to use the Neon integration on Vercel to create a database branch
-    for every Preview Deployment.
+  ogDescription: 'The Neon integration for Vercel creates a database branch for every Preview Deployment, shown with a Next.js and Prisma app that migrates each preview.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-integration/social.png
 ---

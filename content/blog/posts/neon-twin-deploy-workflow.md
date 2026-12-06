@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Neon Twin: How to deploy a change tested in Neon to prod in RDS - Neon'
-  description: >-
-    Use this migration workflow to test changes in a dev environment in Neon and
-    push the changes to prod in RDS
+  description: 'Deploy schema changes tested on a Neon Twin to AWS RDS production with GitHub Actions, using psql with SQL files or Prisma Migrate, then resync via pg_dump.'
   keywords: []
   noindex: false
   ogTitle: 'Neon Twin: How to deploy a change tested in Neon to prod in RDS - Neon'
-  ogDescription: >-
-    Use this migration workflow to test changes in a dev environment in Neon and
-    push the changes to prod in RDS
+  ogDescription: 'Deploy schema changes tested on a Neon Twin to AWS RDS production with GitHub Actions, using psql with SQL files or Prisma Migrate, then resync via pg_dump.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/social.jpg
 ---

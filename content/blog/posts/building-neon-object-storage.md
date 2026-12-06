@@ -19,11 +19,11 @@ cover:
 isFeatured: true
 seo:
   title: Building Neon Object Storage - Neon
-  description: S3-compatible storage that branches with your Postgres database
+  description: 'How Neon Object Storage works: S3-compatible buckets that branch with Postgres under one branch_id, using lineage and object versions for copy-on-write.'
   keywords: []
   noindex: false
   ogTitle: Building Neon Object Storage - Neon
-  ogDescription: S3-compatible storage that branches with your Postgres database
+  ogDescription: 'How Neon Object Storage works: S3-compatible buckets that branch with Postgres under one branch_id, using lineage and object versions for copy-on-write.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/building-neon-object-storage/social.jpg'
 ---
 

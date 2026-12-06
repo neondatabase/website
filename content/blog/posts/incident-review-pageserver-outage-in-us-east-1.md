@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Incident Review: Pageserver outage in us-east-1 - Neon'
-  description: Lessons learned and steps to a more resilient system
+  description: 'A failed EC2 pageserver in us-east-1 took 0.4% of Neon projects offline for up to 2 hours. What went wrong, and how the storage controller responds faster.'
   keywords: []
   noindex: false
   ogTitle: 'Incident Review: Pageserver outage in us-east-1 - Neon'

@@ -20,7 +20,7 @@ cover:
 isFeatured: true
 seo:
   title: From Shared Chaos to Isolated Control with Neon - Neon
-  description: 'A better way to build: spin up a Neon Twin and keep production untouched.'
+  description: 'Keep production where it is and move dev and test to a Neon Twin: a full or partial copy synced by GitHub Actions dump and restore, branched per developer.'
   keywords: []
   noindex: false
   ogTitle: From Shared Chaos to Isolated Control with Neon - Neon

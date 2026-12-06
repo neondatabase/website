@@ -24,7 +24,7 @@ seo:
   title: >-
     Building Production API Services with Encore, TypeScript, and Neon
     Serverless Postgres - Neon
-  description: Deploy Backends Faster with Encore and Neon
+  description: 'How to build and deploy a TypeScript URL shortener API with Encore and Neon Postgres, from local development to a prod environment on a Neon branch.'
   keywords: []
   noindex: false
   ogTitle: >-

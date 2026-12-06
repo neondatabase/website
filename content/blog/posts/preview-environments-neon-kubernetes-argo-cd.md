@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Preview Environments using Neon, Kubernetes, and Argo CD - Neon'
-  description: >-
-    Learn how to create preview environments, each with a unique database branch
-    using Neon, Kubernetes, Argo CD, and GitHub Actions.
+  description: 'Create a preview environment per pull request with Argo CD ApplicationSets on Kubernetes, with GitHub Actions giving each its own Neon database branch.'
   keywords: []
   noindex: false
   ogTitle: 'Preview Environments using Neon, Kubernetes, and Argo CD - Neon'
-  ogDescription: >-
-    Learn how to create preview environments, each with a unique database branch
-    using Neon, Kubernetes, Argo CD, and GitHub Actions.
+  ogDescription: 'Create a preview environment per pull request with Argo CD ApplicationSets on Kubernetes, with GitHub Actions giving each its own Neon database branch.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/social.jpg
 ---

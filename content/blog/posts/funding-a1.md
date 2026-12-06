@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: Neon doubles funding to $54M - Neon
-  description: Neon completed Series A-1 round
+  description: 'Neon raised a $30M Series A-1 led by GGV Capital, bringing total funding to $54.3M to grow engineering, build out the roadmap, and start a GTM team.'
   keywords: []
   noindex: false
   ogTitle: Neon doubles funding to $54M - Neon

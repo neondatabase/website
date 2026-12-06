@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: ketteQ uses Neon branching for scenario analysis - Neon
-  description: Testing hundreds of scenarios on production databases cleanly with zero risk
+  description: 'ketteQ, a supply chain planning company, uses Neon database branching to run hundreds of scenario simulations on copies of production data.'
   keywords: []
   noindex: false
   ogTitle: ketteQ uses Neon branching for scenario analysis - Neon

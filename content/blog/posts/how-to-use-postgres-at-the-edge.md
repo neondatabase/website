@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: How to use Postgres at the Edge - Neon
-  description: >-
-    A closer look at how to use Neon's serverless driver with Vercel Edge
-    Functions
+  description: 'How to query Postgres from Vercel Edge Functions with Neon''s serverless driver over HTTP or WebSockets, using Next.js API routes and a geolocation demo.'
   keywords: []
   noindex: false
   ogTitle: How to use Postgres at the Edge - Neon
-  ogDescription: >-
-    A closer look at how to use Neon's serverless driver with Vercel Edge
-    Functions
+  ogDescription: 'How to query Postgres from Vercel Edge Functions with Neon''s serverless driver over HTTP or WebSockets, using Next.js API routes and a geolocation demo.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-use-postgres-at-the-edge/social.jpg
 ---
