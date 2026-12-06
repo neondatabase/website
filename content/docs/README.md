@@ -1,5 +1,5 @@
 ---
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-12-06T11:37:27.999Z'
 ---
 
 # Docs
@@ -19,9 +19,9 @@ Welcome to Neon docs! This folder contains the source code of the [Neon docs](/d
 Right now Markdown files accept the following fields:
 
 1. `title` — title of the page (required)
-2. `subTitle` — subtitle of the page.
+2. `subtitle` — subtitle of the page.
 3. `tag` — tag for the page. It can be one of the following: `new`, `beta`, `coming soon`, `deprecated`, or you can use your own tag. Don't forget to add it to the `navigation.yaml` file as well.
-4. `redirectFrom` — array of strings with paths to redirect from to the page, should start and end with a slash, for example `/docs/old-path/`
+4. `redirectFrom` — array of strings with paths to redirect from to the page. Each path must start with `/` and must not end with a slash, for example `/docs/old-path`. The site uses the Next.js default `trailingSlash: false`, so a source with a trailing slash never matches: Next.js strips the slash from the request before it checks redirects, and the old URL returns a 404.
 5. `isDraft` — flag that says the page is not ready yet. It won't appear in production but will appear in the development mode.
 6. `enableTableOfContents` — flag that turns on the display of the outline for the page. The outline gets built out of second and third-level headings ([`h2`, `h3`]), thus appears as two-level nested max.
 7. `ogImage` - the social preview image of the page.
