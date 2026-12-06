@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with any model in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-11-18T13:35:44.977Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with every model in the [AI Gateway catalog](/docs/ai-gateway/models). Switch models by changing a single field.
@@ -211,7 +211,6 @@ Quota blocks and upstream errors use a flat object with `error_code` and `messag
 
 ## Next steps
 
-- [AI Gateway recipes](/docs/ai-gateway/recipes): tool calling, structured output, model fallback, multimodal input, and more
 - [Models](/docs/ai-gateway/models): full model catalog
 - [OpenAI Responses API](/docs/ai-gateway/openai-responses): Responses API endpoint
 - [Authentication](/docs/ai-gateway/authentication): credential scopes and branch binding
