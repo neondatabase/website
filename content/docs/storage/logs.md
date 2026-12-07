@@ -7,7 +7,7 @@ summary: >-
   levels derived from HTTP status. Covers scope_name values and common
   patterns that look like a problem but aren't.
 enableTableOfContents: true
-updatedOn: '2026-12-07T15:12:15.754Z'
+updatedOn: '2026-12-07T15:12:42.513Z'
 ---
 
 Every S3 request that reaches one of your buckets streams a log line to the Neon Console. So does any bucket or object change made through the Console or Neon API (creating a bucket, deleting a bucket, deleting an object or prefix):
@@ -56,7 +56,7 @@ A bucket's log level comes from the HTTP status code of the request, not from an
 
 Most of what shows up here is routine S3 traffic. A few entries look worse than they are, and one common request type doesn't show up at all.
 
-`403` and `404` lines are expected client-side errors, not incidents. They log at `WARN`, same as any other 4xx. A `403` you see here comes from a request that reached your branch, such as an anonymous request to a private bucket. An S3 API or presigned request with a wrong or revoked credential, a missing scope, or a credential from a branch that isn't this one or its parent also returns a `403`, but it doesn't appear in the logs, as noted above. See [Authentication errors](/docs/storage/troubleshooting#authentication-errors) for the specific error codes and fixes.
+`403` and `404` lines are expected client-side errors, not incidents. They log at `WARN`, same as any other 4xx. A `403` you see here comes from a request that reached your branch, such as an anonymous request to a private bucket. An S3 API or presigned request with a wrong or revoked credential, a missing scope, or a credential from a branch that isn't this one or one of its ancestors also returns a `403`, but it doesn't appear in the logs, as noted above. See [Authentication errors](/docs/storage/troubleshooting#authentication-errors) for the specific error codes and fixes.
 
 **Seeing `503 SlowDown` logged as `ERROR`? It's a healthy rate limit, not a server failure.** `SlowDown` is a rate-limit signal returned when a request exceeds the per-IP or per-tenant limit; the storage service is otherwise healthy. It logs at `ERROR` only because the level is derived purely from the 5xx status code. Treat it as a signal to back off and retry. See [Connection and performance errors](/docs/storage/troubleshooting#connection-and-performance-errors).
 
