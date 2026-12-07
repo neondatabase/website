@@ -30,7 +30,7 @@ seo:
 
 I think software factories are the next big thing in how we build software. Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory and the factory takes care of the boring stuff.
 
-The factory is code too. It decides which signals start work, what the agents do with them and what has to happen before their work ships. I build it the same way I build apps, in a chat with my coding agent. Then I start factory work through orchestrators, bots that trigger jobs and come back to me when a job needs a decision.
+The factory is code too. It decides which signals start work, what the agents do with them and what has to happen before their work ships. I build it the same way I build apps, in a chat with my coding agent.
 
 Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-factory) wrote that engineers "will be responsible for building the factories that build the software" and I think we'll see this more and more. Factories need their own runtime, and we just released a [Functions template](https://neon.com/functions/templates/software-factory) that shows you how to ship your first factory on Neon.
 
@@ -44,7 +44,7 @@ To be clear, factories are great for automating the boring stuff: fixing Sentry 
 
 ## Input, process and output
 
-There are a lot of approaches to building a factory right now. As [Anthony Giuliano](https://x.com/ant_giuliano) put it, there seem to be "8276534834765 different options" and [James Arthur](https://x.com/thruflo) wrote up a whole [thread of open source frameworks](https://x.com/thruflo/status/2128981056825262208). Some work like a kanban board where agents pick up cards. [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) has explicit gates around intake, triage, planning, building, review and completion. In the abstract, they all make those same three decisions.
+There are a lot of approaches to building a factory right now ([James Arthur](https://x.com/thruflo) wrote up a whole [thread of open source frameworks](https://x.com/thruflo/status/2128981056825262208)). Some work like a kanban board where agents pick up cards and [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) has explicit gates around intake, triage, planning, building, review and completion. In the abstract, they all make those same three decisions.
 
 I think of the input as signals, information that something should change. Your prompts are signals and so are new Sentry errors, new GitHub issues and customer feedback. The output is finished coding-agent work, like an open pull request or, once you trust an assembly line enough, a new deployment.
 
@@ -52,25 +52,17 @@ One key decision when designing your factory is when a human should be in the lo
 
 ## Why I like Fractal
 
-[Johannes Schickling](https://x.com/schickling) pitched me on [Fractal](https://fractal.how), his software factory framework. In Fractal, you declare agents (a harness, a model and a workspace on your machine) and missions. A mission declares a goal, the steps to get there and the gates that decide when the work is done or a person has to weigh in.
+For my DX work at Neon, I built a software factory that works on the Neon CLI, our SDKs and the Neon MCP server. It's built on [Fractal](https://fractal.how), runs on Neon and it's been going great. The template in this post is a simplified version of it.
+
+[Johannes Schickling](https://x.com/schickling) pitched me on Fractal, his software factory framework. In Fractal, you declare agents (a harness, a model and a workspace on your machine) and missions. A mission declares a goal, the steps to get there and the gates that decide when the work is done or a person has to weigh in.
 
 What I like most is that tasks are code too. In most agent tools I've used, a task is a prompt: some text that starts an agent run. In Fractal, a task is an assembly line in the factory's codebase, with the same steps, checks and human decisions every time it runs. When I want my factory to handle a new kind of work, I ask my coding agent to add that assembly line and redeploy the factory, like any other code change. I wrote more about that here:
 
 <EmbedTweet url="https://x.com/andrelandgraf/status/2127862123229544636" />
 
-## Building the Neon DX factory
-
-I used Fractal to build a factory for my DX work at Neon, which covers the Neon CLI, our SDKs and the Neon MCP server. The factory is declared in Fractal and its tasks run on my own machines, my work laptop and a Mac Studio at home. The runtime around them runs on Neon. Every job, run and PR the factory tracks lives in Postgres, job artifacts and PR screenshots go to Object Storage, the factory's own model calls go through AI Gateway and an MCP server on a Neon Function lets me start and check on jobs from any agent.
-
-Its signals today are GitHub issues, Sentry errors, feedback from our CLI and MCP server, ratings of Neon Agent's answers on Discord and product metrics (if `neon init` starts failing, I want to know why).
-
-Early on, every signal started a job on its own. Now each one lands in a queue, a model ranks the queue by impact, severity and effort and I approve the jobs I want. I can approve a job up to a reviewed PR or all the way to production. For the MCP server, that means the factory merges once its review converges and checks pass and then waits for the deploy.
-
-Since the factory is code, it can also fix itself. When a run fails, it debugs its own codebase and then retries the job or opens a PR against the factory. And it hands work to other factories: docs changes go to the Neon docs team's factory, which takes over every website PR mine opens.
-
 ## A simple starter template on Neon
 
-Fractal is a full framework and my DX factory has grown a lot of rules. To learn how a factory works, I wanted something much smaller, so I built a `software-factory` template for `neon functions new`. It's one Neon Function in a single file of under 800 lines. It ships with three example assembly lines for one GitHub repository and a Sentry project:
+Fractal is a full framework and my DX factory has grown a lot of rules. To learn how a factory works, you don't need all of that, so I built a `software-factory` template for `neon functions new`. It's one Neon Function in a single file of under 800 lines. It ships with three example assembly lines for one GitHub repository and a Sentry project:
 
 - A Sentry issue assigned to the factory: an agent fixes the root cause and the factory opens a pull request for review.
 - A GitHub issue: an agent implements it and the factory opens a pull request that closes the issue.
