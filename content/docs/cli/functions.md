@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
-updatedOn: '2026-11-03T12:00:00.000Z'
+updatedOn: '2026-12-07T17:30:30.987Z'
 ---
 
 The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
@@ -94,9 +94,10 @@ neon functions templates list
 ```
 
 ```text filename="Output"
-ID           Title                 Provider     Description
-basic        Basic function        Neon         A minimal Neon Function with a JSON response.
-context-dev  Context.dev web data  Context.dev  Search the web and news, read pages, answer questions, and retrieve brand data with Context.dev.
+ID                      Title                                                Provider     Description
+software-factory        Software factory                                     Neon         A starting point for your own software factory on one Neon Function. Its example signals have coding agents in Freestyle VMs fix Sentry errors, implement GitHub issues, and review pull requests.
+basic                   Basic function                                       Neon         A minimal Neon Function that answers every request with a JSON response.
+...
 ```
 
 ## neon functions deploy (#deploy)

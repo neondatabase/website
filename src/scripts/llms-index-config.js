@@ -70,7 +70,7 @@ module.exports = {
     },
     {
       label:
-        'Build a software factory: coding agents that turn GitHub issues, Sentry errors, and requests into pull requests',
+        'Build a software factory: coding agents that fix Sentry errors, implement GitHub issues, and review pull requests',
       url: 'https://neon.com/functions/templates/software-factory.md',
     },
     {
