@@ -28,9 +28,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
-I think software factories are the next big thing in how we build software. Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory and the factory takes care of the boring stuff.
-
-The factory is code too. It decides which signals start work, what the agents do with them and what has to happen before their work ships. I build it the same way I build apps, in a chat with my coding agent.
+I think software factories are the next big thing in how we build software. Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory and the factory takes care of the boring stuff. The factory is code like any other app: it decides which signals start work, what the agents do with them and what has to happen before their work ships.
 
 Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-factory) wrote that engineers "will be responsible for building the factories that build the software" and I think we'll see this more and more. Factories need their own runtime, and we just released a [Functions template](https://neon.com/functions/templates/software-factory) that shows you how to ship your first factory on Neon.
 
@@ -38,7 +36,7 @@ Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-fa
 
 A big part of engineering has always been designing the manufacturing process. A car company puts a lot of work into its production line: which parts come in, what each station does and where someone checks the work. Once the line runs, it builds the same car over and over again.
 
-Software has reached that abstraction level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A factory is great at the things you'd otherwise do by hand every day: triaging feedback and errors, fixing Sentry issues, categorizing feature requests and reviewing every pull request. You set up those steps once and the factory runs them every time.
+Software has reached that level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A factory is great at the things you'd otherwise do by hand every day: triaging feedback, fixing Sentry errors, categorizing feature requests and reviewing every pull request. You set up those steps once and the factory runs them every time.
 
 To be clear, factories aren't a great fit for product development yet. Creative work needs quick feedback cycles, where the input is my prompt and the output is the next thing I review, so I still do that outside the factory. If you want R&D to happen inside your factory, make sure it supports that fast turnaround.
 
@@ -48,15 +46,15 @@ There are a lot of approaches to building a factory right now. [Factory](https:/
 
 [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) grew out of the Mastra agent framework. Specialized agents triage issues, write and validate code, release changes, update docs and monitor production, with explicit gates around intake, triage, planning, building, review and completion.
 
-If you'd rather own all of the code, there are open source frameworks too. [James Arthur](https://x.com/thruflo) collected a whole [thread of them](https://x.com/thruflo/status/2128981056825262208). In the abstract, they all make those same three decisions.
+If you'd rather own all of the code, there are open source frameworks too. [James Arthur](https://x.com/thruflo) collected a whole [thread of them](https://x.com/thruflo/status/2128981056825262208). Under the hood, they all decide what comes in, what happens to it and what comes out.
 
-I think of the input as signals, information that something should change. Your prompts are signals and so are new Sentry errors, new GitHub issues and customer feedback. The output is finished coding-agent work, like an open pull request or, once you trust an assembly line enough, a new deployment.
+I think of the input as signals, information that something should change. Your prompts are signals and so are new Sentry errors, new GitHub issues and customer feedback. The output is finished coding-agent work, like an open pull request or, once you trust the process enough, a new deployment.
 
 One key decision when designing your factory is when a human should be in the loop. Just to give one example, I don't want anyone triaging stack traces by hand, so every new Sentry error can start an agent that investigates it and opens a fix. A feature request only gets categorized until someone decides it's worth building, because that's a taste call. [Sam Bhagwat](https://x.com/calcsam) framed it well: "The highest-value human work is deciding which loops to create."
 
 ## Why I like Fractal
 
-For my DX work at Neon, I built a software factory that works on the Neon CLI, our SDKs and the Neon MCP server. It's built on [Fractal](https://fractal.how), runs on Neon and it's been going great. The template in this post is a simplified version of it.
+For my DX work at Neon, I built a software factory that works on the Neon CLI, our SDKs and the Neon MCP server. It's built on [Fractal](https://fractal.how), runs on Neon and it's been going great.
 
 [Johannes Schickling](https://x.com/schickling) pitched me on Fractal, his software factory framework. In Fractal, you declare agents (a harness, a model and a workspace on your machine) and missions. A mission declares a goal, the steps to get there and the gates that decide when the work is done or a person has to weigh in.
 
@@ -66,13 +64,15 @@ What I like most is that tasks are code too. In most agent tools I've used, a ta
 
 ## A simple starter template on Neon
 
-Fractal is a full framework and my DX factory has grown a lot of rules. To learn how a factory works, you don't need all of that, so I built a `software-factory` template for `neon functions new`. It's one Neon Function in a single file of under 800 lines. It ships with three example assembly lines for one GitHub repository and a Sentry project:
+Fractal is a full framework and my DX factory has grown a lot of rules. To learn how a factory works, you don't need all of that, so I built a simplified version as the `software-factory` template for `neon functions new`. It's one Neon Function in a single file of under 800 lines. It ships with three example assembly lines for one GitHub repository and a Sentry project:
 
 - A Sentry issue assigned to the factory: an agent fixes the root cause and the factory opens a pull request for review.
 - A GitHub issue: an agent implements it and the factory opens a pull request that closes the issue.
 - A pull request: security, user experience and engineering agents each post a review.
 
-A Function Trigger calls the function every minute, a `jobs` table in Postgres holds one row per signal, AI Gateway serves Claude Opus 5.5 to the agents and the same function serves an MCP server, so you can list jobs or start a task from Cursor or Claude Code. The agents are [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) running in [Freestyle](https://freestyle.sh) VMs, one VM per job, because an agent installs dependencies and runs builds for longer than a Function should. Pi on AI Gateway is just a suggestion, though. You can use any harness with any subscription or AI gateway key by changing the agent command in the template's `script()` function and the key `startVm()` passes into the VM.
+A Function Trigger calls the function every minute, a `jobs` table in Postgres holds one row per signal, AI Gateway serves Claude Opus 5.5 to the agents and the same function serves an MCP server, so you can list jobs or start a task from Cursor or Claude Code.
+
+The agents are [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) running in [Freestyle](https://freestyle.sh) VMs, one VM per job, because an agent installs dependencies and runs builds for longer than a Function should. Pi on AI Gateway is just a suggestion, though. You can use any harness with any subscription or AI gateway key by changing the agent command in the template's `script()` function and the key `startVm()` passes into the VM.
 
 ![How the software factory template works: the cron trigger starts a tick, the Neon Function polls GitHub and Sentry, claims a job per signal in Postgres, boots a Freestyle VM per job that talks to AI Gateway, then reads the result, deletes the VM and publishes back to GitHub and Sentry.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-how-it-works.gif)
 
@@ -80,7 +80,7 @@ The whole factory state is one table with a row per signal, keyed like `sentry:7
 
 ![The jobs table with three rows: sentry:7881747510 (fix, done, neon-todo/pull/6), issue:1 (change, done, neon-todo/pull/2) and review:2 (review, done, a pull request comment).](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-jobs-table.png)
 
-`signals()` decides what comes in and `publish()` decides what comes out. The example rules are conservative: only people who can push to the repository start jobs and only Sentry issues assigned to the factory (the `#factory` team by default) start a fix, because anyone with your app's public DSN can create a Sentry issue. Adding a line for Linear tickets or letting Sentry fixes merge on their own is a change your coding agent can make like any other.
+`signals()` decides what comes in and `publish()` decides what comes out. The example rules are conservative: only people who can push to the repository start jobs and only Sentry issues assigned to the factory (the `#factory` team by default) start a fix, because anyone with your app's public DSN can create a Sentry issue. Adding an assembly line for Linear tickets or letting Sentry fixes merge on their own is a change your coding agent can make like any other.
 
 Of course, there are trade-offs. Freestyle is a third-party service, the agents hold your AI Gateway token in their VM and polling means the factory reacts within a minute.
 
