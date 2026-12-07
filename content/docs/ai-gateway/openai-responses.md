@@ -6,7 +6,7 @@ summary: >-
   AI Gateway. Required for codex model variants, which do not work with the
   chat completions endpoint.
 enableTableOfContents: true
-updatedOn: '2026-11-20T16:51:06.128Z'
+updatedOn: '2026-12-07T17:33:31.531Z'
 ---
 
 The OpenAI Responses endpoint exposes the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses) through Neon AI Gateway. Use it with the OpenAI SDK's `responses.create()` method by changing only the `baseURL`.
@@ -174,7 +174,7 @@ const result = streamText({
 return result.toUIMessageStreamResponse();
 ```
 
-AI SDK `generateImage()` is not supported by AI Gateway. For OpenAI image models, use this Responses tool. The Google image models, `gemini-3-pro-image` and `gemini-3-1-flash-image`, generate images on [chat completions](/docs/ai-gateway/chat-completions) and the [Gemini endpoint](/docs/ai-gateway/gemini) instead.
+AI SDK `generateImage()` is not supported by AI Gateway. For OpenAI image models, use this Responses tool. The Google image models, `gemini-3-pro-image`, `gemini-3-1-flash-image`, and `gemini-nano-banana-2-1`, generate images on [chat completions](/docs/ai-gateway/chat-completions) and the [Gemini endpoint](/docs/ai-gateway/gemini) instead.
 
 ## Error handling
 
