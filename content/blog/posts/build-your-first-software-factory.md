@@ -1,7 +1,7 @@
 ---
 title: 'Build your first software factory on Neon'
 description: >-
-  Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
+  Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff.
 excerpt: >-
   Until recently, I worked on the Neon MCP server, CLI and SDKs by chatting with a coding agent. Now I chat with agents to build the Neon DX factory that takes care of the boring stuff. Factories are apps themselves and need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
 date: '2026-12-07T09:00:00'
@@ -19,12 +19,12 @@ isFeatured: false
 seo:
   title: 'Build your first software factory on Neon - Neon'
   description: >-
-    Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
+    Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff.
   keywords: []
   noindex: false
   ogTitle: 'Build your first software factory on Neon - Neon'
   ogDescription: >-
-    Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
+    Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff.
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
