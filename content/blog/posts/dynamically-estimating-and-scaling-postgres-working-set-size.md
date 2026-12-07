@@ -22,7 +22,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: Dynamically estimating and scaling Postgres’ working set size - Neon
+  title: Dynamically estimating and scaling Postgres working set size
   description: >-
     A deep dive at the technical details of how Neon estimates the Postgres
     working set size to keep the working set in memory via autoscaling.

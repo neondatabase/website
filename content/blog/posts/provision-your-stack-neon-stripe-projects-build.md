@@ -20,7 +20,7 @@ cover:
   alt: 'Provision Your Entire Stack with Neon and Stripe Projects Build'
 isFeatured: false
 seo:
-  title: 'Provision Your Entire Stack with Neon and Stripe Projects Build - Neon'
+  title: Provision Your Stack with Neon and Stripe Projects Build
   description: 'The stripe projects build command scaffolds templates like a Next.js, Clerk, Stripe, and Neon SaaS app, creating a Neon database and setting DATABASE_URL.'
   keywords: []
   noindex: false

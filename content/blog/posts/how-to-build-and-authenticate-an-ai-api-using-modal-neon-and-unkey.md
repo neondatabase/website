@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'How to build and authenticate an AI API using Modal, Neon, and Unkey - Neon'
+  title: Build and authenticate an AI API with Modal, Neon, and Unkey
   description: 'Build an OpenAI Whisper transcription API with FastAPI on Modal, store transcripts in Neon Postgres, and secure the endpoint with Unkey API keys.'
   keywords: []
   noindex: false

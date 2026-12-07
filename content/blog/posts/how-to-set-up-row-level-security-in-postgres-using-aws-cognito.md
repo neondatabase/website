@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How to Set Up Row-Level Security in Postgres Using AWS Cognito - Neon
+  title: Row-Level Security in Postgres Using AWS Cognito - Neon
   description: >-
     Learn an easy method to implement row-level security in your Postgres
     database when using AWS Cognito for authorization.

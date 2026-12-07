@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'Vercel Native Integration: Create a Neon Branch Per Preview - Neon'
+  title: 'Vercel Native Integration: Create a Neon Branch Per Preview'
   description: >-
     You can now add Neon to your Vercel project via the Vercel Marketplace, and
     automatically create a Neon branch for every preview.

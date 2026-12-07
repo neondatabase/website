@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Axess Intelligence Simplified Their Backend With Neon’s Data API - Neon
+  title: 'Axess Intelligence: A Simpler Backend With Neon''s Data API'
   description: >-
     How a data-driven rewards app built a fast, low-maintenance backend using
     Neon’s Data API and branching, no CRUD endpoints required.

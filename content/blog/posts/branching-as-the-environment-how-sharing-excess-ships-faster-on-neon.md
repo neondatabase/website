@@ -22,7 +22,7 @@ cover:
   alt: sharing excess case study
 isFeatured: false
 seo:
-  title: 'Branching as the Environment: How Sharing Excess Ships Faster on Neon - Neon'
+  title: How Sharing Excess Ships Faster with Neon Branching
   description: 'Sharing Excess, a food-rescue nonprofit, maps GitHub feature, staging, and production merges to Neon branches and tests against anonymized production data.'
   keywords: []
   noindex: false

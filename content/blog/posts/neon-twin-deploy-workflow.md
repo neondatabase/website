@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Neon Twin: How to deploy a change tested in Neon to prod in RDS - Neon'
+  title: 'Neon Twin: deploy a change tested in Neon to prod in RDS'
   description: 'Deploy schema changes tested on a Neon Twin to AWS RDS production with GitHub Actions, using psql with SQL files or Prisma Migrate, then resync via pg_dump.'
   keywords: []
   noindex: false

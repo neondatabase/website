@@ -24,9 +24,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Build a Real-time Materialized View from Postgres Changes using Confluent's
-    ksqlDB - Neon
+  title: 'Confluent ksqlDB: Real-time Materialized View from Postgres'
   description: 'Stream Neon Postgres changes to Apache Kafka on Confluent Cloud with the Debezium CDC connector, then build a real-time materialized view in ksqlDB.'
   keywords: []
   noindex: false

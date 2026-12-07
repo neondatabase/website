@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Remember to use primary keys vs unique constraints in Postgres - Neon
+  title: Primary keys vs unique constraints in Postgres - Neon
   description: >-
     We sometimes see unique being used instead of primary key for id columns,
     but this is not a good practice. Just use primary keys.

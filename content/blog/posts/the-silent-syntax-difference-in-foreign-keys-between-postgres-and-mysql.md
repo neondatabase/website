@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    The silent syntax difference in foreign keys between Postgres and MySQL -
-    Neon
+  title: Foreign key syntax difference between Postgres and MySQL
   description: >-
     If you're migrating between MySQL and Postgres, take one extra look to your
     schema definitions to make sure foreign keys behave properly.

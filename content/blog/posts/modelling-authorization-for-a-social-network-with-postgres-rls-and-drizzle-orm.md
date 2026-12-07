@@ -20,9 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Modelling Authorization for a Social Network with Postgres RLS and Drizzle
-    ORM - Neon
+  title: 'Social Network Authorization: Postgres RLS and Drizzle ORM'
   description: >-
     Learn how to implement a RLS-backed authorization model in Postgres via this
     example for a social network, inspired by Twitter.

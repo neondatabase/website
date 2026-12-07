@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How To Maintain Seed Files (And Why You May Not Want To Do It) - Neon
+  title: How To Maintain Seed Files (And Why You May Not Want To)
   description: >-
     Learn how to manage seed files across your testing environments, and
     discover an alternative that saves you all this work: Neon branches.

@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    How Neon Solves HIPAA Compliance, Multi-Tenancy, and Scaling for B2B SaaS -
-    Neon
+  title: 'Neon for B2B SaaS: HIPAA Compliance, Multi-Tenancy, Scaling'
   description: >-
     If you're operating across multiple regions and need to stay
     HIPAA-compliant, managing your Postgres setup can be a headache. Neon can

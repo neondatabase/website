@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Postgres as Your Platform: Building Event-Driven Systems with Schema Changes
-    - Neon
+  title: 'Postgres as Your Platform: Building Event-Driven Systems'
   description: >-
     Thanks to features like event triggers, Postgres can become much more than a
     database - a platform able to orchestrate your infra.

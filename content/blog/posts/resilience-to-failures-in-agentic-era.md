@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Neon's lakebase architecture stays resilient to cloud failures
+  title: 'Neon''s lakebase architecture: resilient to cloud failures'
   description: 'How Neon''s lakebase architecture handles cloud failures: stateless Postgres compute, zone-redundant storage, cell isolation, and chaos testing.'
   keywords: []
   noindex: false

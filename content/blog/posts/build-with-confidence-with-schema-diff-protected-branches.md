@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Build with confidence with Schema Diff & Protected Branches - Neon
+  title: Build with confidence with Schema Diff & Protected Branches
   description: 'Neon schema diff compares a branch''s schema with a past state using ephemeral branches. Protected branches on the Scale plan restrict access with IP Allow.'
   keywords: []
   noindex: false

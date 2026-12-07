@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Anything: The New AI Agent for Building Mobile and Web Apps - Neon'
+  title: 'Anything: The New AI Agent for Building Mobile and Web Apps'
   description: 'Anything, formerly Create.xyz, turns one prompt into full-stack iOS, Android, and web apps, with Neon providing the Postgres backend, auth, and storage.'
   keywords: []
   noindex: false

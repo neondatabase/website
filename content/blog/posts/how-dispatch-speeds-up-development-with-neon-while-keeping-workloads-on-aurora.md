@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    How Dispatch speeds up development with Neon while keeping workloads on
-    Aurora - Neon
+  title: How Dispatch speeds up development with Neon and Aurora
   description: >-
     Learn how Dispatch combines Neon with Aurora Global to accelerate
     development by using Neon branches as ephemeral environments.

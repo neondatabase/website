@@ -21,7 +21,7 @@ cover:
   alt: Claimable Neon
 isFeatured: true
 seo:
-  title: 'Claimable Neon: Backends provisioned by agents & claimed by humans - Neon'
+  title: 'Claimable Neon: Provisioned by agents, claimed by humans'
   description: 'Claimable Neon lets AI agents provision a temporary Neon project with no account, using the auth.md anonymous registration method. A human claims it later.'
   keywords: []
   noindex: false

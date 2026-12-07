@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Migrating Schemas Across Many Neon Projects Using DrizzleORM - Neon
+  title: Migrating Schemas Across Many Neon Projects Using DrizzleORM
   description: >-
     Learn how to easily manage schema migrarions in database-per-user
     architectures using DrizzleORM, GitHub Actions, and the Neon API.

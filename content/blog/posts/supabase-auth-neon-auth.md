@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: A Simple 3-Step Process to Migrate from Supabase Auth to Neon Auth - Neon
+  title: Migrate from Supabase Auth to Neon Auth in 3 Steps
   description: >-
     If you’re in the process of moving from Supabase to Neon, here’s how you can
     also migrate your Auth in three simple steps.

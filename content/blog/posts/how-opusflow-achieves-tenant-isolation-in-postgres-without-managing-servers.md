@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    How OpusFlow achieves tenant isolation in Postgres without managing servers
-    - Neon
+  title: How OpusFlow achieves tenant isolation in Postgres - Neon
   description: >-
     Architectures demanding one database per customer can get expensive and hard
     to manage in RDS, but they're effortless in Neon.

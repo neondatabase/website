@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Fullstack Serverless CI/CD in AWS Amplify Hosting with Postgres Database
-    Branching - Neon
+  title: Serverless CI/CD in AWS Amplify with Postgres Branching
   description: 'Create a Neon Postgres branch for each AWS Amplify Hosting app branch: a neon-ci.sh script runs the Neon CLI in CI/CD and sets each branch''s DATABASE_URL.'
   keywords: []
   noindex: false

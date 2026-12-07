@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Create Environments with Masked Production Data Using Neon Branches - Neon
+  title: Environments with Masked Production Data Using Neon Branches
   description: >-
     Use Neon branching and static masking via PostgreSQL Anonymizer to safely
     replicate real environments, even with PII in production.

@@ -24,9 +24,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    A database for every preview environment using Neon, GitHub Actions, and
-    Vercel - Neon
+  title: Preview databases with Neon, GitHub Actions, and Vercel
   description: 'Create a Neon branch for every Vercel preview deployment with GitHub Actions: branch on pull request, run Prisma migrations, and delete it on merge.'
   keywords: []
   noindex: false

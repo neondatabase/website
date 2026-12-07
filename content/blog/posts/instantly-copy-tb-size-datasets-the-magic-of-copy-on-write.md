@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Instantly Copy TB-Size Datasets: The Magic of Copy-on-Write - Neon'
+  title: 'Instantly Copy TB-Size Datasets: The Magic of Copy-on-Write'
   description: >-
     Branching is Neon’s most popular feature. Learn what sets it apart from
     other vendors and how it can help speed up your workflows.

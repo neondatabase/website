@@ -22,7 +22,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Integrating Postgres and Auth the Easy Way: Daisy’s Neon Setup - Neon'
+  title: 'Postgres and Auth the Easy Way: Daisy''s Neon Setup'
   description: >-
     Daisy built a simple, peformant backend with Neon and Neon Auth: one
     database, one auth layer, and a smooth path to frequent releases.

@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Rhythmic is Building an AI Copilot for Product Teams on Neon and Azure -
-    Neon
+  title: 'Rhythmic: An AI Copilot for Product Teams on Neon and Azure'
   description: >-
     Rhythmic is building an AI copilot for product people, using pgvector and
     the Neon Azure Native Integration.

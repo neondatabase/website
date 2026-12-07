@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Introducing Neon RLS: Simplifying Row-Level Security For Postgres - Neon'
+  title: 'Neon RLS: Simplifying Row-Level Security For Postgres'
   description: >-
     Neon RLS simplifies Postgres row-level security policies for developers, so
     they can manage RLS directly in their codebase.

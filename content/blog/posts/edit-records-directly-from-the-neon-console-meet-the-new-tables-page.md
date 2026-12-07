@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Edit records directly from the Neon console: meet the new Tables page - Neon'
+  title: 'Edit records in the Neon console: meet the new Tables page'
   description: >-
     The Tables page in the Neon console is now powered by Drizzle studio! You
     can now browse your tables and make data edits visually and easily.

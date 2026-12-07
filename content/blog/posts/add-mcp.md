@@ -18,7 +18,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: "add-mcp: Install MCP Servers Across Coding Agents and Editors - Neon"
+  title: 'add-mcp: Install MCP Servers in Coding Agents and Editors'
   description: >-
     add-mcp lets you install MCP servers across Claude, Cursor, VS Code, and
     more with a single command. Think npx skills, but for MCP.

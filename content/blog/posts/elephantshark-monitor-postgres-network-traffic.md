@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'Introducing Elephantshark, a tool to monitor Postgres network traffic - Neon'
+  title: 'Elephantshark: a tool to monitor Postgres network traffic'
   description: >-
     Elephantshark helps you monitor, understand and troubleshoot Postgres
     servers, clients, drivers and ORMs talking to Postgres.

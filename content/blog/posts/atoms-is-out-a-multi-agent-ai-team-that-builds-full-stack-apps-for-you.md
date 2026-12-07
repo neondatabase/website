@@ -20,9 +20,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Atoms is Out, a Multi-Agent AI Team that Builds Full-Stack Apps for You -
-    Neon
+  title: 'Atoms: A Multi-Agent AI Team that Builds Full-Stack Apps'
   description: >-
     Atoms just launched a multi-agent AI platform that builds full-stack apps,
     powered by Neon’s backend and the Agent Plan.

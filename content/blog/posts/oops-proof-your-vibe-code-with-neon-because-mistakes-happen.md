@@ -21,7 +21,7 @@ cover:
   alt: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen'
 isFeatured: false
 seo:
-  title: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen - Neon'
+  title: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen'
   description: 'Seven Neon safety features for vibe-coded apps, from point-in-time restore and snapshots to SQL injection protection, protected branches, and IP allow.'
   keywords: []
   noindex: false

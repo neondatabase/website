@@ -23,9 +23,7 @@ cover:
   alt: Neon FastAPI
 isFeatured: false
 seo:
-  title: >-
-    Deploy a Serverless FastAPI App with Neon Postgres and AWS App Runner at any
-    scale - Neon
+  title: Serverless FastAPI App with Neon Postgres and AWS App Runner
   description: >-
     In this post, we’ll guide you through setting up a scalable serverless API
     using FastAPI, deployed on AWS App Runner with Neon Postgres as the

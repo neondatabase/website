@@ -22,7 +22,7 @@ cover:
   alt: Dark blog cover graphic with the Neon logo and the headline "Introducing neon.ts".
 isFeatured: false
 seo:
-  title: "Introducing neon.ts: infrastructure as code for your Neon projects - Neon"
+  title: 'neon.ts: infrastructure as code for your Neon projects'
   description: 'neon.ts declares Neon services in TypeScript: provision them with neon config apply, get typed env vars via parseEnv, and set branch TTL and autoscaling.'
   keywords: []
   noindex: false

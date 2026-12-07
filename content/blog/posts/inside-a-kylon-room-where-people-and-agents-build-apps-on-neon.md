@@ -16,7 +16,7 @@ cover:
   alt: Inside a Kylon room, where people and agents build apps on Neon
 isFeatured: false
 seo:
-  title: Inside a Kylon room, where people and agents build apps on Neon - Neon
+  title: 'Inside a Kylon room: people and agents build apps on Neon'
   description: 'How Kylon, where teams and agents work in shared rooms, gives each workspace a Neon project and each app draft a branch, using scale-to-zero and the API.'
   keywords: []
   noindex: false

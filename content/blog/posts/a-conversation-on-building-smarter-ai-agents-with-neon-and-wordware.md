@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: A Conversation on Building Smarter AI Agents with Neon and Wordware - Neon
+  title: Building Smarter AI Agents with Neon and Wordware
   description: >-
     A few weeks ago, we participated in a panel talking about AI Agents with
     Wordware. Here's a TL;DR of our conversation.

@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: Solving the MCP Authentication Headache with Vercel & Better Auth - Neon
+  title: Solving MCP Authentication with Vercel & Better Auth - Neon
   description: >-
     Implementing secure MCPs by using the Vercel MCP adapter package and Better
     Auth integration.

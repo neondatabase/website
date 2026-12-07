@@ -21,9 +21,7 @@ cover:
   alt: Promoting Postgres Changes
 isFeatured: false
 seo:
-  title: >-
-    Promoting Postgres Changes Safely From Multiple Environments to Production -
-    Neon
+  title: Promoting Postgres Changes Safely to Production - Neon
   description: >-
     Learn how to safely promote Postgres changes from multiple environments to
     production using a proven workflow for codegen platforms.

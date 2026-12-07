@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Dyad Brings Postgres to Local AI App Building (Powered by Neon) - Neon
+  title: Dyad Brings Postgres to Local AI App Building with Neon
   description: >-
     Dyad is an open-source AI coding tool and app builder that just got a
     powerful Postgres backend - powered by Neon.

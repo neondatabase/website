@@ -22,9 +22,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    What you get when you think of Postgres storage as a transaction journal -
-    Neon
+  title: 'Postgres storage as a transaction journal: what you get'
   description: >-
     Neon reimagines Postgres storage by putting the WAL front and center,
     prioritizing the development workflow over mere data storage.

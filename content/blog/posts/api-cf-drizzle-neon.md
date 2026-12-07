@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Build a serverless API using Cloudflare Workers, Drizzle ORM, and Neon -
-    Neon
+  title: Serverless API with Cloudflare Workers, Drizzle ORM and Neon
   description: >-
     In this guide, you will learn how to build and deploy a serverless API using
     Cloudflare Workers, Drizzle ORM, and Neon.

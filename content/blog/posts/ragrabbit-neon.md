@@ -20,9 +20,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Building RagRabbit, An Open Source RAG Search with Postgres as the Vector
-    Store - Neon
+  title: 'RagRabbit: Open Source RAG Search with Postgres - Neon'
   description: >-
     RagRabbit crawls your site, outputs LLM.txt and LLM-full.txt, generates
     pgVector embeddings, and serves doc chunks via MCP. Built on Neon.

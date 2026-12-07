@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: Why traconiq Migrated Their Multi-TB Telemetry Dataset to Neon - Neon
+  title: Why traconiq Moved Their Multi-TB Telemetry Dataset to Neon
   description: >-
     As AWS RDS costs grew, traconiq migrated to Neon to scale efficiently,
     taking advantage of branching and autoscaling.

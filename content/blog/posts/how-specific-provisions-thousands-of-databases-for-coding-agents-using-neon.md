@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    How Specific Provisions Thousands of Databases for Coding Agents Using Neon
-    - Neon
+  title: 'Specific: Thousands of Neon Databases for Coding Agents'
   description: 'Case study: Specific.dev provisions a Neon project per app via the Neon API for coding agents, runs over 10,000 databases, and uses branching for previews.'
   keywords: []
   noindex: false

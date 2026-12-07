@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'State of AI 2025: How Developers Are Adopting AI Coding Tools - Neon'
+  title: 'State of AI 2025: Developers Adopting AI Coding Tools - Neon'
   description: >-
     Insights from the 2025 State of AI survey on IDE trends, codegen workflows,
     and the rise of Cursor & v0.

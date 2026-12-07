@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Building a News App with Replit Agent: A Step-by-Step Guide - Neon'
+  title: 'Building a News App with Replit Agent: A Step-by-Step Guide'
   description: 'A step-by-step tutorial using Replit Agent to build a news app that scrapes Hacker News, stores stories in a Neon Postgres database, and deploys it.'
   keywords: []
   noindex: false

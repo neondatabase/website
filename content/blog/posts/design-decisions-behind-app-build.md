@@ -23,7 +23,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'Design Decisions Behind app.build, a Prompt-to-App Generator - Neon'
+  title: Design Decisions Behind app.build, a Prompt-to-App Generator
   description: >-
     Software architecture decisions behind a code generation system that
     prioritizes working apps over feature complexity.

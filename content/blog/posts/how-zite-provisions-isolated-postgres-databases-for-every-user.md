@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Zite Provisions Isolated Postgres Databases for Every User - Neon
+  title: Zite Provisions Isolated Postgres Databases for Every User
   description: >-
     Zite gives every end user a dedicated Postgres database, even on their free
     plan. Learn how they built Zite Database with Neon.

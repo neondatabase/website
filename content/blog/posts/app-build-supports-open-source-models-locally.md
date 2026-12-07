@@ -20,9 +20,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Generate Apps Locally for Free: App.build Now Supports Open Source Models -
-    Neon
+  title: App.build Now Supports Open Source Models Locally - Neon
   description: >-
     App.build, our open-source architecture reference for building agents, now
     supports open weights LLMs via Ollama, LMStudio, and OpenRouter.

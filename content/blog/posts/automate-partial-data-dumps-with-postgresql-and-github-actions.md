@@ -21,9 +21,7 @@ cover:
   alt: Automate Partial Data Dumps with PostgreSQL and GitHub Actions
 isFeatured: false
 seo:
-  title: >-
-    Neon Twin: Automate Partial Data Dumps with Postgres and GitHub Actions -
-    Neon
+  title: 'Neon Twin: Partial Postgres Data Dumps with GitHub Actions'
   description: 'Build a Neon Twin: a nightly GitHub Action that uses pg_dump and psql to copy a subset of production Postgres data into Neon with foreign keys intact.'
   keywords: []
   noindex: false

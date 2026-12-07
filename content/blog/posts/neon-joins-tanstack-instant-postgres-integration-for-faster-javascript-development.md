@@ -22,9 +22,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Neon Joins TanStack: Instant Postgres Integration for Faster JavaScript
-    Development - Neon
+  title: 'Neon Joins TanStack: Instant Postgres Integration'
   description: >-
     Neon Launchpad, now Claimable Neon, brings instant Postgres to Vite, TanStack, and open-source tools. See neon.com/docs/reference/claimable-neon.
   keywords: []

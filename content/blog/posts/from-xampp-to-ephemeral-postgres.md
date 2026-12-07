@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    From XAMPP to Ephemeral Postgres: Where “Works on My Machine” Has Led Us -
-    Neon
+  title: 'From XAMPP to Ephemeral Postgres: "Works on My Machine"'
   description: >-
     “It works on my machine” is now a horror story to tell young developers (or
     AI models) about what it was like to build in earlier days.

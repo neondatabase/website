@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Neon Joins GitHub's Secret Scanning Partner Program to Strengthen Database
-    Security - Neon
+  title: Neon Joins GitHub's Secret Scanning Partner Program
   description: >-
     Neon is now a GitHub Secret Scanning Partner, joining a group of leading
     enterprises and technology firms working to enhance security.

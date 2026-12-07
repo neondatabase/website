@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'Auto-generating MCP Servers from OpenAPI Schemas: Yay or Nay? - Neon'
+  title: Auto-generating MCP Servers from OpenAPI Schemas - Neon
   description: >-
     Should we be generating Model Context Protocol (MCP) servers directly from
     existing API specs? Here's our experience.

@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Replit App History: Time Travel for Code and Data, Powered by Neon Branches
-    - Neon
+  title: 'Replit App History: Time Travel Powered by Neon Branches'
   description: >-
     Replit just launched App History, making it simple to roll back to earlier
     states or even preview them live in the browser. Powered by Neon.

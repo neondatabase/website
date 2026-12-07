@@ -25,7 +25,7 @@ cover:
 isFeatured: false
 draft: false
 seo:
-  title: 'Shipping psql without psql: a pure-TypeScript client in neonctl - Neon'
+  title: 'Shipping psql without psql: a TypeScript client in neonctl'
   description: 'How Neon used an AI agent to build a pure-TypeScript psql inside neonctl, then verified it byte-for-byte against Postgres''s own regression suite.'
   keywords: []
   noindex: false

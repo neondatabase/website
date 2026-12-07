@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Why SQL template tags are not vulnerable to SQL injection attacks - Neon
+  title: Why SQL template tags are not vulnerable to SQL injection
   description: 'How tagged template literals in the Neon serverless driver turn sql`...` queries into parameterized queries, and why that blocks SQL injection attacks.'
   keywords: []
   noindex: false

@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Web-based AI SQL Playground and connecting to Postgres from the browser -
-    Neon
+  title: 'AI SQL Playground: connecting to Postgres from the browser'
   description: >-
     Learn how we built a Web-based SQL playground for Postgres where you can use
     AI to generate queries using natural language

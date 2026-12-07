@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Introducing Same-Region Read Replicas to Serverless Postgres - Neon
+  title: Introducing Same-Region Read Replicas to Serverless Postgres
   description: 'How Neon same-region read replicas work: computes that read from the primary''s storage with no data copying, and scale independently down to zero.'
   keywords: []
   noindex: false

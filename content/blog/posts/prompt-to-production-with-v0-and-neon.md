@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Prompt to Production: Accelerate Development with v0 & Neon Postgres - Neon'
+  title: Prompt to Production with v0 & Neon Postgres
   description: >-
     Learn effective prompting techniques for v0 and use the Vercel Neon
     integration with v0 to seamlessly add Neon Postgres to your apps.

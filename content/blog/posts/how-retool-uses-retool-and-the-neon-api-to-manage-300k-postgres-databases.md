@@ -19,9 +19,7 @@ cover:
   alt: How Retool manages 300K+ databases
 isFeatured: false
 seo:
-  title: >-
-    How Retool uses Retool (and the Neon API) to manage 300K+ Postgres databases
-    - Neon
+  title: How Retool manages 300K+ Postgres databases with Neon
   description: >-
     RetoolDB is powered by Neon, which streamlines the management of massive
     database fleets while keeping costs in check.

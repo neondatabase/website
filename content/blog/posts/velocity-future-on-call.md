@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'Building the Future of On-Call: Why Velocity Moved from RDS to Neon - Neon'
+  title: 'Why Velocity Moved from RDS to Neon: The Future of On-Call'
   description: >-
     Velocity is building an AI-powered Production Engineer to help software
     teams investigate and resolve incidents faster. Powered by Neon.

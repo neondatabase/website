@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Neon Twin: Move Dev/Test/Staging to Neon, Keep Production on RDS - Neon'
+  title: 'Neon Twin: Move Dev/Test/Staging to Neon, Keep Prod on RDS'
   description: >-
     A practical guide on setting up your dev environments in Neon (while keeping
     the production database in RDS) via GitHub Actions and pg_dump.

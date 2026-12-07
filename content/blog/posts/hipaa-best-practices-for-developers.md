@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Handling Protected Health Information Under HIPAA: Best Practices for
-    Developers - Neon
+  title: Handling Protected Health Information Under HIPAA - Neon
   description: >-
     Get some tips on how to navigate HIPAA as a developer. Including best
     practices for storing, de-identifying, and securing PHI in your app.

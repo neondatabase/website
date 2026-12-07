@@ -18,7 +18,7 @@ cover:
   alt: 'Neon gives you 100 projects for free, with 1 GB of Postgres storage each'
 isFeatured: true
 seo:
-  title: 'Neon gives you 100 projects for free, with 1 GB of Postgres storage each - Neon'
+  title: 100 free Neon projects, with 1 GB of Postgres storage each
   description: 'The Neon Free plan now gives each of its 100 projects 1 GB of Postgres storage, up from 0.5 GB, plus Managed Better Auth, Object Storage, and Functions.'
   keywords: []
   noindex: false
