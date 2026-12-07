@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-03T15:15:27.352Z'
+updatedOn: '2026-12-07T11:11:01.715Z'
 ---
 
 <InfoBlock>
@@ -87,17 +87,20 @@ You can always reach the **Billing** page and the spending limit settings while 
 
 ### Errors while services are suspended
 
-Requests that are blocked by the spending limit fail with an error that names the limit as the cause, so you can tell it apart from a compute or network failure. Don't retry these requests until you've raised or disabled the limit.
+Most requests that are blocked by the spending limit fail with an error that names the limit as the cause, so you can tell it apart from a compute or network failure. Don't retry these requests until you've raised or disabled the limit.
 
-| Where                                  | Error                                                                                       |
-| -------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Neon API, CLI, and MCP Server          | HTTP `403` with error code `SPENDING_LIMIT_EXCEEDED`                                        |
-| Postgres connections                   | SQLSTATE `57P03` (`cannot_connect_now`), with `SPENDING_LIMIT_EXCEEDED` in the error detail |
-| SQL over HTTP (Neon serverless driver) | HTTP `403` with `SPENDING_LIMIT_EXCEEDED`, marked as not retryable                          |
-| Neon Functions                         | HTTP `403` with `SPENDING_LIMIT_EXCEEDED` when you invoke or deploy a function              |
-| Object Storage (S3 API)                | HTTP `403` with the S3 error code `SPENDING_LIMIT_EXCEEDED`                                 |
+| Where                                  | Error                                                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Neon API, CLI, and MCP Server          | HTTP `403` with error code `SPENDING_LIMIT_EXCEEDED`                                                     |
+| Postgres connections                   | SQLSTATE `57P03` (`cannot_connect_now`), with `SPENDING_LIMIT_EXCEEDED` in the error detail              |
+| SQL over HTTP (Neon serverless driver) | HTTP `403` with `SPENDING_LIMIT_EXCEEDED`, marked as not retryable                                       |
+| Data API                               | HTTP `403` with a message about the spending limit. The `code`, `details`, and `hint` fields are `null`. |
+| Neon Functions                         | HTTP `403` with `SPENDING_LIMIT_EXCEEDED` when you invoke or deploy a function                           |
+| Object Storage (S3 API)                | HTTP `403` with the S3 error code `SPENDING_LIMIT_EXCEEDED`                                              |
 
-The [SQL Editor](/docs/get-started/query-with-neon-sql-editor) recognizes the Postgres error and stops trying to start the compute.
+Some computes return their usual connection error instead of the spending limit code. If connections fail and your organization has a spending limit with suspension on, check the limit's status on the **Billing** page.
+
+The [SQL Editor](/docs/get-started/query-with-neon-sql-editor) recognizes the spending limit error and stops trying to start the compute.
 
 ## Restore services
 
