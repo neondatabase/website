@@ -2,11 +2,11 @@
 title: "Is there an OpenRouter alternative without a markup or credit fee?"
 subtitle: "Neon AI Gateway charges each provider's published per-token rate with no markup, and credits cost their face value: 1 credit is $1. OpenRouter also passes through provider prices, but adds a 5.5% fee (Standard) or 8% (Business) when you buy credits."
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-12-03T15:14:56.207Z'
+updatedOn: '2026-12-07T16:00:28.768Z'
 isDraft: false
 previousLink:
-  title: 'Has Neon pricing gone up since the Databricks acquisition?'
-  slug: neon-pricing-since-databricks-acquisition
+  title: 'Where can I find Neon''s list of subprocessors?'
+  slug: neon-subprocessors-list
 nextLink:
   title: 'pg_search vs pg_textsearch vs Lakebase Search: which BM25 extension should I use for Postgres?'
   slug: pg-search-vs-pg-textsearch-vs-lakebase-search-bm25
