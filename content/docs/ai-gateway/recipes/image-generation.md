@@ -6,7 +6,7 @@ summary: >-
   models. Covers OpenAI's image generation tool on the Responses API, Gemini
   image models, image sizes, pricing, and saving images to Neon Object Storage.
 enableTableOfContents: true
-updatedOn: '2026-12-06T06:04:24.839Z'
+updatedOn: '2026-12-07T07:38:46.068Z'
 ---
 
 You have two ways to generate images on Neon AI Gateway. With OpenAI, a chat model on the [Responses API](/docs/ai-gateway/openai-responses) calls an image generation tool and streams back the image. With Gemini, an image model returns the image directly on the [Gemini](/docs/ai-gateway/gemini) or [chat completions](/docs/ai-gateway/chat-completions) endpoint.
@@ -58,13 +58,9 @@ NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aw
 
 ## OpenAI image generation
 
-The OpenAI image models run as a tool. You send a prompt to an OpenAI text model such as `gpt-6-luna` or `gpt-6-sol` on `/openai/v1/responses`, add an `image_generation` tool, and set the tool's `model` to the image model. The text model decides when to call the tool, and the tool returns the image as base64.
+OpenAI image generation runs as a tool. You send a prompt to an OpenAI text model such as `gpt-6-luna` or `gpt-6-sol` on `/openai/v1/responses`, add an `image_generation` tool, and set the tool's `model` to `gpt-image-2`. The text model decides when to call the tool, and the tool returns the image as base64.
 
-| Tool model         | Notes                                                                |
-| ------------------ | -------------------------------------------------------------------- |
-| `gpt-image-2`      | Default when you leave out `model` in `@neon/ai-sdk-provider` 1.3.0+ |
-| `gpt-image-1.5`    |                                                                      |
-| `gpt-image-1-mini` |                                                                      |
+`gpt-image-2` is the only image model from OpenAI available on AI Gateway. In `@neon/ai-sdk-provider` 1.3.0 and later, the tool sends it when you leave out `model`.
 
 Requests that generate images must stream. A non-streaming response is limited to 655,360 bytes, and most base64 images are larger, so the request fails with `400` and `The response content length cannot be greater than 655360 bytes long`. In the AI SDK, use `streamText` instead of `generateText`, and drain the text stream before reading the tool results. With the OpenAI SDK, use `client.responses.stream()` or pass `stream: true`.
 
