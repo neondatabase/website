@@ -4,8 +4,8 @@ description: >-
   Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
 excerpt: >-
   Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory that takes care of the boring stuff. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
-date: '2026-12-11T09:00:00'
-updatedOn: '2026-12-11T09:00:00'
+date: '2026-12-07T09:00:00'
+updatedOn: '2026-12-07T09:00:00'
 category: engineering
 categories:
   - engineering
