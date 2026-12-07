@@ -3461,7 +3461,15 @@
               },
               {
                 "kind": "text",
-                "text": " to their React or TanStack DB integration. This class remains\navailable for existing integrations. It refreshes before expiry and retries across\ncapability expiry or an arbitrarily long transport outage. Refreshes stop\nonce the associated subscription is in error or closed, because neither\nstate can accept a replacement capability."
+                "text": " to their React or TanStack DB integration. This class remains\navailable for existing integrations. It refreshes before expiry and retries across\ncapability expiry or an arbitrarily long transport outage. Refreshes stop\nonce the associated subscription is in error or closed. A successful manual\nrenewal can recover "
+              },
+              {
+                "kind": "code",
+                "text": "`QUERY_REFRESH_FAILED`"
+              },
+              {
+                "kind": "text",
+                "text": " and resume scheduling."
               }
             ]
           },
