@@ -28,7 +28,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
-I think software factories are the next big thing in how we build software. Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory and the factory builds the app.
+I think software factories are the next big thing in how we build software. Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory and the factory does a lot of the work on the app.
 
 The factory is code too. It decides which signals start work, what the agents do with them and what has to happen before their work ships. I build it the same way I build apps, in a chat with my coding agent. Then I start factory work through orchestrators, bots that trigger jobs and come back to me when a job needs a decision.
 
@@ -39,6 +39,8 @@ Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-fa
 A big part of engineering has always been designing the manufacturing process. A car company puts a lot of work into its production line: which parts come in, what each station does and where someone checks the work. Once the line runs, it builds the same car over and over again.
 
 Software has reached that abstraction level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the assembly line around it: what comes in, what should happen to it and what comes out. I spend less time on the car and more time on the factory that builds it.
+
+To be clear, factories are great for automating the boring stuff: fixing Sentry errors, categorizing feature requests and reviewing pull requests. For actual product development, I still work outside the factory. Creative work needs quick feedback cycles, where the input is my prompt and the output is the next thing I review and give feedback on. A factory is engineered to automate, and that kind of back and forth doesn't fit well into an assembly line. If you want R&D to happen inside your factory, make sure it supports that fast turnaround.
 
 ## Input, process and output
 
