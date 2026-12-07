@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-12-07T16:36:21.767Z'
 ---
 
 <InfoBlock>
@@ -113,7 +113,7 @@ Adds extra PostgreSQL schemas to the search path used for every Data API request
 
 **Default:** `anonymous`
 
-Specifies the database role used for **unauthenticated requests** (requests sent without an Authorization header). To allow public access to specific data, configure this role in your database using SQL `GRANT` statements.
+Specifies the database role used for requests whose JWT has no `role` claim, such as an [anonymous token](/docs/data-api/access-control#2-the-anonymous-role). Requests without an `Authorization` header are rejected with `401`. To allow public access to specific data, configure this role in your database using SQL `GRANT` statements.
 
 ### Maximum rows per request
 
