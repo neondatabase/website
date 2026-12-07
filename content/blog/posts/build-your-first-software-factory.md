@@ -60,15 +60,9 @@ What I like most is that tasks are code too. In most agent tools I've used, a ta
 
 ## Building the Neon DX factory
 
-I used Fractal to build a factory for my DX work at Neon, which covers the Neon CLI, our SDKs and the Neon MCP server:
+I used Fractal to build a factory for my DX work at Neon, which covers the Neon CLI, our SDKs and the Neon MCP server. The factory is declared in Fractal and its tasks run on my own machines, my work laptop and a Mac Studio at home. The runtime around them runs on Neon. Every job, run and PR the factory tracks lives in Postgres, job artifacts and PR screenshots go to Object Storage, the factory's own model calls go through AI Gateway and an MCP server on a Neon Function lets me start and check on jobs from any agent.
 
-<EmbedTweet url="https://x.com/andrelandgraf/status/2122756026894290956" />
-
-The factory is declared in Fractal and its tasks run on my own machines, my work laptop and a Mac Studio at home. The runtime around them runs on Neon. Every job, run and PR the factory tracks lives in Postgres, job artifacts and PR screenshots go to Object Storage, the factory's own model calls go through AI Gateway and an MCP server on a Neon Function lets me start and check on jobs from any agent.
-
-Its signals today are GitHub issues, Sentry errors, feedback from our CLI and MCP server, ratings of Neon Agent's answers on Discord and product metrics (if `neon init` starts failing, I want to know why):
-
-<EmbedTweet url="https://x.com/andrelandgraf/status/2122785600642371693" />
+Its signals today are GitHub issues, Sentry errors, feedback from our CLI and MCP server, ratings of Neon Agent's answers on Discord and product metrics (if `neon init` starts failing, I want to know why).
 
 Early on, every signal started a job on its own. Now each one lands in a queue, a model ranks the queue by impact, severity and effort and I approve the jobs I want. I can approve a job up to a reviewed PR or all the way to production. For the MCP server, that means the factory merges once its review converges and checks pass and then waits for the deploy.
 
