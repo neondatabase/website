@@ -7,7 +7,7 @@ summary: >-
   with no signing round trips. Covers setup, expiry, revocation, and the security
   tradeoffs compared with a signing endpoint.
 enableTableOfContents: true
-updatedOn: '2026-11-26T11:46:18.830Z'
+updatedOn: '2026-12-07T14:59:12.781Z'
 ---
 
 With `getCredentials`, `@uppy/aws-s3` signs S3 requests in the browser itself. Your backend makes one call to issue a credential. After that, the browser sends every part upload, `ListParts` call, and completion request directly to Neon, with no signing round trips.
@@ -15,7 +15,7 @@ With `getCredentials`, `@uppy/aws-s3` signs S3 requests in the browser itself. Y
 On AWS this is usually done with STS temporary credentials. Neon doesn't have STS, but you can create a Neon credential with an expiry time, which gives you a similar short-lived key.
 
 <Admonition type="warning" title="Security considerations">
-A Neon credential can't be limited to one bucket or key prefix. A credential with `storage:write` can read, overwrite, and delete every object in every bucket on the branch and its child branches. Anyone who opens the browser's developer tools can copy it and use it until it expires. Use this method only for users you trust with the whole branch's storage, such as staff in an internal tool. For user-facing apps, use a [signing endpoint](/docs/storage/uploads/uppy-s3-multipart), where your backend checks every key.
+A Neon credential can't be limited to one bucket or key prefix. A credential with `storage:read` and `storage:write` can read, overwrite, and delete every object in every bucket on the branch and its child branches. Anyone who opens the browser's developer tools can copy it and use it until it expires. Use this method only for users you trust with the whole branch's storage, such as staff in an internal tool. For user-facing apps, use a [signing endpoint](/docs/storage/uploads/uppy-s3-multipart), where your backend checks every key.
 </Admonition>
 
 ## Prerequisites
@@ -45,7 +45,7 @@ app.post('/api/uploads/credentials', async (req, res) => {
       method: 'POST',
       headers: { Authorization: `Bearer ${NEON_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        scopes: ['storage:write'],
+        scopes: ['storage:read', 'storage:write'],
         principal_type: 'user',
         name: 'uppy-upload-session',
         expires_at: expiresAt,

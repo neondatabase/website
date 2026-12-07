@@ -6,7 +6,7 @@ summary: >-
   files to Neon Object Storage over the tus resumable upload protocol. Upload state
   is stored in your Neon bucket, so uploads resume across tabs and server restarts.
 enableTableOfContents: true
-updatedOn: '2026-11-26T11:46:18.830Z'
+updatedOn: '2026-12-07T14:59:12.781Z'
 ---
 
 [tus](https://tus.io) is an open protocol for resumable uploads. A tus client sends a file to a tus server in chunks, and on resume it asks the server how many bytes it already has. With [`@tus/s3-store`](https://github.com/tus/tus-node-server/tree/main/packages/s3-store), a Node.js tus server writes each upload to your Neon bucket with S3 multipart upload.
@@ -20,7 +20,7 @@ Unlike the other methods in this section, the file passes through your server: b
 ## Prerequisites
 
 - Node.js 22 or later
-- A [bucket](/docs/storage/buckets) and a [credential](/docs/storage/authentication) with the `storage:write` scope, for the tus server
+- A [bucket](/docs/storage/buckets) and a [credential](/docs/storage/authentication) with the `storage:read` and `storage:write` scopes, for the tus server
 
 <Steps>
 
