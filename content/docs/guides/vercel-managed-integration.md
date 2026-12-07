@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-04T18:03:56.506Z'
+updatedOn: '2026-12-07T12:03:12.755Z'
 ---
 
 <InfoBlock>
@@ -261,7 +261,7 @@ To connect with `psql` or a GUI tool, use the token as the password. For example
 PGPASSWORD="<token>" psql "postgresql://neondb_owner@ep-cool-darkness-a1b2c3d4.us-east-2.aws.neon.tech/neondb?sslmode=verify-full&sslrootcert=system"
 ```
 
-With libpq 16 or later and your system's CA certificates installed, `sslrootcert=system` tells `psql` to trust them. Tokens expire quickly, so get a new one each time you connect. A GUI tool that reconnects later, after its token has expired, fails until you give it a new token.
+`sslrootcert=system` (libpq 16 or later) tells `psql` to check Neon's certificate against your system's CA certificates. Without it, `sslmode=verify-full` fails with `root certificate file "..." does not exist`, because `psql` has no CA to check against. Tokens expire quickly, so get a new one each time you connect. A GUI tool that reconnects later, after its token has expired, fails until you give it a new token.
 
 ### Token authentication on preview branches
 
@@ -296,11 +296,11 @@ During the beta, these cases aren't supported or haven't been tested with token 
 | Apps not written in JavaScript or TypeScript                                                                                                                                                  | Not tested yet    | `getIntegrationToken()` is only available in the `@vercel/integrations` npm package.                                                                                                  |
 | Local development and CI                                                                                                                                                                      | Not tested yet    | See [Connect from outside Vercel](#connect-from-outside-vercel).                                                                                                                      |
 | Branches you create in Neon with the Console, CLI, or API                                                                                                                                     | Not tested yet    | Use the branches that [preview branching](#token-authentication-on-preview-branches) creates.                                                                                         |
-| Restoring or resetting a branch                                                                                                                                                               | Not tested yet    | Redeploy your production and preview deployments afterward so they connect to the restored branch.                                                                                    |
+| Restoring or resetting a branch                                                                                                                                                               | Not tested yet    | Neon updates Vercel when your production branch is restored. Redeploy preview deployments afterward so they connect to their restored branches.                                       |
 | Tools that reconnect later or store a connection string, such as GUI clients, `pg_dump`, logical replication subscribers, and the [Import Data Assistant](/docs/import/import-data-assistant) | Works differently | Give the tool a new token each time it connects, or switch to a password. See [Move a database to a Neon-managed organization](#move-a-database-to-a-neon-managed-organization).      |
 | The Neon Console SQL Editor and Tables page                                                                                                                                                   | Not tested yet    | Connect with `psql` and a token. See [Connect from outside Vercel](#connect-from-outside-vercel).                                                                                     |
 | Object Storage, AI Gateway, the Data API, and Managed Better Auth                                                                                                                             | Not tested yet    | Use a database with password authentication if you depend on them.                                                                                                                    |
-| [Transferring the Vercel project to another team](#project-transfers-between-teams)                                                                                                           | Not supported     | Keep the project in its team, or use a database with password authentication.                                                                                                         |
+| [Transferring the Vercel project to another team](#project-transfers-between-teams)                                                                                                           | Not tested yet    | Use a database with password authentication if you plan to move the project.                                                                                                          |
 
 ---
 
@@ -425,7 +425,7 @@ This eliminates the need to manually reconfigure integrations when reorganizing 
 
 This is separate from Neon's [project transfer](/docs/manage/orgs-project-transfer) feature, which doesn't support Vercel-managed organizations as a source or destination.
 
-During the beta, you can't transfer a Vercel project whose database uses [OIDC token authentication](#oidc-token-authentication-beta) to another team.
+Transfers of projects whose database uses [OIDC token authentication](#oidc-token-authentication-beta) haven't been tested during the beta.
 
 ### Move a database to a Neon-managed organization
 
@@ -557,7 +557,7 @@ If your database uses [OIDC token authentication](#oidc-token-authentication-bet
 - **Connections fail a few minutes after a deploy**: You're probably passing a token value instead of a function. Pass `() => getIntegrationToken('store_abc123')` so each new connection gets a current token. See [Connect your app with a token](#connect-your-app-with-a-token).
 - **Wrong branch**: A token works only on the branch it was issued for. Get the token in the same deployment that connects, rather than reusing one from another environment.
 - **Channel binding**: Remove `channel_binding=require` if you added it. It requires a stored password.
-- **Certificate errors**: Keep `sslmode=verify-full` and make sure your driver trusts a CA bundle, for example `ssl: { rejectUnauthorized: true }` for node-postgres or `sslrootcert=system` for `psql` with libpq 16 or later.
+- **Certificate errors**: Keep `sslmode=verify-full` and make sure your driver trusts a CA bundle, for example `ssl: { rejectUnauthorized: true }` for node-postgres or `sslrootcert=system` for `psql` with libpq 16 or later. Without a CA, `psql` fails with `root certificate file "..." does not exist`.
 - **`not_found` from `getIntegrationToken()`**: No database with that resource ID is connected to the project for this deployment's environment. Check the resource ID and the environments you selected when you [connected the project](#connecting-the-database-to-a-vercel-project).
 
 ### Neon rejects a change to `neondb_owner`
@@ -566,7 +566,6 @@ On Vercel-managed projects, you may see these errors:
 
 - `The neondb_owner role cannot be renamed in a Vercel integration project.` or `The neondb_owner role cannot be deleted from a Vercel integration project.`: Vercel connects as `neondb_owner`, so Neon blocks renaming or deleting it.
 - `the role uses OIDC token authentication and has no password`: The role uses [token authentication](#oidc-token-authentication-beta), so there's no password to reveal or reset. Connect with a token, or [switch to password authentication](#switch-between-token-and-password-authentication).
-- `OIDC token roles are not supported yet`: You can't create other token roles during the beta.
 
 ### Preview deployments can't connect to the database
 
