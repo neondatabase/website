@@ -1,9 +1,9 @@
 ---
 title: 'Build your first software factory on Neon'
 description: >-
-  Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Here's how I think about factories, what I learned building one on Fractal and a starter template you can deploy on Neon.
+  Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
 excerpt: >-
-  Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory that builds the app. Here's how I think about a factory's input, process and output, why I like Fractal and a software factory template you can deploy on Neon.
+  Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory that builds the app. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
 date: '2026-12-11T09:00:00'
 updatedOn: '2026-12-11T09:00:00'
 category: engineering
@@ -19,12 +19,12 @@ isFeatured: false
 seo:
   title: 'Build your first software factory on Neon - Neon'
   description: >-
-    Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Here's how I think about factories, what I learned building one on Fractal and a starter template you can deploy on Neon.
+    Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
   keywords: []
   noindex: false
   ogTitle: 'Build your first software factory on Neon - Neon'
   ogDescription: >-
-    Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Here's how I think about factories, what I learned building one on Fractal and a starter template you can deploy on Neon.
+    Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
@@ -32,7 +32,7 @@ I think software factories are the next big thing in how we build software. Unti
 
 The factory is code too. It decides which signals start work, what the agents do with them and what has to happen before their work ships. I build it the same way I build apps, in a chat with my coding agent. Then I start factory work through orchestrators, bots that trigger jobs and come back to me when a job needs a decision.
 
-Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-factory) wrote that engineers "will be responsible for building the factories that build the software" and I couldn't agree more. In this post, I want to share how I think about factories, what I learned building one for my DX work at Neon and a simple software factory template that runs on Neon.
+Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-factory) wrote that engineers "will be responsible for building the factories that build the software" and I couldn't agree more. Factories need their own runtime, and we just released a [Functions template](https://neon.com/functions/templates/software-factory) that shows you how to ship your first factory on Neon.
 
 ## From building the car to building the factory
 
