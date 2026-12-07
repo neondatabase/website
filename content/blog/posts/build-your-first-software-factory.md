@@ -64,13 +64,14 @@ What I like most is that tasks are code too. In most agent tools I've used, a ta
 
 ## A simple starter template on Neon
 
-The `software-factory` template for our [function registry](https://neon.com/functions/templates) is a simplified version of my DX factory. It's one Neon Function in a single file of under 800 lines and ships with three example assembly lines for one GitHub repository and a Sentry project:
+The `software-factory` template for our [function registry](https://neon.com/functions/templates) is a simplified version of my DX factory. It's one Neon Function in a single file of under 800 lines and ships with four example assembly lines for one GitHub repository and a Sentry project:
 
-- A Sentry issue assigned to the factory: an agent fixes the root cause and the factory opens a pull request for review.
+- A prompt: you call the `start_task` tool on the factory's MCP server from Cursor or Claude Code, an agent works on your request and the factory opens a pull request for review.
+- A Sentry issue you assign to the factory (the `#factory` team by default): an agent fixes the root cause and the factory opens a pull request for review. Unassigned issues don't start work, because anyone with your app's public DSN can create a Sentry issue.
 - A GitHub issue: an agent implements it and the factory opens a pull request that closes the issue.
 - A pull request: security, user experience and engineering agents each post a review.
 
-A Function Trigger calls the function every minute, a `jobs` table in Postgres holds one row per signal, AI Gateway serves Claude Opus 5.5 to the agents and the same function serves an MCP server, so you can list jobs or start a task from Cursor or Claude Code.
+A Function Trigger calls the function every minute, a `jobs` table in Postgres holds one row per signal, AI Gateway serves Claude Opus 5.5 to the agents and the same function serves the MCP server.
 
 The agents are [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) running in [Freestyle](https://freestyle.sh) VMs, one VM per job, because an agent installs dependencies and runs builds for longer than a Function should. Pi on AI Gateway is just a suggestion, though. You can use any harness with any subscription or AI gateway key by changing the agent command in the template's `script()` function and the key `startVm()` passes into the VM.
 
@@ -80,7 +81,7 @@ The whole factory state is one table with a row per signal, keyed like `sentry:7
 
 ![The jobs table with three rows: sentry:7881747510 (fix, done, neon-todo/pull/6), issue:1 (change, done, neon-todo/pull/2) and review:2 (review, done, a pull request comment).](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-jobs-table.png)
 
-`signals()` decides what comes in and `publish()` decides what comes out. The example rules are conservative: only people who can push to the repository start jobs and only Sentry issues assigned to the factory (the `#factory` team by default) start a fix, because anyone with your app's public DSN can create a Sentry issue. Adding an assembly line for Linear tickets or letting Sentry fixes merge on their own is a change your coding agent can make like any other.
+`signals()` decides what comes in and `publish()` decides what comes out. The example rules are conservative: only people who can push to the repository start jobs and only Sentry issues you assign start a fix. Adding an assembly line for Linear tickets or letting Sentry fixes merge on their own is a change your coding agent can make like any other.
 
 Of course, there are trade-offs. Freestyle is a third-party service, the agents hold your AI Gateway token in their VM and polling means the factory reacts within a minute.
 
