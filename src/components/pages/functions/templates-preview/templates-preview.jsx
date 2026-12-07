@@ -5,12 +5,19 @@ import LINKS from 'constants/links';
 import { getFunctionRegistryCatalog, registryTemplatePageHref } from 'utils/function-registry';
 
 const PREVIEW_COUNT = 6;
+const FEATURED_IDS = ['software-factory'];
+
+const pickPreviewTemplates = (templates) => {
+  const featured = FEATURED_IDS.map((id) => templates.find((template) => template.id === id));
+  const rest = templates.filter((template) => !FEATURED_IDS.includes(template.id));
+  return [...featured.filter(Boolean), ...rest].slice(0, PREVIEW_COUNT);
+};
 
 const TemplatesPreview = async () => {
   const templates = await getFunctionRegistryCatalog();
   if (templates.length === 0) return null;
 
-  const preview = templates.slice(0, PREVIEW_COUNT);
+  const preview = pickPreviewTemplates(templates);
 
   return (
     <section

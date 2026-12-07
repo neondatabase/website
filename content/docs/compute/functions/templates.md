@@ -8,7 +8,7 @@ summary: >-
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-12-07T17:17:43.554Z'
+updatedOn: '2026-12-07T17:38:13.014Z'
 ---
 
 Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for software factories, REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
@@ -31,11 +31,11 @@ neon functions templates list
 ```
 
 ```text filename="Output"
-ID                      Title                                                Provider     Description
-software-factory        Software factory                                     Neon         A starting point for your own software factory on one Neon Function. Its example signals have coding agents in Freestyle VMs fix Sentry errors, implement GitHub issues, and review pull requests.
-basic                   Basic function                                       Neon         A minimal Neon Function that answers every request with a JSON response.
-context-dev             Context.dev web data                                 Context.dev  Search the web and news, read pages, answer questions, and retrieve brand data with Context.dev.
-image-analysis          Image analysis with AI Gateway                       Neon         Describe an uploaded image with structured details using a vision model on Neon AI Gateway.
+ID                 Title                                                Provider     Description
+basic              Basic function                                       Neon         A minimal Neon Function with a JSON response.
+mcp-postgres       MCP server backed by Postgres                        Neon         A Hono MCP server exposing create, list, update, and delete tools backed by a Postgres database.
+rest-api-postgres  REST API with Hono and Postgres                      Neon         A CRUD REST API on Neon Functions with Hono, backed by Lakebase Postgres.
+image-generation   AI image generation API                              Neon         Generate an image with AI Gateway, store it in Object Storage, and return a presigned URL.
 ...
 ```
 
