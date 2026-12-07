@@ -70,5 +70,5 @@ _This section was updated on December 3, 2024._
 
 For all of you interested in using Neon on Azure, you have two routes:
 
-- **Accessing Azure regions via the Neon Console**. [Go to the Neon console](https://neon.tech/signup) and select Azure when creating a new project.
+- **Accessing Azure regions via the Neon Console**. [Go to the Neon console](https://neon.com/signup) and select Azure when creating a new project.
 - **Deploy Neon via the Azure Marketplace**. Neon is an Azure Native Service and you can find it directly in the Azure Portal. [Get started](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/neon1722366567200.neon_serverless_postgres_azure_prod?tab=overview).

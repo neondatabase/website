@@ -103,7 +103,7 @@ This action is also irreversible, and you will not be able to disable logical re
 <source src="https://cdn.neonapi.io/public/videos/pages/blog/change-data-capture-with-serverless-postgres/logical-replication-6fb5add7.mp4" />
 </video>
 
-Ensure that logical replication is enabled by running the following query in the [SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor) within the Neon console or using `psql` on your terminal.
+Ensure that logical replication is enabled by running the following query in the [SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor) within the Neon console or using `psql` on your terminal.
 
 ```sql
 SHOW wal_level;

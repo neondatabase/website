@@ -40,7 +40,7 @@ YC startups: we know the grind (customer obsession, rapid iterations, the need t
 
 **If you’re in Y Combinator, you can claim $100k worth of Neon credits for your first year. And if you stumble upon a better deal somewhere else, let us know. We’ll match it.**
 
-To apply, just leave us your email [here](https://neon.tech/yc-startups).
+To apply, just leave us your email [here](https://neon.com/startups).
 
 ## Why building on Neon
 
@@ -59,4 +59,4 @@ Multiple database branches can be used simultaneously to test different fixes or
 
 ## Jump aboard
 
-If you’re a YC startup, [send us your contact info](https://neon.tech/yc-startups) and claim your deal.
+If you’re a YC startup, [send us your contact info](https://neon.com/startups) and claim your deal.

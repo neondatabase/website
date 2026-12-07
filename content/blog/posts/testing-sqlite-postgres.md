@@ -184,7 +184,7 @@ In a typical test (small data sets, frequent setup/teardown of tables), SQLite�
 
 ## Neon for performant, Postgres-native testing
 
-So are you stuck with testing either high-performance but low-robustness SQLite or slower-but-correct regular Postgres? Nope, we have good news: you can use [Neon](https://neon.tech/home).
+So are you stuck with testing either high-performance but low-robustness SQLite or slower-but-correct regular Postgres? Nope, we have good news: you can use [Neon](https://neon.com/).
 
 Neon is cloud-native Postgres that combines the developer experience of SQLite’s simplicity with the correctness and power of a real Postgres engine. You don’t have to choose between lightning-fast tests and real-world fidelity. Instead, you can [spin up ephemeral Postgres databases in seconds](https://www.instagres.com), run your tests against the same engine used in production, and tear them down just as quickly.
 

@@ -101,7 +101,7 @@ Open your browser and navigate to the URL displayed in the terminal to access Ko
 You are now ready to start building out the core functionality of Kozi!
 
 ## Setting up the database
-To store structured data, you’ll be using a serverless instance of Postgress provided by [Neon](https://neon.tech/home). Start by [creating a Free Neon account](https://console.neon.tech/signup) if you don’t have one. Create a new database and copy the connection string as shown below.
+To store structured data, you’ll be using a serverless instance of Postgress provided by [Neon](https://neon.com/). Start by [creating a Free Neon account](https://console.neon.tech/signup) if you don’t have one. Create a new database and copy the connection string as shown below.
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-1-1024x663-654e22b3.png)
 

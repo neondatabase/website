@@ -45,7 +45,7 @@ A few months back, we had an internal AI hackathon at Neon where we could learn 
 
 One of the ideas was to build an online AI SQL playground for Postgres. It would enable developers to connect to a Neon Postgres database and have an AI assistant generate SQL queries using natural language.
 
-We are excited to share that it is no longer an idea and that the playground is live! You can try it out here: [Postgres AI Playground](https://neon.tech/demos/playground)
+We are excited to share that it is no longer an idea and that the playground is live! You can try it out here: Postgres AI Playground
 
 The playground currently works with Neon databases, but it is possible to make it work with other Postgres databases hosted on other providers (more on that later). If you do not already have a Neon database, you can [sign up and get one for free](https://console.neon.tech/).
 

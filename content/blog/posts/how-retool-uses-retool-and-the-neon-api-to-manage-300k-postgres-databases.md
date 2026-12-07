@@ -39,7 +39,7 @@ seo:
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/how-retool-manages-300k-databases-1024x538-c7fa744a.jpg)
 
-**Neon is a serverless Postgres database with a robust API. [Partners](https://neon.tech/partners) like Retool choose Neon to easily offer managed databases to their end-users, simplifying the management of massive database fleets while optimizing costs. Thanks to Neon, Retool is able to manage over 300k Postgres databases with just one engineer!**
+**Neon is a serverless Postgres database with a robust API. [Partners](https://neon.com/docs/guides/platform-integration-overview) like Retool choose Neon to easily offer managed databases to their end-users, simplifying the management of massive database fleets while optimizing costs. Thanks to Neon, Retool is able to manage over 300k Postgres databases with just one engineer!**
 
 The [Retool](https://retool.com/) platform makes it easy for developers to create internal apps for their teams and businesses. Retool handles much of the boilerplate code and UI design automatically, empowering developers to deliver effective business software up to 10x faster.
 
@@ -78,7 +78,7 @@ By suspending idle instances, Retool would reduce the costs associated with runn
 
 The Retool team ended up partnering with Neon to power [RetoolDB](https://docs.retool.com/data-sources/quickstarts/retool-database). The Neon API allowed Retool to integrate and automate all database management, streamlining workflows and reducing manual work. Retool creates one [Neon project](https://neon.com/docs/manage/projects#manage-projects-with-the-neon-api) per every end user, each project with one Postgres database.
 
-Due to their serverless nature, Neon databases [scale to zero](https://neon.com/docs/introduction/auto-suspend) automatically when inactive. This saves Retool the costs of idle instances, which is crucial for managing resources cost-effectively across a large fleet. This streamlined architecture enables Retool to manage **+300,000 database projects** with minimal engineering overhead—the fleet is currently managed by one engineer.
+Due to their serverless nature, Neon databases [scale to zero](https://neon.com/docs/introduction/scale-to-zero) automatically when inactive. This saves Retool the costs of idle instances, which is crucial for managing resources cost-effectively across a large fleet. This streamlined architecture enables Retool to manage **+300,000 database projects** with minimal engineering overhead—the fleet is currently managed by one engineer.
 
 ## The beauty of dogfooding: how Retool uses Retool to manage RetoolDB
 
@@ -104,4 +104,4 @@ Sometimes, even complex problems can have elegant solutions (and it feels great 
 <cite>Himanshu Bhandoh, Software Engineer at Retool</cite>
 </blockquote>
 
-By partnering with Neon, Retool has been able to incorporate a Postgres offering into their developer platform, reducing time-to-value for their customers. If you’d also like to offer Postgres to your end users, [consider partnering with us](https://neon.tech/partners). Providing your customers with fully managed Postgres has never been easier.
+By partnering with Neon, Retool has been able to incorporate a Postgres offering into their developer platform, reducing time-to-value for their customers. If you’d also like to offer Postgres to your end users, [consider partnering with us](https://neon.com/docs/guides/platform-integration-overview). Providing your customers with fully managed Postgres has never been easier.

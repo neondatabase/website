@@ -100,4 +100,4 @@ But as always, the Postgres community encourages testing against real workloads.
 
 ---
 
-[Neon](https://neon.tech/home) _is a serverless Postgres platform with instant provisioning, branching, and autoscaling._ [Get started on our free plan](https://console.neon.tech/signup) _and spin up a fully-confured Postgres instance in seconds._
+[Neon](https://neon.com/) _is a serverless Postgres platform with instant provisioning, branching, and autoscaling._ [Get started on our free plan](https://console.neon.tech/signup) _and spin up a fully-confured Postgres instance in seconds._

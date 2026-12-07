@@ -51,7 +51,7 @@ We’ll be adding more Azure regions soon—let us know what regions you’d lik
 
 ## How pricing works during the Beta
 
-We’re launching this first Azure region with a beta label, which we expect to keep for the next few weeks. Please be cautious about using this region for mission-critical workloads during this period—we recommend using it for testing and prototyping, as our regular [SLA](https://neon.tech/neon-business-sla) does not apply during the beta phase.
+We’re launching this first Azure region with a beta label, which we expect to keep for the next few weeks. Please be cautious about using this region for mission-critical workloads during this period—we recommend using it for testing and prototyping, as our regular [SLA](https://neon.com/docs/legal/sla) does not apply during the beta phase.
 
 The good news: You can test confidently during the beta without worrying about extra costs. While the beta label is in place, users on our Launch, Scale, and Business plans **won’t be billed for consuming additional resources beyond their plan’s usage limits** (you can exceed your plan’s resources without incurring extra charges).
 

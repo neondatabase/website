@@ -41,7 +41,7 @@ To make managing short-lived branches even easier, we’re launching a new featu
 
 ## Supporting Branching Workflows at Scale
 
-Neon’s [branching model](https://neon.com/flow) is reshaping how teams build with Postgres. Instead of provisioning and managing separate database instances for every environment, you can create instant, production-like copies of your data using branches – each one isolated, resettable, and built on top of a shared storage layer.
+Neon’s [branching model](https://neon.com/branching) is reshaping how teams build with Postgres. Instead of provisioning and managing separate database instances for every environment, you can create instant, production-like copies of your data using branches – each one isolated, resettable, and built on top of a shared storage layer.
 
 This unlocks a new level of flexibility and speed for modern development teams. A single project can support many branches, for example:
 

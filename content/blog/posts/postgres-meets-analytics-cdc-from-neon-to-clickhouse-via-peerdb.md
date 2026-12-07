@@ -40,7 +40,7 @@ If you’re building a data-driven application that handles large amounts of dat
 
 ## Combining Neon and ClickHouse: operational efficiency with large-scale analytics
 
-A nice pair to know are [Neon](https://neon.tech) and [ClickHouse](https://clickhouse.cloud/). Neon is a serverless Postgres service that excels at handling transactional workloads with cost-efficiency thanks to features like autoscaling, scale-to-zero, and branching. On the other hand, ClickHouse is a high-performance columnar database optimized for real-time analytics and handling large volumes of data with no compromise on speed and efficiency. Both Neon and ClickHouse evolve from the same ethos of open source, which makes this combination even more compelling.
+A nice pair to know are [Neon](https://neon.com/) and [ClickHouse](https://clickhouse.cloud/). Neon is a serverless Postgres service that excels at handling transactional workloads with cost-efficiency thanks to features like autoscaling, scale-to-zero, and branching. On the other hand, ClickHouse is a high-performance columnar database optimized for real-time analytics and handling large volumes of data with no compromise on speed and efficiency. Both Neon and ClickHouse evolve from the same ethos of open source, which makes this combination even more compelling.
 
 By combining Neon and ClickHouse, you get the best of both worlds—Neon for building low-latency transactional web applications (OLTP) and ClickHouse for blazing-fast analytics (OLAP). Here are a couple important use cases that this combination enables:
 
@@ -172,7 +172,7 @@ Once you’ve configured Neon and ClickHouse in PeerDB, the data synchronization
 
 To get started:
 
-- Create accounts with [Neon](https://neon.com/docs/get-started-with-neon/signing-up) and [ClickHouse](https://clickhouse.com/docs/en/cloud-quick-start).
+- Create accounts with [Neon](https://neon.com/docs/get-started/signing-up) and [ClickHouse](https://clickhouse.com/docs/en/cloud-quick-start).
 - Sign up [PeerDB Cloud](https://peerdb.cloud/) for seamless CDC from Neon to ClickHouse.
 
 If you have any questions, we’ll be happy to help in the [ClickHouse Slack](https://clickhouse.com/slack) and the [Neon Discord](https://neon.com/discord).

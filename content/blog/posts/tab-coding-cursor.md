@@ -99,7 +99,7 @@ The goal of tab coding is to reach a state where developers can interact with co
 
 The above example is trivial—tab coding becomes much more important as the code grows. The AI is capable of ingesting the entire codebase and providing the “next logical step” predictive moves anywhere in it.
 
-Say you are building a SaaS tool on top of [Neon](https://neon.tech/home) and need to update a function that retrieves user data. You need to add location information to the response. You start by modifying the function signature:
+Say you are building a SaaS tool on top of [Neon](https://neon.com/) and need to update a function that retrieves user data. You need to add location information to the response. You start by modifying the function signature:
 
 ```javascript
 // Before
@@ -205,4 +205,4 @@ In this way, tab coding is almost the antithesis of vibe coding—it wants the u
 
 ---
 
-_If you’re building with Cursor, use [Neon](https://console.neon.tech/signup) as the Postgres backend for your apps. We have an MCP server—read about it [here](https://neon.tech/guides/cursor-mcp-neon)._
+_If you’re building with Cursor, use [Neon](https://console.neon.tech/signup) as the Postgres backend for your apps. We have an MCP server—read about it [here](https://neon.com/guides/cursor-mcp-neon)._

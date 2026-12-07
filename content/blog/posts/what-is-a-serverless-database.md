@@ -61,6 +61,6 @@ When you [take something stateful like a database and make it serverless](https:
 
 At Neon, we believe that the database should just be a URL. We built it to be serverless from day one, not an afterthought that is chasing the latest fashion. Serverless functions may not be for [everyone](https://www.primevideotech.com/video-streaming/scaling-up-the-prime-video-audio-video-monitoring-service-and-reducing-costs-by-90), but Serverless databases are here to stay. While serverless works well for the individual development shop, when it comes to fleet management of Postgres for a partner, it’s a game changer. It’s much easier to manage a free tier for a large pool of early-stage tire kickers when the database goes away when they do. The savings can be dramatic.
 
-The modern mantra is “Just use Postgres”. We suggest you just use [Neon Serverless Postgres](https://neon.tech/).
+The modern mantra is “Just use Postgres”. We suggest you just use [Neon Serverless Postgres](https://neon.com/).
 
 _Tip o’ the hat to Andy_ _Hattemer for some excellent additions to this piece._

@@ -148,8 +148,8 @@ If you’re building a full-stack codegen platform, [check out our Agent Plan](h
 
 ## Get started
 
-Neon Auth is now a first-class part of the Neon platform, fully aligned with the developer experience we want to offer across our stack. Getting started is simple: follow the Quick Starts in our docs for Next.js, React, and TanStack, [explore our Quickstarts](https://neon.com/docs/auth/quick-start/nextjs), and if you have any questions, you’ll find us in [Discord](https://neon.com/discord).
+Neon Auth is now a first-class part of the Neon platform, fully aligned with the developer experience we want to offer across our stack. Getting started is simple: follow the Quick Starts in our docs for Next.js, React, and TanStack, [explore our Quickstarts](https://neon.com/docs/auth/quick-start/nextjs-api-only), and if you have any questions, you’ll find us in [Discord](https://neon.com/discord).
 
 <Admonition type="important" title="Note for existing Neon Auth users">
-If you’re using the previous implementation of Neon Auth via Stack Auth, there’s no need to make changes right now. **Your version will continue to work.** When it’s time to migrate to the new implementation, we’ll reach out with clear instructions and tools to make the transition smooth. In the meantime, [we've prepared this migration guide](https://neon.com/docs/auth/migrate/from-stack-auth) if you'd like to transition to the new Auth. If you have questions, ask us [on Discord.](https://neon.com/discord)
+If you’re using the previous implementation of Neon Auth via Stack Auth, there’s no need to make changes right now. **Your version will continue to work.** When it’s time to migrate to the new implementation, we’ll reach out with clear instructions and tools to make the transition smooth. In the meantime, [we've prepared this migration guide](https://neon.com/docs/auth/overview) if you'd like to transition to the new Auth. If you have questions, ask us [on Discord.](https://neon.com/discord)
 </Admonition>

@@ -139,7 +139,7 @@ One thing you may have noticed is that the local embedding and reranking models 
 Let’s see how to glue these functions together to create a full RAG pipeline in psql.
 
 <Admonition type="tip" title="Note">
-If you’re running this on [Neon](https://neon.tech/home), you may need to set the compute size for the relevant branch to 2GB RAM or more in order to use the local embedding and reranking models together.
+If you’re running this on [Neon](https://neon.com/), you may need to set the compute size for the relevant branch to 2GB RAM or more in order to use the local embedding and reranking models together.
 </Admonition>
 
 The documents we’ll use here are the presenters’ slides from [PGConf EU 2023](https://2023.pgconf.eu/). If you plan to follow along, you can get these PDFs using the following `wget` command:

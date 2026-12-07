@@ -36,9 +36,6 @@ seo:
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/neon-lambdas-1-1024x576-69e5f431.jpg)
 
-<Admonition type="tip" title="Neon vs Aurora: FAQ">
-If you're looking for a comparison of Neon vs Aurora Serverless v2, check out [neon.tech/aurora](https://neon.tech/aurora).
-</Admonition>
 
 [AWS Lambda](https://aws.amazon.com/lambda/) is pretty awesome. Serverless “Functions as a Service” where you can deploy code without worrying about servers, scaling, or infra.
 
@@ -105,7 +102,7 @@ This pattern shows how a sudden 20x increase in incoming traffic creates a casca
 
 ## The Solution: PgBouncer
 
-[Neon](https://neon.tech/home), a serverless Postgres service that can be an alternative to Aurora Serverless v2, takes a fundamentally different approach to the connection management problem by integrating [PgBouncer](https://www.pgbouncer.org/) directly into its architecture.
+[Neon](https://neon.com/), a serverless Postgres service that can be an alternative to Aurora Serverless v2, takes a fundamentally different approach to the connection management problem by integrating [PgBouncer](https://www.pgbouncer.org/) directly into its architecture.
 
 Rather than requiring a separate proxy service like RDS Proxy, [Neon connection pooling](https://neon.com/docs/connect/connection-pooling) is built into every Neon endpoint. Here’s how it works:
 
@@ -606,4 +603,4 @@ This matters for teams building serverless applications. It means you can focus 
 
 ---
 
-_Neon has a Free Plan. Create an account [here](https://neon.tech/signup) and try it yourself (no credit card required)._
+_Neon has a Free Plan. Create an account [here](https://neon.com/signup) and try it yourself (no credit card required)._

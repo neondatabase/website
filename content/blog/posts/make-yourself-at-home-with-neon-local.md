@@ -71,7 +71,7 @@ To give you just one example, here are some code snippets that show how you migh
 
 For a more comprehensive explaination, see the following guide:
 
-- [How to set up Neon Local with Docker Compose and JavaScript Postgres clients](https://neon.tech/guides/neon-local-docker-compose-javascript).
+- [How to set up Neon Local with Docker Compose and JavaScript Postgres clients](https://neon.com/guides/neon-local-docker-compose-javascript).
 
 ### Docker Compose
 

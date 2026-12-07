@@ -39,7 +39,7 @@ seo:
 We often recommend [Hyperdrive](https://developers.cloudflare.com/hyperdrive/) to Neon users building on Cloudflare Workers, particularly for global applications looking to reduce latency. But we frequently receive questions about this tool and how it works with Neon—so let’s cover the most common ones in this blog post.
 
 <Admonition type="info" title="About Neon">
-[Neon](https://neon.tech/home) is a serverless Postgres database that works great for building serverless apps on Cloudflare. Our [Free plan](https://console.neon.tech/signup) lets you get started without a credit card.
+[Neon](https://neon.com/) is a serverless Postgres database that works great for building serverless apps on Cloudflare. Our [Free plan](https://console.neon.tech/signup) lets you get started without a credit card.
 </Admonition>
 
 ## What is Hyperdrive?

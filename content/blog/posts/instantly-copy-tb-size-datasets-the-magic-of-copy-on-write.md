@@ -37,7 +37,7 @@ seo:
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/neon-magic-copy-1024x576-be8b396e.jpg)
 
-Neon’s [serverless architecture with decoupled storage and compute](https://neon.com/blog/architecture-decisions-in-neon) makes it possible to offer database branching via copy-on-write. This feature is among the most loved by [teams using Neon](https://neon.tech/case-studies), but if you’ve never seen it in action, it’s hard to visualize how it works or why it’s useful.
+Neon’s [serverless architecture with decoupled storage and compute](https://neon.com/blog/architecture-decisions-in-neon) makes it possible to offer database branching via copy-on-write. This feature is among the most loved by [teams using Neon](https://neon.com/case-studies), but if you’ve never seen it in action, it’s hard to visualize how it works or why it’s useful.
 
 That’s why we’ve built this demo:
 
@@ -57,7 +57,7 @@ Neon branches are what make this speed possible. Let’s take a closer look.
 
 ## Copy-on-write in action
 
-This demo lives within a [Neon project](https://neon.com/docs/manage/overview). When we built it, we loaded the original 1 TB dataset (1047.48 GB to be exact) into the main branch of this project:
+This demo lives within a [Neon project](https://neon.com/docs/concepts/the-object-model). When we built it, we loaded the original 1 TB dataset (1047.48 GB to be exact) into the main branch of this project:
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxfjrphm9-wyxdeo0fik84kws6cb4q58dvb2fztxvsvxyfrrwyin3mnhgc3fbvhvcnvwdmsokpjhtmem0cseyizwhiel-6dosyajzgqmqtwjnumnffx03pxqkum-gisrltg4svdq-336bed3b.png)
 
@@ -101,8 +101,8 @@ You may still be thinking, _this is flashy for a demo—but how can I benefit fr
 
 Once you’ve experimented with branches and understand the basics of how they work, it gets easier to appreciate their potential. Here are the most popular use cases among our user base:
 
-- **Ephemeral dev/test environments**. If you sync a testing dataset into a Neon main branch, you can use branches to create as many ephemeral environments as you need for development and testing. Each branch serves as a clean, independent workspace. When it’s time to resync the environments, you do it with a single click or an API call. [Read more.](https://neon.com/docs/use-cases/dev-test)
-- **Previews.** You can also use Neon branches to automatically create a preview environment for each pull request, e.g. via Vercel. Each preview branch mirrors the same state as production at the time it was created. When the pull request is closed, you delete the branch. [This guide](https://neon.com/docs/guides/vercel-previews-integration) explains how to set this up with Vercel.
+- **Ephemeral dev/test environments**. If you sync a testing dataset into a Neon main branch, you can use branches to create as many ephemeral environments as you need for development and testing. Each branch serves as a clean, independent workspace. When it’s time to resync the environments, you do it with a single click or an API call. [Read more.](https://neon.com/use-cases)
+- **Previews.** You can also use Neon branches to automatically create a preview environment for each pull request, e.g. via Vercel. Each preview branch mirrors the same state as production at the time it was created. When the pull request is closed, you delete the branch. [This guide](https://neon.com/docs/guides/neon-managed-vercel-integration) explains how to set this up with Vercel.
 - **Local development.** On a team, every engineer can have their own Neon branch as a personal development environment, preloaded with a realistic dataset.
 
 ## Not all branching is the same
@@ -183,7 +183,7 @@ It’s easy to see how the Planetscale method is also problematic at scale, e.g.
 
 ### The next frontier: Schema and data branching w/ PII transformed
 
-From here, it’s easy to see what the next step would be. If we consider [Neon’s model for ephemeral environments](https://neon.com/docs/use-cases/dev-test), if you have PII and can’t use production data directly for dev and testing, you still have to manually load your transformed dataset at least once to the main branch (and keep it updated). Many environments can be directly derived from it, but some management of seed/transformed data is still necessary.
+From here, it’s easy to see what the next step would be. If we consider [Neon’s model for ephemeral environments](https://neon.com/use-cases), if you have PII and can’t use production data directly for dev and testing, you still have to manually load your transformed dataset at least once to the main branch (and keep it updated). Many environments can be directly derived from it, but some management of seed/transformed data is still necessary.
 
 Instead, the ideal workflow would be
 
@@ -218,7 +218,7 @@ In this hypothetical subset,
 - id = 1 has been transformed using the function uppercase(prefix(’not ’, username))
 - id = 4 has been generated to create new data needed for this environment
 
-**This is a feature we’re actively working on at Neon.** It’s still early days, but if you’re interested in trying out our MVPs and providing feedback while we build it, reach out to us via [Discord](https://neon.com/discord) or [this form](https://neon.tech/contact-sales).
+**This is a feature we’re actively working on at Neon.** It’s still early days, but if you’re interested in trying out our MVPs and providing feedback while we build it, reach out to us via [Discord](https://neon.com/discord) or [this form](https://neon.com/contact-sales).
 
 ## In the meantime, start branching
 

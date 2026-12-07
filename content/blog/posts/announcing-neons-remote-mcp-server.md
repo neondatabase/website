@@ -64,10 +64,10 @@ Here’s a video of everything from start to finish using Windsurf:
 
 <br />If you’re looking for instructions for different clients, here they are:
 
-- [Claude Desktop](https://neon.tech/guides/neon-mcp-server)
-- [Cursor](https://neon.tech/guides/cursor-mcp-neon)
-- [Cline](https://neon.tech/guides/cline-mcp-neon)
-- [Windsurf](https://neon.tech/guides/windsurf-mcp-neon)
+- [Claude Desktop](https://neon.com/guides/neon-mcp-server)
+- [Cursor](https://neon.com/guides/cursor-mcp-neon)
+- [Cline](https://neon.com/guides/cline-mcp-neon)
+- [Windsurf](https://neon.com/guides/windsurf-mcp-neon)
 
 Note that these instructions might still refer to the self-managed version of our MCP Server, but in time they will all be updated to have both methods.
 

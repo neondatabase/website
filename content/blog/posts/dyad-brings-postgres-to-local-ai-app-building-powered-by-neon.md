@@ -56,7 +56,7 @@ In its latest release ([v0.16.0-beta.1](https://github.com/dyad-sh/dyad/releases
 
 One of the most powerful things Dyad gains from Neon is the ability to offer a **database undo** feature, letting users rewind time and restore earlier states of their app, including the database.
 
-Behind the scenes, Dyad uses Neon’s branching and [Instant Restore APIs](https://neon.com/docs/introduction/branch-restore) to implement this workflow. When a user creates or edits an app, Dyad writes those changes to a development branch (a child of the production branch). If something goes wrong, the user can roll back to an earlier point in time.
+Behind the scenes, Dyad uses Neon’s branching and [Instant Restore APIs](https://neon.com/docs/postgres/backup-restore/branch-restore) to implement this workflow. When a user creates or edits an app, Dyad writes those changes to a development branch (a child of the production branch). If something goes wrong, the user can roll back to an earlier point in time.
 
 This architecture allows Dyad to support:
 

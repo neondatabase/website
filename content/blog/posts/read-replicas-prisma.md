@@ -60,7 +60,7 @@ Read-only replicas in Neon are independent read-only compute instances that perf
 
 Neon’s read-only replica feature includes the following advantages:
 
-1. Cost effectiveness: Since read-only computes read from the same source as your read-write compute, this means zero additional storage cost. Read-only computes also take advantage of Neon’s [Autoscaling](https://neon.com/docs/introduction/autoscaling) and [Auto-suspend](https://neon.com/docs/introduction/auto-suspend) features, which enable efficient compute resource management.
+1. Cost effectiveness: Since read-only computes read from the same source as your read-write compute, this means zero additional storage cost. Read-only computes also take advantage of Neon’s [Autoscaling](https://neon.com/docs/introduction/autoscaling) and [Auto-suspend](https://neon.com/docs/introduction/scale-to-zero) features, which enable efficient compute resource management.
 2. Data consistency: Read-write and read-only compute instances read data from a single source, ensuring a high degree of data consistency.
 3. Instant availability. When a read replica starts up, it is instantly up to date with your read-write primary. You do not have to wait for updates.
 

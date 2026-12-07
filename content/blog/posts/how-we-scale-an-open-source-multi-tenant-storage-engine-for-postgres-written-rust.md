@@ -131,4 +131,4 @@ Storage sharding allows Neon to support databases up to 10x the current capacity
 
 - **[A deep dive into the Neon storage engine:](https://neon.com/blog/get-page-at-lsn)** Neon’s custom-built storage is the core of the platform—get an overview of how it’s built.
 - **[1 year of autoscaling Postgres:](https://neon.com/blog/1-year-of-autoscaling-postgres-at-neon)** learn how Neon can autoscale your Postgres instance without dropping connections or interrupting your queries, avoiding the need for overprovisioning or resizing manually.
-- **[How others are using Neon:](https://neon.tech/case-studies)** learn first-hand why others are choosing Neon. (Hint: it’s because of serverless and autoscaling, easier developer workflows due to copy-on-write branching, and Neon’s suitability for one-database-per-tenant architectures).
+- **[How others are using Neon:](https://neon.com/case-studies)** learn first-hand why others are choosing Neon. (Hint: it’s because of serverless and autoscaling, easier developer workflows due to copy-on-write branching, and Neon’s suitability for one-database-per-tenant architectures).

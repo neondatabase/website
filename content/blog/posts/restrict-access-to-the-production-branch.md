@@ -34,7 +34,7 @@ seo:
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/restrict-access-to-the-production-branch/neon-protect-1-1024x576-9b03a7ab.jpg)
 
-Via [database branching workflows](https://neon.tech/flow), developers can quickly experiment and ship updates—this is why we often hear [how Neon accelerates development for teams](https://neon.com/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle). But it can be nerve-wracking to think that you might accidentally delete the production branch or project.
+Via [database branching workflows](https://neon.com/branching), developers can quickly experiment and ship updates—this is why we often hear [how Neon accelerates development for teams](https://neon.com/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle). But it can be nerve-wracking to think that you might accidentally delete the production branch or project.
 
 **To give you peace of mind, we’ve implemented** [**protected branches**](https://neon.com/docs/guides/protected-branches) **in Neon.** By designating a branch as protected, you’ll enforce specific restrictions regarding access and usability, preventing any accidents and limiting access to allowlisted IP lists and networks.
 
@@ -48,7 +48,7 @@ Once you set a branch to protected, you’ll enforce a set of rules regarding ac
 - **Only authorized IP addresses can connect to protected branches.** Access to these branches can be limited to the specific IP addresses defined in the project’s [IP allowlist](https://neon.com/docs/introduction/ip-allow). This ensures that only connections from your protected, e.g. production networks can be established to these branches.
 
 <blockquote>
-<p><strong>Coming soon:</strong> We’ll enhance protected branches by ensuring the production branch credentials aren’t reused in dev and testing branches. Sign up for our <a href="https://neon.tech/early-access-program">Early Access list</a> if you’d like to test it first.</p>
+<p><strong>Coming soon:</strong> We’ll enhance protected branches by ensuring the production branch credentials aren’t reused in dev and testing branches. Sign up for our <a href="https://neon.com/docs/introduction/roadmap">Early Access list</a> if you’d like to test it first.</p>
 </blockquote>
 
 ## When to protect your branch
@@ -94,4 +94,4 @@ Visit [our docs](https://neon.com/docs/guides/protected-branches) for detailed i
 
 ## Now available in the Scale plan
 
-Branch protection is a feature available [in the Neon Scale plan](https://neon.tech/pricing), which offers full platform access for scaling production workloads, with priority support and up to 500 branches per project. If you don’t yet have a Neon account, [you can also get started with our Free tier](https://console.neon.tech/signup).
+Branch protection is a feature available [in the Neon Scale plan](https://neon.com/pricing), which offers full platform access for scaling production workloads, with priority support and up to 500 branches per project. If you don’t yet have a Neon account, [you can also get started with our Free tier](https://console.neon.tech/signup).

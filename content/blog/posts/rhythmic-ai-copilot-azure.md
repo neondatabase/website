@@ -89,7 +89,7 @@ But when it came to choosing a database, Rhythmic doubled down on Neon. **Neon o
 - **Developer-first.** Neon offered a modern dev experience that fit naturally into their stack.
 - **No infrastructure babysitting**. Neon handled the operational complexity behind the scenes, liberating precious engineering time. As Chris put it: _“Databases should be like plumbing: you want good plumbing, but you don’t really want to care how it works.”_
 - **Enterprise-ready foundation**. Via Neon’s [tight integration into Azure](https://learn.microsoft.com/en-us/azure/partner-solutions/neon/overview), Rhythmic gets unified billing, Microsoft SSO support, and compatibility with Bicep, Terraform, and other tools their enterprise customers expect.
-- **Built to scale with privacy in mind**. Neon’s architecture opens the door to scale with [per-tenant isolation through project-level provisioning](https://neon.tech/use-cases/database-per-tenant), setting the stage for Rhythmic’s future plans to offer dedicated environments for each customer.
+- **Built to scale with privacy in mind**. Neon’s architecture opens the door to scale with [per-tenant isolation through project-level provisioning](https://neon.com/use-cases/database-per-tenant), setting the stage for Rhythmic’s future plans to offer dedicated environments for each customer.
 
 ## Making it Easy With the Neon Azure Native Integration
 
@@ -120,7 +120,7 @@ Instead of reaching for a specialized vector database, Rhythmic is sticking with
 
 ## Try Neon on Azure and Start Building
 
-If you’re building on Azure, Neon’s Native Integration makes it easier than ever to get started. You get the same serverless Postgres experience loved by developers but with full Azure billing integration, support for Microsoft SSO, and [eligibility toward your MACC.](https://neon.com/docs/introduction/billing-azure-marketplace#microsoft-azure-consumption-commitment-macc)
+If you’re building on Azure, Neon’s Native Integration makes it easier than ever to get started. You get the same serverless Postgres experience loved by developers but with full Azure billing integration, support for Microsoft SSO, and [eligibility toward your MACC.](https://neon.com/docs#microsoft-azure-consumption-commitment-macc)
 
 Spin up your first Neon project directly from the [Azure Marketplace](https://azuremarketplace.microsoft.com/) or the [Azure Portal](https://portal.azure.com/), and start building with serverless Postgres that scales with you.
 

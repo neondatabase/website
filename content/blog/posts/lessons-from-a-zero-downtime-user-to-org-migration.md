@@ -89,7 +89,7 @@ Before writing any migration code, we agreed on a short list of rules that this 
 
 ## Solving Backwards Compatibility at the API Layer
 
-The biggest technical challenge in this migration was making sure existing [API](https://neon.com/docs/reference/api-reference) usage kept working exactly as it did before.
+The biggest technical challenge in this migration was making sure existing [API](https://neon.com/docs/reference/api) usage kept working exactly as it did before.
 
 In Neon, API requests are authenticated using API keys, and those keys have scopes. Some scopes are narrow (e.g. access to a specific project) but at a higher level, every API key is associated with either a user or an organization. That distinction mattered a lot once projects stopped being owned by users. Before the migration, many customers were using user-scoped API keys to do things like:
 

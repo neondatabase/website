@@ -69,7 +69,7 @@ To ensure the accuracy of their calculations, the team put a QA process in place
 <cite>Miguel Hernandez, Backend Tech Lead at Neo.tax</cite>
 </blockquote>
 
-Now, Neo.Tax uses Neon to streamline this process. The big difference is this: with Neon, the team can create accurate [deploy previews](https://neon.tech/flow) by leveraging [database branching](https://neon.com/docs/introduction/branching). Here’s how the new process works:
+Now, Neo.Tax uses Neon to streamline this process. The big difference is this: with Neon, the team can create accurate [deploy previews](https://neon.com/branching) by leveraging [database branching](https://neon.com/docs/introduction/branching). Here’s how the new process works:
 
 1. When a PR is open, Neo.Tax uses the [Neon CLI](https://neon.com/docs/cli) to create a new branch from the development database. The branch name is associated with the GitHub branch name for consistency.
 2. The new branch URL is injected into their Cloud Run instances via environment variables in CircleCI.
@@ -95,11 +95,11 @@ This method is not only more convenient but also more secure, as it avoids the r
 
 ## A note on Neon design: environments, branches, projects
 
-Especially for those users already familiar with Neon [and its object hierarchy,](https://neon.com/docs/manage/overview) you might be curious to know how Neo.Tax structured their Neon deployment. Here’s an overview:
+Especially for those users already familiar with Neon [and its object hierarchy,](https://neon.com/docs/concepts/the-object-model) you might be curious to know how Neo.Tax structured their Neon deployment. Here’s an overview:
 
 **Environments**
 
-Neo.Tax uses three primary environments, each one with its own separate [project](https://neon.com/docs/manage/overview#projects) in Neon: development, staging, and production. Each of these projects has a main branch that serves as the base for creating other branches.
+Neo.Tax uses three primary environments, each one with its own separate [project](https://neon.com/docs/concepts/the-object-model#projects) in Neon: development, staging, and production. Each of these projects has a main branch that serves as the base for creating other branches.
 
 - `development` isused for day-to-day development tasks.
 - `staging` acts as a middle ground where features and fixes from development are tested before being released to production.
@@ -125,4 +125,4 @@ In reality, Neo.Tax handles more than one production project:
 
 Database management and taxes have one thing in common: the less you have to do them, the better.
 
-If you’re also struggling with your database workflows, [try out Neon](https://console.neon.tech/realms/prod-realm/protocol/openid-connect/registrations?client_id=neon-console&redirect_uri=https%3A%2F%2Fconsole.neon.tech%2Fauth%2Fkeycloak%2Fcallback&response_type=code&scope=openid+profile+email&state=9r-s37V5ewTKwMpF_bbqBQ%3D%3D%2C%2C%2C) and [experiment with database branches](https://neon.tech/flow). And if your startup could get some help with taxes (_and who doesn’t?_), [sign up for Neo.Tax for free](https://app.neo.tax/signup?_gl=1*r4t96k*_gcl_au*MTA1OTkxMDQ2Ny4xNzE2MjI4MTMy) and explore the platform.
+If you’re also struggling with your database workflows, [try out Neon](https://console.neon.tech/realms/prod-realm/protocol/openid-connect/registrations?client_id=neon-console&redirect_uri=https%3A%2F%2Fconsole.neon.tech%2Fauth%2Fkeycloak%2Fcallback&response_type=code&scope=openid+profile+email&state=9r-s37V5ewTKwMpF_bbqBQ%3D%3D%2C%2C%2C) and [experiment with database branches](https://neon.com/branching). And if your startup could get some help with taxes (_and who doesn’t?_), [sign up for Neo.Tax for free](https://app.neo.tax/signup?_gl=1*r4t96k*_gcl_au*MTA1OTkxMDQ2Ny4xNzE2MjI4MTMy) and explore the platform.

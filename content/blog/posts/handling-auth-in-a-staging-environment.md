@@ -215,7 +215,7 @@ When your auth system branches with your database, your staging environments fin
 - Password reset flows with real tokens
 - Multi-factor auth setup with actual verification codes
 
-When testing is finished, you [simply delete the branch](https://neon.com/docs/reference/cli-branches#delete). All 10,000 test users that were copied from production are instantly and completely removed and requires no manual cleanup. This means there’s no leftover test data, and more importantly, no sensitive information or personally identifiable information (PII) lingering in a staging environment that someone might forget about.
+When testing is finished, you [simply delete the branch](https://neon.com/docs/cli/branches#delete). All 10,000 test users that were copied from production are instantly and completely removed and requires no manual cleanup. This means there’s no leftover test data, and more importantly, no sensitive information or personally identifiable information (PII) lingering in a staging environment that someone might forget about.
 
 Your test data is tightly scoped to the lifetime of the branch, ensuring a secure and clean environment every time you develop and test new features.
 

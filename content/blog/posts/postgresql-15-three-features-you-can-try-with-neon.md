@@ -168,7 +168,7 @@ INSERT INTO superpower (superpower_name) VALUES(NULL);
 
 ## Try out Postgres 15
 
-Get started today at [https://neon.tech](https://neon.tech) and create a PostgresSQL 15 project.
+Get started today at [https://neon.com/](https://neon.com/) and create a PostgresSQL 15 project.
 
 <figure>
 <video autoPlay playsInline loop>
@@ -177,6 +177,6 @@ Get started today at [https://neon.tech](https://neon.tech) and create a Postgre
 <figcaption>Create a PostgreSQL 15 project on Neon</figcaption>
 </figure>
 
-Do you want to migrate your current project to PostgreSQL 15 with Neon? Follow the instructions in [import data from PostgreSQL](https://neon.com/docs/import/import-from-postgres).
+Do you want to migrate your current project to PostgreSQL 15 with Neon? Follow the instructions in [import data from PostgreSQL](https://neon.com/docs/import/migrate-from-postgres).
 
 Let us know what other features you liked in this release. Share your ideas at [https://community.neon.tech/](https://community.neon.tech/).

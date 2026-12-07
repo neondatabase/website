@@ -162,7 +162,7 @@ This is only a summary of the results. You can find the full results of the benc
 
 ## How to unlock pg_search on Neon
 
-**pg_search is available for all Neon databases in AWS regions**. If you’re in Azure and would like to use pg_search, [tell us.](https://neon.tech/contact-sales)
+**pg_search is available for all Neon databases in AWS regions**. If you’re in Azure and would like to use pg_search, [tell us.](https://neon.com/contact-sales)
 
 To install the extension, simply run:
 

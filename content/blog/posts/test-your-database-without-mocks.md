@@ -146,7 +146,7 @@ Instead of creating mocks or maintaining separate test databases, you create lig
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/671-1024x426-2fa9c82d.png)
 
-With [Neon’s Dev/Test paradigm](https://neon.com/docs/use-cases/dev-test), let’s look at how branching transforms common testing scenarios.
+With [Neon’s Dev/Test paradigm](https://neon.com/use-cases), let’s look at how branching transforms common testing scenarios.
 
 ### Isolated Testing Environments
 
@@ -209,4 +209,4 @@ With branching, you’ll know the system works.
 
 ---
 
-_[Neon](https://neon.tech/home) is a serverless Postgres database with instant provisioning, autoscaling, and database branching, used in production by thousands of teams. Sign up to the Free Plan [here](https://console.neon.tech/signup)._
+_[Neon](https://neon.com/) is a serverless Postgres database with instant provisioning, autoscaling, and database branching, used in production by thousands of teams. Sign up to the Free Plan [here](https://console.neon.tech/signup)._

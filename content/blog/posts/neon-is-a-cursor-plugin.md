@@ -104,7 +104,7 @@ Because Neon branches don’t duplicate storage and [scale to zero,](https://neo
 
 ### 4. Restore instantly if a deploy goes wrong
 
-The same architecture that powers branching enables [instant restores.](https://neon.com/docs/introduction/branch-restore) Neon’s storage layer keeps a full history of WAL records and page versions; and because compute is separated from storage, Neon can spin up a branch at any previous point in time without copying data or waiting for long restore processes. That means you can ask Cursor things like
+The same architecture that powers branching enables [instant restores.](https://neon.com/docs/postgres/backup-restore/branch-restore) Neon’s storage layer keeps a full history of WAL records and page versions; and because compute is separated from storage, Neon can spin up a branch at any previous point in time without copying data or waiting for long restore processes. That means you can ask Cursor things like
 
 - “roll back this branch 5 minutes”
 - “restore this database to yesterday’s state”

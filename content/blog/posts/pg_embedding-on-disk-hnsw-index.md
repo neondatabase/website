@@ -130,7 +130,7 @@ Combining these features enables you to build scalable AI/LLM applications.
 
 ## Final thoughts
 
-If you’re already using pg_embedding for your project, first of all, thank you! We appreciate you being an early adopter of the extension. If you would like to use the newest version of the extension, check out the [upgrade guide in our docs](https://neon.com/docs/extensions/pg_embedding#upgrade-to-pgembedding-for-on-disk-indexes).
+If you’re already using pg_embedding for your project, first of all, thank you! We appreciate you being an early adopter of the extension. If you would like to use the newest version of the extension, check out the [upgrade guide in our docs](https://neon.com/docs/extensions/pgvector#upgrade-to-pgembedding-for-on-disk-indexes).
 
 We’re excited about this new release of pg_embedding, and we plan on ensuring Neon users have a great experience when building their AI/LLM applications. Feel free to reach out on [Twitter](https://twitter.com/neondatabase) or our [community forum](https://community.neon.tech/) if you have any questions or feedback, we’d love to hear from you.
 

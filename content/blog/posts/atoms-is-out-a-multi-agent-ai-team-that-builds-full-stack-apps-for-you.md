@@ -89,7 +89,7 @@ Every new app created with Atoms receives its own [dedicated Neon instance](http
 
 ### Full-stack automation support
 
-Neon doesn’t just let Atoms create a database but enables complete backend automation. Backends include [authentication](https://neon.com/docs/neon-auth/overview), schema generation, data pipelines, and payment integration, all built through Neon’s programmable API. This integration turns what would normally be days of manual backend configuration into an invisible, fully automated workflow.
+Neon doesn’t just let Atoms create a database but enables complete backend automation. Backends include [authentication](https://neon.com/docs/auth/overview), schema generation, data pipelines, and payment integration, all built through Neon’s programmable API. This integration turns what would normally be days of manual backend configuration into an invisible, fully automated workflow.
 
 ### Total isolation and security
 

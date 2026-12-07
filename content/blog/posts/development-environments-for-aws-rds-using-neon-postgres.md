@@ -87,7 +87,7 @@ The problem with managing RDS instances isn’t just about dealing with outdated
 
 For agile dev teams, the ability to quickly build, test, and deploy new features is critical for success. Teams typically need to create and maintain datasets or local environments that mirror production, and using AWS RDS for this purpose can slow down development cycles and introduce unnecessary complexity during testing phases.
 
-Enter [Neon](https://neon.tech/), a modern serverless Postgres solution built to streamline development workflows. Due to its unique architecture that natively [decouples storage and compute](https://neon.com/blog/architecture-decisions-in-neon), **Neon is more agile, more efficient, and more developer-friendly than any other hosted Postgres – which makes it perfect for local dev and testing environments.**
+Enter [Neon](https://neon.com/), a modern serverless Postgres solution built to streamline development workflows. Due to its unique architecture that natively [decouples storage and compute](https://neon.com/blog/architecture-decisions-in-neon), **Neon is more agile, more efficient, and more developer-friendly than any other hosted Postgres – which makes it perfect for local dev and testing environments.**
 
 Let’s break down why.
 
@@ -107,7 +107,7 @@ With Neon, provisioning new environments is nearly instantaneous. Thanks to its 
 <cite><a href="https://neon.com/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd">Angelina Quach, Software Engineer at Shepherd</a></cite>
 </blockquote>
 
-Speaking of workflows: [Neon integrates into your pipelines by allowing you to automatically create branches of your database for testing and development](https://neon.tech/flow). You can spin up an isolated environment that mirrors production, make your changes, and then tear it down when you’re done, all within seconds and with minimal effort. Workflow tools like GitHub Actions can be used to automate the creation and deletion of these branches, ensuring your workflow is both efficient and seamless.
+Speaking of workflows: [Neon integrates into your pipelines by allowing you to automatically create branches of your database for testing and development](https://neon.com/branching). You can spin up an isolated environment that mirrors production, make your changes, and then tear it down when you’re done, all within seconds and with minimal effort. Workflow tools like GitHub Actions can be used to automate the creation and deletion of these branches, ensuring your workflow is both efficient and seamless.
 
 <figure className="wp-block-image size-large is-style-default">
 <img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/screenshot-2024-07-15-at-54850percente2percent80percentafpm-624d3923.png" alt="Post image" width="1024" height="636" />
@@ -179,7 +179,3 @@ This blog post is just **Part I** of a series on how to build non-prod environme
 **Part IV:** [How to deploy changes tested on Neon back to prod in RDS](https://neon.com/blog/neon-twin-deploy-workflow)<br />
 
 _Even if we use “RDS” in this content, the workflows described in those guides also work for other managed Postgres._
-
-<Admonition type="tip" title="Neon vs RDS: FAQ">
-If you're looking for a detailed comparison of Neon vs RDS, check out [neon.tech/rds](https://neon.tech/rds).
-</Admonition>

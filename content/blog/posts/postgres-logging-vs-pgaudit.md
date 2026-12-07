@@ -72,7 +72,7 @@ Each entry captures critical details:
 
 This structured format enables organizations to efficiently search, filter, and analyze database activities affecting protected health information, a critical capability for demonstrating compliance during audits and investigations.
 
-In self-managed Postgres environments, setting up PGAudit involves compiling and installing the extension, then enabling it via the shared_preload_libraries setting in postgresql.conf. In Neon, HIPAA-compliant setups require coordination with our team to enable PGAudit and configure audit logging. [Contact our team to get started.](https://neon.tech/contact-sales)
+In self-managed Postgres environments, setting up PGAudit involves compiling and installing the extension, then enabling it via the shared_preload_libraries setting in postgresql.conf. In Neon, HIPAA-compliant setups require coordination with our team to enable PGAudit and configure audit logging. [Contact our team to get started.](https://neon.com/contact-sales)
 
 Once enabled, PGAudit offers flexible configuration to balance compliance coverage with performance. You can capture everything with:
 
@@ -208,4 +208,4 @@ By running both in parallel, organizations get the best of both worlds: the oper
 
 If you are a healthcare organization operating under strict regulatory frameworks like HIPAA, then PGAudit transforms Postgres from an excellent operational database into a compliance-ready database that can handle sensitive information while meeting stringent audit requirements.
 
-This is already available in Neon. For guidance on setting up a HIPAA-compliant environment in Neon, [contact our team.](https://neon.tech/contact-sales)
+This is already available in Neon. For guidance on setting up a HIPAA-compliant environment in Neon, [contact our team.](https://neon.com/contact-sales)

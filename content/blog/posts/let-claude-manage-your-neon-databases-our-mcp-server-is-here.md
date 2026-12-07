@@ -76,7 +76,7 @@ As part of this initial release, we’re exposing the following actions via MCP:
 - start_database_migration
 - commit_database_migration
 
-These _mostly_ map to [Neon API](https://neon.com/docs/reference/api-reference) endpoints. However, certain tools such as the database migration related ones are tailored specifically for the usage we expect from AI agents and LLMs. As we showed above, these help the model by running the expected SQL on a side branch first and _then_ hinting the agent to test the migration and commit it as it sees fit.
+These _mostly_ map to [Neon API](https://neon.com/docs/reference/api) endpoints. However, certain tools such as the database migration related ones are tailored specifically for the usage we expect from AI agents and LLMs. As we showed above, these help the model by running the expected SQL on a side branch first and _then_ hinting the agent to test the migration and commit it as it sees fit.
 
 ## Try it
 

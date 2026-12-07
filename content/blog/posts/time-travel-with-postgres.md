@@ -42,7 +42,7 @@ Neon’s database branching feature enables you to create copies of your databas
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-4-1024x391-201f91d9.png)
 
-This article will cover how Neon’s data branching works and how you can use it for disaster recovery. If you prefer to watch a video instead, you can check out this [Developer Days](https://neon.tech/developer-days-1/) talk, presented by one of Neon’s Co-Founders, [Stas Kelvich](https://github.com/kelvich).
+This article will cover how Neon’s data branching works and how you can use it for disaster recovery. If you prefer to watch a video instead, you can check out this [Developer Days](https://neon.com/blog/neon-developer-days-1-6-8-december-2022) talk, presented by one of Neon’s Co-Founders, [Stas Kelvich](https://github.com/kelvich).
 
 <YoutubeIframe embedId="Qq6wzfopJ38" isDocPost={false} />
 
@@ -62,7 +62,7 @@ You will then need to select a parent branch. If this is your first branch, then
 
 - **Head**: creates a branch with all data from the parent branch up to the current point in time.
 - **Time**: creates a branch and pulls all data from the parent branch up to a certain point in time. This feature enables you to restore your database to a previous state within a specific time window. During the technical preview, we offer a window of 7 days.
-- **LSN**: creates a branch and pulls all data from the parent branch up to a certain LSN ([Log Sequence Number](https://neon.com/docs/reference/glossary/#lsn)). This is a pointer to a location in the WAL ([Write-Ahead Log](https://neon.com/docs/reference/glossary/#wal)), which is the log of changes made to the database cluster.
+- **LSN**: creates a branch and pulls all data from the parent branch up to a certain LSN ([Log Sequence Number](https://neon.com/docs/reference/glossary#lsn)). This is a pointer to a location in the WAL ([Write-Ahead Log](https://neon.com/docs/reference/glossary#wal)), which is the log of changes made to the database cluster.
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-6-1024x576-a939e6aa.png)
 

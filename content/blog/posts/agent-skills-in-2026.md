@@ -70,7 +70,7 @@ This is a meaningful step forward from having to reference MCP resources or invo
 
 If you were already coding with AI, the need for something like agent skills (and a way to distribute them) was hard to miss. We felt that pain firsthand at Neon, so before the Agent Skills spec existed, we were already experimenting with a similar idea which we called [“AI rules”.](https://neon.com/blog/ai-rules-bring-neon-context-into-your-editor)
 
-We published [Neon AI Rules](https://neon.com/docs/ai/ai-rules) as a way to give coding agents reliable, structured guidance when working with Neon, starting with agent rules, examples, and a Claude Code plugin for local development. In hindsight, AI Rules surfaced the same underlying need the Agent Skills spec formalizes today.
+We published [Neon AI Rules](https://neon.com/docs/ai/agent-skills) as a way to give coding agents reliable, structured guidance when working with Neon, starting with agent rules, examples, and a Claude Code plugin for local development. In hindsight, AI Rules surfaced the same underlying need the Agent Skills spec formalizes today.
 
 Since then, we’ve transitioned this work to Agent Skills, reshaping it based on what we’ve learned about authoring skills and adopting the folder structure introduced by Vercel. It’s all skills now, a more portable and accepted standard.
 
@@ -114,7 +114,7 @@ This keeps the top-level skill small. It also makes navigation predictable: the 
 
 Another reason we rely on progressive discovery is that **skills can go stale**. Once a user installs a skill, it lives on disk until they reinstall it with `npx skills add neondatabase/agent-skills`.
 
-That works, but most users won’t update their skills often. If we packed too much static content into the skill, it would drift away from the current state of the Neon API. So instead, we keep the source of truth in one place: [the Neon documentation.](https://neon.com/docs/introduction)
+That works, but most users won’t update their skills often. If we packed too much static content into the skill, it would drift away from the current state of the Neon API. So instead, we keep the source of truth in one place: [the Neon documentation.](https://neon.com/docs)
 
 We’ve optimized our docs for AI:
 

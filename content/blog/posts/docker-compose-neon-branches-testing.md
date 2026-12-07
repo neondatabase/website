@@ -134,7 +134,7 @@ The key innovation behind database branching is the separation of storage and co
 3. Any changes are written only to the branch
 4. The original data remains completely unchanged
 
-We can see this in action with [Neon](https://neon.tech/home). Here’s a simple example of creating a test branch:
+We can see this in action with [Neon](https://neon.com/). Here’s a simple example of creating a test branch:
 
 ```bash
 neon branches create --name test-branch
@@ -183,4 +183,4 @@ The choice between Docker Compose and database branching isn’t binary – many
 
 ---
 
-_If you’d like to try Neon branches, they’re included in the [Free Plan](https://neon.tech/pricing) (no credit card required). [Create an account](https://console.neon.tech/signup) and get started right away._
+_If you’d like to try Neon branches, they’re included in the [Free Plan](https://neon.com/pricing) (no credit card required). [Create an account](https://console.neon.tech/signup) and get started right away._

@@ -117,4 +117,4 @@ The (-) lines indicate schema elements removed from the base branch, and the (+)
 
 ## Getting started
 
-Review our [API reference](https://neon.com/docs/reference/api/branches/get-project-branch-schema-comparison) for detailed instructions. If you don’t have a Neon account yet, you can create one for free [here](https://console.neon.tech/signup). Neon has a [Free Plan](https://neon.tech/pricing) that includes 10 projects, with 10 branches per project.
+Review our [API reference](https://neon.com/docs/reference/api/branches/get-project-branch-schema-comparison) for detailed instructions. If you don’t have a Neon account yet, you can create one for free [here](https://console.neon.tech/signup). Neon has a [Free Plan](https://neon.com/pricing) that includes 10 projects, with 10 branches per project.

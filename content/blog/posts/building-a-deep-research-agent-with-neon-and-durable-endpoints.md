@@ -48,7 +48,7 @@ The interesting part isn’t that AI can search the web. Three things stand out 
 - **The four atomic capabilities** (from Step-DeepResearch): planning and task decomposition; deep search and information gathering; reflection and cross-validation; and report generation.
 - **Memory across sessions**: most research agents start from scratch every time. What if yours got smarter?
 
-This article walks through building a recursive research agent that implements these ideas with a practical stack: [Neon](https://neon.tech/) (serverless Postgres + pgvector) for persistence and semantic memory, [Inngest](https://www.inngest.com/?ref=neon-deep-research-blogpost)’s durable endpoints for fault-tolerant API endpoints, and Claude Code to vibe-code the implementation.
+This article walks through building a recursive research agent that implements these ideas with a practical stack: [Neon](https://neon.com/) (serverless Postgres + pgvector) for persistence and semantic memory, [Inngest](https://www.inngest.com/?ref=neon-deep-research-blogpost)’s durable endpoints for fault-tolerant API endpoints, and Claude Code to vibe-code the implementation.
 
 **What we are building:**
 

@@ -69,7 +69,7 @@ _Here is the compute usage (in daily Compute hours) from a real-world Scale plan
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/making-pricing-more-predictable/80-1024x552-7da8b686.png)
 
-The Scale plan also includes security features important to production workloads. [Check out our pricing page](https://neon.tech/pricing) for a more detailed comparison.
+The Scale plan also includes security features important to production workloads. [Check out our pricing page](https://neon.com/pricing) for a more detailed comparison.
 
 ## Fewer billing metrics
 
@@ -79,7 +79,7 @@ The new plans directly address our customers’ concerns by making their databas
 
 ## Final thoughts
 
-We remain committed to offering a generous free tier to support your project until you’re ready to launch. This means Neon’s free tier will continue to be available in all the regions we support and require [no credit card to sign up](https://neon.tech/signup).
+We remain committed to offering a generous free tier to support your project until you’re ready to launch. This means Neon’s free tier will continue to be available in all the regions we support and require [no credit card to sign up](https://neon.com/signup).
 
 We have also listened to the community’s feedback and are moving more features, such as Project sharing, into the free tier.
 

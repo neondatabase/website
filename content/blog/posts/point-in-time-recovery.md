@@ -69,7 +69,7 @@ Neon retains a data history in the form of Write-Ahead-Log (WAL) records, allowi
 
 The data history window is seven days by default, but we plan to make it configurable in the future.
 
-You can use the [Neon CLI](https://neon.com/docs/reference/cli-branches#create) or the console to create a branch from a point in time.
+You can use the [Neon CLI](https://neon.com/docs/cli/branches#create) or the console to create a branch from a point in time.
 
 To do it from the Neon console:
 

@@ -67,4 +67,4 @@ The newly created branch allows for isolated changes without affecting the paren
 
 ## Try it yourself
 
-If you’re interested in exploring database branching, [sign up to Neon](https://console.neon.tech/signup). You can start experimenting with our free tier; once you’re ready to load a large dataset, [request an Enterprise trial](https://neon.tech/enterprise#request-trial) to gain full access to the platform for 30 days.
+If you’re interested in exploring database branching, [sign up to Neon](https://console.neon.tech/signup). You can start experimenting with our free tier; once you’re ready to load a large dataset, [request an Enterprise trial](https://neon.com/product/lakebase#request-trial) to gain full access to the platform for 30 days.

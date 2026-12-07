@@ -39,7 +39,7 @@ seo:
 
 For years, we’ve built elaborate scaffolding around our databases: message queues to broadcast changes, cron jobs to sync schemas, webhooks to notify downstream systems. We needed this scaffolding because Postgres was “just” a database, a place to store rows and run queries. The real work happened elsewhere.
 
-But, at the same time, Postgres has been evolving. Yes, it’s still a database at heart. But with extensions like pgvector for AI workloads and [pg_cron](https://neon.com/blog/how-to-fix-missing-table-errors-in-pg_cron) for scheduling, plus native features like [event triggers](https://neon.com/postgresql/postgresql-triggers/postgresql-event-trigger), LISTEN/NOTIFY, and transactional DDL, it has become something more – a platform that can orchestrate your entire infrastructure from within.
+But, at the same time, Postgres has been evolving. Yes, it’s still a database at heart. But with extensions like pgvector for AI workloads and [pg_cron](https://neon.com/blog/how-to-fix-missing-table-errors-in-pg_cron) for scheduling, plus native features like [event triggers](https://neon.com/postgresql/triggers/event-trigger), LISTEN/NOTIFY, and transactional DDL, it has become something more – a platform that can orchestrate your entire infrastructure from within.
 
 **The key insight? Schema changes in Postgres aren’t just DDL statements; they’re events.** And unlike most databases, Postgres treats DDL as first-class transactions, making these events reliable, observable, and actionable. When you CREATE TABLE or ALTER COLUMN, Postgres queues notifications and delivers them immediately after the transaction commits. No polling, no lag, no missed changes.
 

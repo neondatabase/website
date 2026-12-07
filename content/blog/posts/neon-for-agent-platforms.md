@@ -85,4 +85,4 @@ npm run neon:list-projects
 
 We built this because our largest agent platform customers kept solving the same control-plane problems independently. Now that it's open, we'd love your input. Try the skill, run the scripts, and open an issue or PR if something's missing from your workflow.
 
-Get started: [neon-for-agent-platforms repo](https://github.com/neondatabase/neon-for-agent-platforms) · [neon-postgres skill](https://github.com/neondatabase/agent-skills) · [Neon docs](https://neon.com/docs/introduction). If you're building an agent platform on Neon and want to talk architecture, reach out. We're happy to pair on it.
+Get started: [neon-for-agent-platforms repo](https://github.com/neondatabase/neon-for-agent-platforms) · [neon-postgres skill](https://github.com/neondatabase/agent-skills) · [Neon docs](https://neon.com/docs). If you're building an agent platform on Neon and want to talk architecture, reach out. We're happy to pair on it.

@@ -303,4 +303,4 @@ For Atlas, each preview therefore contains:
 
 ## Run Atlas and start building
 
-Try the [live demo](https://with-tanstack-ai-starter-full-backend.vercel.app) or clone the [Atlas example](https://github.com/neondatabase/examples/tree/main/with-tanstack-ai-starter-full-backend) and connect it to your own Neon project. You can also check out our [getting started docs](https://neon.com/docs/introduction) or start experimenting with your agent. [We’re in Discord](https://neon.com/discord) if you have any questions!
+Try the [live demo](https://with-tanstack-ai-starter-full-backend.vercel.app) or clone the [Atlas example](https://github.com/neondatabase/examples/tree/main/with-tanstack-ai-starter-full-backend) and connect it to your own Neon project. You can also check out our [getting started docs](https://neon.com/docs) or start experimenting with your agent. [We’re in Discord](https://neon.com/discord) if you have any questions!

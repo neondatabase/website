@@ -181,6 +181,6 @@ Just describe what you want to achieve, and Agent will take care of the rest.
 
 ---
 
-_Under the hood, Replit Agent creates Postgres databases via_ [Neon](https://neon.tech/home)_._
+_Under the hood, Replit Agent creates Postgres databases via_ [Neon](https://neon.com/)_._
 
-_Explore why Neon is a great database backed for AI Agents_ [here](https://neon.tech/use-cases/ai-agents)_, and_ [reach out to the team](https://neon.tech/contact-sales) _if you’d like to learn more._
+_Explore why Neon is a great database backed for AI Agents_ [here](https://neon.com/use-cases/ai-agents)_, and_ [reach out to the team](https://neon.com/contact-sales) _if you’d like to learn more._

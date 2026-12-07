@@ -50,11 +50,11 @@ This launch is part of Netlify’s [Agent Week](https://www.netlify.com/blog/age
 
 AI agents are reshaping how developers build, but great ideas need more than just a model and an API. Just like developers, agents need a great experience. They need fast infrastructure, global hosting, serverless functions, and of course a database.
 
-That’s what the concept of [Agent Experience](https://www.netlify.com/agent-experience/) _(_ or AX) is all about: building an environment that works not just for the humans writing the code, but also for the AI agents interacting with the infrastructure itself – and this is the thinking behind Netlify DB. Agents need databases, but not just any database – they need something that is fast, ephemeral, scalable, and programmatically accessible. [Neon](https://neon.tech/home) checks those boxes, being a perfect fit to power Netlify DB under the hood.
+That’s what the concept of [Agent Experience](https://www.netlify.com/agent-experience/) _(_ or AX) is all about: building an environment that works not just for the humans writing the code, but also for the AI agents interacting with the infrastructure itself – and this is the thinking behind Netlify DB. Agents need databases, but not just any database – they need something that is fast, ephemeral, scalable, and programmatically accessible. [Neon](https://neon.com/) checks those boxes, being a perfect fit to power Netlify DB under the hood.
 
 ## Why Neon For Agents
 
-**Fast provisioning.** Traditional Postgres services can take minutes to spin up a new instance, and that might be fine when a human is cooking – but AI agents generate code and deploy in seconds. With Neon, [databases are ready almost instantly](https://neon.tech/instant-postgres), which makes real-time provisioning viable even at scale.
+**Fast provisioning.** Traditional Postgres services can take minutes to spin up a new instance, and that might be fine when a human is cooking – but AI agents generate code and deploy in seconds. With Neon, [databases are ready almost instantly](https://neon.com/faqs/databases-instantly-spin-up-postgres-instance), which makes real-time provisioning viable even at scale.
 
 **Scale to zero.** Most often than not, AI agents create short-lived databases. In most platforms, that would lead to an explosion in idle resources and cost – but in Neon, unused databases automatically scale to zero.
 

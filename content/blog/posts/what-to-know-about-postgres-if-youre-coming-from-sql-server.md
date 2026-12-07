@@ -56,9 +56,9 @@ So if this is you, **what do you need to know about Postgres if you’re most fa
 
 Similarly, Postgres and SQL Server speak the same language—SQL—but with different dialects. SQL Server speaks [T-SQL](https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver16) (Transact-SQL), Microsoft’s proprietary extension to SQL that adds procedural programming elements like variables, flow control, and exception handling.
 
-Postgres, on the other hand, uses [PL/pgSQL](https://neon.tech/postgresql/postgresql-plpgsql/introduction-to-postgresql-stored-procedures) (Procedural Language/PostgreSQL), a procedural language that extends standard SQL by adding control structures, complex calculations, and custom data types.
+Postgres, on the other hand, uses [PL/pgSQL](https://neon.com/postgresql/plpgsql/introduction-to-postgresql-stored-procedures) (Procedural Language/PostgreSQL), a procedural language that extends standard SQL by adding control structures, complex calculations, and custom data types.
 
-This means that while both are SQL at heart, they each have their quirks and conventions. We will set up two databases, one on the SQL server and one on [Neon](https://neon.tech/home) with Postgres, and see some of the differences between the two.
+This means that while both are SQL at heart, they each have their quirks and conventions. We will set up two databases, one on the SQL server and one on [Neon](https://neon.com/) with Postgres, and see some of the differences between the two.
 
 <Admonition type="note" title="About Neon">
 *Neon is a serverless Postgres platform that’s available in Azure as a* [Native Integration](https://neon.com/blog/neon-is-now-available-as-an-azure-native-integration)*. It also has a Free Plan—you can get a Postgres database running in seconds.*
@@ -190,7 +190,7 @@ CREATE TABLE Products (
 );
 ```
 
-However, after Postgres 10, [IDENTITY](https://neon.tech/postgresql/postgresql-tutorial/postgresql-identity-column) was introduced, so you can continue using that if necessary (though SERIAL is idiomatic in Postgres):
+However, after Postgres 10, [IDENTITY](https://neon.com/postgresql/tutorial/identity-column) was introduced, so you can continue using that if necessary (though SERIAL is idiomatic in Postgres):
 
 ```sql
 -- New IDENTITY (PostgreSQL 10+)
@@ -356,7 +356,7 @@ This manifests in different ways. First, in how features are developed and rolle
 
 Postgres, by contrast, evolves through community consensus and contribution. For instance, here are [Neon developers’ contributions to Postgres 17](https://neon.com/blog/top-3-features-in-postgres-17). Features might start as extensions before being incorporated into core, and different distributions might support different feature sets. For instance, the popular [uuid-ossp](https://www.postgresql.org/docs/current/uuid-ossp.html) module for UUID generation isn’t part of the core installation–you’ll need to explicitly enable it with CREATE EXTENSION. This modularity is both a strength and a complexity you’ll need to navigate.
 
-This community-driven nature extends to tooling as well. Where [SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/sql-server-management-studio-ssms?view=sql-server-ver16) (SSMS) is the de facto standard for SQL Server development, Postgres users choose between pgAdmin, DBeaver, DataGrip, and dozens of other tools (such as [Neon](https://neon.tech/home)). Each has its strengths and user communities. The same goes for monitoring, backup solutions, and other operational tools–you’re not locked into a single vendor’s ecosystem.
+This community-driven nature extends to tooling as well. Where [SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/sql-server-management-studio-ssms?view=sql-server-ver16) (SSMS) is the de facto standard for SQL Server development, Postgres users choose between pgAdmin, DBeaver, DataGrip, and dozens of other tools (such as [Neon](https://neon.com/)). Each has its strengths and user communities. The same goes for monitoring, backup solutions, and other operational tools–you’re not locked into a single vendor’s ecosystem.
 
 Even the way you think about database hosting changes. SQL Server’s licensing model pushes you toward specific deployment patterns–you carefully plan your core counts and instance placements to optimize licensing costs. With Postgres, you can experiment with different hosting models, from self-hosted to managed services like Neon or Amazon RDS, each with its own community-developed best practices and optimization techniques.
 
@@ -386,7 +386,7 @@ There are a ton of good reasons to stay with SQL Server. The Microsoft ecosystem
 
 However, there are also _great_ reasons to move to Postgres. The rapid pace of community innovation means you’re often getting cutting-edge features years before they appear in commercial databases, and the freedom to choose your tools, hosting, and extensions gives you unprecedented flexibility in building your stack. The vibrant community means you’re never solving problems alone.
 
-Ultimately, that choice is yours. But if you’re curious, check out [Neon](https://neon.tech/home)—it’s the fastest way to get a Postgres database up and running.
+Ultimately, that choice is yours. But if you’re curious, check out [Neon](https://neon.com/)—it’s the fastest way to get a Postgres database up and running.
 
 ---
 

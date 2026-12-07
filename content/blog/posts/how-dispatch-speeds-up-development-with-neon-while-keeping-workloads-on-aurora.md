@@ -88,7 +88,7 @@ This scheduled sync gives them an up-to-date snapshot of their data, which is th
 
 ### Neon branches for each environment
 
-Neon’s [branching model](https://neon.tech/flow) allows Dispatch to create isolated environments for testing without having to manually “copy” large datasets into new instances. Developers or QA team members can quickly spin up a new environment by running a simple command with their internal tooling. This environment includes a safe, sanitized, subset of data and is available immediately.
+Neon’s [branching model](https://neon.com/branching) allows Dispatch to create isolated environments for testing without having to manually “copy” large datasets into new instances. Developers or QA team members can quickly spin up a new environment by running a simple command with their internal tooling. This environment includes a safe, sanitized, subset of data and is available immediately.
 
 These branches are isolated—any changes or destructive tests are confined to the branch. For instance, feature teams that need access to real-world data for A/B testing or debugging can easily create a branch and conduct tests without worrying about affecting any other environments.
 
@@ -105,7 +105,3 @@ In addition to their primary workflow, Dispatch uses Neon’s [read replicas](ht
 ## If you’re running Postgres in AWS, give Neon a try
 
 **It may not be the right time to move your workload off your current database, but you can still benefit from Neon’s DX for your dev/test environments.** If you haven’t used Neon before, [start by creating a free account](https://console.neon.tech/signup) and spin up a few branches.
-
-<Admonition type="tip" title="Neon vs Aurora: FAQ">
-If you're looking for a detailed comparison of Neon vs Aurora Serverless v2, check out [neon.tech/aurora](https://neon.tech/aurora).
-</Admonition>

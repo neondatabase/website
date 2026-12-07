@@ -95,7 +95,7 @@ Replit already lets users preview and roll back to any version of their app – 
 We’re convinced branching will become the default way of interacting with databases – not just because it’s faster or cheaper but because it fundamentally reshapes the relationship between developers, agents, and the database. It creates a new mindset – one where iteration is constant, rollback is instant, and the boundary between code and data begins to disappear.
 
 <Admonition type="note" title="Explore the workflow">
-If you’re ready to get started experimenting with branching, [check out our new page](https://neon.com/flow). We break down real-world branching architectures and the core concepts behind them. Try it with your [Neon Free account](https://console.neon.tech/signup).
+If you’re ready to get started experimenting with branching, [check out our new page](https://neon.com/branching). We break down real-world branching architectures and the core concepts behind them. Try it with your [Neon Free account](https://console.neon.tech/signup).
 </Admonition>
 
 <video autoPlay muted loop controls width="1560" height="1080">

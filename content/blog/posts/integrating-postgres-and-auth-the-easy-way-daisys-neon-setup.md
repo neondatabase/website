@@ -67,7 +67,7 @@ When they first came across Neon, they adopted it almost immediately. Setup was 
 
 Authentication was one of the trickiest parts of Daisy’s early setup. Each new app needed to manage user signups, sessions, and permissions, but rebuilding that flow for every release would become unmanageable. So Daisy wanted a single authentication system that could cover every app in their ecosystem without extra services or synchronization.
 
-That’s where [Neon Auth](https://neon.com/docs/neon-auth/overview) comes in. It lets Neon developers manage users and sessions within the same database that stores their application data, avoiding them to setup a separate auth database or API proxy and simplifying their setup.
+That’s where [Neon Auth](https://neon.com/docs/auth/overview) comes in. It lets Neon developers manage users and sessions within the same database that stores their application data, avoiding them to setup a separate auth database or API proxy and simplifying their setup.
 
 <blockquote>
 <p><strong>“Neon Auth was already part of our database, so it just made sense. It speeds things up and keeps everything in one place” </strong> <em>(Gabriel Tumlos, Founder of <a href="https://daisy.so/">Daisy</a>)</em></p>
@@ -87,6 +87,6 @@ Here’s what that looks like in practice for them:
 
 ## Wrap Up
 
-Daisy’s setup is simple and effective – one database, one auth layer, and a smooth backend that allows them to keep their rhythm of steady releases. Try a similar setup for your own app with the [Neon Free Plan](https://console.neon.tech/signup), and don’t forget to explore [Neon Auth](https://neon.com/docs/neon-auth/overview).
+Daisy’s setup is simple and effective – one database, one auth layer, and a smooth backend that allows them to keep their rhythm of steady releases. Try a similar setup for your own app with the [Neon Free Plan](https://console.neon.tech/signup), and don’t forget to explore [Neon Auth](https://neon.com/docs/auth/overview).
 
 **A big thank-you to Daisy for sharing their stack with us. Explore their platform:** [[https://app.daisy.so/](https://app.daisy.so/)](https://app.daisy.so/)

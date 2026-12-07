@@ -63,7 +63,7 @@ After trying out Neon, the team at Cedalio much preferred Neon’s intuitive API
 
 ## Adopting database branching workflows via GitHub Actions and Fly.io
 
-Cedalio **[uses Neon branches to automate the setup of isolated environments for each PR](https://neon.tech/flow): when a developer creates a PR, GitHub Actions trigger the creation of a new database branch in Neon and deploy a corresponding application instance on Fly.io.** This isolated setup allows the Cedalio engineers to test changes without affecting the production database and without doing any manual work.
+Cedalio **[uses Neon branches to automate the setup of isolated environments for each PR](https://neon.com/branching): when a developer creates a PR, GitHub Actions trigger the creation of a new database branch in Neon and deploy a corresponding application instance on Fly.io.** This isolated setup allows the Cedalio engineers to test changes without affecting the production database and without doing any manual work.
 
 Once the PR is approved and merged, GitHub Actions automates the deployment of changes to the production environment and cleans up the temporary database branch and application instance. This workflow accelerates the development cycle while reducing manual steps.
 
@@ -100,4 +100,4 @@ By persisting WAL operations and database checkpoints in decentralized storage, 
 
 ## Wrap up
 
-If you want to learn more about Cedalio, you can book yourself some time with the team [here](https://calendly.com/lucianareznik/30min?month=2024-05). And if you’re also on the hunt for a developer-friendly Postgres, [give Neon a go](https://console.neon.tech/signup) — you can get started with our [free tier,](https://neon.tech/pricing) and take it from there as you scale.
+If you want to learn more about Cedalio, you can book yourself some time with the team [here](https://calendly.com/lucianareznik/30min?month=2024-05). And if you’re also on the hunt for a developer-friendly Postgres, [give Neon a go](https://console.neon.tech/signup) — you can get started with our [free tier,](https://neon.com/pricing) and take it from there as you scale.

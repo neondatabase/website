@@ -45,7 +45,7 @@ Postgres 17 is out today, and we’re here for it. In keeping with our [version 
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/screenshot-2024-09-26-at-62709percente2percent80percentafam-1-856x1024-81f5f76a.png)
 
-**Step 3:** That’s it. Your Postgres 17 database is already up and running. You can start querying directly from the [Neon SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor) or [connecting with psql.](https://neon.com/docs/connect/query-with-psql-editor)
+**Step 3:** That’s it. Your Postgres 17 database is already up and running. You can start querying directly from the [Neon SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor) or [connecting with psql.](https://neon.com/docs/connect/query-with-psql-editor)
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/ad4nxcctdsltbzsajw4mvcnjo7q0d4r3ilk2c2sxtdlg72aduyru8ih2d73pszinbkw9jddtg2dqospl07q615ndokpxwiw53zjf6ogxaafkuc8iwwrin7hn1bctossro-2yoevpkk5ruf8h6vmqcvmraa-8778685f.png)
 

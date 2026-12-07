@@ -206,7 +206,7 @@ So, what’s a DBA to do?
 
 ## Use Database Branching
 
-[Database branching](https://neon.com/docs/guides/branching-intro) allows you to create isolated copies of your database that share the same underlying storage but can evolve independently. Instead of version-controlling your seed files, you control your entire database.
+[Database branching](https://neon.com/docs/concepts/branch-your-backend) allows you to create isolated copies of your database that share the same underlying storage but can evolve independently. Instead of version-controlling your seed files, you control your entire database.
 
 Database branching isn’t one-size-fits-all. You’ve got two main flavors: branches with data and schema-only branches. Each serves different purposes and comes with its own trade-offs.
 

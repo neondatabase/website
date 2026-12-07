@@ -84,7 +84,7 @@ What might these edge cases be?
 
 Without proper isolation strategies, even a well-behaved tenant following its normal business processes can become an unintentional “noisy neighbor” during peak activity periods. The challenge for database architects is to design systems that can accommodate these varying workload patterns without allowing any single tenant to disrupt service quality for others.
 
-[Or just use Neon.](https://neon.tech/use-cases/database-per-tenant)
+[Or just use Neon.](https://neon.com/use-cases/database-per-tenant)
 
 ## How to Deal With Noisy Neighbors (if You Stick to AWS RDS)
 
@@ -132,7 +132,7 @@ Neon flips the model. It gives you database-per-tenant isolation without the RDS
 
 ### Project-per-tenant isolation
 
-With Neon, you create a [separate project for each tenant](https://neon.com/docs/use-cases/database-per-user#setting-up-neon-for-database-per-user), which maps to a logically isolated Postgres environment. Each project has its own compute and endpoint, so tenant workloads never bleed into each other.
+With Neon, you create a [separate project for each tenant](https://neon.com/use-cases#setting-up-neon-for-database-per-user), which maps to a logically isolated Postgres environment. Each project has its own compute and endpoint, so tenant workloads never bleed into each other.
 
 ### Decoupled compute and storage
 
@@ -149,7 +149,7 @@ Because compute and storage are decoupled:
 
 - Compute can [scale to zero](https://neon.com/docs/introduction/scale-to-zero) when idle—ideal for long-tail tenants or bursty workloads.
 - You only pay for what you use. A database that gets queried once a day costs a fraction of what it would on RDS.
-- There’s [no overprovisioning](https://neon.tech/use-cases/serverless-apps)—Neon automatically scales up under load, then scales back down.
+- There’s [no overprovisioning](https://neon.com/use-cases/bursty-workloads)—Neon automatically scales up under load, then scales back down.
 
 This makes the database-per-tenant model financially viable, even for low-tier plans.
 

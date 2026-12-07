@@ -73,7 +73,7 @@ From a user’s perspective, the process is straightforward and requires minimal
 - Once a need for scaling is detected, Neon dynamically adjusts the compute resources, which become available almost instantly. When demand diminishes, resources are scaled down.
 - This elastic scaling happens with zero downtime. Applications remain accessible, and database operations continue without interruption.
 
-Users can set [autoscaling limits](https://neon.com/docs/manage/endpoints#compute-size-and-autoscaling-configuration) to control how aggressively or conservatively resources are scaled.
+Users can set [autoscaling limits](https://neon.com/docs/manage/computes#compute-size-and-autoscaling-configuration) to control how aggressively or conservatively resources are scaled.
 
 ## Give it a try
 
@@ -82,6 +82,6 @@ Users can set [autoscaling limits](https://neon.com/docs/manage/endpoints#comput
 <cite>Pieralberto Colombo, CTO at Recrowd</cite>
 </blockquote>
 
-If you also have variable traffic, [request a Neon Enterprise trial](https://neon.tech/enterprise#request-trial) and experiment with autoscaling completely for free for 30 days.
+If you also have variable traffic, [request a Neon Enterprise trial](https://neon.com/product/lakebase#request-trial) and experiment with autoscaling completely for free for 30 days.
 
 Best of luck to Recrowd as they venture into new territories and continue to disrupt the real estate investment space!

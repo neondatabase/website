@@ -40,7 +40,7 @@ seo:
 We’ve moved the functionality previously known as Neon RLS / Neon Authorize into the Neon Data API. You can [read more about the Data API here](https://neon.com/docs/data-api/get-started) and start using it in your projects today.
 </Admonition>
 
-[Postgres Row-Level Security](https://neon.tech/postgresql/postgresql-administration/postgresql-row-level-security) is notoriously difficult to comprehend and use. The policy access model for a `todos` table in a Todo List app can be declared as per the following table:
+[Postgres Row-Level Security](https://neon.com/postgresql/administration/row-level-security) is notoriously difficult to comprehend and use. The policy access model for a `todos` table in a Todo List app can be declared as per the following table:
 
 | Operation | Using<br />(applies to data being returned) | Wich Check<br />(applies to data being written) |
 | --------- | ------------------------------------------- | ----------------------------------------------- |

@@ -746,7 +746,7 @@ Stop treating your prompts like throwaway strings. Build them like software, tes
 
 ---
 
-_Neon is the serverless Postgres database [used by Replit Agent and Create.xyz](https://neon.com/blog/provision-postgres-neon-api) to provision databases when building apps. It also works like a charm with Cursor and Windsurf [via its MCP Server](https://neon.tech/guides/cursor-mcp-neon)._
+_Neon is the serverless Postgres database [used by Replit Agent and Create.xyz](https://neon.com/blog/provision-postgres-neon-api) to provision databases when building apps. It also works like a charm with Cursor and Windsurf [via its MCP Server](https://neon.com/guides/cursor-mcp-neon)._
 
 <Admonition type="note" title="Try Neon - $100 on us">
 If you haven't tried Neon yet, [sign up via this link](https://fyi.neon.tech/credits) and get $100 in credits.

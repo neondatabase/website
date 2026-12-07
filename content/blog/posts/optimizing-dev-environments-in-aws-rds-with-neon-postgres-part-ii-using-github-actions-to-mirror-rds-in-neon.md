@@ -45,7 +45,7 @@ But if you’re already in production on RDS, migrating a live database is painf
 
 A Neon Twin is a synchronized copy of your RDS production database in Neon, created and maintained using a GitHub Action. This action automatically runs a nightly pg_dump of your RDS database and restores it to Neon, ensuring your development environment stays up-to-date.
 
-With a Neon Twin in place, developers can quickly start building, testing, and taking advantage of Neon’s [rapid development features](https://neon.com/docs/get-started-with-neon/why-neon), such as instant database provisioning, branching, and automated scaling, without disrupting the production or staging environments.
+With a Neon Twin in place, developers can quickly start building, testing, and taking advantage of Neon’s [rapid development features](https://neon.com/docs/get-started/why-neon), such as instant database provisioning, branching, and automated scaling, without disrupting the production or staging environments.
 
 ## Prerequisites
 
@@ -87,7 +87,7 @@ If your production database connection requires an SSL certificate, [you might f
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/neon-twin-environments-1024x576-98308e91.jpg)
 
-If you’re new to Neon, the first step is to [sign up](https://console.neon.tech/signup) and follow our [getting started guide](https://neon.com/docs/get-started-with-neon/signing-up) to create your initial project. During the onboarding, you’ll be introduced to these key Neon terms:
+If you’re new to Neon, the first step is to [sign up](https://console.neon.tech/signup) and follow our [getting started guide](https://neon.com/docs/get-started/signing-up) to create your initial project. During the onboarding, you’ll be introduced to these key Neon terms:
 
 - **Project:** The top-level container for your Neon databases—the logical equivalent to an “instance” in RDS.
 - **Branch:** A versioned copy of your database environment. Each Neon project can have multiple branches, as we will see later.
@@ -185,9 +185,9 @@ If the workflow completes without errors, your new Neon Twin will be ready for u
 
 To check if everything went well, head over to the Neon console and go to **Tables** in the left-hand sidebar. If you see the same table schema and data as your RDS database, the pg_dump/restore operation was successful.
 
-## Use the [Twin Thing app](https://neon.tech/dev-for-rds) to build your workflow
+## Use the Twin Thing app to build your workflow
 
-We’ve built a tool specifically designed to assist with the creation of Github Actions. We’re calling it `Twin Thing`. [Check it out](https://neon.tech/dev-for-rds).
+We’ve built a tool specifically designed to assist with the creation of Github Actions. We’re calling it `Twin Thing`. Check it out.
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-10-02-at-65644percente2percent80percentafpm-1024x981-b7abdba3.png)
 

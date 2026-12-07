@@ -96,4 +96,4 @@ The new Microsoft Postgres VSCode extension makes it easier to explore, understa
 
 ---
 
-[Neon](https://neon.tech/home) _is a serverless Postgres platform with instant provisioning, branching, and autoscaling._ [Get started on our free plan](https://console.neon.tech/signup) _and spin up a fully configured Postgres instance in seconds._
+[Neon](https://neon.com/) _is a serverless Postgres platform with instant provisioning, branching, and autoscaling._ [Get started on our free plan](https://console.neon.tech/signup) _and spin up a fully configured Postgres instance in seconds._

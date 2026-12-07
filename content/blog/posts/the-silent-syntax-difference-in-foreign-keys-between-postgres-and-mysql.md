@@ -180,5 +180,5 @@ If you are planning to move from MySQL to Postgres:
 2. Test rigorously!
 
 <blockquote>
-<p>If you’re looking for a developer-friendly Postgres with database branching, check out <a href="https://neon.tech/">Neon</a>.<a href="https://console.neon.tech/signup"> It’s free to get started</a>!</p>
+<p>If you’re looking for a developer-friendly Postgres with database branching, check out <a href="https://neon.com/">Neon</a>.<a href="https://console.neon.tech/signup"> It’s free to get started</a>!</p>
 </blockquote>

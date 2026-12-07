@@ -117,7 +117,7 @@ Lastly, it’s worth mentioning that enabling **Multi-AZ doubles your production
 
 ## The advantages of Neon’s approach: A Postgres architecture with built-in protection
 
-[Neon](https://neon.tech/home) **is a managed Postgres service that takes a fundamentally different approach to high availability (HA) and point-in-time recovery (PITR).** It’s a great alternative to alleviate the shortcomings of RDS’s capabilities for large databases.
+[Neon](https://neon.com/) **is a managed Postgres service that takes a fundamentally different approach to high availability (HA) and point-in-time recovery (PITR).** It’s a great alternative to alleviate the shortcomings of RDS’s capabilities for large databases.
 
 Instead of relying on full-size replicas for HA or multi-hour WAL replays for PITR, Neon [separates storage and compute](https://neon.com/docs/introduction/serverless) and uses an [innovative log-structured storage system.](https://neon.com/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal) This architecture enables:
 
@@ -147,7 +147,7 @@ Neon offers a much faster alternative than the traditional “backup and restore
 #### Benefits of Neon’s approach vs AWS RDS for large databases
 
 - **Fastest possible PITR**. Since the old state already exists in Neon’s storage, there’s no need to copy or replay data.
-- **Safer recovery.** Teams can verify data before committing to a full rollback via [time-travel queries](https://neon.com/docs/guides/time-travel-assist).
+- **Safer recovery.** Teams can verify data before committing to a full rollback via [time-travel queries](https://neon.com/docs/postgres/backup-restore/time-travel-assist).
 
 ## Neon’s multi-AZ availability
 
@@ -174,4 +174,4 @@ Neon eliminates the need for full-size replicas by ensuring high availability at
 
 ## Using AWS RDS? Explore Neon
 
-[Sign up for Neon today and get $100 in credits](https://fyi.neon.tech/credits). Take advantage of this offer to upgrade to the Scale plan, load dummy data, and test restores. Once you’re ready to set up a proper PoC, [contact us](https://neon.tech/contact-sales)—our team of Postgres experts will help you get started and assist with your evaluation.
+[Sign up for Neon today and get $100 in credits](https://fyi.neon.tech/credits). Take advantage of this offer to upgrade to the Scale plan, load dummy data, and test restores. Once you’re ready to set up a proper PoC, [contact us](https://neon.com/contact-sales)—our team of Postgres experts will help you get started and assist with your evaluation.

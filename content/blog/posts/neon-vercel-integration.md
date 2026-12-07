@@ -37,7 +37,7 @@ We’re thrilled to announce the release of the [Neon integration for Vercel](ht
 
 The integration allows you to connect a Neon Postgres database to a Vercel project and create a [database branch](https://neon.com/docs/introduction/branching) for every Preview Deployment.
 
-To get started with the integration, check out [the documentation guide](https://neon.com/docs/guides/vercel/).
+To get started with the integration, check out [the documentation guide](https://neon.com/docs/guides/vercel-overview).
 
 ## Database branching with Vercel Preview Deployments
 

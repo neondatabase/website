@@ -175,7 +175,7 @@ Our docs include an example of [how to use GitHub Actions to create an anonymize
 
 Cloning production environments has always been a pain, especially when sensitive data is involved. But by combining Neon’s branching architecture and&nbsp; the PostgreSQL Anonymizer extension it’s much easier to create safe, production-like environments. Just branch from production, anonymize once, reuse everywhere.
 
-To get started, [sign up to Neon](https://console.neon.tech/signup) and follow [this guide](https://neon.com/docs/workflows/data-anonymization). If you have any questions on how to integrate anonymized branching workflows into your environment, [reach out to our team.](https://neon.tech/contact-sales)
+To get started, [sign up to Neon](https://console.neon.tech/signup) and follow [this guide](https://neon.com/docs/workflows/data-anonymization). If you have any questions on how to integrate anonymized branching workflows into your environment, [reach out to our team.](https://neon.com/contact-sales)
 
 <Admonition type="tip" title="Get $100 in credits">
 If you sign up [via this link](https://fyi.neon.tech/credits), your first $100 are on us!

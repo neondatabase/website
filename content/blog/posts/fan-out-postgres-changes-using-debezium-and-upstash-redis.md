@@ -93,7 +93,7 @@ Debezium tracks its progress through the WAL by storing its current WAL offset. 
 
 ## Get Started with Neon and Logical Replication
 
-To start using Debezium with Neon’s serverless Postgres, [sign up for Neon](https://neon.com/docs/get-started-with-neon/signing-up) and create a project.
+To start using Debezium with Neon’s serverless Postgres, [sign up for Neon](https://neon.com/docs/get-started/signing-up) and create a project.
 
 ![Neon's create project UI.](https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/createfirstproject-1024x576-e8c8eccb.jpeg)
 
