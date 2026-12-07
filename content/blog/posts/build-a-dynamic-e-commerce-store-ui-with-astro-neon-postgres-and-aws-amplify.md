@@ -22,9 +22,7 @@ seo:
   title: >-
     Build a Dynamic E-Commerce Store UI with Astro, Neon Postgres, and AWS
     Amplify - Neon
-  description: >-
-    A step-by-step guide to building an e-commerce store UI in Astro and
-    Postgres
+  description: 'Build an e-commerce store UI with Astro and Neon Postgres: query products over HTTP with the Neon serverless driver, use SSR, and deploy on AWS Amplify.'
   keywords: []
   noindex: false
   ogTitle: >-

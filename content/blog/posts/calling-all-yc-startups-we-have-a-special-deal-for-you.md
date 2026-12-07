@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Calling all YC startups: we have a special deal for you - Neon'
-  description: '$100k /year worth of credits. Plus, we’ll match any competitor’s offer'
+  description: 'Y Combinator startups can claim $100k in Neon credits for their first year, and Neon will match a better competitor offer. How to apply and why to branch.'
   keywords: []
   noindex: false
   ogTitle: 'Calling all YC startups: we have a special deal for you - Neon'

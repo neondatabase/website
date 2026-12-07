@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Why You Want a Database That Scales to Zero - Neon
-  description: 'Ignore the haters, scale-to-zero DBs are better for everyone.'
+  description: 'Why scale to zero suits production Postgres: Neon suspends idle compute and wakes it in about 500 ms, cutting costs for dev, internal, and tenant apps.'
   keywords: []
   noindex: false
   ogTitle: Why You Want a Database That Scales to Zero - Neon

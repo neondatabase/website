@@ -23,15 +23,11 @@ cover:
 isFeatured: false
 seo:
   title: Understanding the new JSON capabilities in Postgres 16 - Neon
-  description: >-
-    Learn about the latest new features introduced in Postgres 16 for working
-    with JSON data
+  description: 'Postgres 16 adds the SQL/JSON functions JSON_ARRAY() and JSON_ARRAYAGG() and the IS JSON predicate. SQL examples of each that you can run on Neon.'
   keywords: []
   noindex: false
   ogTitle: Understanding the new JSON capabilities in Postgres 16 - Neon
-  ogDescription: >-
-    Learn about the latest new features introduced in Postgres 16 for working
-    with JSON data
+  ogDescription: 'Postgres 16 adds the SQL/JSON functions JSON_ARRAY() and JSON_ARRAYAGG() and the IS JSON predicate. SQL examples of each that you can run on Neon.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/json-features-pg-16/social.png
 ---

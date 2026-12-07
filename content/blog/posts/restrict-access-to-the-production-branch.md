@@ -23,15 +23,11 @@ cover:
 isFeatured: false
 seo:
   title: Restrict access to the production branch - Neon
-  description: >-
-    You can now protect your critical Neon branches (e.g. production) so they
-    can’t be accessed by unauthorized devs or deleted by accident.
+  description: 'Neon protected branches can''t be deleted or reset, and with IP Allow only allowlisted IPs can connect. How to protect production branches on the Scale plan.'
   keywords: []
   noindex: false
   ogTitle: Restrict access to the production branch - Neon
-  ogDescription: >-
-    You can now protect your critical Neon branches (e.g. production) so they
-    can’t be accessed by unauthorized devs or deleted by accident.
+  ogDescription: 'Neon protected branches can''t be deleted or reset, and with IP Allow only allowlisted IPs can connect. How to protect production branches on the Scale plan.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/restrict-access-to-the-production-branch/social.png
 ---

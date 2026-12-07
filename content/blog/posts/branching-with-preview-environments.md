@@ -27,17 +27,13 @@ seo:
   title: >-
     A database for every preview environment using Neon, GitHub Actions, and
     Vercel - Neon
-  description: >-
-    Learn how to create a Neon branch for every preview environment using Neon,
-    GitHub Actions, and Vercel.
+  description: 'Create a Neon branch for every Vercel preview deployment with GitHub Actions: branch on pull request, run Prisma migrations, and delete it on merge.'
   keywords: []
   noindex: false
   ogTitle: >-
     A database for every preview environment using Neon, GitHub Actions, and
     Vercel - Neon
-  ogDescription: >-
-    Learn how to create a Neon branch for every preview environment using Neon,
-    GitHub Actions, and Vercel.
+  ogDescription: 'Create a Neon branch for every Vercel preview deployment with GitHub Actions: branch on pull request, run Prisma migrations, and delete it on merge.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/social.png
 ---

@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Speed up your global queries with caching for Serverless Postgres - Neon
-  description: Introducing the PolyScale Integration
+  description: 'The Neon PolyScale integration caches Postgres queries on a global edge network for low-latency reads, with no code changes, set up from the Neon Console.'
   keywords: []
   noindex: false
   ogTitle: Speed up your global queries with caching for Serverless Postgres - Neon

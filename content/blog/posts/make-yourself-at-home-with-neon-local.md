@@ -21,11 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: Make Yourself at Home with Neon Local - Neon
-  description: A simpler way to create ephemeral environments with Neon and Docker.
+  description: 'Neon Local is a Docker proxy that creates a Neon branch when your container starts and deletes it when it stops, for ephemeral databases in dev and CI.'
   keywords: []
   noindex: false
   ogTitle: Make Yourself at Home with Neon Local - Neon
-  ogDescription: A simpler way to create ephemeral environments with Neon and Docker.
+  ogDescription: 'Neon Local is a Docker proxy that creates a Neon branch when your container starts and deletes it when it stops, for ephemeral databases in dev and CI.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/make-yourself-at-home-with-neon-local/social.jpg
 ---

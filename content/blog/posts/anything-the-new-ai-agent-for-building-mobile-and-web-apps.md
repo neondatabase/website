@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Anything: The New AI Agent for Building Mobile and Web Apps - Neon'
-  description: >-
-    Powered by Neon, Anything turns prompts into full-stack apps with backend,
-    auth, and database built in.
+  description: 'Anything, formerly Create.xyz, turns one prompt into full-stack iOS, Android, and web apps, with Neon providing the Postgres backend, auth, and storage.'
   keywords: []
   noindex: false
   ogTitle: 'Anything: The New AI Agent for Building Mobile and Web Apps - Neon'
-  ogDescription: >-
-    Powered by Neon, Anything turns prompts into full-stack apps with backend,
-    auth, and database built in.
+  ogDescription: 'Anything, formerly Create.xyz, turns one prompt into full-stack iOS, Android, and web apps, with Neon providing the Postgres backend, auth, and storage.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/social.png
 ---

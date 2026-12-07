@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Semantic search using OpenAI, pg_embedding and Neon - Neon'
-  description: >-
-    Learn how to build semantic search experiences using OpenAI, Neon and
-    pg_embedding
+  description: 'How the YC idea matcher was built with OpenAI embeddings, pg_embedding similarity search in Neon Postgres, and a Next.js edge API. Use pgvector today.'
   keywords: []
   noindex: false
   ogTitle: 'Semantic search using OpenAI, pg_embedding and Neon - Neon'
-  ogDescription: >-
-    Learn how to build semantic search experiences using OpenAI, Neon and
-    pg_embedding
+  ogDescription: 'How the YC idea matcher was built with OpenAI embeddings, pg_embedding similarity search in Neon Postgres, and a Next.js edge API. Use pgvector today.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/semantic-search/social.png'
 ---
 

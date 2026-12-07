@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Bringing Postgres to Bunnyshell with Neon - Neon
-  description: >-
-    Learn how Bunnyshell, an Environments-as-a-Service platform, added support
-    for Neon Postgres.
+  description: 'Bunnyshell shipped a Neon connector so its on-demand and ephemeral environments get production-like Postgres databases, provisioned via Neon branching.'
   keywords: []
   noindex: false
   ogTitle: Bringing Postgres to Bunnyshell with Neon - Neon
-  ogDescription: >-
-    Learn how Bunnyshell, an Environments-as-a-Service platform, added support
-    for Neon Postgres.
+  ogDescription: 'Bunnyshell shipped a Neon connector so its on-demand and ephemeral environments get production-like Postgres databases, provisioned via Neon branching.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/social.png
 ---

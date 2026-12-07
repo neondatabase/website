@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: How to build AI-powered apps using Postgres and DronaHQ - Neon
-  description: A guide to building an AI app with DronaHQ
+  description: 'Build an AI lead management app with DronaHQ, a Neon Postgres database, and the OpenAI connector to write personalized emails sent through Gmail.'
   keywords: []
   noindex: false
   ogTitle: How to build AI-powered apps using Postgres and DronaHQ - Neon

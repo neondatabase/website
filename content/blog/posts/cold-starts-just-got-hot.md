@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Cold starts just got hot - Neon
-  description: How we cut cold start time in half
+  description: 'How Neon cut Postgres compute cold starts from 3-6 seconds to about 500 ms with compute pools, on-demand config application, and networking changes.'
   keywords: []
   noindex: false
   ogTitle: Cold starts just got hot - Neon

@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Query Neon backend logs - Neon
-  description: >-
-    You can now inspect Functions and Object Storage logs via CLI, MCP, API, and
-    Loki
+  description: 'The neon logs CLI command queries Functions and Object Storage logs on a branch, filtered by source, severity, or text. Also in MCP, the API, and Loki.'
   keywords: []
   noindex: false
   ogTitle: Query Neon backend logs - Neon
-  ogDescription: >-
-    You can now inspect Functions and Object Storage logs via CLI, MCP, API, and
-    Loki
+  ogDescription: 'The neon logs CLI command queries Functions and Object Storage logs on a branch, filtered by source, severity, or text. Also in MCP, the API, and Loki.'
   image: null
 ---
 

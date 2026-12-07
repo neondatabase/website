@@ -21,15 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: Just landed in the Neon CLI - Neon
-  description: >-
-    New commands for branch-first workflows, Postgres diagnostics, schema diffs,
-    and a lot more
+  description: 'The Neon CLI is now neon: link, checkout, and env pull for branch-first workflows, plus Postgres diagnostics, neon diff schema diffs, and snapshots.'
   keywords: []
   noindex: false
   ogTitle: Just landed in the Neon CLI - Neon
-  ogDescription: >-
-    New commands for branch-first workflows, Postgres diagnostics, schema diffs,
-    and a lot more
+  ogDescription: 'The Neon CLI is now neon: link, checkout, and env pull for branch-first workflows, plus Postgres diagnostics, neon diff schema diffs, and snapshots.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/just-landed-in-the-neon-cli/neon-just-landed.jpg
 ---

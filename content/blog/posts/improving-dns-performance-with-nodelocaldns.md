@@ -21,7 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: Improving DNS performance with NodeLocalDNS - Neon
-  description: Optimizing tail latencies with DNS caching in our Kubernetes clusters
+  description: 'How Neon rolled out node-local-dns on Kubernetes to cut p99 DNS latency by about 84% and CoreDNS traffic by 97%, plus a kube-proxy race to avoid.'
   keywords: []
   noindex: false
   ogTitle: Improving DNS performance with NodeLocalDNS - Neon

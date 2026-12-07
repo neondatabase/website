@@ -16,7 +16,7 @@ cover:
 isFeatured: true
 seo:
   title: Neon Compute Autoscaling Report - Neon
-  description: A deep-dive into the numbers behind Neon Autoscaling.
+  description: 'Neon''s Compute Autoscaling Report covers the data behind how Neon autoscales Postgres compute. This post links to the full report on neon.com.'
   keywords: []
   noindex: false
   ogTitle: Neon Compute Autoscaling Report - Neon

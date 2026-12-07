@@ -29,17 +29,13 @@ seo:
   title: >-
     Fan-out from Postgres with Change Data Capture using Debezium and Upstash
     Redis - Neon
-  description: >-
-    Learn how to implement Change Data Capture with Neon's serverless Postgres,
-    Debezium, and Upstash Redis
+  description: 'Stream Postgres changes from Neon to Upstash Redis streams with Debezium and logical replication to avoid dual writes, then consume them in Node.js.'
   keywords: []
   noindex: false
   ogTitle: >-
     Fan-out from Postgres with Change Data Capture using Debezium and Upstash
     Redis - Neon
-  ogDescription: >-
-    Learn how to implement Change Data Capture with Neon's serverless Postgres,
-    Debezium, and Upstash Redis
+  ogDescription: 'Stream Postgres changes from Neon to Upstash Redis streams with Debezium and logical replication to avoid dual writes, then consume them in Node.js.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/social.jpg
 ---

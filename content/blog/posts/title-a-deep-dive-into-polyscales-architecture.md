@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: A Deep Dive into PolyScale’s Architecture - Neon
-  description: An in-depth walkthrough of the “magic” behind PolyScale
+  description: 'How PolyScale caches Neon Postgres queries: a proxy at the nearest PoP, ML-set cache TTLs, three-layer Smart Invalidation, and a latency test.'
   keywords: []
   noindex: false
   ogTitle: A Deep Dive into PolyScale’s Architecture - Neon

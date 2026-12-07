@@ -23,10 +23,7 @@ cover:
 isFeatured: false
 seo:
   title: What is a Serverless Database? - Neon
-  description: >-
-    A consistent question we get asked is "What do you mean by Serverless?"
-    Buckle in and we'll take a drive from racks in datacenters to the serverless
-    database platform we've built at Neon.
+  description: 'What a serverless database is, how over-provisioned cloud servers led to serverless, and why Neon built Postgres to scale and branch with no servers to run.'
   keywords: []
   noindex: false
   ogTitle: What is a Serverless Database? - Neon

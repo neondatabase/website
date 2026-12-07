@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Change Data Capture with Neon and Materialize - Neon
-  description: 'Replicate Neon data in real time to build better, faster products'
+  description: 'Set up change data capture from Neon to Materialize with Postgres logical replication: enable it, create a publication, and build real-time views in SQL.'
   keywords: []
   noindex: false
   ogTitle: Change Data Capture with Neon and Materialize - Neon

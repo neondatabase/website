@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Neon Developer Days 1: 6-8 December 2022 - Neon'
-  description: Join us virtually to build better with Serverless Postgres
+  description: 'Announcing Neon Developer Days 1, the first Neon virtual event for developers, held December 6 to 8, 2022, with registration open to learn about Neon.'
   keywords: []
   noindex: false
   ogTitle: 'Neon Developer Days 1: 6-8 December 2022 - Neon'

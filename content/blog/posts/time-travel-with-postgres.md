@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Time Travel with Serverless Postgres - Neon
-  description: Data recovery with database branching
+  description: 'How to recover lost data with Neon point-in-time branching, plus a Python script that binary searches LSNs via the Neon API to find when data was lost.'
   keywords: []
   noindex: false
   ogTitle: Time Travel with Serverless Postgres - Neon

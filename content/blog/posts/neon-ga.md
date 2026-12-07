@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Neon: A New Approach to Database Development - Neon'
-  description: Neon is Generally Available
+  description: 'Neon is generally available after scaling to 700,000+ databases. Why it separates storage and compute for instant branching, autoscaling, and fast PITR.'
   keywords: []
   noindex: false
   ogTitle: 'Neon: A New Approach to Database Development - Neon'

@@ -17,12 +17,12 @@ cover:
 isFeatured: false
 draft: false
 seo:
-  title: 'YYou (And Your Agent) can provision Neon in Vercel CLI'
-  description: The Vercel CLI now lets agents provision a database for your project with a single command from your terminal with 𝚟𝚎𝚛𝚌𝚎𝚕 𝚒𝚗𝚝𝚎𝚐𝚛𝚊𝚝𝚒𝚘𝚗 𝚊𝚍𝚍 𝚗𝚎𝚘𝚗
+  title: 'You (And Your Agent) can provision Neon in Vercel CLI'
+  description: 'Agents can provision a Neon database from the terminal with vercel integration add neon, which adds the integration and retrieves the connection string.'
   keywords: []
   noindex: false
   ogTitle: 'You (And Your Agent) can provision Neon in Vercel CLI'
-  ogDescription: The Vercel CLI now lets agents provision a database for your project with a single command from your terminal with 𝚟𝚎𝚛𝚌𝚎𝚕 𝚒𝚗𝚝𝚎𝚐𝚛𝚊𝚝𝚒𝚘𝚗 𝚊𝚍𝚍 𝚗𝚎𝚘𝚗
+  ogDescription: 'Agents can provision a Neon database from the terminal with vercel integration add neon, which adds the integration and retrieves the connection string.'
 ---
 
 ![Provision Neon from Vercel CLI](https://cdn.neonapi.io/public/images/pages/blog/provision-neon-vercel-cli-marketplace/cover.png)

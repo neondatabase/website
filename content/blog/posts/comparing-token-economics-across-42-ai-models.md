@@ -23,15 +23,11 @@ isFeatured: false
 draft: false
 seo:
   title: Comparing token economics across 42 AI models - Neon
-  description: >-
-    We ran the same workload through all models listed in Neon AI Gateway and
-    compared total costs, accuracy, and time to completion
+  description: 'We ran 100 support tickets through 42 Neon AI Gateway models comparing cost, pass rate, and speed. GPT-5 Nano was cheapest, GPT-5.3 Codex most accurate.'
   keywords: []
   noindex: false
   ogTitle: Comparing token economics across 42 AI models - Neon
-  ogDescription: >-
-    We ran the same workload through all models listed in Neon AI Gateway and
-    compared total costs, accuracy, and time to completion
+  ogDescription: 'We ran 100 support tickets through 42 Neon AI Gateway models comparing cost, pass rate, and speed. GPT-5 Nano was cheapest, GPT-5.3 Codex most accurate.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/comparing-token-economics-across-42-ai-models/social.jpg
 ---

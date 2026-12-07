@@ -25,17 +25,13 @@ seo:
   title: >-
     15,000+ Apps Built Over WhatsApp: Inside QwikBuild’s Neon-Powered
     Architecture - Neon
-  description: >-
-    Qwikbuild provisions one Neon project per app, building scalable apps that
-    you can prompt right from Whatsapp.
+  description: 'How QwikBuild, an AI app builder launched on WhatsApp, gives every generated app its own Neon Postgres project, with scale to zero and branching.'
   keywords: []
   noindex: false
   ogTitle: >-
     15,000+ Apps Built Over WhatsApp: Inside QwikBuild’s Neon-Powered
     Architecture - Neon
-  ogDescription: >-
-    Qwikbuild provisions one Neon project per app, building scalable apps that
-    you can prompt right from Whatsapp.
+  ogDescription: 'How QwikBuild, an AI app builder launched on WhatsApp, gives every generated app its own Neon Postgres project, with scale to zero and branching.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/social.jpg
 ---

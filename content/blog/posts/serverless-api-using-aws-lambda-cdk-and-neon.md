@@ -20,11 +20,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Build a Serverless API using AWS Lambda, CDK, and Neon - Neon'
-  description: 'Learn how to create a Serverless API using AWS Lambda, CDK, and Neon'
+  description: 'Build a serverless REST API with AWS Lambda and CDK in TypeScript that returns products from a Neon Postgres database, using the Neon serverless driver.'
   keywords: []
   noindex: false
   ogTitle: 'Build a Serverless API using AWS Lambda, CDK, and Neon - Neon'
-  ogDescription: 'Learn how to create a Serverless API using AWS Lambda, CDK, and Neon'
+  ogDescription: 'Build a serverless REST API with AWS Lambda and CDK in TypeScript that returns products from a Neon Postgres database, using the Neon serverless driver.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/serverless-api-using-aws-lambda-cdk-and-neon/cover.jpg
 ---

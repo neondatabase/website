@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Export to CSV, JSON and XLSX from the Neon console - Neon'
-  description: 'New features, and new open-source libraries to power them'
+  description: 'The Neon SQL Editor now exports query results to CSV, JSON, and XLSX in the browser, built on two new open-source npm packages, littlezipper and xlsxtable.'
   keywords: []
   noindex: false
   ogTitle: 'Export to CSV, JSON and XLSX from the Neon console - Neon'

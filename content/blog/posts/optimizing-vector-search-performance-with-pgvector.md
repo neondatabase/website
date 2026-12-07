@@ -23,9 +23,7 @@ cover:
 isFeatured: false
 seo:
   title: Optimizing vector search performance with pgvector - Neon
-  description: >-
-    A Guide to Fine-Tuning Parameters for Efficient and Accurate Similarity
-    Searches in Postgres
+  description: 'pgvector benchmarks on GIST-960: when sequential scans stop scaling, and how to tune IVFFlat lists and probes to balance recall and speed in Postgres.'
   keywords: []
   noindex: false
   ogTitle: Optimizing vector search performance with pgvector - Neon

@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Neon at Percona Live 2022 - Neon
-  description: How Neon provides free production-ready Postgres projects with one click
+  description: 'Neon at Percona Live 2022: creating a free cloud Postgres database in seconds, the architecture behind it, and branching, scale-to-zero, and time travel.'
   keywords: []
   noindex: false
   ogTitle: Neon at Percona Live 2022 - Neon

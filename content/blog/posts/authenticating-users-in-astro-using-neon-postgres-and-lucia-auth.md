@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Authenticating users in Astro using Neon Postgres and Lucia Auth - Neon
-  description: >-
-    Step-by-step guide to building user authentication in Astro application with
-    Lucia Auth and Postgres powered by Neon
+  description: 'Build sign up, sign in, and sign out in an Astro app with Lucia Auth, Argon2id password hashing, and a Neon Postgres database, then deploy it to Vercel.'
   keywords: []
   noindex: false
   ogTitle: Authenticating users in Astro using Neon Postgres and Lucia Auth - Neon

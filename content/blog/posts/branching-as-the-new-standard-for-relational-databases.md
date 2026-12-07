@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Branching as the New Standard for Relational Databases - Neon
-  description: >-
-    Modern software needs agile infrastructure, and branching is the missing
-    primitive for relational data.
+  description: 'Why database branching should be standard for Postgres, and how copy-on-write storage, time travel, and API-driven branches serve developers and AI agents.'
   keywords: []
   noindex: false
   ogTitle: Branching as the New Standard for Relational Databases - Neon
-  ogDescription: >-
-    Modern software needs agile infrastructure, and branching is the missing
-    primitive for relational data.
+  ogDescription: 'Why database branching should be standard for Postgres, and how copy-on-write storage, time travel, and API-driven branches serve developers and AI agents.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-new-standard-for-relational-databases/social.jpg
 ---

@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Persistent Structures: Key to 2000x Speedup in Neon''s WAL Indexing - Neon'
-  description: 2000x Speedup in Neon's WAL Indexing
+  description: 'How Neon''s pageserver finds WAL for historical page reads 70x to 2000x faster with a persistent binary search tree from the Rust rpds crate.'
   keywords: []
   noindex: false
   ogTitle: 'Persistent Structures: Key to 2000x Speedup in Neon''s WAL Indexing - Neon'

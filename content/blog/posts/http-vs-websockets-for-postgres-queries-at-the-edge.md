@@ -24,9 +24,7 @@ seo:
   title: >-
     HTTP vs. WebSockets: Which protocol for your Postgres queries at the Edge -
     Neon
-  description: >-
-    A Comparative Analysis of SQL-over-HTTP and WebSockets in Edge and
-    Serverless Environments
+  description: 'Neon serverless driver benchmarks on Vercel Edge: SQL-over-HTTP wins one-shot queries, WebSockets win repeat queries, and connection caching cuts latency.'
   keywords: []
   noindex: false
   ogTitle: >-

@@ -22,17 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: "I Slop Forked Neon. You Should Too. - Neon"
-  description: >-
-    In the agentic era, APIs are the product. I rebuilt the Neon dashboard
-    with a coding agent using only the Neon public API. Here's why every
-    developer platform should be agent-native — and how you can fork it.
+  description: 'Neon Slop Fork rebuilds the Neon console on the public Neon API, OpenAPI spec, and TypeScript SDK, made with Cursor in about 20 prompts and $100 in tokens.'
   keywords: []
   noindex: false
   ogTitle: "I Slop Forked Neon. You Should Too. - Neon"
-  ogDescription: >-
-    In the agentic era, APIs are the product. I rebuilt the Neon dashboard
-    with a coding agent using only the Neon public API. Here's why every
-    developer platform should be agent-native — and how you can fork it.
+  ogDescription: 'Neon Slop Fork rebuilds the Neon console on the public Neon API, OpenAPI spec, and TypeScript SDK, made with Cursor in about 20 prompts and $100 in tokens.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/slop-fork-neon/cover.png
 ---

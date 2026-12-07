@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: Introducing Organization Spending Limits - Neon
-  description: Rest easy knowing you'll get alerted if your spend hits a certain level
+  description: 'Set a monthly spending limit on your Neon organization. Admins get email alerts at 80% and 100% of the limit, and spend is checked every 15 minutes.'
   keywords: []
   noindex: false
   ogTitle: Introducing Organization Spending Limits - Neon

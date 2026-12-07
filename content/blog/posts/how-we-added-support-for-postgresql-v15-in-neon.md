@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Adding PostgreSQL 15 support to Neon Storage using Rust - Neon
-  description: Integrate Rust with multiple versions of C code
+  description: 'How Neon added Postgres 15 support to its Rust storage engine, using bindgen to generate separate bindings from each version of the Postgres C headers.'
   keywords: []
   noindex: false
   ogTitle: Adding PostgreSQL 15 support to Neon Storage using Rust - Neon

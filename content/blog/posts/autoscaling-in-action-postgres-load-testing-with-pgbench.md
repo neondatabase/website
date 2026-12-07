@@ -21,7 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Autoscaling in Action: Postgres Load Testing with pgbench - Neon'
-  description: 'Develop, Test, Ship, Autoscale'
+  description: 'A pgbench load test of Neon autoscaling: 30 clients run a CPU-heavy factorial query as compute scales from 1/4 to 7 CU, with latency results.'
   keywords: []
   noindex: false
   ogTitle: 'Autoscaling in Action: Postgres Load Testing with pgbench - Neon'

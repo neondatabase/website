@@ -24,15 +24,11 @@ cover:
 isFeatured: false
 seo:
   title: Improving the developer experience for Prisma users - Neon
-  description: >-
-    Learn about the latest improvements we made to ensure a better developer
-    experience when using Neon with Prisma.
+  description: 'How Neon improved Prisma support: faster cold starts, pooled and direct connection strings for Prisma Migrate, and no manually created shadow database.'
   keywords: []
   noindex: false
   ogTitle: Improving the developer experience for Prisma users - Neon
-  ogDescription: >-
-    Learn about the latest improvements we made to ensure a better developer
-    experience when using Neon with Prisma.
+  ogDescription: 'How Neon improved Prisma support: faster cold starts, pooled and direct connection strings for Prisma Migrate, and no manually created shadow database.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/prisma-dx-improvements/social.jpg
 ---

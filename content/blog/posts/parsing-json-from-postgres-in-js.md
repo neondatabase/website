@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Parsing JSON from Postgres in JS? Don't get the wrong number - Neon
-  description: >-
-    Introducing json-custom-numbers: a conformant, performant JavaScript JSON
-    library
+  description: 'Why JSON.parse() silently corrupts large Postgres bigint values in JavaScript, and json-custom-numbers, a conformant parser faster than json-bigint.'
   keywords: []
   noindex: false
   ogTitle: Parsing JSON from Postgres in JS? Don't get the wrong number - Neon
-  ogDescription: >-
-    Introducing json-custom-numbers: a conformant, performant JavaScript JSON
-    library
+  ogDescription: 'Why JSON.parse() silently corrupts large Postgres bigint values in JavaScript, and json-custom-numbers, a conformant parser faster than json-bigint.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/parsing-json-from-postgres-in-js/social.png
 ---

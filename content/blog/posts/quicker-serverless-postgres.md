@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Quicker serverless Postgres connections - Neon
-  description: Latency lowered by cutting network round-trips in half
+  description: 'How Neon''s serverless driver cut Postgres connection round-trips over WebSockets from nine to four via TLS 1.3, password auth, pipelining, and TCP_NODELAY.'
   keywords: []
   noindex: false
   ogTitle: Quicker serverless Postgres connections - Neon

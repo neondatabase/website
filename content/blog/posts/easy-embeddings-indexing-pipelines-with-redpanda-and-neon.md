@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Easy Embeddings Indexing Pipelines with Redpanda and Neon - Neon
-  description: >-
-    Take a stream of data, compute embeddings of each message, and store them in
-    Postgres on Neon
+  description: 'Build an embeddings indexing pipeline with Redpanda Connect, Ollama, and pgvector on Neon: stream invoice data, embed it, and store vectors in Postgres.'
   keywords: []
   noindex: false
   ogTitle: Easy Embeddings Indexing Pipelines with Redpanda and Neon - Neon

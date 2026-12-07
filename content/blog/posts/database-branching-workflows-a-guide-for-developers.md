@@ -23,15 +23,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Database branching workflows: A guide for developers - Neon'
-  description: >-
-    We've put together step-by-step guides for two database branching workflows:
-    one preview per PR and one local dev branch per engineer.
+  description: 'Step-by-step guides to two database branching workflows in Neon: a preview environment per PR with Fly.io and Drizzle, and a dev branch per engineer.'
   keywords: []
   noindex: false
   ogTitle: 'Database branching workflows: A guide for developers - Neon'
-  ogDescription: >-
-    We've put together step-by-step guides for two database branching workflows:
-    one preview per PR and one local dev branch per engineer.
+  ogDescription: 'Step-by-step guides to two database branching workflows in Neon: a preview environment per PR with Fly.io and Drizzle, and a dev branch per engineer.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/social.png
 ---

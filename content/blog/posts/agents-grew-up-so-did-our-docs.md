@@ -21,9 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Agents grew up, so did our docs - Neon'
-  description: >-
-    Lessons from making Neon's docs agent-readable: MDX-to-Markdown pipelines,
-    content negotiation, llms.txt structure, and a scan of 250+ doc sites.
+  description: 'How Neon made its docs agent-readable: an MDX-to-Markdown build step, Accept: text/markdown support, a structured llms.txt, and a scan of 250+ doc sites.'
   keywords: []
   noindex: false
   ogTitle: 'Agents grew up, so did our docs - Neon'

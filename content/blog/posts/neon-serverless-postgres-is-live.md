@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Neon Serverless Postgres is Live - Neon
-  description: No more waitlist. Try Neon now.
+  description: 'Neon removed its invite gate and launched database branching in 2022, with a Free plan of 10 branches, 3 compute instances, and 7-day point-in-time reset.'
   keywords: []
   noindex: false
   ogTitle: Neon Serverless Postgres is Live - Neon

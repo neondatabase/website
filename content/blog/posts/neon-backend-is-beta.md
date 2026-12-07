@@ -21,8 +21,7 @@ cover:
 isFeatured: true
 seo:
   title: 'Test out the Neon backend: Object Storage, Functions, and AI Gateway are beta - Neon'
-  description: >-
-    Our platform is expanding
+  description: 'Object Storage, Functions, and AI Gateway are in beta on Neon: storage that branches with your data, long-running Node.js functions, and one model API.'
   keywords: []
   noindex: false
   ogTitle: 'Test out the Neon backend: Object Storage, Functions, and AI Gateway are beta - Neon'

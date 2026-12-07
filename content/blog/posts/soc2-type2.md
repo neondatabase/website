@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Celebrating Milestones: SOC 2 Type 2 Compliance - Neon'
-  description: Achieving SOC2 Type 2
+  description: 'Neon passed its SOC 2 Type 2 audit for security, confidentiality, and availability, after its Type 1 audit in June, and plans ISO 27001 and 27701 for 2024.'
   keywords: []
   noindex: false
   ogTitle: 'Celebrating Milestones: SOC 2 Type 2 Compliance - Neon'

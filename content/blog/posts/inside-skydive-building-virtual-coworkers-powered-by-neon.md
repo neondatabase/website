@@ -18,11 +18,11 @@ cover:
 isFeatured: true
 seo:
   title: 'Inside Skydive: building virtual coworkers, powered by Neon - Neon'
-  description: Their specialized agents can instantly deploy backends when the task demands it
+  description: 'Skydive''s AI coworkers deploy isolated Neon Postgres backends mid-task through the Neon API, in 0.7 seconds on average, with idle compute scaling to zero.'
   keywords: []
   noindex: false
   ogTitle: 'Inside Skydive: building virtual coworkers, powered by Neon - Neon'
-  ogDescription: Their specialized agents can instantly deploy backends when the task demands it
+  ogDescription: 'Skydive''s AI coworkers deploy isolated Neon Postgres backends mid-task through the Neon API, in 0.7 seconds on average, with idle compute scaling to zero.'
   image: https://cdn.neonapi.io/public/images/pages/blog/inside-skydive-building-virtual-coworkers-powered-by-neon/social.jpg
 ---
 

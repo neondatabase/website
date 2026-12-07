@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'PostgreSQL 15: Three features you can try with Neon - Neon'
-  description: Announcing support for PostgreSQL 15
+  description: 'Neon supports Postgres 15. Try three of its features in the SQL Editor: MERGE, no CREATE on the public schema by default, and UNIQUE NULLS NOT DISTINCT.'
   keywords: []
   noindex: false
   ogTitle: 'PostgreSQL 15: Three features you can try with Neon - Neon'

@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Announcing Monitoring and Organizations - Neon
-  description: Announcing enhanced monitoring and organizations on Neon.
+  description: 'Neon''s console monitoring dashboard tracks CPU, RAM, connections, cache hit rate, and deadlocks. Organizations for team projects launch in private preview.'
   keywords: []
   noindex: false
   ogTitle: Announcing Monitoring and Organizations - Neon

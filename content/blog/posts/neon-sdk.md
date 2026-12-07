@@ -24,17 +24,11 @@ cover:
 isFeatured: false
 seo:
   title: "Introducing @neon/sdk, our new TypeScript client for the Neon API - Neon"
-  description: >-
-    Meet @neon/sdk, the new fetch-based, zero-dependency TypeScript client for
-    the Neon API. Generated from our OpenAPI spec with an ergonomic layer on
-    top, it replaces @neondatabase/api-client.
+  description: '@neon/sdk is a zero-dependency TypeScript client for the Neon API with readiness polling, createAndConnect, snapshot restore previews, and org transfers.'
   keywords: []
   noindex: false
   ogTitle: "Introducing @neon/sdk, our new TypeScript client for the Neon API - Neon"
-  ogDescription: >-
-    Meet @neon/sdk, the new fetch-based, zero-dependency TypeScript client for
-    the Neon API. Generated from our OpenAPI spec with an ergonomic layer on
-    top, it replaces @neondatabase/api-client.
+  ogDescription: '@neon/sdk is a zero-dependency TypeScript client for the Neon API with readiness polling, createAndConnect, snapshot restore previews, and org transfers.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-sdk/cover.jpg
 ---

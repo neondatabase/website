@@ -26,17 +26,13 @@ seo:
   title: >-
     How to Build a Secure Project Management Platform with Next.js, Clerk, and
     Neon - Neon
-  description: >-
-    Learn a security-first approach to building web applications by building a
-    secure project management platform with Next.js.
+  description: 'Build Kozi, a project management app, with Next.js, Clerk, Prisma, and Neon Postgres, using protected routes, server actions, and per-user query checks.'
   keywords: []
   noindex: false
   ogTitle: >-
     How to Build a Secure Project Management Platform with Next.js, Clerk, and
     Neon - Neon
-  ogDescription: >-
-    Learn a security-first approach to building web applications by building a
-    secure project management platform with Next.js.
+  ogDescription: 'Build Kozi, a project management app, with Next.js, Clerk, Prisma, and Neon Postgres, using protected routes, server actions, and per-user query checks.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/cover.png
 ---

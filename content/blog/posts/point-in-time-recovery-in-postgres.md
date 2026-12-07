@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Point In Time Recovery Under the Hood in Serverless Postgres - Neon
-  description: Disaster recovery and Time Travel queries in Neon Postgres
+  description: 'How Postgres point-in-time recovery works with WAL archiving and base backups, and how Neon pageservers and ephemeral branches enable Time Travel queries.'
   keywords: []
   noindex: false
   ogTitle: Point In Time Recovery Under the Hood in Serverless Postgres - Neon

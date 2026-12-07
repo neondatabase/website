@@ -21,7 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: Automating Neon branch creation with Githooks - Neon
-  description: Instant development databases with post-checkout hook
+  description: 'How to write a Git post-checkout hook that calls the Neon API to create a database branch for each new Git branch and saves its connection string to .env.'
   keywords: []
   noindex: false
   ogTitle: Automating Neon branch creation with Githooks - Neon

@@ -21,15 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: "A branch-first dev loop for Neon: link, checkout and env pull - Neon"
-  description: >-
-    Three new Neon CLI commands - neon link, checkout and env pull - make
-    branch-first development the default for you and your agents.
+  description: 'The neon link, neon checkout, and neon env pull CLI commands give each feature its own Neon branch and write its env vars to .env for you and your agents.'
   keywords: []
   noindex: false
   ogTitle: "A branch-first dev loop for Neon: link, checkout and env pull - Neon"
-  ogDescription: >-
-    Three new Neon CLI commands - neon link, checkout and env pull - make
-    branch-first development the default for you and your agents.
+  ogDescription: 'The neon link, neon checkout, and neon env pull CLI commands give each feature its own Neon branch and write its env vars to .env for you and your agents.'
   image: "https://cdn.neonapi.io/public/images/pages/blog/branch-first-dev-loop/cover.png"
 ---
 

@@ -23,17 +23,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Branching as the Environment: How Sharing Excess Ships Faster on Neon - Neon'
-  description: >-
-    Sharing Excess’s lean three-person dev team routes perishable food
-    nationwide faster and safer using Neon’s branching, production-like test
-    data, and scale-to-zero capabilities.
+  description: 'Sharing Excess, a food-rescue nonprofit, maps GitHub feature, staging, and production merges to Neon branches and tests against anonymized production data.'
   keywords: []
   noindex: false
   ogTitle: 'Branching as the Environment: How Sharing Excess Ships Faster on Neon - Neon'
-  ogDescription: >-
-    Sharing Excess’s lean three-person dev team routes perishable food
-    nationwide faster and safer using Neon’s branching, production-like test
-    data, and scale-to-zero capabilities.
+  ogDescription: 'Sharing Excess, a food-rescue nonprofit, maps GitHub feature, staging, and production merges to Neon branches and tests against anonymized production data.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-environment-how-sharing-excess-ships-faster-on-neon/social.jpg
 ---

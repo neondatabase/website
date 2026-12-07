@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: "SELECT ’Hello, World’ - Neon"
-  description: Serverless Postgres built for the cloud
+  description: 'Neon''s 2022 launch post on separating storage and compute in Postgres, with Safekeepers, Pageservers, and S3 enabling branching and scale to zero.'
   keywords: []
   noindex: false
   ogTitle: "SELECT ’Hello, World’ - Neon"

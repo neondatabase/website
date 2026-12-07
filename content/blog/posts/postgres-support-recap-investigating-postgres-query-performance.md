@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Postgres Support Recap: Investigating Postgres Query Performance - Neon'
-  description: Where to begin when your Postgres queries start to perform poorly
+  description: 'Three ways to investigate slow Postgres queries: pg_stat_statements, cache hit ratio via neon_stat_file_cache, and table and index bloat, plus PgHero.'
   keywords: []
   noindex: false
   ogTitle: 'Postgres Support Recap: Investigating Postgres Query Performance - Neon'

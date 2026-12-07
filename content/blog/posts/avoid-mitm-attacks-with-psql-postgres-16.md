@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: MITM attacks are easier to avoid with psql (Postgres) 16 - Neon
-  description: >-
-    Learn how the psql client in Postgres 16 makes it simpler than ever to
-    connect a secure interactive session to your Neon database
+  description: 'Why sslmode=require leaves psql open to MITM attacks, and how the sslrootcert=system option in Postgres 16 verifies your Neon server''s certificate.'
   keywords: []
   noindex: false
   ogTitle: MITM attacks are easier to avoid with psql (Postgres) 16 - Neon
-  ogDescription: >-
-    Learn how the psql client in Postgres 16 makes it simpler than ever to
-    connect a secure interactive session to your Neon database
+  ogDescription: 'Why sslmode=require leaves psql open to MITM attacks, and how the sslrootcert=system option in Postgres 16 verifies your Neon server''s certificate.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/avoid-mitm-attacks-with-psql-postgres-16/cover.jpg
 ---
