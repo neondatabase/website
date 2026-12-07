@@ -213,6 +213,68 @@ async function checkSkill(skill) {
   return { name, source, upstreamCount: upstreamFiles.length, problems };
 }
 
+/**
+ * Verifies every skill directory published in the configured upstream repos
+ * (agent-skills, neon-for-agent-platforms, postgres-skills, …) is tracked in
+ * config/skills.json (or explicitly listed in config.ignored), and that no
+ * unconfigured local directories exist under public/docs/ai/skills/.
+ */
+async function checkRepoCompleteness(skills, ignored = []) {
+  const problems = [];
+  const ignoredSet = new Set(Array.isArray(ignored) ? ignored : []);
+
+  const configuredBySource = new Map();
+  for (const s of skills) {
+    const repo = s.repo ?? DEFAULT_REPO;
+    const ref = s.ref ?? 'main';
+    const skillsPath = s.path ?? DEFAULT_SKILLS_PATH;
+    const key = `${repo}@${ref}:${skillsPath}`;
+    if (!configuredBySource.has(key)) {
+      configuredBySource.set(key, { repo, ref, skillsPath, names: new Set() });
+    }
+    configuredBySource.get(key).names.add(s.name);
+  }
+
+  for (const { repo, ref, skillsPath, names } of configuredBySource.values()) {
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/${skillsPath}?ref=${encodeURIComponent(
+      ref
+    )}`;
+    let entries;
+    try {
+      entries = await ghJson(apiUrl);
+    } catch (err) {
+      problems.push(`could not list upstream skills in ${repo}@${ref}:${skillsPath}: ${err.message}`);
+      continue;
+    }
+    if (!Array.isArray(entries)) {
+      problems.push(`expected directory listing at ${repo}@${ref}:${skillsPath}`);
+      continue;
+    }
+    for (const entry of entries) {
+      if (entry.type !== 'dir') continue;
+      if (names.has(entry.name) || ignoredSet.has(entry.name) || ignoredSet.has(`${repo}:${entry.name}`)) {
+        continue;
+      }
+      problems.push(
+        `upstream skill "${entry.name}" in ${repo}@${ref}:${skillsPath} is not listed in config/skills.json`
+      );
+    }
+  }
+
+  if (fs.existsSync(LOCAL_SKILLS_DIR)) {
+    const allConfiguredNames = new Set(skills.map((s) => s.name));
+    for (const entry of fs.readdirSync(LOCAL_SKILLS_DIR, { withFileTypes: true })) {
+      if (entry.isDirectory() && !allConfiguredNames.has(entry.name)) {
+        problems.push(
+          `local skill directory public/docs/ai/skills/${entry.name} is not listed in config/skills.json`
+        );
+      }
+    }
+  }
+
+  return problems;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const skillArg = args.includes('--skill') ? args[args.indexOf('--skill') + 1] : null;
@@ -225,7 +287,8 @@ async function main() {
     process.exit(2);
   }
 
-  let skills = Array.isArray(config.skills) ? config.skills : [];
+  const allSkills = Array.isArray(config.skills) ? config.skills : [];
+  let skills = allSkills;
   if (skillArg) {
     skills = skills.filter((s) => s.name === skillArg);
     if (skills.length === 0) {
@@ -242,6 +305,10 @@ async function main() {
     results.push(await checkSkill(skill));
   }
 
+  const completenessProblems = skillArg
+    ? []
+    : await checkRepoCompleteness(allSkills, config.ignored);
+
   const drifted = results.filter((r) => r.problems.length > 0);
 
   for (const r of results) {
@@ -253,20 +320,27 @@ async function main() {
     }
   }
 
-  if (drifted.length > 0) {
+  if (completenessProblems.length > 0) {
+    console.log('\n  [FAIL] Upstream skill coverage');
+    for (const p of completenessProblems) console.log(`           - ${p}`);
+  }
+
+  if (drifted.length > 0 || completenessProblems.length > 0) {
     console.error(
-      `\n[FAIL] ${drifted.length} skill(s) have problems (see above).\n` +
+      `\n[FAIL] ${drifted.length} skill(s) and ${completenessProblems.length} coverage check(s) have problems (see above).\n` +
         `- content differs / missing / extra file: the vendored copy under public/docs/ai/skills/\n` +
         `  must mirror the source repo 1:1 and is read-only — do not hand-edit it. Re-sync instead:\n` +
         `  npm run update:skills  (to change a skill, edit its source repo — neondatabase/agent-skills\n` +
         `  or the per-skill "repo" in config/skills.json — first).\n` +
+        `- upstream skill not listed in config/skills.json: add the skill to config/skills.json\n` +
+        `  and run npm run update:skills (or add it to "ignored" if intentionally excluded).\n` +
         `- SKILL.md links to missing file: a SKILL.md points at a reference file that isn't\n` +
         `  vendored here; add the referenced file upstream and re-sync, or fix the link.`
     );
     process.exit(1);
   }
 
-  console.log(`\n[OK] All ${results.length} skill(s) match upstream.`);
+  console.log(`\n[OK] All ${results.length} skill(s) match upstream across all configured repos.`);
 }
 
 main().catch((err) => {
