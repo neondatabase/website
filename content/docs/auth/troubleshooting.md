@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-11-30T20:49:30.082Z'
+updatedOn: '2026-12-07T21:51:10.371Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -38,12 +38,15 @@ See the [Next.js Server SDK reference](/docs/auth/reference/nextjs-server) for t
 
 You may see structured **`warn`** or **`error`** lines in the Next.js server console when the auth proxy cannot reach Managed Better Auth or when session cookies fail validation. This is expected: the SDK defaults to **`logLevel: 'warn'`** (opt-out).
 
-You may also see these lines during `next build`, and in production logs when Next.js prerenders a page:
+You may also see this line during `next build`, and in production logs when Next.js prerenders a page:
 
-- `[neon-auth] Cookie validation error before getSession upstream call`
 - `[neon-auth] Server API unexpected fetch error`
 
-The detail reads `During prerendering, cookies() rejects when the prerender is complete` (or `fetch() rejects`). Next.js stops the prerender at the session read, which is how request-time rendering works. These lines aren't failures, and the build still succeeds.
+Its detail reads `During prerendering, fetch() rejects when the prerender is complete`.
+
+`@neon/auth` 0.8.2 and earlier also log `[neon-auth] Cookie validation error before getSession upstream call` for every prerendered route that calls `getSession()`, with a detail that reads `During prerendering, cookies() rejects when the prerender is complete`. Later versions pass that rejection to Next.js without logging it, so you don't need `await connection()` to silence it.
+
+Next.js stops the prerender at the session read, which is how request-time rendering works. These lines aren't failures, and the build still succeeds.
 
 To mute Managed Better Auth console output:
 
