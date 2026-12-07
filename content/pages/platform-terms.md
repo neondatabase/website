@@ -1,16 +1,32 @@
 ---
-title: "Product Specific Schedule (Neon)"
+title: "Neon Platform Terms of Service"
 template: Static
 seo:
-  title: "Product Specific Schedule (Neon)"
-  metaDesc: ""
+  title: "Neon Platform Terms of Service"
+  metaDesc: "Neon's terms of service, set by Databricks: billing, DPA audit rights, subprocessors, security measures, and the uptime SLA for the Scale plan."
   metaKeywords: ""
-  metaRobotsNoindex: true
-  opengraphTitle: "Product Specific Schedule (Neon)"
-  opengraphDescription: ""
+  metaRobotsNoindex: false
+  opengraphTitle: "Neon Platform Terms of Service"
+  opengraphDescription: "Neon's terms of service, set by Databricks: billing, DPA audit rights, subprocessors, security measures, and the uptime SLA for the Scale plan."
   twitterImage: ""
 ---
 
+## Summary
+
+This summary is for convenience only. It isn't part of the Schedule and doesn't change it; the Schedule below governs.
+
+- **Who you contract with:** Databricks, Inc., the parent company of Neon, LLC. This page is the Product Specific Schedule (Neon), which applies on top of the [Databricks Master Cloud Services Agreement](https://www.databricks.com/legal/mcsa) (MCSA). Where the two conflict for Neon, this Schedule controls.
+- **Plans and billing:** Self-service plans are usage-based ([plans](/docs/introduction/plans)) and renew month to month. Unless an order says otherwise, usage is invoiced monthly in arrears and charged to the payment card on file.
+- **Data processing (DPA):** The data processing addendum comes from the MCSA. Section 3.4 replaces its audit terms: on request, Databricks provides the SOC 2 report for Neon and summary penetration test reports, on a confidential basis, and you exercise your audit rights through these measures.
+- **Subprocessors:** The [Databricks subprocessor list](https://www.databricks.com/legal/databricks-subprocessors), plus Grafana Labs (United States) for infrastructure services. Use the **Subscribe to be notified** link on that list to get notice of changes.
+- **Security:** Exhibit A sets out the security measures: access control, HTTPS on login interfaces, encryption at rest, logging and incident response, backups, and disaster recovery.
+- **Uptime SLA:** The [Service Level Agreement](/docs/legal/sla) applies only to customers on the Scale plan.
+- **Payment card data:** Don't store PCI-DSS cardholder data in Neon.
+- **TypeSafe models:** Jev, the AI Gateway model TypeSafe AI hosts, is governed by TypeSafe AI's terms, not the MCSA.
+
+For certifications, compliance reports, and data residency, see [Security](/security), [HIPAA](/docs/security/hipaa), and [regions](/docs/introduction/regions).
+
+## Product Specific Schedule (Neon)
 
 Last Updated: October 14, 2026
 
