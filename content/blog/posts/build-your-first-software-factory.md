@@ -57,7 +57,7 @@ What I like most is that tasks are code too. In most agent tools I've used, a ta
 The `software-factory` template for our [function registry](https://neon.com/functions/templates) is a simplified version of my DX factory. It's one Neon Function in a single file of under 800 lines and ships with four example assembly lines for one GitHub repository and a Sentry project:
 
 - A prompt: you call the `start_task` tool on the factory's MCP server from Cursor or Claude Code, an agent works on your request and the factory opens a pull request for review.
-- A Sentry issue you assign to the factory (the `#factory` team by default): an agent fixes the root cause and the factory opens a pull request for review. Unassigned issues don't start work, because anyone with your app's public DSN can create a Sentry issue.
+- A Sentry issue: an agent fixes the root cause and the factory opens a pull request for review.
 - A GitHub issue: an agent implements it and the factory opens a pull request that closes the issue.
 - A pull request: security, user experience and engineering agents each post a review.
 
@@ -67,13 +67,40 @@ The template ships with [Freestyle](https://freestyle.sh) sandboxes to run the w
 
 ![How the software factory template works: the cron trigger starts a tick, the Neon Function polls GitHub and Sentry, claims a job per signal in Postgres, boots a Freestyle VM per job that talks to AI Gateway, then reads the result, deletes the VM and publishes back to GitHub and Sentry.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-how-it-works.gif)
 
-The whole factory state is one table with a row per signal, keyed like `sentry:7881747510` or `issue:1`, so a signal starts one job however often a tick sees it:
+The state of the factory lives in Postgres. The whole factory state is one table with a row per signal, keyed like `sentry:7881747510` or `issue:1`, so a signal starts one job however often a tick sees it:
 
 ![The jobs table with three rows: sentry:7881747510 (fix, done, neon-todo/pull/6), issue:1 (change, done, neon-todo/pull/2) and review:2 (review, done, a pull request comment).](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-jobs-table.png)
 
-`signals()` decides what comes in and `publish()` decides what comes out. The example rules are conservative: only people who can push to the repository start jobs and only Sentry issues you assign start a fix. Adding an assembly line for Linear tickets or letting Sentry fixes merge on their own is a change your coding agent can make like any other.
+Everything about this factory is code. Changing what starts a job or what opens a pull request means adding to or refactoring the factory code, which your coding agent can do for you. `signals()` decides what comes in and `publish()` decides what comes out:
 
-Of course, there are trade-offs. Freestyle is a third-party service, the agents hold your AI Gateway token in their VM and polling means the factory reacts within a minute.
+```ts
+// functions/softwarefactory/index.ts (simplified)
+async function signals(): Promise<Signal[]> {
+  const [base, errors, issues, pulls] = await Promise.all([
+    defaultBranch(),
+    unresolvedErrors(),
+    openIssues(),
+    openPulls(),
+  ]);
+  const fixes = errors.map((error): Signal => ({ key: `sentry:${error.id}`, kind: 'fix' /* ... */ }));
+  const changes = issues.map((issue) => task(`issue:${issue.number}` /* ... */));
+  const reviews = pulls.map((pull): Signal => ({ key: `review:${pull.number}`, kind: 'review' /* ... */ }));
+  return [...fixes, ...changes, ...reviews];
+}
+
+async function publish(job: Job, vmId: string, outcome: Outcome): Promise<string> {
+  if (job.kind === 'review') {
+    // ... post each reviewer's comment on the pull request
+  }
+  // ... commit the agent's changes to a factory/<key> branch
+  const pull = await createPull(branchOf(job.key), title, body);
+  if (job.kind === 'fix' && env.SENTRY_AUTO_MERGE === 'true') {
+    await mergePull(pull.number);
+    await resolveError(job.data.sentry);
+  }
+  return pull.html_url;
+}
+```
 
 ## Example: a factory for my todo app
 
