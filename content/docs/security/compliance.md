@@ -11,7 +11,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/security/soc2-compliance
   - /docs/security/soc-3-report
-updatedOn: '2026-12-03T10:34:20.945Z'
+updatedOn: '2026-12-07T17:26:43.988Z'
 ---
 
 At Neon, we prioritize data security and privacy, and we have achieved several key compliances that validate our efforts. We have completed SOC 2 Type 1 and Type 2 audits, and we adhere to GDPR and CCPA regulations. Neon is also covered by Databricks' ISO 27001 and ISO 27701 certifications.
@@ -62,7 +62,7 @@ Data-at-rest encryption is a method of storing inactive data that converts plain
 
 ### Secure data centers
 
-Neon’s infrastructure is hosted and managed within either Amazon's or Azure's secure data centers, depending on the cloud service provider you select when setting up your project.
+Neon's infrastructure is hosted and managed in Amazon Web Services (AWS) data centers. Existing projects in the [deprecated Azure regions](/docs/import/azure-regions-deprecation) run in Microsoft Azure data centers.
 
 Amazon’s secure data centers backed by [AWS Cloud Security](https://aws.amazon.com/security/). Amazon continually manages risk and undergoes recurring assessments to ensure compliance with industry standards. For information about AWS data center compliance programs, refer to [AWS Compliance Programs](https://aws.amazon.com/compliance/programs/).
 
@@ -70,7 +70,7 @@ The Microsoft cloud data centers that power Azure focus on high reliability, ope
 
 ### Compliance-relevant security measures
 
-At Neon, we implement robust technical controls to secure customer and sensitive data in alignment with SOC2, ISO27001, ISO27701 standards and GDPR and CCPA regulations.
+At Neon, we implement technical controls to secure customer and sensitive data in alignment with SOC2, ISO27001, ISO27701 standards and GDPR and CCPA regulations.
 
 All systems are hosted on AWS and Azure, where we have implemented specific security measures to protect data. Below is a detailed breakdown of these compliance-relevant security measures for access control, encryption, network security, event logging, vulnerability management, backups, data deletion and retention:
 
@@ -80,7 +80,7 @@ All systems are hosted on AWS and Azure, where we have implemented specific secu
 
 - **Fine-Grained Access Control via IAM**
 
-  Access to PII and customer or sensitive data is controlled through AWS Identity and Access Management (IAM) policies and Microsoft Entra ID permissions. Broad access is limited to the infrastructure and security teams, while other roles operate under least-privilege principles. When additional access needed, access requests to production systems are received via Teleport, where all sessions are recorded. Only managers and on-call personnel are permitted to access production or approve production access requests.
+  Access to PII and customer or sensitive data is controlled through AWS Identity and Access Management (IAM) policies and Microsoft Entra ID permissions. Broad access is limited to the infrastructure and security teams, while other roles operate under least-privilege principles. When additional access is needed, access requests to production systems are received via Teleport, where all sessions are recorded. Only managers and on-call personnel are permitted to access production or approve production access requests.
 
   Additionally, all infrastructure is managed through Terraform, ensuring that any changes to access controls or resources are fully auditable and version-controlled. Regular access reviews and audits are conducted to verify that access rights remain aligned with security best practices.
 
@@ -90,7 +90,7 @@ All systems are hosted on AWS and Azure, where we have implemented specific secu
 
 - **Event-Based Data Anomaly Detection via AWS GuardDuty and Logz.io**
 
-  Customer data access attempts and other anomalies are continuously monitored via Logzio integration on both infrastructures. All alerts are ingested into our Logz.io SIEM for centralized logging, analysis, and correlation with other security data. This allows our Security Operations Center (SOC) to quickly detect, investigate, and respond to potential security threats.
+  Customer data access attempts and other anomalies are continuously monitored via Logz.io integration on both infrastructures. All alerts are ingested into our Logz.io SIEM for centralized logging, analysis, and correlation with other security data. This allows our Security Operations Center (SOC) to quickly detect, investigate, and respond to potential security threats.
 
 - **Data Access Logging and Auditing (AWS CloudTrail & Logz.io)**
 
@@ -98,7 +98,7 @@ All systems are hosted on AWS and Azure, where we have implemented specific secu
 
 - **PII Backup, Retention, and Deletion Policies with S3 Versioning**
 
-  Customer data backups are stored in cloud object storage, such as Amazon S3 and Azure Blob Storage, with versioning enabled, allowing recovery from accidental deletions or modifications. Data is encrypted using server-side encryption (SSE) and is retained for 30 days. Data deletion is followed to ensure compliance with SOC2, ISO, GDPR and CCPA requirements, including data subject requests.
+  Customer data backups are stored in cloud object storage, such as Amazon S3 and Azure Blob Storage, with versioning enabled, allowing recovery from accidental deletions or modifications. Data is encrypted using server-side encryption (SSE) and is retained for 30 days. Data deletion follows policies that meet SOC 2, ISO, GDPR, and CCPA requirements, including data subject requests.
 
 - **Vulnerability Management with Orca and Oligo**
 

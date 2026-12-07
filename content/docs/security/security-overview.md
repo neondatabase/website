@@ -5,7 +5,7 @@ summary: >-
   How to secure Neon: what Neon enforces for you (TLS on every Postgres
   connection, strong role passwords, GitHub secret scanning), and the controls
   you configure yourself. Covers 2FA, passkeys, organization roles and per-project permissions, API keys and scoped
-  credentials, Enterprise SSO and SCIM (coming soon), verify-full and channel binding, IP Allow and Private
+  credentials, verified domains, verify-full and channel binding, IP Allow and Private
   Networking (Postgres only), protected branches, row-level security, Neon
   Functions caller authentication, AI agent access, and credential rotation
   after a leak. Links to the security checklist and compliance details.
@@ -13,10 +13,10 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/security/security
   - /docs/security
-updatedOn: '2026-12-03T10:34:20.945Z'
+updatedOn: '2026-12-07T17:26:43.988Z'
 ---
 
-Neon secures the platform your data runs on. You decide who can reach your account, your projects, and your data. This page walks through the controls you have at each layer and links to the page that sets each one up.
+Neon secures the infrastructure your data runs on. You decide who can reach your account, your projects, and your data. This page walks through the controls you have at each layer and links to the page that sets each one up.
 
 To work through these controls one at a time for a production project, use the [security checklist](/docs/security/security-checklist). For Neon's certifications and how Neon protects its own infrastructure, see [Compliance](/docs/security/compliance).
 
@@ -32,16 +32,15 @@ These protections are always on. You don't configure them.
 
 Most security controls are available on every plan. Branch protection, network restrictions, and HIPAA support come with paid plans.
 
-| Feature                                                                                                                                                                     | Free | Launch | Scale                   |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------ | ----------------------- |
-| TLS on every connection, password strength rules, GitHub secret scanning                                                                                                    | Yes  | Yes    | Yes                     |
-| [2FA and passkeys](/docs/manage/accounts#two-factor-authentication), and [requiring 2FA](/docs/manage/orgs-manage#require-2fa-for-organization-members) for an organization | Yes  | Yes    | Yes                     |
-| [Organization roles and per-project permissions](/docs/manage/user-permissions)                                                                                             | Yes  | Yes    | Yes                     |
-| [Protected branches](/docs/guides/protected-branches)                                                                                                                       | No   | Yes    | Yes                     |
-| [IP Allow](/docs/introduction/ip-allow)                                                                                                                                     | No   | No     | Yes                     |
-| [Private Networking](/docs/guides/neon-private-networking)                                                                                                                  | No   | No     | Yes                     |
-| [HIPAA](/docs/security/hipaa)                                                                                                                                               | No   | No     | Yes, at additional cost |
-| Enterprise SSO and SCIM                                                                                                                                                     | No   | No     | Coming soon             |
+| Feature                                                                                                                                                                     | Free | Launch | Scale                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------ | -------------------------------- |
+| TLS on every connection, password strength rules, GitHub secret scanning                                                                                                    | Yes  | Yes    | Yes                              |
+| [2FA and passkeys](/docs/manage/accounts#two-factor-authentication), and [requiring 2FA](/docs/manage/orgs-manage#require-2fa-for-organization-members) for an organization | Yes  | Yes    | Yes                              |
+| [Organization roles and per-project permissions](/docs/manage/user-permissions)                                                                                             | Yes  | Yes    | Yes                              |
+| [Protected branches](/docs/guides/protected-branches)                                                                                                                       | No   | Yes    | Yes                              |
+| [IP Allow](/docs/introduction/ip-allow)                                                                                                                                     | No   | No     | Yes                              |
+| [Private Networking](/docs/guides/neon-private-networking)                                                                                                                  | No   | No     | Yes                              |
+| [HIPAA](/docs/security/hipaa)                                                                                                                                               | No   | No     | Yes, at no additional cost today |
 
 For limits, such as how many protected branches each plan allows, see [Plans](/docs/introduction/plans).
 
@@ -51,7 +50,6 @@ Your Neon account is the way into every organization you belong to, so protect i
 
 - **Two-factor authentication and passkeys.** Turn on [2FA](/docs/manage/accounts#two-factor-authentication) or add a [passkey](/docs/manage/accounts#passkeys) in **Account settings**.
 - **Require 2FA for your organization.** Admins can [require 2FA](/docs/manage/orgs-manage#require-2fa-for-organization-members) for every member. A passkey also meets the requirement. It applies when members open the organization while signed in, but not to requests made with an API key, so also review who holds API keys for your organization.
-- **Enterprise SSO and SCIM (coming soon).** Members will sign in through your identity provider, and SCIM provisioning will keep organization membership in sync with your directory.
 - **Verified domains.** When you [verify an email domain](/docs/manage/orgs-add-members-by-domain), anyone who signs up or signs in with an email on that domain joins your organization as an Editor, with access to every project. Verify only domains where everyone should have that access, or [change their role](/docs/manage/user-permissions#set-the-organization-role) once they join.
 
 ## Control who can access each project
@@ -127,7 +125,7 @@ If a credential is exposed, for example through a leaked `.env` file, a compromi
 3. Roll the new connection strings out to every secret store, then watch your application logs for `password authentication failed` errors, which flag a location you missed.
 4. Revoke any exposed Neon API keys and create new ones. See [Manage API keys](/docs/manage/api-keys).
 5. Revoke any exposed scoped credentials for Object Storage or the AI Gateway. See [Revoking credentials](/docs/storage/authentication#revoking-credentials).
-6. Tighten your [IP allowlist](/docs/introduction/ip-allow) to limit which addresses can connect.
+6. Tighten [IP Allow](/docs/introduction/ip-allow) to limit which addresses can connect.
 7. Audit your roles and remove any you do not recognize.
 
 Neon has no single command to rotate everything at once. To rotate many roles, list every project, branch, and role, then loop the [reset-password API](/docs/manage/roles#reset-a-password).
