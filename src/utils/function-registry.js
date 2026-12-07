@@ -383,7 +383,9 @@ export const normalizeRegistryTemplates = (data) => {
       ...template,
       categories: normalizeRegistryCategories(template.categories),
       website: registryWebsiteUrl(template.website),
-    }));
+      featured: template.featured === true,
+    }))
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
 };
 
 const fetchRegistryJson = async (path) => {
