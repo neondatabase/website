@@ -62,7 +62,7 @@
       "type": "skill-md",
       "description": "Best practices and guidelines for working with Postgres. Covers schema design, indexing strategies, query optimization, migrations, and common pitfalls. Use when writing SQL, designing database schemas, optimizing queries, or setting up a Postgres database.",
       "url": "/.well-known/agent-skills/postgres-best-practices/SKILL.md",
-      "digest": "sha256:ade0096e963f1b7c3ec4c209318df50a8a891f3335c1dd05eca4b3f84d3e192f"
+      "digest": "sha256:469aa14484979964d742c204615ae9634fa0cc4cb460770050f9e57f4d61e84f"
     }
   ]
 }
