@@ -6,7 +6,7 @@ summary: >-
   list, get, create, update, enable, disable, and delete triggers that invoke a
   Neon Function on a cron schedule or when an object is created in Object Storage.
 enableTableOfContents: true
-updatedOn: '2026-10-09T13:08:42.000Z'
+updatedOn: '2026-11-30T22:12:01.912Z'
 ---
 
 The `triggers` command manages function triggers on a branch. A trigger invokes a [Neon Function](/docs/compute/functions/overview) on a cron schedule (`schedule`), or when an object is created in an [Object Storage](/docs/storage/overview) bucket (`storage_object_created`). Use it to run recurring work like a nightly report or cleanup job, or to process uploads as they land, without a separate scheduler. You deploy the function with [`neon functions deploy`](/docs/cli/functions), then point a trigger at it by slug.
@@ -136,7 +136,7 @@ neon triggers create --function-slug ingest --name on-upload --bucket assets --p
 
 ## neon triggers update (#update)
 
-Updates a trigger. Pass at least one of `--function-slug`, `--name`, `--function-path`, or `--enabled`, plus the field matching the trigger's type: `--cron` for a schedule trigger, or `--bucket`/`--prefix` for a `storage_object_created` trigger. With no fields to change, the command returns an error. The type is fixed at creation, so passing `--cron` to a storage trigger, or `--bucket`/`--prefix` to a schedule trigger, is rejected (`Trigger <id> is type <type>; ...`). Changing a schedule recomputes `Next Run At`.
+Updates a trigger. Pass at least one field to change: `--function-slug`, `--name`, `--function-path`, `--enabled`, or the field for the trigger's type (`--cron` for a schedule trigger, or `--bucket`/`--prefix` for a `storage_object_created` trigger). With no fields to change, the command returns an error. The type is fixed at creation, so passing `--cron` to a storage trigger, or `--bucket`/`--prefix` to a schedule trigger, is rejected (`Trigger <id> is type <type>; ...`). Changing a schedule recomputes `Next Run At`.
 
 <CliUsage command="triggers update" />
 
