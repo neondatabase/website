@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-12-07T18:40:26.649Z'
 ---
 
 <InfoBlock>
@@ -61,14 +61,14 @@ curl -X POST 'https://console.neon.tech/api/v2/projects/{project_id}/jwks' \
 
 You can also include an optional `jwt_audience` field if your provider requires it.
 
-To remove a provider, first list the configured JWKS URLs to find the `jwks_id`:
+To remove a provider, first list the configured JWKS URLs and copy the `id` of the one to remove:
 
 ```bash
 curl -X GET 'https://console.neon.tech/api/v2/projects/{project_id}/jwks' \
   -H "Authorization: Bearer $NEON_API_KEY"
 ```
 
-Then delete it:
+Then pass that `id` as `{jwks_id}` to delete it:
 
 ```bash
 curl -X DELETE 'https://console.neon.tech/api/v2/projects/{project_id}/jwks/{jwks_id}' \
