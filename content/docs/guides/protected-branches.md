@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/branch-protection
   - /docs/manage/protected-branches
-updatedOn: '2026-11-12T18:09:59.000Z'
+updatedOn: '2026-12-05T13:57:28.399Z'
 ---
 
 Neon's protected branches feature implements a series of protections:
@@ -69,6 +69,8 @@ When you create a branch in Neon, it includes all Postgres databases and roles f
 This behavior is designed to prevent the exposure of passwords that could be used to access your protected branch. For example, if you have designated a production branch as protected, the automatic password change for child branches ensures that you can create child branches for development or testing without risking access to data on your production branch.
 
 Resetting or restoring a child branch from a protected parent branch preserves passwords for matching Postgres roles on the child branch. See the feature notes below for details.
+
+A finalized [snapshot restore](/docs/guides/backup-restore#restore-from-a-snapshot) onto a protected branch also generates new passwords. The restore creates a new branch from the snapshot and moves the protected branch's computes to it, so every Postgres role, including the owner, gets a new password. The hostname stays the same. Get the new connection string after the restore and update it wherever your app stores it.
 
 <Admonition type="important" title="Feature notes">
 - The "new password" feature for child branches was released on July 31, 2024. If you have existing CI scripts that create branches from protected branches, please be aware that passwords for matching Postgres roles on those newly created branches will now differ. If you depend on those passwords being the same, you'll need to make adjustments to get the correct connection details for those branches.
