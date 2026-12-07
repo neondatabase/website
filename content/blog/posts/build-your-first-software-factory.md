@@ -44,7 +44,11 @@ To be clear, factories aren't a great fit for product development yet. Creative 
 
 ## Input, process and output
 
-There are a lot of approaches to building a factory right now ([James Arthur](https://x.com/thruflo) wrote up a whole [thread of open source frameworks](https://x.com/thruflo/status/2128981056825262208)). Some work like a kanban board where agents pick up cards and [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) has explicit gates around intake, triage, planning, building, review and completion. In the abstract, they all make those same three decisions.
+There are a lot of approaches to building a factory right now. [Factory](https://factory.com/news/software-factory) deploys its Droid agents across the whole software development lifecycle, from triaging bug reports and customer feedback to building, reviewing, shipping and monitoring the change. You pick the level of autonomy per process, from a single Droid for a well-defined task up to Missions that split complex work into parallel tracks over hours or days.
+
+[Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) grew out of the Mastra agent framework. Specialized agents triage issues, write and validate code, release changes, update docs and monitor production, with explicit gates around intake, triage, planning, building, review and completion.
+
+If you'd rather own all of the code, there are open source frameworks too. [James Arthur](https://x.com/thruflo) collected a whole [thread of them](https://x.com/thruflo/status/2128981056825262208). In the abstract, they all make those same three decisions.
 
 I think of the input as signals, information that something should change. Your prompts are signals and so are new Sentry errors, new GitHub issues and customer feedback. The output is finished coding-agent work, like an open pull request or, once you trust an assembly line enough, a new deployment.
 
