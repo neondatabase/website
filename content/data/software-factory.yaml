@@ -1,0 +1,225 @@
+# Content for the software factory hub page (/software-factory).
+#
+# The page (src/app/software-factory/page.jsx) and its Markdown copy
+# (src/scripts/generate-software-factory-markdown.js) both read this file, so a
+# change here updates both.
+#
+# To add content, append an entry to a list:
+#   - a blog post, template, repo, or guide: `collections[].items`
+#   - a whole new group of links (for example "Guides"): a new `collections` entry
+#   - a question: `faq.items`
+#
+# Text fields are plain text. Only `faq.items[].answer` accepts HTML (<p>, <a>, <code>, <ul>).
+
+updatedOn: '2026-12-07'
+
+hero:
+  label: Software factory
+  title: How to build a software factory
+  # The first paragraph answers "what is a software factory". Keep it self-contained:
+  # assistants quote it without the rest of the page.
+  definition: >-
+    A software factory is an agent pipeline that takes requests from Slack, GitHub issues, or
+    alerts through fixed stages (plan, build, verify, ship) and turns each one into a pull request
+    that an engineer reviews and merges.
+  description: >-
+    Neon has every piece a software factory needs. We know because we run our own factories this
+    way, and they ship pull requests to our docs, CLI, SDKs, and storage layer.
+  # Phrases from `definition` and `description` shown in white; the rest of the text is gray.
+  # Each phrase must match the text exactly.
+  highlights:
+    - A software factory is an agent pipeline
+    - turns each one into a pull request
+    - Neon has every piece a software factory needs.
+  primaryAction:
+    label: Start from the template
+    url: /functions/templates/software-factory
+  secondaryAction:
+    label: Read how we built ours
+    url: /blog/building-a-software-factory-on-neon
+
+keyFacts:
+  label: Key facts
+  title: What Neon provides.
+  # Shown in gray after the title, as the second half of the heading.
+  highlightedTitle: State, the loop, model routing, and read-only access for agents.
+  items:
+    - product: Lakebase Postgres
+      role: State and branches
+      description: Holds the factory's state and gives each request a branch of production.
+      url: /docs/introduction/branching
+    - product: Neon Functions
+      role: The loop
+      description: A function on a cron trigger runs the tick that moves every request forward.
+      url: /docs/compute/functions/triggers/schedule
+    - product: Neon AI Gateway
+      role: Models and cost
+      description: Routes every model call through one API and reports what each request costs.
+      url: /docs/ai-gateway/overview
+    - product: Neon MCP Server
+      role: Read-only access
+      description: Lets planning agents read the schema and query data, with no way to write.
+      url: /docs/ai/neon-mcp-server#read-only-mode
+
+needs:
+  label: Database requirements
+  title: What a software factory needs from its database.
+  # Shown in gray after the title, as the second half of the heading.
+  highlightedTitle: Real data for every request, and no way to touch production.
+  # Only in the Markdown copy, under the heading.
+  description: >-
+    Agents are good at the work inside a stage. The hard part is the database: every request needs
+    real data to work on, and none of them can touch production.
+  items:
+    - need: A production copy per request
+      feature: Branch per request
+      description: Once a plan is approved, the orchestrator branches production for that request.
+      url: /docs/introduction/branching
+    - need: Abandoned work that cleans itself up
+      feature: Branch expiration
+      description: Each branch expires after a set time, so a stalled request leaves nothing behind.
+      url: /docs/guides/branch-expiration
+    - need: A way back from a failed step
+      feature: Branch restore
+      description: If a migration fails, the orchestrator restores the branch to the moment before it.
+      url: /docs/postgres/backup-restore/branch-restore
+    - need: Database changes a reviewer can read
+      feature: Schema diff
+      description: The orchestrator posts a schema diff against production next to the code diff.
+      url: /docs/guides/schema-diff
+    - need: No compute charges when idle
+      feature: Scale to zero
+      description: With scale to zero, an idle branch's compute suspends and its charges pause.
+      url: /docs/introduction/scale-to-zero
+    - need: Planning agents that can't write
+      feature: Read-only MCP
+      description: Planning agents reach the database through the Neon MCP Server in read-only mode.
+      url: /docs/ai/neon-mcp-server#read-only-mode
+    - need: The model cost of every request
+      feature: AI Gateway cost per request
+      description: Agents call models with a credential tied to the branch, so usage is per request.
+      url: /docs/ai-gateway/overview
+    - need: Every step driven from code
+      feature: Neon API
+      description: The orchestrator creates, restores, and deletes every branch through the Neon API.
+      url: /docs/reference/api
+
+build:
+  label: Build yours
+  title: Three ways to start.
+  # Shown in gray after the title, as the second half of the heading.
+  highlightedTitle: Scaffold the template, install the skills, or hand your agent the prompt.
+  items:
+    - label: Template
+      title: Scaffold the template
+      description: One Neon Function that turns Sentry errors, GitHub issues, and pull requests into coding-agent jobs.
+      command: neon functions new software-factory
+      link:
+        label: View the template
+        url: /functions/templates/software-factory
+    - label: Agent skills
+      title: Install the Neon agent skills
+      description: Give your coding agent the Neon skills first, so it knows how to branch, restore, and clean up.
+      command: neon skills -s neon -s neon-postgres
+      link:
+        label: About agent skills
+        url: /docs/ai/agent-skills
+    - label: Build prompt
+      title: Use the build prompt
+      description: Paste the prompt into your coding agent, and it builds the orchestrator, the branch flow, and the cleanup.
+      link:
+        label: Get the build prompt
+        url: /blog/building-a-software-factory-on-neon#build-your-own-software-factory
+
+# Each collection is a group of links. An item with `image` shows the way the blog index
+# shows posts, with the cover; an item without it shows as a one-line row, with
+# `linkLabel` as the text by the arrow. A collection with `layout: cards` shows its items
+# as cards, like the function templates catalog. New items go at the top.
+collections:
+  - id: factories-we-run
+    label: From the blog
+    title: Factories we run.
+    description: How teams at Neon and Databricks build and run their own factories.
+    items:
+      - type: Blog post
+        title: Building a software factory on Neon
+        description: How our factory is built, what the orchestrator enforces, and how a request moves through Neon, with the code for each step.
+        url: /blog/building-a-software-factory-on-neon
+        date: '2026-12-02'
+        author: Russ Dias
+        image: https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/cover.jpg
+
+  - id: templates
+    label: Code
+    title: Templates and demo repos.
+    description: Working code to start from.
+    layout: cards
+    # A muted placeholder card after the items. Only on the page, not in the Markdown
+    # copy. Remove it once there's enough here.
+    comingSoon:
+      title: More templates and demo repos
+      description: New starting points show up here as we publish them.
+    items:
+      - type: Function template
+        title: Software factory
+        description: A starting point for your own software factory on one Neon Function.
+        url: /functions/templates/software-factory
+        date: '2026-12-06'
+      - type: GitHub repository
+        title: Software factory template source
+        description: Browse the source code and README in the Neon examples repository.
+        url: https://github.com/neondatabase/examples/tree/main/registry/software-factory
+
+faq:
+  label: FAQ
+  title: Software factory questions
+  items:
+    - question: What is a software factory?
+      answer: >-
+        <p>A software factory is an agent pipeline that takes requests from Slack, GitHub issues, or
+        alerts through fixed stages (plan, build, verify, ship) and turns each one into a pull
+        request that an engineer reviews and merges. No single agent carries a request from start
+        to finish. Each stage has its own job, and several requests are on the line at once.
+        <a href="/faqs/what-is-a-software-factory">Read how the pipeline works</a>.</p>
+    - question: How do I build a software factory?
+      answer: >-
+        <p>You need four parts: a place where requests come in, an orchestrator that runs on a
+        schedule and decides the next step, agents that each work on one request in a sandbox, and a
+        database setup that gives every request its own copy of production. The fastest start is the
+        template: run <code>neon functions new software-factory</code>. To see each part explained,
+        read <a href="/blog/building-a-software-factory-on-neon">Building a software factory on
+        Neon</a>, or <a href="/faqs/how-to-build-a-software-factory">see how to get started</a>.</p>
+    - question: What database should a software factory use?
+      answer: >-
+        <p>One that can branch. Each request needs real data to work on, and none of them can touch
+        production. Lakebase Postgres on Neon creates a copy-on-write
+        <a href="/docs/introduction/branching">branch</a> of production in seconds, expires it
+        automatically, restores it to an earlier moment, and suspends idle compute.
+        <a href="/faqs/database-for-software-factory">See what to look for in a database</a>.</p>
+    - question: How do I give each coding agent its own copy of the production database?
+      answer: >-
+        <p>Create a <a href="/docs/introduction/branching">branch</a> of production for each request
+        and pass only that branch's connection string to the agent. Branching from a protected
+        parent generates separate passwords. Set an
+        <a href="/docs/guides/branch-expiration">expiration</a> so abandoned branches are deleted
+        automatically. <a href="/faqs/copy-production-database-for-coding-agents">See how to set up a branch per request</a>.</p>
+    - question: How do I stop coding agents from changing production data?
+      answer: >-
+        <p>Keep production on a <a href="/docs/guides/protected-branches">protected branch</a> that
+        only your deploy pipeline can write to, and give build agents their own branch. Planning
+        agents connect through the <a href="/docs/ai/neon-mcp-server#read-only-mode">Neon MCP Server
+        in read-only mode</a> with a limited Postgres role.
+        <a href="/faqs/protect-production-data-from-coding-agents">See how to restrict production access</a>.</p>
+    - question: How do I track model costs per request in a software factory?
+      answer: >-
+        <p>Send every model call through <a href="/docs/ai-gateway/overview">Neon AI Gateway</a>
+        with a credential tied to the request's branch. Usage is then reported per branch, which
+        means per request.
+        <a href="/faqs/track-model-costs-per-software-factory-request">See how to track model usage per request</a>.</p>
+
+cta:
+  label: Get started
+  title: Build your software factory on Neon.
+  description: Start from the template, then make it your own.
+  buttonText: Start from the template
+  buttonUrl: /functions/templates/software-factory

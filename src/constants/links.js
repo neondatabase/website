@@ -29,6 +29,7 @@ export default {
   programsAgents: '/programs/agents',
   scaleTrial: '/scale-trial',
   security: '/security',
+  softwareFactory: '/software-factory',
   startups: '/startups',
   storage: '/storage',
   subprocessorsSubscribe: '/subscribe-to-subprocessors',

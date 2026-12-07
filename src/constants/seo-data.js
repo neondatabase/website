@@ -178,6 +178,13 @@ export default {
     imagePath: '/images/social-previews/security.jpg',
     pathname: LINKS.security,
   },
+  softwareFactory: {
+    title: 'How to Build a Software Factory | Neon',
+    description:
+      'A software factory is an agent pipeline that turns requests from Slack, GitHub issues, or alerts into pull requests. See what it needs from a database and how to build one on Neon.',
+    pathname: LINKS.softwareFactory,
+    markdownPath: `${LINKS.softwareFactory}.md`,
+  },
   startups: {
     title: 'Neon Credits for Startups',
     description:

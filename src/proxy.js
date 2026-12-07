@@ -562,6 +562,7 @@ export const config = {
     '/auth', // Agent-friendly Auth product page
     '/lakebase', // Agent-friendly Lakebase page
     '/case-studies', // Agent-friendly case studies index
+    '/software-factory', // Agent-friendly software factory hub
     '/docs', // Bare docs root: serve llms.txt for agents; browsers fall through to the docs front page
     '/blog', // Bare blog root: serve blog/llms.txt for agents; browsers fall through normally
     '/blog/:slug.md', // Individual blog post markdown

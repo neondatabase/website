@@ -55,6 +55,10 @@ module.exports = {
       url: 'https://neon.com/case-studies.md',
     },
     {
+      label: 'Build a software factory: an agent pipeline that turns requests into pull requests',
+      url: 'https://neon.com/software-factory.md',
+    },
+    {
       label: 'Declare a whole backend in one file',
       url: 'https://neon.com/docs/reference/neon-ts.md',
     },

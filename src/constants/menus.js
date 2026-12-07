@@ -98,6 +98,11 @@ export default {
               to: `${LINKS.useCases}/large-databases`,
               description: 'Restore & replicate your DB in seconds',
             },
+            {
+              title: 'Software factory',
+              to: LINKS.softwareFactory,
+              description: 'Turn requests into PRs with agents',
+            },
           ],
         },
         {
