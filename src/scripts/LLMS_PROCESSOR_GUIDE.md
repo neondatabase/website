@@ -23,7 +23,9 @@ This is an **isolated post-build script** -- no changes to React components. A m
 - `copy-md-content.js` - Postbuild entry point that calls the processor
 - `compare-md-conversion.js` - Dev tool for comparing single file conversions
 
-To add or change LLM docs, edit source in `content/docs/`; see `docs/internal/llms-directory-guide.md` for the current approach.
+- `generate-llms-full.js` - Generates `llms-full.txt`, every included doc page in one file (output: `public/docs/llms-full.txt`)
+
+To add or change what LLMs see, edit the source in `content/docs/` (and the other content routes). The older `public/llms/*.txt` URLs are no longer supported. The user-facing guide (how to get Markdown, discovery, headers) is [content/docs/community/llms-markdown-guide.md](../../content/docs/community/llms-markdown-guide.md), live at `/docs/community/llms-markdown-guide`.
 
 ## Architecture
 
@@ -33,7 +35,7 @@ To add or change LLM docs, edit source in `content/docs/`; see `docs/internal/ll
 npm run build
     |
 postbuild: copy-md-content.js
-    | calls processAllContent(CONTENT_ROUTES)
+    | calls processAllContentParallel(CONTENT_ROUTES)
     |
 buildNavigationMap(rootDir)       <-- parses navigation.yaml files once
     | for each MDX file:
@@ -48,21 +50,20 @@ buildNavigationMap(rootDir)       <-- parses navigation.yaml files once
     |
 Build verification (fail if 0 files generated)
     |
-postbuild: generate-llms-index.js
-    |
-Write public/docs/llms.txt
+postbuild: generate-llms-index.js -> public/docs/llms.txt
+postbuild: generate-llms-full.js  -> public/docs/llms-full.txt
 ```
 
-`CONTENT_ROUTES` from `src/constants/content.js` (docs, docs/changelog, postgresql, use-cases, guides, branching, programs) drives the processor, rewrites, middleware, and index generator.
+`CONTENT_ROUTES` in `src/constants/content.js` (docs, docs/changelog, postgresql, use-cases, guides, faqs, branching, programs) drives the processor, rewrites, the request proxy, and the index generator.
 
 ### Runtime: How Agents Access Content
 
 All paths serve from the same source: `public/md/`.
 
 - **Explicit `.md` URL**: `GET /docs/guides/prisma.md` -> `next.config.js` rewrite (`afterFiles`) -> `public/md/docs/guides/prisma.md`
-- **User-Agent detection**: `GET /docs/guides/prisma` with AI User-Agent -> `middleware.js` -> `isAIAgentRequest()` -> fetch from `/md/docs/guides/prisma.md`
+- **User-Agent detection**: `GET /docs/guides/prisma` with AI User-Agent -> `src/proxy.js` -> `isAIAgentRequest()` -> fetch from `/md/docs/guides/prisma.md`
 - **Discoverability**: HTML pages include `<link rel="alternate" type="text/markdown" href="...">` via `markdownPath` in `getMetadata()` (`src/utils/get-metadata.js`)
-- **llms.txt**: The docs index is generated at build time and written to `public/docs/llms.txt`. We serve it at both `https://neon.com/docs/llms.txt` (canonical) and `https://neon.com/llms.txt` for backwards compatibility; they may diverge in the future, and we may add other indexes (e.g. `llms-full.txt`) later.
+- **llms.txt**: The docs index is generated at build time and written to `public/docs/llms.txt`. We serve it at both `https://neon.com/docs/llms.txt` (canonical) and `https://neon.com/llms.txt` for backwards compatibility; they may diverge in the future. `llms-full.txt` (all included doc content in one file) is served at `https://neon.com/docs/llms-full.txt`.
 
 ## Page Structure
 
@@ -112,7 +113,7 @@ See existing handlers in the code for examples of each pattern.
 
 ### Component Reference
 
-**Transform components** (MDX -> markdown):
+**Transform components** (MDX -> markdown). This table lists common handlers; `componentHandlers` in `process-md-for-llms.js` is the complete list:
 
 | Component                                                                              | Output                                                                                           |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -125,7 +126,7 @@ See existing handlers in the code for examples of each pattern.
 | DemoCards/DemoCard                                                                     | Bullet list: **title**: description, stack, then Live demo and GitHub links                      |
 | DocsList                                                                               | Title + bullet list (handles nested `<a>` and `<p>`)                                             |
 | CheckList/CheckItem                                                                    | Heading + checkbox items (CheckList collects items into single list via `buildCheckItem` helper) |
-| ExternalCode                                                                           | Fetches from GitHub, wrapped in code block (5s timeout, 1 retry, graceful fallback)              |
+| ExternalCode                                                                           | Fetched before conversion and wrapped in a code block (10s timeout, no retry, warns and falls back on failure) |
 | TwoColumnLayout.\*                                                                     | Section headings with method signatures                                                          |
 | LinkPreview                                                                            | Link with optional preview text                                                                  |
 | MegaLink                                                                               | `**tag** title [Learn more](url)`                                                                |
@@ -137,12 +138,11 @@ See existing handlers in the code for examples of each pattern.
 | CTA                                                                                    | Title, description (HTML links converted via `parseHtmlWithLinks`), command, button link         |
 | ProgramForm                                                                            | Hardcoded text for form types                                                                    |
 
-**Shared content components** (load templates from `content/docs/shared-content/`):
-FeatureBeta, FeatureBetaProps (`{feature_name}`), EarlyAccessProps, AgentSkillsTip, MCPTools, LinkAPIKey, PrivatePreview, PrivatePreviewEnquire, PublicPreview, MigrationAssistant, NextSteps, NewPricing, AzureRegionsDeprecation, ConsumptionAccountApiDeprecation
+**Shared content components** (load templates from `content/docs/shared-content/`): the keys of `SHARED_CONTENT_COMPONENTS` in `process-md-for-llms.js`. Props such as `FeatureBetaProps` fill `{placeholders}` in the template.
 
 **HTML elements**: `<a>` -> markdown link (wrapped in paragraph when block-level), `<details>/<summary>` -> preserved as HTML, `<p>` -> paragraph, `<br/>` -> preserved
 
-**Ignored (UI-only)**: CopyPrompt, NeedHelp, Comment, Video, UserButton, RequestForm, Suspense, SqlToRestConverter, LogosSection, ComputeCalculator, UseCaseContext
+**Ignored (UI-only)**: the names in `IGNORED_COMPONENTS` in `process-md-for-llms.js`. They're removed from the output.
 
 **Unknown components**: Components with children become `**[ComponentName]:** content`. Self-closing components get attributes extracted as `name: value` pairs. Warning logged to console.
 
@@ -154,21 +154,21 @@ Configured in `getMarkdownOptions()`: GFM table serialization via `gfmToMarkdown
 
 ## llms.txt Index
 
-`generate-llms-index.js` scans `CONTENT_ROUTES`, extracts title/subtitle from frontmatter, and generates a Table of Contents with canonical `.md` URLs. Large sections are collapsed via `COLLAPSED_ROUTES` to keep the index concise (~500 entries instead of ~1300): `docs/changelog`, `postgresql`, and `guides` each become a single entry under "Additional Resources".
+`generate-llms-index.js` scans `CONTENT_ROUTES`, extracts title/subtitle from frontmatter, and generates a Table of Contents with canonical `.md` URLs. Large sections are collapsed via `collapsedRoutes` in `src/scripts/llms-index-config.js` to keep the index concise: `docs/changelog`, `postgresql`, `guides`, and `faqs` each become a single entry under "Additional Resources", and routes set to `null` (`use-cases`, `programs`) are left out of the index.
 
-## Middleware & Agent Detection
+## Request proxy & agent detection
 
-`src/utils/ai-agent-detection.js` detects AI agents by Accept header (`text/markdown`) and User-Agent patterns (`chatgpt`, `openai`, `claude`, `anthropic`, `cursor`, `windsurf`, `perplexity`, `copilot`, `axios`, `got`, `curl`). User-Agent patterns only apply when the Accept header doesn't include `text/html`, so agents and crawlers that explicitly accept HTML get HTML. The middleware has layered error handling (outer try-catch, inner try-catch for fetch, 404 fallback to HTML).
+`src/utils/ai-agent-detection.js` detects AI agents by Accept header (`text/markdown`) and User-Agent patterns (`chatgpt`, `openai`, `claude`, `anthropic`, `cursor`, `windsurf`, `perplexity`, `copilot`, `axios`, `got`, `curl`). User-Agent patterns only apply when the Accept header doesn't include `text/html`, so agents and crawlers that explicitly accept HTML get HTML. The request proxy (`src/proxy.js`) has layered error handling (outer try-catch, inner try-catch for fetch, 404 fallback to HTML).
 
-Some routes serve HTML even to agents (`EXCLUDED_ROUTES` in `src/constants/content.js`): `guides` (index only), `branching` (index only), and specific use-cases. These are **exact matches** -- `/guides` is excluded but `/guides/metabase-neon` is not. `docs/changelog` is handled via `CUSTOM_MARKDOWN_PATHS` and serves the full generated changelog markdown.
+Some routes serve HTML even to agents (`EXCLUDED_ROUTES` in `src/constants/content.js`): the `guides`, `faqs`, and `branching` index pages. These are **exact matches** -- `/guides` is excluded but `/guides/metabase-neon` is not. `docs/changelog` is handled via `CUSTOM_MARKDOWN_PATHS` and serves the full generated changelog markdown.
 
 ## Build & Verification
 
-Postbuild (`package.json`): `copy-md-content.js && generate-llms-index.js && next-sitemap...`
+Postbuild (`package.json`) runs `copy-md-content.js`, the AI Gateway model, backend platform, and case study markdown generators, `generate-llms-index.js`, `generate-llms-full.js`, and two `next-sitemap` passes. `package.json` is the source of truth for the order.
 
 The processor verifies files were generated in `processAllContent()` -- if zero `.md` files exist in the output directory, the build fails with `process.exit(1)`.
 
-Output goes to `public/md/` (gitignored), served via rewrites (`/docs/x.md` -> `/md/docs/x.md`) and middleware (AI agents hitting `/docs/x`).
+Output goes to `public/md/` (gitignored), served via rewrites (`/docs/x.md` -> `/md/docs/x.md`) and the request proxy (AI agents hitting `/docs/x`).
 
 ## Gotchas
 
@@ -207,10 +207,10 @@ node src/scripts/process-md-for-llms.js --all
 # Compare single file conversion
 node src/scripts/compare-md-conversion.js prisma
 
-# Verify after build (dev server on port 3001)
-curl -I -s http://localhost:3001/docs/get-started/connect-neon.md | grep "200 OK"
-curl -H "User-Agent: Cursor" -s http://localhost:3001/docs/get-started/connect-neon | head -5
-curl -s http://localhost:3001/llms.txt | head -5
+# Verify after build (use the port your server runs on)
+curl -I -s http://localhost:3000/docs/get-started/connect-neon.md | grep "200 OK"
+curl -H "User-Agent: Cursor" -s http://localhost:3000/docs/get-started/connect-neon | head -5
+curl -s http://localhost:3000/llms.txt | head -5
 ```
 
 ## Known Issues
@@ -218,5 +218,3 @@ curl -s http://localhost:3001/llms.txt | head -5
 - Near-empty files for `docs/shared-content/*` (template snippets, not standalone pages)
 - `docs/changelog.md` is generated by the build and served via `CUSTOM_MARKDOWN_PATHS`
 - AI summary generation not implemented (would require OpenAI API)
-- SDK components (SdkStackApp, etc.) not implemented (legacy StackAuth, not needed)
-- ~1,400 files process in ~8 seconds
