@@ -85,6 +85,16 @@ The whole factory state is one table with a row per signal, keyed like `sentry:7
 
 Of course, there are trade-offs. Freestyle is a third-party service, the agents hold your AI Gateway token in their VM and polling means the factory reacts within a minute.
 
+## Example: a factory for my todo app
+
+To test the template, I first needed an app for the factory to work on. I built [neon-todo](https://github.com/andrelandgraf/neon-todo), a small todo app with a list per user, from Neon's [realtime TanStack example](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack). Then I created [neon-todo-factory](https://github.com/andrelandgraf/neon-todo-factory) from the template and pointed it at the app's GitHub repository and Sentry project. The todo app is just a demo, so I let this factory merge its Sentry fixes without waiting for me.
+
+![The factory working on the todo app: a Sentry error comes in, the factory claims a job in Postgres, a Freestyle VM fixes the bug with AI Gateway and pull request #6 is merged. Then issue #1 becomes pull request #2, which gets three reviews. An MCP client lists the jobs at the end.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-todo-in-action.gif)
+
+The first signal came from Sentry. A new user opened the app and the page crashed, because the "done" count called `reduce` on an empty list without a starting value. Two minutes later, the factory had merged a one-line fix in [PR #6](https://github.com/andrelandgraf/neon-todo/pull/6) and resolved the Sentry issue.
+
+Then I opened [issue #1](https://github.com/andrelandgraf/neon-todo/issues/1) and asked for a "Clear completed" button. The factory opened [PR #2](https://github.com/andrelandgraf/neon-todo/pull/2) and its user experience review pointed out that one click deletes every completed todo with no confirmation and no undo. I want to make that call myself, so the PR is still open.
+
 ## Try it on your own project
 
 In a new folder, link a Neon project and add the template:
@@ -101,12 +111,4 @@ The CLI writes `functions/softwarefactory/index.ts` and adds the function, AI Ga
 neon deploy --env .env.local
 ```
 
-I pointed mine, [neon-todo-factory](https://github.com/andrelandgraf/neon-todo-factory), at [neon-todo](https://github.com/andrelandgraf/neon-todo), a per-user todo app I built from Neon's [realtime TanStack example](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack). Since the todo app is a demo, my factory merges Sentry fixes on its own:
-
-![The factory working on the todo app: a Sentry error comes in, the factory claims a job in Postgres, a Freestyle VM fixes the bug with AI Gateway and pull request #6 is merged. Then issue #1 becomes pull request #2, which gets three reviews. An MCP client lists the jobs at the end.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-todo-in-action.gif)
-
-A new user opened the app and the page crashed: the "done" count called `reduce` on an empty list without a starting value. Two minutes after Sentry reported it, the factory had merged a one-line fix in [PR #6](https://github.com/andrelandgraf/neon-todo/pull/6) and resolved the Sentry issue.
-
-Then I opened [issue #1](https://github.com/andrelandgraf/neon-todo/issues/1), asking for a "Clear completed" button. The factory opened [PR #2](https://github.com/andrelandgraf/neon-todo/pull/2) and the user experience review pointed out that one click deletes every completed todo with no confirmation and no undo. That's a decision I want to make myself, so the PR is still open, waiting for my call.
-
-Install the template with `neon functions new software-factory`, point it at one of your projects and start changing its assembly lines. Happy coding!
+Then open an issue in your repository and start changing the assembly lines from there. Happy coding!
