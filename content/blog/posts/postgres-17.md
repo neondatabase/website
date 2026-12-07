@@ -15,7 +15,7 @@ authors:
   - heikki-linnakangas
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/postgres-17/cover.jpg'
-  alt: null
+  alt: 'Large brushed-metal number 17 over blue shapes on a dark background, marking Postgres 17'
 isFeatured: false
 seo:
   title: Postgres 17 is Now Available on Neon - Neon
@@ -31,7 +31,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/postgres-17/cover.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/neon-postgres-17-2-1024x576-a33b4992.jpg)
+![Large brushed-metal number 17 over blue shapes, announcing Postgres 17 on Neon](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/neon-postgres-17-2-1024x576-a33b4992.jpg)
 
 Postgres 17 is out today, and we’re here for it. In keeping with our [version policy](https://neon.com/docs/postgresql/postgres-version-support#major-versions), the latest major version is now available for all Neon users including those on the Free plan. [Get your Postgres 17 database](https://console.neon.tech/signup) and start exploring the latest features immediately.
 
@@ -39,15 +39,15 @@ Postgres 17 is out today, and we’re here for it. In keeping with our [version 
 
 **Step 1:** [Create a Neon account](https://console.neon.tech/signup). We only need your login info (no credit card).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/ad4nxeamf1e3ebpiuo30th3bxd1nkqfrvpmdlxy7csfmntanstsisxvpislaiq-z8jid3s0edifduebbffvmxylsqpma6evbwzigzfazptqc1qubwkx9l-ydvgncbjz04knenvrt9kqgdp3sfhhjx3srfxspyyy-55e8923e.png)
+![Neon sign-up page: Create your free account, with GitHub, Google, Hasura and email options](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/ad4nxeamf1e3ebpiuo30th3bxd1nkqfrvpmdlxy7csfmntanstsisxvpislaiq-z8jid3s0edifduebbffvmxylsqpma6evbwzigzfazptqc1qubwkx9l-ydvgncbjz04knenvrt9kqgdp3sfhhjx3srfxspyyy-55e8923e.png)
 
 **Step 2:** Select `Postgres 17` for your project
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/screenshot-2024-09-26-at-62709percente2percent80percentafam-1-856x1024-81f5f76a.png)
+![Neon Create project form with Postgres version 17 highlighted in the version dropdown](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/screenshot-2024-09-26-at-62709percente2percent80percentafam-1-856x1024-81f5f76a.png)
 
 **Step 3:** That’s it. Your Postgres 17 database is already up and running. You can start querying directly from the [Neon SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor) or [connecting with psql.](https://neon.com/docs/connect/query-with-psql-editor)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/ad4nxcctdsltbzsajw4mvcnjo7q0d4r3ilk2c2sxtdlg72aduyru8ih2d73pszinbkw9jddtg2dqospl07q615ndokpxwiw53zjf6ogxaafkuc8iwwrin7hn1bctossro-2yoevpkk5ruf8h6vmqcvmraa-8778685f.png)
+![Neon SQL Editor on a pg-17 compute with a CREATE TABLE heroes statement ready to run](https://cdn.neonapi.io/public/images/pages/blog/postgres-17/ad4nxcctdsltbzsajw4mvcnjo7q0d4r3ilk2c2sxtdlg72aduyru8ih2d73pszinbkw9jddtg2dqospl07q615ndokpxwiw53zjf6ogxaafkuc8iwwrin7hn1bctossro-2yoevpkk5ruf8h6vmqcvmraa-8778685f.png)
 
 ## Testing new PG 17 features
 

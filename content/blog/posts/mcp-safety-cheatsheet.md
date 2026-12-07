@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/mcp-safety-cheatsheet/cover.jpg
-  alt: null
+  alt: 'Silver shield with the Neon logo and MCP, with tool icons and update and sensitive-data labels above it'
 isFeatured: false
 seo:
   title: MCP Safety Cheatsheet - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/mcp-safety-cheatsheet/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/mcp-safety-cheatsheet/neon-mcp-1-1-1024x576-16882717.jpg)
+![Illustration of a Neon MCP shield guarding tool icons and labels such as update and sensitive-data](https://cdn.neonapi.io/public/images/pages/blog/mcp-safety-cheatsheet/neon-mcp-1-1-1024x576-16882717.jpg)
 
 MCPs are powerful abstractions, but that power also means risk. A misconfigured or overly permissive MCP server can expose sensitive data, execute unintended actions, and simply ruin your day.
 
@@ -57,7 +57,7 @@ It’s much safer if instead of making sure you’re not giving to much power to
 
 <figure>
 <a href="https://mcp.neon.tech/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/mcp-safety-cheatsheet/image-23-1024x241-a9e38dad.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/mcp-safety-cheatsheet/image-23-1024x241-a9e38dad.png" alt="Neon MCP Read-Only Version option, enabled with the x-read-only: true header, and an Add to Cursor button" />
 </a>
 <figcaption>https://mcp.neon.tech/</figcaption>
 </figure>

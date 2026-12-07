@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/cover.jpg
-  alt: null
+  alt: 'AWS Workshops window with Neon and AWS logos behind a speed gauge labeled dev pointing to fast'
 isFeatured: false
 seo:
   title: Use Neon with AWS RDS to Boost Postgres Development Velocity
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/neon-aws-workshops-1024x576-5cc6169e.jpg)
+![AWS Workshops window with Neon and AWS logos and a dev speed gauge pointing to fast, announcing the Neon and RDS workshop](https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/neon-aws-workshops-1024x576-5cc6169e.jpg)
 
 [AWS workshops](https://workshops.aws/) are a fantastic free resource created by the AWS team to help you tackle real-world challenges using AWS infrastructure. As an AWS Partner, we’ll be launching an AWS workshop to teach you **how to use Neon as a development environment while keeping production workloads on AWS RDS:**
 
@@ -85,7 +85,7 @@ Neon environments automatically **scale-to-zero when idle**, pausing to eliminat
 <p><strong>“We are using the Neon Twin workflow. We just install the GitHub action and it takes care of the rest. Developers may not know how to dump and restore well, but they know how to run a GitHub Action. It’s amazing”</strong><em><strong> </strong>(Alex Co, Head of Platform Engineering at <a href="https://www.mindvalley.com">Mindvalley</a>)</em></p>
 </blockquote>
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/ad4nxf6bpj5umoaunoxg5g8kb6vmbxybdgt9gwozcby7tqadm2z7r3dbymetcjozk-owjj-hcxkiipqqdjmecpvx9imgmhcovkidmfoerkbywfv2i28acek3thqwiih2qvdyztk6-a17ac5a4.png)
+![Diagram: a nightly GitHub Action copies production from AWS RDS to a Neon main branch, which feeds 3 ephemeral child branches](https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/ad4nxf6bpj5umoaunoxg5g8kb6vmbxybdgt9gwozcby7tqadm2z7r3dbymetcjozk-owjj-hcxkiipqqdjmecpvx9imgmhcovkidmfoerkbywfv2i28acek3thqwiih2qvdyztk6-a17ac5a4.png)
 
 You may be wondering how it’s possible to implement this workflow without migrating from AWS RDS. That’s exactly what we’ll teach you how to do in the workshop.
 

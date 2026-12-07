@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/provision-postgres-neon-api/cover.jpg
-  alt: null
+  alt: 'Silver microchip labeled API on a blue and green gradient shape against a dark background'
 isFeatured: true
 seo:
   title: Provision Postgres at Scale with the Neon API - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/provision-postgres-neon-api/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/provision-postgres-neon-api/neon-api-notxt-1024x576-cff0ddaa.jpg)
+![Silver microchip labeled API on a blue and green gradient, illustrating the Neon API for provisioning Postgres](https://cdn.neonapi.io/public/images/pages/blog/provision-postgres-neon-api/neon-api-notxt-1024x576-cff0ddaa.jpg)
 
 **Neon offers the most powerful Postgres API on the market for applications that need to provision and manage thousands of databases programmatically.** Whether you’re building a platform (like [Retool](https://retool.com/?igaag=167570084603&igaat=&igacm=17502105052&igacr=714762401726&igakw=retool&igamt=e&igant=g&rcid=701Qo00000jMiZyIAK&_keyword=retool&adgroupid=167570084603&utm_source=google&utm_medium=search&utm_campaign=17502105052&utm_term=retool&utm_content=714762401726&hsa_acc=7420316652&hsa_cam=17502105052&hsa_grp=167570084603&hsa_ad=714762401726&hsa_src=g&hsa_tgt=kwd-395242915847&hsa_kw=retool&hsa_mt=e&hsa_net=adwords&hsa_ver=3&gad_source=1&gbraid=0AAAAAC71fc0zfZHV9Vut9UoynHYMWUts-&gclid=Cj0KCQjwqv2_BhC0ARIsAFb5Ac9-j6ZjTXThN9FmxsqhVukOnuGf79zNslPX-mukuMqR0tOE2W3uDSEaAtXyEALw_wcB)) or deploying infrastructure through AI agents (like [Replit](https://replit.com)), Neon gives you the tools to do it efficiently and at scale.
 

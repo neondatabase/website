@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-serverless-postgres-is-live/cover.jpg
-  alt: null
+  alt: 'Black and white photo of a scientist in goggles with Neon logos, holding clamps joined by a green electric spark'
 isFeatured: false
 seo:
   title: Neon Serverless Postgres is Live - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-serverless-postgres-is-live/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-serverless-postgres-is-live/neon-is-live-1-1024x576-00b17b25.jpg)
+![Scientist wearing goggles with Neon logos holds two clamps linked by a glowing green spark, marking Neon's launch](https://cdn.neonapi.io/public/images/pages/blog/neon-serverless-postgres-is-live/neon-is-live-1-1024x576-00b17b25.jpg)
 
 We are very excited to announce that Neon has dropped its invite gate and is releasing its database branching feature. You no longer need to wait for an invite code to try serverless Postgres with Neon — sign up with your Google or GitHub account, and you can be up and running with serverless Postgres in seconds!
 

@@ -15,7 +15,7 @@ authors:
   - roman-zaynetdinov
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/my-agent-cloned-github-using-the-neon-backend/neon-experiment.jpg
-  alt: null
+  alt: 'Text: An AI agent cloned GitHub in one sitting using the Neon backend, beside a printer and a neon deploy label'
 isFeatured: false
 draft: false
 seo:

@@ -15,7 +15,7 @@ authors:
   - brad-van-vugt
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/startup-program/cover.jpg'
-  alt: null
+  alt: 'Neon sign reading Startup over a card labeled Neon program with an Apply now button'
 isFeatured: true
 seo:
   title: 'Early-Stage Startups: Get Up to $100K in Neon Credits'
@@ -31,7 +31,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/startup-program/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/startup-program/neon-startup-program-1-1024x576-7cac3927.jpg)
+![Card with neon Startup lettering, the text Neon program and an Apply now button, announcing the Neon Startup Program](https://cdn.neonapi.io/public/images/pages/blog/startup-program/neon-startup-program-1-1024x576-7cac3927.jpg)
 
 Startups move fast, and the last thing they want is to worry about your database — scaling it, securing it, or paying for more than you need. That’s why we’re launching the [Neon Startup Program,](https://neon.com/startups) offering up to $100K in credits for eligible early-stage companies building on Neon.
 

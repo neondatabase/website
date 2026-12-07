@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/json-features-pg-16/cover.png
-  alt: null
+  alt: 'Postgres elephant logo and Neon logo in rounded tiles on a pink, yellow and blue background'
 isFeatured: false
 seo:
   title: Understanding the new JSON capabilities in Postgres 16 - Neon

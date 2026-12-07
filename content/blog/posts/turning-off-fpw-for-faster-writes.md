@@ -20,7 +20,7 @@ seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/faster-writes-by-removing-full-page-writes/Disabling%20FPW%20on%20Neon.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/faster-writes-by-removing-full-page-writes/Disabling%20FPW%20on%20Neon.jpg)
+![Neon banner reading Everyone gets faster writes: disabling FPW on Neon, with a gear and database labeled compute and storage](https://cdn.neonapi.io/public/images/pages/blog/faster-writes-by-removing-full-page-writes/Disabling%20FPW%20on%20Neon.jpg)
 
 <Admonition type="note">
 This is a cross-post of an engineering blog that was originally [published on Databricks](http://databricks.com/blog/how-lakebase-architecture-delivers-5x-faster-postgres-writes). Neon and Databricks Lakebase both run on the same technology, and this engineering optimization benefits customers of both platforms.

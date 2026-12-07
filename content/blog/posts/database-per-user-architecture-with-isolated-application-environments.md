@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-per-user-architecture-with-isolated-application-environments/cover.jpg
-  alt: null
+  alt: 'Application panel where two users each connect to their own database through different version paths'
 isFeatured: false
 seo:
   title: Database-per-User Architecture With Isolated Environments
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/database-per-user-architecture-with-isolated-application-environments/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-per-user-architecture-with-isolated-application-environments/isolated-application-environment-1-1024x576-02e03898.jpg)
+![Diagram: two users with separate databases, one moving from v1.0 to v2.0 directly and one through v1.1](https://cdn.neonapi.io/public/images/pages/blog/database-per-user-architecture-with-isolated-application-environments/isolated-application-environment-1-1024x576-02e03898.jpg)
 
 Previously in this series, we discussed implementing [database-per-user architecture](https://neon.com/blog/multi-tenancy-and-database-per-user-design-in-postgres) in Neon with a [shared application environment](https://neon.com/blog/shared-application-environment) communicating with individual user databases.
 
@@ -41,7 +41,7 @@ That approach keeps operational complexity contained by minimizing the number of
 
 **Isolated application environments** are exactly what they sound like. It’s not just databases which are separated from each other in this mode: you’re deploying and managing a copy of the entire system for each customer.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-per-user-architecture-with-isolated-application-environments/ad4nxexipaf31liufnapw-iy7xefka-upt7udnoo7cqgr4gg80direzyhv9px9utkpybjqj8v6yvhyzvtoezms4vklyononqp6xt5t8xvg8l90sbvpo56k8kcol2ln7rwqfsptwpd7crvbnst-m4emqh0dtd-97b3e634.png)
+![Diagram: three isolated environments, each with its own user, application and database](https://cdn.neonapi.io/public/images/pages/blog/database-per-user-architecture-with-isolated-application-environments/ad4nxexipaf31liufnapw-iy7xefka-upt7udnoo7cqgr4gg80direzyhv9px9utkpybjqj8v6yvhyzvtoezms4vklyononqp6xt5t8xvg8l90sbvpo56k8kcol2ln7rwqfsptwpd7crvbnst-m4emqh0dtd-97b3e634.png)
 
 ## Why Even Consider Isolated Environments?
 
@@ -79,7 +79,7 @@ Independent versioning per customer is one of the main reasons to take an isolat
 
 The figure below shows three views of a series of software releases. The first release, 1.0.0, receives ongoing support in the form of patches and feature releases while work continues on version 2. After 2.0.0 is released, a bug is discovered and patches are backported to the 1.1.x and 1.2.x series’ database schemata:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-per-user-architecture-with-isolated-application-environments/ad4nxc66cqi8uixl4vmf1xtvns1hz2bzgfoz-fhlnjr2zkthypvv1irkapmxnr8my7cr6lk0kkqr15p8p2ke6m9qniglajmnrbvusgxxts7jr1xrhu6ouohh-tugldhheh0yh2m1oa2knst9h1qa4q5k-la-2dca84e5.png)
+![Diagram: three views of releases v1.0.0 to v2.0.1 as a hierarchy, a timeline, and a graph of backported patches](https://cdn.neonapi.io/public/images/pages/blog/database-per-user-architecture-with-isolated-application-environments/ad4nxc66cqi8uixl4vmf1xtvns1hz2bzgfoz-fhlnjr2zkthypvv1irkapmxnr8my7cr6lk0kkqr15p8p2ke6m9qniglajmnrbvusgxxts7jr1xrhu6ouohh-tugldhheh0yh2m1oa2knst9h1qa4q5k-la-2dca84e5.png)
 
 The first view, on the left, shows the release lineage in a SemVer-style major/minor/patch hierarchy. The second, at top right, shows the actual order in which each version arrived.
 

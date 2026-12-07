@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/higher-level-crud-abstraction-for-postgres-rls/cover.jpg
-  alt: null
+  alt: 'Code window highlighting a crudPolicy call with authenticatedRole and authUid(table.userId) for read and modify'
 isFeatured: false
 seo:
   title: Higher-level CRUD Abstraction for Postgres RLS - Neon

@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/cover.jpg
-  alt: null
+  alt: 'Police box style booth labeled Neon Backup Restore Box, evoking time travel, on a blue background'
 isFeatured: false
 seo:
   title: Announcing Point-in-Time Restore - Neon
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/neon-backup-restore-1-1024x576-f839da8d.jpg)
+![Time machine booth labeled Neon Backup Restore Box, representing restoring a database to an earlier point in time](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/neon-backup-restore-1-1024x576-f839da8d.jpg)
 
 Neon’s [unique architecture](https://neon.com/blog/architecture-decisions-in-neon) separates storage and compute for Postgres. This enables us to provide features such as serverless and autoscaling for your Postgres instances. Another benefit of Neon’s architecture is that it enables us to retain the history of changes, including data [Data Definition (DDL)](https://www.postgresql.org/docs/current/ddl.html) changes, for all database branches. This enables Neon to provide instantaneous [point-in-time restore (PITR)](https://en.wikipedia.org/wiki/Point-in-time_recovery) operations.
 
@@ -60,7 +60,7 @@ INSERT INTO playing_with_neon(name, value) SELECT LEFT(md5(i::TEXT), 10), random
 
 Confirm that the table contains 30 rows using the `SELECT count(*) from playing_with_neon;` query.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120645-1024x514-08cf0a4a.png)
+![Screenshot of the Neon SQL Editor: SELECT count(*) from playing_with_neon returns 30, with query history timestamps](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120645-1024x514-08cf0a4a.png)
 
 Navigate from the **SQL Editor** to the **Restore** screen in the Neon Console and:
 
@@ -71,7 +71,7 @@ Navigate from the **SQL Editor** to the **Restore** screen in the Neon Console a
 
 In the screenshot above, you can see that the second INSERT operation occurred at 12:06 PM. Setting the **Timestamp** field to 12:05 PM is sufficient to restore the database branch to the point before the second INSERT operation. You can specify second and millisecond accuracy if necessary. Before clicking **Next**, you can also use the **Time travel assist** feature to verify the data at your chosen timestamp.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120936-1024x516-44d99d29.png)
+![Screenshot of the Neon Console Restore page: main branch restored from history to Feb 20, 2024 12:05 PM](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120936-1024x516-44d99d29.png)
 
 The restore operation typically takes just a couple of seconds to complete. During this period, applications connected to the compute endpoint experience a brief loss of connectivity to the database. However, they can reconnect once the compute has restarted, similar to a cold start.
 
@@ -91,7 +91,7 @@ Select the **Restore** section in the Neon console, select the main branch from 
 
 Set the timestamp further in the past until the query returns the expected non-zero number of rows. At this point you’ve found the timestamp required to perform the Restore operation, so go ahead and click **Next** then proceed with the restoration.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120839-1024x517-25cc5084.png)
+![Screenshot of Time travel assist: count query on main at Feb 20, 2024 12:05 PM returns 20 rows before restoring](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120839-1024x517-25cc5084.png)
 
 Return to the **SQL Editor** and issue a `SELECT * from playing_with_neon;` query against the main branch. A non-zero number of rows will be returned. This is because you successfully restored the branch to a point before the erroneous `DELETE` query was performed.
 

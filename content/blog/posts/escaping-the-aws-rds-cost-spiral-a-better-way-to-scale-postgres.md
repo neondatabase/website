@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/escaping-the-aws-rds-cost-spiral-a-better-way-to-scale-postgres/cover.jpg
-  alt: null
+  alt: 'AWS logo on a silver coin surrounded by orange spiral rings and falling coins on a dark background'
 isFeatured: false
 seo:
   title: Escaping the AWS RDS Cost Spiral - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/escaping-the-aws-rds-cost-spiral-a-better-way-to-scale-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/escaping-the-aws-rds-cost-spiral-a-better-way-to-scale-postgres/neon-cost-spiral-1024x576-815e734b.jpg)
+![AWS logo on a silver coin surrounded by orange spiral rings and falling coins on a dark background](https://cdn.neonapi.io/public/images/pages/blog/escaping-the-aws-rds-cost-spiral-a-better-way-to-scale-postgres/neon-cost-spiral-1024x576-815e734b.jpg)
 
 If you look at RDS pricing, everything looks quite affordable (storage, compute, backups) – so how are so many teams [spending six figures on it](https://www.reddit.com/r/devops/comments/1gyjwoj/postgres_rds_is_too_expensive/)? Usage is part of the story, of course, but those bills are also very inflated. At scale, there’s more going on. Scaling a database doesn’t just mean more usage, it also means more regions, more environments, stricter recovery policies. That’s when costs really start climbing in AWS.
 

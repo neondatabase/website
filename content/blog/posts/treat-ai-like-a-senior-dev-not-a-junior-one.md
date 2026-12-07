@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/treat-ai-like-a-senior-dev-not-a-junior-one/cover.jpg
-  alt: null
+  alt: 'Robotic hand holding an ID badge reading Artificial Intelligence, Senior Developer, on an orange background'
 isFeatured: false
 seo:
   title: 'Treat AI Like a Senior Dev, Not a Junior One - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/treat-ai-like-a-senior-dev-not-a-junior-one/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/treat-ai-like-a-senior-dev-not-a-junior-one/neon-senior-dev-1024x576-851a5ccc.jpg)
+![Robotic hand holding an ID badge reading Artificial Intelligence, Senior Developer, on an orange background](https://cdn.neonapi.io/public/images/pages/blog/treat-ai-like-a-senior-dev-not-a-junior-one/neon-senior-dev-1024x576-851a5ccc.jpg)
 
 Most developers approach AI coding with the wrong mental model. The tendency, exacerbated by the vibe coding trend, is to let AI take the wheel. “Build me a UI using Tailwind that lets users see their account info” is an example initial request, followed by more and more short (and curt) instructions.
 

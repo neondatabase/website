@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/cover.jpg
-  alt: null
+  alt: 'Metallic telescope with Inngest and Neon logo stickers over an orange swirl on a dark background'
 isFeatured: false
 seo:
   title: Deep Research Agent with Neon and Durable Endpoints
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/neon-deep-research-2-2-1-1024x576-158a35a4.jpg)
+![Telescope bearing the Inngest and Neon logos, illustrating a deep research agent built with both](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/neon-deep-research-2-2-1-1024x576-158a35a4.jpg)
 
 <Admonition type="info" title="Neon & Inngest">
 This blog post is a collaboration with [Inngest](https://www.inngest.com/), a platform for building serverless workflows and durable API endpoints that automatically handle retries, state, and long-running logic.
@@ -57,7 +57,7 @@ This article walks through building a recursive research agent that implements t
 - Semantic memory with pgvector, so new research builds on past findings
 - A Next.js UI that shows live progress, source discovery, and research history
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/image-2-1024x443-2de45b81.png)
+![Deep Research app UI with a research prompt box, Start Research button and a completed past session with 67 sources](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/image-2-1024x443-2de45b81.png)
 
 The full source code is [available on GitHub](https://github.com/inngest/deep-research-neon-durable-endpoints).
 
@@ -80,7 +80,7 @@ Everything lives in one Postgres database. Sessions, progress events, relational
 
 The system state lives in four Postgres tables:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/1-2-1024x666-9ac890af.jpg)
+![Diagram: research_session, research_events, sources and learnings tables, with 1536-dimension embeddings on sources and learnings](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/1-2-1024x666-9ac890af.jpg)
 
 - **research_sessions** is the session ledger: topic, status, and the final report.
 - **research_events** stores progress events with sequence numbers for cursor-based polling.
@@ -97,7 +97,7 @@ No WebSockets needed. This works in any serverless environment because each poll
 
 Most AI tools treat each session as a blank slate. Our agent remembers. Before generating search queries for a new session, it queries pgvector for semantically similar learnings and sources from past sessions.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/7-1024x769-d1e3edbd.jpg)
+![Diagram: a new session embeds its topic and runs a pgvector similarity query to reuse learnings from past sessions](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/7-1024x769-d1e3edbd.jpg)
 
 This is a practical implementation of the “reflection” capability from the Step-DeepResearch paper. The agent is not just reflecting on the current session. It is reflecting across its entire research history.
 
@@ -139,7 +139,7 @@ Three things make Neon a good fit for this architecture:
 
 [Step-DeepResearch](https://arxiv.org/abs/2512.20491) takes this further. The paper formalizes these behaviors as four atomic capabilities and frames Deep Research as long-horizon decision-making over them.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/2-2-1024x279-1c480073.jpg)
+![Table of four atomic capabilities: Plan, Search, Reflect and Synthesize, with a short description of each](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/2-2-1024x279-1c480073.jpg)
 
 Our implementation maps these capabilities onto concrete functions. Plan is `generateClarificationQuestions()` and `generateSearchQueries()`. Search is Exa web search. Reflect is `extractLearnings()` with source rationale, connections, and follow-up queries. Synthesize is `generateReport()`.
 
@@ -175,7 +175,7 @@ The follow-up queries are what make the algorithm recursive. After extracting le
 
 The user enters a topic, Claude generates clarification questions, then search queries with reasoning. From there, the agent enters a depth loop:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/3-2-954x1024-802a203a.jpg)
+![Flowchart: plan queries, then a depth loop of search, reflect and persist to Neon with pgvector, then synthesize a cited report](https://cdn.neonapi.io/public/images/pages/blog/building-a-deep-research-agent-with-neon-and-durable-endpoints/3-2-954x1024-802a203a.jpg)
 
 At each depth level, the agent searches all queries in parallel, extracts learnings from the results (also in parallel), then collects follow-up queries and recurses.
 

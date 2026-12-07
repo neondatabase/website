@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/elephantshark-monitor-postgres-network-traffic/cover.jpg
-  alt: null
+  alt: 'Elephantshark mascot, half elephant and half shark, over a window of Postgres network traffic and server to client messages'
 isFeatured: true
 seo:
   title: 'Elephantshark: a tool to monitor Postgres network traffic'

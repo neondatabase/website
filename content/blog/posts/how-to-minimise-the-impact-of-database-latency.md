@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/cover.jpg
-  alt: null
+  alt: 'Database icon with a tooltip showing Max latency: 8 ms and Min latency: 5 ms on a blue background'
 isFeatured: false
 seo:
   title: How to Minimise the Impact of Database Latency - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/neon-latency-1-1024x576-96354cac.jpg)
+![Database icon with a latency tooltip reading Max latency: 8 ms and Min latency: 5 ms](https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/neon-latency-1-1024x576-96354cac.jpg)
 
 ## Introduction
 

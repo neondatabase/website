@@ -20,7 +20,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/cover.jpg
-  alt: null
+  alt: 'Neon Data API panel with a REST API endpoint and Refresh schema cache button, beside a chip labeled API'
 isFeatured: true
 seo:
   title: 'A PostgREST-Compatible Data API, Now on Neon - Neon'
@@ -37,13 +37,13 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/neon-postgrest-2-1024x576-51b0e6e4.jpg)
+![Data API panel showing an auto-generated REST API endpoint, next to a metallic chip labeled API](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/neon-postgrest-2-1024x576-51b0e6e4.jpg)
 
 The [Neon Data API](https://neon.com/docs/data-api/get-started) is now live, a PostgREST-compatible way to query Neon directly over HTTPS. If you’ve used PostgREST before (or you have a platform built on it), you’ll feel right at home: the protocol for the Neon Data API is identical, and migration is as simple as pointing your client to a new endpoint and updating your auth configuration.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/image-10-1024x435-51855e36.png)
+![Screenshot of the Neon Console: Data API page with Neon Auth as the authentication provider and an Enable button](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/image-10-1024x435-51855e36.png)
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/image-11-1024x419-c6ead81b.png)
+![Screenshot of the Neon Console: enabled Data API showing the REST API endpoint URL and a Refresh schema cache button](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/image-11-1024x419-c6ead81b.png)
 
 Under the hood, the Data API is a re-implementation of PostgREST in Rust built directly into Neon’s proxy fleet. We built it this way to make it an integrated part of the Neon platform so that it is seamless, reliable and performant for customers. This Data API is CPU/memory efficient, multi-tenant, and designed to scale across thousands of databases without extra moving parts.
 

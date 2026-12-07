@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/title-a-deep-dive-into-polyscales-architecture/cover.jpg
-  alt: null
+  alt: 'Metal diving helmet with the PolyScale logo in its window, on a pink and purple background'
 isFeatured: false
 seo:
   title: A Deep Dive into PolyScale’s Architecture - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/title-a-deep-dive-into-polyscales-architecture/social.jpg
 ---
 
-<img alt="Post image" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/title-a-deep-dive-into-polyscales-architecture/neon-polyscale-architecture-1024x576-7dfbf3fe.jpg" />
+<img alt="Metal diving helmet with the PolyScale logo in its window, on a pink and purple background" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/title-a-deep-dive-into-polyscales-architecture/neon-polyscale-architecture-1024x576-7dfbf3fe.jpg" />
 
 We are very excited about the new [PolyScale integration with Neon](https://neon.com/blog/neon-polyscale-integration). Neon’s serverless Postgres separates storage and compute to offer autoscaling, branching, and bottomless storage, while PolyScale is a fully autonomous database cache, which makes the two services a match made in heaven.
 

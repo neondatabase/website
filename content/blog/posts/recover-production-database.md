@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/recover-production-database/cover.jpg
-  alt: null
+  alt: 'Keyboard with the caps lock key replaced by a glowing OOPS, UNDO key on a purple and red background'
 isFeatured: true
 seo:
   title: I Dropped a Table in Production—Now What? - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/recover-production-database/social.jpg
 ---
 
-<p><img src="https://cdn.neonapi.io/public/images/pages/blog/recover-production-database/neon-drop-table-1024x576-c53cf264.jpg" alt="Post image" width="1024" height="576" /></p>
+<p><img src="https://cdn.neonapi.io/public/images/pages/blog/recover-production-database/neon-drop-table-1024x576-c53cf264.jpg" alt="Keyboard with an OOPS, UNDO key in place of caps lock, illustrating recovery from a dropped production table" width="1024" height="576" /></p>
 
 Imagine you’re running a multi-terabyte production database in Neon when you accidentally drop a critical table. Ouch.
 

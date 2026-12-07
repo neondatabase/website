@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-zap-xyz-built-a-serverless-cdc-pipeline-with-neon-and-inngest/cover.jpg
-  alt: null
+  alt: 'Zap logo on a dark app tile with two paper airplanes on an orange background'
 isFeatured: false
 seo:
   title: Zap.xyz's Serverless CDC Pipeline with Neon and Inngest
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-zap-xyz-built-a-serverless-cdc-pipeline-with-neon-and-inngest/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-zap-xyz-built-a-serverless-cdc-pipeline-with-neon-and-inngest/neon-zapxyz-1-1024x576-8a504ced.jpg)
+![Zap logo tile between two paper airplanes, representing Zap's messaging pipeline](https://cdn.neonapi.io/public/images/pages/blog/how-zap-xyz-built-a-serverless-cdc-pipeline-with-neon-and-inngest/neon-zapxyz-1-1024x576-8a504ced.jpg)
 
 <blockquote>
 <p><strong>“Inngest + Neon handle the entire change data capture process for us. Setting it up took a fraction of the time compared to AWS” </strong>(Jacob Devore, Co-Founder at <a href="https://zap.xyz/login">Zap</a>)</p>
@@ -55,7 +55,7 @@ To deliver real-time insights to crypto traders, Zap has to reliably capture and
 
 At first, Zap attempted to build their CDC pipeline on AWS using a combination of Amazon Aurora Serverless, Amazon RDS Proxy, and AWS SNS. The architecture looked like this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-zap-xyz-built-a-serverless-cdc-pipeline-with-neon-and-inngest/684-1024x818-5aa08719.jpg)
+![Diagram: Zap's AWS CDC pipeline from ingress servers through RDS Proxy, Aurora Serverless and Activity Streams to SNS topics](https://cdn.neonapi.io/public/images/pages/blog/how-zap-xyz-built-a-serverless-cdc-pipeline-with-neon-and-inngest/684-1024x818-5aa08719.jpg)
 
 They soon discovered the first hiccup. It so happens that Aurora Serverless didn’t natively support database change streams, forcing them to try to implement this on provisioned Aurora with AWS’ [Database Activity Streams](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/DBActivityStreams.html) and AWS SNS. Suddenly the team was contemplating managing SNS topics, subscriber endpoints, bridging events into application logic…
 
@@ -92,7 +92,7 @@ Once Inngest receives an event, it hands off the message to Zap’s chosen runti
 - **Dedicated servers for high-volume events.** If an event is large or triggers a process that needs more control (e.g. heavy data transformations), Inngest routes it to a dedicated HTTP endpoint where Zap runs a custom server.
 - **Or [Vercel Functions](https://vercel.com/docs/functions) for smaller workloads.** For lightweight tasks, Inngest invokes serverless functions deployed on Vercel. These functions spin up on demand and scale down automatically.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-zap-xyz-built-a-serverless-cdc-pipeline-with-neon-and-inngest/685-1024x492-623cd84f.jpg)
+![Diagram: messages flow into Neon, then Inngest, which routes them to an HTTP server or Vercel Functions](https://cdn.neonapi.io/public/images/pages/blog/how-zap-xyz-built-a-serverless-cdc-pipeline-with-neon-and-inngest/685-1024x492-623cd84f.jpg)
 
 ## Next steps
 

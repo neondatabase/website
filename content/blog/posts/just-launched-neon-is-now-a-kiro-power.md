@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/cover.jpg
-  alt: null
+  alt: 'Kiro ghost and Neon logos on a card stack with Python, Deploy and UI badges'
 isFeatured: true
 seo:
   title: 'Just Launched: Neon Is Now a Kiro Power - Neon'
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/neon-kiro-1024x576-9295713e.jpg)
+![Kiro and Neon logos stacked together with Python, Deploy and UI badges, for the Neon Kiro power launch](https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/neon-kiro-1024x576-9295713e.jpg)
 
 [Kiro](https://kiro.dev/) **just announced [powers](https://kiro.dev/powers) at re:Invent, a new way for developers to access a curated set of tools (each packaged with domain knowledge and best practices) directly from the IDE.** [Neon](https://neon.com/) is one of the first launch partners, alongside companies like Figma, Stripe, Supabase, Postman, and many others.
 
@@ -58,7 +58,7 @@ Kiro’s IDE is designed with developers in mind. For example: instead of acting
 
 Together with other developer-friendly features (e.g. a highly-interactive [CLI](https://kiro.dev/cli/)), Kiro comes with [agent hooks](https://kiro.dev/docs/hooks/) that trigger on events and autonomously execute in the background based on pre-defined prompts defined by you.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/image-24-1024x600-83dd2882.png)
+![Screenshot of the Kiro IDE: Create an agent hook page with event, prompt and update steps and a natural language hook field](https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/image-24-1024x600-83dd2882.png)
 
 And since today, there’s a new addition to the Kiro tool stack: **Kiro powers**.
 

@@ -38,7 +38,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/neon-fan-out-1-1024x576-6c53fc66.jpg)
+![Metal cooling fan with the Neon logo at its center, beside the Upstash and Debezium logos](https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/neon-fan-out-1-1024x576-6c53fc66.jpg)
 
 Neon now has beta support for Postgres Logical Replication. This enables teams to use [Change Data Capture (CDC)](https://en.wikipedia.org/wiki/Change_data_capture) to observe database changes – such as INSERT and UPDATE operations – and stream these changes to downstream systems.
 

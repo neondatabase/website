@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-versioning-for-ai-generated-apps/cover.jpg
-  alt: null
+  alt: 'Code and Database tiles lifting off a purple grid with Neon and Dyad logos, representing versioned app state'
 isFeatured: false
 seo:
   title: Building Versioning for AI-Generated Apps - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-versioning-for-ai-generated-apps/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-versioning-for-ai-generated-apps/neon-building-versioning-1-2c498ecb.jpg)
+![Stacked Code and Database tiles above a purple tile grid with Neon and Dyad logos](https://cdn.neonapi.io/public/images/pages/blog/building-versioning-for-ai-generated-apps/neon-building-versioning-1-2c498ecb.jpg)
 
 <Admonition type="note" title="Neon x Agent Builders">
 This blog post is a collaboration with [Dyad](https://www.dyad.sh/) as part of our Agent Builders series, where agent platform teams share how they built, scaled, and refined their systems.

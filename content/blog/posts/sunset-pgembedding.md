@@ -15,7 +15,7 @@ authors:
   - raouf-chebri
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/sunset-pgembedding/cover.jpg'
-  alt: null
+  alt: 'The word pgvector in large letters over a dark green globe with connected nodes'
 isFeatured: false
 seo:
   title: We’re sunsetting pg_embedding in favor of pgvector - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/sunset-pgembedding/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/sunset-pgembedding/neon-pgvector-1024x576-e86881f0.jpg)
+![pgvector wordmark over a green globe with connected vector nodes, as Neon moves from pg_embedding to pgvector](https://cdn.neonapi.io/public/images/pages/blog/sunset-pgembedding/neon-pgvector-1024x576-e86881f0.jpg)
 
 `pg_embedding` has introduced the Hierarchical Navigable Small World (HNSW) index to Postgres, allowing vector search to scale in Postgres. But with the addition of HNSW to pgvector 0.5.0, we see little benefit to the community to have to choose between two vector search extensions for Postgres.
 

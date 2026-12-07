@@ -17,7 +17,7 @@ authors:
   - mahmoud-abdelwahab
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/sql-template-tags/cover.jpg'
-  alt: null
+  alt: 'Black and white photo of a beetle and a vintage computer module over a pink ribbon on a dark background'
 isFeatured: false
 seo:
   title: Why SQL template tags are not vulnerable to SQL injection

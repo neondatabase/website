@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/openais-gpt-store-is-live-create-and-publish-a-custom-postgres-gpt-expert/cover.png
-  alt: null
+  alt: 'White robot with the OpenAI logo on its chest, next to Postgres and Neon logos'
 isFeatured: false
 seo:
   title: 'OpenAI''s GPT Store: Create and Publish a Postgres GPT Expert'
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/openais-gpt-store-is-live-create-and-publish-a-custom-postgres-gpt-expert/social.jpg
 ---
 
-<img src="https://cdn.neonapi.io/public/images/pages/blog/openais-gpt-store-is-live-create-and-publish-a-custom-postgres-gpt-expert/image-8-1024x576-bd4771d8.png" alt="Post image" width="1024" height="576" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/openais-gpt-store-is-live-create-and-publish-a-custom-postgres-gpt-expert/image-8-1024x576-bd4771d8.png" alt="White robot with the OpenAI logo on its chest, next to Postgres and Neon logos" width="1024" height="576" />
 
 Do you have questions about PostgreSQL or Neon? We built a custom [Neon and PostgreSQL OpenAI GPT expert](https://chat.openai.com/g/g-Zb5CCMkXZ-neon-postgresql-expert) to help you with your queries and projects.
 
@@ -71,7 +71,7 @@ You can find the instructions in the [OpenAI Chatgpt Neon PostgreSQL Expert](htt
 
 You can provide additional knowledge to your GPT by uploading text documents and a process named [Retrieval-Augmented Generation](https://python.langchain.com/docs/use_cases/question_answering/) (RAG).
 
-<img src="https://cdn.neonapi.io/public/images/pages/blog/openais-gpt-store-is-live-create-and-publish-a-custom-postgres-gpt-expert/image-9-a65dcc08.png" alt="Post image" width="479" height="208" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/openais-gpt-store-is-live-create-and-publish-a-custom-postgres-gpt-expert/image-9-a65dcc08.png" alt="GPT Knowledge section with uploaded files: two Postgres PDFs, neon_documentation.md and neon_code_readmes.md" width="479" height="208" />
 
 RAG is a framework that enhances the capabilities of large language models (LLMs) like GPT by allowing them to access facts from an external knowledge base. This helps overcome some of the limitations with LLMs, like accessing up-to-date and private information, or reducing hallucinations.
 

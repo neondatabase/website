@@ -18,7 +18,7 @@ authors:
   - atila
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-launchpad/cover.jpg'
-  alt: null
+  alt: 'Silver rocket behind a Launching in countdown timer showing 00 hours, 00 minutes and a few seconds'
 isFeatured: true
 seo:
   title: 'Neon Launchpad: A Tool For Instant Postgres, No Login Needed'
@@ -32,7 +32,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-launchpad/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-launchpad/neon-laucnhpad-1-1024x576-79a0c334.jpg)
+![Rocket with a Launching in countdown at zero hours and minutes, illustrating instant Postgres with Neon Launchpad](https://cdn.neonapi.io/public/images/pages/blog/neon-launchpad/neon-laucnhpad-1-1024x576-79a0c334.jpg)
 
 <Admonition type="important" title="Launchpad is now Claimable Neon">
 Neon Launchpad has evolved into Claimable Neon. An agent or tool creates a Neon project without an account, uses it right away, and hands the user a claim link to keep it. Claimable projects can also include the Data API and Managed Better Auth. See [Claimable Neon](/claimable-neon) and the [Claimable Neon reference](/docs/reference/claimable-neon) for the current CLI and API.
@@ -58,7 +58,7 @@ Launchpad gives you a real Postgres database (hosted by Neon) in 2 seconds:
 
 Go to [neon.new](https://neon.new/db):
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-launchpad/screenshot-2025-06-06-at-105401percente2percent80percentafam-1024x677-c3f0ff10.png)
+![Neon Launchpad page: Instant hosted Postgres, no config, no account, with Try it in the browser and npx neondb](https://cdn.neonapi.io/public/images/pages/blog/neon-launchpad/screenshot-2025-06-06-at-105401percente2percent80percentafam-1024x677-c3f0ff10.png)
 
 Or run:
 
@@ -79,7 +79,7 @@ DATABASE_URL_POOLER=postgresql://..
 
 In the browser, you’ll see something like this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-launchpad/screenshot-2025-06-06-at-105523percente2percent80percentafam-1024x584-5983a719.png)
+![Neon Launchpad Your database is ready screen with a connection string, a 72 hour expiry and a link to transfer it](https://cdn.neonapi.io/public/images/pages/blog/neon-launchpad/screenshot-2025-06-06-at-105523percente2percent80percentafam-1024x584-5983a719.png)
 
 These work with any Postgres-compatible framework, ORM, or SQL client.
 

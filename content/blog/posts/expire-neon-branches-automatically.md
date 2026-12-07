@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/expire-neon-branches-automatically/cover.jpg
-  alt: null
+  alt: 'List of Neon branches with a wiper sweeping across, the e2e-tests branch marked Deleted'
 isFeatured: true
 seo:
   title: Your Neon Branches Can Now Expire Automatically - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/expire-neon-branches-automatically/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/expire-neon-branches-automatically/neon-ttl-branches-1-1-1024x576-47f624f9.jpg)
+![List of Neon branches with a wiper sweeping across, the e2e-tests branch marked Deleted](https://cdn.neonapi.io/public/images/pages/blog/expire-neon-branches-automatically/neon-ttl-branches-1-1-1024x576-47f624f9.jpg)
 
 [Branching](https://neon.com/docs/introduction/branching) is one of the most powerful features in Neon. It lets teams spin up isolated environments instantly and automate workflows through the API, and as a result, developers and agents create many branches at scale – hundreds or even thousands of them.
 
@@ -58,7 +58,7 @@ But as branching scales, lifecycle management becomes increasingly important. De
 
 That’s why we built [expiration rules for Neon branches](https://neon.com/docs/guides/branch-expiration), a simple feature but one that truly improves the experience of managing the lifecycle of short-lived branches. Now, when creating a branch via the API, CLI, or Console, you can set an expiration time:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/expire-neon-branches-automatically/screenshot-2025-08-13-at-115159percente2percent80percentafam-68560f1e.png)
+![Neon Create new branch dialog with Expire branch on checked and an expiration of 08/29/2025, 11:50 AM](https://cdn.neonapi.io/public/images/pages/blog/expire-neon-branches-automatically/screenshot-2025-08-13-at-115159percente2percent80percentafam-68560f1e.png)
 
 Once that time is reached, Neon will automatically delete the branch. There’s no need to write cleanup scripts or worry about forgotten environments eating into your project’s storage; everything expires on schedule.
 

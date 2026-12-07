@@ -15,7 +15,7 @@ authors:
   - andy-hattemer
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-codex-plugin/neon-codex-plugin-2-1024x538-acc5ad39.jpg
-  alt: null
+  alt: 'Neon is now available as a Codex Plugin, next to an OpenAI dialog to install Neon Postgres'
 isFeatured: true
 seo:
   title: Neon is now available as an OpenAI Codex Plugin - Neon
@@ -48,7 +48,7 @@ The plugin bundles three components:
 - **Neon Postgres skill** — guides Codex through Neon-specific workflows: connection patterns, ORM setup, branching strategies, autoscaling, and Neon Auth.
 - **Neon Postgres Egress Optimizer skill** — helps diagnose and reduce data transfer costs when egress is higher than expected.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-codex-plugin/neon-plugin-in-openai-codex-marketplace-1024x574-8f535deb.png)
+![Codex Plugins page for Neon Postgres listing the included app, Neon Postgres skill and Egress Optimizer skill](https://cdn.neonapi.io/public/images/pages/blog/neon-codex-plugin/neon-plugin-in-openai-codex-marketplace-1024x574-8f535deb.png)
 
 A few things that become straightforward once the plugin is connected: setting up a new Serverless Postgres database and getting a working connection string for your framework, creating an isolated branch before running a migration, or asking Codex to walk through reducing egress without digging through docs manually.
 

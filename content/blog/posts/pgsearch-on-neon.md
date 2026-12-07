@@ -15,7 +15,7 @@ authors:
   - bryan-clark
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/pgsearch-on-neon/cover.png'
-  alt: null
+  alt: 'Magnifying glass highlighting the word pg_search in a code editor window on a purple background'
 isFeatured: true
 seo:
   title: pg_search is Available on Neon - Neon
@@ -31,7 +31,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/pgsearch-on-neon/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgsearch-on-neon/neon-pgsearch-2-1024x576-312eff05.png)
+![Magnifying glass over a code editor window highlighting pg_search, representing full-text search in Postgres](https://cdn.neonapi.io/public/images/pages/blog/pgsearch-on-neon/neon-pgsearch-2-1024x576-312eff05.png)
 
 **We’ve teamed up with [ParadeDB](https://www.paradedb.com/) to bring pg_search to all Neon users, making full-text search in Postgres faster and more powerful. Get Elastic-level speed within Neon—perfect for search-heavy apps, analytics, and filtering large datasets.** [Try it on the Free Plan.](https://console.neon.tech/signup)
 
@@ -49,7 +49,7 @@ pg_search is a high-performance full-text search extension for Postgres. It fill
 
 This all translates into better performance. In a later section of this post, we include a 10-million-row benchmark comparing pg_search to a tuned Postgres GIN-based setup. **pg_search delivered consistently faster search queries: up to 1,000x faster.**
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgsearch-on-neon/ad4nxeygh85w1z-rukb8fdzcejlwxnseam-goiqymopwfupdgzxavuumwk3o0rjdsxrfbjrhtgqjjp8fjblztnuyg45lvyh4voqftn0rdnwo1pq2ckywmngospf-hsnmqcpoywuexu-a6c3bdc0.jpg)
+![Bar chart: pg_search on Neon answers seven full-text query types in 29 to 2,005 ms vs 19,111 to 38,797 ms for GIN-based Postgres](https://cdn.neonapi.io/public/images/pages/blog/pgsearch-on-neon/ad4nxeygh85w1z-rukb8fdzcejlwxnseam-goiqymopwfupdgzxavuumwk3o0rjdsxrfbjrhtgqjjp8fjblztnuyg45lvyh4voqftn0rdnwo1pq2ckywmngospf-hsnmqcpoywuexu-a6c3bdc0.jpg)
 
 Before we dig into the benchmark, let’s take a closer look at pg_search.
 
@@ -156,7 +156,7 @@ The BM25 index is indexing six columns at once, whereas the GIN index is limited
 
 For the full-search queries tested, pg_search consistently outperformed the tuned Postgres instance, showing **over 1,000x faster performance** for some queries:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgsearch-on-neon/ad4nxedmd06rkjjgnummb8lk9wori5pw0pwwcv7o5g6h96yw5szy8pdx6vhozokbpxhuynmmwlhtas6vhai5uapgxgaoivqovidkn9p-nsky4-iaqmpqmy6o22wk2aytd2or77szek-be7d5966.png)
+![Table: pg_search vs GIN-based Postgres query times, from about 10x faster for COUNT DISTINCT to 1,100x faster for filtered search](https://cdn.neonapi.io/public/images/pages/blog/pgsearch-on-neon/ad4nxedmd06rkjjgnummb8lk9wori5pw0pwwcv7o5g6h96yw5szy8pdx6vhozokbpxhuynmmwlhtas6vhai5uapgxgaoivqovidkn9p-nsky4-iaqmpqmy6o22wk2aytd2or77szek-be7d5966.png)
 
 This is only a summary of the results. You can find the full results of the benchmark in the big Appendix table at the end of this post.
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/cover.jpg
-  alt: null
+  alt: 'Vecstore image search app returning four similar portraits for test_image.jpg in 320ms, with a silver V badge'
 isFeatured: true
 seo:
   title: Why Vecstore Replaced Pinecone and RDS with Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/neon-vectsore-1-1024x576-660b5a37.jpg)
+![Vecstore search window finding similar images to test_image.jpg in 320ms, with a JSON success response and V badge](https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/neon-vectsore-1-1024x576-660b5a37.jpg)
 
 <blockquote>
 <p><strong>“We replaced both Pinecone and RDS with Neon, and latency dropped from 200ms to 80ms with a much simpler setup. Neon also gave us a smoother developer experience across multiple regions. It just works”</strong> (Giorgi Kenchadze, Founder & CEO at <a href="https://vecstore.app/">Vecstore</a>)</p>

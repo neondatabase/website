@@ -40,7 +40,7 @@ seo:
 
 In the United States, nearly 40% of food goes to waste while 47 million Americans go hungry. [Sharing Excess](https://www.sharingexcess.com/) is a nonprofit food-rescue organization that redirects surplus food from retailers, wholesale markets, and farms to community hunger relief organizations. Their mission is to build a more sustainable and equitable food system that helps reduce waste and feed communities.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-environment-how-sharing-excess-ships-faster-on-neon/scheme-3-1024x458-073f5e60.jpg)
+![Sharing Excess team in a warehouse beside a diagram routing food from retailers, wholesalers and farmers to food banks and mutual aid](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-environment-how-sharing-excess-ships-faster-on-neon/scheme-3-1024x458-073f5e60.jpg)
 
 The work is a real-time logistics challenge. Perishable cargo, often in pallets and truckloads, must be split and routed daily across a network of 1,800+ vendors. For example, 30 bins of watermelons (weighing thousands of pounds) from a single pickup must be distributed to multiple partners because no single site can absorb it all. Accuracy and speed are everything.<br />
 
@@ -60,13 +60,13 @@ Sharing Excess runs a deliberately lean engineering organization: a three-person
 - **AI + LLM Services:** Anthropic
 - **Infrastructure/Hosting:** **Dockerized** setup on **Railway**
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-environment-how-sharing-excess-ships-faster-on-neon/image-5-1024x607-17808dd6.png)
+![Sharing Excess Food Rescue App impact page showing 170,725,008 lbs of food donated and a US map of distributions](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-environment-how-sharing-excess-ships-faster-on-neon/image-5-1024x607-17808dd6.png)
 
 ## Platform Architecture
 
 Sharing Excess’s platform consists of data systems, services, and web/mobile clients that coordinate food rescue nationwide, 24/7. Each environment (production, staging, and per-developer) connects to its corresponding Neon branch for predictable end-to-end behavior. Learn more about it [here](https://github.com/sharingexcess).<br />
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-environment-how-sharing-excess-ships-faster-on-neon/diagram-v2-1024x705-5a8fd2b3.jpg)
+![Diagram: Sharing Excess web apps connect to Hono API, storage and cron servers on Railway, backed by Clerk, S3 and a Neon PostgreSQL DB](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-environment-how-sharing-excess-ships-faster-on-neon/diagram-v2-1024x705-5a8fd2b3.jpg)
 
 ## Why Sharing Excess Migrated to Neon
 

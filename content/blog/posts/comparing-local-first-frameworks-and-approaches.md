@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/comparing-local-first-frameworks-and-approaches/cover.jpg
-  alt: null
+  alt: 'Code window with PouchDB code storing a document locally, with arrows between Frontend and Local Data labels'
 isFeatured: false
 seo:
   title: Comparing local-first frameworks and approaches - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/comparing-local-first-frameworks-and-approaches/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/comparing-local-first-frameworks-and-approaches/neon-local-1-1024x576-b254e183.jpg)
+![Code window with PouchDB code that adds a document to a local database, linked to Frontend and Local Data labels](https://cdn.neonapi.io/public/images/pages/blog/comparing-local-first-frameworks-and-approaches/neon-local-1-1024x576-b254e183.jpg)
 
 Cloud applications can feel like magic. You write text in a Google Doc on your laptop, and it magically appears in the doc on your phone. Or you’re working on some code in an online IDE like Replit, and your entire team can build together.
 
@@ -155,7 +155,7 @@ PouchDB shows us that local-first isn’t just about new, bleeding-edge tech–i
 
 [ElectricSQL](https://electric-sql.com/) is especially exciting to us at Neon because it uses Postgres as the underlying data store. It is one level broader than a local-first solution: The core component of ElectricSQL is a service called a Sync Engine that runs on your servers between local devices and your Postgres database. So you can use ElectricSQL as a key component of a local-first architecture but it doesn’t solve all your needs.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/comparing-local-first-frameworks-and-approaches/use-cases-1024x473-1eb14d99.png)
+![Diagram: Postgres with ElectricSQL syncing data to test runners, dev envs, browsers, mobile apps, edge workers, cloud services and AI agents](https://cdn.neonapi.io/public/images/pages/blog/comparing-local-first-frameworks-and-approaches/use-cases-1024x473-1eb14d99.png)
 
 The ElectricSQL service listens for changes in your database using [Postgres logical replication](https://neon.com/docs/guides/logical-replication-concepts) and efficiently syncs little subsets of data into connected local apps.
 

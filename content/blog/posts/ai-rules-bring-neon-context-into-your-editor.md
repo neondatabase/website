@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/ai-rules-bring-neon-context-into-your-editor/cover.jpg
-  alt: null
+  alt: 'TypeScript route using @neondatabase/serverless, with a neon-serverless.mdc AI rule card shown as active'
 isFeatured: true
 seo:
   title: 'AI Rules: Bring Neon Context into Your Editor - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/ai-rules-bring-neon-context-into-your-editor/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ai-rules-bring-neon-context-into-your-editor/neon-ai-rules-1-1024x576-35afafdb.jpg)
+![Editor showing a Next.js route.ts that queries Neon, guided by an active neon-serverless.mdc AI rule](https://cdn.neonapi.io/public/images/pages/blog/ai-rules-bring-neon-context-into-your-editor/neon-ai-rules-1-1024x576-35afafdb.jpg)
 
 Using AI coding assistants like Cursor to build your full-stack apps makes for a powerful workflow, but they don’t always know the specifics of every tool – including Neon – and can do a little help. To give your editor Neon-specific context and help it generate better code from the start, we’ve created a set of [rules](https://neon.com/docs/ai/agent-skills) you can add to your AI tool to teach it the right patterns for Neon.
 

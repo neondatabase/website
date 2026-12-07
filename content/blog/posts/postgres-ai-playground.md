@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-ai-playground/cover.jpg
-  alt: null
+  alt: 'Robotic hand reaching toward stacked wooden blocks over green and teal shapes'
 isFeatured: false
 seo:
   title: 'AI SQL Playground: connecting to Postgres from the browser'
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-ai-playground/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-ai-playground/cover-ai-1024x538-d8fc0ee6.jpg)
+![Neon Postgres AI Playground banner with a green voxel-style elephant head](https://cdn.neonapi.io/public/images/pages/blog/postgres-ai-playground/cover-ai-1024x538-d8fc0ee6.jpg)
 
 A few months back, we had an internal AI hackathon at Neon where we could learn and experiment with [OpenAI](https://openai.com/)’s APIs.
 
@@ -87,7 +87,7 @@ To overcome this limitation, we launched the Neon [serverless driver](https://gi
 
 The playground uses the Neon serverless driver to connect directly to Postgres from the browser.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-ai-playground/image-8-1024x538-e695d2f4.png)
+![Diagram: users reach an edge function over HTTP, which connects through a Neon WebSocket tunnel and connection pool to the database](https://cdn.neonapi.io/public/images/pages/blog/postgres-ai-playground/image-8-1024x538-e695d2f4.png)
 
 ### Configuring the proxy
 

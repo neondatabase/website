@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/if-i-have-read-only-tables-in-postgres-should-i-index-them-heavily/cover.jpg
-  alt: null
+  alt: 'An idx_category index table pointing to a row in a products table with id, name and category columns'
 isFeatured: false
 seo:
   title: 'Read-only tables in Postgres: should I index them heavily?'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/if-i-have-read-only-tables-in-postgres-should-i-index-them-heavily/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/if-i-have-read-only-tables-in-postgres-should-i-index-them-heavily/neon-index-1-1024x576-f6bb4306.jpg)
+![Diagram: idx_category index entry for Electronics points to row 1 (Display) in the products table](https://cdn.neonapi.io/public/images/pages/blog/if-i-have-read-only-tables-in-postgres-should-i-index-them-heavily/neon-index-1-1024x576-f6bb4306.jpg)
 
 We often get questions about Postgres indexing strategies, and read-only (or read-heavy) tables are especially interesting. This post was actually inspired by [this question on Reddit](https://www.reddit.com/r/Database/comments/1cvy8fw/should_i_index_the_hell_out_of_my_readonly_table/):
 

@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/cover.jpg
-  alt: null
+  alt: 'Metal Neon database cylinder streaming light toward Kafka, Fivetran and Airbyte logos on a blue background'
 isFeatured: false
 seo:
   title: 'Neon logical replication: stream data to external sources'
@@ -38,7 +38,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/neon-replication-1024x576-4645a85d.jpg)
+![Illustration of a Neon database streaming data out to Kafka, Fivetran and Airbyte logos](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/neon-replication-1024x576-4645a85d.jpg)
 
 <blockquote>
 <p>Outbound logical replication is available in beta for all Neon projects (outbound = from Neon to other sources). Inbound logical replication (from other sources to Neon) will be available soon. If you want to try it early, <a href="https://neon.com/contact-sales">tell us here</a> or join our <a href="https://neon.com/docs/introduction/roadmap">Early Access list.</a></p>
@@ -102,7 +102,7 @@ Enabling logical replication in Neon is done through the Console. Take into acco
 
 To enable logical replication in a Neon project, navigate to your project settings, select Logical Replication, and click Enable:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxchi4zt9yqxum96b1pearyxrkxvstpyohfcil8ayeblug0xdqpiekv2oxrdq3tt53cthafxq8hhxdtzggcd4v1m0z6mpoahtz4r2vcerzoklgsvujxxrthpeliexds3ngnnpvbviwixfzsaqat97a5u-9d8a883f.png)
+![Screenshot of the Neon Console project settings with the Logical Replication section, a Beta badge and an Enable button](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxchi4zt9yqxum96b1pearyxrkxvstpyohfcil8ayeblug0xdqpiekv2oxrdq3tt53cthafxq8hhxdtzggcd4v1m0z6mpoahtz4r2vcerzoklgsvujxxrthpeliexds3ngnnpvbviwixfzsaqat97a5u-9d8a883f.png)
 
 You can verify that logical replication is enabled by running:
 
@@ -173,49 +173,49 @@ To help you get started with logical replication in Neon, we have a series of gu
 
 [Airbyte](https://neon.com/docs/guides/logical-replication-airbyte) is an open-source data integration platform that moves data from a source to a destination system. [Check out this guide](https://neon.com/docs/guides/logical-replication-airbyte) to replicate data from a Neon database to Airbyte.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxcx45zhyofsrllzo73jnugjpspntphxwz-mmiypix4govvggovbefq4dalklee4j4xzedjw6eywtx60rvfsgfjdkdibrcvzgbkm21n-9vuys9vqs7gdvg1dfux4obqkxtt-v8hrushvzgmiiqkyqg7wo-42964092.png)
+![Screenshot of the Airbyte homepage with the headline Your Data. AI Actionable Anywhere.](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxcx45zhyofsrllzo73jnugjpspntphxwz-mmiypix4govvggovbefq4dalklee4j4xzedjw6eywtx60rvfsgfjdkdibrcvzgbkm21n-9vuys9vqs7gdvg1dfux4obqkxtt-v8hrushvzgmiiqkyqg7wo-42964092.png)
 
 ### Bemi
 
 [Bemi](https://bemi.io/) is an open-source solution that plugs into Postgres and ORMs such as Prisma, TypeORM, SQLAlchemy, and Ruby on Rails to track database changes automatically. [Check out this guide](https://neon.com/docs/guides/logical-replication-guide) to replicate data from a Neon database to Bemi.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxey5gnj1y62pfdivc-ob-lfgki4kmznc9edpgwtqginohkcnr9knrg9wesjwwg6vidvxgi-vx8gpl7kplgrz-hqnqz7tlkvhfhath6kdcktynqkgbetymdeczlrtfu8-xhwigj-kwqhuiaojxhu5g9m8-b8f3be4c.png)
+![Screenshot of the Bemi homepage with the headline Trace and Record Postgres Data Changes](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxey5gnj1y62pfdivc-ob-lfgki4kmznc9edpgwtqginohkcnr9knrg9wesjwwg6vidvxgi-vx8gpl7kplgrz-hqnqz7tlkvhfhath6kdcktynqkgbetymdeczlrtfu8-xhwigj-kwqhuiaojxhu5g9m8-b8f3be4c.png)
 
 ### DoubleCloud
 
 [DoubleCloud](https://double.cloud/) is a managed data platform that helps engineering teams build data infrastructure with open-source technologies. [Check out this guide](https://neon.com/docs/guides/logical-replication-clickhouse) to replicate data from a Neon database to ClickHouse via DoubleCloud.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxedlhcqhnwakkigyix1greffqajcq7mizyaz2i3xjhgrp6vwrojgjdupde2kkoub4z1nerlmlis8dgkcso1p5nlvipuwbkk45nbrfgowkml7-k7nxjpzcy4nmxiitg4rdb14obmnnnevmjwtfmq4avaueo-af5d10f2.png)
+![Screenshot of the DoubleCloud homepage with the headline Build data analytics infrastructure in one day](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxedlhcqhnwakkigyix1greffqajcq7mizyaz2i3xjhgrp6vwrojgjdupde2kkoub4z1nerlmlis8dgkcso1p5nlvipuwbkk45nbrfgowkml7-k7nxjpzcy4nmxiitg4rdb14obmnnnevmjwtfmq4avaueo-af5d10f2.png)
 
 ### Fivetran
 
 [Fivetran](https://www.fivetran.com/) is a data pipeline platform that helps you centralize data from disparate sources. [Check out this guide](https://neon.com/docs/guides/logical-replication-fivetran) to replicate data from a Neon database to Fivetran.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxfl1tja1gvmpkf2cp3azjabdzsbv31-rxqvs4zdlaxisktbqqn8f28xu5faqdzcl1y7wtydqcxgve1tlmo46feqen2qzyujki4vdy1p2zmzqwnedpdagbbl-pba25q7ofp6xgvuqb9id06wjp5i8ekkg0t-adc7bc84.png)
+![Screenshot of the Fivetran homepage with the headline Moving data. Powering innovation.](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxfl1tja1gvmpkf2cp3azjabdzsbv31-rxqvs4zdlaxisktbqqn8f28xu5faqdzcl1y7wtydqcxgve1tlmo46feqen2qzyujki4vdy1p2zmzqwnedpdagbbl-pba25q7ofp6xgvuqb9id06wjp5i8ekkg0t-adc7bc84.png)
 
 ### Kafka via Confluent
 
 [Confluent](https://neon.com/docs/guides/logical-replication-kafka-confluent) is a fully managed, cloud-native real-time data streaming service built on Apache Kafka. [Check out this guide](https://neon.com/docs/guides/logical-replication-kafka-confluent) to replicate data from a Neon database to Confluent.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxd9csjurfvsgssbnlojpknjvm7lkikk0cueehgi2uhjpmqd5fvw5vfc-qfpmoti46xmhkylj2efkr4xjcps3odmtkskqpxergwvm2qmuebppnp2bkejyoi0lwdsh0k2t0ovsjq6g2pqhbmfrdfqawoek0-7001418e.png)
+![Screenshot of the Confluent Cloud homepage with the headline Kora by Confluent Cloud: 10x better Kafka](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxd9csjurfvsgssbnlojpknjvm7lkikk0cueehgi2uhjpmqd5fvw5vfc-qfpmoti46xmhkylj2efkr4xjcps3odmtkskqpxergwvm2qmuebppnp2bkejyoi0lwdsh0k2t0ovsjq6g2pqhbmfrdfqawoek0-7001418e.png)
 
 ### Materialize
 
 [Materialize](https://materialize.com/) is a data warehouse for operational workloads, purpose-built for low-latency applications. [Check out this guide](https://neon.com/docs/guides/logical-replication-materialize) to replicate data from a Neon database to Materialize.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxcqnarvkpiqlyofkww1nap-qw-77jbqgqkaad7xvrpaxtjtbech2medlxljioeb8ieaqfclfeewm-r8aqlntrhgya-xpzjuawz31siwzdprazx58gw7a-tapln3tnixsfyvvkvqsdbyucqauoatswpw-e510be23.png)
+![Screenshot of the Materialize homepage with the headline The Operational Data Warehouse](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxcqnarvkpiqlyofkww1nap-qw-77jbqgqkaad7xvrpaxtjtbech2medlxljioeb8ieaqfclfeewm-r8aqlntrhgya-xpzjuawz31siwzdprazx58gw7a-tapln3tnixsfyvvkvqsdbyucqauoatswpw-e510be23.png)
 
 ### Decodable
 
 [Decodable](https://www.decodable.co/) is a fully managed platform for ETL, ELT, and stream processing, powered by Apache Flink® and Debezium. [Check out this guide](https://neon.com/docs/guides/integrations) to replicate data from a Neon database to Decodable.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxdmgywpjzcrxjxr1suwklevsmfh2omstkyv2pjecoxt12dbio-4qc1mwozz-kzpv3u0gxp5v-6qzzhqe3ngdwy-qyyldubmvs8mk1clwm4dax54ldpuartumkiszhqsjmo7yqjvq8oazcrgwkkg8fgfl-5afaa096.png)
+![Screenshot of the Decodable homepage with the headline One platform for ETL, ELT, and Stream Processing](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxdmgywpjzcrxjxr1suwklevsmfh2omstkyv2pjecoxt12dbio-4qc1mwozz-kzpv3u0gxp5v-6qzzhqe3ngdwy-qyyldubmvs8mk1clwm4dax54ldpuartumkiszhqsjmo7yqjvq8oazcrgwkkg8fgfl-5afaa096.png)
 
 ### Sequin
 
 [Sequin](https://sequin.io/) is a serverless messaging stream for API integrations. [Check out this guide](https://neon.com/docs/guides/logical-replication-guide) to replicate data from a Neon database to Sequin.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxdyow2jhgvhcup0yf6qdbxrjmwkvjignqmcswd-chovrgvwrphthxxojwxyqfyvvdsvjunvwejxy-vlgqio9fkjafkuzhgl7zoykw67n1h9x7njlq6ie4crlq8vp8aacprnqhtcvv5tkekzqv6oeoa3kt-8db63148.png)
+![Screenshot of the Sequin homepage with the headline Unified message stream for API integrations](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxdyow2jhgvhcup0yf6qdbxrjmwkvjignqmcswd-chovrgvwrphthxxojwxyqfyvvdsvjunvwejxy-vlgqio9fkjafkuzhgl7zoykw67n1h9x7njlq6ie4crlq8vp8aacprnqhtcvv5tkekzqv6oeoa3kt-8db63148.png)
 
 ## Try it: create a Neon account for free
 

@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/parsing-json-from-postgres-in-js/cover.jpg
-  alt: null
+  alt: 'Calculator displaying 3.14 next to Postgres and JSON logos'
 isFeatured: false
 seo:
   title: Parsing JSON from Postgres in JS? Don't get the wrong number
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/parsing-json-from-postgres-in-js/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/parsing-json-from-postgres-in-js/neon-json-custom-numbers-1-1024x576-9fc02c02.jpg)
+![Calculator displaying 3.14 next to Postgres and JSON logos](https://cdn.neonapi.io/public/images/pages/blog/parsing-json-from-postgres-in-js/neon-json-custom-numbers-1-1024x576-9fc02c02.jpg)
 
 Back in 2010, my first production Postgres database used a couple of JSON columns to provide some flexibility around the main schema. From the point of view of the database, those columns were actually just `text`. But Postgres got a native JSON type soon after ([with version 9.2](https://paquier.xyz/postgresql-2/postgres-9-2-highlight-json-data-type/) in 2012), and [its JSON support](https://www.postgresql.org/docs/current/datatype-json.html) has become steadily more powerful since then.
 

@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/cover.jpg
-  alt: null
+  alt: 'Metal laboratory flask with the Rubric Labs logo and glowing vapor on a blue background'
 isFeatured: false
 seo:
   title: Rubric Labs can make your AI dreams come true  - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/neon-rubric-1024x576-f8bec070.jpg)
+![Silver lab flask marked with the Rubric Labs logo, glowing vapor rising from it on a blue background](https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/neon-rubric-1024x576-f8bec070.jpg)
 
 <blockquote>
 <p>“We absolutely love Postgres, but we prefer not using AWS or GCP because they are not developer-first. We use PlanetScale for MySQL projects, but for Postgres, we didn’t have an equivalent where we could get the same level of developer experience… Until we found Neon”</p>
@@ -46,7 +46,7 @@ seo:
 
 <figure>
 <a href="https://rubriclabs.com/projects">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/rubric-hero-7c74d550.gif" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/rubric-hero-7c74d550.gif" alt="Animated GIF: Rubric homepage with the headline We make magical, AI-first software and animated black cubes" />
 </a>
 <figcaption><a href="https://rubriclabs.com/projects">Check out their portfolio</a></figcaption>
 </figure>
@@ -63,7 +63,7 @@ Rubric Labs uses [Neon](https://neon.com/) for both internal and client projects
 Speaking of branching: Rubric Labs uses a [development workflow](https://neon.com/branching) that relies on database branches. Instead of the traditional setup with separate development, staging, and production environments, each developer at Rubric works in their own isolated environment. This includes GitHub branches for every developer, unique database branches for local and staging, plus their own auth tokens and URLs.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/screenshot-2024-08-21-at-64610percente2percent80percentafpm-1024x349-f094d1a3.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/screenshot-2024-08-21-at-64610percente2percent80percentafpm-1024x349-f094d1a3.png" alt="Diagram: three developers each with their own Local and Staging environments, all merging into Prod" />
 <figcaption><em>Rubric Labs implements a workflow in which every developer has their own isolated environment</em><br></br></figcaption>
 </figure>
 
@@ -77,7 +77,7 @@ Rubric Labs also started using Neon for client projects by building [SyncLinear]
 
 <figure>
 <a href="https://synclinear.com/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/screenshot-2024-08-21-at-65138percente2percent80percentafpm-1024x321-66200341.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/screenshot-2024-08-21-at-65138percente2percent80percentafpm-1024x321-66200341.png" alt="SyncLinear.com homepage: Linear-GitHub Sync, with Connect Linear and Connect GitHub buttons" />
 </a>
 <figcaption><a href="https://synclinear.com/">Check it out</a><br></br></figcaption>
 </figure>
@@ -130,7 +130,7 @@ As we said, Rubric Labs likes building in public, so they’ve put together the 
 
 <figure>
 <a href="https://todo.rubriclabs.com/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/screenshot-2024-08-21-at-65413percente2percent80percentafpm-1024x628-20da6fb0.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/screenshot-2024-08-21-at-65413percente2percent80percentafpm-1024x628-20da6fb0.png" alt="create-rubric-app demo: an AI checklist app with tasks, a prompt box to add or update tasks, and a gpt-3.5-turbo model picker" />
 </a>
 <figcaption><a href="https://todo.rubriclabs.com/">Check out the demo </a></figcaption>
 </figure>

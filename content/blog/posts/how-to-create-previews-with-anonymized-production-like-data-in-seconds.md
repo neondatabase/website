@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-create-previews-with-anonymized-production-like-data-in-seconds/cover.jpg
-  alt: null
+  alt: 'White Guy Fawkes mask on an orange background next to Neosync and Postgres logos'
 isFeatured: false
 seo:
   title: Previews with anonymized production-like data in seconds
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-create-previews-with-anonymized-production-like-data-in-seconds/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-create-previews-with-anonymized-production-like-data-in-seconds/neon-neosync-1-1-1024x576-57ab1bdf.jpg)
+![White Guy Fawkes mask beside Neosync and Postgres logos, representing anonymized data in Neon branches](https://cdn.neonapi.io/public/images/pages/blog/how-to-create-previews-with-anonymized-production-like-data-in-seconds/neon-neosync-1-1-1024x576-57ab1bdf.jpg)
 
 **[Database branching](https://neon.com/branching) makes it easy to create database copies for your non-prod environments, but some companies face the obstacle of how to anonymize PII to ensure privacy. This can be solved with [Neosync](https://www.neosync.dev/), an open-source tool that allows developers to anonymize data across branches. [Try it with Neon](https://console.neon.tech/signup?__hstc=159041573.148f5164810b8449c97a4f4b95e0d6b4.1716597077123.1716597077123.1716597077123.1&__hssc=159041573.2.1716597077123&__hsfp=1117521915).**
 

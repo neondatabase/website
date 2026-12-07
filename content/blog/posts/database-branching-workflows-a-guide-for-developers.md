@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/cover.png
-  alt: null
+  alt: 'White hardcover book with the Neon logo and the GitHub Octocat on its cover'
 isFeatured: false
 seo:
   title: 'Database branching workflows: A guide for developers - Neon'
@@ -32,7 +32,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/cover.png)
+![White book with the Neon logo and the GitHub Octocat, representing a guide to branching workflows](https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/cover.png)
 
 Modern development demands speed and flexibility, but this is nowhere to be found in database development. Even when using managed databases, database workflows are still slow and prone to errors: setting up new instances takes time, undoing changes is risky, keeping data consistent across environments becomes a pain over time—the list goes on. For many teams, the database is still the place where it’s way too easy to make a fatal mistake and slow everything down.
 

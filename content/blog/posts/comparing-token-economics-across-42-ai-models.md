@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/comparing-token-economics-across-42-ai-models/cover.jpg
-  alt: null
+  alt: 'Neon cover reading Comparing token economics across 42 AI models, with metal coins bearing AI model logos'
 isFeatured: false
 draft: false
 seo:

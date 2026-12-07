@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-for-ephemeral-environments/cover.jpg
-  alt: null
+  alt: 'Stacked shipping containers labeled #8236, #8235 and main_dev, representing ephemeral environments'
 isFeatured: true
 seo:
   title: 'Postgres for Ephemeral Environments: Keep Data Persistent'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-for-ephemeral-environments/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/postgres-for-ephemeral-environments/neon-ephemeral-environments-1024x576-88bca419.jpg)
+![Stacked shipping containers labeled #8236, #8235 and main_dev over a blue shape](https://cdn.neonapi.io/public/images/pages/blog/postgres-for-ephemeral-environments/neon-ephemeral-environments-1024x576-88bca419.jpg)
 
 <Admonition type="important" title="Plans have changed since this post">
 This post quotes plan details from January 2025. As of November 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month and 1 GB of storage (up to 20 GB across all projects). Launch compute is $0.106 per CU-hour, Scale compute is $0.222 per CU-hour, and paid plans have no monthly minimum. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
@@ -47,7 +47,7 @@ When you’re building an application, you have to map out how your code will tr
 
 ## The problem with persistent environments
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/postgres-for-ephemeral-environments/677-1024x553-c5cf7372.png)
+![Diagram: persistent environments in AWS RDS sharing one seeded dev instance, with risks like drift, concurrency issues and high costs](https://cdn.neonapi.io/public/images/pages/blog/postgres-for-ephemeral-environments/677-1024x553-c5cf7372.png)
 
 To design these non-prod environments, one (widely-used) option is to set them up as **persistent (long-lived) environments.** These are persistent setups designed to mimic production as closely as possible. To set them up and keep them running, you would typically need to:
 
@@ -95,7 +95,7 @@ This simple problem means you end up carrying over many of the same issues you w
 
 ## A method to deploy Postgres databases in a seconds, with data
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/postgres-for-ephemeral-environments/678-1024x553-40201656.png)
+![Diagram: Neon child branches of the production main branch as ephemeral environments, with benefits like instant provisioning](https://cdn.neonapi.io/public/images/pages/blog/postgres-for-ephemeral-environments/678-1024x553-40201656.png)
 
 The database often becomes a bottleneck in an otherwise highly agile workflow. One way to address this is by using **Neon branches** to deploy Postgres in your ephemeral environments.
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/pulse-voice-assistant/cover.jpg
-  alt: null
+  alt: 'Neon Pulse voice assistant card with a glowing microphone button and the prompt Click the circle to start the conversation'
 isFeatured: false
 seo:
   title: Build Your Own AI Voice Assistant - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/pulse-voice-assistant/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pulse-voice-assistant/neon-voice-assistant-3-1024x576-c11493b4.jpg)
+![Neon Pulse voice assistant UI with a glowing microphone button and the prompt Click the circle to start the conversation](https://cdn.neonapi.io/public/images/pages/blog/pulse-voice-assistant/neon-voice-assistant-3-1024x576-c11493b4.jpg)
 
 It’s very likely that you, like many developers today, are exploring how to build AI apps using the hottest tools—and one of them is definitely [ElevenLabs](https://elevenlabs.io/).
 
@@ -87,4 +87,4 @@ This guide will walk you through how to build an app like Pulse: [https://neon.c
 
 ElevenLabs has put together an [AI Engineer Starter Pack](https://www.aiengineerpack.com/) with discounts for many AI developer tools (including Neon). Claim your deals before they go away!
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pulse-voice-assistant/aiengstarterpack-1-1024x1024-fa44e4b6.jpg)
+![ElevenLabs AI Engineer Starter Pack sticker sheet with logos including Neon, PostHog, Perplexity, Supabase, Clerk and Mintlify](https://cdn.neonapi.io/public/images/pages/blog/pulse-voice-assistant/aiengstarterpack-1-1024x1024-fa44e4b6.jpg)

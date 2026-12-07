@@ -68,7 +68,7 @@ It was clear that we will need to have a consensus algorithm for persisting the 
 
 One early decision was to separate the WAL and page service. The WAL service consists of multiple WAL _safekeeper_ nodes that receive the WAL from Postgres, and run a consensus algorithm. The consensus algorithm ensures durability, even if one of the safekeeper nodes is down. It also ensures that only one Postgres instance is acting as the primary at any given time, avoiding split-brain problems. Pageservers store committed WAL and can reconstruct a page at any given point of WAL on request from the compute layer.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/architecture-decisions-in-neon/neon-architecture-2-f9689a73.png)
+![Diagram: Postgres compute sends WAL to three safekeepers, which feed the pageserver and then object storage](https://cdn.neonapi.io/public/images/pages/blog/architecture-decisions-in-neon/neon-architecture-2-f9689a73.png)
 
 Separating the WAL service has several advantages:
 

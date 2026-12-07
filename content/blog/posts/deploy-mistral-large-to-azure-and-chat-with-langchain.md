@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/deploy-mistral-large-to-azure-and-chat-with-langchain/cover.jpg
-  alt: null
+  alt: 'Silver cloud with the Mistral logo cut into it on a blue and teal background'
 isFeatured: false
 seo:
   title: Deploy Mistral Large to Azure with LangChain and Python

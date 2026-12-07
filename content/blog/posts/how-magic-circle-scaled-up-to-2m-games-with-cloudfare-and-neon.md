@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/cover.jpg
-  alt: null
+  alt: 'Magic Circle game cards, the front one showing The Question Game with cartoon characters and Close Friends, Inside Jokes'
 isFeatured: false
 seo:
   title: How Magic Circle Scaled to 2M Games With Cloudflare and Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/neon-magic-circle-1-1024x576-a2795d67.jpg)
+![Stack of Magic Circle game cards led by The Question Game, tagged Close Friends and Inside Jokes](https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/neon-magic-circle-1-1024x576-a2795d67.jpg)
 
 <blockquote>
 <p><strong>“We’re a small team, but we’re scaling quickly and doing a lot. We’re shipping multiple times a day— to do that, we need to test stuff quickly and merge to main very quickly as well. Neon branches are a game changer for this.”</strong> </p><p><em>(Avi Romanoff, Founder at Magic Circle)</em></p>
@@ -51,7 +51,7 @@ Last July, Magic Circle won [Discord’s “Best Chill/Party Game” competition
 
 <figure>
 <a href="https://discord.gg/yqWUuTAtS9">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/screenshot-2024-12-12-at-102019percente2percent80percentafam-1024x745-f4cc1180.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/screenshot-2024-12-12-at-102019percente2percent80percentafam-1024x745-f4cc1180.png" alt="Discord apps search for magic circle in the Neon server, showing the Magic Circle party games app" />
 </a>
 <figcaption><em>Magic Circle also has a Discord server (duh). Join it </em><a href="https://discord.gg/yqWUuTAtS9"><em>here</em></a></figcaption>
 </figure>
@@ -66,7 +66,7 @@ Magic Circle’s entire infrastructure is designed to be lightweight and cost-ef
 
 <figure>
 <a href="https://www.linkedin.com/posts/aviromanoff_one-million-magic-circle-games-played-activity-7247211972990033924-XVxF?utm_source=share&utm_medium=member_desktop">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/screenshot-2024-12-12-at-102258percente2percent80percentafam-727x1024-599a5aa6.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/screenshot-2024-12-12-at-102258percente2percent80percentafam-727x1024-599a5aa6.png" alt="LinkedIn post by Avi Romanoff: one million Magic Circle games played, with an infra bill of $438.20 USD" />
 </a>
 <figcaption><a href="https://www.linkedin.com/posts/aviromanoff_one-million-magic-circle-games-played-activity-7247211972990033924-XVxF?utm_source=share&amp;utm_medium=member_desktop">Source</a></figcaption>
 </figure>

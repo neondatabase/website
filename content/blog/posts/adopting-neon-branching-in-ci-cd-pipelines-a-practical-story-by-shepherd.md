@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/cover.jpg
-  alt: null
+  alt: 'Branch paths labeled add-user-mail, remove-access and add-user-id, with a tag reading New branch created for PR #1832'
 isFeatured: false
 seo:
   title: How Shepherd adopted Neon branching in CI/CD pipelines
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/neon-shepherd-1024x576-ede6acc2.jpg)
+![Illustration of database branches for pull requests, with a tag reading New branch created for PR #1832](https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/neon-shepherd-1024x576-ede6acc2.jpg)
 
 <blockquote>
 <p><strong>“Branching saves us both money and developer time. We no longer have to set up an actual testing database instance and make sure the data is always synced with production. We now spin up an ephemeral branch when we need to and then tear it down via the create/delete Github Actions”</strong></p>
@@ -73,7 +73,7 @@ The team at Shepherd immediately recognized the **benefits of this model**, espe
 
 Shepherd implemented [Neon branching](https://neon.com/branching) to streamline their development and deployment processes, integrating it deeply with GitHub actions. Here’s an overview of their setup:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/screenshot-2024-07-10-at-10844percente2percent80percentafpm-1024x429-77ab9922.png)
+![Diagram: Shepherd's pipeline, where GitHub Actions create a temporary Neon PR database and Render runs SQL on staging and prod](https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/screenshot-2024-07-10-at-10844percente2percent80percentafpm-1024x429-77ab9922.png)
 
 **👉** **TL;DR workflow overview:**
 

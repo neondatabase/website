@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/rag-with-autoscaling/social.png
-  alt: null
+  alt: 'Cover reading RAG with Neon Autoscaling, with a metallic RAG cube and arrows pointing outward to suggest scaling'
 isFeatured: false
 seo:
   title: 'RAG With Autoscaling: pgvector Performance at Lower Costs'
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/rag-with-autoscaling/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/rag-with-autoscaling/image-3-1024x576-ca9bd983.png)
+![Metallic cube labeled RAG with arrows pointing outward over purple and orange shapes, illustrating autoscaling for pgvector](https://cdn.neonapi.io/public/images/pages/blog/rag-with-autoscaling/image-3-1024x576-ca9bd983.png)
 
 **Neon’s autoscaling, [now GA and available in all pricing plans](https://neon.com/blog/neon-autoscaling-is-generally-available), enables Postgres instances to dynamically scale up for the high memory and CPU demands of HNSW index builds, avoiding constant overprovisioning. With memory extension through disk swaps, Neon efficiently handles large index builds even with lower resource limits, ensuring optimal performance.** **[Start using Neon autoscaling by creating a free account.](https://console.neon.tech/signup)**
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/separation-of-storage-and-compute-perf/cover.jpg
-  alt: null
+  alt: 'Metal rocket with a Neon logo porthole flying past green and yellow shapes'
 isFeatured: true
 seo:
   title: Separation of storage and compute, no performance tradeoff
@@ -81,7 +81,7 @@ So, we are using this benchmark not because it’s standard or representative of
 
 So how different do things look when we enable a larger Neon’s Local File Cache on NVMe?
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/separation-of-storage-and-compute-perf/ad4nxfa1ppxdr8tjzjaksr2kynu6mdfaz4ztxd6oh4pqydoz5grvrn2yjoqnwcxcmjqvzwhlxxmuq1svr9r0klhrsyeqaruiyn4bcitpugkmtxqi4-fuvpcw77ecp3x3t3-6cyxsnfq-f2caa1a4.png)
+![Chart: Neon 8 CU with a large LFC (red) delivers about 17,500 QPS and 380 ms p99 latency vs 11,500 QPS and 700 ms baseline (blue)](https://cdn.neonapi.io/public/images/pages/blog/separation-of-storage-and-compute-perf/ad4nxfa1ppxdr8tjzjaksr2kynu6mdfaz4ztxd6oh4pqydoz5grvrn2yjoqnwcxcmjqvzwhlxxmuq1svr9r0klhrsyeqaruiyn4bcitpugkmtxqi4-fuvpcw77ecp3x3t3-6cyxsnfq-f2caa1a4.png)
 
 **Figure 1: Comparing Neon 8CU + Large LFC (Red) with Neon 8CU baseline (Blue). Higher QPS is better, lower latency is better.**
 

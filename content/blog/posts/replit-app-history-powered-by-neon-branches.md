@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/replit-app-history-powered-by-neon-branches/cover.jpg
-  alt: null
+  alt: 'Two checkpoint cards, tasks.js code and a users_db database dated 2025-06-09, illustrating code and data rollback'
 isFeatured: true
 seo:
   title: 'Replit App History: Time Travel Powered by Neon Branches'

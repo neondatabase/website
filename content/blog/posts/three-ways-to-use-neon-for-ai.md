@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-neon-for-ai/cover.jpg
-  alt: null
+  alt: 'Three metal tiles with a network graph, a gear and sparkle icons, on a purple background'
 isFeatured: false
 seo:
   title: Three Ways to Use Neon for AI - Neon

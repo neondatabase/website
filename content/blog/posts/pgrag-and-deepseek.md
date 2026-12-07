@@ -18,7 +18,7 @@ authors:
   - george-mackerron
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/cover.png'
-  alt: null
+  alt: 'Illustration of a DeepSeek box with Upload your data flowing in from above and Ask questions from below'
 isFeatured: false
 seo:
   title: End-to-end RAG pipeline in psql using pgrag and DeepSeek
@@ -36,7 +36,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/cover.png'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/screenshot-2025-01-29-at-113548percente2percent80percentafam-1024x573-a1211222.png)
+![Illustration of a RAG flow: Upload your data and Ask questions both feed into a DeepSeek model](https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/screenshot-2025-01-29-at-113548percente2percent80percentafam-1024x573-a1211222.png)
 
 Retrieval-Augmented Generation (RAG) works by taking a user’s question, searching for information relevant to that question, and then including the retrieved information alongside the question in a prompt to an AI chat model:
 
@@ -50,7 +50,7 @@ It’s a simple enough idea, but it does have a few moving parts. So we created 
 
 ## What a RAG pipeline looks like
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/diagram-1-10-bd31c0da.svg)
+![Diagram: RAG pipeline steps, from splitting documents into chunks and embeddings to re-ranking matches and prompting an LLM for an answer](https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/diagram-1-10-bd31c0da.svg)
 
 As illustrated in this diagram, there are two main stages of a RAG pipeline.
 

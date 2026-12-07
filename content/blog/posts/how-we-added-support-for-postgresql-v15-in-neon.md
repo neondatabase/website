@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-we-added-support-for-postgresql-v15-in-neon/cover.jpg
-  alt: null
+  alt: 'Elephant stepping out of an open box beside PostgreSQL and Rust logos and purple stars'
 isFeatured: false
 seo:
   title: Adding PostgreSQL 15 support to Neon Storage using Rust - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-we-added-support-for-postgresql-v15-in-neon/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-we-added-support-for-postgresql-v15-in-neon/neon-how-we-added-support-1024x538-d0676d99.jpg)
+![Neon banner reading How we added support for PostgreSQL v15, with an elephant, a box and PostgreSQL and Rust logos](https://cdn.neonapi.io/public/images/pages/blog/how-we-added-support-for-postgresql-v15-in-neon/neon-how-we-added-support-1024x538-d0676d99.jpg)
 
 A few weeks ago, we added [support for PostgreSQL 15](https://neon.com/blog/postgresql-15-three-features-you-can-try-with-neon). You can choose the version of PostgreSQL you want to use (PostgreSQL v14 or v15) when you create a Neon project.
 

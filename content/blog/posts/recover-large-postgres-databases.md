@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/recover-large-postgres-databases/cover.jpg
-  alt: null
+  alt: 'Metallic database cylinder labeled Storage: 100 TB with circular recovery arrows on an orange background'
 isFeatured: false
 seo:
   title: Recovering a 100 TB Postgres Database in AWS RDS - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/recover-large-postgres-databases/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/recover-large-postgres-databases/neon-recover-database-1024x576-3e0145c4.jpg)
+![Database icon labeled Storage: 100 TB circled by recovery arrows, illustrating restoring a 100 TB Postgres database](https://cdn.neonapi.io/public/images/pages/blog/recover-large-postgres-databases/neon-recover-database-1024x576-3e0145c4.jpg)
 
 **Imagine your AWS RDS Postgres database scales to 100 TB.**
 

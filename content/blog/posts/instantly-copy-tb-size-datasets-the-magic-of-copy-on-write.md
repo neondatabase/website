@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/cover.jpg
-  alt: null
+  alt: 'Magic wand over a Neon table playing_with_neon in database br-white-bush-a527qulr, listing singers and songs'
 isFeatured: false
 seo:
   title: 'Instantly Copy TB-Size Datasets: The Magic of Copy-on-Write'
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/neon-magic-copy-1024x576-be8b396e.jpg)
+![Magic wand pointing at a Neon database table of singers and songs, illustrating instant copy-on-write branching](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/neon-magic-copy-1024x576-be8b396e.jpg)
 
 Neon’s [serverless architecture with decoupled storage and compute](https://neon.com/blog/architecture-decisions-in-neon) makes it possible to offer database branching via copy-on-write. This feature is among the most loved by [teams using Neon](https://neon.com/case-studies), but if you’ve never seen it in action, it’s hard to visualize how it works or why it’s useful.
 
@@ -59,7 +59,7 @@ Neon branches are what make this speed possible. Let’s take a closer look.
 
 This demo lives within a [Neon project](https://neon.com/docs/concepts/the-object-model). When we built it, we loaded the original 1 TB dataset (1047.48 GB to be exact) into the main branch of this project:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxfjrphm9-wyxdeo0fik84kws6cb4q58dvb2fztxvsvxyfrrwyin3mnhgc3fbvhvcnvwdmsokpjhtmem0cseyizwhiel-6dosyajzgqmqtwjnumnffx03pxqkum-gisrltg4svdq-336bed3b.png)
+![Screenshot of the Neon Console: Branches page with the main branch highlighted at 1047.48 GiB data size](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxfjrphm9-wyxdeo0fik84kws6cb4q58dvb2fztxvsvxyfrrwyin3mnhgc3fbvhvcnvwdmsokpjhtmem0cseyizwhiel-6dosyajzgqmqtwjnumnffx03pxqkum-gisrltg4svdq-336bed3b.png)
 
 We used pg_dump/restore, which meant it took a while to load this dataset initially. If we had to do this every time a user created a copy, it would make for a very poor demo…
 
@@ -67,7 +67,7 @@ So, **how do we manage to provide a unique database copy instantaneously every t
 
 When you click `Copy` in the demo, you’re actually creating a Neon branch under the hood:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxdfxj3tljatqjt6lxfwjqgqmdbvkzv9y8kmf8uq75hhhstqfg2ghx1bstukzon3i4fa6m1nlodjfoho3xc938ehnaizdmhpfzoa-xvgczi0i6ebgxkcjho4pwgcmusshgvhg-7fcac78d.png)
+![Screenshot of the Neon Console: new child branch demos-branching-1735324149609 created from main appears in the Branches list](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxdfxj3tljatqjt6lxfwjqgqmdbvkzv9y8kmf8uq75hhhstqfg2ghx1bstukzon3i4fa6m1nlodjfoho3xc938ehnaizdmhpfzoa-xvgczi0i6ebgxkcjho4pwgcmusshgvhg-7fcac78d.png)
 
 Thanks to the magic of copy-on-write, Neon branches are incredibly agile and can be treated as ephemeral. When you create a branch, Neon doesn’t have to load the entire dataset again. Instead, it references the same data pages as the parent environment ([read about Neon’s storage design](https://neon.com/blog/get-page-at-lsn)).
 
@@ -75,13 +75,13 @@ Since branches are ready instantly, even for very large datasets (in fact, the s
 
 At the same time, they are completely isolated from their parent. When you start modifying records on them, Neon begins writing new pages for the changed data, which is what we were demonstrating here:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxct6slzz69odjussyamyvgeufbp7fopi4sborj1ytxrx7xaqenfgx4yoakoqbt6ridjsyezdvo9u60jib7wmzgdmu15njyuzs7sndjoju-ftusrilyarrjjxn0voy3dlidevkkq-d312672d.png)
+![Demo screen: a copy of 1047.48 GiB created in about 358 ms, with two rows selected and a Remove selected rows button](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxct6slzz69odjussyamyvgeufbp7fopi4sborj1ytxrx7xaqenfgx4yoakoqbt6ridjsyezdvo9u60jib7wmzgdmu15njyuzs7sndjoju-ftusrilyarrjjxn0voy3dlidevkkq-d312672d.png)
 
 Copy-on-write also enables Neon to do some very cool things. For example, branches can be reset to match the parent environment instantaneously. This is what you experience during the demo, when you accidentally modify something and then revert it with just one click:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxeyvb8fafunfdo06znogxonjp7p39rjb86cyb1vanvtlihacrtzg2dcqjnzwgliwmusjzsqgwiqlprhk4ebyoxmtjjgmzwbotca9xhp-pti34wdtxopg4izd4eloggssjot-1057bbbf.png)
+![Demo screen: But... I messed it up! A row was inserted in about 110 ms, with a Restore the database button](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxeyvb8fafunfdo06znogxonjp7p39rjb86cyb1vanvtlihacrtzg2dcqjnzwgliwmusjzsqgwiqlprhk4ebyoxmtjjgmzwbotca9xhp-pti34wdtxopg4izd4eloggssjot-1057bbbf.png)
 
-_![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxdea1zivo6pykv9r8kyawhzcaprikwn4ye50790eno8-jfwbakodbinkxlrsayo1ige3ch8i6qdcm1tyevrlqdax2apcztdlawaz9s2qgboqh7xt-utd0yksni3jx8awrmq6m-1b46111f.png)_
+_![Screenshot of the Neon Console: branch details with Last data reset highlighted, next to the Reset from parent link](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxdea1zivo6pykv9r8kyawhzcaprikwn4ye50790eno8-jfwbakodbinkxlrsayo1ige3ch8i6qdcm1tyevrlqdax2apcztdlawaz9s2qgboqh7xt-utd0yksni3jx8awrmq6m-1b46111f.png)_
 
 ## From demo to use case
 

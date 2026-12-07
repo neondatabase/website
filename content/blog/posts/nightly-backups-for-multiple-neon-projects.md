@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/cover.jpg
-  alt: null
+  alt: 'Stacked Neon project folders with an AWS notification reading Backup in progress at 01:38 AM'
 isFeatured: false
 seo:
   title: Nightly Backups to AWS S3 for Multiple Neon Projects
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/neon-nightly-backups-1-1024x576-70fb49bb.jpg)
+![Stacked Neon project folders with an AWS notification reading Backup in progress at 01:38 AM](https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/neon-nightly-backups-1-1024x576-70fb49bb.jpg)
 
 **This is the second post of a series on automating nightly backups for multiple Neon projects**. [In the first post](https://neon.com/blog/how-to-create-an-aws-s3-bucket-for-postgres-backups), I covered how to configure AWS to set up the S3 buckets. In this post, I’ll explain how to set up nightly backups for multiple Neon Postgres databases using GitHub Actions and pg_dump/restore.
 
@@ -61,7 +61,7 @@ Before diving into the code, here’s a look at my Neon console dashboard. I hav
 
 My goal is to back up each database into its own folder within an S3 bucket, with different schedules and retention periods.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/ad4nxcxqmbdubxtlpmb24lcpqnx0r140xpym1euynkwqkzvqjcmal6vi46gvxlaedgzyyijhbtxrc5r5q35tphyg27j3bggbaxzunjqghghsf2aaeg5vjklq4hpu8cga5q5s9ossyh6lwu4q4i6n2lc1je5b-d0d052d9.png)
+![Screenshot of the Neon Console: three Postgres 16 projects in AWS US East, fincorp, paycorp and acme-analytics](https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/ad4nxcxqmbdubxtlpmb24lcpqnx0r140xpym1euynkwqkzvqjcmal6vi46gvxlaedgzyyijhbtxrc5r5q35tphyg27j3bggbaxzunjqghghsf2aaeg5vjklq4hpu8cga5q5s9ossyh6lwu4q4i6n2lc1je5b-d0d052d9.png)
 
 ## Scheduled pg_dump/restore GitHub Action
 
@@ -71,7 +71,7 @@ Using the same naming conventions i’ve created three new files in the .github/
 2. [acme-analytics-prod.yml](https://github.com/neondatabase-labs/neon-multiple-db-s3-backups/blob/main/.github/workflows/acme-analytics-prod.yml)
 3. [paycorp-payments-prod.yml](https://github.com/neondatabase-labs/neon-multiple-db-s3-backups/blob/main/.github/workflows/paycorp-payments-prod.yml)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/ad4nxci5muduqgckmqzogt2inxbuytfmitjtz9palrojbe3anufjpquknaqccyo4y5xskcukaggvaaubapc9w-rmqavsto8jloufwc7wkcyk38qpmk2jjcl18oosd5ahidnw1vqpdhq8zs464v3y1afrjr5uyg-4249a02c.png)
+![GitHub repo neon-multiple-db-s3-backups with three workflow YAML files in .github/workflows, one per project](https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/ad4nxci5muduqgckmqzogt2inxbuytfmitjtz9palrojbe3anufjpquknaqccyo4y5xskcukaggvaaubapc9w-rmqavsto8jloufwc7wkcyk38qpmk2jjcl18oosd5ahidnw1vqpdhq8zs464v3y1afrjr5uyg-4249a02c.png)
 
 All the Actions are technically the same, (besides the name of the file), but there are several areas where they differ.
 
@@ -208,7 +208,7 @@ As outlined above several of the above environment variables are defined using `
 
 Here’s a screenshot of the GitHub repository secrets including the connection string for the fictional ACME Analytics Prod database.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/ad4nxdfmni6zqqr3d3abkktc0lvhu64s6kbuuzdsc4hrqadhxbpjm5f-ayqsetslxmwbp8uapbugyygwduxxxpa9fwcw1pvvqcdkytqr-pbtbqptgilzy-wc7ynj9jswy5nkxmi3wm9ayrfajccl5gzgoyb8eym-ac88cf00.png)
+![GitHub Actions secrets page listing ACME_ANALYTICS_PROD, AWS_ACCOUNT_ID, IAM_ROLE and S3_BUCKET_NAME](https://cdn.neonapi.io/public/images/pages/blog/nightly-backups-for-multiple-neon-projects/ad4nxdfmni6zqqr3d3abkktc0lvhu64s6kbuuzdsc4hrqadhxbpjm5f-ayqsetslxmwbp8uapbugyygwduxxxpa9fwcw1pvvqcdkytqr-pbtbqptgilzy-wc7ynj9jswy5nkxmi3wm9ayrfajccl5gzgoyb8eym-ac88cf00.png)
 
 ### Action steps
 

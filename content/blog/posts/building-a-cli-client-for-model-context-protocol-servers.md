@@ -264,7 +264,7 @@ There are 2 main caveats with this simple implementation:
 
 Luckily, both of these issues have been solved in the [MCP Client CLI](https://github.com/neondatabase/mcp-server-neon/tree/main/mcp-client) that we built at Neon.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-cli-client-for-model-context-protocol-servers/ad4nxcswahsks5tljrl3rrv42qdku20znqw9wnoorsrpp1axeojfwziqafnnk2ui3iyubnbpqalpcjlauh80z9i6u0iirhutjeaeibvcjlwtoeqsabovz3ajo7cu6vdvmon60adrashg-e8c09142.gif)
+![Animated GIF: terminal running the Neon MCP Client CLI, an interactive Claude CLI waiting for a query](https://cdn.neonapi.io/public/images/pages/blog/building-a-cli-client-for-model-context-protocol-servers/ad4nxcswahsks5tljrl3rrv42qdku20znqw9wnoorsrpp1axeojfwziqafnnk2ui3iyubnbpqalpcjlauh80z9i6u0iirhutjeaeibvcjlwtoeqsabovz3ajo7cu6vdvmon60adrashg-e8c09142.gif)
 
 ## Try it
 

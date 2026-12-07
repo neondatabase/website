@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/deploy-agent-api-xpander/cover.jpg
-  alt: null
+  alt: 'xpander.ai chip icon fed by two labels, Cloud API and On-Prem API, on an orange and red background'
 isFeatured: true
 seo:
   title: Under the hood of a deploy-agent API for any runtime - Neon
@@ -105,7 +105,7 @@ Here is what happens behind the curtain.
 3. From here, it triggers the same downstream logic, `apply_agent_container()` and `start_agent_container()`, to run the agent pod.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/deploy-agent-api-xpander/image-3-1024x802-e65777e1.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/deploy-agent-api-xpander/image-3-1024x802-e65777e1.png" alt="Diagram: deploy-agent API paths, self-managed env pushes a tgz to a cluster registry, xpander Cloud goes S3 to ECR, both end with kubelet" />
 <figcaption><em>Same API, different plumbing.</em></figcaption>
 </figure>
 
@@ -132,7 +132,7 @@ The challenge was that the Kubernetes Python client’s log stream is blocking, 
 To fix that, we built a threaded log streamer. It tails logs in a background thread, pushes lines into an `asyncio.Queue`, and exposes them over Server-Sent Events (SSE) to the UI.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/deploy-agent-api-xpander/image-4-1024x508-e26b01e8.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/deploy-agent-api-xpander/image-4-1024x508-e26b01e8.png" alt="Screenshot of the xpander AI Workbench Monitor view: thread list, agent graph, and streaming execution logs for a support agent" />
 <figcaption><em>Agent execution logs shown in the xpander AI Workbench</em></figcaption>
 </figure>
 

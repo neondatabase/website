@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/cover.jpg
-  alt: null
+  alt: 'Encore speedometer gauge in front of a terminal window showing encore CLI commands'
 isFeatured: false
 seo:
   title: Production APIs with Encore, TypeScript, and Neon Postgres
@@ -282,7 +282,7 @@ curl 'https://<app-url>.encr.app/url' -d '{"url":"<url-to-create-id-for>"}'
 
 After a successful request, you’ll see the data written into the integrated database in your Neon account.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/encore-neon-populated-table-1024x493-1e8afc4f.png)
+![Screenshot of the Neon Console: Tables view of the url table with one row holding an id and original_url](https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/encore-neon-populated-table-1024x493-1e8afc4f.png)
 
 ## Clean up
 

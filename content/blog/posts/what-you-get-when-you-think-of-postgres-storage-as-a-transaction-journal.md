@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/cover.jpg
-  alt: null
+  alt: 'Neon and Postgres logos beside a journal titled Transactions listing WAL records with LSN and tx fields'
 isFeatured: false
 seo:
   title: 'Postgres storage as a transaction journal: what you get'
@@ -38,7 +38,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/neon-transactions-journal-1-1024x576-c0cc1e1f.jpg)
+![Journal titled Transactions showing Btree and Transaction WAL records, next to Neon and Postgres logos](https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/neon-transactions-journal-1-1024x576-c0cc1e1f.jpg)
 
 There are two ways to think about a relational database.
 
@@ -143,7 +143,7 @@ In Neon,
 
 Neon relies on WAL to separate storage and compute through two different components: Safekeepers and Pageservers. Safekeepers ensure the durability of database changes; Postgres streams the WAL to the Safekeepers, where a [Paxos-like consensus algorithm](https://neon.com/blog/paxos) ensures that transactions can be restored if lost (the core function of the WAL). Pageservers read the WAL from the Safekeepers to find the modified pages, convert them into Neon [Pages](https://neon.com/docs/reference/glossary#page), and process them into S3 object storage.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/screenshot-2024-04-30-at-91905percente2percent80percentafam-1024x437-5d970a12.png)
+![Diagram: Postgres computes stream WAL to Safekeepers, which feed the Pageserver and object storage in Neon's storage](https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/screenshot-2024-04-30-at-91905percente2percent80percentafam-1024x437-5d970a12.png)
 
 [Read our deep dive on storage to learn more about these components and how reads and writes are handled in Neon.](https://neon.com/blog/get-page-at-lsn)
 

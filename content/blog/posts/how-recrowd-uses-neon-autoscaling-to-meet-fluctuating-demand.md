@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-recrowd-uses-neon-autoscaling-to-meet-fluctuating-demand/cover.jpg
-  alt: null
+  alt: 'Metal dial labeled Scaling on a magenta and black background'
 isFeatured: false
 seo:
   title: How Recrowd uses Neon autoscaling to meet fluctuating demand
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-recrowd-uses-neon-autoscaling-to-meet-fluctuating-demand/social.jpeg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-recrowd-uses-neon-autoscaling-to-meet-fluctuating-demand/neon-recrowd-1024x576-253a7d50.jpg)
+![Metal knob labeled Scaling on a magenta background, representing Neon autoscaling for Recrowd](https://cdn.neonapi.io/public/images/pages/blog/how-recrowd-uses-neon-autoscaling-to-meet-fluctuating-demand/neon-recrowd-1024x576-253a7d50.jpg)
 
 <blockquote>
 <p>“We use Neon for its great autoscaling capabilities. It allowed us to solve a huge problem with simple steps”</p>

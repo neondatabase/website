@@ -17,7 +17,7 @@ authors:
   - carlota-soto
 cover:
   image: "https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/cover.jpg"
-  alt: null
+  alt: 'RagRabbit logo card connected to an AI sparkle icon, a database icon and an LLM.txt file on a blue and purple background'
 isFeatured: true
 seo:
   title: 'RagRabbit: Open Source RAG Search with Postgres - Neon'
@@ -35,7 +35,7 @@ seo:
   image: "https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/social.jpg"
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/neon-ragrabbit-1024x576-ec2fe2ab.jpg)
+![RagRabbit logo linked to icons for AI, a database and an LLM.txt file, illustrating the open source RAG search stack](https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/neon-ragrabbit-1024x576-ec2fe2ab.jpg)
 
 <blockquote>
 <p><strong>“When I started RagRabbit, I did testing on vector databases, but I didn’t see a real advantage. Postgres with Pgvector covers everything I need, and it’s very performant for the number of rows I handle”</strong> (Marco D’Alia, Software Architect behind <a href="https://github.com/madarco/ragrabbit">RagRabbit</a>)</p>

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-support-recap-investigating-postgres-query-performance/cover.png
-  alt: null
+  alt: 'Magnifying glass over a window showing file_cache hit and miss stats and an area chart'
 isFeatured: false
 seo:
   title: 'Postgres Support Recap: Investigating Query Performance'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-support-recap-investigating-postgres-query-performance/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-support-recap-investigating-postgres-query-performance/image-5-1024x576-39ac3b58.png)
+![Magnifying glass over file_cache metrics with a 98.08 hit ratio and a performance chart, illustrating query investigation](https://cdn.neonapi.io/public/images/pages/blog/postgres-support-recap-investigating-postgres-query-performance/image-5-1024x576-39ac3b58.png)
 
 Neon Support often receives support tickets related to Postgres query performance. Such issues could result from a myriad of factors ranging from missing indexes or lack of database maintenance to ineffective queries and joins or system resource limitations. Where should you start when trying to get to the bottom of an issue with such a wide range of potential causes? In this **Postgres Support Recap**, we outline three strategies we often recommend and ones you can use in your Postgres query performance investigations.
 

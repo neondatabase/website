@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/from-xampp-to-ephemeral-postgres/cover.jpg
-  alt: null
+  alt: 'XAMPP database stack behind a shiny Neon database stack labeled Serverless Postgres'
 isFeatured: false
 seo:
   title: 'From XAMPP to Ephemeral Postgres: "Works on My Machine"'
@@ -35,11 +35,11 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/from-xampp-to-ephemeral-postgres/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/from-xampp-to-ephemeral-postgres/neon-work-on-my-machine-1-1-1024x576-d4cb1aff.jpg)
+![XAMPP database stack behind a shiny Neon database stack labeled Serverless Postgres](https://cdn.neonapi.io/public/images/pages/blog/from-xampp-to-ephemeral-postgres/neon-work-on-my-machine-1-1-1024x576-d4cb1aff.jpg)
 
 “It works on my machine” is now a trope—a horror story to tell young developers (or AI coding models) about what it was like to build without today’s stack.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/from-xampp-to-ephemeral-postgres/screenshot-2025-02-26-at-44810percente2percent80percentafpm-1-1024x735-f5d46236.png)
+![Disaster Girl meme: a girl smirks in front of a burning house, captioned It worked on my machine](https://cdn.neonapi.io/public/images/pages/blog/from-xampp-to-ephemeral-postgres/screenshot-2025-02-26-at-44810percente2percent80percentafpm-1-1024x735-f5d46236.png)
 
 Like all clichés, it was once true. Hodgepodge local installs, no containers, and massive environment drift were challenges for local developers. But like all challenges, these real constraints led to genuine innovations in each era of local development.
 
@@ -199,7 +199,7 @@ Most importantly, Docker helped bridge the gap between development and operation
 
 Meme begets meme:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/from-xampp-to-ephemeral-postgres/screenshot-2025-02-26-at-50158percente2percent80percentafpm-737x1024-1eb8f7b4.png)
+![Meme: It works on my machine. Then we'll ship your machine. And that is how Docker was born](https://cdn.neonapi.io/public/images/pages/blog/from-xampp-to-ephemeral-postgres/screenshot-2025-02-26-at-50158percente2percent80percentafpm-737x1024-1eb8f7b4.png)
 
 The era wasn’t perfect, but it laid the groundwork for modern development practices. Teams learned to think in terms of isolated services, reproducible environments, and infrastructure as code. These lessons would prove invaluable as cloud-native development took hold in the following decade.
 

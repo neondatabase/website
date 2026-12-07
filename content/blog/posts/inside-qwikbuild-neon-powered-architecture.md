@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/cover.jpg
-  alt: null
+  alt: 'Chat asking for a salon booking website, with a reply setting up a separate database, next to stacked Postgres database blocks'
 isFeatured: false
 seo:
   title: 'Inside QwikBuild: 15,000+ Apps Built Over WhatsApp on Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/neon-15k-apps-2-2-1024x576-847d2d6b.jpg)
+![QwikBuild chat: a user requests a salon booking site and the agent sets up a separate Neon-backed database for the app](https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/neon-15k-apps-2-2-1024x576-847d2d6b.jpg)
 
 <blockquote>
 <p><strong>“The biggest strength of Neon is how it decouples storage and compute and makes them independently scalable. When an app isn’t being used, the compute node can be put in idle mode at extremely low cost, which lets us handle a wide range of scale and complexity without compromise.” <br></br></strong><br></br>(<a href="https://www.linkedin.com/in/nileshtrivedi/">Nilesh Trivedi</a>, co-founder and CTO at <a href="https://www.qwikbuild.com/">QwikBuild</a>)</p>
@@ -137,7 +137,7 @@ These subagents are able to work for longer stretches of time to build productio
 
 <figure>
 <a href="https://agentq.dev/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/screenshot-2026-02-26-at-93641-am-1024x614-0870a37d.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/screenshot-2026-02-26-at-93641-am-1024x614-0870a37d.png" alt="AgentQ homepage with the headline Stuck Vibecoding? Assisted Agentic Engineering is here, and Build Now button" />
 </a>
 <figcaption><a href="https://agentq.dev/">agentq.dev</a></figcaption>
 </figure>

@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/automating-neon-branch-creation-with-githooks/cover.jpg
-  alt: null
+  alt: 'Interlocking metal gears, the largest showing the Git logo, on a dark and teal background'
 isFeatured: false
 seo:
   title: Automating Neon branch creation with Githooks - Neon
@@ -124,7 +124,7 @@ To that end, we need to add code that sends a POST request to the Neon API to cr
 
 The `PROJECT_ID` for a Neon project is found on the Settings page in the Neon Console.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/automating-neon-branch-creation-with-githooks/image-28-1024x573-e5c88362.png)
+![Neon Console project Settings page showing the Project ID field for morning-meadow-820265](https://cdn.neonapi.io/public/images/pages/blog/automating-neon-branch-creation-with-githooks/image-28-1024x573-e5c88362.png)
 
 Use the commands below to add the `PROJECT_ID` and `API_KEY` to your environment variables:
 

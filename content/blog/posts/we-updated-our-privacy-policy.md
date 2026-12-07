@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/we-updated-our-privacy-policy/cover.png
-  alt: null
+  alt: 'Silver shield with the Neon logo on a dark background with green and purple shapes'
 isFeatured: false
 seo:
   title: We updated our Privacy Policy - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/we-updated-our-privacy-policy/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/we-updated-our-privacy-policy/image-3-1024x576-10ae8b06.png)
+![Silver shield bearing the Neon logo, illustrating Neon's updated Privacy Policy](https://cdn.neonapi.io/public/images/pages/blog/we-updated-our-privacy-policy/image-3-1024x576-10ae8b06.png)
 
 At Neon, we are committed to safeguarding your privacy and ensuring your personal information is handled with the utmost care and security. As part of our ongoing efforts to protect your data and maintain transparency, we are pleased to inform you that we have updated our Privacy Policy.
 

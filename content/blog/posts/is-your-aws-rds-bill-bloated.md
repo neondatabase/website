@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/is-your-aws-rds-bill-bloated/cover.jpg
-  alt: null
+  alt: 'Tall stack of coins with the AWS logo next to a shorter stack with the Neon logo'
 isFeatured: false
 seo:
   title: Is your AWS RDS bill bloated? - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/is-your-aws-rds-bill-bloated/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/is-your-aws-rds-bill-bloated/neon-aws-bill-2-1024x576-2234b16c.jpg)
+![A tall coin stack marked AWS beside a short coin stack marked Neon, comparing database costs](https://cdn.neonapi.io/public/images/pages/blog/is-your-aws-rds-bill-bloated/neon-aws-bill-2-1024x576-2234b16c.jpg)
 
 <blockquote>
 <p>“We definitely were wasting money in unused compute. We could have used burstable instances, we could have shut down servers at night—but the pressures of the daily tasks never gave us the time to get to it” (Director of Sofware Engineering)</p>

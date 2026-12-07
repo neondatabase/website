@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/cover.jpg
-  alt: null
+  alt: 'Database icon in a grid of glowing circles with user portraits and arrows pointing up and down, illustrating autoscaling'
 isFeatured: false
 seo:
   title: Neon Autoscaling is Generally Available - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/neon-autoscaling-ga-2-1-1024x576-6052fc41.jpg)
+![Database icon in a grid of purple circles with user portraits and arrows pointing up and down, illustrating autoscaling](https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/neon-autoscaling-ga-2-1-1024x576-6052fc41.jpg)
 
 **Neon autoscaling has officially graduated out of beta and is now available for all Neon databases, including the Free plan. [With autoscaling enabled](https://neon.com/docs/guides/autoscaling-guide), your Neon Postgres databases automatically adjust CPU and memory based on workload, ensuring optimal performance and cost efficiency. This removes the need for manual server resizing and prevents budget waste from overprovisioning. [Create a free Neon account and try it today.](https://console.neon.tech/signup)**
 
@@ -46,14 +46,14 @@ In most managed Postgres (RDS, Azure PG, Heroku, Supabase, Render) users have to
 Building autoscaling was no small feat. We faced many engineering challenges in building a solution reliable and robust enough for general availability, [including kernel panics, I/O throttling, and a crucial issue involving communication stalls between Postgres instances and their safekeepers](https://neon.com/blog/1-year-of-autoscaling-postgres-at-neon).
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-111325percente2percent80percentafam-1024x715-3ad64b83.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-111325percente2percent80percentafam-1024x715-3ad64b83.png" alt="Hand-drawn hackathon sketch of the first autoscaling design, with pgbench notes, a TPS curve and CPU, memory and shared FS plans" />
 <figcaption><em>Initial sketch for autoscaling, conceived during a 2022 hackathon. The final implementation ended up needing a bit more code than what’s here 🙂</em></figcaption>
 </figure>
 
 Our [autoscaling algorithm](https://neon.com/docs/guides/autoscaling-algorithm) is deeply integrated into the Neon architecture, which natively decouples storage and compute. In Neon, each Postgres instance operates within its own VM in a Kubernetes cluster. While Kubernetes traditionally uses containers, we opted for VMs to provide strong isolation boundaries, support dynamic resource adjustments, and enable seamless live migration.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-113838percente2percent80percentafam-1024x403-69feab35.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-113838percente2percent80percentafam-1024x403-69feab35.png" alt="Diagram: Kubernetes node with autoscaler-agent, VMs running Postgres with LFC and vm-monitor, Neon VM controller and modified k8s scheduler" />
 <figcaption><em>The current architecture for Neon autoscaling</em></figcaption>
 </figure>
 
@@ -68,7 +68,7 @@ Instead of a signal based approach we polled the Postgres cgroup’s memory usag
 Lastly, to further improve performance during scaling operations, we introduced a cache backed by local disk that acts as a resizable extension of Postgres’ shared buffers. The `autoscaler-agent` adjusts the LFC (Local file cache) size during scaling operations to keep the working set size inline with memory requirements. We also leverage metrics from the LFC to inform scaling decisions, ensuring that your workload’s working set remains effectively managed within memory, further optimizing performance.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-112022percente2percent80percentafam-1024x224-47709ae8.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-112022percente2percent80percentafam-1024x224-47709ae8.png" alt="Chart: real autoscaling events across Neon databases, each line an endpoint scaling between 0 and 8 CU over one hour" />
 <figcaption><em>A graph illustrating real autoscaling events across a fleet of Neon databases. Each line is a single endpoint, with a height equal to provisioned compute units.</em></figcaption>
 </figure>
 
@@ -84,7 +84,7 @@ A core part of Neon’s mission is to make resizing Postgres instances obsolete.
 Most modern workloads have some sort of traffic variability. Some applications are more variable than others, but chances are that if you check your database metrics right now and observe a histogram of your provisioned CPU capacity vs the CPU you’ve used, it would fit one of the patterns below:
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/mostmanagedpostgres-974x1024-29fe05b3.jpg" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/mostmanagedpostgres-974x1024-29fe05b3.jpg" alt="Charts: variable and bursty CPU load on managed Postgres, where you pay for flat provisioned compute well above most usage" />
 <figcaption><em>This figure represents two common load patterns: a variable CPU load that peaks in the evening and dips in the morning, and a bursty load pattern with large spikes in usage. This doesn’t matter to your compute bill though – you’ll pay for allocated compute 24/7</em>.<br></br><br></br></figcaption>
 </figure>
 
@@ -97,7 +97,7 @@ Since this is wasteful, you might try to manually resize your instance to add mo
 Overall, the experience is not good—and something we believe can be improved with autoscaling.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/neonwithautoscaling-974x1024-b5c0b286.jpg" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/neonwithautoscaling-974x1024-b5c0b286.jpg" alt="Charts: variable and bursty CPU load on Neon with autoscaling, where billed compute follows the load curve" />
 <figcaption><em>In Neon, your compute resources dynamically scale to match load, without any manual work needed from you. You’re only billed for the CPU/memory your application actually needs. </em><br></br></figcaption>
 </figure>
 
@@ -120,7 +120,7 @@ In addition to a max autoscaling limit, you also define a minimum autoscaling li
 **All Neon databases can now autoscale, including those in the Free plan (up to 2 CPU, 8 GB RAM).** To enable autoscaling in your Neon branch, navigate to the Edit compute endpoint menu in the Neon console. Select Enable autoscaling. Use the slider to adjust your minimum and maximum autoscaling limits (e.g. 1 and 6 in the example below). Depending on your [pricing plan](https://neon.com/pricing), you’ll see higher or lower max capacity limits.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-113129percente2percent80percentafam-7bf8ed2e.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-113129percente2percent80percentafam-7bf8ed2e.png" alt="Neon compute settings with Enable autoscaling on and the compute size slider set from 1 vCPU, 4 GB RAM to 6 vCPU, 24 GB RAM" />
 <figcaption><em>To configure autoscaling, click on “Enable autoscaling” and select your min/max compute size</em><br></br></figcaption>
 </figure>
 
@@ -138,7 +138,7 @@ Our configuration advice:
 - Keep scale-to-zero (autosuspend) enabled
 - Pick a lower limit for autoscaling (e.g., 2 CU)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-113458percente2percent80percentafam-1024x195-52f10d4d.png)
+![Neon Console Branches list: prod branch autoscaling from 1 to 7 CU and dev branch autoscaling from 0.25 to 2 CU](https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-113458percente2percent80percentafam-1024x195-52f10d4d.png)
 
 ## Get started for free
 

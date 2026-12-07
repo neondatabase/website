@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/velocity-future-on-call/social.png
-  alt: null
+  alt: 'Neon logo and white headphones with the title Velocity.tech: Building The Future of On-Call'
 isFeatured: true
 seo:
   title: 'Why Velocity Moved from RDS to Neon: The Future of On-Call'
@@ -41,7 +41,7 @@ When production goes sideways at 2 a.m., the last thing an engineer wants is to 
 
 <figure>
 <a href="https://velocity.tech/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/velocity-future-on-call/screenshot-2025-04-01-at-72742percente2percent80percentafam-722x1024-03e816e4.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/velocity-future-on-call/screenshot-2025-04-01-at-72742percente2percent80percentafam-722x1024-03e816e4.png" alt="Diagram: Velocity Engine, an AI-powered production engineer, connected to Grafana, Prometheus, Sentry, Splunk and ticketing tools" />
 </a>
 <figcaption>Visit <a href="https://velocity.tech/">velocity.tech</a> for more</figcaption>
 </figure>

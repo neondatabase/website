@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-snapshots-neon-vs-rds/cover.jpg
-  alt: null
+  alt: 'White instant camera printing a photo of the Neon logo labeled events_db, representing database snapshots'
 isFeatured: false
 seo:
   title: 'Rethinking Snapshots at Scale: Neon vs AWS RDS - Neon'
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-snapshots-neon-vs-rds/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-snapshots-neon-vs-rds/neon-rethinking-1-1024x576-b9e2e019.jpg)
+![Instant camera ejecting a photo of the Neon logo labeled events_db over blue and green shapes](https://cdn.neonapi.io/public/images/pages/blog/postgres-snapshots-neon-vs-rds/neon-rethinking-1-1024x576-b9e2e019.jpg)
 
 Snapshots are a critical safety net for any team running Postgres in production. If you’re using AWS RDS, you’re probably relying on them mostly as protection against accidental changes. But if your database grows to many terabytes, the experience of _actually_ using those snapshots will be far from ideal.
 
@@ -115,11 +115,11 @@ At [Neon](https://neon.com/), we’ve taken a different approach to snapshots, o
 Branches in Neon behave like lightweight clones of your database at a specific point in time [. Learn more about them](https://neon.com/docs/introduction/branching) and the [workflows they enable.](https://neon.com/branching)
 </Admonition>
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-snapshots-neon-vs-rds/ad4nxdziq9ltligjvoncaazysdwd08j8j7jodjlbngoy2o9mrcy4s3r2mkwn-6lvw2hiij0l5we3isbhnl7wnwrryqfsw1pekyg5gq7cbbwku93s69z7egrrqaa7jvs-smi929orwxg-6b113902.png)
+![Neon Console Backup & Restore page with the Create snapshot option highlighted above a manual snapshot](https://cdn.neonapi.io/public/images/pages/blog/postgres-snapshots-neon-vs-rds/ad4nxdziq9ltligjvoncaazysdwd08j8j7jodjlbngoy2o9mrcy4s3r2mkwn-6lvw2hiij0l5we3isbhnl7wnwrryqfsw1pekyg5gq7cbbwku93s69z7egrrqaa7jvs-smi929orwxg-6b113902.png)
 
 Because Neon [separates storage from compute](https://neon.com/docs/introduction/serverless), you can attach a new compute to a snapshot at any time. Once you do, your snapshot behaves like a fully independent Postgres instance, with its own connection string, isolated environment, and no impact on your production branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-snapshots-neon-vs-rds/ad4nxdeufe85bylipvtt5zy9nuzsr3ofqp9sarn2xzr0t7y13eijecwcsl1nx8ziifmbwvfrc6qtjc2jollm6kj5lkilxpdpfjxlruzsvcxmikwrscz28rqhgpatsdyhjmdls7qainj-6cd05d21.png)
+![Neon Console Add primary compute panel for a branch restored from a snapshot, with autoscaling from 1 to 8 vCPU](https://cdn.neonapi.io/public/images/pages/blog/postgres-snapshots-neon-vs-rds/ad4nxdeufe85bylipvtt5zy9nuzsr3ofqp9sarn2xzr0t7y13eijecwcsl1nx8ziifmbwvfrc6qtjc2jollm6kj5lkilxpdpfjxlruzsvcxmikwrscz28rqhgpatsdyhjmdls7qainj-6cd05d21.png)
 
 All compute endpoints in Neon autoscale, scale to zero when idle, and you only pay for compute while you’re actually using it. Provisioning a compute in Neon takes a second and doesn’t involve any of the overhead of spinning up a new AWS instance.
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-read-replicas-in-the-wild-how-beatgig-uses-them/cover.jpg
-  alt: null
+  alt: 'BeatGig artist info cards for John Smith rated 4.9 stars, with a Neon Read-only badge, on an orange background'
 isFeatured: false
 seo:
   title: 'Neon Read Replicas in The Wild: How BeatGig Uses Them - Neon'

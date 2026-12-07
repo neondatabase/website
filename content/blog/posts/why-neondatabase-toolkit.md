@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-neondatabase-toolkit/cover.jpg
-  alt: null
+  alt: 'Three gray toy building blocks on white bases against a blue background'
 isFeatured: false
 seo:
   title: Why we built @neondatabase/toolkit - Neon

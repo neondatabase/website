@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/performance-tips-for-neon-postgres/cover.jpg
-  alt: null
+  alt: 'Glowing light bulb on a green wave with speedometer and magnifying glass icons on a dark background'
 isFeatured: false
 seo:
   title: Performance tips for Neon Postgres - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/performance-tips-for-neon-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/performance-tips-for-neon-postgres/neon-performance-tips-1-1024x576-867903e3.jpg)
+![Glowing light bulb on a green wave with speedometer and magnifying glass icons, representing performance tips](https://cdn.neonapi.io/public/images/pages/blog/performance-tips-for-neon-postgres/neon-performance-tips-1-1024x576-867903e3.jpg)
 
 [Neon](https://neon.com/) is serverless Postgres. Neon databases elastically scale up and down according to load—including scaling to zero—and database operations are greatly simplified via [robust API support](https://neon.com/docs/reference/api/get-started) and [database branching capabilities](https://neon.com/blog/how-to-copy-large-postgres-databases-in-seconds). But just like every Postgres, to get the most out of Neon’s performance, it’s good to know a few tricks and best practices.
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/build-with-confidence-with-schema-diff-protected-branches/cover.png
-  alt: null
+  alt: 'Metallic hard hat with the Neon logo over a pink and purple swirl on a dark background'
 isFeatured: false
 seo:
   title: Build with confidence with Schema Diff & Protected Branches

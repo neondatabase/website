@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/cover.jpg
-  alt: null
+  alt: 'Silver paper airplane marked with Python and Django logos flying over blue and green shapes on a dark background'
 isFeatured: false
 seo:
   title: Using Python & Django with Neon’s Serverless Postgres - Neon
@@ -29,7 +29,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/neon-django-neon-1-1024x576-13e0fe55.jpg)
+![Illustration of a silver paper airplane with Python and Django logos over blue and green shapes, for a Django and Neon guide](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/neon-django-neon-1-1024x576-13e0fe55.jpg)
 
 With Neon, creating development, preview, QA, and isolated tenant environments takes seconds, and they only accrue compute fees when they’re active. Both serverless and long-lived Python applications can reliably benefit from Neon’s serverless Postgres.
 
@@ -41,7 +41,7 @@ This post will walk you through creating a Django application, connecting it to 
 
 It used to be quite difficult to manage different versions of Python, so much so that it was even the subject of a popular [XKCD comic](https://xkcd.com/1987/).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/pythonenvironment-c0747244.png)
+![XKCD comic: a tangled diagram of pip, Anaconda, Homebrew and OS Python installs, joking about a degraded Python environment](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/pythonenvironment-c0747244.png)
 
 Luckily, [pyenv](https://github.com/pyenv/pyenv) and [venv](https://docs.python.org/3/library/venv.html) were created to solve this problem. These tools have different responsibilities:
 
@@ -90,7 +90,7 @@ django-admin startproject django_and_neon
 
 Enter the `cd django_and_neon` command to change directory into your new Django project. Run `python manage.py runserver 8000` to start your Django application in development mode. Visiting [https://127.0.0.1:8000/](https://127.0.0.1:8000/) should display the Django welcome page.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/screenshot-2024-01-24-at-103821-1024x678-189c24c5.png)
+![Django 5.0 welcome page at localhost:8000 with a rocket and the message The install worked successfully! Congratulations!](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/screenshot-2024-01-24-at-103821-1024x678-189c24c5.png)
 
 You might have noticed that an `db.sqlite3` file was created inside the project directory. Django uses [SQLite](https://www.sqlite.org/index.html) as the default database provider, as can be seen in the `settings.py` file in your project. This allows you to quickly start using Django without worrying about database infrastructure, but since Neon makes it easy, you’ll connect your Django application to a Postgres database.
 
@@ -98,11 +98,11 @@ You might have noticed that an `db.sqlite3` file was created inside the project 
 
 Visit the [Neon Console](https://console.neon.tech/), sign up, and create your first project by following the prompts in the UI. You can use an existing project or create another if you’ve already used Neon.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/createfirstproject-1024x576-e8c8eccb.jpeg)
+![Neon Console project creation form with project name myapp, database mydb, Postgres 15 and region US East (Ohio)](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/createfirstproject-1024x576-e8c8eccb.jpeg)
 
 Visit the project **Dashboard** and select the _Parameters only_ option from the **Connection Details** panel.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/screenshot-2024-01-24-at-111958-1024x571-24a80732.png)
+![Neon Console dashboard Connection Details panel set to Parameters only, showing PGHOST, PGDATABASE, PGUSER and PGPASSWORD](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/screenshot-2024-01-24-at-111958-1024x571-24a80732.png)
 
 Create a file named `.env` in the root of your Django project, and paste the connection parameters into it. The file should resemble this example:
 
@@ -196,7 +196,7 @@ python manage.py migrate
 
 This will result in several tables being created in your Postgres database, including an `elements_element` table to store rows of your Element model. The other tables are used by Django features, such as the [session middleware](https://docs.djangoproject.com/en/5.0/topics/http/sessions/).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/screenshot-2024-01-24-at-115502-1024x572-389a6c85.png)
+![Neon Console Tables page listing Django tables such as auth_user and django_migrations, with the empty elements_element table selected](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/screenshot-2024-01-24-at-115502-1024x572-389a6c85.png)
 
 Use the [SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor) in the Neon Console to insert elements into the `elements_element` table using the following INSERT statement:
 
@@ -269,7 +269,7 @@ urlpatterns = [
 
 Start your application in development mode using `python manage.py runserver` and visit [https://127.0.0.1:8000/](https://127.0.0.1:8000/) to view a list of elements.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/screenshot-2024-01-24-at-123911-1024x678-e52acb99.png)
+![Django app at localhost:8000 showing periodic table tiles from Hydrogen to Carbon, with the text Click an element to delete it](https://cdn.neonapi.io/public/images/pages/blog/python-django-and-neons-serverless-postgres/screenshot-2024-01-24-at-123911-1024x678-e52acb99.png)
 
 ## Application Deployment and Scaling using Gunicorn
 

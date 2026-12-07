@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/empowering-developers-with-production-like-snapshots-how-snaplet-uses-neon/cover.jpg
-  alt: null
+  alt: 'Snaplet logo on a polaroid-style card showing a database icon, stacked over a blue and pink gradient'
 isFeatured: false
 seo:
   title: How Snaplet uses Neon for production-like snapshots
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/empowering-developers-with-production-like-snapshots-how-snaplet-uses-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/empowering-developers-with-production-like-snapshots-how-snaplet-uses-neon/neon-snapshots-1-1024x576-89ab6f62.jpg)
+![Snaplet logo on a polaroid-style card showing a database icon, stacked over a blue and pink gradient](https://cdn.neonapi.io/public/images/pages/blog/empowering-developers-with-production-like-snapshots-how-snaplet-uses-neon/neon-snapshots-1-1024x576-89ab6f62.jpg)
 
 <blockquote>
 <p>“As soon as we found out about Neon’s branching model with copy-on-write, we knew it was exactly what we were looking for”</p>
@@ -63,7 +63,7 @@ Snaplet aims to improve this experience by providing developers with easy access
 
 Snaplet relies on Neon’s serverless Postgres to power Snapshot, with database branching being the key feature behind it. Here’s a breakdown of how it works:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/empowering-developers-with-production-like-snapshots-how-snaplet-uses-neon/image-4-1024x479-0b7f3d07.png)
+![Diagram: Snaplet captures a production database as a Snapshot, deploys it to a Neon main branch, then branches for feature work](https://cdn.neonapi.io/public/images/pages/blog/empowering-developers-with-production-like-snapshots-how-snaplet-uses-neon/image-4-1024x479-0b7f3d07.png)
 
 - **Each Snapshot in Snaplet corresponds to a project in Neon.** Snaplet restores the snapshot to the main branch within Neon, which serves as a base for creating new database branches.
 - **When users require a new preview database, Snaplet creates a branch from the main snapshot branch.** This process is quick and efficient, leveraging [Neon’s copy-on-write technology](https://neon.com/blog/get-page-at-lsn) to avoid unnecessary data duplication.
@@ -71,7 +71,7 @@ Snaplet relies on Neon’s serverless Postgres to power Snapshot, with database 
 - **Developers can use GitHub actions to automate the process.** They can hook a Snapshot into a preview environment, providing both the application and data parts of the preview in a unified, isolated setup. This solves the challenge of having separate environments for frontend, backend, and data, which often leads to inconsistencies and mistakes.
 - **Snaplet’s Snapshot includes subsetting and transformation capabilities to solve the PII problem.** Developers can sample a portion of their database if it’s too large (e.g., taking just 10% of the data). They can also anonymize sensitive data using JavaScript functions, with default settings for detecting and transforming probable PII columns. Snaplet’s deterministic transformation library, [copycat](https://github.com/snaplet/copycat), ensures that transformed data remains consistent across environments.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/empowering-developers-with-production-like-snapshots-how-snaplet-uses-neon/quick-start-06-1024x865-a08790e9.webp)
+![Snaplet onboarding Transform values step showing names and emails replaced with anonymized values before a snapshot](https://cdn.neonapi.io/public/images/pages/blog/empowering-developers-with-production-like-snapshots-how-snaplet-uses-neon/quick-start-06-1024x865-a08790e9.webp)
 
 <blockquote>
 <p>“Moving to Neon gave us more clarity and comfort around the architecture and pricing predictability, allowing us to move forward with the development of Snapshot with a high degree of confidence”</p>

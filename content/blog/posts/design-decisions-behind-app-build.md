@@ -20,7 +20,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/cover.jpg
-  alt: null
+  alt: 'app.build logo coin over a Core architecture checklist: Reliability, Parallel tree search, Finite State Machine, Specialized actors'
 isFeatured: true
 seo:
   title: Design Decisions Behind app.build, a Prompt-to-App Generator
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/neon-decisions-1024x576-f336854e.jpg)
+![app.build logo coin over a Core architecture checklist: Reliability, Parallel tree search, Finite State Machine, Specialized actors](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/neon-decisions-1024x576-f336854e.jpg)
 
 <Admonition type="comingSoon" title="app.build is evolving into something new">
 Since publishing this post, we’ve shifted focus. The managed version of app.build has been discontinued, but the source code is available - if you’re also building an agent, you can still explore the app.build [agent](https://github.com/appdotbuild/agent) and [platform](https://github.com/appdotbuild/platform) code for reference and implementation examples. We’re also applying this learnings and code to our next project.
@@ -58,7 +58,7 @@ Consider these two extremes:
 
 Many AI app builders have emerged recently, supporting a wide range of applications (partially limited by tech stack). Coding assistants and AI-powered IDEs like Claude Code and Cursor don’t even limit your choice of programming languages, despite performing better with popular ones. Unfortunately, neither approach guarantees a final working result (especially in the single shot mode), though they do empower users in the process.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/image-1024x632-4025b2fa.png)
+![Chart: reliability vs capabilities, with niches for AI app builders between deterministic codegen tools and universal coding assistants](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/image-1024x632-4025b2fa.png)
 
 When working on app.build, we set **reliability** as our core value, even if it meant sacrificing advanced features for the initial release. We wanted to echo the principle popular in some tech communities: “if it compiles, it works.”
 
@@ -93,7 +93,7 @@ The main limitation? No intervention was possible. If an intermediate result did
 
 This prompted the next idea: transform the linear pipeline into a graph, granting the required flexibility. Since we needed to combine flow control with guardrails, we introduced a **Finite State Machine (FSM)**. With FSM, we could restrict the level of feedback—the FSM driver (a top-level agent) could only [send guiding events](https://github.com/appdotbuild/agent/blob/e73f2b5b9a7dde12ece87c1c59aa8b7d65bc7f57/agent/api/fsm_tools.py#L68) instead of imperative-style control. Using FSM for agentic tasks becomes a popular topic these days, as [StateFlow](https://arxiv.org/abs/2403.11322v1) and [MAPLE](https://arxiv.org/abs/2505.23596) suggest.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/image-5-702x1024-a10f0ebc.png)
+![Diagram: app.build state machine from INITIAL through DRAFT, REVIEW_DRAFT, APPLICATION and APPLY_FEEDBACK to COMPLETE or FAILURE](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/image-5-702x1024-a10f0ebc.png)
 
 ### Actors and Concurrent Execution
 
@@ -133,7 +133,7 @@ Unlike most actors, EditActor has more flexibility, because its scope can be rea
 
 ### Stateless Nature of the Agent
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/image-3-1024x412-1db3626e.png)
+![Diagram: an EC2 instance running an ECS task that handles concurrent requests, each spawning an ephemeral sandbox](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/image-3-1024x412-1db3626e.png)
 
 Designing the agent service in a scalable manner was one of the software engineering challenges that resulted in our decision to go stateless. We achieved that by supporting only in-memory transient sessions while serializing / deserializing state from the payload. All the parts mentioned above are very inline with such an approach: an FSM state changes are atomic transactions, and the actors’ inner state is serializable. Stateless apps are very easy to scale, so our production infrastructure was straightforward: a single Docker image deployed to AWS ECS with autoscaling support. The only non-trivial aspect of it was the need to provide a Docker socket inside the application, so our isolated sandboxes could be spawned outside of the main app container.
 
@@ -152,7 +152,7 @@ This approach aligned with other agents in the market (familiar UX for users), a
 - Controllable, restricted API
 - Flexible communication allowing users to refine requirements as needed
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/image-4-1024x413-0705714a.png)
+![Diagram: user prompt goes to a top-level agent, which calls the FSM via a restricted API to drive Draft, Handler and Frontend actors](https://cdn.neonapi.io/public/images/pages/blog/design-decisions-behind-app-build/image-4-1024x413-0705714a.png)
 
 Interesting fact: a top-level agent does not need to be too advanced. We currently use gemini-flash in our managed service for its balanced AI capabilities and latency; with more advanced models, we even observed behavior that is “too picky” behavior – better instruction following made them act as truly harsh critics significantly affecting overall latency.
 

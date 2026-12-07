@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/cover.jpg
-  alt: null
+  alt: 'Terminal window running psql -h pg.neon.tech with a Welcome to Neon notice and an authentication URL'
 isFeatured: false
 seo:
   title: How Does psql -h pg.neon.tech Work? - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/neon-psql-550eec13.jpg)
+![Terminal showing psql -h pg.neon.tech, then Neon asking you to authenticate in the browser before connecting](https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/neon-psql-550eec13.jpg)
 
 One of the things that got me really excited and curious about Neon, long before I joined the company, was the `psql -h pg.neon.tech` command. I’ve recently come to find out that other employees here went through the same “wow” experience even before they joined the company. So, I’ve decided to write a little bit about [how to use it](https://neon.com/docs/connect/passwordless-connect), how it works and why it’s so useful.
 
@@ -95,7 +95,7 @@ That’s it!
 
 Confusing? That’s okay, we’ve got a diagram that should help clear things up:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/psql-h-pg-neon-tech-diagram-14f15216.png)
+![Diagram: psql connects to Neon's link proxy, the user authenticates via the control plane, and the proxy forwards traffic to Postgres](https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/psql-h-pg-neon-tech-diagram-14f15216.png)
 
 ## Why is this command so interesting?
 

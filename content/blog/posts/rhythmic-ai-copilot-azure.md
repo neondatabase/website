@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/cover.jpg
-  alt: null
+  alt: 'Rhythmic copilot chat answering a question about the must-have backlog, with an Ask Copilot button'
 isFeatured: false
 seo:
   title: 'Rhythmic: An AI Copilot for Product Teams on Neon and Azure'
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/neon-rhythmic-1-1024x576-b0e874d2.jpg)
+![Rhythmic copilot chat window listing upcoming must-have backlog items, with an Ask Copilot button](https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/neon-rhythmic-1-1024x576-b0e874d2.jpg)
 
 <Admonition type="important" title="Neon Azure regions are deprecated">
 Neon's Azure regions (`azure-eastus2`, `azure-westus3`, `azure-gwc`) were deprecated on April 7, 2026, and you can no longer create new projects in them. Active and paid projects in those regions keep running. See [Azure regions deprecation](/docs/import/azure-regions-deprecation) for your options and [regions](/docs/introduction/regions) for where you can create projects today.
@@ -67,7 +67,7 @@ The platform is currently in Early Access. Take a look at [what they’re buildi
 
 <figure>
 <a href="https://www.gorhythmic.com/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/ad4nxeqefkmuubiz6rpru569om1q947qlbb6cjra54zdlkuz9kwdc1pllxrgif95-kv8ikqjoijize-occ5fqwf0mlp1nveyk6jztoji1nufhimnbkennhheppkaqwv8oj0ymrx9c-w-e6f0e7f3.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/ad4nxeqefkmuubiz6rpru569om1q947qlbb6cjra54zdlkuz9kwdc1pllxrgif95-kv8ikqjoijize-occ5fqwf0mlp1nveyk6jztoji1nufhimnbkennhheppkaqwv8oj0ymrx9c-w-e6f0e7f3.png" alt="Rhythmic team dashboard with a Team Velocity Chart of story points per sprint above a sprint data table" />
 </a>
 <figcaption>Read about it – <a href="https://www.gorhythmic.com/">gorhythmic.com</a></figcaption>
 </figure>

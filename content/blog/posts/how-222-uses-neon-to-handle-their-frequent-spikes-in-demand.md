@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand/cover.jpg
-  alt: null
+  alt: 'Chart: 222.place traffic peaks on Saturday and Sunday, with a tooltip showing total RAM of 9.7 GiB'
 isFeatured: false
 seo:
   title: How 222 uses Neon to handle their frequent spikes in demand
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand/neon-222place-2-1024x576-617649d9.jpg)
+![Chart of 222's database load spiking on weekends, peaking at 9.7 GiB total RAM on Saturday](https://cdn.neonapi.io/public/images/pages/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand/neon-222place-2-1024x576-617649d9.jpg)
 
 <blockquote>
 <p>“<strong>Our database traffic peaks at nights and on weekends when thousands of our members are attending experiences. Building on a database that preemptively autoscales allows us to regularly handle these traffic spikes</strong>.” </p>
@@ -44,7 +44,7 @@ Life in a tech-enabled world has become perfectly convenient, but we have to adm
 
 The team at [222](https://222.place/) (YC W23) is building a fun platform to fix this. They organize social events in a completely original way: occasionally, members receive curated invites to experiences in their city. Imagine getting an invite for puppy yoga in the park on a Saturday afternoon, or a dinner and ceramics class after work on a Tuesday. 222 takes care of inviting other members who are compatible with your interests, so you can share the experience with them.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand/screenshot-2024-06-21-at-65239percente2percent80percentafpm-b9f11ddd.png)
+![Two 222 app screens: an invite for drinks and pesto pasta making, and a dinner and open VCR night itinerary](https://cdn.neonapi.io/public/images/pages/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand/screenshot-2024-06-21-at-65239percente2percent80percentafpm-b9f11ddd.png)
 
 To make this happen, 222 has had to build out systems to enable members to RSVP (either alone, with a +1, or in groups), guide them through their experience in real-time, and gather high-fidelity follow-up data to refine their members’ curation preferences. These are already quite a few product requirements to maintain, and they’re a small team: the last thing they want is to put any more time than necessary into their database… Which led them to Neon.
 

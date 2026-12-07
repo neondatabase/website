@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/ten-most-popular-postgres-extensions/cover.jpg
-  alt: null
+  alt: 'Tiles for Postgres extensions hstore, pgcrypto, citext, postgis and pg_vector on a green background'
 isFeatured: true
 seo:
   title: The 10 Most Popular Postgres Extensions on Neon - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/ten-most-popular-postgres-extensions/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ten-most-popular-postgres-extensions/neon-extensions-1-1-1024x576-40c04f92.jpg)
+![Tiles for Postgres extensions hstore, pgcrypto, citext, postgis and pg_vector on a green background](https://cdn.neonapi.io/public/images/pages/blog/ten-most-popular-postgres-extensions/neon-extensions-1-1-1024x576-40c04f92.jpg)
 
 Postgres is loved not just for what it is, but for what it can become: its extension system lets you transform your database into a full-text search engine, a geospatial powerhouse, or a vector store for embeddings – all without switching tools.
 

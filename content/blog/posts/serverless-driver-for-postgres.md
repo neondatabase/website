@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/cover.jpg)
+![Vercel and Cloudflare Workers logos on a dark background with abstract white shapes](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/cover.jpg)
 
 Serverless computing has a range of benefits. It means quick and simple deployments with no servers to manage or maintain. It means true scalability, serving a large demand without breaking a sweat if and when you get it. (On the other hand, it also means pay-per-use, so you don’t end up out of pocket on hosting costs if a very large demand never comes). Serverless typically also means low latency because your code runs near users.
 
@@ -81,7 +81,7 @@ If the Worker hasn’t been run in a while, you may experience a few seconds of 
 
 For an example with a bit more bite, [check out the source](https://github.com/neondatabase/serverless-cfworker-demo) for our [nearest UNESCO World Heritage sites app](https://places-neon-demo.pages.dev/). This uses IP geolocation in Cloudflare Workers and nearest-neighbor sorting in PostGIS.
 
-![Demo app](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/demo-app-1024x822-faca4b3e.png)
+![Demo app listing the nearest UNESCO World Heritage sites to Brighton, such as Maritime Greenwich at 70 km, found via IP geolocation](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/demo-app-1024x822-faca4b3e.png)
 
 How does this work? We take the coordinates supplied to our Cloudflare Worker in `request.cf.longitude` and `request.cf.latitude`. We then feed these coordinates to a SQL query that uses the [PostGIS distance operator `&lt;-&gt;`](https://postgis.net/docs/geometry_distance_knn.html) to order our results:
 

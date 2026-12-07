@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-recovery-strategies-to-help-you-sleep-at-night/cover.jpg
-  alt: null
+  alt: 'Red and white life buoy with the Neon logo on an orange and yellow background'
 isFeatured: false
 seo:
   title: Database recovery strategies to help you sleep at night - Neon
@@ -33,11 +33,11 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/database-recovery-strategies-to-help-you-sleep-at-night/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-recovery-strategies-to-help-you-sleep-at-night/neon-database-recovery-1-1024x576-31fd7c17.jpg)
+![Life buoy with the Neon logo, illustrating database recovery](https://cdn.neonapi.io/public/images/pages/blog/database-recovery-strategies-to-help-you-sleep-at-night/neon-database-recovery-1-1024x576-31fd7c17.jpg)
 
 As you’re building your architecture, much thought goes into making database systems resilient to failures. But shhh… stuff happens; misconfigurations, human errors, or accidentally signing up [little Bobby Tables](https://xkcd.com/327/) to your service—sometimes, databases fall over.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-recovery-strategies-to-help-you-sleep-at-night/exploitsofamom2x-1024x316-49e26700.png)
+![xkcd Exploits of a Mom comic: a school loses its student records to a SQL injection from Little Bobby Tables](https://cdn.neonapi.io/public/images/pages/blog/database-recovery-strategies-to-help-you-sleep-at-night/exploitsofamom2x-1024x316-49e26700.png)
 
 If you don’t have a data recovery strategy in place, this will be a huge problem.
 

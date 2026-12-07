@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/meet-basehub-developer-velocity-and-efficiency-right-down-to-the-database/cover.jpg
-  alt: null
+  alt: 'BaseHub CMS window for a Marketing Website project with an AI prompt: Ask AI to model your content'
 isFeatured: false
 seo:
   title: 'Meet BaseHub: Developer Velocity Right Down to The Database'
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/meet-basehub-developer-velocity-and-efficiency-right-down-to-the-database/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/meet-basehub-developer-velocity-and-efficiency-right-down-to-the-database/neon-basehub-1024x576-8cdf5b1e.jpg)
+![BaseHub editor illustration with an AI menu option, Ask AI to model your content, on an orange background](https://cdn.neonapi.io/public/images/pages/blog/meet-basehub-developer-velocity-and-efficiency-right-down-to-the-database/neon-basehub-1024x576-8cdf5b1e.jpg)
 
 <blockquote>
 <p><strong>“Databases have always been such a pain in terms of the migration flow, backups, scaling, risk of breaking production… In Neon, everything feels easier and much safer to do”</strong></p>
@@ -46,7 +46,7 @@ seo:
 
 <figure>
 <a href="https://basehub.com/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/meet-basehub-developer-velocity-and-efficiency-right-down-to-the-database/screenshot-2024-09-10-at-80335percente2percent80percentafam-1024x517-61fb8119.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/meet-basehub-developer-velocity-and-efficiency-right-down-to-the-database/screenshot-2024-09-10-at-80335percente2percent80percentafam-1024x517-61fb8119.png" alt="Screenshot of the BaseHub CMS editing a blog post, with the content tree on the left and page view analytics on the right" />
 </a>
 <figcaption><em>Explore a demo: </em><a href="https://basehub.com/"><em>BaseHub.com</em></a><br></br><br></br></figcaption>
 </figure>
@@ -55,7 +55,7 @@ The BaseHub team has a background in building content-heavy websites; they grew 
 
 They recently launched a [collection of fully customizable templates](https://basehub.com/blog/introducing-basehub-templates) built with Next.js to help developers and teams kickstart their web projects. The collection includes templates for marketing websites, documentation, and help centers, with more on the way. [Check them out.](https://basehub.com/templates)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/meet-basehub-developer-velocity-and-efficiency-right-down-to-the-database/screenshot-2024-09-10-at-80439percente2percent80percentafam-1024x577-b654f7fe.png)
+![BaseHub Templates page showing a Next.js Marketing Website template with Get started and See demo buttons](https://cdn.neonapi.io/public/images/pages/blog/meet-basehub-developer-velocity-and-efficiency-right-down-to-the-database/screenshot-2024-09-10-at-80439percente2percent80percentafam-1024x577-b654f7fe.png)
 
 ## How autoscaling lowers database costs for BaseHub
 

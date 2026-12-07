@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/handling-auth-in-a-staging-environment/cover.jpg
-  alt: null
+  alt: 'Metal folder labeled Staging holding two sheets titled Auth and Database on a purple background'
 isFeatured: false
 seo:
   title: Handling Auth in a Staging Environment - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/handling-auth-in-a-staging-environment/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/handling-auth-in-a-staging-environment/neon-handling-auth-1-1024x576-7ea5a0f9.jpg)
+![Staging folder containing Auth and Database records, representing branching auth alongside the database](https://cdn.neonapi.io/public/images/pages/blog/handling-auth-in-a-staging-environment/neon-handling-auth-1-1024x576-7ea5a0f9.jpg)
 
 You just opened a PR that adds a new user role to your app. Your staging database has the schema changes. Your preview deploy is live. But when QA tries to test it, they hit a wall: the test users in your auth system still have the old roles. Someone needs to manually update them. Again.
 

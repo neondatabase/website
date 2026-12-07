@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-joins-tanstack-instant-postgres-integration-for-faster-javascript-development/cover.jpg
-  alt: null
+  alt: 'Metal Neon logo tile resting on a red and white striped deck chair against an orange background'
 isFeatured: false
 seo:
   title: 'Neon Joins TanStack: Instant Postgres Integration'
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-joins-tanstack-instant-postgres-integration-for-faster-javascript-development/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-joins-tanstack-instant-postgres-integration-for-faster-javascript-development/neon-neon-joins-tanstack-1024x576-8d0e16d9.jpg)
+![Neon logo tile sitting on a striped deck chair over orange waves on a dark background](https://cdn.neonapi.io/public/images/pages/blog/neon-joins-tanstack-instant-postgres-integration-for-faster-javascript-development/neon-neon-joins-tanstack-1024x576-8d0e16d9.jpg)
 
 <Admonition type="important" title="Launchpad is now Claimable Neon">
 Neon Launchpad has evolved into Claimable Neon. An agent or tool creates a Neon project without an account, uses it right away, and hands the user a claim link to keep it. Claimable projects can also include the Data API and Managed Better Auth. See [Claimable Neon](/claimable-neon) and the [Claimable Neon reference](/docs/reference/claimable-neon) for the current CLI and API.

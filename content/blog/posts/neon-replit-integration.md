@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-replit-integration/cover.jpg
-  alt: null
+  alt: 'Neon logo plus the orange Replit logo on a dark background with colorful shapes'
 isFeatured: false
 seo:
   title: Bringing Postgres to Replit with Neon - Neon

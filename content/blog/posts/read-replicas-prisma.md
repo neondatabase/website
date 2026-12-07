@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/cover.png
-  alt: null
+  alt: 'Prisma and Neon logos beside two gray spheres connected by green and white threads on a dark background'
 isFeatured: false
 seo:
   title: Scaling Prisma applications with Neon read-only replicas - Neon
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/neon-prisma-read-replicas-2-1024x576-31401c79.png)
+![Prisma and Neon logos with two spheres linked by green threads, illustrating Neon read replicas for Prisma apps](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/neon-prisma-read-replicas-2-1024x576-31401c79.png)
 
 In this guide, we’ll cover what read replicas are, how they work in Neon, and how to leverage them to scale your Prisma applications.
 
@@ -39,7 +39,7 @@ In this guide, we’ll cover what read replicas are, how they work in Neon, and 
 
 A read replica is a read-only synchronized copy of your primary database. It offloads read traffic from your primary database to improve performance and scalability.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/what-is-a-read-replica-1024x316-dc225fe1.png)
+![Diagram: writes and schema changes go to a primary database that replicates to replicas 1 to N, which serve reads](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/what-is-a-read-replica-1024x316-dc225fe1.png)
 
 Read replicas have several benefits:
 
@@ -54,7 +54,7 @@ In traditional Postgres, read replica data is synchronized using log-based repli
 
 Read-only replicas in Neon are independent read-only compute instances that perform read operations on the same data as your read-write computes. Data is _not_ replicated across database instances, and read requests are directed to a single source.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/neon-read-only-replicas-1024x453-658aed22.png)
+![Diagram: Neon read-write and read-only computes share one storage layer of Safekeepers, Pageserver and object storage](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/neon-read-only-replicas-1024x453-658aed22.png)
 
 ### Advantages of Neon’s read-only replicas
 

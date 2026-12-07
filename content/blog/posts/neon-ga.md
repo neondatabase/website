@@ -15,7 +15,7 @@ authors:
   - nikita-shamgunov
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-ga/cover.jpg'
-  alt: null
+  alt: 'Silver space shuttle launching with an orange and yellow exhaust plume on a dark dotted background'
 isFeatured: false
 seo:
   title: 'Neon: A New Approach to Database Development - Neon'
@@ -33,7 +33,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-ga/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-ga/neon-available-1-1024x576-b9fdc521.jpg)
+![Silver space shuttle with the Neon logo on its tail, launching with an orange and yellow plume on a dark background](https://cdn.neonapi.io/public/images/pages/blog/neon-ga/neon-available-1-1024x576-b9fdc521.jpg)
 
 **Neon is now Generally Available. We’ve shipped major improvements to Neon internals that, combined with our operating experience scaling up to 700,000+ databases over the past year, give us the confidence that Neon is ready to support your business-critical workloads. If you’re building or scaling an application, you like Postgres, and you prioritize efficiency and engineering velocity, Neon is for you.** **[Sign up for free](https://console.neon.tech/signup).**
 
@@ -64,7 +64,7 @@ An additional benefit from separating storage and compute is – well we have a 
 
 This means we can create branches at any point in time and start a compute instance pointing to that database version. So, every developer can work on a different branch without colliding with their colleague’s work.
 
-![Project](https://cdn.neonapi.io/public/images/pages/blog/neon-ga/110-1024x551-511a354e.jpg)
+![Diagram: Neon project where two developers work on separate copy-on-write branches, each with its own compute node](https://cdn.neonapi.io/public/images/pages/blog/neon-ga/110-1024x551-511a354e.jpg)
 
 Compute can now scale independently of storage so the CPU size and count can accurately match the load. Even large database loads have peaks and troughs. We wanted to avoid developers having to size for the largest expected load.
 

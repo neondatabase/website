@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/gdpr-compliance-and-neon/cover.jpg
-  alt: null
+  alt: 'Silver shield engraved with GDPR and a ring of EU stars on a blue and black background'
 isFeatured: false
 seo:
   title: 'GDPR Compliance and Neon: Everything You Need to Know - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/gdpr-compliance-and-neon/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/gdpr-compliance-and-neon/neon-gdpr-1024x576-6aeb67cc.jpg)
+![Metal shield marked GDPR inside a circle of stars, representing Neon's GDPR compliance](https://cdn.neonapi.io/public/images/pages/blog/gdpr-compliance-and-neon/neon-gdpr-1024x576-6aeb67cc.jpg)
 
 At Neon, we take pride in being GDPR-compliant. We adhere to the regulation’s strict standards, providing our customers with the tools and confidence to manage and protect personal data effectively. In this post, we’ll help you better understand what GDPR entails and how Neon ensures compliance.
 

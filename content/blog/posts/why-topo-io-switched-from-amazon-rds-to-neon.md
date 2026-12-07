@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/cover.jpg
-  alt: null
+  alt: 'Toggle switch flipped from Amazon RDS to Neon on a green and black background'
 isFeatured: false
 seo:
   title: Why Topo.io Switched From Amazon RDS to Neon - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/neon-topoio-case-study-1-1024x576-31212ea6.jpg)
+![Metal toggle switch pointing to Neon instead of Amazon RDS, illustrating Topo.io's migration](https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/neon-topoio-case-study-1-1024x576-31212ea6.jpg)
 
 <blockquote>
 <p><em>The killer feature that convinced us to use Neon was branching: it keeps our engineering velocity high</em>.</p><p></p>

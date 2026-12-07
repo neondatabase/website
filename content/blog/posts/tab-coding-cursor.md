@@ -15,7 +15,7 @@ authors:
   - carlota-soto
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/cover.jpg'
-  alt: null
+  alt: 'Code editor window for checkout.py with a Cursor AI suggest popup reading Add user data location'
 isFeatured: false
 seo:
   title: 'Meet Cursor Tab: The Future of AI-Assisted Coding - Neon'
@@ -31,11 +31,11 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/neon-cursor-notxt-1024x576-c7707b0a.jpg)
+![Code editor window for checkout.py with a Cursor AI suggest popup reading Add user data location](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/neon-cursor-notxt-1024x576-c7707b0a.jpg)
 
 It’s crazy to think that “vibe coding” started just weeks ago, with this tweet from [Andrej Karpathy](https://x.com/karpathy/status/1886192184808149383):
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxfo3mspao1trpztl-xful86gecnxjw0y69x53rbphhnezstewaj78fzcdyxzb69opu2ru5tf4zctwzlzgsaw5bviiyi0w3v1jsgmnyehyoafsc9o4bnp3uode-xdak1gjjtcnxa-668f839e.png)
+![Andrej Karpathy's post on X coining vibe coding: give in to the vibes and forget that the code even exists](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxfo3mspao1trpztl-xful86gecnxjw0y69x53rbphhnezstewaj78fzcdyxzb69opu2ru5tf4zctwzlzgsaw5bviiyi0w3v1jsgmnyehyoafsc9o4bnp3uode-xdak1gjjtcnxa-668f839e.png)
 
 Now, you can get a [job as a vibe coder](https://www.ycombinator.com/companies/domu-technology-inc/jobs/hwWsGdU-vibe-coder-ai-engineer), and [Stanford professors are giving lectures on i](https://x.com/AndrewYNg/status/1904929635043074478) t. That escalated quickly.
 
@@ -43,12 +43,12 @@ In its short life, vibe coding has come to mean all kinds of AI-assisted workflo
 
 But if you’re building something that **actually needs to work**—or scale, or be understood later—you’ll hit the _vibes limits_ fast. You’ll start racking up bugs you didn’t notice, changes you can’t trace, and dependencies you didn’t mean to introduce. Vibes start shifting to bad vibes pretty quickly.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxe53zhfingfbociwpuxtooxghigu-ijv70hycobfjtfdviqe2uqhexomy7aupmfh0ciwmqcn9uztpexmtyzcee7lpyrtolefa4ojwr3sujguzrfaaecbyu5lmbk5s3nz6zz43bs-91476ce8.png)
+![Post on X from @leojr94_: can't wait to tell my kids I was vibe coding before vibe coding was a thing](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxe53zhfingfbociwpuxtooxghigu-ijv70hycobfjtfdviqe2uqhexomy7aupmfh0ciwmqcn9uztpexmtyzcee7lpyrtolefa4ojwr3sujguzrfaaecbyu5lmbk5s3nz6zz43bs-91476ce8.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxcblkdncs9lpjdgmz1gqevxzwzdegxmf8fc9wvuzhoa4cachmpjimjdaqyamdyovovthzimmaj2asemklmyby7nz2tbfu82o7a6bdy2t1c69pfeozwyycunuikgzeyicgdmiy-85f88c4a.png)
+![Post on X from @leojr94_ saying their Cursor-built SaaS is under attack, with maxed out API keys and bypassed subscriptions](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxcblkdncs9lpjdgmz1gqevxzwzdegxmf8fc9wvuzhoa4cachmpjimjdaqyamdyovovthzimmaj2asemklmyby7nz2tbfu82o7a6bdy2t1c69pfeozwyycunuikgzeyicgdmiy-85f88c4a.png)
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxct0x1bda6jj4yvjrcnhvibbreuhswdu4uyoe1nmj0s3c0g3kcmy5o5ubwwhzxopdo883gznf38zoxa3cvfos9k18fczkwqubm6yhj-hrlaml9dbimuabhdordslrugqcp-e1e79237.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxct0x1bda6jj4yvjrcnhvibbreuhswdu4uyoe1nmj0s3c0g3kcmy5o5ubwwhzxopdo883gznf38zoxa3cvfos9k18fczkwqubm6yhj-hrlaml9dbimuabhdordslrugqcp-e1e79237.png" alt="Post on X from @leojr94_ announcing they're shutting down their app because Cursor keeps breaking other parts of the code" />
 <figcaption><em>Vibe coding mistake or guerrilla marketing?</em></figcaption>
 </figure>
 
@@ -56,7 +56,7 @@ But if you’re building something that **actually needs to work**—or scale, o
 
 Enter [Cursor Tab](https://www.cursor.com/blog/tab-update).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxcsn25karexrcutxwo4dzd91-ycjx6ln5fg-nd16ibg8t2simh3m9hchayhjkvtdfhbksydpqlygy1qhgvvoafuctf7hywy8aitmylta2ttsz-spmfsegrlmpuvh-rzobs63ag-392c5947.png)
+![ThePrimeagen's post on X: it's official, I hate vibe coding, I love cursor tab coding](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxcsn25karexrcutxwo4dzd91-ycjx6ln5fg-nd16ibg8t2simh3m9hchayhjkvtdfhbksydpqlygy1qhgvvoafuctf7hywy8aitmylta2ttsz-spmfsegrlmpuvh-rzobs63ag-392c5947.png)
 
 ## Sifting the Vibes to Tab Coding With Cursor
 
@@ -64,19 +64,19 @@ Cursor Tab is an “autocomplete on steroids” feature in Cursor that goes beyo
 
 Here’s an example. We have a class with a ton of todos. As we go into the code, the AI highlights what it thinks should be the next action to take:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxcvzgm4shmhfowvxvlcoc-twtu8qwj4mza3tpo-fznyqyuw26078sjjhksiexobg2q07d2oz6tvxgezywpcxmrw3tvu48nyta3simcxizxkyzrrl8zurjlp40e7girfzkr4mbhg-cc7a249c.png)
+![Cursor editor with a Python ShoppingCart class full of TODOs and a gray Cursor Tab suggestion in add_item](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxcvzgm4shmhfowvxvlcoc-twtu8qwj4mza3tpo-fznyqyuw26078sjjhksiexobg2q07d2oz6tvxgezywpcxmrw3tvu48nyta3simcxizxkyzrrl8zurjlp40e7girfzkr4mbhg-cc7a249c.png)
 
 All the user has to do is ‘tab’ and the code will be added:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxdewnkzgsjy-kfspgtqhxkwqkhnpbjqnmmvshv-j6nsgjcyqdcwfggjxpnnkbvxv2vvahhkbfmkkckjwupnx00jzpz7tk-rlylaqdoxdnqix2fjxjyxxbwfvr9mszp2vicj0g-fc9711bc.png)
+![Cursor Tab previewing the next edit in add_item: update quantity if the item exists, otherwise add it to the cart](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxdewnkzgsjy-kfspgtqhxkwqkhnpbjqnmmvshv-j6nsgjcyqdcwfggjxpnnkbvxv2vvahhkbfmkkckjwupnx00jzpz7tk-rlylaqdoxdnqix2fjxjyxxbwfvr9mszp2vicj0g-fc9711bc.png)
 
 Immediately, the next possible action will be shown, and the user can again tab to add:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxdx1ixvrbj2ukbwogxiaiieeajcwmsukgn4sl6qz8okaj4mcryxde8bnnvysghtjgyfqxnbsoni4wkfgk-r3p93udlh1lfzeakx2a0wbufnj5hw6ockorg6djgv8wraufml45jq-be4af033.png)
+![Cursor editor after accepting add_item code, with a Jump Here tab hint pointing to the remove_item method](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxdx1ixvrbj2ukbwogxiaiieeajcwmsukgn4sl6qz8okaj4mcryxde8bnnvysghtjgyfqxnbsoni4wkfgk-r3p93udlh1lfzeakx2a0wbufnj5hw6ockorg6djgv8wraufml45jq-be4af033.png)
 
 But now, although the method in that class is complete, the AI doesn’t stop. Instead, it jumps ahead to the next method and is ready to add the code there:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxfmr6lrn7hg55pj9-rvxujncjg6frvurafw-x3whviel85ih8wikepofahpnmuzjrvgqon8ae44lsvt2avpxu6sljvnfzs2xmjaxxdyuqmjkzjqp8blbv42hphrg0kb9rw-4nw-bbdd9724.png)
+![Cursor Tab completing remove_item and suggesting a calculate_total loop that sums quantity times item price](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxfmr6lrn7hg55pj9-rvxujncjg6frvurafw-x3whviel85ih8wikepofahpnmuzjrvgqon8ae44lsvt2avpxu6sljvnfzs2xmjaxxdyuqmjkzjqp8blbv42hphrg0kb9rw-4nw-bbdd9724.png)
 
 And so on, always staying a step ahead of the user.
 
@@ -158,7 +158,7 @@ As you build with tab coding:
 
 This human-AI collaboration approach keeps you in control while reducing cognitive load. Rather than generating entire applications in one go with unpredictable results, tab coding creates an interaction where you guide the AI through intentional implementation steps, making each tab press a deliberate extension of your intent.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxcpbasx1a4am3ff5dvkfzrf4erdpxwshun9nc0c6x3dgxdgqnsazivmwypevl965fjyjckgzjrn1sxqgvs1ty2mcpwgfiabs3useww5toyzsogqg-wabsdgyps86pbni4k7q-0e4e0b15.png)
+![Friendship ended meme: Friendship ended with VIBES, now TAB is my best friend](https://cdn.neonapi.io/public/images/pages/blog/tab-coding-cursor/ad4nxcpbasx1a4am3ff5dvkfzrf4erdpxwshun9nc0c6x3dgxdgqnsazivmwypevl965fjyjckgzjrn1sxqgvs1ty2mcpwgfiabs3useww5toyzsogqg-wabsdgyps86pbni4k7q-0e4e0b15.png)
 
 ## The Technicalities of Cursor Tab
 

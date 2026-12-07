@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/environments-masked-production-data/cover.jpg
-  alt: null
+  alt: 'Table of names and emails with emails masked by asterisks, behind an Anonymize Data button'
 isFeatured: false
 seo:
   title: Environments with Masked Production Data Using Neon Branches
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/environments-masked-production-data/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/environments-masked-production-data/neon-masked-data-1024x576-d68db6f5.jpg)
+![Table of names and emails with emails masked by asterisks, behind an Anonymize Data button](https://cdn.neonapi.io/public/images/pages/blog/environments-masked-production-data/neon-masked-data-1024x576-d68db6f5.jpg)
 
 Every engineering team needs realistic, reliable environments to test, debug, and ship software with confidence. The ideal setup sounds simple – clone your production database, run your tests, and move on.
 
@@ -70,7 +70,7 @@ Neon gives you both:
 ### Neon branches – Instant, production-grade copies of your DB
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/environments-masked-production-data/721-1024x448-2e8c5667.jpg" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/environments-masked-production-data/721-1024x448-2e8c5667.jpg" alt="Diagram: Neon project where the main branch forks into E2E tests, dev environments, preview environments and schema migration" />
 <figcaption><em>Branching workflows without PII</em></figcaption>
 </figure>
 
@@ -91,7 +91,7 @@ Teams use branches where they were using redundant instances or local setups bef
 ### PostgreSQL Anonymizer – Protect PII with static masking
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/environments-masked-production-data/724-1024x448-4d6f9cf0.jpg" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/environments-masked-production-data/724-1024x448-4d6f9cf0.jpg" alt="Diagram: Neon main branch feeds an anon branch, which forks into E2E tests, dev, preview environments and schema migration" />
 <figcaption><em>Branching workflows with PII</em></figcaption>
 </figure>
 

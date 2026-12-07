@@ -18,7 +18,7 @@ authors:
   - mahmoud-abdelwahab
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/semantic-search/cover.png'
-  alt: null
+  alt: 'Glass molecule model of connected spheres on a blue and dark background'
 isFeatured: false
 seo:
   title: 'Semantic search using OpenAI, pg_embedding and Neon - Neon'
@@ -30,7 +30,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/semantic-search/social.png'
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/semantic-search/image-6-73bc1d13.png)
+![Silver molecule model with connected spheres against blue and purple shapes on a dark background](https://cdn.neonapi.io/public/images/pages/blog/semantic-search/image-6-73bc1d13.png)
 
 <Admonition type="important" title="Use pgvector instead of pg_embedding">
 Neon stopped developing pg_embedding in 2023, and it's no longer one of Neon's [supported extensions](/docs/extensions/pg-extensions). Use [pgvector](/docs/extensions/pgvector) for vector search, or [Lakebase Search](/docs/ai/lakebase-search-get-started), a set of Postgres extensions for vector, BM25, and hybrid search in Lakebase Postgres.

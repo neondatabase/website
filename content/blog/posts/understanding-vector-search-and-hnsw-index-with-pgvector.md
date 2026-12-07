@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/cover.png
-  alt: null
+  alt: 'Robotic hand pointing at a window showing a Voronoi diagram of points, on a colorful gradient background'
 isFeatured: false
 seo:
   title: Understanding vector search and HNSW index with pgvector - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/image-1-1024x576-d8fc9458.png)
+![Robotic hand pointing at a window showing a Voronoi diagram of points, on a colorful gradient background](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/image-1-1024x576-d8fc9458.png)
 
 Vector embeddings have become an essential component of Generative AI applications. These embeddings encapsulate the meaning of the text, thus enabling AI models to understand which texts are semantically similar. The process of extracting the most similar texts from your database to a user’s request is known as nearest neighbors or vector search.
 
@@ -87,7 +87,7 @@ Orange: [−0.7715,−0.7300,−0.5986,−0.4908,−0.4454]
 
 The orange vector here is called the query vector. We know that orange is a fruit, so logically it can be grouped with the word apple. Let’s visualize our vectors on a two-dimensional plane. We can reduce the 5-dimensional vectors to 2-dimensional ones for visualization through [Principal Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis).
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/percente2percent80percent8bpercente2percent80percent8bsimilarity-search-1024x611-1c63ae9d.png)
+![Chart: 2D PCA projection of word vectors, with cat and dog clustered on the left and apple and orange on the right](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/percente2percent80percent8bpercente2percent80percent8bsimilarity-search-1024x611-1c63ae9d.png)
 
 We can observe that we have two clusters: animals and fruit. The closer two vectors are, the more similar the data they represent is. So, to perform a similarity search, we need to calculate the distance between the query vector (orange) and all our vectors (cat, dog, apple) and find out which one is the smallest. Next, we’ll see how to calculate the distance between two vectors.
 
@@ -99,7 +99,7 @@ The concept of “distance” between vectors is pivotal in similarity search. T
 
 The L2 distance, also known as Euclidean distance, is a measure of the straight-line distance between two points in Euclidean space. For two vectors A and B of length n, the L2 distance is calculated as follows:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/image-5-0a9f6ffa.png)
+![Formula: L2 distance between A and B is the square root of the sum of squared differences of A sub i and B sub i](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/image-5-0a9f6ffa.png)
 
 Example:
 
@@ -127,7 +127,7 @@ Cosine distance is a measure of similarity derived from the cosine similarity me
 
 While cosine similarity measures the cosine of the angle between two vectors, cosine distance is defined as the complement to cosine similarity, and is calculated as:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/image-4-7a217f55.png)
+![Formula: cosine distance equals 1 minus cosine similarity, which is A dot B divided by the product of their norms](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/image-4-7a217f55.png)
 
 Cosine distance ranges from 0 to 2, where 0 indicates that the vectors are identical, and 2 indicates that they are diametrically opposed.
 
@@ -226,7 +226,7 @@ While this comes at the cost of a slight reduction in the accuracy of the result
 
 As you would have guessed by now, HNSW is an ANN index. Its graph-based nature is designed for efficient search, especially at larger scales. HNSW creates a multi-layered graph, where each layer represents a subset of the data, to quickly traverse these layers to find approximate nearest neighbors.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/hnsw-for-ann-search-6475edd2.png)
+![Diagram: HNSW search over three graph layers, moving from an entry point down to the nearest neighbor of a query](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/hnsw-for-ann-search-6475edd2.png)
 
 In each of the HNSW index layers, the vectors are sorted according to the distance function. The pgvector extension supports multiple distance functions. Next, we discuss the differences between those distances and which one you should choose for your application.
 
@@ -252,7 +252,7 @@ The _ef_construction_ parameter controls the size of the candidate list used dur
 
 A higher _ef_construction_ value allows the algorithm to consider more candidates, potentially improving the quality of the index. However, it also slows down the index building process, as more candidates mean more distance calculations.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/efconstruction-candidate-list-size-during-index-build-18f249f4.png)
+![Line chart: HNSW index build time rises from about 200 to 3,300 seconds as ef_construction grows from 0 to 250](https://cdn.neonapi.io/public/images/pages/blog/understanding-vector-search-and-hnsw-index-with-pgvector/efconstruction-candidate-list-size-during-index-build-18f249f4.png)
 
 ### Choosing the right values
 

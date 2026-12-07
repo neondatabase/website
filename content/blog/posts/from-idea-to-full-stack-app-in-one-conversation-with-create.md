@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/from-idea-to-full-stack-app-in-one-conversation-with-create/cover.jpg
-  alt: null
+  alt: 'Create chat where a prompt to build an AI Image Generator app returns a ready app preview and an Edit code button'
 isFeatured: false
 seo:
   title: From Idea to Full Stack App in One Conversation with Create
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/from-idea-to-full-stack-app-in-one-conversation-with-create/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/from-idea-to-full-stack-app-in-one-conversation-with-create/neon-createxyz-1024x576-627ceec5.jpg)
+![Create chat where a prompt to build an AI Image Generator app returns a ready app preview and an Edit code button](https://cdn.neonapi.io/public/images/pages/blog/from-idea-to-full-stack-app-in-one-conversation-with-create/neon-createxyz-1024x576-627ceec5.jpg)
 
 <Admonition type="important" title="August 2025 update">
 Create.xyz is now Anything. Their new home: [https://www.createanything.com/](https://www.createanything.com/ )

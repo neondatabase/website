@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-event-triggers/cover.jpg
-  alt: null
+  alt: 'ALTER TABLE users ADD COLUMN statement fires an EVENT TRIGGER that shows a Schema change detected card'
 isFeatured: true
 seo:
   title: Postgres Event Triggers Are Now Supported in Neon - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-event-triggers/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-event-triggers/neon-track-schema-1024x576-3880c888.jpg)
+![Illustration: an ALTER TABLE statement fires a Postgres event trigger, producing a Schema change detected entry](https://cdn.neonapi.io/public/images/pages/blog/postgres-event-triggers/neon-track-schema-1024x576-3880c888.jpg)
 
 <Admonition type="info" title="just shipped">
 Neon now supports [Postgres Event Triggers](https://neon.com/postgresql/triggers/event-trigger) via the [neon_superuser](https://neon.com/docs/manage/roles#the-neonsuperuser-role) role. This unlocks many use cases around schema change detection, automation, and unlock sync engines like Zero. Event triggers in Neon work exactly as they do in vanilla Postgres.

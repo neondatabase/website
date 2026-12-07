@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/launching-a-web-ui-for-app-build/cover.png
-  alt: null
+  alt: 'app.build web UI with a Describe the app you want to build prompt, React + tRPC stack, and build progress log'
 isFeatured: false
 seo:
   title: Launching a Web UI for app.build - Neon

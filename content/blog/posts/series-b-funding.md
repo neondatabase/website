@@ -15,7 +15,7 @@ authors:
   - nikita-shamgunov
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/social.png'
-  alt: null
+  alt: 'Text reading $46M Series B on a dark background'
 isFeatured: false
 seo:
   title: We Raised another $46M - What’s Next? - Neon
@@ -27,7 +27,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/social.png'
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/neon-funding2x-ae693076.jpg)
+![Large gradient text reading $46M with Series B below, on a dark dotted background](https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/neon-funding2x-ae693076.jpg)
 
 For anyone that has been paying attention, the [30M](https://techcrunch.com/2022/07/26/neon-nabs-30m-to-build-a-scalable-cloud-service-for-postgres-databases/) and now [46M](https://venturebeat.com/data-infrastructure/neon-raises-46-million-to-advance-serverless-postgresql-database-for-the-ai-era/) funding rounds for Neon seems like an awful lot of money for a two year old company of just over 50 people. Funding is great and we are great believers in “raise it when you can not when you have to” but as our board member [Joe Morrissey](https://www.linkedin.com/in/morrisseyjoe/) always taught me to ask “Why anyone? Why us? Why now?”
 

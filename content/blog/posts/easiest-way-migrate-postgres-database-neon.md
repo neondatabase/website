@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/easiest-way-migrate-postgres-database-neon/cover.jpg
-  alt: null
+  alt: 'Boarding pass for the Import Data Assistant, flying from AWS RDS to the Neon Console'
 isFeatured: false
 seo:
   title: The Easiest Way to Migrate Your Postgres Database to Neon - Neon
@@ -41,7 +41,7 @@ Moving a Postgres database from one provider to another it’s _tedious_, even f
 
 The Import Data Assistant is a built-in tool in the [Neon Console](https://console.neon.tech/signup) that lets you migrate an existing Postgres database into Neon with just a connection string.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/easiest-way-migrate-postgres-database-neon/import-db-82612b11.gif)
+![Animated GIF: importing a Postgres database into Neon with the Import Data Assistant from the Neon Console projects page](https://cdn.neonapi.io/public/images/pages/blog/easiest-way-migrate-postgres-database-neon/import-db-82612b11.gif)
 
 The tool handles the entire process automatically:
 
@@ -81,7 +81,7 @@ Lastly, if you need to copy some data to test a new feature, you can use the ass
 
 You’ll find the Import Data Assistant in the Neon Console under the **Import Database** tab:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/easiest-way-migrate-postgres-database-neon/ad4nxfe74ocvncxsphvm0kublmbams0xdrlgmsftdxad27slpefcawtuf3nu0l54ijfev0cyg5heyhxjviega27qvl8hamz1rlmnl8rjz2wa07yamcccbmvtfrjtrpl9fym03bmsnt6a-954863f7.png)
+![Screenshot of the Neon Console projects page with the Import database button highlighted next to New Project](https://cdn.neonapi.io/public/images/pages/blog/easiest-way-migrate-postgres-database-neon/ad4nxfe74ocvncxsphvm0kublmbams0xdrlgmsftdxad27slpefcawtuf3nu0l54ijfev0cyg5heyhxjviega27qvl8hamz1rlmnl8rjz2wa07yamcccbmvtfrjtrpl9fym03bmsnt6a-954863f7.png)
 
 To get started, just follow the prompts. The process is very simple:
 

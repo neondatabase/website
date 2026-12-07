@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/cover.jpg
-  alt: null
+  alt: 'Daisy app card with a generated image of flowers in bubbles, its prompt, style settings and an Animate button'
 isFeatured: false
 seo:
   title: 'Postgres and Auth the Easy Way: Daisy''s Neon Setup'
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/neon-daisy-1-1024x576-c6faef41.jpg)
+![Daisy generative media card showing a floral bubble image, the prompt that made it, and an Animate button](https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/neon-daisy-1-1024x576-c6faef41.jpg)
 
 <blockquote>
 <p><strong>“Using Neon with Neon Auth just made everything simpler. Our database and auth live in the same place, and it’s the kind of backend you forget it exists. That’s exactly how it should be”</strong> <br></br><br></br><em>Gabriel Tumlos, Founder of <a href="https://daisy.so/">Daisy</a></em></p>
@@ -48,7 +48,7 @@ That rhythm of constant release defines Daisy’s philosophy. The team builds fo
 
 <figure>
 <a href="https://app.daisy.so/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/screenshot-2025-11-18-at-110913-am-1024x638-b000fea0.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/screenshot-2025-11-18-at-110913-am-1024x638-b000fea0.png" alt="Daisy Explore page showing a grid of generated photos, including portraits, leaves and landscapes, with a library search bar" />
 </a>
 <figcaption><em>Try it: https://app.daisy.so/</em></figcaption>
 </figure>

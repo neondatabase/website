@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/cover.jpg
-  alt: null
+  alt: 'Speedometer with the Neon logo in front of code connecting to Neon Postgres and AWS RDS'
 isFeatured: false
 seo:
   title: 'Neon Twin: Move Dev/Test/Staging to Neon, Keep Prod on RDS'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/neon-rds-part-ii-1024x576-21810cfa.jpg)
+![Speedometer with the Neon logo in front of code connecting to Neon Postgres and AWS RDS](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/neon-rds-part-ii-1024x576-21810cfa.jpg)
 
 [As we discussed in Part I of this series](https://neon.com/blog/development-environments-for-aws-rds-using-neon-postgres), AWS RDS is great for production, but unwieldy for dev, stage, and test databases. Businesses of all kinds ship faster with their entire DB load on Neon: Instant provisioning saves time, development is smoother with branching, and scale to zero [reduces non-prod cost by 40%](https://neon.com/blog/development-environments-for-aws-rds-using-neon-postgres#example-rds-cost-breakdown).
 
@@ -41,7 +41,7 @@ But if you’re already in production on RDS, migrating a live database is painf
 
 ## What is a Neon Twin?
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/rds-to-neon-and-back-1024x409-d9bd9949.jpg)
+![Diagram: a nightly GitHub Action copies RDS Prod to a Neon Twin, and another Action can migrate changes back](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/rds-to-neon-and-back-1024x409-d9bd9949.jpg)
 
 A Neon Twin is a synchronized copy of your RDS production database in Neon, created and maintained using a GitHub Action. This action automatically runs a nightly pg_dump of your RDS database and restores it to Neon, ensuring your development environment stays up-to-date.
 
@@ -85,7 +85,7 @@ If your production database connection requires an SSL certificate, [you might f
 
 ## Creating a Neon project to host your dev environment
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/neon-twin-environments-1024x576-98308e91.jpg)
+![Diagram: production dataset feeds a Neon main branch, which has three child branches as ephemeral environments](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/neon-twin-environments-1024x576-98308e91.jpg)
 
 If you’re new to Neon, the first step is to [sign up](https://console.neon.tech/signup) and follow our [getting started guide](https://neon.com/docs/get-started/signing-up) to create your initial project. During the onboarding, you’ll be introduced to these key Neon terms:
 
@@ -94,7 +94,7 @@ If you’re new to Neon, the first step is to [sign up](https://console.neon.tec
 - **Database:** The actual database instance where your data resides. In Neon, databases live inside branches.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-07-24-at-83941percente2percent80percentafam-1024x212-6d26e36f.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-07-24-at-83941percente2percent80percentafam-1024x212-6d26e36f.png" alt="Diagram: Neon object hierarchy from Neon account, with API keys, to project, main branch and Postgres database" />
 <figcaption><em>The Neon object hierarchy </em><br></br></figcaption>
 </figure>
 
@@ -171,7 +171,7 @@ Next, we’ll show you where to add the environment variables mentioned above, s
 
 In your GitHub repository, navigate to **Settings** > **Secrets and variables** > **Actions** and add the connection strings for both `PROD_DATABASE_URL`, and `DEV_DATABASE_URL` under **Repository secrets**.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-07-24-at-84419percente2percent80percentafam-1024x641-7e3f7635.png)
+![GitHub Actions secrets page with DEV_DATABASE_URL and PROD_DATABASE_URL repository secrets](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-07-24-at-84419percente2percent80percentafam-1024x641-7e3f7635.png)
 
 ## Run the workflow
 
@@ -179,7 +179,7 @@ Once you’ve committed the changes, pushed the code to your GitHub repository, 
 
 Navigate to **Actions** > **Create Neon Twin** > **Run workflow** and then click the **Run workflow** button.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-07-24-at-84547percente2percent80percentafam-1024x555-c39c2af4.png)
+![GitHub Actions page for the Create Neon Twin workflow with the Run workflow menu open on the main branch](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-07-24-at-84547percente2percent80percentafam-1024x555-c39c2af4.png)
 
 If the workflow completes without errors, your new Neon Twin will be ready for use!
 
@@ -189,7 +189,7 @@ To check if everything went well, head over to the Neon console and go to **Tabl
 
 We’ve built a tool specifically designed to assist with the creation of Github Actions. We’re calling it `Twin Thing`. Check it out.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-10-02-at-65644percente2percent80percentafpm-1024x981-b7abdba3.png)
+![Twin Thing app generating a create-neon-twin.yml GitHub Action that runs pg_dump from RDS and restores to Neon](https://cdn.neonapi.io/public/images/pages/blog/optimizing-dev-environments-in-aws-rds-with-neon-postgres-part-ii-using-github-actions-to-mirror-rds-in-neon/screenshot-2024-10-02-at-65644percente2percent80percentafpm-1024x981-b7abdba3.png)
 
 ## Wrapping up
 

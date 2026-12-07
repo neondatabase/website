@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/move-fast-and-branch-things/cover.png
-  alt: null
+  alt: 'Branch lines splitting from a main line, with a test-548 branch label and two developer avatars'
 isFeatured: false
 seo:
   title: Move Fast and “Branch” Things - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/move-fast-and-branch-things/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/move-fast-and-branch-things/image-28-1024x576-4f1aa171.png)
+![Illustration of database branches forking from a main branch, one labeled test-548, with two developers' avatars](https://cdn.neonapi.io/public/images/pages/blog/move-fast-and-branch-things/image-28-1024x576-4f1aa171.png)
 
 Neon simplifies the use of [scalable Postgres](https://neon.com/blog/neon-ga), changing how you handle your database infrastructure from development through production. This is a fundamental shift in how to leverage your Postgres infrastructure. Instead of spending time on Infrastructure as code (IaC) and cloud-specific configuration tasks in services like Amazon RDS or Google Cloud SQL, with Neon you can increase developer velocity and focus on building for your customer.
 

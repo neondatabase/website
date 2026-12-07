@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/nodecraft-cloudflare-neon/cover.jpg
-  alt: null
+  alt: 'Silver game controller with the Nodecraft logo in front of a cloud on a blue background'
 isFeatured: false
 seo:
   title: Nodecraft's Game Server Platform on Cloudflare and Neon
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/nodecraft-cloudflare-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/nodecraft-cloudflare-neon/neon-nodecraft-1-1024x576-2ba56f82.jpg)
+![Silver game controller with the Nodecraft logo in front of a cloud on a blue background](https://cdn.neonapi.io/public/images/pages/blog/nodecraft-cloudflare-neon/neon-nodecraft-1-1024x576-2ba56f82.jpg)
 
 <blockquote>
 <p><strong>“Moving from legacy infrastructure to a fully serverless stack has been a huge upgrade. We wanted our backend to be as hands-off as possible. Now we get all the power of Postgres, without having to think about it”</strong> (James Ross, Co-founder and CTO at Nodecraft) <br></br></p>
@@ -47,7 +47,7 @@ seo:
 
 <figure>
 <a href="https://nodecraft.com">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/nodecraft-cloudflare-neon/screenshot-2025-03-20-at-112825percente2percent80percentafam-1024x714-269dd240.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/nodecraft-cloudflare-neon/screenshot-2025-03-20-at-112825percente2percent80percentafam-1024x714-269dd240.png" alt="Nodecraft Pro game server control panel for a Palworld server, with performance and player history charts" />
 </a>
 <figcaption>Visit <a href="https://nodecraft.com">nodecraft.com</a> to explore their features</figcaption>
 </figure>

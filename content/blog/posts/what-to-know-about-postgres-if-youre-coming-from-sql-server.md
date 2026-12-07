@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/cover.jpg
-  alt: null
+  alt: 'Silver globe with the Postgres elephant logo on a purple and black background'
 isFeatured: false
 seo:
   title: What To Know About Postgres if You’re Coming From SQL Server
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/neon-postgres-1-1024x576-f60d97b4.jpg)
+![Silver globe with a Postgres elephant badge, for a guide to Postgres for SQL Server users](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/neon-postgres-1-1024x576-f60d97b4.jpg)
 
 1989\. The year the Berners-Lee proposed the World Wide Web, The Simpsons first premiered, and Taylor Swift was born. Another worldwide phenom was born that year: Microsoft SQL Server 1.0.
 
@@ -43,7 +43,7 @@ But [now that the Microsoft world is opening up more and more to Postgres](https
 
 <figure>
 <a href="https://trends.stackoverflow.co/?tags=sql-server,postgresql">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/screenshot-2024-12-10-at-105221percente2percent80percentafam-1024x675-bb820da3.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/screenshot-2024-12-10-at-105221percente2percent80percentafam-1024x675-bb820da3.png" alt="Chart: share of Stack Overflow questions, with postgresql rising past sql-server around 2021" />
 </a>
 <figcaption><em>You’re not the only one considering Postgres: </em><a href="https://trends.stackoverflow.co/?tags=sql-server,postgresql"><em>look at those trends</em></a></figcaption>
 </figure>
@@ -74,11 +74,11 @@ SELECT [First Name] FROM [Customer Table] WHERE [Status] = 'Active'
 
 In our toy db, we get this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxc6zku82zrc6vmqioqnmcx17qfwsjnqg7c9cgabjgtoguaqtf1w-tuxr52nddjziubkzaujnj4qhri2kabhbrh7s00jcw8gnxu2soaq1yrnr9iaj9la2ujxcklr629q10rfkslla-ee63d190.png)
+![SQL Server query result: a First Name column listing John and Bob](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxc6zku82zrc6vmqioqnmcx17qfwsjnqg7c9cgabjgtoguaqtf1w-tuxr52nddjziubkzaujnj4qhri2kabhbrh7s00jcw8gnxu2soaq1yrnr9iaj9la2ujxcklr629q10rfkslla-ee63d190.png)
 
 In Neon, this query will bring up this error:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxdjuzklc0udn9biquntxscdfkcjeh1fvp3dlcddu0cdjecgmrvnavjzkrgttlcauyvwh69dymlpxdn66aktqqcsz6plld6lcvtvzsbxkq9pwyalv5kykvignhlfi9rziojpg-2a4f0e18.png)
+![Neon error: syntax error at or near the square bracket (SQLSTATE 42601) for a SQL Server style query, with a Fix with AI button](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxdjuzklc0udn9biquntxscdfkcjeh1fvp3dlcddu0cdjecgmrvnavjzkrgttlcauyvwh69dymlpxdn66aktqqcsz6plld6lcvtvzsbxkq9pwyalv5kykvignhlfi9rziojpg-2a4f0e18.png)
 
 “SQLSTATE 42601” just means syntax error. Postgres uses double quotes “column_name” instead.
 
@@ -88,7 +88,7 @@ SELECT "First Name" FROM "Customer Table" WHERE "Status" = 'Active'
 
 To yield:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxcsvqpdpoydaufxerdmpxejuzrdwxniy3h-dkawi5x-bxhizono2cjarb2kzifegmjt3inotslimqi1vwl4888teuxkzg9ya0epf7gnvpagqleje4cvq2odivygmpazevyznngw-00c5c218.png)
+![Neon query result using double-quoted identifiers: a First Name column listing John and Bob](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxcsvqpdpoydaufxerdmpxejuzrdwxniy3h-dkawi5x-bxhizono2cjarb2kzifegmjt3inotslimqi1vwl4888teuxkzg9ya0epf7gnvpagqleje4cvq2odivygmpazevyznngw-00c5c218.png)
 
 In both systems, regular column names without spaces or special characters don’t need delimiters, and string values always use single quotes.
 
@@ -106,11 +106,11 @@ FROM Orders;
 
 This in SQL Server gives you:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxecitkwql-1h6jptq2kgikk7rtnml2pdipzwe-tpeiukxtdedyzhxwkaps-fnbl0ao0k63oyq8sr40onsmrknyvloj70gb3mxktoe77eqoi0kmczvlqtorlqj5vv0fdvva2jbu-cd24273f.png)
+![SQL Server result with current_dt, week_later and days_to_ship columns from GETDATE, DATEADD and DATEDIFF](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxecitkwql-1h6jptq2kgikk7rtnml2pdipzwe-tpeiukxtdedyzhxwkaps-fnbl0ao0k63oyq8sr40onsmrknyvloj70gb3mxktoe77eqoi0kmczvlqtorlqj5vv0fdvva2jbu-cd24273f.png)
 
 In Neon, though, it will give you:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxdadbakab4z46tmwt5qfulaxnmoszgd7gkyseidtppztmriajxgqdlwb2v-pmoculvt73uviguge8ayn3xrd28vegozdtyezmlaxirveaqk6ocfckhpd-wutkcgkxiac8hz-6rqew-8954041a.png)
+![Neon error: function getdate() does not exist (SQLSTATE 42883), with a hint and a Fix with AI button](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxdadbakab4z46tmwt5qfulaxnmoszgd7gkyseidtppztmriajxgqdlwb2v-pmoculvt73uviguge8ayn3xrd28vegozdtyezmlaxirveaqk6ocfckhpd-wutkcgkxiac8hz-6rqew-8954041a.png)
 
 _A nice note if you are used to Azure–Neon gives you good guidance via the error messages (and the “Fix with AI” if needed)._
 
@@ -125,7 +125,7 @@ FROM Orders;
 
 To give you the answer:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxd2ueqsbevepgyizgfm53ynpcqqeea9phg-ljl6acfz16erixe9z5gazh-scnymecqd2-zxlj4jsoh0yyphcva3ra06ofwlag2osrwfgmjafvqxnanmiixufhse8ltwzts3-8ad4faec.png)
+![Postgres query result showing current_dt, week_later and days_to_ship values such as 3 days and 4 days](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxd2ueqsbevepgyizgfm53ynpcqqeea9phg-ljl6acfz16erixe9z5gazh-scnymecqd2-zxlj4jsoh0yyphcva3ra06ofwlag2osrwfgmjafvqxnanmiixufhse8ltwzts3-8ad4faec.png)
 
 Postgres also offers more granular extraction with its EXTRACT function:
 
@@ -149,9 +149,9 @@ ORDER BY Sales;
 
 Giving you these:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxfouzblncjcc4xfen7t7annow32zgxiwuftlccjb5rndnlmj468kgyrojahcwqjt297ftyflj9vsk75xx0t9yldlmmb64ieadba0yntnwjnhkvyf4gydwip1tbfyjkii5ofvs-e63c7007.png)
+![SQL Server TOP query result: five products ordered by price, from Product K at 400.00 to Product B at 200.00](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxfouzblncjcc4xfen7t7annow32zgxiwuftlccjb5rndnlmj468kgyrojahcwqjt297ftyflj9vsk75xx0t9yldlmmb64ieadba0yntnwjnhkvyf4gydwip1tbfyjkii5ofvs-e63c7007.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxfgzksq0ne2wab4k-m99jsmocrf7lee1jrzocxsdin-aixgfqhe4tcwksfh1apeyzklrxwqykvecjafbzjqn0950qkznuxbrfbpbbzefmutbixscvaalhwgjiavlivtcogrrna-5ac02a13.png)
+![SQL Server query result returning a single row: Product K, price 400.00, sales 20000.00](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxfgzksq0ne2wab4k-m99jsmocrf7lee1jrzocxsdin-aixgfqhe4tcwksfh1apeyzklrxwqykvecjafbzjqn0950qkznuxbrfbpbbzefmutbixscvaalhwgjiavlivtcogrrna-5ac02a13.png)
 
 Postgres doesn’t have these helpers. Instead, you have to use LIMIT, often with OFFSET for pagination:
 
@@ -167,7 +167,7 @@ ORDER BY Sales
 LIMIT 5 OFFSET 10  -- Skip first 10, take next 5
 ```
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxesfz44ozk61gvnft4dr4xpoeqztullvppgsqzce1dvjknjfsqw6lsort9-aepnru-dvg3tndtf90dyqhckldh94h4x1bwsssiesdcp7q1vdmtxwy8pr0ebe3bdkie6lloqurkwja-c57a4be8.png)
+![Postgres LIMIT query result: ten products ordered by price, from Product K at 400.00 to Product J at 90.00](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxesfz44ozk61gvnft4dr4xpoeqztullvppgsqzce1dvjknjfsqw6lsort9-aepnru-dvg3tndtf90dyqhckldh94h4x1bwsssiesdcp7q1vdmtxwy8pr0ebe3bdkie6lloqurkwja-c57a4be8.png)
 
 ### Identity vs serial
 
@@ -213,7 +213,7 @@ WHERE LEN(Description) > 100;
 
 Outputting:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxfwqgsshlk9m3p9f-j65tl5e23au3vsoeiuo18kpadonlbnsnkymuirccocskaz7atpkseljwo5zjt5obp5jn8o-q4tj4qzhk8kcbcvtxzyi82ilfdw3k86y0vcz-8yx2xs9u1g-74e8a73a.png)
+![SQL Server concatenation result: Full Name and truncated Short_Desc for John Smith and Bob Wilson](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxfwqgsshlk9m3p9f-j65tl5e23au3vsoeiuo18kpadonlbnsnkymuirccocskaz7atpkseljwo5zjt5obp5jn8o-q4tj4qzhk8kcbcvtxzyi82ilfdw3k86y0vcz-8yx2xs9u1g-74e8a73a.png)
 
 Postgres uses the SQL standard || for concatenation:
 
@@ -226,7 +226,7 @@ WHERE LENGTH(Description) > 100;
 
 Output:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxcu-1ljkvtmf2w9e1v9lbsslrs2o54gcawwak6-dygquakn5chobtd6dbfnlbycffanblodwjatvbuocasiuugbnksfdnvdfvch0hdjlgb2mhjtrvsen3hpdjgtlyzzrkdchxtwa-5cd8865e.png)
+![Postgres concatenation result: Full Name and short_desc truncated with an ellipsis for John Smith and Bob Wilson](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxcu-1ljkvtmf2w9e1v9lbsslrs2o54gcawwak6-dygquakn5chobtd6dbfnlbycffanblodwjatvbuocasiuugbnksfdnvdfvch0hdjlgb2mhjtrvsen3hpdjgtlyzzrkdchxtwa-5cd8865e.png)
 
 These might seem like small differences, but they can trip you up without expecting them. The good news is that both dialects are well-documented, and most modern IDEs can help you navigate these differences. Plus, many fundamental concepts–JOINs, WHERE clauses, GROUP BY–work exactly the same way.
 
@@ -250,7 +250,7 @@ WHERE
 
 Eliciting this response:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxefouqpd3sk5j-hogbgvcodbxhxgtzgwh5zqedcmf93siiqjwksnf3fxvf-0ludxidgnw-kn5k9gfxtdgzjaxubfngyxfabbljynexfsf7rjyuuqf-081t-egnrow0-m2vvrle-036a32da.png)
+![SQL Server result: Full Name, email, EmailType Commercial and DescriptionLength for John Smith and Bob Wilson](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxefouqpd3sk5j-hogbgvcodbxhxgtzgwh5zqedcmf93siiqjwksnf3fxvf-0ludxidgnw-kn5k9gfxtdgzjaxubfngyxfabbljynexfsf7rjyuuqf-081t-egnrow0-m2vvrle-036a32da.png)
 
 Then, the Postgres version:
 
@@ -272,7 +272,7 @@ WHERE
 
 This gets us this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxckmul4aliqmj9-qktrvf4ilspgmmeprtb8tefevruquodgm-24n4s2tbnrmqt7wmehwwvlahqboemjln0gikcowyn8x9jak3pehrfqfbbxqsejyea9lhpoztshwnfvyyij5xjo-g-9d3c1929.png)
+![Postgres result matching SQL Server: full name, email, emailtype Commercial and description length 126 and 112](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxckmul4aliqmj9-qktrvf4ilspgmmeprtb8tefevruquodgm-24n4s2tbnrmqt7wmehwwvlahqboemjln0gikcowyn8x9jak3pehrfqfbbxqsejyea9lhpoztshwnfvyyij5xjo-g-9d3c1929.png)
 
 We see similar structure and intent in both queries but different syntax approaches. SQL Server uses the simpler LIKE operator with wildcards for pattern matching, while Postgres leverages more powerful POSIX regular expressions with the ~ operator.
 
@@ -310,7 +310,7 @@ ORDER BY cs.OrderCount DESC;
 
 Output:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxfuxni-a0fkcnofp7oivo-o4uvc1mdm4k8xrsjuukunlhmftwajgs-ddfwm5-oyvrclztxgu1oqxh1du7v1i-caqpbks0nlcqck0rzktpc7luu4hyspqx0c501ju7acdrpyixnq-23e92a29.png)
+![SQL Server CTE result: order count, average processing time and most expensive product (Product K) per customer](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxfuxni-a0fkcnofp7oivo-o4uvc1mdm4k8xrsjuukunlhmftwajgs-ddfwm5-oyvrclztxgu1oqxh1du7v1i-caqpbks0nlcqck0rzktpc7luu4hyspqx0c501ju7acdrpyixnq-23e92a29.png)
 
 The Postgres way:
 
@@ -344,7 +344,7 @@ LIMIT 5;
 
 Output:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxct54hyf6do2ol1amkymlltoorg6fu8m2ck9yn9ddx6kithtycwnk3qrsnrjeqkddpvfiijm5mxvcpt7n1jj0pvla37lnwxohx21j4nilutv1sb1okg2dethfyrxuhqpqoipkazg-0ef41815.png)
+![Postgres CTE result with order count, avgprocessingtime as decimals and Product K as most expensive product](https://cdn.neonapi.io/public/images/pages/blog/what-to-know-about-postgres-if-youre-coming-from-sql-server/ad4nxct54hyf6do2ol1amkymlltoorg6fu8m2ck9yn9ddx6kithtycwnk3qrsnrjeqkddpvfiijm5mxvcpt7n1jj0pvla37lnwxohx21j4nilutv1sb1okg2dethfyrxuhqpqoipkazg-0ef41815.png)
 
 While both use CTEs, their approach to lateral joins differs–SQL Server uses CROSS APPLY while Postgres uses CROSS JOIN LATERAL. The date calculations also diverge significantly, as we showed above. However, the main takeaway from these examples is that they are mostly the same. The language is always SQL; It’s just the “accent” that’s different.
 
