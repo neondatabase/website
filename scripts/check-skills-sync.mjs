@@ -216,12 +216,11 @@ async function checkSkill(skill) {
 /**
  * Verifies every skill directory published in the configured upstream repos
  * (agent-skills, neon-for-agent-platforms, postgres-skills, …) is tracked in
- * config/skills.json (or explicitly listed in config.ignored), and that no
- * unconfigured local directories exist under public/docs/ai/skills/.
+ * config/skills.json, and that no unconfigured local directories exist under
+ * public/docs/ai/skills/.
  */
-async function checkRepoCompleteness(skills, ignored = []) {
+async function checkRepoCompleteness(skills) {
   const problems = [];
-  const ignoredSet = new Set(Array.isArray(ignored) ? ignored : []);
 
   const configuredBySource = new Map();
   for (const s of skills) {
@@ -252,7 +251,7 @@ async function checkRepoCompleteness(skills, ignored = []) {
     }
     for (const entry of entries) {
       if (entry.type !== 'dir') continue;
-      if (names.has(entry.name) || ignoredSet.has(entry.name) || ignoredSet.has(`${repo}:${entry.name}`)) {
+      if (names.has(entry.name)) {
         continue;
       }
       problems.push(
@@ -307,7 +306,7 @@ async function main() {
 
   const completenessProblems = skillArg
     ? []
-    : await checkRepoCompleteness(allSkills, config.ignored);
+    : await checkRepoCompleteness(allSkills);
 
   const drifted = results.filter((r) => r.problems.length > 0);
 
@@ -333,7 +332,7 @@ async function main() {
         `  npm run update:skills  (to change a skill, edit its source repo — neondatabase/agent-skills\n` +
         `  or the per-skill "repo" in config/skills.json — first).\n` +
         `- upstream skill not listed in config/skills.json: add the skill to config/skills.json\n` +
-        `  and run npm run update:skills (or add it to "ignored" if intentionally excluded).\n` +
+        `  and run npm run update:skills.\n` +
         `- SKILL.md links to missing file: a SKILL.md points at a reference file that isn't\n` +
         `  vendored here; add the referenced file upstream and re-sync, or fix the link.`
     );
