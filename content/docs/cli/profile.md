@@ -9,7 +9,7 @@ summary: >-
 redirectFrom:
   - /docs/cli/profiles
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-11-30T22:09:30.105Z'
 ---
 
 A profile is a pointer to a credentials file, so one machine can hold logins for several Neon accounts and pick between them per command.
@@ -89,7 +89,7 @@ neon profile create work --api-key "$KEY"
 
 `create` ignores `NEON_API_KEY`, so exporting that variable doesn't supply the key here. Pass it explicitly with `--api-key`.
 
-By default the credential is saved to a `credentials.json` file. Pass `--keyring` to store it in your operating system's keyring instead. The choice is saved per profile. `neon profile list` shows `keyring` in the `Credentials` column for a keyring profile, and `-o json` includes a `storage` field.
+For a new named profile, the credential is saved to a `credentials.<name>.json` file in the config directory. The `DEFAULT` profile uses `credentials.json`, and recreating an existing profile keeps its current file. Pass `--keyring` to store it in your operating system's keyring instead. The choice is saved per profile. `neon profile list` shows `keyring` in the `Credentials` column for a keyring profile, and `-o json` includes a `storage` field.
 
 ## neon profile list (#list)
 
