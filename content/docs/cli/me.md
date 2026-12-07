@@ -7,7 +7,7 @@ summary: >-
   account is active and how it's authenticated. JSON output (`-o json`) exposes
   additional fields, such as the account id, plan, and linked auth accounts.
 enableTableOfContents: true
-updatedOn: '2026-12-02T17:15:49.684Z'
+updatedOn: '2026-12-07T13:41:05.734Z'
 redirectFrom:
   - /docs/reference/cli-me
 ---
@@ -53,7 +53,7 @@ When you're signed out, `me` doesn't start a browser sign-in. It prints a notice
 ```text filename="Output"
 Not signed in: profile "DEFAULT" has no stored credential.
 Sign in with a browser on this machine: `neon login`
-Or save an API key you already have: `echo "$KEY" | neon profile create DEFAULT --api-key -`
+Or use an API key: create one at https://console.neon.tech/app/settings/api-keys, then set NEON_API_KEY or save it: `echo "$KEY" | neon profile create DEFAULT --api-key -`
 Or create a temporary project without an account: `neon claim create` (it expires in 72 hours unless claimed)
 ```
 
@@ -62,7 +62,7 @@ When the saved sign-in has expired and can't be refreshed, the notice says so an
 ```text filename="Output"
 Not signed in: profile "DEFAULT" holds a session that has expired.
 Sign in with a browser on this machine: `neon login`
-Or create an API key in any browser at https://console.neon.tech/app/settings/api-keys and save it: `echo "$KEY" | neon profile create DEFAULT --api-key -`
+Or use an API key: create one at https://console.neon.tech/app/settings/api-keys, then set NEON_API_KEY or save it: `echo "$KEY" | neon profile create DEFAULT --api-key -`
 ```
 
 In a directory linked by [`neon claim create`](/docs/cli/claim), `me` shows the Claimable project the CLI authenticates as and when it expires:
