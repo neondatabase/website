@@ -64,7 +64,7 @@ What I like most is that tasks are code too. In most agent tools I've used, a ta
 
 ## A simple starter template on Neon
 
-Fractal is a full framework and my DX factory has grown a lot of rules. To learn how a factory works, you don't need all of that, so I built a simplified version as the `software-factory` template for `neon functions new`. It's one Neon Function in a single file of under 800 lines. It ships with three example assembly lines for one GitHub repository and a Sentry project:
+The `software-factory` template for `neon functions new` is a simplified version of my DX factory. It's one Neon Function in a single file of under 800 lines and ships with three example assembly lines for one GitHub repository and a Sentry project:
 
 - A Sentry issue assigned to the factory: an agent fixes the root cause and the factory opens a pull request for review.
 - A GitHub issue: an agent implements it and the factory opens a pull request that closes the issue.
