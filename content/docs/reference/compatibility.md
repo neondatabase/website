@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/postgresql/postgres-compatibility
   - /docs/introduction/compatibility
   - /docs/introduction/postgres-compatibility
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-02T11:03:41.616Z'
 ---
 
 **Neon is Postgres**. However, as a managed Postgres service, there are some differences you should be aware of.
@@ -79,7 +79,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | `password_encryption`                 | scram-sha-256 |                                                                                                                                                                                                                         |
 | `restart_after_crash`                 | off           |                                                                                                                                                                                                                         |
 | `shared_buffers`                      | 128MB         | The `shared_buffers` value differs by compute size; the [compute cache](/docs/reference/glossary#compute-cache) provides up to 75% of your compute's RAM. See [below](#parameter-settings-that-differ-by-compute-size). |
-| `superuser_reserved_connections`      | 7             |                                                                                                                                                                                                                         |
+| `superuser_reserved_connections`      | 4             |                                                                                                                                                                                                                         |
 | `synchronous_standby_names`           | 'walproposer' |                                                                                                                                                                                                                         |
 | `wal_level`                           | replica       | Defaults to `replica`. When you [enable logical replication](/docs/guides/logical-replication-neon#enable-logical-replication), Neon changes it to `logical`.                                                           |
 | `wal_log_hints`                       | off           |                                                                                                                                                                                                                         |

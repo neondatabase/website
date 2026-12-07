@@ -4,7 +4,7 @@ subtitle: Manage connection lifecycles and prevent connection exhaustion in high
 summary: >-
    Learn how to manage database connection lifecycles and prevent connection exhaustion when using Neon from highly elastic serverless platforms such as AWS Fargate, Google Cloud Run, Modal, and Vercel.
 enableTableOfContents: true
-updatedOn: '2026-10-29T21:25:47.650Z'
+updatedOn: '2026-12-02T11:03:41.616Z'
 ---
 
 Highly elastic serverless platforms such as AWS Fargate, Google Cloud Run, Modal, and Vercel can scale compute from zero to hundreds of concurrent instances within seconds. While Neon’s [lakebase architecture](/docs/introduction/architecture-overview) is designed for dynamic workloads, rapidly scaling out hundreds of workers can overwhelm your database unless connection lifecycles and local pool sizes are carefully managed.
@@ -307,7 +307,7 @@ The `max_connections` limit and therefore your `default_pool_size` depends on yo
 | 9 – 56            | 36 – 224 GB | 4000 (capped)   | 3600                    |
 
 <Admonition type="note">
-Seven connections are reserved for the Neon superuser account. On a 0.25 CU compute, this leaves 105 connections available to your application (112 − 7) via direct connections. The pooled endpoint's `default_pool_size` already reserves similar headroom.
+Four connections are reserved for the Neon superuser account. On a 0.25 CU compute, this leaves 108 connections available to your application (112 − 4) via direct connections. The pooled endpoint's `default_pool_size` already reserves similar headroom.
 </Admonition>
 
 For the complete up-to-date table including intermediate compute sizes, see [Postgres settings that differ by compute size](/docs/reference/compatibility#parameter-settings-that-differ-by-compute-size).
