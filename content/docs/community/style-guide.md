@@ -9,7 +9,7 @@ summary: >-
   string format). Every other contribution guide, command, and agent references
   this page instead of restating the rules.
 enableTableOfContents: true
-updatedOn: '2026-11-29T12:34:52.103Z'
+updatedOn: '2026-12-06T11:49:46.763Z'
 ---
 
 This page is the single source of truth for how Neon documentation reads. The contribution guide, the doc AI commands, and the writing agents all point here instead of repeating these rules, so there is one place to read and one place to change.
@@ -112,10 +112,10 @@ Enclose commands, parameters, values, filenames, error messages, and connection 
 
 ## How the doc tooling uses this page
 
-The doc AI commands and agents in this repository treat this page as the source of truth for voice and style:
+The doc AI commands in this repository treat this page as the source of truth for voice and style:
 
 - `/humanize` and `/review-content` apply these voice principles and flag violations of the mechanical rules.
 - `/validate` and `/review-content` enforce the no-em-dash rule and other mechanical checks.
-- The writing agents under `.claude/agents/` draft against these rules.
+- `/simple-content` drafts against these rules.
 
 <NeedHelp/>
