@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/ai-workflows-for-docs-devin/cover.jpg
-  alt: null
+  alt: 'GitHub diff in docs/scaling.md with Devin replying that it updated the name across relevant files'
 isFeatured: false
 seo:
   title: 'AI Workflows for Docs: Putting Devin to Work - Neon'

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-needs-better-connection-security-defaults/cover.jpg
-  alt: null
+  alt: 'Open metal safe revealing Postgres connection code with sslmode, sslrootcert, sslcert and sslkey settings'
 isFeatured: false
 seo:
   title: Why Postgres needs better connection security defaults - Neon
@@ -29,7 +29,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-needs-better-connection-security-defaults/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-needs-better-connection-security-defaults/neon-postgress-1-1024x576-2bbf84a6.jpg)
+![Open safe containing Postgres connection parameters including sslmode and SSL certificate paths](https://cdn.neonapi.io/public/images/pages/blog/postgres-needs-better-connection-security-defaults/neon-postgress-1-1024x576-2bbf84a6.jpg)
 
 **In this post: why are Postgres connections with `sslmode=require` insecure? How does Neon ensure secure connections? And what needs to happen to make secure Postgres connections the norm?**
 

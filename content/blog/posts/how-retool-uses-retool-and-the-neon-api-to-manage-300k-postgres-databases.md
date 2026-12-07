@@ -37,13 +37,13 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/how-retool-manages-300k-databases-1024x538-c7fa744a.jpg)
+![Neon banner reading How Retool manages 300K+ databases beside a Retool Database table of projects and statuses](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/how-retool-manages-300k-databases-1024x538-c7fa744a.jpg)
 
 **Neon is a serverless Postgres database with a robust API. [Partners](https://neon.tech/partners) like Retool choose Neon to easily offer managed databases to their end-users, simplifying the management of massive database fleets while optimizing costs. Thanks to Neon, Retool is able to manage over 300k Postgres databases with just one engineer!**
 
 The [Retool](https://retool.com/) platform makes it easy for developers to create internal apps for their teams and businesses. Retool handles much of the boilerplate code and UI design automatically, empowering developers to deliver effective business software up to 10x faster.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/web-apps-2-b490d24f.gif)
+![Animated GIF: Retool editor running a SQL query on Retool Database to populate a Trials table of customers in an app](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/web-apps-2-b490d24f.gif)
 
 Retool’s drag-and-drop interface allows users to quickly assemble UIs from a set of pre-built components such as tables, buttons, and forms, supporting custom code for the specific functionalities of each app. The platform makes it easy to connect these UI components to nearly any API, streamlining the development process.
 
@@ -84,7 +84,7 @@ Due to their serverless nature, Neon databases [scale to zero](https://neon.com/
 
 Retool oversees virtually all database management tasks directly from an internal tool, which they built (of course) using Retool.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/screenshot-2024-03-28-at-73756percente2percent80percentafpm-1024x511-7349eb7a.png)
+![Screenshot of Retool's internal RetoolDB Metrics tool looking up an org and its Neon connection metadata](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/screenshot-2024-03-28-at-73756percente2percent80percentafpm-1024x511-7349eb7a.png)
 
 Let’s peek behind the scenes:
 
@@ -93,7 +93,7 @@ Let’s peek behind the scenes:
 - The backbone of this system is an internal Postgres database that tracks the status of each Neon database (claimed or unclaimed) along with user assignment details.
 - The team monitors the entire fleet through a custom dashboard. This not only offers real-time insights but also allows for direct actions, such as adjusting storage quotas for individual databases.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/ezgifcom-animated-gif-maker-1024x510-6c2ac64a.gif)
+![Animated GIF: RetoolDB Metrics dashboard showing a Neon instance's storage quota and activity log of compute actions](https://cdn.neonapi.io/public/images/pages/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases/ezgifcom-animated-gif-maker-1024x510-6c2ac64a.gif)
 
 Sometimes, even complex problems can have elegant solutions (and it feels great when they do!). [Start exploring Retool](https://login.retool.com/auth/signup?source=navbarcta) and discover how to build your own internal tools that connect to your databases and APIs.
 

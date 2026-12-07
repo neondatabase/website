@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-maintain-seed-data/cover.jpg
-  alt: null
+  alt: 'Database table of example users with NULL values in some cells and a Seed Data warning label'
 isFeatured: false
 seo:
   title: How To Maintain Seed Files (And Why You May Not Want To Do It) - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-maintain-seed-data/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-maintain-seed-data/neon-seed-files-1-1024x576-d12288ad.jpg)
+![Table of example users with missing NULL names and roles under a Seed Data warning label, showing stale seed files](https://cdn.neonapi.io/public/images/pages/blog/how-to-maintain-seed-data/neon-seed-files-1-1024x576-d12288ad.jpg)
 
 As beautiful as a greenfield database is, it’s useless without data. This is not just for production–tests, development, staging, and demos–all need data for proper functionality.
 

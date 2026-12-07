@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/resilience-to-failures-in-agentic-era/neon-cloud-failures.jpg
-  alt: null
+  alt: 'Neon cover reading Building an agentic data platform resilient to cloud failures, with cloud_service and 99.99% availability labels'
 isFeatured: false
 seo:
   title: How Neon's lakebase architecture stays resilient to cloud failures

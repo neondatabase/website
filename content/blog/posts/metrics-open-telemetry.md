@@ -20,7 +20,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/metrics-open-telemetry/cover.jpg
-  alt: null
+  alt: 'Connection count chart with a Metrics exported! notification: Now visible in your dashboard'
 isFeatured: false
 seo:
   title: How We Export Metrics to Third-Party Services - Neon
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/metrics-open-telemetry/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/metrics-open-telemetry/neon-metrics-1024x576-bc08193e.jpg)
+![Illustration of a connection count chart overlaid by a Metrics exported! notification, now visible in your dashboard](https://cdn.neonapi.io/public/images/pages/blog/metrics-open-telemetry/neon-metrics-1024x576-bc08193e.jpg)
 
 <Admonition type="important" title="Metrics export now live">
 Since last autumn, you've been able to stream Postgres metrics to Datadog. As of this week, you can also export metrics to any OTLP-compatible observability platform. [Read the docs](https://neon.com/docs/guides/opentelemetry) and get started
@@ -63,7 +63,7 @@ We use VM’s union function to query across multiple metric streams at once.
 
 Here’s an overview of the infrastructure behind the Monitoring page:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/metrics-open-telemetry/707-1024x751-53ea1197.png)
+![Diagram: vmagent scrapes Vector and sql_exporter in Neon VMs in the EU region and sends metrics to a US VM cluster read by the Console](https://cdn.neonapi.io/public/images/pages/blog/metrics-open-telemetry/707-1024x751-53ea1197.png)
 
 ## The Journey to Metrics Export
 
@@ -161,7 +161,7 @@ service:
 
 Here’s what the full export pipeline looks like in production, with arrows representing the flow of data:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/metrics-open-telemetry/709-1024x608-79568900.png)
+![Diagram: per-project OTel collector scrapes sql_exporter and Vector in Neon VMs and exports metrics to Datadog](https://cdn.neonapi.io/public/images/pages/blog/metrics-open-telemetry/709-1024x608-79568900.png)
 
 This diagram is nearly identical to our internal metrics collection setup. The key difference is that we now run OpenTelemetry collectors per project, and each collector only scrapes compute pods for that project.
 

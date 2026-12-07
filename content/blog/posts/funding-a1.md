@@ -15,7 +15,7 @@ authors:
   - stas-kelvich
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/funding-a1/cover.jpg'
-  alt: null
+  alt: 'Text cover: $30 million Series A-1 Funding in green and white on a dark background'
 isFeatured: false
 seo:
   title: Neon doubles funding to $54M - Neon

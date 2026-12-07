@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/event-driven-architectures-using-neon-and-sequin/cover.jpg
-  alt: null
+  alt: 'Joystick controller with two green-lit switches labeled Neon and Sequin on a blue background'
 isFeatured: false
 seo:
   title: Event-driven architectures using Neon and Sequin - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/event-driven-architectures-using-neon-and-sequin/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/event-driven-architectures-using-neon-and-sequin/event-driven-architectures-using-neon-and-sequin-1-1024x576-f98b77f4.jpg)
+![Joystick controller with two green-lit switches labeled Neon and Sequin on a blue background](https://cdn.neonapi.io/public/images/pages/blog/event-driven-architectures-using-neon-and-sequin/event-driven-architectures-using-neon-and-sequin-1-1024x576-f98b77f4.jpg)
 
 You’ll often want changes in your database to trigger changes in your application. Or want to replicate a database change to another service. Think of fanning out work when a new order comes in, updating a materialized view as sales finalize, or logging a change to an audit system.
 

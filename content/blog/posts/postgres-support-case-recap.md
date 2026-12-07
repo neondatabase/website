@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-support-case-recap/cover.png
-  alt: null
+  alt: 'Black power strips with several white cables plugged in, illustrating a connection limit'
 isFeatured: false
 seo:
   title: Postgres Support Case Recap - Neon
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-support-case-recap/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-support-case-recap/image-22-1024x576-b60587fc.png)
+![Power strips with every outlet filled by white cables, illustrating Postgres running out of connection slots](https://cdn.neonapi.io/public/images/pages/blog/postgres-support-case-recap/image-22-1024x576-b60587fc.png)
 
 <Admonition type="important" title="Plans have changed since this post">
 This post refers to the Pro plan, which Neon no longer offers. Neon's plans are now Free, Launch, and Scale. For larger computes, Launch supports up to 16 CU and Scale up to 56 CU. See the [plans documentation](/docs/introduction/plans).

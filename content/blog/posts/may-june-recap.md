@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxezd8j2kfye5km0g5jtgcdzu6mz9fkodvdh5sqrz1eycwz4-omfi72fz8ogwe4xrjxhw1hvrjhxmfkaiozk4ax7kzjvj-gsurp3iv2y4free2zupq4hx7nursegkuvexhjxg-abb1e709.png
-  alt: null
+  alt: 'Diagram comparing the original architecture, one Neon deployment per region, with Cells, multiple Neon deployments per region'
 isFeatured: false
 seo:
   title: A Recap on May/June Stability - Neon
@@ -46,13 +46,13 @@ In January 2025, we forecasted that we would hit these limits by the end of the 
 
 As a result, we started working on a horizontally-scalable architecture called “Cells” where each region can have multiple Neon deployments.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxezd8j2kfye5km0g5jtgcdzu6mz9fkodvdh5sqrz1eycwz4-omfi72fz8ogwe4xrjxhw1hvrjhxmfkaiozk4ax7kzjvj-gsurp3iv2y4free2zupq4hx7nursegkuvexhjxg-abb1e709.png)
+![Diagram: original architecture with one Neon deployment per region versus Cells architecture with n deployments per region](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxezd8j2kfye5km0g5jtgcdzu6mz9fkodvdh5sqrz1eycwz4-omfi72fz8ogwe4xrjxhw1hvrjhxmfkaiozk4ax7kzjvj-gsurp3iv2y4free2zupq4hx7nursegkuvexhjxg-abb1e709.png)
 
 This was a major project requiring substantial changes to the Terraform code that provisions regions. We planned this project, and estimated a delivery date of Q2 2025 – this would mean a launch 6 months before it was needed, and so this seemed sufficient.
 
 However, starting in May agentic AI platforms drove sustained 5x increase in database creation in US regions and our projections were wrong.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxfbbauienvxjnr7vsp646amfd3prqbrffw0kwb67gtwgooevwuvhv5dao5akm3irvih4lbxw-vq6zhsdu2aelrfokoh6rdanvsdjfowcwxu9-8nv7af4ohf2sp66rqzxpqcuq-3beca7f5.png)
+![Chart: database create rate rising sharply as agentic AI platforms accelerate it well above the original rate](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxfbbauienvxjnr7vsp646amfd3prqbrffw0kwb67gtwgooevwuvhv5dao5akm3irvih4lbxw-vq6zhsdu2aelrfokoh6rdanvsdjfowcwxu9-8nv7af4ohf2sp66rqzxpqcuq-3beca7f5.png)
 
 _Agentic AI platforms accelerated the DB creation rate in certain regions well beyond what we projected_
 
@@ -60,17 +60,17 @@ We made various configuration changes to keep our oversized regions functional: 
 
 Since these events, we’ve successfully shipped Cells in each of our busy regions and routed most new project creation to the new Cells. We also have the ability to deploy additional Cells quickly as load demands.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxfu56djji2mbc2kbwdi8heg9a3nemx3ejquyzl7qxw9fdmqdfivftyyfhzu1ykw9frxtlvltplnugryter3ura3vsfwqwrvwsjved83fhptisyqfroakholtmeme0l3iwkpvcq-996bc25e.png)
+![Stacked area chart: Neon project creates by cell, with new project creation shifting to new Cells as they come online](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxfu56djji2mbc2kbwdi8heg9a3nemx3ejquyzl7qxw9fdmqdfivftyyfhzu1ykw9frxtlvltplnugryter3ura3vsfwqwrvwsjved83fhptisyqfroakholtmeme0l3iwkpvcq-996bc25e.png)
 
 Moving new project creation to new Cells prevents old Cells from continuing to grow and helps relieve pressure on Kubernetes and the control plane. If you create a new project in AWS US today, you may notice a c-2 identifier in the URL – this indicates the Cell your project is in.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxe0g-gvh12ibhhh46bmj5xrrdvxj4zjqwqfnu271u54o0cqaith-uqth4kptcnhqw-fwy8pduxyxrubmsb0pe8l4niz0zl7h21-rnei8ven9izwdn5aprakflzt5eth8hvacwa-04f044a8.png)
+![Neon connection string with the c-2 cell identifier highlighted in the hostname](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxe0g-gvh12ibhhh46bmj5xrrdvxj4zjqwqfnu271u54o0cqaith-uqth4kptcnhqw-fwy8pduxyxrubmsb0pe8l4niz0zl7h21-rnei8ven9izwdn5aprakflzt5eth8hvacwa-04f044a8.png)
 
 ### June: Metadata Handling
 
 Database operations incidents in June were caused by scaling issues with our control plane database as a result of a 50x increase in [database branch](https://neon.com/docs/introduction/branching) creation. A branch in Neon is a cheap operation – there’s no data copy – but that makes it fast and easy to create thousands of them. In agentic workloads, customers often use branches as “savepoints” to restore app state as their agent iterates on a codebase.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxelifegwgwspmuxm35nk4mdetgfjzjbz5hloj1telup-cj0i26fonkv9lpcypifqzuhtbmthn0ujk2ak0rrrbgpxmhk7img1s0j-d9khr4gegdmiirbhxy6cek6qapvbeqka-e6b9e6cb.png)
+![Line chart: daily branches created by agents (yellow) jump sharply above those created by developers (blue)](https://cdn.neonapi.io/public/images/pages/blog/may-june-recap/ad4nxelifegwgwspmuxm35nk4mdetgfjzjbz5hloj1telup-cj0i26fonkv9lpcypifqzuhtbmthn0ujk2ak0rrrbgpxmhk7img1s0j-d9khr4gegdmiirbhxy6cek6qapvbeqka-e6b9e6cb.png)
 
 _Daily branches created each day by developers (blue) vs agents (yellow)_
 

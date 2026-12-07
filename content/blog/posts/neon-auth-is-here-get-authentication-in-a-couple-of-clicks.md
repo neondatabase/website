@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/social.png
-  alt: null
+  alt: 'Text: Neon Auth is here, beside a combination padlock with a Launch Day countdown at 00:00:01'
 isFeatured: true
 seo:
   title: "Neon Auth is Here: Get Authentication in a Couple of Clicks - Neon"
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/neon-neon-auth-1-1024x576-e09dcd5f.jpg)
+![Combination padlock with the Neon logo and a Launch Day countdown reading 00 hours, 00 minutes, 01 seconds](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/neon-neon-auth-1-1024x576-e09dcd5f.jpg)
 
 **We’re excited to announce** [Neon Auth](https://neon.com/docs/guides/neon-auth)**, a fully managed authentication solution tightly integrated into the Neon platform.** It now takes seconds to provision an auth solution directly from the Neon console; once set up, your user profiles automatically sync to your database.
 
@@ -53,7 +53,7 @@ Stack Auth is only the start. We're working with other authentication providers,
 
 To set it up for your project, simply open the Auth section in the [Neon console](https://console.neon.tech/signup) and click Setup Stack Auth:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/ad4nxfhodnmbqerf3g7calgzws27bl4koajmdx6qh1bwccymeyqsu3095y2jec7xzvwh-slkqtux4fhdurjp-nw1obwuhglfsddp1xjsatddjbvvaqn6exuhndic5g3p75hnvrlucda-176e09db.png)
+![Screenshot of the Neon Console Auth page with Stack Auth Quick start selected and a Setup Stack Auth button](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/ad4nxfhodnmbqerf3g7calgzws27bl4koajmdx6qh1bwccymeyqsu3095y2jec7xzvwh-slkqtux4fhdurjp-nw1obwuhglfsddp1xjsatddjbvvaqn6exuhndic5g3p75hnvrlucda-176e09db.png)
 
 This _managed layer_ approach **prevents vendor lock-in**:
 
@@ -62,7 +62,7 @@ This _managed layer_ approach **prevents vendor lock-in**:
 
 That means you’ll always retain full control over your authentication layer—even if your deployment changes in the future.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/ad4nxc39xbfg0-pho-vcep4m1ogkhnqlhvoq68vsmuimclpuzadxoeuwaun06qfu984vxwmagpavcl5kb2e69ufc8qzbtar7ezrygiiajurg-xiqhl5jl9octzjt3xf8q2fy4-eoq-c655ae7c.png)
+![Screenshot of the Neon Console Auth page, connected to Stack Auth, with an arrow pointing to the Transfer ownership button](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/ad4nxc39xbfg0-pho-vcep4m1ogkhnqlhvoq68vsmuimclpuzadxoeuwaun06qfu984vxwmagpavcl5kb2e69ufc8qzbtar7ezrygiiajurg-xiqhl5jl9octzjt3xf8q2fy4-eoq-c655ae7c.png)
 
 If you’re already a Stack Auth user or if you need additional customization (like choosing a custom project name), you can also use the “Manual setup” option. During this process, you’ll simply select the Stack Auth project you want to integrate with Neon Auth. Once connected, Neon will keep your user data synchronized automatically.
 
@@ -107,7 +107,7 @@ Now, instead of managing custom sync logic, you can just query your database lik
 SELECT * FROM neon_auth.users_sync;
 ```
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/screenshot-2025-02-20-at-85154percente2percent80percentafam-1024x418-592bb4be.png)
+![Table of synced users with id, name, email, created_at, updated_at, deleted_at and raw_json columns](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-is-here-get-authentication-in-a-couple-of-clicks/screenshot-2025-02-20-at-85154percente2percent80percentafam-1024x418-592bb4be.png)
 
 ## How is this helpful?
 

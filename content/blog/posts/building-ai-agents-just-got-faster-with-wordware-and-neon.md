@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/cover.png
-  alt: null
+  alt: 'Wordware and Neon logos beside an AuthorGPT agent card with a Run AI Agent button'
 isFeatured: false
 seo:
   title: Building AI agents just got faster with Wordware (and Neon) - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-19-at-83009percente2percent80percentafam-1024x523-be6395b1.png)
+![Wordware and Neon logos next to a Wordware AuthorGPT agent card with a Run AI Agent button](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-19-at-83009percente2percent80percentafam-1024x523-be6395b1.png)
 
 <blockquote>
 <p><strong>“Wordware is all about building and iterating quickly, so there’s alignment with Neon. With Neon’s preview branches, we can catch issues early (like a migration breaking on a copy of the main database) and fix them before they hit production. By spotting and fixing problems early, we can move fast while ensuring stability in production.”</strong></p>
@@ -45,7 +45,7 @@ seo:
 
 [Wordware.ai](https://www.wordware.ai) is set to transform the way you build with AI. Think of it as an IDE for prompt engineering; with its user-friendly, Notion-like interface, it allows you to build AI applications much faster by streamlining the feedback loop through natural language programming. You can create AI agents by writing prompts in plain English, iterating with your team on the results while Wordware handles the heavy lifting. To help you get started quickly, Wordware also offers a variety of useful templates:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/wordware-templates-27313961.gif)
+![Animated GIF: scrolling the Wordware Templates page with cards such as Basic ReAct agent and Personal Website Creation](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/wordware-templates-27313961.gif)
 
 ## The origin story
 
@@ -114,4 +114,4 @@ Both Wordware and Neon have free plans. [Click here](https://app.wordware.ai/reg
 
 PS: Want to play with an app built on Wordware? Check this out: [https://twitter.wordware.ai](https://twitter.wordware.ai/)
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-16-at-105522percente2percent80percentafam-1024x581-f68e8983.png)
+![Twitter personality and compatibility app powered by Wordware, with username fields and an Edit this AI app button](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-16-at-105522percente2percent80percentafam-1024x581-f68e8983.png)

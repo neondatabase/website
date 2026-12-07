@@ -15,7 +15,7 @@ authors:
   - raouf-chebri
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/october-update/social.png'
-  alt: null
+  alt: 'Neon logo with the text Neon update, October 2022'
 isFeatured: false
 seo:
   title: Neon October Update - Neon
@@ -36,7 +36,7 @@ October has been a great month. We improved query performance for larger databas
 
 ## Create a Neon project on Hasura
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/october-update/image-1-1-1024x358-c31af61a.jpg)
+![Neon and Hasura logos side by side on a dark background](https://cdn.neonapi.io/public/images/pages/blog/october-update/image-1-1-1024x358-c31af61a.jpg)
 
 We were very excited to [introduce Neon’s partnership with Hasura](https://neon.com/blog/neon-hasura-integration/) on October 18th, 2022, we didn’t anticipate the success of Neon’s integration into the Hasura console to create their GraphQL API on top of Neon’s Serverless Postgres.
 

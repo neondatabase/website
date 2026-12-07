@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/cover.jpg
-  alt: null
+  alt: 'Four keyboard keys labeled API, JSON, TS and an orange GO key on an orange background'
 isFeatured: false
 seo:
   title: Honcathon - Get Your Goose On - Neon
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/cover.jpg)
+![Keypad with API, JSON, TS and GO keys, the GO key highlighted in orange](https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/cover.jpg)
 
 October has Hacktoberfest, and December has Advent of Code. But what about November? In some countries, it’s known for turkey on the table, but it’s also the month when, by its end, the last geese migrate from the north to the south.
 

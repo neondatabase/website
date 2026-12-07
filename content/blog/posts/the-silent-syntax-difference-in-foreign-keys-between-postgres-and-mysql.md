@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-silent-syntax-difference-in-foreign-keys-between-postgres-and-mysql/cover.jpg
-  alt: null
+  alt: 'Two keys on a ring, one with the Postgres elephant logo and one with the MySQL logo, on a purple background'
 isFeatured: false
 seo:
   title: >-
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-silent-syntax-difference-in-foreign-keys-between-postgres-and-mysql/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-silent-syntax-difference-in-foreign-keys-between-postgres-and-mysql/neon-foreign-keys-1-1024x576-431098fe.jpg)
+![Two keys on a ring, one with the Postgres elephant logo and one with the MySQL logo, on a purple background](https://cdn.neonapi.io/public/images/pages/blog/the-silent-syntax-difference-in-foreign-keys-between-postgres-and-mysql/neon-foreign-keys-1-1024x576-431098fe.jpg)
 
 [Foreign keys](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-foreign-key/) are a concept embedded in almost every relational database. If you are normalizing your database, you will expect to use foreign keys throughout. And they seem simple. But simplicity often belies the subtle differences that can trip you up when switching between database systems.
 

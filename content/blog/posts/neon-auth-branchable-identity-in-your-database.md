@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-auth-branchable-identity-in-your-database/social.png
-  alt: null
+  alt: 'Text: Neon Auth: Branchable identity in your database, beside a login form over a Neon Database users table'
 isFeatured: true
 seo:
   title: "Meet the New Neon Auth: Branchable Identity in Your Database - Neon"
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-auth-branchable-identity-in-your-database/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-branchable-identity-in-your-database/neon-better-auth-1024x576-9e58649f.jpg)
+![Welcome back! login form for emily.lawson@acme.com over a Neon Database table of users, names and emails](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-branchable-identity-in-your-database/neon-better-auth-1024x576-9e58649f.jpg)
 
 **Today we’re launching a major overhaul of** [Neon Auth](https://neon.com/docs/auth/overview)**, using Better Auth as the foundation and integrated deeply into the Neon platform. All authentication data is now stored directly in your Neon database, making Neon Auth fully branch-compatible so you can test real authentication workflows in isolated environments**. [Try it in your Free account.](https://console.neon.tech/signup)
 
@@ -111,7 +111,7 @@ We’ll be publishing more about neon.js in the next few days, but in the meanti
 
 At a high level, Neon Auth is a managed REST service built on Better Auth that talks directly to your Neon database:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-branchable-identity-in-your-database/image-11-972x1024-2ea57b8a.jpeg)
+![Diagram: the Neon Console provisions Neon Auth, a Better Auth service that handles app auth requests and queries Postgres via Neon Proxy](https://cdn.neonapi.io/public/images/pages/blog/neon-auth-branchable-identity-in-your-database/image-11-972x1024-2ea57b8a.jpeg)
 
 Here’s what happens under the hood:
 

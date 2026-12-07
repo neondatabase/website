@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/implementing-a-kalman-filter-in-postgres-to-smooth-gps-data/cover.jpg
-  alt: null
+  alt: 'SQL file kalman_filter.sql calling kalman.kalman_step with x and y coordinates, above a green arrow on a map grid'
 isFeatured: false
 seo:
   title: Implementing a Kalman Filter in Postgres to Smooth GPS Data - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/implementing-a-kalman-filter-in-postgres-to-smooth-gps-data/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/implementing-a-kalman-filter-in-postgres-to-smooth-gps-data/neon-kalman-1024x576-77f6513c.jpg)
+![SQL editor showing a kalman.kalman_step query with GPS coordinates above a green path arrow on a street grid](https://cdn.neonapi.io/public/images/pages/blog/implementing-a-kalman-filter-in-postgres-to-smooth-gps-data/neon-kalman-1024x576-77f6513c.jpg)
 
 Modern GPS datasets are notoriously noisy: satellites drift, buildings scatter signals, and consumer devices introduce frequent errors. When working with millions of position samples from vehicles, smartphones, or IoT devices, this noise makes analysis unreliable. Routes jump, tracks zigzag, and outliers distort aggregates.
 
@@ -58,12 +58,12 @@ What makes the Kalman Filter effective is that it explicitly models uncertainty.
 Because of this, Kalman Filters are widely used in navigation, robotics, signal processing, and finance. Applied to GPS data, they can turn jittery position samples into realistic paths suitable for analytics or visualization.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/implementing-a-kalman-filter-in-postgres-to-smooth-gps-data/image-7-1024x787-b6f47035.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/implementing-a-kalman-filter-in-postgres-to-smooth-gps-data/image-7-1024x787-b6f47035.png" alt="Artificial GPS track: jagged red observed path with a smoother purple Kalman-filtered path overlaid" />
 <figcaption>An artificial GPS track with a very low confidence (high HDOP values). Red track: observations. Purple track: filtered data.</figcaption>
 </figure>
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/implementing-a-kalman-filter-in-postgres-to-smooth-gps-data/image-8-1024x787-267a7692.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/implementing-a-kalman-filter-in-postgres-to-smooth-gps-data/image-8-1024x787-267a7692.png" alt="Map of a real GPS track near Biel/Bienne: blue sensor data with northward outliers and a smoother red filtered track" />
 <figcaption>A real GPS track with outliers (blue track: sensor data, red track: filtered track) and very low confidence (high HDOP values) in that area. The outliers that jump to the north are damped and smoothed, but not fully eliminated.</figcaption>
 </figure>
 

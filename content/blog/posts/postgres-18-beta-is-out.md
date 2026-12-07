@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-18-beta-is-out/cover.png
-  alt: null
+  alt: 'Large white number 18 over blue shapes on a dark background, marking the Postgres 18 beta'
 isFeatured: true
 seo:
   title: 'Postgres 18 Beta Is Out: 7 Features You Should Know About - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-18-beta-is-out/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-18-beta-is-out/screenshot-2025-05-08-at-21148percente2percent80percentafpm-1024x573-c847530e.png)
+![Large white number 18 over blue shapes, introducing Postgres 18 beta features](https://cdn.neonapi.io/public/images/pages/blog/postgres-18-beta-is-out/screenshot-2025-05-08-at-21148percente2percent80percentafpm-1024x573-c847530e.png)
 
 <Admonition type="info" title="editor's note">
 We’re Postgres contributors in Neon. Postgres 18 includes commits from Heikki Linnakangas (author) and Matthias van de Meent. Thank you to all the Postgres community for making these releases possible.

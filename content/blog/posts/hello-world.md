@@ -15,7 +15,7 @@ authors:
   - nikita-shamgunov
 cover:
   image: "https://cdn.neonapi.io/public/images/pages/blog/hello-world/cover.jpg"
-  alt: null
+  alt: 'Neon logo between two robotic hands reaching toward each other on a dark background'
 isFeatured: false
 seo:
   title: "SELECT ’Hello, World’ - Neon"
@@ -46,7 +46,7 @@ That’s why lots of platforms such as AWS, Azure, Google Cloud Platform, Digita
 
 If you look at the architecture of Postgres deployments, be that self-hosted, managed or cloud, often it looks like this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/hello-world/typicalpostgressetups-8153773d.png)
+![Diagram: typical Postgres deployment with a primary replicating to replicas in other availability zones and backups to S3](https://cdn.neonapi.io/public/images/pages/blog/hello-world/typicalpostgressetups-8153773d.png)
 
 As the diagram illustrates, in order to get more throughput or storage, a user has to migrate to bigger host machines, and the service provider needs to explicitly manage the migration procedure to avoid downtimes. Due to the monolith architecture of Postgres, you end up overprovisioning either storage or compute which also has a direct implication on the cost of running the service in the cloud. Another problem is that since you have to handle failover you are paying triple for storage and compute. Amazon EBS volumes provide you with yet another level of redundancy, but they also charge for it. EBS volumes are very expensive, they throttle your throughput unless you pay for provisioned IOPs in which case your costs balloon even further.
 
@@ -54,7 +54,7 @@ We realized that a modern Postgres service can be designed differently in order 
 
 We built our distributed, multi-tenant storage from the ground up. It integrates into Postgres without the need of forking Postgres itself (it does require small changes in the engine that we are aiming to commit upstream). You can read more on the details of this architecture in our next posts.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/hello-world/neonarchitecture-1024x576-55c8625c.png)
+![Diagram: compute in k8s pods connects to multi-tenant storage of Pageserver, Safekeepers and object storage via WAL stream](https://cdn.neonapi.io/public/images/pages/blog/hello-world/neonarchitecture-1024x576-55c8625c.png)
 
 Each user gets a dedicated Postgres that we run in a container, while the data is safely stored in our multi-tenant storage system written in Rust. Storage consists of two services: Safekeepers and Pageservers. Safekeepers implement a consensus protocol. The combination of Safekeepers and S3 provide the system of record. Pageservers serve database pages with low latency and provide “scratch space” for updates. Pageservers are not part of the system of record – you can lose all the pageservers and won’t lose any data.
 

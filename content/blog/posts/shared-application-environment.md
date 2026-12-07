@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/shared-application-environment/cover.jpg
-  alt: null
+  alt: 'Cloud icon at the center connected to five user icons on a blue and black background'
 isFeatured: false
 seo:
   title: >-
@@ -39,13 +39,13 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/shared-application-environment/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/shared-application-environment/neon-shared-environment-3-1-1024x576-2579151b.jpg)
+![Illustration of a central cloud icon connected to several user icons, representing a shared application for many users](https://cdn.neonapi.io/public/images/pages/blog/shared-application-environment/neon-shared-environment-3-1-1024x576-2579151b.jpg)
 
 Neon works best with a project-per-user architecture, but there’s more than one way to design, implement, and manage this. Each of the two main strategies has different advantages and drawbacks.
 
 **Today, we’re going to talk about the one that most resembles what you might think of as “classic SaaS”: deploying a single application environment shared among all users.** This is a familiar and simple design: there’s only a single set of things to deploy on a single set of servers (at least at first) and it offers you a lot of flexibility.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/shared-application-environment/ad4nxddukjhjbngilrvfcrpqbxy7n7pv70tefptdi4b0e7e6efuqzq98trpekhlyf5eyemrclvivsxhyq1bco3ujvpwj0tkalerfgj1dadmbirwg7pwna7gqm1nju0ihnk6jafyzyiywilrqxeqx7tjnui-y-9eea5d9f.png)
+![Diagram: many users connect to a single shared application, which routes each one to their own separate database](https://cdn.neonapi.io/public/images/pages/blog/shared-application-environment/ad4nxddukjhjbngilrvfcrpqbxy7n7pv70tefptdi4b0e7e6efuqzq98trpekhlyf5eyemrclvivsxhyq1bco3ujvpwj0tkalerfgj1dadmbirwg7pwna7gqm1nju0ihnk6jafyzyiywilrqxeqx7tjnui-y-9eea5d9f.png)
 
 This article is part of a series on building [database-per-user architectures](https://neon.com/blog/multi-tenancy-and-database-per-user-design-in-postgres). In the next article, we cover the opposite design choice: [isolated application environments.](https://neon.com/blog/database-per-user-architecture-with-isolated-application-environments)
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/hipaa-multitenancy-b2b-saas/cover.png
-  alt: null
+  alt: 'Metal file drawer with the Neon logo, full of folders, one showing a project''s branches table'
 isFeatured: false
 seo:
   title: >-
@@ -39,7 +39,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/hipaa-multitenancy-b2b-saas/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/hipaa-multitenancy-b2b-saas/neon-1000-projects-1024x576-50ec85c2.png)
+![Neon-branded file drawer of many project folders, illustrating isolated per-tenant projects with branches](https://cdn.neonapi.io/public/images/pages/blog/hipaa-multitenancy-b2b-saas/neon-1000-projects-1024x576-50ec85c2.png)
 
 <Admonition type="important" title="Need HIPAA Compliance on Neon?">
 To enable HIPAA compliance and get a BAA, follow the instructions in [Neon HIPAA compliance](https://neon.com/docs/security/hipaa) documentation.

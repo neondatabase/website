@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/agent-skills-in-2026/cover.png
-  alt: null
+  alt: 'Terminal window with the command npx add-skill neondatabase/agent-skills on a dark background'
 isFeatured: true
 seo:
   title: Agent Skills in 2026 - Neon
@@ -86,7 +86,7 @@ This installs the **`using-neon` skill**, which includes guidelines and best pra
 
 <figure>
 <a href="https://github.com/neondatabase/agent-skills">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/agent-skills-in-2026/screenshot-2026-01-22-at-100028-am-788x1024-3e4bc534.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/agent-skills-in-2026/screenshot-2026-01-22-at-100028-am-788x1024-3e4bc534.png" alt="GitHub README for neondatabase/agent-skills, describing Agent Skills and the Using Neon skill's guides" />
 </a>
 <figcaption>https://github.com/neondatabase/agent-skills</figcaption>
 </figure>

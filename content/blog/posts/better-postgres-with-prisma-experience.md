@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/better-postgres-with-prisma-experience/cover.png
-  alt: null
+  alt: 'Silver glass pyramid, resembling the Prisma logo, on a green and blue background'
 isFeatured: false
 seo:
   title: Better Postgres with Prisma Experience - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/better-postgres-with-prisma-experience/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/better-postgres-with-prisma-experience/image-1024x576-3a07a608.png)
+![Silver glass pyramid resembling the Prisma logo on green and blue shapes over a dark dotted background](https://cdn.neonapi.io/public/images/pages/blog/better-postgres-with-prisma-experience/image-1024x576-3a07a608.png)
 
 **We’re Neon. We’re building Postgres that helps you confidently ship reliable and scalable apps. We made Postgres on Neon work seamlessly with Prisma. This article explains how we did it.**
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-pg-tiktoken-a-postgres-extension-for-fast-bpe-tokenization/cover.jpg
-  alt: null
+  alt: 'Three silver coins, or tokens, floating over blue and green shapes on a dark background'
 isFeatured: false
 seo:
   title: >-

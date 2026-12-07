@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/smashsend-from-rds-to-neon/cover.jpg
-  alt: null
+  alt: 'SMASHSEND ticket showing 95% cost reduction with a Neon Postgres stamp on a blue and green background'
 isFeatured: true
 seo:
   title: How SMASHSEND Cut Costs by 95% by Moving from RDS to Neon - Neon
@@ -40,7 +40,7 @@ seo:
 [SMASHSEND](https://smashsend.com/) is an AI-powered email marketing platform specialized in helping small and medium-sized businesses grow through effective campaigns. The platform supports both marketing and transactional emails, and it offers a user-friendly, Notion-inspired editor for crafting professional emails without coding. Features include AI-assisted writing, smart segmentation, automation workflows, and seamless integrations via webhooks.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/smashsend-from-rds-to-neon/mockupsendingcampaignsd29edbaa-1024x577-06eebbf9.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/smashsend-from-rds-to-neon/mockupsendingcampaignsd29edbaa-1024x577-06eebbf9.png" alt="Screenshot of the SMASHSEND email campaign editor with a campaign list and a new message addressed to tagged contact segments" />
 <figcaption>Want to see it in action? Scroll to the end of this post</figcaption>
 </figure>
 

@@ -28,7 +28,7 @@ seo:
   ogDescription: 'A history of HTAP databases from 1980s Oracle to SingleStore and TiDB, why HTAP never reached product-market fit, and how modern data stacks replaced it.'
 ---
 
-![HTAP is Dead](https://cdn.neonapi.io/public/images/pages/blog/htap-is-dead/htap-is-dead.jpg)
+![Text rip htap. above a flower-shaped icon on a pink and purple gradient background](https://cdn.neonapi.io/public/images/pages/blog/htap-is-dead/htap-is-dead.jpg)
 
 This blog is inspired by Jordan Tigani's blog titled ["Big Data is Dead"](https://motherduck.com/blog/big-data-is-dead/). Jordan and I actually spent some time building a HTAP database at SingleStore.
 

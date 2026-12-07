@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/orms-vs-query-builders-for-your-typescript-application/cover.jpg
-  alt: null
+  alt: 'Disk pack and retro computer with code, next to Prisma, Drizzle and Kysely logos'
 isFeatured: false
 seo:
   title: ORMs vs. Query Builders for your Typescript application - Neon
@@ -340,7 +340,7 @@ In contrast, Prisma does not support edge-runtimes (yet) with Postgres. This lim
 
 We are comparing community engagement using Stack Overflow questions and the number of weekly downloads on npm.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/orms-vs-query-builders-for-your-typescript-application/image-5-1024x632-d5f82c63.png)
+![Chart: weekly npm downloads from Jan to May 2023, with Prisma highest and Drizzle growing fastest](https://cdn.neonapi.io/public/images/pages/blog/orms-vs-query-builders-for-your-typescript-application/image-5-1024x632-d5f82c63.png)
 
 The data sheds light on the growth and community engagement of the four libraries. Among these, Prisma is the most popular with the highest weekly downloads, reaching 1,168,489 by 15 May 2023, marking a 58% increase from 1 January. Additionally, Prisma exhibits a robust community on Stack Overflow, with 2,819 associated tags, indicating a substantial user base and active discussion around this tool.
 

@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/app-build-supports-open-source-models-locally/cover.jpg
-  alt: null
+  alt: 'LLM Providers Manager card listing LMStudio, Ollama and OpenRouter, with the app.build logo'
 isFeatured: true
 seo:
   title: >-
@@ -71,7 +71,7 @@ Consumer GPUs like RTX 3090/4090 with 24GB VRAM can run capable 8B models at ful
 E.g. MoE (mixture of experts) models like aforementioned Qwen3-30B3A or recent GPT-OSS-20B by OpenAI can be inferred with very reasonable speed on such laptops (~60-70 tokens per second in 4-bit quantized versions, which is [comparable](https://artificialanalysis.ai/models#speed) to some popular commercial APIs). Among the other upcoming hardware for local LLM inference we should mention [Nvidia DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/), [Asus Ascent GX10](https://www.asus.com/networking-iot-servers/desktop-ai-supercomputer/ultra-small-ai-supercomputers/asus-ascent-gx10/); there are also rumors on next gen of Mac Studios being a great choice for local LLMs.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/app-build-supports-open-source-models-locally/image-6-768x1024-6d1d461c.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/app-build-supports-open-source-models-locally/image-6-768x1024-6d1d461c.png" alt="Homelab PC with an open case and red liquid cooling, used to run app.build with local models" />
 <figcaption>app.build works in your homelab too 🙂 ours pictured</figcaption>
 </figure>
 
@@ -92,7 +92,7 @@ Smaller open source models do not really perform well enough at the moment. Buil
 We’re certain the next generation of open source models runnable on consumer hardware will get closer to production-ready experience. For now, we consider them applicable for less autonomous use cases rather than generating full apps in a single run.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/app-build-supports-open-source-models-locally/ad4nxcvzz4hns3qpmje31gkeetssvwcyqhfk3smxkkq8dbg0h1rppl03zbi8oxa0yqliwjqdy69fded-3nqr0pqteqxeru3em5vtl8nrzc9zz550bf2va0gocgmssaogfirv2uq41c-20caf76c.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/app-build-supports-open-source-models-locally/ad4nxcvzz4hns3qpmje31gkeetssvwcyqhfk3smxkkq8dbg0h1rppl03zbi8oxa0yqliwjqdy69fded-3nqr0pqteqxeru3em5vtl8nrzc9zz550bf2va0gocgmssaogfirv2uq41c-20caf76c.png" alt="LLM Providers Manager app generated with open weights models, listing lmstudio, ollama and openrouter" />
 <figcaption><em>A screenshot of the app generated using open weights models</em></figcaption>
 </figure>
 

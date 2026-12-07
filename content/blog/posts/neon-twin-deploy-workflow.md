@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/cover.jpg
-  alt: null
+  alt: 'Three numbered steps: Neon Twin in us-east-1, a GitHub Action on PR closed, and RDS Prod in us-east-1'
 isFeatured: false
 seo:
   title: 'Neon Twin: How to deploy a change tested in Neon to prod in RDS - Neon'
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/neontwin-1024x576-480e4198.jpg)
+![Workflow steps from Neon Twin (us-east-1) to a GitHub Action triggered on PR closed to AWS RDS Prod (us-east-1)](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/neontwin-1024x576-480e4198.jpg)
 
 <Admonition type="tip" title="Neon vs RDS: FAQ">
 If you're looking for a comparison of Neon vs RDS, check out [neon.tech/rds](https://neon.tech/rds).
@@ -41,7 +41,7 @@ In previous articles, we discussed the [advantages of using Neon as a developmen
 
 In this article, we’ll explore the reverse workflow: **how to migrate changes from your Neon Twin (your development environment) back to your AWS RDS production database.** We will automate this process through a GitHub Action that triggers when a pull request is merged.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxdgrqfvalrdgsvo23whevwp0ve7ebz9dpn0a4h0yhid-to8so37zmwhrefpdzritxcnvkmjds2hrlbw7erstgdjujmsdq2ogm34rswbnkztb3y7nh56dzjqxhjrmbzpsajoasitqplxenklrmxhmvbpoy-965e4b5f.png)
+![Diagram: a SQL migration from Neon Twin Branch 123 runs in a GitHub Action on merged PR and is applied to RDS Prod](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxdgrqfvalrdgsvo23whevwp0ve7ebz9dpn0a4h0yhid-to8so37zmwhrefpdzritxcnvkmjds2hrlbw7erstgdjujmsdq2ogm34rswbnkztb3y7nh56dzjqxhjrmbzpsajoasitqplxenklrmxhmvbpoy-965e4b5f.png)
 
 We call this workflow the Reverse Twin, and it all starts with [database branching](https://www.smashingmagazine.com/2023/09/getting-started-with-neon-branching/).
 
@@ -59,31 +59,31 @@ The first step to migrating (or applying) changes made to your Neon Twin to your
 
 Let’s set things up. From within the Neon console, navigate to **Branches** and click the **Create branch** button.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxcg2oubmm4ewbv9qk7yxbar56stxmwgp4hrmzkr1lgf6put2zgv-cqf4vgoogqcue4akoyoxhbtomsjlsgxcajzcdze2m6jv537vxcxorvf1okgi07rpncn1cmbhkrmb41i3fkdfqoala3l-kzdrr2yez8-bf8b4926.png)
+![Neon Console Branches page showing the main branch, with Branches in the sidebar and Create branch highlighted](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxcg2oubmm4ewbv9qk7yxbar56stxmwgp4hrmzkr1lgf6put2zgv-cqf4vgoogqcue4akoyoxhbtomsjlsgxcajzcdze2m6jv537vxcxorvf1okgi07rpncn1cmbhkrmb41i3fkdfqoala3l-kzdrr2yez8-bf8b4926.png)
 
 Give the new branch a name, select from which parent branch you’d like to form, and a point in time from when the branch should be created. When you’re ready, click **Create new branch**.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxffe6wkcvpoouonjwfvprn7kecx9uau1ilkxukwko9dywbuwgp4z-hkesvxgkujobfrowobzskcjtyhennrmz0nzjlhsursf0e4prdtvkumzaf3fg2tirre-bkv1gqox9ezzthqemg4c-t6pye3681dz-697e938f.png)
+![Neon Console Create new branch form: name Branch 123, parent main, current point in time, Create new branch button](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxffe6wkcvpoouonjwfvprn7kecx9uau1ilkxukwko9dywbuwgp4z-hkesvxgkujobfrowobzskcjtyhennrmz0nzjlhsursf0e4prdtvkumzaf3fg2tirre-bkv1gqox9ezzthqemg4c-t6pye3681dz-697e938f.png)
 
 With a new branch created, you’ll be given a new Postgres connection string, which can be helpful when testing changes made to your branch from within an application.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxe4h1gajbuwlkncxddjcpjq6pomnlvk4ljwehvphom2ur8nacmyojqulhlpk7w0vo6oejxao4eb2jzbxecycxzlqrcj2iy6bxn0qbvbujven2jwb-bq0e3tcwjckfz2npnirfgnikkdllnani2vw8ctnui-bf70675b.png)
+![Neon Console dialog confirming Branch 123 was created, showing its Postgres connection string](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxe4h1gajbuwlkncxddjcpjq6pomnlvk4ljwehvphom2ur8nacmyojqulhlpk7w0vo6oejxao4eb2jzbxecycxzlqrcj2iy6bxn0qbvbujven2jwb-bq0e3tcwjckfz2npnirfgnikkdllnani2vw8ctnui-bf70675b.png)
 
 To make schema changes on your branch, head over to the **SQL Editor** to make schema changes to your development branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxd3ssw6s8twsxvs2llppgpy3ngv73db5wpauqczxo5wdeygtatzgcgrbgyzpt1ko68hmckg5wbzqfz6ygbshxiwticy3b4p1ut2d7ooqtfvqtyrz16q2afbm8csjhncrlb20ceobpr0kray4g-do32z3m-5d535c3e.png)
+![Neon SQL Editor on Branch 123 running ALTER TABLE users ADD COLUMN flag VARCHAR(255)](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxd3ssw6s8twsxvs2llppgpy3ngv73db5wpauqczxo5wdeygtatzgcgrbgyzpt1ko68hmckg5wbzqfz6ygbshxiwticy3b4p1ut2d7ooqtfvqtyrz16q2afbm8csjhncrlb20ceobpr0kray4g-do32z3m-5d535c3e.png)
 
 Once you’ve made the relevant changes on your development branch, head back over to **Branches** and select your development branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfvziotc1xbiiamkyfe4rcqesumcmzvp5ywnsrc9cqwj8sofrzjpi7fuxz-sd4vzwkyt9ier-uconxswymwsa9zdkg0nf24qzbgna36mjyamq9jsrx0aanaxbezg-yoiqrbl8rsmxknazjgqkse6dq-27090230.png)
+![Neon Console Branches page listing main and Branch 123, with Branch 123 highlighted](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfvziotc1xbiiamkyfe4rcqesumcmzvp5ywnsrc9cqwj8sofrzjpi7fuxz-sd4vzwkyt9ier-uconxswymwsa9zdkg0nf24qzbgna36mjyamq9jsrx0aanaxbezg-yoiqrbl8rsmxknazjgqkse6dq-27090230.png)
 
 On the next screen select **Open schema diff** to see the changes that have been made to your development branch and how they differ from the main branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxew83xktkt9w8emivwilyhkcvuemgbzwkuwohp0insm22qwr5udc4rmio2hpyk3u2s8fbhvvstxm0yrwaks8issr6mbeqikhjtmreu99f7khg3jv6zvokbdueup2jqsn5nvudihghjwj-b03a2ogmtq-a925d69d.png)
+![Neon Console Branch 123 overview with the Compare to parent, Open schema diff link highlighted](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxew83xktkt9w8emivwilyhkcvuemgbzwkuwohp0insm22qwr5udc4rmio2hpyk3u2s8fbhvvstxm0yrwaks8issr6mbeqikhjtmreu99f7khg3jv6zvokbdueup2jqsn5nvudihghjwj-b03a2ogmtq-a925d69d.png)
 
 On the Schema Diff page you’ll see the changes that have been made. In our case you can see that a new column named `flag` has been added with a data type of `varying(255)`.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxd347b26wprtyq14lfcrniouoga849trsp0xospsxu2hu05gnx4bwkf0za43c53i63pgv9c6ggpmicaawq1zsvzfhp0baudy8n553wxybenve4xinxbbjagubpvo2g7gxbhmbebyunoyiuke3nwkejczk-7ba83b7b.png)
+![Neon Schema Diff comparing main to Branch 123: a new flag character varying(255) column on the users table](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxd347b26wprtyq14lfcrniouoga849trsp0xospsxu2hu05gnx4bwkf0za43c53i63pgv9c6ggpmicaawq1zsvzfhp0baudy8n553wxybenve4xinxbbjagubpvo2g7gxbhmbebyunoyiuke3nwkejczk-7ba83b7b.png)
 
 Now you’re documenting the changes that have been made to the development branch. You’re ready to proceed with migrating them back to your production database.
 
@@ -137,15 +137,15 @@ BEGIN;<br><br>ALTER TABLE users<br>ADD COLUMN flag VARCHAR(255);<br><br>COMMIT;
 
 Once you’ve created a new migrations file, commit the changes and create a new PR ready to be merged into the main branch of your repo:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxcu0txi9ot6nrr2-3ol79jjwku7dl4wjkyszudkyogzyaivstgtbzewfnbhyupg2ymmduojcpgjjwiuamv3bpai4w90iqwrbovmzztf6gt9zqny1xwehfdf8trkop44xdfku7y6-nrtwmk9fs-rtrtg-d9d85af7.png)
+![GitHub pull request feat: add flag to users, adding a SQL migration file that adds a flag column to users](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxcu0txi9ot6nrr2-3ol79jjwku7dl4wjkyszudkyogzyaivstgtbzewfnbhyupg2ymmduojcpgjjwiuamv3bpai4w90iqwrbovmzztf6gt9zqny1xwehfdf8trkop44xdfku7y6-nrtwmk9fs-rtrtg-d9d85af7.png)
 
 When the PR is reviewed, approved, and merged, a new job will be triggered, running the GitHub Action to apply the changes to the production database:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfszjdgbqdusauhy5w-mdxpqnjf3mo7jqchya8hiyjhlhwkrb-4xcldzf-azbjmezcwigdkcdpw84fywfd16r4k7nyqfs5md7sl9xlushirtguakqc7phaefy1gwzzohvmsuac5ncx55cch7bk9qfuxqzuj-c73fac5a.png)
+![GitHub Actions Migrate to prod (merge) workflow run in progress for feat: add flag to users after the PR closed](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfszjdgbqdusauhy5w-mdxpqnjf3mo7jqchya8hiyjhlhwkrb-4xcldzf-azbjmezcwigdkcdpw84fywfd16r4k7nyqfs5md7sl9xlushirtguakqc7phaefy1gwzzohvmsuac5ncx55cch7bk9qfuxqzuj-c73fac5a.png)
 
 By inspecting the steps of the job, you can see the name(s) of the migration files that have been picked up by the diff.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfscmnxwmcuo1ktqnqgimacllr8-m1noidsabc1nyjgjgpycvs-xzzpebkhcdvt5m2qkk8k8suz8zpn8osl3gicigywetim4kblqsiysj7q1kgpt21z-fdncjfvxyvmld4-ugy6pr92fwwdv-i9-x7nw-4ba584f7.png)
+![GitHub Actions job log listing the changed migration file 01-08-24-add-flag-to-users.sql and applying it](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfscmnxwmcuo1ktqnqgimacllr8-m1noidsabc1nyjgjgpycvs-xzzpebkhcdvt5m2qkk8k8suz8zpn8osl3gicigywetim4kblqsiysj7q1kgpt21z-fdncjfvxyvmld4-ugy6pr92fwwdv-i9-x7nw-4ba584f7.png)
 
 When the job completes successfully, you should see the changes applied to your production database.
 
@@ -209,15 +209,15 @@ datasource db {<br>  provider = "postgresql"<br>  url      = env("PROD_DATABASE_
 
 Once you’ve made the necessary changes, commit them and create a new PR ready to be merged into the main branch of your repo.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfahyroxdgfsewk1omedyicxc1ckzlcj4zz4ocqwagvvqcdmhojttx0iynpgpknmkf4yuw0a3tzrnn29djhh8uht7txes8qg0gvhmd9zntthh8xlwrbmdu8xmqb6qj14xbwbuswysvi-bzv2mumw7knthq-18eb5fdf.png)
+![GitHub pull request feat: alter flag varchar length, changing the Prisma schema flag column from VarChar(255) to 55](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfahyroxdgfsewk1omedyicxc1ckzlcj4zz4ocqwagvvqcdmhojttx0iynpgpknmkf4yuw0a3tzrnn29djhh8uht7txes8qg0gvhmd9zntthh8xlwrbmdu8xmqb6qj14xbwbuswysvi-bzv2mumw7knthq-18eb5fdf.png)
 
 When the PR is reviewed/approved and merged, a new job will be started which runs the GitHub Action and applies the changes to the production database.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfyonpgva-qpdpxbrpjeper2agsdtel5bfwjzfdczr8zky5swl3emncp0imsoovxoesltnpuwx5prj01pkag3ks5acv42kkfybqfmcpjd4dkzvkjit94okolnbb4my5bgyvv3mjay-dartqnxeaqkw9l68-12020873.png)
+![GitHub Actions Migrate to prod (prisma) workflow run in progress for feat: alter flag varchar length](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfyonpgva-qpdpxbrpjeper2agsdtel5bfwjzfdczr8zky5swl3emncp0imsoovxoesltnpuwx5prj01pkag3ks5acv42kkfybqfmcpjd4dkzvkjit94okolnbb4my5bgyvv3mjay-dartqnxeaqkw9l68-12020873.png)
 
 By inspecting the steps of the job you can see the name(s) of the migration files that will be applied to production.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfrspnzm74pqlz4fmqpftzykyfsy5sssltzm1adv53giczbxcs4oltvktzlgjrhahzqrm6qqjeeqdpia8coke57axt9c3qnwunzfz6xykzts5oroacrvthsgvvajwfphkbhmzco8ehfjbhg-awv651r-w-becc5f88.png)
+![GitHub Actions log of prisma migrate deploy applying the 20240802104019_alter_flag_varchar migration](https://cdn.neonapi.io/public/images/pages/blog/neon-twin-deploy-workflow/ad4nxfrspnzm74pqlz4fmqpftzykyfsy5sssltzm1adv53giczbxcs4oltvktzlgjrhahzqrm6qqjeeqdpia8coke57axt9c3qnwunzfz6xykzts5oroacrvthsgvvajwfphkbhmzco8ehfjbhg-awv651r-w-becc5f88.png)
 
 When the job completes successfully you should see the changes that have been applied to your production database.
 

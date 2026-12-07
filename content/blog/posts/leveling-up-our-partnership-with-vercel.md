@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/leveling-up-our-partnership-with-vercel/cover.jpg
-  alt: null
+  alt: 'Neon and Vercel logos on glowing purple tiles against a dark background'
 isFeatured: false
 seo:
   title: Leveling Up our Partnership with Vercel - Neon
@@ -34,7 +34,7 @@ seo:
 ---
 
 <figure class="wp-block-image size-large">
-<img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/leveling-up-our-partnership-with-vercel/neon-vercel-1-1024x576-85e2f8ad.jpg" alt="" />
+<img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/leveling-up-our-partnership-with-vercel/neon-vercel-1-1024x576-85e2f8ad.jpg" alt="Neon and Vercel logos on two glowing purple tiles, representing the Neon and Vercel partnership" />
 </figure>
 
 Since its launch last year, hundreds of thousands of developers have built apps and sites using Vercel Postgres, the serverless database powered by Neon. This has been a great partnership, helping Neon scale up to millions of databases and helping Vercel deliver on their vision of the frontend cloud.

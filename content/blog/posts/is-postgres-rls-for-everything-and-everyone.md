@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/is-postgres-rls-for-everything-and-everyone/cover.jpg
-  alt: null
+  alt: 'RLS Rules table of Read, Create, Edit and Delete permissions for Owner, Admin, Member and Guest, with a padlock'
 isFeatured: false
 seo:
   title: Is Postgres RLS for Everything and Everyone? - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/is-postgres-rls-for-everything-and-everyone/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/is-postgres-rls-for-everything-and-everyone/neon-rls-2-1024x576-da8557f6.jpg)
+![Table of RLS rules granting Read, Create, Edit and Delete by role (Owner, Admin, Member, Guest), next to a padlock](https://cdn.neonapi.io/public/images/pages/blog/is-postgres-rls-for-everything-and-everyone/neon-rls-2-1024x576-da8557f6.jpg)
 
 <Admonition type="important" title="Update: Neon RLS is now part of the Neon Data API">
 We’ve moved the functionality previously known as Neon RLS / Neon Authorize into the Neon Data API. You can [read more about the Data API here](https://neon.com/docs/data-api/get-started) and start using it in your projects today.

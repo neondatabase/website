@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-true-cost-of-slow-postgres-restores/cover.jpg
-  alt: null
+  alt: 'Road sign with a snail, a Postgres elephant badge and a dollar sign sticker, on an orange background'
 isFeatured: false
 seo:
   title: The True Cost of Slow Postgres Restores - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-true-cost-of-slow-postgres-restores/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-true-cost-of-slow-postgres-restores/neon-slow-675-1024x576-7e9a1a2c.jpg)
+![Road sign with a snail, a Postgres elephant badge and a dollar sign sticker, on an orange background](https://cdn.neonapi.io/public/images/pages/blog/the-true-cost-of-slow-postgres-restores/neon-slow-675-1024x576-7e9a1a2c.jpg)
 
 When a Postgres failure happens, the time it takes to recover can mean the difference between a relatively minor hiccup and a major business crisis. We regularly hear anecdotes from our customers on this topic, but we also wanted to gather some data—so [we surveyed 50 developers managing 1TB+ Postgres databases in production](https://neon.tech/restores-survey) to **find out how long their recovery processes take, what the biggest challenges are, and how downtime affects their business.**
 

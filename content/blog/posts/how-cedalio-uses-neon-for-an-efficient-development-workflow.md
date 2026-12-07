@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/cover.jpg
-  alt: null
+  alt: 'Four connected metal cubes engraved with the Neon logo, the Cedalio logo, a branch icon and a resize arrow'
 isFeatured: false
 seo:
   title: How Cedalio uses Neon for an efficient development workflow - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/neon-cedalio-1-1024x576-cec779f0.jpg)
+![Metal cubes linked by paths, showing the Neon and Cedalio logos with branching and scaling icons](https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/neon-cedalio-1-1024x576-cec779f0.jpg)
 
 <blockquote>
 <p><strong>We love Postgres, and for us, being able to use Postgres database branches that can be integrated with our CI/CD pipeline is a killer feature. The ability to spawn databases that can scale down to zero is also incredibly helpful. This model fits well with our one database per customer architecture.</strong></p>
@@ -42,7 +42,7 @@ seo:
 
 [Cedalio](https://cedalio.com/) (YC23) is a data platform that focuses on sustainability and transparency by leveraging AI and smart contracts. It offers a robust solution for companies needing to streamline their Environmental, Social, and Governance (ESG) reporting and data verification processes, automating the entire experience and making the data untamperable.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/cedalio-platform-1024x650-5b96e39b.png)
+![Cedalio homepage: Automate data collection for sustainability, beside an AI gathered data table of utility invoices](https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/cedalio-platform-1024x650-5b96e39b.png)
 
 ## Making sustainability information auditable by default
 

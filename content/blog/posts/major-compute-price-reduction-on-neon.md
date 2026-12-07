@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/major-compute-price-reduction-on-neon/social.jpg
-  alt: null
+  alt: 'Major compute price reduction on Neon announcement with cost charts comparing Neon, Supabase and Aurora Serverless V2'
 isFeatured: false
 seo:
   title: Major compute price reduction on Neon - Neon
@@ -283,7 +283,7 @@ In this section, we price a few real-world scenarios and compare Neon with two o
 
 **Note**: If your entry-level project needs SOC2 Compliance, the savings are extreme because [we don’t charge a high fixed fee for premium features](https://neon.com/blog/why-we-no-longer-lock-premium-features) while Supabase requires you to opt-in to their $599/month business plan.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/major-compute-price-reduction-on-neon/image-f77b6b4b.png)
+![Bar chart: SOC2 compliant entry-level workload costs $15.67/mon on Neon, $599/mon on Supabase, $16.66/mon on Aurora Serverless V2](https://cdn.neonapi.io/public/images/pages/blog/major-compute-price-reduction-on-neon/image-f77b6b4b.png)
 
 **Scenario 2. Launching a new product (1 to 4CU, 20GB, always on)**: You are a lean startup launching your new product, you want to guarantee your product is responsive. On Neon, you create a Launch Plan database with 1 to 4 CU autoscaling on Neon, vs 2 to 8 ACU on Aurora _(1 CU in Neon has similar resources to 2 ACU in Aurora)_, and XL instance on Supabase. In this case, Neon is less than 40% of the cost of Aurora, and less than 70% of Supabase.
 

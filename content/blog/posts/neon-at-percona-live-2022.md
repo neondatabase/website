@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-at-percona-live-2022/cover.jpg
-  alt: null
+  alt: 'Percona logo surrounded by abstract black and white shapes'
 isFeatured: false
 seo:
   title: Neon at Percona Live 2022 - Neon

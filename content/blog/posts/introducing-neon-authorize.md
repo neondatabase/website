@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-authorize/cover.png
-  alt: null
+  alt: 'Silver shield labeled Row-Level Security with a check mark badge on a teal and green background'
 isFeatured: false
 seo:
   title: 'Introducing Neon RLS: Simplifying Row-Level Security For Postgres - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-authorize/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-authorize/screenshot-2024-10-29-at-44318percente2percent80percentafpm-1024x571-4907ec49.png)
+![Silver shield labeled Row-Level Security with a check mark badge, illustrating Neon RLS](https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-authorize/screenshot-2024-10-29-at-44318percente2percent80percentafpm-1024x571-4907ec49.png)
 
 <Admonition type="important" title="Update: Neon RLS is now part of the Neon Data API">
 We’ve moved the functionality previously known as Neon RLS / Neon Authorize into the Neon Data API. You can [read more about the Data API here](https://neon.com/docs/data-api/get-started) and start using it in your projects today.
@@ -117,7 +117,7 @@ With access logic at the database level, your application becomes much safer. Ju
 
 Furthermore, you’ll also have access to a few utility functions such as `auth.session()` and `auth.user_id()` which will help you use the JWTs that are coming from your auth provider.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-authorize/ad4nxd92vysnm6xspmhzmqsjmw9565bsulhhucx7nvlydqeujjb7w4bqlrawrknmvfqy3g8hz08hdfkynkdwftsvcwegpquxyorswjtgiyxmqge3uv4khdcbshe3d6b7zaar9txedmmxfyy6zoszx7ivkyc5zv-ecc590e8.png)
+![Diagram: your app gets a JWT from an auth provider like Auth0 or Clerk, then Neon Postgres validates it with RLS and returns authorized data](https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-authorize/ad4nxd92vysnm6xspmhzmqsjmw9565bsulhhucx7nvlydqeujjb7w4bqlrawrknmvfqy3g8hz08hdfkynkdwftsvcwegpquxyorswjtgiyxmqge3uv4khdcbshe3d6b7zaar9txedmmxfyy6zoszx7ivkyc5zv-ecc590e8.png)
 
 Any authentication provider is automatically supported by our platform as long as it can generate JWTs and provide some URL for us to download the JWKS. Here’s an example of using the JWT in a filter:
 

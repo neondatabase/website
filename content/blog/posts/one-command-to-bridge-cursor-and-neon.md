@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/one-command-to-bridge-cursor-and-neon/cover.jpg
-  alt: null
+  alt: 'Terminal running npx neonctl init to configure the Neon MCP server, with a Neon integration enabled notice'
 isFeatured: true
 seo:
   title: One Command to Bridge Cursor and Neon - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/one-command-to-bridge-cursor-and-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/one-command-to-bridge-cursor-and-neon/neon-one-command-1-1024x576-25f153c0.jpg)
+![Terminal running npx neonctl init to configure the Neon MCP server, with a Neon integration enabled notice](https://cdn.neonapi.io/public/images/pages/blog/one-command-to-bridge-cursor-and-neon/neon-one-command-1-1024x576-25f153c0.jpg)
 
 **We’ve built a new way to connect your app to Neon right from Cursor.** You can now run a single command to set up your Neon project, configure the MCP server, and enable the Neon integration:
 

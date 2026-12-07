@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/cover.jpg
-  alt: null
+  alt: 'Speedometer with the Neon logo over a code window that configures Neon and AWS RDS Postgres connections'
 isFeatured: false
 seo:
   title: Optimize your AWS RDS Dev Environments with Neon Postgres - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/social.png
 ---
 
-<img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/neon-rds-development-67d0d70b.jpg" alt="Post image" width="1024" height="576" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/neon-rds-development-67d0d70b.jpg" alt="Speedometer with the Neon logo over a code window that configures Neon and AWS RDS Postgres connections" width="1024" height="576" />
 
 [AWS RDS for PostgreSQL](https://aws.amazon.com/rds/postgresql/) is the most widely-used hosted Postgres solution there is, so naturally we hear a lot from developers that use it. While it can be a solid offering, it’s quite lacking when it comes to developer experience, and doesn’t support modern developer workflows. We often hear of developers switching to Neon exactly for this reason, especially for their local environments.
 
@@ -110,7 +110,7 @@ With Neon, provisioning new environments is nearly instantaneous. Thanks to its 
 Speaking of workflows: [Neon integrates into your pipelines by allowing you to automatically create branches of your database for testing and development](https://neon.tech/flow). You can spin up an isolated environment that mirrors production, make your changes, and then tear it down when you’re done, all within seconds and with minimal effort. Workflow tools like GitHub Actions can be used to automate the creation and deletion of these branches, ensuring your workflow is both efficient and seamless.
 
 <figure className="wp-block-image size-large is-style-default">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/screenshot-2024-07-15-at-54850percente2percent80percentafpm-624d3923.png" alt="Post image" width="1024" height="636" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/screenshot-2024-07-15-at-54850percente2percent80percentafpm-624d3923.png" alt="Diagram: active main production branch with per-ticket development branches such as jira-456-shay, some active and some idle" width="1024" height="636" />
 <figcaption>Neon allows you to incorporate the database into existing CI/CD pipelines. Collaborating with your team is as easy as collaborating in code.</figcaption>
 </figure>
 
@@ -124,7 +124,7 @@ Speaking of workflows: [Neon integrates into your pipelines by allowing you to a
 Neon workflows are based on [database branching](https://neon.com/docs/manage/branches) — allowing you to develop and test with data that very closely mirrors your production environment. Instead of relying on synthetic datasets or dealing with the complexities of maintaining local data scripts, you can create a branch with a perfect copy of your production data. This approach ensures your local testing is more reliable and reduces the risk of encountering issues when deploying to production.
 
 <figure className="wp-block-image size-large is-style-default">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/screenshot-2024-07-15-at-55014percente2percent80percentafpm-c0c1f2f6.png" alt="Post image" width="1024" height="559" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/screenshot-2024-07-15-at-55014percente2percent80percentafpm-c0c1f2f6.png" alt="Diagram: staging, testing and dev branches created from main, all backed by the same shared storage" width="1024" height="559" />
 <figcaption>You can branch databases via copy-on-write. All branches are isolated, but they share the same storage, reducing your costs. Branches can be created and deleted immediately.</figcaption>
 </figure>
 
@@ -142,7 +142,7 @@ Neon has a straightforward, API-driven developer experience. The Neon API allows
 Perhaps this is the best part: thanks to the economics of database branching and [scale to zero](https://neon.com/blog/why-you-want-a-database-that-scales-to-zero) functionality, building with Neon is much cheaper than RDS. Even if you keep your production data in an RDS instance, **you can save nearly 40% of your monthly costs by moving your non-production databases to Neon** — all while getting a superior developer experience.
 
 <figure className="wp-block-image size-large is-style-default">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/screenshot-2024-07-15-at-55124percente2percent80percentafpm-b8f8a690.png" alt="Post image" width="1024" height="506" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/development-environments-for-aws-rds-using-neon-postgres/screenshot-2024-07-15-at-55124percente2percent80percentafpm-b8f8a690.png" alt="Screenshot of Neon compute settings: Autosuspend delay set to suspend compute after 5 minutes of inactivity" width="1024" height="506" />
 <figcaption>In Neon, databases automatically scale to zero after 5 minutes of inactivity. You only pay for compute when you’re using your databases. This is great for pre-prod environments.</figcaption>
 </figure>
 

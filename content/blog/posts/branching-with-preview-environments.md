@@ -21,7 +21,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/cover.jpg
-  alt: null
+  alt: 'Interlocking gears with the Vercel and GitHub logos on a dark background'
 isFeatured: false
 seo:
   title: >-
@@ -54,7 +54,7 @@ Thankfully, a new pattern is becoming increasingly popular: **preview environmen
 
 Rather than having a shared and fixed staging environment where all developers collaborate, you automatically provision a production-like environment for every new code change a developer wants to introduce. In other words, every pull request will have its own isolated, production-like environment.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/preview-environments-1024x576-ee4deb9b.png)
+![Diagram: three local dev environments each get their own preview environment, which all merge into production](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/preview-environments-1024x576-ee4deb9b.png)
 
 This enables developers to build new features in parallel without affecting each other. It also makes it possible to do frequent small releases, making it easier to revert changes if something goes wrong.
 
@@ -84,7 +84,7 @@ Neon is fully managed serverless Postgres. This means you don’t have to pick a
 
 To get started, go ahead and [create an account](https://neon.tech/?utm_source=devday&utm_medium=blogpost&utm_campaign=blog). Next, you will want to create a new project. Choose a Postgres version, pick the region that’s closest to where you want to deploy your app. After you create the project, you will get a connection string that you can use to connect to your database.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/301940761-1814eb55-557b-4d1c-8136-908c816dabd4-1024x576-65eb2e62.png)
+![Neon Console Create project form with Postgres version 15, database neondb and the Asia Pacific (Sydney) region selected](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/301940761-1814eb55-557b-4d1c-8136-908c816dabd4-1024x576-65eb2e62.png)
 
 <blockquote>
 <p>Neon’s architecture separates storage and compute. This makes a Neon Postgres instance stateless, which makes it possible to automatically scale compute resources up or down based on demand.  To learn more, check out <a href="https://neon.com/docs/introduction/architecture-overview?utm_source=devday&amp;utm_medium=blogpost&amp;utm_campaign=blog" target="_blank" rel="noreferrer noopener">Neon’s architecture</a>.</p>
@@ -94,7 +94,7 @@ To get started, go ahead and [create an account](https://neon.tech/?utm_source=d
 
 When you create a project in Neon, a default Postgres cluster is created with a default database called `neondb`.&nbsp; Within a project’s Postgres cluster, you can have many databases.&nbsp;
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/neons-object-hierarchy-1024x576-5d2711dd.png)
+![Diagram: a Neon project contains a default Postgres cluster (main branch) holding one or more databases](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/neons-object-hierarchy-1024x576-5d2711dd.png)
 
 This is important to know because it will help you understand how Neon’s branching feature works.
 
@@ -129,11 +129,11 @@ This query creates a new table called `elements`. The table has three columns: `
 
 You can check that the data was added by going to the “Tables” page. You will find that you have a table called `elements` with ten items.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/image-12-1024x640-60674459.png)
+![Neon Console Tables page showing the elements table on the main branch with 10 rows, from Hydrogen to Neon](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/image-12-1024x640-60674459.png)
 
 To create a branch, go to the “Branches” page, and click “New Branch”. You will then be redirected to the branch creation page.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/image-13-1024x640-160206fa.png)
+![Neon Console Create new branch page with main as the parent branch and data included up to the current point in time](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/image-13-1024x640-160206fa.png)
 
 Here, you will first need to specify the parent branch that will be copied. Right now, you only have the main branch, but you can create a branch from other branches as well.
 
@@ -145,7 +145,7 @@ You will then need to specify the data you want to include. For that, you have s
 
 Choose the main branch as the parent, pick the “**Current point in time**” option, and click “Create new branch”. You will get a new connection string that is different than the main branch. This connection string will be associated with the newly created branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/image-14-1024x640-2ce1bb63.png)
+![Neon Console dialog confirming the new branch br-tiny-wood-a5yeb23b was created, with its Postgres connection string](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/image-14-1024x640-2ce1bb63.png)
 
 If you go to the tables page, you can select the newly created branch, and you will find that it contains all of the main branch’s data.
 
@@ -171,7 +171,7 @@ Neon offers an [API](https://neon.com/docs/reference/api/get-started) that you c
    2. Creates a production deployment
    3. Deletes the old Neon preview branch, which is no longer needed
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/creating-a-branch-for-every-preview-environment-1024x576-b99cb9f4.png)
+![Diagram: a pull request creates a Neon branch and preview deployment, and merging migrates production and deletes the branch](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/creating-a-branch-for-every-preview-environment-1024x576-b99cb9f4.png)
 
 ## Seeing the flow in action
 
@@ -219,7 +219,7 @@ npm run dev
 
 This command starts a development server which will run at https://localhost:3000. You should see the following UI:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/seeing-the-flow-in-action-1024x576-66a421c6.png)
+![Demo app UI showing the first 10 chemical elements as green periodic table tiles, from Hydrogen to Neon](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/seeing-the-flow-in-action-1024x576-66a421c6.png)
 
 ### A look at the GitHub actions
 
@@ -318,7 +318,7 @@ The next step is using the Vercel CLI to build and deploy a preview that uses th
 
 Finally, we comment on the pull request with the URL of the preview deployment, which we get from the deployment step, along with a link to the Neon console for the project branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/a-look-at-the-github-actions-1024x576-26f04fa7.png)
+![GitHub pull request where the github-actions bot comments with the Vercel preview URL and a link to the Neon branch](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/a-look-at-the-github-actions-1024x576-26f04fa7.png)
 
 <blockquote>
 <p>It is a good idea to disable the automatic preview deployments that Vercel creates because they are now triggered using a GitHub action. To do that, you need to enable the “Ignored Build Step” field. Go to your Vercel project settings, select Git, and then add the following command: <code>if [ "$VERCEL_ENV" == "production" ]; then exit 1; else exit 0; fi</code>. This command causes Vercel to skip triggering a build if it’s a preview. You can learn more in this <a href="https://vercel.com/guides/how-do-i-use-the-ignored-build-step-field-on-vercel">guide</a>.</p>

@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-mindvalley-minimizes-time-to-launch-with-neon-branches/cover.jpg
-  alt: null
+  alt: 'Glowing Mindvalley logo above a purple media player card titled Transforming Efficiency on a dark background'
 isFeatured: false
 seo:
   title: How Mindvalley Minimizes Time-To-Launch With Neon Branches - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-mindvalley-minimizes-time-to-launch-with-neon-branches/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-mindvalley-minimizes-time-to-launch-with-neon-branches/neon-mindvalley-1-1024x576-5bcefab5.jpg)
+![Mindvalley logo over a purple audio player card titled Transforming Efficiency, illustrating the Mindvalley case study](https://cdn.neonapi.io/public/images/pages/blog/how-mindvalley-minimizes-time-to-launch-with-neon-branches/neon-mindvalley-1-1024x576-5bcefab5.jpg)
 
 <blockquote>
 <p><strong>“Developers already face significant delays when working on a PR—running CI tests, ensuring everything is ready for preview, it all adds up. Time to launch is crucial for us: when we tried Neon and saw that spinning up a new branch takes seconds, we were blown away”</strong> (<em>Alex Co, Head of Platform Engineering at Mindvalley)</em></p>

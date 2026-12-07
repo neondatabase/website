@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/cover.jpg
-  alt: null
+  alt: 'Row of white dominoes with purple glowing dots starting to topple on a purple and black background'
 isFeatured: false
 seo:
   title: 'Serverless Triggers: How and Why - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/neon-triggers1-1024x576-d91afb16.jpg)
+![Illustration of white dominoes toppling in a chain, representing database changes triggering serverless functions](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/neon-triggers1-1024x576-d91afb16.jpg)
 
 Neon is a true serverless database, with [connection pooling](https://neon.com/docs/connect/connection-pooling) and [automatic scaling](https://neon.com/docs/introduction/autoscaling). To add to the serverless stack, we recently [co-launched the Inngest integration with Neon](https://www.inngest.com/blog/neon-postgres-database-triggers-for-durable-functions?utm_source=neon&utm_medium=trigger-serverless-functions-blog-post), which enables you to leverage Neon’s [Logical Replication](https://neon.com/docs/guides/logical-replication-guide) to trigger Serverless functions (Vercel Functions, AWS Lambdas, Cloudflare Workers, and more) from database changes.
 
@@ -94,7 +94,7 @@ Your AI workflows immediately benefit from Inngest Function’s features.
 
 Inngest Functions are built around the concept of step.run(), a practical way to divide your AI workflows into retriable and cached steps. Without boilerplate, your AI workflows automatically recover from external failures without rerunning successful steps, saving you some costly LLM calls.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/graph-3-1024x710-540f7a8d.jpg)
+![Diagram: RAG onboarding workflow where step 2, Cannot connect to database, fails against the vector database and retries](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/graph-3-1024x710-540f7a8d.jpg)
 
 ### Scaling with multiple tools and models
 
@@ -131,13 +131,13 @@ Find a deployable open-source example of an AI-Agent built with Neon and Inngest
 
 Someone on Twitter once [famously said](https://x.com/jakubtomsu_/status/1849730611537150260):
 
-![](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/ad4nxdqljow3b0qyaf-n9jcp2jjg4twitlilpdpwkd0-ozwyhzb3svi2copugkcexoa6vmad0pkqazeiunmgxcgqx112zyac8odohzkxq11mq45rx6csrfesuvojoyznvz-yqoubxynoudoq6z1hnfbto2v-e4763b6f.png)
+![Tweet by @jakubtomsu_ saying easy, with a flowchart of input, data transformation, output, quoting name every program](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/ad4nxdqljow3b0qyaf-n9jcp2jjg4twitlilpdpwkd0-ozwyhzb3svi2copugkcexoa6vmad0pkqazeiunmgxcgqx112zyac8odohzkxq11mq45rx6csrfesuvojoyznvz-yqoubxynoudoq6z1hnfbto2v-e4763b6f.png)
 
 ETL pipelines are pretty common when it comes to building SaaS applications, whether for importing user data, processing eCommerce orders, or enriching CRM contacts with AI.
 
 ETL pipelines and other data-intensive features can now streamline their processing directly using database updates in combination with batching and throttling capabilities of Inngest:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/graph-2-1024x529-93007bf5.jpg)
+![Diagram: Neon database streams 1000 new orders via logical replication to Inngest, which cleans and enriches data in batches of 100](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/graph-2-1024x529-93007bf5.jpg)
 
 Batching similar database updates together can also be done at a granular level by leveraging Batching with keys:
 
@@ -162,7 +162,7 @@ export const processOrders = inngest.createFunction(
 
 Using Neon Server Function triggers is also a perfect fit to power regular SaaS features such as user onboarding workflows:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/graph-1-1024x549-ff5eb638.jpg)
+![Diagram: user signups in Neon trigger an Inngest onboarding workflow: send welcome email, wait 3 days, send new user tips email](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/graph-1-1024x549-ff5eb638.jpg)
 
 With a few lines of code, add the following Inngest Function to your Next.js application to power an email drip campaign onboarding your user with nice-looking Resend emails:
 
@@ -198,4 +198,4 @@ export const newUser = inngest.createFunction(
 
 You can start triggering serverless functions from your Neon database by installing the Inngest integrations in under a few minutes [with its one-click installation](https://neon.com/docs/guides/trigger-serverless-functions).
 
-![](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/ad4nxcyrl0fz7zqqn6wcd2xkof82yt6kou2wegax3abghwtupid9ieg9lyulmsz9ett3oqia5ytd2un9geyh4mfdt0khjir5es6pafm6jy8rojqv-ls4e8ny3wduloc0fujpupqp38mzumgtyha4fdpfv7jhl4-de79ff4c.png)
+![Screenshot of Inngest integrations page with the Neon card and its Connect button highlighted](https://cdn.neonapi.io/public/images/pages/blog/serverless-triggers-how-and-why/ad4nxcyrl0fz7zqqn6wcd2xkof82yt6kou2wegax3abghwtupid9ieg9lyulmsz9ett3oqia5ytd2un9geyh4mfdt0khjir5es6pafm6jy8rojqv-ls4e8ny3wduloc0fujpupqp38mzumgtyha4fdpfv7jhl4-de79ff4c.png)

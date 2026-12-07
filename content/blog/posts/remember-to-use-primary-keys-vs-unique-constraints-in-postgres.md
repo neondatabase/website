@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/remember-to-use-primary-keys-vs-unique-constraints-in-postgres/cover.jpg
-  alt: null
+  alt: 'Silver key over a USERS table with id, username and email columns, illustrating primary keys on id columns'
 isFeatured: false
 seo:
   title: Remember to use primary keys vs unique constraints in Postgres - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/remember-to-use-primary-keys-vs-unique-constraints-in-postgres/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/remember-to-use-primary-keys-vs-unique-constraints-in-postgres/neon-primary-keys-1-1024x576-fc80da04.jpg)
+![Metal key resting on a USERS table with id, username and email columns, representing a Postgres primary key](https://cdn.neonapi.io/public/images/pages/blog/remember-to-use-primary-keys-vs-unique-constraints-in-postgres/neon-primary-keys-1-1024x576-fc80da04.jpg)
 
 If you are setting up a new table in Postgres, the first line is probably going to look like this:
 

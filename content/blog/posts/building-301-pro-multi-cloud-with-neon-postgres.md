@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-301-pro-multi-cloud-with-neon-postgres/cover.jpg
-  alt: null
+  alt: 'Neon database cylinder connected to Cloudflare Workers and AWS Lambda clouds on a blue background'
 isFeatured: false
 seo:
   title: Building 301.Pro Multi-Cloud With Neon Postgres - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-301-pro-multi-cloud-with-neon-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-301-pro-multi-cloud-with-neon-postgres/neon-multi-cloud-1-c99354f2.jpg)
+![Neon database linked to Cloudflare Workers and AWS Lambda clouds, illustrating the 301.Pro multi-cloud setup](https://cdn.neonapi.io/public/images/pages/blog/building-301-pro-multi-cloud-with-neon-postgres/neon-multi-cloud-1-c99354f2.jpg)
 
 <blockquote>
 <p><strong> “AWS RDS is overly complex to set up, especially when using fine-grained user permissions. I tried Neon after talking to a few friends who had recommended it and I was able to transition our entire analytics operation from AWS RDS to Neon in about two hours. That tells you how different the UX was and the simplicity of Neon” </strong></p>
@@ -57,7 +57,7 @@ The lie of utm_source. If you have every setup utm_source in your expanded url, 
 
 Imagine using this goodness!
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-301-pro-multi-cloud-with-neon-postgres/212-ec6aa5c1.jpg)
+![Diagram: 301.Pro team rule that always adds utm_source={{referer_host}} to the query string of the final destination](https://cdn.neonapi.io/public/images/pages/blog/building-301-pro-multi-cloud-with-neon-postgres/212-ec6aa5c1.jpg)
 
 This rule as a team or campaign rule will work for every link associated and automatically change the utm_source based on the referral if there is one. When there is no Referrer – the default of social kicks in to fill in the blank! How awesome is that? By the way – we know referer is spelled wrong, but we can’t change [internet legend](https://en.wikipedia.org/wiki/HTTP_referer)!
 
@@ -65,7 +65,7 @@ Another example is geolocation-based redirects, which are one of the standout fe
 
 Another nice feature is time-sensitive rules. Think of setting up a Pro-Link to promote a webinar or online event. Before the event starts, the Pro Link directs users to a registration page, and after, it takes them straight to the recording. All while only setting up the Pro Link once, so the Pro LInk continues to be valuable after the webinar has completed.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-301-pro-multi-cloud-with-neon-postgres/36-f229ac2f.jpg)
+![Diagram: 301.Pro rule that sets the path to /webinars/playback when the click is after 11/22/2024 12:30 PM](https://cdn.neonapi.io/public/images/pages/blog/building-301-pro-multi-cloud-with-neon-postgres/36-f229ac2f.jpg)
 
 Thanks to these dynamic rules, 301.Pro isn’t just shortening links: it’s making them smarter and more efficient for your campaigns. A big piece of this is to also give you control and insights. For example, you can see detailed analytics for each click right from the 301 platform, not just a basic number. It’s what we call **Click Truth Analytics<sup>TM</sup>**.
 

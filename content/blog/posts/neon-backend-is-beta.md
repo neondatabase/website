@@ -17,7 +17,7 @@ authors:
   - bryan-clark
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-backend-is-beta/neon-backend-beta.jpg
-  alt: null
+  alt: 'Neon backend: storage, functions, AI gateway are beta, with a metal key, database and a neon deploy command box'
 isFeatured: true
 seo:
   title: 'Test out the Neon backend: Object Storage, Functions, and AI Gateway are beta - Neon'

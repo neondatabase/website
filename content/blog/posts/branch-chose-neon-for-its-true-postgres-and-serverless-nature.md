@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branch-chose-neon-for-its-true-postgres-and-serverless-nature/social.jpg
-  alt: null
+  alt: 'Case study: How Branch benefited from using Neon, with a Neon-branded dart in a bullseye'
 isFeatured: false
 seo:
   title: Branch chose Neon for its true Postgres and serverless nature - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/branch-chose-neon-for-its-true-postgres-and-serverless-nature/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/branch-chose-neon-for-its-true-postgres-and-serverless-nature/image-17-98d00a11.png)
+![Dart with the Neon logo hitting the center of a target on an orange and black background](https://cdn.neonapi.io/public/images/pages/blog/branch-chose-neon-for-its-true-postgres-and-serverless-nature/image-17-98d00a11.png)
 
 <blockquote>
 <p><em>Using Neon has meant our developers can continue to spend their time on things that meaningfully drive the business forward, instead of babysitting infrastructure.</em></p>

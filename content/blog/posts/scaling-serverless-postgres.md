@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/scaling-serverless-postgres/cover.jpg
-  alt: null
+  alt: 'Four metal wrenches of increasing size on a dark background with green and yellow shapes'
 isFeatured: false
 seo:
   title: 'Scaling serverless Postgres: How we implement autoscaling - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/scaling-serverless-postgres/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/scaling-serverless-postgres/image-8-1024x538-ae68c0f1.jpg)
+![Neon banner reading Scaling serverless Postgres: How we implement autoscaling, with metal wrenches](https://cdn.neonapi.io/public/images/pages/blog/scaling-serverless-postgres/image-8-1024x538-ae68c0f1.jpg)
 
 We’re excited to announce the release of autoscaling in Feature-Preview! This feature allows your database to accommodate varying workloads and meet your application’s demand.
 
@@ -67,7 +67,7 @@ At a very high level, Neon runs many compute endpoints, which are each individua
 
 Zooming in a little, each Postgres instance is running in its own VM<sup>1</sup> in some Kubernetes cluster, with each node in the Kubernetes cluster hosting many VMs. At its core, we implement autoscaling by allocating (and removing) CPUs and memory from each VM — there’s only a couple Postgres-specific considerations.
 
-![Setup ](https://cdn.neonapi.io/public/images/pages/blog/scaling-serverless-postgres/setup-1024x576-132ff6bc.png)
+![Diagram: autoscaler-agent on a K8s node exchanges metrics and scaling requests with vm-informant in a Postgres VM, and talks to NeonVM](https://cdn.neonapi.io/public/images/pages/blog/scaling-serverless-postgres/setup-1024x576-132ff6bc.png)
 
 ### The autoscaler-agent
 

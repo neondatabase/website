@@ -15,7 +15,7 @@ authors:
   - stas-kelvich
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/paxos/social.jpeg'
-  alt: null
+  alt: 'Neon cover titled Consensus Algorithm, with five chess pawns linked around a central checkmark'
 isFeatured: false
 seo:
   title: 'Why does Neon use Paxos instead of Raft, and what''s the difference? - Neon'
@@ -33,7 +33,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/paxos/social.jpeg'
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/paxos/image-2-a8023f75.png)
+![Five chess pawns connected in a network around a central checkmark, illustrating consensus between nodes](https://cdn.neonapi.io/public/images/pages/blog/paxos/image-2-a8023f75.png)
 
 **TLDR: Neon separates storage and compute, substituting the PostgreSQL persistency layer with a custom-made distributed storage written in** [Rust](https://www.rust-lang.org/)**. Due to this separation, some nodes don’t have persistent disks. The original [Raft paper](https://raft.github.io/raft.pdf) works only with uniform nodes, but** [Paxos](<https://en.wikipedia.org/wiki/Paxos_(computer_science)>) **variants support proposers without storage and allow the acceptors to be the only nodes that have storage. We use a Paxos-like separation of concerns and recovery procedure, Raft-like election procedure, and TLA⁺ to check our modifications.**
 
@@ -47,7 +47,7 @@ A standard way to provide high availability <sup><a href="https://neon.com/blog/
 
 Fortunately, the Postgres ecosystem has tools like [Patroni](https://patroni.readthedocs.io/en/latest/) and [Stolon](https://github.com/sorintlab/stolon) that can help with new primary selection by using stores like [etcd](https://etcd.io/), [Zookeeper](https://zookeeper.apache.org/doc/r3.9.1/index.html), or [Consul](https://developer.hashicorp.com/consul) (let’s call them consensus stores). So, while Postgres replication alone cannot solve the problem of assigning the new primary, it is possible to use a separate consensus store to maintain the `id` of the current primary node. In such a setup, we need to be sure that the state of our cluster corresponds to whatever is written into the consensus store. This is usually done by having some control agent near each Postgres instance that will promote/demote Postgres if the consensus store state has changed, as well as shut down Postgres instances after a timeout if the connectivity with the consensus store is lost. These solutions work well in practice but have a complicated setup and are prone to configuration errors. Also, to avoid false-positive failovers, the timeouts are usually quite long and can cause user-noticeable 10-30s downtime every time primaries switch.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/paxos/diagram-1-9ce0f420.jpeg)
+![Diagram: Patroni HA setup with three Postgres nodes, an etcd cluster for coordination, and HAProxy routing clients to the leader](https://cdn.neonapi.io/public/images/pages/blog/paxos/diagram-1-9ce0f420.jpeg)
 
 Can we get high-availability Postgres without the significant user-noticeable downtime and without the clunky Postgres+agent+consensus store setup? To answer this question, let’s start with a distributed systems refresher to set up some terminology and identify parts of highly available replication that Postgres replication is missing. If you are already deeply familiar with distributed systems, feel free to skip directly to the next section.
 
@@ -96,7 +96,7 @@ However, Neon distinguishes between several types of nodes, and in this post, we
 - Compute nodes run modified Postgres and don’t store any long-term data locally. Instead, a compute node reads its data from the network and writes WAL entries to the safekeeper via the Postgres replication protocol.
 - Safekeeper receives data from the compute node and writes it to disk as soon as possible. It is the primary storage for new data that is not yet replicated to S3, so we need to store it several times to account for possible node failures.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/paxos/diagram-3-ab5c58fb.jpeg)
+![Diagram: Neon WAL flow from Postgres compute to three safekeepers, then to the pageserver and object storage](https://cdn.neonapi.io/public/images/pages/blog/paxos/diagram-3-ab5c58fb.jpeg)
 
 Once we have a compute node (Postgres) replicating its data to several other nodes (safekeepers), we end up needing to solve the atomic broadcast problem with a few small quirks:
 
@@ -113,7 +113,7 @@ When a compute node starts, it connects to safekeepers via the Postgres replicat
 
 When several compute nodes simultaneously think they are read-write nodes on the same database, they all will try to secure a new term with majority votes and start replication. Imagine that one of the compute nodes secured a term and started replication. If competing compute nodes were not fast enough to generate a new term and communicate it to the safekeepers, our node may replicate some records. However, when a competing node communicates a new term to the safekeepers, they will decline any records from the previous term. So, all compute nodes will end up in a stalemate, constantly knocking out each other. In our setup, we have a control plane that eventually will resolve this situation, keeping only one compute node, which will be able to proceed without competition. So we don’t try to solve liveness with our replication protocol but want to be sure that safety is always guaranteed – even if there are competing nodes, they will not damage the data.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/paxos/diagram-2-dbeb1945.jpeg)
+![Diagram: two competing compute nodes, Compute 1 and Compute 2, both sending WAL to the same three safekeepers](https://cdn.neonapi.io/public/images/pages/blog/paxos/diagram-2-dbeb1945.jpeg)
 
 ### Safekeeper failure
 

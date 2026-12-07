@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-native-integration/cover.jpg
-  alt: null
+  alt: 'Git branch diagram with an add-banner branch off main and an Add top banner preview card by Alex'
 isFeatured: true
 seo:
   title: 'Vercel Native Integration: Create a Neon Branch Per Preview - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-native-integration/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-native-integration/neon-neon-verpercentd1percent81el-1-1024x576-6d5a002d.jpg)
+![Branch diagram showing add-banner splitting from main with a Preview card for Add top banner](https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-native-integration/neon-neon-verpercentd1percent81el-1-1024x576-6d5a002d.jpg)
 
 [To Vercel users deploying Neon via the Vercel Marketplace:](https://vercel.com/marketplace/neon) we have good news. You can now use Neon’s **Native Vercel Integration** to automatically create a database branch for each Vercel preview deployment. [Check out our docs](https://neon.com/docs/guides/vercel-native-integration-previews) for a step-by-step guide.
 
@@ -66,7 +66,7 @@ The first step is to connect your Vercel project to your Neon database in Vercel
 
 Once you have your Neon database ready, navigate to it, and click “Connect”:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-native-integration/ad4nxdwi3qvyzjatkiy5u7vyvlqb1agngh4v0lrs74j3iobw97qti9g8nsoanitmxvhueozexbgf4t9s2e1ygncwwyckxwzffmfyxxm8ltqfm6d0a7eabl3sdj8ups4kwrjf-a5-49f5871c.png)
+![Vercel Connect to a Database dialog with the Connect button highlighted for a Neon database](https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-native-integration/ad4nxdwi3qvyzjatkiy5u7vyvlqb1agngh4v0lrs74j3iobw97qti9g8nsoanitmxvhueozexbgf4t9s2e1ygncwwyckxwzffmfyxxm8ltqfm6d0a7eabl3sdj8ups4kwrjf-a5-49f5871c.png)
 
 Next,
 
@@ -75,7 +75,7 @@ Next,
   - Enable the “Required” option under “Deployments Configuration”
   - Under “Create a database branch for deployment”, select “Preview”
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-native-integration/image-20-916x1024-fc5ca85d.png)
+![Vercel configure dialog for a Neon database with the option to create a database branch for Preview deployments](https://cdn.neonapi.io/public/images/pages/blog/neon-vercel-native-integration/image-20-916x1024-fc5ca85d.png)
 
 1.
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora/cover.jpg
-  alt: null
+  alt: 'Cardboard shipping box with the Dispatch logo on a purple and black background'
 isFeatured: false
 seo:
   title: >-
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora/neon-dispatch-1-1-1024x576-d7b49904.jpg)
+![Shipping box branded with the Dispatch logo, representing the delivery platform](https://cdn.neonapi.io/public/images/pages/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora/neon-dispatch-1-1-1024x576-d7b49904.jpg)
 
 <blockquote>
 <p><strong>“Neon’s branching paradigm has been great for us. It lets us create isolated environments without having to move huge amounts of data around. This has lightened the load on our ops team, now it’s effortless to spin up entire environments.”<br></br></strong><br></br><em>Jonathan Reyes, Principal Engineer at Dispatch</em></p>
@@ -49,7 +49,7 @@ Founded in 2016, Dispatch operates in over 75 U.S. markets, providing on-demand 
 
 <figure>
 <a href="https://www.dispatchit.com/resource-categories/case-study">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora/screenshot-2024-10-14-at-121742percente2percent80percentafam-1024x602-4adce35f.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora/screenshot-2024-10-14-at-121742percente2percent80percentafam-1024x602-4adce35f.png" alt="Dispatch homepage: Last-Mile Delivery Optimized, with stats of 53k+ businesses served and 75M+ customer miles saved" />
 </a>
 <figcaption><a href="https://www.dispatchit.com/resource-categories/case-study">Explore their success stories</a></figcaption>
 </figure>

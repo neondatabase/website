@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/testing-sqlite-postgres/cover.jpg
-  alt: null
+  alt: 'Postgres SQL code window with an alert reading Error, the test failed! Code doesn''t work in SQLite'
 isFeatured: false
 seo:
   title: The Dangers of Testing in SQLite as a Postgres User - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/testing-sqlite-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/testing-sqlite-postgres/neon-dangers-sqlite-1-1024x576-2fc2bb7f.jpg)
+![Postgres SQL code window with an alert reading Error, the test failed! Code doesn't work in SQLite](https://cdn.neonapi.io/public/images/pages/blog/testing-sqlite-postgres/neon-dangers-sqlite-1-1024x576-2fc2bb7f.jpg)
 
 SQLite is genuinely an incredible piece of technology. Instead of having a list of which companies used the database, the [SQLite site](https://www.sqlite.org/mostdeployed.html) simply tells you its on every Android phone, every iPhone, in every browser, in every Mac, in every Windows machine. _“Billions and billions of copies of SQLite exist in the wild.”_
 

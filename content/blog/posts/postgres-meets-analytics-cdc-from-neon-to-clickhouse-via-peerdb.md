@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/cover.jpg
-  alt: null
+  alt: 'Neon and ClickHouse logo tiles connected through the PeerDB logo by a glowing line'
 isFeatured: false
 seo:
   title: 'Postgres Meets Analytics: CDC From Neon to ClickHouse Via PeerDB - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/neon-clickhouse-1-1024x576-bec8630e.jpg)
+![Neon and ClickHouse logos linked through PeerDB, representing CDC from Neon to ClickHouse](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/neon-clickhouse-1-1024x576-bec8630e.jpg)
 
 If you’re building a data-driven application that handles large amounts of data, you may need to balance two different types of databases: a purpose-built operational DB for your transactions, and an analytical database for large-scale data analysis. A purpose-built analytical database can handle the fast analytical processing you may need (e.g., for real-time dashboards) without burdening the transactional database, which remains optimized for quick and precise row-level operations.
 
@@ -90,7 +90,7 @@ In the Neon SQL console, create a user for PeerDB with the necessary permissions
 
 Go to your Neon project settings in the console, and enable logical replication. Also, verify the settings for `wal_level`, `max_wal_senders`, and `max_replication_slots`:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxdakeqfj6qgpf5zarnhp635vrrg6bcohedbnp5ntjo9lk6rrppydsg315jdzdi6m9pgfbdoqmtf20x6fnbwpg4jgjcmis1ovh8rabd0shq4um5gp91wzrmtilsnk5le-lgqian-6ba2tpfd1y1am3a5vw-d2552f03.png)
+![Neon Console project settings showing Logical replication is enabled for this project](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxdakeqfj6qgpf5zarnhp635vrrg6bcohedbnp5ntjo9lk6rrppydsg315jdzdi6m9pgfbdoqmtf20x6fnbwpg4jgjcmis1ovh8rabd0shq4um5gp91wzrmtilsnk5le-lgqian-6ba2tpfd1y1am3a5vw-d2552f03.png)
 
 ```sql
 SHOW wal_level; -- should be logical
@@ -102,15 +102,15 @@ SHOW max_replication_slots; -- should be 10
 
 Copy the connection string details from your Neon dashboard:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxfmnnkn8wuci9dnwbzpwisnu5oxzfg1qzghvunhxb7kywakfvlasfapcxu1urov2bsxrtjkvklw4igrhj2ylnsrdk0kicxciix8lez-1qujkps2u3f1nh4x4xtwbcxbu1dkqryw6nur6gb2zle7oou-644de4bf.png)
+![Neon project dashboard Connection Details showing PGHOST, PGDATABASE, PGUSER and PGPASSWORD parameters](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxfmnnkn8wuci9dnwbzpwisnu5oxzfg1qzghvunhxb7kywakfvlasfapcxu1urov2bsxrtjkvklw4igrhj2ylnsrdk0kicxciix8lez-1qujkps2u3f1nh4x4xtwbcxbu1dkqryw6nur6gb2zle7oou-644de4bf.png)
 
 ### Creating a Neon peer
 
 In PeerDB’s UI, create a Neon Postgres peer using the connection details. Validate and create the peer:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxfvbbtovalngjq-vfy0fonxdjkjpj1fstgjrl85mmct17gghn8df1iywtxikjamxvhnb9ep49ze7e3nibpbzj-zin0odejtde3oovd1aegrpk-sdf2acrp-o3kc5pdp5s9pk3k5nf1aa6ocufpsgj8-d0ce2bf0.png)
+![PeerDB Select data store screen with Neon highlighted under Sources and ClickHouse under Targets](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxfvbbtovalngjq-vfy0fonxdjkjpj1fstgjrl85mmct17gghn8df1iywtxikjamxvhnb9ep49ze7e3nibpbzj-zin0odejtde3oovd1aegrpk-sdf2acrp-o3kc5pdp5s9pk3k5nf1aa6ocufpsgj8-d0ce2bf0.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxcmwv9wut4hllozamllvco2wtozeair8vpzluchuwksk9k4n3pwwuw57npcnh8w2khruwuqc3a5aqyh3top2lj-auijo1wrtnyfopre-hzqonfz9et6adxncedwhy6qz6ewowgko9hagtnwfuyy4us-0dd07f24.png)
+![PeerDB Setup a Neon peer form with name neon_peer, host, port 5432, user peerdb_user and database neondb](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxcmwv9wut4hllozamllvco2wtozeair8vpzluchuwksk9k4n3pwwuw57npcnh8w2khruwuqc3a5aqyh3top2lj-auijo1wrtnyfopre-hzqonfz9et6adxncedwhy6qz6ewowgko9hagtnwfuyy4us-0dd07f24.png)
 
 ### Configuring ClickHouse (destination)
 
@@ -124,7 +124,7 @@ Via the ClickHouse SQL Console, create a database for syncing:
 CREATE DATABASE peerdb;
 ```
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxclbuix8fcvhyj-qpjpl7036yodxkuvizaqie95klwhoscjnbh3m1glpuhtvth3ijopdfqd6etk50rrq8q0dbnn1xaieiehqsxq3aqykev7ecnwzm3fgmpzjxl256aybt1qp5sawfqp7dj8ay3ipx4xol-a40c5b3d.png)
+![ClickHouse SQL Console running SQL that creates peerdb_user and grants it permissions on the peerdb database](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxclbuix8fcvhyj-qpjpl7036yodxkuvizaqie95klwhoscjnbh3m1glpuhtvth3ijopdfqd6etk50rrq8q0dbnn1xaieiehqsxq3aqykev7ecnwzm3fgmpzjxl256aybt1qp5sawfqp7dj8ay3ipx4xol-a40c5b3d.png)
 
 **Create a ClickHouse user with the necessary permissions**
 
@@ -140,7 +140,7 @@ GRANT CREATE TEMPORARY TABLE, s3 ON *.* TO peerdb_user;
 
 In PeerDB UI, configure the peer with your connection details, and click “Create” once validating the connection:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxdoxtl9rqd8xdf9xxjvoxmjp8chiaogrdrahrmkq-vhftrmjkkqlqjup-rlmytcppcjlity3fpzenak4feb6eeq7ke7bg82n4gxe1u19l6hp0hjvqxjnefvb5brdcgtu81zdzgls3qytt6fjwcpcgg-d9146f8e.png)
+![PeerDB Setup a ClickHouse peer form with name clickhouse_cloud_peer, port 9440, user peerdb_user and database peerdb](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxdoxtl9rqd8xdf9xxjvoxmjp8chiaogrdrahrmkq-vhftrmjkkqlqjup-rlmytcppcjlity3fpzenak4feb6eeq7ke7bg82n4gxe1u19l6hp0hjvqxjnefvb5brdcgtu81zdzgls3qytt6fjwcpcgg-d9146f8e.png)
 
 ### Setting up CDC from Neon to ClickHouse
 
@@ -150,7 +150,7 @@ Once you’ve configured Neon and ClickHouse in PeerDB, the data synchronization
 
 1- **Go to the Mirrors tab** in the PeerDB UI:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxeg4laskz8vuc2stdwc4snyi4j1lw1fgccgnmn3a-xf4ztsicewykwve8n5qgasx2i0hrxprrgbt6wqgvzdnivnbkle6kjlercwaffgfl-czepw0imcdidnec3hpkmqsertewzufmha6yrwwbgr54-ddeb0dc5.png)
+![PeerDB Mirrors page with arrows pointing to the Mirrors tab and the Create your first CDC mirror button](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxeg4laskz8vuc2stdwc4snyi4j1lw1fgccgnmn3a-xf4ztsicewykwve8n5qgasx2i0hrxprrgbt6wqgvzdnivnbkle6kjlercwaffgfl-czepw0imcdidnec3hpkmqsertewzufmha6yrwwbgr54-ddeb0dc5.png)
 
 2- **Create a new Mirror** and select **CDC** as the mirror type for real-time replication
 
@@ -158,13 +158,13 @@ Once you’ve configured Neon and ClickHouse in PeerDB, the data synchronization
 
 4- **Select the source and destination peers** you configured for Neon and ClickHouse
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxdmfmo1opexaguji-fuldjjyb6wrxky5dyshowcfgpqvgpr8hho5vwgqvmp7cpflbznaoyco2m0vqr3fbxblrhrhekdlonkbb4vjo1fsekg8zacfzku8idxhckxlfptdlmgzgimt3aahj-77afpd8sui-5bab11ce.png)
+![PeerDB mirror form with CDC selected, mirror name neon_to_clickhouse, source neon_peer and destination clickhouse_peer](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxdmfmo1opexaguji-fuldjjyb6wrxky5dyshowcfgpqvgpr8hho5vwgqvmp7cpflbznaoyco2m0vqr3fbxblrhrhekdlonkbb4vjo1fsekg8zacfzku8idxhckxlfptdlmgzgimt3aahj-77afpd8sui-5bab11ce.png)
 
 5- **Configure sync settings** according to the instructions [here](https://docs.peerdb.io/mirror/cdc-neon-clickhouse) (e.g., initial snapshot, publication, and replication slot names)
 
 6- **Select the Postgres tables** you want to replicate
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxfc08ctoskscruzbns7xg9phdwjnardw8wth9nwnwwbrhauvfaksevz-0o5rd0asctpd6vtqvn3rigf7g4xyfaympkd-usjq-89ijqvinhpmxj9hrsrp-0bsazdy8oz96nbvmagmdrw-dadx4lhra3vygl-32183d6b.png)
+![PeerDB Select tables to sync screen with public.events selected and its columns checked, plus a Create Mirror button](https://cdn.neonapi.io/public/images/pages/blog/postgres-meets-analytics-cdc-from-neon-to-clickhouse-via-peerdb/ad4nxfc08ctoskscruzbns7xg9phdwjnardw8wth9nwnwwbrhauvfaksevz-0o5rd0asctpd6vtqvn3rigf7g4xyfaympkd-usjq-89ijqvinhpmxj9hrsrp-0bsazdy8oz96nbvmagmdrw-dadx4lhra3vygl-32183d6b.png)
 
 **7- Validate and Create** the mirror. This will start the continuous sync between Neon and ClickHouse, ensuring real-time data updates.
 

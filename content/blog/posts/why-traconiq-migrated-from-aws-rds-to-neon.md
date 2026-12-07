@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-traconiq-migrated-from-aws-rds-to-neon/cover.jpg
-  alt: null
+  alt: 'Silver AWS coin surrounded by orange rings and falling coins, illustrating rising RDS costs'
 isFeatured: true
 seo:
   title: Why traconiq Migrated Their Multi-TB Telemetry Dataset to Neon - Neon

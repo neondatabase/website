@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://neon.com/images/social-previews/index.jpg?updated=2026-01-15
-  alt: null
+  alt: 'Neon, a Databricks company, banner reading Ship faster with application backends for teams and agents'
 isFeatured: false
 seo:
   title: Expanding our Partner Program - Neon
@@ -33,7 +33,7 @@ seo:
     https://neon.com/images/social-previews/index.jpg?updated=2026-01-15
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/expanding-our-partner-program/neon-partner-program-e7d53b29.jpg)
+![Metallic megaphone over a pink, purple and peach gradient on a dark background](https://cdn.neonapi.io/public/images/pages/blog/expanding-our-partner-program/neon-partner-program-e7d53b29.jpg)
 
 At Neon, we aspire to bring Postgres to as many developers as possible, a vision that is shared by our rapidly growing ecosystem of partners. Since the launch of our [partner program](https://neon.com/blog/partner-program), we have been fortunate to work with partners like [Vercel](https://neon.com/blog/neon-postgres-on-vercel), [Replit](https://neon.com/blog/neon-replit-integration), and others to reach hundreds of thousands of developers who are now building their applications on serverless Postgres.
 

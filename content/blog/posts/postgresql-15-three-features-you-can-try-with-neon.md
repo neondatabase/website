@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgresql-15-three-features-you-can-try-with-neon/cover.jpg
-  alt: null
+  alt: 'Gray elephant over colorful gradient shapes and geometric line drawings, marking PostgreSQL 15'
 isFeatured: false
 seo:
   title: 'PostgreSQL 15: Three features you can try with Neon - Neon'

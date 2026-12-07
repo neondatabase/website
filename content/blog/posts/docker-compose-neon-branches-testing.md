@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/docker-compose-neon-branches-testing/cover.jpg
-  alt: null
+  alt: 'Handheld game device reading Pick a path! with Neon and Docker logos on the screen, on an orange background'
 isFeatured: false
 seo:
   title: >-
@@ -38,7 +38,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/docker-compose-neon-branches-testing/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/docker-compose-neon-branches-testing/neon-beyond-docker-1024x576-f6a9953d.jpg)
+![Handheld game device reading Pick a path! with Neon and Docker logos on the screen, on an orange background](https://cdn.neonapi.io/public/images/pages/blog/docker-compose-neon-branches-testing/neon-beyond-docker-1024x576-f6a9953d.jpg)
 
 Testing applications with Postgres presents a common challenge: how do you provide each developer and CI pipeline with isolated, consistent databases to test against? [Docker Compose](https://docs.docker.com/compose/) has emerged as the standard solution, offering containerized Postgres instances that can be spun up alongside your application with a single command.
 
@@ -71,7 +71,7 @@ volumes:
   pgdata:
 ```
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/docker-compose-neon-branches-testing/ad4nxfnkexuare51nd0gslynpalejtuupfwzmjied1x0hkmmo8q9gkdtb2mp8rggztufeuivf1dq6qoowlexn8hd5frmtotbwj7fwyocjbawc67kpbuncodom-6leo-lamdxkqh-d987da26.png)
+![Terminal output: docker-compose up pulling the 14 layers of the postgres image](https://cdn.neonapi.io/public/images/pages/blog/docker-compose-neon-branches-testing/ad4nxfnkexuare51nd0gslynpalejtuupfwzmjied1x0hkmmo8q9gkdtb2mp8rggztufeuivf1dq6qoowlexn8hd5frmtotbwj7fwyocjbawc67kpbuncodom-6leo-lamdxkqh-d987da26.png)
 
 Let’s break down this Docker Compose file to understand each component:
 
@@ -85,7 +85,7 @@ Now all that’s left is to start the database. For this, you simply need to run
 docker compose up
 ```
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/docker-compose-neon-branches-testing/ad4nxeaylkp3avrfqxrf-i0-jpuuxzdshd984mrvbgq32elnsrc4-1koldn9kdnks1jykmrvx4ajdvxzepomwesxsv1pjeps-xjrtpxjse2mjvxagm9kdmlvcaqr1utcz0arx8sg-22098b72.png)
+![Screenshot of Docker Desktop Images tab showing the postgres image, tag 15, in use](https://cdn.neonapi.io/public/images/pages/blog/docker-compose-neon-branches-testing/ad4nxeaylkp3avrfqxrf-i0-jpuuxzdshd984mrvbgq32elnsrc4-1koldn9kdnks1jykmrvx4ajdvxzepomwesxsv1pjeps-xjrtpxjse2mjvxagm9kdmlvcaqr1utcz0arx8sg-22098b72.png)
 
 This launches a Postgres container with a test database ready for application testing.<br />
 

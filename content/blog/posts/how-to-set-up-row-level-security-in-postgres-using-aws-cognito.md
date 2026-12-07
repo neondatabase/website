@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-set-up-row-level-security-in-postgres-using-aws-cognito/cover.jpg
-  alt: null
+  alt: 'Login card with an AWS logo, user avatar, email and password fields and a Log In button on a purple background'
 isFeatured: false
 seo:
   title: How to Set Up Row-Level Security in Postgres Using AWS Cognito - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-set-up-row-level-security-in-postgres-using-aws-cognito/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-set-up-row-level-security-in-postgres-using-aws-cognito/neon-cognito-1024x576-04765de9.jpg)
+![AWS-branded login card with email, password and Log In button, representing Cognito sign-in for Postgres RLS](https://cdn.neonapi.io/public/images/pages/blog/how-to-set-up-row-level-security-in-postgres-using-aws-cognito/neon-cognito-1024x576-04765de9.jpg)
 
 <Admonition type="important" title="Update: Neon RLS is now part of the Neon Data API">
 We’ve moved the functionality previously known as Neon RLS / Neon Authorize into the Neon Data API. You can [read more about the Data API here](https://neon.com/docs/data-api/get-started) and start using it in your projects today.

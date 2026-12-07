@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-logging-vs-pgaudit/cover.jpg
-  alt: null
+  alt: 'Table comparing PGAudit and Postgres Logs on compliance, sensitive info and structured logs, with a Postgres elephant badge'
 isFeatured: false
 seo:
   title: The Difference Between Postgres Logging and PGAudit - Neon

@@ -17,7 +17,7 @@ authors:
   - mahmoud-abdelwahab
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/partner-program/cover.jpg'
-  alt: null
+  alt: 'Glowing Neon logo in a grid of dimmed partner logo tiles, including Hasura and Cloudflare'
 isFeatured: false
 seo:
   title: Introducing the Neon Partner Program - Neon
@@ -37,7 +37,7 @@ The first type of integration we offer is **OAuth**. This integration provides a
 
 Here is a high-level overview of how it works:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/partner-program/image-1024x803-fce995fb.png)
+![Diagram: Neon OAuth flow in five steps between your application, your API and the Neon API](https://cdn.neonapi.io/public/images/pages/blog/partner-program/image-1024x803-fce995fb.png)
 
 1. The user initiates the OAuth flow in the third-party application by clicking a button or link.
 2. An authorization URL is generated, and the user is redirected to Neon’s OAuth consent screen, where they can authorize the third-party application and grant the necessary permissions.

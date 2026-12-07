@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/cover.jpg
-  alt: null
+  alt: 'Aileen Agent architecture card listing Neon, Assistant UI, Mastra and Vercel with a Get Started button'
 isFeatured: true
 seo:
   title: How to Build a Full-Stack AI Agent - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/neon-template-1024x576-879a51ec.jpg)
+![Architecture card for the Aileen agent: Neon for Postgres, Assistant UI for chat, Mastra for orchestration, Vercel for hosting](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/neon-template-1024x576-879a51ec.jpg)
 
 **More and more teams are using Neon to power vibe coding platforms, so we decided to build one too – not as our _billion-dollar-vibe-coding-startup-side-gig_ but as a public, open-source template you can use as a starting point to learn how to build codegen agents yourself.**
 
@@ -63,7 +63,7 @@ Aileen is an AI chat app and codegen platform that ties together everything you 
 - **Scale down when idle.** Because each app uses a serverless Neon database, unused projects automatically pause, reducing resource usage to zero when you’re not building.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/image-6-1024x566-a46cd70e.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/image-6-1024x566-a46cd70e.png" alt="Screenshot of Aileen with the agent chat, versions list, Create checkpoint button and a TodoApp preview" />
 <figcaption><em>Aileen UI. Note the versions list and the Create checkpoint button</em></figcaption>
 </figure>
 
@@ -90,7 +90,7 @@ Aileen is an AI chat app and codegen platform that ties together everything you 
 You can also explore the Mastra Playground, which lists all available agents (in Aileen’s case, just one) and the tools they have registered. It’s a great debugging companion and lets you run the same agent logic locally before deploying it to Mastra Cloud.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/image-7-1024x566-c42d2525.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/image-7-1024x566-c42d2525.png" alt="Screenshot of Mastra Studio for codegen-agent, listing its Freestyle, Neon and Context7 tools" />
 <figcaption><em>Mastra Playground, with a list of all currently available tools</em></figcaption>
 </figure>
 
@@ -124,7 +124,7 @@ We can break things down into two stages: project setup (handled by the control 
 When a new project is created, the control plane coordinates a full environment setup before the agent starts coding, with source repo, database, auth, and dev server.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/image-9-1024x566-42044826.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/image-9-1024x566-42044826.png" alt="Screenshot of the Neon Console Tables view of Aileen's control-plane projects table with project and repo IDs" />
 <figcaption><em>Here’s how the control-plane, meta db Neon project looks like in the Neon console</em></figcaption>
 </figure>
 
@@ -157,7 +157,7 @@ Once setup is complete, the agent steps in to plan and execute changes. Each age
 5. **Version tracking.** Each version pairs code and data: the Git commit represents code changes, and the Neon snapshot represents the exact matching database state. This guarantees you can always roll back or branch from any version with full fidelity.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/image-10-1024x566-01bfb571.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-full-stack-ai-agent/image-10-1024x566-01bfb571.png" alt="Screenshot of the Neon Console listing Aileen's agent-generated projects with region, storage and Postgres 17" />
 <figcaption><em>Here’s how the code-generated projects look like in the Neon console</em></figcaption>
 </figure>
 

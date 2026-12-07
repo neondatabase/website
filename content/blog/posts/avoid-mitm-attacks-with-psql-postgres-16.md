@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/avoid-mitm-attacks-with-psql-postgres-16/cover.jpg
-  alt: null
+  alt: 'White security camera on a wall mount over a pink, blue and green gradient'
 isFeatured: false
 seo:
   title: MITM attacks are easier to avoid with psql (Postgres) 16 - Neon
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/avoid-mitm-attacks-with-psql-postgres-16/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/avoid-mitm-attacks-with-psql-postgres-16/neon-mitm-attacks-2-1024x576-a502e26b.jpg)
+![White security camera on a wall mount over a pink, blue and green gradient](https://cdn.neonapi.io/public/images/pages/blog/avoid-mitm-attacks-with-psql-postgres-16/neon-mitm-attacks-2-1024x576-a502e26b.jpg)
 
 The psql client accepts a new connection string option in Postgres 16: `?sslrootcert=system`. This new option makes it simpler than ever to connect a secure interactive session to your Neon database:
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/thousands-of-neon-projects-now-included-in-your-pricing-plan/cover.jpg
-  alt: null
+  alt: 'Stack of hundreds of Neon project cards numbered up to 752, the front one listing its branches, on a green background'
 isFeatured: false
 seo:
   title: Thousands of Neon projects now included in your pricing plan - Neon
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/thousands-of-neon-projects-now-included-in-your-pricing-plan/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/thousands-of-neon-projects-now-included-in-your-pricing-plan/neon-1000-projects-1-2-1-1024x576-ed02fb4b.jpg)
+![Stack of hundreds of Neon project cards numbered up to 752, the front one listing its branches, on a green background](https://cdn.neonapi.io/public/images/pages/blog/thousands-of-neon-projects-now-included-in-your-pricing-plan/neon-1000-projects-1-2-1-1024x576-ed02fb4b.jpg)
 
 <Admonition type="important" title="Plans have changed since this post">
 This post describes paid plans Neon offered in October 2024. As of November 2026, Neon's plans are Free, Launch, and Scale. Free and Launch include 100 projects, and Scale includes 1,000. Launch compute is $0.106 per CU-hour, Scale compute is $0.222 per CU-hour, and paid plans have no monthly minimum. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.

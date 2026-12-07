@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/new-mcp-server-features/cover.jpg
-  alt: null
+  alt: 'Cardboard box labeled MCP with a Neon stamp, holding cards for tools, a cursor icon and an API key'
 isFeatured: false
 seo:
   title: What’s New With MCP at Neon - Neon
@@ -56,7 +56,7 @@ We launched a reference page for the Neon MCP Server at [mcp.neon.tech](https://
 
 We built a one-click “Add to Cursor” button for our [docs](https://neon.com/docs/ai/connect-mcp-clients-to-neon#cursor) and [GitHub repo](https://github.com/neondatabase-labs/mcp-server-neon). Once installed, Cursor will route your commands through the Neon MCP Server, giving you a real-time interface to your database from the same place you write code. If you’re building workflows inside Cursor, this is the fastest way to connect.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/new-mcp-server-features/screenshot-2025-07-02-at-63954percente2percent80percentafpm-8c007fd0.png)
+![Add to Cursor button for one-click install of the Neon MCP Server](https://cdn.neonapi.io/public/images/pages/blog/new-mcp-server-features/screenshot-2025-07-02-at-63954percente2percent80percentafpm-8c007fd0.png)
 
 ### Cursor can now connect to Neon without mcp-remote
 

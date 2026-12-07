@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/azure-native-integration-ga/cover.jpg
-  alt: null
+  alt: 'Glowing launch button with the Azure logo on a blue and black background'
 isFeatured: true
 seo:
   title: Neon’s Microsoft Azure Native Integration is Generally Available - Neon

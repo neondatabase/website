@@ -39,7 +39,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/promoting-postgres-changes-1024x538-3188801a.jpg)
+![Neon banner: Promoting database changes, with a metal component labeled prod_snap_16](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/promoting-postgres-changes-1024x538-3188801a.jpg)
 
 Every developer has their own workflow for promoting database changes from development to production, but this becomes an especially tricky problem in certain applications – for example, [codegen platforms](https://neon.com/use-cases/ai-agents). In platforms like [Replit](https://replit.com/), each user may be building multiple versions of their app / running experiments in parallel while production environments can continue receiving writes while a new version is being built.
 
@@ -123,7 +123,7 @@ The setup looks like this:
 2. **Take a snapshot of `prod`.** This captures the exact data + schema state of production.
 3. **Restore the snapshot and name the restored branch `dev`.** When restoring a snapshot in Neon, you can specify the name of the new branch directly using the [restore API](https://neon.com/docs/reference/api/snapshots/restore-snapshot).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-1024x162-488f3fd9.jpeg)
+![Diagram: create 2 root branches with the same data and schema, from prod to snapshot prod_snap_x, restored as dev](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-1024x162-488f3fd9.jpeg)
 
 You now have two independent root branches:
 
@@ -139,7 +139,7 @@ From here, `prod` and `dev` share the same initial state, but they’re no longe
 3. **Point your versioning system / previews / dev environments to the short-lived branches.**
 4. **When a change is validated, apply changes back to dev.** E.g. the end-user is ready to promote a new version, or a preview passes all checks.**Neon does not directly merge branches as you’re used to in Git** ( this is intentional: merging diverged database states is not safe or well-defined in Postgres) so for this step, teams use their preferred method to apply changes back to `dev`, e.g. migration files or scripts.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-1-1024x180-aa93f012.jpeg)
+![Diagram: from dev, create child branches dev_x and dev_y, compare schema changes, then apply data and schema changes to dev](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-1-1024x180-aa93f012.jpeg)
 
 At the end of this phase, the `dev` branch represents the next production candidate.
 
@@ -154,7 +154,7 @@ Promotion is where snapshots shine – instead of merging diverged states, you r
 
 **A backup branch (`old prod`) will be created automatically after you restore.** You can keep it briefly for sanity checks, delete it immediately, or [assign a TTL](https://neon.com/docs/guides/branch-expiration) for automatic cleanup.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-2-1024x162-b494fb9b.jpeg)
+![Diagram: promote dev to prod by snapshotting both, restoring dev_snap_x to prod, then removing the backup branch](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-2-1024x162-b494fb9b.jpeg)
 
 <Admonition type="important" title="Production writes after the snapshot will be lost">
 It's important to note that restoring the dev snapshot onto prod completely replaces the production branch with the state of dev at the time the snapshot was taken. This means any production data created or modified after the production snapshot (taken at the start of this phase) will not be present after the restore.
@@ -171,7 +171,7 @@ After you’ve promoted a new version to production, the dev branch will eventua
 
 **Note: A backup branch (`old dev`) will be created automatically after you restore.** You can keep it briefly for sanity checks, delete it immediately, or [assign a TTL](https://neon.com/docs/guides/branch-expiration) for automatic cleanup.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-3-1024x162-6e9e4e93.jpeg)
+![Diagram: refresh dev by snapshotting prod as prod_snap_x, restoring it to dev, then removing the old dev backup branch](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-3-1024x162-6e9e4e93.jpeg)
 
 ### A potential phase 5: Rolling production back if needed
 
@@ -182,7 +182,7 @@ Even in the safest workflows, accidents happen. If you ever have to roll back pr
 
 Similarly as earlier, a backup branch (`old prod`) will be created automatically after you restore. You can keep it briefly for sanity checks, delete it immediately, or [assign a TTL](https://neon.com/docs/guides/branch-expiration) for automatic cleanup.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-4-1024x162-db04d29b.jpeg)
+![Diagram: roll back prod by snapshotting, restoring a snapshot to prod with the same endpoints, then removing the backup branch](https://cdn.neonapi.io/public/images/pages/blog/promoting-postgres-changes-safely-production/image-4-1024x162-db04d29b.jpeg)
 
 ## Operational Considerations
 

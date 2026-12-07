@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/cover.jpg
-  alt: null
+  alt: 'Chat flow: How many teachers are there? becomes a SELECT COUNT query, and the chatbot answers There are 10 teachers'
 isFeatured: false
 seo:
   title: Chat with Neon Postgres using natural language - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/neon-askyourdatabase-1-1024x576-d9a6acb5.jpg)
+![Chatbot turns the question How many teachers are there? into a SQL COUNT query and answers 10 teachers](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/neon-askyourdatabase-1-1024x576-d9a6acb5.jpg)
 
 Interacting with SQL databases can be challenging for non-technical team members, often requiring custom-built GUI tools. If you’re not an expert, writing SQL queries can become a barrier to accessing data—this is where AI can help.
 
@@ -54,7 +54,7 @@ For example, when asked to “List the four most popular users’ databases and 
 
 These steps are performed autonomously without additional user instructions.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/screenshot-2024-07-19-at-32528percente2percent80percentafpm-1024x844-738961b6.png)
+![AskYourDatabase chat that writes a SQL query and draws a pie chart of user database types, with MySQL at 60.9%](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/screenshot-2024-07-19-at-32528percente2percent80percentafpm-1024x844-738961b6.png)
 
 ## Who can benefit from this?
 
@@ -76,13 +76,13 @@ Instead of granting non-technical teams access to the production database, with 
 
 Once you have downloaded the AskYourDatabase app [here](https://www.askyourdatabase.com/download), all you need to do is to click on `Connect to your database`, and paste the URL of your Neon dev branch:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/screenshot-2024-07-19-at-32622percente2percent80percentafpm-1024x639-944617d3.png)
+![AskYourDatabase app new connection screen with database logos and a Connect to your database button](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/screenshot-2024-07-19-at-32622percente2percent80percentafpm-1024x639-944617d3.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/screenshot-2024-07-19-at-32631percente2percent80percentafpm-1024x639-6fc3119d.png)
+![AskYourDatabase Database Configuration dialog with a Neon connection string pasted in and a Connect button](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/screenshot-2024-07-19-at-32631percente2percent80percentafpm-1024x639-6fc3119d.png)
 
 That’s it! Once the connection is established, a new chat will open, and you can start asking your database questions.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/screenshot-2024-07-19-at-32722percente2percent80percentafpm-1024x576-30f977cd.png)
+![AskYourDatabase new chat connected to a Neon database, with the greeting Hello! How can I assist you today?](https://cdn.neonapi.io/public/images/pages/blog/chat-with-neon-postgres-using-natural-language/screenshot-2024-07-19-at-32722percente2percent80percentafpm-1024x576-30f977cd.png)
 
 ## Request your discount
 

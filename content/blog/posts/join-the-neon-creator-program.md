@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/join-the-neon-creator-program/cover.jpg
-  alt: null
+  alt: 'Neon sign reading Creators above a hanging welcome sign on a blue and purple background'
 isFeatured: false
 seo:
   title: Join the Neon Creator Program - Neon

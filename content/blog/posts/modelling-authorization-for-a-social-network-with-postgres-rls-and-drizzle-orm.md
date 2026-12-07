@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/modelling-authorization-for-a-social-network-with-postgres-rls-and-drizzle-orm/cover.jpg
-  alt: null
+  alt: 'Social media post card with a mountain photo, protected by a shield with a check mark'
 isFeatured: false
 seo:
   title: >-
@@ -38,7 +38,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/modelling-authorization-for-a-social-network-with-postgres-rls-and-drizzle-orm/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/modelling-authorization-for-a-social-network-with-postgres-rls-and-drizzle-orm/neon-nightly-backups-3-1024x576-3682b249.jpg)
+![Illustration of a social network post, Just booked my next adventure!, guarded by a check mark shield for access control](https://cdn.neonapi.io/public/images/pages/blog/modelling-authorization-for-a-social-network-with-postgres-rls-and-drizzle-orm/neon-nightly-backups-3-1024x576-3682b249.jpg)
 
 <Admonition type="important" title="Update: Neon RLS is now part of the Neon Data API">
 We’ve moved the functionality previously known as Neon RLS / Neon Authorize into the Neon Data API. You can [read more about the Data API here](https://neon.com/docs/data-api/get-started) and start using it in your projects today.

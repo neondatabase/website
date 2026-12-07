@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-as-your-platform/cover.jpg
-  alt: null
+  alt: 'Three stacked metal cubes labeled Outbox, Trigger and Worker over a purple shape'
 isFeatured: false
 seo:
   title: >-

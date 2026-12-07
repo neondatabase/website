@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-mark-your-calendars-for-march-29th-2023/cover.jpg
-  alt: null
+  alt: 'Developer Days Agenda title above black and white portraits of five Neon speakers'
 isFeatured: false
 seo:
   title: 'Neon Developer Days: Mark Your Calendars for March 29th, 2023 - Neon'
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-mark-your-calendars-for-march-29th-2023/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-mark-your-calendars-for-march-29th-2023/image-2-1-1024x576-d17abb54.jpg)
+![Neon Developer Days live event banner for March 29, 9:00 AM PT](https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-mark-your-calendars-for-march-29th-2023/image-2-1-1024x576-d17abb54.jpg)
 
 We are thrilled to announce the second edition of the [Neon Developer Days](https://devdays.neon.tech/), which will take place on **March 29th, 2023,** at 9:00 AM PT. Join us for a full day of product updates and sessions with our engineers and team.
 
@@ -53,7 +53,7 @@ We are thrilled to announce the second edition of the [Neon Developer Days](http
 - Quicker serverless Postgres connections
 - Neon Developer workflows with Vercel and GitHub Actions
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-mark-your-calendars-for-march-29th-2023/what-to-expect-during-the-event-1024x538-b9a04586.png)
+![Neon Developer Days agenda for March 29, 2023, listing talks on storage, autoscaling, AI chatbots and workflows with speakers](https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-mark-your-calendars-for-march-29th-2023/what-to-expect-during-the-event-1024x538-b9a04586.png)
 
 Join us to learn about the world of serverless Postgres and how to build better with Neon. [Register now](https://devdays.neon.tech/) and stay tuned for more updates.
 

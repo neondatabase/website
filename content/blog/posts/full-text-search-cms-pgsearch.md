@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/cover.jpg
-  alt: null
+  alt: 'Neon CMS post card with a magnifying glass highlighting the word Postgres in the text'
 isFeatured: false
 seo:
   title: Build Your Own Full-Text Search CMS with Neon and pg_search - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/neon-full-text-search-1-1024x576-511e69b4.jpg)
+![Illustration of a Neon CMS article card with a magnifying glass selecting the search term Postgres](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/neon-full-text-search-1-1024x576-511e69b4.jpg)
 
 <Admonition type="important" title="Neon’s support for pg_search has been deprecated">
 As of March 19, 2026, `pg_search` is longer available for new Neon projects. For alternatives, see [Lakebase Search](https://neon.com/docs/ai/lakebase-search).
@@ -49,7 +49,7 @@ That is what we’re going to do here, using Neon and the [pg_search](https://ne
 
 This is very simple. If you don’t already have a Neon account, sign up for one here. Then, create a new project. Call it whatever you want, but make sure you create it using AWS (`pg_search` is only currently available with AWS on Neon. Sorry, Azurers.).
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxfnv4ljafhe6esk5c9jjg0hgbxozrrszm8fcyqykbsupyes8temqvcp2xaaelpq1tk5vsw58au7fvxfas4zxe-xwawsnync4eykexuevrv8gaph1kaqjbuyqsh4gbf5cw1phpgw-46032239.png)
+![Neon Console Create project dialog: project pg-search-cms, Postgres 17, AWS provider, AWS US East 2 (Ohio) region](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxfnv4ljafhe6esk5c9jjg0hgbxozrrszm8fcyqykbsupyes8temqvcp2xaaelpq1tk5vsw58au7fvxfas4zxe-xwawsnync4eykexuevrv8gaph1kaqjbuyqsh4gbf5cw1phpgw-46032239.png)
 
 Once created, grab your connection URL as we’ll need that within our application.
 
@@ -128,7 +128,7 @@ npx prisma db push
 
 The first command generates the TypeScript client with all the type definitions based on your schema. The second creates the actual table in your Neon database (here, we’ve [seeded our database](https://github.com/argotdev/neon-cms/blob/main/prisma/seed.ts) with a few posts to start):
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxe31awbxedbepr7lcsqya15hkgd2picl94iumjxrbdehrkkhpkvs0qq-7v79opf07zbm6agkgixdrfa3c7zddbdibq2jkd1ctmkyecpq3stgy-1f0pigk7af-obogjonogsirpq-30961bd2.png)
+![Neon Tables view of the seeded posts table with 4 rows showing id, title, slug, body and tags columns](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxe31awbxedbepr7lcsqya15hkgd2picl94iumjxrbdehrkkhpkvs0qq-7v79opf07zbm6agkgixdrfa3c7zddbdibq2jkd1ctmkyecpq3stgy-1f0pigk7af-obogjonogsirpq-30961bd2.png)
 
 You can import and use the Prisma client anywhere in your application. We’ll use it within a [lib/db.ts](https://github.com/argotdev/neon-cms/blob/main/lib/db.ts) file to set up our database connection:
 
@@ -356,39 +356,39 @@ npm run dev
 
 Then start using it. First, we’ll just go through the basics CRUD operations in the CMS. Showing our posts:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxc8-ub9q0boekabgppemx-y508pxmmjxb92t2xnnliplbrt7m6osggs4hxjlschuaq7us1yuy004-scgb8l52erdxyjts2g-com5jj-esaxmnvgbgpelvhfzyhnk2ghwucs-e3ef5dbe.png)
+![Neon CMS Posts page at localhost:3000/posts listing four seeded posts with tags and a New Post button](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxc8-ub9q0boekabgppemx-y508pxmmjxb92t2xnnliplbrt7m6osggs4hxjlschuaq7us1yuy004-scgb8l52erdxyjts2g-com5jj-esaxmnvgbgpelvhfzyhnk2ghwucs-e3ef5dbe.png)
 
 Creating a new post:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxd4edfdwzbkor6ldlz15kamrdaqcnuhsiwdvtnjplaa6li6vw2aqiy7nkkt92cufa1z6tc9zfqh9vwa2ns3ubiqa9lh9ywhliuiuaeirrkwty3pgquixndh1uatbm3jvs05n-1998eaf9.png)
+![Neon CMS New Post form with title, slug, content and tags (neon, cms) filled in and a Create Post button](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxd4edfdwzbkor6ldlz15kamrdaqcnuhsiwdvtnjplaa6li6vw2aqiy7nkkt92cufa1z6tc9zfqh9vwa2ns3ubiqa9lh9ywhliuiuaeirrkwty3pgquixndh1uatbm3jvs05n-1998eaf9.png)
 
 Displaying a post:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxeppjldzznqcxixp1xz-fdrgogeepgjlxuzkhvlildtvakqw1vnafyh-0fkgrluexybgchxxgpkayj8waft3sihtmu7f5ph52jx29ugzqeanqdvec86qlkczlwcgtf-bkog-d6f3737a.png)
+![Neon CMS post detail page for This is a new post, with neon and cms tags and Edit and Delete buttons](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxeppjldzznqcxixp1xz-fdrgogeepgjlxuzkhvlildtvakqw1vnafyh-0fkgrluexybgchxxgpkayj8waft3sihtmu7f5ph52jx29ugzqeanqdvec86qlkczlwcgtf-bkog-d6f3737a.png)
 
 Editing a post:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxcyqhrzjbfch6fawfrwr3s2faobbfekbnqwfbu37xwvpflme6nmxkqeftbmjjqt-8v4lqghl3mnejkdosrl9t-hdudyba-7jlxkzeqyqze8horf87thnxfds04t3cwmvdkdow-e2eb411d.png)
+![Neon CMS Edit Post form with the content changed to This is a new post in my new CMS, edited and an Update Post button](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxcyqhrzjbfch6fawfrwr3s2faobbfekbnqwfbu37xwvpflme6nmxkqeftbmjjqt-8v4lqghl3mnejkdosrl9t-hdudyba-7jlxkzeqyqze8horf87thnxfds04t3cwmvdkdow-e2eb411d.png)
 
 And deleting a post:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxfphqxjw0kfctpdw03gjlzuzhft9fhge6zzqd8bikldxv7rye1n4besnkpj22dlv4kubc-7cb9mwppphdofa-g3gg7jmao5a42228alyfbdwcp3ug5mzdmqx4i-2ci6qdpwg-566648a9.png)
+![Neon CMS browser confirm dialog asking Are you sure you want to delete this post? with Cancel and OK buttons](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxfphqxjw0kfctpdw03gjlzuzhft9fhge6zzqd8bikldxv7rye1n4besnkpj22dlv4kubc-7cb9mwppphdofa-g3gg7jmao5a42228alyfbdwcp3ug5mzdmqx4i-2ci6qdpwg-566648a9.png)
 
 A fully functioning CMS! But what we really want is search. If we head to the search page, we can search for some of our articles. Let’s try searching for ‘postgres’:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxcrgg6kiics7hh7tebkzrrc6mylkigqqxiiqikznhxyiilhainbtg4krfzepiwefwiimjc2ipnvqimx1htpxbqmnozqtsvz9rngf5b3demuazodmyjdzdiwgu5txjvxpdhn2fla-e4761c03.png)
+![Search Posts page: query postgres returns Getting Started with Neon Postgres and PostgreSQL Performance Tuning for Serverless](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxcrgg6kiics7hh7tebkzrrc6mylkigqqxiiqikznhxyiilhainbtg4krfzepiwefwiimjc2ipnvqimx1htpxbqmnozqtsvz9rngf5b3demuazodmyjdzdiwgu5txjvxpdhn2fla-e4761c03.png)
 
 We get two matches, the post with “Postgres” in the title, but also the one with “PostgreSQL” in the title. Our search is smart enough to recognize that “postgres” and “PostgreSQL” are related terms, thanks to BM25’s partial matching capabilities.
 
 What about if we drop the ‘t’?
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxfgq7xzh2khkv-utgz8eearnq3x5kiwm79knbboscm0gshzmzm-khqlxdba9njadmkjo6djllweo1obu8af6a10wkleqrrp61qi0dfkgzolppwr08iuv7efwo1dohfrspqsopviw-8735c0c0.png)
+![Search Posts page: the misspelled query posgres still returns both Postgres and PostgreSQL posts through fuzzy matching](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxfgq7xzh2khkv-utgz8eearnq3x5kiwm79knbboscm0gshzmzm-khqlxdba9njadmkjo6djllweo1obu8af6a10wkleqrrp61qi0dfkgzolppwr08iuv7efwo1dohfrspqsopviw-8735c0c0.png)
 
 Our search still works because the fuzzy matching strategy kicks in when the exact BM25 search fails. With a Levenshtein distance of 1, “posgres” matches “postgres” by recognizing the single missing character. This typo tolerance is crucial for real-world usage, where users might misspell technical terms or type quickly. The scores are slightly lower than exact matches, but the results are still ranked by relevance, ensuring users find what they’re looking for even with imperfect queries.
 
 What about a phrase, like “neon postgres”?
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxenmpaergutjctdbrqmk3-ua1lvgblggsf5pbcaznlhtqnj7kju6awmumpd8krkbqslk-dwdibu6ak1movtuqjrh6mvqb2ae5b7yzczykrd29g-5qxtuivfydtcfiau6obe0mjdtw-4735319e.png)
+![Search Posts page: the phrase query neon postgres returns Getting Started with Neon Postgres and the PostgreSQL tuning post](https://cdn.neonapi.io/public/images/pages/blog/full-text-search-cms-pgsearch/ad4nxenmpaergutjctdbrqmk3-ua1lvgblggsf5pbcaznlhtqnj7kju6awmumpd8krkbqslk-dwdibu6ak1movtuqjrh6mvqb2ae5b7yzczykrd29g-5qxtuivfydtcfiau6obe0mjdtw-4735319e.png)
 
 Yep, still works. This time, it’s using the phrase search strategy since we have multiple words. The search finds documents where “neon” and “postgres” appear near each other, with the slop parameter allowing them to be up to 2 positions apart.
 

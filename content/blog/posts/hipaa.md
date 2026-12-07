@@ -16,7 +16,7 @@ authors:
   - busra-demir
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/hipaa/cover.jpg'
-  alt: null
+  alt: 'Glowing caduceus medical symbol on a blue and black background'
 isFeatured: true
 seo:
   title: Neon is HIPAA Compliant - Neon
@@ -32,7 +32,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/hipaa/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/hipaa/neon-hipaa-1024x576-f3b56a41.jpg)
+![Caduceus medical symbol on blue shapes, representing Neon's HIPAA compliance](https://cdn.neonapi.io/public/images/pages/blog/hipaa/neon-hipaa-1024x576-f3b56a41.jpg)
 
 Neon has completed its HIPAA compliance audit, adding to our [security achievements](https://neon.tech/security): SOC 2 Type 2, ISO 27001, ISO 27701, GDPR, and CCPA. If your company needs a HIPAA-compliant database, Neon can now securely store Protected Health Information (PHI).
 

@@ -47,7 +47,7 @@ Each Neon project includes a single Postgres instance that contains a `neondb` d
 
 To create a project, visit the [Neon console](https://console.neon.tech/app/projects). If it’s your first time visiting the console you should be prompted to create a new project as shown. If you already have a project you’d like to use, select it from the [projects list](https://console.neon.tech/app/projects).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/create-project-1024x595-1e65d318.png)
+![Neon Console Create project form with the project name keycloak-and-neon and the US West (Oregon) region](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/create-project-1024x595-1e65d318.png)
 
 Create the Keycloak database by visiting the [SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor) section of your project, and running the following query:
 
@@ -95,7 +95,7 @@ Set the following parameters for the deployment:
 
 Click the **Deploy** button and you’ll be directed to a screen where you can monitor the status of your deployment.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/koyeb-deploy-1024x578-f5f4ef84.png)
+![Koyeb deployment page for the Keycloak service, showing the deployment in the Starting state](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/koyeb-deploy-1024x578-f5f4ef84.png)
 
 Scroll down to the bottom of this page and wait for the logs to print a line stating that Keycloak has started. It will resemble the following example:
 
@@ -113,7 +113,7 @@ The `master` realm will be selected by default. Use the dropdown in the top left
 
 Once the realm is created you can see a sample user named `alice`, and a client named `nextjs-application` within the **Users** and **Clients** sections.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/kc-users-1024x573-d1a821ac.png)
+![Keycloak admin console Users list in the quickstart realm, showing the sample user alice](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/kc-users-1024x573-d1a821ac.png)
 
 By querying some tables, you can confirm that Keycloak is using your Neon Postgres database. For example:
 
@@ -122,7 +122,7 @@ By querying some tables, you can confirm that Keycloak is using your Neon Postgr
 
 The user named `alice` defined in the sample realm JSON should be listed in the output.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/user-alice-in-output-1024x553-5fcd469d.png)
+![Neon SQL Editor running SELECT * from user_entity on the keycloak database, returning the alice user](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/user-alice-in-output-1024x553-5fcd469d.png)
 
 ## Connecting a Next.js Application to Keycloak
 
@@ -144,7 +144,7 @@ Edit the `.env.local` file so that the hostname of the `KEYCLOAK_ISSUER` points 
 
 Click the **Sign In** button in the top right corner to initiate the OAuth-based login flow using Keycloak. You can sign in using the username `alice` and password `alice`. Once logged in you can visit the different pages in the application and view the user’s session data.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/next-auth-logged-in-1-1024x573-2f11c6d0.png)
+![Next.js app Client Side Rendering Usage page showing session data for the signed-in user Alice Liddel](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/next-auth-logged-in-1-1024x573-2f11c6d0.png)
 
 ## Conclusion and Next Steps
 

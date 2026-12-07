@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/what-is-a-serverless-database/cover.jpg
-  alt: null
+  alt: 'Metal cloud shape holding a row of server racks on a dark background'
 isFeatured: false
 seo:
   title: What is a Serverless Database? - Neon
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/what-is-a-serverless-database/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-is-a-serverless-database/image-3778bdbf.png)
+![Three Neon team members at the Neon Serverless Postgres booth at All Things Open 2023](https://cdn.neonapi.io/public/images/pages/blog/what-is-a-serverless-database/image-3778bdbf.png)
 
 We recently sponsored [All Things Open 2023](https://2023.allthingsopen.org/), and a consistent question that people asked at the stand was, “What is Serverless?”. Proof that knowledge distributes unevenly across the Internet. Given that AWS Lambda launched in 2014, some might be surprised that this question is still being asked. I guess it is hard to make a collective leap from serverless functions to serverless databases.
 
@@ -49,7 +49,7 @@ This was the big early win for cloud computing, near-instantaneous access to sca
 
 When I first adopted AWS EC2 in 2007 and ran Postgres on it, we provisioned an M50 server in production. Why? Well, why not? We had no clue what the offered load would be in our startup. We soon discovered that this server was barely running at 10% load, even at our busiest times. We eventually scaled down to an M20 server, reducing our overall bill by 50%. We also realized that turning off the developer EC2 instances when they weren’t working could result in similar reductions in cost. Bingo, crontab jobs also reduced our development costs by around 50% as well.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/what-is-a-serverless-database/uji80em-bjnaxemyhrize1lcceplfr720niy5lfde5jvjdpwx2m1vbdlxkeplhjnxayd-krulsafgq-1poijcbmcbmygyhgv02pwqkr43su-lgoozxx1szjjqytpnvya6cgxiurdbmmss2cg4hiue-aae3c4f0.png)
+![Chart: serverless capacity bars rising and falling over time to follow a fluctuating red load curve](https://cdn.neonapi.io/public/images/pages/blog/what-is-a-serverless-database/uji80em-bjnaxemyhrize1lcceplfr720niy5lfde5jvjdpwx2m1vbdlxkeplhjnxayd-krulsafgq-1poijcbmcbmygyhgv02pwqkr43su-lgoozxx1szjjqytpnvya6cgxiurdbmmss2cg4hiue-aae3c4f0.png)
 
 These were crude approximations, and we were a startup that scrutinized our costs closely. Now, imagine you are a large development organization like a bank, with global development happening in New York, London, and Tokyo. How do they both offer flexibility to their teams to control their own budgets and yet continue to maintain local autonomy? It’s hard; those teams are focused on delivering value, not saving money.
 

@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-hidden-ops-layer-of-agent-platforms/cover.jpg
-  alt: null
+  alt: 'Stacked glass folders labeled Ops Layer and Anything on a blue background'
 isFeatured: true
 seo:
   title: The Hidden Ops Layer of Agent Platforms - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-hidden-ops-layer-of-agent-platforms/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-hidden-ops-layer-of-agent-platforms/neon-hidden-layer-1024x576-3495f78c.jpg)
+![Stacked glass folders labeled Ops Layer and Anything on a blue background](https://cdn.neonapi.io/public/images/pages/blog/the-hidden-ops-layer-of-agent-platforms/neon-hidden-layer-1024x576-3495f78c.jpg)
 
 <Admonition type="tip" title="Agent Builders x Neon">
 This post was created in collaboration with [Anything](https://www.createanything.com/) as part of our Agent Builders series, where agent platform teams share how they built, scaled, and refined their systems.

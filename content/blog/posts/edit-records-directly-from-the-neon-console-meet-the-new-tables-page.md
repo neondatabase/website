@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/cover.jpg
-  alt: null
+  alt: 'Neon Console Actors table with a first_name cell being edited, and a Drizzle stylus over it'
 isFeatured: false
 seo:
   title: 'Edit records directly from the Neon console: meet the new Tables page - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/neon-edit-tables-1-1-1024x576-2ea841cd.jpg)
+![Neon Console Actors table with a first_name cell being edited, and a Drizzle stylus over it](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/neon-edit-tables-1-1-1024x576-2ea841cd.jpg)
 
 A few weeks ago, we shipped a cool new feature in our console. In the past, the only way for Neon users to work with their data was via SQL queries; now, **you can modify your data in an intuitive and visual way directly from the Tables page, powered by Drizzle Studio.**
 
@@ -55,23 +55,23 @@ If you want to give it a spin:
 
 After making your changes, you can simply save them, and they’re immediately reflected in the console – and in your dataset _for that particular branch_. Changes won’t be reflected on the main branch, unless you modify your data there as well.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85035percente2percent80percentafam-1024x410-765e2102.png)
+![Screenshot of the Neon Console Tables page: editing the last_name cell of a row in the actor table like a spreadsheet](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85035percente2percent80percentafam-1024x410-765e2102.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85035percente2percent80percentafam-1-1024x410-7e5f57e0.png)
+![Screenshot of the Neon Console Tables page showing the actor table with a last_name cell selected for editing](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85035percente2percent80percentafam-1-1024x410-7e5f57e0.png)
 
 ## Adding filters and browsing data
 
 If you have a large table and are looking for a particular record, you can also use Filters vs writing a SQL query. For example, here I’m looking for somebody whose first name is Grace:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85124percente2percent80percentafam-1024x355-94016582.png)
+![Screenshot of the Neon Console Tables page: a first_name equals GRACE filter on the actor table, saved as View 1](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85124percente2percent80percentafam-1024x355-94016582.png)
 
 After you’ve added a filter, your search will be saved as a view so you can easily come back to it later (see `View 1` up there).
 
 You can add as many filters as needed, download data, and browse records using the pagination widget. Unnecessary columns can also be hidden for a more focused view.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85200percente2percent80percentafam-1024x355-4aad85bb.png)
+![Screenshot of the Neon Console Tables page: Toggle columns menu hiding last_update and film_actors in View 1](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85200percente2percent80percentafam-1024x355-4aad85bb.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85220percente2percent80percentafam-1024x355-8a14ff75.png)
+![Screenshot of the Neon Console Tables page: two filters, first_name GRACE and last_name MOSTEL, with last_update hidden](https://cdn.neonapi.io/public/images/pages/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page/screenshot-2024-06-14-at-85220percente2percent80percentafam-1024x355-8a14ff75.png)
 
 ## Remember: changes only affect your current branch
 

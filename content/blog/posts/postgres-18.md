@@ -16,7 +16,7 @@ authors:
   - bryan-clark
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/postgres-18/cover.jpg'
-  alt: null
+  alt: 'Large brushed-metal number 18 over purple cloud shapes on a dark background, marking Postgres 18'
 isFeatured: true
 seo:
   title: 'Postgres 18 Is Out: Try it on Neon - Neon'
@@ -32,7 +32,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/postgres-18/social.png'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-18/neon-postgress-18-1-1024x576-bf6c52ad.jpg)
+![Large brushed-metal number 18 over purple cloud shapes, announcing Postgres 18 on Neon](https://cdn.neonapi.io/public/images/pages/blog/postgres-18/neon-postgress-18-1-1024x576-bf6c52ad.jpg)
 
 [Postgres 18 just shipped](https://www.postgresql.org/about/news/postgresql-18-released-3142/), and as always, it’s available in preview on Neon right away. [You can try it right now on Neon’s Free plan](https://console.neon.tech/signup), no credit card or setup required.
 

@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/endform-wants-to-scale-your-playwright-end-to-end-tests/cover.jpg
-  alt: null
+  alt: 'Playwright theater masks above a terminal running npx endform test: 176 passed, 0 failed, all tests ran in 37s'
 isFeatured: false
 seo:
   title: Endform Wants to Scale your Playwright End-to-end Tests - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/endform-wants-to-scale-your-playwright-end-to-end-tests/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/endform-wants-to-scale-your-playwright-end-to-end-tests/neon-endform-1-1024x576-281ccc0f.jpg)
+![Playwright theater masks above a terminal running npx endform test: 176 passed, 0 failed, all tests ran in 37s](https://cdn.neonapi.io/public/images/pages/blog/endform-wants-to-scale-your-playwright-end-to-end-tests/neon-endform-1-1024x576-281ccc0f.jpg)
 
 <blockquote>
 <p><strong>“Every tech choice we make is about staying lightweight and scalable. Neon fits that perfectly: we can spin up real Postgres databases in CI, in seconds, with zero hassle.” </strong><em>(Oliver Stenbom, co-founder of <a href="https://endform.dev/">Endform</a>)</em></p>
@@ -47,7 +47,7 @@ Before starting Endform, [Oliver](https://www.linkedin.com/in/oliverstenbom/) sp
 
 <figure>
 <a href="https://endform.dev">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/endform-wants-to-scale-your-playwright-end-to-end-tests/screen-recording-2025-05-06-at-35451percente2percent80percentafpm-1bd56462.gif" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/endform-wants-to-scale-your-playwright-end-to-end-tests/screen-recording-2025-05-06-at-35451percente2percent80percentafpm-1bd56462.gif" alt="Animated GIF: terminal running npx endform test reports 176 passed, 0 flaking, 0 failed, all tests ran in 37s" />
 <figcaption>Source endform.dev</figcaption>
 </a>
 </figure>

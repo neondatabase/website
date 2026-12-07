@@ -20,7 +20,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/cover.png
-  alt: null
+  alt: 'Clerk logo above the text Build a secure project management platform on a dark background'
 isFeatured: false
 seo:
   title: >-
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/screenshot-2025-02-21-at-41311percente2percent80percentafpm-1024x530-f71ee7ee.png)
+![Clerk banner reading Build a secure project management platform](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/screenshot-2025-02-21-at-41311percente2percent80percentafpm-1024x530-f71ee7ee.png)
 
 _This article was first published [in the Clerk blog](https://clerk.com/blog/build-secure-project-management-nextjs#setting-up-the-database)._
 
@@ -96,14 +96,14 @@ npm run dev
 
 Open your browser and navigate to the URL displayed in the terminal to access Kozi. At the bottom right of the screen, you should see Clerk is running in keyless mode. Click the button to claim your keys and associate this instance to your Clerk account. If you don’t have an account, you’ll be prompted to create one.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-1024x663-bce6424a.png)
+![Kozi landing page on localhost with an arrow pointing to the Clerk keyless mode popup and Claim application button](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-1024x663-bce6424a.png)
 
 You are now ready to start building out the core functionality of Kozi!
 
 ## Setting up the database
 To store structured data, you’ll be using a serverless instance of Postgress provided by [Neon](https://neon.tech/home). Start by [creating a Free Neon account](https://console.neon.tech/signup) if you don’t have one. Create a new database and copy the connection string as shown below.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-1-1024x663-654e22b3.png)
+![Screenshot of the Neon Console: Your database is live dialog showing a Postgres connection string and Copy code button](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-1-1024x663-654e22b3.png)
 
 Create a new file in your local project named `.env.local` and paste the following snippet, replacing the placeholder for your specific Neon database connection string.
 
@@ -172,7 +172,7 @@ npx prisma db push
 
 If you open the database in the Neon console and navigate to the Tables menu item, you should see the `projects` and `tasks` tables shown.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-2-1024x663-f61a9e90.png)
+![Screenshot of the Neon Console Tables page showing the Project and Task tables created by Prisma](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-2-1024x663-f61a9e90.png)
 
 Finally, since it is not best practice to use the Prisma client in any client-side components, you’ll want a file to store interfaces so that TypeScript can recognize the structure of your objects when passing them between components.
 
@@ -336,7 +336,7 @@ Open the application in your browser and test out the changes by navigating to t
 ## Working with tasks
 At the core of every project is a list of tasks, so now we’ll configure the ability to create and work with tasks in the default Inbox list. Several components will be used to provide the following application structure. The following image shows how these components will be used:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-3-1024x666-eacfd5ff.png)
+![Kozi Inbox UI annotated with its components: Sidebar.tsx, TaskList.tsx, TaskCard.tsx and CreateTaskInput.tsx](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-a-secure-project-management-platform-with-next-js-clerk-and-neon/image-3-1024x666-eacfd5ff.png)
 
 These are all client components so they will need corresponding server actions so they can interact with the database securely. Create the `src/app/app/actions.ts` file and paste in the following code:
 

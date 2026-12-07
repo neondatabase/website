@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/cover.png
-  alt: null
+  alt: 'Two chrome wrenches over orange and red shapes on a dark dotted background'
 isFeatured: false
 seo:
   title: How posix_spawn & close_range "fixed" cold starts - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/image-38-1024x576-5bf2825d.png)
+![Two chrome wrenches over orange and red shapes, illustrating a fix for Neon cold start latency](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/image-38-1024x576-5bf2825d.png)
 
 Last November, we had several outages and have since directed much of our engineering efforts towards improving stability. During this phase, cold start latency regressed, but the root cause and magnitude were not immediately apparent to us. We made the call to continue working on stability and revisit the latency issue later.
 
@@ -84,9 +84,9 @@ After shipping the above change, our DRAM capacity problems vanished, as expecte
 
 In reality, this change regressed latencies of cold starts and first-query-after-200s-idle dramatically. With the dashboard and observability infrastructure we have built since then, it’s trivial to see, but we did not realize the magnitude of the problem at the time. (Note the logarithmic scale of the Y axis)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-ugnc-fd67093b.png)
+![Chart: basebackup p0.99 latency on a log scale climbing from about 500 ms to over 2 s after the walredo change](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-ugnc-fd67093b.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-ugpn-606b640c.png)
+![Chart: getpage@lsn p0.999 latency on a log scale rising from about 10 ms to 50 to 100 ms, with spikes near 500 ms](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-ugpn-606b640c.png)
 
 ## Discovery
 
@@ -96,7 +96,7 @@ The curious case with that customer was that their compute was used often enough
 
 In the past, we had seen such issues with cold starts, i.e., after scaling a compute to zero. Cold starts [involve many Neon components](https://neon.com/blog/cold-starts-just-got-hot), so, it is tempting to discount any problems in that area. But this case was unambiguously a Pageserver problem. Inspecting the project’s Pageserver-side logs revealed that the last message before the slow query was the `walredo` quiescing. We didn’t log walredo launches at the time, but, there was a metric for `walredo` process launch latency. It had existed for several weeks, but no alerts had been defined on it. The magnitude of the problem was immediately clear, as the histogram’s buckets weren’t even able to properly capture the majority of observations:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-ufhe-f26de0ca.png)
+![Heatmap: walredo spawn latency raw data, with most observations in the 1 s and +Inf buckets](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-ufhe-f26de0ca.png)
 
 ## The Root Cause
 
@@ -140,9 +140,9 @@ We decided to go with option 2. A minor annoyance was that our target glibc vers
 
 Here are the two core latency metrics for the Pageserver fleet during the week where we deployed our fix. We observed latency reductions in cold starts (`basebackup`) from mean ~2s and p99 ~10 seconds to the low hundreds of milliseconds. (Note the logarithmic scale!)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-uftl-251edba7.png)
+![Chart: basebackup p0.99 latency drops from 2 to 5 s to about 100 to 200 ms after the fix is deployed (log scale)](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-uftl-251edba7.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-ufvd-1-9370efcb.png)
+![Chart: getpage@lsn p0.999 latency drops from 10 to 20 ms to about 4 ms after the fix is deployed (log scale)](https://cdn.neonapi.io/public/images/pages/blog/posix_spawn-close_range-fixed-cold-starts/scr-20240215-ufvd-1-9370efcb.png)
 
 ## _Why_ Is It Faster, Though?
 

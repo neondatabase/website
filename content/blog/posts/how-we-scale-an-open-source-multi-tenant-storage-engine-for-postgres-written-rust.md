@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/cover.png
-  alt: null
+  alt: 'Stack of gray toy bricks connected by dotted lines to three single bricks, illustrating storage sharding'
 isFeatured: false
 seo:
   title: >-
@@ -42,7 +42,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/image-26-1024x576-e55a71d1.png)
+![Large stack of toy bricks linked by dotted lines to three separate bricks, representing sharded Neon storage](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/image-26-1024x576-e55a71d1.png)
 
 We separated storage and compute with the vision of scaling Postgres in the cloud. The compute part runs on VMs and pods, autoscales on-demand and streams Postgres Write-Ahead-Log (WAL) records to the storage engine. The storage part saves the database’s historical data in a Rust-based, multi-tenant engine named Pageserver.
 
@@ -78,7 +78,7 @@ A tenant in Neon terms holds the data of a Postgres instance. When you create a 
 
 In the diagram below, we show the example of a Pageserver with 2 tenants. The area of the rectangles represents the amount of data a tenant has. The bigger the surface area, the larger the dataset. Also, for simplicity, we assume that each tenant has exactly one table.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-1-1024x267-941aadc5.jpg)
+![Diagram: Postgres sends GetPage@LSN to one Pageserver holding a large tenant-1 and a smaller tenant-2, which returns pages](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-1-1024x267-941aadc5.jpg)
 
 Postgres relations, such as tables or indexes, comprise a contiguous range of 8kiB blocks identified by a block number. Storage sharding divides the block number by a _stripe size_ and hashes it to select a pseudorandom Pageserver to store that stripe.
 
@@ -86,11 +86,11 @@ In practice, a table smaller than the stripe size will be stored on a single Pag
 
 In the diagram below, the striped area represents blocks that fit the storage sharding stripe size. Tenant 2 fits the stripe size, while Tenant 1, doesn’t.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-2-1024x267-81d541a2.jpg)
+![Diagram: Pageserver with tenant-1 partly striped and tenant-2 fully striped, showing which blocks fit the stripe size](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-2-1024x267-81d541a2.jpg)
 
 In this case, the blocks of tenant-1 will live in multiple shards. Below is an illustration of how the sharded Pageserver would look like:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-3-1024x392-8f009bf8.jpg)
+![Diagram: Postgres sends GetPage@LSN to two Pageservers, with tenant-1 split across both and tenant-2 on the first](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-3-1024x392-8f009bf8.jpg)
 
 Currently, the default stripe size is 256MiB, and this cannot be changed once a tenant is split into multiple shards. As we experiment with performance, this default stripe size is likely to decrease in order to provide a smoother distribution of I/O across Pageservers.
 
@@ -102,14 +102,14 @@ For read queries, Postgres sends a page request to the Pageserver using GetPage@
 
 Below is an illustration of read and write operations, colored respectively in red and green.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-4-1024x239-273e0fd0.jpg)
+![Diagram: Postgres writes WAL to Safekeepers, which stream WAL to Pageservers; reads use GetPage@LSN to Pageservers](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-4-1024x239-273e0fd0.jpg)
 
 With storage sharding implemented, there were two major changes to the read and write paths:
 
 1. **Shard subscription to the Safekeepers:** Currently, all shards subscribe to the Safekeeper to download WAL content. They then filter it down to the pages relevant to their shard.
 2. **Routing Pageserver requests to the right shard**: For read queries, Postgres knows which page lives on which Pageserver via hashing based on the block number and the sharding configuration. Therefore, the read queries are processed without an additional proxy.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-5-1024x239-de4135dd.jpg)
+![Diagram: Safekeepers send WAL to shard-1 and shard-2, and Postgres routes GetPage@LSN reads directly to shard-1](https://cdn.neonapi.io/public/images/pages/blog/how-we-scale-an-open-source-multi-tenant-storage-engine-for-postgres-written-rust/diagram-5-1024x239-de4135dd.jpg)
 
 ## What’s next?
 

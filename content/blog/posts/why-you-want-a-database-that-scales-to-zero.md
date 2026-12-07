@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-you-want-a-database-that-scales-to-zero/cover.jpg
-  alt: null
+  alt: 'Silver number zero with two arrows pointing inward on an orange and yellow background'
 isFeatured: false
 seo:
   title: Why You Want a Database That Scales to Zero - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-you-want-a-database-that-scales-to-zero/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/why-you-want-a-database-that-scales-to-zero/neon-scales-to-zero-1-1024x576-d60f6983.jpg)
+![Metal zero with arrows pointing in toward it, illustrating a database that scales to zero](https://cdn.neonapi.io/public/images/pages/blog/why-you-want-a-database-that-scales-to-zero/neon-scales-to-zero-1-1024x576-d60f6983.jpg)
 
 **Scale to zero is the Neon feature where you can say: “When my database is idle for X seconds, shut it off so I’m not paying for it, but wake it up when I need it again.” This is possible because Neon separates compute and storage: we shut off compute, storage stays safe and sound in S3. Recently, we’ve heard people say “_Prod DB’s never idle, so scale to zero isn’t for real work._” That’s just silly, let’s talk about why.**..
 

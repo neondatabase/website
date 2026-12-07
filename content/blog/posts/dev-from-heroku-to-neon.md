@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/dev-from-heroku-to-neon/cover.jpg
-  alt: null
+  alt: 'Folder with DEV and Neon logo stickers holding cards of SQL code and a microphone icon on a blue background'
 isFeatured: true
 seo:
   title: 'From Heroku to Neon: The dev.to Story - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/dev-from-heroku-to-neon/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/dev-from-heroku-to-neon/neon-from-heroku-1-1024x576-0a79df39.jpg)
+![Folder with DEV and Neon logo stickers holding cards of SQL code and a microphone icon on a blue background](https://cdn.neonapi.io/public/images/pages/blog/dev-from-heroku-to-neon/neon-from-heroku-1-1024x576-0a79df39.jpg)
 
 <blockquote>
 <p><strong>“We didn’t just want a better Postgres database, we wanted a partner who shared our focus on developers. With Neon, we finally have a setup that scales with our platform and our values.” </strong>(Peter Frank, <a href="https://dev.to/">DEV</a> Co-Founder)</p>

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/cover.jpg
-  alt: null
+  alt: 'Metal staircase with steps labeled Step 1, Step 2 and Step 3, topped by the Neon logo, on a purple and black background'
 isFeatured: true
 seo:
   title: A Simple 3-Step Process to Migrate from Supabase Auth to Neon Auth - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/neon-supabase-migration-1-1024x576-28d69a58.jpg)
+![Metal staircase with steps labeled Step 1, Step 2 and Step 3, topped by the Neon logo, on a purple and black background](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/neon-supabase-migration-1-1024x576-28d69a58.jpg)
 
 [Neon Auth](https://neon.com/docs/guides/neon-auth) allows you to integrate authentication with your Postgres database, eliminating the traditional complexity of keeping user data in sync. With Neon Auth, your user profiles are exposed in a standard Neon Postgres table, giving you the simplicity of a managed auth solution while maintaining complete data ownership. You can reference user data in your application queries with simple JOINs and build out complex user-based applications with simple logic.
 
@@ -63,7 +63,7 @@ SELECT * FROM ufn_get_user_emails_and_passwords();
 
 You should end up with a table of all your users and their encrypted passwords:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxckogzvrrsc79zli8egnpx265srtotmrg0zdcdcbxbdjktrjguwreuop17tlxlpg790ymzp9utyaxrw6-wzowcwh6b7rbm9t-gyhbkxa2mys06nvfyyuzhlv1rqjcznglydgtolq-fa31d4ce.png)
+![SQL Editor with a plpgsql function that returns Supabase user emails and bcrypt encrypted passwords, shown in the results table](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxckogzvrrsc79zli8egnpx265srtotmrg0zdcdcbxbdjktrjguwreuop17tlxlpg790ymzp9utyaxrw6-wzowcwh6b7rbm9t-gyhbkxa2mys06nvfyyuzhlv1rqjcznglydgtolq-fa31d4ce.png)
 
 The encrypted passwords are in [Modular Crypt Format](https://passlib.readthedocs.io/en/stable/lib/passlib.hash.bcrypt.html#format-algorithm) and will look something like this:
 
@@ -90,11 +90,11 @@ Export that table as either CSV, markdown, or JSON. Here, we’re using a CSV.
 
 Head to your project in Neon, then to Auth in the left-hand menu. Then select “Setup Stack Auth”:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxe1korqi2d7ae7tl3tt2jop23qwykzobbphzdhtayudx3zogikvfwrx5phhnejgsmbdyrd0hvpq-rkthvx1r19wrp0rk3iycbconlgkjofefg-jhqvmnmjb7h1axkzkq4poxdq-951fd811.png)
+![Screenshot of the Neon Console: Auth page with the Stack Auth Quick start option and the Setup Stack Auth button](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxe1korqi2d7ae7tl3tt2jop23qwykzobbphzdhtayudx3zogikvfwrx5phhnejgsmbdyrd0hvpq-rkthvx1r19wrp0rk3iycbconlgkjofefg-jhqvmnmjb7h1axkzkq4poxdq-951fd811.png)
 
 Unsurprisingly, this will set up Stack Auth. Grab your env variables from the next screen:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxfoze2er-9fqvob1oknallsrworeugrsd-hfpijhqeauylm9ywpwvu970qkmqa6li26kivr-59fqphribeeba0qheniiu0zdwcokkjkzrkhmemo02hq5f-jpd6i9qrbu6sxd4-6c65da40.png)
+![Screenshot of the Neon Console: Update environment variables step with Stack Auth keys and DATABASE_URL for .env.local](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxfoze2er-9fqvob1oknallsrworeugrsd-hfpijhqeauylm9ywpwvu970qkmqa6li26kivr-59fqphribeeba0qheniiu0zdwcokkjkzrkhmemo02hq5f-jpd6i9qrbu6sxd4-6c65da40.png)
 
 Congrats, that is all you need to do to set up Neon Auth!
 
@@ -263,11 +263,11 @@ When it is complete, all your users will be in Neon Auth and ready to use. You w
 The `users_sync table` is a view into your user data, but it’s not the source of truth. It’s managed by Neon Auth and should be treated as read-only—avoid making direct modifications to this table.
 </Admonition>
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxdzg36xkif8ogyc5m6k9at3g-tzkl2arm-qewtg2xwjsjugwxwdrr80cors1kurf3jmw9diqcokhkna0d611fueuhkbkge8wetlev4tmmyogjgulf22ywrqzqqul01go2o2o4f4-787cff10.png)
+![Screenshot of the Neon Console: Tables view of the neon_auth.users_sync table listing the imported users and their emails](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxdzg36xkif8ogyc5m6k9at3g-tzkl2arm-qewtg2xwjsjugwxwdrr80cors1kurf3jmw9diqcokhkna0d611fueuhkbkge8wetlev4tmmyogjgulf22ywrqzqqul01go2o2o4f4-787cff10.png)
 
 We can quickly check using the [Neon Auth – Next.js Template App](https://github.com/neondatabase-labs/neon-auth-nextjs-template). Add your environment variables from Step 2 to that app, and you can sign in as a user (if you know their password):
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxfzghikzt168ofqfsqzm7deb3l5xvo3lyhohmamke2wdxx27up0akdrah92yehbhgamszersbizbszyn48hqt-32xk9hsf8lkpkcc7-633fkljcnrbycyegqv-jvpvywgy-gg3g-0de1085a.gif)
+![Animated GIF: Sign in to your account page of the Next.js template app with GitHub, Google and email sign-in options](https://cdn.neonapi.io/public/images/pages/blog/supabase-auth-neon-auth/ad4nxfzghikzt168ofqfsqzm7deb3l5xvo3lyhohmamke2wdxx27up0akdrah92yehbhgamszersbizbszyn48hqt-32xk9hsf8lkpkcc7-633fkljcnrbycyegqv-jvpvywgy-gg3g-0de1085a.gif)
 
 That’s all there is to it. Calling it a three-step process is overkill. It’s really only two and a half steps at most.
 

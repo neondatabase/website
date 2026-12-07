@@ -15,7 +15,7 @@ authors:
   - david-gomes
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/sql-frontend/cover.jpg'
-  alt: null
+  alt: 'Stacked tiles with a React atom icon, an API icon and a database icon, linked by a line on a purple background'
 isFeatured: false
 seo:
   title: Is "SQL from the frontend” viable? - Neon
@@ -31,7 +31,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/sql-frontend/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/sql-frontend/neon-sql-from-frontend-1-1024x576-8da32a0d.jpg)
+![Illustration of stacked layers for frontend, API and database, with a line linking the frontend directly to the database](https://cdn.neonapi.io/public/images/pages/blog/sql-frontend/neon-sql-from-frontend-1-1024x576-8da32a0d.jpg)
 
 I’ve worked on apps with a “SQL from the client” architecture and the development velocity was simply superb. At the same time, it comes with a lot of challenges in terms of security and scalability. So, what’s the deal? Is it viable or not?
 

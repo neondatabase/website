@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/cover.jpg
-  alt: null
+  alt: 'Chart of working set size versus HLL window duration, lighter new workload then heavy old workload, beside a database icon'
 isFeatured: true
 seo:
   title: Dynamically estimating and scaling Postgres’ working set size - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-2-1024x576-fc58a6e2.jpg)
+![Chart of working set size versus HLL window duration, lighter new workload then heavy old workload, beside a database icon](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-2-1024x576-fc58a6e2.jpg)
 
 [With the announcement that Neon’s autoscaling feature is GA](https://neon.com/blog/neon-autoscaling-is-generally-available), we wanted to take the opportunity to dive into the implementation of a recent improvement we made: Scaling to match your workload’s working set size. This can provide _extraordinary_ speed-ups for real-world workloads, but it’s a complex problem with no single “right” answer.
 
@@ -65,7 +65,7 @@ In order to automatically scale to fit the working set in memory, we first need 
 Nowadays, the typical way one measures the approximate size of a set is with HyperLogLog (HLL) – a probabilistic algorithm to estimate the cardinality of a set to a high degree of accuracy with comparatively little memory.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-3-1024x423-63e613af.jpg" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-3-1024x423-63e613af.jpg" alt="Diagram: HyperLogLog hashes apple, uses the first bits to pick register 1 and updates it from the rest of the hash" />
 <figcaption><em>Example of updating the HyperLogLog registers after hashing an element.</em><br></br><br></br></figcaption>
 </figure>
 
@@ -100,7 +100,7 @@ At this point, we knew we’d want a selection of different sliding windows but 
 One assumption that helped was that we knew we only cared about the number of distinct pages accessed between a prior time and _now_ – rather than arbitrary windows in the past.<br />So, a key insight: Just replace the bits in your typical HyperLogLog with timestamps! Then, when we look for the observed working set size since time _T_, we count the number of leading zero “bits” by looking for the first timestamp after _T_.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-2-1-1024x423-ced22c4e.jpg" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-2-1-1024x423-ced22c4e.jpg" alt="Diagram: time-bounded HyperLogLog, where registers hold timestamps and hashing apple sets one register to 03:00" />
 <figcaption><em>Example of updating registers based on timestamps. Instead of setting the bit in the register to “1”, we update the timestamp to the current time, for the first non-zero bit in the remainder of the hash.</em><br></br><br></br></figcaption>
 </figure>
 
@@ -112,7 +112,7 @@ Doing this gives us a way to estimate the number of distinct pages accessed sinc
 
 We now come to our second key insight: At any given moment, we can observe how the working set size changes as we increase the size of the window we use. Remember how stable workloads come to a plateau? In order to handle varying workloads, instead of looking for a plateau, we should actually look for the _end_ of a plateau – i.e. the point in the past where looking further back causes the observed working set size to _increase sharply_.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-3-1-1024x543-a48a11c2.jpg)
+![Chart: working set size plateaus for the lighter new workload, then jumps near 18 minutes when the window reaches the old heavy workload](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-3-1-1024x543-a48a11c2.jpg)
 
 This occurs, for example, when there was a heavy workload that recently ended – if the HLL window includes that previous workload, the size estimate will be much larger. So conversely, if _as you increase the window_, you’ll see a sudden jump once it extends far enough into the past to include the previous workload.
 
@@ -124,9 +124,9 @@ Then, we have a concern at the other end: How do we prevent thrashing on bursty 
 
 Here, we can just start our search with some offset, and then increase the window size until we find a sharp increase in the working set size or get to the end of 1 hour. This means we’ll wait for that initial offset duration until we allow scaling down when the working set size dramatically decreases.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-4-1-1024x519-20772013.jpg)
+![Chart: for a bursty workload, the search starts at a 5 minute offset and extends the window across the heavy workload plateau](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-4-1-1024x519-20772013.jpg)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-5-1-1024x519-0329341a.jpg)
+![Chart: after a heavy workload ends, the 5 minute offset finds the sharp jump just past it, so the estimate drops to the lighter workload](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-5-1-1024x519-0329341a.jpg)
 
 There’s no single “right” answer for how long to wait to downscale (doing it too quickly causes bursty workloads to remain slow; doing it too slow incurs extra compute costs) – we picked 5 minutes to match the default suspend timeout.
 
@@ -174,7 +174,7 @@ All in all, this ends up pretty simple. However, as most simple heuristics do, i
 
 To close the loop and _autoscale_ based on the estimated working set size, there’s one last piece to consider.<br />In short: We should scale based on the _projected_ size so that when a workload first starts, we only have to add the data to the cache once – otherwise, we risk reacting slowly and causing unnecessary cache evictions.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-6-1024x521-181c94ef.jpg)
+![Chart: projected working set size extrapolated slightly above the current growth of a lighter workload before it plateaus](https://cdn.neonapi.io/public/images/pages/blog/dynamically-estimating-and-scaling-postgres-working-set-size/neon-dynamically-estimate-6-1024x521-181c94ef.jpg)
 
 The way we currently do this is by looking at the minute-to-minute increases in working set size as window duration increases and projecting upwards. Because we fetch the HLL values every 20 seconds, we only project a fraction of a minute – both to reduce overhead, and because projecting further can cause oscillation under bursty workloads. (The “why” on that is left as an exercise for the reader 😉)
 

@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-locks-neon-atlas/cover.jpg
-  alt: null
+  alt: 'Metal padlock with the Atlas logo, an ERROR: relation users is locked message and a pg_stat_activity query'
 isFeatured: false
 seo:
   title: Navigating PostgreSQL Locks with Neon and Atlas - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-locks-neon-atlas/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-locks-neon-atlas/neon-postgresql-lock-1-1024x576-6a363329.jpg)
+![Atlas padlock with a relation users is locked error and a SELECT on pg_stat_activity for waiting queries](https://cdn.neonapi.io/public/images/pages/blog/postgres-locks-neon-atlas/neon-postgresql-lock-1-1024x576-6a363329.jpg)
 
 As applications evolve, making changes to your database schema is inevitable, whether you’re adding indexes to keep performance up with a growing user base or adding new features to an existing product. Most of the time, these schema migrations will go smoothly, but if you’re not careful, updating your schema can potentially lead to major outages.
 
@@ -319,7 +319,7 @@ ALTER TABLE "gigantic_user_table" ADD CONSTRAINT "email" UNIQUE ("email");
 
 I then committed my changes and created the pull request. As expected, GitHub Actions triggers our workflow, installing Atlas and running the `migrate lint` command. Having detected a potential locking issue, Atlas comments on our PR:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-locks-neon-atlas/ad4nxdp7iclirbmss75xha6hnhz7rxmyeupzzywha0tp8hegbotntahdkgcfrav8a7wqjwvc3etm83vlsggykqj1fdnudnkgj816h0jwj4-nxsg4lfpb1folsusfukymw6pzziu-45034725.png)
+![GitHub Actions comment with atlas migrate lint results warning that a UNIQUE constraint acquires an ACCESS EXCLUSIVE lock](https://cdn.neonapi.io/public/images/pages/blog/postgres-locks-neon-atlas/ad4nxdp7iclirbmss75xha6hnhz7rxmyeupzzywha0tp8hegbotntahdkgcfrav8a7wqjwvc3etm83vlsggykqj1fdnudnkgj816h0jwj4-nxsg4lfpb1folsusfukymw6pzziu-45034725.png)
 
 Next, `neondatabase/create-branch-action` kicks in to create a database branch from our production database. This branch is an _exact replica_ which means it is also just as _gigantic_! This makes our simulation of how long the migration is going to take very realistic.
 

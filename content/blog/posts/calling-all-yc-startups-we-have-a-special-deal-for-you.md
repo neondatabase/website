@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/calling-all-yc-startups-we-have-a-special-deal-for-you/cover.jpg
-  alt: null
+  alt: 'Coupon reading 100k off for the first year with Y Combinator and Neon Postgres stamps'
 isFeatured: false
 seo:
   title: 'Calling all YC startups: we have a special deal for you - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/calling-all-yc-startups-we-have-a-special-deal-for-you/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/calling-all-yc-startups-we-have-a-special-deal-for-you/neon-yc-startups-1024x576-8807df5a.jpg)
+![Neon coupon for Y Combinator startups: 100k off for the first year, with a Neon Postgres stamp](https://cdn.neonapi.io/public/images/pages/blog/calling-all-yc-startups-we-have-a-special-deal-for-you/neon-yc-startups-1024x576-8807df5a.jpg)
 
 YC startups: we know the grind (customer obsession, rapid iterations, the need to scale _with tight budgets_) so we’re rolling out a special deal for you.
 

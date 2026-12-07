@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/track-schema-changes-automatically-in-your-pull-requests/cover.jpg
-  alt: null
+  alt: 'Neon Schema Diff card comparing main and dev branches, with removed and added schema lines and a Merge pull request button'
 isFeatured: false
 seo:
   title: Track Schema Changes Automatically in Your Pull Requests - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/track-schema-changes-automatically-in-your-pull-requests/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/track-schema-changes-automatically-in-your-pull-requests/neon-schema-diff-2-1024x576-5085491c.jpg)
+![Neon Schema Diff card comparing main and dev branches, with removed and added schema lines and a Merge pull request button](https://cdn.neonapi.io/public/images/pages/blog/track-schema-changes-automatically-in-your-pull-requests/neon-schema-diff-2-1024x576-5085491c.jpg)
 
 **We just launched the Schema Diff GitHub Action, a tool that simplifies schema migrations by automatically tracking schema changes as a comment in your pull requests. [Check out our docs](https://neon.com/docs/guides/branching-github-actions#schema-diff-action) for step-by-step instructions to get started.**
 
@@ -46,7 +46,7 @@ This is a common workflow for Neon users, so we introduced our [Schema Diff](htt
 This tool allows developers to easily identify differences between the schemas of two Neon branches via Neon Console or the Neon CLI, whether they’re preparing a schema migration or simply tracking updates across environments:
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/track-schema-changes-automatically-in-your-pull-requests/screenshot-2024-11-28-at-85731percente2percent80percentafam-1024x317-dc5afb57.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/track-schema-changes-automatically-in-your-pull-requests/screenshot-2024-11-28-at-85731percente2percent80percentafam-1024x317-dc5afb57.png" alt="Screenshot of Neon Console Schema Diff: main vs dev/alex, where dev/alex adds a description column to a table" />
 <figcaption><em>To open this view in the console, navigate to the Branches page > Open the detailed view for the branch whose schema you want to inspect > Find the COMPARE TO PARENT block > Click on Open schema diff</em></figcaption>
 </figure>
 
@@ -62,7 +62,7 @@ Once installed, the Schema Diff GitHub Action automatically runs schema comparis
 
 The comment (which stays updated) allows you to quickly identify differences in database structure, such as added, modified, or deleted schema elements. Take a look at an example in our [GitHub repository](https://github.com/neondatabase/schema-diff-action/blob/main/docs/pr_comment.md).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/track-schema-changes-automatically-in-your-pull-requests/screenshot-2024-11-28-at-90308percente2percent80percentafam-1024x723-5e30bcc8.png)
+![GitHub PR comment titled Neon Schema Diff summary, showing a SQL diff that adds a deleted_at column on a preview branch](https://cdn.neonapi.io/public/images/pages/blog/track-schema-changes-automatically-in-your-pull-requests/screenshot-2024-11-28-at-90308percente2percent80percentafam-1024x723-5e30bcc8.png)
 
 ## How schema migrations look like with Neon branches and GitHub Actions
 

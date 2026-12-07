@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-so-many-projects-in-the-neon-free-plan/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/why-so-many-projects-in-the-neon-free-plan/neon-free-plan-1024x538-5a61aafc.jpg)
+![Neon cover with a dissolving file folder and the title Why so many projects in Neon Free Plan?](https://cdn.neonapi.io/public/images/pages/blog/why-so-many-projects-in-the-neon-free-plan/neon-free-plan-1024x538-5a61aafc.jpg)
 
 Over the past few weeks, you might’ve noticed something in our [changelog](https://neon.com/docs/changelog): we’ve been steadily increasing the number of projects included in Neon’s Free Plan.
 

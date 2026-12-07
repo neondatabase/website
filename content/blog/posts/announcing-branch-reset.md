@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/cover.jpg
-  alt: null
+  alt: 'Notebook sketch of dev and main branches, with an arrow pulling the latest changes from main into dev'
 isFeatured: false
 seo:
   title: Announcing Branch Reset - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/neon-database-branch-reset1-1024x576-22acba36.jpg)
+![Hand-drawn dev and main branch lines in a notebook, with a dashed arrow resetting dev from main](https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/neon-database-branch-reset1-1024x576-22acba36.jpg)
 
 One of the benefits of Neon’s serverless architecture, which sets it apart from other Postgres providers, is its database branching capabilities.
 
@@ -48,7 +48,7 @@ Imagine you’re working on a new feature in a development branch of your databa
 
 Branch reset functions much like a \`git reset –hard parent\` in traditional Git workflows. It allows you to seamlessly update your development branch with the latest schema and data from the main branch. This ensures that your work remains compatible with the most recent changes made by your team.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/image-4-1024x600-d909f0fd.png)
+![Diagram: after Tom merges schema changes into main, Jerry's branch uses branch reset to pull them before his own changes](https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/image-4-1024x600-d909f0fd.png)
 
 Here’s how it works in practice.
 

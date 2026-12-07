@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-reduce-postgres-compute-costs-as-you-scale/cover.jpg
-  alt: null
+  alt: 'Silver dollar coin between two arrows pointing inward on a green and blue background'
 isFeatured: false
 seo:
   title: How to reduce Postgres compute costs as you scale - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-reduce-postgres-compute-costs-as-you-scale/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-reduce-postgres-compute-costs-as-you-scale/neon-reduce-costs-1024x576-3ebecbd5.jpg)
+![Silver dollar coin with arrows pointing inward, representing lower Postgres compute costs](https://cdn.neonapi.io/public/images/pages/blog/how-to-reduce-postgres-compute-costs-as-you-scale/neon-reduce-costs-1024x576-3ebecbd5.jpg)
 
 **Reducing cloud costs is on everyone’s mind. While storage prices continue to drop, fewer innovations have been made to reduce compute costs, even though compute typically consumes a larger chunk of the bill. That’s why we’ve built [Neon](https://console.neon.tech/signup) with scale to zero and autoscaling, so that teams only pay for the compute resources they actually use without compromising performance or requiring annoying resizes, downtimes, or manual work.**
 

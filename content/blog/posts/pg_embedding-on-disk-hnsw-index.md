@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/pg_embedding-on-disk-hnsw-index/cover.jpg
-  alt: null
+  alt: 'Glowing green sphere with swirling texture beside small connected nodes on a dark green background'
 isFeatured: false
 seo:
   title: On-disk HNSW index for Postgres with pg_embedding - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/pg_embedding-on-disk-hnsw-index/cover.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/pg_embedding-on-disk-hnsw-index/neon-on-disk-hnsw-index2x-1024x576-5a527d05.jpg)
+![Glowing green sphere with a swirling texture beside small connected nodes, illustrating an on-disk HNSW index](https://cdn.neonapi.io/public/images/pages/blog/pg_embedding-on-disk-hnsw-index/neon-on-disk-hnsw-index2x-1024x576-5a527d05.jpg)
 
 <Admonition type="important" title="Use pgvector instead of pg_embedding">
 Neon stopped developing pg_embedding in 2023, and it's no longer one of Neon's [supported extensions](/docs/extensions/pg-extensions). Use [pgvector](/docs/extensions/pgvector) for vector search, or [Lakebase Search](/docs/ai/lakebase-search-get-started), a set of Postgres extensions for vector, BM25, and hybrid search in Lakebase Postgres.
@@ -122,7 +122,7 @@ Furthermore, Neon supports [regional read replicas](https://neon.com/docs/introd
 
 Since vector similarity search is a read-heavy workload, you can leverage read replicas to offload reads from your read-write compute instance to a dedicated read-only compute instance when building AI and LLM applications.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/pg_embedding-on-disk-hnsw-index/image-1024x453-0eadc1ea.png)
+![Diagram: Neon read-write and read-only computes sharing one storage layer of pageserver, safekeepers and object storage](https://cdn.neonapi.io/public/images/pages/blog/pg_embedding-on-disk-hnsw-index/image-1024x453-0eadc1ea.png)
 
 Finally, you can experience reduced query latencies by using the [Neon serverless driver](https://www.npmjs.com/package/@neondatabase/serverless), which makes it possible to achieve [sub-10ms Postgres queries when querying from Edge functions](https://neon.com/blog/sub-10ms-postgres-queries-for-vercel-edge-functions).
 

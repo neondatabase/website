@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/cover.jpg
-  alt: null
+  alt: 'Neon and Bunnyshell logos joined by a plus sign on a dark background with teal and blue shapes'
 isFeatured: false
 seo:
   title: Bringing Postgres to Bunnyshell with Neon - Neon
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/neon-bunnyshell-1024x538-df99fad7.png)
+![Neon and Bunnyshell logos above the title Bringing Postgres to Bunnyshell with Neon](https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/neon-bunnyshell-1024x538-df99fad7.png)
 
 Bunnyshell is a cloud-first developer platform that enables teams to effortlessly create on-demand environments for development, as well as ephemeral environments for staging and QA. Their platform enables engineering teams to focus on building core product features rather than spend time maintaining local environments and infrastructure.
 
@@ -41,7 +41,7 @@ The Bunnyshell team recently shipped a [Neon connector](https://documentation.bu
 
 The fact that the Postgres databases are already populated with the data you need for your environment and the near-instant provisioning time made Neon the top choice for short-lived environments, which get created often.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/books-with-neon-1024x583-ddf92815.gif)
+![Animated GIF: Bunnyshell environment Books with Neon with backend and frontend components, showing the Neon connector setup](https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/books-with-neon-1024x583-ddf92815.gif)
 
 ## Why Bunnyshell chose Neon
 

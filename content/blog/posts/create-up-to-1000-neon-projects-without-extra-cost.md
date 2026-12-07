@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/create-up-to-1000-neon-projects-without-extra-cost/cover.jpg
-  alt: null
+  alt: 'Metal filing drawer with the Neon logo, packed with project cards listing branches'
 isFeatured: false
 seo:
   title: 'Create up to 1,000 Neon projects without extra cost - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/create-up-to-1000-neon-projects-without-extra-cost/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/create-up-to-1000-neon-projects-without-extra-cost/neon-1000-projects-1-1024x576-e2f9d4d1.jpg)
+![Filing drawer with the Neon logo holding many project cards, illustrating up to 1,000 projects](https://cdn.neonapi.io/public/images/pages/blog/create-up-to-1000-neon-projects-without-extra-cost/neon-1000-projects-1-1024x576-e2f9d4d1.jpg)
 
 At Neon, we are committed to listening to our customers and partners, and constantly striving to improve our services based on your feedback. That’s why we’re excited to announce a significant improvement to our [partnership program](https://neon.tech/partners): **partners can now create up to 1,000 projects without cost** as part of their partnership agreement.
 

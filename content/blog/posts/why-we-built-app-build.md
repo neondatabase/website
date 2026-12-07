@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-we-built-app-build/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/why-we-built-app-build/neon-why-appbuild-1024x576-08ad9f14.jpg)
+![Web app page with a file tree peeling back from it and a Built with app.build footer](https://cdn.neonapi.io/public/images/pages/blog/why-we-built-app-build/neon-why-appbuild-1024x576-08ad9f14.jpg)
 
 <Admonition type="comingSoon" title="app.build is evolving into something new">
 Since publishing this post, we’ve shifted focus. The managed version of app.build has been discontinued, but the source code is available - if you’re also building an agent, you can still explore the app.build [agent](https://github.com/appdotbuild/agent) and [platform](https://github.com/appdotbuild/platform) code for reference and implementation examples. We’re also applying this learnings and code to our next project.

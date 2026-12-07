@@ -15,7 +15,7 @@ authors:
   - carlota-soto
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/outage-simulator/cover.jpg'
-  alt: null
+  alt: 'Digital stopwatch with the Neon logo reading 00:00:00 on a green and yellow background'
 isFeatured: true
 seo:
   title: >-

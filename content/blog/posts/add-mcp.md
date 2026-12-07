@@ -15,7 +15,7 @@ authors:
   - andre-landgraf
 cover:
   image: "https://cdn.neonapi.io/public/images/pages/blog/add-mcp/cover.jpg"
-  alt: null
+  alt: 'Terminal window reading ADD-MCP, One command. All agents., with the bunx add-mcp command and coding agent icons'
 isFeatured: true
 seo:
   title: "add-mcp: Install MCP Servers Across Coding Agents and Editors - Neon"
@@ -31,7 +31,7 @@ seo:
   image: "https://cdn.neonapi.io/public/images/pages/blog/add-mcp/cover.jpg"
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/add-mcp/neon-add-mcp-2-2-1024x576-f1b6b9ea.jpg)
+![add-mcp terminal graphic with the tagline One command. All agents. and icons for several coding agents](https://cdn.neonapi.io/public/images/pages/blog/add-mcp/neon-add-mcp-2-2-1024x576-f1b6b9ea.jpg)
 
 A few weeks ago, Vercel released [add-skill](https://vercel.com/changelog/introducing-skills-the-open-agent-skills-ecosystem) (now `npx skills`), a CLI for installing agent skills across different coding agents and editors like Claude Code, Cursor, and VS Code.
 

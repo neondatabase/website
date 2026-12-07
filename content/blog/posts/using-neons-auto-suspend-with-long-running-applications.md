@@ -39,7 +39,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/neon-long-running-applications-1-1024x576-c22c08e8.jpg)
+![Metal power button tile on a purple and black background](https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/neon-long-running-applications-1-1024x576-c22c08e8.jpg)
 
 **We’re Neon, a cloud-native serverless Postgres solution. With Neon, your Postgres databases and environments are just one click away. You can still benefit from serverless Postgres if your application isn’t serverless. [Try using Neon’s serverless Postgres](https://console.neon.tech) with your long-running applications today.**
 
@@ -177,7 +177,7 @@ The code defines an index (`GET /`) HTTP endpoint on the Fastify server that:
 
 [HTMX’s `hx-delete`](https://htmx.org/attributes/hx-delete/) enables user interaction to delete database elements and dynamically update the page’s HTML in response.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/screenshot-2024-01-19-at-123521-1024x624-af8b8a08.png)
+![Demo app built with HTMX, Fastify and Drizzle: a grid of periodic table elements labeled Click an element to delete it](https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/screenshot-2024-01-19-at-123521-1024x624-af8b8a08.png)
 
 When benchmarked using the same Apache Bench command as before, hosting a single instance of this Node.js application on a lightweight dual-core VM produces the following results in favor of connection pooling.
 

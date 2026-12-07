@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon/cover.png
-  alt: null
+  alt: 'Neon banner reading How Specific powers 10,000 databases for agents with Neon, beside rows of database icons'
 isFeatured: false
 seo:
   title: >-
@@ -38,7 +38,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon/image-6-1024x538-16243d5e.png)
+![Banner: How Specific powers 10,000 databases for agents with Neon, with a grid of database cylinders marked database-created](https://cdn.neonapi.io/public/images/pages/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon/image-6-1024x538-16243d5e.png)
 
 <blockquote>
 <p>“I’m genuinely surprised by how well it handles that scale. You can create tons of databases and they’re available immediately. You can branch out immediately. All of those things make it really nice for agent-managed infra.”</p>
