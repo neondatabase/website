@@ -658,6 +658,10 @@ describe('Middleware - AI Agent Integration Tests', () => {
       // Unknown skill via a discovery alias: the rewrite target doesn't exist, so
       // return a markdown 404 (not a mislabeled read + HTML 404).
       ['unknown skill alias', '/.well-known/agent-skills/does-not-exist/SKILL.md'],
+      [
+        'missing skill reference via alias',
+        '/.well-known/agent-skills/neon-postgres/references/gone.md',
+      ],
     ])('returns a markdown 404 for a missing %s and tracks it', async (_label, path) => {
       const req = createMockRequest(path, 'Mozilla/5.0', 'text/html');
 
@@ -682,11 +686,24 @@ describe('Middleware - AI Agent Integration Tests', () => {
       ['Claimable Neon auth protocol', '/auth.md'],
       ['real skill SKILL.md', '/docs/ai/skills/neon-postgres/SKILL.md'],
       // Rewrite-backed skill-discovery aliases: no physical file at the request
-      // path (next.config rewrites to a real SKILL.md), so the proxy must pass
+      // path (next.config rewrites to a real skill file), so the proxy must pass
       // them through rather than 404, or agent discovery breaks.
       ['/skill.md alias', '/skill.md'],
       ['.well-known agent-skills alias', '/.well-known/agent-skills/neon-postgres/SKILL.md'],
       ['docs .well-known alias', '/docs/.well-known/agent-skills/neon-postgres/SKILL.md'],
+      // A SKILL.md fetched through an alias links its references relatively.
+      [
+        '.well-known agent-skills reference',
+        '/.well-known/agent-skills/neon-auth/references/managed-auth.md',
+      ],
+      [
+        'docs .well-known reference',
+        '/docs/.well-known/agent-skills/neon-postgres/references/vector-search.md',
+      ],
+      [
+        '.well-known skills reference',
+        '/.well-known/skills/neon-postgres/references/hybrid-search.md',
+      ],
       // Route-handler sitemap and its rewrite-backed aliases: no file in public/.
       ['Markdown sitemap', '/docs/sitemap.md'],
       ['root Markdown sitemap alias', '/sitemap.md'],
