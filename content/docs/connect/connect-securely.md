@@ -14,7 +14,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/security/secure-connections
-updatedOn: '2026-12-01T22:52:39.214Z'
+updatedOn: '2026-12-07T17:26:43.988Z'
 ---
 
 Neon requires that all connections use SSL/TLS encryption to ensure that data sent over the Internet cannot be viewed or manipulated by third parties. Neon rejects connections that do not use SSL/TLS, behaving in the same way as standalone Postgres with only `hostssl` records in a `pg_hba.conf` configuration file.
@@ -31,11 +31,11 @@ postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=verify-full
 
 Neon supports the following `sslmode` settings, in order of least to most secure.
 
-| sslmode       | Description                                                                                                                                                                                                                                                                       |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `require`     | Encryption is required and the server's SSL/TLS certificate is verified. If verification fails, the connection is refused.                                                                                                                                                        |
-| `verify-ca`   | Encryption is required and the server's SSL/TLS certificate is verified. In addition, the client verifies that the server's certificate has been signed by a trusted certificate authority (CA).                                                                                  |
-| `verify-full` | Encryption is required and the server's SSL/TLS certificate is fully verified, including hostname verification, expiration checks, and revocation checks. In addition, the client verifies that the server's certificate has been signed by a trusted certificate authority (CA). |
+| sslmode       | Description                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `require`     | Encryption is required. Whether the server's certificate is verified depends on your driver. libpq-based clients such as `psql` don't verify it, so they can't tell whether they're connected to Neon or to an impostor, unless a root certificate file is present, in which case `require` behaves like `verify-ca`. Current versions of node-postgres treat `require` as `verify-full`, unless you set `uselibpqcompat=true`. |
+| `verify-ca`   | Encryption is required, and the client verifies that the server's certificate was issued by a trusted certificate authority (CA). The client doesn't check that the certificate matches the hostname you connected to. Current versions of node-postgres treat `verify-ca` as `verify-full`, unless you set `uselibpqcompat=true`.                                                                                              |
+| `verify-full` | Encryption is required, the client verifies that the server's certificate was issued by a trusted CA, and the client checks that the hostname you connected to matches the certificate. This protects against man-in-the-middle attacks. [Channel binding](#channel-binding-for-enhanced-security) also protects against them when the client doesn't verify the certificate.                                                   |
 
 The choice of which mode to use depends on the specific security requirements of the application and the level of risk that you are willing to tolerate. Neon recommends that you always use `verify-full` mode, which ensures the highest level of security and protects against a wide range of attacks including man-in-the-middle attacks. The following sections describe how to configure connections using `verify-full` mode.
 

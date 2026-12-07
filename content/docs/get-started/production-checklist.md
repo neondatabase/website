@@ -223,6 +223,8 @@ Neon's IP Allow feature ensures that only trusted IP addresses can connect to yo
 
 Keep reading: [IP Allow](/docs/introduction/ip-allow)
 
+For the full list of security controls to set up before production, see the [Security checklist](/docs/security/security-checklist).
+
 ## Install pg_stat_statements
 
 The [pg_stat_statements extension](/docs/extensions/pg_stat_statements) tracks how often each query runs and how long it takes. The Console's [Query performance](/docs/introduction/monitor-query-performance) view shows this data without any setup. Install the extension in your database to query the statistics yourself with SQL or to use [`neon inspect`](/docs/cli/inspect):
