@@ -4,7 +4,7 @@ subtitle: 'Subscribe to live queries using the Realtime client.'
 summary: >-
   Subscribe to live queries from trusted backend code or the browser. Fetch sealed queries from your API, handle every callback and renew sealed queries before they expire.
 enableTableOfContents: true
-updatedOn: '2026-12-01T17:06:52.522Z'
+updatedOn: '2026-12-07T15:13:26.114Z'
 ---
 
 Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript/client#client-createrealtimeclient).
@@ -349,7 +349,7 @@ If the replacement's `queryFingerprint` doesn't match, the promise that `renew()
 
 The [React and TanStack&nbsp;DB bindings](./reactivity) keep their `refreshQuery` option and manage automatic renewal through the underlying subscription. They start and stop it with their subscription or collection lifecycle. Other framework integrations can delegate to `autoRenew()` too.
 
-A callback that returns a malformed sealed query or a different query fingerprint stops automatic renewal with a `QUERY_REFRESH_FAILED` error. Temporary request failures keep retrying, including through capability expiry and transport outages.
+A callback that returns a malformed sealed query or a different query fingerprint stops automatic renewal with a `QUERY_REFRESH_FAILED` error. To recover, fix the callback and call `subscription.renew(replacement)` with a valid sealed query for the same query. After successful renewal, automatic renewal resumes unless you explicitly stopped it. Temporary request failures keep retrying, including through capability expiry and transport outages.
 
 ## Handle errors
 
@@ -361,7 +361,7 @@ When automatic recovery stops, the subscription moves to `error`, and its `error
 - `sqlState`: the Postgres SQLSTATE code, when [debug mode](#debug-subscriptions) is on and the database supplied one
 - `cause`: the underlying error, when there is one
 
-A subscription never leaves `error` by itself, and `renew()` can't bring it back. Unsubscribe, show the error, and subscribe again with a fresh sealed query, for example when the user retries.
+A subscription never leaves `error` by itself. For `QUERY_REFRESH_FAILED`, use the manual renewal recovery described above. For other errors, `renew()` can't bring it back: unsubscribe, show the error, and subscribe again with a fresh sealed query, for example when the user retries.
 
 Errors stay with their own subscription. A row that fails to decode, for example, puts only its own subscription into `error`, and the others on the client carry on.
 
