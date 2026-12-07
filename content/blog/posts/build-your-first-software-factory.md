@@ -36,17 +36,13 @@ A big part of engineering has always been designing the manufacturing process. A
 
 Software has reached that level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A factory is great at the work you'd otherwise do by hand every day, like triaging feedback, fixing Sentry errors and reviewing every pull request. Creative feature work is a different story. It needs quick feedback cycles between you and the agent, so if you want R&D to happen inside your factory, make sure it supports a fast turnaround.
 
-## Input, process and output
+## Different takes on factories
 
-There are a lot of approaches to building a factory right now. [Factory](https://factory.com/news/software-factory) deploys its Droid agents across the whole software development lifecycle, from triaging bug reports and customer feedback to building, reviewing, shipping and monitoring the change. You pick the level of autonomy per process, from a single Droid for a well-defined task up to Missions that split complex work into parallel tracks over hours or days.
+There are a lot of takes on factories right now. [Factory](https://factory.com/news/software-factory) deploys its Droid agents across the whole software development lifecycle and lets you pick the level of autonomy per process. [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) grew out of the Mastra agent framework and puts explicit gates around intake, triage, planning, building, review and completion. If you'd rather own all of the code, [James Arthur](https://x.com/thruflo) collected a whole [thread of open source frameworks](https://x.com/thruflo/status/2128981056825262208).
 
-[Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) grew out of the Mastra agent framework. Specialized agents triage issues, write and validate code, release changes, update docs and monitor production, with explicit gates around intake, triage, planning, building, review and completion.
+Under the hood, they all decide what comes in, what happens to it and what comes out. The input is signals like your prompts, new Sentry errors, GitHub issues and customer feedback. The output is finished coding-agent work, like an open pull request or, once you trust the process enough, a new deployment.
 
-If you'd rather own all of the code, there are open source frameworks too. [James Arthur](https://x.com/thruflo) collected a whole [thread of them](https://x.com/thruflo/status/2128981056825262208). Under the hood, they all decide what comes in, what happens to it and what comes out.
-
-I think of the input as signals, information that something should change. Your prompts are signals and so are new Sentry errors, new GitHub issues and customer feedback. The output is finished coding-agent work, like an open pull request or, once you trust the process enough, a new deployment.
-
-One key decision when designing your factory is when a human should be in the loop. Just to give one example, I don't want anyone triaging stack traces by hand, so every new Sentry error can start an agent that investigates it and opens a fix. A feature request only gets categorized until someone decides it's worth building, because that's a taste call. [Sam Bhagwat](https://x.com/calcsam) framed it well: "The highest-value human work is deciding which loops to create."
+One key decision when designing your factory is when a human should be in the loop. I don't want anyone triaging stack traces by hand, so every new Sentry error can start an agent that opens a fix. A feature request only gets categorized until someone decides it's worth building, because that's a taste call. As [Sam Bhagwat](https://x.com/calcsam) from Mastra put it: "The highest-value human work is deciding which loops to create."
 
 ## Why I like Fractal
 
