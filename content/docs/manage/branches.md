@@ -13,7 +13,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/get-started/get-started-branching
-updatedOn: '2026-12-01T13:43:03.587Z'
+updatedOn: '2026-12-07T18:28:10.844Z'
 ---
 
 Data resides in a branch. Each Neon project is created with a [root branch](#root-branch), which is also designated as your [default branch](#default-branch). Projects created in the Neon Console have a root branch named `production`, while projects created via the API or CLI have a root branch named `main`. You can create child branches from your root branch or from previously created branches. A branch can contain multiple databases and roles. Neon's [plan allowances](/docs/introduction/plans) define the number of branches you can create.
@@ -835,7 +835,7 @@ A branch created by an [instant restore](/docs/postgres/backup-restore/branch-re
 
 ### Branch with expiration
 
-A branch with an expiration timestamp is automatically deleted when the expiration time is reached. Any branch can have an expiration timestamp added or removed at any time. Use it for temporary development and testing environments.
+A branch with an expiration timestamp is automatically deleted when the expiration time is reached. You can remove a branch's expiration timestamp at any time. You can't add one to a protected branch, the default branch, or a branch that has children. See [Restrictions](/docs/guides/branch-expiration#restrictions). Use it for temporary development and testing environments.
 
 ## Branching with the Neon CLI
 
