@@ -6,7 +6,7 @@ summary: >-
   functions automatically. Set your own variables with --env at deploy time or
   in neon.ts, and pull branch variables locally with neon env pull.
 enableTableOfContents: true
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2026-11-30T22:25:39.075Z'
 ---
 
 ## Neon-injected variables
@@ -107,7 +107,7 @@ Unlike `--env`, a declared variable that's unset when you deploy is removed from
 
 ## Pull variables locally
 
-`neon link` and `neon checkout` pull the branch's Neon-injected variables into a local `.env` file automatically (pass `--no-env-pull` to skip). To re-pull at any time:
+`neon link` and `neon checkout` pull the branch's Neon-injected variables into your env file (`.env` if one exists in your project directory, otherwise `.env.local`) automatically (pass `--no-env-pull` to skip). To re-pull at any time:
 
 ```bash
 neon env pull

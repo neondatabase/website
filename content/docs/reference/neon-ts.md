@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-11-09T17:21:19.806Z'
+updatedOn: '2026-11-30T22:25:39.075Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -34,7 +34,7 @@ npm install @neon/config
 
 The package [source is on GitHub](https://github.com/neondatabase/neon-pkgs/tree/main/packages/config).
 
-`neon.ts` is declarative: it describes the policy but doesn't apply it. `neon deploy` (an alias for `neon config apply`) applies it to the linked branch. It provisions or updates the declared services, applies your branch tuning, and pulls the branch's variables into your local `.env`. Run it whenever you change `neon.ts`.
+`neon.ts` is declarative: it describes the policy but doesn't apply it. `neon deploy` (an alias for `neon config apply`) applies it to the linked branch. It provisions or updates the declared services, applies your branch tuning, and pulls the branch's variables into your env file (`.env` if one exists in your project directory, otherwise `.env.local`). Run it whenever you change `neon.ts`.
 
 Link your working directory to a Neon project before using `neon.ts` commands:
 
@@ -74,7 +74,7 @@ export default defineConfig({
 
 ## Services
 
-Declare services as top-level keys in `defineConfig`; declare only the ones you use. Every branch always has Postgres, so `DATABASE_URL` is injected without being declared here. After `neon deploy`, `neon env pull` writes any injected URLs and credentials to your local `.env` file automatically.
+Declare services as top-level keys in `defineConfig`; declare only the ones you use. Every branch always has Postgres, so `DATABASE_URL` is injected without being declared here. After `neon deploy`, `neon env pull` writes any injected URLs and credentials to your env file (`.env` if one exists in your project directory, otherwise `.env.local`) automatically.
 
 To add any of these to an existing `neon.ts` without editing the file by hand, use [`neon config add`](/docs/cli/config#add); for a function it also creates the handler file.
 
@@ -460,7 +460,7 @@ env.postgres.databaseUrl;
 
 ## Full stack example
 
-All services combined. `neon deploy` provisions everything and writes credentials to `.env.local`.
+All services combined. `neon deploy` provisions everything and writes credentials to your env file (`.env` if one exists in your project directory, otherwise `.env.local`).
 
 ```ts filename="neon.ts"
 import { defineConfig } from "@neon/config/v1";
