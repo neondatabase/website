@@ -10,14 +10,14 @@ summary: >-
   production for each request, restore it to a checkpoint, diff its schema
   against production, and clean up. The prompt is from the blog post Building a
   software factory on Neon.
-updatedOn: '2026-12-07T17:17:35.718Z'
+updatedOn: '2026-12-07T17:30:14.161Z'
 ---
 
 A software factory is an agent pipeline that takes requests through fixed stages (plan, build, verify, ship) and turns each one into a pull request that an engineer reviews and merges. This prompt has your coding agent build the skeleton of one in your repository. It's the prompt from [Building a software factory on Neon](/blog/building-a-software-factory-on-neon), which explains the design.
 
 ## Before you begin
 
-- A Neon project for your app whose production branch is a [protected branch](/docs/guides/protected-branches). The agent asks for the project ID and the production branch name before it creates anything, and stops if production isn't protected.
+- A Neon project for your app whose production branch is a [protected branch](/docs/guides/protected-branches), which needs a [paid plan](/docs/introduction/plans). The agent asks for the project ID and the production branch name before it creates anything, and stops if production isn't protected.
 - A [Neon API key](/docs/manage/api-keys) in `NEON_API_KEY`. It stays in the orchestrator, and each agent sandbox gets only its work branch's connection string.
 
 ## Install the Neon agent skills
