@@ -32,17 +32,17 @@ I think software factories are the next big thing in how we build software. Unti
 
 The factory is code too. It decides which signals start work, what the agents do with them and what has to happen before their work ships. I build it the same way I build apps, in a chat with my coding agent. Then I start factory work through orchestrators, bots that trigger jobs and come back to me when a job needs a decision.
 
-Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-factory) wrote that engineers "will be responsible for building the factories that build the software" and I couldn't agree more. Factories need their own runtime, and we just released a [Functions template](https://neon.com/functions/templates/software-factory) that shows you how to ship your first factory on Neon.
+Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-factory) wrote that engineers "will be responsible for building the factories that build the software" and I think we'll see this more and more. Factories need their own runtime, and we just released a [Functions template](https://neon.com/functions/templates/software-factory) that shows you how to ship your first factory on Neon.
 
 ## From building the car to building the factory
 
 A big part of engineering has always been designing the manufacturing process. A car company puts a lot of work into its production line: which parts come in, what each station does and where someone checks the work. Once the line runs, it builds the same car over and over again.
 
-Software has reached that abstraction level now. With coding agents, writing the code for one feature is the cheap part, so more of my time goes into the factory that writes it: what starts work, which agent picks it up, how the result gets checked and when it ships. I spend less time on the car and more time on the factory that builds it.
+Software has reached that abstraction level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the assembly line around it: what comes in, what should happen to it and what comes out. I spend less time on the car and more time on the factory that builds it.
 
 ## Input, process and output
 
-There are a lot of approaches to building a factory right now. As [Anthony Giuliano](https://x.com/ant_giuliano) put it, there seem to be "8276534834765 different options" and [James Arthur](https://x.com/thruflo) wrote up a whole [thread of open source frameworks](https://x.com/thruflo/status/2128981056825262208). Some work like a kanban board where agents pick up cards. [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) has explicit gates around intake, triage, planning, building, review and completion. In the abstract, they all decide what comes in, what should happen and what comes out.
+There are a lot of approaches to building a factory right now. As [Anthony Giuliano](https://x.com/ant_giuliano) put it, there seem to be "8276534834765 different options" and [James Arthur](https://x.com/thruflo) wrote up a whole [thread of open source frameworks](https://x.com/thruflo/status/2128981056825262208). Some work like a kanban board where agents pick up cards. [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) has explicit gates around intake, triage, planning, building, review and completion. In the abstract, they all make those same three decisions.
 
 I think of the input as signals, information that something should change. Your prompts are signals and so are new Sentry errors, new GitHub issues and customer feedback. The output is finished coding-agent work, like an open pull request or, once you trust an assembly line enough, a new deployment.
 
