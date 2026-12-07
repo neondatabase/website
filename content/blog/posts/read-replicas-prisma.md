@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Scaling Prisma applications with Neon read-only replicas - Neon
-  description: >-
-    Learn what Neon read-only replicas are and how to leverage them to scale
-    your Prisma applications.
+  description: 'How Neon read replicas share storage with the primary compute, and how to route Prisma reads to them with the @prisma/extension-read-replicas extension.'
   keywords: []
   noindex: false
   ogTitle: Scaling Prisma applications with Neon read-only replicas - Neon
-  ogDescription: >-
-    Learn what Neon read-only replicas are and how to leverage them to scale
-    your Prisma applications.
+  ogDescription: 'How Neon read replicas share storage with the primary compute, and how to route Prisma reads to them with the @prisma/extension-read-replicas extension.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/social.png
 ---

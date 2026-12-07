@@ -21,8 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Introducing the New Neon API Command - Neon'
-  description: >-
-    The Neon CLI now ships an `api` passthrough command that gives your agent every Neon API endpoint the moment it exists.
+  description: 'The neon api command in the Neon CLI sends raw Neon API calls through the CLI''s own auth, so agents reach every endpoint without handling tokens.'
   keywords: []
   noindex: false
   ogTitle: 'Introducing the New Neon API Command - Neon'

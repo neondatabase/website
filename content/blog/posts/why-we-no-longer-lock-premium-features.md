@@ -23,17 +23,11 @@ cover:
 isFeatured: true
 seo:
   title: Why We No Longer Lock Premium Features - Neon
-  description: >-
-    With our recent repricing, we stopped gating security and compliance
-    features behind flat monthly fees - they're now available with usage-based
-    pricing and no monthly minimum.
+  description: 'How Neon''s 2025 repricing put HIPAA, SOC 2, SSO, SLAs, and log export on the usage-based Scale plan, with no monthly minimum or flat add-on fees.'
   keywords: []
   noindex: false
   ogTitle: Why We No Longer Lock Premium Features - Neon
-  ogDescription: >-
-    With our recent repricing, we stopped gating security and compliance
-    features behind flat monthly fees - they're now available with usage-based
-    pricing and no monthly minimum.
+  ogDescription: 'How Neon''s 2025 repricing put HIPAA, SOC 2, SSO, SLAs, and log export on the usage-based Scale plan, with no monthly minimum or flat add-on fees.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-we-no-longer-lock-premium-features/social.png
 ---

@@ -21,7 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: Understanding vector search and HNSW index with pgvector - Neon
-  description: Scale your AI applications with pgvector
+  description: 'How vector similarity search works in Postgres with pgvector: embeddings, L2 and cosine distance, and tuning HNSW m, ef_construction, and ef_search.'
   keywords: []
   noindex: false
   ogTitle: Understanding vector search and HNSW index with pgvector - Neon

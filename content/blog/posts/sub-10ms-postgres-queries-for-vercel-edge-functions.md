@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Sub-10ms Postgres queries for Vercel Edge Functions - Neon
-  description: Faster queries for Vercel Edge Functions
+  description: 'Neon serverless driver adds SQL-over-HTTP and connection caching, cutting Vercel Edge Function query latency 40% to single-digit ms in the same region.'
   keywords: []
   noindex: false
   ogTitle: Sub-10ms Postgres queries for Vercel Edge Functions - Neon

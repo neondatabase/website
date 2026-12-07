@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Higher-level CRUD Abstraction for Postgres RLS - Neon
-  description: Simplify row-level security via a concise API
+  description: 'A crudPolicy API in Drizzle ORM that generates Postgres row-level security policies for CRUD apps, with authUid tying auth.user_id() to a table column.'
   keywords: []
   noindex: false
   ogTitle: Higher-level CRUD Abstraction for Postgres RLS - Neon

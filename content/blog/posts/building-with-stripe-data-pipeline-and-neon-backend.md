@@ -18,11 +18,11 @@ cover:
 isFeatured: false
 seo:
   title: Building with Stripe Data Pipeline and the Neon backend - Neon
-  description: Stripe data in Postgres + branching = a debugging machine
+  description: 'Two apps built on Stripe Data Pipeline''s real-time sync to Neon Postgres: no webhooks, credit balances as SQL views, and Neon branches to debug billing.'
   keywords: []
   noindex: false
   ogTitle: Building with Stripe Data Pipeline and the Neon backend - Neon
-  ogDescription: Stripe data in Postgres + branching = a debugging machine
+  ogDescription: 'Two apps built on Stripe Data Pipeline''s real-time sync to Neon Postgres: no webhooks, credit balances as SQL views, and Neon branches to debug billing.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/building-with-stripe-data-pipeline-and-neon-backend/social.jpg'
 ---
 

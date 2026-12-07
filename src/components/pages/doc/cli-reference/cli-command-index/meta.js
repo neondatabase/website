@@ -30,7 +30,7 @@ const META = {
     examples: ['neon git install', 'neon git status'],
   },
   env: {
-    desc: "Write the branch's DATABASE_URL + Neon vars to .env.",
+    desc: "Write the branch's DATABASE_URL + Neon vars to .env or .env.local.",
     examples: ['neon env pull'],
   },
   'set-context': {

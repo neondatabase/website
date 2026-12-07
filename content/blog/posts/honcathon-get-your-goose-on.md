@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Honcathon - Get Your Goose On - Neon
-  description: >-
-    October has Hacktoberfest, and December has Advent of Code. But what about
-    November? Say hello to Honcathon.
+  description: 'Honcathon is a virtual November hackathon for the HONC stack (Hono, Drizzle, Neon, Cloudflare Workers) with four categories and €500 prizes per winner.'
   keywords: []
   noindex: false
   ogTitle: Honcathon - Get Your Goose On - Neon
-  ogDescription: >-
-    October has Hacktoberfest, and December has Advent of Code. But what about
-    November? Say hello to Honcathon.
+  ogDescription: 'Honcathon is a virtual November hackathon for the HONC stack (Hono, Drizzle, Neon, Cloudflare Workers) with four categories and €500 prizes per winner.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/social.jpg
 ---

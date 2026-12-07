@@ -22,9 +22,7 @@ seo:
   title: >-
     Announcing pg_tiktoken: A Postgres Extension for Fast BPE Tokenization -
     Neon
-  description: >-
-    Analyze and Process Text Data in Neon with pg_tiktoken's Fast BPE
-    Tokenization
+  description: 'pg_tiktoken brings OpenAI''s BPE tokenizer to Postgres on Neon. Use tiktoken_encode and tiktoken_count to tokenize text and fit chat history in limits.'
   keywords: []
   noindex: false
   ogTitle: >-

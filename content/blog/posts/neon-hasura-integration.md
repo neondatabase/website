@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Introducing the Neon Hasura integration - Neon
-  description: Create a Neon Serverless Postgres project with 1 click with Hasura
+  description: 'Neon and Hasura launched a native integration that creates a Neon Postgres project in one click from the Hasura console, with an instant GraphQL API.'
   keywords: []
   noindex: false
   ogTitle: Introducing the Neon Hasura integration - Neon

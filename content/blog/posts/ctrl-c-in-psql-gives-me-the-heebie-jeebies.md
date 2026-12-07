@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Ctrl-C in psql gives me the heebie-jeebies - Neon
-  description: Postgres has been YOLOing query cancellation for 30 years
+  description: 'How Postgres query cancellation works, why psql sends CancelRequest in plaintext even over TLS, the denial-of-service risk, and how Elephantshark copes.'
   keywords: []
   noindex: false
   ogTitle: Ctrl-C in psql gives me the heebie-jeebies - Neon

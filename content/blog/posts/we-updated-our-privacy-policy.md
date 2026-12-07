@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: We updated our Privacy Policy - Neon
-  description: Enhanced Privacy Policy
+  description: 'Neon''s privacy policy update, effective October 6, 2023, explains how personal data is used and protected, how to exercise your rights, and sub-processors.'
   keywords: []
   noindex: false
   ogTitle: We updated our Privacy Policy - Neon

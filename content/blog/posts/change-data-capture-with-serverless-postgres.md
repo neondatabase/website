@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Change Data Capture with Serverless Postgres - Neon
-  description: Announcing Logical Replication in Neon
+  description: 'Neon adds logical replication in beta to stream Postgres changes to external data stores for change data capture. How it uses the WAL and wal2json.'
   keywords: []
   noindex: false
   ogTitle: Change Data Capture with Serverless Postgres - Neon

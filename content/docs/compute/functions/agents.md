@@ -6,7 +6,7 @@ summary: >-
   stream a response for minutes while the agent calls models and tools, with
   the Neon AI Gateway wired in automatically and Postgres next to your code.
 enableTableOfContents: true
-updatedOn: '2026-11-18T13:57:09.109Z'
+updatedOn: '2026-12-03T21:23:39.558Z'
 ---
 
 AI agents make several model and tool calls to answer a single request, then stream the result back. That work can run for minutes, but lambda-style serverless caps execution at roughly 10 to 60 seconds, so a multi-step tool loop or an image-generation run gets cut off mid-stream.
@@ -103,6 +103,8 @@ curl -N -X POST "$(neon functions get agent -o json | jq -r .invocation_url)" \
 ## Call the function directly from the client
 
 Call the function directly from the browser, not through your web app's backend. If you proxy the stream through a Vercel, Netlify, or Cloudflare host, it's bound by that host's serverless execution limit (often 10 to 60 seconds), so a long agent run gets cut off even though the function would keep going. A direct call keeps any host out of the stream's path, so the handler authenticates the request itself. See [Authentication](/docs/compute/functions/authentication#call-a-function-directly-from-the-client) for the JWT, CORS, and Vercel AI SDK transport pattern.
+
+A direct stream still ends if the page refreshes or the connection drops. To let readers reconnect and pick up where they stopped, write the agent's output to a durable stream instead. See [Build resumable agent streams with Durable Streams](/docs/compute/functions/durable-streams).
 
 ## Run on a schedule
 

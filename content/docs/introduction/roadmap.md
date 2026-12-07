@@ -5,15 +5,15 @@ summary: >-
   recently. Coming soon: Realtime general availability, more regions for backend
   services, spend limits, SSO with identity providers, major version upgrades,
   larger computes, high availability, and customer-managed encryption keys.
-  Recently shipped: Postgres 19, the official Terraform provider, Managed Better
-  Auth GA, and project permissions for backend services.
+  Recently shipped: Durable Streams, sign in with ChatGPT, lower egress pricing,
+  Postgres 19, the official Terraform provider, and Managed Better Auth GA.
 enableTableOfContents: true
 redirectFrom:
   - /docs/cloud/roadmap
   - /docs/conceptual-guides/roadmap
   - /docs/reference/roadmap
   - /docs/community/public-preview
-updatedOn: '2026-11-28T11:46:33.410Z'
+updatedOn: '2026-12-05T13:56:57.257Z'
 ---
 
 This page has two lists: [what's coming](#whats-coming) and [what we've shipped recently](#what-weve-shipped-recently). Items in **What's coming** are planned or in progress. They're grouped by product area, not listed in priority order, and don't have committed dates, so plans can change. For release-by-release detail, see the [Changelog](/docs/changelog).
@@ -113,6 +113,12 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 
 ## What we've shipped recently
 
+- **Durable Streams on Neon**: The `@neon/durable-streams` library runs a Durable Streams server in your own Neon Function, so agent output streams survive a page refresh or dropped connection and can be replayed from another tab or device. [Learn more](/docs/compute/functions/durable-streams).
+- **Sign in with ChatGPT**: Sign up for Neon or log in with your ChatGPT account, alongside Google, GitHub, and Microsoft.
+- **Lower egress pricing**: Egress on every paid plan now costs $0.09/GB, down from $0.10/GB, for usage above the 500 GB included per project each month. [Read the blog post](/blog/were-lowering-egress-prices).
+- **New Tables editor in the Console**: The **Tables** page puts rows, table structure, and filters in one place, and loads table data about 3x faster. [Learn more](/docs/guides/tables).
+- **Object Storage in Vercel deployments**: The Vercel-Managed Integration now sets Object Storage variables on each deployment, and preview deployments get their own branch's credentials. [Learn more](/docs/guides/vercel-managed-integration#environment-variables-set-by-the-integration).
+- **Gemini 4 Neon and Gemini 4 Hydrogen on the AI Gateway**: Two new Google models with 1M-token context windows joined the catalog. Gemini 4 Neon accepts text, image, video, audio, and file input. [Learn more](/docs/ai-gateway/overview#available-models).
 - **Logs for Managed Better Auth (beta)**: Export your branch's sign-up and sign-in events, failed attempts included, to your branch logs, then view them on the **Monitoring** page or query them with `neon logs query --source neon_auth`. [Learn more](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
 - **Call any Neon API route from the Neon MCP Server**: Your agent can find and run any [Neon API](/docs/reference/api) route with the `search_api` and `call_api` tools, including routes the built-in tools don't cover. [Learn more](/docs/ai/neon-mcp-server).
 - **Postgres 19 support**: Postgres 19 is now available on Neon. Select it when you create a project. Postgres 18 remains the default. [Learn more](/docs/postgresql/postgres-version-support).

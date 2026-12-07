@@ -21,7 +21,7 @@ cover:
 isFeatured: true
 seo:
   title: Bringing MCP to the Cloud - Neon
-  description: How Neon Implemented a Remote MCP Server
+  description: 'How Neon built its remote MCP server: SSE and HTTP POST for transport, an OAuth 2.1 flow with Neon as the upstream provider, and deployment on Fly.'
   keywords: []
   noindex: false
   ogTitle: Bringing MCP to the Cloud - Neon

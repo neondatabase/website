@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Password Complexity, Hash Iterations and Entropy - Neon'
-  description: >-
-    Exploring security and performance optimization through password factors
-    like complexity, hash iterations, and entropy.
+  description: 'Can Neon cut SCRAM-SHA-256 hash iterations from 4096 to 1? An entropy analysis shows longer random passwords offset fewer PBKDF2 iterations.'
   keywords: []
   noindex: false
   ogTitle: 'Password Complexity, Hash Iterations and Entropy - Neon'
-  ogDescription: >-
-    Exploring security and performance optimization through password factors
-    like complexity, hash iterations, and entropy.
+  ogDescription: 'Can Neon cut SCRAM-SHA-256 hash iterations from 4096 to 1? An entropy analysis shows longer random passwords offset fewer PBKDF2 iterations.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/social.jpg
 ---

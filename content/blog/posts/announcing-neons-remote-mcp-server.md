@@ -21,11 +21,11 @@ cover:
 isFeatured: true
 seo:
   title: Announcing Neon’s Remote MCP Server - Neon
-  description: Bringing MCP Servers to the cloud
+  description: 'Neon''s remote MCP server is hosted at mcp.neon.tech, so clients like Cursor and Windsurf connect over OAuth without creating API keys or upgrading locally.'
   keywords: []
   noindex: false
   ogTitle: Announcing Neon’s Remote MCP Server - Neon
-  ogDescription: Bringing MCP Servers to the cloud
+  ogDescription: 'Neon''s remote MCP server is hosted at mcp.neon.tech, so clients like Cursor and Windsurf connect over OAuth without creating API keys or upgrading locally.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-neons-remote-mcp-server/social.jpg
 ---

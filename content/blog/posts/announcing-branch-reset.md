@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Announcing Branch Reset - Neon
-  description: Pull the latest data and schema from a parent branch
+  description: 'Neon branch reset overwrites a dev branch with the latest schema and data from its parent, like git reset --hard. How it works in neonctl, and its limits.'
   keywords: []
   noindex: false
   ogTitle: Announcing Branch Reset - Neon

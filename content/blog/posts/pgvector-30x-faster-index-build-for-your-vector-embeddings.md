@@ -21,7 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: 'pgvector: 30x Faster Index Build for your Vector Embeddings - Neon'
-  description: Parallel index builds for HNSW with pgvector
+  description: 'pgvector 0.6.0 builds HNSW indexes up to 30x faster with parallel workers. How to tune maintenance_work_mem and scale up Neon compute for the index build.'
   keywords: []
   noindex: false
   ogTitle: 'pgvector: 30x Faster Index Build for your Vector Embeddings - Neon'

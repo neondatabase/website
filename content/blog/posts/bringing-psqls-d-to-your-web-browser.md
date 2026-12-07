@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Bringing psql's \d to your web browser - Neon
-  description: Neon’s SQL Editor now supports Postgres’s introspection commands
+  description: 'Neon''s SQL Editor now runs psql backslash commands like \d, \du, and \sf. How we translated psql''s C code to JavaScript and split SQL into statements.'
   keywords: []
   noindex: false
   ogTitle: Bringing psql's \d to your web browser - Neon

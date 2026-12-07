@@ -21,7 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: 'PgBouncer: The one with prepared statements - Neon'
-  description: Protocol-Level Support for Prepared Statements
+  description: 'Neon now supports PgBouncer 1.22.0 with protocol-level prepared statements on pooled connections. How they work, with psycopg2 and node-postgres examples.'
   keywords: []
   noindex: false
   ogTitle: 'PgBouncer: The one with prepared statements - Neon'

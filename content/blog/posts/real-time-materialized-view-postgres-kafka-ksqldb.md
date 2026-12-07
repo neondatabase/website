@@ -27,9 +27,7 @@ seo:
   title: >-
     Build a Real-time Materialized View from Postgres Changes using Confluent's
     ksqlDB - Neon
-  description: >-
-    Learn how to stream Postgres database changes to Apache Kafka and build a
-    materialized view that updates in real-time using ksqlDB.
+  description: 'Stream Neon Postgres changes to Apache Kafka on Confluent Cloud with the Debezium CDC connector, then build a real-time materialized view in ksqlDB.'
   keywords: []
   noindex: false
   ogTitle: >-

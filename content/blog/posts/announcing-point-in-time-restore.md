@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Announcing Point-in-Time Restore - Neon
-  description: >-
-    Restore your database to a previous point in time using Neon's Restore with
-    Time Travel Assist
+  description: 'Neon Branch Restore resets a Postgres branch to any timestamp or LSN in up to 30 days of history. Time Travel Assist lets you query past data first.'
   keywords: []
   noindex: false
   ogTitle: Announcing Point-in-Time Restore - Neon
-  ogDescription: >-
-    Restore your database to a previous point in time using Neon's Restore with
-    Time Travel Assist
+  ogDescription: 'Neon Branch Restore resets a Postgres branch to any timestamp or LSN in up to 30 days of history. Time Travel Assist lets you query past data first.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/social.jpg
 ---

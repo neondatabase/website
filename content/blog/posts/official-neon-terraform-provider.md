@@ -23,15 +23,11 @@ cover:
 isFeatured: false
 seo:
   title: 'The Neon Terraform provider is now official - Neon'
-  description: >-
-    neondatabase/neon is the official Terraform provider for Neon. It started as the community provider
-    kislerdm/neon and now supports ephemeral credentials, Functions, Object Storage, Neon Auth and Realtime.
+  description: 'neondatabase/neon, built from kislerdm/neon, is now the official Neon Terraform provider, adding ephemeral credentials and Functions and Object Storage.'
   keywords: []
   noindex: false
   ogTitle: 'The Neon Terraform provider is now official - Neon'
-  ogDescription: >-
-    neondatabase/neon is the official Terraform provider for Neon. It started as the community provider
-    kislerdm/neon and now supports ephemeral credentials, Functions, Object Storage, Neon Auth and Realtime.
+  ogDescription: 'neondatabase/neon, built from kislerdm/neon, is now the official Neon Terraform provider, adding ephemeral credentials and Functions and Object Storage.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/official-neon-terraform-provider/social-v1.jpg'
 ---
 

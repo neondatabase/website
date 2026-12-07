@@ -6,7 +6,7 @@ summary: >-
   directory to a Neon project, including interactive and non-interactive
   workflows for CI, scripts, and AI agents.
 enableTableOfContents: true
-updatedOn: '2026-10-09T12:00:08.310Z'
+updatedOn: '2026-12-03T22:50:52.171Z'
 redirectFrom:
   - /docs/reference/cli-link
 ---
@@ -31,7 +31,7 @@ For most workflows, use `neon link` instead of manually running `neon set-contex
 
 <CliOptions command="link" />
 
-By default, linking pulls the linked branch's environment variables (such as `DATABASE_URL`) into `.env.local` (or `.env` if present). Use `--no-env-pull` to skip this step, for example when you inject environment variables at runtime instead.
+By default, linking pulls the linked branch's environment variables (such as `DATABASE_URL`) into the project's `.env` or `.env.local`, the same file [`neon env pull`](/docs/cli/env) picks. Use `--no-env-pull` to skip this step, for example when you inject environment variables at runtime instead.
 
 After an interactive link, `link` also prompts you to create a [`neon.ts` config](/docs/cli/config) when the directory doesn't already have one, so you can manage the project's Neon setup as code. Accept the prompt to write `neon.ts`, or pass `--no-config` to skip it. This applies to interactive linking only; non-interactive runs never prompt.
 
@@ -102,3 +102,4 @@ Organization-scoped API keys (those created at the organization level rather tha
 
 - If the API key is org-scoped and at least one project already exists in the org, the CLI auto-detects the `org_id` from the first project.
 - When the regions endpoint is not allowed, `link` falls back to a built-in static region list.
+- A project-scoped API key can't list the organization's projects. `link` uses the one project the key reaches, so you don't need to pass `--project-id`.

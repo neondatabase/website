@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: On-disk HNSW index for Postgres with pg_embedding - Neon
-  description: Learn about pg_embedding's latest updates
+  description: 'The 2023 pg_embedding release moved its HNSW index from memory to disk and added cosine, Manhattan, and L2 distance. It is now unsupported; use pgvector.'
   keywords: []
   noindex: false
   ogTitle: On-disk HNSW index for Postgres with pg_embedding - Neon

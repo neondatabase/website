@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: Deep dive into Neon storage engine - Neon
-  description: GetPage@LSN
+  description: 'Inside the Neon storage engine: how safekeepers and pageservers separate compute from storage, and how GetPage@LSN rebuilds pages from image and delta layers.'
   keywords: []
   noindex: false
   ogTitle: Deep dive into Neon storage engine - Neon

@@ -15,6 +15,7 @@ cover:
   alt: "Everyone gets faster writes: disabling FPW on Neon"
 isFeatured: false
 seo:
+  description: 'Neon disabled Postgres full-page writes and moved page image generation into storage, cutting WAL traffic by 94% and raising write throughput up to 5x.'
   canonical: http://databricks.com/blog/how-lakebase-architecture-delivers-5x-faster-postgres-writes
   image: https://cdn.neonapi.io/public/images/pages/blog/faster-writes-by-removing-full-page-writes/Disabling%20FPW%20on%20Neon.jpg
 ---

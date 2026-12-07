@@ -18,11 +18,11 @@ cover:
 isFeatured: false
 seo:
   title: Neon is now available in Grok Bot - Neon
-  description: Create Neon projects, branch databases and run SQL from your Grok Bot
+  description: 'The Neon plugin for Grok Bot pairs Neon agent skills with the Neon MCP Server, so Grok Bot can create projects, branch databases, and run SQL for you.'
   keywords: []
   noindex: false
   ogTitle: Neon is now available in Grok Bot - Neon
-  ogDescription: Create Neon projects, branch databases and run SQL from your Grok Bot
+  ogDescription: 'The Neon plugin for Grok Bot pairs Neon agent skills with the Neon MCP Server, so Grok Bot can create projects, branch databases, and run SQL for you.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-available-in-grok-bot/cover.jpg
 ---

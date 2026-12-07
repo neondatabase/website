@@ -20,7 +20,7 @@ cover:
 isFeatured: true
 seo:
   title: Auth That Just Works in Vercel Previews - Neon
-  description: Our Vercel integration now automatically provisions auth for every preview
+  description: 'Neon''s Vercel integration now provisions isolated auth for every preview deployment, injecting NEON_AUTH_BASE_URL and adding trusted domains automatically.'
   keywords: []
   noindex: false
   ogTitle: Auth That Just Works in Vercel Previews - Neon

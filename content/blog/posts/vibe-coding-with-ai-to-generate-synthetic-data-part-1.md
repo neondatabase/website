@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Vibe Coding With AI to Generate Synthetic Data: Part 1 - Neon'
-  description: 'Exploring vibe coding with Anthropic: Can AI handle seed data generation?'
+  description: 'Testing Claude Sonnet models on generating synthetic Postgres seed data from a schema in GitHub Actions, alone and with faker.js, and where integrity fails.'
   keywords: []
   noindex: false
   ogTitle: 'Vibe Coding With AI to Generate Synthetic Data: Part 1 - Neon'

@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: ORMs vs. Query Builders for your Typescript application - Neon
-  description: Comparing type-safe SQL libraries
+  description: 'Drizzle, Kysely, Prisma, and Zapatos compared for TypeScript and Postgres: learning curve, raw SQL support, migrations, edge runtimes, and community.'
   keywords: []
   noindex: false
   ogTitle: ORMs vs. Query Builders for your Typescript application - Neon

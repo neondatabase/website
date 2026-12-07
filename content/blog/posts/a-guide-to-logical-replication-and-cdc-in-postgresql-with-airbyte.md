@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: A Guide to Logical Replication and CDC in PostgreSQL with Airbyte - Neon
-  description: Synchronize your PostgreSQL and Airbyte data with Logical Replication
+  description: 'How Postgres logical replication and CDC work, from the WAL and replication slots to publications, and how to sync Postgres or Neon data with Airbyte.'
   keywords: []
   noindex: false
   ogTitle: A Guide to Logical Replication and CDC in PostgreSQL with Airbyte - Neon

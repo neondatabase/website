@@ -21,7 +21,7 @@ cover:
 isFeatured: true
 seo:
   title: "Meet Fimo.ai, the AI-Native CMS from Strapi - Neon"
-  description: "Finally: a vibe coding tool optimized for live websites, not prototypes"
+  description: 'Strapi built Fimo.ai, an AI-native CMS for live websites, on Neon: one database per app, dev and prod branches, and snapshots for promotion and rollback.'
   keywords: []
   noindex: false
   ogTitle: "Meet Fimo.ai, the AI-Native CMS from Strapi - Neon"

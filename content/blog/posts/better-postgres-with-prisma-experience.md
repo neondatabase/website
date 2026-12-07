@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Better Postgres with Prisma Experience - Neon
-  description: One URL to run SQL migrations and scale your applications
+  description: 'How Neon, PgBouncer 1.22.0, and Prisma 5.10.0 let you run Prisma migrations over one pooled connection, with no directUrl or shadow database URL.'
   keywords: []
   noindex: false
   ogTitle: Better Postgres with Prisma Experience - Neon

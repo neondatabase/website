@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Time Travel in the SQL Editor - Neon
-  description: Diagnosing issues using Neon's Time Travel Queries
+  description: 'Time Travel in the Neon SQL Editor lets you query your Postgres database at a past timestamp, shown finding deleted rows in the chinook sample database.'
   keywords: []
   noindex: false
   ogTitle: Time Travel in the SQL Editor - Neon

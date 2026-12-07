@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: See you at FOSDEM and FOSDEM PGDay 2024 - Neon
-  description: Europe's largest open source event
+  description: 'Neon''s picks for FOSDEM and FOSDEM PGDay 2024 in Brussels: the Postgres devroom and stand, plus talks on clustering, MVCC, observability, and open LLMs.'
   keywords: []
   noindex: false
   ogTitle: See you at FOSDEM and FOSDEM PGDay 2024 - Neon

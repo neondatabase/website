@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: Showcase of Neon Branching to Run Prisma Migrations on Postgres - Neon
-  description: Presentation at Prisma Day 2022
+  description: 'A Prisma Day 2022 demo: run Prisma migrations on a Neon database branch with GitHub Actions and Vercel, then apply them to production only if they pass.'
   keywords: []
   noindex: false
   ogTitle: Showcase of Neon Branching to Run Prisma Migrations on Postgres - Neon

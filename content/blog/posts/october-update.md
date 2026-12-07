@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: Neon October Update - Neon
-  description: Features we shipped and things we did in October
+  description: 'Neon''s October 2022 update: Postgres 15 support, a Hasura console integration, the plv8 and h3_pg extensions, and a guide to migrating from Heroku.'
   keywords: []
   noindex: false
   ogTitle: Neon October Update - Neon

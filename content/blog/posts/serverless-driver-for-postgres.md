@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Edge-compatible Serverless Driver for Postgres - Neon
-  description: Postgres driver over WebSocket
+  description: 'Neon''s @neondatabase/serverless driver connects to Postgres over WebSockets from Cloudflare Workers, as a drop-in replacement for node-postgres.'
   keywords: []
   noindex: false
   ogTitle: Edge-compatible Serverless Driver for Postgres - Neon

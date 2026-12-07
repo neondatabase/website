@@ -19,7 +19,7 @@ cover:
 isFeatured: true
 seo:
   title: "Zero-Downtime Patching Part 1: Prewarming - Neon"
-  description: The first of several features that make compute restarts invisible.
+  description: 'How Neon prewarms a new Postgres compute cache from the old primary before a planned restart, so throughput recovers almost instantly instead of dropping.'
   keywords: []
   noindex: false
   ogTitle: "Zero-Downtime Patching Part 1: Prewarming - Neon"

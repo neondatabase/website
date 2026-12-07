@@ -19,11 +19,11 @@ cover:
 isFeatured: false
 seo:
   title: Introducing Neon Labs - Neon
-  description: A space for Postgres tooling
+  description: 'Neon Labs launches with two experimental tools: a Postgres Upgrade Assessment that flags what breaks in a major version upgrade, and a Migration Assistant.'
   keywords: []
   noindex: false
   ogTitle: Introducing Neon Labs - Neon
-  ogDescription: A space for Postgres tooling
+  ogDescription: 'Neon Labs launches with two experimental tools: a Postgres Upgrade Assessment that flags what breaks in a major version upgrade, and a Migration Assistant.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-labs/social.jpg'
 ---
 

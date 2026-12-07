@@ -26,17 +26,11 @@ isFeatured: false
 draft: false
 seo:
   title: 'Shipping psql without psql: a pure-TypeScript client in neonctl - Neon'
-  description: >-
-    How we built an embedded, pure-TypeScript psql client inside neonctl and
-    proved it behaves like the real thing with a byte-exact conformance
-    harness against PostgreSQL's own regression suite.
+  description: 'How Neon used an AI agent to build a pure-TypeScript psql inside neonctl, then verified it byte-for-byte against Postgres''s own regression suite.'
   keywords: []
   noindex: false
   ogTitle: 'Shipping psql without psql: a pure-TypeScript client in neonctl - Neon'
-  ogDescription: >-
-    How we built an embedded, pure-TypeScript psql client inside neonctl and
-    proved it behaves like the real thing with a byte-exact conformance
-    harness against PostgreSQL's own regression suite.
+  ogDescription: 'How Neon used an AI agent to build a pure-TypeScript psql inside neonctl, then verified it byte-for-byte against Postgres''s own regression suite.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/shipping-psql-without-psql/cover.jpg
 ---

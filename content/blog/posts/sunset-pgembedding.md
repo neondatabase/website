@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: We’re sunsetting pg_embedding in favor of pgvector - Neon
-  description: A new chapter for vector search
+  description: 'Neon is sunsetting the pg_embedding extension in favor of pgvector, now that pgvector 0.5.0 adds HNSW indexes. Why, and how to migrate your vector search.'
   keywords: []
   noindex: false
   ogTitle: We’re sunsetting pg_embedding in favor of pgvector - Neon

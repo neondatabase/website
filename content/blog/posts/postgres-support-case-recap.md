@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Postgres Support Case Recap - Neon
-  description: >-
-    Resolving connection limit error: remaining connection slots are reserved
-    for non-replication superuser connections (SQLSTATE 53300)
+  description: 'How to fix the Postgres SQLSTATE 53300 connection limit error on Neon: check max_connections by compute size, drop idle connections, or use PgBouncer.'
   keywords: []
   noindex: false
   ogTitle: Postgres Support Case Recap - Neon

@@ -23,9 +23,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Announcing Neon Snapshots: A Smoother Path to Recovery - Neon'
-  description: >-
-    Bounce back from setbacks with read-only snapshots designed for disaster
-    recovery, safe testing, and stress-free rollbacks.
+  description: 'Neon snapshots capture read-only, point-in-time copies of a branch that you restore into a new branch. How they work and when to use them instead of PITR.'
   keywords: []
   noindex: false
   ogTitle: 'Announcing Neon Snapshots: A Smoother Path to Recovery - Neon'

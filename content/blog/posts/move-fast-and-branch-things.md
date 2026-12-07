@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Move Fast and “Branch” Things - Neon
-  description: Neon is the most productive way for builders to use Postgres.
+  description: 'How Neon compares to Amazon RDS and Aurora for Postgres: database branching in about a second, scale to zero, autoscaling, and built-in PgBouncer.'
   keywords: []
   noindex: false
   ogTitle: Move Fast and “Branch” Things - Neon

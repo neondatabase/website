@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen - Neon'
-  description: >-
-    AI writes the code, but you call the shots—choose Neon for built-in database
-    security.
+  description: 'Seven Neon safety features for vibe-coded apps, from point-in-time restore and snapshots to SQL injection protection, protected branches, and IP allow.'
   keywords: []
   noindex: false
   ogTitle: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen - Neon'
