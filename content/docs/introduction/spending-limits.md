@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-07T11:11:01.715Z'
+updatedOn: '2026-12-07T23:04:03.583Z'
 ---
 
 <InfoBlock>
@@ -192,17 +192,17 @@ curl -X PUT "https://console.neon.tech/api/v2/organizations/$ORG_ID/billing/spen
 
 `GET`, `PUT`, and `POST .../disable` return the current configuration and status:
 
-| Field                    | Description                                                                                                                                                                                                                                                             |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `spending_limit_cents`   | The monthly limit in cents, or `null` when no limit is set.                                                                                                                                                                                                             |
-| `spending_limit_enabled` | Whether services are suspended at the limit.                                                                                                                                                                                                                            |
-| `current_usage_cents`    | The latest observed usage on the current invoice, or `null` before Neon has observed it.                                                                                                                                                                                |
-| `usage_observed_at`      | When Neon last observed current-invoice usage.                                                                                                                                                                                                                          |
-| `status`                 | `off`, `pending` (waiting for a usage observation), `active`, `approaching`, or `reached`.                                                                                                                                                                              |
-| `enforcement_status`     | `pending` while suspension or recovery is being applied. `applied` when suspension is on and every service has accepted the current decision, whether that decision blocks or allows access. `off` when suspension is off and any earlier restriction has been cleared. |
-| `period_ends_at`         | The start of the next UTC calendar month, when usage resets. Recovery of suspended services follows in the background.                                                                                                                                                  |
-| `monitoring_delay`       | The expected delay in detecting usage, currently 1 to 2 hours.                                                                                                                                                                                                          |
-| `warning`                | Present when you save a limit that's already at or below your current usage.                                                                                                                                                                                            |
+| Field                    | Description                                                                                                                                                                                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `spending_limit_cents`   | The monthly limit in cents, or `null` when no limit is set.                                                                                                                                                                                                                                      |
+| `spending_limit_enabled` | Whether services are suspended at the limit.                                                                                                                                                                                                                                                     |
+| `current_usage_cents`    | The latest observed usage on the current invoice, or `null` before Neon has observed it.                                                                                                                                                                                                         |
+| `usage_observed_at`      | When Neon last observed current-invoice usage.                                                                                                                                                                                                                                                   |
+| `status`                 | `off` when suspension is off, including notifications-only limits. `pending` while Neon waits for current-invoice usage. `active` below 80% of the limit. `approaching` from 80% up to the limit. `reached` when usage has reached the limit, or while an earlier restriction is still in place. |
+| `enforcement_status`     | `pending` while suspension or recovery is being applied. `applied` when suspension is on and every service has accepted the current decision, whether that decision blocks or allows access. `off` when suspension is off and any earlier restriction has been cleared.                          |
+| `period_ends_at`         | The start of the next UTC calendar month, when usage resets. Recovery of suspended services follows in the background.                                                                                                                                                                           |
+| `monitoring_delay`       | The expected delay in detecting usage, currently 1 to 2 hours.                                                                                                                                                                                                                                   |
+| `warning`                | Present when you save a limit that's already at or below your current usage.                                                                                                                                                                                                                     |
 
 Changes are saved right away, and suspension or recovery is applied in the background. Call `GET` to check `enforcement_status`:
 
