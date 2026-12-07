@@ -38,7 +38,7 @@ A big part of engineering has always been designing the manufacturing process. A
 
 Software has reached that level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A factory is great at the things you'd otherwise do by hand every day: triaging feedback, fixing Sentry errors, categorizing feature requests and reviewing every pull request. You set up those steps once and the factory runs them every time.
 
-To be clear, factories aren't a great fit for product development yet. Creative work needs quick feedback cycles, where the input is my prompt and the output is the next thing I review, so I still do that outside the factory. If you want R&D to happen inside your factory, make sure it supports that fast turnaround.
+To be clear, factories aren't a great fit for all aspects of feature development yet. Creative work needs quick feedback cycles, so if you want R&D to happen inside your factory, make sure it supports a fast turnaround.
 
 ## Input, process and output
 
