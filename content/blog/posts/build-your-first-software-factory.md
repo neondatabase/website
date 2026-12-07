@@ -46,11 +46,9 @@ One key decision when designing your factory is when a human should be in the lo
 
 ## Why I like Fractal
 
-For my DX work at Neon, I built a software factory that works on the Neon CLI, our SDKs and the Neon MCP server. It's built on [Fractal](https://fractal.how), runs on Neon and it's been going great.
+For my DX work at Neon, I built a software factory on [Fractal](https://fractal.how), the software factory framework by [Johannes Schickling](https://x.com/schickling). It works on the Neon CLI, our SDKs and the Neon MCP server, runs on Neon and it's been going great. In Fractal, you declare agents (a harness, a model and a workspace on your machine) and missions, each with a goal, the steps to get there and the gates where a person has to weigh in.
 
-[Johannes Schickling](https://x.com/schickling) pitched me on Fractal, his software factory framework. In Fractal, you declare agents (a harness, a model and a workspace on your machine) and missions. A mission declares a goal, the steps to get there and the gates that decide when the work is done or a person has to weigh in.
-
-What I like most is that tasks are code too. In most agent tools I've used, a task is a prompt: some text that starts an agent run. In Fractal, a task is an assembly line in the factory's codebase, with the same steps, checks and human decisions every time it runs. When I want my factory to handle a new kind of work, I ask my coding agent to add that assembly line and redeploy the factory, like any other code change. I wrote more about that here:
+What I like most is that tasks are code too. In most agent tools I've used, a task is a prompt that starts an agent run. In Fractal, a task is an assembly line in the factory's codebase, with the same steps, checks and human decisions every time it runs. Adding a new kind of work is a code change my coding agent makes, like any other. I wrote more about that here:
 
 <EmbedTweet url="https://x.com/andrelandgraf/status/2127862123229544636" />
 
