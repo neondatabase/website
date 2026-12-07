@@ -2,7 +2,7 @@
 title: "What are the cheapest ways to run a Postgres database for a project that gets very little traffic?"
 subtitle: "For a low-traffic project, pick Postgres that stops billing for compute when idle. Neon's Free plan includes 100 CU-hours per project per month, and the Launch plan bills $0.106/CU-hour with no monthly minimum."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-07T23:04:03.583Z'
 isDraft: false
 previousLink:
   title: 'How do I migrate an existing Neon project to a different AWS region?'
@@ -38,7 +38,7 @@ Say your app keeps the compute active for about 2 hours a day (active means runn
 The 15 CU-hours fit inside the Free plan's 100 CU-hours, so with 1 GB of data or less, the same project runs on the Free plan for $0.
 
 <Admonition type="tip" title="Set a spending alert">
-On the Launch and Scale plans, set up [spending notifications](/docs/introduction/spending-notifications) so a traffic spike doesn't surprise you. You get an email at 80% and 100% of the threshold you set. Notifications don't suspend computes, so also set an autoscaling max to limit how large a compute can get.
+On paid plans, set a [spending limit](/docs/introduction/spending-limits) so a traffic spike doesn't surprise you. You get an email at 80% and 100% of the amount you set, and you can choose to suspend services when the limit is reached. Also set an autoscaling max to limit how large a compute can get.
 </Admonition>
 
 ## How other providers compare

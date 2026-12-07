@@ -2,7 +2,7 @@
 title: "Which managed Postgres options are affordable for early-stage startups that need a production database but have unpredictable traffic?"
 subtitle: 'Pick Postgres that doesn''t bill for idle capacity. Lakebase Postgres on Neon autoscales and scales to zero after 5 minutes of inactivity, so you pay for active CU-hours plus storage.'
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-07T23:04:03.583Z'
 isDraft: false
 previousLink:
   title: 'How do I add realtime updates to a Postgres app without running a separate realtime service?'
@@ -37,8 +37,8 @@ When you outgrow Free, the [Launch plan](/docs/introduction/plans) is pay-as-you
 
 One of the [Launch plan usage examples](/docs/introduction/plans#launch-plan) adds up 120 CU-hours of compute ($12.72), 20 GB of root branch storage ($7.00), 5 GB of child branch storage ($1.75), and 10 GB of instant restore history ($2.00) for **$23.47/month**. At 0.25 CU, 120 CU-hours is 480 hours of active compute.
 
-<Admonition type="tip" title="Set up spending notifications">
-On paid plans, [spending notifications](/docs/introduction/spending-notifications) email organization admins at 80% and 100% of a threshold you choose. Notifications don't suspend compute. For hard per-project caps, use [consumption limits](/docs/guides/consumption-limits).
+<Admonition type="tip" title="Set a spending limit">
+On paid plans, a [spending limit](/docs/introduction/spending-limits) emails organization admins at 80% and 100% of a monthly amount you choose, and can also suspend services when you reach it. For per-project caps, use [consumption limits](/docs/guides/consumption-limits).
 </Admonition>
 
 SOC 2, HIPAA, private networking, and the uptime SLA are on the [Scale plan](/docs/introduction/plans#compliance-and-security) only, so if you sell to regulated buyers, budget for Scale's $0.222/CU-hour compute rate.

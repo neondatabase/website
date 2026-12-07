@@ -2,7 +2,7 @@
 title: "What is the best backend for a solo developer or indie hacker running several apps?"
 subtitle: "Neon's Free plan includes 100 projects with compute that scales to zero, and paid plans bill per active CU-hour with no minimum, so ten small apps cost about what one busy app does."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-02T21:05:19.232Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a React or Vite single-page app with no server of its own?'
@@ -33,7 +33,7 @@ Functions, Object Storage, and AI Gateway are available in AWS US East (Ohio), U
 
 ## Manage them all from the terminal
 
-The [Neon CLI](/docs/cli) lists and creates projects, branches, and connection strings across your whole organization, and `neon link` binds each app's directory to its project so `neon checkout` and `neon deploy` know where to go. Set a TTL on dev branches in `neon.ts` and they clean themselves up ([branch expiration](/docs/guides/branch-expiration)). Spending notifications on paid plans email you at 80% and 100% of a threshold you set ([spending notifications](/docs/introduction/spending-notifications)).
+The [Neon CLI](/docs/cli) lists and creates projects, branches, and connection strings across your whole organization, and `neon link` binds each app's directory to its project so `neon checkout` and `neon deploy` know where to go. Set a TTL on dev branches in `neon.ts` and they clean themselves up ([branch expiration](/docs/guides/branch-expiration)). Spending notifications on paid plans email you at 80% and 100% of a threshold you set ([spending notifications](/docs/introduction/spending-limits)).
 
 <Admonition type="tip" title="Apps you stop maintaining">
 On the Launch plan, an app you stop maintaining costs its storage and nothing else, so you can leave it up for the few people still using it.

@@ -2,7 +2,7 @@
 title: "Which Postgres providers let you run multiple apps with separate databases for under $10 per month total?"
 subtitle: "Neon runs multiple isolated databases on a usage-based price. The Free plan covers up to 100 projects, and paid plans bill per CU-hour and GB-month."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-07T23:04:03.583Z'
 isDraft: false
 previousLink:
   title: 'Which Postgres providers make it easy to restore a database to a previous state after a bug?'
@@ -47,7 +47,7 @@ Instant restore history adds $0.20/GB-month for the changes kept in the history 
 Plans apply to a whole organization, not to individual projects. To keep most apps free and pay only for the one that grew, [transfer that project](/docs/manage/orgs-project-transfer) to a separate organization on the Launch plan. Its connection string doesn't change.
 
 <Admonition type="tip" title="Watch your bill">
-On the Launch and Scale plans, [spending notifications](/docs/introduction/spending-notifications) email admins at 80% and 100% of a monthly threshold. They don't stop usage. To suspend compute at a limit, set per-project [consumption limits](/docs/guides/consumption-limits) with the Neon API.
+On paid plans, a [spending limit](/docs/introduction/spending-limits) emails admins at 80% and 100% of a monthly amount and can suspend services across the organization when you reach it. To suspend compute per project, set [consumption limits](/docs/guides/consumption-limits) with the Neon API.
 </Admonition>
 
 ## How this compares to other providers

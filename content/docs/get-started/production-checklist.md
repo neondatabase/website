@@ -3,7 +3,7 @@ title: Getting ready for production
 subtitle: 'Guidelines to optimize price, performance, and reliability'
 summary: >-
   A production readiness checklist for Lakebase Postgres on Neon covering plan selection,
-  region placement, autoscaling limits, branch protection, and connection
+  spending limits, region placement, autoscaling limits, branch protection, and connection
   pooling. Use this page when moving a Neon project out of development. It
   covers scale-to-zero tradeoffs, instant restore history windows, snapshot
   schedules, IP Allow, pg_stat_statements for query monitoring, and metric
@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/production-checklist
-updatedOn: '2026-11-28T16:33:22.468Z'
+updatedOn: '2026-12-03T15:15:27.352Z'
 ---
 
 <CheckList title="Production checklist">
@@ -19,46 +19,49 @@ updatedOn: '2026-11-28T16:33:22.468Z'
 <CheckItem title="1. Use a paid plan for production workloads" href="#use-a-paid-plan-for-production-workloads">
   Paid plans are usage-based, so your app won't stop or be limited as it grows. The Free plan includes compute hour limits, making it better suited for prototyping.
 </CheckItem>
-<CheckItem title="2. Choose a region close to your application" href="#choose-a-region-close-to-your-application">
+<CheckItem title="2. Use spending limits for notifications only in production" href="#use-spending-limits-for-notifications-only-in-production">
+  Suspension is designed for development and test organizations. In production, a reached spending limit takes your databases, Functions, and Object Storage offline, so use notifications only.
+</CheckItem>
+<CheckItem title="3. Choose a region close to your application" href="#choose-a-region-close-to-your-application">
   Deploy your Neon project in the nearest available region to your application to minimize network latency.
 </CheckItem>
-<CheckItem title="3. Keep your production branch as the default" href="#keep-your-production-branch-as-the-default-root-branch">
+<CheckItem title="4. Keep your production branch as the default" href="#keep-your-production-branch-as-the-default-root-branch">
   Your production branch should be a root branch set as the default to ensure compute availability, enable snapshots, and simplify billing.
 </CheckItem>
-<CheckItem title="4. Protect your production branch" href="#protect-your-production-branch">
+<CheckItem title="5. Protect your production branch" href="#protect-your-production-branch">
   Mark production branches as protected to prevent accidental resets or destructive operations.
 </CheckItem>
-<CheckItem title="5. Enable autoscaling and set appropriate limits" href="#enable-autoscaling-and-set-appropriate-limits">
+<CheckItem title="6. Enable autoscaling and set appropriate limits" href="#enable-autoscaling-and-set-appropriate-limits">
   Autoscaling lets your database handle traffic spikes automatically. Set limits that balance performance with cost.
 </CheckItem>
-<CheckItem title="6. Decide whether scale-to-zero is acceptable" href="#decide-whether-scale-to-zero-is-acceptable">
+<CheckItem title="7. Decide whether scale-to-zero is acceptable" href="#decide-whether-scale-to-zero-is-acceptable">
   Scale-to-zero is great for development and bursty usage. For production, disable it if you need consistently low latency.
 </CheckItem>
-<CheckItem title="7. Test connection retries using the Neon API" href="#test-connection-retries-using-the-neon-api">
+<CheckItem title="8. Test connection retries using the Neon API" href="#test-connection-retries-using-the-neon-api">
   Brief disconnects can happen during scaling or maintenance. Verify your application reconnects automatically.
 </CheckItem>
-<CheckItem title="8. Size the history window for instant restore" href="#size-the-history-window-for-instant-restore">
+<CheckItem title="9. Size the history window for instant restore" href="#size-the-history-window-for-instant-restore">
   On paid plans, Neon keeps 1 day of change history by default for **instant restore**. Increasing the history window gives more recovery depth, with storage tradeoffs.
 </CheckItem>
-<CheckItem title="9. Consider snapshot schedules" href="#consider-snapshot-schedules">
+<CheckItem title="10. Consider snapshot schedules" href="#consider-snapshot-schedules">
   Snapshot schedules provide consistent backups for point-in-time restore, independently of your history window.
 </CheckItem>
-<CheckItem title="10. Test your restore workflow" href="#test-your-restore-workflow">
+<CheckItem title="11. Test your restore workflow" href="#test-your-restore-workflow">
   Plan whether you'll restore in place or from a snapshot, and how your application will switch if needed.
 </CheckItem>
-<CheckItem title="11. Clean up your branches regularly" href="#clean-up-your-branches-regularly">
+<CheckItem title="12. Clean up your branches regularly" href="#clean-up-your-branches-regularly">
   Set branch expiration times and add cleanup logic to automated workflows to avoid unnecessary storage costs.
 </CheckItem>
-<CheckItem title="12. Use pooled connections where they make sense" href="#use-pooled-connections-where-they-make-sense">
+<CheckItem title="13. Use pooled connections where they make sense" href="#use-pooled-connections-where-they-make-sense">
   Connection pooling improves concurrency for web and serverless apps, but may not be appropriate for migrations or long-running tasks.
 </CheckItem>
-<CheckItem title="13. Restrict access to production data" href="#restrict-access-to-production-data">
+<CheckItem title="14. Restrict access to production data" href="#restrict-access-to-production-data">
   Limit database access to trusted sources using IP Allow to reduce the risk of unauthorized changes.
 </CheckItem>
-<CheckItem title="14. Install pg_stat_statements" href="#install-pgstatstatements">
+<CheckItem title="15. Install pg_stat_statements" href="#install-pgstatstatements">
   Query execution times and frequency yourself with SQL or `neon inspect`. The Console's Query performance view works without it.
 </CheckItem>
-<CheckItem title="15. Integrate with your existing observability stack" href="#integrate-with-your-existing-observability-stack">
+<CheckItem title="16. Integrate with your existing observability stack" href="#integrate-with-your-existing-observability-stack">
   Export Neon metrics to Datadog, Grafana, or any OTEL-compatible platform to monitor usage and capacity alongside your existing systems.
 </CheckItem>
 
@@ -75,6 +78,16 @@ The Free plan is designed to support experimentation and prototyping and include
 If you need technical support beyond billing, the Scale plan includes standard support from Neon's support team.
 
 Keep reading: [Neon plans](/docs/introduction/plans)
+
+## Use spending limits for notifications only in production
+
+A [spending limit](/docs/introduction/spending-limits) can email your organization admins as spending grows and, optionally, suspend services when usage reaches the limit. Suspension is a good fit for development, test, and experimental organizations, where stopping work is better than an unexpected bill.
+
+For production, turn suspension off and keep notifications only. When a limit with suspension is reached, Neon suspends Postgres compute, Functions, and Object Storage access across the whole organization, so your application stops serving requests until an admin raises the limit or the month resets. New limits suspend services by default, so check the setting on any limit you set for a production organization.
+
+A spending limit applies to an entire organization. To use suspension for development without risking production, keep production projects in their own organization.
+
+Keep reading: [Spending limits](/docs/introduction/spending-limits)
 
 ## Choose a region close to your application
 
