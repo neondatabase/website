@@ -34,9 +34,7 @@ I think software factories are the next big thing in how we build software. Unti
 
 A big part of engineering has always been designing the manufacturing process. A car company puts a lot of work into its production line: which parts come in, what each station does and where someone checks the work. Once the line runs, it builds the same car over and over again.
 
-Software has reached that level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A factory is great at the things you'd otherwise do by hand every day: triaging feedback, fixing Sentry errors, categorizing feature requests and reviewing every pull request. You set up those steps once and the factory runs them every time.
-
-To be clear, factories aren't a great fit for all aspects of feature development yet. Creative work needs quick feedback cycles, so if you want R&D to happen inside your factory, make sure it supports a fast turnaround.
+Software has reached that level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A factory is great at the work you'd otherwise do by hand every day, like triaging feedback, fixing Sentry errors and reviewing every pull request. Creative feature work is a different story. It needs quick feedback cycles between you and the agent, so if you want R&D to happen inside your factory, make sure it supports a fast turnaround.
 
 ## Input, process and output
 
