@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Supergood unlocked their Postgres developer productivity - Neon
+  title: How Supergood unlocked their Postgres developer productivity
   description: >-
     Neon allows Supergood to ship faster than ever by removing the delays caused
     by slow-moving servers and database copies.

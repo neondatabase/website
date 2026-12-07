@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Databuddy Is Open-Sourcing Privacy-First Analytics, Built on Neon - Neon'
+  title: Databuddy Open-Sources Privacy-First Analytics Built on Neon
   description: >-
     Databuddy is a new privacy-first web and product analytics platform that
     balances power and simplicity. It's open-source and built on Neon.

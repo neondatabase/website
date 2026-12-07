@@ -22,9 +22,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Stream data from Neon to external data sources via logical replication -
-    Neon
+  title: 'Neon logical replication: stream data to external sources'
   description: >-
     Outbound logical replication is available for all Neon projects. Use it to
     enabling change data capture (CDC) and real-time analytics.

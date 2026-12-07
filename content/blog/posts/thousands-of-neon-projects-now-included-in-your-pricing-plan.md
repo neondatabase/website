@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Thousands of Neon projects now included in your pricing plan - Neon
+  title: Thousands of Neon projects now included in your pricing plan
   description: >-
     Neon's October 2024 paid plan project increase. Plans have changed since; see neon.com/pricing for current plans and project limits.
   keywords: []

@@ -22,7 +22,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: "Meet the New Neon Auth: Branchable Identity in Your Database - Neon"
+  title: 'Meet the New Neon Auth: Branchable Identity in Your Database'
   description: >-
     We rebuilt Neon Auth on a new foundation. It now stores identity directly in
     your Neon database, making auth fully branch-compatible.

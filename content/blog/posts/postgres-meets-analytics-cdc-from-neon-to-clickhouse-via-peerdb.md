@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Postgres Meets Analytics: CDC From Neon to ClickHouse Via PeerDB - Neon'
+  title: CDC From Neon Postgres to ClickHouse Via PeerDB
   description: >-
     You can combine Neon Postgres (for your transactional data) with ClickHouse
     (for your analytics) via PeerDB for your CDC pipelines.

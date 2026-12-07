@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'If I have read-only tables in Postgres, should I index them heavily? - Neon'
+  title: 'Read-only tables in Postgres: should I index them heavily?'
   description: >-
     In Postgres tables that are mostly read-only, it might seem intuitive to
     heavily index—but there are some nuances to consider.

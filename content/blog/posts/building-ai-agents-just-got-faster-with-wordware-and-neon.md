@@ -22,7 +22,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Building AI agents just got faster with Wordware (and Neon) - Neon
+  title: Building AI agents just got faster with Wordware (and Neon)
   description: >-
     Wordware has built an IDE for prompt engineering, allowing you to build
     useful AI Agents much faster. Backed by Neon.

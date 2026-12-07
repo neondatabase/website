@@ -18,9 +18,7 @@ cover:
   alt: "CommSync Runs Text, Vector, and Hybrid Search on Postgres with Lakebase Search"
 isFeatured: true
 seo:
-  title: >-
-    CommSync Runs Text, Vector, and Hybrid Search on Postgres with Lakebase
-    Search - Neon
+  title: CommSync Runs Hybrid Search on Postgres with Lakebase Search
   description: >-
     How CommSync uses lakebase_text and lakebase_vector across inbox search, an
     AI assistant, and a command palette on Neon.

@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: "xpander.ai Brings AI Agents to Slack, With Neon Powering the Backend - Neon"
+  title: xpander.ai Brings AI Agents to Slack, Powered by Neon
   description: >-
     Xpander brings AI agents to Slack, using Neon to power their per-tenant
     memory architecture with full isolation.

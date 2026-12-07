@@ -18,7 +18,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Meet Cursor Tab and Never Look Back: The Future of AI-Assisted Coding - Neon'
+  title: 'Meet Cursor Tab: The Future of AI-Assisted Coding - Neon'
   description: >-
     Pure vibes are fun, but there’s a better way to code with AI that keeps you,
     the developer, in control—enter Cursor Tab.

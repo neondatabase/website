@@ -22,7 +22,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Implementing a Kalman Filter in Postgres to Smooth GPS Data - Neon
+  title: Implementing a Kalman Filter in Postgres to Smooth GPS Data
   description: >-
     An open-source project that implements a Kalman Filter in Postgres to clean
     up noisy GPS data directly in the database.

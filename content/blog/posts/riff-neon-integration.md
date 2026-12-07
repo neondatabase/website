@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Riff Just Made Their Agent Smarter, with Postgres and Auth Built In -
-    Neon
+  title: Riff's Agent Gets Smarter with Postgres and Auth Built In
   description: >-
     Riff is a vibe coding platform that helps you deploy full-stack apps
     with zero code. Now with Postgres and Auth powered by Neon.

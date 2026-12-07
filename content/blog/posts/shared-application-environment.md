@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Database-per-User Architecture With Shared Application Environments: How and
-    Why - Neon
+  title: Database-per-User Architecture With Shared App Environments
   description: >-
     Design advice for building a "classic SaaS" (a single application
     environment shared among all users) with a database per user.

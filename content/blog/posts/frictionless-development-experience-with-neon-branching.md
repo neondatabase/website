@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Proposales integrated Neon in their Postgres development workflow - Neon
+  title: How Proposales integrated Neon in their Postgres workflow
   description: 'Proposales kept AWS RDS in production and moved development to Neon, using database branching to give each developer an isolated copy of the data.'
   keywords: []
   noindex: false

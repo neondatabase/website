@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: Separation of storage and compute without a performance tradeoff - Neon
+  title: Separation of storage and compute, no performance tradeoff
   description: 'How Neon''s Local File Cache on NVMe keeps reads fast with separated storage and compute: 17,030 QPS on a TPCC-like benchmark versus 12,512 by default.'
   keywords: []
   noindex: false

@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Don't use vector. Use halvec instead and save 50% of your storage cost -
-    Neon
+  title: Don't use vector. Use halvec and save 50% of storage cost
   description: >-
     Pgvector’s latest release includes quantization features that help reduce
     your vector and index footprint and increase query performance.

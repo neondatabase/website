@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: What's MCP all about? Comparing MCP with LLM function calling - Neon
+  title: What's MCP all about? MCP vs LLM function calling - Neon
   description: 'Model Context Protocol (MCP) vs LLM function calling, shown by controlling Home Assistant lights with OpenAI tool calls and with an MCP server in Cursor.'
   keywords: []
   noindex: false

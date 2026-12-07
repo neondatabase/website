@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Database-per-User Architecture With Isolated Application Environments - Neon
+  title: Database-per-User Architecture With Isolated Environments
   description: >-
     Design advice for building apps with not only a database per customer but a
     copy of the entire system for each customer.

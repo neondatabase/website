@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Zap.xyz Built a Serverless CDC Pipeline with Neon and Inngest - Neon
+  title: Zap.xyz's Serverless CDC Pipeline with Neon and Inngest
   description: >-
     Learn how Zap used Neon, Inngest, and Vercel to build a serverless CDC
     pipeline able to process millions of messages daily.

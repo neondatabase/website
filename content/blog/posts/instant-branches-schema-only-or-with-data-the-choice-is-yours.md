@@ -22,9 +22,7 @@ cover:
   alt: 'Neon’s Instant Branches: Schema-Only or With Data, the Choice Is Yours'
 isFeatured: true
 seo:
-  title: >-
-    Neon’s Instant Branches: Schema-Only or With Data, the Choice Is Yours -
-    Neon
+  title: 'Neon''s Instant Branches: Schema-Only or With Data'
   description: 'Neon adds instant schema-only branches that copy table structure without production data, so teams with strict PII policies can seed synthetic data.'
   keywords: []
   noindex: false

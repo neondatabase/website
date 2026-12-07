@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'Neon Launchpad: A Tool For Instant Postgres, No Login Needed - Neon'
+  title: 'Neon Launchpad: A Tool For Instant Postgres, No Login Needed'
   description: >-
     Neon Launchpad, now Claimable Neon: create a Postgres database without signing up and claim it later. See neon.com/docs/reference/claimable-neon.
   keywords: []

@@ -22,9 +22,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Under the hood of a deploy-agent API that works across any runtime
-    environment - Neon
+  title: Under the hood of a deploy-agent API for any runtime - Neon
   description: >-
     Learn how xpander solved a tricky problem for agent platforms: how to make
     deploying AI agents feel identical across clouds and clusters.

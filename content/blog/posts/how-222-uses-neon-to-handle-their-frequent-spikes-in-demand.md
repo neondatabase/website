@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How 222 uses Neon to handle their frequent spikes in demand - Neon
+  title: How 222 uses Neon to handle their frequent spikes in demand
   description: >-
     Thanks to autoscaling, their compute scales up and down dynamically in
     response to load. No manual work, no overpaying.

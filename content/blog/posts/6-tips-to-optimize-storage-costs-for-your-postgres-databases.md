@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 6 tips to optimize storage costs for your Postgres databases - Neon
+  title: 6 tips to optimize storage costs for your Postgres databases
   description: >-
     As your data grows, so does your storage bill. Here are some quick tips that
     can help you optimize your database storage usage.

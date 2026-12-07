@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Learn How to Use Neon with AWS RDS to Boost Development Velocity in Postgres
-    - Neon
+  title: Use Neon with AWS RDS to Boost Postgres Development Velocity
   description: >-
     In this AWS Workshop, learn to use Neon as a dev environment for AWS RDS,
     and improving your workflows without complex production migrations.

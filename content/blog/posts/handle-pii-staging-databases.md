@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How to Handle PII in Staging Databases Without Losing Realistic Data - Neon
+  title: PII in Staging Databases Without Losing Realistic Data
   description: >-
     A guide to managing PII in staging via masking scripts, synthetic data,
     replication, and Neon's anonymized branches.

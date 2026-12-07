@@ -20,9 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Comparing Native Postgres, ElasticSearch, and pg_search for Full-Text Search
-    - Neon
+  title: 'Full-Text Search: Postgres vs ElasticSearch vs pg_search'
   description: >-
     Do you need to reach for ElasticSearch for full-text search, or can you
     double down on Postgres? We explore your options in this blog post.

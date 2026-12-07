@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: "Neon Auth is Here: Get Authentication in a Couple of Clicks - Neon"
+  title: 'Neon Auth is Here: Get Authentication in a Couple of Clicks'
   description: >-
     Neon Auth is a fully managed authentication solution tightly integrated into
     the Neon platform. Provision auth directly from the console.

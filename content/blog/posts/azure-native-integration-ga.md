@@ -22,7 +22,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: Neon’s Microsoft Azure Native Integration is Generally Available - Neon
+  title: Neon's Microsoft Azure Native Integration is GA
   description: >-
     Neon's May 2025 Azure Native Integration GA. Neon Azure regions are now deprecated; see neon.com/docs/import/azure-regions-deprecation.
   keywords: []

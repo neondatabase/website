@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    From days to minutes: how Neo.Tax accelerated their development lifecycle -
-    Neon
+  title: 'From days to minutes: how Neo.Tax accelerated development'
   description: >-
     By adopting database branches in Neon, they could speed up their end-to-end
     testing process and start fixing bugs quickly.

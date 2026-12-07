@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: What To Know About Postgres if You’re Coming From SQL Server - Neon
+  title: What To Know About Postgres if You’re Coming From SQL Server
   description: >-
     Now that Postgres is eating the world, you might consider joining the dark
     side - here's a quick overview of Postgres for SQL Server users.

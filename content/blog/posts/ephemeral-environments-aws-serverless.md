@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Simplify Serverless in AWS: How to Use Neon and Ephemeral Environments -
-    Neon
+  title: Serverless in AWS with Neon and Ephemeral Environments
   description: >-
     A step-by-step guide for using Neon with ephemeral environments in AWS.
     Guest blog post by Yan Cui (AWS Serverless Hero).

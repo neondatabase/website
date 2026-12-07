@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Build an end-to-end RAG pipeline entirely in psql using pgrag and DeepSeek -
-    Neon
+  title: End-to-end RAG pipeline in psql using pgrag and DeepSeek
   description: >-
     We've built an open-source Postgres extension (pgrag) offering PDF-to-text,
     local embedding generation, AI API requests, and more.

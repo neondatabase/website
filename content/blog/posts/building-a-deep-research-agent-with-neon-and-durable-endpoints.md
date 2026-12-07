@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Building a Deep Research Agent with Neon and Durable Endpoints - Neon
+  title: Deep Research Agent with Neon and Durable Endpoints
   description: >-
     Learn how to vibe code your own Deep Research agent using Neon, Inngest, and
     Claude Code.

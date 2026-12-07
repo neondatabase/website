@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    How to create previews with anonymized production-like data in seconds -
-    Neon
+  title: Previews with anonymized production-like data in seconds
   description: >-
     Learn how to create database branches with anonymized PII for your previews
     and other non-prod environments using Neon and Neosync.

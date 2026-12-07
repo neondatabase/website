@@ -18,9 +18,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Accidents Happen. What If Your Postgres Database Could Recover Instantly? -
-    Neon
+  title: What If Your Postgres Database Could Recover Instantly?
   description: >-
     Try our Outage Simulator to experience Neon’s Instant Restore. Delete every
     table for a real web app, then instantly bring it back.

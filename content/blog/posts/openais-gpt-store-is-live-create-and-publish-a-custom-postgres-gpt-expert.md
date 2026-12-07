@@ -20,9 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    OpenAI’s GPT Store is live: Create and Publish a custom Postgres GPT Expert
-    - Neon
+  title: 'OpenAI''s GPT Store: Create and Publish a Postgres GPT Expert'
   description: 'How to build and publish a custom GPT in OpenAI''s GPT Store, using Neon''s Postgres expert GPT as an example, and the limits of GPT knowledge files for RAG.'
   keywords: []
   noindex: false

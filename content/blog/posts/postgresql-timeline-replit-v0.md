@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Exploring 30 Years of Postgres History with Replit and Vercel v0 - Neon
+  title: 30 Years of Postgres History with Replit and Vercel v0
   description: >-
     We built an interactive timeline for the 30+ years of Postgres entirely with
     Replit, Neon, and Vercel v0.

@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Build Your Own Full-Text Search CMS with Neon and pg_search - Neon
+  title: Build Your Own Full-Text Search CMS with Neon and pg_search
   description: >-
     An example project showing how to build a full-text search app with
     pg_search and Neon Postgres.

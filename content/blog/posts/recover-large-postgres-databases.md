@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: What it Takes to Recover a 100 TB Postgres Database in AWS RDS - Neon
+  title: Recovering a 100 TB Postgres Database in AWS RDS - Neon
   description: >-
     An analysis of how to handle Postgres failures in AWS RDS, highlighting the
     benefits of Neon’s architecture with instant PITR and built-in HA.

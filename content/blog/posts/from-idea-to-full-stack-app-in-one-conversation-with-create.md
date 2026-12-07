@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: From Idea to Full Stack App in One Conversation with Create - Neon
+  title: From Idea to Full Stack App in One Conversation with Create
   description: >-
     Create.xyz is an AI Agent that knows how to deploy 50+ APIs, including
     OpenAI, Anthropic, and Postgres databases. Build in one conversation.

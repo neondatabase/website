@@ -20,8 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Adopting Neon branching in CI/CD pipelines: a practical story by Shepherd - Neon
+  title: How Shepherd adopted Neon branching in CI/CD pipelines
   description: >-
     Learn how adopting database branching for dev and testing workflows can save
     you money and developer time.

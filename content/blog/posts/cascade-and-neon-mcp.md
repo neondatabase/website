@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Using Windsurf Cascade and Neon MCP for Agent-Driven Database Interaction
-    - Neon
+  title: Windsurf Cascade and Neon MCP for Agent-Driven Databases
   description: >-
     You can integrate Windsurf with the Neon MCP server to allow agents to
     interact directly with your database.

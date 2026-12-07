@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Meet BaseHub: Developer Velocity And Efficiency Right Down to The Database -
-    Neon
+  title: 'Meet BaseHub: Developer Velocity Right Down to The Database'
   description: >-
     BaseHub is a new headless CMS designed to make content management fast,
     simple, and collaborative. Built on Neon.

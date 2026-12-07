@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'Postgres for Ephemeral Environments: A Method to Keep Data Persistent - Neon'
+  title: 'Postgres for Ephemeral Environments: Keep Data Persistent'
   description: >-
     Learn how to simplify seed data management across your ephemeral
     environments by deploying Postgres via Neon.

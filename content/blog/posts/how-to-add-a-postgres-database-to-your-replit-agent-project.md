@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: How to Add a Postgres Database to Your Replit Agent Project - Neon
+  title: How to Add a Postgres Database to Your Replit Agent Project
   description: >-
     You can tell Replit Agent to add configured Postgres databases and schemas
     to your app for data persistence. Learn how.

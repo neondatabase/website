@@ -18,7 +18,7 @@ cover:
   alt: Content-aware PII redaction with Jev and Postgres
 isFeatured: false
 seo:
-  title: 'pg_redact: Content-aware PII redaction with Jev, enforced in Postgres - Neon'
+  title: 'pg_redact: Content-aware PII redaction with Jev in Postgres'
   description: 'pg_redact uses TypeSafe''s Jev model to find PII in free text, stores the spans as JSONB in Postgres, and masks them per role with a redact() SQL function.'
   keywords: []
   noindex: false

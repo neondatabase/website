@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Magic Circle Scaled Up To 2M Games With Cloudflare and Neon - Neon
+  title: How Magic Circle Scaled to 2M Games With Cloudflare and Neon
   description: >-
     The Magic Circle team ships new iterations of their games daily supported by
     their serverless infra running on Cloudflare and Neon.

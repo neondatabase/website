@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Building an AI-powered ChatBot using Vercel, OpenAI, and Postgres - Neon'
+  title: AI-powered ChatBot using Vercel, OpenAI, and Postgres - Neon
   description: 'Build Ask Neon, a ChatGPT-style chatbot that stores OpenAI embeddings in Postgres with pgvector and queries them from Vercel Edge Functions.'
   keywords: []
   noindex: false

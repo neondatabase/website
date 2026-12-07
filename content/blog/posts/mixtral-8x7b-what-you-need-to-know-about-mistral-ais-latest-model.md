@@ -20,7 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: 'Mixtral 8x7B: What you need to know about Mistral AI’s latest model - Neon'
+  title: 'Mixtral 8x7B: What to know about Mistral AI''s latest model'
   description: 'Mixtral 8x7B from Mistral AI: benchmarks against GPT-3.5 and Llama 2 70B, hardware needs, the Mistral API, the mistral-embed model, and pricing vs OpenAI.'
   keywords: []
   noindex: false

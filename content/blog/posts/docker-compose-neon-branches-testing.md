@@ -20,9 +20,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Beyond Docker Compose: An Alternative for Deploying Postgres for Testing -
-    Neon
+  title: 'Beyond Docker Compose: Deploying Postgres for Testing - Neon'
   description: >-
     If you use Docker to deploy Postgres for your ephemeral testing
     environments, try Neon branches—as fast a Docker but with persistent data.

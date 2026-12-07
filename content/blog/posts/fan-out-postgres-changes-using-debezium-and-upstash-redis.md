@@ -26,9 +26,7 @@ cover:
     Debezium, and Upstash Redis
 isFeatured: false
 seo:
-  title: >-
-    Fan-out from Postgres with Change Data Capture using Debezium and Upstash
-    Redis - Neon
+  title: Postgres CDC Fan-out with Debezium and Upstash Redis
   description: 'Stream Postgres changes from Neon to Upstash Redis streams with Debezium and logical replication to avoid dual writes, then consume them in Node.js.'
   keywords: []
   noindex: false

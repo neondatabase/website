@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Recrowd uses Neon autoscaling to meet fluctuating demand - Neon
+  title: How Recrowd uses Neon autoscaling to meet fluctuating demand
   description: >-
     To assure good database performance during peak traffic, it's often needed
     to overprovision or to manually resize instances—not in Neon.

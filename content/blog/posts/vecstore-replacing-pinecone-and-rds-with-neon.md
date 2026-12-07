@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: >-
-    Postgres for Everything: Why Vecstore Replaced Pinecone and RDS with Neon -
-    Neon
+  title: Why Vecstore Replaced Pinecone and RDS with Neon
   description: >-
     Vectstore unified relational and vector data in Neon, simplifying their
     stack while boosting performance and developer experience.

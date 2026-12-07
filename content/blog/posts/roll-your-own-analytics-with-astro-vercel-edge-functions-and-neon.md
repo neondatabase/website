@@ -21,7 +21,7 @@ cover:
   alt: 'Roll Your Own Analytics With Astro, Vercel Edge Functions and Neon'
 isFeatured: false
 seo:
-  title: 'Roll Your Own Analytics With Astro, Vercel Edge Functions and Neon - Neon'
+  title: 'Roll Your Own Analytics: Astro, Vercel Edge Functions, Neon'
   description: 'Build your own page view analytics with Astro, Vercel Edge Functions, and Neon, capturing the visitor geolocation GA4 dropped and charting it with SQL.'
   keywords: []
   noindex: false

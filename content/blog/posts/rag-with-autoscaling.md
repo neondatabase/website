@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    RAG With Autoscaling: Better Performance With Lower Costs For pgvector -
-    Neon
+  title: 'RAG With Autoscaling: pgvector Performance at Lower Costs'
   description: >-
     Neon’s autoscaling enables pgvector to dynamically scale up memory and CPU
     for HNSW index builds, avoiding constant overprovisioning.

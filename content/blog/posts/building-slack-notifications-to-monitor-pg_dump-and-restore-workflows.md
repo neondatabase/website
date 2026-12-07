@@ -17,7 +17,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Building Slack notifications to monitor pg_dump and restore workflows - Neon
+  title: Slack notifications to monitor pg_dump and restore workflows
   description: >-
     Learn how to set up Slack notifications for monitoring the status of your
     Postgres pg_dump and restore jobs.

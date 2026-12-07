@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Branch chose Neon for its true Postgres and serverless nature - Neon
+  title: 'Why Branch chose Neon: true Postgres and serverless nature'
   description: >-
     Neon is a perfect match for serverless architectures, simplifying database
     management while providing flexibility and scalability.

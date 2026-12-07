@@ -16,7 +16,7 @@ cover:
   alt: 'Building a smart photo library with TanStack and the Neon backend'
 isFeatured: false
 seo:
-  title: 'Building a private, searchable photo library on the Neon backend - Neon'
+  title: Private, searchable photo library on the Neon backend
   description: 'Build a private photo library with TanStack Start on Neon: Object Storage, Managed Better Auth, and Lakebase Search to find photos by text, image, or face.'
   keywords: []
   noindex: false

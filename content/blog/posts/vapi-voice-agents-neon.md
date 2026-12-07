@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Vapi Uses Neon to Power the Next Generation of Voice Agents - Neon
+  title: Vapi Uses Neon to Power the Next Generation of Voice Agents
   description: >-
     The time is now: you can now add an AI voice to your apps using just a few
     API calls. Build it with Vapi (powered by Neon).

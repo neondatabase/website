@@ -19,9 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Empowering developers with production-like snapshots: how Snaplet uses Neon
-    - Neon
+  title: How Snaplet uses Neon for production-like snapshots
   description: >-
     Snaplet uses Neon to power Snapshots, using database branching to provide
     decelopers with preview databases with production-like data.

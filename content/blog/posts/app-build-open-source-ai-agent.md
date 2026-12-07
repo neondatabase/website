@@ -22,7 +22,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'app.build: An Open-Source AI Agent That Builds Full-Stack Apps - Neon'
+  title: 'app.build: Open-Source AI Agent That Builds Full-Stack Apps'
   description: >-
     A reference implementation built from everything we’ve learned helping agent
     platforms scale. Use it, fork it, remix it.

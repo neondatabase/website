@@ -21,7 +21,7 @@ cover:
   alt: Terminal window showing the npx skills add command for neon-for-agent-platforms
 isFeatured: false
 seo:
-  title: "Neon for Agent Platforms: A Companion Skill for the AI Agent Program - Neon"
+  title: 'Neon for Agent Platforms: A Skill for the AI Agent Program'
   description: >-
     Introducing neon-for-agent-platforms, a companion skill for AI coding agents
     that need to provision and operate fleets of Postgres databases.

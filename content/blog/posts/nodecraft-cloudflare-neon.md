@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    How Nodecraft Built a Scalable Game Server Platform with Cloudflare and Neon
-    - Neon
+  title: Nodecraft's Game Server Platform on Cloudflare and Neon
   description: >-
     To improve their scalability and performance, Nodecraft transitioned to a
     serverless architecture built on Cloudflare and Neon.

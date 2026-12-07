@@ -18,7 +18,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'Calling Early-Stage Startups: Get Up to $100K in Neon Credits - Neon'
+  title: 'Early-Stage Startups: Get Up to $100K in Neon Credits'
   description: >-
     We’re launching the Neon Startup Program, offering up to $100K in credits
     for eligible early-stage companies building on Neon.

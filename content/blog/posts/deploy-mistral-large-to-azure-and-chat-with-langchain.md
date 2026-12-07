@@ -21,9 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: >-
-    Deploy Mistral Large to Azure and create a conversation with Python and
-    LangChain - Neon
+  title: Deploy Mistral Large to Azure with LangChain and Python
   description: 'How to deploy Mistral Large in Azure AI Studio and build a Python chatbot with conversation memory using LangChain''s ChatMistralAI integration.'
   keywords: []
   noindex: false

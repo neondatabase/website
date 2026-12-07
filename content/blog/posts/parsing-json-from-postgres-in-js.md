@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: Parsing JSON from Postgres in JS? Don't get the wrong number - Neon
+  title: Parsing JSON from Postgres in JS? Don't get the wrong number
   description: 'Why JSON.parse() silently corrupts large Postgres bigint values in JavaScript, and json-custom-numbers, a conformant parser faster than json-bigint.'
   keywords: []
   noindex: false

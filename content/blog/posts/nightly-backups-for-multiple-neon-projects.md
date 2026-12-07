@@ -21,7 +21,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How to Set Up Nightly Backups to AWS S3 for Multiple Neon Projects - Neon
+  title: Nightly Backups to AWS S3 for Multiple Neon Projects
   description: >-
     Part 2 of a blog post series covering how to backup multiple Neon projects
     to S3, covering how to schedule the process via GitHub Actions.

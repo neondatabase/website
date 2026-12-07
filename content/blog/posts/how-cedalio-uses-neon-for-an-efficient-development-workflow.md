@@ -19,7 +19,7 @@ cover:
   alt: null
 isFeatured: false
 seo:
-  title: How Cedalio uses Neon for an efficient development workflow - Neon
+  title: How Cedalio uses Neon for an efficient development workflow
   description: >-
     They choose Neon over RDS because of its superior developer experience with
     scale to zero, database branching, and a user-friendly API.

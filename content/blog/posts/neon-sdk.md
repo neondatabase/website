@@ -23,7 +23,7 @@ cover:
   alt: 'Blog cover graphic on a blue dotted background with the Neon logo, the headline "Introducing @neon/sdk: TypeScript client for the Neon API", and a wireframe toolbox illustration labeled "SDK module" and "all-in-one".'
 isFeatured: false
 seo:
-  title: "Introducing @neon/sdk, our new TypeScript client for the Neon API - Neon"
+  title: '@neon/sdk: our new TypeScript client for the Neon API'
   description: '@neon/sdk is a zero-dependency TypeScript client for the Neon API with readiness polling, createAndConnect, snapshot restore previews, and org transfers.'
   keywords: []
   noindex: false
