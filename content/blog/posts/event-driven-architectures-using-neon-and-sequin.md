@@ -55,7 +55,7 @@ Let’s see how to get this set up:
 
 You can use Sequin as an open-source, self-hosted Docker container in front of your Neon database, or take advantage of their hosted service.
 
-You’ll then connect your Neon database to Sequin, configure the tables you want to stream, and then begin processing changes in real-time using Sequin’s APIs. We’ll walk through the steps below, but feel free to check out the [integration guide in the Neon docs](https://neon.com/docs/guides/sequin) if you need more details.
+You’ll then connect your Neon database to Sequin, configure the tables you want to stream, and then begin processing changes in real-time using Sequin’s APIs. We’ll walk through the steps below, but feel free to check out the [integration guide in the Neon docs](https://neon.com/docs/guides/logical-replication-guide) if you need more details.
 
 ### Connect your Neon database to Sequin
 
@@ -180,7 +180,7 @@ Every change to your orders table will be captured, added to the Sequence, and m
 
 You can start streaming data from your Neon database right now:
 
-- Create a [Neon project](https://neon.tech/)
+- Create a [Neon project](https://neon.com/)
 - Create a [Sequin account](https://sequinstream.com/)
 
 If you have any questions, we’ll be happy to help on the [Neon](https://neon.com/discord) or [Sequin](https://discord.gg/BV8wFXvNtY) Discord servers.

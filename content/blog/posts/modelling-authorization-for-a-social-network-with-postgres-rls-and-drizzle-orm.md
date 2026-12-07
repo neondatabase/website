@@ -55,7 +55,7 @@ Postgres’s [Row-Level Security](https://www.postgresql.org/docs/current/ddl-ro
 
 This ended up being harder than I expected, so a few of us had to collaborate on the implementation. You can find the full implementation on this [GitHub repository here](https://github.com/neondatabase-labs/social-network-drizzle-rls).
 
-If you’re new to RLS, you might want to read [some docs](https://neon.tech/postgresql/postgresql-administration/postgresql-row-level-security) or watch a good Youtube video before moving on. Notice also that we’ll be using the open-source [pg_session_jwt](https://github.com/neondatabase/pg_session_jwt) Postgres extension for the authentication to Postgres (the `auth.user_id()` function in the code snippets comes from this extension).
+If you’re new to RLS, you might want to read [some docs](https://neon.com/postgresql/administration/row-level-security) or watch a good Youtube video before moving on. Notice also that we’ll be using the open-source [pg_session_jwt](https://github.com/neondatabase/pg_session_jwt) Postgres extension for the authentication to Postgres (the `auth.user_id()` function in the code snippets comes from this extension).
 
 ## Users and Profiles
 
@@ -305,7 +305,7 @@ I have a few takeaways from having worked on this project:
 3. In the same vein, a database schema that’s exposed via [Postgrest](https://postgrest.org/) or SQL from the frontend needs to be carefully designed **besides just the RLS policies**.
    1. For example, we had to make sure that the `userId` column in the `user_profiles` table is tagged with `unique`. This is because we want to prevent a user from creating multiple profiles for themselves.
    2. If you have a traditional backend, a lot of this logic can be encapsulated there.
-4. Testing RLS policies is hard. I know there are some tools out there that simplify this (and we have some ideas ourselves), but we had to actually try to create an app using [Neon RLS](https://neon.com/docs/guides/neon-authorize) in order to fully test this schema.
+4. Testing RLS policies is hard. I know there are some tools out there that simplify this (and we have some ideas ourselves), but we had to actually try to create an app using [Neon RLS](https://neon.com/docs/data-api/custom-authentication-providers) in order to fully test this schema.
 5. This schema not only has access logic baked into it, as well as some other logical constraints (column uniqueness, cascade deletes and referential integrity via foreign keys). I believe it’s a good idea, most of the time, to push down all this logic to the database layer.
 
-Finally, I’d like to thank some folks at Neon who helped get this example together (Pedro, Bryan, Jakub and others). If you’d like to learn more about Neon RLS, you can [find the docs here](https://neon.com/docs/guides/neon-authorize). And if you’re curious about the future of Neon RLS, we’ve also [written at length about it here](https://neon.com/docs/guides/neon-authorize-future).
+Finally, I’d like to thank some folks at Neon who helped get this example together (Pedro, Bryan, Jakub and others). If you’d like to learn more about Neon RLS, you can [find the docs here](https://neon.com/docs/data-api/custom-authentication-providers). And if you’re curious about the future of Neon RLS, we’ve also written at length about it here.

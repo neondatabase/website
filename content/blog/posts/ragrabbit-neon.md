@@ -125,6 +125,6 @@ RAGrabbit is built to deploy with a single click. Choose Vercel, connect to a Ne
 <p><strong>“Being able to scale to zero is important for an open-source tool. Neon automatically handles that, so the cost stays low when there’s little traffic, but it can scale up if usage spikes”</strong> (Marco D’Alia, Software Architect behind <a href="https://github.com/madarco/ragrabbit">RagRabbit</a>)</p>
 </blockquote>
 
-If you’re ready to experiment building your own RAG project, [get started with Neon’s Free Plan](https://neon.tech/) and see how smoothly serverless Postgres can fit into your stack.
+If you’re ready to experiment building your own RAG project, [get started with Neon’s Free Plan](https://neon.com/) and see how smoothly serverless Postgres can fit into your stack.
 
 Don’t forget to follow [Marco](https://twitter.com/madarco) on X to stay up to date with RagRabbit’s latest features and other fun projects he’s working on!

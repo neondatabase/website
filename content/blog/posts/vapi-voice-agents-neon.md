@@ -89,7 +89,7 @@ Now, let’s take a look at Vapi’s database layer.
 
 Vapi’s AI voice agents handle dynamic, unpredictable workloads. Some of Vapi’s customers have a steady flow of interactions, while others trigger massive spikes (like outbound sales campaigns or a rise in customer service requests) that can generate thousands of concurrent calls.
 
-This load variability makes traditional database provisioning very inefficient. For this reason, Vapi turned to [Neon](https://neon.tech/home) (serverless Postgres) to support their workload.
+This load variability makes traditional database provisioning very inefficient. For this reason, Vapi turned to [Neon](https://neon.com/) (serverless Postgres) to support their workload.
 
 ### Autoscaling for spiky workloads
 

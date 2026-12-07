@@ -37,7 +37,7 @@ seo:
 
 We keep bringing you new things, following up on the [10/10 spirit](https://neon.com/blog/10x-projects-on-free-plan). Today’s news: **read replicas are now available in the Free Plan.** This is particularly great if you’ve been curious to test out how awesome they are.
 
-Why are we doing this? Read Replicas are just another way to use your [compute hours](https://neon.com/docs/introduction/usage-metrics#compute). Our Free Plan includes 190 CU-hours, enough to run the smallest compute 24/7 if that’s what you prefer. But if you don’t need your database running all the time, you can invest your compute hours in more projects ([you now get ten](https://neon.com/blog/10x-projects-on-free-plan)), higher capacity (via [autoscaling](https://neon.com/docs/introduction/usage-metrics#compute)) or, now, in read replicas.
+Why are we doing this? Read Replicas are just another way to use your [compute hours](https://neon.com/docs/introduction/plans#compute). Our Free Plan includes 190 CU-hours, enough to run the smallest compute 24/7 if that’s what you prefer. But if you don’t need your database running all the time, you can invest your compute hours in more projects ([you now get ten](https://neon.com/blog/10x-projects-on-free-plan)), higher capacity (via [autoscaling](https://neon.com/docs/introduction/plans#compute)) or, now, in read replicas.
 
 ## Neon read replicas crash course
 

@@ -82,7 +82,7 @@ The great news is that you can use Neon’s [branching feature](https://neon.com
 
 Neon is fully managed serverless Postgres. This means you don’t have to pick a size for your database upfront, and it will automatically allocate resources to meet your database’s workload.
 
-To get started, go ahead and [create an account](https://neon.tech/?utm_source=devday&utm_medium=blogpost&utm_campaign=blog). Next, you will want to create a new project. Choose a Postgres version, pick the region that’s closest to where you want to deploy your app. After you create the project, you will get a connection string that you can use to connect to your database.
+To get started, go ahead and [create an account](https://neon.com/?utm_source=devday&utm_medium=blogpost&utm_campaign=blog). Next, you will want to create a new project. Choose a Postgres version, pick the region that’s closest to where you want to deploy your app. After you create the project, you will get a connection string that you can use to connect to your database.
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-with-preview-environments/301940761-1814eb55-557b-4d1c-8136-908c816dabd4-1024x576-65eb2e62.png)
 
@@ -140,7 +140,7 @@ Here, you will first need to specify the parent branch that will be copied. Righ
 You will then need to specify the data you want to include. For that, you have several options:
 
 - **Current point in time**: this will include all of the available data
-- **Specific date and time**: this enables you to include all data up to a certain point in time. This is useful if you want to restore your branch to a previous state. You can create a branch from any previous point in time as long as it falls within your [history-retention window](https://neon.com/docs/introduction/point-in-time-restore#history-retention).
+- **Specific date and time**: this enables you to include all data up to a certain point in time. This is useful if you want to restore your branch to a previous state. You can create a branch from any previous point in time as long as it falls within your [history-retention window](https://neon.com/docs/introduction/branching#history-retention).
 - **Specific Log Sequence Number**: include data up to a certain LSN in the database log. This option allows for precise data recovery
 
 Choose the main branch as the parent, pick the “**Current point in time**” option, and click “Create new branch”. You will get a new connection string that is different than the main branch. This connection string will be associated with the newly created branch.

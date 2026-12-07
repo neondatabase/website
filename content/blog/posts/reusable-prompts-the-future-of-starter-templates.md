@@ -58,7 +58,7 @@ Anthropic also introduced [Plugins](https://code.claude.com/docs/en/plugins) in 
 At the same time, many teams still rely on `agent.md` files, Cursor rules, and custom `docs`/ or `rules/` folders to guide their agents. As a result, we’re still collectively figuring out how to best enhance an agent’s baseline capabilities with custom instructions, shared context, and long-lived rules and how to package and distribute those effectively.
 
 <Admonition type="tip" title="Neon's AI rules">
-We also worked on a collection of rules and prompts to give AI the right context about Neon. [Check them out.](https://neon.com/docs/ai/ai-rules)
+We also worked on a collection of rules and prompts to give AI the right context about Neon. [Check them out.](https://neon.com/docs/ai/agent-skills)
 </Admonition>
 
 These are really exciting times though! Agents open up new opportunities to avoid repetitive work, speed up development, and get more done. **One area I’m particularly excited about is how AI will change starter templates.**

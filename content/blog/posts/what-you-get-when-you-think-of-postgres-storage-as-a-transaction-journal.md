@@ -165,7 +165,7 @@ This is why creating a branch is fast and doesn’t impact the performance of th
 
 ### Instant PITR
 
-This storage architecture also allows for [quick point-in-time recoveries](https://neon.com/docs/guides/branch-restore), enabling databases to be restored to any previous state defined by a LSN. This is made possible because the entire database state is continuously recorded in WAL, stored, and indexed in a way that makes historical data rapidly accessible.
+This storage architecture also allows for [quick point-in-time recoveries](https://neon.com/docs/postgres/backup-restore/branch-restore), enabling databases to be restored to any previous state defined by a LSN. This is made possible because the entire database state is continuously recorded in WAL, stored, and indexed in a way that makes historical data rapidly accessible.
 
 Under the hood, instant recovery is a specialized form of branching. When you initiate a point-in-time recovery, Neon creates a new branch pointing to the specific LSN in the WAL corresponding to your chosen point in time. When you perform a Point-in-Time Restore, you restore to a particular LSN. The Pageserver retains all the WAL in a randomly-accessible format, so it can reconstruct pages as of any LSN, allowing for time travel queries.
 
@@ -179,7 +179,7 @@ When the read-write primary makes updates, the Safekeepers durably store the dat
 
 ### Time travel queries
 
-Neon’s [time travel queries](https://neon.com/docs/guides/time-travel-assist) leverage the LSN to enable querying the database at any previous state. Each transaction recorded in the WAL is associated with an LSN, which uniquely identifies every change. When a time travel query is executed, Neon’s Pageservers use the specified LSN to retrieve and reconstruct the database’s state at that particular moment. This functionality is useful for auditing and debugging, allowing developers to examine database states before and after specific changes, and comparing historical data against current data. It’s also useful for [double-checking the right timestamp before a PITR](https://neon.com/docs/guides/time-travel-assist).
+Neon’s [time travel queries](https://neon.com/docs/postgres/backup-restore/time-travel-assist) leverage the LSN to enable querying the database at any previous state. Each transaction recorded in the WAL is associated with an LSN, which uniquely identifies every change. When a time travel query is executed, Neon’s Pageservers use the specified LSN to retrieve and reconstruct the database’s state at that particular moment. This functionality is useful for auditing and debugging, allowing developers to examine database states before and after specific changes, and comparing historical data against current data. It’s also useful for [double-checking the right timestamp before a PITR](https://neon.com/docs/postgres/backup-restore/time-travel-assist).
 
 ## A new way to build with Postgres
 

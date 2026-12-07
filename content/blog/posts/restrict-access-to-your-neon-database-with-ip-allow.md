@@ -45,7 +45,7 @@ Neon provides you with fully hosted and managed PostgreSQL instances. These inst
 
 We understand that having multiple layers of security in place is essential to safeguard your data. Implementing IP address restrictions is often part of a comprehensive security strategy, especially for businesses handling sensitive data or operating under strict regulatory environments.
 
-Therefore, we’d like to introduce our newest security enhancement: [IP Allow](https://neon.com/docs/manage/projects#configure-ip-allow). This feature is available for customers signed up for the [Neon Pro Plan](https://neon.com/docs/introduction/pro-plan).
+Therefore, we’d like to introduce our newest security enhancement: [IP Allow](https://neon.com/docs/manage/projects#configure-ip-allow). This feature is available for customers signed up for the [Neon Pro Plan](https://neon.com/docs/introduction/plans).
 
 ## Restricting Access to Your Branch by IP
 

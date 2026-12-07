@@ -76,7 +76,7 @@ This is how they do it:
 - [Cloudflare Workers](https://workers.cloudflare.com/) **for game logic.** These edge workers minimize latency for players across 30+ countries by processing requests and responses closer to users.
 - [Cloudflare Durable Objects](https://developers.cloudflare.com/durable-objects/) **for session management.** Durable Objects are a cornerstone of Magic Circle’s architecture. They handle state management for multiplayer sessions, allowing each game session to act effectively as a “tiny server”.
 - [Routing](https://developers.cloudflare.com/workers/configuration/routing/routes/) **for versioning**. Cloudflare also plays a role in routing players to the correct version of the game. This allows different groups to play on different versions simultaneously, essential for Magic Circle’s fast development cycles (more about this below).
-- [Neon](https://neon.tech/home) **as the relational database.** Neon is the serverless Postgres database storing core player data like accounts, game progress, stats, and in-game currency. Gameplay logic is managed at the edge, and Neon handles all persistent info.
+- [Neon](https://neon.com/) **as the relational database.** Neon is the serverless Postgres database storing core player data like accounts, game progress, stats, and in-game currency. Gameplay logic is managed at the edge, and Neon handles all persistent info.
 
 ## Bringing fast software lifecycles to gaming
 
@@ -86,7 +86,7 @@ This is how they do it:
 
 **Something unique about Magic Circle’s development approach is how they bring a rapid iteration strategy—typically seen in web development—to the world of multiplayer gaming.** Their workflow enables them to ship updates multiple times a day, with [Neon branches](https://neon.com/docs/introduction/branching) serving as a cornerstone of this process.
 
-In Neon, users can instantly create database branches, which act as fully isolated copies of the database, including both data and schema. These branches are widely used for [creating development and testing environments](https://neon.tech/use-cases/dev-test) that are ephemeral and cost-effective, allowing teams to iterate quickly on features, fix bugs, or test database schema changes.
+In Neon, users can instantly create database branches, which act as fully isolated copies of the database, including both data and schema. These branches are widely used for [creating development and testing environments](https://neon.com/use-cases/dev-test) that are ephemeral and cost-effective, allowing teams to iterate quickly on features, fix bugs, or test database schema changes.
 
 This is exactly how Magic Circle uses branching. Not only do they iterate multiple times a day, but they also frequently ship entirely new games in under a week. This process involves updating game logic, introducing new UI elements, and modifying database structures to support new gameplay mechanics. Such speed would be nearly impossible with a traditional managed database setup tied to a monolithic server, but Neon brings them a more modern workflow where the database is no longer a bottleneck.
 
@@ -118,7 +118,7 @@ Let’s take a closer look at Magic Circle’s branching workflows.
 
 **4/ Rollbacks are executed fast via branches.**
 
-- Even if this is not needed often (🤞) Neon’s [Branch Restore](https://neon.com/docs/guides/branch-restore) makes rollbacks straightforward and reliable without downtime.
+- Even if this is not needed often (🤞) Neon’s [Branch Restore](https://neon.com/docs/postgres/backup-restore/branch-restore) makes rollbacks straightforward and reliable without downtime.
 - In the very rare case when a problematic commit is indeed merged to production, Magic Circle creates a new Neon branch from a specific point in time to revert to a known good state.
 - This process is ready immediately, minimizing potential downtime—something essential in gaming.
 

@@ -108,7 +108,7 @@ Every generated app provisions a real Neon database, hits real quotas, and runs 
 These challenges drove immediate improvements in our approach:
 
 - We optimized app.build’s database provisioning patterns to be more efficient
-- Documentation gaps were identified and fixed when our own agent struggled with specific configurations. This mainly meant writing better prompts for our product: [https://neon.com/docs/ai/ai-rules](https://neon.com/docs/ai/ai-rules).
+- Documentation gaps were identified and fixed when our own agent struggled with specific configurations. This mainly meant writing better prompts for our product: [https://neon.com/docs/ai/ai-rules](https://neon.com/docs/ai/agent-skills).
 - Performance bottlenecks that only appeared under heavy, sustained load were discovered and addressed in app.build’s code
 - Adapting Neon Auth endpoints to be Agentic friendly
 

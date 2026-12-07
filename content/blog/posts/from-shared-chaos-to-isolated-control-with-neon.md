@@ -43,7 +43,7 @@ You might think, _“Why not migrate to a better provider?”_ But let’s be ho
 
 So don’t migrate. Leave production where it is. Instead, supercharge your development and testing environments with Neon, which is built to handle any size, from small projects to massive datasets.
 
-In this post, I’ll describe some of our best features, walk you through our [Dev/Test workflow](https://neon.com/docs/use-cases/dev-test), and introduce the process of creating a [Neon Twin](https://neon.com/docs/guides/neon-twin-intro).
+In this post, I’ll describe some of our best features, walk you through our [Dev/Test workflow](https://neon.com/use-cases), and introduce the process of creating a [Neon Twin](https://neon.com/docs/guides/neon-twin-intro).
 
 ## What are Neon’s best features?
 
@@ -63,7 +63,7 @@ Neon is designed to make developer workflows simpler, faster, and safer. Traditi
 
 ## What is the Dev/Test Workflow?
 
-Our [Dev/Test](https://neon.com/docs/use-cases/dev-test) workflow is simple: production stays put, while development and testing move to a [Neon Twin](https://neon.com/docs/guides/neon-twin-intro). In this workflow, your dev and test environments are clones of your existing production or staging databases, kept in sync through two key processes:
+Our [Dev/Test](https://neon.com/use-cases) workflow is simple: production stays put, while development and testing move to a [Neon Twin](https://neon.com/docs/guides/neon-twin-intro). In this workflow, your dev and test environments are clones of your existing production or staging databases, kept in sync through two key processes:
 
 1. Nightly automated dump and restore to keep your data up to date.
 2. Dump and restore triggered by GitHub events to prevent schema drift.
@@ -102,7 +102,7 @@ Second, GitHub Actions have a default timeout of six hours. For larger databases
 
 ## Self-hosted runners
 
-A self-hosted runner can help solve both of these limitations by giving you control over the environment, region, IP address and execution time. I’ve published a guide that walks through how to build and configure your own self-hosted runner: [How to use self-hosted runners with GitHub Actions](https://neon.tech/guides/gihub-actions-self-hosted-runners).
+A self-hosted runner can help solve both of these limitations by giving you control over the environment, region, IP address and execution time. I’ve published a guide that walks through how to build and configure your own self-hosted runner: [How to use self-hosted runners with GitHub Actions](https://neon.com/guides/gihub-actions-self-hosted-runners).
 
 ## Team notifications
 
@@ -114,4 +114,4 @@ If migrating production isn’t an option, use Neon for development and testing�
 
 ## Let’s Connect
 
-Curious about how Neon can fit into your workflow? Whether you have technical questions, need help with setup, or want to discuss pricing, [let’s chat](https://neon.tech/contact-sales). Our team is happy to help.
+Curious about how Neon can fit into your workflow? Whether you have technical questions, need help with setup, or want to discuss pricing, [let’s chat](https://neon.com/contact-sales). Our team is happy to help.

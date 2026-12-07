@@ -54,7 +54,7 @@ Learn more about [quantization in pgvector in the article](https://jkatz05.com/p
 
 ## Testing setup
 
-For our tests, we used the DBpedia 1M 1536 dimension vector dataset on an 8CPU, 32 GB memory [Neon Postgres instance](https://neon.tech) running on the AWS us-east-2 region.
+For our tests, we used the DBpedia 1M 1536 dimension vector dataset on an 8CPU, 32 GB memory [Neon Postgres instance](https://neon.com/) running on the AWS us-east-2 region.
 
 We measured the following:
 

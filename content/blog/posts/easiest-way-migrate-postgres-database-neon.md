@@ -93,6 +93,6 @@ That’s it: no setup, no CLI, no exports. You can find full step-by-step instru
 
 ## Migrating a Large Database? Reach Out to Us
 
-The Import Data Assistant is ideal for moving small databases, but if you’re planning a migration with multi-terabyte datasets, complex production setups, and/or low-to-zero downtime requirements, [reach out to us.](https://neon.tech/contact-sales)
+The Import Data Assistant is ideal for moving small databases, but if you’re planning a migration with multi-terabyte datasets, complex production setups, and/or low-to-zero downtime requirements, [reach out to us.](https://neon.com/contact-sales)
 
 We’ve worked with teams to move TB-size production workloads with near zero downtime, and we’ll be happy to share what’s worked and build a personalized migration plan for your use case.

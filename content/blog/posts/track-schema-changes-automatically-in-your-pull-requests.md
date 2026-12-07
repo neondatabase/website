@@ -66,7 +66,7 @@ The comment (which stays updated) allows you to quickly identify differences in 
 
 ## How schema migrations look like with Neon branches and GitHub Actions
 
-The action works best combined with the [Neon GitHub Integration](https://neon.com/docs/guides/neon-github-integration), managing migrations as [database branching workflows](https://neon.tech/flow).
+The action works best combined with the [Neon GitHub Integration](https://neon.com/docs/guides/neon-github-integration), managing migrations as [database branching workflows](https://neon.com/branching).
 
 An example pipeline that incorporates the schema diff action would look similar to this:
 

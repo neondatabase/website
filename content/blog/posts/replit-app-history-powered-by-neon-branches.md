@@ -66,7 +66,7 @@ This experience works so smoothly because Replit’s App History **captures not 
 
 <EmbedTweet url="https://twitter.com/jordwalke/status/1923927692803702998?ref_src=twsrc%5Etfw" />
 
-Replit handles this by integrating with [Neon](https://neon.tech/home), a serverless Postgres platform built for branching. Neon’s architecture uses [copy-on-write](https://neon.com/blog/get-page-at-lsn), so creating a database branch is fast and lightweight. Each App History checkpoint effectively becomes a branch of your app’s full state, code and data included.
+Replit handles this by integrating with [Neon](https://neon.com/), a serverless Postgres platform built for branching. Neon’s architecture uses [copy-on-write](https://neon.com/blog/get-page-at-lsn), so creating a database branch is fast and lightweight. Each App History checkpoint effectively becomes a branch of your app’s full state, code and data included.
 
 When you create a Replit app with persistence, [the Replit Agent provisions a Neon Postgres database for you](https://v/). As you iterate, Neon tracks all data changes and retains the history, typically up to 7 days. This lets Replit rewind the database to any point within that window.
 
@@ -78,7 +78,7 @@ Here’s what happens behind the scenes when you click “Preview” on a checkp
 
 Because both the code and data are restored together, the preview behaves exactly as the app did at that point in time. There’s no manual restore, no brittle migrations, just instant, accurate rollback.
 
-If you then choose to roll back for real, a similar process applies. Replit [promotes the branched database to replace your current one](https://neon.com/docs/introduction/branch-restore), giving you a full app restore (code and data) in one move. This is a robust, low-friction alternative to traditional backup/restore or ad hoc migration scripts, taken care of entirely by Replit.
+If you then choose to roll back for real, a similar process applies. Replit [promotes the branched database to replace your current one](https://neon.com/docs/postgres/backup-restore/branch-restore), giving you a full app restore (code and data) in one move. This is a robust, low-friction alternative to traditional backup/restore or ad hoc migration scripts, taken care of entirely by Replit.
 
 ## Improving Quality and Security in Vibe Coding
 
@@ -98,6 +98,6 @@ App History gives you the confidence to explore, experiment, and code with the A
 
 ## Build Smarter and Safer Agents With Neon
 
-Neon branching makes it possible to build features like App History that feel magical to users. If you’re building platforms for AI agents, developer environments, or codegen-based apps, [we’d love to chat](https://neon.tech/contact-sales).
+Neon branching makes it possible to build features like App History that feel magical to users. If you’re building platforms for AI agents, developer environments, or codegen-based apps, [we’d love to chat](https://neon.com/contact-sales).
 
 Agents now create thousands of databases per day in Neon (more than humans). [We’ve seen the patterns](https://www.linkedin.com/pulse/how-ai-agents-should-handle-infra-what-we-learned-480k-shamgunov-xma4c/?trackingId=MXOz8ClSRfG9QpOoS%2BbMHw%3D%3D), and we can help you design the right architecture to support branching, rollback, and safe experimentation at scale.

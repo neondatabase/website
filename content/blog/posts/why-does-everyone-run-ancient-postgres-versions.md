@@ -114,6 +114,6 @@ If [pgversions](https://pgversions.com/) inspires you to finally upgrade, the `H
 
 If you’re running an older version of Postgres and thinking there’s plenty more time. We know it’s tempting to procrastinate, but don’t let technical debt haunt you. [Follow this guide to plan to upgrade your Neon database to Postgres 17](https://neon.com/docs/postgresql/postgres-upgrade) and just cross it off your to-do list.
 
-Are you running an older version of Postgres where they don’t offer the latest versions? A migration to Neon could mean upgrading and [switching to a better development environment](https://neon.com/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora). Feel free to [reach out to us](https://neon.tech/migration-assistance) with any questions.
+Are you running an older version of Postgres where they don’t offer the latest versions? A migration to Neon could mean upgrading and [switching to a better development environment](https://neon.com/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora). Feel free to [reach out to us](https://neon.com/docs/import/migrate-intro) with any questions.
 
 _If you’re new to Neon, you can get started with Postgres 17 right away_ [via our Free plan.](https://console.neon.tech/signup)

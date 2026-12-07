@@ -228,7 +228,7 @@ For declarative branch policy, neon config init scaffolds a starter [neon.ts](ht
 | Goal | Command | Docs |
 | --- | --- | --- |
 | Install / upgrade | `npm i -g neon@latest` | [install](https://neon.com/docs/cli/install) |
-| Sign in | `neon auth` | [auth](https://neon.com/docs/cli/auth) |
+| Sign in | `neon auth` | [auth](https://neon.com/docs/cli/login) |
 | Agent onboarding | `neon init` | [init](https://neon.com/docs/cli/init) |
 | MCP server only | `neon mcp` | [mcp](https://neon.com/docs/cli/mcp) |
 | Agent skills only | `neon skills` | [skills](https://neon.com/docs/cli/skills) |

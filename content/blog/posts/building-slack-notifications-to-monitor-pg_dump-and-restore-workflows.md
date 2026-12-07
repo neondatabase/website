@@ -533,6 +533,6 @@ And that’s it. You now have a full pg_dump and restore of your production data
 
 Part II: [Optimize your AWS RDS Dev Environments with Neon Postgres](https://neon.com/blog/development-environments-for-aws-rds-using-neon-postgres)
 
-Check out the [Twin Thing app](https://neon.tech/dev-for-rds#github-action-builder?twin=true&twinWorkflowName=Create+Neon+Twin&twinSchedule=0+0+*+*+*&twinJob=default&twinSSLName=prod-us-east-1.pem&reverseTwin=false&reverseTwinWorkflowName=Run+Migrations&reverseTwinJob=sql&reverseTwinSubJob=null&pgVersion=16)—it helps you build your Github Action workflows to build your Neon Twins:
+Check out the Twin Thing app—it helps you build your Github Action workflows to build your Neon Twins:
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/building-slack-notifications-to-monitor-pg_dump-and-restore-workflows/screenshot-2024-10-02-at-65644percente2percent80percentafpm-1024x981-55e55105.png)

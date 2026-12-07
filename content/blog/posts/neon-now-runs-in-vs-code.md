@@ -51,7 +51,7 @@ Running Postgres locally works – until you need it to stay in sync with the re
 
 You’re responsible for installing the right version, managing credentials, seeding realistic data, resetting state between test runs, and isolating changes from other projects on your machine. If you’re working in a team, there’s no guarantee your local database matches production or even your teammate’s dev environment. Schema drift is common. Rollbacks are manual. Spinning up a clean environment means rebuilding everything from scratch.
 
-That’s why [Neon branches](https://neon.com/flow) help so much with this workflow. In case you’re not familiar with them, a [branch](https://neon.com/docs/introduction/branching) in Neon is a full, isolated copy of your database created instantly from any parent. It has great potential for improving local workflows:
+That’s why [Neon branches](https://neon.com/branching) help so much with this workflow. In case you’re not familiar with them, a [branch](https://neon.com/docs/introduction/branching) in Neon is a full, isolated copy of your database created instantly from any parent. It has great potential for improving local workflows:
 
 - It gives you a clean slate for every feature, test, or teammate
 - With zero risk of corrupting production or shared dev data (branches are isolated and have their own compute endpoint)
@@ -103,7 +103,7 @@ If you need to inspect or debug data, you can launch a psql shell right in your 
 One of the coolest things about this extension is that it supports ephemeral branches – disposable, short-lived environments created for test runs, previews, or one-off scripts. When you disconnect, the branch is automatically deleted.
 
 <Admonition type="important">
-Ephemeral branches require an API key for auth to ensure cleanup works even after the session ends. [See the docs.](https://neon.com/docs/local/neon-local-vscode)
+Ephemeral branches require an API key for auth to ensure cleanup works even after the session ends. [See the docs.](https://neon.com/docs/local/vscode-extension)
 </Admonition>
 
 ### Branch, reset, and iterate

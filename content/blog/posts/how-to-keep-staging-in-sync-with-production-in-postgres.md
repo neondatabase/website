@@ -43,7 +43,7 @@ seo:
 <p><em>This simple route works for small databases and not critical workloads, e.g. a database around 10 GB that only requires infrequent refreshes.</em></p>
 </blockquote>
 
-The classical way of copying your database is via [pg_dump](https://neon.com/docs/manage/backup-pg-dump) and [pg_restore](https://neon.com/postgresql/postgresql-administration/postgresql-restore-database): You dump your production database and restore it to staging. The main advantages of this method are its simplicity and the fact that it leverages tools already built into Postgres, i.e., no extra tooling is needed, and it technically supports databases of any size, albeit at a slow pace. This makes it approachable for most teams regardless of their setup.
+The classical way of copying your database is via [pg_dump](https://neon.com/docs/manage/backup-pg-dump) and [pg_restore](https://neon.com/postgresql/administration/restore-database): You dump your production database and restore it to staging. The main advantages of this method are its simplicity and the fact that it leverages tools already built into Postgres, i.e., no extra tooling is needed, and it technically supports databases of any size, albeit at a slow pace. This makes it approachable for most teams regardless of their setup.
 
 But the drawbacks are also clear:
 

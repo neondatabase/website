@@ -107,7 +107,7 @@ However, determining the right LFC size on the fly is challenging. Cache hit rat
 
 To help larger workloads stay performant, we’re currently working on augmenting our scaling algorithm with metrics from the LFC — specifically, using a [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog) estimator for working set size based on the number of unique pages accessed.
 
-In the meantime, you can read more about [sizing your Postgres database on Neon](https://neon.com/docs/manage/endpoints#sizing-your-computed-based-on-the-working-set) for optimal LFC usage in our documentation.
+In the meantime, you can read more about [sizing your Postgres database on Neon](https://neon.com/docs/manage/computes#sizing-your-computed-based-on-the-working-set) for optimal LFC usage in our documentation.
 
 ### Accommodating Rapid Memory Allocation with Swap
 

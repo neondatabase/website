@@ -35,7 +35,7 @@ seo:
 
 <img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-github-copilot-extensions/neon-layer-2-1024x576-275695b7.jpg" alt="Post image" />
 
-As soon as GitHub Copilot burst onto the scene, everyone started asking, _“How do we teach Copilot about our platform?”_ Whether you’re building a managed Postgres service (like [Neon](https://neon.tech/home)) or a specialized set of APIs, it’s no longer enough to rely on devs hunting through documentation. They want AI-driven integrations that bring your endpoints and best practices directly into their coding workflow.
+As soon as GitHub Copilot burst onto the scene, everyone started asking, _“How do we teach Copilot about our platform?”_ Whether you’re building a managed Postgres service (like [Neon](https://neon.com/)) or a specialized set of APIs, it’s no longer enough to rely on devs hunting through documentation. They want AI-driven integrations that bring your endpoints and best practices directly into their coding workflow.
 
 **That’s where [Layer](https://www.buildwithlayer.com/) comes in.** We can help you create a Copilot extension—written in _any_ language—that seamlessly injects your product’s intelligence into GitHub Copilot (and any other AI surface for that matter).
 

@@ -42,4 +42,4 @@ In my talk about Neon, I showed how to get a free cloud Postgres with one click,
 
 <YoutubeIframe embedId="giOwMptqexk" isDocPost={false} />
 
-Ready to explore? Request [early access](https://neon.tech/early-access/) to Neon.
+Ready to explore? Request [early access](https://neon.com/) to Neon.

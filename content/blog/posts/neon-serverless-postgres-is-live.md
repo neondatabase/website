@@ -50,12 +50,12 @@ We have a generous free tier for you with availability in four major regions: US
 
 Here are a few steps to get you started:
 
-1. Create a project in seconds and [connect to your application](https://neon.com/docs/connect/connect-from-any-app/) with the database URL.
-2. Query a Neon project database from the [Neon SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor/) or connect using Neon’s [passwordless connect](https://neon.com/docs/connect/passwordless-connect/) feature from your terminal: `psql -h pg.neon.tech`.
+1. Create a project in seconds and [connect to your application](https://neon.com/docs/connect/connect-from-any-app) with the database URL.
+2. Query a Neon project database from the [Neon SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor) or connect using Neon’s [passwordless connect](https://neon.com/docs/connect/passwordless-connect) feature from your terminal: `psql -h pg.neon.tech`.
 3. Navigate to the **Branches** page to create a branch
-4. [Import your Postgres data to](https://neon.com/docs/import/import-from-postgres) [Neon](https://neon.com/docs/how-to-guides/import-an-existing-database/)
+4. [Import your Postgres data to](https://neon.com/docs/import/migrate-from-postgres) [Neon](https://neon.com/docs/import/migrate-from-postgres)
 
-With Neon database branching, your database environments are just a branch of your production database. Because Neon stores Write-Ahead-Log records, this means you can create a branch with the latest and most up-to-date information or from any point in time in your database’s history to run tests on the previous state of your data. Read the full announcement in the Database Branching with Neon blog post, or learn more about database branching in the [Neon documentation](https://neon.com/docs/introduction/branching/).
+With Neon database branching, your database environments are just a branch of your production database. Because Neon stores Write-Ahead-Log records, this means you can create a branch with the latest and most up-to-date information or from any point in time in your database’s history to run tests on the previous state of your data. Read the full announcement in the Database Branching with Neon blog post, or learn more about database branching in the [Neon documentation](https://neon.com/docs/introduction/branching).
 
 <video autoPlay muted controls width="800" height="390">
 <source src="https://cdn.neonapi.io/public/videos/pages/blog/neon-serverless-postgres-is-live/recording-opt-1ad3fda0.webm" type="video/webm" />

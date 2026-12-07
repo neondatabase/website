@@ -67,7 +67,7 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-Read more about it in the [Postgres Tutorial.](https://neon.com/postgresql/postgresql-plpgsql)
+Read more about it in the [Postgres Tutorial.](https://neon.com/postgresql/plpgsql)
 
 ### pg_stat_statements
 

@@ -35,7 +35,7 @@ seo:
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/ai-rules-bring-neon-context-into-your-editor/neon-ai-rules-1-1024x576-35afafdb.jpg)
 
-Using AI coding assistants like Cursor to build your full-stack apps makes for a powerful workflow, but they don’t always know the specifics of every tool – including Neon – and can do a little help. To give your editor Neon-specific context and help it generate better code from the start, we’ve created a set of [rules](https://neon.com/docs/ai/ai-rules) you can add to your AI tool to teach it the right patterns for Neon.
+Using AI coding assistants like Cursor to build your full-stack apps makes for a powerful workflow, but they don’t always know the specifics of every tool – including Neon – and can do a little help. To give your editor Neon-specific context and help it generate better code from the start, we’ve created a set of [rules](https://neon.com/docs/ai/agent-skills) you can add to your AI tool to teach it the right patterns for Neon.
 
 ## What Are AI Rules?
 
@@ -49,7 +49,7 @@ We’ll be adding more rules overtime, but we started with three rules that cove
 
 ### Neon Auth
 
-Authentication can be tricky to get right. In Neon particularly, you’re combining [Stack Auth](https://stack-auth.com/) on the frontend with [Neon Auth](https://neon.com/docs/neon-auth/overview) in the database, so some context really helps. The `neon-auth.mdc` rule teaches your AI assistant the right setup – including how to protect pages and how to safely join against the `neon_auth.users_sync` table, which is critical for your auth to work.
+Authentication can be tricky to get right. In Neon particularly, you’re combining [Stack Auth](https://stack-auth.com/) on the frontend with [Neon Auth](https://neon.com/docs/auth/overview) in the database, so some context really helps. The `neon-auth.mdc` rule teaches your AI assistant the right setup – including how to protect pages and how to safely join against the `neon_auth.users_sync` table, which is critical for your auth to work.
 
 So you see an example of what the rule contains, here’s an excerpt from `neon-auth.mdc`:
 
@@ -72,7 +72,7 @@ Apart from this, `neon-auth.mdc` also includes guidelines on
 
 By including Neon Auth rules in your project, simple prompts like “add auth to the project” are much more likely to work seamlessly, allowing the AI assistant to automatically apply the correct authentication patterns and configurations for Neon.
 
-[Read all the code in our docs.](https://neon.com/docs/ai/ai-rules-neon-auth)
+[Read all the code in our docs.](https://neon.com/docs/ai/agent-skills)
 
 ### Neon Serverless Driver
 
@@ -94,7 +94,7 @@ Other things to look for when handling serverless connections are:
 - Handling WebSocket support in older Node.js runtimes
 - Error handling for query failures and idle clients
 
-This is all covered by `neon-serverless.mdc. ` [Check out the complete rule in our docs.](https://neon.com/docs/ai/ai-rules-neon-serverless)
+This is all covered by `neon-serverless.mdc. ` [Check out the complete rule in our docs.](https://neon.com/docs/ai/agent-skills)
 
 ### Neon + Drizzle ORM
 

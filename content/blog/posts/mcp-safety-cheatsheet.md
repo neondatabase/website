@@ -41,7 +41,7 @@ We maintain an [MCP server](https://mcp.neon.tech/) at Neon, but we want you to 
 
 ## Keep MCP in dev only
 
-MCP servers are much safer living in development environments and your IDE, not in an environment where they have access to things like a production database. In Neon, the best workflow is to connect the MCP server to a [development branch](https://neon.com/branching/branch-per-developer).
+MCP servers are much safer living in development environments and your IDE, not in an environment where they have access to things like a production database. In Neon, the best workflow is to connect the MCP server to a [development branch](https://neon.com/branching/branching-workflows-for-development).
 
 ## Work with anonymized or sample data
 
@@ -80,4 +80,4 @@ Lastly, remember to keep track of how your MCP server is being used: which tools
 
 MCPs make it possible to bridge the gap between natural language and real infra, but they should be used with the right guardrails.
 
-**If you’re exploring ways to let your IDE or agent spin up and manage a real Postgres database, check out [Neon](https://neon.tech) and the** [Neon MCP Server](https://neon.com/docs/ai/neon-mcp-server)** – it’s the easiest way to give your tools a serverless Postgres backend.**
+**If you’re exploring ways to let your IDE or agent spin up and manage a real Postgres database, check out [Neon](https://neon.com/) and the** [Neon MCP Server](https://neon.com/docs/ai/neon-mcp-server)** – it’s the easiest way to give your tools a serverless Postgres backend.**

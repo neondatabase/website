@@ -58,7 +58,7 @@ To mitigate the extra uptime cost, you can [share the same RDS cluster across mu
 - The RDS cluster must be deployed separately, so you can no longer review and update the whole system as a single unit.
 - You need scripts to create and delete environment-specific databases or schemas.
 
-Fortunately, [Neon Serverless Postgres](https://neon.tech/?ref=tbm-blog) solves these problems.
+Fortunately, [Neon Serverless Postgres](https://neon.com/?ref=tbm-blog) solves these problems.
 
 In this article, we will explore how Neon works, and I will provide a step-by-step guide for using Neon with ephemeral environments.
 
@@ -106,7 +106,7 @@ Let’s use a simple TODO API to demonstrate how to use Neon and how to use it w
 
 ### Create the todos database
 
-First, sign up for an account with Neon at [neon.tech](https://neon.tech/) and create a new project. Let’s call the database “**todos**”.
+First, sign up for an account with Neon at [neon.com](https://neon.com/) and create a new project. Let’s call the database “**todos**”.
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-318e722e.png)
 

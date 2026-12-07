@@ -59,7 +59,7 @@ For databases that require the highest levels of availability, you can configure
 
 ### Zone redundant storage for all
 
-Monolithic Postgres setups are usually backed by local block devices that are rarely zone-redundant. This necessitates physical replication and costly hot standby replicas across multiple availability zones. In [Neon](https://neon.com/docs/introduction), all databases, regardless of tier and configuration, are backed by [distributed, zone-redundant, highly available storage.](https://neon.com/storage) Data is stored in highly durable, zone-redundant object storage, and performance is accelerated by NVMe SSD caches across multiple availability zones at no additional cost to you.
+Monolithic Postgres setups are usually backed by local block devices that are rarely zone-redundant. This necessitates physical replication and costly hot standby replicas across multiple availability zones. In [Neon](https://neon.com/docs), all databases, regardless of tier and configuration, are backed by [distributed, zone-redundant, highly available storage.](https://neon.com/storage) Data is stored in highly durable, zone-redundant object storage, and performance is accelerated by NVMe SSD caches across multiple availability zones at no additional cost to you.
 
 ## Control plane is the new data plane
 

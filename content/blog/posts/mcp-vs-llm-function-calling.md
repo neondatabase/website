@@ -195,8 +195,8 @@ In conclusion, MCP servers act as a bridge between AI applications and third-par
 
 If you want to learn more about integrating MCP Servers with MCP-compatible LLMs, we already wrote guides for:
 
-- [Using the Postgres MCP Server with Cursor](https://neon.tech/guides/cursor-mcp-neon)
-- [Using the Postgres MCP Server with Windsurf](https://neon.tech/guides/windsurf-mcp-neon)
-- [Using the Postgres MCP Server with Claude Desktop](https://neon.tech/guides/neon-mcp-server)
+- [Using the Postgres MCP Server with Cursor](https://neon.com/guides/cursor-mcp-neon)
+- [Using the Postgres MCP Server with Windsurf](https://neon.com/guides/windsurf-mcp-neon)
+- [Using the Postgres MCP Server with Claude Desktop](https://neon.com/guides/neon-mcp-server)
 
 If you are interested in building your own MCP Client or you want to better understand the flip side of the protocol, check out this guide on [Building a CLI Client For Model Context Protocol Servers](https://neon.com/blog/building-a-cli-client-for-model-context-protocol-servers).

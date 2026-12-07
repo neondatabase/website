@@ -103,7 +103,7 @@ CREATE TABLE user_info_optimized (
 
 ## 5. Adjust your history retention period in Neon
 
-Neon automatically retains a [history of changes](https://neon.com/docs/introduction/point-in-time-restore#history-retention) across all branches within a project, empowering users with the capability to restore data to any point within the defined retention period. Therefore, the size of storage for a Neon project will be calculated as the sum of two variables:
+Neon automatically retains a [history of changes](https://neon.com/docs/introduction/branching#history-retention) across all branches within a project, empowering users with the capability to restore data to any point within the defined retention period. Therefore, the size of storage for a Neon project will be calculated as the sum of two variables:
 
 - Data size (size of all the tables in Postgres databases)
 - History size (corresponding to the WAL size up to the configurable history retention period)
@@ -120,4 +120,4 @@ If you suspect bloat is being an issue for you, you can check for long-running t
 
 ## Running Postgres? Try Neon
 
-Neon’s approach to storage can transform your Postgres experience, making it more efficient, agile, and cost-effective. [Request an Enterprise trial to get a 30-day unrestricted access to the platform.](https://neon.tech/enterprise#request-trial)
+Neon’s approach to storage can transform your Postgres experience, making it more efficient, agile, and cost-effective. [Request an Enterprise trial to get a 30-day unrestricted access to the platform.](https://neon.com/product/lakebase#request-trial)

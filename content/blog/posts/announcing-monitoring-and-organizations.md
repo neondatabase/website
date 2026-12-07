@@ -76,11 +76,11 @@ Now you can test the performance of this database and generate metrics using the
 pgbench -c 95 -j 4 -P 30 -t 10000 $PG_URL
 ```
 
-Using the default 0.25 CU [compute size](https://neon.com/docs/manage/endpoints#compute-size-and-autoscaling-configuration) results in a lower number of transactions per second (TPS) versus 3 CU. You can see this clearly in the screenshot below. The cache hit rate increases dramatically after autoscaling is enabled and up to 12 GB of RAM becomes available to Postgres.
+Using the default 0.25 CU [compute size](https://neon.com/docs/manage/computes#compute-size-and-autoscaling-configuration) results in a lower number of transactions per second (TPS) versus 3 CU. You can see this clearly in the screenshot below. The cache hit rate increases dramatically after autoscaling is enabled and up to 12 GB of RAM becomes available to Postgres.
 
 ![Post image](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/monitoring-cache-hit-1024x579-398978bf.jpg)
 
-Monitoring can help you identify potential performance issues, but the metrics can also help you understand your storage usage. The **Rows** metric tracks the inserts, updates, and deletes you’ve made. More changes mean a larger [history](https://neon.com/docs/reference/glossary#history), which means [increased storage usage](https://neon.com/docs/introduction/usage-metrics#storage-details) if you have a large history retention window configured.
+Monitoring can help you identify potential performance issues, but the metrics can also help you understand your storage usage. The **Rows** metric tracks the inserts, updates, and deletes you’ve made. More changes mean a larger [history](https://neon.com/docs/reference/glossary#history), which means [increased storage usage](https://neon.com/docs/introduction/plans#storage-details) if you have a large history retention window configured.
 
 ## Organizations
 

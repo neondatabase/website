@@ -88,7 +88,7 @@ Once the team switched to Neon, they started seeing the benefits right away:
 
 The team has designed a clean, multi-region Neon architecture that takes full advantage of branching model, autoscaling capabilities, and native support for vector search. Here’s how their setup looks:
 
-- **One Neon project per region.** Vectsore operates across four global regions. For each one, they’ve provisioned a separate [Neon project](https://neon.com/docs/manage/overview) (the equivalent of a logical Postgres instance).<br />
+- **One Neon project per region.** Vectsore operates across four global regions. For each one, they’ve provisioned a separate [Neon project](https://neon.com/docs/concepts/the-object-model) (the equivalent of a logical Postgres instance).<br />
 - **Main and dev branches per project.** Within each project, Vectsore maintains two primary branches: main (production) and dev. These branches are isolated environments with separate compute, enabling safe development and testing without needing to replicate data manually.
 - **Autoscaling across branches.** Vectsore configures each branch with autoscaling tailored to its workload. For example, their production branches are provisioned with higher CPU caps, while dev branches scale down aggressively to reduce cost. This is especially valuable for embedding workloads, which can be compute-intensive and bursty – particularly during indexing or large-scale similarity searches. Neon’s autoscaling ensures they don’t have to manually tune resources for these spikes.
 

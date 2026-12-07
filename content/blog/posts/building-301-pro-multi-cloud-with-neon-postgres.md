@@ -43,7 +43,7 @@ Hi 👋 I’m Scott Cate and I’m the founder of [**301**](https://301.pro/).Pr
 
 In this blog post series, I’ll take you through my journey of building the backend analytics for 301.Pro using Neon, sharing all the nerdy details and real-time discoveries along the way so we can learn together if you’re also a developer tackling your backend.
 
-This first post will cover the first steps right after moving from RDS to Neon. In the next one, we’ll dive into Neon’s fancier features—like [branching](https://neon.tech/flow)—and explore how I end up configuring my Neon setup of projects, branches, etc.
+This first post will cover the first steps right after moving from RDS to Neon. In the next one, we’ll dive into Neon’s fancier features—like [branching](https://neon.com/branching)—and explore how I end up configuring my Neon setup of projects, branches, etc.
 
 ## The App: 301.Pro – Adding a rules engine to Pro Links
 
@@ -77,7 +77,7 @@ This setup lets us deliver lightning-fast results (under 100ms in most cases) no
 
 ## Setting up Neon For Analytics Collection
 
-Now, let’s talk about [Neon](https://neon.tech/), which handles the analytics for 301.Pro. I tried AWS RDS first, but AWS RDS is too expensive for the volume of Analytics and overly complex to set up, especially when using fine-grained user permissions.
+Now, let’s talk about [Neon](https://neon.com/), which handles the analytics for 301.Pro. I tried AWS RDS first, but AWS RDS is too expensive for the volume of Analytics and overly complex to set up, especially when using fine-grained user permissions.
 
 So, I tried Neon after talking to a few friends who had recommended it. **I was able to transition our entire analytics operation from AWS RDS to Neon in about two hours. That tells you how different the UX was and the simplicity of Neon.** The dashboard is amazingly simple to use. A detail I loved right away was the [browser based table viewer / editor.](https://neon.com/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page)
 

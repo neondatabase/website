@@ -39,7 +39,7 @@ seo:
 Neon is a serverless Postgres platform that helps teams ship faster via instant provisioning, autoscaling, and database branching. We have a generous Free Plan - sign up [here](https://console.neon.tech/signup).
 </Admonition>
 
-The [Neon](https://neon.tech/) Console is a Single Page Application (SPA), or rather, a collection of SPAs. Static assets like JavaScript and CSS are served through CloudFront, while the HTML is dynamically rendered by our Go backend.
+The [Neon](https://neon.com/) Console is a Single Page Application (SPA), or rather, a collection of SPAs. Static assets like JavaScript and CSS are served through CloudFront, while the HTML is dynamically rendered by our Go backend.
 
 In this post, we’ll dive into our journey of migrating from [webpack](https://webpack.js.org) to [Vite](https://vite.dev), the challenges we faced, and what we gained along the way.
 

@@ -75,7 +75,7 @@ While this is already useful, two additional Neon-specific objects that reside w
 
 ### Branch
 
-Neon enables you to instantly [branch](https://neon.tech/branching) your data the same way you branch your code.
+Neon enables you to instantly [branch](https://neon.com/branching) your data the same way you branch your code.
 
 You can create a branch from a current or past state. For example, you can create a branch that includes all data (this includes databases, roles, extensions, schema, data, etc.) up to the current point in time or an earlier point in time.
 

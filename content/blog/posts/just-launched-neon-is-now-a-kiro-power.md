@@ -118,9 +118,9 @@ When the workflow is done, you can ask Kiro to simply discard the branch.
 
 ### Time-travel through your data and restores your DB without waiting
 
-Neon’s storage architecture [keeps a complete history](https://x.com/neondatabase/status/1989049565996282334?s=20) of every WAL record and every page version, stored in a unified log-structured system. This enables a magical workflow: since storage is fully separated from compute, [Neon can instantly spin up a new branch (with its own compute endpoint) at any past point in time](https://neon.com/docs/guides/time-travel-assist) without copying data or replaying everything from scratch.
+Neon’s storage architecture [keeps a complete history](https://x.com/neondatabase/status/1989049565996282334?s=20) of every WAL record and every page version, stored in a unified log-structured system. This enables a magical workflow: since storage is fully separated from compute, [Neon can instantly spin up a new branch (with its own compute endpoint) at any past point in time](https://neon.com/docs/postgres/backup-restore/time-travel-assist) without copying data or replaying everything from scratch.
 
-This makes database restores instant: if for whatever reason you forget to test on a branch and a spicy change makes its way to production, you can revert it quickly using Neon’s [instant restores](https://neon.com/docs/introduction/branch-restore). But this is also useful beyond restores – you can use this time-travel capability to inspect past data or recreate environments from a past state. For example, you can ask Kiro things like:
+This makes database restores instant: if for whatever reason you forget to test on a branch and a spicy change makes its way to production, you can revert it quickly using Neon’s [instant restores](https://neon.com/docs/postgres/backup-restore/branch-restore). But this is also useful beyond restores – you can use this time-travel capability to inspect past data or recreate environments from a past state. For example, you can ask Kiro things like:
 
 - “Roll this database back 5 minutes”
 - “Restore this branch to yesterday’s state”

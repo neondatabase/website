@@ -37,7 +37,7 @@ seo:
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-event-triggers/neon-track-schema-1024x576-3880c888.jpg)
 
 <Admonition type="info" title="just shipped">
-Neon now supports [Postgres Event Triggers](https://neon.com/postgresql/postgresql-triggers/postgresql-event-trigger) via the [neon_superuser](https://neon.com/docs/manage/roles#the-neonsuperuser-role) role. This unlocks many use cases around schema change detection, automation, and unlock sync engines like Zero. Event triggers in Neon work exactly as they do in vanilla Postgres.
+Neon now supports [Postgres Event Triggers](https://neon.com/postgresql/triggers/event-trigger) via the [neon_superuser](https://neon.com/docs/manage/roles#the-neonsuperuser-role) role. This unlocks many use cases around schema change detection, automation, and unlock sync engines like Zero. Event triggers in Neon work exactly as they do in vanilla Postgres.
 </Admonition>
 
 Postgres event triggers are a powerful (although often overlooked) feature. Regular Postgres triggers respond to row-level changes in a table, but event triggers fire on DDL commands like `CREATE`, `ALTER`, and `DROP` – allowing you to track schema changes, enforcing rules, and automating workflows that depend on database structure, not data.

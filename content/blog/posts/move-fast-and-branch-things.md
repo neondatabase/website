@@ -76,7 +76,7 @@ Without Neon that is a separate configuration, piece of infrastructure to manage
 
 Neon dynamically adjusts the amount of compute resources allocated to a Neon compute endpoint in response to the current load, eliminating the need for manual intervention. This is autoscaling-on-the-fly.
 
-Without Neon, you’re faced with either managing the autoscaling yourself by monitoring and adjusting instance types and policies with RDS, or settling for [increased cold starts and lack of scale to zero with Aurora](https://neon.com/blog/aurora-serverless-v1-to-neon) (20-60s on Aurora V1). Even with Aurora V2 and RDS, you’ll likely need to use connection pooling (above). This means you might have to set up Amazon RDS Proxy or run PgBouncer on a separate Amazon Elastic Compute Cloud (Amazon EC2) instance to manage your database connections.
+Without Neon, you’re faced with either managing the autoscaling yourself by monitoring and adjusting instance types and policies with RDS, or settling for increased cold starts and lack of scale to zero with Aurora (20-60s on Aurora V1). Even with Aurora V2 and RDS, you’ll likely need to use connection pooling (above). This means you might have to set up Amazon RDS Proxy or run PgBouncer on a separate Amazon Elastic Compute Cloud (Amazon EC2) instance to manage your database connections.
 
 ## Move fast and “branch” things<span>&nbsp;&nbsp;</span>
 
@@ -116,7 +116,7 @@ Neon branches collapse the timeline from hours, days, or weeks into seconds.
 
 With just a connection string, Neon enables developers to take full advantage of Postgres. This puts the database in the hands of the developer without sacrificing the scalability, reliability, and performance of a production-grade developer experience. Your existing Postgres workflow and toolset works with Neon since Neon is Postgres. This includes Integrated Development Environments (IDEs) and framework integrations like Django, Rails, Node.js, etc. These will all work without the use of cloud vendor-specific SDKs (and dependencies).
 
-Additionally, developers can manage and connect to Neon using open-source tools: the [Neon CLI](https://neon.com/docs/cli) for direct command-line interaction, the [Neon API](https://neon.com/docs/reference/api-reference) for programmatic access and integration, and the [Neon Serverless Driver](https://github.com/neondatabase/serverless), which works within serverless architectures and runtimes.
+Additionally, developers can manage and connect to Neon using open-source tools: the [Neon CLI](https://neon.com/docs/cli) for direct command-line interaction, the [Neon API](https://neon.com/docs/reference/api) for programmatic access and integration, and the [Neon Serverless Driver](https://github.com/neondatabase/serverless), which works within serverless architectures and runtimes.
 
 ### Neon Command Line Interface (CLI)
 

@@ -172,5 +172,5 @@ Your agent will provision the services, declare them in [neon.ts](https://neon.c
 
 You can also explore these guides:
 
-- [Get started with the Neon backend suite](https://neon.com/docs/get-started/backend-beta) (starter)
+- [Get started with the Neon backend suite](https://neon.com/docs/get-started/backend-overview) (starter)
 - [Build a full backend with Next.js and Neon](https://neon.com/docs/get-started/full-backend-quickstart) (extended)

@@ -52,7 +52,7 @@ What does it mean for a connection to a server to be secure? Two things are requ
 
 When you access a website over https — which mostly, these days, [you do](https://letsencrypt.org/stats/#percent-pageloads) — you get both of these things.
 
-For example, when you loaded this blog post from [https://neon.tech](https://neon.tech), your browser encrypted the request with TLS. It checked that the certificate presented by the server was current; that it said ‘neon.tech’ on it; and that it was signed by a certificate authority (CA) it trusts.
+For example, when you loaded this blog post from [https://neon.com/](https://neon.com/), your browser encrypted the request with TLS. It checked that the certificate presented by the server was current; that it said ‘neon.tech’ on it; and that it was signed by a certificate authority (CA) it trusts.
 
 Your browser trusts the CA because the CA has promised only to provide a signed certificate that says ‘neon.tech’ on it to someone who can prove that they control ‘neon.tech’.
 
@@ -95,7 +95,7 @@ Postgres has [several methods](https://www.postgresql.org/docs/current/auth-pass
 The bad actor now has free access to your database. They might begin by running, say, `pg_dumpall`, or `DROP DATABASE main`.
 
 <blockquote>
-<p>If the bad actor did run <code>DROP DATABASE main</code>, you might be happy to hear about Neon’s <a href="https://neon.com/docs/guides/branching-pitr">point-in-time restore</a> functionality, but that’s not really the point here.</p>
+<p>If the bad actor did run <code>DROP DATABASE main</code>, you might be happy to hear about Neon’s <a href="https://neon.com/docs/postgres/backup-restore/branch-restore">point-in-time restore</a> functionality, but that’s not really the point here.</p>
 </blockquote>
 
 Perhaps you’re now saying: “But _a-ha_! _My_ Postgres server uses [SCRAM-SHA-256](https://www.postgresql.org/docs/current/auth-password.html#AUTH-PASSWORD) to authenticate me as a user. This is a challenge-response scheme, so my password never gets sent over the network. Therefore the worst that can happen is that the bad actor gets to forward on and observe this particular Postgres session”.

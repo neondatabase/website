@@ -40,7 +40,7 @@ We want to continue that partnership with the community and share some exciting 
 
 **This is why we are excited to announce the first-ever Neon Developer Days, which will take place from the 6th to the 8th of December, 2022.**
 
-[Register now](https://neon.tech/developer-days-1).
+[Register now](https://neon.com/blog/neon-developer-days-1-6-8-december-2022).
 
 ![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-1-6-8-december-2022/screenshot-2022-11-17-at-1531-1024x571-cac6fc64.jpg)
 

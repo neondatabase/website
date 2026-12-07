@@ -44,7 +44,7 @@ seo:
 <cite>Julien Goux, Software Engineer at Snaplet</cite>
 </blockquote>
 
-[Snaplet](https://www.snaplet.dev/) **uses Neon to power its Snapshot feature. [Neon’s partnership plans](https://neon.tech/partners) make it possible to manage thousands of databases without cost overhead or management burden. Companies like** [Retool](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases), [Vercel](https://neon.com/blog/neon-postgres-on-vercel), [Replit](https://neon.com/blog/neon-replit-integration)**, and [Koyeb](https://www.koyeb.com/blog/serverless-postgres-public-preview) also use Neon to provide serverless Postgres to their user base.**
+[Snaplet](https://www.snaplet.dev/) **uses Neon to power its Snapshot feature. [Neon’s partnership plans](https://neon.com/docs/guides/platform-integration-overview) make it possible to manage thousands of databases without cost overhead or management burden. Companies like** [Retool](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases), [Vercel](https://neon.com/blog/neon-postgres-on-vercel), [Replit](https://neon.com/blog/neon-replit-integration)**, and [Koyeb](https://www.koyeb.com/blog/serverless-postgres-public-preview) also use Neon to provide serverless Postgres to their user base.**
 
 Having access to realistic, production-like data is crucial for effective testing and debugging, but it’s easier said than done. Snaplet, a cutting-edge developer tool, aims to make this process as seamless as a snap 🫰 of the fingers.
 
@@ -104,4 +104,4 @@ Before we wrap up, let’s touch on the rest of Snaplet’s tech stack. They use
 <cite>Jian Reis, COO at Snaplet</cite>
 </blockquote>
 
-Neon’s [partnership plans](https://neon.tech/partners) are designed to scale with companies like Snaplet, interested in managing a high number of Neon projects for their users. If you’re interested in becoming a partner, [send us your info](https://neon.tech/partners). You can also [take a quick look at Neon](https://console.neon.tech/signup) (it’s free!)
+Neon’s [partnership plans](https://neon.com/docs/guides/platform-integration-overview) are designed to scale with companies like Snaplet, interested in managing a high number of Neon projects for their users. If you’re interested in becoming a partner, [send us your info](https://neon.com/docs/guides/platform-integration-overview). You can also [take a quick look at Neon](https://console.neon.tech/signup) (it’s free!)

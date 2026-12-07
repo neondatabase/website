@@ -77,7 +77,7 @@ Aileen is an AI chat app and codegen platform that ties together everything you 
 
 ### Neon Auth (powered by Stack Auth)
 
-[Neon Auth](https://neon.com/docs/neon-auth/overview) handles sign-up/sign-in, session management, and user identity. The app checks this session on every request (server and API routes) and uses the authenticated user ID as the join key across projects, versions, and persisted chat. Defaults are compatible with RLS so you can enforce per-row access if you extend the schema.
+[Neon Auth](https://neon.com/docs/auth/overview) handles sign-up/sign-in, session management, and user identity. The app checks this session on every request (server and API routes) and uses the authenticated user ID as the join key across projects, versions, and persisted chat. Defaults are compatible with RLS so you can enforce per-row access if you extend the schema.
 
 ### Assistant UI (chat + persistence)
 
@@ -112,7 +112,7 @@ Freestyle also includes a full MCP server, which exposes filesystem and process 
 Each user-created project is isolated so one project’s experiments don’t interfere with another’s:
 
 - **Dedicated Neon Postgres database (with** [snapshots](https://neon.com/docs/ai/ai-database-versioning)**).** On “create project,” the platform calls Neon’s API to provision a Neon project for that app. Each project’s data is isolated at the database level, and snapshots are used to capture version states over time. They are tied to the matching Git commit for consistent rollback and version history.
-- **Auth configuration (via** [Neon Auth](https://neon.com/docs/neon-auth/overview)**).** Neon Auth brings authentication and user management natively to your Neon Postgres database. Each code-generated app is automatically set up to work with Neon Auth so that the codegen agent can immediately start using user authentication utilities.
+- **Auth configuration (via** [Neon Auth](https://neon.com/docs/auth/overview)**).** Neon Auth brings authentication and user management natively to your Neon Postgres database. Each code-generated app is automatically set up to work with Neon Auth so that the codegen agent can immediately start using user authentication utilities.
 - [Freestyle.sh](https://freestyle.sh) **dev server with git integration.** Freestyle provides high-level primitives to create a new Git repository for each generated app, provision development sandboxes with filesystem and process access for the agent, and handle production deployments to a serverless environment.
 
 ## How it Works: End-to-End Flow
@@ -128,7 +128,7 @@ When a new project is created, the control plane coordinates a full environment 
 <figcaption><em>Here’s how the control-plane, meta db Neon project looks like in the Neon console</em></figcaption>
 </figure>
 
-1. **Create Neon project (with Neon Auth)** The control plane calls the [Neon API](https://neon.com/docs/reference/api-reference) to create a new database inside a shared multi-tenant Neon organization. It also initializes [Neon Auth](https://neon.com/docs/neon-auth/overview) for the project, generating client and server keys and registering callback URLs.
+1. **Create Neon project (with Neon Auth)** The control plane calls the [Neon API](https://neon.com/docs/reference/api) to create a new database inside a shared multi-tenant Neon organization. It also initializes [Neon Auth](https://neon.com/docs/auth/overview) for the project, generating client and server keys and registering callback URLs.
 2. **Create new git repo.** A new repository is created on [Freestyle.sh](https://freestyle.sh). This will host all generated code and subsequent commits. The repository is based on [a starter Next.js template](https://github.com/andrelandgraf/neon-freestyle-template) that is set up to serve as a good starting point for the agent.
 3. **Request dev server (Freestyle).** The control plane sends a request to Freestyle to spin up a development server linked to the repo. This server will later run CLI commands for code scaffolding and preview builds.
 4. **Save credentials and secrets.** The resulting DATABASE_URL, Neon Auth keys, and other environment variables are stored securely in the meta database (the control-plane Postgres on Neon).

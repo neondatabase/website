@@ -49,7 +49,7 @@ To create a project, visit the [Neon console](https://console.neon.tech/app/proj
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/auth-setup-with-neon-keycloak-and-koyeb/create-project-1024x595-1e65d318.png)
 
-Create the Keycloak database by visiting the [SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor) section of your project, and running the following query:
+Create the Keycloak database by visiting the [SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor) section of your project, and running the following query:
 
 ```sql
 CREATE DATABASE keycloak;
@@ -148,4 +148,4 @@ Click the **Sign In** button in the top right corner to initiate the OAuth-based
 
 ## Conclusion and Next Steps
 
-Now you know how to use Neon as your Postgres storage provider for Keycloak. Consider crafting an [optimized Keycloak container](https://www.keycloak.org/server/containers#_creating_a_customized_and_optimized_container_image) for production deployment to decrease startup time, and refer to the [Keycloak database configuration guide](https://www.keycloak.org/server/db) for information on connection pooling and other database configuration properties. You can also experiment with Neon’s branching and [point-in-time restore](https://neon.com/docs/guides/branching-pitr) capability to discover how to restore Keycloak data to an earlier version if needed.
+Now you know how to use Neon as your Postgres storage provider for Keycloak. Consider crafting an [optimized Keycloak container](https://www.keycloak.org/server/containers#_creating_a_customized_and_optimized_container_image) for production deployment to decrease startup time, and refer to the [Keycloak database configuration guide](https://www.keycloak.org/server/db) for information on connection pooling and other database configuration properties. You can also experiment with Neon’s branching and [point-in-time restore](https://neon.com/docs/postgres/backup-restore/branch-restore) capability to discover how to restore Keycloak data to an earlier version if needed.

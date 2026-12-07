@@ -71,11 +71,11 @@ This sign is the scariest. You’ve got a single, big production instance—e.g.
 
 ## What to do?
 
-There are different [hacks](https://aws.amazon.com/blogs/database/optimizing-costs-in-amazon-rds/) you could try to address these RDS bottlenecks in the short term, but there’s also the possibility of trying another Postgres database, moving some of your workloads there, and fixing things once and for all. [Neon](https://neon.tech/home) is one of your options. [Hundreds of teams](https://neon.tech/case-studies) have moved from RDS to Neon to solve these problems—here’s how it helps:
+There are different [hacks](https://aws.amazon.com/blogs/database/optimizing-costs-in-amazon-rds/) you could try to address these RDS bottlenecks in the short term, but there’s also the possibility of trying another Postgres database, moving some of your workloads there, and fixing things once and for all. [Neon](https://neon.com/) is one of your options. [Hundreds of teams](https://neon.com/case-studies) have moved from RDS to Neon to solve these problems—here’s how it helps:
 
 ### Use branching for your ephemeral environments
 
-Neon’s [database branching](https://neon.tech/flow) eliminates the need for syncing seed data or managing multiple [dev and test environments](https://neon.tech/use-cases/dev-test) manually. You can spin up isolated branches in seconds, perfectly mirroring production, and tear them down just as quickly. This saves time and enables you to automate everything via CI/CD using the [Neon API](https://neon.com/docs/reference/api-reference).
+Neon’s [database branching](https://neon.com/branching) eliminates the need for syncing seed data or managing multiple [dev and test environments](https://neon.com/use-cases/dev-test) manually. You can spin up isolated branches in seconds, perfectly mirroring production, and tear them down just as quickly. This saves time and enables you to automate everything via CI/CD using the [Neon API](https://neon.com/docs/reference/api).
 
 <blockquote>
 <p>“Neon’s branching paradigm has been great for us. It lets us create isolated environments without having to move huge amounts of data around. This has lightened the load on our ops team, now it’s effortless to spin up entire environments.” <em>Jonathan Reyes, Principal Engineer at Dispatch – </em><a href="https://neon.com/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora">Read case study</a></p>
@@ -99,7 +99,7 @@ Neon’s [serverless architecture](https://neon.com/docs/introduction/serverless
 
 ### Cover yourself for multitenancy
 
-Neon supports a [database-per-user multi-tenant architecture,](https://neon.com/docs/use-cases/database-per-user) where each user or tenant can have their own Neon project. A “project” in Neon is equivalent to an instance in terms of isolation but is much easier to manage—[a single engineer can manage a fleet with hundreds of thousands of projects](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases). This approach doesn’t require large machines and reduces risks by isolating workloads. It also simplifies compliance and makes point-in-time restores [effortless](https://neon.com/docs/guides/branch-restore), even for large datasets.
+Neon supports a [database-per-user multi-tenant architecture,](https://neon.com/use-cases) where each user or tenant can have their own Neon project. A “project” in Neon is equivalent to an instance in terms of isolation but is much easier to manage—[a single engineer can manage a fleet with hundreds of thousands of projects](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases). This approach doesn’t require large machines and reduces risks by isolating workloads. It also simplifies compliance and makes point-in-time restores [effortless](https://neon.com/docs/postgres/backup-restore/branch-restore), even for large datasets.
 
 <blockquote>
 <p>“Our customers require their data to live in an isolated database, but implementing this in RDS was cumbersome and expensive. We switched over to Neon to reduce costs and operational overhead” – <em>Joey Teunissen, CTO at OpusFlow</em> – <a href="https://neon.com/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers">Read case study</a></p>
@@ -111,8 +111,4 @@ Neon supports a [database-per-user multi-tenant architecture,](https://neon.com/
 
 ---
 
-Neon has a [Free Plan](https://neon.tech/pricing). [Get started right away](https://console.neon.tech/signup) and experiment.
-
-<Admonition type="tip" title="Neon vs RDS: FAQ">
-If you're interested in a detailed comparison of Neon vs RDS, check out [neon.tech/rds](https://neon.tech/rds).
-</Admonition>
+Neon has a [Free Plan](https://neon.com/pricing). [Get started right away](https://console.neon.tech/signup) and experiment.

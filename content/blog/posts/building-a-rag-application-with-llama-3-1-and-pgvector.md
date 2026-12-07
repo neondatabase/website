@@ -73,12 +73,12 @@ OK, so what are we going to build? We’re going to create a fairly simple appli
 Here’s what we’re going to use:
 
 - **Llama 3.1 for our model.** Llama 3.1 is Meta’s latest open-source large language model, providing state-of-the-art performance for natural language AI tasks without the restrictions of proprietary models.
-- **Neon for our vector database.** You probably know this, but [Neon](https://neon.tech) is a serverless Postgres database that offers vector operations via pgvector. Its serverless compute and storage scaling makes it ideal for storing and querying our embeddings efficiently.
+- **Neon for our vector database.** You probably know this, but [Neon](https://neon.com/) is a serverless Postgres database that offers vector operations via pgvector. Its serverless compute and storage scaling makes it ideal for storing and querying our embeddings efficiently.
 - **[OctoAI](https://octo.ai/) to stitch everything together.** OctoAI is a platform that simplifies the deployment and management of open-source AI models, allowing us to easily integrate Llama 3.1 and our Neon database into an application.
 
 ### Creating a vector database in Neon
 
-Neon has a Free plan: to start, [create an account here](https://console.neon.tech/signup) and follow [these instructions](https://neon.com/docs/get-started-with-neon/signing-up#step-1-sign-up) to connect to your database.
+Neon has a Free plan: to start, [create an account here](https://console.neon.tech/signup) and follow [these instructions](https://neon.com/docs/get-started/signing-up#step-1-sign-up) to connect to your database.
 
 Once you’re connected, to turn Neon into a vector database just takes three words:
 

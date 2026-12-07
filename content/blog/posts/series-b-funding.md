@@ -68,4 +68,4 @@ Our goal is to become the database of choice for the modern developer cloud. Int
 
 - **[Neon is Generally Available:](https://neon.com/blog/neon-ga)** we’re bringing serverless Postgres to every developer, simplifying developer workflows and database operations for companies across the board.
 - **[Expanding the Neon Partner Program:](https://neon.com/blog/expanding-our-partner-program)** if you’re building a developer platform, you can offer managed Postgres to your users powered by Neon.
-- **[How are companies using Neon:](https://neon.tech/case-studies)** explore our Case Studies to learn first-hand why others are choosing Neon. (Hint: it’s because of serverless and autoscaling, easier developer workflows due to copy-on-write branching, and Neon’s suitability for one-database-per-tenant architectures).
+- **[How are companies using Neon:](https://neon.com/case-studies)** explore our Case Studies to learn first-hand why others are choosing Neon. (Hint: it’s because of serverless and autoscaling, easier developer workflows due to copy-on-write branching, and Neon’s suitability for one-database-per-tenant architectures).

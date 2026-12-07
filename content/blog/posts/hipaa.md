@@ -34,7 +34,7 @@ seo:
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/hipaa/neon-hipaa-1024x576-f3b56a41.jpg)
 
-Neon has completed its HIPAA compliance audit, adding to our [security achievements](https://neon.tech/security): SOC 2 Type 2, ISO 27001, ISO 27701, GDPR, and CCPA. If your company needs a HIPAA-compliant database, Neon can now securely store Protected Health Information (PHI).
+Neon has completed its HIPAA compliance audit, adding to our [security achievements](https://neon.com/security): SOC 2 Type 2, ISO 27001, ISO 27701, GDPR, and CCPA. If your company needs a HIPAA-compliant database, Neon can now securely store Protected Health Information (PHI).
 
 <Admonition type="tip" title="Need HIPAA Compliance on Neon?">
 To enable HIPAA compliance and get a BAA, follow the instructions in [Neon HIPAA compliance](https://neon.com/docs/security/hipaa) documentation.
@@ -55,7 +55,7 @@ Security is built into every layer of Neon’s platform to protect PHI at every 
 - **Audit Logs & Monitoring:** Continuous security monitoring detects unauthorized access attempts, and detailed audit logs provide full visibility into PHI-related activity.
 - **Shorter Inactivity Timeout:** Console sessions automatically time out faster, reducing the risk of unauthorized access from unattended or stale sessions.
 - **Employee Training & Security Awareness:** All employees handling PHI receive mandatory HIPAA training, reinforcing security best practices and compliance requirements.
-- **Third-Party Security:** Any [subcontractors](https://neon.tech/hipaa-contractors) handling PHI must meet HIPAA standards, and we sign Business Associate Agreements (BAAs) with relevant vendors to ensure compliance.
+- **Third-Party Security:** Any [subcontractors](https://neon.com/hipaa-contractors) handling PHI must meet HIPAA standards, and we sign Business Associate Agreements (BAAs) with relevant vendors to ensure compliance.
 - **Customer Responsibilities:** HIPAA compliance is a shared responsibility. While we provide the necessary safeguards, customers must ensure their configurations and data handling practices align with HIPAA requirements. PHI must only be stored in data rows and not in logs, schema descriptions, or metadata.
 
 HIPAA compliance isn’t the finish line for us. We’re always improving our security to stay ahead of threats.

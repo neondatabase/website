@@ -72,7 +72,7 @@ The team at Shepherd immediately recognized the **benefits of this model**, espe
 
 ## Adding Neon branches to CI/CD pipelines: how Shepherd does it
 
-Shepherd implemented [Neon branching](https://neon.tech/flow) to streamline their development and deployment processes, integrating it deeply with GitHub actions. Here’s an overview of their setup:
+Shepherd implemented [Neon branching](https://neon.com/branching) to streamline their development and deployment processes, integrating it deeply with GitHub actions. Here’s an overview of their setup:
 
 ![Post image](https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/screenshot-2024-07-10-at-10844percente2percent80percentafpm-1024x429-77ab9922.png)
 

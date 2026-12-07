@@ -103,7 +103,7 @@ Here’s how they do it:
 
 ## Looking Ahead
 
-Endform is building the fastest way to run end-to-end Playwright tests, and Neon is a key part of that equation. If you want to experiment with the same kind of workflow, [Neon’s free plan](https://neon.tech/pricing) it’s a great place to start. [Give it a try](https://console.neon.tech/signup), you don’t need a credit card.
+Endform is building the fastest way to run end-to-end Playwright tests, and Neon is a key part of that equation. If you want to experiment with the same kind of workflow, [Neon’s free plan](https://neon.com/pricing) it’s a great place to start. [Give it a try](https://console.neon.tech/signup), you don’t need a credit card.
 
 <Admonition type="tip" title="Join Endform’s Waitlist">
 If you're running end-to-end tests with Playwright, [request access to join Endform’s waitlist](https://endform.dev/) and experience what reliable, production-grade testing can feel like.

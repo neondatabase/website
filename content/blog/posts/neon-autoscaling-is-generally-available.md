@@ -108,7 +108,7 @@ Overall, the experience is not good—and something we believe can be improved w
 
 <blockquote>
 <p>“Neon perfectly meets our needs for a Postgres solution that scales with demand. We can push the boundaries of what’s possible in our projects without compromising efficiency or costs”</p>
-<cite><a href="https://neon.com/blog/white-widgets-secret-to-scalable-postgres-neon%5C">Technical Director at White Widget</a></cite>
+<cite><a href="https://neon.com/blog/white-widgets-secret-to-scalable-postgres-neon">Technical Director at White Widget</a></cite>
 </blockquote>
 
 We’ve built Neon autoscaling to offer a better way for Postgres. Instead of provisioning fixed compute, Neon autoscales CPU and memory dynamically up and down in response to load. **For cost-control, you define a maximum** [autoscaling limit](https://neon.com/docs/introduction/autoscaling). Your Neon database will never scale beyond the max CPU/RAM you set, preventing unexpected charges on your bill.
@@ -117,14 +117,14 @@ In addition to a max autoscaling limit, you also define a minimum autoscaling li
 
 ## Getting started
 
-**All Neon databases can now autoscale, including those in the Free plan (up to 2 CPU, 8 GB RAM).** To enable autoscaling in your Neon branch, navigate to the Edit compute endpoint menu in the Neon console. Select Enable autoscaling. Use the slider to adjust your minimum and maximum autoscaling limits (e.g. 1 and 6 in the example below). Depending on your [pricing plan](https://neon.tech/pricing), you’ll see higher or lower max capacity limits.
+**All Neon databases can now autoscale, including those in the Free plan (up to 2 CPU, 8 GB RAM).** To enable autoscaling in your Neon branch, navigate to the Edit compute endpoint menu in the Neon console. Select Enable autoscaling. Use the slider to adjust your minimum and maximum autoscaling limits (e.g. 1 and 6 in the example below). Depending on your [pricing plan](https://neon.com/pricing), you’ll see higher or lower max capacity limits.
 
 <figure>
 <img src="https://cdn.neonapi.io/public/images/pages/blog/neon-autoscaling-is-generally-available/screenshot-2024-08-25-at-113129percente2percent80percentafam-7bf8ed2e.png" alt="Image" />
 <figcaption><em>To configure autoscaling, click on “Enable autoscaling” and select your min/max compute size</em><br></br></figcaption>
 </figure>
 
-[You can also configure autoscaling via the Neon CLI](https://neon.com/docs/reference/cli-branches). For example, this command specifies an autoscaling range with a minimum of 0.5 CU and a maximum of 2 CU for the compute in the main branch: `neon branches add-compute main --cu 0.5-2`
+[You can also configure autoscaling via the Neon CLI](https://neon.com/docs/cli/branches). For example, this command specifies an autoscaling range with a minimum of 0.5 CU and a maximum of 2 CU for the compute in the main branch: `neon branches add-compute main --cu 0.5-2`
 
 Our configuration advice:
 

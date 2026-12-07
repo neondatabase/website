@@ -39,7 +39,7 @@ Storing files directly in a database is generally discouraged in favour of dedic
 
 PostgREST turns Postgres into a webserver, exposing API endpoints for CRUD operations based on constraints and permissions in the database. The PostgREST philosophy focuses on making the database the single source of truth which can help avoid common pitfalls in API development like duplicating or ignoring database structures, leaky ORM abstractions, and managing permissions in API controllers instead of directly within the database.
 
-We’ll be accessing PostgREST using the new [Neon Data API](https://neon.com/docs/data-api/get-started), available for members of the Early Access Program. If you’re interested in trying features right as they come out, [join here](https://neon.com/docs/introduction/early-access)!
+We’ll be accessing PostgREST using the new [Neon Data API](https://neon.com/docs/data-api/get-started), available for members of the Early Access Program. If you’re interested in trying features right as they come out, [join here](https://neon.com/docs/introduction/roadmap)!
 
 ## Setting up the Database
 
@@ -327,4 +327,4 @@ Using Neon and PostgREST, you can quickly set up a simple object store to serve 
 
 ---
 
-[Neon](https://neon.tech/home) _is a serverless Postgres platform with instant provisioning, branching, and autoscaling._ [Get started on our free plan](https://console.neon.tech/signup) _and spin up a fully configured Postgres instance in seconds._
+[Neon](https://neon.com/) _is a serverless Postgres platform with instant provisioning, branching, and autoscaling._ [Get started on our free plan](https://console.neon.tech/signup) _and spin up a fully configured Postgres instance in seconds._

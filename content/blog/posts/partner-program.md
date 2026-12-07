@@ -29,7 +29,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/partner-program/social.jpg'
 ---
 
-We’re thrilled to announce the launch of our official [Neon Partner Program](https://neon.tech/partners), which makes it possible to integrate Neon into any application seamlessly. Keep reading to learn how you can become a partner and the types of integrations we offer.
+We’re thrilled to announce the launch of our official [Neon Partner Program](https://neon.com/docs/guides/platform-integration-overview), which makes it possible to integrate Neon into any application seamlessly. Keep reading to learn how you can become a partner and the types of integrations we offer.
 
 ## Neon’s OAuth integration
 
@@ -78,4 +78,4 @@ By partnering with Neon, you can easily add Postgres to your product while offlo
 <cite>— Lincoln Bergeson, Infrastructure Engineer at Replit</cite>
 </blockquote>
 
-If you are interested in becoming a Neon partner, [get in touch with us](https://neon.tech/partners#partners-apply) today.
+If you are interested in becoming a Neon partner, [get in touch with us](https://neon.com/docs/guides/platform-integration-overview#partners-apply) today.

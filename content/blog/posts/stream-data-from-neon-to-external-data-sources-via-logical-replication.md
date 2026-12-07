@@ -43,7 +43,7 @@ seo:
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/neon-replication-1024x576-4645a85d.jpg)
 
 <blockquote>
-<p>Outbound logical replication is available in beta for all Neon projects (outbound = from Neon to other sources). Inbound logical replication (from other sources to Neon) will be available soon. If you want to try it early, <a href="https://neon.tech/contact-sales">tell us here</a> or join our <a href="https://neon.tech/early-access-program">Early Access list.</a></p>
+<p>Outbound logical replication is available in beta for all Neon projects (outbound = from Neon to other sources). Inbound logical replication (from other sources to Neon) will be available soon. If you want to try it early, <a href="https://neon.com/contact-sales">tell us here</a> or join our <a href="https://neon.com/docs/introduction/roadmap">Early Access list.</a></p>
 </blockquote>
 
 Logical replication allows you to replicate data from your Neon database to various external systems, enabling Change Data Capture (CDC) and real-time analytics. You can use logical replication to stream data to data warehouses, analytical databases, messaging platforms, event-streaming platforms, and other Postgres databases.
@@ -97,7 +97,7 @@ To ensure data consistency and prevent potential data loss, Postgres uses **repl
 ## Setting up logical replication in Neon
 
 <blockquote>
-<p>By now, Neon supports outbound logical replication in beta (Neon as the publisher). We’re working on supporting inbound logical replication soon (Neon as a subscriber). If you are interested in trying it out, <a href="https://neon.tech/contact-sales">tell us here</a> or join our <a href="https://neon.tech/early-access-program">Early Access list. </a></p>
+<p>By now, Neon supports outbound logical replication in beta (Neon as the publisher). We’re working on supporting inbound logical replication soon (Neon as a subscriber). If you are interested in trying it out, <a href="https://neon.com/contact-sales">tell us here</a> or join our <a href="https://neon.com/docs/introduction/roadmap">Early Access list. </a></p>
 </blockquote>
 
 Enabling logical replication in Neon is done through the Console. Take into account that once enabled, all computes in your project are restarted, meaning active connections will be dropped and need to reconnect.
@@ -179,7 +179,7 @@ To help you get started with logical replication in Neon, we have a series of gu
 
 ### Bemi
 
-[Bemi](https://bemi.io/) is an open-source solution that plugs into Postgres and ORMs such as Prisma, TypeORM, SQLAlchemy, and Ruby on Rails to track database changes automatically. [Check out this guide](https://neon.com/docs/guides/bemi) to replicate data from a Neon database to Bemi.
+[Bemi](https://bemi.io/) is an open-source solution that plugs into Postgres and ORMs such as Prisma, TypeORM, SQLAlchemy, and Ruby on Rails to track database changes automatically. [Check out this guide](https://neon.com/docs/guides/logical-replication-guide) to replicate data from a Neon database to Bemi.
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxey5gnj1y62pfdivc-ob-lfgki4kmznc9edpgwtqginohkcnr9knrg9wesjwwg6vidvxgi-vx8gpl7kplgrz-hqnqz7tlkvhfhath6kdcktynqkgbetymdeczlrtfu8-xhwigj-kwqhuiaojxhu5g9m8-b8f3be4c.png)
 
@@ -209,13 +209,13 @@ To help you get started with logical replication in Neon, we have a series of gu
 
 ### Decodable
 
-[Decodable](https://www.decodable.co/) is a fully managed platform for ETL, ELT, and stream processing, powered by Apache Flink® and Debezium. [Check out this guide](https://neon.com/docs/guides/logical-replication-decodable) to replicate data from a Neon database to Decodable.
+[Decodable](https://www.decodable.co/) is a fully managed platform for ETL, ELT, and stream processing, powered by Apache Flink® and Debezium. [Check out this guide](https://neon.com/docs/guides/integrations) to replicate data from a Neon database to Decodable.
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxdmgywpjzcrxjxr1suwklevsmfh2omstkyv2pjecoxt12dbio-4qc1mwozz-kzpv3u0gxp5v-6qzzhqe3ngdwy-qyyldubmvs8mk1clwm4dax54ldpuartumkiszhqsjmo7yqjvq8oazcrgwkkg8fgfl-5afaa096.png)
 
 ### Sequin
 
-[Sequin](https://sequin.io/) is a serverless messaging stream for API integrations. [Check out this guide](https://neon.com/docs/guides/sequin) to replicate data from a Neon database to Sequin.
+[Sequin](https://sequin.io/) is a serverless messaging stream for API integrations. [Check out this guide](https://neon.com/docs/guides/logical-replication-guide) to replicate data from a Neon database to Sequin.
 
 ![Image](https://cdn.neonapi.io/public/images/pages/blog/stream-data-from-neon-to-external-data-sources-via-logical-replication/ad4nxdyow2jhgvhcup0yf6qdbxrjmwkvjignqmcswd-chovrgvwrphthxxojwxyqfyvvdsvjunvwejxy-vlgqio9fkjafkuzhgl7zoykw67n1h9x7njlq6ie4crlq8vp8aacprnqhtcvv5tkekzqv6oeoa3kt-8db63148.png)
 

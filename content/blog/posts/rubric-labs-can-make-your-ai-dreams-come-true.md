@@ -58,9 +58,9 @@ seo:
 <cite>Sarim Malik, CEO at Rubric Labs</cite>
 </blockquote>
 
-Rubric Labs uses [Neon](https://neon.tech/) for both internal and client projects. Neon is a serverless Postgres database that prioritizes the development experience—it is Postgres built for developers, not DBAs. Thanks to features like [scale to zero](https://neon.com/blog/why-you-want-a-database-that-scales-to-zero) and [autoscaling](https://v/), it eliminates the need to size servers or pay for unused capacity, while speeding up development workflows via [database branching](https://neon.com/docs/introduction/branching).
+Rubric Labs uses [Neon](https://neon.com/) for both internal and client projects. Neon is a serverless Postgres database that prioritizes the development experience—it is Postgres built for developers, not DBAs. Thanks to features like [scale to zero](https://neon.com/blog/why-you-want-a-database-that-scales-to-zero) and [autoscaling](https://v/), it eliminates the need to size servers or pay for unused capacity, while speeding up development workflows via [database branching](https://neon.com/docs/introduction/branching).
 
-Speaking of branching: Rubric Labs uses a [development workflow](https://neon.tech/flow) that relies on database branches. Instead of the traditional setup with separate development, staging, and production environments, each developer at Rubric works in their own isolated environment. This includes GitHub branches for every developer, unique database branches for local and staging, plus their own auth tokens and URLs.
+Speaking of branching: Rubric Labs uses a [development workflow](https://neon.com/branching) that relies on database branches. Instead of the traditional setup with separate development, staging, and production environments, each developer at Rubric works in their own isolated environment. This includes GitHub branches for every developer, unique database branches for local and staging, plus their own auth tokens and URLs.
 
 <figure>
 <img src="https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/screenshot-2024-08-21-at-64610percente2percent80percentafpm-1024x349-f094d1a3.png" alt="Image" />
@@ -155,4 +155,4 @@ npm run dev
 
 ## Try out Neon (it’s free)
 
-If you haven’t used Neon yet, give it a go for your Postgres projects. You can [create an account](https://console.neon.tech/signup) (no credit card required) and start building with our [free tier](https://neon.tech/pricing). And if you’d like to get in touch with the team at Rubric Labs, shoot them a message [here](https://rubriclabs.com/contact).
+If you haven’t used Neon yet, give it a go for your Postgres projects. You can [create an account](https://console.neon.tech/signup) (no credit card required) and start building with our [free tier](https://neon.com/pricing). And if you’d like to get in touch with the team at Rubric Labs, shoot them a message [here](https://rubriclabs.com/contact).

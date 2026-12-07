@@ -35,7 +35,7 @@ seo:
 
 ![Migrating schemas across many Neon projects using DrizzleORM](https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/neon-migrating-1-1024x576-519aaeb9.jpg)
 
-In this blog post, we’ll explain how you can use a combination of [DrizzleORM](https://orm.drizzle.team), [GitHub Actions](https://github.com/features/actions), the [Neon API](https://neon.tech/home), and a couple of custom template scripts to manage multiple databases using the same database schema.
+In this blog post, we’ll explain how you can use a combination of [DrizzleORM](https://orm.drizzle.team), [GitHub Actions](https://github.com/features/actions), the [Neon API](https://neon.com/), and a couple of custom template scripts to manage multiple databases using the same database schema.
 
 You can find all the code referenced in this blog post on this repo:
 
@@ -45,7 +45,7 @@ But first,
 
 ## What is Database Per Tenant?
 
-A database-per-tenant model is an [architectural approach](https://neon.tech/use-cases/database-per-tenant) in which each tenant (user, client, or project) has its own dedicated database instance.
+A database-per-tenant model is an [architectural approach](https://neon.com/use-cases/database-per-tenant) in which each tenant (user, client, or project) has its own dedicated database instance.
 
 While the databases are separate, they often share the same schema. For example, a project management tool like Asana or Trello might implement this model, where each company or team using the software has its own dedicated database to store project data, tasks, user information, permissions, and more. However, the structure and method of data storage remain consistent across all companies or teams.
 
@@ -448,4 +448,4 @@ If you have any further thoughts on this workflow, and want to have a chat about
 
 ---
 
-_Neon is a serverless Postgres platform that helps you ship faster via instant provisioning, autoscaling, and database branching. Its serverless nature makes it ideal for [database-per-tenant architectures](https://neon.tech/use-cases/database-per-tenant). We have a generous Free Plan – sign up [here](https://console.neon.tech/signup)._
+_Neon is a serverless Postgres platform that helps you ship faster via instant provisioning, autoscaling, and database branching. Its serverless nature makes it ideal for [database-per-tenant architectures](https://neon.com/use-cases/database-per-tenant). We have a generous Free Plan – sign up [here](https://console.neon.tech/signup)._

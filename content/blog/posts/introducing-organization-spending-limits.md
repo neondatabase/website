@@ -85,4 +85,4 @@ This gives teams two levels of control: alerts for awareness, suspension for enf
 
 Spending limits are available today for all organizations on paid Neon plans. Head to your [Billing page](https://console.neon.tech/billing) to set one up.
 
-Have feedback or questions? Let us know in [Discord](https://neon.com/discord) or check the [spending limits documentation](https://neon.com/docs/introduction/billing) for more details.
+Have feedback or questions? Let us know in [Discord](https://neon.com/discord) or check the [spending limits documentation](https://neon.com/docs/introduction/monitor-usage) for more details.

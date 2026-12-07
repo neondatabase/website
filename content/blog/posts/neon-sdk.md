@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-sdk/cover.jpg
 ---
 
-Today, we're introducing [`@neon/sdk`](https://www.npmjs.com/package/@neon/sdk), the best way to work with the [Neon API](https://neon.com/docs/reference/api-reference) from TypeScript: project creation, branch & database management, project transfers and much more.
+Today, we're introducing [`@neon/sdk`](https://www.npmjs.com/package/@neon/sdk), the best way to work with the [Neon API](https://neon.com/docs/reference/api) from TypeScript: project creation, branch & database management, project transfers and much more.
 
 In this post, we'll highlight some of `@neon/sdk` capabitilies, cover how the package is structured, explain why we built it in the age of AI and discuss when you should use it.
 

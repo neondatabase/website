@@ -64,7 +64,7 @@ Adding to the complexity, Nodecraft’s player base spans the globe, and latency
 
 ## Transitioning to Cloudflare Workers + Neon for a Fully Serverless Global Backend
 
-Nodecraft now operates a serverless backend built on [Cloudflare Workers](https://workers.cloudflare.com/) and [Neon](https://neon.tech/home). This architecture eliminates the operational overhead of managing Postgres while simultaneously improving multi-region performance and scalability—a win-win.
+Nodecraft now operates a serverless backend built on [Cloudflare Workers](https://workers.cloudflare.com/) and [Neon](https://neon.com/). This architecture eliminates the operational overhead of managing Postgres while simultaneously improving multi-region performance and scalability—a win-win.
 
 <blockquote>
 <p>“Scaling quickly used to be a challenge, but Neon gives us Postgres in a fully serverless setup. We don’t have to worry about provisioning or scaling, it just works”  (James Ross, Co-founder and CTO at Nodecraft) </p>

@@ -79,7 +79,7 @@ When traffic spikes, which also happens when experience invites are sent out, Ne
 <cite>Lex Nasser, Founding Engineer at 222</cite>
 </blockquote>
 
-Another favorite feature of the 222 team is Neon’s branching. In Neon, you can instantly create database branches that include data and schema; [this is immensely useful for setting up development and test environments.](https://neon.tech/flow)
+Another favorite feature of the 222 team is Neon’s branching. In Neon, you can instantly create database branches that include data and schema; [this is immensely useful for setting up development and test environments.](https://neon.com/branching)
 
 222’s engineering team has built out tooling to routinely spin up database branches for various testing purposes, such as schema migrations. This tooling, built on Neon’s REST API and the open-source [Goose](https://github.com/pressly/goose) library, allows the team to run schema migrations on an exact copy of their production database without touching their production data. They can validate their migrations in both the up-and down-directions, seeing the exact schema changes in a sandboxed environment.
 

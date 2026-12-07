@@ -82,14 +82,14 @@ Since Create is generating code for your app under the hood, you have control ov
 <p><strong>“Neon’s speed of provisioning and serverless scale-to-zero is critical for us. We can serve users iterating on quick ideas efficiently while also supporting them as they scale, without making them think about database setup.” </strong>(Dhruv Amin, Co-founder at Create.xyz)</p>
 </blockquote>
 
-Among all this goodness, **Create bakes-in a Postgres database from the start—and that’s where Neon comes in.** [Neon](https://neon.tech/home) is a serverless Postgres database built for fast, iterative workflows, making it a perfect fit for AI agents:
+Among all this goodness, **Create bakes-in a Postgres database from the start—and that’s where Neon comes in.** [Neon](https://neon.com/) is a serverless Postgres database built for fast, iterative workflows, making it a perfect fit for AI agents:
 
 - **Provisioning happens almost instantly in Neon.** AI agents can spin up fully functional Postgres database in less than a second.
 - **Neon autoscales infrastructure, starting from zero.** Neon is serverless, with a pay-as-you-go model. It automatically scales compute and storage as the app demands it, which is critical for agents: this pricing model ensures very low costs when databases are idle (for the AI company) and good scalability (for the end-user) as usage grows.
 
 With Neon, Postgres management becomes just another API call. No manual provisioning, no downtime, no headaches—just instant, scalable Postgres that works behind the scenes.
 
-But Neon has another big advantage for agentic workflows: it supports [branches](https://neon.tech/flow), aka isolated copies of your data and schema that are provisioned instantaneously. **Neon’s branching model allows Create to solve a big pain when building AI agents: how to handle schema migrations.**
+But Neon has another big advantage for agentic workflows: it supports [branches](https://neon.com/branching), aka isolated copies of your data and schema that are provisioned instantaneously. **Neon’s branching model allows Create to solve a big pain when building AI agents: how to handle schema migrations.**
 
 <blockquote>
 <p><strong>“When users want to iterate on their app, we can branch off their data with Neon and test schema migrations in isolation. We can even auto-fix issues. Neon’s branching model is a huge win for iteration speed”</strong> (Dhruv Amin, Co-founder at Create.xyz)</p>
@@ -107,4 +107,4 @@ You can [sign up to Create’s Free Plan](https://www.create.xyz/login) and star
 
 ---
 
-_If you’re a company building an AI agent,_ [let’s chat.](https://neon.tech/contact-sales) _We have a Postgres API for you._
+_If you’re a company building an AI agent,_ [let’s chat.](https://neon.com/contact-sales) _We have a Postgres API for you._

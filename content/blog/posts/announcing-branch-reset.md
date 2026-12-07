@@ -38,7 +38,7 @@ seo:
 
 One of the benefits of Neon’s serverless architecture, which sets it apart from other Postgres providers, is its database branching capabilities.
 
-Neon’s [database branching](https://neon.com/docs/introduction/branching#what-is-a-branch) allows you to create an instant copy-on-write clone of your data (a child branch) that you can modify without compromising your main data (parent branch). You can use it to manage your database environments, for development purposes, or incorporate it into your CI/CD pipeline using the [Neon API](https://neon.com/docs/reference/api-reference) or [CLI](https://neon.com/docs/reference/cli-install).
+Neon’s [database branching](https://neon.com/docs/introduction/branching#what-is-a-branch) allows you to create an instant copy-on-write clone of your data (a child branch) that you can modify without compromising your main data (parent branch). You can use it to manage your database environments, for development purposes, or incorporate it into your CI/CD pipeline using the [Neon API](https://neon.com/docs/reference/api) or [CLI](https://neon.com/docs/cli/install).
 
 Today, we are announcing the release of our newest feature for your developer workflows: branch reset.
 

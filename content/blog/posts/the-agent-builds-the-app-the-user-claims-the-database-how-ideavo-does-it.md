@@ -63,7 +63,7 @@ The team had already used Neon at an earlier startup, so they were already fans 
 <cite><a href="https://www.linkedin.com/in/i-m-sid/">Siddhant Choudhary</a>, Founder of Ideavo</cite>
 </blockquote>
 
-Neon fits because each of its [backend primitives](https://neon.com/blog/neon-backend-is-ga) is separate and built on a standard interface. Ideavo uses Lakebase Postgres, provisioning it through the [Neon API](https://neon.com/docs/reference/api-reference) - the team can adopt the other primitives in its codebase when they need them.
+Neon fits because each of its [backend primitives](https://neon.com/blog/neon-backend-is-ga) is separate and built on a standard interface. Ideavo uses Lakebase Postgres, provisioning it through the [Neon API](https://neon.com/docs/reference/api) - the team can adopt the other primitives in its codebase when they need them.
 
 ## Provisioning one database per project
 

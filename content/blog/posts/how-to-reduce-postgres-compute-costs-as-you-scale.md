@@ -186,7 +186,7 @@ If you’re open to trying a better way, Neon takes care of this problem by **dy
 
 ### Scale Postgres to zero
 
-[Autosuspend](https://neon.com/docs/introduction/auto-suspend) complements autoscaling by allowing compute instances to scale to zero when not in use. By default, a Neon compute instance scales to zero after 300 seconds (5 minutes) of inactivity, but as a user, you can configure this behavior as you please. For example, [you can disable autosuspend for your production databases (which they’ll most likely stay on 24/7 anyways) and keep it enabled for your non-production instances to optimize compute costs.](https://neon.com/blog/why-you-want-a-database-that-scales-to-zero)
+[Autosuspend](https://neon.com/docs/introduction/scale-to-zero) complements autoscaling by allowing compute instances to scale to zero when not in use. By default, a Neon compute instance scales to zero after 300 seconds (5 minutes) of inactivity, but as a user, you can configure this behavior as you please. For example, [you can disable autosuspend for your production databases (which they’ll most likely stay on 24/7 anyways) and keep it enabled for your non-production instances to optimize compute costs.](https://neon.com/blog/why-you-want-a-database-that-scales-to-zero)
 
 ### Simplify one-database-per-tenant
 
@@ -204,7 +204,7 @@ The inflated costs of compute still fly under the radar for many developers. Mos
 
 In the cloud era, this is the wrong way to think about databases. At the very least, it’s an _expensive_ way to think about them. You want your databases up when you have load, but you also want them down when you don’t; otherwise, **you are paying to compute nothing**.
 
-We’re building Neon to improve this experience. If you are curious, you can get started for free by [signing up for our Free tier](https://console.neon.tech/signup). [You can also reach out to us](https://neon.tech/contact-sales) to request a free trial for Neon’s paid plans.
+We’re building Neon to improve this experience. If you are curious, you can get started for free by [signing up for our Free tier](https://console.neon.tech/signup). [You can also reach out to us](https://neon.com/contact-sales) to request a free trial for Neon’s paid plans.
 
 ## 📚 Continue Reading
 

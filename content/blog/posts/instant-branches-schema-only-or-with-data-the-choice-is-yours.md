@@ -50,7 +50,7 @@ The positive impact of branches on our customers’ workflows has been extraordi
 
 A database branch is similar to a code branch—a replica or copy of the main production database branch. However, unlike a code branch, [database branches](https://neon.com/docs/introduction/branching) can be created in two different ways: schema-only, which includes only the structure that defines the tables and their data types, and data+schema, which consists of the structure and all the data stored in the database; a complete copy.
 
-Initially, we only supported full branching, but today we’re introducing schema-only branches. Both types can now be created **instantly** through the Neon console or via our [API](https://neon.com/docs/reference/api-reference). Please note that the API is subject to change during the early development stages as we continue to refine and improve the functionality.
+Initially, we only supported full branching, but today we’re introducing schema-only branches. Both types can now be created **instantly** through the Neon console or via our [API](https://neon.com/docs/reference/api). Please note that the API is subject to change during the early development stages as we continue to refine and improve the functionality.
 
 ## A closer look at schema-only branches
 

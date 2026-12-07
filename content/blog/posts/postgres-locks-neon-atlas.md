@@ -170,7 +170,7 @@ Knowing all of this before deploying could have prevented us from a costly outag
 
 ### Neon branching for simulating schema migrations
 
-[Neon](https://neon.tech/home) is a serverless Postgres database dedicated to boost the development velocity of developers and teams. One of Neon’s most powerful features is [database branching](https://neon.tech/flow), which enables developers to create isolated copies of their database instantly. This allows teams to test schema migrations in a real environment before applying them to production.
+[Neon](https://neon.com/) is a serverless Postgres database dedicated to boost the development velocity of developers and teams. One of Neon’s most powerful features is [database branching](https://neon.com/branching), which enables developers to create isolated copies of their database instantly. This allows teams to test schema migrations in a real environment before applying them to production.
 
 Atlas takes a “static analysis” approach to migration verification, meaning it is focused on the _code_ of the migration, without considering a _specific_ target database. By combining Atlas’ static analysis with Neon’s branching, developers can confidently validate changes without the risk of downtime. Let’s take a look with an example.
 

@@ -88,7 +88,7 @@ In Neon, this means
 
 If you’re not familiar with [Neon](https://neon.com/), this design might sound expensive and operationally heavy. **In any other managed Postgres, deploying independent instances per app can quickly become difficult to manage – but Neon’s [unique architecture](https://neon.com/docs/introduction/architecture-overview) makes this pattern practical**.
 
-Because compute and storage are decoupled in Neon, each Postgres project scales independently, with each compute [scaling down to zero](https://neon.com/docs/introduction/architecture-overview) when not in use. Implementation is also simple – Neon’s [JavaScript packages](https://neon.com/docs/guides/javascript) integrated cleanly with QwikBuild’s serverless environments, coding sandboxes, and function-as-a-service cloud infrastructure.
+Because compute and storage are decoupled in Neon, each Postgres project scales independently, with each compute [scaling down to zero](https://neon.com/docs/introduction/architecture-overview) when not in use. Implementation is also simple – Neon’s [JavaScript packages](https://neon.com/docs/guides/node) integrated cleanly with QwikBuild’s serverless environments, coding sandboxes, and function-as-a-service cloud infrastructure.
 
 ## Scaling the fleet without fearing high costs
 
@@ -121,7 +121,7 @@ Each generated application evolves over time: features are added, schemas change
 
 - [Branching](https://neon.com/docs/introduction/branching) allows a database to be copied instantly (including schema and data) without duplicating the full storage footprint.
 - This is perfect for backing independent [environments](https://neon.com/branching) for development or experimentation, which now can be created reflecting exactly the app’s current state without impacting it in any way or adding high costs.
-- On top of this, Neon branches also power [instant point-in-time restores](https://neon.com/docs/introduction/branch-restore), which allows users to recover to a previous state if a migration fails or bad changes are introduced.
+- On top of this, Neon branches also power [instant point-in-time restores](https://neon.com/docs/postgres/backup-restore/branch-restore), which allows users to recover to a previous state if a migration fails or bad changes are introduced.
 
 ## Just shipped: AgentQ
 
