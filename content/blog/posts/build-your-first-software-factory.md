@@ -1,9 +1,9 @@
 ---
 title: 'Build your first software factory on Neon'
 description: >-
-  A software factory turns your prompts, Sentry errors, GitHub issues and pull requests into tasks for agents and deterministic steps. Here's how I decide which signals start work and which steps wait for a person, with a minimal factory template on Neon to try it.
+  Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Here's how I think about factories, what I learned building one on Fractal and a starter template you can deploy on Neon.
 excerpt: >-
-  A software factory turns signals into tasks for agents and deterministic steps. Should every Sentry error start an agent? Who approves a feature request before an agent builds it? Here's how I answer those questions, plus a minimal factory template on Neon, set up for a todo app.
+  Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory that builds the app. Here's how I think about a factory's input, process and output, why I like Fractal and a software factory template you can deploy on Neon.
 date: '2026-12-11T09:00:00'
 updatedOn: '2026-12-11T09:00:00'
 category: engineering
@@ -19,87 +19,80 @@ isFeatured: false
 seo:
   title: 'Build your first software factory on Neon - Neon'
   description: >-
-    A software factory turns your prompts, Sentry errors, GitHub issues and pull requests into tasks for agents and deterministic steps. Here's how I decide which signals start work and which steps wait for a person, with a minimal factory template on Neon to try it.
+    Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Here's how I think about factories, what I learned building one on Fractal and a starter template you can deploy on Neon.
   keywords: []
   noindex: false
   ogTitle: 'Build your first software factory on Neon - Neon'
   ogDescription: >-
-    A software factory turns your prompts, Sentry errors, GitHub issues and pull requests into tasks for agents and deterministic steps. Here's how I decide which signals start work and which steps wait for a person, with a minimal factory template on Neon to try it.
+    Software factories move building software up an abstraction level: you build the factory and the factory builds the app. Here's how I think about factories, what I learned building one on Fractal and a starter template you can deploy on Neon.
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
-A software factory turns signals like your prompts, Sentry errors, GitHub issues and pull requests into tasks and assigns them to workers. A task can mix agentic steps with deterministic ones. You program its assembly lines: which signal starts which line, what an agent does on it and what has to happen before its work ships. In this post, I want to share how I think about designing those lines and show you a minimal factory template that runs entirely on Neon.
+I think software factories are the next big thing in how we build software. Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory and the factory builds the app.
 
-## Which signals and where's the human?
+The factory is code too. It decides which signals start work, what the agents do with them and what has to happen before their work ships. I build it the same way I build apps, in a chat with my coding agent. Then I start factory work through orchestrators, bots that trigger jobs and come back to me when a job needs a decision.
 
-Funny enough, writing the factory code is the easy part. The rules take the most thought: should every Sentry error start an agent, and who approves a feature request before an agent builds it? I think the goal is to let agents take care of the noise and the boring stuff, so the people on the team spend their time on feedback, reviews and the decisions where creativity and taste actually matter.
+Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-factory) wrote that engineers "will be responsible for building the factories that build the software" and I couldn't agree more. In this post, I want to share how I think about factories, what I learned building one for my DX work at Neon and a simple software factory template that runs on Neon.
 
-Just to give one example of how I'd set this up for a typical project:
+## From building the car to building the factory
 
-- Every new Sentry error starts an agent that investigates it. If the agent decides it's a real bug, it opens a pull request with the fix. Nobody on the team should have to triage stack traces by hand.
-- Issue reports and feature requests only get categorized. The team decides which ones are worth building and only then does an agent pick one up and open a PR. Deciding what to build is a taste call.
-- Every pull request gets a security review, no matter who or what opened it.
-- Some projects auto-merge a PR once all reviewer agents converge. Others always wait for a human to approve and make the final call.
+A big part of engineering has always been designing the manufacturing process. A car company puts a lot of work into its production line: which parts come in, what each station does and where someone checks the work. Once the line runs, it builds the same car over and over again.
 
-Each of these rules decides where someone's attention goes. The noisy, repetitive work runs on its own and the factory brings the rest to a human at the right moment, already triaged, reviewed and ready for a yes or no. The engineer stays in the loop, one level up: you engineer the factory. I replied to [ThePrimeagen](https://x.com/ThePrimeagen) about this last week, after he argued that we should build tools that make humans more precise instead of factories:
+Software has reached that abstraction level now. With coding agents, writing the code for one feature is the cheap part, so more of my time goes into the factory that writes it: what starts work, which agent picks it up, how the result gets checked and when it ships. I spend less time on the car and more time on the factory that builds it.
 
-<EmbedTweet url="https://x.com/andrelandgraf/status/2128953586734506005" />
+## Input, process and output
 
-I agree with him on the goal. A good factory makes human input easier to give: a review lands with the agents' findings attached, a feature request arrives already categorized and the boring work never reaches my desk at all.
+There are a lot of approaches to building a factory right now. As [Anthony Giuliano](https://x.com/ant_giuliano) put it, there seem to be "8276534834765 different options" and [James Arthur](https://x.com/thruflo) wrote up a whole [thread of open source frameworks](https://x.com/thruflo/status/2128981056825262208). Some work like a kanban board where agents pick up cards. [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) has explicit gates around intake, triage, planning, building, review and completion. In the abstract, they all decide what comes in, what should happen and what comes out.
 
-## There's a framework for that (many, actually)
+I think of the input as signals, information that something should change. Your prompts are signals and so are new Sentry errors, new GitHub issues and customer feedback. The output is finished coding-agent work, like an open pull request or, once you trust an assembly line enough, a new deployment.
 
-As [Anthony Giuliano](https://x.com/ant_giuliano) put it, there seem to be "8276534834765 different options" for building a software factory right now. [James Arthur](https://x.com/thruflo) wrote up a whole [thread of open source frameworks](https://x.com/thruflo/status/2128981056825262208) for defining your factory as code.
+The process in between is also where you decide where humans belong. Just to give one example, I don't want anyone triaging stack traces by hand, so every new Sentry error can start an agent that investigates it and opens a fix. A feature request only gets categorized until someone decides it's worth building, because that's a taste call. [Sam Bhagwat](https://x.com/calcsam) framed it well: "The highest-value human work is deciding which loops to create."
 
-Two I'd shout out. [Mastra Factory](https://mastra.ai/blog/announcing-mastra-factory) from the Mastra team has explicit gates around intake, triage, planning, building, review and completion. [Sam Bhagwat](https://x.com/calcsam) framed it better than I could: "The highest-value human work is deciding which loops to create." And [Factory](https://factory.com/news/software-factory), the company, has been deploying Droids across the software lifecycle since 2023. Matan Grinberg and Eno Reyes wrote that engineers "will be responsible for building the factories that build the software", which is pretty much the thesis of this post.
+## Why I like Fractal
 
-## My Neon DX factory
+[Johannes Schickling](https://x.com/schickling) pitched me on [Fractal](https://fractal.how), his software factory framework. In Fractal, you declare agents (a harness, a model and a workspace on your machine) and missions. A mission declares a goal, the steps to get there and the gates that decide when the work is done or a person has to weigh in.
 
-I've been playing around with [Fractal](https://fractal.how), the factory framework [Johannes Schickling](https://x.com/schickling) pitched me on, to build a factory for my DX work at Neon:
-
-<EmbedTweet url="https://x.com/andrelandgraf/status/2122756026894290956" />
-
-The factory is declared in Fractal and its tasks run on my own machines, my work laptop and a Mac Studio at home. Everything around them runs on Neon. The agents call Claude Opus 5.5 through AI Gateway, every job, run and PR the factory tracks lives in Postgres, job artifacts and the screenshots the factory attaches to its PRs go to Object Storage and an MCP server on a Neon Function lets me check on the factory from any agent. The dashboard is a small Next.js app on Vercel.
-
-Its triggers today are GitHub issues, Sentry errors, feedback tool calls from our CLI and MCP server, response ratings for Neon Agent on Discord and product metrics (if usage drops, I want to know why):
-
-<EmbedTweet url="https://x.com/andrelandgraf/status/2122785600642371693" />
-
-What I like most about Fractal is that factory work is also code. Instead of filing a ticket on a board, you ask your coding agent to add an assembly line to the factory's codebase and redeploy it. I wrote more about that here:
+What I like most is that tasks are code too. In most agent tools I've used, a task is a prompt: some text that starts an agent run. In Fractal, a task is an assembly line in the factory's codebase, with the same steps, checks and human decisions every time it runs. When I want my factory to handle a new kind of work, I ask my coding agent to add that assembly line and redeploy the factory, like any other code change. I wrote more about that here:
 
 <EmbedTweet url="https://x.com/andrelandgraf/status/2127862123229544636" />
 
-## A minimal factory template
+## Building the Neon DX factory
 
-Fractal is a full framework and my DX factory has grown a lot of rules. To get started (and to learn how a factory works), I wanted something much smaller, so I built a `software-factory` template for `neon functions new`. It's one Neon Function in a single file of under 800 lines. It ships with three example assembly lines, which are meant as a starting point:
+I used Fractal to build a factory for my DX work at Neon, which covers the Neon CLI, our SDKs and the Neon MCP server:
 
-- An unresolved Sentry issue assigned to the factory: an agent fixes the root cause and the factory opens a pull request for review.
+<EmbedTweet url="https://x.com/andrelandgraf/status/2122756026894290956" />
+
+The factory is declared in Fractal and its tasks run on my own machines, my work laptop and a Mac Studio at home. The runtime around them runs on Neon. Every job, run and PR the factory tracks lives in Postgres, job artifacts and PR screenshots go to Object Storage, the factory's own model calls go through AI Gateway and an MCP server on a Neon Function lets me start and check on jobs from any agent.
+
+Its signals today are GitHub issues, Sentry errors, feedback from our CLI and MCP server, ratings of Neon Agent's answers on Discord and product metrics (if `neon init` starts failing, I want to know why):
+
+<EmbedTweet url="https://x.com/andrelandgraf/status/2122785600642371693" />
+
+Early on, every signal started a job on its own. Now each one lands in a queue, a model ranks the queue by impact, severity and effort and I approve the jobs I want. I can approve a job up to a reviewed PR or all the way to production. For the MCP server, that means the factory merges once its review converges and checks pass and then waits for the deploy.
+
+Since the factory is code, it can also fix itself. When a run fails, it debugs its own codebase and then retries the job or opens a PR against the factory. And it hands work to other factories: docs changes go to the Neon docs team's factory, which takes over every website PR mine opens.
+
+## A simple starter template on Neon
+
+Fractal is a full framework and my DX factory has grown a lot of rules. To learn how a factory works, I wanted something much smaller, so I built a `software-factory` template for `neon functions new`. It's one Neon Function in a single file of under 800 lines. It ships with three example assembly lines for one GitHub repository and a Sentry project:
+
+- A Sentry issue assigned to the factory: an agent fixes the root cause and the factory opens a pull request for review.
 - A GitHub issue: an agent implements it and the factory opens a pull request that closes the issue.
 - A pull request: security, user experience and engineering agents each post a review.
 
-Each one uses a Neon primitive. A Function Trigger calls the function every minute, a `jobs` table in Postgres holds one row per signal, AI Gateway serves Claude Opus 5.5 to every agent and the same function serves an MCP server, so you can list jobs or start a task from Cursor or Claude Code. The agents themselves are [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) running in [Freestyle](https://freestyle.sh) VMs, one VM per job, because an agent installs dependencies and runs builds for longer than a Function should.
-
-Here's how work flows through it:
+A Function Trigger calls the function every minute, a `jobs` table in Postgres holds one row per signal, AI Gateway serves Claude Opus 5.5 to the agents and the same function serves an MCP server, so you can list jobs or start a task from Cursor or Claude Code. The agents are [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) running in [Freestyle](https://freestyle.sh) VMs, one VM per job, because an agent installs dependencies and runs builds for longer than a Function should.
 
 ![How the software factory template works: the cron trigger starts a tick, the Neon Function polls GitHub and Sentry, claims a job per signal in Postgres, boots a Freestyle VM per job that talks to AI Gateway, then reads the result, deletes the VM and publishes back to GitHub and Sentry.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-how-it-works.gif)
 
-Every minute, a tick lists the factory's signals and claims a job for each one, keyed like `sentry:7881747510` or `issue:1`. The key is the table's primary key, so a signal starts exactly one job however often the tick sees it. At most three jobs run at once. For each job, the function boots a VM, clones the repository and starts the agents. A later tick reads the result, commits the changed files through the GitHub API, opens the PR or posts the reviews and deletes the VM.
-
-The whole factory state is one table:
+The whole factory state is one table with a row per signal, keyed like `sentry:7881747510` or `issue:1`, so a signal starts one job however often a tick sees it:
 
 ![The jobs table with three rows: sentry:7881747510 (fix, done, neon-todo/pull/6), issue:1 (change, done, neon-todo/pull/2) and review:2 (review, done, a pull request comment).](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-jobs-table.png)
 
-The example rules are conservative. Only issues and PRs from people who can push to the repository start jobs. On the Sentry side, only issues someone assigned to the factory (the `#factory` team by default) start one, because anyone with your app's public DSN can create a Sentry issue. Sentry fixes wait for review unless you set `SENTRY_AUTO_MERGE=true`.
-
-Changing these lines is the point of the template. `signals()` decides what starts a job and `publish()` decides what happens with its result, so you can delete the review line if you already have review agents, add a line for Linear tickets or failed deploys or let Sentry fixes merge once the reviews come back clean. Your coding agent can make those changes like any other code change. And once the rules outgrow one file, with approvals and plans that span several steps, a framework like Fractal lets you declare each flow's steps and gates as code.
+`signals()` decides what comes in and `publish()` decides what comes out. The example rules are conservative: only people who can push to the repository start jobs and only Sentry issues assigned to the factory (the `#factory` team by default) start a fix, because anyone with your app's public DSN can create a Sentry issue. Adding a line for Linear tickets or letting Sentry fixes merge on their own is a change your coding agent can make like any other.
 
 Of course, there are trade-offs. Freestyle is a third-party service, the agents hold your AI Gateway token in their VM and polling means the factory reacts within a minute.
 
-## Step one: build a project
-
-A factory needs something to work on. For mine, I took Neon's [realtime TanStack example](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack) and turned it into [neon-todo](https://github.com/andrelandgraf/neon-todo), a per-user todo app with TanStack Start, TanStack DB, Drizzle, Neon Realtime and Managed Better Auth, deployed on Vercel. The one addition that matters for the factory is Sentry, which reports every error the app's error view catches.
-
-## Step two: build the factory
+## Try it on your own project
 
 In a new folder, link a Neon project and add the template:
 
@@ -109,22 +102,18 @@ neon link
 neon functions new software-factory
 ```
 
-The CLI writes `functions/softwarefactory/index.ts` and adds the function, AI Gateway and the every-minute trigger to `neon.ts`. Then fill in `.env.local` (the repository, a GitHub token, your Sentry project, a Freestyle key and a token for the MCP server) and deploy:
+The CLI writes `functions/softwarefactory/index.ts` and adds the function, AI Gateway and the every-minute trigger to `neon.ts`. Fill in `.env.local` (the repository, a GitHub token, your Sentry project, a Freestyle key and a token for the MCP server) and deploy:
 
 ```bash
 neon deploy --env .env.local
 ```
 
-That's the whole setup. My instance is [neon-todo-factory](https://github.com/andrelandgraf/neon-todo-factory). Since the todo app is a demo, it merges Sentry fixes on its own. Here's what happened the first time I let it loose:
+I pointed mine, [neon-todo-factory](https://github.com/andrelandgraf/neon-todo-factory), at [neon-todo](https://github.com/andrelandgraf/neon-todo), a per-user todo app I built from Neon's [realtime TanStack example](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack). Since the todo app is a demo, my factory merges Sentry fixes on its own:
 
 ![The factory working on the todo app: a Sentry error comes in, the factory claims a job in Postgres, a Freestyle VM fixes the bug with AI Gateway and pull request #6 is merged. Then issue #1 becomes pull request #2, which gets three reviews. An MCP client lists the jobs at the end.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-todo-in-action.gif)
 
-A new user opened the app and the page crashed: the "done" count called `reduce` on an empty list without a starting value. Sentry reported the error, the next tick claimed `sentry:7881747510` and two minutes later the factory had merged a one-line fix in [PR #6](https://github.com/andrelandgraf/neon-todo/pull/6) and resolved the Sentry issue. Vercel deployed it and the same user saw "0 of 0 done".
+A new user opened the app and the page crashed: the "done" count called `reduce` on an empty list without a starting value. Two minutes after Sentry reported it, the factory had merged a one-line fix in [PR #6](https://github.com/andrelandgraf/neon-todo/pull/6) and resolved the Sentry issue.
 
-Then I opened [issue #1](https://github.com/andrelandgraf/neon-todo/issues/1), asking for a "Clear completed" button. The factory opened [PR #2](https://github.com/andrelandgraf/neon-todo/pull/2) and the next tick reviewed it three ways. The security review found nothing, while the user experience review pointed out that one click deletes every completed todo with no confirmation and no undo. That's the kind of decision I want to make myself. The factory left it to me: the PR is still open, waiting for my call. 🎉
+Then I opened [issue #1](https://github.com/andrelandgraf/neon-todo/issues/1), asking for a "Clear completed" button. The factory opened [PR #2](https://github.com/andrelandgraf/neon-todo/pull/2) and the user experience review pointed out that one click deletes every completed todo with no confirmation and no undo. That's a decision I want to make myself, so the PR is still open, waiting for my call.
 
-## Conclusion
-
-A factory is a set of rules about which signals start which work and where a human decides. Start small: one function, one table and three assembly lines. Then add the rules your project actually needs.
-
-Install the template with `neon functions new software-factory` and point it at a project of yours. Happy coding!
+Install the template with `neon functions new software-factory`, point it at one of your projects and start changing its assembly lines. Happy coding!
