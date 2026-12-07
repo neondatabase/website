@@ -3,7 +3,7 @@ title: 'Build your first software factory on Neon'
 description: >-
   Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
 excerpt: >-
-  Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory that takes care of the boring stuff. Factories need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
+  Until recently, I worked on the Neon MCP server, CLI and SDKs by chatting with a coding agent. Now I chat with agents to build the Neon DX factory that takes care of the boring stuff. Factories are apps themselves and need their own runtime, and we just released a Functions template that shows you how to ship your first factory on Neon.
 date: '2026-12-07T09:00:00'
 updatedOn: '2026-12-07T09:00:00'
 category: engineering
@@ -28,7 +28,9 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
-I think software factories are the next big thing in how we build software. Until recently, I built apps by chatting with a coding agent. Now I chat with agents to build the factory and the factory takes care of the boring stuff. Matan Grinberg and Eno Reyes from [Factory](https://factory.com/news/software-factory) wrote that engineers "will be responsible for building the factories that build the software." Factories need their own runtime, and we just released a [Functions template](https://neon.com/functions/templates/software-factory) that shows you how to ship your first factory on Neon.
+Until recently, I worked on the Neon MCP server, CLI and SDKs by chatting with a coding agent. Now I chat with agents to build the Neon Developer Experience (DX) factory and the factory takes care of the boring stuff for me, like triaging errors and categorizing GitHub issues.
+
+Factories are apps themselves and need their own runtime, and we just released a [Functions template](https://neon.com/functions/templates/software-factory) that shows you how to ship your first factory on Neon.
 
 ## From building the car to building the factory
 
@@ -46,7 +48,7 @@ One key decision when designing your factory is when a human should be in the lo
 
 ## Why I like Fractal
 
-For my DX work at Neon, I built a software factory on [Fractal](https://fractal.how), the software factory framework by [Johannes Schickling](https://x.com/schickling). It works on the Neon CLI, our SDKs and the Neon MCP server, runs on Neon and it's been going great. In Fractal, you declare agents (a harness, a model and a workspace on your machine) and missions, each with a goal, the steps to get there and the gates where a person has to weigh in.
+I built the Neon DX factory on [Fractal](https://fractal.how), the software factory framework by [Johannes Schickling](https://x.com/schickling). It runs on Neon and it's been going great. In Fractal, you declare agents (a harness, a model and a workspace on your machine) and missions, each with a goal, the steps to get there and the gates where a person has to weigh in.
 
 What I like most is that tasks are code too. In most agent tools I've used, a task is a prompt that starts an agent run. In Fractal, a task is an assembly line in the factory's codebase, with the same steps, checks and human decisions every time it runs. Adding a new kind of work is a code change my coding agent makes, like any other. I wrote more about that here:
 
