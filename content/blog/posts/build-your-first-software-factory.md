@@ -111,4 +111,6 @@ The CLI writes `functions/softwarefactory/index.ts` and adds the function, AI Ga
 neon deploy --env .env.local
 ```
 
-Then open an issue in your repository and start changing the assembly lines from there. Happy coding!
+Then open an issue in your repository and start changing the assembly lines from there.
+
+Happy coding!
