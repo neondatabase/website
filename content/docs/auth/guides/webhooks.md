@@ -13,7 +13,7 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-11-27T14:40:00.210Z'
+updatedOn: '2026-12-07T16:10:17.100Z'
 ---
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
@@ -266,12 +266,12 @@ If sign-up metadata is present and passes validation, it is included as `event_d
 
 Fires non-blocking after a user successfully verifies a phone number via the [Phone Number plugin](/docs/auth/guides/plugins/phone-number). The `user` object includes the full user context, including `phone_number` and `phone_number_verified`.
 
-| Field             | Type    | Description                                                                       |
-| ----------------- | ------- | --------------------------------------------------------------------------------- |
-| `phone_number`    | string  | The phone number that was verified, in E.164 format (for example, `+15551234567`) |
-| `is_phone_update` | boolean | Reserved for future use; currently always `false`                                 |
-| `ip_address`      | string  | Requester's IP address                                                            |
-| `user_agent`      | string  | Requester's user agent                                                            |
+| Field             | Type    | Description                                                                                                                                             |
+| ----------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `phone_number`    | string  | The phone number that was verified, in E.164 format (for example, `+15551234567`)                                                                       |
+| `is_phone_update` | boolean | `true` when a signed-in user verified a new number with `updatePhoneNumber: true` to add or change the phone number on their account; otherwise `false` |
+| `ip_address`      | string  | Requester's IP address                                                                                                                                  |
+| `user_agent`      | string  | Requester's user agent                                                                                                                                  |
 
 ### `organization.invitation.created` event data
 
