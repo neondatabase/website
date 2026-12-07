@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-10-30T16:28:20.000Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 <div className="mb-6">
@@ -22,6 +22,12 @@ updatedOn: '2026-10-30T16:28:20.000Z'
 Build apps and agents whose UIs update the moment your data changes. Realtime makes [any SQL query](/docs/realtime/guides/queries) live, so you can [subscribe](/docs/realtime/guides/subscribing) to your [Lakebase Postgres](/docs/postgres/overview) database and get end-to-end, type-safe reactivity with [live queries](/docs/realtime/guides/reactivity) and [optimistic mutations](/docs/realtime/guides/mutations).
 
 <AgentPrompt title="Set up with your agent" src="/prompts/realtime-landing.md" buttonText="Copy prompt" />
+
+## Watch it in the video
+
+<YoutubeIframe embedId="DgdKM5SHG8M" title="Neon Realtime: live SQL queries in Postgres" />
+
+This 2-minute video introduces Neon Realtime with a live Kanban board, then shows the pattern: define a query, seal it, subscribe from React with useLiveQuery, and update the UI optimistically.
 
 ## Get started
 
@@ -39,7 +45,8 @@ neon realtime enable
 
 <Admonition type="important" title="Before you enable Realtime">
 - Your project must be in a [supported region](#which-regions-is-it-enabled-in).
-- Enabling Realtime turns on [logical replication](/docs/guides/logical-replication-neon) for the whole project. This permanently changes `wal_level` to `logical` and suspends every compute in the project, on all branches, which drops active connections. Each compute starts again on its next connection. Disabling Realtime later doesn't turn logical replication off.
+- Your project must run Postgres 18. Realtime isn't available on other Postgres versions yet, including Postgres 19.
+- Enabling Realtime turns on [logical replication](/docs/guides/logical-replication-neon) for the whole project. This permanently changes `wal_level` to `logical` and restarts all computes in the project, on all branches, so active connections drop and reconnect. Disabling Realtime later doesn't turn logical replication off.
 </Admonition>
 
 To add Realtime to an app by hand, follow the [Quickstart](/docs/realtime/quickstart). To see how the pieces fit together, read [how it works](/docs/realtime/how-it-works).
@@ -120,7 +127,7 @@ subscription.onChange(console.log)
 
 ---
 
-Or, in your app, use the [higher-level reactivity primitives](/docs/realtime/guides/reactivity) to bind live queries to your component&nbsp;state:
+Or, in your app, use the [higher-level reactivity primitives](/docs/realtime/guides/reactivity) to bind live queries to your component&nbsp;state. Components that call `useLiveQuery` need a [`RealtimeProvider`](/docs/realtime/guides/reactivity#realtimeprovider) above them:
 
 ```tsx filename="App.tsx"
 import { useLiveQuery } from "@neon/realtime-react"
@@ -283,7 +290,7 @@ Realtime does require logical replication to be enabled. Technically, this adds 
 
 Yes. Realtime works with SQL, so any library that generates SQL can work with it. There are built-in adapters for [Drizzle](/docs/realtime/examples/drizzle) and [Kysely](/docs/realtime/examples/kysely), and you can write your own for other libraries.
 
-See [Using a query builder or ORM](/docs/realtime/guides/queries#using-a-query-builder-or-orm) for how to set one up, and the [`RealtimeAdapter`](/docs/realtime/sdks/typescript#backend-realtimeadapter) reference for the interface.
+See [Using a query builder or ORM](/docs/realtime/guides/queries#using-a-query-builder-or-orm) for how to set one up, and the [`RealtimeAdapter`](/docs/realtime/sdks/typescript/backend#backend-realtimeadapter) reference for the interface.
 
 </FaqItem>
 
@@ -329,6 +336,8 @@ No. Realtime isn't supported on projects with [IP Allow](/docs/introduction/ip-a
 <FaqItem question="Does Realtime support RLS?">
 
 Not yet. Realtime has been architected to support RLS and we aim to add it by GA if priorities allow. However, it's not yet been implemented and isn't the [recommended approach to auth](/docs/realtime/guides/queries#authorization).
+
+A live query on a table with RLS enabled is rejected with the error code `upstream_rejected`. See [table requirements](/docs/realtime/guides/queries#table-requirements).
 
 See [Why not row-level security](/docs/realtime/guides/queries#why-not-row-level-security) for more details.
 
@@ -384,6 +393,8 @@ Neon Realtime is a sync engine that supports [arbitrary live SQL queries](/docs/
 
 Compared with <a className="group inline text-pretty" href="https://www.convex.dev" target="_blank" rel="nofollow noopener noreferrer">Convex<span className="whitespace-nowrap no-underline"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14" className="ml-1 inline-block size-3.5 shrink-0 align-[-0.125em]"><path fill="currentColor" d="M0 0h14v14H0z" opacity="0.2"></path><path stroke="currentColor" strokeLinecap="square" d="M9.915 8.885V4.08H5.11M9.625 4.375 4.083 9.917"></path></svg></span></a>, Neon Realtime supports similar [end-to-end reactivity](/docs/realtime/guides/reactivity) but on standard Postgres and with standard web frameworks and build tooling. Realtime also uses delta-sync rather than query-invalidation, which is more efficient over the wire.
 
+See [how to Migrate from Convex](/docs/realtime/migrate-from/convex).
+
 ---
 
 #### Materialize
@@ -402,9 +413,9 @@ Compared with <a className="group inline text-pretty" href="https://materialize.
 
 <FaqItem question="Is Realtime compatible with, or based on, Electric?">
 
-Realtime isn't based on [Electric](/blog/electric-joins-neon), but it **is a drop-in replacement** for Electric's role in your stack. We recommend that teams using Electric migrate to Realtime.
+Realtime is the successor to [Electric](/blog/electric-joins-neon), developed by the Electric team inside Neon. It's a new system rather than a version of the Electric sync engine, but it **is a drop-in replacement** for Electric's role in your stack. We recommend that teams using Electric migrate to Realtime.
 
-Live SQL queries replace shapes. For TanStack DB users, [`realtimeCollectionOptions()`](/docs/realtime/sdks/typescript#tanstack-db-realtimecollectionoptions) replaces `electricCollectionOptions()`.
+Live SQL queries replace shapes. For TanStack DB users, [`realtimeCollectionOptions()`](/docs/realtime/sdks/typescript/tanstack-db#tanstack-db-realtimecollectionoptions) replaces `electricCollectionOptions()`. See [how to Migrate from Electric](/docs/realtime/migrate-from/electric).
 
 </FaqItem>
 
@@ -412,6 +423,6 @@ Live SQL queries replace shapes. For TanStack DB users, [`realtimeCollectionOpti
 
 ## Next steps
 
-[Get started](/docs/realtime/quickstart) with Realtime and learn more about [how it works](/docs/realtime/how-it-works).
+[Get started](/docs/realtime/quickstart) with Realtime, learn more about [how it works](/docs/realtime/how-it-works), and browse the [examples](/docs/realtime/examples/overview).
 
 <NeedHelp/>

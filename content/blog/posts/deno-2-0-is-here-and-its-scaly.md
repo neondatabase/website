@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/deno-2-0-is-here-and-its-scaly/cover.jpg
-  alt: null
+  alt: 'Silver coin with the Deno dinosaur logo between two outward arrows on a green and black background'
 isFeatured: false
 seo:
   title: 'Deno 2.0 Is Here, and It’s Scaly - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/deno-2-0-is-here-and-its-scaly/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/deno-2-0-is-here-and-its-scaly/neon-deno-1-1024x576-71147cfe.jpg)
+![Silver coin with the Deno dinosaur logo between two outward arrows on a green and black background](https://cdn.neonapi.io/public/images/pages/blog/deno-2-0-is-here-and-its-scaly/neon-deno-1-1024x576-71147cfe.jpg)
 
 Deno is now six years old. Built by Node.js creator Ryan Dahl to address what he saw as the mistakes of Node, the motivation behind Deno was simple. Node.js was too complex, too insecure, and had drifted away from JavaScript in how it worked. Deno would align with ECMAScript and be secure and simple by default.
 
@@ -85,7 +85,7 @@ node index.js
 
 Node.js relies on npm and package.json for dependency management, which means as soon as you npm install a package, you get all this in your directory:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/deno-2-0-is-here-and-its-scaly/ad4nxc3vkobzcymlgtmlt2gsfs29hi1d9z42scw73bl1ovhzbf8s36kotyam19bc6weybvemmqlv34u2yq084a-o5cbanjrxu1m2qnbd4xv14-2u618llcwz3ujrccchawervmfldpuwb9vtonntvfteiemq-32175ead.png)
+![VS Code file tree: node_modules full of pg and postgres dependency folders after installing only the pg package](https://cdn.neonapi.io/public/images/pages/blog/deno-2-0-is-here-and-its-scaly/ad4nxc3vkobzcymlgtmlt2gsfs29hi1d9z42scw73bl1ovhzbf8s36kotyam19bc6weybvemmqlv34u2yq084a-o5cbanjrxu1m2qnbd4xv14-2u618llcwz3ujrccchawervmfldpuwb9vtonntvfteiemq-32175ead.png)
 
 Bear in mind we only installed the pg package–that’s it. A core difference between Node and Deno was these imports. In Deno 1.x, the code would have been similar because it is still JavaScript/TypeScript, but the import totally different:
 
@@ -200,7 +200,7 @@ This all allows the gradual migration of existing Node.js projects to Deno while
 
 Another critical part of Deno 2.0 that matters in terms of making Deno a viable solution for large builds is [long-term support](https://docs.deno.com/runtime/fundamentals/stability_and_releases/). Starting with v2.1.0, Deno will provide an LTS channel with six months of support for bug fixes and critical performance improvements.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/deno-2-0-is-here-and-its-scaly/ad4nxecnvpx-qizdhrjzo2pgs37xr-iqqkzkspeflbccuge20nzsocmwfken2ea0wsokhh3hdue3pwmtgcfha9xv-nkwkxl2rwbl58u5c9rdj4ly-2lyl1-kvg99vww0kc4601klnefvi-5y3-ugr3r0k1s-487891e5.png)
+![Chart: Deno release timeline from 2024 to 2025, with Deno 2.1 and 2.6 getting LTS maintenance after their current phase](https://cdn.neonapi.io/public/images/pages/blog/deno-2-0-is-here-and-its-scaly/ad4nxecnvpx-qizdhrjzo2pgs37xr-iqqkzkspeflbccuge20nzsocmwfken2ea0wsokhh3hdue3pwmtgcfha9xv-nkwkxl2rwbl58u5c9rdj4ly-2lyl1-kvg99vww0kc4601klnefvi-5y3-ugr3r0k1s-487891e5.png)
 
 LTS channels are important because they provide stability and predictability for large-scale projects and enterprises. Organizations can rely on these versions to remain consistent over an extended period, reducing the risk of unexpected behavior changes that could break their applications. Organizations can plan their upgrade cycles more effectively with a defined support period. This is especially important for large projects where upgrades must be carefully scheduled and tested.
 

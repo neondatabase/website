@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-11-04T20:10:08.844Z'
+updatedOn: '2026-12-02T20:41:12.576Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -24,6 +24,9 @@ organization stays on the Free plan. See [Neon plans](/docs/introduction/plans) 
 ## How credits and pricing work
 
 - **1 credit = $1 USD.** Credits are prepaid, purchased before use.
+- **No markup.** Usage is billed at each provider's published per-token price,
+  with no Neon markup. See the [model catalog](/docs/ai-gateway/overview#available-models)
+  for per-model rates.
 - **Minimum purchase: $5.**
 - **Minimum balance: $2.** Once your balance drops below $2, new requests return
   HTTP 429 until you add credits.

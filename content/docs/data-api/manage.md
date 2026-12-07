@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-11-24T22:51:03.746Z'
 ---
 
 <InfoBlock>
@@ -209,7 +209,7 @@ The empty body enables the Data API without an authentication provider. To confi
 
 Optional fields in the enable request body:
 
-- **`add_default_grants`** (boolean, default `false`): When `true`, grants all permissions on tables in the `public` schema to authenticated users.
+- **`add_default_grants`** (boolean, default `false`): When `true`, grants the `authenticated` role `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on tables in the `public` schema, including tables the database owner creates later. The `anonymous` role gets no grants. Without it, the Data API can't read any table until you grant access yourself.
 - **`settings`**: Include a [settings object](#update-configuration) to configure the Data API in a single request instead of making a separate PATCH call.
 
 ### Get Data API details
@@ -238,11 +238,17 @@ Response (200 OK):
   "available_schemas": [
     "auth",
     "public"
-  ]
+  ],
+  "auth_provider": "external",
+  "provider_name": "clerk",
+  "jwks_url": "https://example.clerk.accounts.dev/.well-known/jwks.json",
+  "jwt_audience": "example-audience"
 }
 ```
 
 The `settings` object reflects the current configuration (see [Advanced settings](#advanced-settings) for field descriptions). The `available_schemas` array lists the schemas in your database that can be exposed via the API.
+
+The `auth_provider` field shows how the Data API verifies tokens: `neon_auth` for Managed Better Auth, or `external` for a [custom provider](/docs/data-api/custom-authentication-providers). For `external`, the response also includes the `jwks_url`, `provider_name`, and `jwt_audience` you set at creation. The field is omitted when no provider was recorded, for example for a Data API created before Neon started recording it, or when the compute is suspended. In that case, check `GET /projects/{project_id}/branches/{branch_id}/auth` for Managed Better Auth, or `GET /projects/{project_id}/jwks` for an external provider.
 
 ### Update configuration
 

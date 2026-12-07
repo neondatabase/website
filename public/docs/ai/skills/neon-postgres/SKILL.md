@@ -11,7 +11,8 @@ description: >-
   reactive UIs, and realtime data go to `neon-realtime`. Also use for
   "@neondatabase/serverless", "@neon/neon-js", "neon inspect db", "neon
   postgres computes", "Neon branch", "schema-only branch", "reset branch",
-  "branch per PR", high database bills, network transfer or egress, SELECT *
+  "branch per PR", high database bills, network transfer or egress, Free plan
+  limits or a compute suspended over quota (SQLSTATE 53000, HTTP 402), SELECT *
   optimization, query overfetching, "semantic search", "vector search", "full-text search", "BM25", or "hybrid
   search".
 metadata:
@@ -108,6 +109,18 @@ Before editing code, read [Egress optimization](references/egress-optimization.m
 
 Work in four steps: diagnose which queries transfer the most data, analyze the code behind them, fix the anti-patterns, then verify that behavior is preserved and transfer drops.
 
+## Free Plan Limits
+
+Use this when a Free plan project ran out of CU-hours or public network transfer, its compute is suspended over quota, or the user asks Neon for a one-time quota increase.
+
+On the Free plan, running out of CU-hours or public network transfer suspends the compute until the next billing period or until you upgrade. No data is deleted, but nothing can connect: Postgres connections, including `pg_dump`, fail with SQLSTATE `53000` ("Your account or project has exceeded the quota"), and HTTP queries from the serverless driver fail with status `402`. See [What happens if I exceed my Free plan limits?](https://neon.com/docs/introduction/plans.md).
+
+To restore service before the monthly reset and stay on Free, upgrade the organization to Launch and downgrade it back to Free right away (**Billing** > **Change plan** in the Neon Console). The plan change resets the Free plan allowances, and the project keeps its database. Launch has no minimum monthly fee, and invoices under $0.50 are not collected ([Price](https://neon.com/docs/introduction/plans.md#price)), so the round trip costs nothing.
+
+Without a plan change, CU-hours and network transfer reset at the start of the next monthly billing period. A temporary limit increase from the Neon team takes time to process and rarely lands before the reset; the plan change is faster.
+
+If network transfer ran out, fix the queries behind it first (see [Egress Optimization](#egress-optimization)), or the project hits the limit again.
+
 ## Troubleshooting and Neon-Specific Performance
 
 Use Neon's predefined, read-only diagnostics before writing catalog queries by hand. The Neon CLI `neon inspect db` subcommands and the Neon MCP server's `inspect_database` tool run the same checks.
@@ -191,6 +204,10 @@ Because `ANALYZE` executes the statement, use it only when execution is safe; do
 5. Re-run the same check and workload to verify the change.
 
 Use MCP `list_slow_queries` instead of `inspect_database` when the user specifically needs queries ranked by average execution time with a custom threshold and limit. Outside the explicit `EXPLAIN` case above, use `run_sql` only for read-only diagnostic SQL when the predefined checks do not answer the question.
+
+### Postgres logs
+
+`neon logs` and MCP `query_logs` do not return Postgres server logs yet: source `pg_endpoint` returns no records, so an empty result does not mean there were no errors. Postgres logs reach the user only through the Datadog, OpenTelemetry, or Grafana Cloud export on the Scale plan ([what's exported](https://neon.com/docs/reference/metrics-logs.md); setup: [OpenTelemetry](https://neon.com/docs/guides/opentelemetry.md), [Datadog](https://neon.com/docs/guides/datadog.md), [Grafana Cloud](https://neon.com/docs/guides/grafana-cloud.md)).
 
 ## Computes
 

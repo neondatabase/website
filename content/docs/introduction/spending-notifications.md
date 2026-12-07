@@ -10,7 +10,7 @@ summary: >-
 redirectFrom:
   - /docs/introduction/spending-limit
 enableTableOfContents: true
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
 <InfoBlock>
@@ -26,7 +26,7 @@ updatedOn: '2026-11-05T15:33:57.188Z'
 <a href="/docs/introduction/manage-billing">Manage billing</a>
 <a href="/docs/introduction/monitor-usage">Monitor billing and usage</a>
 <a href="/docs/introduction/cost-optimization">Cost optimization</a>
-<a href="/docs/manage/api-keys#create-an-api-key">Neon API keys</a>
+<a href="/docs/manage/api-keys#create-a-personal-api-key">Neon API keys</a>
 </DocsList>
 </InfoBlock>
 
@@ -111,7 +111,7 @@ You can manage spending notifications through the Management API at:
 
 `https://console.neon.tech/api/v2/organizations/{org_id}/billing/spending_limit`
 
-Replace `{org_id}` with your organization ID (see [Finding your org_id](/docs/manage/orgs-api#finding-your-org_id)). Authenticate with a [personal API key](/docs/manage/api-keys#create-an-api-key) or another allowed credential for the Management API.
+Replace `{org_id}` with your organization ID (see [Finding your org_id](/docs/manage/orgs-api#finding-your-org_id)). Authenticate with a [personal API key](/docs/manage/api-keys#create-a-personal-api-key) or another allowed credential for the Management API.
 
 | Action                      | Method                                                                                                                  | Who can use it                                               |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |

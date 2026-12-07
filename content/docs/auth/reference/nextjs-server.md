@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -234,7 +234,9 @@ Retrieves the current session in Server Components, Server Actions, and API Rout
 - Automatically refreshes expired tokens
 - Returns null if no active session
 
-Server Components that use `auth.getSession()` must export `dynamic = 'force-dynamic'` because session data depends on cookies.
+Session data depends on cookies, so a Server Component that calls `auth.getSession()` must render at request time. Read the session in a component wrapped in `<Suspense>`, as in the example. This works whether or not your app enables Next.js [Cache Components](https://nextjs.org/docs/app/getting-started/caching), which current `create-next-app` projects enable by default.
+
+Without `<Suspense>`, `next build` fails with a "Dynamic server usage" error. Don't fix it by exporting `dynamic = 'force-dynamic'`. With Cache Components enabled, that export fails the build with `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`.
 
 ### Returns (#returns-2)
 
@@ -250,10 +252,9 @@ Server Components that use `auth.getSession()` must export `dynamic = 'force-dyn
 ```typescript
 // app/dashboard/page.tsx
 import { auth } from '@/lib/auth/server';
+import { Suspense } from 'react';
 
-export const dynamic = 'force-dynamic';
-
-export default async function DashboardPage() {
+async function Welcome() {
   const { data: session } = await auth.getSession();
 
   if (!session?.user) {
@@ -261,6 +262,14 @@ export default async function DashboardPage() {
   }
 
   return <h1>Welcome, {session.user.name}</h1>;
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div>Loading…</div>}>
+      <Welcome />
+    </Suspense>
+  );
 }
 ```
 

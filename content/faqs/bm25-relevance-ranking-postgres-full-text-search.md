@@ -2,7 +2,7 @@
 title: "How do I get BM25 relevance ranking in Postgres full-text search?"
 subtitle: "On Neon, add a lakebase_bm25 index from Lakebase Search to your existing tsvector column. It scores with real BM25 using corpus-wide statistics and returns the top K results without scoring every match."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-11-13T21:25:45.000Z'
 isDraft: false
 previousLink:
   title: 'What are the best ways to give every developer on a team their own separate Postgres database for development?'
@@ -58,7 +58,7 @@ When a `WHERE` clause removes most rows, for example a tenant filter, `SET lakeb
 
 For whole-word normalization, custom stop words, synonyms, or Chinese, Japanese, and Korean text, [`lakebase_tokenizer`](/docs/extensions/lakebase-tokenizer) produces standard `tsvector` values that work with `lakebase_bm25`.
 
-If you used ParadeDB's `pg_search`, it was retired from Neon on September 21, 2026, and `lakebase_text` is its replacement ([migration guide](/docs/extensions/migrate-pg-search-to-lakebase-text)).
+If you used ParadeDB's `pg_search`, it was retired from Neon on September 21, 2026, and [Lakebase Search](/docs/ai/lakebase-search) is its replacement, with `lakebase_text` for BM25 search.
 
 ## Beyond keywords
 

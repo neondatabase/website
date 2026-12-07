@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-07-15T00:00:00.000Z'
-updatedOn: '2026-10-14T09:44:40.191Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 <Admonition type="note">
@@ -166,7 +166,7 @@ Neon AI Gateway lets your app call models from several providers with your Neon 
 |                   | Neon Launch                                            | Supabase Pro                                        |
 | :---------------- | :----------------------------------------------------- | :-------------------------------------------------- |
 | Monthly allowance | 500 GB per project                                     | 250 GB uncached and 250 GB cached, per organization |
-| After that        | $0.10/GB                                               | $0.09/GB uncached, $0.03/GB cached                  |
+| After that        | $0.09/GB                                               | $0.09/GB uncached, $0.03/GB cached                  |
 | Shared by         | Postgres, Object Storage, and Functions in the project | Every service in every project in the organization  |
 | Adding a project  | Adds another 500 GB                                    | Shares the same allowance                           |
 
@@ -293,7 +293,7 @@ Choose **Supabase Pro** if:
 | Managed authentication           | Up to 1M MAU                                                                     | 100K MAU, then $0.00325/MAU                                                     |
 | AI Gateway                       | Models from multiple providers with one Neon credential, at provider list prices | Not offered                                                                     |
 | Data API                         | PostgREST-compatible REST API                                                    | REST plus GraphQL                                                               |
-| Public network transfer (egress) | 500 GB per project, then $0.10/GB                                                | 250 GB uncached and 250 GB cached per organization, then $0.09/GB and $0.03/GB  |
+| Public network transfer (egress) | 500 GB per project, then $0.09/GB                                                | 250 GB uncached and 250 GB cached per organization, then $0.09/GB and $0.03/GB  |
 | Team members                     | Unlimited, with Admin, Editor, Viewer, and Collaborator roles                    | Unlimited, with Owner, Admin, and Developer roles                               |
 
 Sources: [Neon plans](/docs/introduction/plans), [Neon backup and restore](/docs/guides/backup-restore), [Neon Functions limits](/docs/compute/functions/reference/runtime-limits), [Neon AI Gateway](/docs/ai-gateway/overview), [Neon Data API](/docs/data-api/overview), [Neon Object Storage](/docs/storage/overview), [Neon user permissions](/docs/manage/user-permissions).
@@ -342,7 +342,7 @@ Yes. On the Launch plan, you can turn off scale to zero, so the compute never su
 
 <FaqItem question="Is egress per project or per organization?">
 
-On Neon, egress is per project: each project includes 500 GB a month, then $0.10/GB. On Supabase, egress is per organization: 250 GB uncached and 250 GB cached, shared by every project.
+On Neon, egress is per project: each project includes 500 GB a month, then $0.09/GB. On Supabase, egress is per organization: 250 GB uncached and 250 GB cached, shared by every project.
 
 </FaqItem>
 

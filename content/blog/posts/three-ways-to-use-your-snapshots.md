@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-your-snapshots/cover.jpg
-  alt: null
+  alt: 'Neon Snapshot schedule card with an Edit schedule button, flanked by snapshot photos including one labeled br_curly_frog'
 isFeatured: true
 seo:
   title: Three Ways to Use Your Snapshots - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-your-snapshots/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-your-snapshots/neon-3-ways-1-1024x576-d63651a9.jpg)
+![Neon Snapshot schedule card with an Edit schedule button, flanked by snapshot photos including one labeled br_curly_frog](https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-your-snapshots/neon-3-ways-1-1024x576-d63651a9.jpg)
 
 Neon’s snapshots feature is now available to all users (in Beta), and you can finally [schedule them automatically](https://neon.com/docs/guides/backup-restore#create-snapshot-schedules). You can make snapshots daily, weekly, or monthly from the [Backup & Restore page](https://neon.com/docs/guides/backup-restore) in the Neon Console.
 
@@ -61,7 +61,7 @@ Think about it this way:
 Snapshots are a clean way to save “critical database moments” that might be interesting to restore to, while keeping your workflow simple – a bit like saving your progress in a video game.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-your-snapshots/image-9-1024x650-3605615c.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-your-snapshots/image-9-1024x650-3605615c.png" alt="Diagram: after corruption is detected, snapshot 2 is restored into a new production branch outside the history retention window" />
 <figcaption>Snapshots act like database restore points, instantly accessible even outside your branch’s history window. They’re not only a safety net but also useful for tasks like historical analysis or debugging.</figcaption>
 </figure>
 

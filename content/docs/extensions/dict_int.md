@@ -12,10 +12,10 @@ summary: >-
   dictionary is superuser-owned; create a custom dictionary from
   `intdict_template` and bind it to a copied text search configuration.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-11-28T15:38:35.755Z'
 ---
 
-[Postgres Full-Text Search (FTS)](/postgresql/postgresql-indexes/postgresql-full-text-search) is a powerful tool for searching through textual data. However, when this data includes a significant number of integers like product IDs, serial numbers, or document codes, default FTS behavior can sometimes lead to inefficient indexes and slower search performance.
+[Postgres Full-Text Search (FTS)](/postgresql/indexes/full-text-search) searches textual data. However, when this data includes a significant number of integers like product IDs, serial numbers, or document codes, default FTS behavior can sometimes lead to inefficient indexes and slower search performance.
 
 The `dict_int` extension is designed to address this issue by providing a specialized dictionary template that optimizes how integers are tokenized and indexed. This can lead to more compact indexes and faster, more relevant searches.
 
@@ -61,7 +61,7 @@ Choosing `rejectlong = true` can be beneficial if very long numbers in your data
 
 The `absval` parameter controls the handling of leading positive (`+`) or negative (`-`) signs in integer tokens. By default, `absval` is `false`.
 
-- When `absval` is `false`, any leading signs are typically preserved as part of the token.
+- When `absval` is `false`, any leading signs are preserved as part of the token. The sign counts toward the `maxlen` limit. For example, with `maxlen` set to `3`, `-98765` is indexed as `-98`.
 - If `absval` is set to `true`, any leading `+` or `-` signs are stripped from the integer _before_ the `maxlen` logic is applied. For example, if `absval` is `true` in your custom dictionary, both `-12345` and `+12345` would be normalized to `12345`.
 
 This feature is very useful when the sign of a number isn't relevant for your search criteria, allowing, for instance, a search for `ID 789` to successfully match entries like `ID: -789` or `REF: +789` without needing to account for the sign explicitly in the search query.
@@ -175,7 +175,7 @@ Here's the recommended approach:
 
 Now, `public.my_app_search_config` is set up to use `my_custom_intdict` for processing integers. `public.my_app_search_config` can now be used in `to_tsvector` and `to_tsquery` functions to process integer tokens according to the rules defined in `my_custom_intdict`.
 
-## Example (#example-2)
+## Version code example
 
 Let's consider a scenario where we have a `documents` table with a `version_code` field stored as text. These codes can be like "v1", "V2.0", "Rev 003", or purely numeric like "1001", "005". We want to full-text search these, focusing on the numeric parts using a custom integer dictionary and a custom text search configuration.
 
@@ -272,7 +272,7 @@ WHERE version_tsv @@ to_tsquery('public.doc_search_config', '0042');
 -- Try to find the long version code
 SELECT title, version_code FROM documents
 WHERE version_tsv @@ to_tsquery('public.doc_search_config', '7654321');
--- null (Expected: No results, as it was rejected)
+-- No rows (expected, because the value was rejected during indexing)
 ```
 
 ## Limitations
@@ -290,9 +290,9 @@ The `dict_int` dictionary template is a valuable tool in Postgres for fine-tunin
 
 ## Resources
 
-- [PostgreSQL `dict_int` documentation](https://www.postgresql.org/docs/current/dict-int.html)
+- [Postgres `dict_int` documentation](https://www.postgresql.org/docs/current/dict-int.html)
 - [Dictionary Testing with `ts_lexize`](https://www.postgresql.org/docs/current/textsearch-debugging.html#TEXTSEARCH-DICTIONARY-TESTING)
-- [PostgreSQL Full Text Search](/postgresql/postgresql-indexes/postgresql-full-text-search)
+- [Postgres Full Text Search](/postgresql/indexes/full-text-search)
 - [Full Text Search using tsvector with Neon Postgres](/guides/full-text-search)
 - [Postgres tsvector data type](/docs/data-types/tsvector)
 

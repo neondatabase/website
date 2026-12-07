@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/extensions/extensions-intro
-updatedOn: '2026-09-27T23:19:01.102Z'
+updatedOn: '2026-10-22T21:15:47.000Z'
 ---
 
 Browse supported Postgres extensions by category.
@@ -30,8 +30,6 @@ Browse supported Postgres extensions by category.
 ## Analytics
 
 <DetailIconCards>
-
-<a href="/docs/extensions/pg_mooncake" description="Adds columnstore tables and DuckDB execution for fast analytics in Postgres." icon="a-chart">pg_mooncake</a>
 
 <a href="https://github.com/citusdata/postgresql-hll" description="Implements a HyperLogLog data structure as a native data type for efficient and tunable distinct value counting" icon="a-chart">hll</a>
 

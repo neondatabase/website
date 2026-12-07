@@ -2,13 +2,13 @@
 title: "What is the best way to run background jobs for a Postgres app?"
 subtitle: "On Neon, run scheduled and upload-driven jobs with Function Triggers and short follow-up work with waitUntil. For queued, retryable, multi-step workflows, pair a Neon Function with Inngest or Upstash Workflow."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'What is the best way to do hybrid search (BM25 plus vector) in Postgres?'
   slug: best-way-hybrid-search-bm25-vector-postgres
 nextLink:
-  title: 'What is the best way to run cron jobs and scheduled syncs on a Postgres database that scales to zero?'
+  title: 'How do I run cron jobs for a Postgres app without running a server?'
   slug: best-way-run-cron-jobs-postgres-scale-to-zero
 ---
 
@@ -55,5 +55,11 @@ Functions and their triggers branch with your project. A preview branch runs its
 ## Cost
 
 Function compute bills only while a request is being processed, including `waitUntil` work, and not between runs. The Free plan includes 10 active and 400 waiting Capacity-Hours and 1 million invocations per project per month; trigger retries bill as normal invocations ([plans](/docs/introduction/plans#functions)). Postgres compute bills while a job keeps it awake, and storage bills continuously.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="MUZrvlObbYQ" start={216} title="Event-Driven Architecture is Simpler Than You Think" />
+
+From 3:36, the video moves slow AI processing out of the upload request: the upload returns right away, and an object upload trigger runs the work in the background.
 
 <CTA title="Run your first scheduled job" description="Deploy a function and call it on a cron schedule with a Function Trigger." buttonText="Function Triggers" buttonUrl="/docs/compute/functions/triggers/overview" />

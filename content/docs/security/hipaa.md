@@ -7,7 +7,9 @@ summary: >-
   CLI. Enabling HIPAA on a project is irreversible and triggers a compute
   restart. Breach notifications are issued within five business days.
 enableTableOfContents: true
-updatedOn: '2026-10-30T18:05:21.319Z'
+redirectFrom:
+  - /docs/extensions/pgaudit
+updatedOn: '2026-11-12T23:27:43.000Z'
 ---
 
 Neon offers HIPAA compliance as a self-serve feature available to customers on the [Scale](/docs/introduction/plans) plan.
@@ -351,9 +353,9 @@ The `pgaudit` extension is preloaded on HIPAA-enabled Neon projects. For extensi
 
 ## Non-HIPAA-compliant features
 
-The following feature is not currently HIPAA-compliant and should not be used in projects containing HIPAA-protected data:
+The following feature isn't HIPAA-compliant yet. Don't use it with PHI in a HIPAA-enabled project:
 
-- [Data API](/docs/data-api/get-started) – Not covered under Neon’s HIPAA compliance.
+- [Data API](/docs/data-api/get-started): not yet covered by Neon's HIPAA compliance.
 
 ## Security incidents
 

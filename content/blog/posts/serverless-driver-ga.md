@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-ga/cover.jpg
-  alt: null
+  alt: 'Card reading Version 1.0.0, Secure. Composable. Available Now. on a blue background'
 isFeatured: true
 seo:
   title: '@neondatabase/serverless hits 1.0.0 - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-ga/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-ga/neon-serverless-100-1-1024x576-18ab00e5.jpg)
+![Glowing card announcing Version 1.0.0 with the tagline Secure. Composable. Available Now. on blue and teal shapes](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-ga/neon-serverless-100-1-1024x576-18ab00e5.jpg)
 
 [Neon’s serverless driver](https://github.com/neondatabase/serverless) for JavaScript and TypeScript carries SQL queries over HTTP and WebSockets. It’s designed for use in environments where raw TCP connections aren’t available and/or low connection latencies are important. That includes V8 isolate-based serverless functions and even web browsers.
 

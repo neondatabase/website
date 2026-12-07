@@ -5,7 +5,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { describe, it, expect, vi } from 'vitest';
 
-import { AGENT_SKILLS_NOTE } from '../constants/agent-directives.js';
+import { AGENT_PLATFORM_NOTE, AGENT_SKILLS_NOTE } from '../constants/agent-directives.js';
 
 import {
   processFile,
@@ -25,23 +25,20 @@ describe('MDX to Markdown Conversion', () => {
       const inputPath = 'content/docs/guides/prisma.md';
       const pageUrl = 'https://neon.com/docs/guides/prisma';
 
-      const { content: result } = await processFile(inputPath, pageUrl);
+      const projectRoot = process.cwd();
+
+      const { content: result } = await processFile(inputPath, pageUrl, projectRoot);
 
       // Should have title from frontmatter
       expect(result).toContain('# Connect from Prisma to Neon');
 
-      // Should have converted Admonitions
-      expect(result).toContain('**Tip:**');
-      expect(result).toContain('**Note:**');
+      // Should have converted the PromptBlock to the prompt's text
+      expect(result).toContain('Connect my Prisma app to Neon.');
 
       // Should NOT have raw MDX components
-      expect(result).not.toContain('<Admonition');
-      expect(result).not.toContain('<CopyPrompt');
+      expect(result).not.toContain('<PromptBlock');
+      expect(result).not.toContain('<Steps');
       expect(result).not.toContain('<NeedHelp');
-
-      // Should preserve <details> as HTML
-      expect(result).toContain('<details>');
-      expect(result).toContain('<summary>');
 
       // Should have absolute URLs
       expect(result).toContain('https://neon.com/docs/');
@@ -52,12 +49,14 @@ describe('MDX to Markdown Conversion', () => {
       const inputPath = 'content/docs/guides/nextjs.md';
       const pageUrl = 'https://neon.com/docs/guides/nextjs';
 
-      const { content: result } = await processFile(inputPath, pageUrl);
+      const projectRoot = process.cwd();
+
+      const { content: result } = await processFile(inputPath, pageUrl, projectRoot);
 
       // Should have converted CodeTabs to bold labels
       expect(result).toContain('**node-postgres**');
       expect(result).toContain('**postgres.js**');
-      expect(result).toContain('**Neon serverless driver (Recommended)**');
+      expect(result).toContain('**Neon serverless driver**');
 
       // Should NOT have raw CodeTabs
       expect(result).not.toContain('<CodeTabs');
@@ -250,6 +249,30 @@ More content.
       expect(result).toContain('[View prompt](https://neon.com/prompts/test.md)');
       expect(result).not.toContain('<AgentPrompt');
       expect(result).not.toContain('[AgentPrompt]');
+    });
+
+    it('should embed a PromptBlock prompt file after a lead-in', async () => {
+      const root = await fs.mkdtemp(path.join(os.tmpdir(), 'prompt-block-'));
+      await fs.mkdir(path.join(root, 'public/prompts'), { recursive: true });
+      const prompt = 'Set me up for Neon.\n\n- Fetch the setup prompt.\n\n- Follow this guide.';
+      await fs.writeFile(path.join(root, 'public/prompts/test.md'), `${prompt}\n`);
+
+      const result = await processInlineMdx(
+        `
+Intro.
+
+<PromptBlock src="/prompts/test.md" labels={["Set up your agent"]} />
+
+More content.
+`,
+        'https://neon.com/test',
+        root
+      );
+      expect(result).toContain('If it brought you to this page, you are already following it');
+      expect(result).toContain(`\`\`\`text\n${prompt}\n\`\`\``);
+      expect(result).toContain('More content.');
+      expect(result).not.toContain('PromptBlock');
+      expect(result).not.toContain('Set up your agent');
     });
 
     it('should preserve details/summary as HTML', async () => {
@@ -967,7 +990,8 @@ Built for apps${NBSP}and${NBSP}agents.
   });
 
   describe('Page header', () => {
-    const INDEX_LINE = '> Full Neon documentation index: https://neon.com/docs/llms.txt\n';
+    const BARE_INDEX_LINE = '> Full Neon documentation index: https://neon.com/docs/llms.txt\n';
+    const INDEX_LINE = `> ${AGENT_PLATFORM_NOTE}\n${BARE_INDEX_LINE}`;
     const SKILLS_LINE = `>\n> ${AGENT_SKILLS_NOTE}\n\n`;
 
     it('should include location and index for pages in nav map', () => {
@@ -1022,9 +1046,11 @@ Built for apps${NBSP}and${NBSP}agents.
 
     it('should give changelog markdown the index line only', () => {
       const navMap = new Map();
-      expect(buildPageHeader(null, navMap, 'changelog/2026-01-01.md')).toBe(`${INDEX_LINE}\n`);
+      expect(buildPageHeader(null, navMap, 'changelog/2026-01-01.md')).toBe(`${BARE_INDEX_LINE}\n`);
       // The combined changelog page, which aggregates every entry
-      expect(buildPageHeader('changelog', navMap, 'docs/changelog.md')).toBe(`${INDEX_LINE}\n`);
+      expect(buildPageHeader('changelog', navMap, 'docs/changelog.md')).toBe(
+        `${BARE_INDEX_LINE}\n`
+      );
     });
 
     it('should skip the skills line and feedback footer on the combined changelog', () => {
@@ -1306,7 +1332,10 @@ describe('FAQ markdown', () => {
     expect(content).toContain(
       'No. Region is fixed at project creation. Migrate to a new project to change regions.'
     );
-    expect(content).toContain('Last updated: 2026-09-23');
+    // Read the FAQ's own date, so editing the FAQ (which restamps updatedOn) doesn't break the test.
+    const { data } = matter(await fs.readFile('content/faqs/change-project-region.md', 'utf8'));
+    const updated = new Date(data.updatedOn).toISOString().slice(0, 10);
+    expect(content).toContain(`Last updated: ${updated}`);
     expect(summary).toBe(
       'No. Region is fixed at project creation. Migrate to a new project to change regions.'
     );
@@ -1350,7 +1379,9 @@ describe('FAQ markdown', () => {
     const index = await fs.readFile(path.join(outputDir, 'faqs.md'), 'utf-8');
     expect(index).toContain('- [Can I change regions?](https://neon.com/faqs/a.md): No.');
     expect(index).toContain('- [No summary](https://neon.com/faqs/b.md)\n');
-    expect(index).toMatch(/^> Full Neon documentation index: [^\n]*\n>\n> Agent skills: /);
+    expect(index).toMatch(
+      /^> Neon is a [^\n]*\n> Full Neon documentation index: [^\n]*\n>\n> Agent skills: /
+    );
     await fs.rm(outputDir, { recursive: true, force: true });
   });
 });

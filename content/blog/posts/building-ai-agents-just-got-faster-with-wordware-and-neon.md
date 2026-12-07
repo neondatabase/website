@@ -19,10 +19,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/cover.png
-  alt: null
+  alt: 'Wordware and Neon logos beside an AuthorGPT agent card with a Run AI Agent button'
 isFeatured: false
 seo:
-  title: Building AI agents just got faster with Wordware (and Neon) - Neon
+  title: Building AI agents just got faster with Wordware (and Neon)
   description: >-
     Wordware has built an IDE for prompt engineering, allowing you to build
     useful AI Agents much faster. Backed by Neon.
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-19-at-83009percente2percent80percentafam-1024x523-be6395b1.png)
+![Wordware and Neon logos next to a Wordware AuthorGPT agent card with a Run AI Agent button](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-19-at-83009percente2percent80percentafam-1024x523-be6395b1.png)
 
 <blockquote>
 <p><strong>“Wordware is all about building and iterating quickly, so there’s alignment with Neon. With Neon’s preview branches, we can catch issues early (like a migration breaking on a copy of the main database) and fix them before they hit production. By spotting and fixing problems early, we can move fast while ensuring stability in production.”</strong></p>
@@ -45,7 +45,7 @@ seo:
 
 [Wordware.ai](https://www.wordware.ai) is set to transform the way you build with AI. Think of it as an IDE for prompt engineering; with its user-friendly, Notion-like interface, it allows you to build AI applications much faster by streamlining the feedback loop through natural language programming. You can create AI agents by writing prompts in plain English, iterating with your team on the results while Wordware handles the heavy lifting. To help you get started quickly, Wordware also offers a variety of useful templates:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/wordware-templates-27313961.gif)
+![Animated GIF: scrolling the Wordware Templates page with cards such as Basic ReAct agent and Personal Website Creation](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/wordware-templates-27313961.gif)
 
 ## The origin story
 
@@ -72,7 +72,7 @@ And just like that, Wordware was born. The result is a web-based IDE for buildin
 
 Since Wordware is all about building and iterating quickly, their architecture couldn’t fall behind. When they discovered Neon, it was a match.
 
-[Neon](https://neon.tech/) is a serverless Postgres database that prioritizes development speed. With serverless features like scale-to-zero and autoscaling, it saves developers the hassle of sizing servers and paying for unused capacity.
+[Neon](https://neon.com/) is a serverless Postgres database that prioritizes development speed. With serverless features like scale-to-zero and autoscaling, it saves developers the hassle of sizing servers and paying for unused capacity.
 
 On top of it, Neon’s [native database branching capabilities via copy-on-write](https://neon.com/docs/introduction/branching) allow Wordware to instantly create previews on real data with minimal setup. The compounded value of this feature is “immense”, they said—it enables them to identify and fix problems early, preventing major system outages and reducing the need for emergency fixes.
 
@@ -83,8 +83,8 @@ On top of it, Neon’s [native database branching capabilities via copy-on-write
 
 Wordware’s development workflow is designed for speed and efficiency, focusing on minimizing friction to maximize velocity:
 
-- When a developer picks up a ticket in Linear, they create a new Git branch for their work. As soon as they push this branch, it gets deployed as a fresh instance via [Vercel](https://neon.com/docs/guides/vercel).
-- This deployment process includes hooking up a new Neon branch for the database, making the environment an exact copy of production. [Everything is set up automatically](https://neon.tech/flow).
+- When a developer picks up a ticket in Linear, they create a new Git branch for their work. As soon as they push this branch, it gets deployed as a fresh instance via [Vercel](https://neon.com/docs/guides/vercel-overview).
+- This deployment process includes hooking up a new Neon branch for the database, making the environment an exact copy of production. [Everything is set up automatically](https://neon.com/branching).
 - Every change, whether it’s code, environment variables, or database migrations, is deployed to a preview URL.
 - The team can then review and test the merge request without having to check out the code or configure their local environments. This setup allows anyone to run and interact with the new feature without any manual set up, ensuring any issues are identified early.
 
@@ -97,7 +97,7 @@ As developers continue to make changes and push updates, these get built and dep
 <cite>Robert Chandler, CTO at Wordware.ai</cite>
 </blockquote>
 
-Another area where Neon and Wordware align is in their serverless approach. Wordware is built on serverless architecture; serverless unlocks scalability without the need to manage infrastructure, and Neon brings the serverless experience to Postgres. Neon has an [API-first feel](https://neon.com/docs/reference/api-reference), robust [connection pooling](https://neon.com/docs/connect/connection-pooling), and works seamlessly with an architecture that relies heavily on AWS Lambdas, like Wordware’s.
+Another area where Neon and Wordware align is in their serverless approach. Wordware is built on serverless architecture; serverless unlocks scalability without the need to manage infrastructure, and Neon brings the serverless experience to Postgres. Neon has an [API-first feel](https://neon.com/docs/reference/api), robust [connection pooling](https://neon.com/docs/connect/connection-pooling), and works seamlessly with an architecture that relies heavily on AWS Lambdas, like Wordware’s.
 
 Neon’s uniqueness lies in its ability to apply serverless practices while maintaining the flexibility of traditional Postgres. While other serverless databases like DynamoDB excel at scale by enforcing specific access patterns through a key-value store architecture, this can be limiting during the early stages of a startup. In DynamoDB, adding new records requires careful planning on how they will be read, written, updated, and queried. Running joins is challenging, and denormalizing data can be cumbersome.
 
@@ -114,4 +114,4 @@ Both Wordware and Neon have free plans. [Click here](https://app.wordware.ai/reg
 
 PS: Want to play with an app built on Wordware? Check this out: [https://twitter.wordware.ai](https://twitter.wordware.ai/)
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-16-at-105522percente2percent80percentafam-1024x581-f68e8983.png)
+![Twitter personality and compatibility app powered by Wordware, with username fields and an Edit this AI app button](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-16-at-105522percente2percent80percentafam-1024x581-f68e8983.png)

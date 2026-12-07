@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/cover.jpg
-  alt: null
+  alt: 'Performance improvements line chart rising toward 800 MiB/s behind two metallic database cylinders on a blue background'
 isFeatured: true
 seo:
   title: Recent Storage Performance Improvements at Neon - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/neon-storage-performance-ab9fb3d5.jpg)
+![Illustration of a rising Performance improvements chart beside metallic database icons, for Neon storage performance updates](https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/neon-storage-performance-ab9fb3d5.jpg)
 
 Neon’s storage architecture is designed for scalability, but scalability alone doesn’t guarantee performance. Over the past several months, we’ve been focused on making the Neon storage system faster – cutting down ingest latency, reducing read amplification, making better use of disk and network bandwidth, and optimizing the path from write-ahead log to S3.
 
@@ -56,7 +56,7 @@ Neon splits large tenants across multiple Pageservers to scale out storage and i
 We’ve now changed that. WAL records are decoded once on the central Safekeepers and routed only to the appropriate Pageserver shard. The impact is significant: we reduce unnecessary work by a factor of (N−1)/N for N shards. With 8 shards, that’s an 87.5% reduction in WAL decoding work across the Pageservers.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-1-1024x535-2e66111a.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-1-1024x535-2e66111a.png" alt="Chart: WAL records ingested on Pageservers drop 87.5% after WAL is routed only to the right shard instead of all shards" />
 <figcaption>Chart showing the before and after number of WAL records ingested per second across all 8 shards for a single large tenant</figcaption>
 </figure>
 
@@ -65,7 +65,7 @@ This doesn’t translate into an 8x speedup in ingestion (since the redundant wo
 We also benchmarked a 200 GB COPY import workload. When sharded ingest was enabled in staging, cumulative import time dropped by ~50%. While that data is noisy and still being refined, it’s a clear signal that we’re headed in the right direction.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-2-1024x499-d0eab1e1.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-2-1024x499-d0eab1e1.png" alt="Chart: schema finalization time in a pgcopydb benchmark falls to under 3 hours after sharded ingest is enabled on Dec 3" />
 <figcaption>Chart showing the before and after cumulative COPY import time across multiple workers for 200 GB data</figcaption>
 </figure>
 
@@ -84,7 +84,7 @@ We have a new path now, where safekeepers pre-process WAL into the Pageserver’
 In aggregate, this reduces WAL transmission bandwidth by around 70%. For example, during the rollout in eu-central-1 past January, we saw outbound Safekeeper traffic drop from ~250 MB/s to ~75 MB/s. That’s a clear and measurable bandwidth improvement.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-3-1024x499-0cc7cfd5.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-3-1024x499-0cc7cfd5.png" alt="Chart: Safekeeper network usage falls from about 250 MiB/s to under 96 MiB/s after compressed WAL rollout, a cut of about 70%" />
 <figcaption>Chart showing the reduction in total outbound Safekeeper network traffic during the deployment to eu-central-1 (Jan 2025)</figcaption>
 </figure>
 
@@ -133,7 +133,7 @@ To address this, we added support for page prefetching from Pageservers. When a 
 The performance gains are substantial. In a pgcopydb-based benchmark that imports data and builds constraints, enabling scan prefetches reduced schema finalization time (such as bulk foreign key creation) from 10 hours to 2.5 hours, a 300% speedup.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-4-1024x499-909d7cd0.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-4-1024x499-909d7cd0.png" alt="Chart: schema finalization time in a pgcopydb benchmark drops from about 10 hours to about 2 hours after scan prefetches on Nov 26" />
 <figcaption>Chart showing the before and after of schema finalization time (pgcopydb benchmark)</figcaption>
 </figure>
 
@@ -156,7 +156,7 @@ We’ve changed our compaction policy to aggressively prioritize L0 work. L0 com
 As a result, we’ve seen a dramatic drop in worst-case read amplification. The p99 read amplification metric has improved by over 50%, and maximum L0 layer counts have fallen from ~500 to under 30. This helps maintain low-latency reads even when tenants are ingesting large volumes of data.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-5-1024x583-e75440cc.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-5-1024x583-e75440cc.png" alt="Chart: p99 read amplification per Pageserver, with spikes up to 130 files per read flattening after L0 compaction prioritization" />
 <figcaption>Chart showing the p99 read amplification before and after prioritizing L0 compaction</figcaption>
 </figure>
 
@@ -176,10 +176,10 @@ In our ingest benchmarks, we saw S3 upload throughput increase from 60 to 120 up
 
 These improvements are especially important for large tenants and high-ingest workloads, where upload lag can otherwise become the bottleneck. This is a foundational optimization that also supports upcoming work on faster restores and recovery.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-7-1024x493-50819222.png)
+![Chart: S3 upload rate before the change, holding around 60 uploads per minute during the ingest benchmark](https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-7-1024x493-50819222.png)
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-8-1024x497-96d310ce.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/recent-storage-performance-improvements-at-neon/figure-8-1024x497-96d310ce.png" alt="Chart: S3 upload rate after the change, about 120 uploads per minute, finishing the ingest benchmark sooner" />
 <figcaption><em>Ingest benchmark showing doubled the S3 upload rate and reduced overall ingestion time</em><br/></figcaption>
 </figure>
 

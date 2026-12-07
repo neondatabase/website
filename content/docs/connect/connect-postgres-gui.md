@@ -10,7 +10,7 @@ summary: >-
   BI tools such as Metabase, Tableau, and Power BI, Neon recommends connecting
   to a read replica to avoid performance impact on the primary branch.
 enableTableOfContents: true
-updatedOn: '2026-11-06T11:14:41.532Z'
+updatedOn: '2026-11-08T10:44:59.000Z'
 ---
 
 This topic describes how to connect to a Neon database from a GUI application or IDE. Most GUI applications and IDEs that support connecting to a Postgres database also support connecting to Neon.
@@ -99,6 +99,7 @@ Some applications require an Server Name Indication (SNI) workaround. Neon uses 
 | [TablePlus](https://tableplus.com/)                                                                                           | SNI support on macOS since build 436, and on Windows since build 202. No SNI support on Linux currently. For older versions, use [SNI workaround B](/docs/connect/connection-errors#b-use-libpq-keyvalue-syntax-in-the-database-field).                                                                                                                                 |
 | [Segment](https://segment.com/)                                                                                               | Requires [SNI workaround D](/docs/connect/connection-errors#d-specify-the-endpoint-id-in-the-password-field)                                                                                                                                                                                                                                                            |
 | [Skyvia](https://skyvia.com/)                                                                                                 | Requires setting the **SSL Mode** option to `Require`, and **SSL TLS Protocol** to 1.2. The other SSL fields are not required for **SSL Mode**: `Require`.                                                                                                                                                                                                              |
+| [SQLPro Studio](https://www.sqlprostudio.com/neon-postgres-client-mac)                                                        | Works with the default SSL settings and with the Neon connection string pasted into the **Connection string** field. Tested on macOS.                                                                                                                                                                                                                                   |
 | [Zoho Analytics](https://www.zoho.com/analytics/)                                                                             | Requires selecting **Other Cloud Services** as the Cloud Service Provider, and the **Connect directly using IP address** and **Use SSL** options when configuring a PostgreSQL connection.                                                                                                                                                                              |
 
 ## Connecting from Business Intelligence (BI) tools

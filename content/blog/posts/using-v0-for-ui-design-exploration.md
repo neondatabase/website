@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/cover.jpg
-  alt: null
+  alt: 'Steering wheel with the v0 logo at its center on a purple background'
 isFeatured: false
 seo:
   title: Using V0 for UI Design Exploration - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/untitled-fe3915e5.gif)
+![Animated GIF: three v0 prototypes of dual vCPU and RAM autoscaling sliders being dragged to set min and max](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/untitled-fe3915e5.gif)
 
 Design teams are constantly battling the clock: great ideas lose momentum when they get stuck waiting on engineering resources. Too often, static prototypes aren’t enough to validate real concepts, and the backlog just keeps growing.
 
@@ -62,13 +62,13 @@ Here’s a few examples of recent work for which we used v0 in our explorations.
 
 Our connection modal was feeling cluttered, packed with dropdowns and an intuitive flow. It was a perfect candidate for a redesign, and a great opportunity to use vibe coding to quickly explore more streamlined alternatives.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/ad4nxftmxavsgwivpnu8ulfm5d24bouq0nvtcraz9gqjsrm8rlzqkiaofy2ngmpklznsoe1rht1c-ljggo16utwgwbidegcsei3qrqkjj0ke1ohhptiwt4yj1wnr9zkvimtap5ghtw-5d09a3cb.png)
+![Screenshot of the original Neon Connect to your database modal with branch, compute, database and role dropdowns](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/ad4nxftmxavsgwivpnu8ulfm5d24bouq0nvtcraz9gqjsrm8rlzqkiaofy2ngmpklznsoe1rht1c-ljggo16utwgwbidegcsei3qrqkjj0ke1ohhptiwt4yj1wnr9zkvimtap5ghtw-5d09a3cb.png)
 
 The concept was to embed the selects directly within the connection string itself, creating a more interactive, inline experience. It looked promising in Figma, but we needed to feel it in a real, working environment to know if it would hold up.
 
 After a few rounds of prompting and iteration, we had a functional prototype, real enough to share with teammates and test with users. It wasn’t pixel-perfect, but it delivered valuable feedback and guided our next steps. See our [demo](https://v0-recreate-figma-ui-xi-kohl.vercel.app/)!
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/ad4nxcauik9ukbh5kul4gpvoo2pdznfcz67sgs1q0i0ycipggtsv2e0cfn5uzmm8pnucej5ebaph9mt4papayhyow3tqi8nwsowvylpvy69yojkqbukrxe1tr-5yjxbnnnd1nnhfl8a-9fd6e0ed.png)
+![v0 prototype of the Neon connection modal with dropdowns for role, host and database inline in the connection string](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/ad4nxcauik9ukbh5kul4gpvoo2pdznfcz67sgs1q0i0ycipggtsv2e0cfn5uzmm8pnucej5ebaph9mt4papayhyow3tqi8nwsowvylpvy69yojkqbukrxe1tr-5yjxbnnnd1nnhfl8a-9fd6e0ed.png)
 
 #### Testing the real thing, not just the look
 
@@ -82,13 +82,13 @@ This level of realism helped us validate the design faster, and made our enginee
 
 Autoscaling is a favorite feature for Neon users, but it can be tricky for new users to fully grasp. You have to understand concepts like min/max values, the relationship between vCPUs and memory, and what “min” means when scale-to-zero is enabled.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/screenshot-2025-05-12-at-70854percente2percent80percentafpm-1024x731-8073f8e7.png)
+![Screenshot of the Neon Console Edit primary compute panel with an autoscaling range slider from 1 to 4 CU and scale to zero](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/screenshot-2025-05-12-at-70854percente2percent80percentafpm-1024x731-8073f8e7.png)
 
 To make these mechanics clearer, we explored the idea of dual vertical sliders, one for RAM, one for CPU, that visually mirror each other. The concept felt elegant on paper, but I needed to test how it _actually_ felt in use, so we turned to v0.
 
 After about a hundred iterations (mostly fine-tuning alignment and layout), we landed on three working versions that looked and behaved exactly as I’d imagined. Instead of asking teammates to _picture_ how it might work, I could now demo fully interactive prototypes.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/untitled-fe3915e5.gif)
+![Animated GIF: three working v0 versions of dual vCPU and RAM autoscaling sliders, with min and max handles being dragged](https://cdn.neonapi.io/public/images/pages/blog/using-v0-for-ui-design-exploration/untitled-fe3915e5.gif)
 
 Try the [demo](https://v0-custom-range-sliders-6dhlnm.vercel.app/) yourself!
 

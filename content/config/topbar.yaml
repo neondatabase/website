@@ -1,4 +1,4 @@
-text: 'Lakebase Postgres is built on object storage, but 99.99999% of reads are served from high-performance local caches'
+text: 'Build Durable Streams on Neon: resumable agent streaming that survives refreshes and works across devices'
 link:
-  url: 'https://neon.com/blog/lakebase-postgres-reads-never-touch-object-storage'
+  url: 'https://neon.com/blog/rethinking-streaming-for-agents'
   target: '_blank'

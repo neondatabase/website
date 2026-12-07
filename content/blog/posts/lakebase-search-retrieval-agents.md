@@ -17,7 +17,7 @@ isFeatured: false
 draft: false
 seo:
   title: 'Lakebase Search: the retrieval primitive for agents on Neon'
-  description: High-performance vector and BM25 search to build fast, scalable agents.
+  description: 'Lakebase Search adds lakebase_vector and BM25 lakebase_text to Postgres on Neon, for hybrid agent retrieval with Functions, Object Storage, and AI Gateway.'
   keywords: []
   noindex: false
   ogTitle: 'Lakebase Search: the retrieval primitive for agents on Neon'

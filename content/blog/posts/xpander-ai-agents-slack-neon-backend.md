@@ -17,10 +17,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/xpander-ai-agents-slack-neon-backend/cover.png
-  alt: null
+  alt: 'Terminal output: xpander CLI initializes a chat-support agent, sets a Slack channel, and deploys it to staging'
 isFeatured: false
 seo:
-  title: "xpander.ai Brings AI Agents to Slack, With Neon Powering the Backend - Neon"
+  title: xpander.ai Brings AI Agents to Slack, Powered by Neon
   description: >-
     Xpander brings AI agents to Slack, using Neon to power their per-tenant
     memory architecture with full isolation.

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-10-30T00:00:00.000Z'
-updatedOn: '2026-10-30T16:33:22.082Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 ---
 
 A growing share of Postgres databases aren't long-running production apps. They're previews, experiments, and apps an AI agent built in a few minutes, and many of them become idle soon. AI agents now create [over 80% of the databases on Neon](https://www.databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems).
@@ -34,7 +34,7 @@ Let's quickly see how the five options compare on price before we go deeper:
 
 | Provider                            | Plan       | Base fee                              | Postgres compute                                                                                                    | Postgres storage                            | Egress (per GB)                              | Free tier                                                                   |
 | :---------------------------------- | :--------- | :------------------------------------ | :------------------------------------------------------------------------------------------------------------------ | :------------------------------------------ | :------------------------------------------- | :-------------------------------------------------------------------------- |
-| **Neon**                            | Launch     | None                                  | $0.106/CU-hour, autoscales and scales to zero                                                                       | $0.35/GB-month                              | **Per project**: 500 GB included, then $0.10 | 100 projects, each with 100 CU-hours and 1 GB of storage (20 GB in total)   |
+| **Neon**                            | Launch     | None                                  | $0.106/CU-hour, autoscales and scales to zero                                                                       | $0.35/GB-month                              | **Per project**: 500 GB included, then $0.09 | 100 projects, each with 100 CU-hours and 1 GB of storage (20 GB in total)   |
 | **Amazon RDS for PostgreSQL**       | On-Demand  | None                                  | Fixed instance, from $0.016/hour (db.t4g.micro, 1 GiB RAM, about $11.68/month)                                      | $0.115/GB-month (gp3, 20 GB minimum)        | 100 GB/month free across AWS, then $0.09     | Up to $200 of AWS credits for 6 months on the Free plan                     |
 | **DigitalOcean Managed PostgreSQL** | Standard   | None                                  | Fixed cluster, from $0.02254/hour or $15.15/month (1 GiB RAM, 1 vCPU)                                               | 10 GiB included, then $0.215/GiB-month      | Database traffic isn't billed as bandwidth   | A $5 signup credit that expires after 90 days                               |
 | **Cloud SQL for PostgreSQL**        | Enterprise | None                                  | Fixed instance, from $0.0105/hour (db-f1-micro, 0.6 GiB RAM, shared core) or $0.0413/vCPU-hour plus $0.007/GiB-hour | $0.17/GB-month (SSD, 10 GB minimum)         | $0.19                                        | $300 of credits for 90 days, plus a 30-day trial instance                   |
@@ -99,7 +99,7 @@ attachDatabasePool(pool);
 
 const files = new Files({ adapter: neonStorage({ bucket: 'reports' }) });
 
-export default {
+const handler = {
   async fetch(request: Request) {
     const { accountId } = await request.json();
     const { rows } = await pool.query('SELECT * FROM invoices WHERE account_id = $1', [accountId]);
@@ -116,6 +116,8 @@ export default {
     return Response.json({ key });
   },
 };
+
+export default handler;
 ```
 
 A Neon Function has 15 minutes to send its first byte, then keeps a response stream open as long as data flows, with 2,048 MiB of memory ([runtime limits](/docs/compute/functions/reference/runtime-limits)). That covers agents that chain many model and tool calls before they respond.
@@ -393,6 +395,7 @@ Take a team of 8 developers that opens about 80 pull requests a month, or 2 to 3
 - **Are you worried an agent will run a destructive command on production?** Choose **Neon**, since instant restore puts the database back in seconds on the same connection string ([see how](/docs/postgres/backup-restore/branch-restore)).
 - **Are you building an app builder where most generated apps sit unused after a few days?** Choose **Neon**, since an unused app costs only its storage ([see the cost](#an-ai-app-builder-like-replit)).
 - **Do your developers or coding agents need real data to test each change against?** Choose **Neon**, since a branch copies the database and files in under a second ([see the cost](#a-team-that-reviews-every-pull-request-against-production-data)).
+- **Is your app on Cloudflare Workers, and are you weighing D1 against Postgres?** Choose **Neon** if you want Postgres or a database that can grow past D1's 10 GB limit on paid plans, and connect through Hyperdrive or the serverless driver ([Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1)).
 
 ### Recommendations by team type
 

@@ -51,8 +51,6 @@
               slug: guides/nestjs
             - title: Next.js
               slug: guides/nextjs
-            - title: Node.js
-              slug: guides/node
             - title: Nuxt
               slug: guides/nuxt
             - title: Phoenix
@@ -96,9 +94,11 @@
             - title: Java
               slug: guides/java
             - title: JavaScript
-              slug: guides/javascript
+              slug: guides/node
             - title: Kotlin
               slug: guides/kotlin
+            - title: Node.js
+              slug: guides/node
             - title: Python
               slug: guides/python
             - title: Rust
@@ -346,12 +346,6 @@
                   slug: extensions/hstore
                 - title: intarray
                   slug: extensions/intarray
-                - title: lakebase_text
-                  slug: extensions/lakebase-text
-                - title: lakebase_tokenizer
-                  slug: extensions/lakebase-tokenizer
-                - title: lakebase_vector
-                  slug: extensions/lakebase-vector
                 - title: ltree
                   slug: extensions/ltree
                 - title: neon
@@ -374,20 +368,22 @@
                   slug: extensions/pg_graphql
                 - title: pg_mooncake
                   slug: extensions/pg_mooncake
+                  tag: deprecated
+                  tagTheme: gray
                 - title: pg_partman
                   slug: extensions/pg_partman
                 - title: pg_prewarm
                   slug: extensions/pg_prewarm
                 - title: pg_session_jwt
                   slug: extensions/pg_session_jwt
+                - title: pg_stash_advice
+                  slug: extensions/pg_stash_advice
+                  tag: new
+                  tagTheme: green
                 - title: pg_stat_statements
                   slug: extensions/pg_stat_statements
                 - title: pg_repack
                   slug: extensions/pg_repack
-                - title: pg_search
-                  slug: extensions/pg_search
-                  tag: deprecated
-                  tagTheme: gray
                 - title: pg_tiktoken
                   slug: extensions/pg_tiktoken
                 - title: pg_trgm
@@ -453,16 +449,6 @@
                               slug: ai/ai-scale-with-neon
                         - title: Google Colab
                           slug: ai/ai-google-colab
-                    - title: Lakebase Search
-                      icon: sparks
-                      slug: ai/lakebase-search
-                      items:
-                        - title: Overview
-                          slug: ai/lakebase-search
-                        - title: Get started
-                          slug: ai/lakebase-search-get-started
-                        - title: Migrate from pg_search
-                          slug: extensions/migrate-pg-search-to-lakebase-text
             - title: Postgres guides
               slug: postgresql/introduction
               icon: book
@@ -716,9 +702,9 @@
                 - title: Neon Twin
                   slug: guides/neon-twin-intro
                   items:
-                    - title: pg_dump / pg_restore — Full Twin
+                    - title: Full Twin
                       slug: guides/neon-twin-full-pg-dump-restore
-                    - title: pg_dump / pg_restore — Partial Twin
+                    - title: Partial Twin
                       slug: guides/neon-twin-partial-pg-dump-restore
                 - title: Data anonymization
                   slug: workflows/data-anonymization
@@ -904,6 +890,12 @@
               slug: realtime/guides/mutations
             - title: 'Server-side rendering'
               slug: realtime/guides/ssr
+        - section: Migrate from
+          items:
+            - title: 'Convex'
+              slug: realtime/migrate-from/convex
+            - title: 'Electric'
+              slug: realtime/migrate-from/electric
         - section: Examples
           items:
             - title: 'Overview'
@@ -922,6 +914,19 @@
           items:
             - title: 'TypeScript'
               slug: realtime/sdks/typescript
+              items:
+                - title: 'Backend'
+                  slug: realtime/sdks/typescript/backend
+                - title: 'Client'
+                  slug: realtime/sdks/typescript/client
+                - title: 'React'
+                  slug: realtime/sdks/typescript/react
+                - title: 'TanStack DB'
+                  slug: realtime/sdks/typescript/tanstack-db
+                - title: 'Drizzle'
+                  slug: realtime/sdks/typescript/drizzle
+                - title: 'Kysely'
+                  slug: realtime/sdks/typescript/kysely
         - section: Reference
           items:
             - title: 'API'
@@ -956,10 +961,14 @@
               slug: compute/functions/triggers/object-storage
         - section: Use cases
           items:
+            - title: Backend API for a frontend app
+              slug: compute/functions/frontend-api
             - title: AI agents
               slug: compute/functions/agents
             - title: WebSockets and SSE
               slug: compute/functions/websockets
+            - title: Resumable agent streams
+              slug: compute/functions/durable-streams
             - title: Build an MCP server
               slug: compute/functions/mcp-server
         - section: Example apps
@@ -996,6 +1005,21 @@
               slug: storage/authentication
             - title: Logs
               slug: storage/logs
+            - title: Resumable uploads
+              slug: storage/uploads/resumable-uploads
+              items:
+                - title: Uppy with a signing endpoint
+                  slug: storage/uploads/uppy-s3-multipart
+                - title: Uppy Companion
+                  slug: storage/uploads/uppy-companion
+                - title: Import from URLs and cloud services
+                  slug: storage/uploads/uppy-remote-sources
+                - title: Browser-side signing
+                  slug: storage/uploads/uppy-browser-signing
+                - title: Uppy with tus
+                  slug: storage/uploads/uppy-tus
+                - title: Recover after a reload
+                  slug: storage/uploads/uppy-golden-retriever
         - section: Reference
           items:
             - title: S3 compatibility
@@ -1048,8 +1072,16 @@
           slug: ai/lakebase-search
         - title: Get started
           slug: ai/lakebase-search-get-started
-        - title: Migrate from pg_search
-          slug: extensions/migrate-pg-search-to-lakebase-text
+        - title: Optimize
+          slug: ai/lakebase-search-optimization
+        - section: Extension reference
+          items:
+            - title: lakebase_vector
+              slug: extensions/lakebase-vector
+            - title: lakebase_text
+              slug: extensions/lakebase-text
+            - title: lakebase_tokenizer
+              slug: extensions/lakebase-tokenizer
 
 - nav: Platform
   title: Platform
@@ -1083,8 +1115,8 @@
                   items:
                     - title: Manage organizations via API
                       slug: manage/orgs-api
-                    - title: Query organization metrics via API
-                      slug: manage/orgs-api-consumption
+                    - title: Query consumption metrics via API
+                      slug: guides/consumption-metrics
                 - title: CLI
                   items:
                     - title: CLI actions
@@ -1211,8 +1243,6 @@
           slug: security/security-reporting
         - title: Compliance
           slug: security/compliance
-        - title: SOC 3 report
-          slug: security/soc-3-report
         - title: HIPAA
           slug: security/hipaa
         - title: AI use in Neon
@@ -1327,8 +1357,6 @@
               slug: ai/ai-database-versioning
             - title: Neon API Reference
               slug: reference/api
-            - title: Lakebase Search
-              slug: ai/lakebase-search
         - section: Agent frameworks
           icon: frameworks
           items:
@@ -1541,6 +1569,8 @@
                       slug: guides/cloudflare-pages
                     - title: Cloudflare Workers
                       slug: guides/cloudflare-workers
+                - title: Fly.io
+                  slug: guides/fly
                 - title: Heroku
                   slug: guides/heroku
                 - title: Koyeb
@@ -1578,6 +1608,17 @@
                   slug: guides/prisma
                 - title: TypeORM
                   slug: guides/typeorm
+            - title: Email
+              items:
+                - title: Loops
+                  slug: guides/loops
+                  items:
+                    - title: Send email with Loops
+                      slug: guides/loops
+                    - title: Store Loops webhook events
+                      slug: guides/loops-webhooks
+                - title: AutoSend
+                  slug: guides/autosend
             - title: File & media storage
               items:
                 - title: File storage
@@ -1602,8 +1643,6 @@
                   slug: guides/askyourdatabase
                 - title: Cloudflare Hyperdrive
                   slug: guides/cloudflare-hyperdrive
-                - title: Draxlr
-                  slug: guides/draxlr
                 - title: Exograph
                   slug: guides/exograph
                 - title: Hasura
@@ -1620,8 +1659,8 @@
                   slug: guides/logical-replication-kafka-confluent
                 - title: Databricks
                   slug: guides/logical-replication-databricks
-                - title: Decodable
-                  slug: guides/logical-replication-decodable
+                - title: DBConvert Streams
+                  slug: guides/logical-replication-dbconvert-streams
                 - title: Estuary
                   slug: guides/logical-replication-estuary-flow
                 - title: Fivetran
@@ -1638,8 +1677,6 @@
                   slug: guides/logical-replication-postgres
                 - title: Snowflake
                   slug: guides/logical-replication-airbyte-snowflake
-                - title: Stacksync
-                  slug: guides/logical-replication-stacksync
             - title: Replicate to Neon
               items:
                 - title: AlloyDB
@@ -1714,6 +1751,13 @@
         - title: Terraform
           slug: reference/terraform
           icon: terraform
+          items:
+            - title: Manage Neon with Terraform
+              slug: reference/terraform
+              tag: beta
+            - title: Migrate from kislerdm/neon
+              slug: reference/terraform-migrate
+              tag: beta
         - title: CI/CD
           icon: workflows
           slug: guides/branching-github-actions
@@ -1746,6 +1790,10 @@
               slug: community/community-intro
             - title: Docs contribution guide
               slug: community/contribution-guide
+            - title: Style guide
+              slug: community/style-guide
+            - title: Glossary guidelines
+              slug: community/glossary-guide
             - title: Using Mermaid diagrams
               slug: community/mermaid-diagrams
             - title: Component guide

@@ -18,19 +18,15 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-replit-integration/cover.jpg
-  alt: null
+  alt: 'Neon logo plus the orange Replit logo on a dark background with colorful shapes'
 isFeatured: false
 seo:
   title: Bringing Postgres to Replit with Neon - Neon
-  description: >-
-    Learn how Replit, a collaborative cloud-based IDE, added support for
-    Postgres databases by leveraging Neon's API.
+  description: 'How Replit added Postgres databases to its cloud IDE with the Neon API, relying on near-instant provisioning and scale to zero for episodic apps.'
   keywords: []
   noindex: false
   ogTitle: Bringing Postgres to Replit with Neon - Neon
-  ogDescription: >-
-    Learn how Replit, a collaborative cloud-based IDE, added support for
-    Postgres databases by leveraging Neon's API.
+  ogDescription: 'How Replit added Postgres databases to its cloud IDE with the Neon API, relying on near-instant provisioning and scale to zero for episodic apps.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-replit-integration/social.png
 ---

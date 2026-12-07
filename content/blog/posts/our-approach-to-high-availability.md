@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/our-approach-to-high-availability/cover.jpg
-  alt: null
+  alt: 'Round dial display showing 100% System status on a purple and teal background'
 isFeatured: false
 seo:
   title: Our Approach to High Availability - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/our-approach-to-high-availability/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/our-approach-to-high-availability/neon-high-availability-1-1024x576-3898833c.jpg)
+![Round dial display showing 100% System status on a purple and teal background](https://cdn.neonapi.io/public/images/pages/blog/our-approach-to-high-availability/neon-high-availability-1-1024x576-3898833c.jpg)
 
 The expression “high availability” (or HA) is used in managed databases to refer to the system’s ability to remain operational and accessible “for a high percentage of time,” even in the event of failures.
 
@@ -72,13 +72,13 @@ In Neon, the compute endpoint acts as a flexible connection point. It’s not pe
 
 This is the most common type of compute failure. Postgres operates within the compute node VM. If Postgres crashes, Neon’s internal processes immediately detect the issue and automatically restart Postgres. This recovery typically completes within a few seconds without requiring any user intervention.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/our-approach-to-high-availability/ad4nxdbgpdqnlpgn3bqv8ymgnwci2hl5k8ne-ikeuq5eewel-zsynpqadlxlzjx-alcvsmhbpjaigjh6pv7y0kjwyfqoivjcesxo7ywjuurcuszola6ruzxoziwz9d9zul0abw4cocpdwhfml9l2lmk2usk-73b44027.png)
+![Sequence diagram: when Postgres crashes, the Kubernetes VM restarts it and client queries resume](https://cdn.neonapi.io/public/images/pages/blog/our-approach-to-high-availability/ad4nxdbgpdqnlpgn3bqv8ymgnwci2hl5k8ne-ikeuq5eewel-zsynpqadlxlzjx-alcvsmhbpjaigjh6pv7y0kjwyfqoivjcesxo7ywjuurcuszola6ruzxoziwz9d9zul0abw4cocpdwhfml9l2lmk2usk-73b44027.png)
 
 ### VM failures and recovery
 
 This is a rarer situation, but the entire VM hosting Postgres might sometimes fail due to hardware issues, a kernel panic, or the termination of the host machine. When this happens, Neon recreates the VM and reattaches your compute endpoint to the new instance. While this process may take slightly longer than a simple Postgres restart, it is still typically resolved within seconds.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/our-approach-to-high-availability/ad4nxeoxxae-g0v-ndpbmntbmmh6tmikdbgclzozjtgtjfqs1qivibtjie5uvshu8pykiqqn1igx0ckgh0mtcx1ixicai4uqor3pgtoc6vnslh7dk0v8suxbqlwbjteafifhnm9evrs1d5pgewjjyfczpfp06-d4862ba6.png)
+![Sequence diagram: after a VM fails, the system recreates it and reattaches the endpoint, then the client reconnects](https://cdn.neonapi.io/public/images/pages/blog/our-approach-to-high-availability/ad4nxeoxxae-g0v-ndpbmntbmmh6tmikdbgclzozjtgtjfqs1qivibtjie5uvshu8pykiqqn1igx0ckgh0mtcx1ixicai4uqor3pgtoc6vnslh7dk0v8suxbqlwbjteafifhnm9evrs1d5pgewjjyfczpfp06-d4862ba6.png)
 
 ## Why Neon storage is highly available by default
 

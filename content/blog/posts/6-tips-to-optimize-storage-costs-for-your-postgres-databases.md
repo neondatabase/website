@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/cover.jpg
-  alt: null
+  alt: 'Hot air balloon dropping a sandbag marked with a dollar sign, suggesting lower storage costs'
 isFeatured: false
 seo:
-  title: 6 tips to optimize storage costs for your Postgres databases - Neon
+  title: 6 tips to optimize storage costs for your Postgres databases
   description: >-
     As your data grows, so does your storage bill. Here are some quick tips that
     can help you optimize your database storage usage.
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/neon-6-tips-e60bbd5a.jpg)
+![Hot air balloon with dollar sign sandbags, one falling away, illustrating cutting Postgres storage costs](https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/neon-6-tips-e60bbd5a.jpg)
 
 As your data grows, so does your storage bill. Here are 6 quick tips that can help you streamline your storage usage, keeping your Postgres database running lean.
 
@@ -50,13 +50,13 @@ To identify unused indexes, you can leverage the Postgres `pg_stat_user_indexes`
 In production settings, it’s common practice not just to maintain a single production database but also to run multiple data copies for staging, development, and testing purposes. This significantly increases the overall storage costs; every additional copy translates directly into more storage space, multiplying the expenses.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/screenshot-2024-03-15-at-85508percente2percent80percentafam-9ef4c699.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/screenshot-2024-03-15-at-85508percente2percent80percentafam-9ef4c699.png" alt="Diagram: typical Postgres setup like RDS, with production, staging, dev and testing instances each on separate block storage" />
 <figcaption>Production Postgres deployments often include multiple data copies (e.g. for dev instances) which increases the overall costs for storage.</figcaption>
 </figure>
 
 If you’re in Neon, you can use [database branching](https://neon.com/docs/introduction/branching) to avoid this. The custom storage architecture of Neon, allows for the creation of database copies via copy-on-write (just like you’re used to with code in Git). This means that database branches share the same underlying data as the main database branch until changes are made, and as a result, you can have numerous development, testing, and staging environments that mirror your production database without paying extra for storage.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/screenshot-2024-03-15-at-104257percente2percent80percentafam-30a860e5.png)
+![Diagram: Neon project where staging, dev and testing branch from the production database and share one storage layer](https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/screenshot-2024-03-15-at-104257percente2percent80percentafam-30a860e5.png)
 
 ## 3. Use efficient data types (if you can)
 
@@ -103,7 +103,7 @@ CREATE TABLE user_info_optimized (
 
 ## 5. Adjust your history retention period in Neon
 
-Neon automatically retains a [history of changes](https://neon.com/docs/introduction/point-in-time-restore#history-retention) across all branches within a project, empowering users with the capability to restore data to any point within the defined retention period. Therefore, the size of storage for a Neon project will be calculated as the sum of two variables:
+Neon automatically retains a [history of changes](https://neon.com/docs/introduction/branching#history-retention) across all branches within a project, empowering users with the capability to restore data to any point within the defined retention period. Therefore, the size of storage for a Neon project will be calculated as the sum of two variables:
 
 - Data size (size of all the tables in Postgres databases)
 - History size (corresponding to the WAL size up to the configurable history retention period)
@@ -120,4 +120,4 @@ If you suspect bloat is being an issue for you, you can check for long-running t
 
 ## Running Postgres? Try Neon
 
-Neon’s approach to storage can transform your Postgres experience, making it more efficient, agile, and cost-effective. [Request an Enterprise trial to get a 30-day unrestricted access to the platform.](https://neon.tech/enterprise#request-trial)
+Neon’s approach to storage can transform your Postgres experience, making it more efficient, agile, and cost-effective. [Request an Enterprise trial to get a 30-day unrestricted access to the platform.](https://neon.com/product/lakebase#request-trial)

@@ -4,26 +4,27 @@ subtitle: A step-by-step guide to building AI agents with LangGraph and Neon
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-21T00:00:00.000Z'
-updatedOn: '2026-10-27T11:48:14.853Z'
+updatedOn: '2026-11-29T13:21:00.878Z'
 ---
 
 This guide shows how to integrate LangGraph with Neon. [LangGraph](https://www.langchain.com/langgraph) is a library in the [LangChain](https://www.langchain.com/langchain) ecosystem for building multi-agent LLM applications. It models the application as a directed graph, which handles coordination and state management between steps.
 
-This guide walks through building a simple [ReAct (Reason + Act)](https://arxiv.org/abs/2210.03629) agent using LangGraph that interacts with Neon to create a database and perform SQL queries. It builds upon the concepts demonstrated in the [prebuilt ReAct agent from LangGraph](https://langchain-ai.github.io/langgraph/how-tos/create-react-agent).
+This guide walks through building a simple [ReAct (Reason + Act)](https://arxiv.org/abs/2210.03629) agent using LangGraph that interacts with Neon to inspect and modify a Postgres database with SQL. It builds upon the concepts demonstrated in the [prebuilt agents from LangGraph](https://docs.langchain.com/oss/python/langgraph/overview).
 
 ## Prerequisites
 
 Before you begin, make sure you have:
 
-- **Python 3.10 or higher:** This guide requires Python 3.10 or a later version. If you don't have it installed, download it from [python.org](https://www.python.org/downloads/).
+1. **Python 3.12 or higher:** If you don't have it installed, download it from [python.org](https://www.python.org/downloads/).
+2. **A Neon account with AI Gateway credits:** The AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan, including the Free plan. Sign up at [console.neon.tech](https://console.neon.tech/signup).
+3. The **Neon CLI**, installed and authenticated:
 
-- **Neon account and API key:**
-  - Sign up for a free Neon account at [neon.com](https://console.neon.tech/signup).
-  - After signing up, create a Neon API key in the Neon Console under **Account settings** > **API keys**. See [Create a personal API key](/docs/manage/api-keys#create-a-personal-api-key). Your application uses this key to authenticate with Neon.
+   ```bash filename="Terminal"
+   npm i -g neon@latest
+   neon login
+   ```
 
-- **Google API key:**
-  - This guide uses the `gemini-3.5-flash` model from Google. You'll need a Google API key to proceed. If you don't already have one, get an API key from the [Google AI Studio](https://aistudio.google.com/apikey).
-  - Google's free tier is sufficient for the example in this guide.
+   See the [Neon CLI quickstart](/docs/cli/quickstart) for more details.
 
 ## LangGraph basics
 
@@ -55,22 +56,22 @@ A few properties of Neon matter for agents that create and use databases:
 
 - **API:** Neon provides a REST API for managing projects, databases, roles, branches, and other resources. Agents (and developers) can call it directly to manage their own database infrastructure.
 
-## Building a LangGraph agent with Neon tools integration
+## Build a LangGraph agent with Neon
 
-Next, build a LangGraph agent that can provision a Neon database and query it with SQL. LangGraph manages the agent's state and workflow, and functions built on the Neon API handle the database operations.
+You'll build a LangGraph agent that can inspect and modify a Neon Postgres database using SQL. To power the agent, you'll use the [Neon AI Gateway](/docs/ai-gateway/gemini) to access Google's `gemini-3-8-flash` model, which will reason about the database and generate the SQL statements needed to carry out the requested operations.
 
 ### Set up the project
 
 Create a new Python project directory and navigate to it:
 
-```bash
+```bash filename="Terminal"
 mkdir langgraph-neon-example
 cd langgraph-neon-example
 ```
 
 Use a virtual environment to keep project dependencies isolated. Use `venv` to create a virtual environment within your project directory:
 
-```bash
+```bash filename="Terminal"
 python3 -m venv venv
 source venv/bin/activate   # For macOS/Linux. On Windows, use `venv\Scripts\activate`
 ```
@@ -79,129 +80,129 @@ source venv/bin/activate   # For macOS/Linux. On Windows, use `venv\Scripts\acti
 
 Next, install the necessary Python libraries for this project. Create a file named `requirements.txt` in your project directory and add the following dependencies:
 
+```text filename="requirements.txt"
+python-dotenv==1.2.4
+psycopg2-binary==2.9.13
+langchain==1.5.2
+langchain-google-genai==4.5.3
 ```
-python-dotenv
-neon-api
-psycopg2-binary
-langchain
-langgraph
-langchain-google-genai
-```
-
-<Admonition type="note">
-`neon-api` is the [Python wrapper for Neon's API](https://github.com/neondatabase/neon-api-python).
-</Admonition>
 
 Install these libraries using pip:
 
-```bash
+```bash filename="Terminal"
 pip install -r requirements.txt
 ```
 
-### Configure API keys in `.env`
+<Admonition type="note" title="Version pinning">
+This guide is tested with the versions above. LangChain and LangGraph change quickly, so check the [LangChain changelog](https://github.com/langchain-ai/langchain/releases) and the [LangGraph changelog](https://github.com/langchain-ai/langgraph/releases) before upgrading.
+</Admonition>
 
-For secure API key management, create a `.env` file in your project directory and add your API keys as environment variables:
+### Create a Neon project
 
-```env
-GOOGLE_API_KEY=YOUR_GOOGLE_API
-NEON_API_KEY=YOUR_NEON_API_KEY
+You'll need a Neon project with AI Gateway enabled to run the agent. In your `langgraph-neon-example` directory, run `neon link` to create the project and link the directory to it:
+
+```bash filename="Terminal"
+neon link
 ```
 
-**Replace the placeholders** `YOUR_GOOGLE_API_KEY` and `YOUR_NEON_API_KEY` with the actual API keys you obtained in the [Prerequisites](#prerequisites) section.
+Follow the prompts:
 
-<Admonition type="note">
-    Add `.env` to your `.gitignore` file if you are using Git for version control. This prevents your API keys from being inadvertently exposed in your code repository.
-</Admonition>
+1. **Organization**: Select your Neon organization.
+2. **Project**: Choose **Create new project** and name it `langgraph-neon`.
+3. **Region**: Choose **AWS US East (Ohio)** (`aws-us-east-2`), **AWS US East (N. Virginia)** (`aws-us-east-1`), **AWS Europe (Frankfurt)** (`aws-eu-central-1`), or **AWS Asia Pacific (Singapore)** (`aws-ap-southeast-1`). This guide uses US East (Ohio). The AI Gateway is currently available in these regions.
+4. **Setup as code**: Accept **Manage this project's Neon setup as code**, then select **AI Gateway**. Postgres is always included.
+
+The `neon link` command creates a `.env.local` file in your project root with `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN`. You'll use these variables in your agent code to connect to the database and the AI Gateway.
 
 ### Create the `main.py` script
 
-Create the `main.py` script that defines the LangGraph agent and its interactions with Neon.
+Create the `main.py` script that defines the LangGraph agent and its tools. The example asks the agent to create a `users` table, insert 10 sample records, and print them as a markdown table, all in the database your linked project already has.
 
-```python
+```python filename="main.py"
 import os
 
 import psycopg2
 from dotenv import load_dotenv
+from langchain.agents import create_agent
+from langchain_core.messages import SystemMessage
 from langchain_core.tools import tool
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.messages import SystemMessage
-from langgraph.prebuilt import create_react_agent
-from neon_api import NeonAPI
 from psycopg2.extras import RealDictCursor
 
-load_dotenv()
+load_dotenv(".env.local")
 
-neon_client = NeonAPI(
-    api_key=os.environ["NEON_API_KEY"],
-)
+DATABASE_URL = os.environ["DATABASE_URL"]
 
 
-@tool
-def create_database(project_name: str) -> str:
-    """
-    Creates a new Neon project. (this takes less than 500ms)
-    Args:
-        project_name: Name of the project to create
-    Returns:
-        the connection URI for the new project
-    """
-    try:
-        project = neon_client.project_create(project={"name": project_name}).project
-        connection_uri = neon_client.connection_uri(
-            project_id=project.id, database_name="neondb", role_name="neondb_owner"
-        ).uri
-
-        return f"Project/database created, connection URI: {connection_uri}"
-    except Exception as e:
-        return f"Failed to create project: {str(e)}"
+def run_sql(query: str):
+    """Run a SQL statement and return its rows, if any. Roll back on failure."""
+    with psycopg2.connect(DATABASE_URL) as conn:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute(query)
+            if cur.description is None:
+                return None
+            return cur.fetchall()
 
 
 @tool
-def run_sql_query(connection_uri: str, query: str) -> str:
-    """
-    Runs an SQL query in the Neon database.
-    Args:
-        connection_uri: The connection URI for the Neon database
-        query: The SQL query to execute
-    Returns:
-        the result of the SQL query
-    """
-    conn = psycopg2.connect(connection_uri)
-    cur = conn.cursor(cursor_factory=RealDictCursor)
+def list_tables() -> str:
+    """Lists the tables in the public schema of the Neon database."""
     try:
-        cur.execute(query)
-        conn.commit()
-        try:
-            records = cur.fetchall()
-            return f"Query result: {records}"
-        except psycopg2.ProgrammingError:
-            return f"Query executed successfully"
+        rows = run_sql(
+            "SELECT table_name FROM information_schema.tables "
+            "WHERE table_schema = 'public' ORDER BY table_name;"
+        )
+        return f"Tables: {[row['table_name'] for row in rows]}"
     except Exception as e:
-        conn.rollback()
+        return f"Failed to list tables: {str(e)}"
+
+
+@tool
+def execute_sql(query: str) -> str:
+    """Runs a SQL statement (DDL or DML) in the Neon database.
+    Args:
+        query: The SQL statement to execute
+    Returns:
+        a confirmation message, or the rows returned by the statement
+    """
+    try:
+        rows = run_sql(query)
+        if rows is None:
+            return "Statement executed successfully"
+        return f"Query result: {rows}"
+    except Exception as e:
         return f"Failed to execute SQL query: {str(e)}"
-    finally:
-        cur.close()
-        conn.close()
 
 
-available_tools = [create_database, run_sql_query]
+available_tools = [list_tables, execute_sql]
 
 system_prompt = SystemMessage(
-    f"You are a helpful AI assistant. You will be assisting users with all of your available tools. You can help users by using the following tools: {', '.join([f"\n{tool.name}: {tool.description}" for tool in available_tools])}."
+    "You are a helpful AI assistant with access to a Neon Postgres database. "
+    "Use the available tools to inspect and change the database. "
+    "Run one SQL statement per call and check the result before continuing."
 )
 
-model = ChatGoogleGenerativeAI(model="gemini-3.5-flash")
-agent_graph = create_react_agent(
+model = ChatGoogleGenerativeAI(
+    model="gemini-3-8-flash",
+    api_key="placeholder",
+    base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/gemini",
+    api_version="v1beta",
+    client_args={
+        "headers": {"Authorization": f"Bearer {os.environ['NEON_AI_GATEWAY_TOKEN']}"}
+    },
+)
+agent_graph = create_agent(
     model=model,
     tools=available_tools,
-    prompt=system_prompt,
+    system_prompt=system_prompt,
 )
 
 inputs = {
     "messages": [
         (
             "user",
-            "Create a new Neon project called langgraph and create a table named users. Add 10 sample records to the table. Then print the records as a markdown table.",
+            "Create a table named users with id, name, and email columns. "
+            "Add 10 sample records to it. Then print the records as a markdown table.",
         )
     ]
 }
@@ -209,135 +210,25 @@ result = agent_graph.invoke(inputs)
 
 print("Step by Step execution : ")
 for message in result["messages"]:
-    print(message.pretty_repr())
+    if message.type == "human":
+        print(f"\n[User]\n{message.text}\n")
+    elif message.type == "ai":
+        if message.text:
+            print(f"[Assistant]\n{message.text}\n")
+        for call in message.tool_calls:
+            print(f"[Tool call] {call['name']}({call['args']})\n")
+    elif message.type == "tool":
+        print(f"[Tool result] {message.name}: {message.content}\n")
 ```
 
-Here's what each part of the code does.
+The script does the following:
 
-#### Import necessary libraries
-
-```python
-import os
-
-import psycopg2
-from dotenv import load_dotenv
-from langchain_core.tools import tool
-from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.messages import SystemMessage
-from langgraph.prebuilt import create_react_agent
-from neon_api import NeonAPI
-from psycopg2.extras import RealDictCursor
-
-load_dotenv()
-
-neon_client = NeonAPI(
-    api_key=os.environ["NEON_API_KEY"],
-)
-```
-
-This section imports all the required Python libraries such as `os`, `psycopg2`, `dotenv`, and LangChain modules. These libraries handle the Neon API, environment variables, and LangGraph agents.
-
-#### Define `create_database` tool
-
-```python
-@tool
-def create_database(project_name: str) -> str:
-    """
-    Creates a new Neon project. (this takes less than 500ms)
-    Args:
-        project_name: Name of the project to create
-    Returns:
-        the connection URI for the new project
-    """
-    try:
-        project = neon_client.project_create(project={"name": project_name}).project
-        connection_uri = neon_client.connection_uri(
-            project_id=project.id, database_name="neondb", role_name="neondb_owner"
-        ).uri
-
-        return f"Project/database created, connection URI: {connection_uri}"
-    except Exception as e:
-        return f"Failed to create project: {str(e)}"
-```
-
-This Python function, decorated with LangChain's `@tool`, allows LangGraph agents to create a Neon project and retrieve its connection URI. It takes a `project_name` as input and uses `neon_client` to interact with the Neon API. If the project is created successfully, the function returns the connection URI; otherwise, it returns an error message.
-
-#### Define `run_sql_query` tool
-
-```python
-@tool
-def run_sql_query(connection_uri: str, query: str) -> str:
-    """
-    Runs an SQL query in the Neon database.
-    Args:
-        connection_uri: The connection URI for the Neon database
-        query: The SQL query to execute
-    Returns:
-        the result of the SQL query
-    """
-    conn = psycopg2.connect(connection_uri)
-    cur = conn.cursor(cursor_factory=RealDictCursor)
-    try:
-        cur.execute(query)
-        conn.commit()
-        try:
-            records = cur.fetchall()
-            return f"Query result: {records}"
-        except psycopg2.ProgrammingError:
-            return f"Query executed successfully"
-    except Exception as e:
-        conn.rollback()
-        return f"Failed to execute SQL query: {str(e)}"
-    finally:
-        cur.close()
-        conn.close()
-```
-
-Similarly, `run_sql_query` decorated with LangChain's `@tool`, executes an SQL query on a Neon database. It takes a `connection_uri` and a `query` as input, connects to the database using `psycopg2`, and runs the query. If the query returns results, they are fetched and returned; otherwise, a success message is provided. In case of an error, the function rolls back the transaction and returns an error message.
-
-#### Define agent setup and graph invocation
-
-```python
-available_tools = [create_database, run_sql_query]
-
-system_prompt = SystemMessage(
-    f"You are a helpful AI assistant. You will be assisting users with all of your available tools. You can help users by using the following tools: {', '.join([f"\n{tool.name}: {tool.description}" for tool in available_tools])}."
-)
-
-model = ChatGoogleGenerativeAI(model="gemini-3.5-flash")
-agent_graph = create_react_agent(
-    model=model,
-    tools=available_tools,
-    prompt=system_prompt,
-)
-
-inputs = {
-    "messages": [
-        (
-            "user",
-            "Create a new Neon project called langgraph and create a table named users. Add 10 sample records to the table. Then print the records as a markdown table.",
-        )
-    ]
-}
-result = agent_graph.invoke(inputs)
-
-print("Step by Step execution : ")
-for message in result["messages"]:
-    print(message.pretty_repr())
-```
-
-This is where the LangGraph agent is set up and invoked:
-
-- `available_tools = [create_database, run_sql_query]`: Creates a list of tools that will be made available to the agent. This list includes the `create_database` and `run_sql_query` functions defined earlier.
-- `system_prompt = SystemMessage(...)`: Defines the system message for the AI agent. This message sets the agent's persona and provides instructions on how to use the available tools. It dynamically lists the tools and their descriptions in the prompt, instructing the agent on its capabilities.
-- `model = ChatGoogleGenerativeAI(model="gemini-3.5-flash")`: Initializes the language model that will power the agent. Here, `ChatGoogleGenerativeAI` is used to specify Google's Gemini `gemini-3.5-flash` model.
-- `agent_graph = create_react_agent(...)`: This line is where the LangGraph agent is created using the `create_react_agent` function.
-  - `model=model`: Specifies the language model (`gemini-3.5-flash`) to be used by the agent for reasoning and generating responses.
-  - `tools=available_tools`: Passes the list of tools (`create_database`, `run_sql_query`) that the agent can use.
-  - `prompt=system_prompt`: Sets the system prompt that defines the agent's behavior and instructions.
-- `inputs = {"messages": [...]}`: Defines the input to the agent. In this case, it's a user message asking the agent to perform a series of database tasks: create a Neon project, create a table named `users`, add 10 sample records, and then print these records as a Markdown table.
-- `result = agent_graph.invoke(inputs)`: Invokes the LangGraph agent with the specified input. This starts the agent's execution, processing the user's request and orchestrating the use of tools to fulfill the task. The `invoke` method runs the agent and returns the final state, which includes the conversation history and the outcomes of the agent's actions.
-- `for message in result["messages"]: print(message.pretty_repr())`: Iterates through the messages in the `result["messages"]` list, which contains the history of the agent's conversation and actions. `message.pretty_repr()` is used to print each message in a human-readable format, showing the step-by-step execution of the agent's thought process and actions.
+- `load_dotenv(".env.local")` loads the variables `neon link` wrote: `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN`. `RealDictCursor` returns each row as a dictionary, which is easier for the model to read than a tuple.
+- `run_sql()` is shared by both tools. It opens a connection, runs one statement, and commits when the `with` block exits. `cur.description` is `None` for statements that return no rows, such as `CREATE TABLE` or `INSERT`, so the helper returns `None` instead of trying to fetch rows. If the statement fails, the context manager rolls back.
+- `list_tables` and `execute_sql` are LangChain tools. The `@tool` decorator turns each function and its docstring into a tool the model can call, and that docstring is the description the model reads. `list_tables` gives the agent a discovery step before it writes anything, and `execute_sql` runs both DDL and DML. Both tools return errors as text instead of raising, so the agent can read the error and fix its SQL on the next step.
+- `ChatGoogleGenerativeAI` points `base_url` at your branch's [Gemini endpoint](/docs/ai-gateway/gemini) and passes `NEON_AI_GATEWAY_TOKEN` in the `Authorization` header. The `api_key` value is a placeholder because the gateway reads the bearer token instead.
+- `create_agent(model, tools, system_prompt)` builds the graph. The system prompt sets the agent's operational rules: inspect the database, run one statement per call, and check the result before continuing.
+- `agent_graph.invoke(inputs)` runs the agent and returns the final state, including the full message history. The loop prints that history one message at a time: your request, each tool call and its result, then the final answer. Printing `message.text` for AI messages shows the markdown as written, instead of the raw content blocks Gemini returns.
 
 #### Visualize the agent's graph (optional)
 
@@ -354,14 +245,14 @@ The graph shows the agent's cyclical workflow. Its components are:
 
 - **`__start__` node:** The entry point of the graph. Execution begins here when a task starts.
 
-- **`agent` node:** This node represents the core reasoning component of the agent, powered by the Gemini model.
-  - **Decision point:** The `agent` node is responsible for processing user input and deciding the next course of action. It determines whether to:
-    - **Engage tools:** If the task requires database operations (like creating a project or running SQL queries), the agent decides to use the available tools. This is represented by the dotted line leading to the `tools` node.
-    - **Respond directly:** If the agent can directly answer the user or has completed the task without needing further tool use, it can proceed to the `__end__` node. This is represented by the dotted line leading directly to the `__end__` node.
+- **`model` node:** This node represents the core reasoning component of the agent, powered by the Gemini model.
+  - **Decision point:** The `model` node is responsible for processing user input and deciding the next course of action. It determines whether to:
+    - **Engage tools:** If the task requires database operations (like listing tables or running SQL), the model decides to use the available tools. This is represented by the dotted line leading to the `tools` node.
+    - **Respond directly:** If the model can directly answer the user or has completed the task without needing further tool use, it can proceed to the `__end__` node. This is represented by the dotted line leading directly to the `__end__` node.
 
-- **`tools` node:** This node is activated when the `agent` node decides to use a tool.
-  - **Tool execution:** Within the `tools` node, the appropriate tool (either `create_database` or `run_sql_query` in this example) is executed based on the agent's decision.
-  - **Feedback loop:** After executing the tool and obtaining results, the workflow loops back to the `agent` node (solid line). This allows the agent to process the tool's output, reason further, and decide on the next step based on the new information. This loop is the core of the ReAct (Reason and Act) pattern.
+- **`tools` node:** This node is activated when the `model` node decides to use a tool. It lists the tools the model can call: `list_tables` and `execute_sql`.
+  - **Tool execution:** Within the `tools` node, the appropriate tool is executed based on the model's decision.
+  - **Feedback loop:** After executing the tool and obtaining results, the workflow loops back to the `model` node (solid line). This allows the model to process the tool's output, reason further, and decide on the next step based on the new information. This loop is the core of the ReAct (Reason and Act) pattern.
 
 - **`__end__` node:** The termination point of the graph. Reaching it means the agent has completed its task.
 
@@ -369,93 +260,67 @@ The graph shows the agent's cyclical workflow. Its components are:
 
 You can now run the `main.py` script to execute the LangGraph agent. Run the following command in your terminal:
 
-```bash
+```bash filename="Terminal"
 python main.py
 ```
 
-The agent will then create a new Neon project, create a table named `users`, insert 10 sample records, and print the records as a markdown table.
+The agent checks the database, creates the `users` table, inserts 10 sample records, reads them back, and prints them as a markdown table.
 
-Here's the entire conversation log showing the step-by-step execution of the agent:
+Here's the log:
 
 ```text shouldWrap
 Step by Step execution :
-================================ Human Message =================================
 
-Create a new Neon project called langgraph and create a table named users. Add 10 sample records to the table. Then print the records as a markdown table.
-================================== Ai Message ==================================
+[User]
+Create a table named users with id, name, and email columns. Add 10 sample records to it. Then print the records as a markdown table.
 
-I can create a Neon project and a table named users, and add 10 sample records to the table. However, I cannot automatically print the records as a markdown table. I will need to run a query to fetch the records first, and then you can format them as a markdown table.
+[Tool call] list_tables({})
 
-First, I will create the project:
-Tool Calls:
-  create_database (b9e5d9f7-5b8c-40f0-af6c-7ec095ba2da9)
- Call ID: b9e5d9f7-5b8c-40f0-af6c-7ec095ba2da9
-  Args:
-    project_name: langgraph
-================================= Tool Message =================================
-Name: create_database
+[Tool result] list_tables: Tables: []
 
-Project/database created, connection URI: postgresql://neondb_owner:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-================================== Ai Message ==================================
+[Tool call] execute_sql({'query': 'CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL
+);'})
 
-OK. I've created the project and the connection URI is postgresql://neondb_owner:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require. Now, I will create the table and add the records.
-Tool Calls:
-  run_sql_query (c3346333-b024-4fc5-99ba-d745e0108bb8)
- Call ID: c3346333-b024-4fc5-99ba-d745e0108bb8
-  Args:
-    connection_uri: postgresql://neondb_owner:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-    query: CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(255), email VARCHAR(255));
-================================= Tool Message =================================
-Name: run_sql_query
+[Tool result] execute_sql: Statement executed successfully
 
-Query executed successfully
-================================== Ai Message ==================================
-Tool Calls:
-  run_sql_query (4be2ae12-adfe-45ed-bba3-d321073902ef)
- Call ID: 4be2ae12-adfe-45ed-bba3-d321073902ef
-  Args:
-    connection_uri: postgresql://neondb_owner:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-    query: INSERT INTO users (id, name, email) VALUES (1, 'John Doe', 'john.doe@example.com'), (2, 'Jane Smith', 'jane.smith@example.com'), (3, 'Robert Jones', 'robert.jones@example.com'), (4, 'Emily Brown', 'emily.brown@example.com'), (5, 'Michael Davis', 'michael.davis@example.com'), (6, 'Jessica Wilson', 'jessica.wilson@example.com'), (7, 'Christopher Garcia', 'christopher.garcia@example.com'), (8, 'Ashley Rodriguez', 'ashley.rodriguez@example.com'), (9, 'Matthew Williams', 'matthew.williams@example.com'), (10, 'Brittany Miller', 'brittany.miller@example.com');
-================================= Tool Message =================================
-Name: run_sql_query
+[Tool call] execute_sql({'query': 'SELECT COUNT(*) FROM users;'})
 
-Query executed successfully
-================================== Ai Message ==================================
-Tool Calls:
-  run_sql_query (f6484943-0dcc-4059-b794-2dc83ae31b1a)
- Call ID: f6484943-0dcc-4059-b794-2dc83ae31b1a
-  Args:
-    connection_uri: postgresql://neondb_owner:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-    query: SELECT * FROM users;
-================================= Tool Message =================================
-Name: run_sql_query
+[Tool result] execute_sql: Query result: [RealDictRow({'count': 0})]
 
-Query result: [RealDictRow({'id': 1, 'name': 'John Doe', 'email': 'john.doe@example.com'}), RealDictRow({'id': 2, 'name': 'Jane Smith', 'email': 'jane.smith@example.com'}), RealDictRow({'id': 3, 'name': 'Robert Jones', 'email': 'robert.jones@example.com'}), RealDictRow({'id': 4, 'name': 'Emily Brown', 'email': 'emily.brown@example.com'}), RealDictRow({'id': 5, 'name': 'Michael Davis', 'email': 'michael.davis@example.com'}), RealDictRow({'id': 6, 'name': 'Jessica Wilson', 'email': 'jessica.wilson@example.com'}), RealDictRow({'id': 7, 'name': 'Christopher Garcia', 'email': 'christopher.garcia@example.com'}), RealDictRow({'id': 8, 'name': 'Ashley Rodriguez', 'email': 'ashley.rodriguez@example.com'}), RealDictRow({'id': 9, 'name': 'Matthew Williams', 'email': 'matthew.williams@example.com'}), RealDictRow({'id': 10, 'name': 'Brittany Miller', 'email': 'brittany.miller@example.com'})]
-================================== Ai Message ==================================
+[Tool call] execute_sql({'query': "INSERT INTO users (name, email) VALUES ..."})
 
-| id | name               | email                        |
-| -- | ------------------ | ---------------------------- |
-| 1  | John Doe           | john.doe@example.com         |
-| 2  | Jane Smith          | jane.smith@example.com        |
-| 3  | Robert Jones        | robert.jones@example.com       |
-| 4  | Emily Brown         | emily.brown@example.com        |
-| 5  | Michael Davis       | michael.davis@example.com      |
-| 6  | Jessica Wilson      | jessica.wilson@example.com     |
-| 7  | Christopher Garcia  | christopher.garcia@example.com |
-| 8  | Ashley Rodriguez    | ashley.rodriguez@example.com   |
-| 9  | Matthew Williams    | matthew.williams@example.com   |
-| 10 | Brittany Miller     | brittany.miller@example.com    |
+[Tool result] execute_sql: Statement executed successfully
+
+[Tool call] execute_sql({'query': 'SELECT id, name, email FROM users ORDER BY id;'})
+
+[Tool result] execute_sql: Query result: [RealDictRow({'id': 1, 'name': 'Alice Smith'}), ...]
+
+[Assistant]
+The `users` table has been created and populated with 10 sample records.
+
+### `users`
+
+| id | name | email |
+|---|---|---|
+| 1 | Alice Smith | alice.smith@example.com |
+| 2 | Bob Jones | bob.jones@example.com |
+... other records ...
 ```
 
-From a single user input, the agent orchestrates multiple tools to create a Neon project, provision a database, create a table, insert records, and query the records. The agent finally formats the query results as a markdown table as requested.
+Each tool result goes back to the model before it picks the next step.
 
 ### Verify the agent's actions
 
-You can confirm the task completed by checking the [Neon Console](https://console.neon.tech/). The `langgraph` project should have been created, and the `users` table should contain 10 sample records.
+You can confirm the task completed by checking the [Neon Console](https://console.neon.tech/). Open the `langgraph-neon` project you created with `neon link`, go to **Tables**, and verify that the `users` table contains 10 sample records. You can also query it from the CLI:
 
-![Output in Neon console](/docs/guides/langgraph-neon-console.png)
+```bash filename="Terminal"
+neon psql -- -c "SELECT * FROM users;"
+```
 
-You have built and run a LangGraph agent that uses tools (the Neon API here) to perform actions based on user input. You can extend this example into more complex agents and workflows.
+You have built and run a LangGraph agent that uses tools against your Neon database to perform actions based on user input. You can extend this example into more complex agents and workflows.
 
 You can find the source code for the application described in this guide on GitHub.
 
@@ -465,7 +330,7 @@ You can find the source code for the application described in this guide on GitH
 
 ## Conclusion
 
-You built a LangGraph agent that creates a Neon project and runs SQL against it from natural language commands, using LangGraph's [nodes](https://langchain-ai.github.io/langgraph/concepts/low_level/#nodes) and [edges](https://langchain-ai.github.io/langgraph/concepts/low_level/#edges).
+You built a LangGraph agent that inspects your Neon database and runs SQL against it from natural language commands, using LangGraph's [nodes](https://langchain-ai.github.io/langgraph/concepts/low_level/#nodes) and [edges](https://langchain-ai.github.io/langgraph/concepts/low_level/#edges).
 
 To go further, look at these LangGraph features:
 
@@ -473,16 +338,14 @@ To go further, look at these LangGraph features:
 - [Command](https://langchain-ai.github.io/langgraph/how-tos/command) objects control workflow and state updates from within nodes.
 - [Streaming](https://langchain-ai.github.io/langgraph/concepts/streaming) returns outputs and token-by-token updates during execution.
 - The [recursion limit](https://langchain-ai.github.io/langgraph/concepts/low_level/#recursion-limit) caps the execution depth of complex workflows.
-- [Human-in-the-loop](https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop) workflows use the `interrupt` function and `Command` objects to add human review. Consider adding it to the `run_sql_query` tool for `DELETE` and `UPDATE` operations.
+- [Human-in-the-loop](https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop) workflows use the `interrupt` function and `Command` objects to add human review. Consider adding it to the `execute_sql` tool for `DELETE` and `UPDATE` operations.
 
 ## Resources
 
 - [LangGraph GitHub](https://github.com/langchain-ai/langgraph)
-- [LangGraph documentation](https://python.langchain.com/docs/langgraph)
-- [LangGraph conceptual guide](https://langchain-ai.github.io/langgraph/concepts)
-- [LangGraph glossary](https://langchain-ai.github.io/langgraph/concepts/low_level/#langgraph-glossary)
+- [LangGraph documentation](https://docs.langchain.com/oss/python/langgraph/overview)
+- [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api#langgraph-glossary)
 - [Neon documentation](/docs)
-- [Neon API reference](/docs/reference/api)
-- [Neon API keys](/docs/manage/api-keys#creating-api-keys)
+- [Neon AI Gateway](/docs/ai-gateway/overview)
 
 <NeedHelp/>

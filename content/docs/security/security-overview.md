@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/security/security
   - /docs/security
-updatedOn: '2026-11-11T14:12:13.720Z'
+updatedOn: '2026-12-03T10:34:20.945Z'
 ---
 
 Neon secures the platform your data runs on. You decide who can reach your account, your projects, and your data. This page walks through the controls you have at each layer and links to the page that sets each one up.

@@ -17,12 +17,10 @@ authors:
   - carlota-soto
 cover:
   image: "https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/cover.jpg"
-  alt: null
+  alt: 'RagRabbit logo card connected to an AI sparkle icon, a database icon and an LLM.txt file on a blue and purple background'
 isFeatured: true
 seo:
-  title: >-
-    Building RagRabbit, An Open Source RAG Search with Postgres as the Vector
-    Store - Neon
+  title: 'RagRabbit: Open Source RAG Search with Postgres - Neon'
   description: >-
     RagRabbit crawls your site, outputs LLM.txt and LLM-full.txt, generates
     pgVector embeddings, and serves doc chunks via MCP. Built on Neon.
@@ -37,7 +35,7 @@ seo:
   image: "https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/social.jpg"
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/neon-ragrabbit-1024x576-ec2fe2ab.jpg)
+![RagRabbit logo linked to icons for AI, a database and an LLM.txt file, illustrating the open source RAG search stack](https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/neon-ragrabbit-1024x576-ec2fe2ab.jpg)
 
 <blockquote>
 <p><strong>“When I started RagRabbit, I did testing on vector databases, but I didn’t see a real advantage. Postgres with Pgvector covers everything I need, and it’s very performant for the number of rows I handle”</strong> (Marco D’Alia, Software Architect behind <a href="https://github.com/madarco/ragrabbit">RagRabbit</a>)</p>
@@ -125,6 +123,6 @@ RAGrabbit is built to deploy with a single click. Choose Vercel, connect to a Ne
 <p><strong>“Being able to scale to zero is important for an open-source tool. Neon automatically handles that, so the cost stays low when there’s little traffic, but it can scale up if usage spikes”</strong> (Marco D’Alia, Software Architect behind <a href="https://github.com/madarco/ragrabbit">RagRabbit</a>)</p>
 </blockquote>
 
-If you’re ready to experiment building your own RAG project, [get started with Neon’s Free Plan](https://neon.tech/) and see how smoothly serverless Postgres can fit into your stack.
+If you’re ready to experiment building your own RAG project, [get started with Neon’s Free Plan](https://neon.com/) and see how smoothly serverless Postgres can fit into your stack.
 
 Don’t forget to follow [Marco](https://twitter.com/madarco) on X to stay up to date with RagRabbit’s latest features and other fun projects he’s working on!

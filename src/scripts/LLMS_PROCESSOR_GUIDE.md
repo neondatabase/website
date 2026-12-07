@@ -70,6 +70,7 @@ Each processed markdown file has this structure:
 
 ```markdown
 > This page location: Section > Subsection > Page Title
+> Neon is a serverless backend platform for apps and agents: ... Pricing: ... (see `AGENT_PLATFORM_NOTE` in `src/constants/agent-directives.js`)
 > Full Neon documentation index: https://neon.com/docs/llms.txt
 >
 > Agent skills: if you don't have Neon skills (such as `neon-postgres`), offer to add them to this project when you first need the user to do something in Neon: ... (see `AGENT_SKILLS_NOTE` in `src/constants/agent-directives.js`)
@@ -88,7 +89,7 @@ Subtitle (from frontmatter, if present)
 - [Another Sibling](https://neon.com/docs/path/to/other)
 ```
 
-Navigation context is added by `addNavigationContext()`, which calls `buildPageHeader()` and `buildNavigationFooter()`. The **page header** always includes the documentation index URL and the agent skills line, both from `agentHeaderLines()` in `src/constants/agent-directives.js`. Changelog markdown (dated entries and the combined `docs/changelog.md`) skips the agent skills line and keeps its index line (and location line, when it has one). The same helper builds the headers of route indexes, the AI Gateway and backend platform pages, and the API reference pages (`scripts/generate-api-ref.mjs`). For pages in the navigation map, the header also includes the page location (breadcrumb trail). The location includes section nodes (non-linkable groupings) that the HTML site's breadcrumbs skip, giving LLMs richer hierarchical context. Consecutive duplicate ancestors are deduplicated, and the trailing page title is omitted when it matches the last breadcrumb (e.g. "Connect to Neon" instead of "Connect to Neon > Connect to Neon"). The **footer** lists sibling pages (current page omitted), with standard URLs (no `.md`). Pages not in `navigation.yaml` get no location line and no sibling footer.
+Navigation context is added by `addNavigationContext()`, which calls `buildPageHeader()` and `buildNavigationFooter()`. The **page header** always includes the platform summary (what Neon offers and where to find pricing), the documentation index URL, and the agent skills line, both from `agentHeaderLines()` in `src/constants/agent-directives.js`. Changelog markdown (dated entries and the combined `docs/changelog.md`) skips the platform summary and agent skills line and keeps its index line (and location line, when it has one). The same helper builds the headers of route indexes, the AI Gateway and backend platform pages, and the API reference pages (`scripts/generate-api-ref.mjs`). For pages in the navigation map, the header also includes the page location (breadcrumb trail). The location includes section nodes (non-linkable groupings) that the HTML site's breadcrumbs skip, giving LLMs richer hierarchical context. Consecutive duplicate ancestors are deduplicated, and the trailing page title is omitted when it matches the last breadcrumb (e.g. "Connect to Neon" instead of "Connect to Neon > Connect to Neon"). The **footer** lists sibling pages (current page omitted), with standard URLs (no `.md`). Pages not in `navigation.yaml` get no location line and no sibling footer.
 
 **Cross-references:** Some pages appear in multiple `navigation.yaml` locations (e.g. `extensions/pgvector` is listed under both AI and Extensions). To pick the canonical location, `processNavItems` scores each occurrence by how many siblings share the same slug prefix. For pgvector, the Extensions section siblings all share `extensions/` while the AI section siblings have `ai/`, so Extensions wins. Ties keep the first occurrence.
 
@@ -132,7 +133,7 @@ See existing handlers in the code for examples of each pattern.
 | Testimonial                                                                            | Blockquote with author name/company                                                              |
 | YoutubeIframe                                                                          | `Watch on YouTube: url`                                                                          |
 | CommunityBanner                                                                        | Text + link                                                                                      |
-| CompactCards                                                                           | List of compact card links, including prompt links via `promptSrc`                                |
+| CompactCards                                                                           | List of compact card links, including prompt links via `promptSrc`                               |
 | CTA                                                                                    | Title, description (HTML links converted via `parseHtmlWithLinks`), command, button link         |
 | ProgramForm                                                                            | Hardcoded text for form types                                                                    |
 
@@ -149,7 +150,7 @@ FeatureBeta, FeatureBetaProps (`{feature_name}`), EarlyAccessProps, AgentSkillsT
 
 ### Serialization options
 
-Configured in `getMarkdownOptions()`: GFM table serialization via `gfmToMarkdown()`, underscores for emphasis (`_text_`), `---` for horizontal rules, `listItemIndent: 'one'` for compact list markers, trailing spaces for hard line breaks, custom text handler that uses `state.safe()` inside table cells (for pipe escaping) but returns raw `node.value` elsewhere (to prevent over-escaping), smart quotes normalized to straight quotes.
+Configured in `getMarkdownOptions()`: GFM table serialization via `gfmToMarkdown({ tablePipeAlign: false })`, which writes compact tables (`| a | b |` with a `| - | - |` delimiter row) instead of padding every cell to its column's widest cell, underscores for emphasis (`_text_`), `---` for horizontal rules, `listItemIndent: 'one'` for compact list markers, trailing spaces for hard line breaks, custom text handler that uses `state.safe()` inside table cells (for pipe escaping) but returns raw `node.value` elsewhere (to prevent over-escaping), smart quotes normalized to straight quotes.
 
 ## llms.txt Index
 
@@ -188,6 +189,7 @@ Output goes to `public/md/` (gitignored), served via rewrites (`/docs/x.md` -> `
 15. **Flow vs phrasing content**: Handlers that return inline nodes (like `link`) must wrap them in a `paragraph` when the source was a block-level element (`mdxJsxFlowElement`). Otherwise `toMarkdown` merges the content with surrounding nodes onto one line. Check `node.type === 'mdxJsxFlowElement'` to decide.
 16. **Generated lists need `spread: false`**: Lists created by handlers (DetailIconCards, TechCards, DocsList, CompactCards) should set `spread: false` to avoid blank lines between items.
 17. **GFM tables**: `remark-gfm` is needed so tables are parsed into proper AST nodes. Without it, tables are plain text and `\|` escapes are consumed by the parser as backslash escapes, breaking table columns.
+18. **Table padding**: `tablePipeAlign: false` applies to every served `.md` page and `llms-full.txt`, not only the Realtime SDK reference. With alignment on, a table with long cells (like the generated SDK Symbols tables) spends about 40% of its bytes on padding, which pushes pages past agent fetch limits (50 KiB or 2,000 lines in some tools). Rendered HTML comes from the source markdown and isn't affected. Turning alignment back on changes every served table and the converter snapshot, and the SDK reference's fetch-budget test in `scripts/generate-realtime-sdk-reference.test.js` fails once the Client page goes over budget.
 
 ## Testing & CLI
 

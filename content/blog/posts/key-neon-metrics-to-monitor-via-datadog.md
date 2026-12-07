@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/key-neon-metrics-to-monitor-via-datadog/cover.jpg
-  alt: null
+  alt: 'Neon Dashboard with cache, connection and replication delay charts under a Datadog magnifying glass'
 isFeatured: false
 seo:
   title: Monitor These Key Neon Metrics Via Datadog - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/key-neon-metrics-to-monitor-via-datadog/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/key-neon-metrics-to-monitor-via-datadog/neon-datadog-1-1-1024x576-65f8afac.jpg)
+![Illustration: Datadog magnifying glass over a Neon Dashboard replication delay chart showing 150,000 bytes, 4 seconds lag](https://cdn.neonapi.io/public/images/pages/blog/key-neon-metrics-to-monitor-via-datadog/neon-datadog-1-1-1024x576-65f8afac.jpg)
 
 We keep working on improving observability for Neon users. A first big step came with the launch of our [monitoring dashboard](https://neon.com/docs/introduction/monitoring-page), and to continue checking boxes, [we’re now launching an integration with Datadog](https://neon.com/docs/guides/datadog) so you can track essential metrics from your Neon databases directly in the Datadog platform.
 
@@ -101,6 +101,6 @@ Regularly monitoring a few Postgres statistics can also give you a valuable view
 
 To make it super easy for you to get started, we’ve put together a [JSON config file](https://neon.com/docs/guides/datadog#dashboard-json) that you can import into Datadog to get a few Neon metrics into a dashboard right away.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/key-neon-metrics-to-monitor-via-datadog/ad4nxftvdxmmt-tr9antbou8w8tvovbmpbklplmbngwuwekcwbygiptmho9yhy9tg4x7ceuk6mihkz988ksd2flosjl48vucxxjpbmqpazx-5vm8jzjy3j5lklfbxq18eue3g16op26w0rabntluukponevcng-780f092c.png)
+![Datadog Sample Neon Dashboard with CPU, RAM, connections, deadlocks, database size and changed rows charts](https://cdn.neonapi.io/public/images/pages/blog/key-neon-metrics-to-monitor-via-datadog/ad4nxftvdxmmt-tr9antbou8w8tvovbmpbklplmbngwuwekcwbygiptmho9yhy9tg4x7ceuk6mihkz988ksd2flosjl48vucxxjpbmqpazx-5vm8jzjy3j5lklfbxq18eue3g16op26w0rabntluukponevcng-780f092c.png)
 
 Follow the instructions [in our docs](https://neon.com/docs/guides/datadog#import-the-neon-dashboard) to import the dashboard and to get all the details about the Datadog integration. If you have any questions, reach out to us ([we’re on Discord](https://neon.com/discord)).

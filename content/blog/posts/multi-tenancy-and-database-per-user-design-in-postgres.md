@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/cover.jpg
-  alt: null
+  alt: 'Three users connected through one application to three separate databases'
 isFeatured: false
 seo:
   title: Multi-tenancy and Database-per-User Design in Postgres - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/neon-multitenancy-1-1024x576-d55b1922.jpg)
+![Illustration of three users sharing one application, each connected to their own database](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/neon-multitenancy-1-1024x576-d55b1922.jpg)
 
 Many Neon users aren’t just storing their own information, but host data on behalf of many clients or customers, commonly called _tenants._ Over the decades, approaches to these _multi-tenant_ data architectures have evolved in three main directions: shared schema, schema-per-user, and database-per-user.
 
@@ -56,7 +56,7 @@ And yet, when multiple users create data in a given system, it’s structurally 
 
 Database-per-user architectures are perhaps the oldest, and in some sense simplest. They sidestep any possible problem of colocation by keeping each user’s data totally isolated.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/ad4nxf3wcxjsnmxorhbat3pv4mnwf0b04sa-f1yhcledhataxmyyf7mztnuxhcl8qzoyhgcbbbstbq79gaj0fmcipfo-1dxej8qyhczmr4jjtfo2ymqc9x3sgmikexiw3ilfsavshtzubb9il5dgzran1g8vak-ad6f2db1.png)
+![Diagram: database-per-user, where User 1, 2 and 3 each map to their own Database 1, 2 and 3](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/ad4nxf3wcxjsnmxorhbat3pv4mnwf0b04sa-f1yhcledhataxmyyf7mztnuxhcl8qzoyhgcbbbstbq79gaj0fmcipfo-1dxej8qyhczmr4jjtfo2ymqc9x3sgmikexiw3ilfsavshtzubb9il5dgzran1g8vak-ad6f2db1.png)
 
 Typically, this design shifted that complexity rather than reducing it. Discrete databases have traditionally implied discrete application environments as well, and maintenance and especially upgrades have as many targets as you have users. Before the cloud era, database-per-user was easily the most expensive and operationally intensive option. Later on, we’ll discuss how this picture changes with Neon.
 
@@ -64,7 +64,7 @@ Typically, this design shifted that complexity rather than reducing it. Discrete
 
 Schema-per-user architectures evolved as a cheaper version of database-per-user. Instead of isolating users in their own databases (and even potentially their own servers), these use a single database, but create a fresh copy of the system’s schema for each user.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/ad4nxet5vegatcnlr6rzugt76dwqqal4cgok4l5x1flmhmcmjv9ygjg9ctn4iu6xij45wicmzuyn9mwpzw3duvtmdq1fabyoth0hlgahqpncusihxrjcorrpu6isfyc5gdtc4c15iqzpkixpbiodivgoslg-0be5125b.png)
+![Diagram: schema-per-user, where all users share one database containing Schema 1, 2 and 3](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/ad4nxet5vegatcnlr6rzugt76dwqqal4cgok4l5x1flmhmcmjv9ygjg9ctn4iu6xij45wicmzuyn9mwpzw3duvtmdq1fabyoth0hlgahqpncusihxrjcorrpu6isfyc5gdtc4c15iqzpkixpbiodivgoslg-0be5125b.png)
 
 Unfortunately, this doesn’t do much to decrease the operational burden, and introduces some new risks compared to the stricter model. In the age of cloud databases, there’s little reason to recommend this approach.
 
@@ -72,7 +72,7 @@ Unfortunately, this doesn’t do much to decrease the operational burden, and in
 
 Finally, the shared schema strategy puts everyone’s data side-by-side, taking advantage of foreign key constraints and, in more advanced iterations, row-level security, to guarantee data isolation. There are as many shared-schema architectures as there are security models; you can see a few examples [here](https://www.flightcontrol.dev/blog/ultimate-guide-to-multi-tenant-saas-data-modeling).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/ad4nxccypgji6i1hg5i927eedu-qlap4fjdmsfsmkmlzx3p40oicuoq9oznh9be3togzsuqrddhjh1rud7k3yqp1zksqzdcm76aeqptjs7pv9puxoy4hvhat5fjchz0eya6ab5-km0r7ri2mdrowx7xty-g-13c52ece.png)
+![Diagram: shared schema, where all users share one database with a single schema and table](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/ad4nxccypgji6i1hg5i927eedu-qlap4fjdmsfsmkmlzx3p40oicuoq9oznh9be3togzsuqrddhjh1rud7k3yqp1zksqzdcm76aeqptjs7pv9puxoy4hvhat5fjchz0eya6ab5-km0r7ri2mdrowx7xty-g-13c52ece.png)
 
 This design is both cheaper and generally easier to administer than the others; however, the risks of integrity violation are higher, and the consequences of such breaches are greater. Ensuring compliance and enforcing data access restrictions at the schema level can get more complex as the tenant base grows.
 
@@ -90,7 +90,7 @@ Of course, even with 21st century tools, database-per-user still involves some e
 
 Just like there are multiple possible architectures for multi tenant design, the database-per-user option can support multiple kinds of application systems. In fact, deploying a database for each customer begs a single, critical question: **do you deploy one application environment per database as well, or connect all databases to a single application environment**?
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/197-1024x621-b5e1e9fc.jpg)
+![Diagram: isolated environments with an application and db per customer vs a shared environment with one application and three dbs](https://cdn.neonapi.io/public/images/pages/blog/multi-tenancy-and-database-per-user-design-in-postgres/197-1024x621-b5e1e9fc.jpg)
 
 ### Isolated application environments
 

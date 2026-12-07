@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.3.2",
+  "neonctlVersion": "9.13.0",
   "binaries": [
     "neonctl",
     "neon"
@@ -123,8 +123,8 @@
         },
         "spec-url": {
           "type": "string",
-          "describe": "OpenAPI spec URL used by --list and --describe.",
-          "defaultText": "process.env.NEON_API_SPEC_URL ?? DEFAULT_SPEC_URL",
+          "describe": "OpenAPI spec URL used by --list and --describe. Defaults to the released spec on neon.com.",
+          "defaultText": "process.env.NEON_API_SPEC_URL",
           "hidden": true
         }
       },
@@ -288,8 +288,7 @@
         },
         "install": {
           "type": "boolean",
-          "describe": "Install dependencies after scaffolding. In interactive mode this is offered as a prompt; use --no-install to skip without being asked.",
-          "default": true
+          "describe": "Install dependencies after scaffolding. In interactive mode this is offered as a prompt; use --no-install to skip without being asked. Without a terminal, --install or --default installs."
         },
         "link": {
           "type": "boolean",
@@ -348,7 +347,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -655,7 +654,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -686,7 +685,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {},
@@ -713,7 +712,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {},
@@ -733,7 +732,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {},
@@ -766,7 +765,7 @@
                 },
                 "project-id": {
                   "type": "string",
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 },
                 "recursive": {
                   "type": "boolean",
@@ -800,7 +799,7 @@
                 },
                 "project-id": {
                   "type": "string",
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -839,7 +838,7 @@
                 },
                 "project-id": {
                   "type": "string",
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 },
                 "recursive": {
                   "type": "boolean",
@@ -878,7 +877,7 @@
                 },
                 "project-id": {
                   "type": "string",
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -905,7 +904,7 @@
       "options": {
         "create": {
           "type": "boolean",
-          "describe": "Create the named branch if it does not exist, then check it out",
+          "describe": "Create the named branch if it does not exist, then check it out. New branches start from the parent set in neon.ts, else the project's default branch. An existing branch is checked out unchanged.",
           "default": false
         },
         "env": {
@@ -919,7 +918,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {},
@@ -998,7 +997,7 @@
             },
             "file": {
               "type": "string",
-              "describe": "Target dotenv file. Defaults to an existing .env, otherwise .env.local"
+              "describe": "Target dotenv file. Defaults to an existing .env, else an existing .env.local; with neither, .env in a Nuxt app and .env.local otherwise"
             },
             "project-name": {
               "type": "string",
@@ -1078,7 +1077,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1110,7 +1109,7 @@
                 "project-id": {
                   "type": "string",
                   "hidden": true,
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -1138,7 +1137,7 @@
                 "project-id": {
                   "type": "string",
                   "hidden": true,
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -1197,7 +1196,7 @@
                 "project-id": {
                   "type": "string",
                   "hidden": true,
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -1280,6 +1279,11 @@
               "type": "boolean",
               "describe": "Override branch settings that differ from neon.ts without asking",
               "default": false
+            },
+            "wait": {
+              "type": "boolean",
+              "describe": "Wait for Function builds to finish. Use --no-wait to return once each deployment is accepted",
+              "default": true
             },
             "yes": {
               "type": "boolean",
@@ -1399,7 +1403,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         },
         "psql": {
           "type": "boolean",
@@ -1452,7 +1456,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1551,7 +1555,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1562,7 +1566,7 @@
           "options": {
             "add-default-grants": {
               "type": "boolean",
-              "describe": "Grant all permissions on tables in the public schema to authenticated users"
+              "describe": "Grant authenticated users read and write access to public-schema tables, including tables the database owner creates later"
             },
             "auth-provider": {
               "type": "string",
@@ -1735,7 +1739,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1810,12 +1814,17 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         },
         "update-existing": {
           "type": "boolean",
           "describe": "Override branch settings that differ from neon.ts without asking",
           "default": false
+        },
+        "wait": {
+          "type": "boolean",
+          "describe": "Wait for Function builds to finish. Use --no-wait to return once each deployment is accepted",
+          "default": true
         },
         "yes": {
           "type": "boolean",
@@ -1885,7 +1894,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {},
@@ -1912,8 +1921,38 @@
     },
     "docs": {
       "aliases": [],
-      "positionals": [],
-      "options": {},
+      "positionals": [
+        {
+          "name": "query",
+          "describe": "What to search for",
+          "type": "string"
+        }
+      ],
+      "options": {
+        "category": {
+          "type": "array",
+          "describe": "Only return pages in these categories (repeatable)",
+          "choices": [
+            "docs",
+            "api",
+            "postgresql",
+            "guides",
+            "faqs",
+            "blog",
+            "changelog"
+          ]
+        },
+        "limit": {
+          "type": "number",
+          "describe": "Maximum number of results (1-40)",
+          "default": 10
+        },
+        "url": {
+          "type": "string",
+          "describe": "Override the site search URL",
+          "hidden": true
+        }
+      },
       "commands": {
         "search": {
           "name": "search",
@@ -1926,31 +1965,7 @@
               "type": "string"
             }
           ],
-          "options": {
-            "category": {
-              "type": "array",
-              "describe": "Only return pages in these categories (repeatable)",
-              "choices": [
-                "docs",
-                "api",
-                "postgresql",
-                "guides",
-                "faqs",
-                "blog",
-                "changelog"
-              ]
-            },
-            "limit": {
-              "type": "number",
-              "describe": "Maximum number of results (1-40)",
-              "default": 10
-            },
-            "url": {
-              "type": "string",
-              "describe": "Override the site search URL",
-              "hidden": true
-            }
-          },
+          "options": {},
           "commands": {},
           "describe": "Search neon.com: docs, API reference, PostgreSQL tutorial, guides, FAQs, changelog, and blog",
           "examples": [
@@ -1966,7 +1981,13 @@
         }
       },
       "describe": "Search neon.com docs, guides, and more",
-      "usage": "$0 docs <sub-command> [options]"
+      "usage": "$0 docs <query> [options]",
+      "examples": [
+        {
+          "command": "$0 docs \"reset a branch\"",
+          "description": "Same as neon docs search"
+        }
+      ]
     },
     "env": {
       "aliases": [],
@@ -1978,7 +1999,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -1997,7 +2018,11 @@
             },
             "file": {
               "type": "string",
-              "describe": "Target .env file to write, relative to cwd. Defaults to an existing .env, otherwise .env.local, in the project directory (next to .neon, or cwd without one). Only Neon variables are updated; other lines are preserved."
+              "describe": "Target .env file to write, relative to cwd. Defaults to an existing .env, else an existing .env.local, in the project directory (next to .neon, or cwd without one); with neither, .env in a Nuxt app and .env.local otherwise. Only Neon variables are updated; other lines are preserved."
+            },
+            "role-name": {
+              "type": "string",
+              "describe": "Role for DATABASE_URL and DATABASE_URL_UNPOOLED. Defaults to the only role, else neondb_owner, else the only role besides the Data API and Neon Auth roles"
             },
             "service": {
               "type": "array",
@@ -2013,7 +2038,7 @@
           "examples": [
             {
               "command": "$0 env pull",
-              "description": "Write the linked branch's Neon vars into .env.local (or .env if present)"
+              "description": "Write the linked branch's Neon vars into the project's .env or .env.local"
             },
             {
               "command": "$0 env pull --branch preview --file .env.preview",
@@ -2034,6 +2059,10 @@
             {
               "command": "$0 env pull -s functions",
               "description": "Pull NEON_BRANCH_ID and NEON_FUNCTION_HOST_SUFFIX, which functionBaseUrl(\"<slug>\") from @neon/env reads"
+            },
+            {
+              "command": "$0 env pull --role-name app_owner",
+              "description": "Connect DATABASE_URL as app_owner on a branch with several roles"
             }
           ],
           "usage": "$0 env pull [options]"
@@ -2079,7 +2108,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -2279,7 +2308,7 @@
             "project-id": {
               "type": "string",
               "hidden": true,
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "slug": {
               "type": "string",
@@ -2316,7 +2345,7 @@
                 "project-id": {
                   "type": "string",
                   "hidden": true,
-                  "describe": "Project ID"
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
                 }
               },
               "commands": {},
@@ -2448,7 +2477,7 @@
         },
         "config": {
           "type": "boolean",
-          "describe": "Create neon.ts after linking. Use --no-config to skip. Omitted in Custom: you will be asked"
+          "describe": "Create neon.ts after linking: from the branch's services when init links an existing project, otherwise the starter policy. Use --no-config to skip. Omitted in Custom: you will be asked"
         },
         "context-file": {
           "type": "string",
@@ -2466,7 +2495,7 @@
         },
         "mcp-auth": {
           "type": "string",
-          "describe": "MCP authentication. Selects skills and MCP setup. oauth is neon mcp --oauth",
+          "describe": "MCP authentication. Selects skills and MCP setup. oauth is neon mcp --oauth. api-key mints a key, which needs neon login or a personal API key: with an organization or project-scoped key and no Neon MCP key already configured, init skips MCP and exits 1. Omit it to fall back to oauth when no key can be minted",
           "choices": [
             "oauth",
             "api-key"
@@ -2532,7 +2561,7 @@
         },
         "yes": {
           "type": "boolean",
-          "describe": "Skip prompts. Alone: Recommended (detected agents, link when authenticated, default neon.ts). With --skill, MCP flags, --no-agent-setup, or --claimable: Custom using those flags",
+          "describe": "Skip prompts. Alone: Recommended (detected agents, link when authenticated, neon.ts). With --skill, MCP flags, --no-agent-setup, or --claimable: Custom using those flags",
           "default": false,
           "alias": "y"
         }
@@ -2589,7 +2618,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "role-name": {
               "type": "string",
@@ -2609,7 +2638,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Most frequently called queries (needs pg_stat_statements)"
+              "describe": "Most frequently called queries, leaving out Neon's own setup and session-reset statements and inspect's own queries (needs pg_stat_statements)"
             },
             "index-sizes": {
               "aliases": [],
@@ -2644,7 +2673,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Queries taking the most cumulative execution time (needs pg_stat_statements)"
+              "describe": "Queries taking the most cumulative execution time, leaving out Neon's own setup and session-reset statements and inspect's own queries (needs pg_stat_statements)"
             },
             "replication-slots": {
               "aliases": [],
@@ -2672,7 +2701,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Per-table logical replication progress on this subscriber (pg_subscription_rel)"
+              "describe": "Per-table and per-sequence logical replication progress on this subscriber (pg_subscription_rel)"
             },
             "table-sizes": {
               "aliases": [],
@@ -2716,7 +2745,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -2936,7 +2965,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -2970,7 +2999,9 @@
               "choices": [
                 "function",
                 "storage",
-                "pg_endpoint"
+                "pg_endpoint",
+                "neon_auth",
+                "functions"
               ]
             },
             "start-time": {
@@ -3033,7 +3064,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "since": {
               "type": "string",
@@ -3077,7 +3108,8 @@
           "options": {
             "body-contains": {
               "type": "string",
-              "describe": "Match the case-sensitive rendered message. Structured bodies are rendered as compact JSON."
+              "describe": "Match the case-sensitive rendered message. Structured bodies are rendered as compact JSON.",
+              "alias": "search"
             },
             "cursor": {
               "type": "string",
@@ -3138,7 +3170,9 @@
               "choices": [
                 "function",
                 "storage",
-                "pg_endpoint"
+                "pg_endpoint",
+                "neon_auth",
+                "functions"
               ]
             },
             "start-time": {
@@ -3259,7 +3293,7 @@
         }
       },
       "commands": {},
-      "describe": "Show current user"
+      "describe": "Show the current user, organization, or Claimable project"
     },
     "neon-auth": {
       "aliases": [],
@@ -3271,7 +3305,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -3413,6 +3447,40 @@
               },
               "describe": "Manage email provider configuration",
               "usage": "$0 neon-auth config email-provider <sub-command> [options]"
+            },
+            "logs-export": {
+              "name": "logs-export",
+              "aliases": [],
+              "positionals": [],
+              "options": {},
+              "commands": {
+                "disable": {
+                  "name": "disable",
+                  "aliases": [],
+                  "positionals": [],
+                  "options": {},
+                  "commands": {},
+                  "describe": "Stop exporting Neon Auth events to Neon logs"
+                },
+                "enable": {
+                  "name": "enable",
+                  "aliases": [],
+                  "positionals": [],
+                  "options": {},
+                  "commands": {},
+                  "describe": "Export Neon Auth events to Neon logs"
+                },
+                "get": {
+                  "name": "get",
+                  "aliases": [],
+                  "positionals": [],
+                  "options": {},
+                  "commands": {},
+                  "describe": "Get the logs export setting"
+                }
+              },
+              "describe": "Manage export of Neon Auth events to Neon logs (beta)",
+              "usage": "$0 neon-auth config logs-export <sub-command> [options]"
             },
             "oauth-server": {
               "name": "oauth-server",
@@ -3909,11 +3977,11 @@
                 },
                 "oauth-client-id": {
                   "type": "string",
-                  "describe": "OAuth client ID from your provider app. For apple, the Services ID. Omit to use Neon's shared OAuth app, where one exists; microsoft and apple always need your own credentials."
+                  "describe": "OAuth client ID from your provider app. For apple, the Services ID. Omit to use Neon's shared OAuth app, where one exists; microsoft, apple and discord always need your own credentials."
                 },
                 "oauth-client-secret": {
                   "type": "string",
-                  "describe": "OAuth client secret from your provider app. Omit to use Neon's shared OAuth app, where one exists; microsoft and apple always need your own credentials."
+                  "describe": "OAuth client secret from your provider app. Omit to use Neon's shared OAuth app, where one exists; microsoft, apple and discord always need your own credentials."
                 },
                 "oauth-client-secret-file": {
                   "type": "string",
@@ -3921,14 +3989,15 @@
                 },
                 "provider-id": {
                   "type": "string",
-                  "describe": "OAuth provider ID. Supported values: google, github, vercel, microsoft, apple",
+                  "describe": "OAuth provider ID. Supported values: google, github, vercel, microsoft, apple, discord",
                   "required": true,
                   "choices": [
                     "google",
                     "github",
                     "vercel",
                     "microsoft",
-                    "apple"
+                    "apple",
+                    "discord"
                   ]
                 }
               },
@@ -3942,14 +4011,15 @@
               "options": {
                 "provider-id": {
                   "type": "string",
-                  "describe": "OAuth provider ID. Supported values: google, github, vercel, microsoft, apple",
+                  "describe": "OAuth provider ID. Supported values: google, github, vercel, microsoft, apple, discord",
                   "required": true,
                   "choices": [
                     "google",
                     "github",
                     "vercel",
                     "microsoft",
-                    "apple"
+                    "apple",
+                    "discord"
                   ]
                 }
               },
@@ -3983,11 +4053,11 @@
                 },
                 "oauth-client-id": {
                   "type": "string",
-                  "describe": "OAuth client ID from your provider app. For apple, the Services ID. Omit to use Neon's shared OAuth app, where one exists; microsoft and apple always need your own credentials."
+                  "describe": "OAuth client ID from your provider app. For apple, the Services ID. Omit to use Neon's shared OAuth app, where one exists; microsoft, apple and discord always need your own credentials."
                 },
                 "oauth-client-secret": {
                   "type": "string",
-                  "describe": "OAuth client secret from your provider app. Omit to use Neon's shared OAuth app, where one exists; microsoft and apple always need your own credentials."
+                  "describe": "OAuth client secret from your provider app. Omit to use Neon's shared OAuth app, where one exists; microsoft, apple and discord always need your own credentials."
                 },
                 "oauth-client-secret-file": {
                   "type": "string",
@@ -3995,14 +4065,15 @@
                 },
                 "provider-id": {
                   "type": "string",
-                  "describe": "OAuth provider ID. Supported values: google, github, vercel, microsoft, apple",
+                  "describe": "OAuth provider ID. Supported values: google, github, vercel, microsoft, apple, discord",
                   "required": true,
                   "choices": [
                     "google",
                     "github",
                     "vercel",
                     "microsoft",
-                    "apple"
+                    "apple",
+                    "discord"
                   ]
                 }
               },
@@ -4010,7 +4081,7 @@
               "describe": "Update an OAuth provider"
             }
           },
-          "describe": "Manage social login providers (google, github, vercel, microsoft, apple)",
+          "describe": "Manage social login providers (google, github, vercel, microsoft, apple, discord)",
           "usage": "$0 neon-auth oauth-provider <sub-command> [options]"
         },
         "plugins": {
@@ -4131,7 +4202,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID (defaults to the project linked in .neon)"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {},
@@ -4152,7 +4223,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -4358,7 +4429,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Remove the monthly spending limit. Admin only"
+              "describe": "Remove the spending notification threshold, which stops the emails. Admin only"
             },
             "get": {
               "name": "get",
@@ -4366,7 +4437,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Show the monthly spending limit"
+              "describe": "Show the monthly spending notification threshold"
             },
             "set": {
               "name": "set",
@@ -4379,10 +4450,10 @@
               ],
               "options": {},
               "commands": {},
-              "describe": "Set the monthly spending limit. Neon emails at 80% and 100% and keeps computes running. Admin only"
+              "describe": "Set the monthly spending notification threshold. Neon emails organization admins at 80% and 100% and keeps computes running. Admin only"
             }
           },
-          "describe": "Manage the organization's monthly spending limit (Launch and Scale plans)",
+          "describe": "Manage the organization's monthly spending notification threshold (Launch and Scale plans)",
           "usage": "$0 orgs spending-limit <sub-command> [options]"
         }
       },
@@ -4449,7 +4520,7 @@
           "options": {
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {
@@ -4642,7 +4713,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "psql": {
               "type": "boolean",
@@ -4697,7 +4768,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {
@@ -4776,7 +4847,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             },
             "role-name": {
               "type": "string",
@@ -4829,7 +4900,7 @@
             },
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {
@@ -5251,7 +5322,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         },
         "role-name": {
           "type": "string",
@@ -5301,7 +5372,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -5321,6 +5392,11 @@
             "allowed-origin": {
               "type": "array",
               "describe": "Allowed browser origin (repeatable). \"*\" allows every origin"
+            },
+            "wait": {
+              "type": "boolean",
+              "describe": "Wait until Realtime is enabled on the branch",
+              "default": true
             }
           },
           "commands": {},
@@ -5352,23 +5428,19 @@
             }
           ],
           "options": {
-            "branch": {
-              "type": "string",
-              "describe": "Branch ID or name"
-            },
             "changes": {
               "type": "boolean",
               "describe": "Show raw rows and changes events",
               "default": false
             },
-            "project-id": {
-              "type": "string",
-              "describe": "Project ID"
+            "debug": {
+              "type": "boolean",
+              "describe": "Show full database error details, including SQLSTATE and PostgreSQL's message. Details can name schema objects and row values.",
+              "default": false
             }
           },
           "commands": {},
           "describe": "Subscribe to a live SQL query with Neon Realtime",
-          "usage": "$0 realtime subscribe \"<query>\" [options]",
           "examples": [
             {
               "command": "$0 realtime subscribe \"SELECT * FROM items\"",
@@ -5377,8 +5449,13 @@
             {
               "command": "$0 realtime subscribe --changes \"SELECT * FROM items\"",
               "description": "Print raw rows and changes events"
+            },
+            {
+              "command": "$0 realtime subscribe --debug \"SELECT * FROM items\"",
+              "description": "Show why a query is rejected or fails"
             }
-          ]
+          ],
+          "usage": "$0 realtime subscribe \"<query>\" [options]"
         }
       },
       "describe": "Manage Neon Realtime for a branch",
@@ -5396,7 +5473,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -5637,7 +5714,7 @@
       "options": {
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -5695,7 +5772,9 @@
           "positionals": [
             {
               "name": "id",
-              "required": true
+              "required": true,
+              "describe": "Snapshot id or name. An id match wins over a name.",
+              "type": "string"
             }
           ],
           "options": {},
@@ -5726,7 +5805,9 @@
           "positionals": [
             {
               "name": "id",
-              "required": true
+              "required": true,
+              "describe": "Snapshot id or name. An id match wins over a name.",
+              "type": "string"
             }
           ],
           "options": {},
@@ -5747,7 +5828,9 @@
           "positionals": [
             {
               "name": "id",
-              "required": true
+              "required": true,
+              "describe": "Snapshot id or name. An id match wins over a name.",
+              "type": "string"
             }
           ],
           "options": {
@@ -5865,7 +5948,9 @@
           "positionals": [
             {
               "name": "id",
-              "required": true
+              "required": true,
+              "describe": "Snapshot id or name. An id match wins over a name.",
+              "type": "string"
             }
           ],
           "options": {
@@ -5909,7 +5994,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {},
@@ -5928,7 +6013,7 @@
         },
         "project-id": {
           "type": "string",
-          "describe": "Project ID"
+          "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
         }
       },
       "commands": {
@@ -6173,7 +6258,7 @@
           "options": {
             "project-id": {
               "type": "string",
-              "describe": "Project ID"
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
             }
           },
           "commands": {

@@ -8,7 +8,7 @@ summary: >-
   delete an organization from the UI. Admins control deletions, billing
   changes, and 2FA enforcement.
 enableTableOfContents: true
-updatedOn: '2026-11-11T13:15:40.948Z'
+updatedOn: '2026-11-29T23:30:07.183Z'
 ---
 
 Learn how to manage your organization's projects, invite members, set their access, and oversee billing details. For a breakdown of what each organization role and per-project permission allows, see [User permissions](/docs/manage/user-permissions).
@@ -45,7 +45,7 @@ If someone has shared a project with you through [project sharing](#project-shar
 
 ## Invite members
 
-Only Admins can invite new members to the organization. Invitations are issued via email. If a recipient does not have a Neon account, they will receive instructions to create one. Alternatively, you can [auto-provision members by domain](/docs/manage/orgs-add-members-by-domain) so that users with a matching email domain are added automatically when they sign up or log in.
+Only Admins can invite new members to the organization. Each invitee gets an email. If the person already has a Neon account, they join the organization right away. If they don't, the email explains how to create one, and they join when they finish signing up. Alternatively, you can [auto-provision members by domain](/docs/manage/orgs-add-members-by-domain) so that users with a matching email domain are added automatically when they sign up or log in.
 
 ![organizations people tab](/docs/manage/orgs_people.png)
 
@@ -54,7 +54,7 @@ To invite members:
 - Navigate to the **People** page in your Organization.
 - Click **Invite member** and enter the email addresses in a comma-separated list.
 - Choose the organization role each person should get. The role sets their baseline access across every project in the organization. See [Organization roles](/docs/manage/user-permissions#organization-roles).
-- Monitor the status of sent invites on the **Pending Invites** section; from here, you can resend or cancel invitations as needed.
+- Monitor the status of sent invites in the **Pending invites** section; from here, you can resend or cancel invitations as needed.
 
 <Admonition type="note" title="Invites not received?">
 If invite emails aren't received, they may be in spam or quarantined. Recipients should check these folders and mark Neon emails as safe.

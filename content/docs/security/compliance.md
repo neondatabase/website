@@ -1,35 +1,32 @@
 ---
 title: Compliance
 summary: >-
-  Neon holds SOC 2 Type 1 and Type 2, SOC 3, ISO 27001, ISO 27701, GDPR,
-  CCPA, and HIPAA certifications. Each is validated by independent audits or
-  regulatory adherence. HIPAA compliance is available on the Scale plan. Neon
-  isn't PCI DSS compliant.
-  Audit reports for all certifications can be requested through the Neon
-  Trust Center at trust.neon.com.
+  Neon has completed SOC 2 Type 1 and Type 2 audits, is covered by
+  Databricks' ISO 27001 and ISO 27701 certifications, and adheres to GDPR,
+  CCPA, and HIPAA. HIPAA compliance is available on the Scale plan. Neon isn't
+  PCI DSS compliant. Request the SOC 2 report and the latest penetration test report
+  through the Neon Trust Center at trust.neon.com. Download ISO certificates from the Databricks Security &
+  Trust Center.
 enableTableOfContents: true
 redirectFrom:
   - /docs/security/soc2-compliance
-updatedOn: '2026-11-11T13:15:40.948Z'
+  - /docs/security/soc-3-report
+updatedOn: '2026-12-03T10:34:20.945Z'
 ---
 
-At Neon, we prioritize data security and privacy, and we have achieved several key compliances that validate our efforts. We have completed audits for SOC 2 Type 1 and Type 2, SOC 3, ISO 27001, and ISO 27701, and we adhere to GDPR and CCPA regulations.
+At Neon, we prioritize data security and privacy, and we have achieved several key compliances that validate our efforts. We have completed SOC 2 Type 1 and Type 2 audits, and we adhere to GDPR and CCPA regulations. Neon is also covered by Databricks' ISO 27001 and ISO 27701 certifications.
 
 ## SOC 2
 
 We have successfully attained SOC 2 Type 1 and Type 2 compliance. These compliances, validated by independent auditors, confirm that our systems adhere to the American Institute of Certified Public Accountants (AICPA) trust service criteria for security, availability, processing integrity, confidentiality, and privacy.
 
-## SOC 3
-
-The SOC 3 report is a public-facing version of the SOC 2 report, providing assurance to external parties about our system's ability to meet the trust service criteria without disclosing sensitive details. You can read the full [SOC 3 report](/docs/security/soc-3-report) or download the document through our [Trust Center](https://trust.neon.com/).
-
 ## ISO 27001
 
-ISO 27001 is an internationally recognized standard for information security management systems (ISMS). Our compliance with this standard demonstrates that we follow a systematic and risk-based approach to managing sensitive information, ensuring its security.
+ISO 27001 is an internationally recognized standard for information security management systems (ISMS). Neon is covered by Databricks' ISO 27001 certification, which shows a systematic and risk-based approach to managing sensitive information. Download the certificate from the due diligence package on the [Databricks Security & Trust Center](https://www.databricks.com/trust/compliance).
 
 ## ISO 27701
 
-ISO 27701 extends ISO 27001 to include data privacy requirements, helping organizations establish, implement, and maintain a privacy information management system (PIMS) in accordance with GDPR and other privacy laws.
+ISO 27701 extends ISO 27001 to include data privacy requirements, helping organizations establish, implement, and maintain a privacy information management system (PIMS) in accordance with GDPR and other privacy laws. Neon is covered by Databricks' ISO 27701 certification. Download the certificate from the [Databricks Security & Trust Center](https://www.databricks.com/trust/compliance).
 
 ## GDPR
 
@@ -43,7 +40,7 @@ The California Consumer Privacy Act (CCPA) grants California residents new right
 
 Neon offers HIPAA compliance as part of our Scale plan, enabling applications that handle Protected Health Information (PHI) to meet compliance requirements. more information and how to get started, refer to our [Neon HIPAA Compliance Guide](/docs/security/hipaa).
 
-A copy of Neon's HIPAA compliance report can be requested through our [Trust Center](https://trust.neon.com/).
+Neon's SOC 2 Type 2 + HIPAA report is available to paid customers through our [Trust Center](https://trust.neon.com/).
 
 ## PCI DSS
 
@@ -73,7 +70,7 @@ The Microsoft cloud data centers that power Azure focus on high reliability, ope
 
 ### Compliance-relevant security measures
 
-At Neon, we implement robust technical controls to secure customer and sensitive data in alignment with SOC2, ISO27001, ISO27701 standards and GDPR and CCPA regulations. To learn more about these standards and regulations, see [Compliance](/docs/security/compliance).
+At Neon, we implement robust technical controls to secure customer and sensitive data in alignment with SOC2, ISO27001, ISO27701 standards and GDPR and CCPA regulations.
 
 All systems are hosted on AWS and Azure, where we have implemented specific security measures to protect data. Below is a detailed breakdown of these compliance-relevant security measures for access control, encryption, network security, event logging, vulnerability management, backups, data deletion and retention:
 
@@ -107,12 +104,12 @@ All systems are hosted on AWS and Azure, where we have implemented specific secu
 
   Our vulnerability management program, integrated with Orca and Oligo, continuously scans all AWS and Azure environments for security issues, including misconfigurations, unpatched software, and exposed credentials. We use tagging to classify certain data types, enabling focused monitoring and scanning based on the sensitivity of the data. Automated alerts allow us to address vulnerabilities before they pose a risk to PII or other sensitive information. The vulnerabilities are remediated according to the defined SLAs to reduce the risk.
 
-- **Annual Audits and Continuous Penetration Testing**
+- **Annual Audits and Penetration Testing**
 
-  We undergo annual audits for SOC2 and ISO by two independent firms to verify the integrity and security of our systems. In addition, bi-annual penetration tests with Hackerone are performed, with results feeding into our vulnerability management program. The vulnerabilities are remediated according to the defined SLAs to reduce the risk.
+  Neon undergoes annual SOC 2 audits by an independent firm to verify the integrity and security of our systems, and Neon is covered by Databricks' ISO 27001 and ISO 27701 certifications. Databricks engages an independent third-party firm to penetration test the Neon web application and API, with results feeding into our vulnerability management program. The vulnerabilities are remediated according to the defined SLAs to reduce the risk.
 
 ## Questions?
 
-To learn more about how we protect your data and uphold the highest standards of security and privacy, please visit our [Trust Center](https://trust.neon.com/), where you can also request and download audit reports.
+To learn more about how we protect your data and uphold the highest standards of security and privacy, visit our [Trust Center](https://trust.neon.com/), where paid customers can request the SOC 2 report and the latest penetration test report. ISO certificates are in the due diligence package on the [Databricks Security & Trust Center](https://www.databricks.com/trust/compliance).
 
 For privacy-related questions, reach out to [privacy@databricks.com](mailto:privacy@databricks.com).

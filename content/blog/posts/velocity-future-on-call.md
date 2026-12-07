@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/velocity-future-on-call/social.png
-  alt: null
+  alt: 'Neon logo and white headphones with the title Velocity.tech: Building The Future of On-Call'
 isFeatured: true
 seo:
-  title: 'Building the Future of On-Call: Why Velocity Moved from RDS to Neon - Neon'
+  title: 'Why Velocity Moved from RDS to Neon: The Future of On-Call'
   description: >-
     Velocity is building an AI-powered Production Engineer to help software
     teams investigate and resolve incidents faster. Powered by Neon.
@@ -41,7 +41,7 @@ When production goes sideways at 2 a.m., the last thing an engineer wants is to 
 
 <figure>
 <a href="https://velocity.tech/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/velocity-future-on-call/screenshot-2025-04-01-at-72742percente2percent80percentafam-722x1024-03e816e4.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/velocity-future-on-call/screenshot-2025-04-01-at-72742percente2percent80percentafam-722x1024-03e816e4.png" alt="Diagram: Velocity Engine, an AI-powered production engineer, connected to Grafana, Prometheus, Sentry, Splunk and ticketing tools" />
 </a>
 <figcaption>Visit <a href="https://velocity.tech/">velocity.tech</a> for more</figcaption>
 </figure>
@@ -64,7 +64,7 @@ As they progressed on their Neon journey, Velocity discovered more unexpected be
 
 ### Faster development workflows
 
-Keeping development environments in sync with production is a challenge that most teams experience. The traditional way to handle this is to set up local instances, manage migrations manually, and constantly keep an eye on things to ensure staging and dev environments reflect the latest schema. Neon’s [branching model](https://neon.tech/flow) flips this on its head.
+Keeping development environments in sync with production is a challenge that most teams experience. The traditional way to handle this is to set up local instances, manage migrations manually, and constantly keep an eye on things to ensure staging and dev environments reflect the latest schema. Neon’s [branching model](https://neon.com/branching) flips this on its head.
 
 Instead of copying production data or spinning up entirely separate databases, [Neon lets developers instantly create branches](https://neon.com/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write)—lightweight, copy-on-write database clones. These branches can be used to test schema changes, debug issues, or validate migrations without risking production data.
 

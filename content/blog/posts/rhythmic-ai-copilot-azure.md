@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/cover.jpg
-  alt: null
+  alt: 'Rhythmic copilot chat answering a question about the must-have backlog, with an Ask Copilot button'
 isFeatured: false
 seo:
-  title: >-
-    Rhythmic is Building an AI Copilot for Product Teams on Neon and Azure -
-    Neon
+  title: 'Rhythmic: An AI Copilot for Product Teams on Neon and Azure'
   description: >-
     Rhythmic is building an AI copilot for product people, using pgvector and
     the Neon Azure Native Integration.
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/neon-rhythmic-1-1024x576-b0e874d2.jpg)
+![Rhythmic copilot chat window listing upcoming must-have backlog items, with an Ask Copilot button](https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/neon-rhythmic-1-1024x576-b0e874d2.jpg)
 
 <Admonition type="important" title="Neon Azure regions are deprecated">
 Neon's Azure regions (`azure-eastus2`, `azure-westus3`, `azure-gwc`) were deprecated on April 7, 2026, and you can no longer create new projects in them. Active and paid projects in those regions keep running. See [Azure regions deprecation](/docs/import/azure-regions-deprecation) for your options and [regions](/docs/introduction/regions) for where you can create projects today.
@@ -69,7 +67,7 @@ The platform is currently in Early Access. Take a look at [what they’re buildi
 
 <figure>
 <a href="https://www.gorhythmic.com/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/ad4nxeqefkmuubiz6rpru569om1q947qlbb6cjra54zdlkuz9kwdc1pllxrgif95-kv8ikqjoijize-occ5fqwf0mlp1nveyk6jztoji1nufhimnbkennhheppkaqwv8oj0ymrx9c-w-e6f0e7f3.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/rhythmic-ai-copilot-azure/ad4nxeqefkmuubiz6rpru569om1q947qlbb6cjra54zdlkuz9kwdc1pllxrgif95-kv8ikqjoijize-occ5fqwf0mlp1nveyk6jztoji1nufhimnbkennhheppkaqwv8oj0ymrx9c-w-e6f0e7f3.png" alt="Rhythmic team dashboard with a Team Velocity Chart of story points per sprint above a sprint data table" />
 </a>
 <figcaption>Read about it – <a href="https://www.gorhythmic.com/">gorhythmic.com</a></figcaption>
 </figure>
@@ -89,7 +87,7 @@ But when it came to choosing a database, Rhythmic doubled down on Neon. **Neon o
 - **Developer-first.** Neon offered a modern dev experience that fit naturally into their stack.
 - **No infrastructure babysitting**. Neon handled the operational complexity behind the scenes, liberating precious engineering time. As Chris put it: _“Databases should be like plumbing: you want good plumbing, but you don’t really want to care how it works.”_
 - **Enterprise-ready foundation**. Via Neon’s [tight integration into Azure](https://learn.microsoft.com/en-us/azure/partner-solutions/neon/overview), Rhythmic gets unified billing, Microsoft SSO support, and compatibility with Bicep, Terraform, and other tools their enterprise customers expect.
-- **Built to scale with privacy in mind**. Neon’s architecture opens the door to scale with [per-tenant isolation through project-level provisioning](https://neon.tech/use-cases/database-per-tenant), setting the stage for Rhythmic’s future plans to offer dedicated environments for each customer.
+- **Built to scale with privacy in mind**. Neon’s architecture opens the door to scale with [per-tenant isolation through project-level provisioning](https://neon.com/use-cases/database-per-tenant), setting the stage for Rhythmic’s future plans to offer dedicated environments for each customer.
 
 ## Making it Easy With the Neon Azure Native Integration
 
@@ -120,7 +118,7 @@ Instead of reaching for a specialized vector database, Rhythmic is sticking with
 
 ## Try Neon on Azure and Start Building
 
-If you’re building on Azure, Neon’s Native Integration makes it easier than ever to get started. You get the same serverless Postgres experience loved by developers but with full Azure billing integration, support for Microsoft SSO, and [eligibility toward your MACC.](https://neon.com/docs/introduction/billing-azure-marketplace#microsoft-azure-consumption-commitment-macc)
+If you’re building on Azure, Neon’s Native Integration makes it easier than ever to get started. You get the same serverless Postgres experience loved by developers but with full Azure billing integration, support for Microsoft SSO, and [eligibility toward your MACC.](https://neon.com/docs#microsoft-azure-consumption-commitment-macc)
 
 Spin up your first Neon project directly from the [Azure Marketplace](https://azuremarketplace.microsoft.com/) or the [Azure Portal](https://portal.azure.com/), and start building with serverless Postgres that scales with you.
 

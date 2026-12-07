@@ -16,13 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/frictionless-development-experience-with-neon-branching/social.jpg
-  alt: null
+  alt: 'Neon Developer Days banner reading Frictionless development experience, with a Rubik''s cube floating above a hand'
 isFeatured: false
 seo:
-  title: How Proposales integrated Neon in their Postgres development workflow - Neon
-  description: >-
-    Smoothly migrating dev infra from RDS to Neon, reducing costs in the
-    process.
+  title: How Proposales integrated Neon in their Postgres workflow
+  description: 'Proposales kept AWS RDS in production and moved development to Neon, using database branching to give each developer an isolated copy of the data.'
   keywords: []
   noindex: false
   ogTitle: How Proposales integrated Neon in their Postgres development workflow - Neon

@@ -17,23 +17,19 @@ authors:
   - mahmoud-abdelwahab
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/partner-program/cover.jpg'
-  alt: null
+  alt: 'Glowing Neon logo in a grid of dimmed partner logo tiles, including Hasura and Cloudflare'
 isFeatured: false
 seo:
   title: Introducing the Neon Partner Program - Neon
-  description: >-
-    Learn how you can become a Neon partner and discover the different types of
-    integrations we offer.
+  description: 'The Neon Partner Program lets products embed Neon Postgres through OAuth or the Neon API, with examples from Cloudflare, Hasura, Vercel, and Replit.'
   keywords: []
   noindex: false
   ogTitle: Introducing the Neon Partner Program - Neon
-  ogDescription: >-
-    Learn how you can become a Neon partner and discover the different types of
-    integrations we offer.
+  ogDescription: 'The Neon Partner Program lets products embed Neon Postgres through OAuth or the Neon API, with examples from Cloudflare, Hasura, Vercel, and Replit.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/partner-program/social.jpg'
 ---
 
-We’re thrilled to announce the launch of our official [Neon Partner Program](https://neon.tech/partners), which makes it possible to integrate Neon into any application seamlessly. Keep reading to learn how you can become a partner and the types of integrations we offer.
+We’re thrilled to announce the launch of our official [Neon Partner Program](https://neon.com/docs/guides/platform-integration-overview), which makes it possible to integrate Neon into any application seamlessly. Keep reading to learn how you can become a partner and the types of integrations we offer.
 
 ## Neon’s OAuth integration
 
@@ -41,7 +37,7 @@ The first type of integration we offer is **OAuth**. This integration provides a
 
 Here is a high-level overview of how it works:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/partner-program/image-1024x803-fce995fb.png)
+![Diagram: Neon OAuth flow in five steps between your application, your API and the Neon API](https://cdn.neonapi.io/public/images/pages/blog/partner-program/image-1024x803-fce995fb.png)
 
 1. The user initiates the OAuth flow in the third-party application by clicking a button or link.
 2. An authorization URL is generated, and the user is redirected to Neon’s OAuth consent screen, where they can authorize the third-party application and grant the necessary permissions.
@@ -82,4 +78,4 @@ By partnering with Neon, you can easily add Postgres to your product while offlo
 <cite>— Lincoln Bergeson, Infrastructure Engineer at Replit</cite>
 </blockquote>
 
-If you are interested in becoming a Neon partner, [get in touch with us](https://neon.tech/partners#partners-apply) today.
+If you are interested in becoming a Neon partner, [get in touch with us](https://neon.com/docs/guides/platform-integration-overview#partners-apply) today.
