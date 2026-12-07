@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-01T22:52:39.340Z'
+updatedOn: '2026-12-02T05:28:09.111Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -293,6 +293,24 @@ CREATE ROLE dev_user1 WITH LOGIN PASSWORD '<password>';
 
 -- Grant privileges to user
 GRANT dev_users TO dev_user1;
+```
+
+## Grant membership in a role
+
+In Postgres 16 and later, granting membership in a role, such as `GRANT readonly TO readonly_user1`, requires the `ADMIN` option on that role. Membership in [neon_superuser](/docs/manage/roles#the-neonsuperuser-role) doesn't bypass this. A role that creates another role with SQL gets the `ADMIN` option on it automatically, so your Neon role can grant the group roles it created, as in the steps above.
+
+Your Neon role can't grant a role created in the Neon Console, with the Neon CLI or API, or by another role:
+
+```sql
+GRANT api_role TO readonly_user1;
+-- ERROR:  permission denied to grant role "api_role"
+-- DETAIL:  Only roles with the ADMIN option on role "api_role" may grant this role.
+```
+
+Create the group roles you plan to grant with SQL, as the role that will manage their membership. To let another role manage a role that a different role created, have the creating role grant it with the `ADMIN` option:
+
+```sql
+GRANT group_role TO neondb_owner WITH ADMIN OPTION;
 ```
 
 ## Revoke privileges
