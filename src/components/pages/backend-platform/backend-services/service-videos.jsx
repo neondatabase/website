@@ -7,6 +7,8 @@ import { useInView } from 'react-intersection-observer';
 
 import { cn } from 'utils/cn';
 
+import ServiceLink from './service-link';
+
 const DEFAULT_VIDEO_DIRECTORY = '/videos/pages/home/hero';
 const DEFAULT_VIDEO_VERSION = '20260709';
 const SLIDER_VIEWPORT_QUERY = '(max-width: 63.9375rem)';
@@ -169,6 +171,7 @@ HeroServiceVideo.propTypes = {
 
 const HeroServices = ({
   items,
+  currentProduct,
   mediaLoading = 'eager',
   variant = 'default',
   videoDirectory = DEFAULT_VIDEO_DIRECTORY,
@@ -395,7 +398,7 @@ const HeroServices = ({
         return (
           <li
             className={cn(
-              'group row-span-2 grid w-full cursor-default grid-rows-subgrid content-start text-white transition-opacity duration-200 lg:shrink-0 lg:snap-start lg:grid-rows-[auto_auto] lg:gap-y-8 lg:self-start md:gap-y-6',
+              'group row-span-2 grid w-full cursor-default grid-rows-subgrid content-start text-white transition-opacity duration-200 focus-within:opacity-100 lg:shrink-0 lg:snap-start lg:grid-rows-[auto_auto] lg:gap-y-8 lg:self-start md:gap-y-6',
               styles.item,
               isActive
                 ? 'opacity-100'
@@ -414,7 +417,8 @@ const HeroServices = ({
                 styles.description
               )}
             >
-              <span className="font-semibold text-white">{title}.</span> {description}
+              <span className="font-semibold text-white">{title}.</span> {description}{' '}
+              <ServiceLink currentProduct={currentProduct} title={title} videoBase={videoBase} />
             </p>
             <span
               className={cn(
@@ -459,6 +463,7 @@ HeroServices.propTypes = {
       height: PropTypes.number.isRequired,
     })
   ).isRequired,
+  currentProduct: PropTypes.string.isRequired,
   mediaLoading: PropTypes.oneOf(['eager', 'in-view']),
   variant: PropTypes.oneOf(Object.keys(variants)),
   videoDirectory: PropTypes.string,

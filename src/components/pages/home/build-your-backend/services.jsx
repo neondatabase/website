@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 
+import ServiceLink from 'components/pages/backend-platform/backend-services/service-link';
 import { cn } from 'utils/cn';
 
 const SLIDER_VIEWPORT_QUERY = '(max-width: 63.9375rem)';
@@ -356,7 +357,7 @@ const BackendServices = ({ items }) => {
         return (
           <li
             className={cn(
-              'group flex min-w-0 cursor-default flex-col text-white transition-opacity duration-200',
+              'group flex min-w-0 cursor-default flex-col text-white transition-opacity duration-200 focus-within:opacity-100',
               'lg:w-72 lg:shrink-0 lg:snap-start',
               isActive
                 ? 'opacity-100'
@@ -370,7 +371,8 @@ const BackendServices = ({ items }) => {
             onMouseLeave={handleMouseLeave}
           >
             <p className="max-w-64 text-lg leading-tight tracking-extra-tight text-gray-new-60 lg:text-base">
-              <span className="font-medium text-white">{title}.</span> {description}
+              <span className="font-medium text-white">{title}.</span> {description}{' '}
+              <ServiceLink title={title} videoBase={videoBase} />
             </p>
             <span
               className={cn(
