@@ -6,11 +6,17 @@ enableTableOfContents: true
 createdAt: '2026-11-24T00:00:00.000Z'
 ---
 
-To receive webhooks exactly once, do three things: verify the signature on the raw request body, insert each delivery into a table with a unique index and `ON CONFLICT DO NOTHING`, and write the processing step so that running it twice gives the same result. Then a retry of a delivery you have already handled is a no-op, and a retry of one you only half handled finishes the job.
+To receive webhooks exactly once, do three things:
 
-Webhook providers deliver at least once. They retry when your endpoint is slow or returns an error, and they sometimes send the same event twice at the same moment. This guide builds a Next.js route handler that stays correct in each of those cases, with [Drizzle ORM](https://orm.drizzle.team) and the [Neon serverless driver](/docs/serverless/serverless-driver).
+- Verify the signature on the raw request body.
+- Insert each delivery into a table with a unique index and `ON CONFLICT DO NOTHING`.
+- Write the processing step so that running it twice gives the same result.
 
-We use this pattern in production at [SocialDesk](https://socialdesk.ai), a social media inbox where every incoming Instagram and Facebook message arrives as a webhook. The example below uses the same idea with a simplified payload.
+Then a retry of a delivery you have already handled is a no-op, and a retry of one you only half handled finishes the job.
+
+Many webhook providers deliver at least once. Meta, Stripe, and Shopify retry when your endpoint is slow or returns an error, and a provider can send the same event twice at the same moment. Others, such as GitHub, do not redeliver on their own, but a manual redelivery reaches your endpoint the same way. This guide builds a Next.js route handler that stays correct in each of those cases, with [Drizzle ORM](https://orm.drizzle.team) and the [Neon serverless driver](/docs/serverless/serverless-driver).
+
+The example handles Meta webhooks for Instagram and Facebook messages, with a simplified payload.
 
 You'll build five files:
 
@@ -24,10 +30,10 @@ app/api/webhooks/meta/route.ts   the webhook endpoint
 
 ## Install the packages
 
-Start from a Next.js app with the App Router and TypeScript (`npx create-next-app@latest`), then install Drizzle and the Neon serverless driver. The file paths below assume the default `@/*` import alias that points at the project root; if you chose a `src/` directory, put the files under it.
+Start from a Next.js app with the App Router and TypeScript (`npx create-next-app@latest`), then install Drizzle, the Neon serverless driver, and `dotenv`, which loads your env file for Drizzle Kit. The file paths below assume the default `@/*` import alias that points at the project root; if you chose a `src/` directory, put the files under it.
 
 ```bash
-npm install drizzle-orm@0.45 @neondatabase/serverless
+npm install drizzle-orm@0.45 @neondatabase/serverless dotenv
 npm install -D drizzle-kit@0.31
 ```
 
@@ -39,7 +45,7 @@ DATABASE_URL_UNPOOLED="postgresql://[user]:[password]@[endpoint].[region].aws.ne
 WEBHOOK_SECRET="the signing secret from your provider"
 ```
 
-Copy both connection strings from the Neon Console: click **Connect**. The app uses `DATABASE_URL`, and migrations use the direct `DATABASE_URL_UNPOOLED`, as described in [Connect from Drizzle to Neon](/docs/guides/drizzle).
+Copy both connection strings from the Neon Console: click **Connect**, and turn connection pooling off to get the direct string for `DATABASE_URL_UNPOOLED`. The app uses `DATABASE_URL`, and migrations use the direct `DATABASE_URL_UNPOOLED`, as described in [Connect from Drizzle to Neon](/docs/guides/drizzle).
 
 ## Create the tables
 
@@ -91,7 +97,11 @@ Three details matter here:
 Point Drizzle Kit at the schema, then generate and apply the migration:
 
 ```typescript filename="drizzle.config.ts"
+import { config } from 'dotenv';
 import { defineConfig } from 'drizzle-kit';
+
+// Drizzle Kit loads .env on its own, but not .env.local
+config({ path: ['.env.local', '.env'], quiet: true });
 
 export default defineConfig({
   schema: './db/schema.ts',
@@ -271,9 +281,11 @@ The five-minute delay leaves events alone while the provider may still be retryi
 
 ## Test it with curl
 
-Start the app with `npm run dev`, then send a signed request twice:
+Start the app with `npm run dev`. In the shell where you run curl, export the same secret as in `.env.local`, then send the signed request twice:
 
 ```bash
+export WEBHOOK_SECRET="the signing secret from your provider"
+
 BODY='{"accountId":"acct_1","messageId":"mid.100","senderId":"user_9","text":"Do you ship to Geneva?","timestamp":1763971200000}'
 SIG=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | sed 's/^.* //')
 
@@ -302,6 +314,8 @@ Deduplication depends on the unique indexes, so a migration that changes them de
 - [Connect from Drizzle to Neon](/docs/guides/drizzle)
 - [Neon serverless driver](/docs/serverless/serverless-driver)
 - [Connect a Next.js application to Neon](/docs/guides/nextjs)
+- [Loops webhooks](/docs/guides/loops-webhooks)
+- [AutoSend webhooks](/guides/autosend-webhooks)
 - [Branching](/docs/introduction/branching)
 - [Drizzle: insert with `onConflictDoNothing`](https://orm.drizzle.team/docs/insert)
 - [Drizzle: batch API](https://orm.drizzle.team/docs/batch-api)
