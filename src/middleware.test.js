@@ -711,29 +711,6 @@ describe('Middleware - AI Agent Integration Tests', () => {
     });
   });
 
-  describe('Function Registry files', () => {
-    it.each([
-      ['a browser fetch', 'Mozilla/5.0', '*/*'],
-      ['an agent', 'Claude/1.0', '*/*'],
-    ])(
-      'leaves a template README to the registry route for %s',
-      async (_label, userAgent, accept) => {
-        const req = createMockRequest(
-          '/functions/registry/upload-alt-text/README.md',
-          userAgent,
-          accept
-        );
-
-        const response = await middleware(req);
-
-        expect(response.type).toBe('next');
-        expect(
-          global.fetch.mock.calls.filter(([url]) => url !== 'https://neonapi.io/t.js')
-        ).toHaveLength(0);
-      }
-    );
-  });
-
   describe('Single-beacon invariant on transient error', () => {
     it('agent .md whose first /md fetch throws is tracked exactly once', async () => {
       // Agent branch fetch throws → it tracks (is404:false) and falls through to
@@ -1508,6 +1485,12 @@ describe('Middleware - AI Agent Integration Tests', () => {
         );
       };
       const isMatched = (pathname) => matchers().some((regex) => regex.test(pathname));
+
+      it('leaves Function Registry READMEs to the registry route', () => {
+        expect(isMatched('/functions/registry/upload-alt-text/README.md')).toBe(false);
+        expect(isMatched('/foo/bar.md')).toBe(true);
+        expect(isMatched('/functions/templates/upload-alt-text.md')).toBe(true);
+      });
 
       // Pages under src/app, as URL paths with sample values for dynamic segments.
       const appPagePaths = () => {

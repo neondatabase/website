@@ -56,12 +56,15 @@ export async function GET(_request, { params }) {
     if (response.status === 404 && !catalogFile) return notFound();
     if (!response.ok) return unavailable();
     const text = await response.text();
-    if (resolved.contentType.startsWith('application/json')) JSON.parse(text); // reject non-JSON before serving
+    const isJson = resolved.contentType.startsWith('application/json');
+    if (isJson) JSON.parse(text); // reject non-JSON before serving
     return new Response(text, {
       headers: {
         'Content-Type': resolved.contentType,
         'Access-Control-Allow-Origin': '*',
         'Cache-Control': `public, s-maxage=${revalidate}, stale-while-revalidate=86400`,
+        // Like the site's other .md files: the template page is the one to index.
+        ...(!isJson && { 'Content-Disposition': 'inline', 'X-Robots-Tag': 'noindex' }),
       },
     });
   } catch {

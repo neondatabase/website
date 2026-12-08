@@ -78,6 +78,7 @@ describe('Function Registry files', () => {
     expect(response.status).toBe(200);
     expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
     expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
     expect(await response.text()).toBe(readme);
   });
 
