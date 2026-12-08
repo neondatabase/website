@@ -27,6 +27,7 @@ const index = {
 };
 
 const templateJson = { id: 'upload-alt-text', features: ['object-storage'] };
+const readme = '# Alt text for uploaded images\n\n## Scaffold it\n';
 
 const jsonResponse = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -66,8 +67,22 @@ describe('Function Registry files', () => {
     expect(await response.json()).toEqual(templateJson);
   });
 
-  it.each(['unlisted/template.json', 'template.json', 'upload-alt-text/README.md'])(
-    'answers 404 for %s, which the index does not list as an index-relative template.json',
+  it('serves the README of a template the index lists, as markdown with CORS', async () => {
+    githubServes({
+      'registry.json': () => jsonResponse(index),
+      'upload-alt-text/README.md': () => new Response(readme),
+    });
+
+    const response = await get('upload-alt-text/README.md');
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    expect(await response.text()).toBe(readme);
+  });
+
+  it.each(['unlisted/template.json', 'unlisted/README.md', 'template.json', 'README.md'])(
+    'answers 404 for %s, which the index does not list as an index-relative template',
     async (path) => {
       githubServes({ 'registry.json': () => jsonResponse(index) });
 
@@ -75,6 +90,19 @@ describe('Function Registry files', () => {
       expect(fetch).not.toHaveBeenCalledWith(`${RAW_BASE}${path}`, expect.anything());
     }
   );
+
+  it("answers 404 without reading the index for a template's other files", async () => {
+    const response = await get('upload-alt-text/functions/index.ts');
+
+    expect(response.status).toBe(404);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('answers 404 for a listed template whose README GitHub does not have', async () => {
+    githubServes({ 'registry.json': () => jsonResponse(index) });
+
+    expect((await get('upload-alt-text/README.md')).status).toBe(404);
+  });
 
   it('rejects path traversal without contacting GitHub', async () => {
     const response = await GET(new Request('https://neon.com/functions/registry/x'), {

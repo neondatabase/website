@@ -253,6 +253,10 @@ function skillAliasTarget(pathname) {
 function staticMarkdownResponse(pathname, analytics) {
   if (!pathname.endsWith('.md') || pathname.startsWith('/md/')) return null;
 
+  // The Function Registry route serves the README.md of each template the index lists, and its
+  // own 404 for any other path.
+  if (pathname.startsWith('/functions/registry/')) return null;
+
   // /docs/sitemap.md is a route handler, not a file in public/, and its aliases
   // are rewritten to it. Serve them before the generated /md lookup below, which
   // would otherwise send /docs/sitemap.md to a missing /md/docs/sitemap.md.
