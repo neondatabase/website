@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-zite-provisions-isolated-postgres-databases-for-every-user/cover.jpg
-  alt: null
+  alt: 'Zite app table with Name and Email columns next to a database icon with an upward arrow on an orange background'
 isFeatured: false
 seo:
-  title: How Zite Provisions Isolated Postgres Databases for Every User - Neon
+  title: Zite Provisions Isolated Postgres Databases for Every User
   description: >-
     Zite gives every end user a dedicated Postgres database, even on their free
     plan. Learn how they built Zite Database with Neon.
@@ -51,7 +51,7 @@ They also have a [handy marketplace with templates](https://www.zite.com/marketp
 
 <figure>
 <a href="https://www.zite.com/marketplace">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-zite-provisions-isolated-postgres-databases-for-every-user/screenshot-2026-02-03-at-55632-pm-1024x824-3f2fc957.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-zite-provisions-isolated-postgres-databases-for-every-user/screenshot-2026-02-03-at-55632-pm-1024x824-3f2fc957.png" alt="Zite marketplace page with template categories (Apps, Sites, Internal Tools, Dashboards) and featured templates" />
 </a>
 <figcaption>Take a look: <a href="https://www.zite.com/marketplace">zite.com/marketplace</a></figcaption>
 </figure>

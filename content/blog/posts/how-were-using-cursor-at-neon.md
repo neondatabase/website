@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-were-using-cursor-at-neon/cover.jpg
-  alt: null
+  alt: 'Code editor showing a SQL CREATE TABLE in checkout.py with a popup reading Cursor AI suggests: Add default: NOW()'
 isFeatured: true
 seo:
   title: How We're Using Cursor at Neon - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-were-using-cursor-at-neon/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-were-using-cursor-at-neon/neon-cursor2-notxt-1024x576-354d4aed.jpg)
+![Editor with SQL code and a Cursor AI suggestion to add default NOW() to a TIMESTAMP column](https://cdn.neonapi.io/public/images/pages/blog/how-were-using-cursor-at-neon/neon-cursor2-notxt-1024x576-354d4aed.jpg)
 
 Our engineering team at [Neon](https://neon.com) works across a large codebase written in TypeScript, Go, Rust, and Python. We’ve been experimenting with Cursor as a tool to help us move faster – here’s our favorite workflows, and where we still find a few things missing.
 

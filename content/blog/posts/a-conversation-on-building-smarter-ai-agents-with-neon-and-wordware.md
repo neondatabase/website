@@ -17,10 +17,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/a-conversation-on-building-smarter-ai-agents-with-neon-and-wordware/cover.jpg
-  alt: null
+  alt: 'Wordware Weather agent app card with a Run app button, held by two robotic arms'
 isFeatured: false
 seo:
-  title: A Conversation on Building Smarter AI Agents with Neon and Wordware - Neon
+  title: Building Smarter AI Agents with Neon and Wordware
   description: >-
     A few weeks ago, we participated in a panel talking about AI Agents with
     Wordware. Here's a TL;DR of our conversation.
@@ -34,12 +34,12 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/a-conversation-on-building-smarter-ai-agents-with-neon-and-wordware/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/a-conversation-on-building-smarter-ai-agents-with-neon-and-wordware/neon-ai-agent-2-1-1024x576-ad362636.jpg)
+![Robotic arms holding a Weather agent card that invites readers to see what they can build on Wordware](https://cdn.neonapi.io/public/images/pages/blog/a-conversation-on-building-smarter-ai-agents-with-neon-and-wordware/neon-ai-agent-2-1-1024x576-ad362636.jpg)
 
-A few weeks ago, we participated in a [panel](https://www.youtube.com/watch?v=DSbf_t_VOuM) talking about [AI Agents](https://neon.tech/use-cases/ai-agents) with [Wordware](https://www.wordware.ai/). For those of you who prefer to scroll through it, here’s a summary of our conversation—plus a Wordware demo.
+A few weeks ago, we participated in a [panel](https://www.youtube.com/watch?v=DSbf_t_VOuM) talking about [AI Agents](https://neon.com/use-cases/ai-agents) with [Wordware](https://www.wordware.ai/). For those of you who prefer to scroll through it, here’s a summary of our conversation—plus a Wordware demo.
 
 <Admonition type="info">
-The team at Wordware (YC S24) is building their platform on Neon. You can read more about why they picked Neon and how they’re using it [here](https://neon.com/blog/building-ai-agents-just-got-faster-with-wordware-and-neon). If you're also YC, ask us about our [deals](https://neon.tech/yc-startups).
+The team at Wordware (YC S24) is building their platform on Neon. You can read more about why they picked Neon and how they’re using it [here](https://neon.com/blog/building-ai-agents-just-got-faster-with-wordware-and-neon). If you're also YC, ask us about our [deals](https://neon.com/startups).
 </Admonition>
 
 ---
@@ -80,7 +80,7 @@ We launched [an agent that analyzed Twitter feeds and offered personality insigh
 
 <EmbedTweet url="https://twitter.com/yoheinakajima/status/1817989020984791374?ref_src=twsrc%5Etfw" />
 
-Overnight it became a hit, and we were not expecting it. We saw a big traffic spike that turned out to be a real stress test for our infrastructure. That’s when [Neon](https://neon.tech/home)’s serverless architecture and [autoscaling](https://neon.com/docs/introduction/autoscaling) truly proved useful.
+Overnight it became a hit, and we were not expecting it. We saw a big traffic spike that turned out to be a real stress test for our infrastructure. That’s when [Neon](https://neon.com/)’s serverless architecture and [autoscaling](https://neon.com/docs/introduction/autoscaling) truly proved useful.
 
 ### Tell us more about how Neon supported you!
 
@@ -90,4 +90,4 @@ This whole experience made clear the importance of having dynamic autoscaling in
 
 ---
 
-_To learn more about Neon and how it powers startups like Wordware, explore our_ [case studies](https://neon.tech/case-studies)_. Neon has a_ [Free Plan](https://console.neon.tech/signup) _ – you can get started right away, no credit card required and no questions asked._
+_To learn more about Neon and how it powers startups like Wordware, explore our_ [case studies](https://neon.com/case-studies)_. Neon has a_ [Free Plan](https://console.neon.tech/signup) _ – you can get started right away, no credit card required and no questions asked._

@@ -18,24 +18,20 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/cover.png
-  alt: null
+  alt: 'Prisma and Neon logos beside two gray spheres connected by green and white threads on a dark background'
 isFeatured: false
 seo:
   title: Scaling Prisma applications with Neon read-only replicas - Neon
-  description: >-
-    Learn what Neon read-only replicas are and how to leverage them to scale
-    your Prisma applications.
+  description: 'How Neon read replicas share storage with the primary compute, and how to route Prisma reads to them with the @prisma/extension-read-replicas extension.'
   keywords: []
   noindex: false
   ogTitle: Scaling Prisma applications with Neon read-only replicas - Neon
-  ogDescription: >-
-    Learn what Neon read-only replicas are and how to leverage them to scale
-    your Prisma applications.
+  ogDescription: 'How Neon read replicas share storage with the primary compute, and how to route Prisma reads to them with the @prisma/extension-read-replicas extension.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/neon-prisma-read-replicas-2-1024x576-31401c79.png)
+![Prisma and Neon logos with two spheres linked by green threads, illustrating Neon read replicas for Prisma apps](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/neon-prisma-read-replicas-2-1024x576-31401c79.png)
 
 In this guide, we’ll cover what read replicas are, how they work in Neon, and how to leverage them to scale your Prisma applications.
 
@@ -43,7 +39,7 @@ In this guide, we’ll cover what read replicas are, how they work in Neon, and 
 
 A read replica is a read-only synchronized copy of your primary database. It offloads read traffic from your primary database to improve performance and scalability.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/what-is-a-read-replica-1024x316-dc225fe1.png)
+![Diagram: writes and schema changes go to a primary database that replicates to replicas 1 to N, which serve reads](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/what-is-a-read-replica-1024x316-dc225fe1.png)
 
 Read replicas have several benefits:
 
@@ -58,13 +54,13 @@ In traditional Postgres, read replica data is synchronized using log-based repli
 
 Read-only replicas in Neon are independent read-only compute instances that perform read operations on the same data as your read-write computes. Data is _not_ replicated across database instances, and read requests are directed to a single source.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/neon-read-only-replicas-1024x453-658aed22.png)
+![Diagram: Neon read-write and read-only computes share one storage layer of Safekeepers, Pageserver and object storage](https://cdn.neonapi.io/public/images/pages/blog/read-replicas-prisma/neon-read-only-replicas-1024x453-658aed22.png)
 
 ### Advantages of Neon’s read-only replicas
 
 Neon’s read-only replica feature includes the following advantages:
 
-1. Cost effectiveness: Since read-only computes read from the same source as your read-write compute, this means zero additional storage cost. Read-only computes also take advantage of Neon’s [Autoscaling](https://neon.com/docs/introduction/autoscaling) and [Auto-suspend](https://neon.com/docs/introduction/auto-suspend) features, which enable efficient compute resource management.
+1. Cost effectiveness: Since read-only computes read from the same source as your read-write compute, this means zero additional storage cost. Read-only computes also take advantage of Neon’s [Autoscaling](https://neon.com/docs/introduction/autoscaling) and [Auto-suspend](https://neon.com/docs/introduction/scale-to-zero) features, which enable efficient compute resource management.
 2. Data consistency: Read-write and read-only compute instances read data from a single source, ensuring a high degree of data consistency.
 3. Instant availability. When a read replica starts up, it is instantly up to date with your read-write primary. You do not have to wait for updates.
 

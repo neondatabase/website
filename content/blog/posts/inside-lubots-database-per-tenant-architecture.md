@@ -19,11 +19,11 @@ cover:
 isFeatured: false
 seo:
   title: "Inside LuBot's database-per-tenant architecture - Neon"
-  description: One solo founder, the Neon API, six days = a scalable multi-tenant setup
+  description: 'How LuBot built a database per tenant in six days: a Stripe webhook calls the Neon branches API to give each paying customer an isolated Postgres database.'
   keywords: []
   noindex: false
   ogTitle: "Inside LuBot's database-per-tenant architecture - Neon"
-  ogDescription: One solo founder, the Neon API, six days = a scalable multi-tenant setup
+  ogDescription: 'How LuBot built a database per tenant in six days: a Stripe webhook calls the Neon branches API to give each paying customer an isolated Postgres database.'
   image: https://cdn.neonapi.io/public/images/pages/blog/inside-lubots-database-per-tenant-architecture/social.jpg
 ---
 

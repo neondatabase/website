@@ -1,19 +1,21 @@
-# Neon Next.js
+# Neon website
 
-## Table of Contents
+The source for [neon.com](https://neon.com): marketing pages, documentation, guides, the PostgreSQL tutorial, the blog, and the changelog. Built with Next.js, React, and Tailwind CSS. Content is Markdown and MDX in `content/`.
 
-- [Getting Started](#getting-started)
+`AGENTS.md` has the full project reference: tech stack, commands, Git workflow, hooks, frontmatter, and MDX components.
+
+## Table of contents
+
+- [Getting started](#getting-started)
 - [Usage](#usage)
-  - [Learn more](#learn-more)
-  - [Build the website](#deploy-on-vercel)
-- [Project Structure](#project-structure)
-- [Code Style](#code-style)
-  - [ESLint](#eslint)
-  - [Prettier](#prettier)
-  - [VS Code](#vs-code)
+- [Project structure](#project-structure)
+- [Component folder structure](#component-folder-structure)
+- [Code style](#code-style)
 - [Docs](#docs)
 
-## Getting Started
+## Getting started
+
+You need Node.js 22 or later (see `.nvmrc`) and npm.
 
 1. Clone this repository
 
@@ -45,9 +47,7 @@ You can find this information on the following internal Neon Notion page: [How t
 npm run dev
 ```
 
-Open <http://localhost:3000> with your browser to see the result.
-
-You can start editing the page by modifying `src/app/page.jsx`. The page auto-updates as you edit the file.
+Open <http://localhost:3000> in your browser. Before the dev server starts, `predev` runs several generators and checks (API reference, icons config, content data checks, and more), and some of them use the network. See "Build Process" in `AGENTS.md`.
 
 ### Build the website
 
@@ -61,51 +61,42 @@ npm run build
 npm run start
 ```
 
-### Checks broken links
+### Check for broken links
 
 ```bash
 npm run check:broken-links -- https://neon.com
 ```
 
-_The command may take time, be patient. You can also specify which part of the website you want to check by passing a specific URL, for example `https://neon.com/docs` for checking the Docs_
+The command can take a while. To check one part of the site, pass a more specific URL, for example `https://neon.com/docs`.
 
-> N.B. The automatic check is done every Monday at midnight by GitHub CI. You can find the reports on the "Actions" tab
+A GitHub Actions workflow (`.github/workflows/linkinator.yml`) also runs this check every Monday at 00:00 UTC. You can find the reports on the "Actions" tab.
 
-### Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-### Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/import?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-
-## Project Structure
+## Project structure
 
 ```text
-├── content — Documentation sources in `mdbook` format, see [Documentation](#docs) section
-├── public
+├── config — Site configuration data, such as the agent skills sync map
+├── content — Markdown and MDX content, see the [Docs](#docs) section
+├── public — Static assets, including documentation images in public/docs
+├── scripts — Build, generation, and check scripts
 ├── src
-│   ├── app
+│   ├── app — Next.js App Router routes
 │   ├── components
-│   │  ├── pages — React components that are being used specifically on a certain page
-│   │  └── shared — React components that are being used across the whole website
+│   │  ├── pages — React components used on a specific page
+│   │  └── shared — React components used across the website
+│   ├── constants
+│   ├── contexts
 │   ├── hooks
 │   ├── icons
 │   ├── images
 │   ├── lib
-│   ├── scripts
+│   ├── scripts — Content processing scripts, such as markdown for LLMs
 │   ├── styles
 │   ├── utils
-├── next.config.js — Main configuration file for a Next.js site. Read more about it [here](https://nextjs.org/docs/api-reference/next.config.js/introduction)
-├── postcss.config.js — Main configuration file of PostCSS. [Read more about it here](https://tailwindcss.com/docs/configuration#generating-a-post-css-configuration-file)
-└── tailwind.config.js — Main configuration file for Tailwind CSS [Read more about it here](https://tailwindcss.com/docs/configuration)
+│   └── proxy.js — Next.js request proxy
+├── tests — Playwright end-to-end tests
+├── next.config.js — Next.js configuration
+├── postcss.config.js — PostCSS configuration
+└── tailwind.config.js — Tailwind CSS configuration
 ```
 
 ## Component Folder Structure
@@ -145,46 +136,42 @@ component
 └── index.js
 ```
 
-## Code Style
+## Code style
 
 ### ESLint
 
-[ESLint](https://eslint.org/) helps find and fix code style issues and force developers to follow same rules. Current configuration is based on [Airbnb style guide](https://github.com/airbnb/javascript).
-
-Additional commands:
+[ESLint](https://eslint.org/) checks code style. The configuration is in `eslint.config.mjs` (flat config with the recommended JavaScript, React, React Hooks, Next.js, jsx-a11y, and import rules, plus `eslint-config-prettier`).
 
 ```bash
 npm run lint
 ```
 
-Run it to check the current status of eslint issues across project.
+Reports ESLint issues across the project.
 
 ```bash
-npm run lint:fix
+npm run fix:js
 ```
 
-Run it to fix all possible issues.
+Fixes ESLint issues and formats JavaScript, CSS, and HTML with Prettier. Run it before you commit code changes. The pre-commit hook also runs ESLint and Prettier on staged files.
 
 ### Prettier
 
-[Prettier](https://prettier.io/) helps to format code based on defined rules. [Difference between Prettier and ESLint](https://prettier.io/docs/en/comparison.html).
-
-Additional commands:
+[Prettier](https://prettier.io/) formats code and content. The configuration is in `.prettierrc`.
 
 ```bash
-npm run format
+npm run fix:md
 ```
 
-Run it to format all files across the project.
+Formats all Markdown in `content/`. The pre-commit hook already formats staged Markdown, so you rarely need this.
 
 ### VS Code
 
-Following extensions required to simplify the process of keeping the same code style across the project:
+Install these extensions to apply the same code style in the editor:
 
 - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 
-After installation enable "ESLint on save" by adding to your VS Code settings.json the following line:
+To fix ESLint issues on save, add this to your VS Code `settings.json`:
 
 ```json
 "editor.codeActionsOnSave": {
@@ -192,12 +179,10 @@ After installation enable "ESLint on save" by adding to your VS Code settings.js
 }
 ```
 
-You can navigate to settings.json by using Command Pallete (CMD+Shift+P) and then type "Open settings.json".
+To open `settings.json`, open the Command Palette (Cmd+Shift+P) and type "Open settings.json".
 
-To enable Prettier go to Preferences -> Settings -> type "Format". Then check that you have esbenp.prettier-vscode as default formatter, and also enable "Format On Save".
-
-Reload VS Code and auto-format will work for you.
+To format with Prettier on save, open Settings, search for "Format", set `esbenp.prettier-vscode` as the default formatter, and turn on "Format On Save".
 
 ## Docs
 
-Documentation for docs is described in [content/docs/README.md](./content/docs/README.md)
+The reference for writing docs (frontmatter, MDX components, and code blocks) is [content/docs/README.md](./content/docs/README.md). The writing style guide is [content/docs/community/style-guide.md](./content/docs/community/style-guide.md).

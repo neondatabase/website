@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/leveling-up-our-partnership-with-vercel/cover.jpg
-  alt: null
+  alt: 'Neon and Vercel logos on glowing purple tiles against a dark background'
 isFeatured: false
 seo:
   title: Leveling Up our Partnership with Vercel - Neon
@@ -34,7 +34,7 @@ seo:
 ---
 
 <figure class="wp-block-image size-large">
-<img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/leveling-up-our-partnership-with-vercel/neon-vercel-1-1024x576-85e2f8ad.jpg" alt="" />
+<img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/leveling-up-our-partnership-with-vercel/neon-vercel-1-1024x576-85e2f8ad.jpg" alt="Neon and Vercel logos on two glowing purple tiles, representing the Neon and Vercel partnership" />
 </figure>
 
 Since its launch last year, hundreds of thousands of developers have built apps and sites using Vercel Postgres, the serverless database powered by Neon. This has been a great partnership, helping Neon scale up to millions of databases and helping Vercel deliver on their vision of the frontend cloud.
@@ -45,15 +45,15 @@ Since its launch last year, hundreds of thousands of developers have built apps 
 </video>
 </figure>
 
-On the Neon side, we’ve shipped a lot this past year, including important improvements in our [autoscaling](https://neon.com/blog/neon-autoscaling-is-generally-available) and [branching](https://neon.tech/flow), more features for the in-console SQL and [table editors](https://neon.com/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page), enhancements in our [API](https://neon.com/docs/reference/api-reference) and [pooler](https://neon.com/docs/connect/connection-pooling), [monitoring](https://neon.com/docs/introduction/monitoring), [more integrations](https://neon.com/docs/guides/integrations), more flexible pricing plans… But not all of these upgrades were feasible to incorporate into Vercel Postgres.
+On the Neon side, we’ve shipped a lot this past year, including important improvements in our [autoscaling](https://neon.com/blog/neon-autoscaling-is-generally-available) and [branching](https://neon.com/branching), more features for the in-console SQL and [table editors](https://neon.com/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page), enhancements in our [API](https://neon.com/docs/reference/api) and [pooler](https://neon.com/docs/connect/connection-pooling), [monitoring](https://neon.com/docs/introduction/monitoring), [more integrations](https://neon.com/docs/guides/integrations), more flexible pricing plans… But not all of these upgrades were feasible to incorporate into Vercel Postgres.
 
 **To give everyone access to the latest features and improvements in Neon, Vercel Postgres is transitioning to [Neon via the Vercel Marketplace](https://vercel.com/blog/introducing-the-vercel-marketplace).** This change gives Vercel developers a tightly integrated frontend cloud experience and maintains unified billing, while also opening up access to the full power of Neon.
 
 Via the Vercel Marketplace, Vercel developers will now have access to the best Neon features, including:
 
 - [Database branching](https://neon.com/docs/introduction/branching) with data + schema
-- Serverless compute configurations via [autoscaling](https://neon.com/docs/introduction/autoscaling) and [autosuspend](https://neon.com/docs/guides/auto-suspend-guide)
-- [Instantaneous PITR](https://neon.com/docs/guides/branch-restore)
+- Serverless compute configurations via [autoscaling](https://neon.com/docs/introduction/autoscaling) and [autosuspend](https://neon.com/docs/guides/scale-to-zero-guide)
+- [Instantaneous PITR](https://neon.com/docs/postgres/backup-restore/branch-restore)
 - Full [API and management](https://neon.com/docs/manage/databases) options
 - [Protected access to branches via IP allowlist](https://neon.com/docs/guides/protected-branches)
 - [Organization accounts](https://neon.com/docs/manage/organizations)

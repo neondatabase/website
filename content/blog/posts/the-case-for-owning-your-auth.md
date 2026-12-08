@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-case-for-owning-your-auth/cover.jpg
-  alt: null
+  alt: 'Sign up and Forgot password forms with user avatars and a VERIFIED: 12,948 badge on a blue background'
 isFeatured: true
 seo:
   title: The Case for Owning Your Auth - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-case-for-owning-your-auth/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-case-for-owning-your-auth/neon-owning-auth-1024x576-1c19f12e.jpg)
+![Sign up and Forgot password forms with user avatars and a VERIFIED: 12,948 badge on a blue background](https://cdn.neonapi.io/public/images/pages/blog/the-case-for-owning-your-auth/neon-owning-auth-1024x576-1c19f12e.jpg)
 
 <Admonition type="note" title="Thanks to Better Auth for partnering with Neon">
 [We just launched an architectural redesign of Neon Auth built on top of Better Auth’s tech.](https://neon.com/blog/neon-auth-branchable-identity-in-your-database) You can try it today in any Neon account, including the [Free Plan](https://neon.com/pricing).

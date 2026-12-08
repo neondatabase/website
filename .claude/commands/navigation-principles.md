@@ -252,5 +252,3 @@ These principles describe current patterns and should evolve with the navigation
 
 **Related Files:**
 - `content/docs/navigation.yaml` - The actual navigation
-- `.claude/agents/ia-specialist.md` - IA specialist agent
-- `.claude/agents/content-planner.md` - Content planning

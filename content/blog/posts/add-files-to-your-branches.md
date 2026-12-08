@@ -20,15 +20,11 @@ cover:
 isFeatured: true
 seo:
   title: Add files to your branches - Neon
-  description: >-
-    Move your buckets to Neon Object Storage so your files branch with your
-    database. Then, trigger a Neon Function every time a file lands
+  description: 'How to move files from Amazon S3 to Neon Object Storage so buckets branch with your database, then run a Neon Function on each upload via a trigger.'
   keywords: []
   noindex: false
   ogTitle: Add files to your branches - Neon
-  ogDescription: >-
-    Move your buckets to Neon Object Storage so your files branch with your
-    database. Then, trigger a Neon Function every time a file lands
+  ogDescription: 'How to move files from Amazon S3 to Neon Object Storage so buckets branch with your database, then run a Neon Function on each upload via a trigger.'
   image: https://cdn.neonapi.io/public/images/pages/blog/add-files-to-your-branches/social.jpg
 ---
 

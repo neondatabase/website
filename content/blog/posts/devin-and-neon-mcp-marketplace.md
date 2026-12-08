@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/devin-and-neon-mcp-marketplace/cover.png
-  alt: null
+  alt: 'Devin card showing React component code on a purple and black background'
 isFeatured: true
 seo:
   title: Devin Integrates with Neon Through New MCP Marketplace - Neon
@@ -71,7 +71,7 @@ Unfortunately, after applying the indexes and analyzing the new query plan, ther
 
 Following the successful test, Devin created a pull request on GitHub including the necessary change in the API to query the new materialized view, and a detailed explanation of the changes, and the reasoning behind them. The only remaining manual step was to review the report, and merge the changes.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/devin-and-neon-mcp-marketplace/ad4nxexs3sxi7k1b3ah4lrr7y1tm9q9oqimnjgce4pmiw5nhalhmeh2hsux3emjxoey8npkz1zz4snvcxa-gtby7qlgo8tjxbl-kxle2hayk3gfo2jg4andpj-zubqoore5nkiacxzg-bc9558fd.png)
+![GitHub pull request by Devin: Optimize top sellers query performance, 97% improvement, from 7.217 to 0.201 seconds with a materialized view](https://cdn.neonapi.io/public/images/pages/blog/devin-and-neon-mcp-marketplace/ad4nxexs3sxi7k1b3ah4lrr7y1tm9q9oqimnjgce4pmiw5nhalhmeh2hsux3emjxoey8npkz1zz4snvcxa-gtby7qlgo8tjxbl-kxle2hayk3gfo2jg4andpj-zubqoore5nkiacxzg-bc9558fd.png)
 
 Because the Neon MCP server was designed as a work-flow and tool first API for LLMs, rather than just a mirror of the normal programmatic API, Devin can take on these large and complex tasks more safely and confidently. Any query performance optimization test run on the database will be on a new [branch](https://neon.com/docs/introduction/branching), protecting your data if things go awry.
 

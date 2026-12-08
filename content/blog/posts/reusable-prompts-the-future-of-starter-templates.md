@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/cover.jpg
-  alt: null
+  alt: 'Starting blocks panel with Authorization, Database, Emails and Sessions cards above an Add authorization to this project prompt'
 isFeatured: true
 seo:
   title: "Reusable Prompts: The Future of Starter Templates - Neon"
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/screenshot-2026-01-07-at-64217-pm-1024x617-7bfdb9b7.png)
+![fullstackrecipes logo over a sign-in form and an AI chat that drafts a launch announcement for fullstackrecipes.com](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/screenshot-2026-01-07-at-64217-pm-1024x617-7bfdb9b7.png)
 
 <Admonition type="important" title="A collection of recipes for full-stack setups">
 We built **[https://fullstackrecipes.com](https://fullstackrecipes.com)/** as a substitute for traditional starter templates: instead of cloning boilerplate and starting over, it turns common full-stack setups into reusable, copy-pastable recipes that AI coding agents can apply to existing codebases.
@@ -58,7 +58,7 @@ Anthropic also introduced [Plugins](https://code.claude.com/docs/en/plugins) in 
 At the same time, many teams still rely on `agent.md` files, Cursor rules, and custom `docs`/ or `rules/` folders to guide their agents. As a result, we’re still collectively figuring out how to best enhance an agent’s baseline capabilities with custom instructions, shared context, and long-lived rules and how to package and distribute those effectively.
 
 <Admonition type="tip" title="Neon's AI rules">
-We also worked on a collection of rules and prompts to give AI the right context about Neon. [Check them out.](https://neon.com/docs/ai/ai-rules)
+We also worked on a collection of rules and prompts to give AI the right context about Neon. [Check them out.](https://neon.com/docs/ai/agent-skills)
 </Admonition>
 
 These are really exciting times though! Agents open up new opportunities to avoid repetitive work, speed up development, and get more done. **One area I’m particularly excited about is how AI will change starter templates.**
@@ -126,7 +126,7 @@ After running into the same setup friction over and over again, I built fullstac
 
 Let’s walk through an example. Say I want to add Neon to my project and set it up with Drizzle for my Next.js app on Vercel. This is my default stack, so I created a recipe for it: [Neon + Drizzle Setup](https://fullstackrecipes.com/recipes/neon-drizzle-setup).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-984x1024-6a3e4ab5.png)
+![Neon + Drizzle recipe steps: bun command installing drizzle-orm and pg, then TypeScript code creating a Drizzle database client](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-984x1024-6a3e4ab5.png)
 
 The recipe includes step-by-step setup instructions: installing the required packages, adding the necessary code, and explaining structural decisions along the way. The agent’s job is simple: follow the steps and apply the changes.
 
@@ -151,7 +151,7 @@ I try to keep each recipe atomic, and then bundle related recipes into cookbooks
 
 As you may have noticed that the Neon + Drizzle Setup recipe starts by listing a prerequisite.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-1-1024x387-65d12e2a.png)
+![Neon + Drizzle Setup recipe page listing Config Schema Setup as a prerequisite recipe to complete first](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-1-1024x387-65d12e2a.png)
 
 The database setup recipe depends on a custom utility I use for environment variable management. Since the Neon + Drizzle setup introduces a `DATABASE_URL` environment variable, I want to rely on that shared utility instead of re-implementing env handling logic in every recipe. That utility lives in its own atomic recipe ([the config schema setup recipe](https://fullstackrecipes.com/recipes/config-schema-setup)), which makes the Neon + Drizzle recipe a clear example of one recipe depending on another.
 
@@ -181,14 +181,14 @@ For setup instructions, simply copy-pasting recipes (or entire cookbooks) as Mar
 
 To make discovery and reuse easier, Full Stack Recipes also offers an MCP-based way to access recipes directly.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-2-1024x809-4362adae.png)
+![Add to Agent dialog with the Add MCP / Plugin tab: Cursor mcp.json config for the fullstackrecipes MCP server and a follow prompt](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-2-1024x809-4362adae.png)
 
 I’m still experimenting with the ideal model here, but the current approach looks like this:
 
 - Each recipe is exposed as an **MCP resource** that an agent can inspect
 - Each recipe also has a **one-line MCP prompt (slash command)** that points the agent to the correct resource and tells it to get started
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-3-604x1024-d05c14d0.png)
+![fullstackrecipes MCP server listing implement slash command prompts plus recipe and cookbook resources](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-3-604x1024-d05c14d0.png)
 
 The MCP server allows the agent to look up recipes on demand. For example, if the agent detects that a prerequisite pattern is required, it can retrieve the associated resource on the fly. Otherwise, with the current setup, serving recipes via MCP is not fundamentally different from copy-pasting Markdown. It mainly improves discoverability and reuse rather than changing how setup instructions work.
 
@@ -202,7 +202,7 @@ MCP doesn’t offer a great way to serve skills yet. However, at least in Claude
 
 Claude Code plugins allow bundling an MCP server together with skill files into a single installable unit. That makes them a good fit for distributing long-lived agent knowledge.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-4-1024x698-b3c89c70.png)
+![Add to Agent dialog showing Claude Code /plugin commands to install the fullstackrecipes Base App Setup cookbook plugin](https://cdn.neonapi.io/public/images/pages/blog/reusable-prompts-the-future-of-starter-templates/image-4-1024x698-b3c89c70.png)
 
 My current approach is to make each cookbook available as a standalone plugin. Each plugin:
 

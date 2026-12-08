@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/debugging-with-cursor/cover.jpg
-  alt: null
+  alt: 'White rubber duck in front of a code window with Python code defining a sales agent'
 isFeatured: false
 seo:
   title: Debugging with Cursor as Your Rubber Ducky - Neon
@@ -34,7 +34,7 @@ seo:
 ---
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/debugging-with-cursor/neon-rubber-ducky-1024x576-dfdbcee2.jpg" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/debugging-with-cursor/neon-rubber-ducky-1024x576-dfdbcee2.jpg" alt="Rubber duck beside a Python code window, illustrating rubber duck debugging with Cursor" />
 </figure>
 
 Have you ever explained a bug or issue you’re having to someone, only to discover the solution mid-conversation, as if simply describing the problem helped you catch your own mistake? This is actually quite common and has been used by software engineers for decades, with the official name of **rubber duck debugging**.
@@ -59,7 +59,7 @@ Another huge help is setting up voice-to-text (like WisprFlow or SuperWhisper), 
 
 Here, it’s as simple as opening the agent tab, pulling in your ruleset, and off you go.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/debugging-with-cursor/ad4nxfmvnfhxlbr440p5bh5fxskryvbobuqyl66kv452af8q6xog6ruz98zvciwdcloui3k45ksdabjc2ldixhg1bu0qqnqcgbcmdz2gzlj1gb-req2st8eajwe5a0nvejwikvxv1v-a56e7d53.gif)
+![Animated GIF: Cursor open on neon.py in the neon-pyserverless project while the agent tab is used](https://cdn.neonapi.io/public/images/pages/blog/debugging-with-cursor/ad4nxfmvnfhxlbr440p5bh5fxskryvbobuqyl66kv452af8q6xog6ruz98zvciwdcloui3k45ksdabjc2ldixhg1bu0qqnqcgbcmdz2gzlj1gb-req2st8eajwe5a0nvejwikvxv1v-a56e7d53.gif)
 
 ## Rubber Ducking Isn’t Dead, It’s Just Upgraded
 

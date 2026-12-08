@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/cover.jpg
-  alt: null
+  alt: 'Steel box locked with a padlock on a purple and black background, representing isolated tenant data'
 isFeatured: false
 seo:
-  title: >-
-    How OpusFlow achieves tenant isolation in Postgres without managing servers
-    - Neon
+  title: How OpusFlow achieves tenant isolation in Postgres - Neon
   description: >-
     Architectures demanding one database per customer can get expensive and hard
     to manage in RDS, but they're effortless in Neon.
@@ -37,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/neon-opusflow-1024x576-5b9577e9.jpg)
+![Padlocked metal box on a purple background, illustrating OpusFlow's isolated database per customer](https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/neon-opusflow-1024x576-5b9577e9.jpg)
 
 <blockquote>
 <p>“Our customers require their data to live in an isolated database, but implementing this in RDS was cumbersome and expensive. We switched over to Neon to reduce costs and operational overhead”</p>
@@ -73,17 +71,17 @@ Today, they use Neon as their main database. They implement a single tenancy sys
 
 This setup is seamless to manage in Neon. Since Neon is serverless Postgres, there’s no need to manage servers. There’s no need to allocate storage and compute endpoints are ephemeral and serverless. [Every customer database gets scaled independently](https://neon.com/docs/introduction/autoscaling), consuming only the compute resources they need. When inactive, compute endpoints go idle automatically. This reduces the monthly bill.
 
-Besides, Neon supports [database branching](https://neon.com/docs/introduction/branching) at a project level. Branches act as immediately available, isolated database copies with up-to-date production data. They work using a copy-on-write mechanism, meaning that data isn’t duplicated across branches. For example, OpusFlow leverages branching to offer instantaneous [point-in-time restores](https://neon.com/docs/guides/branch-restore) to their customers. Branching allows the immediate recovery to previous database states in case of accidental data corruption at no extra cost, being an affordable and user-friendly alternative to maintaining expensive replicas or waiting for restores from backup.
+Besides, Neon supports [database branching](https://neon.com/docs/introduction/branching) at a project level. Branches act as immediately available, isolated database copies with up-to-date production data. They work using a copy-on-write mechanism, meaning that data isn’t duplicated across branches. For example, OpusFlow leverages branching to offer instantaneous [point-in-time restores](https://neon.com/docs/postgres/backup-restore/branch-restore) to their customers. Branching allows the immediate recovery to previous database states in case of accidental data corruption at no extra cost, being an affordable and user-friendly alternative to maintaining expensive replicas or waiting for restores from backup.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/91-962x1024-c7d2b08a.jpg" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/91-962x1024-c7d2b08a.jpg" alt="Diagram: one Neon project per tenant, with active and idle Postgres databases and a PITR branch for customer_2" />
 <figcaption><em>In a single tenancy design in Neon, every customer gets its own Postgres database within a Neon project. Due to its serverless nature, managing a fleet of Neon projects is simple and affordable. Instantaneous PITR can be run in isolation.</em></figcaption>
 </figure>
 
 OpusFlow also has dedicated Neon projects for testing and development, [where each developer also gets their own branch](https://www.youtube.com/watch?v=zD1_AzzLRH0). This setup mirrors the structure of their Git workflow, ensuring that every new feature or bug fix is developed in an isolated environment. This approach not only streamlines the development process by allowing individual testing without affecting others but also reduces the dependency on local machines, increasing safety.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/92-1024x1024-805f47d3.jpg" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/92-1024x1024-805f47d3.jpg" alt="Diagram: dev and testing Neon projects where each feature or test gets its own branch, some active and one idle" />
 <figcaption><em>OpusFlow also uses dedicated Neon projects for development and testing, where every developer gets its own branch. Branches work on copy-on-write, so they don’t imply extra storage costs unless they diverge from their parent. Only active compute time is billed. </em><br></br><br></br></figcaption>
 </figure>
 
@@ -95,7 +93,7 @@ OpusFlow also has dedicated Neon projects for testing and development, [where ea
 </blockquote>
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/kapture-2024-02-16-at-123849-c8f1ef61.gif" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers/kapture-2024-02-16-at-123849-c8f1ef61.gif" alt="Diagram: OpusFlow serverless architecture with shared Next.js frontend, auth, API and Lambda, plus per-tenant Neon database and S3 bucket" />
 <figcaption><em>The OpusFlow serverless architecture</em></figcaption>
 </figure>
 
@@ -110,6 +108,6 @@ For serverless functions, AWS Lambda takes care of executing event-driven, custo
 <cite>Joey Teunissen, CTO at OpusFlow</cite>
 </blockquote>
 
-If the idea of an easy to orchestrate, single-tenancy design for Postgres sounds interesting, [request an Enterprise free trial.](https://neon.tech/enterprise#request-trial) You’ll get temporary full access to Neon for your business without resource limitations, so you can create many projects and get a feel for the experience.
+If the idea of an easy to orchestrate, single-tenancy design for Postgres sounds interesting, [request an Enterprise free trial.](https://neon.com/product/lakebase#request-trial) You’ll get temporary full access to Neon for your business without resource limitations, so you can create many projects and get a feel for the experience.
 
 Thank you to [OpusFlow](https://opusflow.io/) for sharing their story! Best of luck as you continue to expand your business across Europe and overseas. Neon will be with you every step of the way.

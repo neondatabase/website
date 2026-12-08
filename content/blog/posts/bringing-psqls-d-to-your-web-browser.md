@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/bringing-psqls-d-to-your-web-browser/cover.png
-  alt: null
+  alt: 'White keyboard key labeled \d over a blue swirl on a dark background'
 isFeatured: false
 seo:
   title: Bringing psql's \d to your web browser - Neon
-  description: Neon’s SQL Editor now supports Postgres’s introspection commands
+  description: 'Neon''s SQL Editor now runs psql backslash commands like \d, \du, and \sf. How we translated psql''s C code to JavaScript and split SQL into statements.'
   keywords: []
   noindex: false
   ogTitle: Bringing psql's \d to your web browser - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/bringing-psqls-d-to-your-web-browser/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/bringing-psqls-d-to-your-web-browser/image-34-1024x576-4e2ca775.png)
+![White keyboard key labeled \d, the psql describe command now supported in Neon's SQL Editor](https://cdn.neonapi.io/public/images/pages/blog/bringing-psqls-d-to-your-web-browser/image-34-1024x576-4e2ca775.png)
 
 Different database systems provide different ways to list or describe the things they hold. For instance, to find a particular table and column in MySQL, you run `SHOW TABLES` followed by `SHOW COLUMNS FROM my_table`. In SQLite, you do `.tables` and then `.schema my_table`. And in Postgres, the commands are `\d` (for describe) followed by `\d mytable`.
 

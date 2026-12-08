@@ -22,17 +22,11 @@ isFeatured: false
 draft: false
 seo:
   title: We're including 5x more data transfer in all paid plans - Neon
-  description: >-
-    Starting June 1, 2026, every Neon paid plan includes 500 GB of data transfer
-    per month, up from 100 GB. The change is automatic and appears on your June
-    invoice.
+  description: 'From June 1, 2026, Neon paid plans include 500 GB of monthly egress, up from 100 GB, removing data transfer fees for most workloads. Overage pricing stays.'
   keywords: []
   noindex: false
   ogTitle: We're including 5x more data transfer in all paid plans - Neon
-  ogDescription: >-
-    Starting June 1, 2026, every Neon paid plan includes 500 GB of data transfer
-    per month, up from 100 GB. The change is automatic and appears on your June
-    invoice.
+  ogDescription: 'From June 1, 2026, Neon paid plans include 500 GB of monthly egress, up from 100 GB, removing data transfer fees for most workloads. Overage pricing stays.'
 ---
 
 ![We're including 5x more data transfer in all paid plans](https://cdn.neonapi.io/public/images/pages/blog/more-data-transfer-on-paid-plans/neon-5x-data-transfer.jpg)

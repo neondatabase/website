@@ -22,18 +22,12 @@ cover:
 isFeatured: false
 draft: false
 seo:
-  title: "Mubit + Neon AI Gateway: an agent that cuts its own frontier-model tokens by 73% - Neon"
-  description: >-
-    Mubit sits between your agent and Neon AI Gateway, learns from every call,
-    and moves routine steps to a small model tuned on your own traffic. In the
-    example workload, that cut gpt-5.5 tokens by 73%.
+  title: 'Mubit + Neon AI Gateway: cut frontier-model tokens by 73%'
+  description: 'Mubit routes an agent''s Neon AI Gateway calls to a small model tuned on its traffic. In a Neon Functions template, it cut gpt-5.5 tokens 73%, 40% faster.'
   keywords: []
   noindex: false
   ogTitle: "Mubit + Neon AI Gateway: an agent that cuts its own frontier-model tokens by 73% - Neon"
-  ogDescription: >-
-    Mubit sits between your agent and Neon AI Gateway, learns from every call,
-    and moves routine steps to a small model tuned on your own traffic. In the
-    example workload, that cut gpt-5.5 tokens by 73%.
+  ogDescription: 'Mubit routes an agent''s Neon AI Gateway calls to a small model tuned on its traffic. In a Neon Functions template, it cut gpt-5.5 tokens 73%, 40% faster.'
   image: https://cdn.neonapi.io/public/images/pages/blog/mubit-neon-ai-gateway/social.png
 ---
 
