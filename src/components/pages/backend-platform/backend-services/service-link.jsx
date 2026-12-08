@@ -19,9 +19,8 @@ const ServiceLink = ({ title, videoBase, aspectRatio, currentProduct = null, chi
 
   return (
     <Link
-      className="group/service-link mt-3 block cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-45"
+      className="group/service-link mt-3 block cursor-pointer rounded-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-45"
       to={isCurrentProduct ? docs : product}
-      theme="white"
       aria-label={
         isCurrentProduct ? `Learn more about ${title} in the docs` : `Learn more about ${title}`
       }
