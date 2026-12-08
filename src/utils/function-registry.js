@@ -394,6 +394,34 @@ const fetchRegistryJson = async (path) => {
   return response.json();
 };
 
+// registry.schema.json defines an entry's `path` as relative to the index unless the entry has a
+// `source`, so these are the template.json files served next to registry.json.
+const isIndexRelativeTemplate = (template) =>
+  template?.source == null && isSafeTemplateJsonPath(template?.path);
+
+const indexRelativeTemplateJsonPaths = (data) =>
+  normalizeRegistryTemplates(data)
+    .filter(isIndexRelativeTemplate)
+    .map((template) => template.path);
+
+export const getRegistryTemplateJsonPaths = async () =>
+  indexRelativeTemplateJsonPaths(await fetchRegistryJson('registry.json'));
+
+// Serves only template.json files the index lists, so the route can't be used to read other
+// files from the examples repo. Throws when the index is unreachable, so a GitHub outage
+// answers 502 instead of caching a 404 for a template that exists.
+export const resolveRegistryTemplateJsonPath = async (segments) => {
+  if (!Array.isArray(segments) || !segments.every((segment) => typeof segment === 'string')) {
+    return null;
+  }
+  const path = segments.join('/');
+  if (!isSafeTemplateJsonPath(path)) return null;
+  const response = await fetch(registrySourceUrl('registry.json'), registryFetchInit());
+  if (!response.ok) throw new Error(`Function Registry index returned ${response.status}`);
+  const paths = indexRelativeTemplateJsonPaths(await response.json());
+  return paths.includes(path) ? { path, contentType: JSON_TYPE } : null;
+};
+
 const TEMPLATE_JSON_MAX_BYTES = 256 * 1024;
 const TEMPLATE_JSON_TIMEOUT_MS = 5000;
 
