@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: How Magic Circle Scaled to 2M Games With Cloudflare and Neon
-  description: >-
-    The Magic Circle team ships new iterations of their games daily supported by
-    their serverless infra running on Cloudflare and Neon.
+  description: 'Magic Circle is a multiplayer game studio on the web and Discord that stores player data in Neon and uses branches to ship daily.'
   keywords: []
   noindex: false
   ogTitle: How Magic Circle Scaled Up To 2M Games With Cloudflare and Neon - Neon
@@ -34,6 +32,17 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Magic Circle is a multiplayer game studio on the web and Discord that stores player data in Neon and uses branches to ship daily.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - Scaling to millions of games with an infra bill below $500.
+  - Not only do they iterate multiple times a day, but they also frequently ship entirely new games in under a week.
+  - Each pull request in GitHub automatically triggers the creation of a dedicated Neon branch via a GitHub Action.
+</Admonition>
 
 ![Stack of Magic Circle game cards led by The Question Game, tagged Close Friends and Inside Jokes](https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/neon-magic-circle-1-1024x576-a2795d67.jpg)
 

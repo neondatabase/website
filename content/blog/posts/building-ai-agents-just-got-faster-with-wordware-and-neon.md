@@ -23,9 +23,7 @@ cover:
 isFeatured: false
 seo:
   title: Building AI agents just got faster with Wordware (and Neon)
-  description: >-
-    Wordware has built an IDE for prompt engineering, allowing you to build
-    useful AI Agents much faster. Backed by Neon.
+  description: 'Wordware is a web IDE for building AI agents with prompts, and uses Neon branches to create preview environments on real data.'
   keywords: []
   noindex: false
   ogTitle: Building AI agents just got faster with Wordware (and Neon) - Neon
@@ -35,6 +33,15 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Wordware is a web IDE for building AI agents with prompts, and uses Neon branches to create preview environments on real data.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching, Vercel integration
+- **From the story:**
+  - This deployment process includes hooking up a new Neon branch for the database, making the environment an exact copy of production.
+</Admonition>
 
 ![Wordware and Neon logos next to a Wordware AuthorGPT agent card with a Run AI Agent button](https://cdn.neonapi.io/public/images/pages/blog/building-ai-agents-just-got-faster-with-wordware-and-neon/screenshot-2024-08-19-at-83009percente2percent80percentafam-1024x523-be6395b1.png)
 
