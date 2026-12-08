@@ -967,6 +967,8 @@
               slug: compute/functions/agents
             - title: WebSockets and SSE
               slug: compute/functions/websockets
+            - title: Resumable agent streams
+              slug: compute/functions/durable-streams
             - title: Build an MCP server
               slug: compute/functions/mcp-server
         - section: Example apps
@@ -1070,6 +1072,8 @@
           slug: ai/lakebase-search
         - title: Get started
           slug: ai/lakebase-search-get-started
+        - title: Optimize
+          slug: ai/lakebase-search-optimization
         - section: Extension reference
           items:
             - title: lakebase_vector
@@ -1349,6 +1353,8 @@
               slug: https://neon.com/use-cases/ai-agents
             - title: Database versioning
               slug: ai/ai-database-versioning
+            - title: Software factory starter prompt
+              slug: ai/software-factory-starter-prompt
             - title: Neon API Reference
               slug: reference/api
         - section: Agent frameworks
@@ -1796,8 +1802,6 @@
               slug: community/component-specialized
             - title: Component icon guide
               slug: community/component-icon-guide
-            - title: Component architecture
-              slug: community/component-architecture
             - title: AI tools for documentation
               slug: community/ai-tools
             - title: Using docs as Markdown (LLMs)

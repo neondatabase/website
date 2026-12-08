@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/mcp
-updatedOn: '2026-11-27T09:52:44.407Z'
+updatedOn: '2026-12-05T00:51:38.564Z'
 ---
 
 The Neon MCP Server implements the Model Context Protocol (MCP), letting AI assistants interact with your Neon projects on your behalf. Your AI agent can interact with Neon via MCP tools or by running [Neon CLI](/docs/cli) commands directly.
@@ -153,7 +153,7 @@ Create the role with SQL, as shown above, or create a read-only or read-write ro
 - `role_name` arguments that name a different role are rejected, and a role that cannot log in fails the call without falling back to the owner.
 - `get_connection_string` is not available on a pinned connection.
 - The role applies to SQL only. Combine it with `readonly=true` and `category` to limit Management API tools too.
-- With OAuth, `roleName` on the URL is fixed when you authorize. With the plain `https://mcp.neon.tech/mcp` URL, enter the role in the optional **Postgres role** field on the authorization page instead.
+- With OAuth, `roleName` on the URL pins a connection authorized without a role. If the connection was authorized for a different role, SQL tools return an error until you authorize again or set `roleName` back. With the plain `https://mcp.neon.tech/mcp` URL, enter the role in the optional **Postgres role** field on the authorization page instead.
 
 ### Secrets in tool results
 
@@ -174,7 +174,7 @@ Secrets a tool returns reach your AI client's model provider and its transcript.
 - Read-only connections show no secrets.
 - A [pinned Postgres role](#postgres-role) hides the passwords in `list_postgres_roles` and `get_postgres_role`.
 - With API key auth, the `X-Neon-Secrets` header can tighten the URL's mode, never loosen it.
-- With OAuth, `secrets` on the URL is fixed when you authorize. With the plain `https://mcp.neon.tech/mcp` URL, choose under **Secrets in tool results** on the authorization page instead.
+- With OAuth, `secrets` on the URL and the `X-Neon-Secrets` header can tighten the mode chosen when you authorized, never loosen it. With the plain `https://mcp.neon.tech/mcp` URL, choose under **Secrets in tool results** on the authorization page instead.
 - Under `none`, a create that returns its secret only once still runs, for example `create_auth_oauth_client`, and that secret can't be read again.
 
 ## MCP security guidance

@@ -17,10 +17,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api/cover.jpg
-  alt: null
+  alt: 'Axess Intelligence dashboard with checkmarks for Better Auth, Neon Data API and Unique API URL per branch'
 isFeatured: false
 seo:
-  title: How Axess Intelligence Simplified Their Backend With Neon’s Data API - Neon
+  title: 'Axess Intelligence: A Simpler Backend With Neon''s Data API'
   description: 'Axess Intelligence gives GTM teams competitive CRM insights and runs its mobile rewards app on Neon''s Data API with branch-based environments.'
   keywords: []
   noindex: false
@@ -42,7 +42,7 @@ Axess Intelligence gives GTM teams competitive CRM insights and runs its mobile 
   - The Data API replaces hundreds of lines of repetitive CRUD logic.
 </Admonition>
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api/neon-axess-intelligence-1-1024x576-d1eed9f9.jpg)
+![Axess Intelligence app mockup tagged with Better Auth, Neon Data API and a unique API URL per branch](https://cdn.neonapi.io/public/images/pages/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api/neon-axess-intelligence-1-1024x576-d1eed9f9.jpg)
 
 <blockquote>
 <p><strong>“We didn’t want to spend unnecessary time writing CRUD logic or maintaining a backend. We just connected Better Auth and the Data API and started building. The best part: every Neon branch gets its own Data API URL” </strong><br></br><br></br><em>Mouaz Anan, Engineer at <a href="https://axessintelligence.com">Axess Intelligence</a></em></p>
@@ -50,7 +50,7 @@ Axess Intelligence gives GTM teams competitive CRM insights and runs its mobile 
 
 [Axess Intelligence](https://www.axessintelligence.com/) is a platform that gives GTM teams real-time visibility into their competitors’ CRM strategies. By capturing panel data across markets, channels and customer segments, it provides a clearer view of the competitive landscape, helping companies to spot trends, identify opportunities and stay ahead.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api/screenshot-2025-11-20-at-94122-am-1024x524-509e1fbb.png)
+![Axess Intelligence homepage: Where marketing teams access insights about their competitors' CRM](https://cdn.neonapi.io/public/images/pages/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api/screenshot-2025-11-20-at-94122-am-1024x524-509e1fbb.png)
 
 ## Building an Efficient, Low-Maintenance Full-Stack App
 

@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-11-11T12:31:00.000Z'
+updatedOn: '2026-12-04T22:41:45.328Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -24,6 +24,9 @@ organization stays on the Free plan. See [Neon plans](/docs/introduction/plans) 
 ## How credits and pricing work
 
 - **1 credit = $1 USD.** Credits are prepaid, purchased before use.
+- **No markup.** Usage is billed at each provider's published per-token price,
+  with no Neon markup. See the [model catalog](/docs/ai-gateway/overview#available-models)
+  for per-model rates.
 - **Minimum purchase: $5.**
 - **Minimum balance: $2.** Once your balance drops below $2, new requests return
   HTTP 429 until you add credits.
@@ -103,6 +106,9 @@ and abuse:
 - **Daily spend cap.** A **$20 per day** limit applies to total usage, but this
   may vary by account.
 
+You can't see your account's current limits in the Console or API yet. A `429`
+response with `REQUEST_LIMIT_EXCEEDED` means you've reached one of them.
+
 Short-window rate limits, the daily spend cap, and balance depletion are distinct:
 
 - **Short-window rate limits** return HTTP 429 with a `Retry-After` header that
@@ -111,7 +117,7 @@ Short-window rate limits, the daily spend cap, and balance depletion are distinc
 - The **daily spend cap** limits how much you can spend in a single day.
 - **Balance depletion** happens when your prepaid credits run out.
 
-If you're blocked and need a limit raised, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console.
+If you're blocked and need a limit raised, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console.
 See [Rate limits](/docs/ai-gateway/models#rate-limits) for details.
 
 When you exceed a limit, the API returns **HTTP 429**:
@@ -222,7 +228,7 @@ Your credits stay on your account, and you can keep using AI Gateway on the Free
 </FaqItem>
 
 <FaqItem question="What are the default usage limits?">
-By default, each account has a soft limit of 200,000 tokens per minute (TPM), applied to input and output tokens separately, and a $20 per day spend cap, though both may vary by account. Both guard against runaway costs. If you're blocked, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. See [Usage limits](#usage-limits) for details.
+By default, each account has a soft limit of 200,000 tokens per minute (TPM), applied to input and output tokens separately, and a $20 per day spend cap, though both may vary by account. Both guard against runaway costs. If you're blocked, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console. See [Usage limits](#usage-limits) for details.
 </FaqItem>
 
 <FaqItem question="What happens if I hit a usage limit?">

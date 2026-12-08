@@ -63,8 +63,10 @@ export async function generateMetadata({ params, searchParams }) {
   const authors = pageBlogPost.authors.map(({ author }) => author?.title);
 
   return getMetadata({
-    title: `[Preview] ${opengraphTitle || title}`,
-    description: opengraphDescription || metaDesc,
+    title: `[Preview] ${title}`,
+    description: metaDesc,
+    openGraphTitle: `[Preview] ${opengraphTitle}`,
+    openGraphDescription: opengraphDescription,
     keywords: metaKeywords,
     robotsNoindex: metaRobotsNoindex || 'noindex',
     pathname: `${BLOG_PREVIEW_BASE_PATH}${slug}`,

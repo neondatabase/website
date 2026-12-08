@@ -45,7 +45,7 @@ Agent plan pricing and limits differ from [Scale](/docs/introduction/plans). You
 | Compute                         | from **$0.106 per CU-hour** <br/> _Same as Launch; lower than Scale_                                                               |
 | Storage                         | **$0.35 per GB-month** <br/> _Same as Launch/Scale_                                                                                |
 | Instant Restore (PITR)          | **$0.2 per GB-month** <br/> _Up to 7-day history window (Scale allows up to 30 days)_                                              |
-| Public network transfer         | **100 GB per project included**, then $0.10/GB <br/> _Scale includes 500 GB_                                                       |
+| Public network transfer         | **100 GB per project included**, then $0.09/GB <br/> _Scale includes 500 GB_                                                       |
 | Neon Auth                       | **Included** <br/> _All-in-one API for handling user signup and management in Neon_                                                |
 | Management API                  | **Higher Rate Limits Available** <br/> _API for instant provisioning and management of databases_                                  |
 | Data API (PostgREST-compatible) | **Higher Rate Limits Available**                                                                                                   |

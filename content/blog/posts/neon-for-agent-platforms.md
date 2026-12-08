@@ -21,7 +21,7 @@ cover:
   alt: Terminal window showing the npx skills add command for neon-for-agent-platforms
 isFeatured: false
 seo:
-  title: "Neon for Agent Platforms: A Companion Skill for the AI Agent Program - Neon"
+  title: 'Neon for Agent Platforms: A Skill for the AI Agent Program'
   description: >-
     Introducing neon-for-agent-platforms, a companion skill for AI coding agents
     that need to provision and operate fleets of Postgres databases.
@@ -85,4 +85,4 @@ npm run neon:list-projects
 
 We built this because our largest agent platform customers kept solving the same control-plane problems independently. Now that it's open, we'd love your input. Try the skill, run the scripts, and open an issue or PR if something's missing from your workflow.
 
-Get started: [neon-for-agent-platforms repo](https://github.com/neondatabase/neon-for-agent-platforms) · [neon-postgres skill](https://github.com/neondatabase/agent-skills) · [Neon docs](https://neon.com/docs/introduction). If you're building an agent platform on Neon and want to talk architecture, reach out. We're happy to pair on it.
+Get started: [neon-for-agent-platforms repo](https://github.com/neondatabase/neon-for-agent-platforms) · [neon-postgres skill](https://github.com/neondatabase/agent-skills) · [Neon docs](https://neon.com/docs). If you're building an agent platform on Neon and want to talk architecture, reach out. We're happy to pair on it.

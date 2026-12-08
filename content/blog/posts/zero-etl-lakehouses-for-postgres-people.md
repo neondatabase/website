@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/zero-etl-lakehouses-for-postgres-people/cover.jpg
-  alt: null
+  alt: 'Postgres database cube connected by a cable to a Lakehouse card showing 12.4B rows and under 1s lag'
 isFeatured: false
 seo:
   title: Zero-ETL lakehouses for Postgres people - Neon
@@ -112,7 +112,7 @@ Storage and compute are only two layers of the lakehouse stack, however. They’
 
 That’s six layers, if you’re keeping count. I’ve done my best to summarise them all in the figure below.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/zero-etl-lakehouses-for-postgres-people/scheme-3-1e99f8c3.jpg)
+![Diagram of lakehouse layers: query engine, compute, catalog, tables, raw data and object storage, with examples like Iceberg and S3](https://cdn.neonapi.io/public/images/pages/blog/zero-etl-lakehouses-for-postgres-people/scheme-3-1e99f8c3.jpg)
 
 Of the three layers that sit between storage and compute, the bottom one consists of formats for **raw data**. These systems usually support multiple raw data formats, including simple text formats like JSON or CSV. But for decent performance on large volumes of data we’ll choose column-oriented, compressed binary formats such as Parquet.
 

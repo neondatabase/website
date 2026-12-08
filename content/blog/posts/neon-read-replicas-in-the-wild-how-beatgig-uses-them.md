@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-read-replicas-in-the-wild-how-beatgig-uses-them/cover.jpg
-  alt: null
+  alt: 'BeatGig artist info cards for John Smith rated 4.9 stars, with a Neon Read-only badge, on an orange background'
 isFeatured: false
 seo:
   title: 'Neon Read Replicas in The Wild: How BeatGig Uses Them - Neon'
@@ -63,7 +63,7 @@ BeatGig chose Neon after testing many different SQL providers, and here’s why:
 
 **Developer experience**:<br />Among all the solutions the team tested—including Supabase, Google Cloud SQL, RDS, and Aurora—Neon stood out for its fast provisioning, query speed, and [native connection pooling](https://neon.com/docs/connect/connection-pooling), which streamlined their workflow.
 
-**Ease of use**:<br />Onboarding engineers who aren’t Postgres or DevOps experts is much easier with Neon. Provisioning is instantaneous and maintenance is minimal: every database BeatGig runs uses [autoscaling](https://neon.com/docs/introduction/auto-suspend), and non-prod databases and replicas have [autosuspend](https://neon.com/docs/introduction/auto-suspend) enabled. This reduces the need for manual server maintenance.
+**Ease of use**:<br />Onboarding engineers who aren’t Postgres or DevOps experts is much easier with Neon. Provisioning is instantaneous and maintenance is minimal: every database BeatGig runs uses [autoscaling](https://neon.com/docs/introduction/scale-to-zero), and non-prod databases and replicas have [autosuspend](https://neon.com/docs/introduction/scale-to-zero) enabled. This reduces the need for manual server maintenance.
 
 **Read replicas**:<br />Neon’s read replicas were the icing on the cake. BeatGig frequently runs business intelligence and analytics, and with read replicas, non-SQL-expert team members could run queries through tools like Metabase without risking the core operations of the app.
 

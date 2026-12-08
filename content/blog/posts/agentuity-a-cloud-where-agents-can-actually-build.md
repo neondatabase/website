@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/agentuity-a-cloud-where-agents-can-actually-build/cover.jpg
-  alt: null
+  alt: 'Agentuity logo on a dark sphere sinking into a flexible grid, over orange and yellow shapes'
 isFeatured: true
 seo:
   title: 'Agentuity: A Cloud Where Agents Can Actually Build - Neon'

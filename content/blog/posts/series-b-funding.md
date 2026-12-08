@@ -15,19 +15,19 @@ authors:
   - nikita-shamgunov
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/social.png'
-  alt: null
+  alt: 'Text reading $46M Series B on a dark background'
 isFeatured: false
 seo:
   title: We Raised another $46M - What’s Next? - Neon
-  description: Neon raises $46 Million to advance serverless Postgres in the Cloud
+  description: 'Neon raised $46M. Nikita Shamgunov explains why Postgres is winning and how Neon plans to become the default for Postgres in the cloud.'
   keywords: []
   noindex: false
   ogTitle: We Raised another $46M - What’s Next? - Neon
-  ogDescription: Neon raises $46 Million to advance serverless Postgres in the Cloud
+  ogDescription: 'Neon raised $46M. Nikita Shamgunov explains why Postgres is winning and how Neon plans to become the default for Postgres in the cloud.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/social.png'
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/neon-funding2x-ae693076.jpg)
+![Large gradient text reading $46M with Series B below, on a dark dotted background](https://cdn.neonapi.io/public/images/pages/blog/series-b-funding/neon-funding2x-ae693076.jpg)
 
 For anyone that has been paying attention, the [30M](https://techcrunch.com/2022/07/26/neon-nabs-30m-to-build-a-scalable-cloud-service-for-postgres-databases/) and now [46M](https://venturebeat.com/data-infrastructure/neon-raises-46-million-to-advance-serverless-postgresql-database-for-the-ai-era/) funding rounds for Neon seems like an awful lot of money for a two year old company of just over 50 people. Funding is great and we are great believers in “raise it when you can not when you have to” but as our board member [Joe Morrissey](https://www.linkedin.com/in/morrisseyjoe/) always taught me to ask “Why anyone? Why us? Why now?”
 
@@ -68,4 +68,4 @@ Our goal is to become the database of choice for the modern developer cloud. Int
 
 - **[Neon is Generally Available:](https://neon.com/blog/neon-ga)** we’re bringing serverless Postgres to every developer, simplifying developer workflows and database operations for companies across the board.
 - **[Expanding the Neon Partner Program:](https://neon.com/blog/expanding-our-partner-program)** if you’re building a developer platform, you can offer managed Postgres to your users powered by Neon.
-- **[How are companies using Neon:](https://neon.tech/case-studies)** explore our Case Studies to learn first-hand why others are choosing Neon. (Hint: it’s because of serverless and autoscaling, easier developer workflows due to copy-on-write branching, and Neon’s suitability for one-database-per-tenant architectures).
+- **[How are companies using Neon:](https://neon.com/case-studies)** explore our Case Studies to learn first-hand why others are choosing Neon. (Hint: it’s because of serverless and autoscaling, easier developer workflows due to copy-on-write branching, and Neon’s suitability for one-database-per-tenant architectures).

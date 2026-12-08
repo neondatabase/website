@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/meet-fimo-ai-the-ai-native-cms-from-strapi/cover.png
-  alt: null
+  alt: 'Fimo homepage with an Ask Fimo to build prompt box and template options like SaaS, E-commerce and Blog'
 isFeatured: true
 seo:
   title: "Meet Fimo.ai, the AI-Native CMS from Strapi - Neon"
@@ -45,7 +45,7 @@ Strapi built Fimo.ai, an AI-native CMS for live websites, which runs one Neon da
   - Fimo also uses snapshots for promotion and rollbacks.
 </Admonition>
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/meet-fimo-ai-the-ai-native-cms-from-strapi/screenshot-2026-01-21-at-102105-am-1024x665-42eaefa0.png)
+![Screenshot of Fimo: Match the speed of your ambition, a prompt box to generate a site with AI, and starter templates](https://cdn.neonapi.io/public/images/pages/blog/meet-fimo-ai-the-ai-native-cms-from-strapi/screenshot-2026-01-21-at-102105-am-1024x665-42eaefa0.png)
 
 <blockquote>
 <p><strong>“Fimo lets teams experiment without fear because you can always roll back. Neon’s branches and snapshots are what make that possible”</strong><br></br><br></br><a href="https://www.linkedin.com/in/pierre-burgy-strapi-88671673/">Pierre Burgy</a>, CEO at <a href="https://strapi.io/">Strapi</a></p>

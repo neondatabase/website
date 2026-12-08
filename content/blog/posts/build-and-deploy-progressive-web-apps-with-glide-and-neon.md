@@ -18,13 +18,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/build-and-deploy-progressive-web-apps-with-glide-and-neon/cover.png
-  alt: null
+  alt: 'Retro metallic phone with a Deploy Now screen next to the Glide and Neon logos on a blue swirl'
 isFeatured: false
 seo:
   title: Build and deploy progressive web apps with Glide and Neon - Neon
-  description: >-
-    The easiest way to build custom interfaces and dashboards for managing
-    Postgres data
+  description: 'How to connect Glide to a Neon Postgres database and build a no-code progressive web app with two-way data sync, custom layouts, actions, and hosting.'
   keywords: []
   noindex: false
   ogTitle: Build and deploy progressive web apps with Glide and Neon - Neon
@@ -38,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/build-and-deploy-progressive-web-apps-with-glide-and-neon/cover.png
 ---
 
-<img src="https://cdn.neonapi.io/public/images/pages/blog/build-and-deploy-progressive-web-apps-with-glide-and-neon/image-6-1024x576-355f5718.png" alt="Post image" width="1024" height="576" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/build-and-deploy-progressive-web-apps-with-glide-and-neon/image-6-1024x576-355f5718.png" alt="Metallic mobile phone reading Deploy Now beside the Glide and Neon logos, illustrating app building with Glide" width="1024" height="576" />
 
 Neon makes it easy to get scalable, fully-managed Postgres instances up and running. It’s a dream for software developers. But what if you need to let non-technical users manage your Postgres data?
 

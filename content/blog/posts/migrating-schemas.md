@@ -17,10 +17,10 @@ authors:
   - paul-scanlon
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/cover.jpg'
-  alt: null
+  alt: 'Database cylinder with the Drizzle logo linked to tenant labels Payroll Inc, Finance Co and Talent Biz'
 isFeatured: false
 seo:
-  title: Migrating Schemas Across Many Neon Projects Using DrizzleORM - Neon
+  title: Migrating Schemas Across Many Neon Projects Using DrizzleORM
   description: >-
     Learn how to easily manage schema migrarions in database-per-user
     architectures using DrizzleORM, GitHub Actions, and the Neon API.
@@ -35,7 +35,7 @@ seo:
 
 ![Migrating schemas across many Neon projects using DrizzleORM](https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/neon-migrating-1-1024x576-519aaeb9.jpg)
 
-In this blog post, we’ll explain how you can use a combination of [DrizzleORM](https://orm.drizzle.team), [GitHub Actions](https://github.com/features/actions), the [Neon API](https://neon.tech/home), and a couple of custom template scripts to manage multiple databases using the same database schema.
+In this blog post, we’ll explain how you can use a combination of [DrizzleORM](https://orm.drizzle.team), [GitHub Actions](https://github.com/features/actions), the [Neon API](https://neon.com/), and a couple of custom template scripts to manage multiple databases using the same database schema.
 
 You can find all the code referenced in this blog post on this repo:
 
@@ -45,7 +45,7 @@ But first,
 
 ## What is Database Per Tenant?
 
-A database-per-tenant model is an [architectural approach](https://neon.tech/use-cases/database-per-tenant) in which each tenant (user, client, or project) has its own dedicated database instance.
+A database-per-tenant model is an [architectural approach](https://neon.com/use-cases/database-per-tenant) in which each tenant (user, client, or project) has its own dedicated database instance.
 
 While the databases are separate, they often share the same schema. For example, a project management tool like Asana or Trello might implement this model, where each company or team using the software has its own dedicated database to store project data, tasks, user information, permissions, and more. However, the structure and method of data storage remain consistent across all companies or teams.
 
@@ -156,7 +156,7 @@ npm run create -- --name="ACME Corp"
 
 This will set up a new Neon project named “ACME Corp” with a PostgreSQL 16 database, deployed to AWS in the us-east-1 region.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/ad4nxfna5x1gjqlqg8dlufejwlhda92gnm4fpmcurk3dowgz11f0m4aukdo1wongdf81heakvtnypmdyiiolyaxycxaembe-yqpp3nkqph5olgwvz2gsce5-wvy8743qpp5di7ama-5d6eb410.png)
+![Diagram: npm run create runs create.js, which calls neonApi.createProject and returns an ACME Corp project in aws-us-east-1 on Postgres 16](https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/ad4nxfna5x1gjqlqg8dlufejwlhda92gnm4fpmcurk3dowgz11f0m4aukdo1wongdf81heakvtnypmdyiiolyaxycxaembe-yqpp3nkqph5olgwvz2gsce5-wvy8743qpp5di7ama-5d6eb410.png)
 
 In our example, we’ve used this same approach to create 4 projects. They are:
 
@@ -292,7 +292,7 @@ The `src` for this script can be found here: [src/scripts/generate.js](https://g
 
 You can create a GitHub personal Access Token by following [the docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens). We opted to use `Fine-grained personal access tokens`. We limited access to just this repository, set the expiration to `no expiration` and granted `Read and Write access` for `Secrets`.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/ad4nxe7wxtbykbowmrvwvydtbuzteubqr0tsottn0isuggvzrffu82z7msyuxxbbhkivf4qric2xzucaoolbigiavb7zg5dtktisowtoh9akssvfqeil8m5crjmjwt8a30r3lueqa-427ee584.png)
+![npm run generate runs generate.js, creating a Drizzle config per tenant and GitHub Actions secrets with each tenant's database URL](https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/ad4nxe7wxtbykbowmrvwvydtbuzteubqr0tsottn0isuggvzrffu82z7msyuxxbbhkivf4qric2xzucaoolbigiavb7zg5dtktisowtoh9akssvfqeil8m5crjmjwt8a30r3lueqa-427ee584.png)
 
 Ok, now, the script. This is what it does:
 
@@ -430,7 +430,7 @@ We’ve used npx here to run the `drizzle-kit migrate` command against each `dri
 
 The `src` for the migration script can be found here: [src/scripts/migrate.js](https://github.com/neondatabase-labs/neon-database-per-tenant-drizzle/blob/main/src/scripts/migrate.js)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/ad4nxe9buahiiour5n6zk8kkzjmuc6gtc-dm8ret5ew0biwd3patfm2flmncdd3jdtpxym9wf41mwhaazjdupdrzmhet7sz4crxm2p8dxkoc6m2yqxfmvgwnuxfz-vfomqxxsfz-6aab3d54.png)
+![Screenshot of a successful GitHub Actions Migrate changes run, with the migrate job's Run migration script step complete](https://cdn.neonapi.io/public/images/pages/blog/migrating-schemas/ad4nxe9buahiiour5n6zk8kkzjmuc6gtc-dm8ret5ew0biwd3patfm2flmncdd3jdtpxym9wf41mwhaazjdupdrzmhet7sz4crxm2p8dxkoc6m2yqxfmvgwnuxfz-vfomqxxsfz-6aab3d54.png)
 
 ☝️ _You won’t be able to run this script locally because the connection strings won’t be set in you local `.env` file._
 
@@ -448,4 +448,4 @@ If you have any further thoughts on this workflow, and want to have a chat about
 
 ---
 
-_Neon is a serverless Postgres platform that helps you ship faster via instant provisioning, autoscaling, and database branching. Its serverless nature makes it ideal for [database-per-tenant architectures](https://neon.tech/use-cases/database-per-tenant). We have a generous Free Plan – sign up [here](https://console.neon.tech/signup)._
+_Neon is a serverless Postgres platform that helps you ship faster via instant provisioning, autoscaling, and database branching. Its serverless nature makes it ideal for [database-per-tenant architectures](https://neon.com/use-cases/database-per-tenant). We have a generous Free Plan – sign up [here](https://console.neon.tech/signup)._

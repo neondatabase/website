@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/recover-large-postgres-databases/cover.jpg
-  alt: null
+  alt: 'Metallic database cylinder labeled Storage: 100 TB with circular recovery arrows on an orange background'
 isFeatured: false
 seo:
-  title: What it Takes to Recover a 100 TB Postgres Database in AWS RDS - Neon
+  title: Recovering a 100 TB Postgres Database in AWS RDS - Neon
   description: >-
     An analysis of how to handle Postgres failures in AWS RDS, highlighting the
     benefits of Neon’s architecture with instant PITR and built-in HA.
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/recover-large-postgres-databases/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/recover-large-postgres-databases/neon-recover-database-1024x576-3e0145c4.jpg)
+![Database icon labeled Storage: 100 TB circled by recovery arrows, illustrating restoring a 100 TB Postgres database](https://cdn.neonapi.io/public/images/pages/blog/recover-large-postgres-databases/neon-recover-database-1024x576-3e0145c4.jpg)
 
 **Imagine your AWS RDS Postgres database scales to 100 TB.**
 
@@ -117,7 +117,7 @@ Lastly, it’s worth mentioning that enabling **Multi-AZ doubles your production
 
 ## The advantages of Neon’s approach: A Postgres architecture with built-in protection
 
-[Neon](https://neon.tech/home) **is a managed Postgres service that takes a fundamentally different approach to high availability (HA) and point-in-time recovery (PITR).** It’s a great alternative to alleviate the shortcomings of RDS’s capabilities for large databases.
+[Neon](https://neon.com/) **is a managed Postgres service that takes a fundamentally different approach to high availability (HA) and point-in-time recovery (PITR).** It’s a great alternative to alleviate the shortcomings of RDS’s capabilities for large databases.
 
 Instead of relying on full-size replicas for HA or multi-hour WAL replays for PITR, Neon [separates storage and compute](https://neon.com/docs/introduction/serverless) and uses an [innovative log-structured storage system.](https://neon.com/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal) This architecture enables:
 
@@ -147,7 +147,7 @@ Neon offers a much faster alternative than the traditional “backup and restore
 #### Benefits of Neon’s approach vs AWS RDS for large databases
 
 - **Fastest possible PITR**. Since the old state already exists in Neon’s storage, there’s no need to copy or replay data.
-- **Safer recovery.** Teams can verify data before committing to a full rollback via [time-travel queries](https://neon.com/docs/guides/time-travel-assist).
+- **Safer recovery.** Teams can verify data before committing to a full rollback via [time-travel queries](https://neon.com/docs/postgres/backup-restore/time-travel-assist).
 
 ## Neon’s multi-AZ availability
 
@@ -174,4 +174,4 @@ Neon eliminates the need for full-size replicas by ensuring high availability at
 
 ## Using AWS RDS? Explore Neon
 
-[Sign up for Neon today and get $100 in credits](https://fyi.neon.tech/credits). Take advantage of this offer to upgrade to the Scale plan, load dummy data, and test restores. Once you’re ready to set up a proper PoC, [contact us](https://neon.tech/contact-sales)—our team of Postgres experts will help you get started and assist with your evaluation.
+[Sign up for Neon today and get $100 in credits](https://fyi.neon.tech/credits). Take advantage of this offer to upgrade to the Scale plan, load dummy data, and test restores. Once you’re ready to set up a proper PoC, [contact us](https://neon.com/contact-sales)—our team of Postgres experts will help you get started and assist with your evaluation.

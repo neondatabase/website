@@ -22,18 +22,12 @@ cover:
   alt: Dark blog cover graphic with the Neon logo and the headline "Introducing neon.ts".
 isFeatured: false
 seo:
-  title: "Introducing neon.ts: infrastructure as code for your Neon projects - Neon"
-  description: >-
-    neon.ts is Neon's branch config and infrastructure-as-code file for full
-    stack projects. Declare your services, get type-safe env vars and program
-    your branch settings, all in TypeScript.
+  title: 'neon.ts: infrastructure as code for your Neon projects'
+  description: 'neon.ts declares Neon services in TypeScript: provision them with neon config apply, get typed env vars via parseEnv, and set branch TTL and autoscaling.'
   keywords: []
   noindex: false
   ogTitle: "Introducing neon.ts: infrastructure as code for your Neon projects - Neon"
-  ogDescription: >-
-    neon.ts is Neon's branch config and infrastructure-as-code file for full
-    stack projects. Declare your services, get type-safe env vars and program
-    your branch settings, all in TypeScript.
+  ogDescription: 'neon.ts declares Neon services in TypeScript: provision them with neon config apply, get typed env vars via parseEnv, and set branch TTL and autoscaling.'
   image: "https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-ts/cover.png"
 ---
 

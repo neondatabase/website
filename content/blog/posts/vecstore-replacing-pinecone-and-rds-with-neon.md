@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/cover.jpg
-  alt: null
+  alt: 'Vecstore image search app returning four similar portraits for test_image.jpg in 320ms, with a silver V badge'
 isFeatured: true
 seo:
-  title: >-
-    Postgres for Everything: Why Vecstore Replaced Pinecone and RDS with Neon -
-    Neon
+  title: Why Vecstore Replaced Pinecone and RDS with Neon
   description: 'Vecstore is an AI search API built on Rust that replaced Pinecone and AWS RDS with Neon and pgvector for vectors and relational data.'
   keywords: []
   noindex: false
@@ -45,7 +43,7 @@ Vecstore is an AI search API built on Rust that replaced Pinecone and AWS RDS wi
   - Vectsore operates across four global regions. For each one, they’ve provisioned a separate Neon project (the equivalent of a logical Postgres instance).
 </Admonition>
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/neon-vectsore-1-1024x576-660b5a37.jpg)
+![Vecstore search window finding similar images to test_image.jpg in 320ms, with a JSON success response and V badge](https://cdn.neonapi.io/public/images/pages/blog/vecstore-replacing-pinecone-and-rds-with-neon/neon-vectsore-1-1024x576-660b5a37.jpg)
 
 <blockquote>
 <p><strong>“We replaced both Pinecone and RDS with Neon, and latency dropped from 200ms to 80ms with a much simpler setup. Neon also gave us a smoother developer experience across multiple regions. It just works”</strong> (Giorgi Kenchadze, Founder & CEO at <a href="https://vecstore.app/">Vecstore</a>)</p>
@@ -96,7 +94,7 @@ Once the team switched to Neon, they started seeing the benefits right away:
 
 The team has designed a clean, multi-region Neon architecture that takes full advantage of branching model, autoscaling capabilities, and native support for vector search. Here’s how their setup looks:
 
-- **One Neon project per region.** Vectsore operates across four global regions. For each one, they’ve provisioned a separate [Neon project](https://neon.com/docs/manage/overview) (the equivalent of a logical Postgres instance).<br />
+- **One Neon project per region.** Vectsore operates across four global regions. For each one, they’ve provisioned a separate [Neon project](https://neon.com/docs/concepts/the-object-model) (the equivalent of a logical Postgres instance).<br />
 - **Main and dev branches per project.** Within each project, Vectsore maintains two primary branches: main (production) and dev. These branches are isolated environments with separate compute, enabling safe development and testing without needing to replicate data manually.
 - **Autoscaling across branches.** Vectsore configures each branch with autoscaling tailored to its workload. For example, their production branches are provisioned with higher CPU caps, while dev branches scale down aggressively to reduce cost. This is especially valuable for embedding workloads, which can be compute-intensive and bursty – particularly during indexing or large-scale similarity searches. Neon’s autoscaling ensures they don’t have to manually tune resources for these spikes.
 

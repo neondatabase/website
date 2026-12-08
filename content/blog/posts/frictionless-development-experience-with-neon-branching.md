@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/frictionless-development-experience-with-neon-branching/social.jpg
-  alt: null
+  alt: 'Neon Developer Days banner reading Frictionless development experience, with a Rubik''s cube floating above a hand'
 isFeatured: false
 seo:
-  title: How Proposales integrated Neon in their Postgres development workflow - Neon
+  title: How Proposales integrated Neon in their Postgres workflow
   description: 'Proposales builds proposal tools for hoteliers and uses Neon branches for development and testing while keeping production on RDS.'
   keywords: []
   noindex: false

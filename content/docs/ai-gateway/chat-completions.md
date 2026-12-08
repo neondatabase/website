@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with any model in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-11-18T13:35:44.977Z'
+updatedOn: '2026-12-04T22:41:45.328Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with every model in the [AI Gateway catalog](/docs/ai-gateway/models). Switch models by changing a single field.
@@ -175,15 +175,15 @@ There are two separate rate limit tiers:
 
 When the upstream provider rate-limits a request, AI Gateway forwards the relevant headers so your client can back off correctly:
 
-| Header                           | Description                                |
-| -------------------------------- | ------------------------------------------ |
-| `Retry-After`                    | Seconds to wait before retrying (RFC 9110) |
-| `X-Ratelimit-Limit-Requests`     | Request limit                              |
-| `X-Ratelimit-Remaining-Requests` | Remaining requests                         |
-| `X-Ratelimit-Reset-Requests`     | Time until request limit resets            |
-| `X-Ratelimit-Limit-Tokens`       | Token limit                                |
-| `X-Ratelimit-Remaining-Tokens`   | Remaining tokens                           |
-| `X-Ratelimit-Reset-Tokens`       | Time until token limit resets              |
+| Header                           | Description                                  |
+| -------------------------------- | -------------------------------------------- |
+| `Retry-After`                    | Seconds to wait before retrying (RFC 9110)   |
+| `X-Ratelimit-Limit-Requests`     | Upstream provider's request limit            |
+| `X-Ratelimit-Remaining-Requests` | Remaining requests at the upstream provider  |
+| `X-Ratelimit-Reset-Requests`     | Time until the upstream request limit resets |
+| `X-Ratelimit-Limit-Tokens`       | Upstream provider's token limit              |
+| `X-Ratelimit-Remaining-Tokens`   | Remaining tokens at the upstream provider    |
+| `X-Ratelimit-Reset-Tokens`       | Time until the upstream token limit resets   |
 
 ## Error handling
 

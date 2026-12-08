@@ -10,7 +10,7 @@ summary: >-
   irreversible change, and Fivetran IPs must be added to Neon's IP Allow list.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-16T20:52:23.000Z'
+updatedOn: '2026-12-02T15:32:39.175Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from your Lakebase Postgres database to external destinations.
@@ -163,7 +163,7 @@ The name assigned to the replication slot is `fivetran_pgoutput_slot`. You will 
    - **Password**: AbC123dEf
    - **Database Name**: dbname
 
-1. For **Connection Method**, select **Logical replication of the WAL using the pgoutput plugin** and enter values for the **Replication Slot** and **Publication Name**. You defined these values earlier (`fivetran_pgoutput_slot` and `fivetran_pub`, respectively).
+1. For **Connection Method**, select **Logical replication** and enter values for the **Replication Slot** and **Publication Name**. You defined these values earlier (`fivetran_pgoutput_slot` and `fivetran_pub`, respectively).
 
    ![Fivetran connector setup](/docs/guides/fivetran_connector_setup.png)
 

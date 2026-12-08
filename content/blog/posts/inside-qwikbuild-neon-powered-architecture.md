@@ -19,21 +19,17 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/cover.jpg
-  alt: null
+  alt: 'Chat asking for a salon booking website, with a reply setting up a separate database, next to stacked Postgres database blocks'
 isFeatured: false
 seo:
-  title: >-
-    15,000+ Apps Built Over WhatsApp: Inside QwikBuild’s Neon-Powered
-    Architecture - Neon
+  title: 'Inside QwikBuild: 15,000+ Apps Built Over WhatsApp on Neon'
   description: 'QwikBuild is an AI app builder, first launched on WhatsApp, that provisions one isolated Neon project for every generated app.'
   keywords: []
   noindex: false
   ogTitle: >-
     15,000+ Apps Built Over WhatsApp: Inside QwikBuild’s Neon-Powered
     Architecture - Neon
-  ogDescription: >-
-    Qwikbuild provisions one Neon project per app, building scalable apps that
-    you can prompt right from Whatsapp.
+  ogDescription: 'How QwikBuild, an AI app builder launched on WhatsApp, gives every generated app its own Neon Postgres project, with scale to zero and branching.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/social.jpg
 ---
@@ -48,7 +44,7 @@ QwikBuild is an AI app builder, first launched on WhatsApp, that provisions one 
   - Neon is used to provision one isolated Postgres DB for each app.
 </Admonition>
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/neon-15k-apps-2-2-1024x576-847d2d6b.jpg)
+![QwikBuild chat: a user requests a salon booking site and the agent sets up a separate Neon-backed database for the app](https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/neon-15k-apps-2-2-1024x576-847d2d6b.jpg)
 
 <blockquote>
 <p><strong>“The biggest strength of Neon is how it decouples storage and compute and makes them independently scalable. When an app isn’t being used, the compute node can be put in idle mode at extremely low cost, which lets us handle a wide range of scale and complexity without compromise.” <br></br></strong><br></br>(<a href="https://www.linkedin.com/in/nileshtrivedi/">Nilesh Trivedi</a>, co-founder and CTO at <a href="https://www.qwikbuild.com/">QwikBuild</a>)</p>
@@ -100,7 +96,7 @@ In Neon, this means
 
 If you’re not familiar with [Neon](https://neon.com/), this design might sound expensive and operationally heavy. **In any other managed Postgres, deploying independent instances per app can quickly become difficult to manage – but Neon’s [unique architecture](https://neon.com/docs/introduction/architecture-overview) makes this pattern practical**.
 
-Because compute and storage are decoupled in Neon, each Postgres project scales independently, with each compute [scaling down to zero](https://neon.com/docs/introduction/architecture-overview) when not in use. Implementation is also simple – Neon’s [JavaScript packages](https://neon.com/docs/guides/javascript) integrated cleanly with QwikBuild’s serverless environments, coding sandboxes, and function-as-a-service cloud infrastructure.
+Because compute and storage are decoupled in Neon, each Postgres project scales independently, with each compute [scaling down to zero](https://neon.com/docs/introduction/architecture-overview) when not in use. Implementation is also simple – Neon’s [JavaScript packages](https://neon.com/docs/guides/node) integrated cleanly with QwikBuild’s serverless environments, coding sandboxes, and function-as-a-service cloud infrastructure.
 
 ## Scaling the fleet without fearing high costs
 
@@ -133,7 +129,7 @@ Each generated application evolves over time: features are added, schemas change
 
 - [Branching](https://neon.com/docs/introduction/branching) allows a database to be copied instantly (including schema and data) without duplicating the full storage footprint.
 - This is perfect for backing independent [environments](https://neon.com/branching) for development or experimentation, which now can be created reflecting exactly the app’s current state without impacting it in any way or adding high costs.
-- On top of this, Neon branches also power [instant point-in-time restores](https://neon.com/docs/introduction/branch-restore), which allows users to recover to a previous state if a migration fails or bad changes are introduced.
+- On top of this, Neon branches also power [instant point-in-time restores](https://neon.com/docs/postgres/backup-restore/branch-restore), which allows users to recover to a previous state if a migration fails or bad changes are introduced.
 
 ## Just shipped: AgentQ
 
@@ -151,7 +147,7 @@ These subagents are able to work for longer stretches of time to build productio
 
 <figure>
 <a href="https://agentq.dev/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/screenshot-2026-02-26-at-93641-am-1024x614-0870a37d.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/screenshot-2026-02-26-at-93641-am-1024x614-0870a37d.png" alt="AgentQ homepage with the headline Stuck Vibecoding? Assisted Agentic Engineering is here, and Build Now button" />
 </a>
 <figcaption><a href="https://agentq.dev/">agentq.dev</a></figcaption>
 </figure>

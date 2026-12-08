@@ -18,9 +18,7 @@ cover:
   alt: "CommSync Runs Text, Vector, and Hybrid Search on Postgres with Lakebase Search"
 isFeatured: true
 seo:
-  title: >-
-    CommSync Runs Text, Vector, and Hybrid Search on Postgres with Lakebase
-    Search - Neon
+  title: CommSync Runs Hybrid Search on Postgres with Lakebase Search
   description: 'CommSync gives business owners one inbox for SMS and email, and runs text, vector, and hybrid search on Lakebase Postgres with Lakebase Search.'
   keywords: []
   noindex: false
@@ -147,7 +145,7 @@ Used separately, the two extensions cover text search and vector search. Used to
 
 ## Get started
 
-If your app needs both keyword and semantic search and you'd rather not run a separate search cluster to get it, [Lakebase Search](https://neon.com/docs/ai/lakebase-search) is available now on Neon. [Open a free account](https://console.neon.tech/signup) and enable the extensions on your existing project, or even better, [tell your agent to do it for you](https://neon.com/docs/introduction).
+If your app needs both keyword and semantic search and you'd rather not run a separate search cluster to get it, [Lakebase Search](https://neon.com/docs/ai/lakebase-search) is available now on Neon. [Open a free account](https://console.neon.tech/signup) and enable the extensions on your existing project, or even better, [tell your agent to do it for you](https://neon.com/docs).
 
 **A big thank you to Srijit Ghosh and the CommSync team for building on Neon and sharing their experience with Lakebase Search. [You can try CommSync for free.](https://commsync.ai/login)**
 

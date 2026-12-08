@@ -19,11 +19,11 @@ cover:
 isFeatured: true
 seo:
   title: Building Neon Object Storage - Neon
-  description: S3-compatible storage that branches with your Postgres database
+  description: 'How Neon Object Storage works: S3-compatible buckets that branch with Postgres under one branch_id, using lineage and object versions for copy-on-write.'
   keywords: []
   noindex: false
   ogTitle: Building Neon Object Storage - Neon
-  ogDescription: S3-compatible storage that branches with your Postgres database
+  ogDescription: 'How Neon Object Storage works: S3-compatible buckets that branch with Postgres under one branch_id, using lineage and object versions for copy-on-write.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/building-neon-object-storage/social.jpg'
 ---
 
@@ -125,4 +125,4 @@ neon branches create --name preview/feature-x --parent main
 
 **This is the era of branchable backends.** We're extending Lakebase Postgres branching to files with [Object Storage](https://neon.com/docs/storage/overview), [Functions](https://neon.com/docs/compute/functions/overview), [Auth](https://neon.com/docs/auth/overview), and [AI models](https://neon.com/docs/ai-gateway/overview). Tell your agent to instantly branch your entire backend to create isolated environments, with minimal costs and no maintenance overhead, and delete them just as quickly.
 
-Start by [deploying an entire Neon backend](https://neon.com/docs/introduction) on the [Free plan](https://neon.com/pricing). You get up to 100 projects, with limits generous enough to actually build products.
+Start by [deploying an entire Neon backend](https://neon.com/docs) on the [Free plan](https://neon.com/pricing). You get up to 100 projects, with limits generous enough to actually build products.

@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/noisy-neighbor-multitenant/cover.jpg
-  alt: null
+  alt: 'Set of white speakers labeled TENANT, with the main speaker glowing, on a blue background'
 isFeatured: false
 seo:
   title: The Noisy Neighbor Problem in Multitenant Architectures - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/noisy-neighbor-multitenant/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/noisy-neighbor-multitenant/neon-noisy-notxt-1024x576-e200836c.jpg)
+![Set of white speakers labeled TENANT, with the main speaker glowing, on a blue background](https://cdn.neonapi.io/public/images/pages/blog/noisy-neighbor-multitenant/neon-noisy-notxt-1024x576-e200836c.jpg)
 
 [Reddit’s answer](https://www.reddit.com/r/ask/comments/11pktig/noisy_neighbors_how_do_you_handle_them/) for solving noisy neighbors is simple:
 
@@ -60,13 +60,13 @@ This sudden spike in complex queries from just a few tenants can degrade the per
 
 It works something like this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/noisy-neighbor-multitenant/screenshot-2025-04-03-at-80658percente2percent80percentafam-1024x370-ec64d071.png)
+![Chart: Tenant A's usage rises past resource capacity, causing a failure for Tenant B despite its low usage](https://cdn.neonapi.io/public/images/pages/blog/noisy-neighbor-multitenant/screenshot-2025-04-03-at-80658percente2percent80percentafam-1024x370-ec64d071.png)
 
 Tenant A has increasing resource usage that hits the bounds of what the system can handle. When the capacity is hit, Tenant B experiences failures even though they are well under the total system capacity.
 
 It doesn’t have to be as dramatic as this. If you have several customers dependent on a small set of resources, no tenant needs to hog everything for the system to fail.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/noisy-neighbor-multitenant/screenshot-2025-04-03-at-81135percente2percent80percentafam-1024x798-36df5744.png)
+![Chart: Tenants A, B and C each stay under capacity, but their total resource usage exceeds it](https://cdn.neonapi.io/public/images/pages/blog/noisy-neighbor-multitenant/screenshot-2025-04-03-at-81135percente2percent80percentafam-1024x798-36df5744.png)
 
 The main point is that if you share resources across multiple tenants, any single tenant can monopolize the resources and shut down all other tenants.
 
@@ -84,7 +84,7 @@ What might these edge cases be?
 
 Without proper isolation strategies, even a well-behaved tenant following its normal business processes can become an unintentional “noisy neighbor” during peak activity periods. The challenge for database architects is to design systems that can accommodate these varying workload patterns without allowing any single tenant to disrupt service quality for others.
 
-[Or just use Neon.](https://neon.tech/use-cases/database-per-tenant)
+[Or just use Neon.](https://neon.com/use-cases/database-per-tenant)
 
 ## How to Deal With Noisy Neighbors (if You Stick to AWS RDS)
 
@@ -132,7 +132,7 @@ Neon flips the model. It gives you database-per-tenant isolation without the RDS
 
 ### Project-per-tenant isolation
 
-With Neon, you create a [separate project for each tenant](https://neon.com/docs/use-cases/database-per-user#setting-up-neon-for-database-per-user), which maps to a logically isolated Postgres environment. Each project has its own compute and endpoint, so tenant workloads never bleed into each other.
+With Neon, you create a [separate project for each tenant](https://neon.com/use-cases#setting-up-neon-for-database-per-user), which maps to a logically isolated Postgres environment. Each project has its own compute and endpoint, so tenant workloads never bleed into each other.
 
 ### Decoupled compute and storage
 
@@ -149,7 +149,7 @@ Because compute and storage are decoupled:
 
 - Compute can [scale to zero](https://neon.com/docs/introduction/scale-to-zero) when idle—ideal for long-tail tenants or bursty workloads.
 - You only pay for what you use. A database that gets queried once a day costs a fraction of what it would on RDS.
-- There’s [no overprovisioning](https://neon.tech/use-cases/serverless-apps)—Neon automatically scales up under load, then scales back down.
+- There’s [no overprovisioning](https://neon.com/use-cases/bursty-workloads)—Neon automatically scales up under load, then scales back down.
 
 This makes the database-per-tenant model financially viable, even for low-tier plans.
 

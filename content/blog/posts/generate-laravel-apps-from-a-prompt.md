@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/generate-laravel-apps-from-a-prompt/cover.png
-  alt: null
+  alt: 'Terminal window with the command npx @app.build/cli --template=laravel'
 isFeatured: true
 seo:
   title: Generate Laravel Apps from a Prompt - Neon
@@ -43,7 +43,7 @@ We started with React/Node templates – and as of today, we’re adding Laravel
 
 <figure>
 <a href="https://neon.com/blog/launching-a-web-ui-for-app-build">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/generate-laravel-apps-from-a-prompt/screenshot-2025-07-31-at-111406percente2percent80percentafam-1024x866-ac8a6622.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/generate-laravel-apps-from-a-prompt/screenshot-2025-07-31-at-111406percente2percent80percentafam-1024x866-ac8a6622.png" alt="app.build web UI: An open-source AI agent that builds full-stack apps, with a prompt box and Agent Code and Platform Code links" />
 </a>
 <figcaption>We also just launched a brand new <a href="https://neon.com/blog/launching-a-web-ui-for-app-build">web UI </a>– check out the open-source code for that</figcaption>
 </figure>

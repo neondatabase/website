@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-11-21T12:16:49.084Z'
+updatedOn: '2026-12-01T22:52:39.340Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -326,6 +326,15 @@ REVOKE ALL ON DATABASE <database> FROM PUBLIC;
 ```
 
 This ensures users are unable to connect to a database by default unless this permission is explicitly granted.
+
+This works on the databases you create, which your roles own. The `postgres` and `template1` databases are owned by Neon's system role `cloud_admin`, so you can't revoke the `public` role's `CONNECT` on them. The statement completes with a warning and changes nothing:
+
+```sql
+REVOKE CONNECT ON DATABASE postgres FROM PUBLIC;
+-- WARNING:  no privileges could be revoked for "postgres"
+```
+
+Every role that can log in can therefore open a session on `postgres`. `CONNECT` on one database grants nothing in another, so access to your data still depends on the privileges you grant in your own databases.
 
 ## Built-in function privileges
 

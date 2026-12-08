@@ -24,9 +24,7 @@ cover:
 isFeatured: false
 seo:
   title: Using Neon's Scale to Zero with Long-Running Applications - Neon
-  description: >-
-    Learn how to use Neon's serverless Postgres with your long-running
-    applications.
+  description: 'Use Neon scale to zero with long-running Node.js apps: a node-postgres client-side pool handles dropped connections. With benchmarks and a Fastify example.'
   keywords: []
   noindex: false
   ogTitle: Using Neon's Scale to Zero with Long-Running Applications - Neon
@@ -41,11 +39,11 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/neon-long-running-applications-1-1024x576-c22c08e8.jpg)
+![Metal power button tile on a purple and black background](https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/neon-long-running-applications-1-1024x576-c22c08e8.jpg)
 
 **We’re Neon, a cloud-native serverless Postgres solution. With Neon, your Postgres databases and environments are just one click away. You can still benefit from serverless Postgres if your application isn’t serverless. [Try using Neon’s serverless Postgres](https://console.neon.tech) with your long-running applications today.**
 
-We refer to Neon as serverless Postgres because it can [scale your database to zero](https://neon.com/docs/guides/auto-suspend-guide) when it’s not actively serving queries and [autoscale](https://neon.com/docs/introduction/autoscaling) when it is. Neon’s serverless Postgres pairs perfectly with applications deployed in serverless environments such as Cloudflare Workers or Vercel, thanks to our [serverless driver](https://github.com/neondatabase/serverless/) and support for [SQL over HTTP](https://github.com/neondatabase/neon/tree/main/proxy#sql-over-http). Your database should be able to scale to zero when it’s not processing queries – just like your serverless applications. This can result in savings not just for production workloads but also for development and staging environments.
+We refer to Neon as serverless Postgres because it can [scale your database to zero](https://neon.com/docs/guides/scale-to-zero-guide) when it’s not actively serving queries and [autoscale](https://neon.com/docs/introduction/autoscaling) when it is. Neon’s serverless Postgres pairs perfectly with applications deployed in serverless environments such as Cloudflare Workers or Vercel, thanks to our [serverless driver](https://github.com/neondatabase/serverless/) and support for [SQL over HTTP](https://github.com/neondatabase/neon/tree/main/proxy#sql-over-http). Your database should be able to scale to zero when it’s not processing queries – just like your serverless applications. This can result in savings not just for production workloads but also for development and staging environments.
 
 If you have a traditional long-running application, sometimes called “serverfull”, and you’re interested in trying Neon, you’ll be glad to know that Neon is compatible with those applications too. After all, Neon is just Postgres. These application servers, usually running MVC-type frameworks like Ruby on Rails and Django, can take advantage of Neon’s scale-to-zero to reduce database costs and utilization during off-peak times, just like serverless applications. In the case of a long-running application, scale to zero will inevitably sever any connections between your application and the database. When your application attempts to reconnect and issue new queries, Neon will restart your Postgres database to serve them.
 
@@ -55,7 +53,7 @@ This post will illustrate configuring your Postgres driver to handle scale to ze
 
 How does scale to zero work anyway? Let’s look into it so you can better configure your applications and environments to handle scale to zero gracefully. Doing so will enable you to take advantage of cost savings and make your application more resilient to connection errors.
 
-As the name suggests, Neon’s scale to zero feature will suspend database instances if no activity has been detected within the [configured scale to zero window](https://neon.com/docs/guides/auto-suspend-guide#configure-autosuspend-for-a-compute-endpoint) for a given compute. Scale to zero works even if clients are connected to the database, but only under certain circumstances. Since Neon is open-source, you can see exactly how this feature works by looking at files such as [compute_tools/src/monitor.rs](https://github.com/neondatabase/neon/blob/main/compute_tools/src/monitor.rs) in the [neondatabase/neon](https://github.com/neondatabase/neon) repository on GitHub.
+As the name suggests, Neon’s scale to zero feature will suspend database instances if no activity has been detected within the [configured scale to zero window](https://neon.com/docs/guides/scale-to-zero-guide#configure-autosuspend-for-a-compute-endpoint) for a given compute. Scale to zero works even if clients are connected to the database, but only under certain circumstances. Since Neon is open-source, you can see exactly how this feature works by looking at files such as [compute_tools/src/monitor.rs](https://github.com/neondatabase/neon/blob/main/compute_tools/src/monitor.rs) in the [neondatabase/neon](https://github.com/neondatabase/neon) repository on GitHub.
 
 At the time of writing, scale to zero is triggered when the following conditions are true:
 
@@ -179,7 +177,7 @@ The code defines an index (`GET /`) HTTP endpoint on the Fastify server that:
 
 [HTMX’s `hx-delete`](https://htmx.org/attributes/hx-delete/) enables user interaction to delete database elements and dynamically update the page’s HTML in response.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/screenshot-2024-01-19-at-123521-1024x624-af8b8a08.png)
+![Demo app built with HTMX, Fastify and Drizzle: a grid of periodic table elements labeled Click an element to delete it](https://cdn.neonapi.io/public/images/pages/blog/using-neons-auto-suspend-with-long-running-applications/screenshot-2024-01-19-at-123521-1024x624-af8b8a08.png)
 
 When benchmarked using the same Apache Bench command as before, hosting a single instance of this Node.js application on a lightweight dual-core VM produces the following results in favor of connection pooling.
 

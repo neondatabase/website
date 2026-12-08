@@ -12,11 +12,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/autoscaling-report-2025/cover.png
-  alt: null
+  alt: 'Chart: the average production database on Neon uses 2.4x less compute, 40 CU-hours autoscaling vs 96 provisioned'
 isFeatured: true
 seo:
   title: Neon Compute Autoscaling Report - Neon
-  description: A deep-dive into the numbers behind Neon Autoscaling.
+  description: 'Neon''s Compute Autoscaling Report covers the data behind how Neon autoscales Postgres compute. This post links to the full report on neon.com.'
   keywords: []
   noindex: false
   ogTitle: Neon Compute Autoscaling Report - Neon
@@ -27,4 +27,4 @@ seo:
 
 [View the Autoscaling Report here.](https://neon.com/autoscaling-report)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/autoscaling-report-2025/image-c18df87b.png)
+![Chart: compute usage of a typical database over 24 hours, fluctuating mostly between 0.5 and 2.5 CU with spikes near 5 CU](https://cdn.neonapi.io/public/images/pages/blog/autoscaling-report-2025/image-c18df87b.png)

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/bitso-branching-workflow/cover.jpg
-  alt: null
+  alt: 'Flow from Bitso''s challenges to state isolation with Neon, service isolation via Signadot, and RISE architecture'
 isFeatured: true
 seo:
   title: Inside Bitso’s Branch-Based Workflow - Neon
@@ -41,7 +41,7 @@ Bitso, a Latin American digital financial services company, pairs Signadot sandb
   - Bitso’s platform is built on hundreds of Java microservices communicating asynchronously through Kafka, making it impossible for a developer to reproduce the entire stack locally.
 </Admonition>
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/bitso-branching-workflow/screenshot-2026-01-07-at-95244-am-1024x572-1861da62.png)
+![Flow chart: Bitso's challenges lead to state isolation with Neon, service isolation via Signadot, then the RISE architecture](https://cdn.neonapi.io/public/images/pages/blog/bitso-branching-workflow/screenshot-2026-01-07-at-95244-am-1024x572-1861da62.png)
 
 <blockquote>
 <p><strong>“Neon’s branching gave us the last missing piece in our RISE (Robust Isolated Staging Environment): true database isolation. The services that touched schema changes or write-heavy paths could never share a database safely. Now every sandbox gets its own isolated Postgres DB whenever required”</strong><br></br><br></br>(Joe Horsnell, Principal Platform Engineer at <a href="https://bitso.com/">Bitso</a>)</p>
@@ -104,7 +104,7 @@ The result is a workflow where
 
 <figure>
 <a href="https://www.signadot.com/blog/how-bitso-is-scaling-branch-based-development-with-signadot-and-neon?utm_source=partner&utm_medium=partner_blog&utm_campaign=q1_26_partner_marketing">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/bitso-branching-workflow/695e7f9aebad6e33d68df6d993f14727-1024x690-9c24942f.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/bitso-branching-workflow/695e7f9aebad6e33d68df6d993f14727-1024x690-9c24942f.png" alt="Diagram of Bitso's RISE architecture: a Signadot sandbox service connects through a resource plugin to a branched Neon database" />
 <figcaption>Source: Signadot</figcaption>
 </a>
 </figure>

@@ -15,7 +15,7 @@ summary: >-
   over.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-12T17:38:51.000Z'
+updatedOn: '2026-12-03T21:02:17.212Z'
 ---
 
 Neon's logical replication feature lets you replicate data from Lakebase Postgres on Databricks to a Neon database. Neon subscribes to a publication on your Lakebase database, copies the existing data, and then applies each insert, update, and delete as it happens. Use it to:
@@ -65,7 +65,7 @@ The role must have the `REPLICATION` attribute. Roles you create in the Lakebase
 To set the password yourself, create the role with SQL instead. Include the `REPLICATION` attribute, because roles created with SQL don't receive it automatically:
 
 ```sql
-CREATE ROLE replication_user WITH LOGIN REPLICATION PASSWORD 'AbC123dEf';
+CREATE ROLE replication_user WITH LOGIN REPLICATION PASSWORD 'ReplicaTion-Example-2026';
 ```
 
 ### Grant schema access to your Postgres role
@@ -133,7 +133,7 @@ After creating a publication on the source database, create a subscription on th
 
    ```sql shouldWrap
    CREATE SUBSCRIPTION my_subscription
-   CONNECTION 'host=<lakebase-host> port=5432 dbname=databricks_postgres user=replication_user password=AbC123dEf sslmode=verify-full sslrootcert=system'
+   CONNECTION 'host=<lakebase-host> port=5432 dbname=databricks_postgres user=replication_user password=ReplicaTion-Example-2026 sslmode=verify-full sslrootcert=system'
    PUBLICATION my_publication;
    ```
 

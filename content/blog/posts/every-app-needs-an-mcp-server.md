@@ -17,12 +17,12 @@ cover:
   alt: Every app needs an MCP server
 isFeatured: true
 seo:
-  title: 'Every app needs an MCP server, and you can build it with Neon - Neon'
-  description: 'An MCP server lets your users work in your app from any AI assistant (i.e. ChatGPT, Claude, and Cursor)'
+  title: 'Every app needs an MCP server: build it with Neon'
+  description: 'Why your app needs an MCP server and how to build one on Neon Functions, with OAuth sign-in from Managed Better Auth and user data in Lakebase Postgres.'
   keywords: []
   noindex: false
   ogTitle: 'Every app needs an MCP server, and you can build it with Neon - Neon'
-  ogDescription: 'An MCP server lets your users work in your app from any AI assistant (i.e. ChatGPT, Claude, and Cursor)'
+  ogDescription: 'Why your app needs an MCP server and how to build one on Neon Functions, with OAuth sign-in from Managed Better Auth and user data in Lakebase Postgres.'
   image: https://cdn.neonapi.io/public/images/pages/blog/every-app-needs-an-mcp-server/social.jpg
 ---
 

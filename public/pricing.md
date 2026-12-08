@@ -2,7 +2,7 @@
 
 > Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks. Services include Lakebase Postgres, Managed Better Auth, a Data API, Functions, Object Storage, and an AI Gateway, on three plans: Free, Launch, and Scale. Lakebase Postgres on Neon includes autoscaling, instant restore, and scale-to-zero, and works with any language, framework, or ORM that supports Postgres. Storage is unlimited on paid plans and grows with your usage. Pay only for what you use on paid plans; no monthly minimum and no per-project fee. The Free plan includes 100 projects, which with usage-based paid plans suits a database per tenant or per agent (see [How much does a database per tenant or per agent cost?](#how-much-does-a-database-per-tenant-or-per-agent-cost-on-neon)). Typical spend is about $15/month on Launch for a small database and $701/month on Scale for a production workload (see [Typical monthly cost](#typical-monthly-cost)).
 
-Last updated: 2026-11-04
+Last updated: 2026-12-07
 
 ## How billing works
 
@@ -37,7 +37,7 @@ Invoices under $0.50 are not collected.
 | History window                   | 6 hours (1 GB limit)                                   | Up to 7 days                                          | Up to 30 days                                                    |
 | Snapshots (manual)               | 1                                                      | 100                                                   | 100                                                              |
 | Snapshots (scheduled)            | -                                                      | Yes ($0.09/GB-month)                                  | Yes ($0.09/GB-month)                                             |
-| Public network transfer (egress) | 5 GB per project included                              | 500 GB per project included, then $0.10/GB            | 500 GB per project included, then $0.10/GB                       |
+| Public network transfer (egress) | 5 GB per project included                              | 500 GB per project included, then $0.09/GB            | 500 GB per project included, then $0.09/GB                       |
 | Private network transfer         | -                                                      | -                                                     | $0.01/GB                                                         |
 | Auth (MAU)                       | Up to 60k MAU per project                              | Up to 1M MAU per project                              | Up to 1M MAU per project                                         |
 | Object Storage                   | 5 GB per project included                              | $0.023/GB-month                                       | $0.023/GB-month                                                  |
@@ -64,6 +64,7 @@ All plans include: multi-AZ storage (high availability without standbys), autosc
 - **Branches** are capped at 5,000 per project on paid plans (10/25 included). Free is capped at 10 per project.
 - **Instant restore** is charged only on root branches; child branches don't add to this charge.
 - **Storage size** (Postgres storage) is unlimited on paid plans: there's no hard per-branch size limit and storage grows with your usage. Free is capped at 1 GB of Postgres storage per project and 20 GB total across all projects. This is separate from Object Storage, which has its own Free allowance.
+- **Public network transfer (egress)** is allowed per project, with no account-wide total: each Free project gets its own 5 GB per month, and each Launch or Scale project gets its own 500 GB per month. Unlike Free plan Postgres storage, there's no cap across all projects.
 - **Storage on child branches** uses copy-on-write: they start at $0 and grow with writes on that branch, capped at the branch's data size. Root branches are billed on their full data size.
 - **Snapshots** are billed at $0.09/GB-month for both manual and scheduled storage. The table figures are per-project count limits, not free allowances. Scheduled snapshots don't count against the manual limit.
 - **Read replicas** are separate computes and count toward CU-hours.
@@ -106,7 +107,7 @@ Branches above your plan's allowance (10 included on Free/Launch, 25 on Scale) a
 
 ### What happens when I hit Free plan limits?
 
-The Free plan is permanent, not a trial, and doesn't require a credit card. Most limits are per project. Running out of CU-hours or egress (5 GB) suspends compute until the next billing period. Exceeding 1 GB of Postgres storage in a project, or 20 GB total across all your projects, blocks writes. Hitting 10 branches blocks branch creation. None of these limits delete your data. Upgrade to lift any limit immediately. If you'd rather not upgrade yet and need more room, [reach out to us](https://neon.com/contact-sales) about credits; we're happy to support developers and startups.
+The Free plan is permanent, not a trial, and doesn't require a credit card. Most limits are per project. When a project uses up its 100 CU-hours or its 5 GB of egress, that project's compute is suspended until the next billing period; your other projects keep running, each with its own 100 CU-hours and 5 GB. Exceeding 1 GB of Postgres storage in a project, or 20 GB total across all your projects, blocks writes. Hitting 10 branches blocks branch creation. None of these limits delete your data. Upgrade to lift any limit immediately. If you'd rather not upgrade yet and need more room, [reach out to us](https://neon.com/contact-sales) about credits; we're happy to support developers and startups.
 
 ### Does Neon pause Free plan projects when they are inactive?
 
@@ -114,7 +115,7 @@ No. Neon doesn't pause Free projects for inactivity, and there's no restore step
 
 ### How much network transfer (egress) is included?
 
-Public network transfer is counted per project, not per account: 5 GB per project per month on Free (across up to 100 projects), and 500 GB per project per month on Launch and Scale, then $0.10/GB. Each project's allowance is shared by Postgres, Object Storage, and Functions. Eligible startups can apply for up to $100k in credits through the [Startup Program](https://neon.com/startups).
+Public network transfer is counted per project, not per account: 5 GB per project per month on Free (across up to 100 projects), and 500 GB per project per month on Launch and Scale, then $0.09/GB. There's no account-wide egress total: for example, 10 Free projects can each use 5 GB in the same month. Each project's allowance is shared by Postgres, Object Storage, and Functions. Eligible startups can apply for up to $100k in credits through the [Startup Program](https://neon.com/startups).
 
 ### How do Neon costs scale as I add projects or traffic?
 
