@@ -26,10 +26,10 @@ const ServiceLink = ({ title, videoBase, aspectRatio, currentProduct = null, chi
         isCurrentProduct ? `Learn more about ${title} in the docs` : `Learn more about ${title}`
       }
     >
-      <span className="inline-flex items-center gap-1">
+      <span className="inline-flex items-center gap-2">
         Learn more
         <ArrowRightIcon
-          className="-mb-px size-3.5 shrink-0 -rotate-45 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/service-link:translate-x-[3px]"
+          className="-mb-px size-3.5 shrink-0 text-gray-new-60 group-hover/service-link:text-white group-focus-visible/service-link:text-white motion-safe:transition-[color,translate] motion-safe:duration-200 motion-safe:group-hover/service-link:translate-x-[3px]"
           aria-hidden="true"
         />
       </span>
