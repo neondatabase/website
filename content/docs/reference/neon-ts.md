@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-11-09T17:21:19.806Z'
+updatedOn: '2026-12-08T11:52:04.491Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -154,7 +154,7 @@ Slugs must match `^[a-z0-9]{1,20}$` and are immutable after first deployment. Be
 
 `env` values are resolved at deploy time when `neon deploy` runs. Reading `process.env.X` here captures the value in your shell at deploy time, not at function runtime. Use `neon deploy --env .env.production` to load a `.env` file before evaluation. For typed access to these variables inside your function at runtime, see [Environment variables](/docs/compute/functions/environment-variables).
 
-Each `env` entry is either a literal string, which is uploaded as is, or a declaration with a `value` and a `required` rule. Declarations need Neon CLI 9.2.0 or later and `@neon/config` 1.13.0 or later (and `@neon/env` 2.1.0 or later to read them with `parseEnv`); older versions reject them with `expected string, received object`:
+Each `env` entry is either a literal string, which is uploaded as is, or a declaration with a `value` and a `required` rule. The exception is an empty literal, `""`: it removes the variable, like `neon functions deploy --env KEY=`, so a variable Neon injects, such as `AWS_ACCESS_KEY_ID`, keeps its injected value. To override an injected variable, use a non-empty value. Declarations need Neon CLI 9.2.0 or later and `@neon/config` 1.13.0 or later (and `@neon/env` 2.1.0 or later to read them with `parseEnv`); older versions reject them with `expected string, received object`:
 
 ```ts
 env: {
