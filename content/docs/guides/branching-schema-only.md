@@ -11,7 +11,7 @@ summary: >-
   independent root branches with plan-specific storage limits; reset-from-parent
   is not available until the branch is restored.
 enableTableOfContents: true
-updatedOn: '2026-12-08T21:26:59.604Z'
+updatedOn: '2026-12-08T23:01:21.497Z'
 ---
 
 <FeatureBeta />
@@ -164,7 +164,7 @@ Schema-only branches are independent [root branches](/docs/reference/glossary#ro
 - **Every role needs a password stored by Neon**: You can't create a schema-only branch if any role on the parent branch has no password stored by Neon. The request fails with this error, which names the role:
 
   ```text
-  project with a legacy web access role do not support schema-only branches; role: '<role_name>'
+  project with a legacy web access role do not support schema-only branches; role:"<role_name>"
   ```
 
   Despite the wording, the error isn't limited to legacy web access roles. It applies to any role on the parent branch that has no password stored by Neon.
