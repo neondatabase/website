@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-01T22:52:39.340Z'
+updatedOn: '2026-12-08T21:44:09.670Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -349,6 +349,37 @@ SELECT has_function_privilege('readwrite_user1', 'pg_catalog.lo_create(oid)', 'E
 ```
 
 For large objects, you control access per object. A role can read a large object only if it owns it or has `SELECT` on it, and write to it only with both `SELECT` and `UPDATE` (`GRANT SELECT, UPDATE ON LARGE OBJECT <oid> TO <role>`). Only the owner can delete a large object. Any role can create large objects, and you can't prevent it. `lo_compat_privileges` is off, the Postgres default, and you can't change it.
+
+## Privileges on functions you create
+
+Functions you create are yours to control. Their owner is the role that created them, not `cloud_admin`, so you don't need `cloud_admin` to grant or revoke `EXECUTE` on them. You might still see `cloud_admin` in the catalogs: it's the grantor of the `ADMIN` option your role gets on roles it creates with SQL, and the owner of the built-in functions described above.
+
+By default, Postgres grants `EXECUTE` on a new function to `PUBLIC`, so every role has `EXECUTE` on it. To limit who can call a function, revoke it from `PUBLIC` and grant it to the roles that need it:
+
+```sql
+CREATE FUNCTION public.order_total(order_id int) RETURNS numeric
+  LANGUAGE sql AS 'SELECT 0::numeric';
+
+REVOKE EXECUTE ON FUNCTION public.order_total(int) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.order_total(int) TO readwrite_user1;
+```
+
+To check who can call it, use `has_function_privilege`:
+
+```sql
+SELECT has_function_privilege('readonly_user1', 'public.order_total(int)', 'EXECUTE');
+```
+
+To make a `NOLOGIN` role, such as `app_owner`, own your functions, your role needs to be able to `SET ROLE` to it, and the new owner needs `CREATE` on the function's schema. Without them, `ALTER FUNCTION ... OWNER TO` fails with `must be able to SET ROLE "app_owner"` or `permission denied for schema public`:
+
+```sql
+CREATE ROLE app_owner NOLOGIN;
+GRANT app_owner TO CURRENT_USER WITH SET TRUE;
+GRANT CREATE ON SCHEMA public TO app_owner;
+ALTER FUNCTION public.order_total(int) OWNER TO app_owner;
+```
+
+After the change, `app_owner` holds the grants on the function, and your role can still grant and revoke `EXECUTE` through its membership in `app_owner`.
 
 ## More information
 
