@@ -3,7 +3,7 @@ title: 'How do I create a new project in Neon?'
 subtitle: 'Create one from the Console or the Neon CLI. Each project gets its own Postgres database, branches, and computes.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-11-14T19:48:40.621Z'
+updatedOn: '2026-12-08T00:11:49.262Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -42,7 +42,7 @@ neon projects create \
   --region-id aws-us-east-2
 ```
 
-`--region-id` defaults to `aws-us-east-2` if you leave it out. Add `--org-id` to target a specific organization, or `--set-context` to make the new project the default for later CLI commands. The output includes the new project ID and the default connection string. See the [`projects` command reference](/docs/cli/projects).
+If you leave out `--region-id`, Neon uses its current default region (`aws-us-east-1` as of December 2026). Add `--org-id` to target a specific organization, or `--set-context` to make the new project the default for later CLI commands. The output includes the new project ID and the default connection string. See the [`projects` command reference](/docs/cli/projects).
 
 </TabItem>
 
