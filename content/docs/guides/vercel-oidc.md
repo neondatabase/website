@@ -7,12 +7,12 @@ summary: >-
   calls getIntegrationToken('neon') from @vercel/integrations and passes the
   short-lived token as the Postgres password. Covers opting in, connecting with
   node-postgres, the Neon serverless driver, Drizzle, and Prisma, local
-  development with vercel env pull, psql and CI access, switching back to a
+  development and CI with a Vercel access token, psql access, switching back to a
   password, preview branches, environment variables, beta limitations, and
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-08T17:44:08.879Z'
+updatedOn: '2026-12-08T19:17:52.275Z'
 ---
 
 <InfoBlock>
@@ -41,8 +41,8 @@ OIDC token authentication is in beta. You opt in through Vercel when you create 
 Check that token authentication fits your app. These are the cases most likely to block you:
 
 - **Neon Functions and Neon Realtime** don't work with a database that uses token authentication yet.
-- **Migrations in the Vercel build step** (`prisma migrate deploy`, `drizzle-kit migrate`) fail, because `DATABASE_URL` has no password.
-- **Apps not written in JavaScript or TypeScript**: getting a token requires the `@vercel/integrations` npm package.
+- **Migrations in the Vercel build step** (`prisma migrate deploy`, `drizzle-kit migrate`) read `DATABASE_URL`, which has no password, so they fail without extra setup.
+- **Apps not written in JavaScript or TypeScript**: getting a token requires the `@vercel/integrations` npm package. Support for Python and Go is planned.
 
 See [Limitations](#limitations) for the full list. If one of these applies, use a database with password authentication for now.
 
@@ -141,16 +141,41 @@ If a connection fails, see [Troubleshooting](#troubleshooting).
 
 ## Set up local development
 
-To use tokens on your machine, link your project and pull its environment variables with the [Vercel CLI](https://vercel.com/docs/cli):
+On your machine, there's no deployment for Vercel to vouch for, so `getIntegrationToken()` authenticates with a Vercel access token instead:
 
-```bash
-vercel link
-vercel env pull
-```
+1. On the Vercel [Account Tokens](https://vercel.com/account/tokens) page, create a token. Scope it to the team, and if possible the project, that owns the database, and give it an expiration. See [How do I use a Vercel API access token?](https://vercel.com/kb/guide/how-do-i-use-a-vercel-api-access-token)
+2. Add the token and your team ID to `.env.local`, along with `DATABASE_URL`. Don't commit this file.
 
-`vercel env pull` writes the Development environment's variables, including `VERCEL_OIDC_TOKEN`, to `.env.local`. Load that file when you run your app (`next dev` does this for you), and the same code gets a token. When the pulled token expires, `@vercel/integrations` gets a new one through the Vercel CLI, so stay signed in with `vercel login`.
+   ```bash filename=".env.local"
+   VERCEL_TOKEN=<your-vercel-access-token>
+   VERCEL_TEAM_ID=team_abc123
+   DATABASE_URL=postgresql://neondb_owner@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/neondb?sslmode=verify-full
+   ```
 
-The database must be connected to your project's **Development** environment. Otherwise `getIntegrationToken()` throws a `not_found` error.
+3. Pass the token only when it's set, so the same code also runs in your deployment:
+
+   ```typescript
+   import { attachDatabasePool } from '@vercel/functions';
+   import { getIntegrationToken } from '@vercel/integrations';
+   import { Pool } from 'pg';
+   import { parseIntoClientConfig } from 'pg-connection-string';
+
+   // Set only on your machine, never in a deployment
+   const localAuth = process.env.VERCEL_TOKEN
+     ? { vercelToken: process.env.VERCEL_TOKEN, teamId: process.env.VERCEL_TEAM_ID! }
+     : undefined;
+
+   export const pool = new Pool({
+     ...parseIntoClientConfig(process.env.DATABASE_URL!),
+     password: () => getIntegrationToken('neon', localAuth),
+     idleTimeoutMillis: 5_000,
+   });
+   attachDatabasePool(pool);
+   ```
+
+<Admonition type="warning" title="These tokens work on every branch">
+A token that `getIntegrationToken()` mints with a Vercel access token isn't tied to one branch: it works on every branch of the database. Keep `VERCEL_TOKEN` out of your deployments and source control, and give it the narrowest scope and shortest expiration that work for you.
+</Admonition>
 
 </Steps>
 
@@ -170,12 +195,12 @@ Tokens expire quickly, so get a new one each time you connect. A GUI tool that r
 
 ### Get a token in scripts and CI
 
-Outside a Vercel deployment and without `vercel env pull`, pass a Vercel access token and the ID of the team that owns the database:
+Outside a Vercel deployment, pass a Vercel access token and the ID of the team that owns the database, as in [local development](#set-up-local-development). In CI, store the token as a secret:
 
 ```typescript
 const token = await getIntegrationToken('neon', {
   vercelToken: process.env.VERCEL_TOKEN,
-  teamId: 'team_abc123',
+  teamId: process.env.VERCEL_TEAM_ID,
 });
 ```
 
@@ -234,7 +259,7 @@ Neon
 - The integration creates the `neondb_owner` role as a token role, with no password. In the Neon Console, the role shows an **OIDC token** badge.
 - Your app calls `getIntegrationToken()` from the [`@vercel/integrations`](https://www.npmjs.com/package/@vercel/integrations) package. It uses your deployment's [Vercel OIDC token](https://vercel.com/docs/oidc) to request a short-lived token for the database.
 - Neon checks the token only when a connection opens. A connection that's already open keeps working after its token expires, and new connections need a current token. `getIntegrationToken()` caches the token in memory and refreshes it before it expires.
-- Each token is bound to one project, branch, and role. A token for one branch doesn't work on any other branch, including that branch's children.
+- A token minted in a deployment is bound to one project, branch, and role. It doesn't work on any other branch, including that branch's children. A token minted with a Vercel access token (for local development, scripts, and CI) isn't bound to a branch.
 - A role uses either a password or a token, not both.
 
 Code that connects with `DATABASE_URL` alone, such as `new Pool({ connectionString: process.env.DATABASE_URL })` or `neon(process.env.DATABASE_URL)`, fails on a database that uses token authentication, because the connection string has no password.
@@ -282,22 +307,22 @@ Databases created before token authentication keep using password authentication
 
 During the beta, these cases aren't supported or haven't been tested with token authentication. If you depend on one of them, create the database with password authentication instead, or [switch `neondb_owner` to a password](#switch-back-to-a-password).
 
-| Case                                                                                                                                                                                          | Status            | What to do instead                                                                                                                                                                                                      |
-| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Neon Functions](/docs/compute/functions/overview) and [Neon Realtime](/docs/realtime/overview)                                                                                               | Not supported yet | Use a database with password authentication. Don't turn on Realtime for a database that uses token authentication.                                                                                                      |
-| Token roles other than `neondb_owner`                                                                                                                                                         | Not supported     | Connect as `neondb_owner`, or create a separate role with a password and connect with it.                                                                                                                               |
-| Moving an existing database to token authentication                                                                                                                                           | Not available yet | Keep using password authentication. See [Existing databases](#existing-databases).                                                                                                                                      |
-| Switching authentication on a [protected branch](/docs/guides/protected-branches)                                                                                                             | Not supported     | Switch on an unprotected branch, or use the method the branch already has.                                                                                                                                              |
-| Migrations in the build step, such as `prisma migrate deploy` or `drizzle-kit migrate`                                                                                                        | Not tested yet    | Migration tools that read only `DATABASE_URL` fail, because it has no password. Use a database with password authentication until a supported approach is documented.                                                   |
-| Apps not written in JavaScript or TypeScript                                                                                                                                                  | Not tested yet    | `getIntegrationToken()` is only available in the `@vercel/integrations` npm package.                                                                                                                                    |
-| Local development and CI                                                                                                                                                                      | Not tested yet    | See [Set up local development](#set-up-local-development) and [Get a token in scripts and CI](#get-a-token-in-scripts-and-ci).                                                                                          |
-| Branches you create in Neon with the Console, CLI, or API                                                                                                                                     | Not tested yet    | Use the branches that [preview branching](#branches-and-preview-deployments) creates.                                                                                                                                   |
-| Restoring or resetting a branch                                                                                                                                                               | Not tested yet    | Neon updates Vercel when your production branch is restored. Redeploy preview deployments afterward so they connect to their restored branches.                                                                         |
-| [postgres.js](https://github.com/porsager/postgres) with `attachDatabasePool()`                                                                                                               | Not supported     | Use node-postgres or the Neon serverless driver, which `attachDatabasePool()` supports. postgres.js accepts a password function, but its idle connections aren't closed before the function suspends.                   |
-| Tools that reconnect later or store a connection string, such as GUI clients, `pg_dump`, logical replication subscribers, and the [Import Data Assistant](/docs/import/import-data-assistant) | Works differently | Give the tool a new token each time it connects, or switch to a password. See [Move a database to a Neon-managed organization](/docs/guides/vercel-managed-integration#move-a-database-to-a-neon-managed-organization). |
-| The Neon Console SQL Editor and Tables page                                                                                                                                                   | Not tested yet    | Connect with `psql` and a token. See [Connect with psql or a GUI tool](#connect-with-psql-or-a-gui-tool).                                                                                                               |
-| Object Storage, AI Gateway, the Data API, and Managed Better Auth                                                                                                                             | Not tested yet    | Use a database with password authentication if you depend on them.                                                                                                                                                      |
-| [Transferring the Vercel project to another team](/docs/guides/vercel-managed-integration#project-transfers-between-teams)                                                                    | Not tested yet    | Use a database with password authentication if you plan to move the project.                                                                                                                                            |
+| Case                                                                                                                                                                                          | Status            | What to do instead                                                                                                                                                                                                                                                                           |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Neon Functions](/docs/compute/functions/overview) and [Neon Realtime](/docs/realtime/overview)                                                                                               | Not supported yet | Use a database with password authentication. Don't turn on Realtime for a database that uses token authentication.                                                                                                                                                                           |
+| Token roles other than `neondb_owner`                                                                                                                                                         | Not supported     | Connect as `neondb_owner`, or create a separate role with a password and connect with it.                                                                                                                                                                                                    |
+| Moving an existing database to token authentication                                                                                                                                           | Not available yet | Keep using password authentication. See [Existing databases](#existing-databases).                                                                                                                                                                                                           |
+| Switching authentication on a [protected branch](/docs/guides/protected-branches)                                                                                                             | Not supported     | Switch on an unprotected branch, or use the method the branch already has.                                                                                                                                                                                                                   |
+| Migrations in the build step, such as `prisma migrate deploy` or `drizzle-kit migrate`                                                                                                        | Not tested yet    | Vercel's OIDC token is available during builds, so a build script can get a token, but there's no tested approach yet. Migration tools that read only `DATABASE_URL` fail, because it has no password. Use a database with password authentication until a supported approach is documented. |
+| Apps not written in JavaScript or TypeScript                                                                                                                                                  | Not supported yet | `getIntegrationToken()` is only available in the `@vercel/integrations` npm package. Support for Python and Go is planned. Until then, use a database with password authentication.                                                                                                          |
+| Local development and CI                                                                                                                                                                      | Not tested yet    | Use a Vercel access token. See [Set up local development](#set-up-local-development) and [Get a token in scripts and CI](#get-a-token-in-scripts-and-ci).                                                                                                                                    |
+| Branches you create in Neon with the Console, CLI, or API                                                                                                                                     | Not tested yet    | Deployments only get tokens for branches the integration created. For other branches, use a token minted with a Vercel access token, which isn't bound to a branch. See [Get a token in scripts and CI](#get-a-token-in-scripts-and-ci).                                                     |
+| Restoring or resetting a branch                                                                                                                                                               | Not tested yet    | Neon updates Vercel when your production branch is restored. Redeploy preview deployments afterward so they connect to their restored branches.                                                                                                                                              |
+| [postgres.js](https://github.com/porsager/postgres) with `attachDatabasePool()`                                                                                                               | Not supported     | Use node-postgres or the Neon serverless driver, which `attachDatabasePool()` supports. postgres.js accepts a password function, but its idle connections aren't closed before the function suspends.                                                                                        |
+| Tools that reconnect later or store a connection string, such as GUI clients, `pg_dump`, logical replication subscribers, and the [Import Data Assistant](/docs/import/import-data-assistant) | Works differently | Give the tool a new token each time it connects, or switch to a password. See [Move a database to a Neon-managed organization](/docs/guides/vercel-managed-integration#move-a-database-to-a-neon-managed-organization).                                                                      |
+| The Neon Console SQL Editor and Tables page                                                                                                                                                   | Not tested yet    | Connect with `psql` and a token. See [Connect with psql or a GUI tool](#connect-with-psql-or-a-gui-tool).                                                                                                                                                                                    |
+| Object Storage, AI Gateway, the Data API, and Managed Better Auth                                                                                                                             | Not tested yet    | Use a database with password authentication if you depend on them.                                                                                                                                                                                                                           |
+| [Transferring the Vercel project to another team](/docs/guides/vercel-managed-integration#project-transfers-between-teams)                                                                    | Not tested yet    | Use a database with password authentication if you plan to move the project.                                                                                                                                                                                                                 |
 
 ## Troubleshooting
 
@@ -313,9 +338,10 @@ Check these first:
 
 ### `getIntegrationToken()` throws an error
 
-- **`not_found`**: No matching database is connected to the project for this deployment's environment. Check the argument you passed and the environments you selected when you [connected the project](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project). For local development, the database must be connected to the Development environment.
+- **`not_found`**: No matching database is connected to the project for this deployment's environment. Check the argument you passed and the environments you selected when you [connected the project](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project).
 - **`ambiguous_resource`**: More than one connected database matches. Pass the custom prefix (`'neon/MYDB'`) or the resource ID instead. See [Choose which database a token is for](#choose-which-database-a-token-is-for).
-- **`VercelOidcTokenError`** outside a deployment: There's no Vercel OIDC token to use. Run `vercel link` and `vercel env pull` (see [Set up local development](#set-up-local-development)), or pass `vercelToken` and `teamId` (see [Get a token in scripts and CI](#get-a-token-in-scripts-and-ci)).
+- **`forbidden`** with a Vercel access token: The token isn't valid, has expired, or can't read the project's integration resources. Check its scope and expiration on the [Account Tokens](https://vercel.com/account/tokens) page, and that `teamId` is the team that owns the database.
+- **`VercelOidcTokenError`** outside a deployment: There's no Vercel OIDC token to use. Pass `vercelToken` and `teamId`. See [Set up local development](#set-up-local-development).
 
 ### Neon rejects a password reset or reveal
 
