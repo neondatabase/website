@@ -1,6 +1,6 @@
 import { usePathname } from 'next/navigation';
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import Link from 'components/shared/link';
 import { cn } from 'utils/cn';
@@ -63,8 +63,20 @@ const Item = ({ nav: title, slug, icon, subnav, items, basePath, activeItems, se
   const isExternalSlug = slug?.startsWith('http');
   const pathname = usePathname();
   const currentSlug = normalizeDocNavigationPath(pathname.replace(basePath, ''));
+  const laneRef = useRef(null);
+  const previousPathname = useRef(pathname);
 
   const [isActive, setIsActive] = useState(false);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+
+    const focusedElement = document.activeElement;
+    if (focusedElement instanceof HTMLElement && laneRef.current?.contains(focusedElement)) {
+      focusedElement.blur();
+    }
+  }, [pathname]);
 
   useEffect(() => {
     const isActiveState = isActiveItem(slug, items, subnav, currentSlug);
@@ -82,6 +94,7 @@ const Item = ({ nav: title, slug, icon, subnav, items, basePath, activeItems, se
 
   return (
     <li
+      ref={subnav ? laneRef : null}
       className={cn(
         'relative hover:z-10',
         subnav && 'group',
@@ -126,7 +139,7 @@ const Item = ({ nav: title, slug, icon, subnav, items, basePath, activeItems, se
             'pointer-events-none opacity-0',
             'origin-top-left transform-[rotateX(-12deg)_scale(0.9)] transition-[opacity,transform] duration-200',
             'group-hover:pointer-events-auto group-hover:visible group-hover:transform-none group-hover:opacity-100',
-            'focus-within:pointer-events-auto focus-within:visible focus-within:transform-none focus-within:opacity-100'
+            'group-has-focus-visible:pointer-events-auto group-has-focus-visible:visible group-has-focus-visible:transform-none group-has-focus-visible:opacity-100'
           )}
         >
           <ul
