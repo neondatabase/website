@@ -3,7 +3,7 @@ title: 'TypeScript SDK: Client'
 subtitle: Subscribe to sealed queries from the browser with @neon/realtime/client
 summary: Reference for the Realtime Client module, @neon/realtime/client, which subscribes to sealed live queries over one shared WebSocket, materializes their results and runs in browsers and React Native.
 enableTableOfContents: true
-updatedOn: '2026-12-01T17:06:52.522Z'
+updatedOn: '2026-12-08T15:51:10.820Z'
 ---
 
 Import the Client module from `@neon/realtime/client`. It runs in the browser, where it subscribes to sealed queries over one shared WebSocket and keeps their results up to date. It's taught in the [Subscribing to queries](/docs/realtime/guides/subscribing) guide.
@@ -40,7 +40,7 @@ The third `WebSocket` argument is a React Native extension and isn't available i
 
 ## Renewing sealed queries
 
-With `@neon/realtime` 0.3.0 or later, raw and materialized subscriptions can renew automatically:
+With `@neon/realtime` 0.2.4 or later, raw and materialized subscriptions can renew automatically:
 
 ```ts
 const subscription = client.subscribe(sealedQuery, {
