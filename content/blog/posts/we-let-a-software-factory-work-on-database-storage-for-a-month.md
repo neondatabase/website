@@ -174,4 +174,4 @@ The fix is to set the flags and prompts you depend on explicitly when you launch
 
 The factory has been worth it. Its impact shows up not only in the work it finished, but also in how we spend our time: less writing code, more writing designs and making decisions.
 
-The design is far from finished, though. Review still takes most of the tokens, the human review queue is still the bottleneck, and some fixes only showed up after an agent did something we didn't expect. But we're building factories across the team now, and each one teaches us something new. We'll keep sharing what works as we go.
+The design is far from finished, though. Review still takes most of the tokens, the human review queue is still the critical path once we saturate the system with concurrent project work, and some fixes only showed up after an agent did something we didn't expect. But we're growing our factory across the team now, and each day teaches us something new. We'll keep sharing what works as we go.
