@@ -57,7 +57,7 @@ const Hero = () => (
       </h1>
 
       <p className="mt-6 max-w-176 text-lg leading-normal tracking-extra-tight text-gray-new-60 xl:max-w-152 lg:mt-5 lg:text-base md:text-[0.9375rem]">
-        The all-in-one Postgres backend for the next generation of apps and AI. Database, Auth,
+        Ship faster on a Postgres backend for the next generation of apps and AI. Database, Auth,
         Storage, Functions, and AI Gateway. All built to be managed by agents.
       </p>
 
