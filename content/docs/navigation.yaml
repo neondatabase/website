@@ -1588,6 +1588,9 @@
                       slug: guides/vercel-overview
                     - title: Vercel-Managed (Native Integration)
                       slug: guides/vercel-managed-integration
+                    - title: OIDC token authentication
+                      slug: guides/vercel-oidc
+                      tag: beta
                     - title: Neon-Managed (Connectable Account)
                       slug: guides/neon-managed-vercel-integration
                     - title: Managing preview branch cleanup
