@@ -567,7 +567,9 @@ export const config = {
     '/blog/:slug.md', // Individual blog post markdown
     '/(docs|postgresql|guides|branching|programs|use-cases|faqs)/:path*', // All markdown routes
     '/:path(docs|postgresql|guides|branching|programs|use-cases).md', // Top-level .md index URLs
-    '/(.*\\.md)', // Any .md anywhere: staticMarkdownResponse serves the file or a markdown 404
+    // Any .md anywhere: staticMarkdownResponse serves the file or a markdown 404. The Function
+    // Registry route serves its own README.md files and 404s, so its fetches skip the proxy.
+    '/((?!functions/registry/).*\\.md)',
     // Agent discovery files, counted for agents and people alike.
     '/llms.txt',
     '/llms-full.txt',

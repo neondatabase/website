@@ -399,27 +399,38 @@ const fetchRegistryJson = async (path) => {
 const isIndexRelativeTemplate = (template) =>
   template?.source == null && isSafeTemplateJsonPath(template?.path);
 
-const indexRelativeTemplateJsonPaths = (data) =>
+const MARKDOWN_TYPE = 'text/markdown; charset=utf-8';
+
+// Each index-relative template's template.json, and the README.md in the same folder.
+const indexRelativeTemplateFiles = (data) =>
   normalizeRegistryTemplates(data)
     .filter(isIndexRelativeTemplate)
-    .map((template) => template.path);
+    .flatMap(({ path }) => [
+      { path, contentType: JSON_TYPE },
+      {
+        path: `${path.slice(0, -TEMPLATE_JSON_FILE_NAME.length)}${README_FILE_NAME}`,
+        contentType: MARKDOWN_TYPE,
+      },
+    ]);
 
-export const getRegistryTemplateJsonPaths = async () =>
-  indexRelativeTemplateJsonPaths(await fetchRegistryJson('registry.json'));
+export const getRegistryTemplateFilePaths = async () =>
+  indexRelativeTemplateFiles(await fetchRegistryJson('registry.json')).map(({ path }) => path);
 
-// Serves only template.json files the index lists, so the route can't be used to read other
-// files from the examples repo. Throws when the index is unreachable, so a GitHub outage
-// answers 502 instead of caching a 404 for a template that exists.
-export const resolveRegistryTemplateJsonPath = async (segments) => {
+const TEMPLATE_FILE_NAMES = new Set([TEMPLATE_JSON_FILE_NAME, README_FILE_NAME]);
+
+// Serves only the template.json and README.md of templates the index lists, so the route can't be
+// used to read other files from the examples repo. Throws when the index is unreachable, so a
+// GitHub outage answers 502 instead of caching a 404 for a template that exists.
+export const resolveRegistryTemplateFilePath = async (segments) => {
   if (!Array.isArray(segments) || !segments.every((segment) => typeof segment === 'string')) {
     return null;
   }
   const path = segments.join('/');
-  if (!isSafeTemplateJsonPath(path)) return null;
+  if (!safePathSegments(path) || !TEMPLATE_FILE_NAMES.has(segments.at(-1))) return null;
   const response = await fetch(registrySourceUrl('registry.json'), registryFetchInit());
   if (!response.ok) throw new Error(`Function Registry index returned ${response.status}`);
-  const paths = indexRelativeTemplateJsonPaths(await response.json());
-  return paths.includes(path) ? { path, contentType: JSON_TYPE } : null;
+  const files = indexRelativeTemplateFiles(await response.json());
+  return files.find((file) => file.path === path) ?? null;
 };
 
 const TEMPLATE_JSON_MAX_BYTES = 256 * 1024;
