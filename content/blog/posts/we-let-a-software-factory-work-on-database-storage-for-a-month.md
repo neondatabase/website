@@ -14,8 +14,8 @@ categories:
 authors:
   - john-spray
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/cover.jpg
+  alt: We let a software factory work on database storage for a month
 isFeatured: false
 seo:
   title: We let a software factory work on database storage for a month - Neon
@@ -50,6 +50,11 @@ The rest of this post covers how the factory is built, where the tokens went, ho
 ## How work flows: one human, a few project agents, and a scored pool
 
 The factory is called **murmur**. It has three parts: a broker, a loop written in plain code, and short-lived agents for every step that needs judgment. (There's a design rule underneath all of it: everything that can be code is code - agents only make judgments).
+
+<video autoPlay muted loop playsInline width="708" height="392" aria-label="Inside murmur: an engineer hands design docs to ravens, one agent per project; ravens and feeders (CI, Jira, cron) add scored work items to a shared pool with broker leases and budgets; a fresh worker agent takes each next item; dreams hold lessons every worker reads; and one extra raven improves murmur itself">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/inside-murmur.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/inside-murmur.mp4" type="video/mp4" />
+</video>
 
 ### The factory is built around projects
 
@@ -87,13 +92,7 @@ Overhead from the loop and idle PRs dropped by about 85%, and a PR with nothing 
 
 That fixed the overhead, but didn't fix the bill. When we priced 48 hours of worker transcripts across 8 hosts, the split was:
 
-| Work                                                 | Share |
-| ---------------------------------------------------- | ----- |
-| _Persona_ reviews (style, design, testing reviewers) | 42%   |
-| Our CI's AI code review, run locally                 | 28%   |
-| Writing and fixing code                              | 27%   |
-| Vetting's own judgment                               | 2%    |
-| Cron jobs                                            | 1%    |
+![Token cost breakdown, share of model spend by type of work on database storage projects over 48 hours and 8 hosts: persona reviews 42%, CI's AI review run locally 28%, writing and fixing code 27%, vetting's own judgment 2%, cron jobs 1%. 69% of worker spend went to review, 56% of persona-review spend re-reviewed PRs already open, and one simple PR went through 41 rounds of review, about 2x an average PR's cost](https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/token-cost-breakdown.png)
 
 **Review was 69% of the spend.** Some of that is inherent: both kinds of review re-ran on every rework and every tending pass. The rest came from bugs. More than half of the persona-review spend went to re-reviewing PRs that were already open, because their stylistic input never settled. One PR, and not a complicated one, went through 41 rounds of review and cost about twice as much as an average merged PR, rewording doc comments that reviewers kept re-flagging.
 
@@ -144,6 +143,8 @@ Today, our flow is relatively high touch but highly productive: once the designs
 3. **Throughout the day:** answer simple questions with one click in Slack. Yes/no questions come with the agent's recommendation attached. If you don't reply by the deadline, the agent goes with its recommendation, so you only need to speak up when you disagree.
 4. **A couple of times a day:** drain the PR queue: review quickly for high level intent + scope. Skim your own queue of draft PRs, mark ready for review when satisfied, and adjudicate on any controversial reviewer comments before you let an agent merge.
 5. **Before leaving:** unblock the night shift. Ask the central agent, "What should I do to unblock you overnight?"
+
+![Where humans give input on a regular day at the factory: the engineer starts from a design doc, asks the coordinating agent where input matters most in the morning, settles a design question with a project agent once or twice a day, reviews worker agents' PRs a couple of times a day, and unblocks the night shift before bed](https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/where-humans-give-input.png)
 
 ## A few more practical tips
 
