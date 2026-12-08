@@ -15,10 +15,12 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-12-03T18:18:25.175Z'
+updatedOn: '2026-12-08T21:47:51.562Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
+
+These six are the only providers Managed Better Auth supports. Generic OAuth and OpenID Connect (OIDC) providers, such as Kakao or Naver, aren't supported. Neon prioritizes new providers based on demand, so if you need one, let us know on [Discord](https://neon.com/discord).
 
 ## Development mode
 
