@@ -371,15 +371,9 @@ const BackendServices = ({ items }) => {
             onMouseLeave={handleMouseLeave}
           >
             <p className="max-w-64 text-lg leading-tight tracking-extra-tight text-gray-new-60 lg:text-base">
-              <span className="font-medium text-white">{title}.</span> {description}{' '}
-              <ServiceLink title={title} videoBase={videoBase} />
+              <span className="font-medium text-white">{title}.</span> {description}
             </p>
-            <span
-              className={cn(
-                'relative mt-8 block w-full overflow-hidden bg-[#111315] ring-1 ring-white/5',
-                aspectRatio
-              )}
-            >
+            <ServiceLink title={title} videoBase={videoBase} aspectRatio={aspectRatio}>
               <ServiceVideo
                 height={height}
                 isActive={isActive}
@@ -390,7 +384,7 @@ const BackendServices = ({ items }) => {
                 version={version}
                 width={width}
               />
-            </span>
+            </ServiceLink>
           </li>
         );
       })}
