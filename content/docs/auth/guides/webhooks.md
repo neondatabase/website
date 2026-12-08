@@ -13,7 +13,7 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-11-27T14:40:00.210Z'
+updatedOn: '2026-12-08T06:20:05.326Z'
 ---
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
@@ -517,6 +517,13 @@ Return a 2xx status code with a JSON body.
 | `error_code`    | string (optional)  | Machine-readable code for client-side handling     |
 
 If the webhook fails or returns an invalid response, signup is rejected. This fail-closed behavior prevents bypassing your validation logic.
+
+The status code and `code` of a rejected email and password sign-up (`POST /sign-up/email`) tell you where it stopped:
+
+| Cause                                                                                                                                                                                                                                                                                          | Response                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Email and password authentication is off (`enabled: false`) or sign-up is disabled (`disable_sign_up: true`) in the [email and password configuration](/docs/reference/api/auth/update-neon-auth-email-and-password-config). Email sign-up needs `enabled: true` and `disable_sign_up: false`. | `400` with code `EMAIL_PASSWORD_SIGN_UP_DISABLED`; the webhook isn't called |
+| The webhook failed or returned an invalid response                                                                                                                                                                                                                                             | `502` with code `WEBHOOK_DELIVERY_FAILED`                                   |
 
 <Admonition type="important">
 If your webhook endpoint is unreachable, all signups fail. Monitor your endpoint availability and keep response times well under the configured timeout to leave room for network latency and retries.
