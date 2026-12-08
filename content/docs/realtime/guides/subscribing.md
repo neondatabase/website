@@ -4,7 +4,7 @@ subtitle: 'Subscribe to live queries using the Realtime client.'
 summary: >-
   Subscribe to live queries from trusted backend code or the browser. Fetch sealed queries from your API, handle every callback and renew sealed queries before they expire.
 enableTableOfContents: true
-updatedOn: '2026-12-07T15:13:26.114Z'
+updatedOn: '2026-12-08T15:47:53.915Z'
 ---
 
 Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript/client#client-createrealtimeclient).
@@ -281,7 +281,7 @@ Each `changes` update also carries the ids of the Postgres transactions it cover
 
 ## Renew the sealed query
 
-Sealed queries are [short-lived](./queries#renewing-sealed-queries). With `@neon/realtime` 0.3.0 or later, pass a `sealer.seal` callback and call `autoRenew()` to keep a subscription authorized. Your callback makes the authenticated request to your backend; the SDK schedules renewal 10 seconds before expiry and retries temporary failures every second.
+Sealed queries are [short-lived](./queries#renewing-sealed-queries). With `@neon/realtime` 0.2.4 or later, pass a `sealer.seal` callback and call `autoRenew()` to keep a subscription authorized. Your callback makes the authenticated request to your backend; the SDK schedules renewal 10 seconds before expiry and retries temporary failures every second.
 
 ```ts filename="frontend/app.ts" {14-17}
 import type { LiveQuerySnapshot, LiveQueryState } from "@neon/realtime/client"
