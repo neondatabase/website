@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-11-18T08:10:37.191Z'
+updatedOn: '2026-12-05T13:29:04.140Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -61,7 +61,7 @@ For local development, `neon env pull` writes your AI Gateway credentials to you
 neon env pull --file .env
 ```
 
-This populates `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` for the current branch alongside your database connection string. Running `neon config apply` or `neon deploy` also auto-pulls credentials after a successful apply. To check current credential status:
+This populates `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` for the current branch alongside your database connection string. The token comes from the default AI Gateway credential that every project has, so you don't need to create one first. To pull just the AI Gateway credentials, without the database connection string, add `--service ai-gateway`. Running `neon config apply` or `neon deploy` also auto-pulls credentials after a successful apply. To check current credential status:
 
 ```bash
 neon config status
