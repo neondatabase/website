@@ -16,8 +16,8 @@ This is the Neon database company's marketing website and documentation hub. It'
 - **Framework:** Next.js 16 (React 19, App Router)
 - **Styling:** Tailwind CSS with custom components
 - **Content:** MDX for documentation (in `content/` directory)
-- **Search:** Algolia for documentation search
-- **Animations:** GSAP, Framer Motion, Rive
+- **Search:** Inkeep for site and docs search
+- **Animations:** Framer Motion, Rive
 - **Code Highlighting:** Shiki
 - **Testing:** Playwright for E2E tests, Vitest for unit tests
 
@@ -40,8 +40,7 @@ website/
 │   ├── utils/           # Helper functions
 │   └── styles/          # Global CSS
 └── public/              # Static assets
-    ├── docs/            # Documentation images
-    └── llms/            # LLM-specific content files
+    └── docs/            # Documentation images
 ```
 
 Multiple team members clone this repo to different local paths. Never hardcode a local path in documentation or scripts.
@@ -90,7 +89,11 @@ The pre-push hook runs `npm run test:unit:run` automatically. If unit tests fail
 
 The hooks live in `.husky/`, and `npm install` points git at them. Git worktrees use the same setting, so each worktree runs its own branch's hooks. A new worktree has no `node_modules`, so run `npm ci --prefer-offline` in it before the first commit. Without dependencies, the hooks stop the commit and say so. Set `HUSKY=0` to skip the hooks.
 
-A CI check (`npm run check:updated-on`) adds a warning to a PR, without failing it, when a changed page in `content/{docs,guides,postgresql,branching,faqs}` kept its old `updatedOn`, which happens after a GitHub web edit or a commit that skipped the hooks. To fix it, run `npm run stamp:updated-on -- <files>` and commit the result.
+A CI check adds a warning to a PR, without failing it, when a changed page in `content/{docs,guides,postgresql,branching,faqs}` kept its old `updatedOn`, which happens after a GitHub web edit or a commit that skipped the hooks. To fix it, run `npm run stamp:updated-on -- <files>` and commit the result. To run the same check locally, use `npm run check:updated-on`, which exits with an error instead of warning.
+
+### Commit messages
+
+The `commit-msg` hook runs commitlint with the conventional commits config (`.commitlintrc.json`). Start each message with a type such as `docs:`, `fix:`, `feat:`, or `chore:`. A scope is optional, and if you use one it must be one of `components`, `constants`, `hooks`, `icons`, `images`, `pages`, `styles`, `templates`, or `utils`. Keep body lines to 100 characters or fewer, or the hook rejects the commit.
 
 ## Environment Setup
 
@@ -133,16 +136,13 @@ Every docs page requires `title`. All other fields are optional.
 | `title`                 | Page title. The `h1` is auto-generated from this. Do not add an `h1` in the file. **Required.**                                                                                                                                                |
 | `subtitle`              | Subtitle shown below the title.                                                                                                                                                                                                                |
 | `summary`               | SEO description / meta summary.                                                                                                                                                                                                                |
-| `tag`                   | Badge shown in the nav. Values: `new`, `beta`, `coming soon`, `deprecated`, or custom text. Also add the tag to `navigation.yaml`.                                                                                                             |
-| `redirectFrom`          | Array of old paths to redirect from. Each path must start with `/` and must not have a trailing slash (the site runs `trailingSlash: false`, so a trailing-slash source is normalized to the slashless path and never matches, returning 404). |
+| `tag`                   | Page status: `new`, `beta`, `coming soon`, `deprecated`, or custom text. Sets the status in `/docs/sitemap.md`. The nav badge comes from the `tag` on the page's entry in `navigation.yaml`, so set it there too.                                |
+| `redirectFrom`          | Array of old paths to redirect from. Each path must start with `/` and must not have a trailing slash (the site uses the Next.js default `trailingSlash: false`, which strips the slash from a request before redirects are checked, so a trailing-slash source never matches and the old URL returns 404). |
 | `isDraft`               | `true` hides the page from production but keeps it visible in dev.                                                                                                                                                                             |
 | `enableTableOfContents` | `true` shows the h2/h3 outline panel on the right.                                                                                                                                                                                             |
-| `ogImage`               | Social preview image path.                                                                                                                                                                                                                     |
 | `updatedOn`             | ISO 8601 timestamp (e.g. `2026-03-14T03:21:15.122Z`). Added (on new pages) and updated automatically by the pre-commit hook on staged files. Drives the sitemap `<lastmod>`. Don't set or update manually.                                     |
 | `layout`                | Set to `wide` to hide the right sidebar (use with `TwoColumnLayout` pages).                                                                                                                                                                    |
 | `docType`               | Overrides the page `Type` in `/docs/sitemap.md`: `Tutorial`, `How-to`, `Reference`, or `Conceptual`. Set it only when the inferred type is wrong. Invalid values fail the build. |
-
-The build will fail if any `.md` file in `content/docs/` is missing `title`.
 
 ## Changelog Format
 
@@ -271,7 +271,7 @@ Optional information to help a user be more successful.
 
 ```mdx
 <Callout title="Before you start">
-Make sure you have Node.js 18+ installed.
+Make sure you have Node.js 22 or later installed.
 </Callout>
 ```
 
@@ -545,9 +545,11 @@ Use `/simple-content` for new pages, edits to existing pages, and shorter additi
 
 ## Build Process
 
-1. `predev`/`prebuild`: Generates docs icons config
-2. `build`: Next.js build
-3. `postbuild`: Copies docs MD files and generates sitemaps
+`package.json` is the source of truth for the build chain. In summary:
+
+1. `predev` and `prebuild` generate the API reference, the docs icons config, and the static markdown manifest, fetch GitHub star counts, run the content data and pricing checks, and check whether the neonctl docs are behind the latest CLI. Some of these steps use the network. `predev` also generates the AI Gateway model, backend platform, and case study markdown. `prebuild` updates the AI Gateway model data instead.
+2. `build` runs the Next.js build.
+3. `postbuild` copies the docs markdown, generates the AI Gateway model, backend platform, and case study markdown, generates `llms.txt` and `llms-full.txt`, and generates the sitemaps.
 
 ## Notes for AI Assistants
 
@@ -556,8 +558,7 @@ Use `/simple-content` for new pages, edits to existing pages, and shorter additi
 - Do not modify `node_modules/` or generated files
 - When you add a route handler (`route.js`) that serves a file like JSON or YAML instead of a page, add its path to the route handler list in `exclude` in `next-sitemap.config.js` so it stays out of sitemap.xml
 - When client-side code fetches a `.md` file from the site (prompt text from `/prompts/`, a page's markdown, a skill file), pass `{ headers: NON_AGENT_FETCH_HEADERS }` from `src/constants/llm-analytics.js`. The proxy counts every `.md` request as an agent view, so without the header each human page view also records a fake agent view. Links to `.md` files use a plain `<a>`, not `<Link>`, so they aren't pre-loaded.
-- Do not run `npm run fix`, `npm run fix:all`, or `npm run lint:md` during normal workflows. For JS changes, run `npm run fix:js`. Markdown in `content/` is auto-formatted and `updatedOn` is auto-stamped by the pre-commit hook on staged files. No manual step needed at commit time. To manually reformat markdown (prettier only), run `npm run fix:md`.
-- The codebase uses both `pages/` and `app/` directory (migration in progress)
+- Do not run `npm run fix:all` or `npm run lint:md` during normal workflows. For JS changes, run `npm run fix:js`. Markdown in `content/` is auto-formatted and `updatedOn` is auto-stamped by the pre-commit hook on staged files. No manual step needed at commit time. To manually reformat markdown (prettier only), run `npm run fix:md`.
 - Images are optimized via Next.js Image component
 - Accessibility matters — follow WCAG guidelines
 - For writing style and component details, `content/docs/README.md` and `content/docs/community/` are the authoritative sources
