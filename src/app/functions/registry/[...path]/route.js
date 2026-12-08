@@ -1,17 +1,21 @@
 import {
   REGISTRY_PUBLIC_PATHS,
+  getRegistryTemplateJsonPaths,
   registryFetchInit,
   registrySourceUrl,
   resolveRegistryPath,
+  resolveRegistryTemplateJsonPath,
 } from 'utils/function-registry';
 
-// Next only accepts a literal here. Cache catalog + schemas for an hour.
+// Next only accepts a literal here. Cache the catalog, schemas, and template.json files for an hour.
 export const revalidate = 3600;
 export const fetchCache = 'force-cache';
-export const dynamicParams = false;
+// A template added after the build is served on its first request.
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return REGISTRY_PUBLIC_PATHS.map((path) => ({ path: path.split('/') }));
+export async function generateStaticParams() {
+  const templatePaths = await getRegistryTemplateJsonPaths().catch(() => []);
+  return [...REGISTRY_PUBLIC_PATHS, ...templatePaths].map((path) => ({ path: path.split('/') }));
 }
 
 const notFound = () =>
@@ -37,7 +41,12 @@ const unavailable = () =>
 
 export async function GET(_request, { params }) {
   const { path: segments } = await params;
-  const resolved = resolveRegistryPath(segments);
+  let resolved;
+  try {
+    resolved = resolveRegistryPath(segments) ?? (await resolveRegistryTemplateJsonPath(segments));
+  } catch {
+    return unavailable();
+  }
   if (!resolved) return notFound();
 
   try {
