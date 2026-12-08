@@ -251,7 +251,7 @@ describe('GET /models', () => {
       expect(model.examples.map((e) => e.id)).toEqual(['ai-sdk', 'mastra', 'typescript', 'python']);
     });
 
-    it.each(['gemini-3-pro-image', 'gemini-3-1-flash-image'])(
+    it.each(['gemini-3-pro-image', 'gemini-3-1-flash-image', 'gemini-nano-banana-2-1'])(
       'returns native image examples for %s, which returns the image itself',
       async (id) => {
         const res = await GET(request(`?model=${id}&use_case=image-generation`));
