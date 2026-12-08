@@ -6,7 +6,7 @@ page_description: >-
   Boolean, character, number, temporal, special types, and array.
 prev_url: 'https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-data-types/'
 ogImage: /postgresqltutorial/PostgreSQL-Data-Types-300x254.png
-updatedOn: '2026-06-19T17:44:03.964Z'
+updatedOn: '2026-12-08T19:35:05.484Z'
 enableTableOfContents: true
 previousLink:
   title: Export PostgreSQL Table to CSV File
@@ -72,11 +72,11 @@ There are three kinds of integers in PostgreSQL:
 
 ### Floating\-point number
 
-There are three main types of floating\-point numbers:
+There are four main types of floating\-point numbers:
 
 - `float(n)`  is a floating\-point number whose precision, is at least, n, up to a maximum of 8 bytes.
-- `real`or `float4`is a 4\-byte floating\-point number.
-- `float` or `float8` is a double precision 8\-byte floating-point number.
+- `real` or `float4` is a 4\-byte floating\-point number.
+- `float` or `float8` is a double precision 8\-byte floating\-point number.
 - [`numeric`](postgresql-numeric)or `numeric(p,s)` is a real number with p digits with s number after the decimal point. This `numeric(p,s)` is the exact number.
 
 ## Temporal data types
