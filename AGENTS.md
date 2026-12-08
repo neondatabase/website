@@ -436,7 +436,7 @@ With `finalize_restore: true`, Neon moves compute resources to the new state. Un
 **CopyPrompt** — Displays a copyable LLM prompt from a file. Prompt files go in `public/prompts/`.
 
 ```mdx
-<CopyPrompt src="/prompts/my-prompt.md" displayText="Use this prompt to get started." buttonText="Copy prompt" />
+<CopyPrompt src="/prompts/my-prompt.md" description="Use this prompt to get started." buttonText="Copy prompt" />
 ```
 
 ### External content
