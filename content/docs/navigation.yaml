@@ -869,6 +869,7 @@
     - title: Realtime
       icon: zap
       slug: realtime/overview
+      tag: beta
       items:
         - section: Introduction
           items:
@@ -1353,6 +1354,8 @@
               slug: https://neon.com/use-cases/ai-agents
             - title: Database versioning
               slug: ai/ai-database-versioning
+            - title: Software factory starter prompt
+              slug: ai/software-factory-starter-prompt
             - title: Neon API Reference
               slug: reference/api
         - section: Agent frameworks
@@ -1800,8 +1803,6 @@
               slug: community/component-specialized
             - title: Component icon guide
               slug: community/component-icon-guide
-            - title: Component architecture
-              slug: community/component-architecture
             - title: AI tools for documentation
               slug: community/ai-tools
             - title: Using docs as Markdown (LLMs)

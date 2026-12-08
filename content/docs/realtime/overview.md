@@ -4,6 +4,7 @@ subtitle: "Live queries that update your app's UI the moment your data changes."
 summary: >-
   Neon's Realtime makes any SQL query live. Subscribe in realtime to your Lakebase Postgres database. Develop apps and agents with end-to-end reactivity using type-safe live queries and optimistic mutations.
 enableTableOfContents: true
+tag: beta
 titleWidth: '530'
 redirectFrom:
   - /docs/realtime
@@ -12,7 +13,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 ---
 
 <div className="mb-6">

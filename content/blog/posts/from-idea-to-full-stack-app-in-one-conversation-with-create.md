@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: From Idea to Full Stack App in One Conversation with Create
-  description: >-
-    Create.xyz is an AI Agent that knows how to deploy 50+ APIs, including
-    OpenAI, Anthropic, and Postgres databases. Build in one conversation.
+  description: 'Anything (formerly Create) is an AI app builder that bakes a Lakebase Postgres database into every generated app and tests schema migrations on branches.'
   keywords: []
   noindex: false
   ogTitle: From Idea to Full Stack App in One Conversation with Create - Neon
@@ -34,6 +32,15 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/from-idea-to-full-stack-app-in-one-conversation-with-create/cover.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Anything (formerly Create) is an AI app builder that bakes a Lakebase Postgres database into every generated app and tests schema migrations on branches.
+
+- **Use case:** [Agents](/use-cases/ai-agents)
+- **Neon features:** Lakebase Postgres, branching, scale to zero, Neon API
+- **From the story:**
+  - The system automatically generates the necessary database migration and applies it to an isolated Neon branch, which acts as a separate environment where the changes can be tested first.
+</Admonition>
 
 ![Create chat where a prompt to build an AI Image Generator app returns a ready app preview and an Edit code button](https://cdn.neonapi.io/public/images/pages/blog/from-idea-to-full-stack-app-in-one-conversation-with-create/neon-createxyz-1024x576-627ceec5.jpg)
 

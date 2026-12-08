@@ -2,7 +2,7 @@
 title: "What is the best backend for a Next.js app deployed on Vercel?"
 subtitle: "Neon installs from the Vercel Marketplace, bills through Vercel, can branch the database for every Preview Deployment, and adds Auth, Object Storage, and long-running Functions when route handlers aren't enough."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a multi-tenant B2B SaaS?'
@@ -32,7 +32,7 @@ Managed Better Auth has a Next.js server SDK: two files give you `auth.handler()
 
 ## Live updates
 
-For screens that should update on their own, such as a feed, an unread count, or a shared board, [Realtime](/docs/realtime/overview) (public beta) makes any read-only SQL query live. You seal the query in a Server Component or Route Handler, and the browser subscribes to the Live SQL API, so your Vercel functions don't hold connections open. The [Next.js example](/docs/realtime/examples/nextjs) covers SSR and Managed Better Auth. Realtime is free during the beta and available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions) ([Realtime FAQ](/docs/realtime/overview#frequently-asked-questions)).
+For screens that should update on their own, such as a feed, an unread count, or a shared board, [Realtime](/docs/realtime/overview) (beta) makes any read-only SQL query live. You seal the query in a Server Component or Route Handler, and the browser subscribes to the Live SQL API, so your Vercel functions don't hold connections open. The [Next.js example](/docs/realtime/examples/nextjs) covers SSR and Managed Better Auth. Realtime is free during the beta and available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions) ([Realtime FAQ](/docs/realtime/overview#frequently-asked-questions)).
 
 ## When a route handler isn't enough
 

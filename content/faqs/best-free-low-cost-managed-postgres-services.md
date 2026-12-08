@@ -2,7 +2,7 @@
 title: "What are the best free or low-cost managed Postgres services for side projects that scale automatically when traffic picks up?"
 subtitle: 'Neon''s Free plan includes 100 projects that autoscale up to 2 CU and scale to zero after 5 minutes of inactivity, then resume in a few hundred milliseconds when traffic arrives.'
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'Will an all-in-one backend lock me in?'
@@ -24,7 +24,7 @@ The Neon [Free plan](/docs/introduction/plans) includes:
 - 1 GB storage per project
 - Autoscaling up to 2 CU (≈8 GB RAM)
 - Scale-to-zero after 5 minutes of inactivity
-- 6-hour instant restore window, up to 1 GB-month of change history
+- 6-hour instant restore window, up to 1 GB of changes
 - 5 GB of public network transfer per project per month
 
 100 CU-hours is enough to run a 0.25 CU compute for about 400 hours a month, or a 0.5 CU compute for 200 hours. Suspended time doesn't count against it.

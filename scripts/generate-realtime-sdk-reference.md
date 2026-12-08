@@ -26,7 +26,7 @@ The generator isn't part of `predev` or `prebuild`. The partials are committed, 
 npm run update:realtime-sdk   # run TypeDoc against neon-pkgs, write the artifact, regenerate the partials
 ```
 
-This needs a neon-pkgs checkout with `pnpm install` done, checked out at the branch you want to document. Today that's `tmp/realtime-stack`. Once the rename merges, it's an up-to-date `main`. The script reads `NEON_PKGS_PATH`, or defaults to a sibling `../neon-pkgs`. There's no pin: it documents whatever is checked out.
+This needs a neon-pkgs checkout with `pnpm install` done, checked out at the branch that has the SDK source you want to document. The script reads `NEON_PKGS_PATH`, or defaults to a sibling `../neon-pkgs`. There's no pin: it documents whatever is checked out.
 
 Commit the vendored JSON and the partials together, and name the neon-pkgs branch and commit in the PR description.
 

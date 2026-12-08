@@ -175,15 +175,15 @@ There are two separate rate limit tiers:
 
 When the upstream provider rate-limits a request, AI Gateway forwards the relevant headers so your client can back off correctly:
 
-| Header                           | Description                                |
-| -------------------------------- | ------------------------------------------ |
-| `Retry-After`                    | Seconds to wait before retrying (RFC 9110) |
-| `X-Ratelimit-Limit-Requests`     | Request limit                              |
-| `X-Ratelimit-Remaining-Requests` | Remaining requests                         |
-| `X-Ratelimit-Reset-Requests`     | Time until request limit resets            |
-| `X-Ratelimit-Limit-Tokens`       | Token limit                                |
-| `X-Ratelimit-Remaining-Tokens`   | Remaining tokens                           |
-| `X-Ratelimit-Reset-Tokens`       | Time until token limit resets              |
+| Header                           | Description                                  |
+| -------------------------------- | -------------------------------------------- |
+| `Retry-After`                    | Seconds to wait before retrying (RFC 9110)   |
+| `X-Ratelimit-Limit-Requests`     | Upstream provider's request limit            |
+| `X-Ratelimit-Remaining-Requests` | Remaining requests at the upstream provider  |
+| `X-Ratelimit-Reset-Requests`     | Time until the upstream request limit resets |
+| `X-Ratelimit-Limit-Tokens`       | Upstream provider's token limit              |
+| `X-Ratelimit-Remaining-Tokens`   | Remaining tokens at the upstream provider    |
+| `X-Ratelimit-Reset-Tokens`       | Time until the upstream token limit resets   |
 
 ## Error handling
 

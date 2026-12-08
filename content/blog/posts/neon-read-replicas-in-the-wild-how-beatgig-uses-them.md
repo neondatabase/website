@@ -20,9 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Neon Read Replicas in The Wild: How BeatGig Uses Them - Neon'
-  description: >-
-    After testing many Postgres providers, the team at BeatGig chose Neon for
-    its superior DX, ease of use, and (drumroll) read replicas.
+  description: 'BeatGig is a talent booking marketplace that runs its databases on Neon and uses read replicas to give its team safe analytics access.'
   keywords: []
   noindex: false
   ogTitle: 'Neon Read Replicas in The Wild: How BeatGig Uses Them - Neon'
@@ -32,6 +30,15 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-read-replicas-in-the-wild-how-beatgig-uses-them/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+BeatGig is a talent booking marketplace that runs its databases on Neon and uses read replicas to give its team safe analytics access.
+
+- **Use case:** [Full-stack apps](/use-cases/full-stack-apps)
+- **Neon features:** Lakebase Postgres, read replicas, autoscaling, scale to zero, connection pooling
+- **From the story:**
+  - Every database BeatGig runs uses autoscaling, and non-prod databases and replicas have autosuspend enabled.
+</Admonition>
 
 <img
   src="https://cdn.neonapi.io/public/images/pages/blog/neon-read-replicas-in-the-wild-how-beatgig-uses-them/neon-replicas-in-the-wild-1-62672594.jpg"
