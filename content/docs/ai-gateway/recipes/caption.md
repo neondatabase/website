@@ -6,7 +6,7 @@ summary: >-
   text, searchable tags, and a scene description as structured JSON. Covers
   local files, remote HTTPS URLs, and provider-native Anthropic and Gemini SDKs.
 enableTableOfContents: true
-updatedOn: '2026-12-06T06:04:24.839Z'
+updatedOn: '2026-12-08T19:58:56.381Z'
 ---
 
 Send an image to a vision model on Neon AI Gateway and return accessible alt text, searchable tags, and a scene description.
@@ -55,6 +55,8 @@ Then set these environment variables. See [Get started](/docs/ai-gateway/get-sta
 NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
+
+Keep a sample `photo.png` file in the same directory to run the examples below.
 
 ## Caption an image
 

@@ -6,7 +6,7 @@ summary: >-
   PDFs are supported across Chat Completions, Anthropic Messages, Gemini, and
   the Responses API. Audio input is supported on Gemini models only.
 enableTableOfContents: true
-updatedOn: '2026-12-06T06:04:24.839Z'
+updatedOn: '2026-12-08T19:58:56.381Z'
 ---
 
 Payload formats and model support depend on which API you call: images and PDFs work across multiple endpoints, while audio works on Gemini models through Chat Completions and the Gemini endpoint.
@@ -67,6 +67,8 @@ Then set these environment variables. See [Get started](/docs/ai-gateway/get-sta
 NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aws.neon.tech
 ```
+
+Keep sample `diagram.png`, `receipt.png`, `invoice.pdf`, and `sample.wav` files in the same directory to run the examples below.
 
 ## Images
 

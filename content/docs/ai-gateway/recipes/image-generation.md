@@ -6,7 +6,7 @@ summary: >-
   models. Covers OpenAI's image generation tool on the Responses API, Gemini
   image models, image sizes, pricing, and saving images to Neon Object Storage.
 enableTableOfContents: true
-updatedOn: '2026-12-07T07:38:46.068Z'
+updatedOn: '2026-12-08T19:58:56.381Z'
 ---
 
 You have two ways to generate images on Neon AI Gateway. With OpenAI, a chat model on the [Responses API](/docs/ai-gateway/openai-responses) calls an image generation tool and streams back the image. With Gemini, an image model returns the image directly on the [Gemini](/docs/ai-gateway/gemini) or [chat completions](/docs/ai-gateway/chat-completions) endpoint.
@@ -188,11 +188,11 @@ console.log(`Wrote ${images.length} image(s).`);
 
 ## Gemini image generation
 
-`gemini-3-1-flash-image` and `gemini-3-pro-image` return the image themselves instead of calling a tool. Call them on the [Gemini endpoint](/docs/ai-gateway/gemini) at `/gemini/v1beta/models/<model>:generateContent`, set `responseModalities` to `TEXT` and `IMAGE`, and read the base64 image from the `inlineData` parts.
+`gemini-3-1-flash-image`, `gemini-3-pro-image`, and `gemini-nano-banana-2-1` return the image themselves instead of calling a tool. Call them on the [Gemini endpoint](/docs/ai-gateway/gemini) at `/gemini/v1beta/models/<model>:generateContent`, set `responseModalities` to `TEXT` and `IMAGE`, and read the base64 image from the `inlineData` parts.
 
-Set `imageConfig.imageSize` on the Gemini endpoint to choose `512`, `1K`, `2K`, or `4K`. The chat completions endpoint always returns a `1K` image, so leave the setting out on that route.
+Set `imageConfig.imageSize` on the Gemini endpoint to choose `512`, `1K`, `2K`, or `4K`. `gemini-nano-banana-2-1` doesn't accept `512` and returns `400` for it. The chat completions endpoint always returns a `1K` image, so leave the setting out on that route.
 
-`gemini-3-pro-image` returns draft images while it thinks. Draft parts are marked `thought: true` and aren't billed, so skip them and keep the final image, as the examples do.
+`gemini-3-pro-image` and `gemini-nano-banana-2-1` return draft images while they think. Draft parts are marked `thought: true` and aren't billed, so skip them and keep the final image, as the examples do.
 
 The same models work on [chat completions](/docs/ai-gateway/chat-completions), where the image comes back as an `image_url` content block with a base64 data URL. The cURL example below uses that route.
 
@@ -389,9 +389,9 @@ console.log('Stored', (await download.arrayBuffer()).byteLength, 'bytes');
 
 ## Models, sizes, and pricing
 
-The [model catalog](https://neon.com/ai-gateway#models) lists per-model rates. [Image output pricing](/docs/ai-gateway/models#image-output-pricing) covers the Gemini image models: `gemini-3-1-flash-image` and `gemini-3-pro-image` bill each image as image output tokens, and the cost depends on `imageConfig.imageSize`.
+The [model catalog](https://neon.com/ai-gateway#models) lists per-model rates. [Image output pricing](/docs/ai-gateway/models#image-output-pricing) covers the Gemini image models: `gemini-3-1-flash-image`, `gemini-3-pro-image`, and `gemini-nano-banana-2-1` bill each image as image output tokens, and the cost depends on `imageConfig.imageSize`.
 
-At the default `1K` size, an image from `gemini-3-1-flash-image` costs about $0.067 and one from `gemini-3-pro-image` about $0.134. Requests that don't set `imageConfig.imageSize`, including every chat completions request, generate a `1K` image.
+At the default `1K` size, an image from `gemini-3-1-flash-image` costs about $0.067, one from `gemini-3-pro-image` about $0.134, and one from `gemini-nano-banana-2-1` about $0.034. Requests that don't set `imageConfig.imageSize`, including every chat completions request, generate a `1K` image.
 
 ## Next steps
 

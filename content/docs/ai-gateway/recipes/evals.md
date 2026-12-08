@@ -6,7 +6,7 @@ summary: >-
   with an LLM judge, swap in a System One decision model on input-only token
   billing, or point Promptfoo at the gateway.
 enableTableOfContents: true
-updatedOn: '2026-12-06T06:04:24.839Z'
+updatedOn: '2026-12-08T19:58:56.381Z'
 ---
 
 An eval runs a **dataset** of test cases through a model-agnostic **runner**, then grades each output with a **scorer**. Because every model in the [model catalog](https://neon.com/ai-gateway#models) answers through the same credential, you can compare providers side by side by changing the `model` string.
@@ -300,7 +300,7 @@ tests:
 
 Reasoning models support only `temperature: 1`. Promptfoo sends `temperature: 0` by default, so keep `temperature: 1` on every model, including the judge, to avoid errors.
 
-Run the eval with:
+Current Promptfoo releases need Node.js 22.22 or later, or 24.15 or later. Run the eval with:
 
 ```bash
 npx promptfoo eval -c promptfooconfig.yaml
