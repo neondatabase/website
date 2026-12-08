@@ -19,24 +19,24 @@ hero:
   # The first paragraph answers "what is a software factory". Keep it self-contained:
   # assistants quote it without the rest of the page.
   definition: >-
-    A software factory is an agent pipeline that takes requests from Slack, GitHub issues, or
-    alerts through fixed stages (plan, build, verify, ship) and turns each one into a pull request
-    that an engineer reviews and merges.
+    A software factory is an agent pipeline that takes requests through fixed stages (plan, build,
+    verify, ship) and turns each one into a pull request for an engineer to review.
+  # Only in the Markdown copy, after the definition.
   description: >-
     Neon has every piece a software factory needs. We know because we run our own factories this
     way, and they ship pull requests to our docs, CLI, SDKs, and storage layer.
-  # Phrases from `definition` and `description` shown in white; the rest of the text is gray.
+  # Phrases from `definition` shown in white; the rest of the text is gray.
   # Each phrase must match the text exactly.
   highlights:
     - A software factory is an agent pipeline
     - turns each one into a pull request
-    - Neon has every piece a software factory needs.
   primaryAction:
     label: Start from the template
     url: /functions/templates/software-factory
   secondaryAction:
     label: Read how we built ours
-    url: /blog/building-a-software-factory-on-neon
+    # Scrolls to the first collection on this page.
+    url: '#factories-we-run'
 
 keyFacts:
   label: Key facts
@@ -70,36 +70,48 @@ needs:
   description: >-
     Agents are good at the work inside a stage. The hard part is the database: every request needs
     real data to work on, and none of them can touch production.
+  link:
+    label: Why Neon
+    url: /docs/get-started/why-neon
+  # `icon` is a key of ICONS in the needs component. It isn't in the Markdown copy.
   items:
     - need: A production copy per request
+      icon: branch
       feature: Branch per request
       description: Once a plan is approved, the orchestrator branches production for that request.
       url: /docs/introduction/branching
     - need: Abandoned work that cleans itself up
+      icon: expiration
       feature: Branch expiration
       description: Each branch expires after a set time, so a stalled request leaves nothing behind.
       url: /docs/guides/branch-expiration
     - need: A way back from a failed step
+      icon: restore
       feature: Branch restore
       description: If a migration fails, the orchestrator restores the branch to the moment before it.
       url: /docs/postgres/backup-restore/branch-restore
     - need: Database changes a reviewer can read
+      icon: schemaDiff
       feature: Schema diff
       description: The orchestrator posts a schema diff against production next to the code diff.
       url: /docs/guides/schema-diff
     - need: No compute charges when idle
+      icon: scaleToZero
       feature: Scale to zero
       description: With scale to zero, an idle branch's compute suspends and its charges pause.
       url: /docs/introduction/scale-to-zero
     - need: Planning agents that can't write
+      icon: readOnly
       feature: Read-only MCP
       description: Planning agents reach the database through the Neon MCP Server in read-only mode.
       url: /docs/ai/neon-mcp-server#read-only-mode
     - need: The model cost of every request
+      icon: aiGateway
       feature: AI Gateway cost per request
       description: Agents call models with a credential tied to the branch, so usage is per request.
       url: /docs/ai-gateway/overview
     - need: Every step driven from code
+      icon: api
       feature: Neon API
       description: The orchestrator creates, restores, and deletes every branch through the Neon API.
       url: /docs/reference/api

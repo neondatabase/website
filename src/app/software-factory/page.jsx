@@ -56,11 +56,11 @@ const SoftwareFactoryPage = () => {
     >
       <JsonLd data={jsonLd} id="software-factory-json-ld" />
       <Hero {...hero} />
-      <KeyFacts {...keyFacts} />
-      <Needs {...needs} />
       <Build {...build} />
       <Collections items={collections} />
       <Faq {...faq} updatedOn={updatedOn} />
+      <KeyFacts {...keyFacts} />
+      <Needs {...needs} />
       <CTANew
         label={cta.label}
         title={cta.title}

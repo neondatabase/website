@@ -4,6 +4,8 @@ import Button from 'components/shared/button';
 import Container from 'components/shared/container';
 import SectionLabel from 'components/shared/section-label';
 
+import Illustration from './illustration';
+
 // Wraps each highlighted phrase in a white span and leaves the rest of the text as is.
 const highlightText = (text, highlights) => {
   const found = highlights
@@ -28,56 +30,51 @@ const highlightText = (text, highlights) => {
   return parts;
 };
 
-const Hero = ({
-  label,
-  title,
-  definition,
-  description,
-  highlights = [],
-  primaryAction,
-  secondaryAction,
-}) => {
-  const actions = (
-    <>
-      <Button
-        className="h-11 px-7 text-base font-medium tracking-extra-tight xl:h-10 xl:px-6 md:text-sm"
-        theme="white-filled"
-        to={primaryAction.url}
-        tagName="Software Factory Hero"
-      >
-        {primaryAction.label}
-      </Button>
-      <Button
-        className="h-11 px-7 text-base font-medium tracking-extra-tight xl:h-10 xl:px-6 md:text-sm"
-        theme="outlined"
-        to={secondaryAction.url}
-        tagName="Software Factory Hero"
-      >
-        {secondaryAction.label}
-      </Button>
-    </>
-  );
+const Hero = ({ label, title, definition, highlights = [], primaryAction, secondaryAction }) => {
+  const buttonClassName =
+    'h-11 px-7 text-base font-medium tracking-extra-tight xl:h-10 xl:px-6 md:text-sm';
 
+  // Title on the left, the definition with the buttons under it on the right, then the
+  // illustration across the full width, as in the /lakebase hero. The definition answers
+  // "what is a software factory" before anything else on the page.
   return (
-    <section className="hero pt-45.5 safe-paddings xl:pt-36 lg:pt-32 md:pt-24">
-      <Container
-        className="flex items-center justify-between gap-x-16 xl:gap-x-10 lg:flex-col lg:items-start"
-        size="1344"
-      >
-        <div className="w-[46%] shrink-0 lg:w-full">
-          <SectionLabel theme="white">{label}</SectionLabel>
-          <h1 className="mt-5 max-w-144 text-[4.5rem] leading-none font-normal tracking-tighter text-white xl:text-[3.5rem] lg:max-w-none lg:text-[2.75rem] md:mt-4 md:text-[2rem] md:leading-dense">
-            {title}
-          </h1>
-          <div className="mt-10 flex flex-wrap items-center gap-4 xl:mt-9 lg:hidden">{actions}</div>
+    <section className="hero pt-[146px] safe-paddings xl:pt-[122px] lg:pt-[98px] md:pt-24">
+      <Container size="1344">
+        <div className="flex items-end justify-between gap-x-16 xl:flex-col xl:items-start">
+          {/* The label stays with the title, so the text on the right can't push them apart. */}
+          <div>
+            <SectionLabel theme="white">{label}</SectionLabel>
+            <h1 className="mt-5 max-w-144 text-[4.5rem] leading-none font-normal tracking-tighter text-white xl:max-w-none xl:text-[3.5rem] lg:text-[2.75rem] md:mt-4 md:text-[2rem] md:leading-dense">
+              {title}
+            </h1>
+          </div>
+          <div className="w-full max-w-120 shrink-0 xl:mt-6 xl:max-w-176 xl:shrink md:mt-5">
+            {/* The definition is the answer assistants quote, so it stays plain text in one <p>. */}
+            <p className="text-base leading-snug tracking-extra-tight text-gray-new-60 xl:text-lg md:text-base">
+              {highlightText(definition, highlights)}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4 xl:mt-7 md:mt-6 md:gap-3">
+              <Button
+                className={buttonClassName}
+                theme="white-filled"
+                to={primaryAction.url}
+                tagName="Software Factory Hero"
+              >
+                {primaryAction.label}
+              </Button>
+              <Button
+                className={buttonClassName}
+                theme="outlined"
+                to={secondaryAction.url}
+                tagName="Software Factory Hero"
+              >
+                {secondaryAction.label}
+              </Button>
+            </div>
+          </div>
         </div>
-        <div className="w-full max-w-120 text-xl leading-snug tracking-extra-tight text-gray-new-60 xl:text-lg lg:mt-7 lg:max-w-176 md:mt-5 md:text-base">
-          {/* The definition is the answer assistants quote, so it stays plain text in one <p>. */}
-          <p>{highlightText(definition, highlights)}</p>
-          <p className="mt-7 xl:mt-6 md:mt-4">{highlightText(description, highlights)}</p>
-        </div>
-        <div className="mt-8 hidden flex-wrap items-center gap-4 lg:flex md:mt-6 md:gap-3">
-          {actions}
+        <div className="mt-12 md:mt-10">
+          <Illustration />
         </div>
       </Container>
     </section>
@@ -93,7 +90,6 @@ Hero.propTypes = {
   label: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   definition: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
   highlights: PropTypes.arrayOf(PropTypes.string),
   primaryAction: actionPropType.isRequired,
   secondaryAction: actionPropType.isRequired,

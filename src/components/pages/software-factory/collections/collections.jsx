@@ -5,6 +5,7 @@ import Container from 'components/shared/container';
 import Link from 'components/shared/link';
 import SectionLabel from 'components/shared/section-label';
 import ArrowRightIcon from 'icons/arrow-right.inline.svg';
+import bgNoise from 'images/pages/home/backed-by/bg-noise.jpg';
 import { cn } from 'utils/cn';
 
 const formatDate = (date) =>
@@ -115,22 +116,23 @@ const LineItem = ({ type, title, description, url, date, linkLabel = 'Read' }) =
 LineItem.propTypes = itemPropTypes;
 
 // Cards in the size and type scale of the cards in the homepage's agent platform
-// section: type label on top, title and description at the bottom.
+// section: type label on top, title and description at the bottom. They sit on the
+// light band, in the card colors of the light section on /lakebase.
 const cardClassName =
   'flex min-h-80 w-full flex-col px-8 pt-8 pb-7 xl:min-h-72 lg:px-7 lg:pt-7 lg:pb-6 md:min-h-60 md:px-5 md:pt-5 md:pb-5';
 const cardTypeClassName =
-  'mb-10 self-start border border-gray-new-20 px-1.5 py-1 font-mono text-xs leading-none tracking-tight text-gray-new-70 uppercase';
+  'mb-10 self-start border border-gray-new-50 px-1.5 py-1 font-mono text-xs leading-none tracking-tight text-gray-new-30 uppercase';
 const cardTitleClassName =
   'mt-auto text-[1.75rem] leading-tight font-normal tracking-extra-tight text-balance xl:text-[1.375rem] md:text-2xl/tight sm:text-[1.375rem]/tight';
 const cardDescriptionClassName =
-  'mt-3 max-w-xl text-base leading-snug tracking-tight text-pretty text-gray-new-60 md:text-[0.9375rem]';
+  'mt-3 max-w-xl text-base leading-snug tracking-tight text-pretty text-gray-new-30 md:text-[0.9375rem]';
 
 const CardItem = ({ type, title, description, url }) => (
   <li className="flex">
     <Link
       className={cn(
         cardClassName,
-        'border border-gray-new-20 bg-[#080808] text-white transition-colors duration-200 hover:border-gray-new-30 hover:bg-gray-new-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38A57D]'
+        'bg-[#CDDFD7] text-black-pure transition-colors duration-200 hover:bg-[#BFD4CB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black-pure'
       )}
       to={url}
     >
@@ -146,7 +148,10 @@ CardItem.propTypes = itemPropTypes;
 // A placeholder at the end of a card grid for what isn't published yet. Not a link.
 const ComingSoonCard = ({ title, description }) => (
   <li
-    className={cn(cardClassName, 'border border-dashed border-gray-new-30 text-white opacity-50')}
+    className={cn(
+      cardClassName,
+      'border border-dashed border-gray-new-50 text-black-pure opacity-50'
+    )}
   >
     <span className={cardTypeClassName}>Coming soon</span>
     <h3 className={cardTitleClassName}>{title}</h3>
@@ -159,34 +164,64 @@ ComingSoonCard.propTypes = {
   description: PropTypes.string.isRequired,
 };
 
-const Collection = ({ id, label, title, description, layout, items, comingSoon }) => (
-  <section className="collection mt-40 safe-paddings xl:mt-32 lg:mt-24 md:mt-20" id={id}>
-    <Container size="1344">
-      <SectionLabel theme="white">{label}</SectionLabel>
-      <h2 className="mt-5 max-w-272 text-5xl leading-dense font-normal tracking-tighter text-balance text-white xl:text-4xl lg:text-[2.25rem] md:mt-4 md:text-[1.75rem]">
-        {title} <span className="text-gray-new-50">{description}</span>
-      </h2>
-      {layout === 'cards' ? (
-        <ul className="mt-14 grid grid-cols-3 gap-4 lg:mt-12 lg:grid-cols-2 md:mt-10 md:grid-cols-1">
-          {items.map((item) => (
-            <CardItem {...item} key={item.url} />
-          ))}
-          {comingSoon && <ComingSoonCard {...comingSoon} />}
-        </ul>
-      ) : (
-        <div className="mt-14 lg:mt-12 md:mt-10">
-          {items.map((item) =>
-            item.image ? (
-              <PostItem {...item} key={item.url} />
-            ) : (
-              <LineItem {...item} key={item.url} />
-            )
-          )}
-        </div>
+// A collection of cards is the page's light section, in the colors of the light section
+// on /lakebase. A collection of rows stays on black.
+const Collection = ({ id, label, title, description, layout, items, comingSoon }) => {
+  const isCards = layout === 'cards';
+
+  return (
+    <section
+      className={cn(
+        'collection mt-40 scroll-mt-24 safe-paddings xl:mt-32 lg:mt-24 md:mt-20',
+        isCards &&
+          'relative scroll-mt-15 overflow-hidden bg-[#E4F1EB] py-40 text-black-pure xl:py-32 lg:scroll-mt-14 lg:py-24 md:py-20 sm:py-16'
       )}
-    </Container>
-  </section>
-);
+      id={id}
+    >
+      {isCards && (
+        <Image
+          className="pointer-events-none absolute top-0 right-[-10%] h-full w-auto max-w-none 2xl:right-[-20%] md:right-[-55%]"
+          src={bgNoise}
+          alt=""
+          width={1175}
+          height={927}
+          sizes="(max-width: 767px) 130vw, (max-width: 1199px) 90vw, 62vw"
+          quality={100}
+        />
+      )}
+      <Container className="z-10" size="1344">
+        <SectionLabel theme={isCards ? 'black' : 'white'}>{label}</SectionLabel>
+        <h2
+          className={cn(
+            'mt-5 max-w-272 text-5xl leading-dense font-normal tracking-tighter text-balance xl:text-4xl lg:text-[2.25rem] md:mt-4 md:text-[1.75rem]',
+            isCards ? 'text-black-pure' : 'text-white'
+          )}
+        >
+          {title}{' '}
+          <span className={isCards ? 'text-gray-new-40' : 'text-gray-new-50'}>{description}</span>
+        </h2>
+        {isCards ? (
+          <ul className="mt-14 grid grid-cols-3 gap-4 lg:mt-12 lg:grid-cols-2 md:mt-10 md:grid-cols-1">
+            {items.map((item) => (
+              <CardItem {...item} key={item.url} />
+            ))}
+            {comingSoon && <ComingSoonCard {...comingSoon} />}
+          </ul>
+        ) : (
+          <div className="mt-14 lg:mt-12 md:mt-10">
+            {items.map((item) =>
+              item.image ? (
+                <PostItem {...item} key={item.url} />
+              ) : (
+                <LineItem {...item} key={item.url} />
+              )
+            )}
+          </div>
+        )}
+      </Container>
+    </section>
+  );
+};
 
 const collectionPropTypes = {
   id: PropTypes.string.isRequired,

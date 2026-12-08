@@ -6,9 +6,13 @@ import Item from 'components/shared/faq/item';
 import SectionLabel from 'components/shared/section-label';
 
 // Uses the shared FAQ accordion item inside this page's own grid, so the section
-// lines up with the 1344 container the rest of the hub uses.
+// lines up with the 1344 container the rest of the hub uses. The page's gray section,
+// directly under the light one.
 const Faq = ({ label, title, items, updatedOn = null }) => (
-  <section className="faq mt-40 safe-paddings xl:mt-32 lg:mt-24 md:mt-20" id="faq">
+  <section
+    className="faq bg-gray-new-10 py-40 safe-paddings xl:py-32 lg:py-24 md:py-20 sm:py-16"
+    id="faq"
+  >
     <Container className="grid grid-cols-[1fr_2fr] gap-x-16 gap-y-8 lg:grid-cols-1" size="1344">
       <div>
         <SectionLabel theme="white">{label}</SectionLabel>

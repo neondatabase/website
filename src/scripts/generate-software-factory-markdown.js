@@ -47,11 +47,25 @@ const renderSoftwareFactoryMarkdown = (data) => {
     `# ${hero.title}`,
     hero.definition,
     hero.description,
-    [
-      `- ${link(hero.primaryAction.label, hero.primaryAction.url)}`,
-      `- ${link(hero.secondaryAction.label, hero.secondaryAction.url)}`,
-    ].join('\n'),
+    [`- ${link(hero.primaryAction.label, hero.primaryAction.url)}`].join('\n'),
     `Last updated: ${updatedOn}`,
+    `## ${build.label}`,
+    `${build.title} ${build.highlightedTitle}`,
+    ...build.items.flatMap(({ title, description, command, link: itemLink }, index) => [
+      `### ${index + 1}. ${title}`,
+      description,
+      ...(command ? [`\`\`\`bash\n${command}\n\`\`\``] : []),
+      link(itemLink.label, itemLink.url),
+    ]),
+    ...collections
+      .filter(({ items }) => items?.length > 0)
+      .flatMap(({ title, description, items }) => [
+        `## ${title.replace(/\.$/, '')}`,
+        description,
+        items.map(renderCollectionItem).join('\n'),
+      ]),
+    `## ${faq.title}`,
+    ...faq.items.flatMap(({ question, answer }) => [`### ${question}`, htmlToMarkdown(answer)]),
     `## ${keyFacts.title.replace(/\.$/, '')}`,
     keyFacts.highlightedTitle,
     keyFacts.items
@@ -71,23 +85,7 @@ const renderSoftwareFactoryMarkdown = (data) => {
           `| ${need} | ${link(feature, url)} | ${description} |`
       ),
     ].join('\n'),
-    `## ${build.label}`,
-    `${build.title} ${build.highlightedTitle}`,
-    ...build.items.flatMap(({ title, description, command, link: itemLink }, index) => [
-      `### ${index + 1}. ${title}`,
-      description,
-      ...(command ? [`\`\`\`bash\n${command}\n\`\`\``] : []),
-      link(itemLink.label, itemLink.url),
-    ]),
-    ...collections
-      .filter(({ items }) => items?.length > 0)
-      .flatMap(({ title, description, items }) => [
-        `## ${title.replace(/\.$/, '')}`,
-        description,
-        items.map(renderCollectionItem).join('\n'),
-      ]),
-    `## ${faq.title}`,
-    ...faq.items.flatMap(({ question, answer }) => [`### ${question}`, htmlToMarkdown(answer)]),
+    link(needs.link.label, needs.link.url),
     `## ${cta.title}`,
     cta.description,
     link(cta.buttonText, cta.buttonUrl),
