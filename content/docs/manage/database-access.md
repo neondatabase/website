@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-08T21:44:09.670Z'
+updatedOn: '2026-12-08T23:11:09.728Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -370,7 +370,7 @@ To check who can call it, use `has_function_privilege`:
 SELECT has_function_privilege('readonly_user1', 'public.order_total(int)', 'EXECUTE');
 ```
 
-To make a `NOLOGIN` role, such as `app_owner`, own your functions, your role needs to be able to `SET ROLE` to it, and the new owner needs `CREATE` on the function's schema. Without them, `ALTER FUNCTION ... OWNER TO` fails with `must be able to SET ROLE "app_owner"` or `permission denied for schema public`:
+You can make a `NOLOGIN` role, such as `app_owner`, the owner of your functions. Your role needs to be able to `SET ROLE` to it, and the new owner needs `CREATE` on the function's schema. Without them, `ALTER FUNCTION ... OWNER TO` fails with `must be able to SET ROLE "app_owner"` or `permission denied for schema public`:
 
 ```sql
 CREATE ROLE app_owner NOLOGIN;
