@@ -73,7 +73,7 @@ To view your projects:
 
 ### A database you use isn't in any of your organizations
 
-A platform that creates a Neon database for you, such as Replit, can provision it in the platform's own Neon organization. Your app connects to it, but it doesn't appear in your organizations, and you can't transfer it into one. To own it, copy it into a project in your organization with the [Import Data Assistant](/docs/import/import-data-assistant) or another [migration method](/docs/import/migrate-intro), then point your app at the new connection string.
+A platform that creates a Neon database for you, such as Replit, may provision it in the platform's own Neon organization. Your app connects to it, but it doesn't appear in your organizations, and you can't transfer it into one. To own it, copy the database into a project in your organization with the [Import Data Assistant](/docs/import/import-data-assistant) or another [migration method](/docs/import/migrate-intro), then point your app at the new connection string.
 
 ## Project settings
 
