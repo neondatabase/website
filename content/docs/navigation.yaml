@@ -869,6 +869,7 @@
     - title: Realtime
       icon: zap
       slug: realtime/overview
+      tag: beta
       items:
         - section: Introduction
           items:
