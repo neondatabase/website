@@ -10,7 +10,7 @@ summary: >-
   uses an existing auth provider and you need provider-specific configuration
   details rather than the default Managed Better Auth setup.
 enableTableOfContents: true
-updatedOn: '2026-10-30T20:07:37.000Z'
+updatedOn: '2026-12-08T06:20:06.637Z'
 redirectFrom:
   - /docs/guides/neon-authorize
 ---
@@ -73,6 +73,8 @@ The key steps:
 2. Your application passes these JWTs to the Data API in the `Authorization` header.
 3. Neon validates the tokens using your provider's [JWKS (JSON Web Key Set)](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-key-sets) URL.
 4. The Data API enforces [Row-Level Security policies](/docs/guides/row-level-security) based on the user identity in the JWT.
+
+Validation uses only the token and your JWKS, so the Data API doesn't see sessions ending in your provider. A JWT issued before the user signs out, or before you revoke their session, keeps working until it expires. Keep token lifetimes short in your provider, and check session state in your application for operations that must stop as soon as a session is revoked.
 
 ## Required JWT claims
 
