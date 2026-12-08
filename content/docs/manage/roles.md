@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-01T22:52:39.079Z'
+updatedOn: '2026-12-02T15:34:44.788Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -94,13 +94,13 @@ You can create, list, delete, and reset passwords for roles using the Neon Conso
 Create a role with [`neon roles create`](/docs/cli/roles#create). Pass `--no-login` to create a passwordless role:
 
 ```bash
-neon roles create --name alex
+neon roles create --name alex --project-id <project-id>
 ```
 
 By default, the role joins `neon_superuser`. Pass `--access read_only` or `--access read_write` to create a role scoped to one database's tables instead:
 
 ```bash
-neon roles create --name reporting --access read_only
+neon roles create --name reporting --access read_only --project-id <project-id>
 ```
 
 </TabItem>
