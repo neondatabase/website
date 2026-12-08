@@ -1057,6 +1057,44 @@
               slug: ai-gateway/anthropic-messages
             - title: Gemini API
               slug: ai-gateway/gemini
+        - section: Recipes
+          items:
+            - title: Overview
+              slug: ai-gateway/recipes
+            - title: Core patterns
+              items:
+                - title: Tool calling
+                  slug: ai-gateway/recipes/tool-calling
+                - title: Structured output
+                  slug: ai-gateway/recipes/structured-output
+                - title: Search grounding
+                  slug: ai-gateway/recipes/search-grounding
+                - title: Model fallback on 429 and 503
+                  slug: ai-gateway/recipes/model-fallback
+                - title: Vision, PDF, and audio input
+                  slug: ai-gateway/recipes/multimodal-input
+            - title: Text and image tasks
+              items:
+                - title: Summarize text
+                  slug: ai-gateway/recipes/summarize
+                - title: Classify text
+                  slug: ai-gateway/recipes/classify
+                - title: Translate text
+                  slug: ai-gateway/recipes/translate
+                - title: Image generation
+                  slug: ai-gateway/recipes/image-generation
+                - title: Caption images
+                  slug: ai-gateway/recipes/caption
+            - title: Full workflows
+              items:
+                - title: Invoice and receipt extraction
+                  slug: ai-gateway/recipes/invoice-extraction
+                - title: Audio transcription
+                  slug: ai-gateway/recipes/audio-transcription
+                - title: Per-user cost and rate limits
+                  slug: ai-gateway/recipes/per-user-cost-rate-limits
+                - title: Evals
+                  slug: ai-gateway/recipes/evals
         - section: Reference
           items:
             - title: Authentication
