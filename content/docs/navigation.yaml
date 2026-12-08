@@ -1802,8 +1802,6 @@
               slug: community/component-specialized
             - title: Component icon guide
               slug: community/component-icon-guide
-            - title: Component architecture
-              slug: community/component-architecture
             - title: AI tools for documentation
               slug: community/ai-tools
             - title: Using docs as Markdown (LLMs)
