@@ -11,6 +11,7 @@ import {
   aiGatewayPageContent,
   sharedBackendPlatformContent,
 } from 'constants/backend-platform-page-content';
+import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import fairPricingImage from 'images/pages/ai-gateway/gateway-benefits/fair-pricing.jpg';
 import simplifiedBillingImage from 'images/pages/ai-gateway/gateway-benefits/simplified-billing.jpg';
@@ -61,7 +62,7 @@ const AiGatewayPage = () => (
       titleLines={sharedBackendPlatformContent.faqTitleLines}
       variant="light"
     />
-    <BackendServices />
+    <BackendServices currentProduct={LINKS.aiGateway} />
     <BuiltForAgents />
   </BackendPlatformPage>
 );
