@@ -14,7 +14,7 @@ summary: >-
   projects can be recovered within a 7-day window using the Console, CLI, or API.
 redirectFrom:
   - /docs/get-started/projects
-updatedOn: '2026-12-01T13:43:03.587Z'
+updatedOn: '2026-12-05T08:23:08.198Z'
 ---
 
 In Neon, the project is your main workspace. Within a project, you create branches for different workflows, like environments, features, or previews. Each branch contains its own databases, roles, computes, and replicas. Your [Neon Plan](/docs/introduction/plans) determines how many projects you can create and the resource limits within those projects.
@@ -70,6 +70,10 @@ To view your projects:
 1. Navigate to the [Neon Console](https://console.neon.tech).
 1. From the profile menu in the top-right of the console, select your organization.
 1. The **Projects** page lists your projects, including any projects that have been shared with you.
+
+### A database you use isn't in any of your organizations
+
+A platform that creates a Neon database for you, such as Replit, may provision it in the platform's own Neon organization. Your app connects to it, but it doesn't appear in your organizations, and you can't transfer it into one. To own it, copy the database into a project in your organization with the [Import Data Assistant](/docs/import/import-data-assistant) or another [migration method](/docs/import/migrate-intro), then point your app at the new connection string.
 
 ## Project settings
 
