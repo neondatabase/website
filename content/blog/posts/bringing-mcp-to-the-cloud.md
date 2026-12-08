@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/bringing-mcp-to-the-cloud/cover.png
-  alt: null
+  alt: 'Metallic database cylinder with glowing blue rings over a blue swirl on a dark background'
 isFeatured: true
 seo:
   title: Bringing MCP to the Cloud - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/bringing-mcp-to-the-cloud/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/bringing-mcp-to-the-cloud/image-1024x576-4c8f1bc1.png)
+![Metallic database cylinder with glowing blue rings over a blue swirl, illustrating Neon's remote MCP server](https://cdn.neonapi.io/public/images/pages/blog/bringing-mcp-to-the-cloud/image-1024x576-4c8f1bc1.png)
 
 We recently released Neon’s remote MCP server. In this post, we’ll dive deep into how we implemented Neon’s remote MCP server. We’ll explore using Server-Sent Events (SSE) for communication and integrating OAuth 2.1 for authentication. So let’s dive in.
 
@@ -64,7 +64,7 @@ To enable remote access, the team had to implement the following:
 - **SSE + HTTP for bi-directional communication:** The local server used a direct stdio pipe to communicate with the AI client. We used a package called [mcp-remote](https://github.com/geelen/mcp-remote) that bridges local stdio-based MCP clients with remote MCP servers over HTTP/SSE. mcp-remote mimics a local server from the client’s perspective (via `stdio`), but under the hood it sends requests to the remote endpoint and pipes responses back.
 - **An OAuth 2.1 Authorization Flow:** Rather than requiring a Neon API key in plaintext, the remote server implements an OAuth flow where users log in to Neon and authorize the MCP server. This way, the server obtains a Neon access token and issues its own token to the MCP client.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/bringing-mcp-to-the-cloud/image-1-1024x640-0185ba53.png)
+![Diagram: before, the MCP server ran on the local machine next to MCP clients; now it runs on Neon's side](https://cdn.neonapi.io/public/images/pages/blog/bringing-mcp-to-the-cloud/image-1-1024x640-0185ba53.png)
 
 Additionally, we:
 

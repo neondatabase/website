@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-at-percona-live-2022/cover.jpg
-  alt: null
+  alt: 'Percona logo surrounded by abstract black and white shapes'
 isFeatured: false
 seo:
   title: Neon at Percona Live 2022 - Neon
@@ -42,4 +42,4 @@ In my talk about Neon, I showed how to get a free cloud Postgres with one click,
 
 <YoutubeIframe embedId="giOwMptqexk" isDocPost={false} />
 
-Ready to explore? Request [early access](https://neon.tech/early-access/) to Neon.
+Ready to explore? Request [early access](https://neon.com/) to Neon.

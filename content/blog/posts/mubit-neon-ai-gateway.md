@@ -22,7 +22,7 @@ cover:
 isFeatured: false
 draft: false
 seo:
-  title: "Mubit + Neon AI Gateway: an agent that cuts its own frontier-model tokens by 73% - Neon"
+  title: 'Mubit + Neon AI Gateway: cut frontier-model tokens by 73%'
   description: 'Mubit routes an agent''s Neon AI Gateway calls to a small model tuned on its traffic. In a Neon Functions template, it cut gpt-5.5 tokens 73%, 40% faster.'
   keywords: []
   noindex: false

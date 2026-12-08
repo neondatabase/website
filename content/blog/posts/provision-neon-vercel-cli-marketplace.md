@@ -13,7 +13,7 @@ authors:
   - taraneh-dohmer
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/provision-neon-vercel-cli-marketplace/cover.png'
-  alt: null
+  alt: 'Neon cover: Provision Neon from Vercel''s CLI for Marketplace, with a metal connector labeled vercel-cli and database-ready'
 isFeatured: false
 draft: false
 seo:

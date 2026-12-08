@@ -21,7 +21,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/delayed-start-compute-operations-triggering-event/social.png
-  alt: null
+  alt: 'Code diff: a query for the activity monitor rewritten to filter live computes in a materialized CTE before joining'
 isFeatured: false
 seo:
   title: Delayed Start Compute Operations - Triggering Event - Neon
@@ -75,7 +75,7 @@ During the incident, and in other regions afterwards:
 - We refactored _fetchEndpointWithCompute_ to wrap the potentially expensive sub-query in a [materialized CTE](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION). The CTE acts as an optimization fence, causing the planner to evaluate it once, use an appropriate index, and return a small set of relevant rows. This prevents the planner from occasionally choosing a suboptimal index and causing poor performance.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/delayed-start-compute-operations-triggering-event/screenshot-2025-05-30-at-205905-1024x436-275cf2c5.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/delayed-start-compute-operations-triggering-event/screenshot-2025-05-30-at-205905-1024x436-275cf2c5.png" alt="Code diff: a LEFT JOIN on computes replaced by a materialized live_computes CTE to stabilize the Postgres query plan" />
 <figcaption><em>By using a materialized CTE, we are seeing more stable results from the Postgres query planner.</em></figcaption>
 </figure>
 

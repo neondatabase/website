@@ -33,11 +33,11 @@ seo:
 
 ![Ping Thing: Serverles Postgres at the Edge](https://cdn.neonapi.io/public/images/pages/blog/how-to-use-postgres-at-the-edge/ping-thing-page-1024x576-17286e02.jpg)
 
-In this post, I’d like to introduce [Neon’s serverless driver](https://neon.com/docs/serverless/serverless-driver) which is suitable for use with Vercel Edge Functions. I’ll explain how to use it with Next.js and a **free** [Neon serverless Postgres database](https://neon.tech/)
+In this post, I’d like to introduce [Neon’s serverless driver](https://neon.com/docs/serverless/serverless-driver) which is suitable for use with Vercel Edge Functions. I’ll explain how to use it with Next.js and a **free** [Neon serverless Postgres database](https://neon.com/)
 
 Here’s a demo I created. I’ve called it Ping Thing.
 
-- Live Preview: [https://neon.tech/demos/ping-thing](https://neon.tech/demos/ping-thing)
+- Live Preview: [https://neon.com/demos/ping-thing](https://neon.com/demos/ping-thing)
 - ⚙️ Repo: [https://github.com/neondatabase/ping-thing](https://github.com/neondatabase/ping-thing)
 
 ## What does Ping Thing do?
@@ -60,7 +60,7 @@ The serverless driver can use either HTTP or Websockets to make a connection to 
 
 In the below example, I’ll show you how to use Neon’s serverless driver with Next.js [API Routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes).
 
-To get started, sign up to [Neon](https://neon.tech/), then follow our [Create your first project](https://neon.com/docs/manage/projects#create-a-project) guide. You might also like to have a look at this guide from our docs: [Query with Neon’s SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor).<br />Once you have a database set up, save the connection string to your Next.js `.env` file and give it a name of `DATABASE_URL`.
+To get started, sign up to [Neon](https://neon.com/), then follow our [Create your first project](https://neon.com/docs/manage/projects#create-a-project) guide. You might also like to have a look at this guide from our docs: [Query with Neon’s SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor).<br />Once you have a database set up, save the connection string to your Next.js `.env` file and give it a name of `DATABASE_URL`.
 
 ### Neon’s serverless driver
 
@@ -187,7 +187,7 @@ Or, as I’ve done, use this information to show the journey data makes to and f
 
 ## Conclusion
 
-Setting up a Postgres database has never been this easy, or fast (~2s), and with Neon’s serverless driver, you can use Edge Functions to read and write data in your site or app. If you want to try this out yourself sign up at [neon.tech](https://neon.tech/).
+Setting up a Postgres database has never been this easy, or fast (~2s), and with Neon’s serverless driver, you can use Edge Functions to read and write data in your site or app. If you want to try this out yourself sign up at [neon.tech](https://neon.com/).
 
 Where you go from here is completely up to you, but if you’d like any further information, please come and find me on Twitter/X: [@PaulieScanlon](https://twitter.com/PaulieScanlon).
 

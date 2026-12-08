@@ -60,7 +60,7 @@ At Neon, agents reach us mainly through these:
 
 ## Adding feedback channels to the Neon CLI, MCP server, docs, and agent skills
 
-We then built each feedback channel to match how agents already use that surface. Every channel sends a short text report and nothing else, and [all of them are documented on this page](https://neon.com/feedback).
+We then built each feedback channel to match how agents already use that surface. Every channel sends a short text report and nothing else, and [all of them are documented on this page](https://neon.com/docs/introduction/feedback).
 
 ### Neon CLI
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branching-postgres-databases-with-the-neon-api/cover.jpg
-  alt: null
+  alt: 'GitHub Actions page for the neondatabase/neon repository listing workflow runs'
 isFeatured: false
 seo:
   title: Branching Postgres databases with the Neon API - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/branching-postgres-databases-with-the-neon-api/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-postgres-databases-with-the-neon-api/neon-branching-and-github-actions-1-1024x576-3fd1442f.jpg)
+![GitHub Actions All workflows view for neondatabase/neon showing 17,453 workflow runs, illustrating CI/CD pipelines](https://cdn.neonapi.io/public/images/pages/blog/branching-postgres-databases-with-the-neon-api/neon-branching-and-github-actions-1-1024x576-3fd1442f.jpg)
 
 In this post, we’ll discuss using database branching and the Neon API from a CI/CD pipeline. By the end of this post, you’ll have a better understanding of how database branching can help you test your code and schema changes before deploying to production.
 

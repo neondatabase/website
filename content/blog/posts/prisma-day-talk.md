@@ -15,10 +15,10 @@ authors:
   - nikita-shamgunov
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/prisma-day-talk/cover.jpg'
-  alt: null
+  alt: 'Black and white cactus on colorful shapes surrounded by the GitHub, Vercel and Prisma logos'
 isFeatured: false
 seo:
-  title: Showcase of Neon Branching to Run Prisma Migrations on Postgres - Neon
+  title: Neon Branching to Run Prisma Migrations on Postgres
   description: 'A Prisma Day 2022 demo: run Prisma migrations on a Neon database branch with GitHub Actions and Vercel, then apply them to production only if they pass.'
   keywords: []
   noindex: false

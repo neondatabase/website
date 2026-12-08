@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/fullstack-serverless-ci-cd-in-aws-amplify-hosting-with-postgres-database-branching/cover.jpg
-  alt: null
+  alt: 'Silver 3D AWS Amplify logo on a dark background with purple, blue and teal shapes'
 isFeatured: false
 seo:
-  title: >-
-    Fullstack Serverless CI/CD in AWS Amplify Hosting with Postgres Database
-    Branching - Neon
+  title: Serverless CI/CD in AWS Amplify with Postgres Branching
   description: 'Create a Neon Postgres branch for each AWS Amplify Hosting app branch: a neon-ci.sh script runs the Neon CLI in CI/CD and sets each branch''s DATABASE_URL.'
   keywords: []
   noindex: false
@@ -41,7 +39,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/fullstack-serverless-ci-cd-in-aws-amplify-hosting-with-postgres-database-branching/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/fullstack-serverless-ci-cd-in-aws-amplify-hosting-with-postgres-database-branching/cover.jpg)
+![Metallic AWS Amplify logo over purple and teal gradient shapes on a dark dotted background](https://cdn.neonapi.io/public/images/pages/blog/fullstack-serverless-ci-cd-in-aws-amplify-hosting-with-postgres-database-branching/cover.jpg)
 
 This post will guide you through integrating [AWS Amplify Hosting](https://aws.amazon.com/amplify/hosting/) CI/CD with Neon Postgres with a focus on testing your application’s environment or feature branches using real data enabled by Neon’s [database branching](https://neon.com/docs/introduction/branching). This architecture automates your workflow and ensures each new feature or environment branch in your Amplify application has a corresponding, isolated database. This is especially useful if you’re building and deploying a Server Side Rendering (SSR) application using frameworks like [Next.js](https://nextjs.org/), [Nuxt](https://nuxt.com/), [Astro](https://astro.build/), and [SvelteKit](https://kit.svelte.dev/).
 

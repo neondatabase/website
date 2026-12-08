@@ -18,13 +18,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/cover.jpg
-  alt: null
+  alt: 'Toggle switch flipped from Amazon RDS to Neon on a green and black background'
 isFeatured: false
 seo:
   title: Why Topo.io Switched From Amazon RDS to Neon - Neon
-  description: >-
-    Compared to Amazon RDS, Neon improves their developer experience and
-    engineering velocity—especially thanks to database branching.
+  description: 'Topo.io builds an AI sales assistant and moved from Amazon RDS to Neon for per-developer branches, staging, and safer Prisma migrations.'
   keywords: []
   noindex: false
   ogTitle: Why Topo.io Switched From Amazon RDS to Neon - Neon
@@ -35,7 +33,17 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/neon-topoio-case-study-1-1024x576-31212ea6.jpg)
+<Admonition type="info" title="At a glance">
+Topo.io builds an AI sales assistant and moved from Amazon RDS to Neon for per-developer branches, staging, and safer Prisma migrations.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - After switching to Neon, every developer at Topo.io could get an isolated development environment with up-to-date production data in seconds.
+  - “I use Branch Reset at least once a day”, Leo told us.
+</Admonition>
+
+![Metal toggle switch pointing to Neon instead of Amazon RDS, illustrating Topo.io's migration](https://cdn.neonapi.io/public/images/pages/blog/why-topo-io-switched-from-amazon-rds-to-neon/neon-topoio-case-study-1-1024x576-31212ea6.jpg)
 
 <blockquote>
 <p><em>The killer feature that convinced us to use Neon was branching: it keeps our engineering velocity high</em>.</p><p></p>
@@ -74,7 +82,7 @@ RDS is a reliable service, but its architecture does not map well to how product
 
 ## Enabling CI/CD in Postgres with Neon branching
 
-Neon’s serverless Postgres was a perfect fit for Topo.io’s needs, with [branching](https://neon.tech/branching) being the game-changer.
+Neon’s serverless Postgres was a perfect fit for Topo.io’s needs, with [branching](https://neon.com/branching) being the game-changer.
 
 <blockquote>
 <p><em>With branching, we can test with actual data and spot and fix errors easily. Since every engineer can work on an individual branch that mirrors production, we can collaboratively develop, test, and debug in a synchronized manner.</em></p>
@@ -115,7 +123,3 @@ Handling migrations with Prisma is another scenario where branches are particula
 ## Wrap up
 
 Neon’s serverless, branchable Postgres allows Topo.io to iterate fast without compromising reliability. [To experience database branching first-hand, sign up for Neon’s free tier and start building right away (no credit card required).](https://console.neon.tech/realms/prod-realm/protocol/openid-connect/registrations?client_id=neon-console&redirect_uri=https%3A%2F%2Fconsole.neon.tech%2Fauth%2Fkeycloak%2Fcallback&response_type=code&scope=openid+profile+email&state=usCgWlb0j1uCv7_jlcfH6g%3D%3D%2C%2C%2C)
-
-<Admonition type="tip" title="Neon vs RDS: FAQ">
-If you're interested in a detailed comparison of Neon vs RDS, check out [neon.tech/rds](https://neon.tech/rds).
-</Admonition>

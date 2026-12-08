@@ -15,7 +15,7 @@ authors:
   - roman-zaynetdinov
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/my-agent-cloned-github-using-the-neon-backend/neon-experiment.jpg
-  alt: null
+  alt: 'Text: An AI agent cloned GitHub in one sitting using the Neon backend, beside a printer and a neon deploy label'
 isFeatured: false
 draft: false
 seo:
@@ -172,5 +172,5 @@ Your agent will provision the services, declare them in [neon.ts](https://neon.c
 
 You can also explore these guides:
 
-- [Get started with the Neon backend suite](https://neon.com/docs/get-started/backend-beta) (starter)
+- [Get started with the Neon backend suite](https://neon.com/docs/get-started/backend-overview) (starter)
 - [Build a full backend with Next.js and Neon](https://neon.com/docs/get-started/full-backend-quickstart) (extended)

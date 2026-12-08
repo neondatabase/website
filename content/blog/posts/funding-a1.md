@@ -15,7 +15,7 @@ authors:
   - stas-kelvich
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/funding-a1/cover.jpg'
-  alt: null
+  alt: 'Text cover: $30 million Series A-1 Funding in green and white on a dark background'
 isFeatured: false
 seo:
   title: Neon doubles funding to $54M - Neon
@@ -79,11 +79,11 @@ We are certain that no other database service has the full feature set that Neon
 
 ## Join us (#join-us)
 
-We’re growing our remote, global team with a number of [open roles](https://neon.tech/jobs/) in engineering, product, and operations.
+We’re growing our remote, global team with a number of [open roles](https://neon.com/company/careers) in engineering, product, and operations.
 
 ## Get started (#get-started)
 
-Request access to the [Neon Technical Preview](https://neon.tech/early-access/)
+Request access to the [Neon Technical Preview](https://neon.com/)
 
 Star us on [Github](https://github.com/neondatabase/neon)
 

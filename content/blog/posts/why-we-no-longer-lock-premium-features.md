@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-we-no-longer-lock-premium-features/cover.png
-  alt: null
+  alt: 'Neon Scale plan card, usage-based with a $5/month minimum, listing HIPAA and SOC2 beside an open padlock'
 isFeatured: true
 seo:
   title: Why We No Longer Lock Premium Features - Neon
@@ -32,7 +32,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-we-no-longer-lock-premium-features/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/why-we-no-longer-lock-premium-features/screenshot-2025-09-04-at-84516percente2percent80percentafam-1024x572-5d105f67.png)
+![Open padlock beside a Scale plan card: usage-based, $5/month minimum, with HIPAA and SOC2 included](https://cdn.neonapi.io/public/images/pages/blog/why-we-no-longer-lock-premium-features/screenshot-2025-09-04-at-84516percente2percent80percentafam-1024x572-5d105f67.png)
 
 <Admonition type="important" title="Pricing has changed since this post">
 This post describes pricing from September 2025. As of November 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month and 1 GB of storage (up to 20 GB across all projects). Launch compute is $0.106 per CU-hour, Scale compute is $0.222 per CU-hour, and paid plans have no monthly minimum. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.

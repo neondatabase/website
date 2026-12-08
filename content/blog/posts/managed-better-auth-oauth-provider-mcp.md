@@ -15,7 +15,7 @@ cover:
 isFeatured: true
 seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/managed-better-auth-oauth-provider-mcp/social.jpg'
-  title: 'Managed Better Auth is now an OAuth provider, with MCP support - Neon'
+  title: 'Managed Better Auth: now an OAuth provider with MCP support'
   description: 'Managed Better Auth now acts as an OAuth 2.1 authorization server for MCP servers and companion apps, with the @neon/oauth SDK to verify access tokens.'
   keywords: []
   noindex: false

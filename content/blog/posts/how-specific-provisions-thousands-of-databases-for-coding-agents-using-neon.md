@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon/cover.png
-  alt: null
+  alt: 'Neon banner reading How Specific powers 10,000 databases for agents with Neon, beside rows of database icons'
 isFeatured: false
 seo:
-  title: >-
-    How Specific Provisions Thousands of Databases for Coding Agents Using Neon
-    - Neon
+  title: 'Specific: Thousands of Neon Databases for Coding Agents'
   description: 'Case study: Specific.dev provisions a Neon project per app via the Neon API for coding agents, runs over 10,000 databases, and uses branching for previews.'
   keywords: []
   noindex: false
@@ -38,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon/image-6-1024x538-16243d5e.png)
+![Banner: How Specific powers 10,000 databases for agents with Neon, with a grid of database cylinders marked database-created](https://cdn.neonapi.io/public/images/pages/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon/image-6-1024x538-16243d5e.png)
 
 <blockquote>
 <p>“I’m genuinely surprised by how well it handles that scale. You can create tons of databases and they’re available immediately. You can branch out immediately. All of those things make it really nice for agent-managed infra.”</p>
@@ -103,6 +101,6 @@ Specific is in public beta and focused on the self-serve AI engineer experience.
 
 ---
 
-If you’re building an agent platform and need a database layer that provisions on demand, scales to zero, and supports branching across thousands of projects, [start with Neon](https://neon.tech/). If you’d like to share your own story, find us on [Discord](https://neon.com/discord).
+If you’re building an agent platform and need a database layer that provisions on demand, scales to zero, and supports branching across thousands of projects, [start with Neon](https://neon.com/). If you’d like to share your own story, find us on [Discord](https://neon.com/discord).
 
 Thank you to Iman Radjavi and the Specific team for sharing how they built this.

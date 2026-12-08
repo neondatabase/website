@@ -15,7 +15,7 @@ authors:
   - savannah-longoria
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/introducing-neon-labs/cover.jpg'
-  alt: null
+  alt: 'Introducing Neon Labs: Neon logo and a microscope under an experimental label'
 isFeatured: false
 seo:
   title: Introducing Neon Labs - Neon

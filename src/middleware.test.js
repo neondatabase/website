@@ -1486,6 +1486,12 @@ describe('Middleware - AI Agent Integration Tests', () => {
       };
       const isMatched = (pathname) => matchers().some((regex) => regex.test(pathname));
 
+      it('leaves Function Registry READMEs to the registry route', () => {
+        expect(isMatched('/functions/registry/upload-alt-text/README.md')).toBe(false);
+        expect(isMatched('/foo/bar.md')).toBe(true);
+        expect(isMatched('/functions/templates/upload-alt-text.md')).toBe(true);
+      });
+
       // Pages under src/app, as URL paths with sample values for dynamic segments.
       const appPagePaths = () => {
         const fs = require('fs');

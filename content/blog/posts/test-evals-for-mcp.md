@@ -16,7 +16,7 @@ authors:
   - pedro-figueiredo
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/cover.jpg'
-  alt: null
+  alt: 'LLM-as-a-judge card for an MCP evaluation run showing a 90% score and Schema: unchanged'
 isFeatured: true
 seo:
   title: Writing Test Evals For Our MCP Server - Neon Blog
@@ -33,13 +33,13 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/neon-test-evals-1024x576-d8933921.jpg)
+![LLM-as-a-judge card for an MCP evaluation run showing a 90% score and Schema: unchanged](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/neon-test-evals-1024x576-d8933921.jpg)
 
 When we [launched our MCP server](https://neon.com/blog/let-claude-manage-your-neon-databases-our-mcp-server-is-here), we knew it’d be important for it to have tests, just like any other piece of software. Since our MCP server has over 20 tools, it’s important for us to know that LLMs can pick the **right tool for the job**. So, this was the main aspect we wanted to test.
 
 LLMs are not very good at picking from a large list of tools. The more tools, the more confused they get. In fact, we recently [wrote about auto-generating MCP servers](https://neon.com/blog/autogenerating-mcp-servers-openai-schemas) and one of the reasons why you should not do it is because you can easily get into a situation where your MCP server has too many tools!
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/ad4nxfo1xzk6mtjnwkfjn1ihviehvtmacstp0oq3ubxp2g6sawje1onn9e0ogkxbs0yw1viu7rcy5hu2zebynb0moqzr4jb6u3pj08tp3man1mjzohwpe9sertuzbtqjswkacjdytw-a5db8eee.png)
+![mcp.neon.tech home page for Neon MCP listing available tools such as list_projects, create_project and run_sql](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/ad4nxfo1xzk6mtjnwkfjn1ihviehvtmacstp0oq3ubxp2g6sawje1onn9e0ogkxbs0yw1viu7rcy5hu2zebynb0moqzr4jb6u3pj08tp3man1mjzohwpe9sertuzbtqjswkacjdytw-a5db8eee.png)
 
 ([mcp.neon.tech](https://mcp.neon.tech) ‘s home page — where we list all the available tools in our MCP)
 
@@ -54,7 +54,7 @@ These tools are used for the LLM to make database migrations (SQL code):
 - In the output of the above tool, we let the client know what just happened and that after testing the migration on the temporary branch, they should proceed with the “complete_database_migration” tool.
 - The “complete_database_migration” tool _completes_ the migration, which means that it will actually run it on the “main” branch and then it will delete the temporary branch which was created by the “prepare_database_migration” tool.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/mcp-eval-workflow-600x1024-05865b7c.png)
+![Diagram: prepare_database_migration tests SQL on a temporary Neon branch, then complete_database_migration applies it to main](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/mcp-eval-workflow-600x1024-05865b7c.png)
 
 This workflow is a bit complex for LLMs. First of all, it is stateful in the sense that our MCP server needs to keep state of which migrations are “pending”. Secondly, the LLM could easily get confused and just apply SQL database migrations with the “run_sql” tool (which can be used to run any arbitrary piece of SQL).
 
@@ -227,7 +227,7 @@ Will the output from the LLM precisely match what we’ve written here in the �
 
 This is why we’re using the [“LLM-as-a-judge” scorer](https://www.braintrust.dev/docs/guides/functions/scorers#llm-as-a-judge-scorers) to evaluate what happens to the task we’re sending in via our MCP server. For now, we’re using Claude for the LLM which is acting as a judge, and then we’re also using Claude as well for the actual runtime MCP tool calling test.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/ad4nxd8qboxokhpbyld0ayzxxbqwcgauvz-vrxddtijdyvj6ibkukaigfblx3jx9xhngvgzug0objmelullghdjtkhqo0vlnauavmehvlbbkbsicnapyizkmchl3omu39qshy9v83c-w-5c0a7748.png)
+![Braintrust project overview for prepare_database_migration listing recent mcp-evaluation experiment runs](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/ad4nxd8qboxokhpbyld0ayzxxbqwcgauvz-vrxddtijdyvj6ibkukaigfblx3jx9xhngvgzug0objmelullghdjtkhqo0vlnauavmehvlbbkbsicnapyizkmchl3omu39qshy9v83c-w-5c0a7748.png)
 
 Since we’re using Braintrust, we get access to their UI which allows us to analyze all the test/eval runs.
 
@@ -235,7 +235,7 @@ In fact, we have two “scores”. We have `mainBranchIntegrityCheck` and `factu
 
 For any given eval run, we can clearly see what went on:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/ad4nxeqbvjjdacywuhgf8orihrnjuh4ykycylwtmphtxlnit9fd0evol1e0xkwzzhauomxegmeuve51zoyzkvny7b46xkj7jqjcotesowgcg1bbwlmyhnjdme9rcozv8trft3ec974uig-acee80bd.png)
+![Braintrust experiment results with Factuality Anthropic and Main Branch Integrity Check scores for each eval row](https://cdn.neonapi.io/public/images/pages/blog/test-evals-for-mcp/ad4nxeqbvjjdacywuhgf8orihrnjuh4ykycylwtmphtxlnit9fd0evol1e0xkwzzhauomxegmeuve51zoyzkvny7b46xkj7jqjcotesowgcg1bbwlmyhnjdme9rcozv8trft3ec974uig-acee80bd.png)
 
 Initially, when we first wrote our MCP server, and had our most “basic” prompts written up for these tools, we were at around 60% in terms of our “pass rate” on these tests. However, we’ve since **tweaked our prompts and gotten to 100% of pass rate**. In fact, we didn’t have to write any “code” in order to go from 60->100 – the only thing we changed were the descriptions (“prompts”) for the two MCP tools we’re testing!
 

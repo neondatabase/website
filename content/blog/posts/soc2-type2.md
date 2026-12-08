@@ -15,7 +15,7 @@ authors:
   - busra-demir
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/soc2-type2/cover.jpg'
-  alt: null
+  alt: 'SOC2 Type 2 AICPA SOC shield badge with a padlock and checkmark on an orange and black background'
 isFeatured: false
 seo:
   title: 'Celebrating Milestones: SOC 2 Type 2 Compliance - Neon'
@@ -32,7 +32,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/soc2-type2/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/soc2-type2/neon-soc2-1024x576-73cce11a.jpg)
+![SOC2 Type 2 AICPA SOC shield badge with a padlock, marking Neon passing its SOC 2 Type 2 audit](https://cdn.neonapi.io/public/images/pages/blog/soc2-type2/neon-soc2-1024x576-73cce11a.jpg)
 
 We have some exciting news on the security front – this month, we’ve successfully passed the SOC 2 Type 2 audit, following closely on the heels of our Type 1 audit in June. This accomplishment underscores our commitment to staying at the forefront of security standards.
 

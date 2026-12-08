@@ -68,7 +68,7 @@ It was clear that we will need to have a consensus algorithm for persisting the 
 
 One early decision was to separate the WAL and page service. The WAL service consists of multiple WAL _safekeeper_ nodes that receive the WAL from Postgres, and run a consensus algorithm. The consensus algorithm ensures durability, even if one of the safekeeper nodes is down. It also ensures that only one Postgres instance is acting as the primary at any given time, avoiding split-brain problems. Pageservers store committed WAL and can reconstruct a page at any given point of WAL on request from the compute layer.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/architecture-decisions-in-neon/neon-architecture-2-f9689a73.png)
+![Diagram: Postgres compute sends WAL to three safekeepers, which feed the pageserver and then object storage](https://cdn.neonapi.io/public/images/pages/blog/architecture-decisions-in-neon/neon-architecture-2-f9689a73.png)
 
 Separating the WAL service has several advantages:
 
@@ -108,15 +108,15 @@ Neon utilizes cloud object storage to make the storage cost-efficient and robust
 
 ## One year later
 
-We built a modern, cloud-native architecture that separates storage from compute to provide an excellent Postgres experience. Different decisions would have made some things easier and others harder, but so far, we haven’t regretted any of these choices. The immutable file format made it straightforward to support branching, for example, and we have been able to develop the page server and safekeeper parts fairly independently, just like we thought. You can [get early access](https://neon.tech/early-access/) to our service and experience the benefits directly.
+We built a modern, cloud-native architecture that separates storage from compute to provide an excellent Postgres experience. Different decisions would have made some things easier and others harder, but so far, we haven’t regretted any of these choices. The immutable file format made it straightforward to support branching, for example, and we have been able to develop the page server and safekeeper parts fairly independently, just like we thought. You can [get early access](https://neon.com/) to our service and experience the benefits directly.
 
 ---
 
-1\. A. Verbitski et al., “Amazon Aurora,” Proceedings of the 2017 ACM International Conference on Management of Data. ACM, May 09, 2017 [Online]. Available: [https://dx.doi.org/10.1145/3035918.3056101](https://dx.doi.org/10.1145/3035918.3056101) [↩](https://neon.com/blog/architecture-decisions-in-neon/#fnref-1)
+1\. A. Verbitski et al., “Amazon Aurora,” Proceedings of the 2017 ACM International Conference on Management of Data. ACM, May 09, 2017 [Online]. Available: [https://dx.doi.org/10.1145/3035918.3056101](https://dx.doi.org/10.1145/3035918.3056101) [↩](https://neon.com/blog/architecture-decisions-in-neon#fnref-1)
 
-2\. P. Antonopoulos et al., “Socrates,” Proceedings of the 2019 International Conference on Management of Data. ACM, Jun. 25, 2019 [Online]. Available: [https://www.microsoft.com/en-us/research/uploads/prod/2019/05/socrates.pdf](https://www.microsoft.com/en-us/research/uploads/prod/2019/05/socrates.pdf) [↩](https://neon.com/blog/architecture-decisions-in-neon/#fnref-2)
+2\. P. Antonopoulos et al., “Socrates,” Proceedings of the 2019 International Conference on Management of Data. ACM, Jun. 25, 2019 [Online]. Available: [https://www.microsoft.com/en-us/research/uploads/prod/2019/05/socrates.pdf](https://www.microsoft.com/en-us/research/uploads/prod/2019/05/socrates.pdf) [↩](https://neon.com/blog/architecture-decisions-in-neon#fnref-2)
 
-3\. W. Cao et al., “PolarDB Serverless,” Proceedings of the 2021 International Conference on Management of Data. ACM, Jun. 09, 2021 [Online]. Available: [https://dx.doi.org/10.1145/3448016.3457560](https://dx.doi.org/10.1145/3448016.3457560) [↩](https://neon.com/blog/architecture-decisions-in-neon/#fnref-3)
+3\. W. Cao et al., “PolarDB Serverless,” Proceedings of the 2021 International Conference on Management of Data. ACM, Jun. 09, 2021 [Online]. Available: [https://dx.doi.org/10.1145/3448016.3457560](https://dx.doi.org/10.1145/3448016.3457560) [↩](https://neon.com/blog/architecture-decisions-in-neon#fnref-3)
 
 ## 📚 Keep reading
 

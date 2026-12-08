@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/mcp-vs-llm-function-calling/cover.jpg
-  alt: null
+  alt: 'Split code window comparing LLM Function Calling and MCP TypeScript code with a Compare button'
 isFeatured: false
 seo:
-  title: What's MCP all about? Comparing MCP with LLM function calling - Neon
+  title: What's MCP all about? MCP vs LLM function calling - Neon
   description: 'Model Context Protocol (MCP) vs LLM function calling, shown by controlling Home Assistant lights with OpenAI tool calls and with an MCP server in Cursor.'
   keywords: []
   noindex: false
@@ -29,7 +29,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/mcp-vs-llm-function-calling/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/mcp-vs-llm-function-calling/neon-mcp-compare-1-1024x576-4225e9e0.jpg)
+![Illustration: LLM Function Calling code beside MCP server code, split by a Compare button](https://cdn.neonapi.io/public/images/pages/blog/mcp-vs-llm-function-calling/neon-mcp-compare-1-1024x576-4225e9e0.jpg)
 
 The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) has been rapidly gaining traction, going viral on social media over the past two weeks. The community has already built dozens of MCP servers across a [wide spectrum of domains](https://github.com/modelcontextprotocol/servers/#-third-party-servers), extending LLM capabilities with external tools, services, and data sources. For example, the [Neon MCP Server](https://neon.com/blog/building-a-cli-client-for-model-context-protocol-servers) allows LLMs to connect directly to Neon projects, creating new projects and database branches and running SQL queries.
 
@@ -187,7 +187,7 @@ Depending on the LLM agent you’re using, you may need to **compile TypeScript 
 
 Here’s an example of how this looks in **Cursor**:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/mcp-vs-llm-function-calling/ad4nxcoeo2uuysjsziwl3ij26o4nmyhz-yk9bnrcy-xjmdazl9ed6g7sswlch9a5-fg0ugx-nn5g6pk7ok2jgxce6e8fsmlhphgzt0kakfsjgfbfj2jkn6jjm2pvmap2hbthmfro3y-bab5ac88.png)
+![Cursor Settings Add MCP Server dialog: name Home Assistant, type command, command node absolute-path/to/dist/index.js](https://cdn.neonapi.io/public/images/pages/blog/mcp-vs-llm-function-calling/ad4nxcoeo2uuysjsziwl3ij26o4nmyhz-yk9bnrcy-xjmdazl9ed6g7sswlch9a5-fg0ugx-nn5g6pk7ok2jgxce6e8fsmlhphgzt0kakfsjgfbfj2jkn6jjm2pvmap2hbthmfro3y-bab5ac88.png)
 
 To set it up, we simply configure a new custom MCP server and specify the Node command to execute the script along with the absolute path to our bundled JavaScript file.
 
@@ -195,8 +195,8 @@ In conclusion, MCP servers act as a bridge between AI applications and third-par
 
 If you want to learn more about integrating MCP Servers with MCP-compatible LLMs, we already wrote guides for:
 
-- [Using the Postgres MCP Server with Cursor](https://neon.tech/guides/cursor-mcp-neon)
-- [Using the Postgres MCP Server with Windsurf](https://neon.tech/guides/windsurf-mcp-neon)
-- [Using the Postgres MCP Server with Claude Desktop](https://neon.tech/guides/neon-mcp-server)
+- [Using the Postgres MCP Server with Cursor](https://neon.com/guides/cursor-mcp-neon)
+- [Using the Postgres MCP Server with Windsurf](https://neon.com/guides/windsurf-mcp-neon)
+- [Using the Postgres MCP Server with Claude Desktop](https://neon.com/guides/neon-mcp-server)
 
 If you are interested in building your own MCP Client or you want to better understand the flip side of the protocol, check out this guide on [Building a CLI Client For Model Context Protocol Servers](https://neon.com/blog/building-a-cli-client-for-model-context-protocol-servers).

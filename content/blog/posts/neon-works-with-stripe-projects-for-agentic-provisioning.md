@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-works-with-stripe-projects-for-agentic-provisioning/cover.jpg
-  alt: null
+  alt: 'Neon + Stripe Projects: agents provision databases from the CLI, next to stripe projects add neon terminal commands'
 isFeatured: true
 seo:
   title: Neon works with Stripe Projects for agentic provisioning - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-works-with-stripe-projects-for-agentic-provisioning/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-works-with-stripe-projects-for-agentic-provisioning/neon-works-with-stripe-projects-agents-can-provision-databases-from-the-cli-1024x538-0b6bb644.jpg)
+![Terminal running stripe login, stripe projects init my-app and stripe projects add neon, beside the post headline](https://cdn.neonapi.io/public/images/pages/blog/neon-works-with-stripe-projects-for-agentic-provisioning/neon-works-with-stripe-projects-agents-can-provision-databases-from-the-cli-1024x538-0b6bb644.jpg)
 
 For most of 2025, AI coding agents got good at a specific thing: writing code. Give an agent a prompt, and it could scaffold an app, wire up an API, write migrations. But when the code was done, the agent stopped. Spinning up a real database, creating an account, getting credentials into the environment… that part was still on you.
 

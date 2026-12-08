@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/better-postgres-with-prisma-experience/cover.png
-  alt: null
+  alt: 'Silver glass pyramid, resembling the Prisma logo, on a green and blue background'
 isFeatured: false
 seo:
   title: Better Postgres with Prisma Experience - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/better-postgres-with-prisma-experience/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/better-postgres-with-prisma-experience/image-1024x576-3a07a608.png)
+![Silver glass pyramid resembling the Prisma logo on green and blue shapes over a dark dotted background](https://cdn.neonapi.io/public/images/pages/blog/better-postgres-with-prisma-experience/image-1024x576-3a07a608.png)
 
 **We’re Neon. We’re building Postgres that helps you confidently ship reliable and scalable apps. We made Postgres on Neon work seamlessly with Prisma. This article explains how we did it.**
 
@@ -113,7 +113,7 @@ datasource db {
 
 Note you only need the pooled connection to run Prisma with Postgres. It’s no longer required to specify a direct connection to the database and the `pgbouncer=true` query parameter. The pooled connection is used to scale your queries and run schema migrations.
 
-This allows Neon to confidently set the default URL to the pooled connection string on the Console and the [Vercel Integration](https://neon.com/docs/changelog/2024-02-23-console#neon-vercel-integration-improvements).
+This allows Neon to confidently set the default URL to the pooled connection string on the Console and the [Vercel Integration](https://neon.com/docs/changelog/2024-02-23#neon-vercel-integration-improvements).
 
 ## DROP shadow database WITH (FORCE)
 

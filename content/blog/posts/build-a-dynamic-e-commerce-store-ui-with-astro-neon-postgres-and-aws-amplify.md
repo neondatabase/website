@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/cover.png
-  alt: null
+  alt: 'Laptop showing sneaker product cards with a $120 price and an Add to cart button over a pink swirl'
 isFeatured: false
 seo:
-  title: >-
-    Build a Dynamic E-Commerce Store UI with Astro, Neon Postgres, and AWS
-    Amplify - Neon
+  title: E-Commerce Store with Astro, Neon Postgres, and AWS Amplify
   description: 'Build an e-commerce store UI with Astro and Neon Postgres: query products over HTTP with the Neon serverless driver, use SSR, and deploy on AWS Amplify.'
   keywords: []
   noindex: false
@@ -38,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-10-1024x576-a7fc5dde.png)
+![Laptop displaying e-commerce sneaker product cards with a $120 price tag and an Add to cart button](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-10-1024x576-a7fc5dde.png)
 
 This guide covers the step-by-step process of building an e-commerce store UI powered by Neon in Astro and Postgres. Upon completing the guide, you will understand how to build dynamic pages in Astro by querying your Postgres database over HTTP requests and automating deployments on Git commits using AWS Amplify.
 
@@ -74,11 +72,11 @@ Using Serverless Postgres database powered by Neon helps you scale down to zero.
 
 To get started, go to the [Neon console](https://console.neon.tech/app/projects) and enter the name of your choice as the project name. You can pick a region near where you will deploy your Astro application. By default, version 16 of Postgres is used. Finally, click on **Create Project** to create the Postgres database named `neondb` (by default).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-1-1024x555-18d72445.png)
+![Screenshot of the Neon Console: Create project form with project store-astro-postgres, Postgres 16 and region US East (Ohio)](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-1-1024x555-18d72445.png)
 
 You will then be presented with a dialog that provides a connecting string of your database. Click on **Pooled connection** on the top right of the dialog and the connecting string automatically updates in the box below it.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-2-1024x555-75efea36.png)
+![Screenshot of the Neon Console: connection details dialog with Pooled connection checked and a pooler connection string](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-2-1024x555-75efea36.png)
 
 All Neon connection strings have the following format:
 
@@ -536,31 +534,31 @@ The code is now ready to deploy to AWS Amplify. Use the following steps to deplo
 - Start by creating a GitHub repository containing your app’s code.
 - Then, navigate to the AWS Amplify Dashboard and click on **Get Started** under **Host your web app** section.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-3-1024x556-d183d4b5.png)
+![AWS Amplify Get started page with the Amplify Hosting option, Host your web app](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-3-1024x556-d183d4b5.png)
 
 - Select **GitHub** as the source of your Git repository.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-4-1024x553-71dc3923.png)
+![AWS Amplify Hosting setup with GitHub selected as the source code provider](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-4-1024x553-71dc3923.png)
 
 - Link the new project to the GitHub repository you just created.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-5-1024x553-6ab41ab4.png)
+![AWS Amplify Add repository branch step with the store-astro-postgres GitHub repository and master branch selected](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-5-1024x553-6ab41ab4.png)
 
 - Give a name to your project, and click on **Advanced Settings**.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-6-1024x555-8957c0f0.png)
+![AWS Amplify Build settings step with app name store-astro-postgres and a collapsed Advanced settings section](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-6-1024x555-8957c0f0.png)
 
 - In **Advanced Settings**, update the **Environment Variables** to match those in your local `.env` file, and `PORT` as 3000. Click **Next** to proceed.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-7-1024x556-dc03bf33.png)
+![AWS Amplify Advanced settings with environment variables PORT set to 3000 and POSTGRES_URL set to a Neon connection string](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-7-1024x556-dc03bf33.png)
 
 - Click **Save and Deploy** to deploy your website.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-8-1024x557-05f760b3.png)
+![AWS Amplify Review step showing the GitHub repository, Astro framework, environment variables and Save and deploy button](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-8-1024x557-05f760b3.png)
 
 - Grab the deployment URL under the **Domain** title in the succesful build information.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-9-1024x553-52e59750.png)
+![AWS Amplify build page with Provision, Build and Deploy complete and the amplifyapp.com deployment URL under Domain](https://cdn.neonapi.io/public/images/pages/blog/build-a-dynamic-e-commerce-store-ui-with-astro-neon-postgres-and-aws-amplify/image-9-1024x553-52e59750.png)
 
 ## Summary & Final thoughts
 

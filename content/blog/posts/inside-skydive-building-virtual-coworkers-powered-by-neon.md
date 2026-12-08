@@ -17,7 +17,7 @@ cover:
   alt: Skydive virtual coworkers powered by Neon
 isFeatured: true
 seo:
-  title: 'Inside Skydive: building virtual coworkers, powered by Neon - Neon'
+  title: 'Inside Skydive: building virtual coworkers, powered by Neon'
   description: 'Skydive''s AI coworkers deploy isolated Neon Postgres backends mid-task through the Neon API, in 0.7 seconds on average, with idle compute scaling to zero.'
   keywords: []
   noindex: false

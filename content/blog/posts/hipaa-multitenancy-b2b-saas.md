@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/hipaa-multitenancy-b2b-saas/cover.png
-  alt: null
+  alt: 'Metal file drawer with the Neon logo, full of folders, one showing a project''s branches table'
 isFeatured: false
 seo:
-  title: >-
-    How Neon Solves HIPAA Compliance, Multi-Tenancy, and Scaling for B2B SaaS -
-    Neon
+  title: 'Neon for B2B SaaS: HIPAA Compliance, Multi-Tenancy, Scaling'
   description: >-
     If you're operating across multiple regions and need to stay
     HIPAA-compliant, managing your Postgres setup can be a headache. Neon can
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/hipaa-multitenancy-b2b-saas/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/hipaa-multitenancy-b2b-saas/neon-1000-projects-1024x576-50ec85c2.png)
+![Neon-branded file drawer of many project folders, illustrating isolated per-tenant projects with branches](https://cdn.neonapi.io/public/images/pages/blog/hipaa-multitenancy-b2b-saas/neon-1000-projects-1024x576-50ec85c2.png)
 
 <Admonition type="important" title="Need HIPAA Compliance on Neon?">
 To enable HIPAA compliance and get a BAA, follow the instructions in [Neon HIPAA compliance](https://neon.com/docs/security/hipaa) documentation.
@@ -96,11 +94,11 @@ Some companies work around these issues by tagging customer-specific data for ea
 
 ## How Neon’s One-Project-Per-Customer Approach Fixes This
 
-Instead of putting all customers in a single database, Neon lets you spin up [a separate project for each customer](https://neon.tech/use-cases/database-per-tenant). Each project has its own dedicated Postgres instance, which means:
+Instead of putting all customers in a single database, Neon lets you spin up [a separate project for each customer](https://neon.com/use-cases/database-per-tenant). Each project has its own dedicated Postgres instance, which means:
 
 ### Better compliance and security
 
-Neon’s isolation model makes it much easier to stay compliant with HIPAA and other regulations. Since each customer operates in their own dedicated environment, there’s no risk of accidental cross-tenant data access. Audits also become simpler—there’s no need to sift through mixed data, as each customer’s records are neatly contained within their own project. Neon’s [built-in encryption and security features](https://neon.tech/security) further align with compliance needs right from the start.
+Neon’s isolation model makes it much easier to stay compliant with HIPAA and other regulations. Since each customer operates in their own dedicated environment, there’s no risk of accidental cross-tenant data access. Audits also become simpler—there’s no need to sift through mixed data, as each customer’s records are neatly contained within their own project. Neon’s [built-in encryption and security features](https://neon.com/security) further align with compliance needs right from the start.
 
 ### No more noisy neighbors
 
@@ -164,4 +162,4 @@ With Neon, you get built-in isolation from the start, and scaling happens on a p
 
 For B2B SaaS companies dealing with HIPAA compliance and scaling across regions, Neon’s one-project-per-customer model offers a huge advantage over traditional multi-tenant setups in AWS RDS. You get better security, more consistent performance, and easier management, all while keeping costs under control.
 
-[Sign up for Neon today and get $100 in credits](https://fyi.neon.tech/credits). Once you’re ready to set up a proper PoC, [contact us](https://neon.tech/contact-sales)—our team of Postgres experts will help you get started and assist with your evaluation.
+[Sign up for Neon today and get $100 in credits](https://fyi.neon.tech/credits). Once you’re ready to set up a proper PoC, [contact us](https://neon.com/contact-sales)—our team of Postgres experts will help you get started and assist with your evaluation.

@@ -19,7 +19,7 @@ cover:
   alt: Lakebase Postgres is built on object storage, but 99.99999% of reads never touch it
 isFeatured: true
 seo:
-  title: Lakebase Postgres is built on object storage, but 99.99999% of reads never touch it - Neon
+  title: 'Lakebase Postgres: why reads rarely touch object storage'
   description: 'Lakebase Postgres serves 99.46% of page reads from the compute cache and most others from pageserver NVMe. Object storage gets about 39 requests per second.'
   keywords: []
   noindex: false

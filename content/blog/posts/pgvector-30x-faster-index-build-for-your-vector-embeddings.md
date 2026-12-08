@@ -17,10 +17,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/pgvector-30x-faster-index-build-for-your-vector-embeddings/cover.png
-  alt: null
+  alt: 'Silver stopwatch dial labeled 30X on orange and yellow shapes against a dark background'
 isFeatured: false
 seo:
-  title: 'pgvector: 30x Faster Index Build for your Vector Embeddings - Neon'
+  title: 'pgvector: 30x Faster Index Build for your Vector Embeddings'
   description: 'pgvector 0.6.0 builds HNSW indexes up to 30x faster with parallel workers. How to tune maintenance_work_mem and scale up Neon compute for the index build.'
   keywords: []
   noindex: false
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/pgvector-30x-faster-index-build-for-your-vector-embeddings/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgvector-30x-faster-index-build-for-your-vector-embeddings/image-8-1024x576-08a1c51a.png)
+![Silver stopwatch dial labeled 30X, representing faster pgvector HNSW index builds](https://cdn.neonapi.io/public/images/pages/blog/pgvector-30x-faster-index-build-for-your-vector-embeddings/image-8-1024x576-08a1c51a.png)
 
 **We are Neon, the serverless Postgres. We power thousands of AI apps with the pgvector extension and separate storage and compute enabling your database resources to scale independently. In this article, Raouf explains how you can use Neon’s elasticity, and parallel HNSW index build in pgvector (0.5.1 for now, and soon 0.6.0) to scale your AI apps.**
 
@@ -43,7 +43,7 @@ Postgres’ most popular vector search extension, pgvector, recently implemented
 
 Congratulations to [Andrew Kane](https://github.com/ankane) and pgvector contributors for this release, which solidifies Postgres’ position as one of the best databases for vector search and allows you to utilize the full power of your database to build the index.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgvector-30x-faster-index-build-for-your-vector-embeddings/image-10-1024x622-3c34706e.png)
+![Line chart: HNSW index build time by number of workers, with pgvector 0.6.0 far below 0.5.1 (about 25 vs 190 minutes at 64 workers)](https://cdn.neonapi.io/public/images/pages/blog/pgvector-30x-faster-index-build-for-your-vector-embeddings/image-10-1024x622-3c34706e.png)
 
 [Tests run by Johnathan Katz](https://github.com/pgvector/pgvector/issues/409#issuecomment-1893024669) using a 10M dataset with 1,536-dimension vectors on a 64 vCPU, 512GB RAM instance.
 
@@ -125,7 +125,7 @@ Recall is as important of a metric as query execution time in RAG applications. 
 
 [The tests conducted by Johnathan Katz](https://github.com/pgvector/pgvector/issues/409#issuecomment-1898605567) show that using parallel builds has negligible impact on recall, with most changes swinging positively by over 1%. Despite the substantial speed improvements, this remarkable stability in recall rates highlights the effectiveness of pgvector 0.6.0’s parallel build process.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgvector-30x-faster-index-build-for-your-vector-embeddings/image-11-1024x668-c6b75e3b.png)
+![Line chart: recall vs ef_search for pgvector 0.5.1 and 0.6.0, with nearly identical curves rising to about 1.0](https://cdn.neonapi.io/public/images/pages/blog/pgvector-30x-faster-index-build-for-your-vector-embeddings/image-11-1024x668-c6b75e3b.png)
 
 ## Conclusion
 

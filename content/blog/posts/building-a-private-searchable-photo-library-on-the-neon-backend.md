@@ -16,7 +16,7 @@ cover:
   alt: 'Building a smart photo library with TanStack and the Neon backend'
 isFeatured: false
 seo:
-  title: 'Building a private, searchable photo library on the Neon backend - Neon'
+  title: Private, searchable photo library on the Neon backend
   description: 'Build a private photo library with TanStack Start on Neon: Object Storage, Managed Better Auth, and Lakebase Search to find photos by text, image, or face.'
   keywords: []
   noindex: false
@@ -303,4 +303,4 @@ For Atlas, each preview therefore contains:
 
 ## Run Atlas and start building
 
-Try the [live demo](https://with-tanstack-ai-starter-full-backend.vercel.app) or clone the [Atlas example](https://github.com/neondatabase/examples/tree/main/with-tanstack-ai-starter-full-backend) and connect it to your own Neon project. You can also check out our [getting started docs](https://neon.com/docs/introduction) or start experimenting with your agent. [We’re in Discord](https://neon.com/discord) if you have any questions!
+Try the [live demo](https://with-tanstack-ai-starter-full-backend.vercel.app) or clone the [Atlas example](https://github.com/neondatabase/examples/tree/main/with-tanstack-ai-starter-full-backend) and connect it to your own Neon project. You can also check out our [getting started docs](https://neon.com/docs) or start experimenting with your agent. [We’re in Discord](https://neon.com/discord) if you have any questions!

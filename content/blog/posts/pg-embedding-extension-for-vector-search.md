@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/cover.png
-  alt: null
+  alt: 'Silver 3D molecule of spheres linked by rods, suggesting a graph, on a dark and teal background'
 isFeatured: false
 seo:
-  title: >-
-    20x faster than pgvector: introducing pg_embedding extension for vector
-    search in Postgres and LangChain - Neon
+  title: 'pg_embedding: 20x faster than pgvector for vector search'
   description: 'Neon''s 2023 pg_embedding extension brought HNSW vector search to Postgres and LangChain, benchmarked against pgvector IVFFlat. Now replaced by pgvector.'
   keywords: []
   noindex: false
@@ -41,7 +39,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/image-19-1024x576-7a6c632f.png)
+![Silver 3D molecule of linked spheres, suggesting a graph index, on a dark and teal background](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/image-19-1024x576-7a6c632f.png)
 
 <Admonition type="important" title="Use pgvector instead of pg_embedding">
 Neon stopped developing pg_embedding in 2023, and it's no longer one of Neon's [supported extensions](/docs/extensions/pg-extensions). Use [pgvector](/docs/extensions/pgvector) for vector search, or [Lakebase Search](/docs/ai/lakebase-search-get-started), a set of Postgres extensions for vector, BM25, and hybrid search in Lakebase Postgres.
@@ -55,7 +53,7 @@ We’re excited to announce the release of our `pg_embedding` extension for Post
 
 The new `pg_embedding` extension brings 20x the speed for 99% accuracy to graph-based approximate nearest neighbor search to your Postgres databases.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/image-32-bb7a34d7.png)
+![Bar chart: query execution time at 99% recall is about 260 ms for pgvector and about 13 ms for pg_embedding](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/image-32-bb7a34d7.png)
 
 While the `pgvector` extension with IVFFlat indexing has been a popular choice, our new `pg_embedding` extension uses Hierarchical Navigable Small Worlds (HNSW) index to unlock new levels of efficiency in high-dimensional similarity search.
 
@@ -94,7 +92,7 @@ SELECT pg_prewarm('3448836', mode => 'buffer');
 
 The chart below is on a logarithmic scale. `pg_embedding` performs 5 to 30 times faster for the same recall. The higher accuracy we want to reach with IVFFlat, the longer the execution time. This is due the fact that more probes are required in `pgvector` and IVFFlat to reach larger recall. However, the bigger the number of probes, the faster search converges towards a sequential scan.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/image-31-1024x586-119d1dff.png)
+![Log scale chart: recall vs execution time, where pg_embedding stays far faster than pgvector at the same recall](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/image-31-1024x586-119d1dff.png)
 
 ### Results and Analysis
 
@@ -121,13 +119,13 @@ Let’s start by understanding what IVFFlat and HNSW are and how they work.
 
 `pgvector` allows for vector similarity search directly within the database. One of its indexing techniques is called IVFFlat. The IVFFlat index partitions the dataset into multiple clusters and maintains an inverted list for each cluster. During search, only a selected number of clusters are examined, which greatly speeds up the search process compared to a flat index.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/ivfflat-with-pgvector-1024x881-720599bb.png)
+![Diagram: IVFFlat partitions vectors into clusters around centroids, with three nearby clusters highlighted for search](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/ivfflat-with-pgvector-1024x881-720599bb.png)
 
 By default, IVFFlat probes = 1, which means that the index will conduct the search in the nearest centroid’s cluster (or list). However, that can lead to inaccuracies as the query vector is closer to the cluster’s edges.
 
 One way to increase accuracy is to increase the number of probes. The optimal number of lists and probes are respectively `sqrt(rows)`, and `sqrt(lists)`, which results in a time complexity of `O(sqrt(rows))`. The chart below shows that recall increases exponentially with the number of probes.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/probes-vs-avgrecall-b61f9ac6.png)
+![Line chart: probes vs avg_recall, with probes rising sharply to nearly 200 as recall approaches 1](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/probes-vs-avgrecall-b61f9ac6.png)
 
 ### HNSW and pg_embedding
 
@@ -135,14 +133,14 @@ HNSW (Hierarchical Navigable Small World) was first introduced by Yu A Malkov an
 
 HNSW is a graph-based approach to indexing high-dimensional data. It constructs a hierarchy of graphs, where each layer is a subset of the previous one, which results in a time complexity of `O(log(rows))`. During search, it navigates through these graphs to quickly find the nearest neighbors.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/hnsw-and-pgembedding-3e2d38f5.png)
+![Diagram: HNSW search across three graph layers, moving from the enter point down levels toward the query's nearest neighbor](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/hnsw-and-pgembedding-3e2d38f5.png)
 
 There are three main parameters in HNSW algorithms:
 
 - **m**: This parameter refers to the maximum number of bidirectional links created for every new element during the construction of the graph.
 - **efConstruction**: This parameter is used during the index building phase. Higher efConstruction values lead to a higher quality of the graph and, consequently, more accurate search results. However, it also means the index building process will take more time. The chart below shows build time by ef_construction value using the GIST-960 dataset.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/hnsw-index-construction-time-30bc216a.png)
+![Line chart: HNSW index build time rises from about 200 to 3,300 seconds as ef_construction goes from 0 to 250](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/hnsw-index-construction-time-30bc216a.png)
 
 - **efSearch**: This parameter is used during the search phase. Like efConstruction, a larger efSearch value results in more accurate search results at the cost of increased search time. This value should be equal or larger than k (the number of nearest neighbors you want to return).
 
@@ -162,7 +160,7 @@ We compared both indexes using five criteria:
 - Index construction speed
 - Distance metrics
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/image-21-1024x616-8f7cbb3d.png)
+![Radar chart comparing HNSW and IVFFlat: HNSW scores higher on search speed and accuracy, IVFFlat on build time, memory and distance metrics](https://cdn.neonapi.io/public/images/pages/blog/pg-embedding-extension-for-vector-search/image-21-1024x616-8f7cbb3d.png)
 
 |                          | IVFFlat                                                                                                                              | HNSW                                                                                                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

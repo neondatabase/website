@@ -19,12 +19,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/cover.jpg
-  alt: null
+  alt: 'Neon and Postgres logos beside a journal titled Transactions listing WAL records with LSN and tx fields'
 isFeatured: false
 seo:
-  title: >-
-    What you get when you think of Postgres storage as a transaction journal -
-    Neon
+  title: 'Postgres storage as a transaction journal: what you get'
   description: >-
     Neon reimagines Postgres storage by putting the WAL front and center,
     prioritizing the development workflow over mere data storage.
@@ -40,7 +38,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/neon-transactions-journal-1-1024x576-c0cc1e1f.jpg)
+![Journal titled Transactions showing Btree and Transaction WAL records, next to Neon and Postgres logos](https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/neon-transactions-journal-1-1024x576-c0cc1e1f.jpg)
 
 There are two ways to think about a relational database.
 
@@ -145,7 +143,7 @@ In Neon,
 
 Neon relies on WAL to separate storage and compute through two different components: Safekeepers and Pageservers. Safekeepers ensure the durability of database changes; Postgres streams the WAL to the Safekeepers, where a [Paxos-like consensus algorithm](https://neon.com/blog/paxos) ensures that transactions can be restored if lost (the core function of the WAL). Pageservers read the WAL from the Safekeepers to find the modified pages, convert them into Neon [Pages](https://neon.com/docs/reference/glossary#page), and process them into S3 object storage.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/screenshot-2024-04-30-at-91905percente2percent80percentafam-1024x437-5d970a12.png)
+![Diagram: Postgres computes stream WAL to Safekeepers, which feed the Pageserver and object storage in Neon's storage](https://cdn.neonapi.io/public/images/pages/blog/what-you-get-when-you-think-of-postgres-storage-as-a-transaction-journal/screenshot-2024-04-30-at-91905percente2percent80percentafam-1024x437-5d970a12.png)
 
 [Read our deep dive on storage to learn more about these components and how reads and writes are handled in Neon.](https://neon.com/blog/get-page-at-lsn)
 
@@ -165,7 +163,7 @@ This is why creating a branch is fast and doesn’t impact the performance of th
 
 ### Instant PITR
 
-This storage architecture also allows for [quick point-in-time recoveries](https://neon.com/docs/guides/branch-restore), enabling databases to be restored to any previous state defined by a LSN. This is made possible because the entire database state is continuously recorded in WAL, stored, and indexed in a way that makes historical data rapidly accessible.
+This storage architecture also allows for [quick point-in-time recoveries](https://neon.com/docs/postgres/backup-restore/branch-restore), enabling databases to be restored to any previous state defined by a LSN. This is made possible because the entire database state is continuously recorded in WAL, stored, and indexed in a way that makes historical data rapidly accessible.
 
 Under the hood, instant recovery is a specialized form of branching. When you initiate a point-in-time recovery, Neon creates a new branch pointing to the specific LSN in the WAL corresponding to your chosen point in time. When you perform a Point-in-Time Restore, you restore to a particular LSN. The Pageserver retains all the WAL in a randomly-accessible format, so it can reconstruct pages as of any LSN, allowing for time travel queries.
 
@@ -179,7 +177,7 @@ When the read-write primary makes updates, the Safekeepers durably store the dat
 
 ### Time travel queries
 
-Neon’s [time travel queries](https://neon.com/docs/guides/time-travel-assist) leverage the LSN to enable querying the database at any previous state. Each transaction recorded in the WAL is associated with an LSN, which uniquely identifies every change. When a time travel query is executed, Neon’s Pageservers use the specified LSN to retrieve and reconstruct the database’s state at that particular moment. This functionality is useful for auditing and debugging, allowing developers to examine database states before and after specific changes, and comparing historical data against current data. It’s also useful for [double-checking the right timestamp before a PITR](https://neon.com/docs/guides/time-travel-assist).
+Neon’s [time travel queries](https://neon.com/docs/postgres/backup-restore/time-travel-assist) leverage the LSN to enable querying the database at any previous state. Each transaction recorded in the WAL is associated with an LSN, which uniquely identifies every change. When a time travel query is executed, Neon’s Pageservers use the specified LSN to retrieve and reconstruct the database’s state at that particular moment. This functionality is useful for auditing and debugging, allowing developers to examine database states before and after specific changes, and comparing historical data against current data. It’s also useful for [double-checking the right timestamp before a PITR](https://neon.com/docs/postgres/backup-restore/time-travel-assist).
 
 ## A new way to build with Postgres
 

@@ -105,7 +105,7 @@ Ephemeral resources need Terraform 1.10 or OpenTofu 1.11 or later. The rest of t
 
 Here are the resources we added since 0.18, grouped by Neon primitive:
 
-- [Neon Functions](https://neon.com/docs/functions): `neon_function`, `neon_trigger`
+- [Neon Functions](https://neon.com/docs/compute/functions/overview): `neon_function`, `neon_trigger`
 - [Object Storage](https://neon.com/docs/storage/overview): `neon_bucket`, `neon_bucket_object`, `neon_service_credential`
 - [Neon Auth](https://neon.com/docs/auth/overview): `neon_auth` (including sign-in methods, the email provider and webhooks), `neon_auth_trusted_domain`, `neon_auth_oauth_provider`
 - [Realtime](https://neon.com/docs/realtime/overview): `neon_branch_realtime` and the ephemeral `neon_branch_realtime_secret`

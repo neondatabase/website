@@ -17,7 +17,7 @@ cover:
   alt: Every app needs an MCP server
 isFeatured: true
 seo:
-  title: 'Every app needs an MCP server, and you can build it with Neon - Neon'
+  title: 'Every app needs an MCP server: build it with Neon'
   description: 'Why your app needs an MCP server and how to build one on Neon Functions, with OAuth sign-in from Managed Better Auth and user data in Lakebase Postgres.'
   keywords: []
   noindex: false

@@ -25,7 +25,7 @@ cover:
 isFeatured: false
 draft: false
 seo:
-  title: 'Shipping psql without psql: a pure-TypeScript client in neonctl - Neon'
+  title: 'Shipping psql without psql: a TypeScript client in neonctl'
   description: 'How Neon used an AI agent to build a pure-TypeScript psql inside neonctl, then verified it byte-for-byte against Postgres''s own regression suite.'
   keywords: []
   noindex: false
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/shipping-psql-without-psql/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/shipping-psql-without-psql/cover.jpg)
+![Neon cover: metal case holding a psql chip labeled embedded-psql, titled A pure-TypeScript psql client inside neonctl](https://cdn.neonapi.io/public/images/pages/blog/shipping-psql-without-psql/cover.jpg)
 
 To be upfront, this was built almost entirely by an AI coding agent. Claude (via Claude Code) wrote the embedded `psql` implementation, the conformance harness, and the fixes for the security review below. A human handled the scope, reviewed diffs, and made the calls. We want to be clear about that because it's central to the story. Reimplementing a security-sensitive, 30-year-old C tool with an AI is exactly the kind of situation where you can't just eyeball the output and trust it. That's why we built the conformance harness and ran the adversarial security review. The machine wrote the code. The test and the review are what made it trustworthy.
 

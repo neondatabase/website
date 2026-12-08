@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/cover.jpg
-  alt: null
+  alt: 'Encore speedometer gauge in front of a terminal window showing encore CLI commands'
 isFeatured: false
 seo:
-  title: >-
-    Building Production API Services with Encore, TypeScript, and Neon
-    Serverless Postgres - Neon
+  title: Production APIs with Encore, TypeScript, and Neon Postgres
   description: 'How to build and deploy a TypeScript URL shortener API with Encore and Neon Postgres, from local development to a prod environment on a Neon branch.'
   keywords: []
   noindex: false
@@ -242,7 +240,7 @@ Next, [create a Neon API ke](https://neon.com/docs/manage/api-keys#create-an-api
 
 ![Encore link Neon account](https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/encore-neon-link-1024x692-7339bfaa.png)
 
-This allows Encore to provision and configure Neon projects in your Neon account using the [Neon API](https://neon.com/docs/reference/api-reference). So, instead of the production database being hosted in the Encore account; the production Neon database will be in your personal Neon account.
+This allows Encore to provision and configure Neon projects in your Neon account using the [Neon API](https://neon.com/docs/reference/api). So, instead of the production database being hosted in the Encore account; the production Neon database will be in your personal Neon account.
 
 ![Linked Neon account in Encore](https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/linked-neon-account-1024x397-34d6d294.png)
 
@@ -284,7 +282,7 @@ curl 'https://<app-url>.encr.app/url' -d '{"url":"<url-to-create-id-for>"}'
 
 After a successful request, you’ll see the data written into the integrated database in your Neon account.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/encore-neon-populated-table-1024x493-1e8afc4f.png)
+![Screenshot of the Neon Console: Tables view of the url table with one row holding an id and original_url](https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/encore-neon-populated-table-1024x493-1e8afc4f.png)
 
 ## Clean up
 

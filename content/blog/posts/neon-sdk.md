@@ -23,7 +23,7 @@ cover:
   alt: 'Blog cover graphic on a blue dotted background with the Neon logo, the headline "Introducing @neon/sdk: TypeScript client for the Neon API", and a wireframe toolbox illustration labeled "SDK module" and "all-in-one".'
 isFeatured: false
 seo:
-  title: "Introducing @neon/sdk, our new TypeScript client for the Neon API - Neon"
+  title: '@neon/sdk: our new TypeScript client for the Neon API'
   description: '@neon/sdk is a zero-dependency TypeScript client for the Neon API with readiness polling, createAndConnect, snapshot restore previews, and org transfers.'
   keywords: []
   noindex: false
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-sdk/cover.jpg
 ---
 
-Today, we're introducing [`@neon/sdk`](https://www.npmjs.com/package/@neon/sdk), the best way to work with the [Neon API](https://neon.com/docs/reference/api-reference) from TypeScript: project creation, branch & database management, project transfers and much more.
+Today, we're introducing [`@neon/sdk`](https://www.npmjs.com/package/@neon/sdk), the best way to work with the [Neon API](https://neon.com/docs/reference/api) from TypeScript: project creation, branch & database management, project transfers and much more.
 
 In this post, we'll highlight some of `@neon/sdk` capabitilies, cover how the package is structured, explain why we built it in the age of AI and discuss when you should use it.
 

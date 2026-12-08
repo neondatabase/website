@@ -18,7 +18,7 @@ authors:
   - mahmoud-abdelwahab
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/semantic-search/cover.png'
-  alt: null
+  alt: 'Glass molecule model of connected spheres on a blue and dark background'
 isFeatured: false
 seo:
   title: 'Semantic search using OpenAI, pg_embedding and Neon - Neon'
@@ -30,7 +30,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/semantic-search/social.png'
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/semantic-search/image-6-73bc1d13.png)
+![Silver molecule model with connected spheres against blue and purple shapes on a dark background](https://cdn.neonapi.io/public/images/pages/blog/semantic-search/image-6-73bc1d13.png)
 
 <Admonition type="important" title="Use pgvector instead of pg_embedding">
 Neon stopped developing pg_embedding in 2023, and it's no longer one of Neon's [supported extensions](/docs/extensions/pg-extensions). Use [pgvector](/docs/extensions/pgvector) for vector search, or [Lakebase Search](/docs/ai/lakebase-search-get-started), a set of Postgres extensions for vector, BM25, and hybrid search in Lakebase Postgres.
@@ -468,7 +468,7 @@ Lastly, we generate an embedding for the user-submitted query and return the fiv
 
 ## Final thoughts
 
-The end result is fast since it uses a small data set. However, it’s important to create an index when working with a large amount of data (e.g., tens of thousands of rows or more). You can check out pg_embedding’s documentation to learn how to [create an HNSW index to optimize search behavior](https://neon.com/docs/extensions/pg_embedding#create-an-hnsw-index).
+The end result is fast since it uses a small data set. However, it’s important to create an index when working with a large amount of data (e.g., tens of thousands of rows or more). You can check out pg_embedding’s documentation to learn how to [create an HNSW index to optimize search behavior](https://neon.com/docs/extensions/pgvector#create-an-hnsw-index).
 
 If you have questions about building AI apps on Neon, feel free to reach out on [Twitter](https://twitter.com/neondatabase) or our [community forum](https://community.neon.tech/). We’d love to hear from you.
 

@@ -55,7 +55,7 @@ Neon enables you to create copies of your project’s Postgres cluster, where ea
 
 Each Neon project is created with a root branch called `main`. The first branch that you create is branched from the project’s root branch. Subsequent branches can be branched from the root branch or from a previously created branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/branchingdevenv-5597296f.jpeg)
+![Diagram: a development branch created from the main branch in a Neon project](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/branchingdevenv-5597296f.jpeg)
 
 Creating a branch does not increase load on the parent branch or affect it in any way, which means you can create a branch without impacting the performance of your production system. And since Neon’s serverless Postgres scales to zero when not in-use, it provides a cost-effective mechanism for creating isolated database environments for feature development and testing.
 
@@ -75,7 +75,7 @@ cp .env.example .env
 
 Next, create a Neon project using `npx neonctl projects create` (you’ll be prompted to sign up if you’re a first time user), or access an existing project from the [Neon console](https://console.neon.tech/) and take note of the **Connection Details** for the neondb on your `main` database branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/screenshot-2023-11-27-at-1425-1024x575-41f83285.jpeg)
+![Screenshot of the Neon Console: Connection Details panel showing a psql connection string for neondb on the main branch](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/screenshot-2023-11-27-at-1425-1024x575-41f83285.jpeg)
 
 Update the `.env` file with the values found in the **Connection Details** panel from the Neon console, then run the setup script to seed the database using [Prisma](https://www.prisma.io/):
 
@@ -91,7 +91,7 @@ npm run dev
 
 Visit [https://localhost:3000/](https://localhost:3000/) to see a list of elements that are fetched from your Neon database:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/elements-application-localhost-1024x585-5d05b2c2.png)
+![Next.js app on localhost:3000 showing periodic table tiles for the first 10 elements, Hydrogen to Neon, loaded from Neon](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/elements-application-localhost-1024x585-5d05b2c2.png)
 
 ## Neon Database Branching in Action
 
@@ -114,7 +114,7 @@ Delete some elements from your new `dev` branch:
 3. Run the following query: `DELETE from "Element" WHERE "atomicNumber" <= 5;`.
 4. Verify that only elements with an atomic number greater than 5 remain: `SELECT * from "Element";`
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/dev-branch-elements-1024x575-ff9200a0.png)
+![Screenshot of the Neon Console SQL Editor on the dev branch: SELECT on Element returns only elements 6 to 10](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/dev-branch-elements-1024x575-ff9200a0.png)
 
 Refresh the Next.js application in your local development environment. All the elements should still be there. This is because your local development environment is connected to the `main` branch. If you replace the connection string values in the `.env` file to connect to a compute associated with the `dev` branch fewer elements would be rendered.
 
@@ -124,7 +124,7 @@ Kubernetes enables organisations to create scalable compute clusters that are co
 
 Put plainly, Argo CD automates application deployment on Kubernetes clusters based on configurations – typically defined as manifests in YAML format – that are stored in a Git repository. Argo CD keeps the deployment on the cluster in sync with the desired state defined by the manifests the Git repository.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/k8s-cluster-1024x496-ad764c42.jpg)
+![Diagram: Argo CD in a Kubernetes cluster observes GitHub pull requests and manages Preview 1, 2 and 3 environments](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/k8s-cluster-1024x496-ad764c42.jpg)
 
 Argo CD uses an abstraction known as an Application to manage a set of Kubernetes resources in a specific namespace that comprise – you guessed it – an application. A further abstraction known as the [ApplicationSet](https://argo-cd.readthedocs.io/en/stable/user-guide/application-set/) can be used to create a new Application in response to each pull request in a Git repository – perfect for creating preview environments.
 
@@ -181,7 +181,7 @@ You might be wondering why different GitHub repositories are referenced by the `
 
 Applying the ApplicationSet to a cluster that has Argo CD installed on it will result in a new Application being created for each pull request, as shown.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/argo-cd-dashboard-1024x526-eae2b7e4.jpg)
+![Screenshot of Argo CD: Applications page with nkp-pr-2 (Healthy, Synced) and nkp-pr-3 (Progressing) created per pull request](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/argo-cd-dashboard-1024x526-eae2b7e4.jpg)
 
 To test this setup for yourself using an Argo CD instance in a local Kubernetes environment, take a look at [this README in the manifest repository](https://github.com/neondatabase/kube-previews-manifests/tree/main/kind-cluster).
 
@@ -267,18 +267,18 @@ Avid GitOps practitioners might feel that setting the container image tag and da
 
 Once the workflow has completed the Argo CD Application will be updated with the new container image tag and database URL parameters.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/argo-cd-parameters-blurred-1-1024x529-7188c334.jpeg)
+![Screenshot of Argo CD: Helm parameters for nkp-pr-3, including the Neon database.url and the deployment image tag](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/argo-cd-parameters-blurred-1-1024x529-7188c334.jpeg)
 
 The pull request will also have a comment linking to the preview environment that’s running a copy of the pull request’s code and is connected to the unique Neon branch that was created specifically for the preview environment.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/kube-previewpull-request-1024x609-f1a075a2.png)
+![GitHub pull request where the github-actions bot comments with the Preview URL and the Argo CD URL for the PR](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/kube-previewpull-request-1024x609-f1a075a2.png)
 
 The Neon branch associated with the pull request will also be visible in the Neon console, on the **Branches** page.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/neon-pr-branch-1-1024x578-d4c15d7e.png)
+![Screenshot of the Neon Console Branches page listing main, dev and pr-3, with dev and pr-3 branched from main](https://cdn.neonapi.io/public/images/pages/blog/preview-environments-neon-kubernetes-argo-cd/neon-pr-branch-1-1024x578-d4c15d7e.png)
 
 ## Conclusion
 
 You’re now equipped with a deeper understanding of Neon’s branching and compute structure, and how it can be used to create isolated preview environments on a Kubernetes cluster in concert with Argo CD and GitHub Actions.
 
-This solution is an example, and is not meant to be overly prescriptive. Argo CD and GitHub Actions could be replaced by your preferred CI/CD tooling. If there are other deployment providers or CI/CD tools you would like us to cover, feel free to reach out to us in our [community forum](https://community.neon.tech/). If you want to try out this flow on Neon, you can [sign up today](https://neon.tech) for free. No credit card required.
+This solution is an example, and is not meant to be overly prescriptive. Argo CD and GitHub Actions could be replaced by your preferred CI/CD tooling. If there are other deployment providers or CI/CD tools you would like us to cover, feel free to reach out to us in our [community forum](https://community.neon.tech/). If you want to try out this flow on Neon, you can [sign up today](https://neon.com/) for free. No credit card required.

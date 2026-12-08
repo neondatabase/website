@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/cover.jpg
-  alt: null
+  alt: 'Police box style booth labeled Neon Backup Restore Box, evoking time travel, on a blue background'
 isFeatured: false
 seo:
   title: Announcing Point-in-Time Restore - Neon
@@ -31,17 +31,17 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/neon-backup-restore-1-1024x576-f839da8d.jpg)
+![Time machine booth labeled Neon Backup Restore Box, representing restoring a database to an earlier point in time](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/neon-backup-restore-1-1024x576-f839da8d.jpg)
 
 Neon’s [unique architecture](https://neon.com/blog/architecture-decisions-in-neon) separates storage and compute for Postgres. This enables us to provide features such as serverless and autoscaling for your Postgres instances. Another benefit of Neon’s architecture is that it enables us to retain the history of changes, including data [Data Definition (DDL)](https://www.postgresql.org/docs/current/ddl.html) changes, for all database branches. This enables Neon to provide instantaneous [point-in-time restore (PITR)](https://en.wikipedia.org/wiki/Point-in-time_recovery) operations.
 
 Point-In-Time Restore allows you to restore your database to its previous state if an operation you perform has unintended consequences. This feature gives you peace of mind and confidence in shipping your product with minimal risk of unintended consequences.
 
-We’re excited to announce that our powerful Branch Restore feature is now available in the [Neon Console](https://console.neon.tech/). Branch Restore enables you to [restore a branch from history](https://neon.com/docs/guides/branch-restore#how-to-use-branch-restore) with [time-travel assistance](https://neon.com/docs/guides/branch-restore#time-travel-assist).&nbsp; This streamlines the previously [manual process](https://neon.com/blog/point-in-time-recovery#restore-the-branch-to-a-previous-state-while-keeping-the-same-compute-endpoint) of performing a PITR operation.
+We’re excited to announce that our powerful Branch Restore feature is now available in the [Neon Console](https://console.neon.tech/). Branch Restore enables you to [restore a branch from history](https://neon.com/docs/postgres/backup-restore/branch-restore#how-to-use-branch-restore) with [time-travel assistance](https://neon.com/docs/postgres/backup-restore/branch-restore#time-travel-assist).&nbsp; This streamlines the previously [manual process](https://neon.com/blog/point-in-time-recovery#restore-the-branch-to-a-previous-state-while-keeping-the-same-compute-endpoint) of performing a PITR operation.
 
 ## Restore a Branch from History
 
-Neon projects support a configurable [retention value](https://neon.com/docs/introduction/point-in-time-restore#history-retention) that allows up to 30 days of history to be retained. Increasing the retention value will increase your project’s storage usage but provide greater flexibility when performing point-in-time restore operations.
+Neon projects support a configurable [retention value](https://neon.com/docs/introduction/branching#history-retention) that allows up to 30 days of history to be retained. Increasing the retention value will increase your project’s storage usage but provide greater flexibility when performing point-in-time restore operations.
 
 The new Branch Restore functionality can restore your database branch to a specific [log sequence number (LSN)](https://www.postgresql.org/docs/current/datatype-pg-lsn.html) from the [write-ahead log (WAL)](https://www.postgresql.org/docs/current/wal-internals.html) within your project’s configured history retention window. If you don’t have a specific LSN, you can select a timestamp instead, and Neon will determine the LSN associated with your chosen timestamp behind the scenes.&nbsp;&nbsp;
 
@@ -60,7 +60,7 @@ INSERT INTO playing_with_neon(name, value) SELECT LEFT(md5(i::TEXT), 10), random
 
 Confirm that the table contains 30 rows using the `SELECT count(*) from playing_with_neon;` query.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120645-1024x514-08cf0a4a.png)
+![Screenshot of the Neon SQL Editor: SELECT count(*) from playing_with_neon returns 30, with query history timestamps](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120645-1024x514-08cf0a4a.png)
 
 Navigate from the **SQL Editor** to the **Restore** screen in the Neon Console and:
 
@@ -71,7 +71,7 @@ Navigate from the **SQL Editor** to the **Restore** screen in the Neon Console a
 
 In the screenshot above, you can see that the second INSERT operation occurred at 12:06 PM. Setting the **Timestamp** field to 12:05 PM is sufficient to restore the database branch to the point before the second INSERT operation. You can specify second and millisecond accuracy if necessary. Before clicking **Next**, you can also use the **Time travel assist** feature to verify the data at your chosen timestamp.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120936-1024x516-44d99d29.png)
+![Screenshot of the Neon Console Restore page: main branch restored from history to Feb 20, 2024 12:05 PM](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120936-1024x516-44d99d29.png)
 
 The restore operation typically takes just a couple of seconds to complete. During this period, applications connected to the compute endpoint experience a brief loss of connectivity to the database. However, they can reconnect once the compute has restarted, similar to a cold start.
 
@@ -91,7 +91,7 @@ Select the **Restore** section in the Neon console, select the main branch from 
 
 Set the timestamp further in the past until the query returns the expected non-zero number of rows. At this point you’ve found the timestamp required to perform the Restore operation, so go ahead and click **Next** then proceed with the restoration.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120839-1024x517-25cc5084.png)
+![Screenshot of Time travel assist: count query on main at Feb 20, 2024 12:05 PM returns 20 rows before restoring](https://cdn.neonapi.io/public/images/pages/blog/announcing-point-in-time-restore/screenshot-2024-02-20-at-120839-1024x517-25cc5084.png)
 
 Return to the **SQL Editor** and issue a `SELECT * from playing_with_neon;` query against the main branch. A non-zero number of rows will be returned. This is because you successfully restored the branch to a point before the erroneous `DELETE` query was performed.
 
@@ -105,4 +105,4 @@ A backup and restore strategy that only utilizes pg_dump will result in a Recove
 
 ## Conclusion
 
-Neon’s PITR restore capability offers up to 30 days of retention with LSN-level granularity and takes just seconds to perform. This means your RPO and RTO can be minimized without implementing and maintaining complex backup infrastructure. Depending on your organization’s data retention strategy, you may still want to create occasional [backups of your Neon data using pg_dump](https://neon.com/docs/import/import-from-postgres#export-data-with-pgdump). If you’re looking for a Postgres database, [sign up and try Neon](https://neon.com/blog/python-django-and-neons-serverless-postgres#:~:text=sign%20up%20and%20try%20Neon) for free. Join us in our [Discord server](https://neon.com/discord) to share your experiences, suggestions, and challenges.
+Neon’s PITR restore capability offers up to 30 days of retention with LSN-level granularity and takes just seconds to perform. This means your RPO and RTO can be minimized without implementing and maintaining complex backup infrastructure. Depending on your organization’s data retention strategy, you may still want to create occasional [backups of your Neon data using pg_dump](https://neon.com/docs/import/migrate-from-postgres#export-data-with-pgdump). If you’re looking for a Postgres database, [sign up and try Neon](https://neon.com/blog/python-django-and-neons-serverless-postgres#:~:text=sign%20up%20and%20try%20Neon) for free. Join us in our [Discord server](https://neon.com/discord) to share your experiences, suggestions, and challenges.

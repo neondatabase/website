@@ -7,7 +7,7 @@ summary: >-
   options aligned with Databricks Support. Use this page to find which
   channels your plan includes and review the general support policy.
 enableTableOfContents: true
-updatedOn: '2026-11-27T09:55:26.458Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 ---
 
 This page covers Neon's support plans, channels, and policies. To share ideas or report a docs gap without opening a support request, see [Send feedback](/docs/introduction/feedback).
@@ -137,6 +137,7 @@ Some Neon limits are soft limits that protect your organization from runaway usa
 | Projects per organization                        | [Projects](/docs/introduction/plans#projects)                                                   |
 | Unarchived branches per project                  | [Unarchiving a branch](/docs/guides/branch-archiving#unarchiving-a-branch)                      |
 | AI Gateway tokens per minute and daily spend     | [AI Gateway usage limits](/docs/ai-gateway/prepaid-credits#usage-limits)                        |
+| Managed Better Auth MAU per project              | [Auth](/docs/introduction/plans#auth)                                                           |
 | Concurrently active computes                     | [Concurrently active compute limit](/docs/reference/glossary#concurrently-active-compute-limit) |
 | Private Networking configurations per AWS region | [Private networking limits](/docs/guides/neon-private-networking#private-networking-limits)     |
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/sub-10ms-postgres-queries-for-vercel-edge-functions/cover.jpg
-  alt: null
+  alt: 'Neon and Vercel logos on a black and white globe, connected by glowing yellow lines'
 isFeatured: false
 seo:
   title: Sub-10ms Postgres queries for Vercel Edge Functions - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/sub-10ms-postgres-queries-for-vercel-edge-functions/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/sub-10ms-postgres-queries-for-vercel-edge-functions/image-2-1024x576-9dbbd4b1.jpg)
+![Illustration of Neon and Vercel logos on a globe linked by lines, representing fast Postgres queries from the edge](https://cdn.neonapi.io/public/images/pages/blog/sub-10ms-postgres-queries-for-vercel-edge-functions/image-2-1024x576-9dbbd4b1.jpg)
 
 Today, we are thrilled to announce the release of our enhanced driver for your Postgres queries at the Edge.
 
@@ -44,7 +44,7 @@ With this release, developers can observe a 40% reduction in query latencies fro
 
 You can also check out [Vercel’s benchmark for Edge Functions](https://edge-data-latency.vercel.app/) to test the latencies.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/sub-10ms-postgres-queries-for-vercel-edge-functions/test-1024x924-bd83c18c.png)
+![Screenshot of Vercel's edge latency benchmark for the Neon serverless driver, with regional processing times around 8 to 16 ms](https://cdn.neonapi.io/public/images/pages/blog/sub-10ms-postgres-queries-for-vercel-edge-functions/test-1024x924-bd83c18c.png)
 
 ## Getting started with the driver
 

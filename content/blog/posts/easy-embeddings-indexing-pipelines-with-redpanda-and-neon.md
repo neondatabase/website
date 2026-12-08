@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/easy-embeddings-indexing-pipelines-with-redpanda-and-neon/cover.jpg
-  alt: null
+  alt: 'Redpanda logo node connected to a Neon logo node and other spheres on an orange background'
 isFeatured: false
 seo:
   title: Easy Embeddings Indexing Pipelines with Redpanda and Neon - Neon
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/easy-embeddings-indexing-pipelines-with-redpanda-and-neon/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/easy-embeddings-indexing-pipelines-with-redpanda-and-neon/neon-redpanda-header-a6b5e6e6.jpg)
+![Redpanda logo node connected to a Neon logo node and other spheres on an orange background](https://cdn.neonapi.io/public/images/pages/blog/easy-embeddings-indexing-pipelines-with-redpanda-and-neon/neon-redpanda-header-a6b5e6e6.jpg)
 
 Building high throughput, scalable embeddings indexing pipelines can be a daunting task, often requiring stitching together systems with code that needs to scale, handle failures and ensure delivery guarantees. However, with powerful tools like [Redpanda](https://redpanda.com) and Neon, this process can be significantly simplified.
 
@@ -49,7 +49,7 @@ Prerequisites:
 
 - [Latest version](https://github.com/redpanda-data/connect/releases) of Redpanda Connect
 - [Redpanda Serverless Cluster](https://www.redpanda.com/redpanda-cloud/serverless)
-- [Neon Postgres Database](https://neon.com/docs/get-started-with-neon/signing-up)
+- [Neon Postgres Database](https://neon.com/docs/get-started/signing-up)
 
 As a warm up, you can check out Neon’s blog post on [building a Retrieval-Augmented Generation (RAG) applications with Neon and pgvector](https://neon.com/blog/building-a-rag-application-with-llama-3-1-and-pgvector). In this post, we’ll demonstrate a way to create a high throughput, scalable embeddings indexing pipeline for RAG applications using [Redpanda Connect](https://docs.redpanda.com/redpanda-connect/about/).
 

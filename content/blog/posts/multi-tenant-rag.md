@@ -15,7 +15,7 @@ authors:
   - tony-holdstock-brown
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/cover.jpg'
-  alt: null
+  alt: 'Three databases connected to a central RAG Pipeline that serves three users'
 isFeatured: false
 seo:
   title: Multi-Tenant RAG With One Neon Project Per User - Neon
@@ -31,9 +31,9 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/social.png'
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/neon-multi-tenant-1-1024x576-5dd11a94.jpg)
+![Illustration of a RAG Pipeline cloud linking three databases to three users](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/neon-multi-tenant-1-1024x576-5dd11a94.jpg)
 
-<p><strong>A common SaaS pattern involves deploying a</strong> <a href="https://neon.com/blog/shared-application-environment">single application environment shared among all users</a> <strong>. However, RAG presents additional reliability and security challenges, relying heavily on user-provided information and unpredictable model APIs. This article covers a multi-tenant RAG pipeline example (</strong> <a href="https://github.com/inngest/multi-tenant-rag-example">available on GitHub</a> <strong>) that leverages Neon’s</strong> <a href="https://neon.tech/use-cases/database-per-tenant">database-per-user design</a> <strong>and the multi-tenancy features of the Inngest workflow engine.</strong></p>
+<p><strong>A common SaaS pattern involves deploying a</strong> <a href="https://neon.com/blog/shared-application-environment">single application environment shared among all users</a> <strong>. However, RAG presents additional reliability and security challenges, relying heavily on user-provided information and unpredictable model APIs. This article covers a multi-tenant RAG pipeline example (</strong> <a href="https://github.com/inngest/multi-tenant-rag-example">available on GitHub</a> <strong>) that leverages Neon’s</strong> <a href="https://neon.com/use-cases/database-per-tenant">database-per-user design</a> <strong>and the multi-tenancy features of the Inngest workflow engine.</strong></p>
 
 ## The Noisy Neighbor Problem: RAG Edition
 
@@ -60,11 +60,11 @@ This is where the concept of multi-tenancy, which consists of isolating the data
 
 Our example application is a CRM that enables users from different organizations to upload contact CSV files, which get enriched and embedded into a vector store, which is later used for semantic search:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/ad4nxckjttnz0axeaiuyzngwatlmfftrdxdy1rxl-ozczcu2trfbbzbmv8xapudcfvfcjuykq7msfs7f2ehexolktdmoo3p6llv7862uu0rhg2tywsgl4qmfzjwvhph7ziaq7abjrpekfxa2ykcth39rit32kg-a2f5c14b.png)
+![Screenshot of the demo CRM: a Workspace 1 search for HR in San Francisco returns enriched contact cards](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/ad4nxckjttnz0axeaiuyzngwatlmfftrdxdy1rxl-ozczcu2trfbbzbmv8xapudcfvfcjuykq7msfs7f2ehexolktdmoo3p6llv7862uu0rhg2tywsgl4qmfzjwvhph7ziaq7abjrpekfxa2ykcth39rit32kg-a2f5c14b.png)
 
 Each organization gets assigned a dedicated application and vector Neon database and benefits from guaranteed capacity by leveraging Inngest workflows:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/307-1024x968-d38a5427.jpg)
+![Diagram: Next.js API routes trigger an Inngest RAG workflow that saves contacts and embeddings to each workspace's Neon databases](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/307-1024x968-d38a5427.jpg)
 
 Let’s walk through its implementation.
 
@@ -76,7 +76,7 @@ Let’s first look at how our application isolates each workspace’s applicatio
 
 To provide complete data isolation and guaranteed database performance, our application leverages [Neon’s “database-per-user” design](https://neon.com/blog/multi-tenancy-and-database-per-user-design-in-postgres), where each organization gets a new Neon project containing a contacts and embeddings tables:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/214-1024x658-adcc0a20.jpg)
+![Diagram: a shared Neon project with a workspaces table, and per-workspace Neon projects with contacts and embeddings tables](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/214-1024x658-adcc0a20.jpg)
 
 For the sake of simplicity, our demo application [exposes a /api/setup endpoint](https://github.com/inngest/multi-tenant-rag-example/blob/main/src/app/api/setup/route.ts) that creates two workspaces to test the application using the Neon API.
 
@@ -119,7 +119,7 @@ async function seed() {
 
 In a real-world application, each workspace creation sets up the Neon project and creates the schema, [as covered in the db-per-tenant repository](https://github.com/neondatabase/db-per-tenant#:~:text=Code%20snippet%20example%20of%20provisioning%20a%20vector%20database). Creating a new workspace and its associated databases only takes a few seconds and can be easily integrated into a Next.js API route.
 
-Note that Neon’s [database-per-user design](https://neon.tech/use-cases/database-per-tenant) differs from regular isolated database architecture. By leveraging Neon projects, our end-users benefit from complete data isolation [without the usual associated cost](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) of duplicated architecture.
+Note that Neon’s [database-per-user design](https://neon.com/use-cases/database-per-tenant) differs from regular isolated database architecture. By leveraging Neon projects, our end-users benefit from complete data isolation [without the usual associated cost](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) of duplicated architecture.
 
 ### Querying multi-tenant databases
 
@@ -233,7 +233,7 @@ export const enrichContactWorkflow = inngest.createFunction(
 
 The `throttling` configuration assigns each workspace to its own capacity, matching the OpenAI and SERP rate limits:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/308-831x1024-8d86221d.jpg)
+![Diagram: uploads from each workspace go to a dedicated throttling queue before the Inngest workflow calls SerpApi and OpenAI](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/308-831x1024-8d86221d.jpg)
 
 <br />The same principles are later used to insert the embeddings into the vector store in batches of 100 documents. By using the `event.data.workspaceId`, each batch is guaranteed to contain documents from the same workspace:
 
@@ -280,6 +280,6 @@ Feel free to explore this article’s demo by [looking at the repository on Gith
 
 ---
 
-_[Neon](https://neon.tech/home) is a serverless Postgres platform that helps you build faster. We have a generous Free Plan – create your account [here](https://console.neon.tech/signup) (no credit card required). You can add the Inngest integration in [one click](https://neon.com/docs/guides/trigger-serverless-functions)._
+_[Neon](https://neon.com/) is a serverless Postgres platform that helps you build faster. We have a generous Free Plan – create your account [here](https://console.neon.tech/signup) (no credit card required). You can add the Inngest integration in [one click](https://neon.com/docs/guides/trigger-serverless-functions)._
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/image-1024x474-ab1a278d.png)
+![Inngest integrations page with the Neon card's Connect button: send events directly from changes in your Neon database](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/image-1024x474-ab1a278d.png)

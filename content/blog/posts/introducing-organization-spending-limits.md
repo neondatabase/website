@@ -15,7 +15,7 @@ authors:
   - jeff-christoffersen
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/cover.jpg
-  alt: null
+  alt: 'Introducing organization spending limits: a device showing 80% of monthly spend ($400 of $500) with Limit, Alert and Suspend dials'
 isFeatured: false
 seo:
   title: Introducing Organization Spending Limits - Neon
@@ -31,7 +31,7 @@ seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/neon-spend-limits-1-1024x538-e7164308.jpg)
+![Spending limit device showing 80% of the organization's monthly spend ($400 of $500), with Limit, Alert and Suspend dials](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/neon-spend-limits-1-1024x538-e7164308.jpg)
 
 Your team ships a new feature, traffic spikes, and autoscaling does its job. Great — until the bill arrives and it’s three times what anyone expected. By then it’s too late to do anything about it.
 
@@ -55,17 +55,17 @@ Setting up a spending limit takes about 30 seconds:
 4. Choose what happens when the limit is reached — **Send email alerts** is available now, with **Suspend projects** coming soon.
 5. Click **Enable**, and you’re done.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/image-d25a3f16.png)
+![Screenshot of the Neon Console: Enable spending limit dialog set to $75 with Send email alerts selected and Suspend projects coming soon](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/image-d25a3f16.png)
 
 Once enabled, your Billing page shows a progress bar with your current spend relative to the limit. Neon checks your organization’s spend every 15 minutes.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/image-1-1024x291-5476a354.png)
+![Screenshot of the Neon Console: Billing page progress bar showing $40.84 of a $75 spending limit reached](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/image-1-1024x291-5476a354.png)
 
 ## Approaching and exceeding the limit
 
 When your organization reaches 80% of its spending limit, org admins receive an email alert. A second alert fires at 100%. In addition, a banner appears across the Neon console so that everyone on the team has visibility — not just whoever set up the limit.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/image-2-1024x637-2b078ee2.png)
+![Screenshot of the Neon Console: an approaching limit banner at 91% of a $45 limit and a limit reached banner for a $30 limit](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/image-2-1024x637-2b078ee2.png)
 
 The banner includes a direct link to adjust your limit, so you can react immediately without navigating through the billing page.
 
@@ -85,4 +85,4 @@ This gives teams two levels of control: alerts for awareness, suspension for enf
 
 Spending limits are available today for all organizations on paid Neon plans. Head to your [Billing page](https://console.neon.tech/billing) to set one up.
 
-Have feedback or questions? Let us know in [Discord](https://neon.com/discord) or check the [spending limits documentation](https://neon.com/docs/introduction/billing) for more details.
+Have feedback or questions? Let us know in [Discord](https://neon.com/discord) or check the [spending limits documentation](https://neon.com/docs/introduction/monitor-usage) for more details.

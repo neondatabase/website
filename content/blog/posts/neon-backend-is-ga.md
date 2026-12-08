@@ -19,7 +19,7 @@ cover:
   alt: 'The Neon backend is GA'
 isFeatured: true
 seo:
-  title: 'The Neon backend is GA: a complete set of primitives so agents can build - Neon'
+  title: 'The Neon backend is GA: primitives so agents can build'
   description: 'The Neon backend is GA: Lakebase Postgres, Object Storage, Functions, Managed Better Auth, and AI Gateway, primitives coding agents can use to deploy apps.'
   keywords: []
   noindex: false

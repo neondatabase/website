@@ -21,9 +21,7 @@ cover:
   alt: Automate Partial Data Dumps with PostgreSQL and GitHub Actions
 isFeatured: false
 seo:
-  title: >-
-    Neon Twin: Automate Partial Data Dumps with Postgres and GitHub Actions -
-    Neon
+  title: 'Neon Twin: Partial Postgres Data Dumps with GitHub Actions'
   description: 'Build a Neon Twin: a nightly GitHub Action that uses pg_dump and psql to copy a subset of production Postgres data into Neon with foreign keys intact.'
   keywords: []
   noindex: false
@@ -121,7 +119,7 @@ Below is the `cron` schedule. It is written using [POSIX cron syntax](https://pu
 There are three environment variables, the first two will be securely stored as GitHub secrets:
 
 1. `PROD_DATABASE_URL`: The Postgres connection string for your production or staging database.
-2. `DEV_DATABASE_URL`: The Postgres connection string for your Neon database. If you don’t have a Neon account, [sign up here](https://console.neon.tech/signup) and follow our [getting started guide](https://neon.com/docs/get-started-with-neon/signing-up).
+2. `DEV_DATABASE_URL`: The Postgres connection string for your Neon database. If you don’t have a Neon account, [sign up here](https://console.neon.tech/signup) and follow our [getting started guide](https://neon.com/docs/get-started/signing-up).
 3. `PG_VERSION`: The Postgres version is to be installed in the Action environment. It should be compatible with both your production and Neon Twin databases.
 
 You’ll also need to add the values from steps 1 and 2 as GitHub repository secrets—I’ll cover that later.

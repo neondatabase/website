@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/cover.jpg
-  alt: null
+  alt: 'Space shuttle Discovery launching against a dark dotted background with teal and blue shapes'
 isFeatured: false
 seo:
-  title: 'Persistent Structures: Key to 2000x Speedup in Neon''s WAL Indexing - Neon'
+  title: 'Persistent Structures: 2000x Speedup in Neon''s WAL Indexing'
   description: 'How Neon''s pageserver finds WAL for historical page reads 70x to 2000x faster with a persistent binary search tree from the Rust rpds crate.'
   keywords: []
   noindex: false
@@ -49,7 +49,7 @@ To answer GetPage(key, LSN) queries, the storage system needs to reconstruct the
 
 Neon stores WAL and materialized pages in “delta” and “image” layers, respectively (see diagram). The black rectangles are image layers, which contain all the values for a given range of keys at a given time. The tall gray rectangles are delta layers, which only contain all the updates that happened inside a given rectangle in the key-LSN space. The red dots represent seven different historical read queries, and the arrows that extend down from them represent the search path to find the requested layer.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-18-1024x614-8cc88fd2.png)
+![Diagram: image and delta layers on a key vs LSN graph, with red arrows showing seven read queries searching down for layers](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-18-1024x614-8cc88fd2.png)
 
 If the first layer encountered is an image layer, we can simply read out the value for the given key from the image layer and return it. But if we hit a delta layer, we need to collect the updates it contains, and continue searching below until we hit an image layer. At that point, we have a tuple (Value, Vec&lt;Update&gt;), and we can use the Write-Ahead Log (WAL) redo process to reconstruct the requested data.
 
@@ -63,7 +63,7 @@ We can put all the layers in a Vec, and iterate over them until we find the righ
 
 An [R-Tree](https://en.wikipedia.org/wiki/R-tree) is a canonical data structure for querying rectangles. It sort of groups rectangles into bigger ones, allowing you to search faster, but it’s not ideal for what we want. It’s meant for point queries. It can quickly find the rectangle that **contains** the point by searching hierarchically and ruling out a large number of rectangles at a time. But what if the point is not contained in a rectangle? In this case, we want the first rectangle **below** the point. As shown in the diagram, all that grouping doesn’t help. We still need to traverse the tree all the way down in some cases, which means our worst case is O(N). This would be fine if it wasn’t so easy to trigger in practice. But it’s slow, and it is a shame for a database system dealing with disk, s3, network latency, etc., to struggle with in-memory search problems. This search should not even show up on our flame graphs.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-20-1024x651-fadbf311.png)
+![Diagram: layers on the key vs LSN graph grouped into overlapping red bounding boxes, as in a spatial tree, with one search path](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-20-1024x651-fadbf311.png)
 
 ## Failed attempt 3: Segment tree
 
@@ -80,13 +80,13 @@ This is also known as the “Range Maximum Problem”. Segment trees solve it qu
 
 First we recursively split the list in half, effectively organizing it into a binary tree, where the leafs are the elements. Inside each non-leaf node, we store the minimum value for all its children (see diagram). Now, to implement update, we change the value of the leaf and propagate the changes up the tree. To answer a query, we descend down from the root to find O(log N) nodes that cover our range, taking their minimum without descending all the way down.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-12-e399d38a.png)
+![Diagram: segment tree for range minimum query, with leaves 3, 9, 8, 10, 7, 4, 6, 5 and each parent storing its children's minimum](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-12-e399d38a.png)
 
 So, we saw how to materialize a divide-and-conquer solution into a segment tree for the Range Minimum Query problem. But how do we solve the Neon Layer Map search problem? It’s two dimensional!! Which way do we “divide” the problem? In general, what’s a good way to subdivide a 2D space for divide-and-conquer solutions?
 
 There’s a right way, but let’s first rule out the two most tempting ways to subdivide the space: split into four quadrants, or split in halffour different ways, as shown in the following diragrams, respectively:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-19-204b9f47.png)
+![Diagram: two ways to split a 2D space for divide and conquer, into four quadrants or into halves four different ways](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-19-204b9f47.png)
 
 The first approach doesn’t work because it doesn’t allow O(log N) querying (an exercise left for the reader). The second approach would require O(N^2) storage ([hint](https://www.geeksforgeeks.org/how-to-analyse-complexity-of-recurrence-relation/)), so we don’t even have time to construct it.
 
@@ -103,7 +103,7 @@ We were ready to bite the bullet and roll out our own balanced 2D segment tree w
 
 What are persistent (a.k.a. immutable) data structures? It’s an advanced technique, but very simple in retrospect: take any tree-based data structure, make it copy-on-write, and now you can query any past state of the data structure. See this diagram, for example:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-17-8b430596.png)
+![Diagram: persistent tree where inserting E copies nodes D, G and F into a new version that shares node B with the old version](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-17-8b430596.png)
 
 When we add the value E, we don’t mutate node F to add a child. Instead, we copy it and add a child to the copy. Then, we attach this new F node to a copy of it’s parent G, and attach that new G to a copy of the root, D. Now, we have two roots, and we can use the old root to query a past state, or use the new root to query the current state.
 
@@ -111,25 +111,25 @@ Why is this useful to us? Because if we have a tree-based data structure that ef
 
 So, let’s look at the latest-only problem (see diagram). Can we solve it efficiently with a tree-based data structure?
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-16-1024x614-0b01f2e9.png)
+![Diagram: latest-only queries on the key vs LSN graph, with red arrows dropping from the top to the first layer for each key](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-16-1024x614-0b01f2e9.png)
 
 Yes! We can precompute the answer for every single key, take all the points where the answer changes as we look from left to right, and store them in a BST (binary search tree). We call this BST the “Layer Coverage” for a given LSN. The following diagram shows the layer coverage for the latest LSN:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-21-1024x614-06c77887.png)
+![Diagram: red line tracing the layer coverage for the latest LSN, following the topmost layer across each key range](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-21-1024x614-06c77887.png)
 
 The layer coverage can be queried in O(log N) to answer latest-only queries. In Rust we can use the .range(..K).next_back() method (C++ programmers might be more familiar with the equivalent lower_bound() method).
 
 But to answer historical queries in O(log N), we need to upgrade this BST to a persistent BST, and correctly order the insertions to it. We need to build it starting from the bottom so that past versions of the tree correspond to different LSNs. Here’s a step-by-step visualization of the layer coverage, built from bottom to top. The red line shows the layer coverage after inserting the first 5 layers, in sorted order.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-13-1024x614-4a4e87eb.png)
+![Diagram: red line showing the layer coverage after inserting the first 5 layers from the bottom of the key vs LSN graph](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-13-1024x614-4a4e87eb.png)
 
 The green line shows the layer coverage after inserting 2 more layers. Remember, this is a copy-on-write data structure, so we still have the red layer coverage if we want to query that point in the past.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-14-1024x614-b8eea32a.png)
+![Diagram: green layer coverage line after inserting 2 more layers, drawn above the earlier red coverage line](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-14-1024x614-b8eea32a.png)
 
 And so on…
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-15-1024x614-f13f6fc6.png)
+![Diagram: red, green and blue layer coverage lines at increasing LSNs, each a saved version of the persistent tree](https://cdn.neonapi.io/public/images/pages/blog/persistent-structures-in-neons-wal-indexing/image-15-1024x614-f13f6fc6.png)
 
 At the end, we have a layer coverage for every single LSN. At first, it might seem like the construction and space cost is O(N^2), but it’s actually O(N \* log N), and here’s why:
 

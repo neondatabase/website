@@ -67,7 +67,7 @@ Following the same line of thinking — creating the best possible developer and
 
 I gave my coding agent:
 
-- the [Neon public API](https://neon.com/docs/reference/api-reference)
+- the [Neon public API](https://neon.com/docs/reference/api)
 - our [OpenAPI spec](https://neon.com/api_spec/release/v2.json)
 - the [TypeScript admin SDK](https://neon.com/docs/reference/typescript-sdk)
 - a few screenshots of the Neon console

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/image-5-1024x576-a1654fe9.png
-  alt: null
+  alt: 'Diagram: nine client to server round-trips for TCP, WebSocket, TLS and Postgres authentication before the first query result'
 isFeatured: false
 seo:
   title: Quicker serverless Postgres connections - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/image-5-1024x576-a1654fe9.png
 ---
 
-[Neon’s serverless driver](https://neon.com/blog/serverless-driver-for-postgres/) redirects the PostgreSQL TCP wire protocol over WebSockets. This makes ordinary, fully-functional PostgreSQL connections accessible from new environments — including serverless platforms like Cloudflare Workers and Vercel Edge Functions.
+[Neon’s serverless driver](https://neon.com/blog/serverless-driver-for-postgres) redirects the PostgreSQL TCP wire protocol over WebSockets. This makes ordinary, fully-functional PostgreSQL connections accessible from new environments — including serverless platforms like Cloudflare Workers and Vercel Edge Functions.
 
 A key feature of these environments is that state is not generally persisted from one request to the next. That means we can’t use standard client-side database connection pooling. Instead, we set up a new connection every time. And that makes the time taken to establish a new database connection particularly important.
 
@@ -51,7 +51,7 @@ In summary, it took us nine round-trips to get back our first query result. That
 
 This is just one more round-trip than we’d expect using ordinary Postgres over TCP: that’s the one devoted to establishing a WebSocket on top of the TCP connection.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/image-5-1024x576-a1654fe9.png)
+![Diagram: baseline connection needing nine round-trips (TCP, WebSocket, TLS 1.2, Postgres auth) before the first query result](https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/image-5-1024x576-a1654fe9.png)
 
 Nine round-trips feels like a lot. How bad it turns out to be depends mainly on how far our packets have to travel. A round-trip between nearby US states might take 10ms, say, giving a total network latency of around 90ms. A round-trip from Europe to the US west coast and back, on the other hand, could take upwards of 100ms. In that case, we could be waiting _a whole second_ or more for the first query result.
 
@@ -113,11 +113,11 @@ We can compare the round-trips required before and after pipelining in the Netwo
 
 **Original**
 
-![Original](https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/original-f78a219a.png)
+![Chrome DevTools WebSocket messages for the original driver: seven binary messages alternating up and down, one per round-trip](https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/original-f78a219a.png)
 
 **Pipelined**
 
-![Pipelined](https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/pipelined-53c72d8f.png)
+![Chrome DevTools WebSocket messages with pipelining: one 92 B outgoing message followed by three incoming replies](https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/pipelined-53c72d8f.png)
 
 Pipelining is activated when the driver’s `pipelineConnect` option is set to `”password”`. This is the default for Neon hosts, where we know password authentication will be offered, and it can be set manually for other hosts.
 
@@ -135,7 +135,7 @@ My colleagues quickly tracked the issue down to [Nagle’s algorithm](https://en
 
 The four remaining round-trips are as seen below.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/devdays-gm-quicker-2-1024x576-fdd64079.jpg)
+![Diagram: four round-trips remain, TCP, TLS 1.3, WebSocket, then pipelined login, password and query returning the first result](https://cdn.neonapi.io/public/images/pages/blog/quicker-serverless-postgres/devdays-gm-quicker-2-1024x576-fdd64079.jpg)
 
 ### What’s next?
 

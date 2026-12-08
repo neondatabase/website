@@ -9,7 +9,7 @@ summary: >-
   runs interactively by default; pass -y for the recommended setup with no prompts,
   or add flags such as --skill, MCP options, or --claimable for the custom setup.
 enableTableOfContents: true
-updatedOn: '2026-11-20T12:32:58.582Z'
+updatedOn: '2026-12-08T05:30:18.610Z'
 redirectFrom:
   - /docs/reference/cli-init
 ---
@@ -58,7 +58,7 @@ You can also make this choice with flags, which skips the prompt:
 - An MCP flag (`--mcp-auth`, `--mcp-config-location`, or `--mcp-project-scoped`) selects skills and MCP.
 - `--no-agent-setup` skips agent setup entirely.
 
-The plugin and the skills-plus-MCP option are mutually exclusive; `init` sets up one family per run. Installing skills needs Node.js 22.20 or newer.
+The plugin and the skills-plus-MCP option are mutually exclusive; `init` sets up one family per run. Installing skills needs Node.js 22.20 or newer, and the plugin and skills both need Git. Without Git, `init` still links the project and writes `neon.ts`, then exits with an error; [`neon mcp --oauth`](/docs/cli/mcp) configures the MCP server without Git.
 
 Recommended setup installs agent tooling globally for your detected agents, so it's available across projects. Custom setup can set up the current directory instead: pass `--mcp-config-location project` to write the MCP configuration locally. To control the scope yourself, run [`neon skills`](/docs/cli/skills) or [`neon plugins`](/docs/cli/plugins) directly.
 

@@ -76,11 +76,11 @@ Now you can test the performance of this database and generate metrics using the
 pgbench -c 95 -j 4 -P 30 -t 10000 $PG_URL
 ```
 
-Using the default 0.25 CU [compute size](https://neon.com/docs/manage/endpoints#compute-size-and-autoscaling-configuration) results in a lower number of transactions per second (TPS) versus 3 CU. You can see this clearly in the screenshot below. The cache hit rate increases dramatically after autoscaling is enabled and up to 12 GB of RAM becomes available to Postgres.
+Using the default 0.25 CU [compute size](https://neon.com/docs/manage/computes#compute-size-and-autoscaling-configuration) results in a lower number of transactions per second (TPS) versus 3 CU. You can see this clearly in the screenshot below. The cache hit rate increases dramatically after autoscaling is enabled and up to 12 GB of RAM becomes available to Postgres.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/monitoring-cache-hit-1024x579-398978bf.jpg)
+![Screenshot of the Neon Console Monitoring page: RAM, CPU, connections and a buffer cache hit rate rising after autoscaling](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/monitoring-cache-hit-1024x579-398978bf.jpg)
 
-Monitoring can help you identify potential performance issues, but the metrics can also help you understand your storage usage. The **Rows** metric tracks the inserts, updates, and deletes you’ve made. More changes mean a larger [history](https://neon.com/docs/reference/glossary#history), which means [increased storage usage](https://neon.com/docs/introduction/usage-metrics#storage-details) if you have a large history retention window configured.
+Monitoring can help you identify potential performance issues, but the metrics can also help you understand your storage usage. The **Rows** metric tracks the inserts, updates, and deletes you’ve made. More changes mean a larger [history](https://neon.com/docs/reference/glossary#history), which means [increased storage usage](https://neon.com/docs/introduction/plans#storage-details) if you have a large history retention window configured.
 
 ## Organizations
 
@@ -90,15 +90,15 @@ Today, we’re announcing our Organizations feature in Private Preview. An organ
 
 Take the following screenshot, for example. It looks like a regular Neon account that contains a single project, right?
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/orgs-personal-1024x575-448401e0.jpg)
+![Screenshot of the Neon Console: Projects page for a personal account with a single Personal Project](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/orgs-personal-1024x575-448401e0.jpg)
 
 Clicking the dropdown in the navigation bar reveals that this user is part of an organization, **Evan’s org**.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/orgs-selector-1024x580-557fb2e1.jpg)
+![Screenshot of the Neon Console: account dropdown listing the personal account and an organization named Evan's org](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/orgs-selector-1024x580-557fb2e1.jpg)
 
 Selecting the organization reveals that the user can access the two projects within the organization.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/org-two-projects-1024x577-85fb62f0.jpg)
+![Screenshot of the Neon Console: Evan's org Projects page listing Another Project and My Project](https://cdn.neonapi.io/public/images/pages/blog/announcing-monitoring-and-organizations/org-two-projects-1024x577-85fb62f0.jpg)
 
 Projects within an organization can be shared just like personal projects, so you can invite individuals to a project, even if it’s within an organization. If you’re keen to try out organizations, then you should get in touch with [customer-success@neon.tech](mailto:customer-success@neon.tech).
 

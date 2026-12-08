@@ -20,7 +20,7 @@ cover:
 isFeatured: true
 draft: false
 seo:
-  title: 'Debug your Postgres from the terminal: a tour of `neon inspect db` - Neon'
+  title: 'neon inspect db: debug your Postgres from the terminal'
   description: 'neon inspect db adds 14 read-only Postgres diagnostics to the Neon CLI: table bloat, unused indexes, locks, query outliers, vacuum stats, and LFC hit rate.'
   keywords: []
   noindex: false

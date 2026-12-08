@@ -153,7 +153,7 @@ For a retrieval pipeline, this makes it safe and easy to switch embedding models
 
 ## Try it
 
-Generate, store, and search embeddings in one Neon backend. If you're building with a coding agent, start by [setting it up with Neon](/docs/get-started/with-an-agent): one command installs the Neon CLI, agent skills, and MCP server.
+Generate, store, and search embeddings in one Neon backend. If you're building with a coding agent, start by [setting it up with Neon](/docs/ai/agent-setup): one command installs the Neon CLI, agent skills, and MCP server.
 
 ```bash
 npx neon@latest init

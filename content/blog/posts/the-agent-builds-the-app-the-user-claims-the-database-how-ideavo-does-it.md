@@ -21,14 +21,25 @@ cover:
   alt: Ideavo builds apps with Neon databases
 isFeatured: false
 seo:
-  title: 'The agent builds the app, the user claims the database: how Ideavo does it - Neon'
-  description: 'How AI app builder Ideavo has its agent create a Neon project per app through the Neon API, then lets users claim the database into their own Neon account.'
+  title: 'Ideavo: the agent builds the app, users claim the database'
+  description: 'Ideavo is a free AI app builder whose agent provisions a Neon database for each generated app through the Neon API, which users can claim later.'
   keywords: []
   noindex: false
   ogTitle: 'The agent builds the app, the user claims the database: how Ideavo does it - Neon'
   ogDescription: 'How AI app builder Ideavo has its agent create a Neon project per app through the Neon API, then lets users claim the database into their own Neon account.'
   image: https://cdn.neonapi.io/public/images/pages/blog/the-agent-builds-the-app-the-user-claims-the-database-how-ideavo-does-it/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Ideavo is a free AI app builder whose agent provisions a Neon database for each generated app through the Neon API, which users can claim later.
+
+- **Use case:** [Agents](/use-cases/ai-agents)
+- **Neon features:** Lakebase Postgres, Neon API, claimable databases
+- **From the story:**
+  - “We've provisioned thousands of databases and nobody on our team spends time managing them.”
+  - Each Ideavo project maps to exactly one Neon project, with one region and one default branch.
+  - The connection string stays the same, so the app keeps running against the same database through the transfer.
+</Admonition>
 
 <blockquote>
 <p>"Neon lets our agent create an isolated Postgres database for every user project over an API, and hand it to the user through a claim link. We've provisioned thousands of databases and nobody on our team spends time managing them"</p>
@@ -63,7 +74,7 @@ The team had already used Neon at an earlier startup, so they were already fans 
 <cite><a href="https://www.linkedin.com/in/i-m-sid/">Siddhant Choudhary</a>, Founder of Ideavo</cite>
 </blockquote>
 
-Neon fits because each of its [backend primitives](https://neon.com/blog/neon-backend-is-ga) is separate and built on a standard interface. Ideavo uses Lakebase Postgres, provisioning it through the [Neon API](https://neon.com/docs/reference/api-reference) - the team can adopt the other primitives in its codebase when they need them.
+Neon fits because each of its [backend primitives](https://neon.com/blog/neon-backend-is-ga) is separate and built on a standard interface. Ideavo uses Lakebase Postgres, provisioning it through the [Neon API](https://neon.com/docs/reference/api) - the team can adopt the other primitives in its codebase when they need them.
 
 ## Provisioning one database per project
 
