@@ -10,7 +10,8 @@ const DESCRIPTION =
 
 const Illustration = () => (
   <div className="w-full overflow-hidden" role="img" aria-label={DESCRIPTION}>
-    <div className="relative aspect-[672/251] w-full overflow-hidden bg-[#131415] sm:aspect-[21/11]">
+    {/* One scene at every size, scaled down as a whole, as in the /lakebase hero. */}
+    <div className="relative aspect-[672/251] w-full overflow-hidden bg-[#131415] sm:w-[110%] sm:max-w-none sm:translate-x-[-3.6%]">
       <AnimatedFactory />
     </div>
   </div>

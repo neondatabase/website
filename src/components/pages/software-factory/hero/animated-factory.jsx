@@ -11,37 +11,21 @@ import { cn } from 'utils/cn';
 // It uses the look of the hero diagrams on /lakebase, /functions and /object-storage:
 // black boxes with a thin border, a dashed frame, mono labels, small colored tags, and
 // one light box for the part the page is about.
+// The same scene at every size, like the /lakebase hero: it only scales down.
 // `hiddenX` is the slot behind the orchestrator; cards sit one `pitch` to each side of it.
-// The compact stage matches the `sm:aspect-[21/11]` box in illustration.jsx.
-const STAGES = {
-  wide: {
-    width: 1344,
-    height: 502,
-    frame: { x: 490, y: 68, width: 364, height: 367 },
-    orchestrator: { x: 516, y: 148, width: 312 },
-    cardCenterY: 251,
-    requestWidth: 312,
-    pullRequestWidth: 312,
-    pullRequestHeight: 204,
-    hiddenX: 516,
-    pitch: 396,
-    cursorX: 204,
-  },
-  compact: {
-    width: 840,
-    height: 440,
-    frame: { x: 274, y: 36, width: 292, height: 367 },
-    orchestrator: { x: 292, y: 116, width: 256 },
-    cardCenterY: 219,
-    requestWidth: 256,
-    pullRequestWidth: 256,
-    pullRequestHeight: 204,
-    hiddenX: 292,
-    pitch: 286,
-    cursorX: 70,
-  },
+const STAGE = {
+  width: 1344,
+  height: 502,
+  frame: { x: 490, y: 68, width: 364, height: 367 },
+  orchestrator: { x: 516, y: 148, width: 312 },
+  cardCenterY: 251,
+  requestWidth: 312,
+  pullRequestWidth: 312,
+  pullRequestHeight: 204,
+  hiddenX: 516,
+  pitch: 396,
+  cursorX: 69,
 };
-const COMPACT_QUERY = '(max-width: 639px)';
 
 const CYCLES = [
   {
@@ -55,6 +39,7 @@ const CYCLES = [
       removed: '−4',
     },
     engineer: 'Alex',
+    color: '#6189FE',
   },
   {
     sender: 'Priya',
@@ -67,6 +52,7 @@ const CYCLES = [
       removed: '−5',
     },
     engineer: 'Kai',
+    color: '#B5AAEA',
   },
   {
     sender: 'Tara',
@@ -79,22 +65,49 @@ const CYCLES = [
       removed: '−2',
     },
     engineer: 'Emi',
+    color: '#FDC9E5',
   },
 ];
 const getCycle = (index) => CYCLES[((index % CYCLES.length) + CYCLES.length) % CYCLES.length];
 
-// One cycle, as steps. Each value is how long the step lasts, in ms.
-//  0      the cards move one slot
-//  1-4    the orchestrator works through its four stages
-//  5      all stages checked
-//  6      the badge turns to "done"
-//  7      the cursor moves to the button
-//  8-11   the name tag types "LGTM"
-//  12     the button is pressed
-//  13     the pull request is approved
-const STEP_DURATIONS = [450, 150, 150, 150, 150, 150, 250, 500, 90, 90, 90, 250, 180, 750];
+// One cycle, as steps, timed frame by frame from the motion designer's reference video
+// (60 fps, one cycle is 208 frames). `STEP` names the step each part starts at, and
+// `STEP_DURATIONS` is how long each step lasts, in ms.
+const STEP = {
+  MOVE: 0, // the belt starts moving; the cursor still shows the last review
+  NAME: 1, // the name tag switches to the next engineer
+  RETURN: 2, // the cursor drops back to its resting spot
+  BUILD: 3, // the orchestrator works through its four stages (steps 3-6)
+  CHECKED: 7, // all stages checked
+  DONE: 8, // the badge turns to "done"
+  CLEAR: 9, // the name tag empties, ready to type
+  TYPE: 10, // the name tag types "LGTM" (steps 10-13)
+  REACH: 14, // the cursor moves to the button
+  HOVER: 15, // the button lights up as the cursor arrives
+  PRESS: 16, // the cursor and its tag shrink a little: the click
+  RELEASE: 17, // they spring back and a ring spreads from the tip of the cursor
+  APPROVED: 18, // the pull request is approved
+};
+const STEP_DURATIONS = [
+  133, 134, 533, 150, 150, 150, 150, 150, 400, 117, 133, 133, 134, 100, 117, 166, 67, 100, 450,
+];
 const LAST_STEP = STEP_DURATIONS.length - 1;
-const MOVE_TRANSITION = 'duration-[450ms] ease-[cubic-bezier(0.65,0,0.35,1)]';
+const STAGE_COUNT = 4;
+// The progress bar fills at a steady rate for as long as the orchestrator builds.
+const BUILD_MS = 717;
+const RIPPLE_MS = 267;
+// The belt eases in slowly, moves fast through the middle and settles for a long time.
+const MOVE_TRANSITION = 'duration-[983ms] ease-[cubic-bezier(0.6,0,0.2,1)]';
+const CURSOR_DOWN_TRANSITION = 'duration-[233ms] ease-[cubic-bezier(0.3,0,0.3,1)]';
+const CURSOR_UP_TRANSITION = 'duration-[233ms] ease-[cubic-bezier(0.4,0.05,0.2,1)]';
+// The click squeezes the cursor and its tag towards the tip, fast, and lets go slower.
+const PRESS_TRANSITION = 'duration-[67ms] ease-out';
+const UNPRESS_TRANSITION = 'duration-[167ms] ease-out';
+const PRESS_SCALE = 0.93;
+// When the name tag changes what it says, its box glides to the new width, the color crosses over to the next engineer's, and the new
+// text fades in halfway through.
+const TAG_MS = 117;
+const TAG_TRANSITION = 'duration-[117ms] ease-[cubic-bezier(0.4,0,0.4,1)]';
 const REVIEW = 'LGTM';
 
 const getStages = (build) => [
@@ -166,7 +179,7 @@ RequestCard.propTypes = {
   request: PropTypes.string.isRequired,
 };
 
-const PullRequestCard = ({ title, number, added, removed, height, isPressed, isApproved }) => (
+const PullRequestCard = ({ title, number, added, removed, height, isHovered, isApproved }) => (
   <div className={cn(BOX, 'flex flex-col px-5 pt-4.5 pb-5')} style={{ height }}>
     <div className="flex gap-x-2">
       <PullRequestIcon />
@@ -181,7 +194,7 @@ const PullRequestCard = ({ title, number, added, removed, height, isPressed, isA
       <span
         className={cn(
           TAG,
-          'ml-auto transition-colors duration-200',
+          'ml-auto transition-colors duration-[133ms] ease-linear',
           isApproved ? 'bg-[#34D59A]/14 text-[#34D59A]' : 'bg-gray-new-15 text-gray-new-60'
         )}
       >
@@ -194,9 +207,9 @@ const PullRequestCard = ({ title, number, added, removed, height, isPressed, isA
     </div>
     <div
       className={cn(
-        'mt-auto flex h-10 items-center justify-center gap-x-1 border text-base leading-none font-medium tracking-extra-tight transition-[background-color,border-color,color,transform] duration-150',
+        'mt-auto flex h-10 items-center justify-center gap-x-1 border text-base leading-none font-medium tracking-extra-tight transition-[background-color,border-color,color,transform] duration-[133ms] ease-linear',
         isApproved ? 'border-white bg-white text-black-pure' : 'border-[#979797] text-white',
-        isPressed && 'scale-[0.97] bg-gray-new-15'
+        isHovered && !isApproved && 'border-[#34D59A] bg-[#34D59A]/10'
       )}
     >
       {isApproved ? (
@@ -217,62 +230,75 @@ PullRequestCard.propTypes = {
   added: PropTypes.string.isRequired,
   removed: PropTypes.string.isRequired,
   height: PropTypes.number.isRequired,
-  isPressed: PropTypes.bool.isRequired,
+  isHovered: PropTypes.bool.isRequired,
   isApproved: PropTypes.bool.isRequired,
 };
 
 // The one light box in the scene, like the Functions box in the /functions hero.
-const Orchestrator = ({ build, isBuilding, checkedCount, activeIndex }) => (
-  <div className="relative bg-[#E4F1EB] pt-4.5 pb-5 text-black-pure">
-    <div className="flex items-center justify-between px-5">
-      <span className="text-xl leading-none font-medium tracking-extra-tight">Orchestrator</span>
-      <span
-        className={cn(
-          TAG,
-          'text-xs font-medium transition-colors duration-300',
-          isBuilding ? 'bg-[#F99D51]/30 text-[#E86B03]' : 'bg-[#39A57D]/30 text-[#39A57D]'
-        )}
-      >
-        {isBuilding ? 'building' : 'done'}
-      </span>
-    </div>
-    <ul className="mt-3">
-      {getStages(build).map((stage, index) => {
-        const isChecked = index < checkedCount;
-        const isActive = index === activeIndex;
+const Orchestrator = ({ build, isBuilding, checkedCount, activeIndex }) => {
+  const barRef = useRef(null);
 
-        return (
-          <li
-            className={cn(
-              'flex h-9 items-center gap-x-3 px-5 text-base leading-none tracking-extra-tight transition-colors duration-100',
-              isActive && 'bg-black-pure/8',
-              isChecked || isActive ? 'text-black-pure' : 'text-black-pure/40'
-            )}
-            key={stage}
-          >
-            <span
+  // The bar is full at rest. When a build starts it runs from empty to full once.
+  useEffect(() => {
+    if (!isBuilding) return undefined;
+
+    const animation = barRef.current.animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: BUILD_MS, easing: 'linear' }
+    );
+
+    return () => animation.cancel();
+  }, [isBuilding]);
+
+  return (
+    <div className="relative bg-[#E4F1EB] pt-4.5 pb-5 text-black-pure">
+      <div className="flex items-center justify-between px-5">
+        <span className="text-xl leading-none font-medium tracking-extra-tight">Orchestrator</span>
+        <span
+          className={cn(
+            TAG,
+            'text-xs font-medium transition-colors duration-100',
+            isBuilding ? 'bg-[#F99D51]/30 text-[#E86B03]' : 'bg-[#39A57D]/30 text-[#39A57D]'
+          )}
+        >
+          {isBuilding ? 'building' : 'done'}
+        </span>
+      </div>
+      <ul className="mt-3">
+        {getStages(build).map((stage, index) => {
+          const isChecked = index < checkedCount;
+          const isActive = index === activeIndex;
+
+          return (
+            <li
               className={cn(
-                'flex size-4 shrink-0 items-center justify-center border transition-colors duration-100',
-                isChecked ? 'border-black-pure bg-black-pure' : 'border-black-pure/40',
-                isActive && 'border-black-pure'
+                'flex h-8 items-center gap-x-3 px-5 text-base leading-none tracking-extra-tight transition-colors duration-100',
+                isActive && 'bg-black-pure/8',
+                isChecked || isActive ? 'text-black-pure' : 'text-black-pure/40'
               )}
+              key={stage}
             >
-              {isChecked && <CheckIcon className="size-3 text-[#E4F1EB]" />}
-              {isActive && <span className="size-1.5 bg-black-pure" />}
-            </span>
-            {stage}
-          </li>
-        );
-      })}
-    </ul>
-    <div className="mx-5 mt-3 h-0.5 bg-black-pure/15">
-      <div
-        className="h-full origin-left bg-black-pure transition-transform duration-200 ease-out"
-        style={{ transform: `scaleX(${isBuilding ? (checkedCount + 0.5) / 4.5 : 1})` }}
-      />
+              <span
+                className={cn(
+                  'flex size-4 shrink-0 items-center justify-center border transition-colors duration-100',
+                  isChecked ? 'border-black-pure bg-black-pure' : 'border-black-pure/40',
+                  isActive && 'border-black-pure'
+                )}
+              >
+                {isChecked && <CheckIcon className="size-3 text-[#E4F1EB]" />}
+                {isActive && <span className="size-1.5 bg-black-pure" />}
+              </span>
+              {stage}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mx-5 mt-3 h-0.5 bg-black-pure/15">
+        <div className="h-full origin-left bg-black-pure" ref={barRef} />
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 Orchestrator.propTypes = {
   build: PropTypes.string.isRequired,
@@ -286,27 +312,22 @@ const AnimatedFactory = () => {
   const boxRef = useRef(null);
   const [inViewRef, isInView] = useInView({ threshold: 0.2 });
   const [isTabVisible, setIsTabVisible] = useState(true);
+  const rippleRef = useRef(null);
+  const tagTextRef = useRef(null);
+  const [tagSize, setTagSize] = useState(null);
   const [layout, setLayout] = useState(null);
-  const [{ cycle, step }, setProgress] = useState({ cycle: 0, step: 1 });
+  const [{ cycle, step }, setProgress] = useState({ cycle: 0, step: STEP.BUILD });
 
   useLayoutEffect(() => {
     const box = boxRef.current;
-    const query = window.matchMedia(COMPACT_QUERY);
 
-    const measure = () => {
-      const stage = query.matches ? STAGES.compact : STAGES.wide;
-      setLayout({ stage, scale: box.clientWidth / stage.width });
-    };
+    const measure = () => setLayout({ stage: STAGE, scale: box.clientWidth / STAGE.width });
 
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(box);
-    query.addEventListener('change', measure);
 
-    return () => {
-      observer.disconnect();
-      query.removeEventListener('change', measure);
-    };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -334,25 +355,64 @@ const AnimatedFactory = () => {
     return () => clearTimeout(timeout);
   }, [isPlaying, cycle, step]);
 
+  useEffect(() => {
+    if (step !== STEP.RELEASE || prefersReducedMotion) return undefined;
+
+    const animation = rippleRef.current.animate(
+      [
+        { transform: 'scale(0.35)', opacity: 0.9 },
+        { transform: 'scale(0.9)', opacity: 0.8, offset: 0.6 },
+        { transform: 'scale(1)', opacity: 0 },
+      ],
+      { duration: RIPPLE_MS, easing: 'cubic-bezier(0.2, 0.6, 0.35, 1)' }
+    );
+
+    return () => animation.cancel();
+  }, [cycle, step, prefersReducedMotion]);
+
   // Reduced motion shows the end of the last cycle: every stage checked, pull request approved.
   const shownCycle = prefersReducedMotion ? CYCLES.length - 1 : cycle;
   const shownStep = prefersReducedMotion ? LAST_STEP : step;
-  const isMoving = shownStep === 0;
-  // While the belt moves, the orchestrator and the cursor still show the previous request.
-  const settledCycle = isMoving ? shownCycle - 1 : shownCycle;
-  const isBuilding = shownStep >= 1 && shownStep <= 5;
-  const checkedCount = isBuilding ? shownStep - 1 : 4;
-  const activeIndex = shownStep >= 1 && shownStep <= 4 ? shownStep - 1 : -1;
-  const isAtButton = shownStep >= 7 || isMoving;
-  const typedCount = Math.min(Math.max(shownStep - 7, 0), REVIEW.length);
-  const { engineer } = getCycle(settledCycle);
+  // Until the new build starts, the orchestrator still shows the previous request, done.
+  const buildCycle = shownStep < STEP.BUILD ? shownCycle - 1 : shownCycle;
+  const isBuilding = shownStep >= STEP.BUILD && shownStep < STEP.DONE;
+  const checkedCount = isBuilding ? Math.min(shownStep - STEP.BUILD, STAGE_COUNT) : STAGE_COUNT;
+  const activeIndex = isBuilding && shownStep < STEP.CHECKED ? shownStep - STEP.BUILD : -1;
+  // The belt carries the approved pull request away from under the cursor, which stays at
+  // the button for a moment before it drops back.
+  const isAtButton = shownStep >= STEP.REACH || shownStep < STEP.RETURN;
+  const isReviewing = shownStep >= STEP.CLEAR || shownStep < STEP.NAME;
+  const typedCount =
+    shownStep < STEP.NAME ? REVIEW.length : Math.min(shownStep - STEP.CLEAR, REVIEW.length);
+  const hasCaret = shownStep >= STEP.CLEAR && shownStep < STEP.HOVER;
+  const isClicking = shownStep === STEP.PRESS;
+  const { engineer } = getCycle(shownCycle);
+  // The review at the start of a cycle still belongs to the previous engineer.
+  const { color } = getCycle(shownStep < STEP.NAME ? shownCycle - 1 : shownCycle);
+  const tagText = isReviewing ? 'review' : engineer;
+
+  useLayoutEffect(() => {
+    const text = tagTextRef.current;
+    if (!text) return undefined;
+
+    setTagSize({ width: text.offsetWidth, height: text.offsetHeight });
+    if (prefersReducedMotion) return undefined;
+
+    const animation = text.animate([{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }], {
+      duration: TAG_MS,
+      easing: 'linear',
+    });
+
+    return () => animation.cancel();
+  }, [tagText, layout, prefersReducedMotion]);
 
   const stage = layout?.stage;
   const pullRequestX = stage ? stage.hiddenX + stage.pitch : 0;
   const pullRequestBottom = stage ? stage.cardCenterY + stage.pullRequestHeight / 2 : 0;
   const cursorX = stage ? pullRequestX + stage.cursorX : 0;
-  // The button is 40px tall and sits 20px above the bottom of the card.
-  const cursorY = isAtButton ? pullRequestBottom - 33 : pullRequestBottom + 17;
+  // `cursorY` is the tip of the cursor. The button is 40px tall and sits 20px above the
+  // bottom of the card: the tip stops just inside its bottom edge.
+  const cursorY = isAtButton ? pullRequestBottom - 24 : pullRequestBottom + 18;
   // A card waiting to enter, or one that has left, sits just outside the scene.
   const getSlotX = (slot, width) => {
     if (slot < -1) return -width;
@@ -431,8 +491,10 @@ const AnimatedFactory = () => {
                 <PullRequestCard
                   {...getCycle(index).pullRequest}
                   height={stage.pullRequestHeight}
-                  isPressed={index === shownCycle && shownStep === 12}
-                  isApproved={index < shownCycle || (index === shownCycle && shownStep >= 13)}
+                  isHovered={index === shownCycle && shownStep >= STEP.HOVER}
+                  isApproved={
+                    index < shownCycle || (index === shownCycle && shownStep >= STEP.APPROVED)
+                  }
                 />
               </div>
             );
@@ -447,7 +509,7 @@ const AnimatedFactory = () => {
             }}
           >
             <Orchestrator
-              build={getCycle(settledCycle).build}
+              build={getCycle(buildCycle).build}
               isBuilding={isBuilding}
               checkedCount={checkedCount}
               activeIndex={activeIndex}
@@ -457,37 +519,74 @@ const AnimatedFactory = () => {
           {/* Engineer's cursor and name tag */}
           <div
             className={cn(
-              'absolute top-0 left-0',
-              isMoving ? 'opacity-0 duration-150' : 'opacity-100 duration-200',
-              // The move to the button is the only one that glides. Back at the start of a
-              // cycle the cursor fades in at its resting spot.
-              shownStep >= 7
-                ? 'transition-[transform,opacity] duration-[450ms] ease-[cubic-bezier(0.33,1,0.68,1)]'
-                : 'transition-opacity'
+              'absolute top-0 left-0 transition-transform',
+              isAtButton ? CURSOR_UP_TRANSITION : CURSOR_DOWN_TRANSITION
             )}
             style={{ transform: `translate(${cursorX}px, ${cursorY}px)` }}
           >
-            <svg className="size-[18px]" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M4 2.5 9.2 20l2.9-6.6 6.9-2.2L4 2.5Z"
-                fill="#34D59A"
-                stroke="#0C0D0D"
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className="absolute top-5 left-5 flex h-6 items-center bg-[#34D59A] px-2 font-mono text-sm leading-none font-medium whitespace-nowrap text-[#0C0D0D]">
-              {typedCount === 0 && !isMoving ? (
-                <>{engineer}&nbsp;· engineer</>
-              ) : (
-                <>
-                  {isMoving ? REVIEW : REVIEW.slice(0, typedCount)}
-                  {!isMoving && typedCount < REVIEW.length && (
-                    <span className="ml-px opacity-60">|</span>
-                  )}
-                </>
+            {/* The click: a ring that spreads from the tip of the cursor */}
+            <span
+              className="absolute -top-[30px] -left-[30px] size-[60px] rounded-full border-[1.5px] opacity-0"
+              style={{ borderColor: color }}
+              ref={rippleRef}
+            />
+            <div
+              className={cn(
+                'origin-top-left transition-transform',
+                isClicking ? PRESS_TRANSITION : UNPRESS_TRANSITION
               )}
-            </span>
+              style={{ transform: `scale(${isClicking ? PRESS_SCALE : 1})` }}
+            >
+              {/* A classic arrow with a tail; its tip is at the origin */}
+              <svg
+                className="absolute -top-[1.5px] -left-[1.5px] h-[30px] w-5"
+                viewBox="0 0 20 30"
+                fill="none"
+              >
+                <path
+                  d="M1.5 1.5v24l6.7-7 4.5 9.9 2.9-1.3-4.2-9.9h7.4L1.5 1.5Z"
+                  className={cn('transition-[fill]', TAG_TRANSITION)}
+                  fill={color}
+                  stroke="#0C0D0D"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span
+                className={cn(
+                  'absolute top-[31px] left-4 flex items-center overflow-hidden leading-none whitespace-nowrap text-[#0C0D0D] ring-[1.5px] ring-[#0C0D0D] transition-[width,height,background-color]',
+                  TAG_TRANSITION
+                )}
+                style={{
+                  backgroundColor: color,
+                  width: tagSize?.width,
+                  height: tagSize?.height,
+                }}
+              >
+                {isReviewing ? (
+                  <span
+                    className="relative flex h-7 shrink-0 items-center px-3 text-sm font-semibold tracking-extra-tight"
+                    ref={tagTextRef}
+                  >
+                    {/* The box keeps the width of the whole word while it is typed; the
+                        caret sits in the padding after it. */}
+                    <span className="invisible">{REVIEW}</span>
+                    <span className="absolute inset-y-0 left-3 flex items-center">
+                      {REVIEW.slice(0, typedCount)}
+                      {hasCaret && <span className="ml-0.5 h-[1.05em] w-px bg-current" />}
+                    </span>
+                  </span>
+                ) : (
+                  <span
+                    className="flex h-7 shrink-0 items-center px-3 text-sm tracking-extra-tight"
+                    ref={tagTextRef}
+                  >
+                    <span className="font-semibold">{engineer}</span>
+                    <span className="font-medium opacity-55">&nbsp;· engineer</span>
+                  </span>
+                )}
+              </span>
+            </div>
           </div>
         </div>
       )}

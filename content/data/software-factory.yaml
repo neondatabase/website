@@ -11,7 +11,7 @@
 #
 # Text fields are plain text. Only `faq.items[].answer` accepts HTML (<p>, <a>, <code>, <ul>).
 
-updatedOn: '2026-12-07'
+updatedOn: '2026-12-09'
 
 hero:
   label: Software factory
@@ -19,17 +19,12 @@ hero:
   # The first paragraph answers "what is a software factory". Keep it self-contained:
   # assistants quote it without the rest of the page.
   definition: >-
-    A software factory is an agent pipeline that takes requests through fixed stages (plan, build,
-    verify, ship) and turns each one into a pull request for an engineer to review.
+    A software factory is an agent pipeline that takes requests through fixed stages and turns each
+    one into a pull request for an engineer to review.
   # Only in the Markdown copy, after the definition.
   description: >-
     Neon has every piece a software factory needs. We know because we run our own factories this
     way, and they ship pull requests to our docs, CLI, SDKs, and storage layer.
-  # Phrases from `definition` shown in white; the rest of the text is gray.
-  # Each phrase must match the text exactly.
-  highlights:
-    - A software factory is an agent pipeline
-    - turns each one into a pull request
   primaryAction:
     label: Start from the template
     url: /functions/templates/software-factory
@@ -39,7 +34,6 @@ hero:
     url: '#factories-we-run'
 
 keyFacts:
-  label: Key facts
   title: What Neon provides.
   # Shown in gray after the title, as the second half of the heading.
   highlightedTitle: State, the loop, model routing, and read-only access for agents.
@@ -52,14 +46,14 @@ keyFacts:
       role: The loop
       description: A function on a cron trigger runs the tick that moves every request forward.
       url: /docs/compute/functions/triggers/schedule
+    - product: Neon MCP Server
+      role: Read-only access
+      description: Connects your agents to Neon, with read-only access for the ones that plan.
+      url: /docs/ai/neon-mcp-server#read-only-mode
     - product: Neon AI Gateway
       role: Models and cost
       description: Routes every model call through one API and reports what each request costs.
       url: /docs/ai-gateway/overview
-    - product: Neon MCP Server
-      role: Read-only access
-      description: Lets planning agents read the schema and query data, with no way to write.
-      url: /docs/ai/neon-mcp-server#read-only-mode
 
 needs:
   label: Database requirements
@@ -70,57 +64,63 @@ needs:
   description: >-
     Agents are good at the work inside a stage. The hard part is the database: every request needs
     real data to work on, and none of them can touch production.
-  link:
-    label: Why Neon
-    url: /docs/get-started/why-neon
-  # `icon` is a key of ICONS in the needs component. It isn't in the Markdown copy.
-  items:
-    - need: A production copy per request
-      icon: branch
-      feature: Branch per request
-      description: Once a plan is approved, the orchestrator branches production for that request.
-      url: /docs/introduction/branching
-    - need: Abandoned work that cleans itself up
-      icon: expiration
-      feature: Branch expiration
-      description: Each branch expires after a set time, so a stalled request leaves nothing behind.
-      url: /docs/guides/branch-expiration
-    - need: A way back from a failed step
-      icon: restore
-      feature: Branch restore
-      description: If a migration fails, the orchestrator restores the branch to the moment before it.
-      url: /docs/postgres/backup-restore/branch-restore
-    - need: Database changes a reviewer can read
-      icon: schemaDiff
-      feature: Schema diff
-      description: The orchestrator posts a schema diff against production next to the code diff.
-      url: /docs/guides/schema-diff
-    - need: No compute charges when idle
-      icon: scaleToZero
-      feature: Scale to zero
-      description: With scale to zero, an idle branch's compute suspends and its charges pause.
-      url: /docs/introduction/scale-to-zero
-    - need: Planning agents that can't write
-      icon: readOnly
-      feature: Read-only MCP
-      description: Planning agents reach the database through the Neon MCP Server in read-only mode.
-      url: /docs/ai/neon-mcp-server#read-only-mode
-    - need: The model cost of every request
-      icon: aiGateway
-      feature: AI Gateway cost per request
-      description: Agents call models with a credential tied to the branch, so usage is per request.
-      url: /docs/ai-gateway/overview
-    - need: Every step driven from code
-      icon: api
-      feature: Neon API
-      description: The orchestrator creates, restores, and deletes every branch through the Neon API.
-      url: /docs/reference/api
+  # Four columns on the page, one per group, in this order. `icon` is a key of ICONS in
+  # the needs component; it isn't in the Markdown copy.
+  groups:
+    - title: Isolation
+      items:
+        - need: A production copy per request
+          icon: branch
+          feature: Branch per request
+          description: Once a plan is approved, the orchestrator branches production for that request.
+          url: /docs/introduction/branching
+        - need: Abandoned work that cleans itself up
+          icon: expiration
+          feature: Branch expiration
+          description: Each branch expires after a set time, so a stalled request leaves nothing behind.
+          url: /docs/guides/branch-expiration
+    - title: Safety
+      items:
+        - need: A way back from a failed step
+          icon: restore
+          feature: Branch restore
+          description: If a migration fails, the orchestrator restores the branch to before it.
+          url: /docs/postgres/backup-restore/branch-restore
+        - need: Planning agents that can't write
+          icon: readOnly
+          feature: Read-only MCP
+          description: Planning agents query the database through the read-only Neon MCP Server.
+          url: /docs/ai/neon-mcp-server#read-only-mode
+    - title: Review and control
+      items:
+        - need: Database changes a reviewer can read
+          icon: schemaDiff
+          feature: Schema diff
+          description: The orchestrator posts a schema diff against production next to the code diff.
+          url: /docs/guides/schema-diff
+        - need: Every step driven from code
+          icon: api
+          feature: Neon API
+          description: The orchestrator creates, restores, and deletes branches with the Neon API.
+          url: /docs/reference/api
+    - title: Cost
+      items:
+        - need: No compute charges when idle
+          icon: scaleToZero
+          feature: Scale to zero
+          description: With scale to zero, an idle branch's compute suspends and its charges pause.
+          url: /docs/introduction/scale-to-zero
+        - need: The model cost of every request
+          icon: aiGateway
+          feature: AI Gateway cost per request
+          description: Agents call models with a credential tied to the branch, so usage is per request.
+          url: /docs/ai-gateway/overview
 
 build:
   label: Build yours
   title: Three ways to start.
   # Shown in gray after the title, as the second half of the heading.
-  highlightedTitle: Scaffold the template, install the skills, or hand your agent the prompt.
+  highlightedTitle: Scaffold the template, install the skills, or hand your agent the prompt.
   items:
     - label: Template
       title: Scaffold the template
@@ -141,18 +141,37 @@ build:
       description: Paste the prompt into your coding agent, and it builds the orchestrator, the branch flow, and the cleanup.
       link:
         label: Get the build prompt
-        url: /blog/building-a-software-factory-on-neon#build-your-own-software-factory
+        url: /docs/ai/software-factory-starter-prompt
 
 # Each collection is a group of links. An item with `image` shows the way the blog index
 # shows posts, with the cover; an item without it shows as a one-line row, with
 # `linkLabel` as the text by the arrow. A collection with `layout: cards` shows its items
-# as cards, like the function templates catalog. New items go at the top.
+# as cards, three in a row. `theme: light` puts a collection on the light band, with
+# large cards. Without it the cards are compact: date, type, title, and author, with no
+# `image` and no `description`. New items go at the top.
 collections:
   - id: factories-we-run
     label: From the blog
     title: Factories we run.
     description: How teams at Neon and Databricks build and run their own factories.
+    # `covers` shows posts the way the blog index does: cover, type, date, title, excerpt.
+    # `cards` shows compact cards with no cover: date, type, title, author.
+    layout: covers
     items:
+      - type: Blog post
+        title: We let a software factory work on database storage for a month
+        description: A breakdown of token costs and common bottlenecks from the storage team's factory, plus lessons to help you run your own.
+        url: /blog/we-let-a-software-factory-work-on-database-storage-for-a-month
+        date: '2026-12-08'
+        author: John Spray
+        image: https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/cover.jpg
+      - type: Blog post
+        title: Build your first software factory on Neon
+        description: Software factories move building software up a level. You build the factory, and the factory takes care of the boring stuff.
+        url: /blog/build-your-first-software-factory
+        date: '2026-12-07'
+        author: Andre Landgraf
+        image: https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png
       - type: Blog post
         title: Building a software factory on Neon
         description: How our factory is built, what the orchestrator enforces, and how a request moves through Neon, with the code for each step.
@@ -161,11 +180,29 @@ collections:
         author: Russ Dias
         image: https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/cover.jpg
 
+  - id: resources
+    label: Resources
+    title: More resources.
+    description: Docs, prompts, guides, and product updates for building your own factory.
+    items:
+      - type: Docs
+        title: Software factory starter prompt
+        description: A prompt for your coding agent that builds the skeleton of a software factory on Neon.
+        url: /docs/ai/software-factory-starter-prompt
+        linkLabel: Learn more
+      - type: Changelog
+        title: Build your software factory on Neon
+        description: How every request gets its own branch of production, with links to the full design.
+        url: /docs/changelog/2026-12-04#build-your-software-factory-on-neon
+        date: '2026-12-04'
+        linkLabel: Learn more
+
   - id: templates
     label: Code
     title: Templates and demo repos.
     description: Working code to start from.
     layout: cards
+    theme: light
     # A muted placeholder card after the items. Only on the page, not in the Markdown
     # copy. Remove it once there's enough here.
     comingSoon:
@@ -183,7 +220,6 @@ collections:
         url: https://github.com/neondatabase/examples/tree/main/registry/software-factory
 
 faq:
-  label: FAQ
   title: Software factory questions
   items:
     - question: What is a software factory?

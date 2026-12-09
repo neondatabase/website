@@ -78,14 +78,15 @@ const renderSoftwareFactoryMarkdown = (data) => {
     needs.highlightedTitle,
     needs.description,
     [
-      '| What the factory needs | Neon feature | How it works |',
-      '| --- | --- | --- |',
-      ...needs.items.map(
-        ({ need, feature, description, url }) =>
-          `| ${need} | ${link(feature, url)} | ${description} |`
+      '| Area | What the factory needs | Neon feature | How it works |',
+      '| --- | --- | --- | --- |',
+      ...needs.groups.flatMap(({ title, items }) =>
+        items.map(
+          ({ need, feature, description, url }) =>
+            `| ${title} | ${need} | ${link(feature, url)} | ${description} |`
+        )
       ),
     ].join('\n'),
-    link(needs.link.label, needs.link.url),
     `## ${cta.title}`,
     cta.description,
     link(cta.buttonText, cta.buttonUrl),

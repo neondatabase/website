@@ -48,13 +48,13 @@ const Build = ({ label, title, highlightedTitle, items }) => (
                 <div className="mt-6 lg:mt-5 md:mt-4">
                   {command ? (
                     <CopyCommand
-                      className="w-auto max-w-full md:w-full md:text-sm sm:px-3 sm:text-xs"
+                      className="w-full md:text-sm sm:px-3 sm:text-xs"
                       command={command}
                       trackingLabel={`Software factory build: ${itemTitle}`}
                     />
                   ) : (
                     <Link
-                      className="text-base leading-none font-medium tracking-extra-tight"
+                      className="gap-2 text-base leading-none tracking-extra-tight hover:text-white! [&:hover>svg]:text-white! [&>svg]:text-gray-new-60! [&>svg]:transition-all!"
                       theme="white"
                       to={link.url}
                       withArrow
