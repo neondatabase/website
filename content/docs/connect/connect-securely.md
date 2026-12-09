@@ -10,12 +10,12 @@ summary: >-
   that needs a CA root certificate. With libpq 16 or later, use
   `sslrootcert=system` to verify against your operating system's trusted
   roots. OS-specific root certificate locations for Debian/Ubuntu, CentOS,
-  macOS, Windows, and Android are included for older clients.
+  macOS, Windows, and Android are included for older clients and Windows.
 enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/security/secure-connections
-updatedOn: '2026-12-09T13:33:16.592Z'
+updatedOn: '2026-12-09T18:28:49.393Z'
 ---
 
 Neon requires that all connections use SSL/TLS encryption to ensure that data sent over the Internet cannot be viewed or manipulated by third parties. Neon rejects connections that do not use SSL/TLS, behaving in the same way as standalone Postgres with only `hostssl` records in a `pg_hba.conf` configuration file.
@@ -81,6 +81,10 @@ export PGSSLROOTCERT="/etc/ssl/certs/ca-certificates.crt"
 ```
 
 Refer to [Location of system root certificates](#location-of-system-root-certificates) below to find the bundle path for your operating system. Run `psql --version` to check your version.
+
+<Admonition type="note" title="Windows">
+`sslrootcert=system` doesn't work with `psql` on Windows. libpq loads the default root store of OpenSSL, which doesn't read the Windows certificate store. Download a root certificate bundle and set `PGSSLROOTCERT` to its path instead, as described for [Windows](#location-of-system-root-certificates) below.
+</Admonition>
 
 ## Connect from other clients
 
