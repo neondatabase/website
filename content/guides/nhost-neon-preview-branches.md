@@ -4,7 +4,7 @@ subtitle: Give each preview environment of a self-hosted Nhost backend its own N
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-30T00:00:00.000Z'
-updatedOn: '2026-12-02T00:01:24.534Z'
+updatedOn: '2026-12-09T09:16:06.326Z'
 ---
 
 A Neon [branch](/docs/introduction/branching) is a copy of your database, with its own view of your bucket. If you self-host Nhost on Neon, each preview environment can get its own branch. It starts with production's users, Hasura permissions, and files, and changes on the branch don't affect production.
@@ -17,11 +17,11 @@ In this guide, you'll:
 
 By the end, the same query returns different results on each branch. On `main`:
 
-![Nhost Dashboard SQL Console on the main branch: two users and two files on br-icy-feather](/guides/images/self-host-nhost-neon/nhost-dashboard-branch-main.png)
+![Nhost Dashboard SQL Console on the main branch: two users and two files on br-icy-feather](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-branch-main.png)
 
 On the preview branch, the user from `main` is still there, and the file deleted on the branch is gone. Zhang Kai signed up on `main` after the branch was created, so that user isn't on the branch:
 
-![Nhost Dashboard SQL Console on the preview branch: one user and no files on br-bitter-cell](/guides/images/self-host-nhost-neon/nhost-dashboard-branch-preview.png)
+![Nhost Dashboard SQL Console on the preview branch: one user and no files on br-bitter-cell](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-branch-preview.png)
 
 ## Prerequisites
 
