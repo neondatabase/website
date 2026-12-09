@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-12-09T00:00:00.000Z'
-updatedOn: '2026-12-09T13:03:54.096Z'
+updatedOn: '2026-12-09T16:45:18.162Z'
 ---
 
 <Admonition type="note">
@@ -22,31 +22,31 @@ This guide compares the two across limits, cron jobs, event triggers, branching,
 
 A Neon Function has 15 minutes to start its response. Once it's streaming a response over HTTP or a WebSocket, it can stay open for as long as it sends data, and Neon only closes it after 15 minutes without a byte ([source](/docs/compute/functions/reference/runtime-limits#timeouts)). You can also pass a task to `waitUntil` to let it keep working for up to 15 minutes after sending a response, to send analytics data or fan out a webhook without delaying the response.
 
-A Supabase Edge Function returns a `504 Gateway Timeout` if it doesn't respond within 150 seconds. **A worker also stops after 150 seconds on Free and 400 seconds on paid plans**, including any background tasks that you start with `EdgeRuntime.waitUntil` (<a href="https://supabase.com/docs/guides/functions/limits" target="_blank" rel="nofollow noopener noreferrer">source</a>). An AI agent with a few model calls, or a report that scans a large table, has to run in that time or be broken up into smaller tasks.
+A Supabase Edge Function returns a `504 Gateway Timeout` if it doesn't respond within 150 seconds. **A worker also stops after 150 seconds on Free and 400 seconds on paid plans**, including any background tasks that you start with `EdgeRuntime.waitUntil`. An AI agent with a few model calls, or a report that scans a large table, has to run in that time or be broken up into smaller tasks.
 
-### 2. 2,048 MiB of memory and no per-request CPU cap
+### 2. 2,048 MiB of memory and and no per-request CPU
 
-A Neon Function has 2,048 MiB of memory and no CPU limit per request. It bills CPU time as active compute instead ([source](/docs/introduction/plans#functions)).
+A Neon Function has 2,048 MiB of memory, and Neon doesn't list a CPU time limit per request. CPU time is billed as active compute instead ([source](/docs/introduction/plans#functions)).
 
-An Edge Function has **256 MB of memory and 2 seconds of CPU time per worker** on Supabase. A function doesn't use CPU time while it waits for I/O, so a function that mostly waits for the database will be well within that limit. But heavy work, like parsing a large CSV, resizing images, or generating a PDF, can hit it. Supabase also doesn't support Node libraries that use multithreading, like `sharp` and `libvips` (<a href="https://supabase.com/docs/guides/functions/limits" target="_blank" rel="nofollow noopener noreferrer">source</a>).
+An Edge Function has **256 MB of memory and 2 seconds of CPU time per worker** on Supabase. A function doesn't use CPU time while it waits for I/O, so a function that mostly waits for the database can stay within that limit. But heavy work, like parsing a large CSV, resizing images, or generating a PDF, can hit it. Supabase also doesn't support Node libraries that use multithreading, like `sharp` and `libvips`.
 
 ### 3. Functions that run in the same region as your data
 
 You deploy Neon Functions to a branch. They run in the same region as the database on the branch, with `DATABASE_URL` set for you ([source](/docs/compute/functions/overview)). So a function that runs 20 queries per request makes 20 round trips to the database, all inside one region.
 
-A Supabase Edge Function runs in the region closest to the user by default. If you have a function that does a lot of round trips with the database, large file uploads, or a lot of writes, Supabase recommends pinning it to a region, since "executing in the same region as your database often provides better performance" (<a href="https://supabase.com/docs/guides/functions/regional-invocation" target="_blank" rel="nofollow noopener noreferrer">source</a>). You can pin a function to a region with the `x-region` header, a `region` option on the Supabase client, or a `forceFunctionRegion` query parameter. **A request that's pinned to a region won't be rerouted if that region has an outage**.
+A Supabase Edge Function runs in the region closest to the user by default. If you have a function that does a lot of round trips with the database, large file uploads, or a lot of writes, Supabase recommends pinning it to a region, since "executing in the same region as your database often provides better performance". You can pin a function to a region with the `x-region` header, a `region` option on the Supabase client, or a `forceFunctionRegion` query parameter. **A request that's pinned to a region won't be rerouted if that region has an outage**.
 
 ### 4. Cron jobs without SQL, with retries for up to 72 hours
 
 You create a schedule trigger with a CLI command on Neon, and it'll run your function on a schedule, without using your database. A schedule trigger runs even when your Postgres compute is scaled to zero, and if a run fails, Neon will try to run it again for up to 72 hours ([source](/docs/compute/functions/triggers/overview)).
 
-Supabase runs cron jobs in SQL. You store the secret key and project URL in Vault, and schedule a `pg_cron` job to use `pg_net` to call the function (<a href="https://supabase.com/docs/guides/functions/schedule-functions" target="_blank" rel="nofollow noopener noreferrer">source</a>). **The cron job runs on your database**, consuming memory and CPU along with your app. And your cron jobs stop whenever your database does. A compute resize usually means up to 2 minutes of downtime (<a href="https://supabase.com/docs/guides/platform/compute-and-disk" target="_blank" rel="nofollow noopener noreferrer">source</a>), and a Postgres upgrade will take your project offline for a period that increases with your database size (<a href="https://supabase.com/docs/guides/platform/upgrading" target="_blank" rel="nofollow noopener noreferrer">source</a>). **If a scheduled run happens during that window, it's skipped**, since `pg_cron` doesn't run any missed runs after a restart (<a href="https://github.com/citusdata/pg_cron/blob/main/src/pg_cron.c" target="_blank" rel="nofollow noopener noreferrer">source</a>).
+Supabase runs cron jobs in SQL. You store the secret key and project URL in Vault, and schedule a `pg_cron` job to use `pg_net` to call the function. **The cron job runs on your database**, consuming memory and CPU along with your app. And your cron jobs stop whenever your database does. A compute resize usually means up to 2 minutes of downtime, and a Postgres upgrade will take your project offline for a period that increases with your database size. **If a scheduled run happens during that window, it's skipped**, since `pg_cron` doesn't run any missed runs after a restart (<a href="https://github.com/citusdata/pg_cron/blob/main/src/pg_cron.c" target="_blank" rel="nofollow noopener noreferrer">source</a>). For how compute resizes differ on paid plans, read [Neon Launch vs Supabase Pro](/guides/neon-launch-plan-vs-supabase-pro-plan#3-database-compute-and-idle-behavior).
 
 ### 5. Functions that branch with your production data
 
 Every branch on Neon has its own version of your functions, with branch-specific URLs, and its own copy-on-write copy of your data ([source](/docs/compute/functions/overview)). You can test a change to a function against production data on a preview branch without affecting production. Any triggers that a branch inherits from its parent are initially disabled, so you don't run your production schedules twice ([source](/docs/compute/functions/triggers/overview#triggers-and-branching)).
 
-Supabase also deploys Edge Functions to preview branches. **A preview branch doesn't have any storage objects or data from the main project**, unless you seed it, or enable the option to include data (<a href="https://supabase.com/docs/guides/deployment/branching" target="_blank" rel="nofollow noopener noreferrer">source</a>). So if you have a function that depends on user data, a new branch won't have any.
+Supabase also deploys Edge Functions to preview branches. **A preview branch starts without your production data or files.** You can seed it, or include data, which copies the database but not the storage objects. So a function that reads user uploads has no files to read on a new branch.
 
 ## How do they compare in capabilities?
 
@@ -57,7 +57,7 @@ Supabase also deploys Edge Functions to preview branches. **A preview branch doe
 | **Runtime**                                             | Node.js 24, with one microVM per isolate                                            | Deno-compatible TypeScript, with npm support                                              |
 | **Time to first byte**<br/>Before the request times out | 15 minutes                                                                          | 150 seconds, then a `504`                                                                 |
 | **Maximum run time**                                    | Streams stay open while data flows, and close after 15 silent minutes               | **150 seconds on Free, 400 seconds on paid plans**                                        |
-| **CPU time**                                            | No per-request cap, billed as active compute                                        | **2 seconds per worker**                                                                  |
+| **CPU time**                                            | No per-request limit listed, billed as active compute                               | **2 seconds per worker**                                                                  |
 | **Memory**                                              | 2,048 MiB                                                                           | **256 MB**                                                                                |
 | **Work after the response**                             | `waitUntil`, for up to 15 minutes                                                   | `EdgeRuntime.waitUntil`, inside the same 150 or 400 seconds                               |
 | **When it stops**<br/>Memory is lost either way         | When it's idle or for operational reasons, after a `SIGINT` and 5 seconds to finish | **After 150 or 400 seconds, or at its CPU or memory limit**, after a `beforeunload` event |
@@ -65,8 +65,6 @@ Supabase also deploys Edge Functions to preview branches. **A preview branch doe
 | **Regions**                                             | 4 AWS regions today                                                                 | Regions across Asia Pacific, North America, Europe, and South America                     |
 
 Neon Functions are long-running, but they're also serverless. Neon can stop a function that's not in use, and it can restart it for operational reasons, too ([source](/docs/compute/functions/reference/runtime-limits#lifecycle)).
-
-A Supabase Edge Function worker stops on a clock instead: after 150 or 400 seconds, or at its CPU or memory limit, even while it's busy (<a href="https://supabase.com/docs/guides/functions/limits" target="_blank" rel="nofollow noopener noreferrer">source</a>).
 
 ### 2. Distance to the database
 
@@ -143,9 +141,9 @@ neon functions deploy uptime --src functions/uptime.ts
 neon triggers create --function-slug uptime --name uptime-check --cron '*/5 * * * *'
 ```
 
-You don't have to store a secret or schedule it in SQL. The `ON CONFLICT` clause makes it idempotent. Every retry of a schedule occurrence has the same `scheduled_at` and `invocation_id`, so a retried run does nothing ([source](/docs/compute/functions/triggers/overview#delivery-and-retries)).
+You don't have to store a secret or schedule it in SQL. The `ON CONFLICT` clause makes it idempotent. Every retry of a schedule occurrence has the same `scheduled_at` and `invocation_id`, so a retried run doesn't add a second row ([source](/docs/compute/functions/triggers/overview#delivery-and-retries)).
 
-On Supabase, you'd create a `pg_cron` job that sends the same request from your database (adapted from <a href="https://supabase.com/docs/guides/functions/schedule-functions" target="_blank" rel="nofollow noopener noreferrer">Supabase's docs</a>):
+On Supabase, you'd create a `pg_cron` job that sends the same request from your database (adapted from Supabase's docs):
 
 ```sql
 select cron.schedule(
@@ -165,9 +163,7 @@ select cron.schedule(
 );
 ```
 
-You'd also have to disable `verify_jwt` on the function to make it accept the key in the `apikey` header. `pg_net` stores the decrypted secret in the `net.http_request_queue` table until it makes the request, so **any role that can log in to the database can see the secret key while the request is pending**. The request also times out after 2 seconds by default (you can set `timeout_milliseconds` to increase it), and the response is stored for 6 hours (<a href="https://supabase.com/docs/guides/database/extensions/pg_net" target="_blank" rel="nofollow noopener noreferrer">source</a>).
-
-Supabase Cron can run a job every second. A Neon schedule is a five-field cron expression, so you can schedule it at most every minute (<a href="https://supabase.com/docs/guides/cron" target="_blank" rel="nofollow noopener noreferrer">source</a>).
+You'd also have to disable `verify_jwt` on the function to make it accept the key in the `apikey` header. `pg_net` stores the decrypted secret in the `net.http_request_queue` table until it makes the request, so **any role that can log in to the database can see the secret key while the request is pending**.
 
 ### 4. Event triggers
 
@@ -182,9 +178,9 @@ You can also trigger a Neon Function when a file is uploaded to an [Object Stora
 neon triggers create --function-slug onupload --name tag-uploads --bucket my-bucket --prefix 'uploads/'
 ```
 
-That function could use a vision model from [AI Gateway](/docs/ai-gateway/overview) to tag images as they're uploaded, and save the tags to Postgres. Neon injects the credentials for all three services ([source](/docs/compute/functions/overview#use-your-other-neon-services-from-a-function)). Supabase doesn't have a Storage trigger built in, but there's a row in the `storage.objects` table for every upload, so you can use a Database Webhook on that table to call a function.
+That function could use a vision model from [AI Gateway](/docs/ai-gateway/overview) to tag images as they're uploaded, and save the tags to Postgres. Neon injects the credentials for all three services ([source](/docs/compute/functions/overview#use-your-other-neon-services-from-a-function)).
 
-With Database Webhooks, you can trigger a Supabase Edge Function when a row is inserted, updated, or deleted (<a href="https://supabase.com/docs/guides/database/webhooks" target="_blank" rel="nofollow noopener noreferrer">source</a>). There's no trigger for that on Neon yet.
+With Database Webhooks, you can trigger a Supabase Edge Function when a row is inserted, updated, or deleted. There's no trigger for that on Neon yet.
 
 ### 5. Multi-step workflows
 
@@ -202,19 +198,19 @@ You can do the same on Neon with steps that depend on each other. A step can wri
 | **WebSocket and SSE servers**                         | Stay open while data flows, and close after 15 silent minutes | Held open with an unresolved `EdgeRuntime.waitUntil()` promise, until the worker reaches its wall-clock, CPU, or memory limit |
 | **Model access**                                      | AI Gateway credentials injected                               | Built-in `gte-small` embeddings through `Supabase.ai`, and a separate API key for each LLM provider                           |
 
-An AI agent that makes tool calls and a few model calls, with database queries in between, can easily run for more than 400 seconds. A Neon Function can stream the response for as long as it keeps sending data, and the tools can query the database in the same region ([source](/docs/compute/functions/agents)). That's also true of [MCP servers](/docs/compute/functions/mcp-server) that give AI clients tools backed by your database.
+An AI agent that makes tool calls and a few model calls, with database queries in between, can run for more than 400 seconds. A Neon Function can stream the response for as long as it keeps sending data, and the tools can query the database in the same region ([source](/docs/compute/functions/agents)). That's also true of [MCP servers](/docs/compute/functions/mcp-server) that give AI clients tools backed by your database.
 
-**On Supabase, a WebSocket or SSE connection is closed when the worker hits a limit** on CPU, memory, or wall clock time (<a href="https://supabase.com/docs/guides/functions/websockets" target="_blank" rel="nofollow noopener noreferrer">source</a>), so a chat or presence server has to handle clients reconnecting every few minutes. On Neon, a connection stays open as long as there's traffic on it, and your clients only have to handle reconnecting if the function is restarted ([source](/docs/compute/functions/websockets)).
+**On Supabase, a WebSocket or SSE connection is closed when the worker hits a limit** on CPU, memory, or wall clock time, so a chat or presence server has to handle clients reconnecting every few minutes. On Neon, a connection stays open while there's traffic on it. It closes after 15 minutes without any, or when the function restarts, so clients still need to handle reconnecting ([source](/docs/compute/functions/websockets)). For AI Gateway and the rest of each platform's AI features, read [AI in Neon vs Supabase](/guides/neon-vs-supabase#ai).
 
 ### 7. Branches (#preview-environments)
 
-| Feature                        | Neon Functions                                                   | Supabase Edge Functions                             |
-| :----------------------------- | :--------------------------------------------------------------- | :-------------------------------------------------- |
-| **Functions on a branch**      | Each branch runs its own deployment at branch-specific URLs      | Deployed to each preview branch                     |
-| **Data on a branch**           | A copy-on-write copy of the parent's data, files, and auth users | **No data or storage objects unless you seed them** |
-| **Scheduled jobs on a branch** | Inherited triggers start disabled until you turn them on         | `pg_cron` jobs come from your migrations            |
+| Feature                        | Neon Functions                                                   | Supabase Edge Functions                                           |
+| :----------------------------- | :--------------------------------------------------------------- | :---------------------------------------------------------------- |
+| **Functions on a branch**      | Each branch runs its own deployment at branch-specific URLs      | Deployed to each preview branch                                   |
+| **Data on a branch**           | A copy-on-write copy of the parent's data, files, and auth users | **No data unless you seed or include it, and no storage objects** |
+| **Scheduled jobs on a branch** | Inherited triggers start disabled until you turn them on         | `pg_cron` jobs come from your migrations                          |
 
-A Neon branch is a copy of your entire backend, so a function on a preview branch has access to the same files and data as it does in production, and any changes on the branch don't affect production ([source](/docs/introduction/branching)). A Supabase preview branch runs your functions with the data that your seed files insert.
+For how the rest of the backend branches, read [Branching in Neon vs Supabase](/guides/neon-vs-supabase#branching), and for preview environments on paid plans, read [Neon Launch vs Supabase Pro](/guides/neon-launch-plan-vs-supabase-pro-plan#preview-environments).
 
 ### 8. Pricing
 
@@ -227,7 +223,7 @@ A Neon branch is a copy of your entire backend, so a function on a preview branc
 
 Neon only bills for a function while it's working on a request, and it has two rates: active compute when your code is using the CPU, and a lower rate for waiting on the database, a timer, or the network ([source](/docs/introduction/plans#functions)). If your function spends most of its time waiting for a model or an API, it'll be billed mostly at the lower rate.
 
-Supabase bills for invocations: 500K for an organization on Free, 2M on Pro and Team, and $2/M after that (<a href="https://supabase.com/docs/guides/functions/pricing" target="_blank" rel="nofollow noopener noreferrer">source</a>). Past the 2M included on paid plans, Supabase charges a flat $2 per million, while on Neon each extra million costs $0.60 plus the time those requests run. In total cost, counting the database and Supabase's $25 plan fee, Supabase gets cheaper once each request takes longer than about 150 ms and volume grows: around 4M requests a month at 200 ms, 1.2M at 300 ms, and 400K at 1 second. Below those volumes, or for requests under about 150 ms, Neon usually costs less. These thresholds assume each request spends 10% of its time on the CPU and the database never sits idle. If your database scales to zero part of the day, they move higher.
+Past the 2M invocations included on Pro and Team, Supabase charges a flat $2 per million, while on Neon each extra million costs $0.60 plus the time those requests run. In total cost, counting the database and Supabase's $25 plan fee, Supabase gets cheaper once each request takes longer than about 150 ms and volume grows: around 4M requests a month at 200 ms, 1.2M at 300 ms, and 400K at 1 second. Below those volumes, or for requests under about 150 ms, Neon usually costs less. These thresholds assume each request spends 10% of its time on the CPU and the database never sits idle. If your database scales to zero part of the day, they move higher. For Functions on each plan, read [Neon Free vs Supabase Free](/guides/neon-vs-supabase-free-plan#6-functions), [Neon Launch vs Supabase Pro](/guides/neon-launch-plan-vs-supabase-pro-plan#7-functions), and [Neon Scale vs Supabase Team](/guides/neon-scale-plan-vs-supabase-team-plan#12-functions).
 
 ## How much do Neon Functions cost compared to Supabase Edge Functions? (#cost-examples)
 
@@ -242,44 +238,44 @@ First, the free plans differ:
 | Database storage     | 1 GB per project                                     | 500 MB per project                                                     |
 | Projects             | 100                                                  | 2 active                                                               |
 
-Beyond the free plans, Neon Launch has no monthly minimum and bills only for what you use. Supabase Pro costs $25 a month, which includes 2M invocations and $10 of compute credit for one project ([Neon plans](/docs/introduction/plans), <a href="https://supabase.com/docs/guides/platform/compute-and-disk" target="_blank" rel="nofollow noopener noreferrer">Supabase compute</a>).
+Beyond the free plans, Neon Launch has no monthly minimum and bills only for what you use ([source](/docs/introduction/plans)). Supabase Pro costs $25 a month, which includes 2M invocations and $10 of compute credit for one project. For monthly cost examples that include auth, storage, and egress, read [Neon Launch vs Supabase Pro](/guides/neon-launch-plan-vs-supabase-pro-plan#cost-scenarios) and [Neon Scale vs Supabase Team](/guides/neon-scale-plan-vs-supabase-team-plan#modeling-a-month).
 
 Here are four real-world use cases to show the difference. Each one uses the cheapest plan that can run it on each platform, and the same database: the Micro instance (1 GB of RAM) on Supabase Pro, and 0.25 CU (1 GB of RAM) on Neon.
 
-| Use case, stage                                              | Neon               | Supabase     | What decides it                                                                                        |
-| :----------------------------------------------------------- | :----------------- | :----------- | :----------------------------------------------------------------------------------------------------- |
-| File upload and media pipelines, Series A marketplace        | Launch, **$29.60** | Not possible | Under 400 MB of memory and 6 seconds of CPU per job, and `sharp` needs a multithreaded Node.js runtime |
-| AI agents, AI research startup                               | Launch, **$15.69** | Not possible | 12-minute streamed runs                                                                                |
-| Transactional emails and notifications, growing online store | Launch, **$20.97** | Pro, $25     | On Supabase, a new order row runs the function. On Neon, your app calls it                             |
-| Scheduled background jobs, small online store                | Free, **$0**       | Pro, $25     | 800 MB of Postgres and a 12-minute sync                                                                |
+| Use case, stage                                              | Neon               | Supabase    | What decides it                                                                                        |
+| :----------------------------------------------------------- | :----------------- | :---------- | :----------------------------------------------------------------------------------------------------- |
+| File upload and media pipelines, Series A marketplace        | Launch, **$29.60** | Doesn't fit | Under 400 MB of memory and 6 seconds of CPU per job, and `sharp` needs a multithreaded Node.js runtime |
+| AI agents, AI research startup                               | Launch, **$15.69** | Doesn't fit | 12-minute streamed runs                                                                                |
+| Transactional emails and notifications, growing online store | Launch, **$20.97** | Pro, $25    | On Supabase, a new order row runs the function. On Neon, your app calls it                             |
+| Scheduled background jobs, small online store                | Free, **$0**       | Pro, $25    | 800 MB of Postgres and a 12-minute sync                                                                |
 
 **File upload and media pipelines, Series A marketplace:** 100K seller photo uploads a month, resized to 4 sizes with `sharp`, under 400 MB of memory and 6 seconds of CPU each, 3 GB of Postgres
 
-|           | Neon Launch | Supabase (any plan)                                                                                                                                                   |
-| :-------- | :---------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Functions | $17.42      | Not possible: on every plan, a worker has 256 MB of memory and 2 seconds of CPU, and the Deno-based runtime doesn't support multithreaded Node libraries like `sharp` |
-| Database  | $12.18      | Not priced                                                                                                                                                            |
-| Plan fee  | $0          | Not priced                                                                                                                                                            |
-| **Total** | **$29.60**  | **Not possible**                                                                                                                                                      |
+|           | Neon Launch | Supabase (any plan)                                                                                                                                                  |
+| :-------- | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Functions | $17.42      | Doesn't fit: on every plan, a worker has 256 MB of memory and 2 seconds of CPU, and the Deno-based runtime doesn't support multithreaded Node libraries like `sharp` |
+| Database  | $12.18      | Not priced                                                                                                                                                           |
+| Plan fee  | $0          | Not priced                                                                                                                                                           |
+| **Total** | **$29.60**  | **Doesn't fit**                                                                                                                                                      |
 
 <details>
 <summary>Curious how each total is calculated?</summary>
 
 - **Workload:** when a seller uploads a photo to Object Storage, a function resizes it to 4 sizes and adds a watermark using `sharp`. The job uses less than 400 MB of memory and 6 seconds of CPU, and spends about 1 second waiting on storage. (Measured on Neon Functions: `sharp` 0.35 took 6.3 seconds of CPU and under 400 MB of memory to resize a 4000×4000 photo to 4 sizes with a watermark.) The database is 3 GB of listings, active about 14 hours a day.
 - **Why not Neon Free:** 167 active Capacity-Hours is more than 10, 3 GB is more than 1 GB, and the database needs 105 CU-hours.
-- **Neon Launch:** 100K invocations × $0.60/M = $0.06. Active compute is 166.7 hours × $0.10 = $16.67, and waiting compute is 27.8 hours × $0.025 = $0.69, for $17.42. The database runs 420 hours × 0.25 CU = 105 CU-hours × $0.106 = $11.13, plus 3 GB × $0.35 = $1.05 of storage, for $12.18.
-- **Supabase:** every plan gives an Edge Function 256 MB of memory and 2 seconds of CPU time per worker, and its Deno-based runtime doesn't support Node libraries that need multithreading, like `sharp` and `libvips`, so this job doesn't fit. Neon Functions run on Node.js 24. Because esbuild can't bundle `sharp`'s native binaries, install it for the Functions runtime with `npm install sharp --os=linux --cpu=arm64 --libc=glibc` and deploy with `neon functions deploy --no-bundle`.
+- **Neon Launch:** 100K invocations × $0.60/M = $0.06. Active compute is 166.7 hours × $0.10 = $16.67, and waiting compute is 27.8 hours × $0.025 = $0.69, for $17.42. The database runs 420 hours × 0.25 CU = 105 CU-hours × $0.106 = $11.13, plus 3 GB × $0.35 = $1.05 of storage, for $12.18. Because esbuild can't bundle `sharp`'s native binaries, install it for the Functions runtime with `npm install sharp --os=linux --cpu=arm64 --libc=glibc` and deploy with `neon functions deploy --no-bundle`.
+- **Supabase:** Storage image transformations on Pro can resize an image when it's requested, but they don't add a watermark, and 100K new images a month would cost 99.9K × $5 per 1K = $499.50 beyond the 100 included.
 
 </details>
 
 **AI agents, AI research startup:** 1,500 runs a month, 12 minutes each and streamed, 2 GB of Postgres
 
-|           | Neon Launch | Supabase (any plan)                                          |
-| :-------- | :---------- | :----------------------------------------------------------- |
-| Functions | $8.63       | Not possible: a worker stops after 400 seconds on every plan |
-| Database  | $7.06       | Not priced                                                   |
-| Plan fee  | $0          | Not priced                                                   |
-| **Total** | **$15.69**  | **Not possible**                                             |
+|           | Neon Launch | Supabase (any plan)                                         |
+| :-------- | :---------- | :---------------------------------------------------------- |
+| Functions | $8.63       | Doesn't fit: a worker stops after 400 seconds on every plan |
+| Database  | $7.06       | Not priced                                                  |
+| Plan fee  | $0          | Not priced                                                  |
+| **Total** | **$15.69**  | **Doesn't fit**                                             |
 
 <details>
 <summary>Curious how each total is calculated?</summary>
@@ -287,7 +283,6 @@ Here are four real-world use cases to show the difference. Each one uses the che
 - **Workload:** each run does a web search, calls a model a few times, and streams back a 12-minute answer to the user, waiting on those calls 95% of the time. The database has 2 GB of reports and embeddings, and is active about 8 hours a day.
 - **Why not Neon Free:** 15 active Capacity-Hours is more than 10, and 2 GB is more than 1 GB.
 - **Neon Launch:** 1,500 runs × 12 minutes = 300 hours: 15 hours × $0.10 = $1.50 active and 285 hours × $0.025 = $7.13 waiting, with invocations under a cent, for $8.63. The database runs 240 hours × 0.25 CU = 60 CU-hours × $0.106 = $6.36, plus 2 GB × $0.35 = $0.70 of storage, for $7.06.
-- **Supabase:** a worker stops after 400 seconds on every plan, so a single 12-minute streamed run doesn't fit.
 
 </details>
 
@@ -349,7 +344,7 @@ Choose **Supabase Edge Functions** if:
 - You handle millions of requests a month that each take longer than about 150 ms, or hundreds of thousands that each take a second or more.
 - You need to run cron jobs more often than once a minute.
 - You want to run code when a Postgres row is changed, with Database Webhooks.
-- You need to run your functions in a region where Neon Functions aren't available yet.
+- You need to run your functions in a region where [Neon Functions aren't available](/docs/introduction/regions#product-availability) yet.
 - Your functions don't use the database a lot, and you want them to run close to your users.
 
 ### Recommendations by use case
@@ -376,7 +371,7 @@ A Neon Function can take up to 15 minutes to send the first byte of a response, 
 
 <FaqItem question="Do Neon Functions have a CPU time limit?">
 
-There's no limit on how much CPU time you can use per request. It's billed as active compute. Supabase Edge Functions have a 2-second limit on CPU time per worker.
+Neon doesn't list a CPU time limit per request. CPU time is billed as active compute, within the 15-minute timeouts. Supabase Edge Functions have a 2-second limit on CPU time per worker.
 
 </FaqItem>
 
@@ -412,7 +407,7 @@ No. A function always runs in response to a request, from a trigger or from a cl
 
 <FaqItem question="Which is cheaper, Neon Functions or Supabase Edge Functions?">
 
-It depends on your workload. Counting the database and Supabase's $25 plan fee, Supabase gets cheaper once each request takes longer than about 150 ms and volume grows: around 4M requests a month at 200 ms, 1.2M at 300 ms, and 400K at 1 second. Below those volumes, or for requests under about 150 ms, Neon usually costs less. Neon charges $0.60/M for invocations, plus compute, at a lower rate when your function is waiting on I/O, so scheduled and long-running functions are cheap to run. They also aren't stopped at 400 seconds. See the [cost examples](#cost-examples).
+It depends on your workload. Counting the database and Supabase's $25 plan fee, Supabase gets cheaper once each request takes longer than about 150 ms and volume grows: around 4M requests a month at 200 ms, 1.2M at 300 ms, and 400K at 1 second. Below those volumes, or for requests under about 150 ms, Neon usually costs less. Neon charges $0.60/M for invocations, plus compute, at a lower rate when your function is waiting on I/O, so functions that mostly wait cost less to run. They also aren't stopped at 400 seconds. See the [cost examples](#cost-examples).
 
 </FaqItem>
 
