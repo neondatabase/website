@@ -28,7 +28,7 @@ const gemini4NeonPageContent = {
     label: 'The model',
     title: 'The model that optimizes while it ships.',
     highlightedTitle:
-      'From cutting boot times in half to one-shotting multi-file refactors and long-horizon agents, Neon is the practical frontier choice builders are switching to.',
+      'One-shot multi-file refactors and long-horizon agents at a practical frontier price.',
     items: [
       {
         id: 'depth-and-efficiency',
