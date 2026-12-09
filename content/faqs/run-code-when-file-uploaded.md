@@ -2,7 +2,7 @@
 title: "What is the best way to run code automatically when a file is uploaded?"
 subtitle: "Use a Neon Function Trigger: a storage_object_created trigger invokes your Neon Function with the bucket and key whenever an object lands in Object Storage, with no queue to wire up and nothing polling the bucket."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-09T17:02:28.182Z'
+updatedOn: '2026-12-09T17:11:36.340Z'
 isDraft: false
 previousLink:
   title: 'How do I rotate my Neon API keys after they''ve been exposed?'
@@ -86,6 +86,8 @@ A few limits to design for:
 - **It's not an upload gate.** The trigger fires after the object is created. Keep unreviewed uploads in a private bucket or prefix until processing finishes.
 - **Prefixes are exact and case-sensitive.** `uploads/` doesn't match `Uploads/`.
 - **Retries and duplicates.** Neon retries failed deliveries for up to 72 hours, and the same `invocation_id` can arrive more than once.
+
+For how upload triggers compare with Supabase Storage, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 
 ## Branches get their own copy
 

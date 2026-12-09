@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-05-06T00:00:00.000Z'
-updatedOn: '2026-12-09T13:03:54.096Z'
+updatedOn: '2026-12-09T15:32:12.269Z'
 ---
 
 <Admonition type="note">
@@ -123,20 +123,20 @@ Supabase includes 2M invocations on paid plans, so short handlers like webhooks 
 
 ### Object storage
 
-| Feature                                                             | Neon                                                         | Supabase                                                             |
-| :------------------------------------------------------------------ | :----------------------------------------------------------- | :------------------------------------------------------------------- |
-| **In a branch**<br/>What a new branch's buckets contain             | Every bucket and file from the parent, copied on write       | **No files from your main project**                                  |
-| **S3 API coverage**<br/>Beyond reads, writes, and multipart uploads | CORS rules, bucket and object tags, and browser form uploads | **No CORS rules or tags**                                            |
-| **S3 access keys**<br/>What a server key can reach                  | **Read-only or read-write, limited to one branch**           | Full access to every bucket, bypassing RLS                           |
-| **Included storage**                                                | 5 GB per project on Free                                     | 1 GB per organization on Free, 100 GB per organization on paid plans |
-| **Price**                                                           | $0.023/GB-month on paid plans, with no request charges       | $0.0213/GB-month beyond the included 100 GB                          |
-| **Largest file**                                                    | 5 GiB                                                        | 50 MB on Free, up to 500 GB on paid plans                            |
+| Feature                                                             | Neon                                                   | Supabase                                                             |
+| :------------------------------------------------------------------ | :----------------------------------------------------- | :------------------------------------------------------------------- |
+| **In a branch**<br/>What a new branch's buckets contain             | Every bucket and file from the parent, copied on write | **No files from your main project**                                  |
+| **S3 API coverage**<br/>Beyond reads, writes, and multipart uploads | CORS rules, and bucket and object tags                 | **No CORS rules or tags**                                            |
+| **S3 access keys**<br/>What a server key can reach                  | **Read-only or read-write, limited to one branch**     | Full access to every bucket, bypassing RLS                           |
+| **Included storage**                                                | 5 GB per project on Free                               | 1 GB per organization on Free, 100 GB per organization on paid plans |
+| **Price**                                                           | $0.023/GB-month on paid plans, with no request charges | $0.0213/GB-month beyond the included 100 GB                          |
+| **Largest file**                                                    | 5 GiB                                                  | 50 MB on Free, up to 500 GB on paid plans                            |
 
 Neon Object Storage branches with your database. A new branch starts with every bucket and file from its parent, along with the rows that point at them, and uploads, overwrites, or deletes on that branch never reach production ([source](/docs/storage/buckets#bucket-branching)). A preview can test an upload flow against real files, and an AI agent can clean up files on its own branch without touching production. **A new Supabase branch starts without any files from your main project**, so a preview of a page that shows user uploads has nothing to show until you upload test files.
 
-Neon also covers more of the S3 API. You can set CORS rules so that only your site can upload from the browser, tag buckets and objects, and accept uploads from a browser form with a presigned POST ([source](/docs/storage/s3-compatibility)). Each Neon credential is read-only or read-write and works only on its branch and the branches created from it ([source](/docs/storage/authentication)). A [Function Trigger](/docs/compute/functions/triggers/object-storage) can also run a function whenever a file is uploaded. **Supabase's S3 API doesn't support CORS rules or tags, and its S3 access keys have full access to every bucket and bypass RLS**, so a leaked key exposes every file in the project.
+Neon also covers more of the S3 API. You can set CORS rules so that only your site can upload from the browser, and tag buckets and objects ([source](/docs/storage/s3-compatibility)). Each Neon credential is read-only or read-write and works only on its branch and the branches created from it ([source](/docs/storage/authentication)). A [Function Trigger](/docs/compute/functions/triggers/object-storage) can also run a function whenever a file is uploaded. **Supabase's S3 API doesn't support CORS rules or tags, and its S3 access keys have full access to every bucket and bypass RLS**, so a leaked key exposes every file in the project.
 
-Supabase accepts much larger files on paid plans, up to 500 GB, for raw video or database backups.
+Supabase accepts much larger files on paid plans, up to 500 GB, for raw video or database backups. For CORS, access keys, CDN, and more cost examples, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 
 ### AI (#ai)
 

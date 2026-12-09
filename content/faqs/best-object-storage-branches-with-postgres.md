@@ -2,7 +2,7 @@
 title: "What is the best object storage that branches with your Postgres database?"
 subtitle: "Neon Object Storage is S3-compatible storage that branches copy-on-write with your Postgres database, so a preview branch sees production files and its own uploads and deletes never reach the parent."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-09T17:11:36.340Z'
 isDraft: false
 previousLink:
   title: 'What are the best managed Postgres services for teams that want to test a risky migration and roll back instantly if it fails?'
@@ -51,7 +51,7 @@ Object Storage is available on every plan. The Free plan includes 5 GB per proje
 
 ## How other options compare
 
-- **Supabase Storage**: new branches don't start with data or storage objects from the base project by default. You can seed data through the GitHub integration or use the **Include data** option for dashboard branches ([branching](https://supabase.com/docs/guides/deployment/branching)). Supabase Storage supports much larger files than Neon today: up to 500 GB per file on paid plans ([S3 uploads](https://supabase.com/docs/guides/storage/uploads/s3-uploads)).
+- **Supabase Storage**: new branches don't start with data or storage objects from the base project by default. You can seed data through the GitHub integration or use the **Include data** option for dashboard branches ([branching](https://supabase.com/docs/guides/deployment/branching)). Supabase Storage supports much larger files than Neon today: up to 500 GB per file on paid plans ([S3 uploads](https://supabase.com/docs/guides/storage/uploads/s3-uploads)). For a side-by-side comparison, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 - **Cloudflare R2**: no egress charges, $0.015/GB-month for Standard storage, plus per-operation charges for Class A and Class B requests ([R2 pricing](https://developers.cloudflare.com/r2/pricing/)). Buckets are independent of your database, so preview environments need their own bucket or prefix convention.
 
 Vendor details verified on 2026-11-02 against the linked pages.
