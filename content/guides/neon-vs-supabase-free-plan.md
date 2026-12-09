@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-07-15T00:00:00.000Z'
-updatedOn: '2026-11-06T22:09:40.723Z'
+updatedOn: '2026-12-09T15:32:12.269Z'
 ---
 
 <Admonition type="note">
@@ -144,7 +144,7 @@ Both free plans include S3-compatible file storage: [Neon Object Storage](/docs/
 | Read size and ETag in one call (`GetObjectAttributes`)           | Supported                                                  | Not supported                                                            |
 | Branches with the database                                       | Yes, every bucket and object, copy-on-write                | Branching isn't included on Free                                         |
 
-Neon Free includes 5 times the storage, and each new project adds another 5 GB. Files can be up to 5 GiB, so videos, datasets, and model outputs fit in one upload, while Supabase Free caps each file at 50 MB. Neon also supports more of the S3 API, so you can limit browser uploads and downloads to your own site with a CORS rule, tag a file (for example `status=pending-review`) without a database write, and read a file's size and ETag in one call ([S3 compatibility](/docs/storage/s3-compatibility)). And Neon branches your files with the database, so a preview branch's rows and files come from the same point in time.
+Neon Free includes 5 times the storage, and each new project adds another 5 GB. Files can be up to 5 GiB, so videos, datasets, and model outputs fit in one upload, while Supabase Free caps each file at 50 MB. Neon also supports more of the S3 API, so you can limit browser uploads and downloads to your own site with a CORS rule, tag a file (for example `status=pending-review`) without a database write, and read a file's size and ETag in one call ([S3 compatibility](/docs/storage/s3-compatibility)). And Neon branches your files with the database, so a preview branch's rows and files come from the same point in time. For CORS, access keys, CDN, and more cost examples, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 
 ### 8. Managed authentication
 
