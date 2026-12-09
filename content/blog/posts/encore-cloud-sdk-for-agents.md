@@ -16,7 +16,7 @@ categories:
 authors:
   - carlota-soto
 cover:
-  image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.png
+  image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.jpg
   alt: Encore just shipped its Cloud SDK for agents
 isFeatured: false
 seo:
@@ -32,7 +32,7 @@ seo:
     Encore's new open-source Cloud SDK takes infrastructure work off coding
     agents. With Neon as the database, each preview environment gets its own
     branch of your data.
-  image: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/social.jpg
 ---
 
 Today Encore launched [a new open-source Cloud SDK](https://encore.dev/blog/introducing-cloud-sdk) and a new direction for the Encore Platform. The goal is to give AI agents the infrastructure, feedback loops, and engineering guardrails they need to take code to production on their own.
