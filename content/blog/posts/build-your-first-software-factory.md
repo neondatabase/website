@@ -13,8 +13,8 @@ categories:
 authors:
   - andre-landgraf
 cover:
-  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover.png'
-  alt: Dark blog cover graphic with the Neon logo and the headline "Build your first software factory on Neon".
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover-v2.png'
+  alt: Isometric conveyor belt carrying wireframe cubes through three gates until they come out as a green cube labeled "pull request", next to the headline "Build your first software factory on Neon".
 isFeatured: false
 seo:
   title: 'Build your first software factory on Neon - Neon'
@@ -25,7 +25,7 @@ seo:
   ogTitle: 'Build your first software factory on Neon - Neon'
   ogDescription: >-
     Software factories move building software up an abstraction level: you build the factory and the factory takes care of the boring stuff.
-  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social-v2.png'
 ---
 
 Until recently, I worked on the Neon MCP server, CLI and SDKs by chatting with a coding agent. Now I chat with agents to build the Neon Developer Experience (DX) factory and the factory takes care of the boring stuff for me, like triaging errors and categorizing GitHub issues.
