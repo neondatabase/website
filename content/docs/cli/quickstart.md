@@ -11,7 +11,7 @@ summary: >-
   like `neon projects list`, `neon branches create`, and
   `neon connection-string`.
 enableTableOfContents: true
-updatedOn: '2026-12-09T10:02:25.992Z'
+updatedOn: '2026-12-09T10:06:03.892Z'
 redirectFrom:
   - /docs/reference/cli-quickstart
 ---
@@ -135,7 +135,7 @@ neon link --org-id <your-org-id> --project-id <your-project-id> --branch main
 ```
 
 <Admonition type="tip">
-If `neon projects list` or `neon projects create` needs an organization you haven't set, the CLI prompts you to select one and offers to save it as your default in a `.neon` context file. It doesn't prompt in CI. Other commands don't prompt: if you belong to more than one organization, they stop with a `Multiple organizations found` error, so pass `--project-id` or `--org-id`, or run `neon link` first.
+If `neon projects list` or `neon projects create` needs an organization you haven't set, the CLI prompts you to select one and offers to save it as your default in a `.neon` context file. It doesn't prompt in CI. Most other commands don't prompt. If you belong to more than one organization, they stop with a `Multiple organizations found` error. Pass `--project-id` or `--org-id`, or run `neon link` first, which asks for the organization and saves it.
 </Admonition>
 
 <Admonition type="tip">
