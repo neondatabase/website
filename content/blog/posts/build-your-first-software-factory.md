@@ -120,32 +120,21 @@ Then I opened [issue #1](https://github.com/andrelandgraf/neon-todo/issues/1) an
 
 ## Try it on your own project
 
-In a new folder, link a Neon project in a region with Functions and AI Gateway (`aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1` or `aws-ap-southeast-1`) and add the template:
+In a new folder, link a Neon project and add the template:
 
 ```bash
 npm install -g neon@latest
-neon login
 neon link
 neon functions new software-factory
 ```
 
-The CLI writes `functions/softwarefactory/index.ts` and adds the function, AI Gateway and the every-minute trigger to [`neon.ts`](https://neon.com/docs/reference/neon-ts). AI Gateway runs on [prepaid credits](https://neon.com/docs/ai-gateway/prepaid-credits) with a $5 minimum purchase, and new requests stop once the balance drops below $2, so buy credits before the agents make their first model call.
-
-Fill in `.env.local`: the repository, a fine-grained GitHub token for that repository, your Sentry organization and project, a Sentry token, a Freestyle key and a token of at least 32 characters for the MCP server, for example from `openssl rand -hex 32`. The first ticks start a fix for each unresolved issue in your Sentry project, up to the 100 most recently seen, so resolve or archive the ones you don't want fixed. Then deploy:
+The CLI writes `functions/softwarefactory/index.ts` and adds the function, AI Gateway and the every-minute trigger to [`neon.ts`](https://neon.com/docs/reference/neon-ts). Fill in `.env.local` (the repository, a GitHub token, your Sentry project, a Freestyle key and a token for the MCP server) and deploy:
 
 ```bash
 neon deploy --env .env.local
-neon functions get softwarefactory
 ```
 
-To start tasks from Cursor or Claude Code, add the function's `/mcp` route to your coding agent with [add-mcp](https://neon.com/blog/add-mcp). `neon functions get softwarefactory` prints the function's URL, and `<function-host>` below is that URL without `https://` and the trailing slash.
-
-Load `FACTORY_TOKEN` from `.env.local` into your shell first, so the header carries the token. By default, add-mcp writes project config such as `.cursor/mcp.json`, where the token could end up in a commit. `-g` writes it to your coding agent's user config instead:
-
-```bash
-set -a; . ./.env.local; set +a
-npx add-mcp https://<function-host>/mcp -g --header "Authorization: Bearer $FACTORY_TOKEN"
-```
+The template's [README](https://github.com/neondatabase/examples/tree/main/registry/software-factory#scaffold-it) covers the supported regions, AI Gateway credits, the token permissions and how to connect your coding agent to the factory's MCP server.
 
 Then open an issue in your repository and start changing the assembly lines from there.
 
