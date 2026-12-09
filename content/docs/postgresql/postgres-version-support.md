@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/postgresql/postgres-version
   - /docs/postgres/postgres-versions
   - /docs/postgres/postgres-version-policy
-updatedOn: '2026-12-07T14:34:25.584Z'
+updatedOn: '2026-12-09T20:07:57.978Z'
 ---
 
 This topic outlines [PostgreSQL version support on Neon](#postgresql-version-support-on-neon).
@@ -106,7 +106,7 @@ What this means for your Neon projects:
 
 - Your Postgres 14 projects keep running on Neon. Nothing changes for them today.
 - Plan to move your Postgres 14 projects to a newer major version. For new projects, use Postgres 18 (the default) or 19. Postgres 15 reaches end of life on November 11, 2027.
-- Neon is building a way to upgrade a project to a newer major version in place, without creating a new project or changing your connection string. We'll announce it when it's available. Until then, you can move to a newer version by [migrating your data to a new project](/docs/postgresql/postgres-upgrade).
+- To move a project to a newer version, create a new project on that version and migrate your data with the Import Data Assistant, `pg_dump` and `pg_restore`, or logical replication. See [Upgrading your Postgres version](/docs/postgresql/postgres-upgrade).
 
 To check a project's version, run `SELECT version();`.
 
