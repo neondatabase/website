@@ -5,7 +5,7 @@ description: >-
 excerpt: >-
   Until recently, I worked on the Neon MCP server, CLI and SDKs by chatting with a coding agent. Now I chat with agents to build the Neon DX factory that takes care of the boring stuff. Factories are apps themselves and need their own runtime, and we released a Functions template that shows you how to ship your first factory on Neon.
 date: '2026-12-07T09:00:00'
-updatedOn: '2026-12-10T09:00:00'
+updatedOn: '2026-12-09T09:00:00'
 category: engineering
 categories:
   - engineering
@@ -150,6 +150,6 @@ No. The software factory template defaults to Freestyle VMs and Pi on AI Gateway
 
 ### How do I add my own signal to the factory?
 
-Return another signal from `signals()`: a key that's unique per piece of work, a kind, a title, the data its `publish()` case reads and a plan with the ref to check out, the agents to run and, for a job that changes code, the branch to commit to. A Linear ticket, a failed deploy or a Slack message works the same way as a GitHub issue. A new kind of job also needs an entry in `Kind`. The README's [Make it your own](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own) section lists the other changes.
+Return another signal from `signals()`: a key that's unique per piece of work, a kind, a title, the data its `publish()` case reads and a plan with the ref to check out, the agents to run and whether to commit their changes. A Linear ticket, a failed deploy or a Slack message works the same way as a GitHub issue. A new kind of job also needs an entry in `Kind`. The README's [Make it your own](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own) section lists the other changes.
 
 Happy coding!
