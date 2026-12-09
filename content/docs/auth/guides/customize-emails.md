@@ -11,7 +11,7 @@ summary: >-
   templates are not yet available; webhook-based delivery is the current
   customization path.
 enableTableOfContents: true
-updatedOn: '2026-11-27T14:33:00.634Z'
+updatedOn: '2026-12-09T09:20:03.481Z'
 ---
 
 Managed Better Auth sends verification codes, magic links, and password reset emails using its built-in email provider. By default, emails use shared Neon branding and your Neon project name as the main header. To make emails recognizable to users, update the Application Name in your [Auth settings](/docs/auth/production-checklist#application-name) to match your app’s public-facing name.
@@ -22,10 +22,10 @@ For deeper customization, use webhooks to intercept email events and send fully 
 
 Managed Better Auth fires two events when it needs to send an email to a user:
 
-| Event             | Triggers when                                      | Without webhook                           |
-| ----------------- | -------------------------------------------------- | ----------------------------------------- |
-| `send.otp`        | A verification code needs delivery                 | Neon sends the code via its default email |
-| `send.magic_link` | A magic link or password reset link needs delivery | Neon sends the link via its default email |
+| Event             | Triggers when                                                                | Without webhook                           |
+| ----------------- | ---------------------------------------------------------------------------- | ----------------------------------------- |
+| `send.otp`        | A verification code needs delivery                                           | Neon sends the code via its default email |
+| `send.magic_link` | A magic link, email verification link, or password reset link needs delivery | Neon sends the link via its default email |
 
 When you subscribe to either event, Managed Better Auth **skips its default email** and calls your webhook handler instead. Your handler receives the code or link in the payload and is responsible for sending it through Resend, [Loops](/docs/guides/loops), SendGrid, Postmark, or any email provider you choose.
 
