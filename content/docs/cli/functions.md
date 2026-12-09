@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
-updatedOn: '2026-12-09T10:07:57.000Z'
+updatedOn: '2026-12-09T10:12:05.436Z'
 ---
 
 The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
@@ -17,7 +17,7 @@ The `functions` command manages [Neon Functions](/docs/compute/functions/overvie
 
 ## neon functions new (#new)
 
-Creates a function from a [Function Registry template](/functions/templates). It writes the template's files to `functions/<slug>/` and declares the function in `neon.ts`, creating the file if needed. It also turns on any services the template needs, such as AI Gateway, and adds the template's buckets and Function Triggers. It only turns services on, and it keeps any bucket or trigger your `neon.ts` already declares. It doesn't need a project or a signed-in session. Requires the Neon CLI 8.11.0 or later.
+Creates a function from a [Function Registry template](/functions/templates). It writes the template's files to `functions/<slug>/` and declares the function in `neon.ts`, creating the file if needed. With Neon CLI 9.14.0 or later, it also turns on any services the template needs, such as AI Gateway, and adds the template's buckets and Function Triggers. It only turns services on, and it keeps any bucket or trigger your `neon.ts` already declares. It doesn't need a project or a signed-in session. Requires the Neon CLI 8.11.0 or later.
 
 <CliUsage command="functions new" />
 
