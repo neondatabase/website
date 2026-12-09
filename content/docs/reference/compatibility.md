@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/postgresql/postgres-compatibility
   - /docs/introduction/compatibility
   - /docs/introduction/postgres-compatibility
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-09T10:44:59.214Z'
 ---
 
 **Neon is Postgres**. However, as a managed Postgres service, there are some differences you should be aware of.
@@ -60,7 +60,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | `effective_io_concurrency`            | 20            |                                                                                                                                                                                                                         |
 | `effective_cache_size`                |               | Set based on the [compute cache](/docs/reference/glossary#compute-cache) size of your maximum Neon compute size                                                                                                         |
 | `fsync`                               | off           | Neon syncs data to the Neon database storage engine to store your data safely and reliably                                                                                                                              |
-| `hot_standby`                         | off           |                                                                                                                                                                                                                         |
+| `hot_standby`                         | off           | On for read replicas.                                                                                                                                                                                                   |
 | `idle_in_transaction_session_timeout` | 300000        |                                                                                                                                                                                                                         |
 | `listen_addresses`                    | '\*'          |                                                                                                                                                                                                                         |
 | `log_connections`                     | on            |                                                                                                                                                                                                                         |
