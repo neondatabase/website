@@ -1,26 +1,26 @@
 ---
-title: 'Neon Object Storage vs Supabase Storage (2026)'
-subtitle: A Supabase Storage alternative for S3-compatible files. Neon Object Storage supports S3 CORS rules and tags and gives each project its own egress allowance. Compare S3 support, keys, branching, and pricing.
+title: 'Neon Object Storage vs Supabase Storage: S3 Compatibility, Egress Pricing, and Branching'
+subtitle: Neon Object Storage supports S3 CORS rules and tags and gives each project its own egress allowance. Compare S3 support, keys, branching, and pricing.
 author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-12-09T00:00:00.000Z'
-updatedOn: '2026-12-09T17:11:36.340Z'
+updatedOn: '2026-12-09T18:25:59.656Z'
 ---
-
-Pick **Neon Object Storage** if you need S3 CORS rules or tags, an egress allowance for each project rather than one for the whole organization, server keys that are read-only or limited to one branch, buckets that branch with your data, or a function trigger on every upload. Pick **Supabase Storage** if your backend already runs on Supabase, if many visitors download the same public files and you want a CDN, or if you need image transformations, files bigger than 10 GiB, or RLS policies for browser access.
 
 <Admonition type="note">
 Limits and prices in this guide were checked against the Neon and Supabase documentation and pricing pages on December 9, 2026. Confirm the current rates on the [Neon pricing](/pricing) page and on Supabase's pricing page before you decide.
 </Admonition>
 
-Both are S3-compatible file storage that comes with a Postgres backend, for teams that want their files and their data in one place. This guide compares the two across S3 API support, access keys, branching, delivery, egress, pricing, and real-world use cases, so you can get back to building instead of reading S3 compatibility tables. For a comparison of the whole backend, read [Neon vs Supabase](/guides/neon-vs-supabase).
+Both Neon Object Storage and Supabase Storage are S3-compatible file storage built into a Postgres backend platform, aimed at teams that want their files and their data in one place.
+
+This guide compares the two across S3 API support, access keys, uploads, delivery, branching, event triggers, egress, pricing, and real-world use cases. It aims to help you pick the right one for your files, so you can get back to building instead of reading S3 compatibility tables. For a comparison of the whole platform, read [Neon vs Supabase](/guides/neon-vs-supabase).
 
 ## How is Neon unique?
 
 ### 1. More of the S3 API, including CORS rules and tags
 
-Neon Object Storage supports `PutBucketCors`, `GetBucketCors`, and `DeleteBucketCors`, so you can control which origins are allowed to upload from a browser. Buckets that Neon creates start with a default CORS rule that allows all origins, so you can upload from the browser with presigned URLs without configuring anything. It also supports presigned GET and PUT URLs, bucket and object tags, browser form uploads with a presigned POST, and multipart upload ([source](/docs/storage/s3-compatibility)). The AWS CLI, AWS SDKs, and boto3 all work with it.
+Neon Object Storage supports `PutBucketCors`, `GetBucketCors`, and `DeleteBucketCors`, so you can control which origins are allowed to upload from a browser. Buckets created with the Neon CLI or `neon.ts` start with a default CORS rule that allows all origins, so you can upload from the browser with presigned URLs without configuring anything. A bucket created with the S3 `CreateBucket` call has no rule until you add one. It also supports presigned GET and PUT URLs, bucket and object tags, browser form uploads with a presigned POST, and multipart upload ([source](/docs/storage/s3-compatibility)). The AWS CLI, AWS SDKs, and boto3 all work with it.
 
 Supabase's S3 API **doesn't support** `PutBucketCors`, `GetBucketCors`, `DeleteBucketCors`, or tagging. `PutBucketCors` returns `501 Not Implemented`, and the S3 endpoint answers browser preflights from any origin with `Access-Control-Allow-Origin: *`, so **you can't limit which sites can upload from the browser at the bucket level**. `PutBucketTagging` and `PutObjectTagging` also return `501`, and **tags sent with an upload are silently dropped**.
 
@@ -34,11 +34,11 @@ Supabase's egress quota is for the entire organization: 5 GB cached and 5 GB unc
 
 You can create a Neon credential with `storage:read`, `storage:write`, or both. It only works on the branch it was created on and the branches you create from that branch, and you can give it an expiry, from 1 minute to 365 days from creation ([source](/docs/storage/authentication)). If you have a function that only needs to serve files, you can give it a credential that can't write or delete.
 
-Supabase's S3 access keys **bypass RLS and have full access to all S3 operations on all buckets**. There's no mention of a read-only or single-bucket access key in the docs. To restrict what an S3 client can do, you use session token auth with the user's JWT, which respects RLS.
+Supabase's S3 access keys **bypass row-level security (RLS) and have full access to all S3 operations on all buckets**. There's no mention of a read-only or single-bucket access key in the docs. To restrict what an S3 client can do, you use session token auth with the user's JWT, which respects RLS.
 
 ### 4. Buckets and files that branch with your data
 
-When you create a Neon branch, it has all the objects and buckets from its parent, copy-on-write, so there's no initial copy. Uploads, overwrites, and deletes on the branch only apply to the branch, and the branch's buckets reset with the database if you reset it from the parent ([source](/docs/storage/buckets#bucket-branching)).
+When you create a Neon branch, it has all the objects and buckets from its parent, copy-on-write, so there's no initial copy. Uploads, overwrites, and deletes on the branch only apply to the branch, and the branch's buckets reset with the database if you reset it from the parent ([source](/docs/storage/buckets#bucket-branching)). A point-in-time restore rolls back Postgres but leaves buckets and objects as they are.
 
 A Supabase preview branch **starts without the main project's files**. Including data copies the database but not the storage objects, so you seed test files yourself.
 
@@ -52,21 +52,19 @@ Supabase doesn't have a built-in trigger for Storage. You can add a Database Web
 
 ### 1. S3 API support
 
-| Feature                                        | Neon Object Storage                                          | Supabase Storage                                                                        |
-| :--------------------------------------------- | :----------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
-| **CORS rules**<br/>`PutBucketCors` and friends | Supported, with a default rule on buckets that Neon creates  | **Not supported**: `PutBucketCors` returns `501`, and preflights allow every origin     |
-| **Tags**<br/>Bucket and object tagging         | Supported, including tags sent with an upload                | **Not supported**: tagging calls return `501`, and tags sent with an upload are dropped |
-| **Presigned GET and PUT**                      | Supported, for up to 7 days                                  | Supported                                                                               |
-| **Browser form uploads**<br/>Presigned POST    | Supported                                                    | Supported, though not listed in the S3 compatibility docs                               |
-| **Multipart upload**                           | Supported                                                    | Supported                                                                               |
-| **ACL and bucket policy writes**               | Not supported; set access with the Neon Console, CLI, or API | Not supported; set access with RLS policies                                             |
-| **Lifecycle rules**                            | Stored, but not enforced                                     | Partial: only `NoncurrentVersionExpiration`                                             |
-| **Versioning**                                 | Stored, but not enforced                                     | Not supported                                                                           |
-| **Event notifications**<br/>SNS and SQS        | Not supported; use a Function Trigger                        | Not supported; use a Database Webhook                                                   |
+| Feature                                        | Neon Object Storage                                                              | Supabase Storage                                                                        |
+| :--------------------------------------------- | :------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| **CORS rules**<br/>`PutBucketCors` and friends | Supported, with a default rule on buckets created with the Neon CLI or `neon.ts` | **Not supported**: `PutBucketCors` returns `501`, and preflights allow every origin     |
+| **Tags**<br/>Bucket and object tagging         | Supported, including tags sent with an upload                                    | **Not supported**: tagging calls return `501`, and tags sent with an upload are dropped |
+| **Presigned GET and PUT**                      | Supported, for up to 7 days                                                      | Supported                                                                               |
+| **Browser form uploads**<br/>Presigned POST    | Supported                                                                        | Supported, though not listed in the S3 compatibility docs                               |
+| **Multipart upload**                           | Supported                                                                        | Supported                                                                               |
+| **ACL and bucket policy writes**               | Not supported; set access with the Neon Console, CLI, or API                     | Not supported; set access with RLS policies                                             |
+| **Lifecycle rules**                            | Stored, but not enforced                                                         | Partial: only `NoncurrentVersionExpiration`                                             |
+| **Versioning**                                 | Stored, but not enforced                                                         | Not supported                                                                           |
+| **Event notifications**<br/>SNS and SQS        | Not supported; use a Function Trigger                                            | Not supported; use a Database Webhook                                                   |
 
 Both have similar S3 compatibility for the operations that most apps use: presigned URLs, multipart uploads, and reading, writing, listing, copying, and deleting objects ([source](/docs/storage/s3-compatibility)). They're different for tags and CORS rules. If you let browsers upload directly to a bucket, and you want to allow uploads only from your own domain, you'll want to use CORS rules. If you want to tag files with a processing status or customer without a database write, you'll want tags. Neon supports both, and Supabase supports neither.
-
-To use Neon as an S3 bucket from any S3 client, read [How do I get S3-compatible storage without an AWS account?](/faqs/s3-compatible-storage-without-aws-account)
 
 ### 2. Access control and keys
 
@@ -79,9 +77,7 @@ To use Neon as an S3 bucket from any S3 client, read [How do I get S3-compatible
 
 On Neon, your server or function checks the user, then signs a presigned URL for one object and one operation. The URL expires, from a few minutes up to 7 days, and the storage key never reaches the browser ([source](/docs/storage/objects#presigned-urls)). A leaked URL exposes one file, and only until it expires.
 
-On Supabase, the browser accesses Storage directly, with the project's public key and the user's JWT. RLS policies on `storage.objects` control what the user can read and upload. The user can't upload anything until you add a policy, but a policy that's too permissive, like one that doesn't check the user's folder, gives them access to all users' files. It also doesn't apply to public bucket URLs and signed URLs when they're used. If you want the browser to access storage without a server in the middle, RLS is a good fit. If you want to keep all your access control logic in your own code, presigned URLs are a good fit. For how this fits with sign-in on each side, read [Auth in Neon vs Supabase](/guides/neon-vs-supabase#auth).
-
-For a walkthrough of private files and presigned URLs on Neon, read [How do I store private user files and share them with expiring links?](/faqs/store-private-user-files-expiring-links)
+On Supabase, the browser accesses Storage directly, with the project's public key and the user's JWT. RLS policies on `storage.objects` control what the user can read and upload. The user can't upload anything until you add a policy, but a policy that's too permissive, like one that doesn't check the user's folder, gives them access to all users' files. RLS also isn't checked when someone uses a public bucket URL or a signed URL. If you want the browser to access storage without a server in the middle, RLS is a good fit. If you want to keep all your access control logic in your own code, presigned URLs are a good fit. For how this fits with each platform's sign-in, read [Auth in Neon vs Supabase](/guides/neon-vs-supabase#auth).
 
 ### 3. Uploads and file sizes
 
@@ -118,14 +114,12 @@ Because a Neon branch starts with your production files and keeps its writes to 
 
 On Supabase, each of these needs test files first. For how the rest of the backend branches, read [Branching in Neon vs Supabase](/guides/neon-vs-supabase#branching).
 
-For how other object stores handle branches, read [What is the best object storage that branches with your Postgres database?](/faqs/best-object-storage-branches-with-postgres)
-
 ### 6. Event triggers
 
-| Feature                              | Neon Object Storage                                        | Supabase Storage                                  |
-| :----------------------------------- | :--------------------------------------------------------- | :------------------------------------------------ |
-| **Run a function on upload**         | Native `storage_object_created` trigger, with a key prefix | A Database Webhook on the `storage.objects` table |
-| **Works while the database is idle** | Yes, and storage requests don't wake the compute           | The webhook runs from your database               |
+| Feature                              | Neon Object Storage                                        | Supabase Storage                                             |
+| :----------------------------------- | :--------------------------------------------------------- | :----------------------------------------------------------- |
+| **Run a function on upload**         | Native `storage_object_created` trigger, with a key prefix | A Database Webhook on the `storage.objects` table            |
+| **Works while the database is idle** | Yes, and storage requests don't wake the compute           | Only while the database runs, since the webhook runs from it |
 
 On Neon, one CLI command sets it up ([source](/docs/compute/functions/triggers/object-storage)):
 
@@ -133,14 +127,12 @@ On Neon, one CLI command sets it up ([source](/docs/compute/functions/triggers/o
 neon triggers create --function-slug onupload --name tag-uploads --bucket my-bucket --prefix 'uploads/'
 ```
 
-The trigger runs your function in the same region as the bucket, with the storage credentials injected, and Neon retries a failed run for up to 72 hours ([source](/docs/compute/functions/triggers/overview#delivery-and-retries)). That helps when you:
+The trigger runs your function in the same region as the bucket, with the storage credentials injected, and Neon retries a failed run a few times, up to 72 hours after the upload ([source](/docs/compute/functions/triggers/overview#delivery-and-retries)). That helps when you:
 
 - Generate thumbnails or previews for each uploaded image.
 - Tag uploaded images with a vision model on [AI Gateway](/docs/ai-gateway/overview) and save the tags to Postgres.
 - Parse an uploaded CSV or PDF and write its rows to Postgres.
 - Check each upload's type and size before your app shows it.
-
-For other ways to process uploads, read [What is the best way to run code automatically when a file is uploaded?](/faqs/run-code-when-file-uploaded)
 
 ### 7. Egress
 
@@ -161,8 +153,6 @@ Because each Neon project has its own allowance, it helps when you:
 
 Supabase's CDN-cached egress costs $0.03/GB, a third of the uncached rate, so public files that many visitors download again and again cost less on Supabase. For egress on each plan, see the [Free](/guides/neon-vs-supabase-free-plan#9-egress), [Launch vs Pro](/guides/neon-launch-plan-vs-supabase-pro-plan#11-public-network-transfer-egress), and [Scale vs Team](/guides/neon-scale-plan-vs-supabase-team-plan#16-egress) comparisons.
 
-For worked egress examples, read [Is egress cheaper on Neon than on Supabase?](/faqs/is-egress-cheaper-neon-than-supabase), and for what happens at the limit, read [What happens when I go over my egress quota on Supabase, and how does Neon handle it?](/faqs/exceed-egress-quota-supabase-vs-neon)
-
 ## How much does Neon Object Storage cost compared to Supabase Storage? (#cost-examples)
 
 First, the free plans differ:
@@ -176,7 +166,7 @@ First, the free plans differ:
 
 Beyond the free plans, Neon Launch has no monthly minimum and bills only for what you use, with storage at $0.023/GB-month and no per-request charges ([source](/docs/introduction/plans)). Supabase Pro costs $25 a month, which includes 100 GB of storage, then $0.0213/GB-month, 250 GB each of uncached and cached egress, and $10 of compute credit for one project. For the object storage limits on each plan, read [Neon Free vs Supabase Free](/guides/neon-vs-supabase-free-plan#7-object-storage), [Neon Launch vs Supabase Pro](/guides/neon-launch-plan-vs-supabase-pro-plan#8-object-storage), and [Neon Scale vs Supabase Team](/guides/neon-scale-plan-vs-supabase-team-plan#13-object-storage).
 
-Here are four real-world use cases. They use the same database: 0.25 CU (1 GB of RAM) on Neon and the Micro instance (1 GB of RAM) on Supabase Pro. They also use the cheapest plan on each side that can run the app.
+Here are four real-world use cases. They use a database with 1 GB of RAM on each: 0.25 CU on Neon and the Micro instance on Supabase Pro. Only the RAM is matched, since Micro has 2 shared ARM cores and Neon allocates CPU with each CU. They also use the cheapest plan on each platform that can run the app.
 
 | Use case, stage                                        | Neon                | Supabase     | What decides it                                                     |
 | :----------------------------------------------------- | :------------------ | :----------- | :------------------------------------------------------------------ |
@@ -218,9 +208,9 @@ Here are four real-world use cases. They use the same database: 0.25 CU (1 GB of
 <details>
 <summary>Curious how each total is calculated?</summary>
 
-- **Workload:** a B2B SaaS gives each of its 20 customers their own project, with 20 GB of private files, 100 GB of downloads a month, and a 1 GB database that's active about 8 hours a day. The files are private and checked per user, so this assumes they're served as uncached egress.
+- **Workload:** a B2B SaaS gives each of its 20 customers their own project. Each project has 20 GB of private files, 100 GB of downloads a month, and a 1 GB database that's active about 8 hours a day. The files are private and checked per user, so this assumes they're served as uncached egress.
 - **Neon Launch:** each project costs 20 GB × $0.023 = $0.46 of storage, and its 100 GB of egress fits inside its own 500 GB. Its database runs 240 hours × 0.25 CU = 60 CU-hours × $0.106 = $6.36, plus 1 GB × $0.35 = $0.35, for $6.71. Across 20 projects, that's $9.20 of storage and $134.20 of database, for $143.40.
-- **Supabase Pro:** the organization shares one quota. Storage beyond 100 GB is 300 GB × $0.0213 = $6.39. Uncached egress beyond 250 GB is 1.75K GB × $0.09 = $157.50. The $10 compute credit covers the first project's Micro instance, and the other 19 cost $0.01344 an hour each, about $186.41 ([how project fees compare](/guides/neon-launch-plan-vs-supabase-pro-plan#projects-per-organization)).
+- **Supabase Pro:** the organization shares one quota. Storage beyond 100 GB is 300 GB × $0.0213 = $6.39. Uncached egress beyond 250 GB is 1.75K GB × $0.09 = $157.50. The $10 compute credit covers the first project's Micro instance, and the other 19 cost $0.01344 an hour each for all 730 hours of the month, since Supabase instances don't scale to zero, about $186.41 ([how project fees compare](/guides/neon-launch-plan-vs-supabase-pro-plan#projects-per-organization)).
 
 </details>
 
@@ -257,9 +247,9 @@ Here are four real-world use cases. They use the same database: 0.25 CU (1 GB of
 <details>
 <summary>Curious how each total is calculated?</summary>
 
-- **Workload:** an expense app stores 10M scanned receipts and invoices, about 100 KB each, for 1 TB in total. Users open about 400 GB of them a month. The files are private and checked per user, so this assumes they're served as uncached egress. Users are in several time zones, so the database never sits idle, and the app's own tables hold 5 GB.
+- **Workload:** an expense app stores 10M scanned receipts and invoices, about 100 KB each, for 1 TB in total. Users download about 400 GB of them a month, all as uncached egress, since each receipt is private to its owner. They're in several time zones, so the database never sits idle, and the app's own tables hold 5 GB.
 - **Neon Launch:** 1K GB × $0.023 = $23 of storage, and 400 GB of egress fits inside the project's 500 GB. Uploads don't add rows to your Postgres, so the database stays at 5 GB. It runs 730 hours × 0.25 CU = 182.5 CU-hours × $0.106 = $19.35, plus 5 GB × $0.35 = $1.75 of storage, for $21.10.
-- **Supabase Pro:** storage beyond 100 GB is 900 GB × $0.0213 = $19.17. Uncached egress beyond 250 GB is 150 GB × $0.09 = $13.50. Each file also gets a row in `storage.objects` in your Postgres, about 1.75 KB per file counting the table's indexes, so 10M files add about 17.5 GB to the 5 GB database. The disk grows by 50% each time it's 90% full, from 8 GB to 12, 18, and then 27 GB, and the 19 GB beyond the included 8 GB costs 19 × $0.125 = $2.38. The $10 compute credit covers the Micro instance.
+- **Supabase Pro:** storage beyond 100 GB is 900 GB × $0.0213 = $19.17. Uncached egress beyond 250 GB is 150 GB × $0.09 = $13.50. Each file also gets a row in `storage.objects` in your Postgres, about 1.75 KB per file counting the table's indexes, so 10M files add about 17.5 GB to the 5 GB database. The disk grows by 50% each time it's 90% full, from 8 GB to 12, 18, and then 27 GB. The 19 GB beyond the included 8 GB costs 19 × $0.125 = $2.38. The $10 compute credit covers the Micro instance.
 
 </details>
 
@@ -297,37 +287,37 @@ Yes. The AWS SDKs, boto3, and AWS CLI all work with it. It has bucket and object
 
 <FaqItem question="Does Supabase Storage support CORS rules?">
 
-Not through its S3 API. Supabase lists `PutBucketCors`, `DeleteBucketCors`, and `GetBucketCors` as not supported. `PutBucketCors` returns `501`, and the S3 endpoint accepts browser requests from every origin. Neon Object Storage supports all three, and buckets that it creates have a default rule that you can change.
+Not through its S3 API. Supabase doesn't support `PutBucketCors`, `DeleteBucketCors`, or `GetBucketCors`. `PutBucketCors` returns `501` and the S3 endpoint allows browser requests from all origins. Neon Object Storage supports all of them, and a bucket you create with the Neon CLI or with `neon.ts` gets a default rule you can change.
 
 </FaqItem>
 
 <FaqItem question="How is egress billed on Neon and Supabase?">
 
-On Neon, each project has its own allowance, used by Functions, Object Storage, and Postgres: 500 GB on Launch and Scale, and 5 GB a month on Free, then $0.09/GB. Supabase has a single quota for the organization: 250 GB each of cached and uncached egress on Pro and Team, then $0.03/GB cached and $0.09/GB uncached.
+On Neon, every project has its own egress allowance, shared by Functions, Object Storage, and Postgres: 500 GB on Launch and Scale plans, and 5 GB a month on the Free plan, then $0.09/GB. Supabase has one quota per organization: 250 GB of cached and 250 GB of uncached egress on Pro and Team, then $0.03/GB cached and $0.09/GB uncached.
 
 </FaqItem>
 
 <FaqItem question="Does Neon Object Storage have a CDN?">
 
-No. Objects are served from the region your project is in, where they're stored. You can put your own CDN in front of a `public_read` bucket if you want to serve public files with low latency to users around the world ([source](/docs/storage/overview#limits)).
+No. It serves files from the region where your project is located, which is where they're stored. You can add your own CDN in front of a `public_read` bucket if you need to serve public files to a worldwide audience with low latency ([source](/docs/storage/overview#limits)).
 
 </FaqItem>
 
 <FaqItem question="Do files branch with the database?">
 
-On Neon, yes. A branch has its parent's objects and buckets, copy-on-write, and its files reset when you reset the branch ([source](/docs/storage/buckets#bucket-branching)). A preview branch on Supabase doesn't have any storage objects. Including data copies the database, not the files.
+On Neon, yes. When you create a branch, it gets the objects and buckets of its parent, with copy-on-write, and a reset of the branch also resets its files ([source](/docs/storage/buckets#bucket-branching)). A preview branch on Supabase doesn't have any storage objects. If you include data, it copies the database but not the files.
 
 </FaqItem>
 
 <FaqItem question="Can I control access per user?">
 
-Yes, on both. On Supabase, you can use RLS policies on `storage.objects` to control what a signed-in user can read and upload. On Neon, you can have your function or server verify the user and create a presigned URL for the file, so the browser never has a storage key.
+Yes, on both. On Supabase, you can write RLS policies on `storage.objects` to control which files a signed-in user can read and upload. On Neon, you can have your function or server check the user and issue a presigned URL for the file, so the browser never has a storage key.
 
 </FaqItem>
 
 <FaqItem question="Which is cheaper, Neon Object Storage or Supabase Storage?">
 
-It depends on your workload. Neon tends to be cheaper for small apps, apps with a project per customer, and apps that wouldn't reach Supabase Pro's $25 minimum, since there's no plan fee and each Neon project has its own egress allowance. Supabase tends to be cheaper for public files served to a large audience, because its CDN serves cached egress at $0.03/GB. See the [cost examples](#cost-examples).
+It depends on your workload. Neon tends to be cheaper for small apps, apps with a project per customer, and apps whose usage costs less than Supabase Pro's $25 plan fee. Neon has no plan fee, and each Neon project has its own egress allowance. Supabase tends to be cheaper for public files served to a large audience, because its CDN serves cached egress at $0.03/GB. See the [cost examples](#cost-examples).
 
 </FaqItem>
 
