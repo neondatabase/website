@@ -8,7 +8,7 @@ summary: >-
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-12-09T10:12:05.436Z'
+updatedOn: '2026-12-09T10:12:48.817Z'
 ---
 
 Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for software factories, REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
@@ -90,7 +90,7 @@ If the template reads its own environment variables, such as an API key for a th
 
 ## Deploy to provision services
 
-If you added services in the previous step, deploy once so Neon provisions them on your branch:
+If services were added to `neon.ts` in the previous step, by the CLI or by you, deploy once so Neon provisions them on your branch:
 
 ```bash
 neon deploy
