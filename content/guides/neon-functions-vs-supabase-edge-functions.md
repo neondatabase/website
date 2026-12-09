@@ -1,11 +1,11 @@
 ---
 title: 'Neon Functions vs Supabase Edge Functions: Long-Running Work, Cron Jobs, and Database Latency'
-subtitle: Neon Functions run next to your data, with 15 minutes to respond and streams that run even longer, while Supabase Edge Functions stop after 400 seconds. Compare long-running work, cron jobs, database latency, and pricing.
+subtitle: Compare Neon Functions and Supabase Edge Functions on run time limits, cron jobs, event triggers, branching, and pricing, with cost examples for four use cases.
 author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-12-09T00:00:00.000Z'
-updatedOn: '2026-12-09T17:23:48.824Z'
+updatedOn: '2026-12-09T18:39:49.972Z'
 ---
 
 <Admonition type="note">
