@@ -1,20 +1,20 @@
 ---
-title: 'Neon Object Storage vs Supabase Storage: S3 Compatibility, Egress Pricing, and Branching'
-subtitle: Neon Object Storage supports S3 CORS rules and tags and gives each project its own egress allowance. Compare S3 support, keys, branching, and pricing.
+title: 'Neon Object Storage vs Supabase Storage (2026)'
+subtitle: A Supabase Storage alternative for S3-compatible files. Neon Object Storage supports S3 CORS rules and tags and gives each project its own egress allowance. Compare S3 support, keys, branching, and pricing.
 author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-12-09T00:00:00.000Z'
-updatedOn: '2026-12-09T15:32:12.269Z'
+updatedOn: '2026-12-09T17:11:36.340Z'
 ---
+
+Pick **Neon Object Storage** if you need S3 CORS rules or tags, an egress allowance for each project rather than one for the whole organization, server keys that are read-only or limited to one branch, buckets that branch with your data, or a function trigger on every upload. Pick **Supabase Storage** if your backend already runs on Supabase, if many visitors download the same public files and you want a CDN, or if you need image transformations, files bigger than 10 GiB, or RLS policies for browser access.
 
 <Admonition type="note">
 Limits and prices in this guide were checked against the Neon and Supabase documentation and pricing pages on December 9, 2026. Confirm the current rates on the [Neon pricing](/pricing) page and on Supabase's pricing page before you decide.
 </Admonition>
 
-Both Neon Object Storage and Supabase Storage are S3-compatible file storage built into a Postgres backend platform, aimed at teams that want their files and their data in one place.
-
-This guide compares the two across S3 API support, access keys, branching, delivery, egress, pricing, and real-world use cases. It aims to help you pick the right one for your files, so you can get back to building instead of reading S3 compatibility tables. For a comparison of the whole platform, read [Neon vs Supabase](/guides/neon-vs-supabase).
+Both are S3-compatible file storage that comes with a Postgres backend, for teams that want their files and their data in one place. This guide compares the two across S3 API support, access keys, branching, delivery, egress, pricing, and real-world use cases, so you can get back to building instead of reading S3 compatibility tables. For a comparison of the whole backend, read [Neon vs Supabase](/guides/neon-vs-supabase).
 
 ## How is Neon unique?
 
@@ -28,7 +28,7 @@ Supabase's S3 API **doesn't support** `PutBucketCors`, `GetBucketCors`, `DeleteB
 
 Every Neon project has its own allowance for public network transfer: 5 GB a month on Free, and 500 GB a month on Launch and Scale, then $0.09/GB. Functions, Object Storage, and Postgres on the project share the allowance. There's no total for the account ([source](/docs/introduction/plans#public-network-transfer)).
 
-Supabase's egress quota is for the entire organization: 5 GB cached and 5 GB uncached on Free, and 250 GB of each on Team and Pro, then $0.03/GB cached and $0.09/GB uncached. **All projects and preview branches use the same pool**, so you don't get more if you have a project per customer or a second app.
+Supabase's egress quota is for the entire organization: 5 GB cached and 5 GB uncached on Free, and 250 GB of each on Pro and Team, then $0.03/GB cached and $0.09/GB uncached. **All projects and preview branches use the same pool**, so you don't get more if you have a project per customer or a second app.
 
 ### 3. Read-only or read-write keys, limited to one branch
 
@@ -66,6 +66,8 @@ Supabase doesn't have a built-in trigger for Storage. You can add a Database Web
 
 Both have similar S3 compatibility for the operations that most apps use: presigned URLs, multipart uploads, and reading, writing, listing, copying, and deleting objects ([source](/docs/storage/s3-compatibility)). They're different for tags and CORS rules. If you let browsers upload directly to a bucket, and you want to allow uploads only from your own domain, you'll want to use CORS rules. If you want to tag files with a processing status or customer without a database write, you'll want tags. Neon supports both, and Supabase supports neither.
 
+To use Neon as an S3 bucket from any S3 client, read [How do I get S3-compatible storage without an AWS account?](/faqs/s3-compatible-storage-without-aws-account)
+
 ### 2. Access control and keys
 
 | Feature                                                  | Neon Object Storage                                                 | Supabase Storage                                           |
@@ -77,7 +79,9 @@ Both have similar S3 compatibility for the operations that most apps use: presig
 
 On Neon, your server or function checks the user, then signs a presigned URL for one object and one operation. The URL expires, from a few minutes up to 7 days, and the storage key never reaches the browser ([source](/docs/storage/objects#presigned-urls)). A leaked URL exposes one file, and only until it expires.
 
-On Supabase, the browser accesses Storage directly, with the project's public key and the user's JWT. RLS policies on `storage.objects` control what the user can read and upload. The user can't upload anything until you add a policy, but a policy that's too permissive, like one that doesn't check the user's folder, gives them access to all users' files. It also doesn't apply to public bucket URLs and signed URLs when they're used. If you want the browser to access storage without a server in the middle, RLS is a good fit. If you want to keep all your access control logic in your own code, presigned URLs are a good fit. For how this fits with each platform's sign-in, read [Auth in Neon vs Supabase](/guides/neon-vs-supabase#auth).
+On Supabase, the browser accesses Storage directly, with the project's public key and the user's JWT. RLS policies on `storage.objects` control what the user can read and upload. The user can't upload anything until you add a policy, but a policy that's too permissive, like one that doesn't check the user's folder, gives them access to all users' files. It also doesn't apply to public bucket URLs and signed URLs when they're used. If you want the browser to access storage without a server in the middle, RLS is a good fit. If you want to keep all your access control logic in your own code, presigned URLs are a good fit. For how this fits with sign-in on each side, read [Auth in Neon vs Supabase](/guides/neon-vs-supabase#auth).
+
+For a walkthrough of private files and presigned URLs on Neon, read [How do I store private user files and share them with expiring links?](/faqs/store-private-user-files-expiring-links)
 
 ### 3. Uploads and file sizes
 
@@ -114,6 +118,8 @@ Because a Neon branch starts with your production files and keeps its writes to 
 
 On Supabase, each of these needs test files first. For how the rest of the backend branches, read [Branching in Neon vs Supabase](/guides/neon-vs-supabase#branching).
 
+For how other object stores handle branches, read [What is the best object storage that branches with your Postgres database?](/faqs/best-object-storage-branches-with-postgres)
+
 ### 6. Event triggers
 
 | Feature                              | Neon Object Storage                                        | Supabase Storage                                  |
@@ -134,6 +140,8 @@ The trigger runs your function in the same region as the bucket, with the storag
 - Parse an uploaded CSV or PDF and write its rows to Postgres.
 - Check each upload's type and size before your app shows it.
 
+For other ways to process uploads, read [What is the best way to run code automatically when a file is uploaded?](/faqs/run-code-when-file-uploaded)
+
 ### 7. Egress
 
 | Feature                         | Neon Object Storage                        | Supabase Storage                                                                                       |
@@ -153,6 +161,8 @@ Because each Neon project has its own allowance, it helps when you:
 
 Supabase's CDN-cached egress costs $0.03/GB, a third of the uncached rate, so public files that many visitors download again and again cost less on Supabase. For egress on each plan, see the [Free](/guides/neon-vs-supabase-free-plan#9-egress), [Launch vs Pro](/guides/neon-launch-plan-vs-supabase-pro-plan#11-public-network-transfer-egress), and [Scale vs Team](/guides/neon-scale-plan-vs-supabase-team-plan#16-egress) comparisons.
 
+For worked egress examples, read [Is egress cheaper on Neon than on Supabase?](/faqs/is-egress-cheaper-neon-than-supabase), and for what happens at the limit, read [What happens when I go over my egress quota on Supabase, and how does Neon handle it?](/faqs/exceed-egress-quota-supabase-vs-neon)
+
 ## How much does Neon Object Storage cost compared to Supabase Storage? (#cost-examples)
 
 First, the free plans differ:
@@ -166,7 +176,7 @@ First, the free plans differ:
 
 Beyond the free plans, Neon Launch has no monthly minimum and bills only for what you use, with storage at $0.023/GB-month and no per-request charges ([source](/docs/introduction/plans)). Supabase Pro costs $25 a month, which includes 100 GB of storage, then $0.0213/GB-month, 250 GB each of uncached and cached egress, and $10 of compute credit for one project. For the object storage limits on each plan, read [Neon Free vs Supabase Free](/guides/neon-vs-supabase-free-plan#7-object-storage), [Neon Launch vs Supabase Pro](/guides/neon-launch-plan-vs-supabase-pro-plan#8-object-storage), and [Neon Scale vs Supabase Team](/guides/neon-scale-plan-vs-supabase-team-plan#13-object-storage).
 
-Here are four real-world use cases. They use the same database: 0.25 CU (1 GB of RAM) on Neon and the Micro instance (1 GB of RAM) on Supabase Pro. They also use the cheapest plan on each platform that can run the app.
+Here are four real-world use cases. They use the same database: 0.25 CU (1 GB of RAM) on Neon and the Micro instance (1 GB of RAM) on Supabase Pro. They also use the cheapest plan on each side that can run the app.
 
 | Use case, stage                                        | Neon                | Supabase     | What decides it                                                     |
 | :----------------------------------------------------- | :------------------ | :----------- | :------------------------------------------------------------------ |
@@ -291,9 +301,9 @@ Not through its S3 API. Supabase lists `PutBucketCors`, `DeleteBucketCors`, and 
 
 </FaqItem>
 
-<FaqItem question="How is egress billed on each platform?">
+<FaqItem question="How is egress billed on Neon and Supabase?">
 
-On Neon, each project has its own allowance, used by Functions, Object Storage, and Postgres: 500 GB on Launch and Scale, and 5 GB a month on Free, then $0.09/GB. Supabase has a single quota for the organization: 250 GB each of cached and uncached egress on Team and Pro, then $0.03/GB cached and $0.09/GB uncached.
+On Neon, each project has its own allowance, used by Functions, Object Storage, and Postgres: 500 GB on Launch and Scale, and 5 GB a month on Free, then $0.09/GB. Supabase has a single quota for the organization: 250 GB each of cached and uncached egress on Pro and Team, then $0.03/GB cached and $0.09/GB uncached.
 
 </FaqItem>
 
