@@ -12,7 +12,7 @@ summary: >-
   appends signal-specific paths (/v1/metrics, /v1/logs) and collects data from
   all computes in a project.
 enableTableOfContents: true
-updatedOn: '2026-12-02T15:31:14.817Z'
+updatedOn: '2026-12-09T17:01:11.753Z'
 ---
 
 <FeatureBetaProps feature_name="OpenTelemetry integration" />
@@ -247,7 +247,7 @@ Your Neon data should start appearing in your observability platform within a fe
    neon_connection_counts
    ```
 
-3. **Create dashboards**: You can visualize using [Grafana Drilldown apps](https://grafana.com/docs/grafana/latest/explore/simplified-exploration/) or use the dashboard JSON from [Grafana Cloud Documentation](/docs/guides/grafana-cloud#import-the-neon-dashboard)
+3. **Create dashboards**: You can visualize using [Grafana Drilldown apps](https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/) or use the dashboard JSON from [Grafana Cloud Documentation](/docs/guides/grafana-cloud#import-the-neon-dashboard)
 
 ### For New Relic users
 
