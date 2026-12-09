@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-12-09T16:21:04.422Z'
+updatedOn: '2026-12-09T16:34:20.004Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
@@ -28,7 +28,7 @@ These six are the only providers Managed Better Auth supports. Generic OAuth and
 Don't use the Neon Google client for your production apps. Google sign-in with shared keys is for development and pre-production testing only. Use it only for your own team to build and test your application, not for sign-in by your application's end users. Shared keys use a Google OAuth app that Neon owns, so Google's consent screen shows Neon's name and logo. Before you go live, replace them with your own Google OAuth credentials. See [Production setup](/docs/auth/guides/setup-oauth#production-setup).
 </Admonition>
 
-Google OAuth is enabled by default with shared keys (also called shared credentials), so you can test Google sign-in while you build without creating your own OAuth app. The Neon Console and the Neon CLI label a provider that uses them **Shared keys**.
+Google OAuth is enabled by default with shared keys (also called shared credentials), so you can test Google sign-in while you build without creating your own OAuth app. In the Neon Console, a provider that uses them shows a **Shared keys** badge. In the Neon CLI, `neon neon-auth oauth-provider list` shows its type as `shared`.
 
 ### About shared keys
 
@@ -328,13 +328,13 @@ Managed Better Auth will use your configured credentials for that branch.
 
 Google is enabled with shared keys by default, so switching to your own Google OAuth app replaces an existing provider rather than adding a new one.
 
-- **CLI or API:** Update the provider in place with [`neon neon-auth oauth-provider update`](/docs/cli/neon-auth#oauth-provider-update) or the [update OAuth provider](/docs/reference/api/auth/update-branch-neon-auth-oauth-provider) endpoint. Google sign-in keeps working while you switch.
+- **CLI or API:** Update the provider in place with [`neon neon-auth oauth-provider update`](/docs/cli/neon-auth#oauth-provider-update) or the [update OAuth provider](/docs/reference/api/auth/update-branch-neon-auth-oauth-provider) endpoint. You don't need to remove the provider first.
 
   ```bash shouldWrap
   neon neon-auth oauth-provider update --provider-id google --oauth-client-id <client-id> --oauth-client-secret <client-secret>
   ```
 
-- **Neon Console:** The Console can't switch a provider from shared keys to your own credentials. Open the Google provider's **⋮** menu, choose **Remove**, then click **Add OAuth provider**, choose Google, and enter your Client ID and secret. Google sign-in is unavailable between removing and adding the provider, so do it before launch or use the CLI.
+- **Neon Console:** The Console can't switch a provider from shared keys to your own credentials. Open the Google provider's **⋮** menu, choose **Remove Google**, and confirm. Then click **Add OAuth provider**, choose Google, and enter your Client ID and secret. Google sign-in is unavailable between removing and adding the provider, so do it before launch or use the CLI. The Console can't add Google back with shared keys. To return to them, run `neon neon-auth oauth-provider add --provider-id google` without a Client ID and secret.
 
 Run `neon neon-auth oauth-provider list` to confirm the change. The provider type changes from `shared` to `standard` and shows your Client ID.
 
