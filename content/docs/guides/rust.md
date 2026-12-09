@@ -10,7 +10,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/quickstart/rust
   - /docs/integrations/rust
-updatedOn: '2026-11-21T00:01:32.800Z'
+updatedOn: '2026-12-09T13:33:16.592Z'
 ---
 
 <PromptBlock src="/prompts/rust-prompt.md" labels={["Set up your agent and follow this guide", "Look up driver docs", "Connect your Rust project"]} />
@@ -125,7 +125,7 @@ The development branch step below needs the Neon CLI, so skip it in this tab.
 
 </Tabs>
 
-Then change `sslmode=require` to `sslmode=verify-full` in the same file. `require` doesn't check the server certificate. `verify-full` checks it, and the host name, against sqlx's built-in root certificates. Neon's certificates chain to ISRG Root X1, which that set includes.
+Then change `sslmode=require` to `sslmode=verify-full` in the same file. `require` doesn't check the server certificate. `verify-full` checks it, and the host name, against sqlx's built-in root certificates. Neon's certificates are issued by a public CA whose root that set includes.
 
 ## Work on a development branch (optional)
 
