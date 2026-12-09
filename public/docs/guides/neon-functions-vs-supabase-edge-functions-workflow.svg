@@ -1,0 +1,86 @@
+<svg viewBox="0 28 880 342" width="880" height="342" xmlns="http://www.w3.org/2000/svg" data-name="neon-functions-vs-supabase-edge-functions-workflow" role="img" aria-label="A multi-step workflow on Neon Functions. Step 1, step 2, and step 3 are Neon Functions, and each step starts the next one with waitUntil. Steps save their output and status to a workflow table in Postgres, and the next step reads it. A schedule trigger calls a function every minute that checks the table and resumes any step that's due. The trigger fires even when the compute is scaled to zero, and retries reuse the same invocation_id."><defs><marker id="neon-functions-vs-supabase-edge-functions-workflow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="neon-functions-vs-supabase-edge-functions-workflow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs><style>
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="neon-functions-vs-supabase-edge-functions-workflow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .small.green { fill: var(--green); }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .code.green { fill: var(--green); }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .ln.green { stroke: var(--green); }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="neon-functions-vs-supabase-edge-functions-workflow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+</style>
+  <rect x="24" y="40" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(40,54.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="70.5" class="label" text-anchor="start">Step 1</text>
+  <text x="74" y="90.5" class="small" text-anchor="start">Neon Function</text>
+  <circle cx="222" cy="62" r="10" class="badge"/>
+  <text x="222" y="66" class="num" text-anchor="middle">1</text>
+
+  <rect x="330" y="40" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(346,54.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="380" y="70.5" class="label" text-anchor="start">Step 2</text>
+  <text x="380" y="90.5" class="small" text-anchor="start">Neon Function</text>
+  <circle cx="528" cy="62" r="10" class="badge"/>
+  <text x="528" y="66" class="num" text-anchor="middle">2</text>
+
+  <rect x="636" y="40" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(652,54.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="686" y="70.5" class="label" text-anchor="start">Step 3</text>
+  <text x="686" y="90.5" class="small" text-anchor="start">Neon Function</text>
+  <circle cx="834" cy="62" r="10" class="badge"/>
+  <text x="834" y="66" class="num" text-anchor="middle">3</text>
+
+  <path d="M244,77 L326,77" class="ln green" marker-end="url(#neon-functions-vs-supabase-edge-functions-workflow-g)"/>
+  <text x="285" y="68" class="code green" text-anchor="middle">waitUntil</text>
+  <path d="M550,77 L632,77" class="ln green" marker-end="url(#neon-functions-vs-supabase-edge-functions-workflow-g)"/>
+  <text x="591" y="68" class="code green" text-anchor="middle">waitUntil</text>
+
+  <rect x="24" y="200" width="526" height="74" rx="10" class="box accent"/>
+  <g transform="translate(40,214.5) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="230.5" class="label" text-anchor="start">Postgres</text>
+  <text x="74" y="250.5" class="small" text-anchor="start">workflow table: each step's output and status</text>
+
+  <path d="M134,118 L134,196" class="ln" marker-start="url(#neon-functions-vs-supabase-edge-functions-workflow-a)" marker-end="url(#neon-functions-vs-supabase-edge-functions-workflow-a)"/>
+  <text x="146" y="161" class="small" text-anchor="start">save output</text>
+  <path d="M440,118 L440,196" class="ln" marker-start="url(#neon-functions-vs-supabase-edge-functions-workflow-a)" marker-end="url(#neon-functions-vs-supabase-edge-functions-workflow-a)"/>
+  <text x="452" y="161" class="small" text-anchor="start">read, then save</text>
+
+  <rect x="636" y="200" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(652,214.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.6 2.6"/><path d="M9.5 2.5h5"/></g>
+  <text x="686" y="230.5" class="label" text-anchor="start">Schedule trigger</text>
+  <text x="686" y="250.5" class="small" text-anchor="start">every minute</text>
+
+  <path d="M636,237 L554,237" class="ln" marker-end="url(#neon-functions-vs-supabase-edge-functions-workflow-a)"/>
+  <text x="595" y="229" class="small" text-anchor="middle">checks</text>
+  <path d="M746,200 L746,118" class="ln green" marker-end="url(#neon-functions-vs-supabase-edge-functions-workflow-g)"/>
+  <text x="734" y="161" class="small green" text-anchor="end">resumes a due step</text>
+
+  <rect x="24" y="314" width="330" height="34" rx="17" class="pill ok"/>
+  <path d="M40 331 l4 4 l8 -8" class="mark ok"/>
+  <text x="60" y="336" class="small ok" text-anchor="start">Fires even when compute is scaled to zero</text>
+  <rect x="526" y="314" width="330" height="34" rx="17" class="pill ok"/>
+  <path d="M542 331 l4 4 l8 -8" class="mark ok"/>
+  <text x="562" y="336" class="small ok" text-anchor="start">Retries reuse the same invocation_id</text>
+</svg>

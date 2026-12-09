@@ -124,7 +124,7 @@ Both free plans include serverless functions: [Neon Functions](/docs/compute/fun
 | Scheduled runs             | [Function Triggers](/docs/compute/functions/triggers/overview) on a cron schedule | `pg_cron` and `pg_net`           |
 | Branches with the database | Yes, each branch runs its own deployment against its own data                     | Branching isn't included on Free |
 
-Neon Free includes twice as many invocations in every project, 8 times the memory, and requests that can run for 15 minutes instead of 150 seconds. Each project also gets its own 10 active and 400 waiting Capacity-Hours of function compute, so a second app doesn't share the first app's allowance ([source](/docs/introduction/plans#functions)). Longer requests let you run AI agents that chain several model calls, and WebSocket or SSE servers that hold a connection open ([runtime limits](/docs/compute/functions/reference/runtime-limits)).
+Neon Free includes twice as many invocations in every project, 8 times the memory, and requests that can run for 15 minutes instead of 150 seconds. Each project also gets its own 10 active and 400 waiting Capacity-Hours of function compute, so a second app doesn't share the first app's allowance ([source](/docs/introduction/plans#functions)). Longer requests let you run AI agents that chain several model calls, and WebSocket or SSE servers that hold a connection open ([runtime limits](/docs/compute/functions/reference/runtime-limits)). For cron jobs, event triggers, branching, and more cost examples, read [Neon Functions vs Supabase Edge Functions](/guides/neon-functions-vs-supabase-edge-functions).
 
 <Admonition type="note">
 Neon Functions and Object Storage run in four AWS regions today: US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore). Create your project in one of them to use both.
@@ -324,6 +324,7 @@ Yes. Both are available on every plan, including Free. They run in four AWS regi
 <a href="/guides/neon-vs-supabase" title="Backend comparison" description="Compare the two backends service by service" icon="database">Neon vs Supabase overview</a>
 <a href="/guides/neon-launch-plan-vs-supabase-pro-plan" title="MVP and startup" description="Compare the Neon Launch and Supabase Pro plans for an app with real users" icon="wallet">Stage 2: MVP and startup</a>
 <a href="/guides/neon-scale-plan-vs-supabase-team-plan" title="Scaling a business" description="Compare capacity, compliance, recovery, and read scaling" icon="scale-up">Stage 3: Scaling</a>
+<a href="/guides/neon-functions-vs-supabase-edge-functions" title="Functions comparison" description="Compare run time, cron jobs, database latency, and pricing" icon="stopwatch">Neon Functions vs Supabase Edge Functions</a>
 </DetailIconCards>
 
 <NeedHelp/>

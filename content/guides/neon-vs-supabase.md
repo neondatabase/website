@@ -119,7 +119,7 @@ With up to 1M monthly active users included on paid plans, a growing consumer ap
 
 The longer run time covers AI agents that chain several model calls, and WebSocket or SSE servers that hold connections open ([source](/docs/compute/functions/reference/runtime-limits)). Since a Neon Function runs in the same region as its branch, its queries don't cross regions. Supabase Edge Functions run close to your users instead, and Supabase tells you to treat the database as a remote service when you call it from a function. A function that runs far from your database's region waits on a network round trip for every query.
 
-Supabase includes 2M invocations on paid plans, so short handlers like webhooks can cost less there.
+Supabase includes 2M invocations on paid plans, so short handlers like webhooks can cost less there. For cron jobs, event triggers, branching, and more cost examples, read [Neon Functions vs Supabase Edge Functions](/guides/neon-functions-vs-supabase-edge-functions).
 
 ### Object storage
 

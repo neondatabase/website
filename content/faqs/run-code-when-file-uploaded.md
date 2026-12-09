@@ -95,4 +95,6 @@ A child branch gets its own view of the bucket, its own Function URL, and an inh
 
 Functions bill only while a request is processed, and the Free plan includes 10 active and 400 waiting Capacity-Hours and 1 million invocations per project per month ([plans](/docs/introduction/plans#functions)).
 
+For how upload triggers compare with Supabase Database Webhooks, read [Neon Functions vs Supabase Edge Functions](/guides/neon-functions-vs-supabase-edge-functions).
+
 <CTA title="Run a function on every upload" description="Deploy a Function, point a storage_object_created trigger at a bucket, and upload a file." buttonText="Trigger on upload" buttonUrl="/docs/compute/functions/triggers/object-storage" />
