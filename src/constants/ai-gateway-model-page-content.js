@@ -14,7 +14,7 @@ const gemini4NeonPageContent = {
   slug: 'ai-gateway/gemini-4-neon',
   hero: {
     label: 'Google Gemini 4 Neon on Neon AI Gateway',
-    title: 'Use Gemini 4 Neon on Neon',
+    title: 'Get Gemini 4 Neon on Neon',
     description:
       "Google's Gemini 4 Neon is in the Neon AI Gateway catalog. Call it with your Neon credential, pay Google's published per-token rate with no markup, and keep the SDK you already use.",
     primaryAction: { label: 'Start building', linkKey: 'signup' },
