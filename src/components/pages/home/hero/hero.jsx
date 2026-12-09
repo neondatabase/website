@@ -60,7 +60,7 @@ const Hero = () => (
         </Button>
       </div>
 
-      <div className="mt-20 md:mt-15" id="build-your-backend">
+      <div className="mt-28 3xl:mt-20 md:mt-15" id="build-your-backend">
         <BuildYourBackend />
       </div>
 
