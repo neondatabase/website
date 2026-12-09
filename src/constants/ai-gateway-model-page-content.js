@@ -26,9 +26,9 @@ const gemini4NeonPageContent = {
   },
   overview: {
     label: 'The model',
-    title: 'Between Carbon and Hydrogen in the Gemini 4 family.',
+    title: 'The model that optimizes while it ships.',
     highlightedTitle:
-      'Google built it for complex software engineering, knowledge work, and science.',
+      'From cutting boot times in half to one-shotting multi-file refactors and long-horizon agents, Neon is the practical frontier choice builders are switching to.',
     items: [
       {
         id: 'depth-and-efficiency',
