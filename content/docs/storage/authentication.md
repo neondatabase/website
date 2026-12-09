@@ -6,7 +6,7 @@ summary: >-
   Each credential maps to an S3 Access Key ID and Secret Access Key. Credentials
   are scoped to a branch and valid for that branch and all its descendants.
 enableTableOfContents: true
-updatedOn: '2026-12-09T08:36:58.803Z'
+updatedOn: '2026-12-09T09:41:59.410Z'
 ---
 
 Neon Object Storage uses the same scoped-credential system as [AI Gateway](/docs/ai-gateway/authentication): one credential API mints branch-scoped tokens that differ by scope (Object Storage uses `storage:read` and `storage:write`). You create a scoped credential via the Neon API, and it maps directly to the S3 Access Key ID and Secret Access Key your SDK expects. No AWS account or IAM configuration required.
@@ -206,7 +206,7 @@ staging  ──── credential NOT valid here (different lineage)
 
 ## Listing credentials
 
-To list the credentials on the current branch, use the [Neon CLI](/docs/cli/credentials) (`neon credentials list`) or the API. The CLI table shows each credential's token ID, name, principal type, scopes, and creation date. To see when each credential was last used, use the API or add `--output json` to the CLI command:
+To list the credentials on the current branch, use the [Neon CLI](/docs/cli/credentials) (`neon credentials list`) or the API. Both list each credential's token ID, name, principal type, scopes, and creation date:
 
 ```bash shouldWrap
 curl "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/credentials" \
