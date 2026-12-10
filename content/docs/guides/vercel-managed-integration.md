@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-04T18:03:56.506Z'
+updatedOn: '2026-12-08T21:34:49.498Z'
 ---
 
 <InfoBlock>
@@ -125,7 +125,7 @@ Once enabled, the flow looks like this:
 
 1.  Developer pushes to feature branch → Vercel kicks off Preview Deployment.
 2.  Vercel sends a webhook to Neon → Neon creates branch `preview/<git-branch>` from your default branch, or reuses it if it already exists.
-3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings).
+3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings). The connection uses the `neondb_owner` role on the preview branch. If the branch has no `neondb_owner` role, the integration uses another role on the branch, if it has one.
 4.  (Optional) Run migrations in build step so schema matches code.
 
     ![Vercel build commands](/docs/guides/vercel_build_command.png)
@@ -197,6 +197,8 @@ Because your database is managed by Vercel, you can only perform these actions *
 - Update connection-string environment variables (prefix changes, etc.)
 
 Everything else (querying data, branching, monitoring usage) works exactly the same in the Neon Console.
+
+If Neon grants your organization credits, Neon applies them to the usage it reports to Vercel. Your Vercel invoice shows the Neon charge after credits, and any unused credit stays on your Neon account. Credits are applied on the Neon side only, so there's nothing for Vercel to sync to your invoice.
 
 You can rename a database from either side. Renaming the project in the Neon Console or with the Neon API also renames the database in Vercel, so the names stay in sync.
 
