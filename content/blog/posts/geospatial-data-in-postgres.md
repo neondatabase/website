@@ -47,8 +47,6 @@ Geographic features represent anything in the real world with a location, modele
 - **Entities (vector data):** Discrete objects with defined boundaries, stored as coordinates and shapes using geometry subtypes. A coffee shop is a `POINT`, a road is a `LINESTRING`, a city parcel is a `POLYGON`, and an archipelago is a `MULTIPOLYGON`.
 - **Space (raster data):** Continuous measurements spread across a grid of cells, such as elevation, temperature, or satellite imagery, stored as a `raster` type via the `postgis_raster` extension.
 
-![Vector entities (POINT, LINESTRING, POLYGON, MULTIPOLYGON) beside a raster grid of elevation cells](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/entities-vs-space.png)
-
 Postgres ships built-in geometric types (`point`, `line`, `box`, `polygon`, `circle`), which can make adding an extension seem redundant at first. However, those native types only handle 2D flat shapes with no concept of Earth's curvature, map projections, or standard GIS formats. Real geospatial workloads use [PostGIS](/docs/extensions/postgis), which implements the Open Geospatial Consortium (OGC) Simple Features specification, adds raster (`postgis_raster`) and 3D (`postgis_sfcgal`) support through companion extensions, and ships hundreds of spatial SQL functions.
 
 ## Coordinate systems, geometry, and geography
@@ -60,8 +58,6 @@ PostGIS gives you two main vector types:
 - **`geometry`:** Treats coordinates as points on a flat 2D plane. Planar math is fast and supports the full catalog of PostGIS functions, so `geometry` is the default choice for regional data in a projected coordinate system or heavy spatial analysis.
 - **`geography`:** Treats coordinates as points on a curved Earth (a spheroid). Distance and area calculations return meters and stay accurate across long distances, at the cost of slower math and a smaller set of supported functions.
 
-![geometry measures straight-line planar distance; geography measures curved geodesic distance in meters](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/geometry-vs-geography.png)
-
 PostGIS follows mathematical (X,Y) axis order, so coordinates are entered as (longitude, latitude), not (latitude, longitude). Swapping those two values is one of the easiest ways to put an address in the wrong hemisphere.
 
 ## Storage, TOAST, and GiST indexes
@@ -71,8 +67,6 @@ How Postgres lays out and indexes spatial rows explains why spatial tables hit d
 - **Bounding-box indexing with GiST:** A standard B-tree index requires a single linear sort order, which breaks down in two or more dimensions. PostGIS indexes geometries with a Generalized Search Tree (GiST) using an R-tree layout. Instead of indexing every vertex of a complex polygon, the GiST index stores each shape's minimum bounding box. When you run a spatial filter, Postgres uses the index to eliminate shapes whose bounding boxes cannot match, then runs the exact geometry math only on the remaining candidates.
 - **Heap locality:** Rows are inserted into Postgres heap pages in write order, not geographic order. Two places on the same block can sit on completely different disk pages, forcing extra random I/O during map or neighborhood queries. Clustering a table on its GiST index reorders the heap so nearby locations live on the same pages.
 - **TOAST for large spatial values:** Postgres pages are 8 KB by default, and a row cannot span pages. TOAST processing normally starts when a row exceeds roughly 2 KB. PostGIS `geometry` uses `MAIN` storage by default, so Postgres first tries to compress the geometry inline and moves it to the associated TOAST table only as a last resort if the row remains too large. PostGIS `raster` uses `EXTENDED` storage, which also permits compressed, out-of-line storage. Once stored out of line, a value is divided into chunks of at most roughly 2 KB by default.
-
-![GiST bounding boxes prune candidates, clustering groups nearby rows on pages, TOAST moves large polygons out of line](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/storage-toast-gist.png)
 
 ## What Postgres 19 changes for PostGIS
 
