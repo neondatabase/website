@@ -32,9 +32,9 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/social.png
 ---
 
-Rows and columns work fine until you need to put your data on a map. Standard scalar columns sort cleanly in a B-tree index, while geospatial data, or geodata, represents points, lines, and polygons in multi-dimensional space tied to locations on Earth.
+Rows and columns work fine until you need to put your data on a map. Standard scalar columns sort cleanly in a B-tree index, while geospatial data, or geodata, represents points, lines, and polygons in multi-dimensional space tied to locations on Earth. Postgres handles this natively through custom data types and GiST indexes, letting extensions like PostGIS store and query spatial relationships alongside the rest of your data.
 
-Postgres handles this natively through custom data types and GiST indexes, letting extensions like PostGIS store and query spatial relationships alongside the rest of your data. Extensibility is a big part of why people adopt Postgres and why it has grown so much over the past 30 years. Instead of waiting on a single vendor or maintaining a custom fork, developers can build specialized engines directly on top of Postgres and keep everything inside SQL.
+Extensibility is a big part of why people adopt Postgres and why it has grown so much over the past 30 years. Instead of waiting on a single vendor or maintaining a custom fork, developers can build specialized engines directly on top of Postgres and keep everything inside SQL.
 
 You can see this in the origin story of PostGIS. In 2001, rather than pay roughly a quarter million dollars for Oracle 8i Spatial licensing, a small team used Postgres's custom types and GiST indexes to build a working spatial extension in about two months without touching Postgres core ([Postgres.FM](https://postgres.fm/episodes/postgis)).
 
