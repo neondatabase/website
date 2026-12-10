@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-10T11:35:35.746Z'
+updatedOn: '2026-12-10T22:44:54.716Z'
 ---
 
 <InfoBlock>
@@ -183,19 +183,24 @@ A token that `getIntegrationToken()` mints with a Vercel access token isn't tied
 
 ### Connect with psql or a GUI tool
 
-Get a token (see [Get a token in scripts and CI](#get-a-token-in-scripts-and-ci)), then use it as the password:
+Get a token with the [Vercel CLI](https://vercel.com/docs/cli/integration#vercel-integration-resource-token) and pass it as the password. `my-database` is the database's name in Vercel:
 
 ```bash
-PGPASSWORD="<token>" psql "postgresql://neondb_owner@ep-cool-darkness-a1b2c3d4.us-east-2.aws.neon.tech/neondb?sslmode=verify-full&sslrootcert=system"
+PGPASSWORD="$(vercel integration resource token my-database)" \
+  psql "postgresql://neondb_owner@ep-cool-darkness-a1b2c3d4.us-east-2.aws.neon.tech/neondb?sslmode=verify-full&sslrootcert=system"
 ```
+
+`vercel integration resource token` is in private beta. It gets a token as you, so you need permission to view the database's secrets in the Vercel dashboard, and the database doesn't have to be connected to a project. To get the token a project's Development environment receives instead, add `--project <project-name>`. Add `--json` to also see when the token expires.
 
 `sslrootcert=system` (libpq 16 or later) tells `psql` to check Neon's certificate against your system's CA certificates. Without it, `sslmode=verify-full` fails with `root certificate file "..." does not exist`.
 
-Tokens expire quickly, so get a new one each time you connect. A GUI tool that reconnects later, after its token has expired, fails until you give it a new token.
+Tokens from the CLI expire after 15 minutes, and Vercel limits how many you can get in a few minutes, so reuse a token while it's valid. A GUI tool that reconnects after its token has expired fails until you give it a new one.
 
 ### Get a token in scripts and CI
 
-Outside a Vercel deployment, pass a Vercel access token and the ID of the team that owns the database, as in [local development](#set-up-local-development). In CI, store the token as a secret:
+In a shell script or CI job, use the Vercel CLI as in [Connect with psql or a GUI tool](#connect-with-psql-or-a-gui-tool), and sign it in with a Vercel access token stored as a secret, for example `vercel integration resource token my-database --token "$VERCEL_TOKEN"`.
+
+In JavaScript or TypeScript code, pass a Vercel access token and the ID of the team that owns the database to `getIntegrationToken()`, as in [local development](#set-up-local-development):
 
 ```typescript
 const token = await getIntegrationToken('neon', {
