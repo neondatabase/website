@@ -9,6 +9,7 @@ import {
 } from '@rive-app/react-webgl2';
 import { useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
+import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 
@@ -22,6 +23,25 @@ const RIVE_RENDERER_WASM_URL = RendererRuntimeLoader.getWasmUrl().replace(
 );
 
 RendererRuntimeLoader.setWasmUrl(RIVE_RENDERER_WASM_URL);
+
+// Keep the image visible until the canvas finishes fading in.
+const StaticDiagram = ({ isHidden = false }) => (
+  <Image
+    className={`absolute inset-0 size-full transition-[visibility] duration-0 ${isHidden ? 'invisible delay-300' : ''}`}
+    src={HeroImage}
+    width={2688}
+    height={1004}
+    sizes="(max-width: 39.9375rem) 110vw, (max-width: 95.9375rem) calc(100vw - 64px), 1344px"
+    alt=""
+    priority
+    unoptimized
+    draggable={false}
+  />
+);
+
+StaticDiagram.propTypes = {
+  isHidden: PropTypes.bool,
+};
 
 const RiveCanvas = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -50,15 +70,18 @@ const RiveCanvas = () => {
   }, [isLoaded, isVisible, rive]);
 
   return (
-    <div
-      className="pointer-events-none absolute top-[-95.6175%] left-[-21.4286%] aspect-[1920/1146] w-[142.8572%]"
-      ref={containerRef}
-      aria-hidden
-    >
-      <RiveComponent
-        className={`size-full transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
-      />
-    </div>
+    <>
+      <StaticDiagram isHidden={isLoaded} />
+      <div
+        className="pointer-events-none absolute top-[-95.6175%] left-[-21.4286%] aspect-[1920/1146] w-[142.8572%]"
+        ref={containerRef}
+        aria-hidden
+      >
+        <RiveComponent
+          className={`size-full transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+      </div>
+    </>
   );
 };
 
@@ -81,21 +104,7 @@ const AnimatedDiagram = () => {
 
   if (supportsRenderer === null) return null;
 
-  if (prefersReducedMotion || !supportsRenderer) {
-    return (
-      <Image
-        className="absolute inset-0 size-full"
-        src={HeroImage}
-        width={2688}
-        height={1004}
-        sizes="(max-width: 39.9375rem) 110vw, (max-width: 95.9375rem) calc(100vw - 64px), 1344px"
-        alt=""
-        priority
-        unoptimized
-        draggable={false}
-      />
-    );
-  }
+  if (prefersReducedMotion || !supportsRenderer) return <StaticDiagram />;
 
   return <RiveCanvas />;
 };

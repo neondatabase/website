@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/llm-rules-for-postgres/cover.jpg
-  alt: null
+  alt: 'AI Database Check card, 76% completed, with rules Prevent Table Locks, Index Foreign Keys and Detect duplicate indexes'
 isFeatured: false
 seo:
   title: LLM Rules for Postgres - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/llm-rules-for-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/llm-rules-for-postgres/neon-llm-rules-1024x576-19b0014a.jpg)
+![Illustration: AI Database Check card next to a database, with 2 of 3 AI rules completed and a Create AI Rule button](https://cdn.neonapi.io/public/images/pages/blog/llm-rules-for-postgres/neon-llm-rules-1024x576-19b0014a.jpg)
 
 Postgres is one of the most versatile databases out there. You can store vectors, declare row-level security rules, run background jobs, and more. Its simplicity and extensibility make it a workhorse for everything from side projects to large-scale systems.
 

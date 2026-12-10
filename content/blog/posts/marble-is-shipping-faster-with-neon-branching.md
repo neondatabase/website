@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/marble-is-shipping-faster-with-neon-branching/cover.jpg
-  alt: null
+  alt: 'Marble logo between two CMS post cards, one marked Draft and one Published'
 isFeatured: false
 seo:
   title: Marble Is Shipping Faster with Neon Branching - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/marble-is-shipping-faster-with-neon-branching/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/marble-is-shipping-faster-with-neon-branching/neon-marble-1024x576-eac517a0.jpg)
+![Illustration of Marble CMS post cards, one Draft and one Published, around the Marble logo](https://cdn.neonapi.io/public/images/pages/blog/marble-is-shipping-faster-with-neon-branching/neon-marble-1024x576-eac517a0.jpg)
 
 <blockquote>
 <p><strong>“We recently shipped a big update and we probably couldn’t have done it without Neon branching. It lets us test big migrations safely with production data, and if something breaks, we just delete the branch and start fresh. That makes us a lot faster and more confident when shipping, even as a small team”</strong> <em>(Dominik Koch, CEO and Co-Founder of Marble)</em></p>
@@ -45,7 +45,7 @@ seo:
 
 <figure>
 <a href="https://marblecms.com/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/marble-is-shipping-faster-with-neon-branching/image-1024x379-49c8e010.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/marble-is-shipping-faster-with-neon-branching/image-1024x379-49c8e010.png" alt="Marble homepage: Simple content management for modern sites, with a Get started button" />
 </a>
 <figcaption><em>https://marblecms.com/</em></figcaption>
 </figure>
@@ -90,7 +90,7 @@ Marble is built on a lean, composable stack heavy on serverless:
 - Media assets are stored on Cloudflare R2.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/marble-is-shipping-faster-with-neon-branching/image-1-1024x640-2b3577eb.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/marble-is-shipping-faster-with-neon-branching/image-1-1024x640-2b3577eb.png" alt="Marble dashboard post editor with an article on the left and metadata fields for cover image, slug, authors and tags" />
 <figcaption><em>A sneak peek into Marble’s dashboard</em></figcaption>
 </figure>
 

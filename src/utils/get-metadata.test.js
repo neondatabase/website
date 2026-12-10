@@ -130,6 +130,32 @@ describe('getMetadata', () => {
 
     expect(metadata.alternates.types['text/markdown']).toBeNull();
   });
+
+  it('keeps the meta description when an Open Graph description is set', () => {
+    const metadata = getMetadata({
+      pathname: '/blog/some-post',
+      title: 'Search title - Neon',
+      description: 'Search description',
+      openGraphTitle: 'Social title',
+      openGraphDescription: 'Social description',
+    });
+
+    expect(metadata.title).toBe('Search title - Neon');
+    expect(metadata.description).toBe('Search description');
+    expect(metadata.openGraph.title).toBe('Social title');
+    expect(metadata.openGraph.description).toBe('Social description');
+  });
+
+  it('falls back to the meta title and description for Open Graph', () => {
+    const metadata = getMetadata({
+      pathname: '/blog/some-post',
+      title: 'Search title - Neon',
+      description: 'Search description',
+    });
+
+    expect(metadata.openGraph.title).toBe('Search title - Neon');
+    expect(metadata.openGraph.description).toBe('Search description');
+  });
 });
 
 describe('guide canonical frontmatter', () => {

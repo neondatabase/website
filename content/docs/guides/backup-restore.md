@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-11-09T22:07:35.000Z'
+updatedOn: '2026-12-05T13:57:28.399Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -526,7 +526,7 @@ Options:
 - `--target-branch`: The branch to restore onto. Defaults to the snapshot's source branch. Recommended whenever you finalize, and especially if you apply several snapshots in succession, so the restore doesn't target a branch renamed by an earlier restore.
 - `--name`: Name for the newly restored branch. Auto-generated when omitted.
 
-Find the snapshot ID with `neon snapshots list`. The replaced branch is kept as a backup, renamed to `<branch_name> (old)`. If the branch being replaced was **protected**, that protection is **moved** to the branch with the restored data, not left on both branches.
+Find the snapshot ID with `neon snapshots list`. The replaced branch is kept as a backup, renamed to `<branch_name> (old)`. If the branch being replaced was **protected**, that protection is **moved** to the branch with the restored data, not left on both branches. Because the restored branch is created from a protected branch, every Postgres role on it gets a new password, so get the new connection string after the restore and update your application.
 
 </TabItem>
 
@@ -548,11 +548,13 @@ curl -X POST "https://console.neon.tech/api/v2/projects/project_id/snapshots/sna
 Parameters:
 
 - `name`: (Optional) Name of the new branch with the restored snapshot data. If not provided, a default branch name will be generated. Pass this in the request body; the `name` query parameter is deprecated. When you set `name`, the branch it replaces takes that name with a numeric suffix, such as `<name> (1)`, instead of `<branch_name> (old)`.
-- `finalize_restore`: Set to `true` to finalize the restore immediately, which is what makes this a one-step restore. Finalizing the restore moves computes from your current branch to the new branch with the restored snapshot data. You don't need to change the connection details in your application. If the branch being replaced was **protected**, that protection is **moved** to the branch with the restored data (it is not left on both branches). Set it to `false` for a [multi-step restore](#multi-step-restore) instead.
+- `finalize_restore`: Set to `true` to finalize the restore immediately, which is what makes this a one-step restore. Finalizing the restore moves computes from your current branch to the new branch with the restored snapshot data. The hostname stays the same, so you don't need to change the connection details in your application, unless the branch is protected. If the branch being replaced was **protected**, that protection is **moved** to the branch with the restored data (it is not left on both branches), and every Postgres role gets a new password, so update the password in your connection string. Set it to `false` for a [multi-step restore](#multi-step-restore) instead.
 - `target_branch_id`: (Optional but recommended) The ID of the branch you want to replace when finalizing the restore. If omitted, subsequent snapshot restores may target the branch renamed to `<branch_name> (old)` from a previous restore, not your intended production branch.
 
 <Admonition type="note">
 If you plan to apply multiple snapshots in succession, always supply `target_branch_id` so the restore finalizes against the correct branch (typically your current production branch). Without it, a second snapshot may be applied to the previously renamed "(old)" branch.
+
+A snapshot can only be finalized once. If you finalize a restore from a snapshot, then restore that same snapshot again and try to finalize the new branch, the request fails with `old branch was already finalized, can't finalize it again`. To finalize another restore, restore a different snapshot.
 </Admonition>
 
 **Related API references:**
@@ -680,7 +682,7 @@ Use this option if you need to inspect the restored data before you switch over 
     - Renames the new branch to original branch's name.
     - Renames the original branch to `<branch_name> (old)`. Other snapshots you may have taken remain attached to this branch.
     - Moves any backup schedule from the original branch to the branch that now has the restored data, so scheduled snapshots continue on the active branch after finalize.
-    - If the original branch was **protected**, that protection is **moved** to the branch that ends up with your restored data (the renamed branch that keeps your connection string). The previous branch is no longer protected, so your [protected branch](/docs/guides/protected-branches) count stays correct.
+    - If the original branch was **protected**, that protection is **moved** to the branch that ends up with your restored data (the renamed branch that keeps your hostname). Every Postgres role on that branch gets a new password, so update the password in your connection string. The previous branch is no longer protected, so your [protected branch](/docs/guides/protected-branches) count stays correct.
 
     ```bash
     curl -X POST "https://console.neon.tech/api/v2/projects/project_id/branches/branch_id/finalize_restore" \

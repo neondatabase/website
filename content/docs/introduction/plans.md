@@ -3,7 +3,8 @@ title: Neon plans
 summary: >-
   Compare Neon's Free, Launch, and Scale plans: compute rates ($0.106/CU-hour on
   Launch, $0.222/CU-hour on Scale), storage ($0.35/GB-month, unlimited on paid
-  plans), branch and project limits, autoscaling, and Free plan allowances. Paid
+  plans), branch and project limits, autoscaling, and Free plan allowances,
+  which apply per project (including 5 GB of egress per project per month). Paid
   plans have no monthly minimum. Includes billing examples for estimating costs.
 enableTableOfContents: true
 isDraft: false
@@ -25,7 +26,7 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-11-29T23:19:20.702Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -49,10 +50,10 @@ For AI agent platforms that provision thousands of databases, Neon offers an **A
 | [Extra branches](#extra-branches)                     | Not available                                                      | $1.50/branch-month (prorated hourly)       | $1.50/branch-month (prorated hourly)                                                              |
 | [Compute](#compute)                                   | 100 CU-hours/project                                               | $0.106/CU-hour                             | $0.222/CU-hour                                                                                    |
 | [Autoscaling](#autoscaling)                           | Up to 2 CU (8 GB RAM)                                              | Up to 16 CU (64 GB RAM)                    | Up to 16 CU autoscaling, or fixed sizes up to 56 CU (224 GB RAM)                                  |
-| [Scale to zero](#scale-to-zero)                       | After 5 min                                                        | After 5 min, can be disabled               | Configurable (1 minute to always on)                                                              |
+| [Scale to zero](#scale-to-zero)                       | After 5 min                                                        | After 5 min, can be disabled               | Configurable (1 minute to 1 week, or always on)                                                   |
 | [Read replicas](#read-replicas)                       | 3/project                                                          | 6/branch                                   | 6/branch                                                                                          |
 | [Storage](#storage)                                   | 1 GB/project, 20 GB account total                                  | $0.35/GB-month                             | $0.35/GB-month                                                                                    |
-| [Public network transfer](#public-network-transfer)   | 5 GB per project included                                          | 500 GB per project included, then $0.10/GB | 500 GB per project included, then $0.10/GB                                                        |
+| [Public network transfer](#public-network-transfer)   | 5 GB per project included                                          | 500 GB per project included, then $0.09/GB | 500 GB per project included, then $0.09/GB                                                        |
 | [Monitoring](#monitoring)                             | 1 day                                                              | 3 days                                     | 14 days                                                                                           |
 | [Metrics/logs export](#metricslogs-export)            | Not available                                                      | Not available                              | ✅                                                                                                |
 | [Spending notifications](#spending-notifications)     | Not available                                                      | ✅                                         | ✅                                                                                                |
@@ -214,7 +215,7 @@ Suspends computes after inactivity.
 
 - **Free**: 5 min inactivity; cannot disable
 - **Launch**: 5 min inactivity; can disable
-- **Scale**: Fully configurable; 1 minute to always on
+- **Scale**: Fully configurable; 1 minute to 1 week, or always on
 
 ### Read replicas
 
@@ -252,17 +253,17 @@ Even though child branch storage is capped at your logical data size, it's still
 
 ### Public network transfer
 
-Public network transfer (egress) is the total volume of data sent over the public internet during the monthly billing period. It includes data sent from your databases, from [Object Storage](/docs/storage/overview), and from [Neon Functions](/docs/compute/functions/overview), and the allowance is shared across all three in each project.
+Public network transfer (egress) is the volume of data a project sends over the public internet during the monthly billing period. It's measured and allowed per project, not per account. It includes data sent from your databases, from [Object Storage](/docs/storage/overview), and from [Neon Functions](/docs/compute/functions/overview), and the allowance is shared across all three in each project.
 
 > Public network transfer includes data sent via [logical replication](/docs/reference/glossary#logical-replication) to any destination, including other Neon databases.
 
 Allowances per plan:
 
 - **Free**: 5 GB per project per month
-- **Launch**: 500 GB per project per month, then $0.10/GB
-- **Scale**: 500 GB per project per month, then $0.10/GB
+- **Launch**: 500 GB per project per month, then $0.09/GB
+- **Scale**: 500 GB per project per month, then $0.09/GB
 
-> On all plans, the network transfer allowance is per project and shared across all products in that project, including Postgres, [Object Storage](#object-storage), and [Functions](#functions).
+> On all plans, the network transfer allowance is per project and shared across all products in that project, including Postgres, [Object Storage](#object-storage), and [Functions](#functions). There's no account-wide egress total: unlike Free plan Postgres storage, which is also capped at 20 GB across all projects, egress has no cap across projects. For example, 10 Free projects can each use 5 GB in the same month.
 
 ### Monitoring
 
@@ -338,8 +339,8 @@ Managed Better Auth is a managed authentication service built on [Better Auth](h
 Monthly Active User (MAU) limits per project:
 
 - **Free**: Up to 60,000 MAU per project
-- **Launch**: Up to 1M MAU per project ([request an increase in console](https://console.neon.tech/app/settings?modal=feedback&modalparams=%22Neon%20auth%20limit%20increase%22) if you need more)
-- **Scale**: Up to 1M MAU per project ([request an increase in console](https://console.neon.tech/app/settings?modal=feedback&modalparams=%22Neon%20auth%20limit%20increase%22) if you need more)
+- **Launch**: Up to 1M MAU per project
+- **Scale**: Up to 1M MAU per project ([request a limit increase](/docs/introduction/support#request-a-limit-increase-scale-plan) if you need more)
 
 > An MAU (Monthly Active User) is a unique user who authenticates at least once during a monthly billing period.
 
@@ -605,7 +606,7 @@ Only root branches contribute to your billed PITR storage. Child branches can al
 <FaqItem question="Can I disable scale-to-zero?">
 Free: No, it's always enabled (5 min idle timeout).  
 Launch: Yes, you can disable it.  
-Scale: Yes, fully configurable (1 minute to always-on). Learn more: [Scale to zero](/docs/introduction/scale-to-zero)
+Scale: Yes, fully configurable (1 minute to 1 week, or always on). Learn more: [Scale to zero](/docs/introduction/scale-to-zero)
 </FaqItem>
 
 <FaqItem question="What is autoscaling and how does it work?">
@@ -617,7 +618,7 @@ Each read replica is its own compute and contributes to CU-hours.
 </FaqItem>
 
 <FaqItem question="Do public network transfer limits reset each month?">
-Yes. Free includes 5 GB per project per month. Launch and Scale include 500 GB per project per month, then $0.10/GB.
+Yes. Free includes 5 GB per project per month. Launch and Scale include 500 GB per project per month, then $0.09/GB.
 </FaqItem>
 
 <FaqItem question="How is private network transfer billed?">
@@ -625,11 +626,11 @@ Only available on Scale: $0.01/GB, bidirectional, between Neon and private netwo
 </FaqItem>
 
 <FaqItem question="What are the limits and quotas for the Free plan?">
-The Free plan costs $0/month and includes 100 projects, 10 branches per project, 100 CU-hours of compute per project per month, autoscaling up to 2 CU (≈8 GB RAM), 1 GB of Postgres storage per project (up to 20 GB total across all projects), and 5 GB of public network transfer per project per month. It also includes a 6-hour instant restore history (up to 1 GB of changes per project), 1 manual snapshot, up to 60,000 Managed Better Auth MAU per project, 1 day of monitoring history, and community support. Scale to zero is always enabled (computes suspend after 5 minutes of inactivity) and can't be disabled. Compute (CU-hours) and network transfer reset each monthly billing period; projects, branches, and storage are continuous limits. For the full row-by-row breakdown, see the [Plan overview](#plan-overview) table.
+The Free plan costs $0/month and includes 100 projects, 10 branches per project, 100 CU-hours of compute per project per month, autoscaling up to 2 CU (≈8 GB RAM), 1 GB of Postgres storage per project (up to 20 GB total across all projects), and 5 GB of public network transfer per project per month (each project gets its own 5 GB; there's no account-wide egress total). It also includes a 6-hour instant restore history (up to 1 GB of changes per project), 1 manual snapshot, up to 60,000 Managed Better Auth MAU per project, 1 day of monitoring history, and community support. Scale to zero is always enabled (computes suspend after 5 minutes of inactivity) and can't be disabled. Compute (CU-hours) and network transfer reset each monthly billing period; projects, branches, and storage are continuous limits. For the full row-by-row breakdown, see the [Plan overview](#plan-overview) table.
 </FaqItem>
 
 <FaqItem question="What happens if I exceed my Free plan limits?">
-On the Free plan, when you run out of CU-hours, your compute is suspended until the next billing period or until you upgrade. The 5 GB of public network transfer is shared by Postgres, Object Storage, and Neon Functions in the project. When the project uses it up, all three are restricted until the next billing period or until you upgrade, and your compute is suspended. Exceeding the 1 GB per-project storage cap, or the 20 GB total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
+On the Free plan, limits apply to each project separately. When a project runs out of its 100 CU-hours, that project's compute is suspended until the next billing period or until you upgrade. Each project also has its own 5 GB of public network transfer per month, shared by Postgres, Object Storage, and Neon Functions in that project. When the project uses it up, all three are restricted in that project until the next billing period or until you upgrade, and its compute is suspended. Your other projects aren't affected. Exceeding the 1 GB per-project storage cap, or the 20 GB total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
 </FaqItem>
 
 <FaqItem question="How do I restore or export a Free plan project that hit its limits?">

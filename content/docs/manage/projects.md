@@ -14,7 +14,7 @@ summary: >-
   projects can be recovered within a 7-day window using the Console, CLI, or API.
 redirectFrom:
   - /docs/get-started/projects
-updatedOn: '2026-11-29T23:19:20.702Z'
+updatedOn: '2026-12-08T22:19:07.522Z'
 ---
 
 In Neon, the project is your main workspace. Within a project, you create branches for different workflows, like environments, features, or previews. Each branch contains its own databases, roles, computes, and replicas. Your [Neon Plan](/docs/introduction/plans) determines how many projects you can create and the resource limits within those projects.
@@ -453,7 +453,7 @@ For HIPAA-compliant projects, see [HIPAA Compliance](/docs/security/hipaa#delete
 </Admonition>
 
 <Admonition type="important">
-If you are any of Neon's paid plans, deleting all your Neon projects won't stop monthly billing. To avoid charges, you also need to downgrade to the Free plan. You can do so from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console.
+On the Launch and Scale plans, you pay only for usage, and there's no minimum monthly fee. After you delete all your projects, you aren't charged for new usage. Usage from earlier in the billing period still appears on your next invoice. Your organization stays on its paid plan until you downgrade it. You can change plans from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console.
 </Admonition>
 
 <Admonition type="note">
@@ -472,7 +472,7 @@ The `jq` option specified in each example is an optional third-party tool that f
 
 ### Prerequisites
 
-A Neon API request requires an API key. For information about obtaining an API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key). In the cURL examples shown below, `$NEON_API_KEY` is specified in place of an actual API key, which you must provide when making a Neon API request.
+A Neon API request requires an API key. For information about obtaining an API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key). In the cURL examples shown below, `$NEON_API_KEY` is specified in place of an actual API key, which you must provide when making a Neon API request.
 
 <LinkAPIKey />
 

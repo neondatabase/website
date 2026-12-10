@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/cover.jpg
-  alt: null
+  alt: 'Kiro ghost and Neon logos on a card stack with Python, Deploy and UI badges'
 isFeatured: true
 seo:
   title: 'Just Launched: Neon Is Now a Kiro Power - Neon'
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/neon-kiro-1024x576-9295713e.jpg)
+![Kiro and Neon logos stacked together with Python, Deploy and UI badges, for the Neon Kiro power launch](https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/neon-kiro-1024x576-9295713e.jpg)
 
 [Kiro](https://kiro.dev/) **just announced [powers](https://kiro.dev/powers) at re:Invent, a new way for developers to access a curated set of tools (each packaged with domain knowledge and best practices) directly from the IDE.** [Neon](https://neon.com/) is one of the first launch partners, alongside companies like Figma, Stripe, Supabase, Postman, and many others.
 
@@ -58,7 +58,7 @@ Kiro’s IDE is designed with developers in mind. For example: instead of acting
 
 Together with other developer-friendly features (e.g. a highly-interactive [CLI](https://kiro.dev/cli/)), Kiro comes with [agent hooks](https://kiro.dev/docs/hooks/) that trigger on events and autonomously execute in the background based on pre-defined prompts defined by you.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/image-24-1024x600-83dd2882.png)
+![Screenshot of the Kiro IDE: Create an agent hook page with event, prompt and update steps and a natural language hook field](https://cdn.neonapi.io/public/images/pages/blog/just-launched-neon-is-now-a-kiro-power/image-24-1024x600-83dd2882.png)
 
 And since today, there’s a new addition to the Kiro tool stack: **Kiro powers**.
 
@@ -118,9 +118,9 @@ When the workflow is done, you can ask Kiro to simply discard the branch.
 
 ### Time-travel through your data and restores your DB without waiting
 
-Neon’s storage architecture [keeps a complete history](https://x.com/neondatabase/status/1989049565996282334?s=20) of every WAL record and every page version, stored in a unified log-structured system. This enables a magical workflow: since storage is fully separated from compute, [Neon can instantly spin up a new branch (with its own compute endpoint) at any past point in time](https://neon.com/docs/guides/time-travel-assist) without copying data or replaying everything from scratch.
+Neon’s storage architecture [keeps a complete history](https://x.com/neondatabase/status/1989049565996282334?s=20) of every WAL record and every page version, stored in a unified log-structured system. This enables a magical workflow: since storage is fully separated from compute, [Neon can instantly spin up a new branch (with its own compute endpoint) at any past point in time](https://neon.com/docs/postgres/backup-restore/time-travel-assist) without copying data or replaying everything from scratch.
 
-This makes database restores instant: if for whatever reason you forget to test on a branch and a spicy change makes its way to production, you can revert it quickly using Neon’s [instant restores](https://neon.com/docs/introduction/branch-restore). But this is also useful beyond restores – you can use this time-travel capability to inspect past data or recreate environments from a past state. For example, you can ask Kiro things like:
+This makes database restores instant: if for whatever reason you forget to test on a branch and a spicy change makes its way to production, you can revert it quickly using Neon’s [instant restores](https://neon.com/docs/postgres/backup-restore/branch-restore). But this is also useful beyond restores – you can use this time-travel capability to inspect past data or recreate environments from a past state. For example, you can ask Kiro things like:
 
 - “Roll this database back 5 minutes”
 - “Restore this branch to yesterday’s state”

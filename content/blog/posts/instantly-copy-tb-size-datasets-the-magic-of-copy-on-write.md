@@ -18,10 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/cover.jpg
-  alt: null
+  alt: 'Magic wand over a Neon table playing_with_neon in database br-white-bush-a527qulr, listing singers and songs'
 isFeatured: false
 seo:
-  title: 'Instantly Copy TB-Size Datasets: The Magic of Copy-on-Write - Neon'
+  title: 'Instantly Copy TB-Size Datasets: The Magic of Copy-on-Write'
   description: >-
     Branching is Neon’s most popular feature. Learn what sets it apart from
     other vendors and how it can help speed up your workflows.
@@ -35,9 +35,9 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/neon-magic-copy-1024x576-be8b396e.jpg)
+![Magic wand pointing at a Neon database table of singers and songs, illustrating instant copy-on-write branching](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/neon-magic-copy-1024x576-be8b396e.jpg)
 
-Neon’s [serverless architecture with decoupled storage and compute](https://neon.com/blog/architecture-decisions-in-neon) makes it possible to offer database branching via copy-on-write. This feature is among the most loved by [teams using Neon](https://neon.tech/case-studies), but if you’ve never seen it in action, it’s hard to visualize how it works or why it’s useful.
+Neon’s [serverless architecture with decoupled storage and compute](https://neon.com/blog/architecture-decisions-in-neon) makes it possible to offer database branching via copy-on-write. This feature is among the most loved by [teams using Neon](https://neon.com/case-studies), but if you’ve never seen it in action, it’s hard to visualize how it works or why it’s useful.
 
 That’s why we’ve built this demo:
 
@@ -57,9 +57,9 @@ Neon branches are what make this speed possible. Let’s take a closer look.
 
 ## Copy-on-write in action
 
-This demo lives within a [Neon project](https://neon.com/docs/manage/overview). When we built it, we loaded the original 1 TB dataset (1047.48 GB to be exact) into the main branch of this project:
+This demo lives within a [Neon project](https://neon.com/docs/concepts/the-object-model). When we built it, we loaded the original 1 TB dataset (1047.48 GB to be exact) into the main branch of this project:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxfjrphm9-wyxdeo0fik84kws6cb4q58dvb2fztxvsvxyfrrwyin3mnhgc3fbvhvcnvwdmsokpjhtmem0cseyizwhiel-6dosyajzgqmqtwjnumnffx03pxqkum-gisrltg4svdq-336bed3b.png)
+![Screenshot of the Neon Console: Branches page with the main branch highlighted at 1047.48 GiB data size](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxfjrphm9-wyxdeo0fik84kws6cb4q58dvb2fztxvsvxyfrrwyin3mnhgc3fbvhvcnvwdmsokpjhtmem0cseyizwhiel-6dosyajzgqmqtwjnumnffx03pxqkum-gisrltg4svdq-336bed3b.png)
 
 We used pg_dump/restore, which meant it took a while to load this dataset initially. If we had to do this every time a user created a copy, it would make for a very poor demo…
 
@@ -67,7 +67,7 @@ So, **how do we manage to provide a unique database copy instantaneously every t
 
 When you click `Copy` in the demo, you’re actually creating a Neon branch under the hood:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxdfxj3tljatqjt6lxfwjqgqmdbvkzv9y8kmf8uq75hhhstqfg2ghx1bstukzon3i4fa6m1nlodjfoho3xc938ehnaizdmhpfzoa-xvgczi0i6ebgxkcjho4pwgcmusshgvhg-7fcac78d.png)
+![Screenshot of the Neon Console: new child branch demos-branching-1735324149609 created from main appears in the Branches list](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxdfxj3tljatqjt6lxfwjqgqmdbvkzv9y8kmf8uq75hhhstqfg2ghx1bstukzon3i4fa6m1nlodjfoho3xc938ehnaizdmhpfzoa-xvgczi0i6ebgxkcjho4pwgcmusshgvhg-7fcac78d.png)
 
 Thanks to the magic of copy-on-write, Neon branches are incredibly agile and can be treated as ephemeral. When you create a branch, Neon doesn’t have to load the entire dataset again. Instead, it references the same data pages as the parent environment ([read about Neon’s storage design](https://neon.com/blog/get-page-at-lsn)).
 
@@ -75,13 +75,13 @@ Since branches are ready instantly, even for very large datasets (in fact, the s
 
 At the same time, they are completely isolated from their parent. When you start modifying records on them, Neon begins writing new pages for the changed data, which is what we were demonstrating here:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxct6slzz69odjussyamyvgeufbp7fopi4sborj1ytxrx7xaqenfgx4yoakoqbt6ridjsyezdvo9u60jib7wmzgdmu15njyuzs7sndjoju-ftusrilyarrjjxn0voy3dlidevkkq-d312672d.png)
+![Demo screen: a copy of 1047.48 GiB created in about 358 ms, with two rows selected and a Remove selected rows button](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxct6slzz69odjussyamyvgeufbp7fopi4sborj1ytxrx7xaqenfgx4yoakoqbt6ridjsyezdvo9u60jib7wmzgdmu15njyuzs7sndjoju-ftusrilyarrjjxn0voy3dlidevkkq-d312672d.png)
 
 Copy-on-write also enables Neon to do some very cool things. For example, branches can be reset to match the parent environment instantaneously. This is what you experience during the demo, when you accidentally modify something and then revert it with just one click:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxeyvb8fafunfdo06znogxonjp7p39rjb86cyb1vanvtlihacrtzg2dcqjnzwgliwmusjzsqgwiqlprhk4ebyoxmtjjgmzwbotca9xhp-pti34wdtxopg4izd4eloggssjot-1057bbbf.png)
+![Demo screen: But... I messed it up! A row was inserted in about 110 ms, with a Restore the database button](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxeyvb8fafunfdo06znogxonjp7p39rjb86cyb1vanvtlihacrtzg2dcqjnzwgliwmusjzsqgwiqlprhk4ebyoxmtjjgmzwbotca9xhp-pti34wdtxopg4izd4eloggssjot-1057bbbf.png)
 
-_![Image](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxdea1zivo6pykv9r8kyawhzcaprikwn4ye50790eno8-jfwbakodbinkxlrsayo1ige3ch8i6qdcm1tyevrlqdax2apcztdlawaz9s2qgboqh7xt-utd0yksni3jx8awrmq6m-1b46111f.png)_
+_![Screenshot of the Neon Console: branch details with Last data reset highlighted, next to the Reset from parent link](https://cdn.neonapi.io/public/images/pages/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write/ad4nxdea1zivo6pykv9r8kyawhzcaprikwn4ye50790eno8-jfwbakodbinkxlrsayo1ige3ch8i6qdcm1tyevrlqdax2apcztdlawaz9s2qgboqh7xt-utd0yksni3jx8awrmq6m-1b46111f.png)_
 
 ## From demo to use case
 
@@ -101,8 +101,8 @@ You may still be thinking, _this is flashy for a demo—but how can I benefit fr
 
 Once you’ve experimented with branches and understand the basics of how they work, it gets easier to appreciate their potential. Here are the most popular use cases among our user base:
 
-- **Ephemeral dev/test environments**. If you sync a testing dataset into a Neon main branch, you can use branches to create as many ephemeral environments as you need for development and testing. Each branch serves as a clean, independent workspace. When it’s time to resync the environments, you do it with a single click or an API call. [Read more.](https://neon.com/docs/use-cases/dev-test)
-- **Previews.** You can also use Neon branches to automatically create a preview environment for each pull request, e.g. via Vercel. Each preview branch mirrors the same state as production at the time it was created. When the pull request is closed, you delete the branch. [This guide](https://neon.com/docs/guides/vercel-previews-integration) explains how to set this up with Vercel.
+- **Ephemeral dev/test environments**. If you sync a testing dataset into a Neon main branch, you can use branches to create as many ephemeral environments as you need for development and testing. Each branch serves as a clean, independent workspace. When it’s time to resync the environments, you do it with a single click or an API call. [Read more.](https://neon.com/use-cases)
+- **Previews.** You can also use Neon branches to automatically create a preview environment for each pull request, e.g. via Vercel. Each preview branch mirrors the same state as production at the time it was created. When the pull request is closed, you delete the branch. [This guide](https://neon.com/docs/guides/neon-managed-vercel-integration) explains how to set this up with Vercel.
 - **Local development.** On a team, every engineer can have their own Neon branch as a personal development environment, preloaded with a realistic dataset.
 
 ## Not all branching is the same
@@ -183,7 +183,7 @@ It’s easy to see how the Planetscale method is also problematic at scale, e.g.
 
 ### The next frontier: Schema and data branching w/ PII transformed
 
-From here, it’s easy to see what the next step would be. If we consider [Neon’s model for ephemeral environments](https://neon.com/docs/use-cases/dev-test), if you have PII and can’t use production data directly for dev and testing, you still have to manually load your transformed dataset at least once to the main branch (and keep it updated). Many environments can be directly derived from it, but some management of seed/transformed data is still necessary.
+From here, it’s easy to see what the next step would be. If we consider [Neon’s model for ephemeral environments](https://neon.com/use-cases), if you have PII and can’t use production data directly for dev and testing, you still have to manually load your transformed dataset at least once to the main branch (and keep it updated). Many environments can be directly derived from it, but some management of seed/transformed data is still necessary.
 
 Instead, the ideal workflow would be
 
@@ -218,7 +218,7 @@ In this hypothetical subset,
 - id = 1 has been transformed using the function uppercase(prefix(’not ’, username))
 - id = 4 has been generated to create new data needed for this environment
 
-**This is a feature we’re actively working on at Neon.** It’s still early days, but if you’re interested in trying out our MVPs and providing feedback while we build it, reach out to us via [Discord](https://neon.com/discord) or [this form](https://neon.tech/contact-sales).
+**This is a feature we’re actively working on at Neon.** It’s still early days, but if you’re interested in trying out our MVPs and providing feedback while we build it, reach out to us via [Discord](https://neon.com/discord) or [this form](https://neon.com/contact-sales).
 
 ## In the meantime, start branching
 

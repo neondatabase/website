@@ -12,6 +12,11 @@
     { "name": "neon-object-storage", "ref": "main" },
     { "name": "neon-ai-gateway", "ref": "main" },
     { "name": "neon-functions", "ref": "main" },
-    { "name": "neon-realtime", "ref": "main" }
+    { "name": "neon-realtime", "ref": "main" },
+    {
+      "name": "postgres-best-practices",
+      "ref": "main",
+      "repo": "neondatabase/postgres-skills"
+    }
   ]
 }

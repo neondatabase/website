@@ -9,7 +9,7 @@ summary: >-
   rows, stale schema cache hiding new tables, and OpenAPI spec "Entry not
   found" errors.
 enableTableOfContents: true
-updatedOn: '2026-11-09T22:07:35.000Z'
+updatedOn: '2026-12-09T09:36:13.069Z'
 ---
 
 <InfoBlock>
@@ -120,7 +120,7 @@ For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data
 ## Permission denied for table
 
 ```bash
-{"code":"42501","detail":null,"hint":null,"message":"permission denied for table your_table_name"}
+{"code":"42501","details":null,"hint":null,"message":"permission denied for table your_table_name"}
 ```
 
 ### Why this happens (#why-this-happens-2)

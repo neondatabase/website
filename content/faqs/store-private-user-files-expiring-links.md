@@ -2,7 +2,7 @@
 title: "How do I store private user files and share them with expiring links?"
 subtitle: "On Neon, keep files in a private Object Storage bucket, record each file's owner in Postgres, and hand out presigned GET URLs that expire after minutes or hours."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-02T00:00:00.000Z'
+updatedOn: '2026-12-09T17:11:36.340Z'
 isDraft: false
 previousLink:
   title: 'What is the simplest way to generate embeddings and store them in Postgres?'
@@ -69,5 +69,7 @@ Don't rely on credential expiry as a sharing mechanism. The `expires_at` field o
 Lifecycle rules are accepted but not enforced, so a bucket won't delete expired uploads on its own ([S3 compatibility](/docs/storage/s3-compatibility)). Run cleanup as a [schedule trigger](/docs/compute/functions/triggers/schedule) on a Function: once a day, select rows past their retention date, delete the objects in batches of up to 1,000 with `DeleteObjects`, and delete the rows. The trigger fires even when your Postgres compute is scaled to zero, and its query wakes the compute only for that run ([triggers overview](/docs/compute/functions/triggers/overview)).
 
 Because buckets [branch with Postgres](/docs/storage/objects#object-branching), you can test retention logic on a branch: deletes there don't touch production files or rows.
+
+For how presigned URLs compare with RLS policies on Supabase Storage, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 
 <CTA title="Serve private files with presigned URLs" description="Create a private bucket and generate your first expiring download link." buttonText="Presigned URLs" buttonUrl="/docs/storage/objects#presigned-urls" />

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/is-postgres-rls-for-everything-and-everyone/cover.jpg
-  alt: null
+  alt: 'RLS Rules table of Read, Create, Edit and Delete permissions for Owner, Admin, Member and Guest, with a padlock'
 isFeatured: false
 seo:
   title: Is Postgres RLS for Everything and Everyone? - Neon
@@ -33,15 +33,15 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/is-postgres-rls-for-everything-and-everyone/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/is-postgres-rls-for-everything-and-everyone/neon-rls-2-1024x576-da8557f6.jpg)
+![Table of RLS rules granting Read, Create, Edit and Delete by role (Owner, Admin, Member, Guest), next to a padlock](https://cdn.neonapi.io/public/images/pages/blog/is-postgres-rls-for-everything-and-everyone/neon-rls-2-1024x576-da8557f6.jpg)
 
 <Admonition type="important" title="Update: Neon RLS is now part of the Neon Data API">
 We’ve moved the functionality previously known as Neon RLS / Neon Authorize into the Neon Data API. You can [read more about the Data API here](https://neon.com/docs/data-api/get-started) and start using it in your projects today.
 </Admonition>
 
-In Neon, we recommend using a [project-per-user pattern](https://neon.tech/use-cases/database-per-tenant) for multitenancy whenever possible. If this doesn’t work for you and you’re placing all your tenants within a single Postgres database, you should at least use RLS to prevent cross-tenant access—but expressing your entire authorization model with RLS is not for the faint of heart. In this blog post, we uncover why.
+In Neon, we recommend using a [project-per-user pattern](https://neon.com/use-cases/database-per-tenant) for multitenancy whenever possible. If this doesn’t work for you and you’re placing all your tenants within a single Postgres database, you should at least use RLS to prevent cross-tenant access—but expressing your entire authorization model with RLS is not for the faint of heart. In this blog post, we uncover why.
 
-With the [recent launch of Neon RLS](https://neon.com/blog/introducing-neon-authorize), I’ve been building a lot of things with [Postgres RLS](https://neon.tech/postgresql/postgresql-administration/postgresql-row-level-security), as well as talking to a lot of people who use it for their apps. And one question that keeps coming up is: **should all of the authorization for my app be expressed with RLS?** Should I even use RLS?
+With the [recent launch of Neon RLS](https://neon.com/blog/introducing-neon-authorize), I’ve been building a lot of things with [Postgres RLS](https://neon.com/postgresql/administration/row-level-security), as well as talking to a lot of people who use it for their apps. And one question that keeps coming up is: **should all of the authorization for my app be expressed with RLS?** Should I even use RLS?
 
 I’ll start by saying that RLS is not the best authorization model out there. First of all, the syntax itself is very dense and repetitive. For example, if you’re building a todo list, this is the SQL you’ll have to write to properly protect your `todos` table:
 
@@ -149,7 +149,7 @@ export const projects = pgTable(
 );
 ```
 
-Then, just make sure that the JWTs you’re passing to [Neon RLS](https://neon.com/docs/guides/neon-authorize) have a `tenantId` claim, and you’re much better protected against data leaks.
+Then, just make sure that the JWTs you’re passing to [Neon RLS](https://neon.com/docs/data-api/custom-authentication-providers) have a `tenantId` claim, and you’re much better protected against data leaks.
 
 ## Conclusion
 

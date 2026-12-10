@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/cover.jpg
-  alt: null
+  alt: 'Terminal window showing 7799 total requests, 0 failed and a 100.00% success rate, next to the AWS Lambda logo'
 isFeatured: false
 seo:
   title: Let Your AWS Lambdas Survive Thousands of Connections - Neon
@@ -34,11 +34,8 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/neon-lambdas-1-1024x576-69e5f431.jpg)
+![Terminal window showing 7799 total requests, 0 failed and a 100.00% success rate, next to the AWS Lambda logo](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/neon-lambdas-1-1024x576-69e5f431.jpg)
 
-<Admonition type="tip" title="Neon vs Aurora: FAQ">
-If you're looking for a comparison of Neon vs Aurora Serverless v2, check out [neon.tech/aurora](https://neon.tech/aurora).
-</Admonition>
 
 [AWS Lambda](https://aws.amazon.com/lambda/) is pretty awesome. Serverless “Functions as a Service” where you can deploy code without worrying about servers, scaling, or infra.
 
@@ -105,7 +102,7 @@ This pattern shows how a sudden 20x increase in incoming traffic creates a casca
 
 ## The Solution: PgBouncer
 
-[Neon](https://neon.tech/home), a serverless Postgres service that can be an alternative to Aurora Serverless v2, takes a fundamentally different approach to the connection management problem by integrating [PgBouncer](https://www.pgbouncer.org/) directly into its architecture.
+[Neon](https://neon.com/), a serverless Postgres service that can be an alternative to Aurora Serverless v2, takes a fundamentally different approach to the connection management problem by integrating [PgBouncer](https://www.pgbouncer.org/) directly into its architecture.
 
 Rather than requiring a separate proxy service like RDS Proxy, [Neon connection pooling](https://neon.com/docs/connect/connection-pooling) is built into every Neon endpoint. Here’s how it works:
 
@@ -254,7 +251,7 @@ CREATE INDEX idx_fulfillment_items_fulfillment ON fulfillment_items(fulfillment_
 
 What goes here isn’t super important; we just want to ensure we have some somewhat realistic API calls for our lambda functions. At this point, we also want to grab our database URL. Importantly, we want the “Pooled connection” option:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/ad4nxcgnicwckdseeo8brazxifoxz12wjswdkmyxbekaboyytuj6yrb19ohzlrr4vxffqkywylyecepsfjtkbgkq5knveo5kwxenboaq5f7gfsjkio8llxbxipduhbh3lakszdeszg-70b37611.png)
+![Neon connection string panel with Pooled connection checked, showing a postgresql:// URL with a -pooler hostname](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/ad4nxcgnicwckdseeo8brazxifoxz12wjswdkmyxbekaboyytuj6yrb19ohzlrr4vxffqkywylyecepsfjtkbgkq5knveo5kwxenboaq5f7gfsjkio8llxbxipduhbh3lakszdeszg-70b37611.png)
 
 The only difference from a user’s point of view is the “-pooler” addition to the connection string. But as we’ll see, this makes a big difference.
 
@@ -583,13 +580,13 @@ As we can see, the pooled connection outperformed the regular connection. The re
 
 We can see why in our Neon dashboard:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/ad4nxefqfdxrkypd615evnfw6wa0g-71hxyso0w3immxgtn1zctznrtkncx8fmqsethg44mjusvlizeyndl2fqzdyvzrss4nkuetat3noltg92if-mpcbtdfj2ib1alapfsrz4ihvsa-403696b6.png)
+![Chart: Neon connections count stays under 10 for the pooled test, then spikes to about 93 for the unpooled test](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/ad4nxefqfdxrkypd615evnfw6wa0g-71hxyso0w3immxgtn1zctznrtkncx8fmqsethg44mjusvlizeyndl2fqzdyvzrss4nkuetat3noltg92if-mpcbtdfj2ib1alapfsrz4ihvsa-403696b6.png)
 
 That first connection set is from test 1 with the pooled connection. Those 7,799 requests used just eight connections in total. The second spike is from test 2, which hit a max of 93 total connections. Now you can see why some might have failed and why pooled connections are vital when you have any load on serverless functions with Lambda. Imagine what happens when you have thousands of requests, like with Invenco!
 
 There is a bonus here to using Neon. Here’s what happened when the connections started to rise during that second test:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/ad4nxdtrpmkmyy8ckfjzetml3mjxghobfxmebhzx7kibkj24hgqxftwle6w2mbnlpmnytno5kgifk0j95u9zt7nrmtiwbb8pgolecuc6swh9pxcclfrakvmiripttnvz0ivvyssih9q-ecbed897.png)
+![Charts: Neon RAM and CPU usage, with allocated compute scaling up to meet load during the second test](https://cdn.neonapi.io/public/images/pages/blog/survive-thousands-connections/ad4nxdtrpmkmyy8ckfjzetml3mjxghobfxmebhzx7kibkj24hgqxftwle6w2mbnlpmnytno5kgifk0j95u9zt7nrmtiwbb8pgolecuc6swh9pxcclfrakvmiripttnvz0ivvyssih9q-ecbed897.png)
 
 You can see that once Neon detected more usage for both memory and compute, it autoscaled the available resources to match. This is why, with better error logic, we’d probably have seen closer to 100% success on the second test, even with more connections, as we’d have retried the API calls and found more resources available.
 
@@ -606,4 +603,4 @@ This matters for teams building serverless applications. It means you can focus 
 
 ---
 
-_Neon has a Free Plan. Create an account [here](https://neon.tech/signup) and try it yourself (no credit card required)._
+_Neon has a Free Plan. Create an account [here](https://neon.com/signup) and try it yourself (no credit card required)._

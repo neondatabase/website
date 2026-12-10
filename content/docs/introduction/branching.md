@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/concepts/branching
   - /docs/guides/branching
   - /docs/introduction/point-in-time-restore
-updatedOn: '2026-11-29T23:19:20.702Z'
+updatedOn: '2026-12-02T13:42:41.858Z'
 ---
 
 With Neon, you can quickly branch your data for development, testing, and various other purposes, enabling you to improve developer productivity and optimize continuous integration and delivery (CI/CD) pipelines.
@@ -46,7 +46,7 @@ Users, sessions, and auth configuration in the `neon_auth` schema branch with yo
 </Admonition>
 
 <Admonition type="tip" title="Using Neon backend services?">
-Object Storage, Functions, and AI Gateway all branch with your data too: each branch gets its own storage namespace, function deployment, and gateway endpoint, isolated from its parent. See [Neon Object Storage](/docs/storage/overview), [Neon Functions](/docs/compute/functions/overview), and [Neon AI Gateway](/docs/ai-gateway/overview).
+Object Storage, Functions, and AI Gateway all branch with your data too: each branch gets its own storage namespace, function deployment, and gateway endpoint, isolated from its parent. Realtime is enabled per branch, and child branches of a Realtime-enabled branch have it enabled too. The Data API is also configured per branch. See [Neon Object Storage](/docs/storage/overview), [Neon Functions](/docs/compute/functions/overview), [Neon AI Gateway](/docs/ai-gateway/overview), [Realtime](/docs/realtime/overview), and [Data API](/docs/data-api/overview).
 </Admonition>
 
 ## Branching workflows

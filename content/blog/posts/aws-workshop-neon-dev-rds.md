@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/cover.jpg
-  alt: null
+  alt: 'AWS Workshops window with Neon and AWS logos behind a speed gauge labeled dev pointing to fast'
 isFeatured: false
 seo:
-  title: >-
-    Learn How to Use Neon with AWS RDS to Boost Development Velocity in Postgres
-    - Neon
+  title: Use Neon with AWS RDS to Boost Postgres Development Velocity
   description: >-
     In this AWS Workshop, learn to use Neon as a dev environment for AWS RDS,
     and improving your workflows without complex production migrations.
@@ -37,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/neon-aws-workshops-1024x576-5cc6169e.jpg)
+![AWS Workshops window with Neon and AWS logos and a dev speed gauge pointing to fast, announcing the Neon and RDS workshop](https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/neon-aws-workshops-1024x576-5cc6169e.jpg)
 
 [AWS workshops](https://workshops.aws/) are a fantastic free resource created by the AWS team to help you tackle real-world challenges using AWS infrastructure. As an AWS Partner, we’ll be launching an AWS workshop to teach you **how to use Neon as a development environment while keeping production workloads on AWS RDS:**
 
@@ -55,7 +53,7 @@ _Tip: Make sure to login to your AWS account to be able to see the content!_
 <p><strong>“Neon’s branching paradigm has been great for us. It lets us create isolated environments without having to move huge amounts of data around. This has lightened the load on our ops team, now it’s effortless to spin up entire environments.”</strong> <em>(Jonathan Reyes, Principal Engineer at <a href="https://www.dispatchit.com">Dispatch</a>)</em></p>
 </blockquote>
 
-Teams love using [Neon](https://neon.tech/use-cases/dev-test) as a development environment because it reduces operational overhead, boosting productivity. Since it’s 100% Postgres, it integrates perfectly with AWS RDS, giving teams a superior development experience for their development and testing pipelines without forcing them into hairy production migrations. On top of it, using Neon can also help you reduce your monthly bill.
+Teams love using [Neon](https://neon.com/use-cases/dev-test) as a development environment because it reduces operational overhead, boosting productivity. Since it’s 100% Postgres, it integrates perfectly with AWS RDS, giving teams a superior development experience for their development and testing pipelines without forcing them into hairy production migrations. On top of it, using Neon can also help you reduce your monthly bill.
 
 If you’re an AWS RDS user but have never heard of Neon, here’s how it can help you:
 
@@ -87,7 +85,7 @@ Neon environments automatically **scale-to-zero when idle**, pausing to eliminat
 <p><strong>“We are using the Neon Twin workflow. We just install the GitHub action and it takes care of the rest. Developers may not know how to dump and restore well, but they know how to run a GitHub Action. It’s amazing”</strong><em><strong> </strong>(Alex Co, Head of Platform Engineering at <a href="https://www.mindvalley.com">Mindvalley</a>)</em></p>
 </blockquote>
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/ad4nxf6bpj5umoaunoxg5g8kb6vmbxybdgt9gwozcby7tqadm2z7r3dbymetcjozk-owjj-hcxkiipqqdjmecpvx9imgmhcovkidmfoerkbywfv2i28acek3thqwiih2qvdyztk6-a17ac5a4.png)
+![Diagram: a nightly GitHub Action copies production from AWS RDS to a Neon main branch, which feeds 3 ephemeral child branches](https://cdn.neonapi.io/public/images/pages/blog/aws-workshop-neon-dev-rds/ad4nxf6bpj5umoaunoxg5g8kb6vmbxybdgt9gwozcby7tqadm2z7r3dbymetcjozk-owjj-hcxkiipqqdjmecpvx9imgmhcovkidmfoerkbywfv2i28acek3thqwiih2qvdyztk6-a17ac5a4.png)
 
 You may be wondering how it’s possible to implement this workflow without migrating from AWS RDS. That’s exactly what we’ll teach you how to do in the workshop.
 
@@ -117,4 +115,4 @@ We’ll wrap up the workshop by sharing best practices for setting up efficient 
 
 The workshop is live here: [https://neon.awsworkshop.io/](https://neon.awsworkshop.io/)
 
-We’re planning to expand it with many more scenarios. If there’s something you’d like to see covered, [tell us.](https://neon.tech/contact-sales)
+We’re planning to expand it with many more scenarios. If there’s something you’d like to see covered, [tell us.](https://neon.com/contact-sales)

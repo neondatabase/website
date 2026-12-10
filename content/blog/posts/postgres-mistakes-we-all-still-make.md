@@ -15,7 +15,7 @@ cover:
 isFeatured: false
 seo:
   title: 'The Postgres mistakes we all still make - Neon'
-  description: 'Five Postgres mistakes that show up on teams of every size, with the query that detects each one and the fix: connection churn, JSONB bloat, open transactions, bulk DELETE, and unused indexes.'
+  description: 'Five Postgres mistakes, with the query to detect each and the fix: connection churn, JSONB bloat, open transactions, bulk DELETE, and unused indexes.'
   keywords: []
   noindex: false
   ogTitle: 'The Postgres mistakes we all still make - Neon'

@@ -19,7 +19,7 @@ Agents should identify the content type of their task and reference the correspo
 
 ## Content Type Examples
 
-**Note**: All file paths below are relative to `/Users/barry.grenon/website/`. For example, to read the Data API demo, use: `Read("content/docs/data-api/demo.md")`
+**Note**: All file paths below are relative to the repository root. For example, to read the Data API demo, use: `Read("content/docs/data-api/demo.md")`
 
 ### Tutorial Content
 

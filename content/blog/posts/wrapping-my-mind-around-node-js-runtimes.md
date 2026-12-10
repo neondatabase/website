@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/wrapping-my-mind-around-node-js-runtimes/cover.jpg
-  alt: null
+  alt: 'Metallic hexagonal JS logo circled by glowing green and blue light rings on a dark background'
 isFeatured: false
 seo:
   title: Wrapping My Mind Around Node.js Runtimes - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/wrapping-my-mind-around-node-js-runtimes/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/wrapping-my-mind-around-node-js-runtimes/neon-nodejs-1-1024x576-dc213882.jpg)
+![Hexagonal JS logo wrapped in glowing rings over green and blue shapes, illustrating JavaScript runtimes](https://cdn.neonapi.io/public/images/pages/blog/wrapping-my-mind-around-node-js-runtimes/neon-nodejs-1-1024x576-dc213882.jpg)
 
 There’s been a lot of innovation in the last few years in Node.js runtimes. Node.js used to be the only viable option, but now there’s other contenders such as Bun and Deno. But are they ready for prime time? When should they be used, and by whom?
 
@@ -52,7 +52,7 @@ A JavaScript runtime typically consists of several key components:
 
 Node’s ability to handle thousands of concurrent connections with its non-blocking I/O model has made it particularly popular for real-time applications, APIs, and microservices architectures. And it is still the most popular “web technology” according to the [2024 Stack Overflow survey](https://survey.stackoverflow.co/2024):
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/wrapping-my-mind-around-node-js-runtimes/ad4nxd5mt9bnjpefkqlqtiywmsyt2evzqbdaal7lsp-4grtkptpzananel5bl8avpvqx1w7nr0dioeus4xtnt7icfigfthvtwzod6usfdtfqpn8dr9jonu5bdiwfiepndnyqn6kxwzpacudbxb-jhyziuvz-ea5fcd7e.png)
+![Chart from the 2024 Stack Overflow survey: Node.js is the most used web technology at 40.8%, ahead of React at 39.5%](https://cdn.neonapi.io/public/images/pages/blog/wrapping-my-mind-around-node-js-runtimes/ad4nxd5mt9bnjpefkqlqtiywmsyt2evzqbdaal7lsp-4grtkptpzananel5bl8avpvqx1w7nr0dioeus4xtnt7icfigfthvtwzod6usfdtfqpn8dr9jonu5bdiwfiepndnyqn6kxwzpacudbxb-jhyziuvz-ea5fcd7e.png)
 
 ## The problems with Node.js
 
@@ -80,7 +80,7 @@ Ryan Dahl chose to take the learnings from Node and built [Deno](https://deno.co
 
 Deno is gaining traction, especially among developers who appreciate its modern features and security-first approach. It’s particularly attractive for projects that can benefit from its TypeScript integration and don’t rely heavily on Node-specific libraries.
 
-Deno also provides infrastructure beyond the runtime. Tests, linters, and formatters are also included. You can also deploy your applications using Deno’s serverless environment, Deno Deploy (learn [how to use Neon with Deno Deploy](https://neon.com/docs/guides/deno)), and build entire applications using Deno’s framework, [Fresh](https://fresh.deno.dev/).
+Deno also provides infrastructure beyond the runtime. Tests, linters, and formatters are also included. You can also deploy your applications using Deno’s serverless environment, Deno Deploy (learn [how to use Neon with Deno Deploy](https://neon.com/docs/guides/integrations)), and build entire applications using Deno’s framework, [Fresh](https://fresh.deno.dev/).
 
 Here’s a simple setup with Deno to use Neon. The Deno-specific things are the import (@neon/serverless is called @neondatabase/serverless in NPM) and the &#96;Deno.env.get&#96; bits. Also, this is a Deno v2 example (which is currently in “canary”).
 
@@ -139,7 +139,7 @@ If you want to learn more, I highly recommend [the recent participation of Ryan 
 
 [Bun](https://bun.sh/) is a little different. It was Node-compatible out of the gate and not looking to right-the-wrongs of Node.js. But, as it grew, it started to evolve towards a slightly different direction.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/wrapping-my-mind-around-node-js-runtimes/ad4nxcngdop4xjremr7l2v6oa2bzqtr2oxueugzzsfx4i8bqr0facu-mayawawxd7edw3wuf0oyy5e3uvp8ze4zamsygnxsbcr4edi41gqet3ziqks7hb8eyo2tawh4gn4aqslhqf5mnc3avgftrevkeqx0-e15dce3f.png)
+![Bar chart of React SSR requests per second on Linux x64: Bun 71,375, Deno.serve() 38,445, Node.js 14,525](https://cdn.neonapi.io/public/images/pages/blog/wrapping-my-mind-around-node-js-runtimes/ad4nxcngdop4xjremr7l2v6oa2bzqtr2oxueugzzsfx4i8bqr0facu-mayawawxd7edw3wuf0oyy5e3uvp8ze4zamsygnxsbcr4edi41gqet3ziqks7hb8eyo2tawh4gn4aqslhqf5mnc3avgftrevkeqx0-e15dce3f.png)
 
 Benchmarking is hard. We at Neon are definitely very well aware of that, but my anecdotal experience is that Bun is indeed really fast. How fast exactly is very hard to measure, of course.
 
