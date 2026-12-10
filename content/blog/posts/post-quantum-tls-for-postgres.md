@@ -14,7 +14,7 @@ authors:
   - neon-team
 cover:
   image: >-
-    https://cdn.neonapi.io/public/images/pages/blog/securing-postgres-against-classical-encryption-attacks/title-card.jpg
+    https://cdn.neonapi.io/public/images/pages/blog/post-quantum-tls-for-postgres/title-card.jpg
   alt: 'Title card: Post-quantum TLS for Postgres, measures to take, and how Neon is secured'
 isFeatured: false
 seo:
@@ -29,7 +29,7 @@ seo:
     How the NSA cryptography advisory affects Postgres TLS, how to enable hybrid
     post-quantum key exchange on Postgres 18 and clients, and what Neon does.
   image: >-
-    https://cdn.neonapi.io/public/images/pages/blog/securing-postgres-against-classical-encryption-attacks/social.jpg
+    https://cdn.neonapi.io/public/images/pages/blog/post-quantum-tls-for-postgres/social.jpg
 ---
 
 As you have probably heard by now, last week [the NSA, CISA and the Office of the National Cyber Director said](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/) US AI companies had privately reported weaknesses in some cryptographic algorithms in use today. [Both Anthropic and OpenAI found flaws](https://www.anthropic.com/news/joint-statement-cryptography) in the math behind some of the public key cryptography that protects the internet. They say it is **not an immediate threat** and that the NIST post-quantum standards are not affected. [NIST says it will publish a faster deprecation timeline](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) for the old algorithms.
