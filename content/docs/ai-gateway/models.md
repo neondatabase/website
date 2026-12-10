@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-08T21:55:38.137Z'
+updatedOn: '2026-12-10T18:29:12.866Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -50,7 +50,7 @@ If you hit the limit, you'll receive a `429 Too Many Requests` response with a m
 
 The TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
 
-Both 200,000 TPM limits are soft limits. You can request a higher limit. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console.
+Both 200,000 TPM limits are soft limits. You can request a higher limit. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console. Verified accounts get higher limits than unverified accounts. To verify an unverified account, see [Verify your account with LinkedIn](/docs/ai-gateway/prepaid-credits#verify-your-account-with-linkedin).
 
 A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day by default and can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
