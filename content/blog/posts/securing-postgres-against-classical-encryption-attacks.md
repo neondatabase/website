@@ -11,7 +11,7 @@ category: engineering
 categories:
   - engineering
 authors:
-  - andy-hattemer
+  - neon-team
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/securing-postgres-against-classical-encryption-attacks/cover.jpg
