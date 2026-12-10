@@ -1,5 +1,5 @@
 ---
-title: Securing Postgres and Postgres providers against attacks on classical encryption algorithms
+title: 'Post-quantum TLS for Postgres: Measures to take, and how Neon is secured'
 description: What the NSA advisory on RSA and elliptic curve weaknesses means for Postgres, managed Postgres, and Neon
 excerpt: >-
   Last week the NSA, CISA and the Office of the National Cyber Director said US
@@ -18,13 +18,13 @@ cover:
   alt: 'A Postgres connection protected by a hybrid post-quantum TLS key exchange'
 isFeatured: false
 seo:
-  title: Securing Postgres against weakened classical crypto - Neon
+  title: 'Post-quantum TLS for Postgres: measures to take - Neon'
   description: >-
     How the NSA cryptography advisory affects Postgres TLS, how to enable hybrid
     post-quantum key exchange on Postgres 18 and clients, and what Neon does.
   keywords: []
   noindex: false
-  ogTitle: Securing Postgres and Postgres providers against attacks on classical encryption algorithms - Neon
+  ogTitle: 'Post-quantum TLS for Postgres: Measures to take, and how Neon is secured - Neon'
   ogDescription: >-
     How the NSA cryptography advisory affects Postgres TLS, how to enable hybrid
     post-quantum key exchange on Postgres 18 and clients, and what Neon does.
@@ -47,7 +47,7 @@ So the practical question is: **if RSA or elliptic curve cryptography gets weake
 This is not an immediate emergency. Nobody has published an attack. The rest of this post explains what the advisory means for Postgres and what to ask any provider.
 </Admonition>
 
-## Postgres itself
+## Implications for Postgres everywhere
 
 Postgres relies on [OpenSSL](https://openssl-library.org/) for all cryptography. It's used in three places: the key exchange when establishing a connection, TLS certificates used to verify the database is the one the client expects, and [pgcrypto](/docs/extensions/pgcrypto) (a Postgres extension).
 
@@ -92,7 +92,7 @@ If a bad actor can get a certificate for your database, AND trick your client in
 
 If RSA or ECDSA signatures break, every certificate has to be reissued with a different algorithm. [Post-quantum signatures (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final) exist in OpenSSL 3.5, but certificate authorities and most TLS stacks do not issue or accept them yet. For now the defense is short certificate lifetimes, P-384 or RSA 4096 signatures, verify-full on every client, and the ability to reissue fast. If you use [pgp_pub_encrypt](https://www.postgresql.org/docs/current/pgcrypto.html#PGCRYPTO-PGP-ENC-FUNCS), plan to re-encrypt that data to a new key.
 
-## Postgres from a cloud provider
+## For hosted Postgres
 
 With a managed database you do not control the server side. The provider picks the OpenSSL version, the certificate, and which settings you can touch. Most providers expose a small, safe subset so you cannot misconfigure TLS. The flip side is that when the safe configuration stops being safe, you depend on the provider to update their side.
 
@@ -105,7 +105,7 @@ Many providers also do not terminate TLS in Postgres at all. Your connection end
 3. What algorithm signs your certificates, and how fast can you reissue all of them?
 4. How are the internal links encrypted: replication, storage, backups?
 
-### Neon
+## For Neon
 
 Neon's answers to the questions:
 
