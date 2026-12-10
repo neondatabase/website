@@ -1,6 +1,6 @@
 ---
 title: Use Claude Code with Neon AI Gateway
-subtitle: Point Claude Code at Neon AI Gateway's Anthropic Messages endpoint and run Fable, Opus, Sonnet and Haiku with one Neon credential, without an Anthropic API key or a Claude subscription.
+subtitle: Point Claude Code at Neon AI Gateway's Anthropic Messages endpoint and run Fable, Opus, Sonnet, and Haiku with one Neon credential, without an Anthropic API key or a Claude subscription.
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T00:00:00.000Z'
