@@ -1,10 +1,10 @@
 ---
 title: Use Claude Code with Neon AI Gateway
-subtitle: Point Claude Code at Neon AI Gateway's Anthropic Messages endpoint and run Fable, Opus, Sonnet, and Haiku with one Neon credential, without an Anthropic API key or a Claude subscription.
+subtitle: Connect Claude Code to Neon AI Gateway's Anthropic Messages endpoint and run Fable, Opus, Sonnet, and Haiku with one Neon credential, without an Anthropic API key or a Claude subscription.
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-10T09:15:45.214Z'
+updatedOn: '2026-12-10T18:06:49.154Z'
 ---
 
 Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. The same credential works for every Claude model in the gateway catalog. Since it's a Neon credential, the Neon CLI can show when it was last used, rotate it, or revoke it.
@@ -69,7 +69,7 @@ mkdir claude-code-neon && cd claude-code-neon
 neon link --project-name claude-code --region-id aws-us-east-2
 ```
 
-`neon link` creates a `.neon` file so the following commands know which project and branch to use. It also adds the connection string for that branch to `.env.local`, which this guide doesn't use. AI Gateway is enabled by default on new projects. If you want to use an existing project, run `neon link` without flags and choose it.
+`neon link` creates a `.neon` file so the following commands know which project and branch to use. AI Gateway is enabled by default on new projects. If you want to use an existing project, run `neon link` without flags and choose it.
 
 ## Create a credential for Claude Code
 
@@ -131,7 +131,7 @@ neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 
 Claude Code's base URL is `base_url` with `/anthropic` at the end. Don't add `/v1`, because Claude Code adds `/v1/messages` to the base URL.
 
-## Point Claude Code at the gateway
+## Configure Claude Code to use the gateway
 
 Put `apiKeyHelper` and `ANTHROPIC_BASE_URL` in your user settings file, `~/.claude/settings.json`, with your own `base_url`. If you already have a settings file, add these keys to it.
 
@@ -222,7 +222,7 @@ For the gateway's other Claude models, such as `claude-opus-4-8` or `claude-sonn
 
 The endpoint only supports Anthropic models. Running `claude --model gpt-5-5` returns `API Error: 400 model "gpt-5-5" is not available on the anthropic_messages endpoint`.
 
-File edits and shell commands, subagents, the WebSearch and WebFetch tools, image reading, and prompt caching also worked through the gateway in testing. Prompt caching is enabled by default. In a second session, the first request read 13,244 tokens from the cache. For Opus 5.5, the gateway catalog shows the price of cache reads at $0.20 per million tokens, compared to $4 for input without caching.
+File edits and shell commands, subagents, the WebSearch and WebFetch tools, image reading, and prompt caching also worked through the gateway in testing. Prompt caching is on by default, so later requests read the repeated part of each prompt from the cache. For Opus 5.5, the gateway catalog shows the price of cache reads at $0.20 per million tokens, compared to $4 for input without caching.
 
 ## Rotate and revoke the credential
 
@@ -256,7 +256,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 </Tabs>
 
-Running sessions continue to work. When they send the next request, they use the old token from cache, get a `401`, and run `apiKeyHelper` again to retry with the new token. The retry in testing worked about 3 seconds later.
+Running sessions continue to work. When they send the next request, they use the old token from cache, get a `401`, and run `apiKeyHelper` again to retry with the new token.
 
 To stop Claude Code from calling models, revoke the credential:
 
@@ -264,7 +264,7 @@ To stop Claude Code from calling models, revoke the credential:
 neon credentials revoke <token-id>
 ```
 
-Subsequent requests cause Claude Code to retry 10 times (in testing, for around 3 minutes) before erroring with `Not logged in · Please run /login`. Press `Esc` to exit the retries sooner. To connect to the gateway again, create a new credential as described in [Create a credential for Claude Code](#create-a-credential-for-claude-code).
+Subsequent requests cause Claude Code to retry 10 times over a few minutes before erroring with `Not logged in · Please run /login`. Press `Esc` to exit the retries sooner. To connect to the gateway again, create a new credential as described in [Create a credential for Claude Code](#create-a-credential-for-claude-code).
 
 </Steps>
 
@@ -286,7 +286,7 @@ Since Claude Code doesn't prompt for permissions in `-p` mode, you should pass `
 
 ## Usage limits
 
-Each request from Claude Code includes the system prompt, tool definitions, and the conversation up to that point. The first request in a new session sent about 17,000 tokens in testing, so a long session with Fable or Opus may hit the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). If a request exceeds a limit, Claude Code will show `API error · retrying in 35s · attempt 1/10` and retry. In testing, once the per-minute token limit was hit, the retry went through after the minute rolled over, 46 seconds after the prompt was sent.
+Each request from Claude Code includes the system prompt, tool definitions, and the conversation so far. The first request in a new session sent about 17,000 tokens in testing, so a long session with Fable or Opus may hit the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). If a request exceeds a limit, Claude Code will show `API error · retrying in 35s · attempt 1/10` and retry. The retry goes through once the minute resets.
 
 ## Troubleshooting
 
@@ -367,9 +367,8 @@ Claude Code sends your prompts and the contents of any files it reads as part of
 
 ## Next steps
 
-- See the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference for headers, prompt caching, and extended thinking.
-- Give Claude Code access to your Neon projects with the [Neon MCP Server](/guides/claude-code-mcp-neon).
-- Run [Claude Code subagents in parallel](/guides/isolated-subagents-neon-branching), each on its own Neon branch.
-- Run Claude Code, Codex, and OpenCode on cloud machines with one gateway credential in [Run coding agents on boxd with Neon AI Gateway](/guides/boxd-coding-agents-neon-ai-gateway).
+- To learn about headers, prompt caching, and extended thinking, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
+- To give Claude Code access to your Neon projects, set up the [Neon MCP Server](/guides/claude-code-mcp-neon).
+- To run several Claude Code subagents at once, each on its own Neon branch, see [Claude Code subagents in parallel](/guides/isolated-subagents-neon-branching).
 
 <NeedHelp/>
