@@ -6,7 +6,7 @@ excerpt: >-
   scalar columns sort cleanly in a B-tree index, while geospatial data
   represents points, lines, and polygons in multi-dimensional space tied to
   locations on Earth.
-date: '2026-12-10T12:00:00'
+date: '2026-12-11T12:00:00'
 category: postgres
 categories:
   - postgres
