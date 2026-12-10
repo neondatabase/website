@@ -112,7 +112,7 @@ Neon's answers to the questions:
 1. **TLS 1.3 and X25519MLKEM768 today?** Yes, on every public Neon endpoint, regardless of Postgres version.
 2. **TLS 1.3 only?** Not on the server side, we still accept TLS 1.2. Customers must enforce it client-side with `ssl_min_protocol_version=TLSv1.3`.
 3. **Certificates?** We've upgraded to ECDSA P-384, issued automatically with short lifetimes.
-4. **Internal network hops?** Neon uses built-in network encryption provided by our cloud providers, like Nitro on AWS, to ensure traffic between internal nodes is encrypted. All connections to object storage are over TLS as well.
+4. **Internal network hops?** Neon uses built-in network encryption provided by our cloud providers, like Nitro on AWS, to ensure traffic between internal nodes is encrypted. Storage traffic to S3 is over HTTPS, and [S3 endpoints support the same X25519MLKEM768 hybrid key exchange over TLS 1.3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html) in every region.
 
 [At Neon, our proxy terminates TLS for every Postgres connection](/docs/connect/connect-securely), including the serverless driver's HTTP and WebSocket connections. It speaks TLS 1.3 and 1.2. Over TLS 1.3, the proxy and every other public Neon endpoint (the serverless driver, the Data API, Managed Better Auth, Functions, the AI Gateway, Object Storage and telemetry ingest) prefer the hybrid post-quantum key exchange X25519MLKEM768.
 
