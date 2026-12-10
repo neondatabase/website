@@ -1,195 +1,422 @@
 'use client';
 
-import { LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 
-import CheckIcon from 'icons/check.inline.svg';
-import LockIcon from 'icons/features-icon/lock.inline.svg';
-import cursorIcon from 'icons/lakebase/dynamic-databases/backend.svg';
 import { cn } from 'utils/cn';
 
+import DemoCursor from './demo-cursor';
+import avatarAlex from './images/avatar-alex.png';
+
+// "Your app becomes reactive", from the Neon Website 3.5 Figma frames R01–R09.
+// Sizes are Figma pixels expressed as container-query widths: the workspace
+// screen is drawn on a 656 px wide frame, the requests screen on a 416 px one.
+
 const VISUAL_CLASSES =
-  'pointer-events-none relative @container w-full overflow-hidden bg-[#111213] select-none md:aspect-auto md:h-75';
-const BOARD_CLASSES =
-  'absolute inset-[8%] flex flex-col border border-gray-new-20 bg-[#0c0d0d] transition-opacity duration-350 ease-[ease] group-data-[realtime-phase=reset]/reactive:opacity-[0.15] motion-reduce:transition-none';
-const BOARD_HEADER_CLASSES =
-  'border-b border-gray-new-20 px-[3.6cqw] py-[3cqw] text-[clamp(13px,2.74cqw,18px)] leading-[1.35] tracking-tight text-[#e4f1eb]';
-const AVATAR_CLASSES =
-  'flex size-9.5 shrink-0 items-center justify-center border border-gray-new-30 bg-gray-new-15 text-[16px] text-gray-new-80 [@container_(max-width:360px)]:size-6.5 [@container_(max-width:360px)]:text-[14px]';
-const REQUEST_NAME_CLASSES = 'text-[clamp(13px,2.74cqw,18px)] leading-[1.3] text-[#e4f1eb]';
-const REQUEST_ROW_CLASSES =
-  'flex min-w-0 items-center gap-3 [grid-area:1/1] transition-[opacity,transform] duration-180 ease-[ease] motion-reduce:transition-none';
-const ACTION_CLASSES =
-  'relative flex items-center justify-center gap-1.5 border border-green-44 bg-[rgb(52_213_154_/_8%)] px-3.5 py-2.25 [line-height:1.3] whitespace-nowrap text-[#b6e8d4]';
+  'pointer-events-none relative @container w-full overflow-hidden bg-[#131415] select-none';
+const BOARD_CLASSES = 'absolute inset-[8%] flex flex-col border border-[#242628] bg-[#0c0d0d]';
+// Empty state and request card: opacity, blur and a small rise. With reduced
+// motion they only fade.
+const SWAP_CLASSES = 'transition-[opacity,filter,translate,scale] motion-reduce:blur-[0px]';
 
-// The user sees their request immediately. The admin receives it 200ms later.
-// Approval follows the reverse path; reading time comes after each update.
+// Alex asks for access on the left; the admin approves it on the right.
+// Both cursors stay on screen. The request reaches the admin instantly and the
+// approval comes back the same way; at the end the handled request leaves the
+// admin's list and the workspace asks for access again.
 const TIMELINE = [
-  { phase: 'snapshot', duration: 1400 },
-  { phase: 'user-aim', duration: 1400 },
-  { phase: 'request-send', duration: 200 },
-  { phase: 'request-received', duration: 1600 },
-  { phase: 'admin-aim', duration: 1400 },
-  { phase: 'approval-send', duration: 200 },
-  { phase: 'approval-received', duration: 1800 },
-  { phase: 'hold', duration: 1600 },
-  { phase: 'reset', duration: 400 },
+  { phase: 'snapshot', duration: 1200 },
+  { phase: 'user-aim', duration: 1100 },
+  { phase: 'request-send', duration: 750 },
+  { phase: 'request-received', duration: 1400 },
+  { phase: 'admin-aim', duration: 1100 },
+  { phase: 'approval-send', duration: 750 },
+  { phase: 'approval-received', duration: 1600 },
+  { phase: 'hold', duration: 1300 },
+  { phase: 'reset', duration: 900 },
 ];
+const PHASES = TIMELINE.map(({ phase }) => phase);
+const after = (phase, current) => PHASES.indexOf(current) >= PHASES.indexOf(phase);
 
-const DemoCursor = ({ actor, aiming, clicking, reducedMotion }) => (
-  <m.div
-    className="absolute top-[65%] left-[45%] z-2 size-5 origin-top-left"
-    animate={{
-      opacity: aiming || clicking ? 1 : 0,
-      x: aiming ? [42, 0, 0] : 0,
-      y: aiming ? [-52, 0, 0] : 0,
-      scale: clicking ? [1, 0.85, 1] : 1,
-    }}
-    transition={{
-      duration: reducedMotion ? 0 : aiming ? 1.1 : 0.15,
-      times: aiming ? [0, 0.8, 1] : undefined,
-      ease: 'easeInOut',
-    }}
-  >
-    <Image src={cursorIcon} width={20} height={20} alt="" />
-    <span className="absolute top-3.75 left-4 border border-[#3c5149] bg-[#1b2822] px-1.75 py-0.75 font-mono text-xs leading-[18px] whitespace-nowrap text-[#d8eee4]">
-      {actor}
-    </span>
-  </m.div>
+// Cursor tip spots, as a share of each screen. Aim spots are the Figma cursor
+// placements (R02 and R05); rest spots keep the cursors clear of the controls.
+// Each move has its own [duration, delay] in seconds: both cursors head back
+// to where they started right after their click.
+const CURSORS = {
+  Alex: {
+    color: '#34d59a',
+    spots: { rest: ['72%', '79%'], aim: ['58.8%', '65.3%'] },
+    moves: { rest: [0.9, 0.1], aim: [0.9, 0] },
+    // While waiting at rest, each cursor drifts slightly.
+    wander: { x: [0, 5, 2, -3, 0], y: [0, -3, 3, 1, 0], duration: 6 },
+  },
+  Admin: {
+    color: '#ade0eb',
+    spots: { rest: ['66%', '84%'], aim: ['80%', '55.5%'] },
+    moves: { rest: [0.9, 0.1], aim: [0.9, 0] },
+    wander: { x: [0, 5, 2, -3, 0], y: [0, -3, 3, 1, 0], duration: 6 },
+  },
+};
+// Strong ease-out: swaps and arrivals.
+const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+
+const Corners = ({ size }) =>
+  [
+    'top-0 left-0 border-t border-l',
+    'top-0 right-0 border-t border-r',
+    'bottom-0 left-0 border-b border-l',
+    'right-0 bottom-0 border-r border-b',
+  ].map((position) => (
+    <span
+      className={cn('absolute -m-px border-[#e4e5e7]', position)}
+      style={{ width: size, height: size }}
+      key={position}
+    />
+  ));
+
+Corners.propTypes = {
+  size: PropTypes.string.isRequired,
+};
+
+// The green outline that marks a new arrival (Figma "app change outline"): it
+// shows briefly and fades out in place.
+const ChangeOutline = ({ visible }) => (
+  <span
+    className={cn(
+      'pointer-events-none absolute -inset-[3px] border border-[#34d59a] opacity-0 drop-shadow-[0_0_4px_rgba(52,213,154,0.6)]',
+      visible && 'animate-realtime-reactive-flash'
+    )}
+  />
 );
 
-DemoCursor.propTypes = {
-  actor: PropTypes.string.isRequired,
-  aiming: PropTypes.bool.isRequired,
+ChangeOutline.propTypes = {
+  visible: PropTypes.bool.isRequired,
+};
+
+// Cross-fades one state into the next in place: the old one blurs out fast,
+// the new one sharpens in on a strong ease-out. Icons also scale from 90 %.
+// With reduced motion only the opacity changes.
+const Swap = ({ active, states, className, icon = false }) => (
+  <span className={cn('grid place-items-center', className)}>
+    {Object.entries(states).map(([key, content]) => (
+      <span
+        className={cn(
+          'transition-[opacity,filter,scale] [grid-area:1/1] motion-reduce:scale-100 motion-reduce:blur-[0px]',
+          key === active
+            ? 'scale-100 opacity-100 blur-[0px] duration-200'
+            : cn('opacity-0 blur-[2px] duration-150', icon && 'scale-90')
+        )}
+        style={{ transitionTimingFunction: EASE_OUT }}
+        aria-hidden={key !== active}
+        key={key}
+      >
+        {content}
+      </span>
+    ))}
+  </span>
+);
+
+Swap.propTypes = {
+  active: PropTypes.string.isRequired,
+  states: PropTypes.objectOf(PropTypes.node).isRequired,
+  className: PropTypes.string,
+  icon: PropTypes.bool,
+};
+
+// Each screen's cursor stays on it, resting and drifting until it aims.
+const ScreenCursor = ({ name, spot, clicking, reducedMotion }) => {
+  const { color, spots, moves, wander } = CURSORS[name];
+  const [x, y] = spots[spot];
+  return (
+    <DemoCursor
+      name={name}
+      color={color}
+      x={x}
+      y={y}
+      move={moves[spot]}
+      wander={wander}
+      drifting={spot === 'rest'}
+      clicking={clicking}
+      reducedMotion={reducedMotion}
+    />
+  );
+};
+
+ScreenCursor.propTypes = {
+  name: PropTypes.oneOf(Object.keys(CURSORS)).isRequired,
+  spot: PropTypes.oneOf(['rest', 'aim']).isRequired,
   clicking: PropTypes.bool.isRequired,
   reducedMotion: PropTypes.bool.isRequired,
 };
 
-const AdminScreen = ({ requested, approved, phase, reducedMotion }) => (
-  <div
-    className={cn(VISUAL_CLASSES, 'aspect-[416/275]')}
-    data-realtime-visual="live-reads"
-    data-requested={requested}
-    data-approved={approved}
-    role="img"
-    aria-label="Admin screen. A user's access request appears automatically. The admin approves it."
-  >
-    <div className={BOARD_CLASSES} aria-hidden="true">
-      <div className={BOARD_HEADER_CLASSES}>Access requests</div>
-      <div className="flex min-h-0 flex-1 items-center p-[5cqw] [@container_(max-width:360px)]:p-[3cqw]">
-        <div
-          className="group/request grid min-h-27.5 w-full items-center border border-gray-new-20 bg-[#101212] p-[3cqw] transition-[border-color,background-color] duration-180 ease-[ease] data-[highlight=true]:border-green-44 data-[highlight=true]:bg-[rgb(52_213_154_/_4%)] motion-reduce:transition-none [@container_(max-width:360px)]:min-h-24 [@container_(max-width:360px)]:px-2.5 [@container_(max-width:360px)]:py-2"
-          data-highlight={phase === 'request-received'}
-          data-requested={requested}
-        >
-          <div
-            className={cn(
-              REQUEST_ROW_CLASSES,
-              'group-data-[requested=true]/request:[transform:translateY(-3px)] group-data-[requested=true]/request:opacity-0'
-            )}
-          >
-            <span className={cn(AVATAR_CLASSES, 'text-[#777b84]')} data-empty="true">
-              –
-            </span>
-            <span className={REQUEST_NAME_CLASSES}>No pending requests</span>
-          </div>
-          <div
-            className={cn(
-              REQUEST_ROW_CLASSES,
-              '[transform:translateY(3px)] justify-between opacity-0 group-data-[requested=true]/request:[transform:translateY(0)] group-data-[requested=true]/request:opacity-100 [@container_(max-width:360px)]:gap-2'
-            )}
-          >
-            <div className="flex min-w-0 items-center gap-[2cqw]">
-              <span className={AVATAR_CLASSES}>A</span>
-              <div className="flex min-w-0 flex-col gap-1.25">
-                <span className={REQUEST_NAME_CLASSES}>Alex</span>
-                <span className="text-[clamp(11px,2.13cqw,14px)] leading-[1.35] text-gray-new-60">
-                  Workspace access
-                </span>
-              </div>
-            </div>
-            <div
-              className={cn(
-                ACTION_CLASSES,
-                'min-w-25.5 text-[clamp(12px,2.44cqw,16px)] data-[approved=true]:border-transparent data-[approved=true]:bg-transparent data-[approved=true]:text-green-52 [@container_(max-width:360px)]:min-w-19 [@container_(max-width:360px)]:p-1.5 [@container_(max-width:360px)]:text-[12px]'
-              )}
-              data-approved={approved}
-            >
-              {approved ? <CheckIcon className="size-4" /> : null}
-              {approved ? 'Approved' : 'Approve'}
-              <DemoCursor
-                actor="Admin"
-                aiming={phase === 'admin-aim'}
-                clicking={phase === 'approval-send'}
-                reducedMotion={reducedMotion}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+const LockIcon = () => (
+  <svg className="size-full" viewBox="0 0 28 28" fill="none" stroke="#94979e" strokeWidth="1.5">
+    <rect x="6" y="12.5" width="16" height="11" rx="1.5" />
+    <path d="M9.5 12.5V9a4.5 4.5 0 0 1 9 0v3.5M14 16.5v2.5" strokeLinecap="round" />
+    <circle cx="14" cy="16.6" r="1" fill="#94979e" stroke="none" />
+  </svg>
 );
 
-AdminScreen.propTypes = {
-  requested: PropTypes.bool.isRequired,
-  approved: PropTypes.bool.isRequired,
+const GrantedIcon = () => (
+  <svg className="size-full" viewBox="0 0 28 28" fill="none">
+    <circle cx="14" cy="14" r="13" fill="#34d59a" />
+    <path
+      d="m8.5 14.2 3.6 3.6 7.4-7.6"
+      stroke="#0c0d0d"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const ApprovedIcon = () => (
+  <svg className="size-full" viewBox="0 0 12 12" fill="none">
+    <circle cx="6" cy="6" r="6" fill="#34d59a" />
+    <path
+      d="m3.6 6.1 1.6 1.6 3.2-3.3"
+      stroke="#0c0d0d"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+// Workspace screen: 656 × 413 frame; 1 px = 0.1524cqw.
+const UserScreen = ({ phase, reducedMotion }) => {
+  const requested = after('request-send', phase) && phase !== 'reset';
+  const granted = after('approval-received', phase) && phase !== 'reset';
+  let buttonState = 'request';
+  if (granted) buttonState = 'open';
+  else if (requested) buttonState = 'sent';
+  const muted = requested && !granted;
+
+  return (
+    <div
+      className={cn(VISUAL_CLASSES, 'aspect-[656/413] md:order-2 md:mt-8')}
+      data-realtime-visual="local-writes"
+      data-requested={requested}
+      data-granted={granted}
+      role="img"
+      aria-label="Alex's screen. Request access changes immediately to Request sent. After the admin approves, Access granted appears automatically."
+    >
+      <div className={BOARD_CLASSES} aria-hidden="true">
+        <Corners size="max(8px, 1.524cqw)" />
+        <div className="flex h-[6.71cqw] min-h-9 shrink-0 items-center border-b border-[#242628] px-[3.05cqw] text-[clamp(12px,2.44cqw,16px)] leading-[1.25] tracking-[-0.025em] text-[#fafafa]">
+          Workspace
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
+          <Swap
+            className="size-[max(20px,4.27cqw)] *:size-full"
+            active={granted ? 'granted' : 'locked'}
+            states={{ locked: <LockIcon />, granted: <GrantedIcon /> }}
+            icon
+          />
+          <Swap
+            className="mt-[2.44cqw] text-[clamp(14px,3.05cqw,20px)] leading-[1.2] tracking-[-0.025em] whitespace-nowrap text-[#fafafa]"
+            active={granted ? 'granted' : 'locked'}
+            states={{ locked: 'Access required', granted: 'Access granted' }}
+          />
+          <span
+            className={cn(
+              'relative mt-[3.23cqw] flex h-[max(30px,5.82cqw)] w-[max(140px,30.49cqw)] items-center justify-center border text-[clamp(12px,2.13cqw,14px)] leading-[1.2] tracking-[-0.025em] transition-colors duration-200 motion-reduce:transition-none',
+              muted
+                ? 'border-[#303236] bg-[#18191b] text-[#94979e]'
+                : 'border-white bg-white font-medium text-[#131415]',
+              phase === 'request-send' &&
+                'animate-realtime-reactive-press motion-reduce:animate-none'
+            )}
+          >
+            <Swap
+              className="whitespace-nowrap"
+              active={buttonState}
+              states={{ request: 'Request access', sent: 'Request sent', open: 'Open workspace' }}
+            />
+          </span>
+        </div>
+      </div>
+      <ScreenCursor
+        name="Alex"
+        spot={!reducedMotion && (phase === 'user-aim' || phase === 'request-send') ? 'aim' : 'rest'}
+        clicking={phase === 'request-send'}
+        reducedMotion={reducedMotion}
+      />
+    </div>
+  );
+};
+
+UserScreen.propTypes = {
   phase: PropTypes.string.isRequired,
   reducedMotion: PropTypes.bool.isRequired,
 };
 
-const UserScreen = ({ requested, granted, phase, reducedMotion }) => (
-  <div
-    className={cn(VISUAL_CLASSES, 'aspect-[656/413] md:order-2 md:mt-8')}
-    data-realtime-visual="local-writes"
-    data-requested={requested}
-    data-granted={granted}
-    role="img"
-    aria-label="User screen. Request access changes immediately to Request sent. After the admin approves, Access granted appears automatically."
-  >
-    <div className={BOARD_CLASSES} aria-hidden="true">
-      <div className={BOARD_HEADER_CLASSES}>Workspace</div>
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[3cqw] p-[4cqw]">
-        <span
-          className="size-7 text-gray-new-60 data-[granted=true]:text-green-52 [&_svg]:size-full"
-          data-granted={granted}
-        >
-          {granted ? <CheckIcon /> : <LockIcon />}
-        </span>
-        <span
-          className="text-[clamp(14px,3.85cqw,16px)] leading-[1.35] text-[#e4f1eb] data-[granted=true]:text-green-52"
-          data-granted={granted}
-        >
-          {granted ? 'Access granted' : 'Access required'}
-        </span>
-        <div
-          className={cn(
-            ACTION_CLASSES,
-            'min-w-[65%] text-[clamp(12px,3.36cqw,14px)] data-[requested=true]:data-[granted=false]:border-gray-new-20 data-[requested=true]:data-[granted=false]:bg-[#17191a] data-[requested=true]:data-[granted=false]:text-gray-new-60'
-          )}
-          data-requested={requested}
-          data-granted={granted}
-        >
-          {granted ? 'Open workspace' : requested ? 'Request sent' : 'Request access'}
-          <DemoCursor
-            actor="User"
-            aiming={phase === 'user-aim'}
-            clicking={phase === 'request-send'}
-            reducedMotion={reducedMotion}
-          />
+// Requests screen: 416 × 275 frame; 1 px = 0.2404cqw.
+const AdminScreen = ({ phase, reducedMotion }) => {
+  const requested = after('request-received', phase) && phase !== 'reset';
+  const approved = after('approval-send', phase);
+
+  return (
+    <div
+      className={cn(VISUAL_CLASSES, 'aspect-[416/275]')}
+      data-realtime-visual="live-reads"
+      data-requested={requested}
+      data-approved={approved}
+      role="img"
+      aria-label="Admin screen. Alex's access request appears automatically. The admin approves it, and the handled request then leaves the list."
+    >
+      <div className={BOARD_CLASSES} aria-hidden="true">
+        <Corners size="max(8px, 2.404cqw)" />
+        <div className="flex h-[10.46cqw] min-h-9 shrink-0 items-center border-b border-[#242628] px-[4.81cqw] text-[clamp(12px,3.85cqw,16px)] leading-[1.25] tracking-[-0.025em] text-[#fafafa]">
+          Access requests
+        </div>
+        <div className="relative grid min-h-0 flex-1 place-items-center px-[5.24cqw]">
+          {/* The empty state blurs out fast as the request arrives; the card
+              rises in a little slower and leaves faster than it came. */}
+          <span
+            className={cn(
+              'text-[clamp(11px,3.125cqw,13px)] leading-[1.25] tracking-[-0.025em] text-[#94979e] [grid-area:1/1]',
+              SWAP_CLASSES,
+              requested
+                ? 'opacity-0 blur-[2px] duration-150'
+                : 'opacity-100 blur-[0px] duration-250'
+            )}
+            style={{ transitionTimingFunction: EASE_OUT }}
+          >
+            No pending requests
+          </span>
+          <div
+            className={cn(
+              'relative flex h-[26.44cqw] w-full items-center justify-between border border-[#303236] bg-[#101212] px-[3.25cqw] [grid-area:1/1]',
+              SWAP_CLASSES,
+              'motion-reduce:translate-y-0 motion-reduce:scale-100',
+              requested
+                ? 'translate-y-0 scale-100 opacity-100 blur-[0px] duration-250'
+                : 'translate-y-1.5 scale-98 opacity-0 blur-[2px] duration-180'
+            )}
+            style={{ transitionTimingFunction: EASE_OUT }}
+          >
+            <div className="flex min-w-0 items-center gap-[2.88cqw]">
+              <Image
+                className="size-[9.13cqw] min-w-7 object-cover"
+                src={avatarAlex}
+                width={38}
+                height={38}
+                alt=""
+              />
+              <div className="flex min-w-0 flex-col gap-0.5 tracking-[-0.025em]">
+                <span className="text-[clamp(11px,3.125cqw,13px)] leading-[1.23] text-[#fafafa]">
+                  Alex
+                </span>
+                <span className="text-[clamp(9px,2.644cqw,11px)] leading-[1.27] whitespace-nowrap text-[#94979e]">
+                  Workspace access
+                </span>
+              </div>
+            </div>
+            <span
+              className={cn(
+                'relative flex h-[8.56cqw] w-[24.52cqw] min-w-17 shrink-0 items-center justify-center gap-[1.44cqw] border text-[clamp(10px,2.885cqw,12px)] leading-[1.2] font-medium tracking-[-0.025em] transition-colors duration-200 motion-reduce:transition-none',
+                approved
+                  ? 'border-[rgba(52,213,154,0.5)] bg-[rgba(52,213,154,0.07)] text-[#34d59a]'
+                  : 'border-white bg-white text-[#131415]',
+                phase === 'approval-send' &&
+                  'animate-realtime-reactive-press motion-reduce:animate-none'
+              )}
+            >
+              <Swap
+                active={approved ? 'approved' : 'approve'}
+                states={{
+                  approve: 'Approve',
+                  approved: (
+                    <span className="flex items-center gap-[1.44cqw]">
+                      <span className="size-[2.885cqw] min-w-2.5">
+                        <ApprovedIcon />
+                      </span>
+                      Approved
+                    </span>
+                  ),
+                }}
+              />
+            </span>
+            <ChangeOutline visible={phase === 'request-received'} />
+          </div>
         </div>
       </div>
+      <ScreenCursor
+        name="Admin"
+        spot={
+          !reducedMotion && (phase === 'admin-aim' || phase === 'approval-send') ? 'aim' : 'rest'
+        }
+        clicking={phase === 'approval-send'}
+        reducedMotion={reducedMotion}
+      />
     </div>
-  </div>
-);
+  );
+};
 
-UserScreen.propTypes = {
-  requested: PropTypes.bool.isRequired,
-  granted: PropTypes.bool.isRequired,
+AdminScreen.propTypes = {
   phase: PropTypes.string.isRequired,
+  reducedMotion: PropTypes.bool.isRequired,
+};
+
+// The connector between the screens: a gray line at rest. On each sync a
+// green packet runs toward the screen that updates. Its tail is anchored on
+// the packet and grows with the distance travelled (same easing as the move),
+// so it always spans the part of the line already crossed and never runs past
+// the line's start. It is 1 px, as thick as the gray line and on its axis; the
+// glow is a drop shadow of the tail, so it follows the tail's shape.
+const TRAILS = {
+  forward: {
+    horizontal:
+      'top-[2.5px] right-full h-px w-[calc(100cqw-6px)] origin-right animate-realtime-signal-trail bg-[linear-gradient(to_right,rgba(52,213,154,0),rgba(52,213,154,0.35)_60%,#34d59a)]',
+    vertical:
+      'bottom-full left-[2.5px] h-[26px] w-px origin-bottom animate-realtime-signal-trail-y bg-[linear-gradient(to_bottom,rgba(52,213,154,0),rgba(52,213,154,0.35)_60%,#34d59a)]',
+  },
+  back: {
+    horizontal:
+      'top-[2.5px] left-full h-px w-[calc(100cqw-6px)] origin-left animate-realtime-signal-trail bg-[linear-gradient(to_left,rgba(52,213,154,0),rgba(52,213,154,0.35)_60%,#34d59a)]',
+    vertical:
+      'top-full left-[2.5px] h-[26px] w-px origin-top animate-realtime-signal-trail-y bg-[linear-gradient(to_top,rgba(52,213,154,0),rgba(52,213,154,0.35)_60%,#34d59a)]',
+  },
+};
+
+const Sync = ({ phase, vertical = false, reducedMotion }) => {
+  const sending = phase === 'request-send' || phase === 'approval-send';
+  // With reduced motion the screens still update, but nothing travels.
+  if (!sending || reducedMotion) return null;
+  const forward = phase === 'request-send';
+
+  return (
+    <span
+      className={cn(
+        'absolute size-1.5 will-change-transform motion-reduce:animate-none',
+        vertical ? 'top-0 -left-[2.5px]' : '-top-[2.5px] left-0',
+        {
+          'animate-realtime-access-signal': !vertical && forward,
+          'animate-realtime-access-signal-back': !vertical && !forward,
+          'animate-realtime-access-signal-mobile': vertical && forward,
+          'animate-realtime-access-signal-mobile-back': vertical && !forward,
+        }
+      )}
+      key={phase}
+    >
+      <span
+        className={cn(
+          'absolute drop-shadow-[0_0_5px_rgba(52,213,154,0.7)] motion-reduce:animate-none',
+          TRAILS[forward ? 'forward' : 'back'][vertical ? 'vertical' : 'horizontal']
+        )}
+      />
+      {/* The packet grows in as it sets off and shrinks away as it arrives. */}
+      <span className="absolute inset-0 animate-realtime-signal-scale bg-[#34d59a] shadow-[0_0_10px_rgba(52,213,154,0.9)] motion-reduce:animate-none" />
+    </span>
+  );
+};
+
+Sync.propTypes = {
+  phase: PropTypes.string.isRequired,
+  vertical: PropTypes.bool,
   reducedMotion: PropTypes.bool.isRequired,
 };
 
@@ -198,14 +425,11 @@ const ReactiveDemo = ({ items }) => {
   const shouldReduceMotion = useReducedMotion();
   const { ref, inView } = useInView({ threshold: 0.2 });
   const frame = TIMELINE[step % TIMELINE.length];
-  const phase = shouldReduceMotion ? 'hold' : frame.phase;
-  const phaseIndex = TIMELINE.findIndex((item) => item.phase === phase);
-  const requestedLocally = phaseIndex >= 2;
-  const requestedOnAdmin = phaseIndex >= 3;
-  const approvedByAdmin = phaseIndex >= 5;
-  const grantedToUser = phaseIndex >= 6;
-  const isPlaying = inView && shouldReduceMotion === false;
-  const syncing = phase === 'request-send' || phase === 'approval-send';
+  // With reduced motion the story still plays, gentler: the screens cross-fade
+  // between states while the cursors stay still and no signal travels.
+  const { phase } = frame;
+  const isPlaying = inView;
+  const reducedMotion = !!shouldReduceMotion;
 
   useEffect(() => {
     if (!isPlaying) return undefined;
@@ -216,66 +440,51 @@ const ReactiveDemo = ({ items }) => {
   }, [step, isPlaying, frame.duration]);
 
   return (
-    <LazyMotion features={domAnimation}>
-      <div className="group/reactive @container" ref={ref} data-realtime-phase={phase}>
-        <div className="relative grid grid-cols-[minmax(0,1.577fr)_minmax(0,1fr)] items-end gap-x-4 md:grid-cols-1">
-          <div className="flex min-w-0 flex-col gap-8 md:contents">
-            <p
-              className="text-lg leading-normal tracking-extra-tight text-gray-new-60 max-[359px]:text-sm! md:text-base"
-              data-realtime-caption="writes"
+    <div className="group/reactive @container" ref={ref} data-realtime-phase={phase}>
+      <div className="relative grid grid-cols-[minmax(0,1.577fr)_minmax(0,1fr)] items-end gap-x-4 md:grid-cols-1">
+        <div className="flex min-w-0 flex-col gap-8 md:contents">
+          <p
+            className="text-lg leading-normal tracking-extra-tight text-gray-new-60 max-[359px]:text-sm! md:text-base"
+            data-realtime-caption="writes"
+          >
+            <strong className="font-medium text-white">{items[1].title}.</strong>{' '}
+            {items[1].description}
+          </p>
+          <UserScreen phase={phase} reducedMotion={reducedMotion} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-8 md:contents">
+          <p
+            className="max-w-[392px] text-lg leading-normal tracking-extra-tight text-gray-new-60 max-[359px]:text-sm! md:order-1 md:mt-3 md:max-w-none md:text-base"
+            data-realtime-caption="reads"
+          >
+            <strong className="font-medium text-white">{items[0].title}.</strong>{' '}
+            <span className="xl:hidden">{items[0].description}</span>
+            <span className="hidden xl:inline">
+              {items[0].compactDescription ?? items[0].description}
+            </span>
+          </p>
+          <div className="relative md:order-3 md:mt-12">
+            <AdminScreen phase={phase} reducedMotion={reducedMotion} />
+            {/* Phones: the screens stack, so the connector runs vertically. */}
+            <div
+              className="absolute -top-10 left-1/2 hidden h-8 w-px bg-[#4d4f56] md:block"
+              aria-hidden="true"
             >
-              <strong className="font-medium text-white">{items[1].title}.</strong>{' '}
-              {items[1].description}
-            </p>
-            <UserScreen
-              requested={requestedLocally}
-              granted={grantedToUser}
-              phase={phase}
-              reducedMotion={!!shouldReduceMotion}
-            />
-          </div>
-          <div className="flex min-w-0 flex-col gap-8 md:contents">
-            <p
-              className="max-w-[392px] text-lg leading-normal tracking-extra-tight text-gray-new-60 max-[359px]:text-sm! md:order-1 md:mt-3 md:max-w-none md:text-base"
-              data-realtime-caption="reads"
-            >
-              <strong className="font-medium text-white">{items[0].title}.</strong>{' '}
-              <span className="xl:hidden">{items[0].description}</span>
-              <span className="hidden xl:inline">
-                {items[0].compactDescription ?? items[0].description}
-              </span>
-            </p>
-            <div className="relative md:order-3 md:mt-12">
-              <AdminScreen
-                requested={requestedOnAdmin}
-                approved={approvedByAdmin}
-                phase={phase}
-                reducedMotion={!!shouldReduceMotion}
-              />
-              <div
-                className="absolute -top-10 left-1/2 hidden h-8 w-px bg-gray-new-30 md:block"
-                aria-hidden="true"
-              >
-                {syncing ? (
-                  <span className="absolute top-0 -left-0.5 size-1.25 animate-realtime-access-signal-mobile bg-green-52 group-data-[realtime-phase=approval-send]/reactive:[animation-direction:reverse] motion-reduce:animate-none" />
-                ) : null}
-              </div>
+              <Sync phase={phase} reducedMotion={reducedMotion} vertical />
             </div>
           </div>
-          <div
-            className="@container pointer-events-none absolute bottom-[11cqw] left-[calc(56.3%-9px)] z-10 h-px w-[calc(8%+15px)] bg-gray-new-30 md:hidden"
-            aria-hidden="true"
-          >
-            {syncing ? (
-              <span
-                className="absolute -top-0.5 left-0 size-1.25 animate-realtime-access-signal bg-green-52 will-change-transform group-data-[realtime-phase=approval-send]/reactive:[animation-direction:reverse] motion-reduce:animate-none"
-                key={phase}
-              />
-            ) : null}
-          </div>
+        </div>
+        {/* Desktop: a plain line between the two windows, 8 px clear of each
+              (from 615.6 to 693.3 of 1088), 292.8 px down the 413 px workspace
+              screen (120 px above the bottom). */}
+        <div
+          className="@container pointer-events-none absolute bottom-[11.05cqw] left-[56.58%] z-10 h-px w-[7.14%] bg-[#4d4f56] md:hidden"
+          aria-hidden="true"
+        >
+          <Sync phase={phase} reducedMotion={reducedMotion} />
         </div>
       </div>
-    </LazyMotion>
+    </div>
   );
 };
 
