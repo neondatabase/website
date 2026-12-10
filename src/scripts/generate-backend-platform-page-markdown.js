@@ -198,6 +198,7 @@ const renderPageHeader = ({ pageLabel, hero, updatedOn }) =>
     `# ${hero.title}`,
     '',
     hero.label,
+    ...(hero.description ? ['', hero.description] : []),
     ...(updatedOn ? ['', `Last updated: ${updatedOn}`] : []),
     '',
     `**Diagram:** ${hero.illustrationDescription}`,
@@ -247,7 +248,7 @@ const renderFunctionsMarkdown = (links) => {
 };
 
 const renderAiGatewayMarkdown = (links) => {
-  const { hero, models, gatewayBenefits, compatibility, faqItems } = aiGatewayPageContent;
+  const { hero, models, gatewayBenefits, compatibility, keyFacts, faqItems } = aiGatewayPageContent;
   const { backendServices, builtForAgents } = sharedBackendPlatformContent;
 
   const sections = [
@@ -267,6 +268,10 @@ const renderAiGatewayMarkdown = (links) => {
     compatibility.title,
     compatibility.description,
     ...compatibility.items.flatMap(({ title, description }) => [`### ${title}`, description]),
+    `## ${keyFacts.label}`,
+    keyFacts.title,
+    `${keyFacts.description} [${keyFacts.link.label}](${absoluteUrl(keyFacts.link.href)}).`,
+    keyFacts.items.map(({ title, description }) => `- **${title}** ${description}`).join('\n'),
     renderFaq(faqItems),
     renderBackendServices(backendServices),
     renderBuiltForAgents(builtForAgents),
