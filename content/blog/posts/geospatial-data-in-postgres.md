@@ -143,11 +143,29 @@ Three lower-level Postgres 19 additions also help busy spatial databases:
 
 For 2D `geometry` values, `ST_DWithin` now uses `GEOSPreparedDistanceWithin` and prepared-geometry caching whenever at least one operand is larger than 1 KB and appears repeatedly, such as a polygon literal or the outer side of a nested-loop proximity join. Previously, `ST_DWithin` fell back to brute-force distance checks on every pair. This optimization applies to `geometry` (not `geography`), where complex polygons and long linestrings benefit most.
 
+In the Seattle demo, a proximity join finds coffee shops within one mile of a neighborhood boundary. Each neighborhood polygon on the outer side of the join is now prepared once instead of re-measured for every shop. With `geom` stored in a projected SRID measured in meters, 1609 is one mile:
+
+```sql
+SELECT s.*
+FROM coffee_shops s
+JOIN neighborhoods n
+  ON ST_DWithin(s.geom, n.geom, 1609);
+```
+
 ### Minimum spanning trees in SQL with ST_MinimumSpanningTree
 
 `ST_MinimumSpanningTree` (requires GEOS 3.15+) runs as a SQL window function over `LINESTRING` geometries and flags the lowest-cost set of edges connecting a graph. Each row gets a `tree_id` (or a separate ID per component in a disconnected forest), and excluded edges return 0. Instead of pulling network geometries into Python or an external graph library, you can compute the optimal network inside SQL.
 
 Across 18 candidate fiber links totaling 47.0 km between Seattle neighborhoods, filtering on `tree_id > 0` selects the 9 optimal links at 17.5 km, cutting total cable length by 63%.
+
+```sql
+SELECT * FROM (
+  SELECT id, geom,
+    ST_MinimumSpanningTree(geom) OVER (ORDER BY id) AS tree_id
+  FROM seattle_fiber_links
+) t
+WHERE tree_id > 0;
+```
 
 <video autoPlay muted loop playsInline width="1920" height="1080" aria-label="ST_MinimumSpanningTree keeps 9 of 18 Seattle fiber links, cutting cable length from 47.0 km to 17.5 km" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/01-st-minimumspanningtree-seattle.mp4"></video>
 
@@ -155,7 +173,13 @@ Across 18 candidate fiber links totaling 47.0 km between Seattle neighborhoods, 
 
 `ST_CatmullRomSmoothing(geom, nSegments = 5)` smooths lines and polygons (with at least 4 vertices) using an interpolating Catmull-Rom spline that passes through every original vertex. Existing `ST_ChaikinSmoothing` works by cutting corners, which rounds off turns and shifts the line away from the original coordinates.
 
-On the Seattle waterfront route from Alki Point to Olympic Sculpture Park, `ST_ChaikinSmoothing` shifts 6 of 8 original vertices by up to 461 meters, while `ST_CatmullRomSmoothing` preserves all 8 original vertices with 0 meters of drift.
+On the Seattle waterfront route from Alki Point to Olympic Sculpture Park, `ST_ChaikinSmoothing` shifts 6 of 8 original vertices by up to 461 meters, while `ST_CatmullRomSmoothing` preserves all 8 original vertices with 0 meters of drift. The demo runs Chaikin with 3 iterations and Catmull-Rom with 16 segments per span:
+
+```sql
+SELECT ST_ChaikinSmoothing(geom, 3) FROM seattle_waterfront_route;
+
+SELECT ST_CatmullRomSmoothing(geom, 16) FROM seattle_waterfront_route;
+```
 
 <video autoPlay muted loop playsInline width="1920" height="1080" aria-label="Chaikin shifts 6 of 8 waterfront vertices up to 461 m; Catmull-Rom keeps all 8 with 0 m drift" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/02-st-catmullromsmoothing-seattle.mp4"></video>
 
@@ -164,6 +188,11 @@ On the Seattle waterfront route from Alki Point to Olympic Sculpture Park, `ST_C
 `ST_CoverageEdges` (requires GEOS 3.15+) takes a polygonal coverage (as a `GEOMETRYCOLLECTION` or `geometry[]` array) and returns a `MultiLineString` of unique edges, completing the `ST_CoverageClean` and `ST_CoverageSimplify` workflow. Passing `0` returns all unique edges once without duplicating shared borders between neighboring polygons, `1` returns exterior edges only, and `2` returns shared interior edges only.
 
 Across 9 adjacent Seattle neighborhoods, aggregating the polygons and calling `ST_CoverageEdges(array_agg(geom), 0)` returns 21 unique edges with zero duplicate boundaries.
+
+```sql
+SELECT ST_CoverageEdges(array_agg(geom), 0) AS edges
+FROM seattle_neighborhoods;
+```
 
 <video autoPlay muted loop playsInline width="1920" height="1080" aria-label="ST_CoverageEdges returns 21 unique edges across 9 Seattle neighborhoods with no duplicate borders" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/03-st-coverageedges-seattle.mp4"></video>
 
@@ -175,10 +204,28 @@ Core PostGIS 3.7.0 adds `NURBSCurve` support (`ST_MakeNurbsCurve`) and extends `
 
 Pairing PostGIS 3.7.0 with `postgis_sfcgal` and SFCGAL 2.3+ adds `CG_PolygonRepair`, a boundary-projection overload for `CG_ApproximateMedialAxis`, and a family of 3D roof generation functions (`CG_GenerateRoof` plus dedicated helpers for each style).
 
-With `CG_GenerateRoof`, a single query converts 2D building footprint polygons on a Ballard block into 3D `PolyhedralSurface Z` geometries across `HIPPED`, `GABLE`, `SKILLION`, and `FLAT` roof types, without exporting footprints to an external 3D or CAD tool.
+With `CG_GenerateRoof`, a single query converts 2D building footprint polygons on a Ballard block into 3D `PolyhedralSurface Z` geometries across `HIPPED`, `GABLE`, `SKILLION`, and `FLAT` roof types, without exporting footprints to an external 3D or CAD tool. Each building row stores its own `roof_type`:
+
+```sql
+SELECT CG_GenerateRoof(
+  footprint,
+  roof_type,  -- 'HIPPED', 'GABLE', 'SKILLION', or 'FLAT'
+  3.5,        -- roof height (m)
+  30.0,       -- slope angle (degrees)
+  0           -- primary edge index
+) AS roof_3d
+FROM seattle_buildings;
+```
 
 <video autoPlay muted loop playsInline width="1920" height="1080" aria-label="CG_GenerateRoof turns Ballard footprints into 3D hipped, gable, skillion, and flat roofs" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/04-cg-generateroof-seattle.mp4"></video>
 
 ## Next steps
 
-If you want to try these features together, start a Postgres 19 instance with PostGIS 3.7.0 (built with GEOS 3.15+ and SFCGAL 2.3+ for the new SQL and 3D functions) and test `REPACK (CONCURRENTLY)`, `COPY TO ... (FORMAT json)`, or the new PostGIS 3.7.0 SQL functions against your own spatial tables.
+You can try Postgres 19 and PostGIS 3.7.0 today with Lakebase Postgres, whether you create a project on Neon or on Databricks. Pick Postgres 19 when you create the project, then enable the extensions:
+
+```sql
+CREATE EXTENSION postgis;
+CREATE EXTENSION postgis_sfcgal;  -- for CG_GenerateRoof and the other 3D functions
+```
+
+`ST_MinimumSpanningTree` and `ST_CoverageEdges` need GEOS 3.15+, and the roof functions need SFCGAL 2.3+, so run `SELECT postgis_full_version();` to check the library versions on any Postgres 19 instance. From there, test `REPACK (CONCURRENTLY)`, `COPY TO ... (FORMAT json)`, or the new PostGIS 3.7.0 SQL functions against your own spatial tables.
