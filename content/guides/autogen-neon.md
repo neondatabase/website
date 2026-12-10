@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to building AI agents using AutoGen and Neon
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-12T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 This guide shows how to integrate AutoGen with Neon. [AutoGen](https://microsoft.github.io/autogen/stable) is an open-source framework developed by Microsoft for building AI agents that can converse, plan, and interact with tools (APIs). With AutoGen and Neon, AI agents can create databases, run SQL queries, and automate data tasks.
@@ -527,7 +527,7 @@ You've built an AutoGen agent team that creates a Neon project and stores data i
 You can find the source code for the application described in this guide on GitHub.
 
 <DetailIconCards>
-    <a href="https://github.com/neondatabase-labs/autogen-neon-example" description="AutoGen + Neon AI agent example" icon="github">AI Agent with AutoGen and Neon</a>
+    <a href="https://github.com/neondatabase/autogen-neon-example" description="AutoGen + Neon AI agent example" icon="github">AI Agent with AutoGen and Neon</a>
 </DetailIconCards>
 
 ## Resources

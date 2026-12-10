@@ -1,5 +1,5 @@
 ---
-updatedOn: '2026-10-09T09:39:55.552Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 Managed Better Auth lets you add authentication to your app in seconds. User data is stored directly in your database, so you can query and join it just like any other table.
@@ -33,7 +33,7 @@ If you're using the [Vercel-Managed Integration](https://vercel.com/marketplace/
 **Clone our template** for the fastest way to see Managed Better Auth in action.
 
 ```bash shouldWrap
-git clone https://github.com/neondatabase-labs/{templateRepo}.git
+git clone https://github.com/neondatabase/{templateRepo}.git
 ```
 
 Or **add Managed Better Auth** to an existing project.

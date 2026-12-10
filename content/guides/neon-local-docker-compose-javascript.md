@@ -2,7 +2,7 @@
 author: paul-scanlon
 enableTableOfContents: true
 createdAt: '2025-04-30T00:00:00.000Z'
-updatedOn: '2026-11-30T15:38:54.685Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 title: How to set up Neon Local with Docker Compose and JavaScript Postgres clients
 subtitle: Use Neon Local with JavaScript and Docker Compose in development, and connect directly to Neon in production
 ---
@@ -23,13 +23,13 @@ To demonstrate, I’ve built a simple React + Vite + Express app. It has one rou
 
 You can find the project here:
 
-- [neon-local-example-application](https://github.com/neondatabase-labs/neon-local-example-react-express-application)
+- [neon-local-example-application](https://github.com/neondatabase/neon-local-example-react-express-application)
 
 ## 2. Setup
 
 ### Environment variables
 
-You’ll need to configure the following environment variables. They are also listed in the example application's repository [README](https://github.com/neondatabase-labs/neon-local-example-react-express-application).
+You’ll need to configure the following environment variables. They are also listed in the example application's repository [README](https://github.com/neondatabase/neon-local-example-react-express-application).
 
 | Variable          | Description                    | Example / Value               |
 | ----------------- | ------------------------------ | ----------------------------- |
@@ -122,7 +122,7 @@ services:
       - dev
 ```
 
-You can view the `src` of this file in the repository: [docker-compose.yml](https://github.com/neondatabase-labs/neon-local-example-react-express-application/blob/main/docker-compose.yml)
+You can view the `src` of this file in the repository: [docker-compose.yml](https://github.com/neondatabase/neon-local-example-react-express-application/blob/main/docker-compose.yml)
 
 ## 6. Connecting to the database
 
@@ -145,7 +145,7 @@ const connectionString =
 export const sql = neon(connectionString);
 ```
 
-You can view the `src` of this file in the repository: [src/db.js](https://github.com/neondatabase-labs/neon-local-example-react-express-application/blob/main/src/db.js).
+You can view the `src` of this file in the repository: [src/db.js](https://github.com/neondatabase/neon-local-example-react-express-application/blob/main/src/db.js).
 
 ### node-postgres
 
@@ -173,4 +173,4 @@ And that’s it. By default, Neon Local handles creating and deleting a branch w
 
 Neon Local creates and cleans up temporary branches for you, which helps when you need isolated databases for testing or short-term work. It’s **not** a fully "local" database, but it fits CI/CD pipelines where short-lived environments run tests and then go away.
 
-To report issues or request features, use the [Neon Local repository](https://github.com/neondatabase-labs/neon_local).
+To report issues or request features, use the [Neon Local repository](https://github.com/neondatabase/neon_local).

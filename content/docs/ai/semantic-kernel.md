@@ -12,7 +12,7 @@ summary: >-
   NpgsqlDataSourceBuilder setup, embedding generation, and kernel-based prompt
   invocation, with a companion .NET RAG console app on GitHub.
 enableTableOfContents: true
-updatedOn: '2026-12-02T17:31:05.897Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/) is an open-source SDK developed by Microsoft that integrates large language models (LLMs) with traditional programming constructs. You can use it to build AI-powered applications by combining natural language processing, planning, and memory capabilities. Semantic Kernel supports orchestration of AI workflows, plugin-based extensibility, and vector-based memory storage for retrieval-augmented generation (RAG) use cases. It is commonly used to create intelligent agents, chatbots, and automation tools that leverage LLMs like OpenAI’s GPT models.
@@ -189,6 +189,6 @@ Explore examples and sample code for using Semantic Kernel with Lakebase Postgre
 
 <DetailIconCards>
 
-<a href="https://github.com/neondatabase-labs/neon-semantic-kernel-examples" description="A .NET RAG example app built with Semantic Kernel" icon="github">RAG .NET console app (Semantic Kernel)</a>
+<a href="https://github.com/neondatabase/neon-semantic-kernel-examples" description="A .NET RAG example app built with Semantic Kernel" icon="github">RAG .NET console app (Semantic Kernel)</a>
 
 </DetailIconCards>
