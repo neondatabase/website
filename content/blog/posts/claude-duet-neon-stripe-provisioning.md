@@ -39,7 +39,7 @@ Create a website for my new interior design company, and put it on the internet 
 4. Stripe creates the accounts and connects the services to each other. The Neon connection string goes straight into the Vercel project as `DATABASE_URL`, and the agent never handles the secret
 5. Everything it provisions is grouped into a project you can see in your Stripe Dashboard
 
-<video autoPlay muted loop playsInline width="1920" height="1080" style={{ aspectRatio: '1920 / 1080' }} src=""></video>
+**[ADD CLIP]**
 
 <Admonition type="info" title="Neon 🤝 Stripe">
 Neon was already available in [Stripe Projects](https://docs.stripe.com/projects), Stripe's command-line tool for provisioning services. There, coding agents like Claude Code, Cursor, and Codex add a database with `stripe projects add neon/postgres`. Stripe Provisioning brings Neon to the Stripe MCP, so hosted agents like Claude Duet can create a free Neon database without a terminal. If you already have a Neon account, use the same email for Neon and Stripe so the agent can link it.
