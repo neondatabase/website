@@ -12,10 +12,11 @@ categories:
 authors:
   - carlota-soto
 cover:
-  image: ''
-  alt: ''
+  image: https://cdn.neonapi.io/public/images/pages/blog/claude-duet-neon-stripe-provisioning/cover.jpg
+  alt: Claude Duet provisions a Neon database with Stripe
 isFeatured: false
 seo:
+  image: https://cdn.neonapi.io/public/images/pages/blog/claude-duet-neon-stripe-provisioning/social.jpg
   title: 'Claude Duet can now provision a Neon database with Stripe - Neon'
   description: >-
     Stripe Provisioning lets Claude Duet find, pay for, and set up the services a project needs, including a Neon database.
@@ -39,7 +40,10 @@ Create a website for my new interior design company, and put it on the internet 
 4. Stripe creates the accounts and connects the services to each other. The Neon connection string goes straight into the Vercel project as `DATABASE_URL`, and the agent never handles the secret
 5. Everything it provisions is grouped into a project you can see in your Stripe Dashboard
 
-**[ADD CLIP]**
+<video autoPlay muted loop playsInline width="708" height="433" aria-label="Claude Duet provisions a Neon database through Stripe">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/claude-duet-neon-stripe-provisioning/stripe-provisioning.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/claude-duet-neon-stripe-provisioning/stripe-provisioning.mp4" type="video/mp4" />
+</video>
 
 <Admonition type="info" title="Neon 🤝 Stripe">
 Neon was already available in [Stripe Projects](https://docs.stripe.com/projects), Stripe's command-line tool for provisioning services. There, coding agents like Claude Code, Cursor, and Codex add a database with `stripe projects add neon/postgres`. Stripe Provisioning brings Neon to the Stripe MCP, so hosted agents like Claude Duet can create a free Neon database without a terminal. If you already have a Neon account, use the same email for Neon and Stripe so the agent can link it.
