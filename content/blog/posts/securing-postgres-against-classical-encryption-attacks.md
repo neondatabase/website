@@ -43,8 +43,6 @@ So the practical question is: **if RSA or elliptic curve cryptography gets weake
 
 1. Use a client that offers post-quantum ciphers: libpq or psycopg on OpenSSL 3.5+, Go 1.24+, Node 24.5+, JDK 27, rustls with aws-lc-rs. Older clients still connect, but with classical key exchange.
 2. Keep `channel_binding=require` in your connection string to tie the password to the certificate and add `sslmode=verify-full` and `sslrootcert=system` [where your client supports it](/blog/postgres-needs-better-connection-security-defaults) to verify the server's identity. Alternatively, use `sslmode=verify-full` and [point `sslrootcert` at your system root cert store](/docs/connect/connect-securely#location-of-system-root-certificates). (These options work for psql and libpq-based drivers: other clients or drivers may specify them in other ways.)
-
-This is not an immediate emergency. Nobody has published an attack. The rest of this post explains what the advisory means for Postgres and what to ask any provider.
 </Admonition>
 
 ## Implications for Postgres everywhere
