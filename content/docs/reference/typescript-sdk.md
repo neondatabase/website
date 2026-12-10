@@ -383,13 +383,13 @@ Branch-scoped, S3-compatible object storage. `get` returns whether storage is en
 
 ### neon.storage.objects
 
-| Method                                                         | Returns                      | Arguments                                                                                                    |
-| -------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `list({ projectId, branchId, bucketName, ...query })`          | `BucketObjectsListResponse`  | `query`: `{ prefix?, delimiter?, cursor?, limit? }`. Returns one page of `folders`, `objects`, `next_cursor` |
-| `get({ projectId, branchId, bucketName, objectKey })`          | `ReadableStream<Uint8Array>` | Raw object bytes, streamed. Resolves once the headers arrive; `signal` also cancels the stream               |
-| `delete({ projectId, branchId, bucketName, objectKey })`       | `void`                       |                                                                                                              |
-| `deleteByPrefix({ projectId, branchId, bucketName, prefix })`  | `{ deleted: number }`        | `prefix` must end with `/`                                                                                   |
-| `presign({ projectId, branchId, bucketName, objectKey, ... })` | `PresignResponse`            | Fields: `{ operation: "upload" \| "download", content_type?, expires_in_seconds? }`                          |
+| Method                                                         | Returns                     | Arguments                                                                                                    |
+| -------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `list({ projectId, branchId, bucketName, ...query })`          | `BucketObjectsListResponse` | `query`: `{ prefix?, delimiter?, cursor?, limit? }`. Returns one page of `folders`, `objects`, `next_cursor` |
+| `get({ projectId, branchId, bucketName, objectKey })`          | `Blob`                      | Raw object bytes                                                                                             |
+| `delete({ projectId, branchId, bucketName, objectKey })`       | `void`                      |                                                                                                              |
+| `deleteByPrefix({ projectId, branchId, bucketName, prefix })`  | `{ deleted: number }`       | `prefix` must end with `/`                                                                                   |
+| `presign({ projectId, branchId, bucketName, objectKey, ... })` | `PresignResponse`           | Fields: `{ operation: "upload" \| "download", content_type?, expires_in_seconds? }`                          |
 
 ```ts
 // Upload via a presigned PUT
