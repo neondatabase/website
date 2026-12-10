@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-12-10T17:33:34.543Z'
+updatedOn: '2026-12-10T21:24:35.702Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -241,7 +241,7 @@ A request for a model outside the credential's `allowed_models` returns `403`:
 ```json
 {
   "error": {
-    "message": "This API key is not allowed to use this model. Use a model in the key's allowlist, or ask the key's owner to allow it.",
+    "message": "This API key is not allowed to use this model. Use a model in the key's allowlist, or ask the key's owner to allow it. https://neon.com/docs/ai-gateway/authentication",
     "unavailable_reason": "model_not_allowed",
     "recovery_url": "https://neon.com/docs/ai-gateway/authentication"
   }
