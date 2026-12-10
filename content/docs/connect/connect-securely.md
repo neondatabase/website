@@ -17,7 +17,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/security/secure-connections
-updatedOn: '2026-12-10T17:55:35.038Z'
+updatedOn: '2026-12-10T20:27:24.428Z'
 ---
 
 Neon requires that all connections use SSL/TLS encryption to ensure that data sent over the Internet cannot be viewed or manipulated by third parties. Neon rejects connections that do not use SSL/TLS, behaving in the same way as standalone Postgres with only `hostssl` records in a `pg_hba.conf` configuration file.
@@ -43,6 +43,8 @@ Neon supports the following `sslmode` settings, in order of least to most secure
 The choice of which mode to use depends on the specific security requirements of the application and the level of risk that you are willing to tolerate. Neon recommends that you always use `verify-full` mode, which ensures the highest level of security and protects against a wide range of attacks including man-in-the-middle attacks. The following sections describe how to configure connections using `verify-full` mode.
 
 `verify-ca` and `verify-full` need a set of trusted root certificates to check the server's certificate against. Use your operating system's trusted roots rather than a specific root certificate file. Neon's server certificates come from a public CA, and the root they chain to can change over time. Your operating system's root store already trusts it.
+
+Neon's server certificates use ECDSA P-384 keys and signatures, and they're renewed automatically with short lifetimes. The chain ends at ISRG Root X2, which ISRG Root X1 cross-signs, so a client that trusts either root can verify it. If an older client or TLS tool started failing certificate verification after Neon moved from RSA certificates in December 2026, check that it supports ECDSA P-384.
 
 ## Channel binding for enhanced security
 
@@ -112,11 +114,11 @@ However, if your client application uses a non-standard Postgres client, SSL/TLS
 
 ## Post-quantum key exchange
 
-Every Neon endpoint supports TLS 1.3 with the hybrid post-quantum key exchange `X25519MLKEM768`, which combines classical X25519 with ML-KEM-768 ([NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)). Hybrid key exchange protects your traffic against "harvest now, decrypt later" attacks, where someone records encrypted traffic today and decrypts it once quantum computers can break classical key exchange.
+Every Neon endpoint supports TLS 1.3 with the hybrid post-quantum key exchange `X25519MLKEM768`, which combines classical X25519 with ML-KEM-768 ([NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)). Hybrid key exchange protects your traffic against "harvest now, decrypt later" attacks, where someone records encrypted traffic today and decrypts it once quantum computers can break classical key exchange. For background, see [Post-quantum TLS for Postgres](/blog/post-quantum-tls-for-postgres).
 
-You don't need to configure anything on the Neon side. Neon's proxy terminates TLS for Postgres connections, so hybrid key exchange works on every Postgres version Neon supports, for direct and pooled connections. HTTP and WebSocket connections from the [Neon serverless driver](/docs/serverless/serverless-driver) also go through the proxy.
+You don't need to configure anything on the Neon side. Neon's proxy handles TLS, as described in [Check that a connection is encrypted](#check-that-a-connection-is-encrypted), so hybrid key exchange works on every Postgres version Neon supports. This includes connections from the [Neon serverless driver](/docs/serverless/serverless-driver).
 
-Your client decides whether a connection uses it. If your client doesn't offer `X25519MLKEM768`, the connection falls back to classical X25519 key exchange. Neon also still accepts TLS 1.2 for older clients, and TLS 1.2 connections use classical key exchange only.
+Your client decides whether the connection uses hybrid key exchange. If your client doesn't offer `X25519MLKEM768`, the connection falls back to classical X25519. Neon also still accepts TLS 1.2 for older clients, and TLS 1.2 connections use classical key exchange only.
 
 ### Require TLS 1.3
 
@@ -126,40 +128,20 @@ To make sure your client never falls back to TLS 1.2, add `ssl_min_protocol_vers
 postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=verify-full&sslrootcert=system&ssl_min_protocol_version=TLSv1.3
 ```
 
-Combine it with `sslmode=verify-full`, as described above. With `sslmode=require`, the client doesn't check the server's certificate.
-
 ### Client support
 
 Your client's TLS stack needs to support `X25519MLKEM768`:
 
-| Client                  | Requirement                                                                                         |
-| ----------------------- | --------------------------------------------------------------------------------------------------- |
-| libpq, `psql`, psycopg  | Linked against OpenSSL 3.5 or later. psycopg binary wheels need a release built on it.              |
-| Go (`pgx`)              | Go 1.24 or later. Enabled by default.                                                               |
-| Node.js (`pg`)          | Node.js 24.5 or later, which ships OpenSSL 3.5.                                                     |
-| Java (pgJDBC)           | JDK 27, or Oracle JDK 25.0.5 or later.                                                              |
-| Rust (`tokio-postgres`) | rustls with the `aws-lc-rs` provider. The `ring` provider doesn't support it.                       |
-| .NET (Npgsql)           | Follows the operating system's TLS stack: OpenSSL 3.5 or later on Linux. Off by default on Windows. |
+| Client                           | Requirement                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| libpq, `psql`, psycopg2, psycopg | Linked against OpenSSL 3.5 or later. psycopg binary wheels need a release built on it.              |
+| Go (`pgx`)                       | Go 1.24 or later. Enabled by default.                                                               |
+| Node.js (`pg`)                   | Node.js 24.5 or later, which ships OpenSSL 3.5.                                                     |
+| Java (pgJDBC)                    | JDK 27, or Oracle JDK 25.0.5 or later.                                                              |
+| Rust (`tokio-postgres`)          | rustls with the `aws-lc-rs` provider. The `ring` provider doesn't support it.                       |
+| .NET (Npgsql)                    | Follows the operating system's TLS stack: OpenSSL 3.5 or later on Linux. Off by default on Windows. |
 
-### Check which key exchange a connection uses
-
-`\conninfo` and `pg_stat_ssl` show the TLS version and cipher, but not the key exchange group. To check the group, connect with OpenSSL 3.5 or later:
-
-```bash shouldWrap
-openssl s_client -starttls postgres -connect [neon_hostname]:5432 -servername [neon_hostname] </dev/null 2>&1 | grep "Negotiated TLS1.3 group"
-```
-
-```text
-Negotiated TLS1.3 group: X25519MLKEM768
-```
-
-This shows what Neon negotiates with OpenSSL. Your application's driver can still negotiate something different. To check a driver, use its TLS debug output, or inspect the key share in the ServerHello with a packet capture tool such as Wireshark.
-
-### Certificates
-
-Neon's server certificates use classical ECDSA P-384 signatures, issued automatically by a public CA with short lifetimes. Post-quantum certificate signatures (ML-DSA) aren't yet issued by public CAs or accepted by most TLS stacks. Use `sslmode=verify-full` on every client so it rejects any certificate that isn't issued for your Neon hostname by a trusted CA.
-
-For more background, including guidance for self-hosted Postgres, see [Post-quantum TLS for Postgres](/blog/post-quantum-tls-for-postgres).
+To check which key exchange a connection uses, see [Check the key exchange](#check-the-key-exchange). Server certificates still use classical ECDSA P-384 signatures, because public CAs don't issue post-quantum (ML-DSA) certificates yet.
 
 ## Check that a connection is encrypted
 
@@ -188,6 +170,20 @@ SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: 
 ```
 
 To also verify the certificate and hostname of the server your client connects to, use `sslmode=verify-full`.
+
+### Check the key exchange
+
+`\conninfo` and `pg_stat_ssl` show the TLS version and cipher, but not the key exchange group. To check whether your connection gets [post-quantum key exchange](#post-quantum-key-exchange), connect with OpenSSL 3.5 or later:
+
+```bash shouldWrap
+openssl s_client -starttls postgres -connect [neon_hostname]:5432 -servername [neon_hostname] </dev/null 2>&1 | grep "Negotiated TLS1.3 group"
+```
+
+```text
+Negotiated TLS1.3 group: X25519MLKEM768
+```
+
+This shows what Neon negotiates with your OpenSSL. Your application's driver can negotiate something different. To check a driver, use its TLS debug output, or inspect the key share in the ServerHello with a packet capture tool such as Wireshark.
 
 ### Location of system root certificates
 
