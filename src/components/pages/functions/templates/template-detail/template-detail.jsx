@@ -12,12 +12,10 @@ import {
   totalWeeklyInstalls,
   weeklyInstallRowsPropType,
 } from 'components/pages/functions/templates/weekly-installs/summary';
-import Tooltip from 'components/shared/tooltip';
 import LINKS from 'constants/links';
 import ArrowLeftIcon from 'icons/arrow-left-thin.inline.svg';
 import BookIcon from 'icons/docs/sidebar/book.inline.svg';
 import GitHubIcon from 'icons/docs/sidebar/github.inline.svg';
-import InfoIcon from 'icons/docs/sidebar/info.inline.svg';
 import {
   hasRegistryEnvironmentRequirements,
   isInlineCodeSafe,
@@ -31,8 +29,6 @@ import getRelatedFunctionTemplates from 'utils/get-related-function-templates';
 
 import OpenSource from '../open-source';
 import { templateCardType } from '../registry/template-card';
-import TemplateCopy from '../registry/template-copy';
-import getTemplatePrompt from '../registry/template-prompt';
 import FunctionRegistryWebsiteLink from '../registry/website-link';
 
 import CodeSnippet from './code-snippet';
@@ -47,7 +43,7 @@ const resourceLink =
   'flex min-h-7 items-center gap-3 text-sm leading-normal text-gray-new-60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-1 max-[901px]:min-h-11 max-[601px]:text-[.8125rem] [&_svg]:size-[1.125rem] [&_svg]:shrink-0';
 
 const DetailRow = ({ label, children }) => (
-  <div className="flex flex-col gap-2.5 border-t border-gray-new-20 py-4 last:pb-0">
+  <div className="flex flex-col gap-2.5 border-t border-gray-new-20 py-4 first:border-t-0 last:pb-0">
     <dt className="font-mono text-xs leading-none font-medium tracking-tight text-gray-new-50 uppercase">
       {label}
     </dt>
@@ -62,7 +58,6 @@ DetailRow.propTypes = {
 
 const TemplateDetail = async ({ template, templates, readme = null, installs = [] }) => {
   const installCommand = `neon functions new ${template.id}`;
-  const cliTooltipId = `registry-cli-${template.id}`;
   const operations = template.operations ?? [];
   const environment = (template.environment ?? []).filter((item) => isInlineCodeSafe(item.name));
   const categories = registryTemplateCategories(template);
@@ -105,56 +100,11 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
           className="sticky top-28 col-start-2 row-span-2 row-start-1 mt-[4.25rem] min-w-0 max-[1201px]:mt-16 max-[901px]:static max-[901px]:col-start-1 max-[901px]:row-span-1 max-[901px]:row-start-2 max-[901px]:mt-0 max-[901px]:max-w-[38rem]"
           aria-label="Template actions and resources"
         >
-          <ol
-            className="mb-5 flex list-decimal flex-col gap-2.5 pl-[1.125rem] text-sm leading-normal text-gray-new-80 marker:text-gray-new-50"
-            aria-label="Add this template to your app"
-          >
-            <li>Copy the prompt below.</li>
-            <li>Paste the prompt into your coding agent.</li>
-            <li>Review the changes and test your function.</li>
-          </ol>
-          <TemplateCopy
-            value={getTemplatePrompt(template)}
-            className="w-full rounded-full bg-white px-6 py-3 text-[.9375rem] font-medium tracking-[-0.02em] text-black-pure hover:bg-gray-new-90 max-[768px]:text-sm"
-            label={`Copy agent prompt for ${template.title}`}
-          >
-            Copy prompt
-          </TemplateCopy>
           <CodeSnippet
-            className="mt-4 max-w-full"
             command={installCommand}
             trackingLabel={`Copy registry command - ${template.title}`}
+            truncate
           />
-          <p className="mt-3 flex flex-wrap items-center gap-x-0.5 text-[.8125rem] leading-normal text-gray-new-50">
-            <span>
-              Requires{' '}
-              <a
-                className="underline decoration-white/40 decoration-dashed underline-offset-[3px] transition-colors duration-200 hover:text-white hover:decoration-white"
-                href={LINKS.cliInstall}
-              >
-                Neon CLI
-              </a>{' '}
-              8.11.0 or later.
-            </span>
-            <button
-              type="button"
-              className="inline-flex size-5 cursor-help items-center justify-center text-gray-new-50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-1"
-              aria-label="What this CLI command does"
-              data-tooltip-id={cliTooltipId}
-            >
-              <InfoIcon className="size-3.5" aria-hidden="true" />
-            </button>
-            <Tooltip
-              id={cliTooltipId}
-              place="top"
-              className="is-[.react-tooltip]:bg-gray-new-15! z-20 w-sm! px-4! pt-3! pb-3.5! [&_code]:font-mono [&_code]:text-[.8125rem] [&_code]:text-white"
-              openEvents={{ mouseenter: true, focus: true, click: true }}
-              globalCloseEvents={{ escape: true, clickOutsideAnchor: true }}
-            >
-              This command copies the template into <code>functions/&lt;slug&gt;/</code> and
-              declares the function in <code>neon.ts</code>.
-            </Tooltip>
-          </p>
           <dl className="mt-5">
             <DetailRow label="Built by">
               <span className="flex items-center gap-3">

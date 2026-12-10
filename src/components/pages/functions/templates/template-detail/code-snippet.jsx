@@ -20,7 +20,7 @@ const renderArgs = (args) =>
     return <span key={index}> {color ? <span className={color}>{arg}</span> : arg}</span>;
   });
 
-const CodeSnippet = ({ command, className, trackingLabel = null }) => {
+const CodeSnippet = ({ command, className, trackingLabel = null, truncate = false }) => {
   const { isCopied, handleCopy } = useCopyToClipboard(1500);
   const [program, ...args] = command.split(' ');
 
@@ -36,7 +36,13 @@ const CodeSnippet = ({ command, className, trackingLabel = null }) => {
         className
       )}
     >
-      <code className="min-w-0 flex-1 font-mono text-sm leading-normal tracking-[-0.02em] break-words text-[#f9fafa]">
+      <code
+        className={cn(
+          'min-w-0 flex-1 font-mono text-sm leading-normal tracking-[-0.02em] text-[#f9fafa]',
+          truncate ? 'truncate' : 'break-words'
+        )}
+        title={truncate ? command : undefined}
+      >
         <span className="whitespace-pre text-gray-new-50 select-none" aria-hidden>
           ${'  '}
         </span>
@@ -66,6 +72,7 @@ CodeSnippet.propTypes = {
   command: PropTypes.string.isRequired,
   className: PropTypes.string,
   trackingLabel: PropTypes.string,
+  truncate: PropTypes.bool,
 };
 
 export default CodeSnippet;

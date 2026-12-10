@@ -25,8 +25,8 @@ const RegistryHero = () => (
         </h1>
         <div className="pt-1.5 max-[1024px]:pt-0">
           <p className="m-0 max-w-lg text-lg leading-normal text-gray-new-80 max-[768px]:text-base">
-            Ready-made functions for image generation, APIs, bots, and more. Copy a template prompt
-            to your agent to add the code and Neon service configuration to your app.
+            Ready-made functions for image generation, APIs, bots, and more. Add the code and Neon
+            service configuration to your project with one command.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4 md:mt-6">
             <Button
