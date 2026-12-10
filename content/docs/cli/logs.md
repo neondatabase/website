@@ -11,14 +11,14 @@ summary: >-
   available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt),
   and Asia Pacific (Singapore).
 enableTableOfContents: true
-updatedOn: '2026-12-04T14:07:47.815Z'
+updatedOn: '2026-12-10T00:54:52.853Z'
 ---
 
 The `logs` command reads the logs a branch's services emit. Today that covers Neon Functions, Object Storage, and Realtime; Postgres compute logs are coming. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
 
 Logs are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), so your project must be in one of these regions to use them. Support is expanding toward [all regions](/docs/introduction/regions).
 
-Every subcommand resolves the project and branch from your [context](/docs/cli/link). Pass `--project-id` and `--branch` to target a specific branch instead.
+Every subcommand resolves the project and branch from your [context](/docs/cli/link). Pass `--project-id` and `--branch` to target a specific branch instead. For the project, the CLI falls back to the `NEON_PROJECT_ID` environment variable when the context file names none.
 
 <CliSubcommands command="logs" />
 
