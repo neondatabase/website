@@ -14,7 +14,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/billing
-updatedOn: '2026-12-08T20:48:35.066Z'
+updatedOn: '2026-12-10T13:17:38.648Z'
 ---
 
 <InfoBlock>
@@ -108,7 +108,7 @@ A Neon invoice includes the charges and the amount due for the billing period. F
 
 ### Pay an invoice
 
-Invoices are charged automatically to your payment method on the first day of the month. If an automatic payment didn't go through, organization admins (or the account owner on a personal account) can pay an outstanding invoice manually at any time.
+Invoices are charged automatically to your payment method on the first day of the month. The exception is a downgrade to the Free plan, which issues a final invoice right away (see [How to prevent further monthly charges to your account](#how-to-prevent-further-monthly-charges-to-your-account)). If an automatic payment didn't go through, organization admins (or the account owner on a personal account) can pay an outstanding invoice manually at any time.
 
 To pay an invoice manually:
 
@@ -186,6 +186,8 @@ To downgrade from a **legacy Enterprise plan**, please open a support ticket. Ca
 
 If you're on a Neon paid plan, you need to downgrade to the Free plan to avoid further monthly charges. You can do so from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console.
 
+When you downgrade to the Free plan, Neon closes your current billing period and issues a final invoice right away. The invoice covers the charges you've accrued so far in the current month and is due immediately, not on the first day of the next month.
+
 ## Delete your account
 
 If you would like to delete your Neon account entirely, please refer to the steps described here: [Deleting your account](/docs/manage/accounts#delete-account).
@@ -195,7 +197,7 @@ If you would like to delete your Neon account entirely, please refer to the step
 <Faq>
 
 <FaqItem question="When will I receive my first invoice?">
-Neon bills on a monthly billing period. The invoice for each period is sent on the first day of the following month and covers the usage from the month that just ended (see [Pay an invoice](#pay-an-invoice)).
+Neon bills on a monthly billing period. The invoice for each period is sent on the first day of the following month and covers the usage from the month that just ended (see [Pay an invoice](#pay-an-invoice)). If you downgrade to the Free plan, the final invoice is issued when you downgrade instead.
 
 On the Launch and Scale plans, you pay only for what you use and there's no minimum monthly fee, so nothing is charged when you sign up. Your first invoice arrives on the first day of the month after you start and covers your usage up to that point.
 
