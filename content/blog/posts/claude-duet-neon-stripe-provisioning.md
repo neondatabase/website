@@ -63,4 +63,6 @@ Provisioning is already connected in Claude Duet, so there's nothing to configur
 - "Add a feedback form to my website, so customers can leave feedback. Save the feedback to my database."
 - "Add a free Neon Postgres database for my app."
 
-**Building your own agent?** [Sign up for Neon](https://console.neon.tech/signup) and connect the [Neon MCP server](/docs/ai/neon-mcp-server) to give your agent a database it can provision and manage.
+<Admonition type="tip" title="Building your own agent?">
+[Sign up for Neon](https://console.neon.tech/signup) and connect the [Neon MCP server](/docs/ai/neon-mcp-server) to give your agent a database it can provision and manage.
+</Admonition>
