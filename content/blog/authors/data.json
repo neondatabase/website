@@ -936,5 +936,12 @@
     "url": "https://www.linkedin.com/in/scottrmead/",
     "photo": "https://cdn.neonapi.io/public/images/pages/blog/authors/scott-mead.jpg",
     "photoAlt": "Scott Mead"
+  },
+  "neon-team": {
+    "name": "Neon team",
+    "role": "Engineering and product",
+    "url": "https://neon.com",
+    "photo": "/apple-touch-icon.png",
+    "photoAlt": "Neon logo"
   }
 }
