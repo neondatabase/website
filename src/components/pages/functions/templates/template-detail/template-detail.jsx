@@ -43,7 +43,7 @@ const resourceLink =
   'flex min-h-7 items-center gap-3 text-sm leading-normal text-gray-new-60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-1 max-[901px]:min-h-11 max-[601px]:text-[.8125rem] [&_svg]:size-[1.125rem] [&_svg]:shrink-0';
 
 const DetailRow = ({ label, children }) => (
-  <div className="flex flex-col gap-2.5 border-t border-gray-new-20 py-4 first:border-t-0 last:pb-0">
+  <div className="flex flex-col gap-2.5 py-5 first:pt-4 last:pb-0">
     <dt className="font-mono text-xs leading-none font-medium tracking-tight text-gray-new-50 uppercase">
       {label}
     </dt>
@@ -107,15 +107,21 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
           />
           <dl className="mt-5">
             <DetailRow label="Built by">
-              <span className="flex items-center gap-3">
-                <FunctionRegistryTemplateLogo template={template} eager variant="title" />
-                <span className="min-w-0 truncate">
+              <span className="flex items-center gap-2.5">
+                <FunctionRegistryTemplateLogo template={template} eager variant="tile-xs" />
+                {/* Extra room below so `truncate` doesn't clip the link's dashed underline. */}
+                <span className="-mb-1 min-w-0 truncate pb-1 text-gray-new-80">
                   <FunctionRegistryWebsiteLink template={template}>
                     {registryProviderLabel(template) || 'Neon'}
                   </FunctionRegistryWebsiteLink>
                 </span>
               </span>
             </DetailRow>
+            {features.length > 0 && (
+              <DetailRow label="Built with">
+                <BuiltWithList features={features} />
+              </DetailRow>
+            )}
             {categories.length > 0 && (
               <DetailRow label="Categories">
                 <ul className="flex flex-wrap gap-2">
@@ -123,18 +129,13 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
                     <li key={category}>
                       <a
                         href={`${LINKS.functionsTemplates}?category=${encodeURIComponent(category)}#library`}
-                        className="inline-flex h-6 items-center border border-gray-new-20 px-2 font-mono text-xs leading-none tracking-tight text-gray-new-60 uppercase hover:border-gray-new-40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-1"
+                        className="inline-flex h-6 items-center border border-gray-new-20 px-2 font-mono text-[13px] leading-none tracking-tight text-gray-new-70 uppercase hover:border-gray-new-40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-1"
                       >
                         {registryCategoryLabel(category)}
                       </a>
                     </li>
                   ))}
                 </ul>
-              </DetailRow>
-            )}
-            {features.length > 0 && (
-              <DetailRow label="Built with">
-                <BuiltWithList features={features} />
               </DetailRow>
             )}
           </dl>
