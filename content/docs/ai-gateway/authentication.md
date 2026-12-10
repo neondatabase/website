@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-12-02T08:42:01.832Z'
+updatedOn: '2026-12-10T17:33:34.543Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -184,15 +184,95 @@ staging  ──── credential NOT valid here (different lineage)
 
 This design lets you use a single credential across your entire development workflow (local dev, preview deployments, and CI) without creating separate credentials for each environment.
 
+## Limit what a credential can use
+
+<EarlyAccessProps feature_name="Per-credential limits" />
+
+You can give an AI Gateway credential its own limits, so one leaked or runaway credential can't call every model or spend your whole budget. A credential's policy can set any of these:
+
+| Limit             | API field                 | What it does                                                                                                                               |
+| ----------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Models            | `allowed_models`          | The models the credential can call, as short (`claude-opus-4-8`) or `databricks-` prefixed model IDs. Up to 256. Unknown IDs are rejected. |
+| Tokens per minute | `tpm_limit`               | A tokens-per-minute limit from 1 to 1,000,000,000. Like the account limit, it applies to input tokens and output tokens separately.        |
+| Daily spend limit | `daily_spend_limit_cents` | A spend limit per UTC day, in US cents, from 1 to 100,000,000 ($1,000,000). It resets at 00:00 UTC.                                        |
+
+A limit you leave out isn't applied. Leaving out `allowed_models` allows every model, and an empty list (`[]`) allows none. A credential with no policy has no per-credential limits.
+
+These limits apply on top of your account's [rate limits and daily spend limit](/docs/ai-gateway/models#rate-limits), not instead of them, so a request has to pass both. The gateway checks the limits before each request and records usage after it, so concurrent requests can go slightly over a limit.
+
+A policy belongs to the credential, not to a branch. It applies on every branch the credential is valid for.
+
+### Set limits with the API
+
+To set limits when you create a credential, add an `aigw_policy` object to the request:
+
+```bash shouldWrap
+curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/credentials" \
+  -H "Authorization: Bearer $NEON_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "scopes": ["ai_gateway:invoke"],
+    "principal_type": "user",
+    "aigw_policy": {
+      "allowed_models": ["gpt-5-mini", "claude-opus-4-8"],
+      "tpm_limit": 100000,
+      "daily_spend_limit_cents": 500
+    }
+  }'
+```
+
+This credential can call only `gpt-5-mini` and `claude-opus-4-8`, up to 100,000 input and 100,000 output tokens per minute, and up to $5.00 per day.
+
+To change the limits of an existing credential, send the new policy with `PUT`. Each `PUT` replaces the whole policy, so include every limit you want to keep:
+
+```bash shouldWrap
+curl -X PUT "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/credentials/{token_id}/aigw_policy" \
+  -H "Authorization: Bearer $NEON_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"allowed_models": ["gpt-5-mini"], "daily_spend_limit_cents": 1000}'
+```
+
+To read a credential's limits, send a `GET` to the same path. It returns `404` when the credential has no policy. To remove every limit, send a `DELETE`, which returns `204` even when the credential has no policy.
+
+### What a limited credential returns
+
+A request for a model outside the credential's `allowed_models` returns `403`:
+
+```json
+{
+  "error": {
+    "message": "This API key is not allowed to use this model. Use a model in the key's allowlist, or ask the key's owner to allow it.",
+    "unavailable_reason": "model_not_allowed",
+    "recovery_url": "https://neon.com/docs/ai-gateway/authentication"
+  }
+}
+```
+
+`GET /v1/models` still lists those models for the credential, with `enabled: false`.
+
+A request over the credential's tokens-per-minute or daily spend limit returns `429` with error code `REQUEST_LIMIT_EXCEEDED`. The message names the credential's limit, which tells it apart from an [account limit](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded):
+
+```text
+You've exceeded this API key's input token limit (100000 input tokens per minute). Retry once the current minute resets.
+```
+
+```text
+You've reached this API key's daily spend limit ($5.00 per day). It resets at 00:00 UTC.
+```
+
+The `Retry-After` header gives the seconds until the limit resets: the next minute for the token limit, or 00:00 UTC for the spend limit.
+
 ## Common auth errors
 
-| Error                     | Cause                                      | Fix                                                                                                                                           |
-| ------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `401 Unauthorized`        | Missing or invalid credential              | Check that `NEON_AI_GATEWAY_TOKEN` is set and contains the full token                                                                         |
-| `403 Forbidden`           | Credential lacks `ai_gateway:invoke` scope | Recreate the credential with the correct scope                                                                                                |
-| `403 Forbidden`           | Branch not in credential lineage           | Use a credential created on this branch or an ancestor branch. The gateway returns: `credential not authorized for this branch`               |
-| `403 Forbidden`           | No payment card and no AI Gateway credits  | Add a payment card and buy credits on the **Billing** page. See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits) |
-| `503 Service Unavailable` | Auth store temporarily unavailable         | Retry the request                                                                                                                             |
+| Error                     | Cause                                         | Fix                                                                                                                                           |
+| ------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `401 Unauthorized`        | Missing or invalid credential                 | Check that `NEON_AI_GATEWAY_TOKEN` is set and contains the full token                                                                         |
+| `403 Forbidden`           | Credential lacks `ai_gateway:invoke` scope    | Recreate the credential with the correct scope                                                                                                |
+| `403 Forbidden`           | Branch not in credential lineage              | Use a credential created on this branch or an ancestor branch. The gateway returns: `credential not authorized for this branch`               |
+| `403 Forbidden`           | No payment card and no AI Gateway credits     | Add a payment card and buy credits on the **Billing** page. See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits) |
+| `403 Forbidden`           | Model not in the credential's allowed models  | Use an allowed model, or change the credential's limits. See [Limit what a credential can use](#limit-what-a-credential-can-use)              |
+| `429 Too Many Requests`   | Credential's own token or spend limit reached | Wait for the `Retry-After` time, or raise the credential's limits. See [Limit what a credential can use](#limit-what-a-credential-can-use)    |
+| `503 Service Unavailable` | Auth store temporarily unavailable            | Retry the request                                                                                                                             |
 
 ## Rotating credentials
 

@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-12-10T14:09:17.864Z'
+updatedOn: '2026-12-10T17:33:34.543Z'
 ---
 
 ## Authentication errors
@@ -71,6 +71,12 @@ The request body does not contain a valid `model` field.
 Your organization hasn't added a payment card and bought AI Gateway credits, so no model is enabled. Every new Free account starts in this state. The response's `unavailable_reason` is `paid_plan_required`, and `GET /v1/models` lists every model with `enabled: false`, the same `unavailable_reason`, and a `recovery_url` that links to your organization's **Billing** page.
 
 **Fix:** Despite the message and the reason name, an organization billed directly by Neon doesn't need to change its plan, including on Free. An organization admin adds a payment card and buys credits on the **Billing** page. See [Buy or top up credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits). Models unlock once Neon confirms access, usually within a few seconds. If your organization can't buy credits in the Console, for example because it's billed through a marketplace, the padlock on your project's **AI Gateway** page shows what to do instead. See [Locked models in the Console](#some-models-are-restricted-in-the-console).
+
+### `403`: `This API key is not allowed to use this model`
+
+The credential has a list of allowed models, and the requested model isn't on it. The response's `unavailable_reason` is `model_not_allowed`. Per-credential limits are in early access.
+
+**Fix:** Use a model the credential allows, or ask the credential's owner to add the model. See [Limit what a credential can use](/docs/ai-gateway/authentication#limit-what-a-credential-can-use).
 
 ### Locked models in the Console (#some-models-are-restricted-in-the-console)
 
@@ -166,6 +172,18 @@ This block has no `Retry-After` header and doesn't clear on its own. [Buy credit
 **Fix:** Check the `Retry-After` header. If present, the block is temporary and lifts at that time; retry with exponential backoff. If absent, the block lasts until it's resolved: for a low credit balance, add credits; for a limit, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. See [Rate limits](/docs/ai-gateway/models#rate-limits) for current values.
 
 ---
+
+### `429`: API key limit exceeded
+
+The credential reached its own tokens-per-minute or daily spend limit. The response uses `REQUEST_LIMIT_EXCEEDED`, like an account limit, but the message says `this API key's`:
+
+```text
+You've reached this API key's daily spend limit ($5.00 per day). It resets at 00:00 UTC.
+```
+
+Per-credential limits are in early access.
+
+**Fix:** Wait for the time in the `Retry-After` header: the next minute for a token limit, or 00:00 UTC for a spend limit. To raise the limit, change the credential's policy. See [Limit what a credential can use](/docs/ai-gateway/authentication#limit-what-a-credential-can-use).
 
 ## Upstream errors
 
