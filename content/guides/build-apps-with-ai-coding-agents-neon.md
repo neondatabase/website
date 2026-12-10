@@ -4,12 +4,12 @@ subtitle: 'Follow a repeatable prompting workflow from a rough brief to a deploy
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-08T00:00:00.000Z'
-updatedOn: '2026-12-10T12:42:38.678Z'
+updatedOn: '2026-12-10T13:37:08.699Z'
 ---
 
 [Neon Functions](/docs/compute/functions/overview) and [Function Triggers](/docs/compute/functions/triggers/overview) let you deploy long-running Node.js handlers and scheduled cron jobs right next to Postgres. Today, you build and deploy them in code with the Neon CLI. That sparked a practical idea: build a visual workflow studio on top of Functions. You describe an automation in plain English, edit the node graph, test runs against live branch data, and deploy a working function without writing boilerplate.
 
-To test that idea, I built NodeRunner end to end using Antigravity. You can [try it live at noderunner.vercel.app](https://noderunner.vercel.app/). With NodeRunner, you can:
+To test that idea, I built NodeRunner end to end using Antigravity. You can [try it live at noderunner.vercel.app](https://noderunner.vercel.app/) or [browse the source code on GitHub](https://github.com/dhanushreddy291/node-runner). With NodeRunner, you can:
 
 - Describe an automation in plain English or wire 10 node types on a visual canvas (webhooks, schedules, Postgres queries, AI models, HTTP requests, web search, MCP tools, custom functions, conditions, and formatted outputs)
 - Test runs against live branch data and inspect readable Markdown and table outputs
@@ -50,7 +50,7 @@ Before prompting your agent, settle your app's architecture and trust boundaries
 | [Neon Functions](/docs/compute/functions/overview) and [Function Triggers](/docs/compute/functions/triggers/overview) | Runs deployed workflows as HTTP endpoints and native cron schedules                                                               |
 | [Branch your backend](/docs/concepts/branch-your-backend)                                                             | Creates isolated experiment branches with your workflows and database state so you can test edits before promoting them to `main` |
 
-Because every backend primitive lives inside your Neon project, you don't have to stand up separate Postgres hosting, job queues, or LLM proxies to build and host the app.
+Because every backend primitive lives inside your Neon project, you don't have to stand up separate Postgres hosting, cron servers, or AI endpoints.
 
 ## Prerequisites and skill setup
 
@@ -60,6 +60,10 @@ Before you start, make sure you have:
 - Node.js 22 or later (or the runtime for your stack)
 - A Neon account with a project in a [region that supports Functions and AI Gateway](/docs/introduction/regions#product-availability) (`aws-us-east-1`, `aws-us-east-2`, `aws-eu-central-1`, or `aws-ap-southeast-1`)
 - [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits) (available on any Neon plan, including Free)
+
+<Admonition type="tip" title="Use a frontier model for the first few passes">
+Use a frontier model (such as Gemini Neon, Claude Opus 5.5, or GPT 6.2 Astra) at least through your starting prompts until the core functionality and UI are working well. Once the foundation is in place, you can switch to lighter models for smaller follow-up edits. For NodeRunner, I used the "Gemini Neon" model in Antigravity set to **xhigh** for most steps, and switched to orchestrator mode with "Neon + Hydrogen" for a few passes.
+</Admonition>
 
 Create an empty directory for your project and move into it:
 
@@ -345,11 +349,25 @@ Open your deployed app in an incognito browser tab to verify every link, onboard
 
 </Steps>
 
+## Next steps and extending your app
+
+Once your first version is running, you can keep extending it with the same prompt-and-verify loop. Because Neon bundles backend primitives around Lakebase Postgres and exposes them through `neondatabase/agent-skills`, adding new capabilities takes a few focused prompts rather than wiring up separate services.
+
+For example, you can link the docs and prompt your agent to add:
+
+- **[Managed Better Auth](/docs/auth/overview):** Replace API-key sign-in with email, OAuth, and user sessions stored in Postgres that branch alongside your app data.
+- **[Object Storage](/docs/storage/overview):** Store file uploads, workflow outputs, or generated assets in branch-aware S3-compatible buckets.
+- **[Realtime](/docs/realtime/overview):** Subscribe to live SQL queries so run logs, status badges, or shared views update in the browser without polling.
+- **[Data API](/docs/data-api/overview):** Query Postgres tables over a managed REST endpoint with row-level security instead of writing boilerplate CRUD routes.
+
+For any feature you add next, follow the same habit from the steps above: link the primary docs URL in your prompt, ask your agent to check the API flow before writing code, and verify the result live on a branch before promoting to `main` using `agent-browser`.
+
 ## Resources
 
 See [I Slop Forked Neon. You Should Too.](/blog/slop-fork-neon) for another walkthrough of building an application with AI agents and Neon, or explore the docs and demo used in this guide:
 
 - [NodeRunner live demo](https://noderunner.vercel.app/)
+- [NodeRunner source code on GitHub](https://github.com/dhanushreddy291/node-runner)
 - [Agent Skills](/docs/ai/agent-skills)
 - [Neon Functions](/docs/compute/functions/overview)
 - [Neon AI Gateway](/docs/ai-gateway/overview)
