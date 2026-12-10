@@ -3091,17 +3091,20 @@ const defaultConfig = {
         // already covered by /docs/:path*/llms.txt above.
         { source: '/guides/llms.txt', destination: '/guides/llms.txt' },
         // Skill discovery under /docs/ — wildcard :name handles all skills without per-skill edits.
+        // :path+ serves every file in the skill directory, so the relative reference and script
+        // links in a SKILL.md resolve under the same alias. It needs a segment after :name, so
+        // index.json is untouched.
         // Must be beforeFiles to avoid the docs/[...slug] catch-all intercepting them.
         // /docs/skill.md is a single-entrypoint alias for the primary skill (see config/skills.json).
         // Update the destination here if the primary skill changes.
         { source: '/docs/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
         {
-          source: '/docs/.well-known/agent-skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/docs/.well-known/agent-skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         {
-          source: '/docs/.well-known/skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/docs/.well-known/skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         // /docs.md serves the canonical, curated docs index (llms.txt) instead of a
         // generated page-listing. beforeFiles so the [slug] catch-all doesn't intercept it.
@@ -3142,16 +3145,17 @@ const defaultConfig = {
         { source: '/llms-full.txt', destination: '/docs/llms-full.txt' },
         // Serve /sitemap.md and /.well-known/sitemap.md from /docs/sitemap.md (same pattern)
         ...SITEMAP_MD.aliases.map((source) => ({ source, destination: SITEMAP_MD.path })),
-        // Agent skill discovery — wildcard :name handles all skills (agentskills.io 0.2.0 and v0.1.0).
+        // Agent skill discovery — wildcard :name handles all skills (agentskills.io 0.2.0 and v0.1.0),
+        // and :path+ covers every file in the skill directory, as in the /docs/ variant above.
         // /skill.md is a single-entrypoint alias for the primary skill (see config/skills.json).
         // Update the destination here if the primary skill changes.
         {
-          source: '/.well-known/agent-skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/.well-known/agent-skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         {
-          source: '/.well-known/skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/.well-known/skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         { source: '/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
         { source: '/docs/changelog/:path*.md', destination: '/md/changelog/:path*.md' },

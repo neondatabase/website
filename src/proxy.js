@@ -238,16 +238,15 @@ function servedStaticMarkdown(analytics) {
   return response;
 }
 
-// Maps a skill-discovery alias to the real SKILL.md path a next.config rewrite
+// Maps a skill-discovery alias to the real skill file a next.config rewrite
 // sends it to, or null if pathname isn't such an alias. These have no physical
-// file at the request path. Keep in sync with the skill-discovery rewrites in
-// next.config.js.
+// file at the request path. Covers every file in the skill directory so the
+// relative reference links in its SKILL.md resolve. Keep in sync with the
+// skill-discovery rewrites in next.config.js.
 function skillAliasTarget(pathname) {
   if (pathname === '/skill.md') return '/docs/ai/skills/neon-postgres/SKILL.md';
-  const match = pathname.match(
-    /^\/(?:docs\/)?\.well-known\/(?:agent-skills|skills)\/([^/]+)\/SKILL\.md$/
-  );
-  return match ? `/docs/ai/skills/${match[1]}/SKILL.md` : null;
+  const match = pathname.match(/^\/(?:docs\/)?\.well-known\/(?:agent-skills|skills)\/([^/]+\/.+)$/);
+  return match ? `/docs/ai/skills/${match[1]}` : null;
 }
 
 function staticMarkdownResponse(pathname, analytics) {
@@ -259,7 +258,7 @@ function staticMarkdownResponse(pathname, analytics) {
   if (SITEMAP_MD_PATHS.has(pathname)) return servedStaticMarkdown(analytics);
 
   // Skill-discovery alias: no physical file here — a next.config rewrite maps it
-  // to a real SKILL.md. Serve (via the rewrite) if that skill exists, else a
+  // to a real skill file. Serve (via the rewrite) if that file exists, else a
   // markdown 404. Returning next() rather than null keeps a single beacon —
   // falling through would fire again in the agent branch for agent UAs.
   const aliasTarget = skillAliasTarget(pathname);
