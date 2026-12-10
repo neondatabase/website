@@ -6,7 +6,7 @@ summary: >-
   with a signing endpoint, Uppy Companion, browser-side signing, or a tus server to
   upload large files that resume from the last stored part instead of starting over.
 enableTableOfContents: true
-updatedOn: '2026-11-26T11:46:18.830Z'
+updatedOn: '2026-12-07T14:59:12.781Z'
 ---
 
 Neon Object Storage supports resumable uploads. A large file is uploaded as a series of parts with [S3 multipart upload](/docs/storage/objects#multipart-upload), and Neon stores each part as soon as it arrives. If the upload is paused, the network drops, or the user closes the tab, the client asks Neon which parts it already has and continues from the next missing part.
@@ -43,7 +43,7 @@ The methods differ in who signs these calls and whether the file passes through 
 All methods need:
 
 - A [bucket](/docs/storage/buckets) on your branch
-- A [credential](/docs/storage/authentication) with the `storage:write` scope, used by your server
+- A [credential](/docs/storage/authentication) with the `storage:read` and `storage:write` scopes, used by your server
 - For uploads that the browser sends directly to Neon, [a CORS rule on the bucket](#cors-configuration-for-browser-uploads)
 
 ### CORS configuration for browser uploads
