@@ -33,6 +33,7 @@
 | [`nodePostgresParsers`](#client-nodepostgresparsers)                             | Variable   | Core result parsers matching familiar node-postgres/Neon Serverless values. Less-common and unknown OIDs are intentionally absent and fall back to their exact PostgreSQL text. Known built-in array OIDs are decoded recursively by the client using the active parser for their element OID.                                                                                                                                                                                |
 | [`pgTypeOids`](#client-pgtypeoids)                                               | Variable   | Stable PostgreSQL type OIDs used by the built-in Realtime parsers.                                                                                                                                                                                                                                                                                                                                                                                                            |
 | [`postgresJsParsers`](#client-postgresjsparsers)                                 | Variable   | Parsers that differ from the core defaults when matching Postgres.js. Spread this partial preset into the client's `parsers` option.                                                                                                                                                                                                                                                                                                                                          |
+| [`RealtimeWrapper`](#client-realtimewrapper)                                     | Re-export  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | [`SealedLiveQuery`](#client-sealedlivequery)                                     | Re-export  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 ### createRealtimeClient (#client-createrealtimeclient)
@@ -533,6 +534,7 @@ Configuration for a reusable Realtime browser client.
 | `parsers?`          | `readonly Readonly<Record<number, PostgreSQLBytesParser<unknown> \| PostgreSQLTextParser<unknown>> & BuiltInParsers>` | PostgreSQL result parsers keyed by type OID. These entries override [`nodePostgresParsers`](/docs/realtime/sdks/typescript/client#client-nodepostgresparsers). The client snapshots the object when it is created, so later mutations have no effect.        |
 | `url`               | `readonly string`                                                                                                     | Realtime proxy WebSocket URL, using `wss:` outside local development.                                                                                                                                                                                        |
 | `webSocketFactory?` | `readonly WebSocketFactory`                                                                                           | Override how the client creates its WebSocket. This is primarily useful in runtimes such as React Native, whose WebSocket constructor accepts platform-specific connection options. In browsers, omit this option to use the built-in WebSocket constructor. |
+| `wrapper?`          | `readonly RealtimeWrapper`                                                                                            | Optional integration identity for usage telemetry. Unsupported values are ignored.                                                                                                                                                                           |
 
 ### WebSocketLike (#client-websocketlike)
 
@@ -689,6 +691,10 @@ const postgresJsParsers: PostgreSQLParsers
 
 Parsers that differ from the core defaults when matching Postgres.js.
 Spread this partial preset into the client's `parsers` option.
+
+### RealtimeWrapper (#client-realtimewrapper)
+
+Re-exported from [Backend](/docs/realtime/sdks/typescript/backend#backend-realtimewrapper).
 
 ### SealedLiveQuery (#client-sealedlivequery)
 
