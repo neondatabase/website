@@ -26,7 +26,7 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-08T21:24:00.207Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -670,7 +670,7 @@ For more detailed strategies, see our [Cost optimization](/docs/introduction/cos
 </FaqItem>
 
 <FaqItem question="Do you offer credits for startups?">
-Yes, venture-backed startups may apply for the Neon Startup Program. Learn more: [Startup Program](/startups)
+Yes. Self-funded and venture-backed startups can apply for the Databricks Startup Program, which gives credits for Neon and Databricks. Neon credits apply to paid plans, so upgrade to a paid plan, with a payment method on file, for them to take effect. Learn more: [Startup Program](/startups)
 </FaqItem>
 
 <FaqItem question="How is storage charged for snapshots?">
