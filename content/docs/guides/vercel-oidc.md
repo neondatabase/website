@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-08T19:17:52.275Z'
+updatedOn: '2026-12-10T11:35:35.746Z'
 ---
 
 <InfoBlock>
@@ -258,7 +258,7 @@ Neon
 
 - The integration creates the `neondb_owner` role as a token role, with no password. In the Neon Console, the role shows an **OIDC token** badge.
 - Your app calls `getIntegrationToken()` from the [`@vercel/integrations`](https://www.npmjs.com/package/@vercel/integrations) package. It uses your deployment's [Vercel OIDC token](https://vercel.com/docs/oidc) to request a short-lived token for the database.
-- Neon checks the token only when a connection opens. A connection that's already open keeps working after its token expires, and new connections need a current token. `getIntegrationToken()` caches the token in memory and refreshes it before it expires.
+- Neon checks the token only when a connection opens. A connection that's already open keeps working after its token expires, and new connections need a current token. `getIntegrationToken()` caches the token in memory and refreshes it before it expires. Failures aren't cached, so a failed call is tried again the next time a connection opens.
 - A token minted in a deployment is bound to one project, branch, and role. It doesn't work on any other branch, including that branch's children. A token minted with a Vercel access token (for local development, scripts, and CI) isn't bound to a branch.
 - A role uses either a password or a token, not both.
 
@@ -281,7 +281,7 @@ The first argument to `getIntegrationToken()` says which database the token is f
 | `'neon/MYDB'` | The Neon database connected with the custom prefix `MYDB`                                                                                                  |
 | `'store_...'` | The database with that Vercel resource ID                                                                                                                  |
 
-If more than one connected database matches, `getIntegrationToken()` throws an `ambiguous_resource` error. Pass the prefix or the resource ID instead.
+`'neon'` matches only a connection with no prefix, and a prefix has to match exactly. If two Neon databases are connected to the project with the same prefix, or both with none, `getIntegrationToken()` throws an `ambiguous_resource` error: give one of the connections a different prefix, or pass the resource ID.
 
 ## Environment variables
 
@@ -339,9 +339,25 @@ Check these first:
 ### `getIntegrationToken()` throws an error
 
 - **`not_found`**: No matching database is connected to the project for this deployment's environment. Check the argument you passed and the environments you selected when you [connected the project](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project).
-- **`ambiguous_resource`**: More than one connected database matches. Pass the custom prefix (`'neon/MYDB'`) or the resource ID instead. See [Choose which database a token is for](#choose-which-database-a-token-is-for).
+- **`ambiguous_resource`**: Two Neon databases are connected to the project with the same prefix, or both with no prefix. Give one of the connections a different [custom prefix](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project) and pass it (`'neon/MYDB'`), or pass the resource ID. See [Choose which database a token is for](#choose-which-database-a-token-is-for).
+- **`invalid_resource`**: The argument is empty or isn't a valid `'neon'` or `'neon/PREFIX'` value.
 - **`forbidden`** with a Vercel access token: The token isn't valid, has expired, or can't read the project's integration resources. Check its scope and expiration on the [Account Tokens](https://vercel.com/account/tokens) page, and that `teamId` is the team that owns the database.
 - **`VercelOidcTokenError`** outside a deployment: There's no Vercel OIDC token to use. Pass `vercelToken` and `teamId`. See [Set up local development](#set-up-local-development).
+
+To see why a call failed, catch `IntegrationTokenError`, which has `status`, `code`, and `message` fields:
+
+```typescript
+import { getIntegrationToken, IntegrationTokenError } from '@vercel/integrations';
+
+try {
+  await getIntegrationToken('neon');
+} catch (error) {
+  if (error instanceof IntegrationTokenError) {
+    console.error(`Token request failed: ${error.code} (${error.status ?? 'no status'}): ${error.message}`);
+  }
+  throw error;
+}
+```
 
 ### Neon rejects a password reset or reveal
 
