@@ -8,10 +8,10 @@ summary: >-
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-11-03T12:00:00.000Z'
+updatedOn: '2026-12-07T17:38:13.014Z'
 ---
 
-Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
+Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for software factories, REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
 
 A template adds one function to the project in your current directory. The source lands in your repo, so you can read it, change it, and deploy it like any function you wrote yourself.
 
@@ -21,6 +21,7 @@ Browse the full catalog at [neon.com/functions/templates](/functions/templates).
 
 <DetailIconCards>
 <a href="/functions/templates" description="Search and filter every template in the Function Registry" icon="code">Browse function templates</a>
+<a href="/functions/templates/software-factory" description="Turn Sentry errors, GitHub issues, and pull requests into coding-agent jobs on one Neon Function" icon="sparkle">Software factory</a>
 </DetailIconCards>
 
 You can also list them from the terminal:

@@ -44,7 +44,7 @@ When a token's `role` claim is `authenticated`, the API switches to the `authent
 
 ### 2. The `anonymous` role
 
-**Used for:** Requests whose token carries no `role` claim, such as guest access with an anonymous token. Requests with no token at all are rejected with `401`.
+**Used for:** Requests whose token carries `"role": "anonymous"`, such as Neon Auth anonymous tokens, or no `role` claim at all. Requests with no token are rejected with `401`.
 
 Anonymous access still uses a JWT, but no user sign-in is required. How you obtain that token depends on your auth setup:
 

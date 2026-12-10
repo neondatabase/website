@@ -26,7 +26,7 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-12-07T14:28:44.524Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -339,8 +339,8 @@ Managed Better Auth is a managed authentication service built on [Better Auth](h
 Monthly Active User (MAU) limits per project:
 
 - **Free**: Up to 60,000 MAU per project
-- **Launch**: Up to 1M MAU per project ([request an increase in console](https://console.neon.tech/app/settings?modal=feedback&modalparams=%22Neon%20auth%20limit%20increase%22) if you need more)
-- **Scale**: Up to 1M MAU per project ([request an increase in console](https://console.neon.tech/app/settings?modal=feedback&modalparams=%22Neon%20auth%20limit%20increase%22) if you need more)
+- **Launch**: Up to 1M MAU per project
+- **Scale**: Up to 1M MAU per project ([request a limit increase](/docs/introduction/support#request-a-limit-increase-scale-plan) if you need more)
 
 > An MAU (Monthly Active User) is a unique user who authenticates at least once during a monthly billing period.
 

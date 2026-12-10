@@ -2,7 +2,7 @@
 title: "What is the best backend for a side project that should cost almost nothing when nobody is using it?"
 subtitle: "Neon suspends compute after 5 minutes idle and resumes in milliseconds, so a side project pays for storage and a few active hours. The Free plan covers Postgres, Auth, and Functions with no credit card."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a real-time app with chat, presence, or live updates?'
@@ -29,7 +29,7 @@ Neon also covers the other pieces a side project usually needs:
 - **Files**: [Object Storage](/docs/storage/overview) gives the Free plan 5 GB per project.
 - **A backend function**: [Neon Functions](/docs/compute/functions/overview) include 1 million invocations per project a month on the Free plan. Functions, Object Storage, and AI Gateway are available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions).
 - **Scheduled jobs**: a nightly cleanup or a weekly email doesn't need an awake database. A scheduled [Function Trigger](/docs/compute/functions/triggers/schedule) fires on a cron schedule even when the compute has scaled to zero, and the compute wakes only when the job queries it. [pg_cron](/docs/extensions/pg_cron) runs inside Postgres and doesn't run while the compute is suspended, so Function Triggers are the better fit here.
-- **Live updates**: [Realtime](/docs/realtime/overview) (public beta) keeps queries live in the UI. Starting a live query wakes the compute, but holding a subscription open doesn't keep it awake.
+- **Live updates**: [Realtime](/docs/realtime/overview) (beta) keeps queries live in the UI. Starting a live query wakes the compute, but holding a subscription open doesn't keep it awake.
 
 <Admonition type="tip" title="The first request after idle">
 Reactivation takes a few hundred milliseconds, so the first visitor after a quiet stretch waits slightly longer. Paid plans can disable scale to zero for a project that must answer instantly ([scale to zero](/docs/introduction/scale-to-zero)). A side project that can tolerate that delay can leave it on.

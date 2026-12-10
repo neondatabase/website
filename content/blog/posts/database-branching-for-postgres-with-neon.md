@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: ketteQ uses Neon branching for scenario analysis - Neon
-  description: 'ketteQ, a supply chain planning company, uses Neon database branching to run hundreds of scenario simulations on copies of production data.'
+  description: 'ketteQ is a supply chain planning company that creates a Neon branch for each customer scenario so users can model many scenarios at once.'
   keywords: []
   noindex: false
   ogTitle: ketteQ uses Neon branching for scenario analysis - Neon
@@ -33,6 +33,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-branching-for-postgres-with-neon/social.png
 ---
+
+<Admonition type="info" title="At a glance">
+ketteQ is a supply chain planning company that creates a Neon branch for each customer scenario so users can model many scenarios at once.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - With Neon and database branching, ketteQ creates a branch for each user’s scenario to allow its customers to model many different scenarios simultaneously and compare the results of their analysis to find the optimal business outcome.
+  - They can create hundreds of branches to scale to meet the customers’ demands without provisioning additional resources.
+</Admonition>
 
 ![Cactus with GitHub, Vercel and Hasura logos and two developer avatars, illustrating ketteQ's branching workflow](https://cdn.neonapi.io/public/images/pages/blog/database-branching-for-postgres-with-neon/neon-database-branching-with-neon-1-1024x576-5b08fe13.jpg)
 

@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-11-18T08:10:37.191Z'
+updatedOn: '2026-12-10T14:09:17.864Z'
 ---
 
 ## Authentication errors
@@ -24,9 +24,14 @@ The credential exists but lacks the `ai_gateway:invoke` scope.
 
 ### `403 credential not authorized for this branch`
 
-The credential was issued on a branch that is not an ancestor of the branch in the request hostname.
+The gateway couldn't match the credential to the branch in the request hostname. Common causes:
 
-**Fix:** Use a credential issued on the current branch or an ancestor branch. See [Authentication](/docs/ai-gateway/authentication#how-branch-binding-works) for how branch lineage works.
+- The credential was issued on a branch that is not an ancestor of the branch in the request hostname.
+- The branch ID in the request host is mistyped, so it names a branch the credential isn't bound to.
+
+A host that isn't an AI Gateway host at all, for example one that doesn't end in `.neon.tech`, never reaches the gateway. The request fails DNS lookup or returns `404` with an empty body.
+
+**Fix:** Use a credential issued on the current branch or an ancestor branch. See [Authentication](/docs/ai-gateway/authentication#how-branch-binding-works) for how branch lineage works. Use the AI Gateway host from the Neon Console or API. The host format for production is `<branch-id>-api.ai.<cell>.<region>.aws.neon.tech`. Don't construct the host manually.
 
 ### `503 authorization temporarily unavailable`
 
@@ -107,29 +112,13 @@ The `{modelAction}` segment in the Gemini URL path is malformed. It must follow 
 
 ---
 
-## Workspace resolution errors
-
-### `403`: `could not resolve workspace from host`
-
-The request host does not match the expected format.
-
-**Common cause:**
-
-- The host does not end with a trusted suffix (`.neon.tech` in production).
-
-A mistyped host usually returns `404` with an empty body before the request reaches the gateway, so you might see that instead of this error.
-
-**Fix:** Verify that you are using the correct AI Gateway host from the Neon Console or API. The host format for production is `<branch-id>-api.ai.<cell>.<region>.aws.neon.tech`. Do not construct the host manually.
-
----
-
 ## Rate limiting and quota
 
 ### `429`: upstream provider rate limit
 
 The request hit the upstream Databricks/provider rate limit.
 
-**Fix:** Implement exponential backoff. The response includes a `Retry-After` header and provider-specific rate limit headers (`X-Ratelimit-*`). See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting).
+**Fix:** Implement exponential backoff. The response includes a `Retry-After` header and provider-specific rate limit headers (`X-Ratelimit-*`). See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting) and [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback) for automatic backoff and cross-provider fallback patterns.
 
 ### `429`: account quota exceeded
 

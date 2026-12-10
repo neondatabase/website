@@ -20,9 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: How Dispatch speeds up development with Neon and Aurora
-  description: >-
-    Learn how Dispatch combines Neon with Aurora Global to accelerate
-    development by using Neon branches as ephemeral environments.
+  description: 'Dispatch is a last-mile delivery company that keeps production on Aurora and uses Neon branches for ephemeral dev and test environments.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -34,6 +32,17 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora/social.png
 ---
+
+<Admonition type="info" title="At a glance">
+Dispatch is a last-mile delivery company that keeps production on Aurora and uses Neon branches for ephemeral dev and test environments.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching, read replicas
+- **From the story:**
+  - They’ve built a custom Neon operator for Kubernetes that automatically creates branches whenever a new ephemeral environment is spun up.
+  - Developers or QA team members can quickly spin up a new environment by running a simple command with their internal tooling.
+  - Now, they create read-only replicas in Neon for specific use cases.
+</Admonition>
 
 ![Shipping box branded with the Dispatch logo, representing the delivery platform](https://cdn.neonapi.io/public/images/pages/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora/neon-dispatch-1-1-1024x576-d7b49904.jpg)
 
