@@ -57,6 +57,8 @@ export default {
   objectStorageOverview: '/docs/storage/overview',
   aiGatewayOverview: '/docs/ai-gateway/overview',
   aiGatewayGetStarted: '/docs/ai-gateway/get-started',
+  aiGatewayGemini4Neon: '/ai-gateway/gemini-4-neon',
+  aiGatewayGemini4NeonDocs: '/docs/ai-gateway/models/gemini-4-neon',
   autoscaling: '/docs/introduction/autoscaling',
   billing: '/docs/introduction/about-billing',
   branchRestore: '/docs/introduction/branch-restore',

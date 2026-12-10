@@ -558,6 +558,7 @@ export const config = {
     '/functions/templates', // Agent-friendly Function Registry catalog
     '/functions/templates/:id', // Agent-friendly Function Registry template pages
     '/ai-gateway', // Agent-friendly AI Gateway page
+    '/ai-gateway/gemini-4-neon', // Gemini 4 Neon model landing page
     '/object-storage', // Agent-friendly Object Storage page
     '/auth', // Agent-friendly Auth product page
     '/lakebase', // Agent-friendly Lakebase page

@@ -23,6 +23,12 @@ export default {
     pathname: LINKS.aiGateway,
     markdownPath: `${LINKS.aiGateway}.md`,
   },
+  aiGatewayGemini4Neon: {
+    title: 'Gemini 4 Neon on Neon AI Gateway | Neon',
+    description:
+      "Call Google's Gemini 4 Neon from your Neon backend with one credential and no markup. 1M-token context, text, image, video, audio, and PDF input, on the OpenAI-compatible and native Gemini endpoints.",
+    pathname: LINKS.aiGatewayGemini4Neon,
+  },
   lakebase: {
     title: 'Lakebase Postgres — Postgres for apps and agents | Neon',
     description:
