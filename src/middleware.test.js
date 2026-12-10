@@ -658,6 +658,7 @@ describe('Middleware - AI Agent Integration Tests', () => {
       // Unknown skill via a discovery alias: the rewrite target doesn't exist, so
       // return a markdown 404 (not a mislabeled read + HTML 404).
       ['unknown skill alias', '/.well-known/agent-skills/does-not-exist/SKILL.md'],
+      ['missing reference via an alias', '/.well-known/agent-skills/neon/references/gone.md'],
     ])('returns a markdown 404 for a missing %s and tracks it', async (_label, path) => {
       const req = createMockRequest(path, 'Mozilla/5.0', 'text/html');
 
@@ -687,6 +688,16 @@ describe('Middleware - AI Agent Integration Tests', () => {
       ['/skill.md alias', '/skill.md'],
       ['.well-known agent-skills alias', '/.well-known/agent-skills/neon-postgres/SKILL.md'],
       ['docs .well-known alias', '/docs/.well-known/agent-skills/neon-postgres/SKILL.md'],
+      // SKILL.md links references relatively, so agents request them under the alias too.
+      [
+        '.well-known agent-skills reference',
+        '/.well-known/agent-skills/neon/references/getting-started.md',
+      ],
+      ['.well-known skills reference', '/.well-known/skills/neon/references/getting-started.md'],
+      [
+        'docs .well-known reference',
+        '/docs/.well-known/agent-skills/neon/references/getting-started.md',
+      ],
       // Route-handler sitemap and its rewrite-backed aliases: no file in public/.
       ['Markdown sitemap', '/docs/sitemap.md'],
       ['root Markdown sitemap alias', '/sitemap.md'],
@@ -709,6 +720,58 @@ describe('Middleware - AI Agent Integration Tests', () => {
         }),
       ]);
     });
+  });
+
+  describe('OAuth discovery probes', () => {
+    it.each([
+      '/.well-known/oauth-protected-resource',
+      '/.well-known/oauth-protected-resource/docs/mcp',
+      '/.well-known/oauth-authorization-server',
+      '/.well-known/openid-configuration',
+      '/docs/mcp/.well-known/oauth-protected-resource',
+      '/docs/mcp/.well-known/openid-configuration',
+    ])('answers %s with a small JSON 404', async (path) => {
+      const response = await middleware(
+        createMockRequest(path, 'codex-mcp-client/0.174.0', 'application/json')
+      );
+
+      expect(response.status).toBe(404);
+      expect(response.headers.get('content-type')).toContain('application/json');
+      expect(await response.json()).toEqual(expect.objectContaining({ error: 'not_found' }));
+    });
+
+    it('leaves other .well-known files alone', async () => {
+      const response = await middleware(
+        createMockRequest('/.well-known/security.txt', 'Mozilla/5.0', 'text/plain')
+      );
+
+      expect(response.status).not.toBe(404);
+    });
+  });
+
+  describe('Trailing punctuation on content paths', () => {
+    it.each([
+      ['/docs/introduction/regions)', '/docs/introduction/regions'],
+      ["/docs/data-types/json'", '/docs/data-types/json'],
+      ['/docs/introduction/regions%60', '/docs/introduction/regions'],
+      ['/docs/introduction/regions%22', '/docs/introduction/regions'],
+      ['/docs/introduction/regions).', '/docs/introduction/regions'],
+      ['/postgresql/tutorial/select]', '/postgresql/tutorial/select'],
+    ])('308s %s to %s', async (path, target) => {
+      const response = await middleware(createMockRequest(path, 'Mozilla/5.0', 'text/html'));
+
+      expect(response.status).toBe(308);
+      expect(new URL(response.headers.get('location')).pathname).toBe(target);
+    });
+
+    it.each(['/docs/introduction/regions', '/guides/next-upload-files', '/about-us)'])(
+      'does not redirect %s',
+      async (path) => {
+        const response = await middleware(createMockRequest(path, 'Mozilla/5.0', 'text/html'));
+
+        expect(response.status).not.toBe(308);
+      }
+    );
   });
 
   describe('Single-beacon invariant on transient error', () => {

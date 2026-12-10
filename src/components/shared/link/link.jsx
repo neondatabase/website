@@ -10,6 +10,7 @@ import GlossaryIcon from 'icons/glossary.inline.svg';
 import { cn } from 'utils/cn';
 import getNodeText from 'utils/get-node-text';
 import getNofollowRel from 'utils/get-nofollow-rel';
+import isFileHref from 'utils/is-file-href';
 import sendGtagEvent from 'utils/send-gtag-event';
 
 const underlineCommonStyles =
@@ -149,7 +150,9 @@ const Link = forwardRef(
     );
 
     // TODO: remove this when we upgrade to latest version of Next.js
-    if (to?.includes('#')) {
+    // Files (zip, pdf, json, md, ...) also get a plain <a>: a NextLink would
+    // prefetch them as routes, and those RSC requests 404.
+    if (to?.includes('#') || isFileHref(to)) {
       return (
         <a
           className={className}

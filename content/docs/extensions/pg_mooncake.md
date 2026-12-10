@@ -37,7 +37,6 @@ In addition, you can:
 - Read existing Iceberg and Delta Lake tables
 - Write Delta Lake tables from Postgres tables
 
-
 ## Use cases for pg_mooncake
 
 `pg_mooncake` supports several use cases, including:
