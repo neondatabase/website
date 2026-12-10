@@ -310,7 +310,7 @@ const aiGatewayPageContent = {
     {
       question: 'What are the rate limits?',
       answer:
-        '<p>By default, each account can send 200,000 input tokens and 200,000 output tokens per minute (TPM), counted separately, and spend up to $20 per day. Both are soft limits that can vary by account and can be raised on request. If you hit a limit, requests return HTTP 429 and the error body explains which limit you reached. <a href="/docs/introduction/support#request-a-limit-increase">Request a limit increase</a> if you need more.</p>',
+        '<p>AI Gateway applies a default limit of 200,000 tokens per minute (TPM). These are default limits and can be increased on request. If you hit a limit, requests return HTTP 429 and the error body explains which limit you reached. <a href="/docs/introduction/support">Contact support</a> if you need a higher TPM limit.</p>',
     },
     {
       question: 'How do I buy and manage credits?',

@@ -19,7 +19,7 @@ export default {
   aiGateway: {
     title: 'AI Gateway: one API key for OpenAI, Anthropic, and Gemini | Neon',
     description:
-      'Neon AI Gateway is an AI gateway with one API key for OpenAI, Anthropic, Gemini, and open-weight models, at published per-token prices with no markup, on one bill.',
+      'Neon AI Gateway is an AI gateway built on your Neon backend: one API key for OpenAI, Anthropic, Gemini, and open-weight models, with no markup and one bill.',
     pathname: LINKS.aiGateway,
     markdownPath: `${LINKS.aiGateway}.md`,
   },
