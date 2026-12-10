@@ -11,12 +11,16 @@ import { DocBodySection, DocField, getRequiredLeafPaths } from './doc-body';
 import DocQuickStart from './doc-quick-start';
 import { useRespState, ResponseSection } from './operation-response';
 import { API_OPERATION_H2_WITH_MARGIN_CLASS_NAME } from './operation-shared';
+import { PlaygroundToolbar, usePlaygroundState } from './playground';
 
 function parameterToNode(param) {
   return {
     key: param.name,
     type: param.type ?? 'string',
     required: !!param.required,
+    enum: param.enum,
+    min: param.minimum,
+    max: param.maximum,
     value:
       param.default !== undefined && param.default !== null ? String(param.default) : undefined,
     details:
@@ -29,14 +33,19 @@ function parameterToNode(param) {
   };
 }
 
-const ParametersSection = ({ parameters }) => (
+const ParametersSection = ({ parameters, playground = null }) => (
   <section className="mt-9">
     <h2 id="parameters" className={API_OPERATION_H2_WITH_MARGIN_CLASS_NAME}>
       Parameters
     </h2>
     <div className="border border-gray-new-90 px-4 dark:border-gray-new-20">
       {parameters.map((param) => (
-        <DocField key={param.name} node={parameterToNode(param)} path={param.name} />
+        <DocField
+          key={param.name}
+          node={parameterToNode(param)}
+          path={param.name}
+          playground={playground}
+        />
       ))}
     </div>
   </section>
@@ -116,10 +125,13 @@ ParametersSection.propTypes = {
       descriptionHtml: PropTypes.string,
     })
   ).isRequired,
+  playground: PropTypes.object,
 };
 
 const OperationDoc = ({ operation, bodyTree, respTree }) => {
   const resp = useRespState();
+  const playground = usePlaygroundState(operation, bodyTree);
+  const isPlayground = playground.mode === 'playground';
   const { handleCopy } = useCopyToClipboard(1800);
   const [copiedId, setCopiedId] = useState(null);
   const clearCopiedTimer = useRef(null);
@@ -142,23 +154,89 @@ const OperationDoc = ({ operation, bodyTree, respTree }) => {
     [handleCopy]
   );
 
+  const handleSendRequest = useCallback(async () => {
+    const result = await playground.executeRequest();
+    if (result?.entry) {
+      resp.setView('live');
+    }
+  }, [playground, resp]);
+
+  const paramPlayground = isPlayground
+    ? {
+        isPlayground: true,
+        getValue: (name) => playground.paramValues[name] ?? '',
+        isIncluded: (name) => playground.paramIncluded.has(name),
+        getError: (name) => playground.validationErrors[`param:${name}`] ?? null,
+        showValidation: playground.showValidation,
+        onChange: (name, val) => playground.setParamValue(name, val),
+        onToggleIncluded: (name, inc) => playground.toggleParamIncluded(name, inc),
+      }
+    : null;
+
+  const bodyPlayground = isPlayground
+    ? {
+        isPlayground: true,
+        getValue: (path) => playground.bodyEdits[path] ?? '',
+        isIncluded: (path) => playground.bodyIncluded.has(path),
+        getError: (path) => playground.validationErrors[`body:${path}`] ?? null,
+        showValidation: playground.showValidation,
+        onChange: (path, val) => playground.setBodyFieldValue(path, val),
+        onToggleIncluded: (path, inc) => playground.toggleBodyFieldIncluded(path, inc),
+      }
+    : null;
+
+  const responsePlayground = {
+    isPlayground,
+    activeResponse: playground.activeResponse,
+    history: playground.history,
+    setActiveResponse: playground.setActiveResponse,
+    clearHistory: playground.clearHistory,
+  };
+
   return (
     <>
-      <DocQuickStart operation={operation} requiredLeafCount={requiredLeafCount} />
+      <PlaygroundToolbar
+        mode={playground.mode}
+        onModeChange={playground.setMode}
+        method={operation.method}
+        apiKey={playground.apiKey}
+        onApiKeyChange={playground.setApiKey}
+        isDirty={playground.isDirty}
+        onReset={playground.resetToExample}
+        isExecuting={playground.isExecuting}
+        validationErrorCount={
+          playground.showValidation ? Object.keys(playground.validationErrors).length : 0
+        }
+        onSendRequest={handleSendRequest}
+      />
 
-      {operation.parameters?.length > 0 && <ParametersSection parameters={operation.parameters} />}
+      <DocQuickStart
+        operation={operation}
+        requiredLeafCount={requiredLeafCount}
+        liveSnippets={playground.liveSnippets}
+        isPlayground={isPlayground}
+      />
 
-      {bodyTree.length > 0 && (
-        <DocBodySection bodyTree={bodyTree} requestBody={operation.requestBody} />
+      {operation.parameters?.length > 0 && (
+        <ParametersSection parameters={operation.parameters} playground={paramPlayground} />
       )}
 
-      {operation.response && (
+      {bodyTree.length > 0 && (
+        <DocBodySection
+          bodyTree={bodyTree}
+          requestBody={operation.requestBody}
+          playground={bodyPlayground}
+        />
+      )}
+
+      {(operation.response || isPlayground || playground.activeResponse) && (
         <ResponseSection
           operation={operation}
           respTree={respTree}
           state={resp}
           copy={copy}
           copiedId={copiedId}
+          playground={responsePlayground}
         />
       )}
 
