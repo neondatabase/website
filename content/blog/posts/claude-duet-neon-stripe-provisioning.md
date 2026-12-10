@@ -61,7 +61,7 @@ Neon was already available in [Stripe Projects](https://docs.stripe.com/projects
 
 ## Try it today
 
-Provisioning is already connected in Claude Duet, so there's nothing to configure. With a Stripe account in live mode, open Claude Duet and try a prompt like:
+Provisioning is already available today in preview in Claude Duet. To get started, log in to [Claude Duet](https://claude.ai/duet), install the [Stripe plugin](https://claude.ai/customize/plugins/id/5b284475-f6a2-4501-9d65-90f6f8c1474f%40anthropic-plugin-directory), sign in to your Stripe account and try a prompt like:
 
 - "Create a website for my new interior design company, and put it on the internet using Stripe."
 - "Add a feedback form to my website, so customers can leave feedback. Save the feedback to my database."
