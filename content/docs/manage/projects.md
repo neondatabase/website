@@ -994,7 +994,10 @@ The following features are **not** recovered and must be manually re-enabled aft
 - **Neon-Managed Vercel integration** (Vercel Connected Accounts)
 - **Vercel-Managed Neon integration** (project reconnection via Storage)
 - **Monitoring integrations** (Datadog, OpenTelemetry, etc.)
+- **Managed Better Auth**. See the paragraph after this list.
 - **Scoped credentials** for Object Storage and the AI Gateway. Deleting a project revokes them, and they stay revoked after recovery. [Create new credentials](/docs/cli/credentials) and update your apps. Neon Functions get a new credential automatically.
+
+If a recovered branch had Managed Better Auth enabled, the Console shows it as disabled. [Re-enable it](/docs/auth/guides/manage-auth-api#enable-managed-better-auth) on the branch: open the **Better Auth** page in the Console and click **Enable Auth**, or use the API. The Console enables auth on the branch's default database. If auth was enabled on a non-default database, use the API and pass the same `database_name`. On the same database, Neon reuses the existing `neon_auth` schema, so your users, password hashes, and configuration are kept. Re-enabling signs out active sessions, so users need to sign in again.
 
 ### While a project is deleted
 
