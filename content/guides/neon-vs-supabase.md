@@ -5,10 +5,10 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-05-06T00:00:00.000Z'
-updatedOn: '2026-12-10T23:23:20.841Z'
+updatedOn: '2026-12-10T23:31:11.322Z'
 ---
 
-For a full backend, pick **Neon** if you want to pay for the compute you use instead of a fixed instance, branch your whole backend (data, auth users, files, and functions) for every pull request or AI agent, run AI agents and long jobs in functions, or create many backends. Pick **Supabase** if your team already builds on it, your app has steady traffic that fits one fixed instance, or you need generally available realtime, image transformations, or files bigger than 10 GiB.
+For a full backend, pick **Neon** if you want services you can compose and a backend that branches. Every Neon service uses a standard interface (Postgres, the S3 protocol, Better Auth, and OpenAI-compatible model APIs), so you use only the services you need, point standard tools at any of them, and leave whenever you want. Coding agents already know these interfaces, so they get Neon right the first time. The whole backend also branches: every pull request, preview, or AI agent gets its own copy of the database, auth users, files, and functions, usually in under a second. Pick **Supabase** if you're looking for a backend-as-a-service (BaaS), where the database, auth, storage, and realtime are built to be used together through Supabase's client libraries and row-level security policies.
 
 <Admonition type="note">
 Features and prices in this guide were checked against the Neon and Supabase documentation and pricing pages on October 14, 2026, and product status on December 10, 2026. Confirm the current rates on the [Neon pricing](/pricing) page and on Supabase's pricing page before you decide.
