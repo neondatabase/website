@@ -1,17 +1,17 @@
 ---
 title: Monitor logs
-subtitle: View, search, and download logs for Functions, Object Storage, Realtime, and Managed Better Auth
+subtitle: View, search, and download logs for Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway
 summary: >-
-  Logs for Functions, Object Storage, Realtime, and Managed Better Auth live on
-  the Monitoring page, split across the Functions, Storage, Realtime, and Auth
-  tabs (one viewer per service, no combined view). Filter by level (DEBUG, INFO, NOTICE, WARN, ERROR, FATAL) or service
+  Logs for Functions, Object Storage, Realtime, Managed Better Auth, and the AI
+  Gateway live on the Monitoring page, split across the Functions, Storage,
+  Realtime, Auth, and AI Gateway tabs (AI Gateway logs are rolling out; one viewer per service, no combined view). Filter by level (DEBUG, INFO, NOTICE, WARN, ERROR, FATAL) or service
   name, search log bodies, poll for new lines with Go live, and download the
   current view as a .log file.
 enableTableOfContents: true
-updatedOn: '2026-11-27T00:39:29.985Z'
+updatedOn: '2026-12-10T18:03:55.265Z'
 ---
 
-The Monitoring page shows service logs in four tabs: **Functions**, **Storage**, **Realtime**, and **Auth**. Each tab is a log viewer for that service on the current branch; there is no combined, all-services view. The tabs share the same controls, described below. The **Realtime** tab appears only on branches where [Realtime](/docs/realtime/overview) is available. The **Auth** tab shows [Managed Better Auth](/docs/auth/overview) events, such as sign-ups and sign-ins.
+The Monitoring page shows service logs in tabs: **Functions**, **Storage**, **Realtime**, **Auth**, and **AI Gateway**. Each tab is a log viewer for that service on the current branch; there is no combined, all-services view. The tabs share the same controls, described below, except that the **AI Gateway** tab has no service name field. The **Realtime** tab appears only on branches where [Realtime](/docs/realtime/overview) is available. The **Auth** tab shows [Managed Better Auth](/docs/auth/overview) events, such as sign-ups and sign-ins. The **AI Gateway** tab shows one line per [AI Gateway](/docs/ai-gateway/overview) request with a valid credential. AI Gateway logs are rolling out, so the tab appears only for projects where AI Gateway logs are enabled.
 
 <Admonition type="note" title="Turn on logs export for the Auth tab">
 Managed Better Auth events appear on the **Auth** tab only while logs export is on for the branch. Export is on by default when you enable Managed Better Auth on a branch, but a branch that had Managed Better Auth before logs export was available may have it off, and its **Auth** tab stays empty. To turn it on, go to **Settings** > **Better Auth**, and under **Logs**, turn on **Enable logs**. You can also use the [Neon API or CLI](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs). Turning export off stops new events, but events already exported stay visible.
@@ -21,9 +21,9 @@ Managed Better Auth events appear on the **Auth** tab only while logs export is 
 
 1. In the Neon Console, select a project and branch.
 2. Go to **Monitoring**.
-3. Open the **Functions**, **Storage**, **Realtime**, or **Auth** tab.
+3. Open the **Functions**, **Storage**, **Realtime**, **Auth**, or **AI Gateway** tab.
 
-Each tab shows logs from every function or bucket on the branch. Narrow to a single service with the service name field (see [Scope by service](#scope-by-service)).
+The **Functions** and **Storage** tabs show logs from every function or bucket on the branch. Narrow to a single service with the service name field (see [Scope by service](#scope-by-service)). The **AI Gateway** tab skips this field, because all of its lines come from one service.
 
 You can also jump straight to a service's tab without visiting Monitoring first:
 
@@ -32,9 +32,9 @@ You can also jump straight to a service's tab without visiting Monitoring first:
 
 Both land you on the matching tab.
 
-Each row shows a timestamp, a level, and the log message. Expand a row to see its full context: `timestamp`, `severity`, `entity_type`, `scope_name`, and `service_name`. `entity_type` identifies the kind of service a line came from (`function` or `storage`); `service_name` identifies the specific one (`neon-function/<slug>` or `neon-storage/<bucket>`). Managed Better Auth lines use the service name `neon-auth`, with scope names such as `neon.auth.sign_in` and `neon.auth.sign_up`.
+Each row shows a timestamp, a level, and the log message. On every tab except **AI Gateway**, expand a row to see its full context: `timestamp`, `severity`, `entity_type`, `scope_name`, and `service_name`. `entity_type` identifies the kind of service a line came from (`function` or `storage`); `service_name` identifies the specific one (`neon-function/<slug>` or `neon-storage/<bucket>`). Managed Better Auth lines use the service name `neon-auth`, with scope names such as `neon.auth.sign_in` and `neon.auth.sign_up`. AI Gateway lines use the service name `neon-ai-gateway`, with scope names such as `neon.ai_gateway.chat_completions`. AI Gateway rows show only the log line.
 
-For what these fields mean for a given service, and how each service maps its own output onto the shared level set, see [Function logs](/docs/compute/functions/logs), [Object Storage logs](/docs/storage/logs), or [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
+For what these fields mean for a given service, and how each service maps its own output onto the shared level set, see [Function logs](/docs/compute/functions/logs), [Object Storage logs](/docs/storage/logs), [AI Gateway logs](/docs/ai-gateway/logs), or [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
 
 ## Scope by service
 
