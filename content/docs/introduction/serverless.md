@@ -10,7 +10,7 @@ summary: >-
   Billing is compute- and storage-based; autoscaling enforces a user-set maximum
   to prevent unexpected costs.
 enableTableOfContents: true
-updatedOn: '2026-11-07T13:43:38.000Z'
+updatedOn: '2026-12-09T10:41:41.072Z'
 ---
 
 Neon takes the world's most loved database, Postgres, and makes it serverless. As part of the Neon backend, Lakebase Postgres helps teams ship reliable and scalable applications faster.
@@ -40,7 +40,7 @@ To us, serverless means:
 
 _That Neon only works with serverless architectures_. Neon is fully compatible with the entire PostgreSQL ecosystem. Whether you're using [Django](/docs/guides/django), [Rails](/docs/guides/ruby-on-rails), or even a bash script in your basement, if it works with Postgres, it works with Neon.
 
-_That you have to pay per query_. Your charges are based on compute and storage usage, not the number of queries. On the [Launch plan](/docs/introduction/plans#launch), you pay only for the compute and storage you use, with no monthly minimum, so a low-CPU workload can run billions of queries at low cost.
+_That you have to pay per query_. Your charges are based on compute and storage usage, not the number of queries. On the [Launch plan](/docs/introduction/plans#launch-plan), you pay only for the compute and storage you use, with no monthly minimum, so a low-CPU workload can run billions of queries at low cost.
 
 _That you’ll get unpredictable costs due to traffic spikes_. We provide transparency in your potential costs. You always set a maximum autoscaling limit to avoid unpredictable bills, and you can always [check your consumption](/docs/introduction/monitor-usage). We send you notifications if your storage usage grows quickly.
 
