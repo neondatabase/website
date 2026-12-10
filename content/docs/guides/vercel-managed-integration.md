@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-04T18:03:56.506Z'
+updatedOn: '2026-12-05T08:23:07.593Z'
 ---
 
 <InfoBlock>
@@ -348,6 +348,12 @@ Set a **Custom Prefix** for the second database. For example, the prefix `RT` gi
 ### Realtime shows as off in Vercel
 
 The database's **Settings** page in Vercel can show **Realtime** as **False** for a database you created with Realtime on, and turning it on there has no effect. You can only turn on Realtime when you create a database. To check whether it's on, look for the `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` variables in your Vercel project.
+
+### Your role or access is wrong after you changed your Vercel email
+
+Neon identifies Vercel-managed users by their email, and an email change in Vercel doesn't always reach Neon. After you change it, opening Neon from Vercel can create a second Neon user for the new address with the Member role, while the account with your old address keeps Admin. The old address can also stay in the organization after it left the Vercel team.
+
+Neon Support can fix the membership by hand. Send your old and new email addresses and the integration's installation ID, which starts with `icfg_` and is in the URL of the integration's page in the Vercel dashboard. See [Support](/docs/introduction/support).
 
 ### Preview deployments can't connect to the database
 
