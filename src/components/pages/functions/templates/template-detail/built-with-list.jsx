@@ -6,20 +6,35 @@ import { useState } from 'react';
 import Link from 'components/shared/link';
 import { cn } from 'utils/cn';
 
+import ServiceIcon from '../registry/service-icon';
+
 const COLLAPSED_FEATURE_COUNT = 4;
 
-const FeatureLink = ({ feature, className }) =>
-  feature.href ? (
-    <Link className={cn('transition-colors duration-200', className)} to={feature.href}>
+const FeatureLink = ({ feature, className, withIcon = false }) => {
+  const content = (
+    <>
+      {withIcon && <ServiceIcon id={feature.id} className="mt-0.5 size-4 shrink-0" />}
       {feature.label}
-    </Link>
-  ) : (
-    <span className={className}>{feature.label}</span>
+    </>
   );
 
+  return feature.href ? (
+    <Link className={cn('transition-colors duration-200', className)} to={feature.href}>
+      {content}
+    </Link>
+  ) : (
+    <span className={className}>{content}</span>
+  );
+};
+
 FeatureLink.propTypes = {
-  feature: PropTypes.shape({ label: PropTypes.string, href: PropTypes.string }).isRequired,
+  feature: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    label: PropTypes.string.isRequired,
+    href: PropTypes.string,
+  }).isRequired,
   className: PropTypes.string,
+  withIcon: PropTypes.bool,
 };
 
 const BuiltWithList = ({ features }) => {
@@ -39,10 +54,11 @@ const BuiltWithList = ({ features }) => {
           >
             <FeatureLink
               feature={feature}
-              className="text-white group-has-[ul_a:focus-visible]/feature:text-green-45 group-has-[ul_a:hover]/feature:text-green-45 hover:text-green-45"
+              className="inline-flex items-start gap-2 text-white group-has-[ul_a:focus-visible]/feature:text-green-45 group-has-[ul_a:hover]/feature:text-green-45 hover:text-green-45"
+              withIcon
             />
             {feature.types.length > 0 && (
-              <ul className="mt-1.5 ml-1 flex flex-col" aria-label={`${feature.label} types`}>
+              <ul className="mt-1.5 ml-2 flex flex-col" aria-label={`${feature.label} types`}>
                 {feature.types.map((type) => (
                   <li
                     key={type.id}

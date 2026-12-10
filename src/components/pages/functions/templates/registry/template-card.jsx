@@ -11,9 +11,7 @@ import { cn } from 'utils/cn';
 import { registryTemplatePageHref } from 'utils/function-registry';
 
 import FunctionRegistrySourceLabel from './source-label';
-import TemplateCopy from './template-copy';
 import FunctionRegistryTemplateLogo from './template-logo';
-import getTemplatePrompt from './template-prompt';
 
 export const TEMPLATE_CARD_FOCUS_RING =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38A57D]';
@@ -96,23 +94,13 @@ const FunctionRegistryTemplateCard = ({
         <p className="mt-3.5 flex-1 text-base leading-normal text-[#b9bbbf] xl:mt-3 xl:text-[0.9375rem]">
           {template.description}
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 xl:mt-5 xl:gap-x-4">
-          <TemplateCopy
-            value={getTemplatePrompt(template)}
-            label={`Copy prompt for ${template.title}`}
-            templateId={template.id}
-            className="relative z-1 h-9 min-h-9 shrink-0 gap-1.5 rounded-full border border-gray-new-40 bg-white/[0.02] px-[18px] text-sm leading-none font-medium tracking-[-0.02em] whitespace-nowrap text-white hover:border-white xl:h-8 xl:min-h-8 xl:px-3.5 xl:text-[0.8125rem] [&_svg]:size-3.5"
-          >
-            Copy prompt
-          </TemplateCopy>
-          <Link
-            to={href}
-            className="inline-flex h-9 items-center gap-[.4375rem] text-sm whitespace-nowrap text-[#e5e5e5] after:absolute after:inset-0 after:content-[''] hover:text-white focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-primary-1 xl:h-8 xl:text-[0.8125rem] [&_svg]:h-3 [&_svg]:w-4"
-            aria-label={`View ${template.title} template`}
-          >
-            View template <ArrowRightIcon aria-hidden="true" />
-          </Link>
-        </div>
+        <Link
+          to={href}
+          className="mt-6 inline-flex h-9 items-center gap-[.4375rem] self-start text-sm whitespace-nowrap text-[#e5e5e5] after:absolute after:inset-0 after:content-[''] hover:text-white focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-primary-1 xl:mt-5 xl:h-8 xl:text-[0.8125rem] [&_svg]:h-3 [&_svg]:w-4"
+          aria-label={`View ${template.title} template`}
+        >
+          View template <ArrowRightIcon aria-hidden="true" />
+        </Link>
       </article>
     </li>
   );

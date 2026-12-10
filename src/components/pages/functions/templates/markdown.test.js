@@ -4,7 +4,6 @@ import remarkGfm from 'remark-gfm';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { renderTemplateMarkdown, renderTemplatesIndexMarkdown } from './markdown';
-import getTemplatePrompt from './registry/template-prompt';
 
 const template = {
   id: 'demo',
@@ -282,21 +281,5 @@ describe('registry-backed template content', () => {
     expect(html).toContain('&lt;result&gt;');
     expect(html).toContain('{globalThis.registryMetadataExecuted = true}');
     expect(html).toContain('Accept A | B, with {braces}.');
-  });
-
-  it('builds a complete prompt with the source folder when it is valid', () => {
-    const externalTemplate = {
-      ...template,
-      path: 'template.json',
-      source: { github: { owner: 'example', repo: 'functions', dir: 'registry/future-template' } },
-    };
-    const prompt = getTemplatePrompt(externalTemplate);
-    expect(prompt).toContain(
-      'https://github.com/example/functions/tree/HEAD/registry/future-template'
-    );
-    expect(prompt).toContain('`neon functions new future-template`');
-    expect(getTemplatePrompt({ ...externalTemplate, path: '../template.json' })).not.toContain(
-      'Read the template metadata and source at'
-    );
   });
 });
