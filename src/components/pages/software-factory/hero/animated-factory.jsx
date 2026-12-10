@@ -70,8 +70,8 @@ const CYCLES = [
 ];
 const getCycle = (index) => CYCLES[((index % CYCLES.length) + CYCLES.length) % CYCLES.length];
 
-// One cycle, as steps, timed frame by frame from the motion designer's reference video
-// (60 fps, one cycle is 208 frames). `STEP` names the step each part starts at, and
+// One cycle, as steps. The timing started from the motion designer's reference video
+// (60 fps) and has been retimed since. `STEP` names the step each part starts at, and
 // `STEP_DURATIONS` is how long each step lasts, in ms.
 const STEP = {
   MOVE: 0, // the belt starts moving; the cursor still shows the last review
@@ -84,30 +84,41 @@ const STEP = {
   TYPE: 10, // the name tag types "LGTM" (steps 10-13)
   REACH: 14, // the cursor moves to the button
   HOVER: 15, // the button lights up as the cursor arrives
-  PRESS: 16, // the cursor and its tag shrink a little: the click
-  RELEASE: 17, // they spring back and a ring spreads from the tip of the cursor
+  PRESS: 16, // the cursor and the button shrink a little: the click
+  RELEASE: 17, // they spring back
   APPROVED: 18, // the pull request is approved
 };
 const STEP_DURATIONS = [
-  133, 134, 533, 150, 150, 150, 150, 150, 400, 117, 133, 133, 134, 100, 117, 166, 67, 100, 450,
+  150, 134, 533, 150, 150, 150, 150, 250, 500, 117, 133, 133, 134, 100, 200, 300, 67, 133, 450,
 ];
 const LAST_STEP = STEP_DURATIONS.length - 1;
 const STAGE_COUNT = 4;
 // The progress bar fills at a steady rate for as long as the orchestrator builds.
 const BUILD_MS = 717;
-const RIPPLE_MS = 267;
 // The belt eases in slowly, moves fast through the middle and settles for a long time.
-const MOVE_TRANSITION = 'duration-[983ms] ease-[cubic-bezier(0.6,0,0.2,1)]';
-const CURSOR_DOWN_TRANSITION = 'duration-[233ms] ease-[cubic-bezier(0.3,0,0.3,1)]';
-const CURSOR_UP_TRANSITION = 'duration-[233ms] ease-[cubic-bezier(0.4,0.05,0.2,1)]';
-// The click squeezes the cursor and its tag towards the tip, fast, and lets go slower.
+const MOVE_TRANSITION = 'duration-[1000ms] ease-[cubic-bezier(0.47,0.01,0.08,1)]';
+const CURSOR_DOWN_TRANSITION = 'duration-[500ms] ease-[cubic-bezier(0.51,-0.01,0.41,0.98)]';
+const CURSOR_UP_TRANSITION = 'duration-[500ms] ease-[cubic-bezier(0.29,0.01,0.2,1)]';
+// The click squeezes the cursor towards its tip, fast, and lets go slower.
 const PRESS_TRANSITION = 'duration-[67ms] ease-out';
-const UNPRESS_TRANSITION = 'duration-[167ms] ease-out';
+const UNPRESS_TRANSITION = 'duration-[200ms] ease-out';
 const PRESS_SCALE = 0.93;
+// The click squeezes the Approve button too, with the same timing as the cursor but a
+// moment after it, both ways.
+const BUTTON_PRESS_SCALE = 0.96;
+const BUTTON_PRESS_DELAY_MS = 15;
+// How a status badge rolls to its next word ("ready" to "approved", "done" to "building"
+// and back), see RollingBadge.
+const STATUS_MS = 250;
+const STATUS_EASE = 'cubic-bezier(0.38, -0.01, 0.37, 1)';
+// The check on the Approved button draws itself, like a trim path, with the same curve.
+const CHECK_DRAW_MS = 300;
 // When the name tag changes what it says, its box glides to the new width, the color crosses over to the next engineer's, and the new
 // text fades in halfway through.
 const TAG_MS = 117;
 const TAG_TRANSITION = 'duration-[117ms] ease-[cubic-bezier(0.4,0,0.4,1)]';
+// The orchestrator's stage rows change color with this curve.
+const STAGE_TRANSITION = 'duration-100 ease-[cubic-bezier(0.38,-0.01,0.37,1)]';
 const REVIEW = 'LGTM';
 
 const getStages = (build) => [
@@ -148,19 +159,44 @@ const PullRequestIcon = () => (
   </svg>
 );
 
-const CheckIcon = ({ className }) => (
-  <svg className={className} viewBox="0 0 12 12" fill="none">
-    <path
-      d="m2.5 6.4 2.3 2.3 4.7-5.2"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+const CheckIcon = ({ className, isDrawn = false }) => {
+  const pathRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  // Only the value at the moment the icon appears counts: a check that is already drawn
+  // never draws again.
+  const [shouldDraw] = useState(isDrawn);
 
-CheckIcon.propTypes = { className: PropTypes.string.isRequired };
+  // With `isDrawn`, the stroke grows along the path as the icon appears: from the tip of the
+  // short stroke, down and up the long one. The path's length counts as 1, and the dash
+  // starts a little before the path, so the round cap shows no dot at the start.
+  useLayoutEffect(() => {
+    if (!shouldDraw || prefersReducedMotion) return undefined;
+
+    const animation = pathRef.current.animate(
+      { strokeDashoffset: ['1.05', '0'] },
+      { duration: CHECK_DRAW_MS, easing: STATUS_EASE }
+    );
+
+    return () => animation.cancel();
+  }, [shouldDraw, prefersReducedMotion]);
+
+  return (
+    <svg className={className} viewBox="0 0 12 12" fill="none">
+      <path
+        d="m2.5 6.4 2.3 2.3 4.7-5.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength={shouldDraw ? 1 : undefined}
+        strokeDasharray={shouldDraw ? '1 2' : undefined}
+        ref={pathRef}
+      />
+    </svg>
+  );
+};
+
+CheckIcon.propTypes = { className: PropTypes.string.isRequired, isDrawn: PropTypes.bool };
 
 const RequestCard = ({ sender, request }) => (
   <div className={cn(BOX, 'px-5 pt-4.5 pb-5')}>
@@ -179,50 +215,141 @@ RequestCard.propTypes = {
   request: PropTypes.string.isRequired,
 };
 
-const PullRequestCard = ({ title, number, added, removed, height, isHovered, isApproved }) => (
-  <div className={cn(BOX, 'flex flex-col px-5 pt-4.5 pb-5')} style={{ height }}>
-    <div className="flex gap-x-2">
-      <PullRequestIcon />
-      <span className="line-clamp-2 text-lg leading-tight tracking-extra-tight text-white">
-        {title}
-      </span>
-    </div>
-    <div className="mt-3 flex items-center gap-x-1.5 text-sm">
-      <span className="font-mono leading-none text-gray-new-50">{number}</span>
-      <span className={cn(TAG, 'bg-[#34D59A]/14 text-[#34D59A]')}>{added}</span>
-      <span className={cn(TAG, 'bg-[#F99D51]/14 text-[#F99D51]')}>{removed}</span>
-      <span
-        className={cn(
-          TAG,
-          'ml-auto transition-colors duration-[133ms] ease-linear',
-          isApproved ? 'bg-[#34D59A]/14 text-[#34D59A]' : 'bg-gray-new-15 text-gray-new-60'
-        )}
-      >
-        {isApproved ? 'approved' : 'ready'}
-      </span>
-    </div>
-    <div className="mt-3 flex items-center gap-x-1.5 text-base leading-none text-gray-new-60">
-      <CheckIcon className="size-3.5 text-[#34D59A]" />
-      CI passing
-    </div>
-    <div
-      className={cn(
-        'mt-auto flex h-10 items-center justify-center gap-x-1 border text-base leading-none font-medium tracking-extra-tight transition-[background-color,border-color,color,transform] duration-[133ms] ease-linear',
-        isApproved ? 'border-white bg-white text-black-pure' : 'border-[#979797] text-white',
-        isHovered && !isApproved && 'border-[#34D59A] bg-[#34D59A]/10'
-      )}
+// A status badge that rolls to its next word: the old word slides up and out, the new one
+// slides up into place from below, and the badge grows or shrinks to the new word's width
+// as its color changes. All the words are stacked in one grid cell, and the badge clips the
+// ones not shown, which wait below it.
+const RollingBadge = ({ words, index, className }) => {
+  const wordRefs = useRef([]);
+  const shownIndexRef = useRef(index);
+  const [widths, setWidths] = useState(null);
+
+  // The scene is drawn at a fixed design size, so the words' widths never change.
+  useLayoutEffect(() => {
+    setWidths(wordRefs.current.map((word) => word.offsetWidth));
+  }, []);
+
+  // Runs before paint, so the new word never shows in place before it slides in.
+  useLayoutEffect(() => {
+    const previousIndex = shownIndexRef.current;
+    shownIndexRef.current = index;
+    if (previousIndex === index) return undefined;
+
+    const options = { duration: STATUS_MS, easing: STATUS_EASE };
+    const animations = [
+      wordRefs.current[previousIndex].animate({ translate: ['0 0', '0 -100%'] }, options),
+      wordRefs.current[index].animate({ translate: ['0 100%', '0 0'] }, options),
+    ];
+
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [index]);
+
+  return (
+    <span
+      className={cn('grid overflow-hidden transition-[width,background-color,color]', className)}
+      style={{
+        width: widths?.[index],
+        transitionDuration: `${STATUS_MS}ms`,
+        transitionTimingFunction: STATUS_EASE,
+      }}
     >
-      {isApproved ? (
-        <>
-          Approved
-          <CheckIcon className="size-3.5" />
-        </>
-      ) : (
-        'Approve'
-      )}
+      {words.map((word, wordIndex) => (
+        <span
+          className={cn(
+            TAG,
+            'col-start-1 row-start-1 justify-self-start whitespace-nowrap',
+            wordIndex !== index && 'translate-y-full'
+          )}
+          ref={(element) => {
+            wordRefs.current[wordIndex] = element;
+          }}
+          key={word}
+        >
+          {word}
+        </span>
+      ))}
+    </span>
+  );
+};
+
+RollingBadge.propTypes = {
+  words: PropTypes.arrayOf(PropTypes.string).isRequired,
+  index: PropTypes.number.isRequired,
+  className: PropTypes.string,
+};
+
+const PULL_REQUEST_STATUSES = ['ready', 'approved'];
+const BUILD_STATUSES = ['building', 'done'];
+
+const PullRequestCard = ({
+  title,
+  number,
+  added,
+  removed,
+  height,
+  isHovered,
+  isPressed,
+  isApproved,
+}) => {
+  // A card that comes in already approved (when the scene first shows) keeps its check as it
+  // is; the check draws itself only when the engineer approves the card.
+  const [isApprovedOnMount] = useState(isApproved);
+
+  return (
+    <div className={cn(BOX, 'flex flex-col px-5 pt-4.5 pb-5')} style={{ height }}>
+      <div className="flex gap-x-2">
+        <PullRequestIcon />
+        <span className="line-clamp-2 text-lg leading-tight tracking-extra-tight text-white">
+          {title}
+        </span>
+      </div>
+      <div className="mt-3 flex items-center gap-x-1.5 text-sm">
+        <span className="font-mono leading-none text-gray-new-50">{number}</span>
+        <span className={cn(TAG, 'bg-[#34D59A]/14 text-[#34D59A]')}>{added}</span>
+        <span className={cn(TAG, 'bg-[#F99D51]/14 text-[#F99D51]')}>{removed}</span>
+        <RollingBadge
+          className={cn(
+            'ml-auto',
+            isApproved ? 'bg-[#34D59A]/14 text-[#34D59A]' : 'bg-gray-new-15 text-gray-new-60'
+          )}
+          words={PULL_REQUEST_STATUSES}
+          index={isApproved ? 1 : 0}
+        />
+      </div>
+      <div className="mt-3 flex items-center gap-x-1.5 text-base leading-none text-gray-new-60">
+        <CheckIcon className="size-3.5 text-[#34D59A]" />
+        CI passing
+      </div>
+      <div
+        className={cn(
+          'mt-auto transition-transform',
+          isPressed ? PRESS_TRANSITION : UNPRESS_TRANSITION
+        )}
+        style={{
+          transform: `scale(${isPressed ? BUTTON_PRESS_SCALE : 1})`,
+          transitionDelay: `${BUTTON_PRESS_DELAY_MS}ms`,
+        }}
+      >
+        <div
+          className={cn(
+            'flex h-10 items-center justify-center gap-x-1 border text-base leading-none font-medium tracking-extra-tight transition-[background-color,border-color,color] duration-[150ms] ease-linear',
+            isApproved ? 'border-white bg-white text-black-pure' : 'border-[#979797] text-white',
+            isHovered && !isApproved && 'border-[#34D59A] bg-[#34D59A]/10'
+          )}
+        >
+          {isApproved ? (
+            <>
+              Approved
+              <CheckIcon className="size-3.5" isDrawn={!isApprovedOnMount} />
+            </>
+          ) : (
+            'Approve'
+          )}
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 PullRequestCard.propTypes = {
   title: PropTypes.string.isRequired,
@@ -231,6 +358,7 @@ PullRequestCard.propTypes = {
   removed: PropTypes.string.isRequired,
   height: PropTypes.number.isRequired,
   isHovered: PropTypes.bool.isRequired,
+  isPressed: PropTypes.bool.isRequired,
   isApproved: PropTypes.bool.isRequired,
 };
 
@@ -254,15 +382,14 @@ const Orchestrator = ({ build, isBuilding, checkedCount, activeIndex }) => {
     <div className="relative bg-[#E4F1EB] pt-4.5 pb-5 text-black-pure">
       <div className="flex items-center justify-between px-5">
         <span className="text-xl leading-none font-medium tracking-extra-tight">Orchestrator</span>
-        <span
+        <RollingBadge
           className={cn(
-            TAG,
-            'text-xs font-medium transition-colors duration-100',
+            'text-xs font-medium',
             isBuilding ? 'bg-[#F99D51]/30 text-[#E86B03]' : 'bg-[#39A57D]/30 text-[#39A57D]'
           )}
-        >
-          {isBuilding ? 'building' : 'done'}
-        </span>
+          words={BUILD_STATUSES}
+          index={isBuilding ? 0 : 1}
+        />
       </div>
       <ul className="mt-3">
         {getStages(build).map((stage, index) => {
@@ -272,7 +399,8 @@ const Orchestrator = ({ build, isBuilding, checkedCount, activeIndex }) => {
           return (
             <li
               className={cn(
-                'flex h-8 items-center gap-x-3 px-5 text-base leading-none tracking-extra-tight transition-colors duration-100',
+                'flex h-8 items-center gap-x-3 px-5 text-base leading-none tracking-extra-tight transition-colors',
+                STAGE_TRANSITION,
                 isActive && 'bg-black-pure/8',
                 isChecked || isActive ? 'text-black-pure' : 'text-black-pure/40'
               )}
@@ -280,12 +408,14 @@ const Orchestrator = ({ build, isBuilding, checkedCount, activeIndex }) => {
             >
               <span
                 className={cn(
-                  'flex size-4 shrink-0 items-center justify-center border transition-colors duration-100',
+                  'flex size-4 shrink-0 items-center justify-center border transition-colors',
+                  STAGE_TRANSITION,
                   isChecked ? 'border-black-pure bg-black-pure' : 'border-black-pure/40',
                   isActive && 'border-black-pure'
                 )}
               >
-                {isChecked && <CheckIcon className="size-3 text-[#E4F1EB]" />}
+                {/* A check draws itself when a build ticks its stage off, not when the scene first shows */}
+                {isChecked && <CheckIcon className="size-3 text-[#E4F1EB]" isDrawn={isBuilding} />}
                 {isActive && <span className="size-1.5 bg-black-pure" />}
               </span>
               {stage}
@@ -312,7 +442,6 @@ const AnimatedFactory = () => {
   const boxRef = useRef(null);
   const [inViewRef, isInView] = useInView({ threshold: 0.2 });
   const [isTabVisible, setIsTabVisible] = useState(true);
-  const rippleRef = useRef(null);
   const tagTextRef = useRef(null);
   const [tagSize, setTagSize] = useState(null);
   const [layout, setLayout] = useState(null);
@@ -354,21 +483,6 @@ const AnimatedFactory = () => {
 
     return () => clearTimeout(timeout);
   }, [isPlaying, cycle, step]);
-
-  useEffect(() => {
-    if (step !== STEP.RELEASE || prefersReducedMotion) return undefined;
-
-    const animation = rippleRef.current.animate(
-      [
-        { transform: 'scale(0.35)', opacity: 0.9 },
-        { transform: 'scale(0.9)', opacity: 0.8, offset: 0.6 },
-        { transform: 'scale(1)', opacity: 0 },
-      ],
-      { duration: RIPPLE_MS, easing: 'cubic-bezier(0.2, 0.6, 0.35, 1)' }
-    );
-
-    return () => animation.cancel();
-  }, [cycle, step, prefersReducedMotion]);
 
   // Reduced motion shows the end of the last cycle: every stage checked, pull request approved.
   const shownCycle = prefersReducedMotion ? CYCLES.length - 1 : cycle;
@@ -492,6 +606,7 @@ const AnimatedFactory = () => {
                   {...getCycle(index).pullRequest}
                   height={stage.pullRequestHeight}
                   isHovered={index === shownCycle && shownStep >= STEP.HOVER}
+                  isPressed={index === shownCycle && isClicking}
                   isApproved={
                     index < shownCycle || (index === shownCycle && shownStep >= STEP.APPROVED)
                   }
@@ -524,69 +639,63 @@ const AnimatedFactory = () => {
             )}
             style={{ transform: `translate(${cursorX}px, ${cursorY}px)` }}
           >
-            {/* The click: a ring that spreads from the tip of the cursor */}
-            <span
-              className="absolute -top-[30px] -left-[30px] size-[60px] rounded-full border-[1.5px] opacity-0"
-              style={{ borderColor: color }}
-              ref={rippleRef}
-            />
-            <div
+            {/* A classic arrow with a tail; its tip is at the origin, and the click
+                squeezes it towards the tip. The name tag stays as it is. */}
+            <svg
               className={cn(
-                'origin-top-left transition-transform',
+                'absolute -top-[1.5px] -left-[1.5px] h-[30px] w-5 transition-transform',
                 isClicking ? PRESS_TRANSITION : UNPRESS_TRANSITION
               )}
-              style={{ transform: `scale(${isClicking ? PRESS_SCALE : 1})` }}
+              style={{
+                transform: `scale(${isClicking ? PRESS_SCALE : 1})`,
+                transformOrigin: '1.5px 1.5px',
+              }}
+              viewBox="0 0 20 30"
+              fill="none"
             >
-              {/* A classic arrow with a tail; its tip is at the origin */}
-              <svg
-                className="absolute -top-[1.5px] -left-[1.5px] h-[30px] w-5"
-                viewBox="0 0 20 30"
-                fill="none"
-              >
-                <path
-                  d="M1.5 1.5v24l6.7-7 4.5 9.9 2.9-1.3-4.2-9.9h7.4L1.5 1.5Z"
-                  className={cn('transition-[fill]', TAG_TRANSITION)}
-                  fill={color}
-                  stroke="#0C0D0D"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span
-                className={cn(
-                  'absolute top-[31px] left-4 flex items-center overflow-hidden leading-none whitespace-nowrap text-[#0C0D0D] ring-[1.5px] ring-[#0C0D0D] transition-[width,height,background-color]',
-                  TAG_TRANSITION
-                )}
-                style={{
-                  backgroundColor: color,
-                  width: tagSize?.width,
-                  height: tagSize?.height,
-                }}
-              >
-                {isReviewing ? (
-                  <span
-                    className="relative flex h-7 shrink-0 items-center px-3 text-sm font-semibold tracking-extra-tight"
-                    ref={tagTextRef}
-                  >
-                    {/* The box keeps the width of the whole word while it is typed; the
+              <path
+                d="M1.5 1.5v24l6.7-7 4.5 9.9 2.9-1.3-4.2-9.9h7.4L1.5 1.5Z"
+                className={cn('transition-[fill]', TAG_TRANSITION)}
+                fill={color}
+                stroke="#0C0D0D"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span
+              className={cn(
+                'absolute top-[31px] left-4 flex items-center overflow-hidden leading-none whitespace-nowrap text-[#0C0D0D] ring-[1.5px] ring-[#0C0D0D] transition-[width,height,background-color]',
+                TAG_TRANSITION
+              )}
+              style={{
+                backgroundColor: color,
+                width: tagSize?.width,
+                height: tagSize?.height,
+              }}
+            >
+              {isReviewing ? (
+                <span
+                  className="relative flex h-7 shrink-0 items-center px-3 text-sm font-semibold tracking-extra-tight"
+                  ref={tagTextRef}
+                >
+                  {/* The box keeps the width of the whole word while it is typed; the
                         caret sits in the padding after it. */}
-                    <span className="invisible">{REVIEW}</span>
-                    <span className="absolute inset-y-0 left-3 flex items-center">
-                      {REVIEW.slice(0, typedCount)}
-                      {hasCaret && <span className="ml-0.5 h-[1.05em] w-px bg-current" />}
-                    </span>
+                  <span className="invisible">{REVIEW}</span>
+                  <span className="absolute inset-y-0 left-3 flex items-center">
+                    {REVIEW.slice(0, typedCount)}
+                    {hasCaret && <span className="ml-0.5 h-[1.05em] w-px bg-current" />}
                   </span>
-                ) : (
-                  <span
-                    className="flex h-7 shrink-0 items-center px-3 text-sm tracking-extra-tight"
-                    ref={tagTextRef}
-                  >
-                    <span className="font-semibold">{engineer}</span>
-                    <span className="font-medium opacity-55">&nbsp;· engineer</span>
-                  </span>
-                )}
-              </span>
-            </div>
+                </span>
+              ) : (
+                <span
+                  className="flex h-7 shrink-0 items-center px-3 text-sm tracking-extra-tight"
+                  ref={tagTextRef}
+                >
+                  <span className="font-semibold">{engineer}</span>
+                  <span className="font-medium opacity-55">&nbsp;· engineer</span>
+                </span>
+              )}
+            </span>
           </div>
         </div>
       )}
