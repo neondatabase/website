@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-10T18:29:12.866Z'
+updatedOn: '2026-12-10T21:56:04.986Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -136,10 +136,13 @@ LinkedIn verification is rolling out gradually, so your organization may not see
 it yet. If you don't see it and need higher limits, [contact Support](/docs/introduction/support).
 </Admonition>
 
-Verified accounts get higher per-minute token limits than unverified accounts.
-If Neon's account check finishes without verifying your account, you may see a
-**Verify with LinkedIn** option on your project's **AI Gateway** page. You need
-to be an organization admin to use it.
+Verified accounts get higher AI Gateway limits than unverified accounts. If
+Neon's account check finishes without verifying your account, your project's
+**AI Gateway** page may show a strip that says how much verifying raises your
+tokens-per-minute limit, your daily spend limit, or both, with a
+**Verify with LinkedIn** button. You need to be an organization admin to use it.
+If you dismissed the strip, select **Raise limits** next to your current limits
+to show it again.
 
 The flow opens LinkedIn in a popup window, so allow popups for the Neon Console
 first.
@@ -169,9 +172,13 @@ select **Verify with LinkedIn** again. If LinkedIn can't verify your account,
 or verification isn't offered in your region or for your account type,
 [contact Support](/docs/introduction/support) to verify another way.
 
+If you can't use LinkedIn, the strip's menu may also offer
+**Request limit increase from support**.
+
 The **Verify with LinkedIn** option doesn't appear when your account is already
-verified, or while Neon's check of your account is still running. On the Free
-plan, Neon checks your account after your first credit purchase.
+verified, while Neon's check of your account is still running, or when verifying
+wouldn't raise any of your limits. On the Free plan, Neon checks your account
+after your first credit purchase.
 
 ## Model access
 
