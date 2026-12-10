@@ -74,7 +74,7 @@ const WeeklyInstalls = ({ rows }) => {
   const active = activeIndex === null ? null : summary.weeks[activeIndex];
 
   return (
-    <div className="flex flex-col gap-2.5 border-t border-gray-new-20 py-4">
+    <div className="flex flex-col gap-2.5 py-4">
       <dt className="flex justify-between gap-4 font-mono text-xs leading-none font-medium tracking-tight text-gray-new-50 uppercase">
         Weekly installs
         <span className="tabular-nums" aria-live="polite">

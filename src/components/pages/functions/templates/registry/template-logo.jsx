@@ -53,6 +53,7 @@ const TILE_SIZES = {
     logo: 'size-6 xl:size-[22px] lg:size-5 sm:size-[19px]',
   },
   sm: { tile: 'size-5', logo: 'size-3' },
+  xs: { tile: 'size-5', logo: 'size-3' },
 };
 
 const TemplateLogoTile = ({ template, loading, size = 'md' }) => {
@@ -108,7 +109,7 @@ TemplateLogoTile.propTypes = {
     provider: PropTypes.string,
   }).isRequired,
   loading: PropTypes.string,
-  size: PropTypes.oneOf(['md', 'sm']),
+  size: PropTypes.oneOf(['md', 'sm', 'xs']),
 };
 
 const FunctionRegistryTemplateLogo = ({ template, eager = false, variant = 'card' }) => {
@@ -118,6 +119,9 @@ const FunctionRegistryTemplateLogo = ({ template, eager = false, variant = 'card
   if (variant === 'tile') return <TemplateLogoTile template={template} loading={loading} />;
   if (variant === 'tile-sm') {
     return <TemplateLogoTile template={template} loading={loading} size="sm" />;
+  }
+  if (variant === 'tile-xs') {
+    return <TemplateLogoTile template={template} loading={loading} size="xs" />;
   }
 
   const sizeClass = isCard ? 'mb-8 size-7' : 'size-8';
@@ -205,7 +209,7 @@ FunctionRegistryTemplateLogo.propTypes = {
     provider: PropTypes.string,
   }).isRequired,
   eager: PropTypes.bool,
-  variant: PropTypes.oneOf(['card', 'title', 'tile', 'tile-sm']),
+  variant: PropTypes.oneOf(['card', 'title', 'tile', 'tile-sm', 'tile-xs']),
 };
 
 export default FunctionRegistryTemplateLogo;
