@@ -47,16 +47,28 @@ Geographic features represent anything in the real world with a location, modele
 - **Entities (vector data):** Discrete objects with defined boundaries, stored as coordinates and shapes using geometry subtypes. A coffee shop is a `POINT`, a road is a `LINESTRING`, a city parcel is a `POLYGON`, and an archipelago is a `MULTIPOLYGON`.
 - **Space (raster data):** Continuous measurements spread across a grid of cells, such as elevation, temperature, or satellite imagery, stored as a `raster` type via the `postgis_raster` extension.
 
-Postgres ships built-in geometric types (`point`, `line`, `box`, `polygon`, `circle`), which can make adding an extension seem redundant at first. However, those native types only handle 2D flat shapes with no concept of Earth's curvature, map projections, or standard GIS formats. Real geospatial workloads use [PostGIS](/docs/extensions/postgis), which implements the Open Geospatial Consortium (OGC) Simple Features specification, adds raster (`postgis_raster`) and 3D (`postgis_sfcgal`) support through companion extensions, and ships hundreds of spatial SQL functions.
+![Vector entities (POINT, LINESTRING, POLYGON, MULTIPOLYGON) next to raster grids for imagery, temperature, and elevation](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/vector-vs-raster-data.png)
+
+Postgres ships built-in geometric types (`point`, `line`, `box`, `polygon`, `circle`), which can make adding an extension seem redundant at first. However, those native types only handle 2D flat shapes with no concept of Earth's curvature, map projections, or standard GIS formats.
+
+![Built-in Postgres point distance returns 0.015 degrees, not miles: no Earth curvature, projections, or GIS formats](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/postgres-native-geometric-types.png)
+
+Real geospatial workloads use [PostGIS](/docs/extensions/postgis), which implements the Open Geospatial Consortium (OGC) Simple Features specification, adds raster (`postgis_raster`) and 3D (`postgis_sfcgal`) support through companion extensions, and ships hundreds of spatial SQL functions.
+
+![PostGIS on top of Postgres, with postgis_raster and postgis_sfcgal as companion extensions](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/postgis-extension-stack.png)
 
 ## Coordinate systems, geometry, and geography
 
 A pair of coordinates does not mean much on its own until you know which map projection and unit of measurement it uses. PostGIS tracks this with a Spatial Reference Identifier (SRID). The most common one is SRID 4326 (WGS 84), the longitude and latitude system used by GPS. Projected coordinate systems, like UTM zones, flatten a region of the Earth onto a plane so distances can be measured directly in meters.
 
+![Inserting a Seattle POINT with SRID 4326, plotted on a WGS 84 longitude and latitude grid](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/srid-4326-wgs84.png)
+
 PostGIS gives you two main vector types:
 
 - **`geometry`:** Treats coordinates as points on a flat 2D plane. Planar math is fast and supports the full catalog of PostGIS functions, so `geometry` is the default choice for regional data in a projected coordinate system or heavy spatial analysis.
 - **`geography`:** Treats coordinates as points on a curved Earth (a spheroid). Distance and area calculations return meters and stay accurate across long distances, at the cost of slower math and a smaller set of supported functions.
+
+![geography measures meters on a curved Earth; geometry does fast planar math on a flat plane](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/geography-vs-geometry.png)
 
 PostGIS follows mathematical (X,Y) axis order, so coordinates are entered as (longitude, latitude), not (latitude, longitude). Swapping those two values is one of the easiest ways to put an address in the wrong hemisphere.
 
