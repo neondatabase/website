@@ -571,7 +571,7 @@ const ArchitectureDiagram = () => {
   // container width and drop the hotspots, which get too small to tap there.
   return (
     <div
-      className="@container md:-mx-8 md:overflow-x-auto md:overscroll-x-contain md:px-8 sm:mx-0 sm:overflow-visible sm:px-0"
+      className="@container md:-mx-5 md:overflow-x-auto md:overscroll-x-contain md:px-5 sm:mx-0 sm:overflow-visible sm:px-0"
       ref={scrollerRef}
     >
       <figure

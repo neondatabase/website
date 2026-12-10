@@ -11,9 +11,18 @@ const TemplatePattern = ({ children, className }) => {
   const updatePosition = (event) => {
     if (event.pointerType === 'touch') return;
 
-    const { left, top } = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--pattern-x', `${event.clientX - left}px`);
-    event.currentTarget.style.setProperty('--pattern-y', `${event.clientY - top}px`);
+    const { currentTarget, clientX, clientY } = event;
+    const { style } = currentTarget;
+    const { left, top } = currentTarget.getBoundingClientRect();
+    style.setProperty('--pattern-x', `${clientX - left}px`);
+    style.setProperty('--pattern-y', `${clientY - top}px`);
+
+    if (
+      !style.getPropertyValue('--pattern-mask-image') &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      style.setProperty('--pattern-mask-image', `url(${dotPattern.src})`);
+    }
   };
 
   return (
@@ -31,7 +40,9 @@ const TemplatePattern = ({ children, className }) => {
         <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_240px_110px_at_var(--pattern-x,70%)_var(--pattern-y,50%),#000_0%,rgb(0_0_0_/_45%)_28%,rgb(0_0_0_/_12%)_65%,transparent_100%)]">
           <div
             className="absolute inset-0 bg-[linear-gradient(105deg,#34d59a_25%,color-mix(in_srgb,#34d59a_35%,#f0dac1)_65%,#db6c3e)] [mask-size:1056px_1056px] [mask-position:right_center] mask-no-repeat"
-            style={{ maskImage: `url(${dotPattern.src})` }}
+            style={{
+              maskImage: 'var(--pattern-mask-image, linear-gradient(transparent, transparent))',
+            }}
           />
         </div>
       </div>
