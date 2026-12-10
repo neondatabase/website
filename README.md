@@ -2,7 +2,7 @@
 
 The source for [neon.com](https://neon.com): marketing pages, documentation, guides, the PostgreSQL tutorial, the blog, and the changelog. Built with Next.js, React, and Tailwind CSS. Content is Markdown and MDX in `content/`.
 
-`AGENTS.md` has the full project reference: tech stack, commands, Git workflow, hooks, frontmatter, and MDX components.
+`AGENTS.md` has the full project reference: tech stack, commands, Git workflow, hooks, frontmatter, and MDX components. To contribute, see `CONTRIBUTING.md`. To keep generated content current or understand a CI check, see [`docs/maintainers/`](./docs/maintainers/README.md).
 
 ## Table of contents
 
