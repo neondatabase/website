@@ -6,7 +6,7 @@ summary: >-
   template.json and registry.json fields, layouts, categories, features, limits, local
   testing with NEON_FUNCTION_REGISTRY_DIR, and the review checklist.
 enableTableOfContents: true
-updatedOn: '2026-12-08T14:47:24.841Z'
+updatedOn: '2026-12-09T10:12:48.817Z'
 ---
 
 The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
@@ -235,7 +235,7 @@ The last command prints a `neon dev --source …` line for each function it crea
 - Every `process.env` read is declared in `environment`, and no secret or default key is hard-coded.
 - There are no network calls at import time and no telemetry the user didn't ask for.
 - The recommended operations are the ones most users want on day one.
-- `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. The `Next:` list from `neon functions new` doesn't cover services, so users rely on the README for them.
+- `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. With Neon CLI 9.14.0 or later, `neon functions new` also declares the services listed in a `neon.ts` that the template ships next to a function module (`<module>.neon.ts`). Users on an older CLI rely on the README for those services.
 
 ## Where the catalog is served
 
