@@ -15,7 +15,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/securing-postgres-against-classical-encryption-attacks/cover.jpg
-  alt: 'A Postgres connection protected by a hybrid post-quantum TLS key exchange'
+  alt: 'Title card: Post-quantum TLS for Postgres, measures to take, and how Neon is secured'
 isFeatured: false
 seo:
   title: 'Post-quantum TLS for Postgres: measures to take - Neon'
