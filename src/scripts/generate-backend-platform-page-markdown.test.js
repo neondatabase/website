@@ -84,6 +84,9 @@ describe('backend platform page Markdown', () => {
     expect(markdown).toContain('| Released |');
     expect(markdown).toContain('Inference draws down your prepaid AI Gateway credits.');
     expect(markdown).toContain('## Compatibility');
+    expect(markdown).toContain('One API key calls models from OpenAI, Anthropic, Google Gemini');
+    expect(markdown).toContain('## Key facts');
+    expect(markdown).toContain('- **Daily spend cap.** $20 per day');
     expect(markdown).toContain('## Built for agents and the developers behind them.');
     expect(markdown).toContain('## Trusted at scale.');
   });
