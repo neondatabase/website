@@ -15,7 +15,7 @@ authors:
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover.png'
   alt: Dark blog cover graphic with the Neon logo and the headline "Build your first software factory on Neon".
-isFeatured: false
+isFeatured: true
 seo:
   title: 'Build your first software factory on Neon - Neon'
   description: >-

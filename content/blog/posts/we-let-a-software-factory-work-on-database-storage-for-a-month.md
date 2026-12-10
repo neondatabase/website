@@ -16,7 +16,7 @@ authors:
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/cover.jpg
   alt: We let a software factory work on database storage for a month
-isFeatured: false
+isFeatured: true
 seo:
   title: We let a software factory work on database storage for a month - Neon
   description: >-
