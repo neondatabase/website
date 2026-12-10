@@ -122,7 +122,7 @@ We still accept TLS 1.2 for older clients, with classical key exchange only. Set
 
 Our endpoint certificates in AWS regions use ECDSA P-384 keys and are issued automatically with short lifetimes. That is a stronger classical algorithm, not a post-quantum one. Post-quantum certificates are not available from public certificate authorities yet, so for certificates our defense is the same one we recommend above: short lifetimes, verify-full and `channel_binding=require` on every client, and the ability to reissue fast.
 
-## Playbook for securing your database connectivity in the event of a weakness in older encryption algorithms
+## Playbook
 
 Here's a set of steps you can plan for regardless of what provider you use:
 
