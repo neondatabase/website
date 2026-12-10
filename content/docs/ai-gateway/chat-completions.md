@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with any model in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-07T14:44:48.785Z'
+updatedOn: '2026-12-07T17:33:31.467Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with every model in the [AI Gateway catalog](/docs/ai-gateway/models). Switch models by changing a single field.
@@ -162,7 +162,7 @@ For a few Claude and Gemini models, `message.content` comes back as an array of 
 
 Gemini models don't support `parallel_tool_calls: false`, and a request that sets it returns `400` with `Unknown name "parallel_tool_calls"`. Leave the field out instead. Gemini makes parallel tool calls by default, so your code needs to handle more than one tool call per turn.
 
-`gemini-4-argon` and `gemini-4-carbon` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work.
+`gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-nano-banana-2-1` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work. `gemini-4-hydrogen` also rejects both, and since this is its only endpoint, it has no way to set them.
 
 See [Models](/docs/ai-gateway/models) for the full list.
 
@@ -175,15 +175,15 @@ There are two separate rate limit tiers:
 
 When the upstream provider rate-limits a request, AI Gateway forwards the relevant headers so your client can back off correctly:
 
-| Header                           | Description                                |
-| -------------------------------- | ------------------------------------------ |
-| `Retry-After`                    | Seconds to wait before retrying (RFC 9110) |
-| `X-Ratelimit-Limit-Requests`     | Request limit                              |
-| `X-Ratelimit-Remaining-Requests` | Remaining requests                         |
-| `X-Ratelimit-Reset-Requests`     | Time until request limit resets            |
-| `X-Ratelimit-Limit-Tokens`       | Token limit                                |
-| `X-Ratelimit-Remaining-Tokens`   | Remaining tokens                           |
-| `X-Ratelimit-Reset-Tokens`       | Time until token limit resets              |
+| Header                           | Description                                  |
+| -------------------------------- | -------------------------------------------- |
+| `Retry-After`                    | Seconds to wait before retrying (RFC 9110)   |
+| `X-Ratelimit-Limit-Requests`     | Upstream provider's request limit            |
+| `X-Ratelimit-Remaining-Requests` | Remaining requests at the upstream provider  |
+| `X-Ratelimit-Reset-Requests`     | Time until the upstream request limit resets |
+| `X-Ratelimit-Limit-Tokens`       | Upstream provider's token limit              |
+| `X-Ratelimit-Remaining-Tokens`   | Remaining tokens at the upstream provider    |
+| `X-Ratelimit-Reset-Tokens`       | Time until the upstream token limit resets   |
 
 ## Error handling
 

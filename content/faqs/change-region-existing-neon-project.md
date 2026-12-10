@@ -3,7 +3,7 @@ title: 'How do I migrate an existing Neon project to a different AWS region?'
 subtitle: 'Create a new project in the target region, copy data over with pg_dump and pg_restore, then cut over.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-08T00:11:49.262Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -28,7 +28,7 @@ From the CLI:
 neon projects create --name myproject-us-east-1 --region-id aws-us-east-1
 ```
 
-If you omit `--region-id`, the CLI defaults to `aws-us-east-2`. The [Regions](/docs/introduction/regions) page lists every region ID, and the [`neon projects create`](/docs/cli/projects#create) reference covers the other flags.
+If you omit `--region-id`, Neon uses its current default region (`aws-us-east-1` as of December 2026). The [Regions](/docs/introduction/regions) page lists every region ID, and the [`neon projects create`](/docs/cli/projects#create) reference covers the other flags.
 
 ### 2. Dump the source database
 

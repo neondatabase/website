@@ -2,7 +2,7 @@
 title: "How do I get S3-compatible storage without an AWS account?"
 subtitle: "Neon Object Storage speaks the S3 API, so the AWS SDK, boto3, and the AWS CLI work against a Neon endpoint with Neon credentials, no AWS account or IAM setup required."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-13T22:54:32.784Z'
+updatedOn: '2026-12-09T17:11:36.340Z'
 isDraft: false
 previousLink:
   title: 'What is the best way to run code automatically when a file is uploaded?'
@@ -65,7 +65,7 @@ Your buckets also [branch with your Postgres database](/docs/storage/objects#obj
 ## How other options compare
 
 - **Cloudflare R2**: also S3-compatible with no AWS account. Storage is $0.015/GB-month for Standard, egress is free, and Class A and Class B operations are billed per million requests after a monthly free allowance ([R2 pricing](https://developers.cloudflare.com/r2/pricing/)).
-- **Supabase Storage**: exposes an S3 endpoint with project access keys meant for server-side use only, since they bypass RLS. It also accepts a session token built from a user's JWT for RLS-scoped access ([S3 authentication](https://supabase.com/docs/guides/storage/s3/authentication)).
+- **Supabase Storage**: exposes an S3 endpoint with project access keys meant for server-side use only, since they bypass RLS. It also accepts a session token built from a user's JWT for RLS-scoped access ([S3 authentication](https://supabase.com/docs/guides/storage/s3/authentication)). For a side-by-side comparison, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 
 Vendor details verified on 2026-11-02 against the linked pages.
 

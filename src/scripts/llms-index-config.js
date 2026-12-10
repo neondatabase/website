@@ -69,6 +69,11 @@ module.exports = {
       url: 'https://neon.com/docs/get-started/backend-overview.md',
     },
     {
+      label:
+        'Build a software factory: coding agents that fix Sentry errors, implement GitHub issues, and review pull requests',
+      url: 'https://neon.com/functions/templates/software-factory.md',
+    },
+    {
       label: 'Choose a connection method (drivers, pooling, serverless)',
       url: 'https://neon.com/docs/connect/choose-connection.md',
     },

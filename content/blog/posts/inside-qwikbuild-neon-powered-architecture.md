@@ -23,7 +23,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Inside QwikBuild: 15,000+ Apps Built Over WhatsApp on Neon'
-  description: 'How QwikBuild, an AI app builder launched on WhatsApp, gives every generated app its own Neon Postgres project, with scale to zero and branching.'
+  description: 'QwikBuild is an AI app builder, first launched on WhatsApp, that provisions one isolated Neon project for every generated app.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -33,6 +33,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+QwikBuild is an AI app builder, first launched on WhatsApp, that provisions one isolated Neon project for every generated app.
+
+- **Use case:** [Agents](/use-cases/ai-agents)
+- **Neon features:** Lakebase Postgres, Neon API, autoscaling, scale to zero, branching
+- **From the story:**
+  - Since it first launched, more than 15,000 creators have already used QwikBuild to build websites and apps for their businesses.
+  - Neon is used to provision one isolated Postgres DB for each app.
+</Admonition>
 
 ![QwikBuild chat: a user requests a salon booking site and the agent sets up a separate Neon-backed database for the app](https://cdn.neonapi.io/public/images/pages/blog/inside-qwikbuild-neon-powered-architecture/neon-15k-apps-2-2-1024x576-847d2d6b.jpg)
 

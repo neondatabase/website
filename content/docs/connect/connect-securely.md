@@ -7,14 +7,15 @@ summary: >-
   along with `channel_binding=require` for SCRAM-SHA-256-PLUS mutual
   authentication against man-in-the-middle attacks. Use this page to configure
   a secure Postgres connection string for psql, psycopg2, JDBC, or any driver
-  that needs an explicit CA root certificate path. OS-specific root certificate
-  locations for Debian/Ubuntu, CentOS, macOS, Windows, and Android are
-  included. Neon uses the ISRG Root X1 certificate from Let's Encrypt.
+  that needs a CA root certificate. With libpq 16 or later, use
+  `sslrootcert=system` to verify against your operating system's trusted
+  roots. OS-specific root certificate locations for Debian/Ubuntu, CentOS,
+  macOS, Windows, and Android are included for older clients and Windows.
 enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/security/secure-connections
-updatedOn: '2026-12-01T22:52:39.214Z'
+updatedOn: '2026-12-09T18:28:49.393Z'
 ---
 
 Neon requires that all connections use SSL/TLS encryption to ensure that data sent over the Internet cannot be viewed or manipulated by third parties. Neon rejects connections that do not use SSL/TLS, behaving in the same way as standalone Postgres with only `hostssl` records in a `pg_hba.conf` configuration file.
@@ -31,13 +32,15 @@ postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=verify-full
 
 Neon supports the following `sslmode` settings, in order of least to most secure.
 
-| sslmode       | Description                                                                                                                                                                                                                                                                       |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `require`     | Encryption is required and the server's SSL/TLS certificate is verified. If verification fails, the connection is refused.                                                                                                                                                        |
-| `verify-ca`   | Encryption is required and the server's SSL/TLS certificate is verified. In addition, the client verifies that the server's certificate has been signed by a trusted certificate authority (CA).                                                                                  |
-| `verify-full` | Encryption is required and the server's SSL/TLS certificate is fully verified, including hostname verification, expiration checks, and revocation checks. In addition, the client verifies that the server's certificate has been signed by a trusted certificate authority (CA). |
+| sslmode       | Description                                                                                                                                                    |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `require`     | Encryption is required. The client doesn't verify the server's certificate, unless a root certificate file is present, in which case it acts like `verify-ca`. |
+| `verify-ca`   | Encryption is required, and the client verifies that the server's certificate is signed by a trusted certificate authority (CA).                               |
+| `verify-full` | Encryption is required, the client verifies that the server's certificate is signed by a trusted CA, and the server's host name must match the certificate.    |
 
 The choice of which mode to use depends on the specific security requirements of the application and the level of risk that you are willing to tolerate. Neon recommends that you always use `verify-full` mode, which ensures the highest level of security and protects against a wide range of attacks including man-in-the-middle attacks. The following sections describe how to configure connections using `verify-full` mode.
+
+`verify-ca` and `verify-full` need a set of trusted root certificates to check the server's certificate against. Use your operating system's trusted roots rather than a specific root certificate file. Neon's server certificates come from a public CA, and the root they chain to can change over time. Your operating system's root store already trusts it.
 
 ## Channel binding for enhanced security
 
@@ -59,13 +62,29 @@ The required configuration for your connection depends on the client you are usi
 
 ## Connect from the psql client
 
-To connect from the `psql` command-line client with `sslmode=verify-full`, provide the path to your system root certificates by setting the `PGSSLROOTCERT` variable to the location of your operating system's root certificates. You can set this environment variable in your shell, typically bash or similar, using the export command. For example, if your root certificate is at `/path/to/root.crt`, you would set the variable like so:
+With `psql` 16 or later, or any client built on libpq 16 or later, add `sslrootcert=system` to your connection string. libpq then verifies the server's certificate against your operating system's trusted roots:
 
-```bash
-export PGSSLROOTCERT="/path/to/your/root.crt"
+```text shouldWrap
+postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=verify-full&sslrootcert=system
 ```
 
-Refer to [Location of system root certificates](#location-of-system-root-certificates) below to find the path to system root certificates for your operating system.
+`sslrootcert=system` turns on `verify-full` by default, and libpq rejects weaker modes such as `require` when you use it. You can also set it for every connection in your shell:
+
+```bash
+export PGSSLROOTCERT=system
+```
+
+With an older libpq, set `PGSSLROOTCERT` to the path of your operating system's root certificate bundle instead:
+
+```bash
+export PGSSLROOTCERT="/etc/ssl/certs/ca-certificates.crt"
+```
+
+Refer to [Location of system root certificates](#location-of-system-root-certificates) below to find the bundle path for your operating system. Run `psql --version` to check your version.
+
+<Admonition type="note" title="Windows">
+`sslrootcert=system` doesn't work with `psql` on Windows. libpq loads the default root store of OpenSSL, which doesn't read the Windows certificate store. Download a root certificate bundle and set `PGSSLROOTCERT` to its path instead, as described for [Windows](#location-of-system-root-certificates) below.
+</Admonition>
 
 ## Connect from other clients
 
@@ -81,11 +100,13 @@ conn = psycopg2.connect(
     host='ep-cool-darkness-123456.us-east-2.aws.neon.tech',
     port='5432',
     sslmode='verify-full',
-    sslrootcert='/path/to/your/root.crt'
+    sslrootcert='system'
 )
 ```
 
-However, if your client application uses a non-standard Postgres client, SSL/TLS may not be enabled by default. In this case, you must manually configure the client to use SSL/TLS and specify an `sslmode` configuration. Refer to the client or the client's driver documentation for how to configure the path to your operating system's root certificates.
+`sslrootcert='system'` needs psycopg2 to be built against libpq 16 or later. With an older libpq, set `sslrootcert` to the path of your operating system's root certificate bundle.
+
+However, if your client application uses a non-standard Postgres client, SSL/TLS may not be enabled by default. In this case, you must manually configure the client to use SSL/TLS and specify an `sslmode` configuration. Refer to the client or the client's driver documentation for how to use your operating system's root certificates.
 
 ## Check that a connection is encrypted
 
@@ -117,7 +138,7 @@ To also verify the certificate and hostname of the server your client connects t
 
 ### Location of system root certificates
 
-Neon uses the public ISRG Root X1 certificate issued by [Let’s Encrypt](https://letsencrypt.org/). You can find the PEM-encoded certificate here: [isrgrootx1.pem](https://letsencrypt.org/certs/isrgrootx1.pem). Typically, you do not need to download this file directly, as it is usually available in a root store on your operating system. A root store is a collection of pre-downloaded root certificates from various Certificate Authorities (CAs). These are highly trusted CAs, and their certificates are typically shipped with operating systems and some applications.
+If your client doesn't support `sslrootcert=system`, point it to your operating system's root store. A root store is a bundle of root certificates from trusted certificate authorities (CAs) that ships with your operating system. It includes the roots that Neon's certificates chain to, so you don't need to download a separate root certificate.
 
 The location of the root store varies by operating system or distribution. Here are some locations where you might find the required root certificates on popular operating systems:
 

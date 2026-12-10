@@ -1,9 +1,9 @@
 ---
 title: "What are the limits and quotas for Neon's Free plan?"
-subtitle: '100 projects, 10 branches each, 100 CU-hours per project, and 1 GB storage per project.'
+subtitle: 'Neon Free gives 100 projects, each with 10 branches, 100 CU-hours, 1 GB storage, and 5 GB egress.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-12-03T15:14:56.207Z'
+updatedOn: '2026-12-07T14:28:44.524Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -51,6 +51,10 @@ None of these limits delete your data. Compute resumes when the next monthly win
 <Admonition type="note" title="Suspended computes and storage">
 A suspended compute uses no CU-hours, but your data stays in storage. On the Free plan, it counts against the 1 GB cap. On paid plans, storage bills at $0.35/GB-month whether the compute is running or not.
 </Admonition>
+
+## Is the Free plan's 5 GB of egress per project or per account?
+
+Per project. Each Free project gets its own 5 GB of public network transfer per month, and there's no account-wide egress total. For example, 10 Free projects can each send 5 GB in the same month, 50 GB in all, without hitting a limit. This differs from Postgres storage, which has both a 1 GB per-project cap and a 20 GB cap across all projects. Egress has only the per-project limit ([plans](/docs/introduction/plans#public-network-transfer)).
 
 ## What happens if a Free plan project goes over 5 GB of egress?
 
