@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-04T18:03:56.506Z'
+updatedOn: '2026-12-08T17:44:08.879Z'
 ---
 
 <InfoBlock>
@@ -30,6 +30,7 @@ updatedOn: '2026-12-04T18:03:56.506Z'
 <DocsList title="Related topics" theme="docs">
 <a href="/docs/guides/neon-managed-vercel-integration">Neon-Managed Integration</a>
 <a href="/docs/guides/vercel-manual">Manual Connections</a>
+<a href="/docs/guides/vercel-oidc">Connect from Vercel with OIDC tokens</a>
 </DocsList>
 </InfoBlock>
 
@@ -71,7 +72,7 @@ Under **Choose Team**, select the Vercel team to install Neon to, then click **C
 Under **Configuration and Plan**, choose a region and set the optional services:
 
 - **Auth** (on by default): provisions [Managed Better Auth](/docs/auth/overview) for your app's users, with profiles synced to Postgres.
-- **Realtime** (off by default): enables [Neon Realtime](/docs/realtime/overview) (beta) on the database's default branch. Preview branches get their own. You can only turn on Realtime when you create a database, not for an existing one.
+- **Realtime** (off by default): enables [Neon Realtime](/docs/realtime/overview) (beta) on the database's default branch. Preview branches get their own. You can only turn on Realtime when you create a database, not for an existing one. Realtime doesn't work yet with [OIDC token authentication](/docs/guides/vercel-oidc).
 
 Auth and Realtime apply only to the database you're creating. Under **Installation Plan**, choose a plan. The plan applies to every database in this installation. Click **Continue**.
 
@@ -111,6 +112,18 @@ To change these settings later, open **Storage → `<your database>` → Project
 
 ---
 
+## OIDC token authentication (beta)
+
+A database you create from the Vercel Marketplace can authenticate with short-lived tokens that Vercel issues, instead of a stored database password. Your app gets a token at runtime and passes it as the Postgres password. Token authentication is in beta: you opt in when you create a database, and it applies to new databases only.
+
+To set it up, see [Connect from Vercel with OIDC tokens](/docs/guides/vercel-oidc).
+
+### Token authentication limitations
+
+Some Neon features and workflows don't work with token authentication yet, including Neon Functions, Neon Realtime, and migrations in the build step. See [Limitations](/docs/guides/vercel-oidc#limitations) before you opt in.
+
+---
+
 ## Enable automated preview branching (recommended)
 
 Preview branching creates an isolated Neon branch (copy-on-write) for each Git branch that gets a Vercel Preview Deployment, so database schema changes can be tested safely. Later preview deployments of the same Git branch reuse that Neon branch, so its data and schema carry over from one deployment to the next.
@@ -141,6 +154,8 @@ Once enabled, the flow looks like this:
 
     This ensures schema changes in your commits are applied to each preview deployment's database branch.
 
+    If your database uses [OIDC token authentication](/docs/guides/vercel-oidc), migration commands that read only `DATABASE_URL` fail in the build step, because the connection string has no password. See [Token authentication limitations](/docs/guides/vercel-oidc#limitations).
+
 <Admonition type="note" title="Preview branches count toward your active compute limit">
 Each preview branch gets its own compute, and every running compute counts toward your [concurrently active compute limit](/docs/reference/glossary#concurrently-active-compute-limit). If many preview deployments run at once, computes beyond the limit stay suspended and connections to them fail. Preview computes [scale to zero](/docs/introduction/scale-to-zero) when idle, and [cleaning up stale preview branches](/docs/guides/vercel-branch-cleanup) keeps the count down. If your team regularly runs into the limit, [contact Support](/docs/introduction/support) to request an increase.
 </Admonition>
@@ -170,6 +185,8 @@ The production branch is independent of the default branch. If you later change 
 The branch you choose can't be a preview branch or have [branch expiration](/docs/guides/branch-expiration) set, and it needs a read-write compute. Branches created before January 14, 2024 aren't listed.
 
 While the integration is connected, the production branch and its read-write compute can't be deleted. To delete that branch, choose a different production branch first.
+
+By default, Vercel connects to your database as the `neondb_owner` role. Don't delete or rename it, or your Vercel deployments can no longer connect. On Vercel-managed projects created on or after October 21, 2026, Neon blocks deleting or renaming `neondb_owner`.
 
 ---
 
@@ -228,11 +245,13 @@ This eliminates the need to manually reconfigure integrations when reorganizing 
 
 This is separate from Neon's [project transfer](/docs/manage/orgs-project-transfer) feature, which doesn't support Vercel-managed organizations as a source or destination.
 
+Transfers of projects whose database uses [OIDC token authentication](/docs/guides/vercel-oidc) haven't been tested during the beta.
+
 ### Move a database to a Neon-managed organization
 
 You can't transfer a project out of a Vercel-managed organization, for example to move billing from Vercel to Neon. Instead, copy your data into a new project in a Neon-managed organization:
 
-1. Get the source connection string. In the Neon Console, open your project in the `Vercel: <team-name>` organization, click **Connect**, and turn off **Connection pooling** to copy the direct connection string. If the integration stored your variables as **Sensitive**, you can't copy them from Vercel.
+1. Get the source connection string. In the Neon Console, open your project in the `Vercel: <team-name>` organization, click **Connect**, and turn off **Connection pooling** to copy the direct connection string. If the integration stored your variables as **Sensitive**, you can't copy them from Vercel. If the database uses [OIDC token authentication](/docs/guides/vercel-oidc), the connection string has no password. [Switch `neondb_owner` to password authentication](/docs/guides/vercel-oidc#switch-back-to-a-password) first, or add a [token](/docs/guides/vercel-oidc#get-a-token-in-scripts-and-ci) as the password.
 2. Switch to (or [create](/docs/manage/orgs-manage#create-an-organization)) a Neon-managed organization, and copy your data with one of these options. The first two are one-time copies, so plan a short write freeze before you cut over.
    - **Import Data Assistant**: For databases under 10 GB. On the **Projects** page, click **Import data**, paste the connection string, and follow the steps. The assistant creates the new project for you. Choose the same Postgres version as your source or newer (new Vercel-managed databases use Postgres 18). If the checks list `plpgsql` as an unsupported extension, continue anyway: it's a false warning for Postgres 18 sources. The data lands on a new root branch named `import`, not the project's default branch, so after the import, [set `import` as the default branch](/docs/manage/branches#set-a-branch-as-default) and [delete](/docs/manage/branches#delete-a-branch) the empty one. See [Import Data Assistant](/docs/import/import-data-assistant).
    - **Dump and restore**: [Create a project](/docs/manage/projects#create-a-project) in the region and Postgres version you want, then copy the data with `pg_dump` and `pg_restore`. Works for any size. See [Migrate data from another Neon project](/docs/import/migrate-from-neon).
@@ -298,18 +317,18 @@ Branches you don't delete are eventually [archived](/docs/guides/branch-archivin
 
 ## Environment variables set by the integration
 
-| Variable                                                                          | Purpose                                                                                                                                     |
-| :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| `DATABASE_URL`                                                                    | Pooled connection string (PgBouncer)                                                                                                        |
-| `DATABASE_URL_UNPOOLED`                                                           | Direct connection string                                                                                                                    |
-| `PGHOST`, `PGHOST_UNPOOLED`, `PGUSER`, `PGDATABASE`, `PGPASSWORD`                 | Raw pieces to build custom strings                                                                                                          |
-| `POSTGRES_*` (legacy)                                                             | Provided for backwards compatibility with Vercel Postgres templates                                                                         |
-| `NEON_PROJECT_ID`                                                                 | ID of the Neon project behind the database                                                                                                  |
-| `NEON_AUTH_BASE_URL`, `VITE_NEON_AUTH_URL`                                        | Managed Better Auth endpoints (when enabled on production branch)                                                                           |
-| `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`                                       | [Neon Realtime](/docs/realtime/overview) endpoint and secret (when Realtime is enabled). Preview deployments get their own branch's values. |
-| `NEON_DATA_API_URL`                                                               | Base URL for the [Data API](/docs/data-api/get-started) (when the Data API is enabled)                                                      |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | [Object Storage](/docs/storage/overview) credentials and endpoint for the AWS SDK (when the branch has a bucket)                            |
-| `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN`                               | [AI Gateway](/docs/ai-gateway/overview) endpoint and credential                                                                             |
+| Variable                                                                          | Purpose                                                                                                                                      |
+| :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                                    | Pooled connection string (PgBouncer)                                                                                                         |
+| `DATABASE_URL_UNPOOLED`                                                           | Direct connection string                                                                                                                     |
+| `PGHOST`, `PGHOST_UNPOOLED`, `PGUSER`, `PGDATABASE`, `PGPASSWORD`                 | Raw pieces to build custom strings. `PGPASSWORD` isn't set with [OIDC token authentication](/docs/guides/vercel-oidc#environment-variables). |
+| `POSTGRES_*` (legacy)                                                             | Provided for backwards compatibility with Vercel Postgres templates                                                                          |
+| `NEON_PROJECT_ID`                                                                 | ID of the Neon project behind the database                                                                                                   |
+| `NEON_AUTH_BASE_URL`, `VITE_NEON_AUTH_URL`                                        | Managed Better Auth endpoints (when enabled on production branch)                                                                            |
+| `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`                                       | [Neon Realtime](/docs/realtime/overview) endpoint and secret (when Realtime is enabled). Preview deployments get their own branch's values.  |
+| `NEON_DATA_API_URL`                                                               | Base URL for the [Data API](/docs/data-api/get-started) (when the Data API is enabled)                                                       |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | [Object Storage](/docs/storage/overview) credentials and endpoint for the AWS SDK (when the branch has a bucket)                             |
+| `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN`                               | [AI Gateway](/docs/ai-gateway/overview) endpoint and credential                                                                              |
 
 ---
 
@@ -320,6 +339,7 @@ Branches you don't delete are eventually [archived](/docs/guides/branch-archivin
 - Cannot install if you currently use Vercel Postgres (deprecated) - contact Vercel about transitioning
 - **Project transfer**: Neon's [project transfer](/docs/manage/orgs-project-transfer) doesn't work into or out of a Vercel-managed organization. To move between Vercel teams, [transfer the Vercel project to another team](#project-transfers-between-teams). To move out of Vercel billing, [migrate to a Neon-managed organization](#move-a-database-to-a-neon-managed-organization).
 - **Postgres version**: You can't choose a Postgres version when you create a database from Vercel. New databases use Neon's default version.
+- **OIDC token authentication (beta)**: Databases that use token authentication have [their own limitations](/docs/guides/vercel-oidc#limitations).
 - **Preview deployment environment variables**: Branch-specific connection variables cannot be accessed or viewed in your Vercel project's environment variable settings (they're injected at deployment time only and not stored to avoid manual cleanup when branches are deleted)
 
 ## Troubleshooting
@@ -348,6 +368,17 @@ Set a **Custom Prefix** for the second database. For example, the prefix `RT` gi
 ### Realtime shows as off in Vercel
 
 The database's **Settings** page in Vercel can show **Realtime** as **False** for a database you created with Realtime on, and turning it on there has no effect. You can only turn on Realtime when you create a database. To check whether it's on, look for the `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` variables in your Vercel project.
+
+### A token-authenticated connection fails
+
+See [Troubleshooting](/docs/guides/vercel-oidc#troubleshooting) in the OIDC token authentication guide.
+
+### Neon rejects a change to `neondb_owner`
+
+On Vercel-managed projects, you may see these errors:
+
+- `The neondb_owner role cannot be renamed in a Vercel integration project.` or `The neondb_owner role cannot be deleted from a Vercel integration project.`: Vercel connects as `neondb_owner`, so Neon blocks renaming or deleting it.
+- `the role uses OIDC token authentication and has no password`: The role uses [token authentication](/docs/guides/vercel-oidc), so there's no password to reveal or reset. Connect with a token, or [switch to password authentication](/docs/guides/vercel-oidc#switch-back-to-a-password).
 
 ### Preview deployments can't connect to the database
 
