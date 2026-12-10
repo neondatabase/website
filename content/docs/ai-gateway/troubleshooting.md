@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-11-30T07:55:33.158Z'
+updatedOn: '2026-12-10T14:09:17.864Z'
 ---
 
 ## Authentication errors
@@ -27,9 +27,9 @@ The credential exists but lacks the `ai_gateway:invoke` scope.
 The gateway couldn't match the credential to the branch in the request hostname. Common causes:
 
 - The credential was issued on a branch that is not an ancestor of the branch in the request hostname.
-- The request host isn't a branch AI Gateway host. For example, it doesn't end with a trusted suffix (`.neon.tech` in production).
+- The branch ID in the request host is mistyped, so it names a branch the credential isn't bound to.
 
-A mistyped host usually returns `404` with an empty body before the request reaches the gateway, so you might see that instead of this error.
+A host that isn't an AI Gateway host at all, for example one that doesn't end in `.neon.tech`, never reaches the gateway. The request fails DNS lookup or returns `404` with an empty body.
 
 **Fix:** Use a credential issued on the current branch or an ancestor branch. See [Authentication](/docs/ai-gateway/authentication#how-branch-binding-works) for how branch lineage works. Use the AI Gateway host from the Neon Console or API. The host format for production is `<branch-id>-api.ai.<cell>.<region>.aws.neon.tech`. Don't construct the host manually.
 
