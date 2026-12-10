@@ -6,10 +6,10 @@ summary: >-
   failures, access denied errors, SDK configuration issues, and S3
   compatibility limitations.
 enableTableOfContents: true
-updatedOn: '2026-10-23T14:02:32.319Z'
+updatedOn: '2026-12-07T15:12:42.513Z'
 ---
 
-Every error described below also appears as a log line in the Console. See [Object storage logs](/docs/storage/logs) for how to view, filter, and search them.
+Most errors described below also appear as log lines in the Console. For S3 API and presigned requests, errors from a wrong or revoked credential, a missing scope, or a credential from a branch that isn't this one or one of its ancestors don't, because Neon rejects those requests before they reach your branch. See [Object storage logs](/docs/storage/logs) for how to view, filter, and search them.
 
 ## Authentication errors
 
