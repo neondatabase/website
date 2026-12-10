@@ -113,14 +113,20 @@ Spatial selectivity estimates are hard for the query planner to get right, which
 
 ### Direct GeoJSON exports with COPY TO ... (FORMAT json)
 
-`COPY TO` now supports `FORMAT json` for newline-delimited JSON and `FORCE_ARRAY` for a single JSON array. Pairing `COPY TO` with `ST_AsGeoJSON(geom)::json` lets you stream GeoJSON or NDJSON straight out of Postgres without wrapper scripts:
+`COPY TO` now supports `FORMAT json` for newline-delimited JSON and `FORCE_ARRAY` for a single JSON array. Pairing `COPY TO` with `ST_AsGeoJSON(geom)::json` lets you stream newline-delimited GeoJSON Features (GeoJSONL) straight out of Postgres without wrapper scripts:
 
 ```sql
 COPY (
-  SELECT id, name, ST_AsGeoJSON(geom)::json AS geometry
+  SELECT
+    'Feature'::text AS type,
+    id,
+    ST_AsGeoJSON(geom)::json AS geometry,
+    json_build_object('name', name) AS properties
   FROM places
-) TO STDOUT (FORMAT json, FORCE_ARRAY);
+) TO STDOUT (FORMAT json);
 ```
+
+Add `FORCE_ARRAY` if your consumer expects a single JSON array of features instead of one feature per line.
 
 ### Maintenance, I/O profiling, and aggregate groundwork
 
