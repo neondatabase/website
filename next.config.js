@@ -3103,6 +3103,16 @@ const defaultConfig = {
           source: '/docs/.well-known/skills/:name/SKILL.md',
           destination: '/docs/ai/skills/:name/SKILL.md',
         },
+        // SKILL.md links its references relatively, so an agent that loaded it
+        // from a .well-known URL requests the references there too.
+        {
+          source: '/docs/.well-known/agent-skills/:name/references/:file',
+          destination: '/docs/ai/skills/:name/references/:file',
+        },
+        {
+          source: '/docs/.well-known/skills/:name/references/:file',
+          destination: '/docs/ai/skills/:name/references/:file',
+        },
         // /docs.md serves the canonical, curated docs index (llms.txt) instead of a
         // generated page-listing. beforeFiles so the [slug] catch-all doesn't intercept it.
         { source: '/docs.md', destination: '/docs/llms.txt' },
@@ -3152,6 +3162,14 @@ const defaultConfig = {
         {
           source: '/.well-known/skills/:name/SKILL.md',
           destination: '/docs/ai/skills/:name/SKILL.md',
+        },
+        {
+          source: '/.well-known/agent-skills/:name/references/:file',
+          destination: '/docs/ai/skills/:name/references/:file',
+        },
+        {
+          source: '/.well-known/skills/:name/references/:file',
+          destination: '/docs/ai/skills/:name/references/:file',
         },
         { source: '/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
         { source: '/docs/changelog/:path*.md', destination: '/md/changelog/:path*.md' },
