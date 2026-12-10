@@ -79,7 +79,7 @@ Unlike the `pg_dump` tool which backups individual databases or objects, the `pg
 Here’s the syntax for `pg_dumpall` command:
 
 ```bash
-pg_dump [connection_option] [option]
+pg_dumpall [connection_option] [option]
 ```
 
 The following table presents some common command\-line options for `pg_dumpall` utility:
@@ -147,7 +147,7 @@ This command will prompt you to enter a password for each database in the Postgr
 To suppress the password prompt, you can use the `-w` option:
 
 ```bash
-pg_dumpall -U postgres > D:\backup\all_databases.sql
+pg_dumpall -U postgres -w > D:\backup\all_databases.sql
 ```
 
 However, you need to use a [password file](postgresql-password-file-pgpass) with the following entry:
@@ -253,7 +253,7 @@ Third, save the script with a `.sh` extension such as `backup.sh`.
 Fourth, make the script executable by executing the following command on your terminal:
 
 ```bash
-chmod +x backup_script.sh
+chmod +x backup.sh
 ```
 
 Fifth, run the script by executing it in your terminal:
