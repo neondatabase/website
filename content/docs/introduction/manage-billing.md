@@ -14,7 +14,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/billing
-updatedOn: '2026-12-10T13:17:38.648Z'
+updatedOn: '2026-12-10T13:22:56.767Z'
 ---
 
 <InfoBlock>
@@ -108,7 +108,7 @@ A Neon invoice includes the charges and the amount due for the billing period. F
 
 ### Pay an invoice
 
-Invoices are charged automatically to your payment method on the first day of the month. The exception is a downgrade to the Free plan, which issues a final invoice right away (see [How to prevent further monthly charges to your account](#how-to-prevent-further-monthly-charges-to-your-account)). If an automatic payment didn't go through, organization admins (or the account owner on a personal account) can pay an outstanding invoice manually at any time.
+Invoices are charged automatically to your payment method on the first day of the month. A downgrade to the Free plan works differently: it issues a final invoice right away (see [How to prevent further monthly charges to your account](#how-to-prevent-further-monthly-charges-to-your-account)). If an automatic payment didn't go through, organization admins (or the account owner on a personal account) can pay an outstanding invoice manually at any time.
 
 To pay an invoice manually:
 
