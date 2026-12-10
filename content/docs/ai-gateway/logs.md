@@ -8,7 +8,7 @@ summary: >-
   in the Neon Console, or with neon logs query --source ai_gateway. Levels come
   from the HTTP status, and requests the client closes early log at ERROR.
 enableTableOfContents: true
-updatedOn: '2026-12-10T18:03:55.265Z'
+updatedOn: '2026-12-10T21:32:24.554Z'
 ---
 
 <Admonition type="note" title="Rolling out">
@@ -29,7 +29,17 @@ Requests the gateway rejects after the credential checks out are logged too, suc
 
 AI Gateway logs live on the branch's [Monitoring page, in the **AI Gateway** tab](/docs/introduction/monitor-logs). Go to **Monitoring** and open the **AI Gateway** tab.
 
-Every line uses the service name `neon-ai-gateway`, so the tab has no service name filter. The scope name is `neon.ai_gateway.<api>`, where `<api>` names the API the request used, for example `neon.ai_gateway.chat_completions` or `neon.ai_gateway.messages`. It's `neon.ai_gateway.unknown` when the gateway couldn't tell which API the request used.
+Every line uses the service name `neon-ai-gateway`, so the tab has no service name filter. The scope name tells you which API the request used:
+
+| Scope name                                | API                                                       |
+| ----------------------------------------- | --------------------------------------------------------- |
+| `neon.ai_gateway.chat_completions`        | [Chat completions](/docs/ai-gateway/chat-completions)     |
+| `neon.ai_gateway.openai_responses`        | [OpenAI Responses](/docs/ai-gateway/openai-responses)     |
+| `neon.ai_gateway.anthropic_messages`      | [Anthropic Messages](/docs/ai-gateway/anthropic-messages) |
+| `neon.ai_gateway.gemini_generate_content` | [Gemini](/docs/ai-gateway/gemini)                         |
+| `neon.ai_gateway.embeddings`              | [Embeddings](/docs/ai-gateway/embeddings)                 |
+| `neon.ai_gateway.systemone`               | [Decisions](/docs/ai-gateway/decisions)                   |
+| `neon.ai_gateway.unknown`                 | The gateway couldn't tell which API the request used      |
 
 ## Log levels
 
