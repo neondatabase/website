@@ -89,10 +89,6 @@ const LINES = [
 
 // The clock ticks often enough for the commands to type one character at a time.
 const TICK_MS = 10;
-const CHAR_MS = 27;
-// How a command paces its typing, as a CSS cubic-bezier: it still takes its length × CHAR_MS
-// in all, and linear types at an even pace.
-const TYPE_EASE = [0.6, -0.01, 0.62, 0.99];
 // How long the logos take to rise, by pair.
 const MOVE_MS = { inner: 450, outer: 550 };
 const END_HOLD_MS = 3000;
@@ -123,42 +119,44 @@ const ARRIVE_SCALE = 1.1;
 const ARRIVE_MS = 400;
 const ARRIVE_STAGGER_MS = 60;
 
+// Commands type a key at a time and unevenly, as by hand: the gaps between keys run through
+// KEY_RHYTHM around KEY_MS, and the first key of a word comes WORD_PAUSE times later.
+const KEY_MS = 40;
+const KEY_RHYTHM = [0.8, 1.2, 0.9, 1.3, 0.7, 1.1, 1, 0.85, 1.15];
+const WORD_PAUSE = 1.8;
+// When each key of a command lands, in ms from the command's start.
+const keyTimes = (text) => {
+  let at = 0;
+  return [...text].map((char, index) => {
+    const gap = KEY_MS * KEY_RHYTHM[index % KEY_RHYTHM.length];
+    at += text[index - 1] === ' ' ? gap * WORD_PAUSE : gap;
+    return Math.round(at);
+  });
+};
+const KEY_TIMES = Object.fromEntries(
+  LINES.filter(({ prompt }) => prompt).map(({ key, text }) => [key, keyTimes(text)])
+);
+const typingMs = (key) => KEY_TIMES[key].at(-1);
+
 // When each step starts, in ms from the start: the logos rise (`move`) and draw their lines
 // (`draw`), MCP appears as the lines come in, then the line to the console runs and the
 // console appears. A step shows on the first tick at or after its time. The answer to a
-// command comes some time after the command starts, once it is typed (its length × CHAR_MS).
+// command comes once the command is typed: `48 rows` a moment later, the error at once.
 const AT = { move: 300 };
 AT.draw = AT.move;
 AT.tag = AT.draw + LINE_MS - TAG_LEAD_MS;
 AT.tail = AT.tag + 280;
 AT.console = AT.tail + 150;
 AT.select = AT.console + 80;
-AT.rows = AT.select + 850;
+AT.rows = AT.select + typingMs('select') + 250;
 AT.drop = AT.rows + 500;
-AT.error = AT.drop + 514;
+AT.error = AT.drop + typingMs('drop');
 // After a hold the picture leaves (`leave`) and the next logos arrive (`arrive`); the run
 // ends as the outer pair is in.
 AT.leave = AT.error + END_HOLD_MS;
 AT.arrive = AT.leave + 300;
 const LINE_AT = { select: AT.select, rows: AT.rows, drop: AT.drop, error: AT.error };
 const DURATION_MS = AT.arrive + ARRIVE_STAGGER_MS + ARRIVE_MS;
-
-// The share of a command typed at a share of its typing time, on TYPE_EASE. The curve's x is
-// found by halving, as browsers do for CSS curves.
-const typedShare = (progress) => {
-  if (progress <= 0) return 0;
-  if (progress >= 1) return 1;
-  const [x1, y1, x2, y2] = TYPE_EASE;
-  const at = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t ** 2 * (1 - t) + t ** 3;
-  let low = 0;
-  let high = 1;
-  for (let step = 0; step < 24; step += 1) {
-    const middle = (low + high) / 2;
-    if (at(middle, x1, x2) < progress) low = middle;
-    else high = middle;
-  }
-  return Math.min(1, Math.max(0, at((low + high) / 2, y1, y2)));
-};
 
 // The lines stop 4px short of the tiles, the tag and the console, as in the design, and
 // are drawn in the direction the requests travel. A logo's line runs down from it, along
@@ -374,9 +372,7 @@ const McpAccess = ({ isActive, onEnded, shouldLoop }) => {
             // under them show at once.
             let shown = 0;
             if (since >= 0) {
-              shown = prompt
-                ? Math.floor(text.length * typedShare(since / (text.length * CHAR_MS)) + 1e-6)
-                : text.length;
+              shown = prompt ? KEY_TIMES[key].filter((at) => at <= since).length : text.length;
             }
             const hasCursor = Boolean(prompt) && since >= 0 && time < LINE_AT[until];
 
