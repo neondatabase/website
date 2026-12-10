@@ -14,7 +14,7 @@ authors:
   - neon-team
 cover:
   image: >-
-    https://cdn.neonapi.io/public/images/pages/blog/securing-postgres-against-classical-encryption-attacks/cover.jpg
+    https://cdn.neonapi.io/public/images/pages/blog/securing-postgres-against-classical-encryption-attacks/title-card.jpg
   alt: 'Title card: Post-quantum TLS for Postgres, measures to take, and how Neon is secured'
 isFeatured: false
 seo:
