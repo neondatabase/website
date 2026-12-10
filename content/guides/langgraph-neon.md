@@ -58,7 +58,7 @@ A few properties of Neon matter for agents that create and use databases:
 
 ## Build a LangGraph agent with Neon
 
-You'll build a LangGraph agent that can inspect and modify a Neon Postgres database using SQL. To power the agent, you'll use the [Neon AI Gateway](/docs/ai-gateway/gemini) to access Google's `gemini-3-8-flash` model, which will reason about the database and generate the SQL statements needed to carry out the requested operations.
+You'll build a LangGraph agent that can inspect and modify a Lakebase Postgres database using SQL. To power the agent, you'll use the [Neon AI Gateway](/docs/ai-gateway/gemini) to access Google's `gemini-3-8-flash` model, which will reason about the database and generate the SQL statements needed to carry out the requested operations.
 
 ### Set up the project
 
@@ -296,7 +296,7 @@ Create a table named users with id, name, and email columns. Add 10 sample recor
 
 [Tool call] execute_sql({'query': 'SELECT id, name, email FROM users ORDER BY id;'})
 
-[Tool result] execute_sql: Query result: [RealDictRow({'id': 1, 'name': 'Alice Smith'}), ...]
+[Tool result] execute_sql: Query result: [RealDictRow({'id': 1, 'name': 'Alice Smith', 'email': 'alice.smith@example.com'}), ...]
 
 [Assistant]
 The `users` table has been created and populated with 10 sample records.
@@ -344,7 +344,7 @@ To go further, look at these LangGraph features:
 
 - [LangGraph GitHub](https://github.com/langchain-ai/langgraph)
 - [LangGraph documentation](https://docs.langchain.com/oss/python/langgraph/overview)
-- [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api#langgraph-glossary)
+- [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 - [Neon documentation](/docs)
 - [Neon AI Gateway](/docs/ai-gateway/overview)
 
