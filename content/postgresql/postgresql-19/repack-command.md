@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 REPACK Command'
 page_title: 'PostgreSQL 19 REPACK Command - Online Table Maintenance'
 page_description: 'Learn how to use PostgreSQL 19 REPACK command to reclaim space and reorder tables, replacing VACUUM FULL and CLUSTER with optional online (CONCURRENTLY) mode.'
 ogImage: ''
-updatedOn: '2026-06-04T14:03:00.799Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 pg_plan_advice'
@@ -221,6 +221,12 @@ REPACK (CONCURRENTLY) large_table USING INDEX large_table_pkey;
 REPACK (CONCURRENTLY) orders_2025_q1;
 REPACK (CONCURRENTLY) orders_2025_q2;
 ```
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={32} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 0:32, the video explains why table bloat builds up, how REPACK replaces VACUUM FULL, CLUSTER, and the pg_repack extension, and what REPACK CONCURRENTLY needs: extra disk space and a primary key or suitable replica identity.
 
 ## Summary
 

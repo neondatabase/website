@@ -18,11 +18,11 @@ cover:
 isFeatured: true
 seo:
   title: 'Neon Docs search is now built on Neon - Neon'
-  description: 'The search on neon.com now runs fully on Neon primitives: Lakebase Search, Neon Functions, Neon AI Gateway and Lakebase Postgres'
+  description: 'Neon Docs search now runs on Lakebase Search, Neon Functions, and AI Gateway. Hybrid and BM25 search put the right page in the top five for 94% of queries.'
   keywords: []
   noindex: false
   ogTitle: 'Neon Docs search is now built on Neon - Neon'
-  ogDescription: 'The search on neon.com now runs fully on Neon primitives: Lakebase Search, Neon Functions, Neon AI Gateway and Lakebase Postgres'
+  ogDescription: 'Neon Docs search now runs on Lakebase Search, Neon Functions, and AI Gateway. Hybrid and BM25 search put the right page in the top five for 94% of queries.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-docs-search-lakebase-search/social.jpg'
 ---
 

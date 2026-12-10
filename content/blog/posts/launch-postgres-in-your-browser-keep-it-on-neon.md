@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/launch-postgres-in-your-browser-keep-it-on-neon/cover.jpg
-  alt: null
+  alt: 'Instagres browser window: Your database is ready, created in 532ms, with a Transfer it to your Neon account button'
 isFeatured: false
 seo:
   title: 'Launch Postgres in Your Browser, Keep It On Neon - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/launch-postgres-in-your-browser-keep-it-on-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/launch-postgres-in-your-browser-keep-it-on-neon/neon-postgres-browser-1024x576-5987384e.jpg)
+![Illustration of instagres.com showing Your database is ready, created in 532ms, and a Transfer it to your Neon account button](https://cdn.neonapi.io/public/images/pages/blog/launch-postgres-in-your-browser-keep-it-on-neon/neon-postgres-browser-1024x576-5987384e.jpg)
 
 <Admonition type="important" title="Instagres is now Claimable Neon">
 Instagres, later Neon Launchpad, has evolved into Claimable Neon. An agent or tool creates a Neon project without an account, uses it right away, and hands the user a claim link to keep it. Claimable projects can also include the Data API and Managed Better Auth. See [Claimable Neon](/claimable-neon) and the [Claimable Neon reference](/docs/reference/claimable-neon) for the current CLI and API.
@@ -49,9 +49,9 @@ Sometimes you need a Postgres database _right now_, and you’d like to have it 
 
 But what happens if after a while, you decide **you’d actually like to keep the database**? Maybe the quick idea you were playing with it’s actually worth keeping and sharing it with a teammate, or you’d like to resume the tutorial where you left it.
 
-This is where some “Postgres in the browser” tools fall short—you cannot keep your DB afterwards. But Instagres has you covered: it doesn’t just offer instant access to a Postgres database, it also gives you the flexibility to transfer your database to a free account in [Neon](https://neon.tech/home) whenever you’re ready to make it persistent:
+This is where some “Postgres in the browser” tools fall short—you cannot keep your DB afterwards. But Instagres has you covered: it doesn’t just offer instant access to a Postgres database, it also gives you the flexibility to transfer your database to a free account in [Neon](https://neon.com/) whenever you’re ready to make it persistent:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/launch-postgres-in-your-browser-keep-it-on-neon/ad4nxepelwey4t8kvirlvrjltnkcosbx-tjtxcn-chk5wlg6mmwklu1wacdghu3gwjk3xunrbztrbpg176iegftuqci-qcmdpzzpphckpbnenbmpdakfqstudsdhyw9rb6z5uvzr0l-0d9ea4f2.png)
+![Instagres page warning the database self-destructs in 1 hour, with the Transfer it to your Neon account button highlighted](https://cdn.neonapi.io/public/images/pages/blog/launch-postgres-in-your-browser-keep-it-on-neon/ad4nxepelwey4t8kvirlvrjltnkcosbx-tjtxcn-chk5wlg6mmwklu1wacdghu3gwjk3xunrbztrbpg176iegftuqci-qcmdpzzpphckpbnenbmpdakfqstudsdhyw9rb6z5uvzr0l-0d9ea4f2.png)
 
 **To claim your database, you only have to click on “Transfer it to your Neon account”**. If you are not a Neon user yet, you’ll be prompted to create an account: it’s **free** and you don’t need a credit card (it truly takes seconds). Once you do this, you’ll be able to access your new database whenever you want.
 
@@ -87,7 +87,7 @@ The project lives in these repos:
 
 ### Instant database creation via Neon
 
-At the heart of Instagres is [Neon](https://neon.tech/home), a serverless Postgres platform that allows databases to be created in under a second. When a user accesses Instagres, either through the browser or the CLI, the tool interacts with [Neon’s API](https://neon.com/docs/reference/api-reference) to spin up a new Postgres database.
+At the heart of Instagres is [Neon](https://neon.com/), a serverless Postgres platform that allows databases to be created in under a second. When a user accesses Instagres, either through the browser or the CLI, the tool interacts with [Neon’s API](https://neon.com/docs/reference/api) to spin up a new Postgres database.
 
 <Admonition type="info" title="FYI">
 Tools like Retool and Replit Agent leverage this instant provisioning speed to quickly create databases for end-users and AI agents. Explore their stories [here](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) and [here](https://neon.com/blog/how-to-add-a-postgres-database-to-your-replit-agent-project).

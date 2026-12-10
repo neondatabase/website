@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-05-06T00:00:00.000Z'
-updatedOn: '2026-11-24T14:47:35.564Z'
+updatedOn: '2026-12-09T15:32:12.269Z'
 ---
 
 <Admonition type="note">
@@ -119,24 +119,24 @@ With up to 1M monthly active users included on paid plans, a growing consumer ap
 
 The longer run time covers AI agents that chain several model calls, and WebSocket or SSE servers that hold connections open ([source](/docs/compute/functions/reference/runtime-limits)). Since a Neon Function runs in the same region as its branch, its queries don't cross regions. Supabase Edge Functions run close to your users instead, and Supabase tells you to treat the database as a remote service when you call it from a function. A function that runs far from your database's region waits on a network round trip for every query.
 
-Supabase includes 2M invocations on paid plans, so short handlers like webhooks can cost less there.
+Supabase includes 2M invocations on paid plans, so short handlers like webhooks can cost less there. For cron jobs, event triggers, branching, and more cost examples, read [Neon Functions vs Supabase Edge Functions](/guides/neon-functions-vs-supabase-edge-functions).
 
 ### Object storage
 
-| Feature                                                             | Neon                                                         | Supabase                                                             |
-| :------------------------------------------------------------------ | :----------------------------------------------------------- | :------------------------------------------------------------------- |
-| **In a branch**<br/>What a new branch's buckets contain             | Every bucket and file from the parent, copied on write       | **No files from your main project**                                  |
-| **S3 API coverage**<br/>Beyond reads, writes, and multipart uploads | CORS rules, bucket and object tags, and browser form uploads | **No CORS rules or tags**                                            |
-| **S3 access keys**<br/>What a server key can reach                  | **Read-only or read-write, limited to one branch**           | Full access to every bucket, bypassing RLS                           |
-| **Included storage**                                                | 5 GB per project on Free                                     | 1 GB per organization on Free, 100 GB per organization on paid plans |
-| **Price**                                                           | $0.023/GB-month on paid plans, with no request charges       | $0.0213/GB-month beyond the included 100 GB                          |
-| **Largest file**                                                    | 5 GiB                                                        | 50 MB on Free, up to 500 GB on paid plans                            |
+| Feature                                                             | Neon                                                   | Supabase                                                             |
+| :------------------------------------------------------------------ | :----------------------------------------------------- | :------------------------------------------------------------------- |
+| **In a branch**<br/>What a new branch's buckets contain             | Every bucket and file from the parent, copied on write | **No files from your main project**                                  |
+| **S3 API coverage**<br/>Beyond reads, writes, and multipart uploads | CORS rules, and bucket and object tags                 | **No CORS rules or tags**                                            |
+| **S3 access keys**<br/>What a server key can reach                  | **Read-only or read-write, limited to one branch**     | Full access to every bucket, bypassing RLS                           |
+| **Included storage**                                                | 5 GB per project on Free                               | 1 GB per organization on Free, 100 GB per organization on paid plans |
+| **Price**                                                           | $0.023/GB-month on paid plans, with no request charges | $0.0213/GB-month beyond the included 100 GB                          |
+| **Largest file**                                                    | 5 GiB                                                  | 50 MB on Free, up to 500 GB on paid plans                            |
 
 Neon Object Storage branches with your database. A new branch starts with every bucket and file from its parent, along with the rows that point at them, and uploads, overwrites, or deletes on that branch never reach production ([source](/docs/storage/buckets#bucket-branching)). A preview can test an upload flow against real files, and an AI agent can clean up files on its own branch without touching production. **A new Supabase branch starts without any files from your main project**, so a preview of a page that shows user uploads has nothing to show until you upload test files.
 
-Neon also covers more of the S3 API. You can set CORS rules so that only your site can upload from the browser, tag buckets and objects, and accept uploads from a browser form with a presigned POST ([source](/docs/storage/s3-compatibility)). Each Neon credential is read-only or read-write and works only on its branch and the branches created from it ([source](/docs/storage/authentication)). A [Function Trigger](/docs/compute/functions/triggers/object-storage) can also run a function whenever a file is uploaded. **Supabase's S3 API doesn't support CORS rules or tags, and its S3 access keys have full access to every bucket and bypass RLS**, so a leaked key exposes every file in the project.
+Neon also covers more of the S3 API. You can set CORS rules so that only your site can upload from the browser, and tag buckets and objects ([source](/docs/storage/s3-compatibility)). Each Neon credential is read-only or read-write and works only on its branch and the branches created from it ([source](/docs/storage/authentication)). A [Function Trigger](/docs/compute/functions/triggers/object-storage) can also run a function whenever a file is uploaded. **Supabase's S3 API doesn't support CORS rules or tags, and its S3 access keys have full access to every bucket and bypass RLS**, so a leaked key exposes every file in the project.
 
-Supabase accepts much larger files on paid plans, up to 500 GB, for raw video or database backups.
+Supabase accepts much larger files on paid plans, up to 500 GB, for raw video or database backups. For CORS, access keys, CDN, and more cost examples, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 
 ### AI (#ai)
 
@@ -152,7 +152,7 @@ AI Gateway routes requests to models from Anthropic, OpenAI, Google, and other p
 
 | Feature                                               | Neon                                                                       | Supabase                                                                                                                                         |
 | :---------------------------------------------------- | :------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Certifications**<br/>Audits and regulations covered | SOC 2 Type 1 and Type 2, SOC 3, ISO 27001, ISO 27701, GDPR, and CCPA       | SOC 2 Type 2, ISO 27001, and GDPR                                                                                                                |
+| **Certifications**<br/>Audits and regulations covered | SOC 2 Type 1 and Type 2, ISO 27001, ISO 27701, GDPR, and CCPA              | SOC 2 Type 2, ISO 27001, and GDPR                                                                                                                |
 | **Plan with compliance reports**                      | Scale, with no monthly minimum                                             | **Team, from $599/month**                                                                                                                        |
 | **HIPAA**                                             | Self-serve on Scale: accept the BAA in the Console, at no extra cost today | **Paid add-on on Team, with no listed price**, after you request a BAA through a form                                                            |
 | **HIPAA project requirements**                        | Turn on HIPAA in the project's settings                                    | **Point-in-time recovery ($100/month per 7 days, with at least a Small compute)**, SSL enforcement, network restrictions, and connection logging |
@@ -172,7 +172,7 @@ On Supabase, **compliance reports start on the Team plan, at least $599 a month*
 | **Free plan**              | 100 projects that scale to zero when idle                                 | 2 active projects that pause after a week of inactivity                                                           |
 | **Projects on paid plans** | 100 on Launch, 1,000 on Scale, with no per-project fee                    | The first is included, then from about $10 a month each                                                           |
 | **Idle compute**           | Not billed, since compute scales to zero                                  | Billed every hour on paid plans                                                                                   |
-| **Egress**                 | 5 GB per project on Free, 500 GB per project on paid plans, then $0.10/GB | Per organization: 5 GB uncached and 5 GB cached on Free, 250 GB of each on paid plans, then $0.09/GB and $0.03/GB |
+| **Egress**                 | 5 GB per project on Free, 500 GB per project on paid plans, then $0.09/GB | Per organization: 5 GB uncached and 5 GB cached on Free, 250 GB of each on paid plans, then $0.09/GB and $0.03/GB |
 
 Neon bills compute in CU-hours (a CU is about 4 GB of RAM), storage in GB-months, and Functions in invocations and Capacity-Hours, with Free plan allowances for each ([source](/docs/introduction/plans)). Supabase charges a subscription that includes quotas, plus each project's instance by the hour, plus any usage beyond the quotas.
 
@@ -305,7 +305,7 @@ It depends on your traffic. Neon bills for the compute you use, scales to zero w
 
 <FaqItem question="Which compliance certifications do Neon and Supabase have?">
 
-Neon has SOC 2 Type 1 and Type 2, SOC 3, ISO 27001, ISO 27701, GDPR, and CCPA, plus self-serve HIPAA, all on the Scale plan with no monthly minimum ([source](/docs/security/compliance)). Supabase has SOC 2 Type 2, ISO 27001, and GDPR, with reports on the Team plan from $599 a month, and HIPAA as a paid add-on.
+Neon has SOC 2 Type 1 and Type 2, ISO 27001, ISO 27701, GDPR, and CCPA, plus self-serve HIPAA, all on the Scale plan with no monthly minimum ([source](/docs/security/compliance)). Supabase has SOC 2 Type 2, ISO 27001, and GDPR, with reports on the Team plan from $599 a month, and HIPAA as a paid add-on.
 
 </FaqItem>
 

@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Monitoring and Operations'
 page_title: 'PostgreSQL 19 Monitoring and Operations Improvements'
 page_description: 'Learn about PostgreSQL 19 monitoring and operational improvements including online data checksums, WAL statistics, vacuum progress tracking, per-process logging, psql enhancements, and 64-bit MultiXactOffset.'
 ogImage: ''
-updatedOn: '2026-06-04T14:03:00.799Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 Schema Management'
@@ -355,6 +355,12 @@ SELECT * FROM orders WHERE status = 'pending' FOR SHARE;
 ```
 
 The upgrade to 64-bit happens automatically when you upgrade to PostgreSQL 19 via `pg_upgrade`. The SLRU files are rewritten during the upgrade process.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={350} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 5:50, the video covers the performance and observability changes: new statistics views for locks, recovery, autovacuum priority, and repack progress, plus new I/O and WAL output in EXPLAIN.
 
 ## Summary
 

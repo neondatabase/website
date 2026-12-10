@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/white-widgets-secret-to-scalable-postgres-neon/cover.jpg
-  alt: null
+  alt: 'Top Secret folder labeled Scalable Postgres with a photo of an elephant clipped to it and the White Widget logo'
 isFeatured: false
 seo:
   title: 'White Widget’s secret to scalable Postgres: Neon - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/white-widgets-secret-to-scalable-postgres-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/white-widgets-secret-to-scalable-postgres-neon/neon-white-widget-1-1024x576-922eaaac.jpg)
+![Folder stamped Top Secret, labeled Scalable Postgres, with an elephant photo and the White Widget logo](https://cdn.neonapi.io/public/images/pages/blog/white-widgets-secret-to-scalable-postgres-neon/neon-white-widget-1-1024x576-922eaaac.jpg)
 
 <blockquote>
 <p>“Neon perfectly meets our needs for a Postgres solution that scales with demand. We can push the boundaries of what’s possible in our projects without compromising efficiency or costs”</p>
@@ -62,7 +62,7 @@ Together with Neon, White Widget considered Amazon Aurora Serverless, which inde
 What first set Neon apart for White Widget was its architecture: by separating storage from compute, Neon facilitates serverless scalability and supports the connection of multiple ephemeral compute endpoints to a single storage entity.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/white-widgets-secret-to-scalable-postgres-neon/screenshot-2024-03-21-at-90553percente2percent80percentafam-1024x455-62a33715.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/white-widgets-secret-to-scalable-postgres-neon/screenshot-2024-03-21-at-90553percente2percent80percentafam-1024x455-62a33715.png" alt="Diagram: Neon read-write and read-only computes sharing one storage layer of Pageserver, Safekeepers and object storage" />
 <figcaption><em>Neon architecture decouples storage and compute in Postgres, introducing a custom storage engine to support a serverless experience.</em></figcaption>
 </figure>
 

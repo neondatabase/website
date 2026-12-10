@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/auth-that-just-works-in-vercel-previews/cover.jpg
-  alt: null
+  alt: 'Green toggle switch labeled Auth in the on position over a blue and green gradient'
 isFeatured: true
 seo:
   title: Auth That Just Works in Vercel Previews - Neon
-  description: Our Vercel integration now automatically provisions auth for every preview
+  description: 'Neon''s Vercel integration now provisions isolated auth for every preview deployment, injecting NEON_AUTH_BASE_URL and adding trusted domains automatically.'
   keywords: []
   noindex: false
   ogTitle: Auth That Just Works in Vercel Previews - Neon
@@ -37,7 +37,7 @@ seo:
 
 **If you’re** [integrating your Vercel preview deployments with Neon](https://neon.com/docs/guides/vercel-overview)**, you’re already getting an isolated Postgres branch per preview. We just extended the same automation to authentication**. When you use Neon through the Vercel integration and enable [Auth](https://neon.com/docs/auth/overview), every Vercel deployment gets its own isolated authentication endpoint, with URLs injected automatically and trusted domains already configured for you. Just check a box, push a branch, and auth works:
 
-<img src="https://cdn.neonapi.io/public/images/pages/blog/auth-that-just-works-in-vercel-previews/image-10-1024x1014-a91e9230.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/auth-that-just-works-in-vercel-previews/image-10-1024x1014-a91e9230.png" alt="Vercel Create Database dialog for Neon with the Auth toggle turned on and the Free installation plan" />
 ## A quick refresher on the Neon &lt;&gt; Vercel integrations
 
 [Neon](https://neon.com/) supports two different ways to integrate with Vercel, depending on how you prefer to manage ownership and billing:
@@ -80,7 +80,7 @@ All authentication data lives directly in your Neon database. Users, sessions, r
 
 ### How it works
 
-<figure className="image-with-link"><a href="https://neon.com/guides/vercel-neon-auth-branching"><img src="https://cdn.neonapi.io/public/images/pages/blog/auth-that-just-works-in-vercel-previews/image-11-1024x640-4535aa05.png" alt="Post image" /></a></figure>
+<figure className="image-with-link"><a href="https://neon.com/guides/vercel-neon-auth-branching"><img src="https://cdn.neonapi.io/public/images/pages/blog/auth-that-just-works-in-vercel-previews/image-11-1024x640-4535aa05.png" alt="Vercel Storage page for the vercel-neon-auth-branching Neon database with the Connect Project button" /></a></figure>
 
 When your Vercel project is connected to Neon with Auth enabled,
 

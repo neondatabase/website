@@ -21,10 +21,8 @@ cover:
   alt: 'Roll Your Own Analytics With Astro, Vercel Edge Functions and Neon'
 isFeatured: false
 seo:
-  title: 'Roll Your Own Analytics With Astro, Vercel Edge Functions and Neon - Neon'
-  description: >-
-    In this post, I’ll explain how you can “roll your own” version of Google
-    Analytics using Astro, Vercel Edge Functions and Neon.
+  title: 'Roll Your Own Analytics: Astro, Vercel Edge Functions, Neon'
+  description: 'Build your own page view analytics with Astro, Vercel Edge Functions, and Neon, capturing the visitor geolocation GA4 dropped and charting it with SQL.'
   keywords: []
   noindex: false
   ogTitle: 'Roll Your Own Analytics With Astro, Vercel Edge Functions and Neon - Neon'
@@ -74,7 +72,7 @@ _This solution isn’t intended to replace Google Analytics but, it is a nice wa
 
 ## Create a Neon serverless Postgres database
 
-To get started, [sign up](https://neon.tech/) to Neon, then follow our [Create your first project guide](https://neon.com/docs/get-started-with-neon/setting-up-a-project). You might also like to look at this guide from our docs: [Query with Neon’s SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor).
+To get started, [sign up](https://neon.com/) to Neon, then follow our [Create your first project guide](https://neon.com/docs/manage/projects#create-a-project). You might also like to look at this guide from our docs: [Query with Neon’s SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor).
 
 Once you have a database set up, save the connection string to your `.env` file and name it, `DATABASE_URL`.
 
@@ -348,6 +346,6 @@ Moreover, should Google remove any further reporting dimensions from GA4, I won�
 
 This data is mine and is securely and reliably stored in a Neon database, ready to be queried however I please, forever more.
 
-If you want to try this out yourself sign up at [neon.tech](https://neon.tech/).
+If you want to try this out yourself sign up at [neon.tech](https://neon.com/).
 
 Thanks for reading.<br />[TTFN](https://en.wikipedia.org/wiki/TTFN).

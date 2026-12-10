@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-11-11T12:31:00.000Z'
+updatedOn: '2026-12-09T09:44:48.772Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -98,7 +98,7 @@ The Data API interacts directly with your Postgres schema. Because the API is ac
 
 In this example, we'll create a `posts` table where users can read published posts and manage their own posts securely. **Choose the approach that matches how you manage your database schema:**
 
-- **SQL**: Write SQL directly in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or manage migrations manually. See our [PostgreSQL RLS tutorial](/postgresql/postgresql-administration/postgresql-row-level-security) for more on RLS fundamentals.
+- **SQL**: Write SQL directly in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or manage migrations manually. See our [PostgreSQL RLS tutorial](/postgresql/administration/row-level-security) for more on RLS fundamentals.
 - **Drizzle (crudPolicy)**: A high-level helper that generates RLS policies in one declaration. Best for simple cases where read and modify permissions follow the same pattern.
 - **Drizzle (pgPolicy)**: Define policies per operation or use a single `FOR ALL` policy. Use this when you need different logic for different operations (for example, time-limited updates, different rules for INSERT vs UPDATE).
 
@@ -411,7 +411,7 @@ The following steps walk through signing up, obtaining a JWT, and querying the D
 Create a test user. The `-c` flag saves the session cookie returned by Managed Better Auth:
 
 ```bash shouldWrap
-curl -X POST 'https://ep-example-auth.neonauth.us-east-1.aws.neon.tech/neondb/auth/sign-up/email' \
+curl -X POST 'https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/sign-up/email' \
   -c cookies.txt \
   -H 'Content-Type: application/json' \
   -H 'Origin: http://localhost:3000' \
@@ -425,7 +425,7 @@ To sign in with an existing user instead, replace `/sign-up/email` with `/sign-i
 Call `get-session` using the saved cookie (`-b`). The `-D -` flag prints response headers to your terminal. Look for the `set-auth-jwt` header and copy its value:
 
 ```bash shouldWrap
-curl 'https://ep-example-auth.neonauth.us-east-1.aws.neon.tech/neondb/auth/get-session' \
+curl 'https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/get-session' \
   -b cookies.txt \
   -H 'Origin: http://localhost:3000' \
   -D - -o /dev/null

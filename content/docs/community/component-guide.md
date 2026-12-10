@@ -8,10 +8,14 @@ summary: >-
   Use this page when choosing between similar components or looking up correct
   prop names and MDX syntax.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:55:57.334Z'
+redirectFrom:
+  - /docs/community/component-architecture
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
 A practical guide for the most commonly used MDX components in Neon documentation. This guide focuses on components you'll use most frequently when writing documentation.
+
+For the prose voice and mechanical rules (sentence-case headings, terminology, no em dashes, and more), see the canonical [Style guide](/docs/community/style-guide). This page covers component syntax only.
 
 <InfoBlock>
 <DocsList title="What you will learn:">
@@ -24,7 +28,6 @@ A practical guide for the most commonly used MDX components in Neon documentatio
 <DocsList title="Related topics" theme="docs">
 <a href="/docs/community/component-specialized">Component Specialized Guide</a>
 <a href="/docs/community/component-icon-guide">Component Icon Guide</a>
-<a href="/docs/community/component-architecture">Component Architecture</a>
 <a href="/docs/community/contribution-guide">Documentation Contribution Guide</a>
 </DocsList>
 </InfoBlock>
@@ -48,8 +51,7 @@ These are the most frequently used components in Neon docs.
 
 Callouts for notes, warnings, and tips. There are six types available: `note` (default), `important`, `tip`, `info`, `warning`, `comingSoon`.
 
-    ```mdx
-
+```mdx
 <Admonition type="warning" title="Important">
   Critical information requiring immediate attention.
 </Admonition>
@@ -396,7 +398,7 @@ Alternative layout using [DetailIconCards icons](/docs/community/component-icon-
 
 ---
 
-> DetailIconCards uses a different [icon system](/docs/community/component-icon-guide#detailiconcards-icons) than [TechCards](/docs/community/component-icon-guide#techcards-icons), which is why different icons are available.\_
+> DetailIconCards uses a different [icon system](/docs/community/component-icon-guide#detailiconcards-icons) than [TechCards](/docs/community/component-icon-guide#techcards-icons), which is why different icons are available.
 
 #### TechCards vs DetailIconCards vs DocsList
 
@@ -732,7 +734,7 @@ Displays a copyable LLM prompt from a file. Use when providing a pre-built promp
 ```mdx
 <CopyPrompt
   src="/prompts/my-prompt.md"
-  displayText="Use this pre-built prompt to get started faster."
+  description="Use this pre-built prompt to get started faster."
   buttonText="Copy prompt"
 />
 ```
@@ -742,7 +744,7 @@ Displays a copyable LLM prompt from a file. Use when providing a pre-built promp
 | Prop          | Type   | Default                                            | Description                                  |
 | ------------- | ------ | -------------------------------------------------- | -------------------------------------------- |
 | `src`         | string | (required)                                         | Path to the prompt file in `public/prompts/` |
-| `displayText` | string | `Use this pre-built prompt to get started faster.` | CTA text shown to the left                   |
+| `description` | string | `Use this pre-built prompt to get started faster.` | CTA text shown to the left                   |
 | `buttonText`  | string | `Copy prompt`                                      | Button label                                 |
 
 ---
@@ -758,8 +760,6 @@ Support widget for getting assistance.
 **Live preview:**
 
 <NeedHelp />
-
----
 
 ---
 
@@ -792,8 +792,6 @@ Status indicator for beta features with custom feature name.
 **Live preview:**
 
 <FeatureBetaProps feature_name="OpenTelemetry integration" />
-
----
 
 ---
 

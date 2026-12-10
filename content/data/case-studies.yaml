@@ -18,6 +18,18 @@
       name: 'AI & Agents'
     - slug: 'platforms'
       name: 'Platforms'
+  evidence:
+    summary: 'Ideavo is a free AI app builder whose agent provisions a Neon database for each generated app through the Neon API, which users can claim later.'
+    useCase: 'agents'
+    date: '2026-11-16'
+    features:
+      - 'postgres'
+      - 'api'
+      - 'claimable'
+    claims:
+      - 'We''ve provisioned thousands of databases and nobody on our team spends time managing them'
+      - 'Each Ideavo project maps to exactly one Neon project, with one region and one default branch.'
+      - 'The connection string stays the same, so the app keeps running against the same database through the transfer'
 
 - id: 'zite'
   title: 'Zite'
@@ -40,7 +52,7 @@
     - slug: 'platforms'
       name: 'Platforms'
   evidence:
-    summary: 'Zite is an AI app builder from the Fillout team that gives every end user their own Neon Postgres database for Zite Database.'
+    summary: 'Zite is an AI app builder from the Fillout team that gives every end user their own Lakebase Postgres database for Zite Database.'
     useCase: 'platforms'
     date: '2026-02-06'
     features:
@@ -163,7 +175,7 @@
     - slug: 'ai'
       name: 'AI & Agents'
   evidence:
-    summary: 'RagRabbit is an open-source RAG search tool that stores embeddings in Neon Postgres with pgvector and deploys on Vercel.'
+    summary: 'RagRabbit is an open-source RAG search tool that stores embeddings in Lakebase Postgres with pgvector and deploys on Vercel.'
     useCase: 'full-stack-apps'
     date: '2025-03-17'
     features:
@@ -259,7 +271,7 @@
     - slug: 'ai'
       name: 'AI & Agents'
   evidence:
-    summary: 'Skydive lets teams build AI coworkers whose agents deploy their own isolated Neon Postgres backends mid-task through the Neon API.'
+    summary: 'Skydive lets teams build AI coworkers whose agents deploy their own isolated Neon backends mid-task through the Neon API.'
     useCase: 'agents'
     date: '2026-09-29'
     features:
@@ -326,7 +338,7 @@
     - slug: 'startups'
       name: 'Startups'
   evidence:
-    summary: 'CommSync gives business owners one inbox for SMS and email, and runs text, vector, and hybrid search on Neon Postgres with Lakebase Search.'
+    summary: 'CommSync gives business owners one inbox for SMS and email, and runs text, vector, and hybrid search on Lakebase Postgres with Lakebase Search.'
     useCase: 'full-stack-apps'
     date: '2026-07-30'
     features:
@@ -385,7 +397,7 @@
     - slug: 'ai'
       name: 'AI & Agents'
   evidence:
-    summary: 'Anything (formerly Create) is an AI app builder that bakes a Neon Postgres database into every generated app and tests schema migrations on branches.'
+    summary: 'Anything (formerly Create) is an AI app builder that bakes a Lakebase Postgres database into every generated app and tests schema migrations on branches.'
     useCase: 'agents'
     date: '2025-02-12'
     features:
@@ -611,7 +623,7 @@
     - slug: 'ai'
       name: 'AI & Agents'
   evidence:
-    summary: 'Riff is a vibe coding tool whose AI agent builds full-stack apps, and every new app gets its own Neon Postgres project and auth.'
+    summary: 'Riff is a vibe coding tool whose AI agent builds full-stack apps, and every new app gets its own Neon project and auth.'
     useCase: 'agents'
     date: '2025-06-19'
     features:
@@ -706,7 +718,7 @@
     - slug: 'ai'
       name: 'AI & Agents'
   evidence:
-    summary: 'Dyad is a local-first, open-source AI app builder whose Portal template uses Neon Postgres, with branches powering database undo and checkpoints.'
+    summary: 'Dyad is a local-first, open-source AI app builder whose Portal template uses Lakebase Postgres, with branches powering database undo and checkpoints.'
     useCase: 'agents'
     date: '2025-08-06'
     features:
@@ -884,7 +896,7 @@
     - slug: 'backend'
       name: 'Backend'
   evidence:
-    summary: 'Daisy is a generative media studio whose main app and mini apps share one Neon database and Neon Auth for a single login.'
+    summary: 'Daisy is a generative media studio whose main app and mini apps share one Neon database and Managed Better Auth for a single login.'
     useCase: 'full-stack-apps'
     date: '2025-11-18'
     features:

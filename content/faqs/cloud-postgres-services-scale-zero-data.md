@@ -2,14 +2,14 @@
 title: "Which cloud Postgres services scale down to zero automatically without losing any data?"
 subtitle: "Lakebase Postgres scales compute to zero after 5 minutes of inactivity. Storage persists, so when the next query arrives the database wakes up with all data intact."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 isDraft: false
 previousLink:
   title: 'Which database services let you instantly clone a production Postgres database so developers can test independently?'
   slug: clone-production-postgres-database-for-testing
 nextLink:
-  title: 'How do I connect my application to my Neon database using the connection string?'
-  slug: connect-application-using-connection-string
+  title: 'What can I do when a Cloudflare D1 database reaches the 10 GB limit?'
+  slug: cloudflare-d1-10-gb-limit
 ---
 
 Lakebase Postgres on Neon scales compute to zero after 5 minutes of inactivity, and your data stays in storage. The next query reactivates the compute within a few hundred milliseconds, with the same data, history, and connection strings. You don't pay for compute while it's suspended; you continue to pay for storage.

@@ -100,7 +100,7 @@ const faqItems = [
     answer: `
       <p>The Free plan is permanent, not a trial, and doesn't require a credit card. Most limits are per project, and none of them delete your data:</p>
       <ul>
-        <li>If a project uses up its 100 CU-hours or 5 GB of network transfer for the month, its compute is suspended until the next billing period</li>
+        <li>If a project uses up its 100 CU-hours or 5 GB of network transfer for the month, its compute is suspended until the next billing period. Your other projects keep running, each with its own 100 CU-hours and 5 GB.</li>
         <li>If a project exceeds 1 GB of Postgres storage, or your projects exceed 20 GB in total, operations that increase storage fail until you free space</li>
         <li>Branch creation fails once a project has 10 branches</li>
       </ul>
@@ -208,8 +208,9 @@ const faqItems = [
       <p>Public network transfer is counted per project, not per account:</p>
       <ul>
         <li>Free plan: 5 GB per project per month, across up to 100 projects</li>
-        <li>Launch and Scale: 500 GB per project per month, then $0.10 per GB</li>
+        <li>Launch and Scale: 500 GB per project per month, then $0.09 per GB</li>
       </ul>
+      <p>There's no account-wide egress total. For example, 10 Free projects can each use 5 GB in the same month, and a project that uses up its 5 GB doesn't affect your other projects.</p>
       <p>Each project's allowance is shared by everything in it: Postgres, Object Storage, and Functions. Eligible startups can apply for up to $100k in credits through the <a href="${LINKS.startups}">Startup Program</a>. <a href="${LINKS.docs}/introduction/network-transfer">Learn how to reduce network transfer.</a></p>
     `,
   },

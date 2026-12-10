@@ -54,7 +54,7 @@ updatedOn: '2026-11-24T11:00:40.269Z'
 
 <a href="/docs/introduction/read-replicas" description="Offload reads to replicas and scale read traffic independently." icon="split-branch">Read replicas</a>
 
-<a href="/docs/introduction/branch-restore" description="Restore your database to any point in time within your history window." icon="todo">Instant restore</a>
+<a href="/docs/postgres/backup-restore/branch-restore" description="Restore your database to any point in time within your history window." icon="todo">Instant restore</a>
 
 <a href="/docs/connect/connection-pooling" description="Handle thousands of concurrent connections without exhausting your database." icon="network">Connection pooling</a>
 

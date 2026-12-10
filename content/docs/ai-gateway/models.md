@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-11-24T01:54:06.575Z'
+updatedOn: '2026-12-08T21:55:38.137Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -35,6 +35,8 @@ const models = Object.values(catalog.neon.models).filter((model) => model.releas
 
 Neon AI Gateway gives you one credential for both open-weight and foundation models. Any account with prepaid credits can use every model in the catalog, on any plan. The [model catalog](/docs/ai-gateway/overview#available-models) is always the source of truth for what you can call today.
 
+To ask for a model that isn't in the catalog, [send feedback](/docs/introduction/feedback) with the model's name, or ask on the [Neon Discord Server](https://neon.com/discord). New models show up in the catalog and in `neon.com/models.json` when they're available.
+
 ## Rate limits
 
 The following limits apply per account. Input and output tokens are limited separately:
@@ -48,9 +50,9 @@ If you hit the limit, you'll receive a `429 Too Many Requests` response with a m
 
 The TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
 
-Both 200,000 TPM limits are soft limits. You can request a higher limit. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console.
+Both 200,000 TPM limits are soft limits. You can request a higher limit. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console.
 
-A separate account-level daily spend cap also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It isn't a fixed published number and can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
+A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day by default and can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
 ## Pricing
 
@@ -64,7 +66,7 @@ See the [model catalog](/docs/ai-gateway/overview#available-models) for per-mode
 
 ### Image output pricing
 
-`gemini-3-pro-image` and `gemini-3-1-flash-image` bill each generated image as image output tokens, at a separate rate: the **Image output /M** price in the model catalog, also published as `cost.output_image` in [`/models.json`](https://neon.com/models.json). The prompt bills at the input rate, and text output, including thinking, at the output rate.
+`gemini-3-pro-image`, `gemini-3-1-flash-image`, and `gemini-nano-banana-2-1` bill each generated image as image output tokens, at a separate rate: the **Image output /M** price in the model catalog, also published as `cost.output_image` in [`/models.json`](https://neon.com/models.json). The prompt bills at the input rate, and text output, including thinking, at the output rate.
 
 The number of image tokens depends on the image size. Set it with `imageConfig.imageSize` on the [Gemini endpoint](/docs/ai-gateway/gemini). Requests that don't set it, including every chat completions request, generate a `1K` image.
 
@@ -77,10 +79,13 @@ The number of image tokens depends on the image size. Set it with `imageConfig.i
 | `gemini-3-pro-image`     | $120            | `1K` (default) | 1,120        | $0.134         |
 |                          |                 | `2K`           | 1,120        | $0.134         |
 |                          |                 | `4K`           | 2,000        | $0.24          |
+| `gemini-nano-banana-2-1` | $30             | `1K` (default) | 1,120        | $0.034         |
+|                          |                 | `2K`           | 1,680        | $0.05          |
+|                          |                 | `4K`           | 3,780        | $0.113         |
 
-Cost per image is image tokens times the image output rate, rounded to a tenth of a cent, and leaves out prompt and thinking tokens. Every response reports the tokens it used: `usage.image_output_tokens` on chat completions, and the `IMAGE` entry of `usageMetadata.candidatesTokensDetails` on the Gemini endpoint. `gemini-3-pro-image` also returns draft images while it thinks, marked `thought: true` on the Gemini endpoint. Usage counts only the final image.
+Cost per image is image tokens times the image output rate, rounded to a tenth of a cent, and leaves out prompt and thinking tokens. Every response reports the tokens it used: `usage.image_output_tokens` on chat completions, and the `IMAGE` entry of `usageMetadata.candidatesTokensDetails` on the Gemini endpoint. `gemini-3-pro-image` and `gemini-nano-banana-2-1` also return draft images while they think, marked `thought: true` on the Gemini endpoint. Usage counts only the final image.
 
-Independent of billing, Neon enforces an account-level daily spend cap on AI Gateway usage, separate from the per-minute rate limits above. If your account exceeds it, every AI Gateway endpoint returns `429 Too Many Requests` with error code `REQUEST_LIMIT_EXCEEDED` until the cap resets or the block is lifted. The cap is $20 per day by default, but it may vary by account. To have it raised, [contact Support](/docs/introduction/support). See [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit this.
+Independent of billing, Neon enforces an account-level daily spend limit on AI Gateway usage, separate from the per-minute rate limits above. If your account exceeds it, every AI Gateway endpoint returns `429 Too Many Requests` with error code `REQUEST_LIMIT_EXCEEDED` until the cap resets or the block is lifted. The cap is $20 per day by default, but it may vary by account. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console. See [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit this.
 
 ## Which endpoint to use
 
@@ -94,6 +99,7 @@ All paths below are appended to your branch's bare AI Gateway host (`NEON_AI_GAT
 | OpenAI (`gpt-5-3-codex`, `gpt-5-5-pro`) | `/openai/v1/responses`   | These models require the Responses API and don't work with chat/completions                                    |
 | Anthropic Claude                        | `/v1/chat/completions`   | Use `/anthropic/v1/messages` with the Anthropic SDK for extended thinking and prompt caching                   |
 | Google Gemini                           | `/v1/chat/completions`   | Use `/gemini/v1beta/models/{model}:generateContent` with the google-genai SDK and set `apiVersion` to `v1beta` |
+| Google Gemini 4 Hydrogen                | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
 | Google Gemma 3 12B                      | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
 | Meta, Zhipu AI, Moonshot AI             | `/v1/chat/completions`   | Chat completions only                                                                                          |
 | Alibaba (chat models)                   | `/v1/chat/completions`   | Chat completions only                                                                                          |
@@ -104,7 +110,7 @@ All paths below are appended to your branch's bare AI Gateway host (`NEON_AI_GAT
 On `/v1/chat/completions`, `message.content` is a plain string for most models. For the models below, the gateway returns an array of typed content blocks instead. This is a known gateway issue that we're fixing.
 
 - `gemini-3-7-flash`, `gemini-3-8-flash`, `gemini-4-argon`, and `gemini-4-carbon` return an array on every non-streaming response, even for a trivial prompt. Their streamed `delta.content` values are strings, with `null` on the final chunk.
-- `gemini-3-pro-image` and `gemini-3-1-flash-image` return an array on every non-streaming response, and some streamed `delta.content` values are arrays too. When the model generates an image, the array includes an `image_url` block with the image as a base64 `data:image/png` URL.
+- `gemini-3-pro-image`, `gemini-3-1-flash-image`, and `gemini-nano-banana-2-1` return an array on every non-streaming response, and some streamed `delta.content` values are arrays too. When the model generates an image, the array includes an `image_url` block with the image as a base64 `data:image/png` URL.
 - `claude-opus-5-5`, `claude-haiku-5-5`, `claude-fable-5-1`, and `claude-fable-5-2` return an array whenever the model reasons and a string when it doesn't. They decide on their own when to reason, so even a trivial prompt can return an array. When they reason while streaming, some `delta.content` values are arrays too. A low `max_tokens` value can cut a response off before the `text` block appears, leaving only a `reasoning` block.
 
 The arrays have these shapes:

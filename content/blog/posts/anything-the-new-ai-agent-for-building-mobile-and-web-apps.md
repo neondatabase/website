@@ -18,24 +18,20 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/cover.jpg
-  alt: null
+  alt: 'Anything prompt box asking for a landing page for a B2B SaaS product, with code and a web page preview behind it'
 isFeatured: false
 seo:
-  title: 'Anything: The New AI Agent for Building Mobile and Web Apps - Neon'
-  description: >-
-    Powered by Neon, Anything turns prompts into full-stack apps with backend,
-    auth, and database built in.
+  title: 'Anything: The New AI Agent for Building Mobile and Web Apps'
+  description: 'Anything, formerly Create.xyz, turns one prompt into full-stack iOS, Android, and web apps, with Neon providing the Postgres backend, auth, and storage.'
   keywords: []
   noindex: false
   ogTitle: 'Anything: The New AI Agent for Building Mobile and Web Apps - Neon'
-  ogDescription: >-
-    Powered by Neon, Anything turns prompts into full-stack apps with backend,
-    auth, and database built in.
+  ogDescription: 'Anything, formerly Create.xyz, turns one prompt into full-stack iOS, Android, and web apps, with Neon providing the Postgres backend, auth, and storage.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/neon-anything-1024x576-90c4dd21.jpg)
+![Anything app builder prompt for a B2B SaaS landing page, with generated code and a page preview behind it](https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/neon-anything-1024x576-90c4dd21.jpg)
 
 [The former Create.xyz](https://neon.com/blog/from-idea-to-full-stack-app-in-one-conversation-with-create) has now relaunched as [Anything](https://createanything.com), a new platform agent that builds and ships full-stack applications from a single prompt with support for mobile and web, production-ready designs, and built-in infrastructure, with Neon powering the backend with serverless Postgres, built-in auth, and seamless developer workflows.
 
@@ -55,7 +51,7 @@ The team behind Anything rebuilt the agent experience from the ground up with a 
 
 ### Mobile + web app support
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/ad4nxfed-cxxpxjtyvjs0cwp8bognhjoxzmknlqwi59vin-mvez5yvig1gpklsnq4hdzu61v58udwfig0cpajryp8q5wr8yqmiqglzg22evrdtfyzxtvnytesiva3vb7dpk9e6euzw-ecc3c337.png)
+![Anything building a mobile job hunting app from a prompt, with a phone preview and a QR code to test on Expo Go](https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/ad4nxfed-cxxpxjtyvjs0cwp8bognhjoxzmknlqwi59vin-mvez5yvig1gpklsnq4hdzu61v58udwfig0cpajryp8q5wr8yqmiqglzg22evrdtfyzxtvnytesiva3vb7dpk9e6euzw-ecc3c337.png)
 
 Anything now creates production-ready apps for iOS, Android, and the web from a single prompt. You can:
 
@@ -65,7 +61,7 @@ Anything now creates production-ready apps for iOS, Android, and the web from a 
 
 ### All-in-one infrastructure (no setup needed)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/ad4nxeqi49ve1enmvlequ7kjjv8bmqt331cpjkjq2sq5rwcmcnnuwcnor2h92g3bnaentxuclpadayepw6wwg748nbkmmbvcftheb-u5jakxynpft31ls7ad3gby-v1id24o6fjeghg-3dd9b210.png)
+![Anything generating a personal income tracker dashboard with charts, a database and backend API routes from one prompt](https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/ad4nxeqi49ve1enmvlequ7kjjv8bmqt331cpjkjq2sq5rwcmcnnuwcnor2h92g3bnaentxuclpadayepw6wwg748nbkmmbvcftheb-u5jakxynpft31ls7ad3gby-v1id24o6fjeghg-3dd9b210.png)
 
 Anything builds everything your app requires to go live. Everything is wired together automatically, so you can focus on building vs stitching services together.
 
@@ -92,7 +88,7 @@ The new version of the agent It’s designed to help you ship faster, without ge
 
 ### Beautiful, custom designs
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/ad4nxfrj1zvk2qi7lbeom6lpfkvgcwqbsups5gfsevmjyus8qsuixp3hte2dawfyq5-uhaqxigb3w1c6sifzo0k2gp71n4p4dsxcd19cntoa820nvcojwdjmkprgehopsvjm9liftq-6e2fb873.png)
+![Anything generating a luxury apartment landing page titled Luxury Redefined, with an AI-generated interior image](https://cdn.neonapi.io/public/images/pages/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps/ad4nxfrj1zvk2qi7lbeom6lpfkvgcwqbsups5gfsevmjyus8qsuixp3hte2dawfyq5-uhaqxigb3w1c6sifzo0k2gp71n4p4dsxcd19cntoa820nvcojwdjmkprgehopsvjm9liftq-6e2fb873.png)
 
 The team at Anything has put extra effort to build an agent that creates designs that feel human-made. It’s trained on thousands of real-world examples and tailors UIs to your prompt yo output clean, elegant layouts.
 

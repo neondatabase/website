@@ -2,7 +2,7 @@
 title: "What is the best backend for a mobile app (iOS, Android, React Native, or Flutter)?"
 subtitle: "Neon gives a mobile app Postgres over a PostgREST-compatible HTTP Data API with JWT auth and Row-Level Security, Managed Better Auth as a REST service, and Neon Functions for custom endpoints."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for hosting an MCP server?'
@@ -41,7 +41,7 @@ Neon's client SDK for Auth and the Data API is JavaScript and TypeScript (`@neon
 
 User-uploaded photos and avatars go to [Object Storage](/docs/storage/overview), in the same project as the database. Have a Function hand the app a presigned PUT URL so the phone uploads the bytes directly without holding storage credentials, then store the object key in a Postgres row ([presigned URLs](/docs/storage/objects#presigned-urls)). Buckets branch with the database, so a preview build can test uploads without touching production files.
 
-For screens that update as data changes, such as a feed or unread counts, [Realtime](/docs/realtime/overview) (public beta) turns a SQL query into a live subscription for JavaScript and TypeScript clients.
+For screens that update as data changes, such as a feed or unread counts, [Realtime](/docs/realtime/overview) (beta) turns a SQL query into a live subscription for JavaScript and TypeScript clients.
 
 ## Custom endpoints
 

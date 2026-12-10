@@ -6,7 +6,7 @@ summary: >-
   functions automatically. Set your own variables with --env at deploy time or
   in neon.ts, and pull branch variables locally with neon env pull.
 enableTableOfContents: true
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2026-12-05T08:23:05.372Z'
 ---
 
 ## Neon-injected variables
@@ -14,6 +14,8 @@ updatedOn: '2026-11-09T23:20:10.000Z'
 Neon injects connection strings, credentials, and service URLs automatically at runtime. You don't declare these in `neon.ts` or pass them at deploy time. They're resolved from the branch the function is deployed to. This is why a function doesn't configure Postgres, the AI Gateway, or Object Storage itself: enable the service, and its credentials are there in `process.env`.
 
 Each variable is present only when its service is enabled on the branch. `DATABASE_URL` and `DATABASE_URL_UNPOOLED`, for example, are undefined on a functions-only branch with no Postgres database.
+
+The injected `DATABASE_URL` and `DATABASE_URL_UNPOOLED` connect to the `neondb` database as `neondb_owner`, the role created with the project. Creating other roles, with SQL or with the Console, CLI, or API, doesn't change that. To connect as a restricted role instead, set `DATABASE_URL` to that role's connection string with `--env` (see [At deploy time](#at-deploy-time)).
 
 | Variable                                     | Service             | Description                                                                                                              |
 | -------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------ |

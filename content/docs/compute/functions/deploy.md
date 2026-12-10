@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-11-09T15:31:27.000Z'
+updatedOn: '2026-11-29T10:08:24.860Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -29,7 +29,7 @@ neon deploy
 | `--allow-protected` | `false`                   | Apply to a branch marked protected on Neon without asking                                            |
 | `--yes`, `-y`       | `false`                   | Answer yes to both confirmations: `--update-existing` and `--allow-protected`                        |
 
-In a terminal, `neon deploy` asks before it overrides branch settings or applies to a protected branch. In CI, or anywhere without a terminal, it stops and names the flag to pass instead. `neon deploy` is an alias for `neon config apply`. To preview what a deploy would change without applying it, run `neon config plan`.
+In a terminal, `neon deploy` asks before it overrides branch settings or applies to a protected branch. In CI, or anywhere without a terminal, it stops and names the flag to pass instead. `neon deploy` waits for each function's build to finish before it returns; pass `--no-wait` to return once each deployment is accepted. `neon deploy` is an alias for `neon config apply`. To preview what a deploy would change without applying it, run `neon config plan`.
 
 You can declare scheduled [Function Triggers](/docs/compute/functions/triggers/schedule) and [custom domains](/docs/compute/functions/custom-domains) in the same `neon.ts` config, so they deploy alongside the function.
 
@@ -182,6 +182,8 @@ The slug is assigned at first deploy: either the key in `neon.ts` or the positio
 | `building`  | Source is being compiled and bundled    |
 | `completed` | Function is live and accepting requests |
 | `failed`    | Build or deployment error               |
+
+When you redeploy a function, the previous version can keep answering some requests for up to about a minute after the new deployment reaches `completed`. During that window, requests can reach either version. If a change has to take effect at a known time, such as rotating a secret the function checks, wait a minute after the deploy before you rely on it.
 
 ## Manage functions
 

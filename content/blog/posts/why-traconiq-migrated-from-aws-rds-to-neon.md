@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-traconiq-migrated-from-aws-rds-to-neon/cover.jpg
-  alt: null
+  alt: 'Silver AWS coin surrounded by orange rings and falling coins, illustrating rising RDS costs'
 isFeatured: true
 seo:
-  title: Why traconiq Migrated Their Multi-TB Telemetry Dataset to Neon - Neon
+  title: Why traconiq Moved Their Multi-TB Telemetry Dataset to Neon
   description: >-
     As AWS RDS costs grew, traconiq migrated to Neon to scale efficiently,
     taking advantage of branching and autoscaling.
@@ -69,16 +69,16 @@ For databases of this size, full backups and restores aren’t practical. That l
 
 ## Moving to Neon
 
-[Neon](https://neon.tech/home) is a fully managed Postgres platform with a modern architecture built to solve the scaling and cost issues teams often encounter with Amazon RDS.
+[Neon](https://neon.com/) is a fully managed Postgres platform with a modern architecture built to solve the scaling and cost issues teams often encounter with Amazon RDS.
 
 It [separates storage and compute](https://neon.com/docs/introduction/serverless), allowing developers to create [branches](https://neon.com/docs/introduction/branching) – copy-on-write clones of a database that don’t duplicate storage and can be created or reset in seconds. Each branch has its own compute layer, which can be autoscaled independently based on workload.
 
 This design lets you:
 
-- [Replace heavyweight environments with lightweight branches](https://neon.tech/use-cases/dev-test)
-- [Autoscale compute instead of provisioning for peak usage](https://neon.tech/use-cases/serverless-apps)
+- [Replace heavyweight environments with lightweight branches](https://neon.com/use-cases/dev-test)
+- [Autoscale compute instead of provisioning for peak usage](https://neon.com/use-cases/bursty-workloads)
 - Pay for actual usage, not for pre-allocated capacity
-- [Restore instantly from any point](https://neon.com/docs/introduction/branch-restore#how-instant-restore-works) using branches as the underlying primitive
+- [Restore instantly from any point](https://neon.com/docs/postgres/backup-restore/branch-restore#how-instant-restore-works) using branches as the underlying primitive
 
 For traconiq, adopting Neon meant a complete makeover for their infrastructure:
 

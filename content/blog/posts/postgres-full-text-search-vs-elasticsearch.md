@@ -17,12 +17,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-full-text-search-vs-elasticsearch/cover.jpg
-  alt: null
+  alt: 'Comparison table of Postgres vs Elasticsearch vs pg_search features with a metal balance scale'
 isFeatured: false
 seo:
-  title: >-
-    Comparing Native Postgres, ElasticSearch, and pg_search for Full-Text Search
-    - Neon
+  title: 'Full-Text Search: Postgres vs ElasticSearch vs pg_search'
   description: >-
     Do you need to reach for ElasticSearch for full-text search, or can you
     double down on Postgres? We explore your options in this blog post.
@@ -38,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-full-text-search-vs-elasticsearch/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-full-text-search-vs-elasticsearch/neon-comparing-postgres-1-1024x576-59cb3f11.jpg)
+![Table comparing PostgreSQL, Elasticsearch and pg_search on BM25 ranking, text processing and indexing, with a balance scale](https://cdn.neonapi.io/public/images/pages/blog/postgres-full-text-search-vs-elasticsearch/neon-comparing-postgres-1-1024x576-59cb3f11.jpg)
 
 Implementing text search in Postgres is trivial. You can do it as simply as this:
 

@@ -8,7 +8,7 @@ summary: >-
   no flags for an interactive walkthrough, or pass `--agent` and `-y` to pick
   the agents and skip the prompts.
 enableTableOfContents: true
-updatedOn: '2026-11-09T17:20:34.296Z'
+updatedOn: '2026-12-08T05:30:18.610Z'
 ---
 
 The `plugins` command installs the `neon-postgres` plugin into coding agents that support plugin marketplaces, so tools like Claude Code, Cursor, and Codex know how to work with Neon. The plugin bundles [Neon's agent skills](/docs/ai/agent-skills) and the [Neon MCP Server](/docs/ai/neon-mcp-server) in one package.
@@ -25,7 +25,7 @@ With no flags it runs an interactive walkthrough: pick the agents, then confirm.
 Use [`neon plugins`](/docs/cli/plugins) for agents that support plugin marketplaces, where the plugin bundles skills and MCP in one. For the full setup, use [`neon init`](/docs/cli/init); for skills or the MCP server on their own, use [`neon skills`](/docs/cli/skills) or [`neon mcp`](/docs/cli/mcp).
 </Callout>
 
-`plugins` runs via `npx`, so it needs Node.js; without it the command stops with a message to install Node.js and retry.
+`plugins` runs via `npx`, so it needs Node.js; without it the command stops with a message to install Node.js and retry. The plugins CLI clones the plugin with Git, so the command also needs Git; without it the command stops before installing and says to install Git.
 
 ## Usage
 

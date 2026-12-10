@@ -11,7 +11,7 @@ summary: >-
   connection string stable, or when you need temporary preview branches from any
   saved version. Snapshot limits and storage pricing vary by plan.
 enableTableOfContents: true
-updatedOn: '2026-11-10T14:15:46.000Z'
+updatedOn: '2026-12-05T13:57:28.399Z'
 ---
 
 <Admonition type="note">
@@ -27,7 +27,7 @@ This guide describes how you can implement database versioning for AI agent and 
 > **Terminology note:** This guide uses "versions" to describe saved database states from the user's perspective, and "snapshots" when referring to Neon's technical implementation. You may also see these called "checkpoints" or "edits" in some AI agent contexts.
 
 <Admonition type="tip" title="Synopsis">
-Use the project's root branch for production, whose database connection string stays the same when a snapshot restore is finalized. Create snapshots to save database versions. For rollbacks, restore snapshots with `finalize_restore: true` and `target_branch_id` set to your root branch ID, then poll operations until complete before connecting. For previews, use `finalize_restore: false` to create temporary branches with their own database connection strings.
+Use the project's root branch for production, whose database hostname stays the same when a snapshot restore is finalized. If the branch is protected, role passwords change, so fetch the connection string again after a restore. Create snapshots to save database versions. For rollbacks, restore snapshots with `finalize_restore: true` and `target_branch_id` set to your root branch ID, then poll operations until complete before connecting. For previews, use `finalize_restore: false` to create temporary branches with their own database connection strings.
 </Admonition>
 
 ## Why use snapshots for versioning
@@ -156,6 +156,10 @@ Understanding the restore mechanism explains why the connection string remains s
 
 <Admonition type="info" title="Branch ID changes after restore">
 The connection string remains stable, but the branch ID changes with every `finalize_restore: true` operation. If you store the branch ID for use in subsequent API calls (for example, to create the next snapshot), you must retrieve and store the new branch ID after the restore operation completes.
+</Admonition>
+
+<Admonition type="warning" title="Protected branches get new role passwords">
+If the branch you restore to is a [protected branch](/docs/guides/protected-branches), the new branch is created from a protected branch, so every Postgres role on it gets a new password, including the owner. The hostname stays the same, but connection strings that include the old password stop working. After the restore completes, get the new connection string, for example with `neon connection-string <branch-name>`, and update it wherever your app stores it. Restores to an unprotected branch keep role passwords.
 </Admonition>
 
 #### Rollback workflow

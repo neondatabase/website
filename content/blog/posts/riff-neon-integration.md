@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/databutton-neon-integration/cover.jpg
-  alt: null
+  alt: 'Databutton agent chat requesting an OpenAI API key, with a Neon logo shield in front'
 isFeatured: true
 seo:
-  title: >-
-    Riff Just Made Their Agent Smarter, with Postgres and Auth Built In -
-    Neon
+  title: Riff's Agent Gets Smarter with Postgres and Auth Built In
   description: >-
     Riff is a vibe coding platform that helps you deploy full-stack apps
     with zero code. Now with Postgres and Auth powered by Neon.
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/databutton-neon-integration/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/databutton-neon-integration/neon-databutton-1024x576-52821599.jpg)
+![Databutton agent chat prompting the user for an OpenAI API key, overlaid by a shield with the Neon logo](https://cdn.neonapi.io/public/images/pages/blog/databutton-neon-integration/neon-databutton-1024x576-52821599.jpg)
 
 <Admonition type="important" title="Databutton is now Riff">
 Databutton became [Riff](https://riff.ai/) on October 23, 2025. This article describes the integration launched in June 2025 and has been updated to use the new company name.

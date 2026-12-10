@@ -2,7 +2,7 @@
 title: "Where should an AI agent store the files it generates?"
 subtitle: "On Neon, an agent running in a Function writes generated images, reports, and exports to Object Storage, records each file's key and metadata in Postgres, and returns presigned URLs. Credentials are injected, and files branch with the database."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-24T16:08:45.759Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'What is Lakebase Postgres, and why does it matter for app developers?'
@@ -68,5 +68,11 @@ For background processing of files a user uploads, such as extracting text or ma
 <Admonition type="note" title="Pricing">
 Object Storage is on every plan, with 5 GB per project on the Free plan and $0.023/GB-month on paid plans with no per-operation charge. Functions bill only while a request is being processed ([plans](/docs/introduction/plans)).
 </Admonition>
+
+## Watch it in the video
+
+<YoutubeIframe embedId="3NSc8rZJkec" start={168} title="Why Your App Still Feels Like Slop: backend primitives for coding agents" />
+
+From 2:48, the video covers S3-compatible Object Storage for images, PDFs, and agent-generated files, and later shows an app that saves generated images there with their metadata in Postgres.
 
 <CTA title="Build an agent that saves its output" description="Stream a tool-calling agent on a Function and persist generated files to Object Storage." buttonText="Agents on Functions" buttonUrl="/docs/compute/functions/agents" />

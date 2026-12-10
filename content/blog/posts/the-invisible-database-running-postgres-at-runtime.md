@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-invisible-database-running-postgres-at-runtime/cover.jpg
-  alt: null
+  alt: 'Glass database icon with a card reading Invisible provisioning: Agent requests, Neon delivers Postgres'
 isFeatured: false
 seo:
   title: "The Invisible Database: Running Postgres at Runtime - Neon"

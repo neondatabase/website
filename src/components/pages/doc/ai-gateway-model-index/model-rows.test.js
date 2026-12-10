@@ -16,7 +16,7 @@ describe('AI Gateway model rows', () => {
   });
 
   it('counts models that return images themselves as image models', () => {
-    for (const id of ['gemini-3-pro-image', 'gemini-3-1-flash-image']) {
+    for (const id of ['gemini-3-pro-image', 'gemini-3-1-flash-image', 'gemini-nano-banana-2-1']) {
       expect(rows.find((row) => row.id === id).isImageCapable).toBe(true);
     }
     expect(rows.find(({ id }) => id === 'gemini-3-flash').isImageCapable).toBe(false);
@@ -58,7 +58,7 @@ describe('AI Gateway model rows', () => {
   });
 
   it.each([
-    ['deepseek', 'DeepSeek'],
+    ['zhipuai', 'Zhipu AI'],
     ['baai', 'BAAI'],
   ])('labels the %s lab as %s', (lab, label) => {
     expect(rows.find((row) => row.lab === lab).labName).toBe(label);

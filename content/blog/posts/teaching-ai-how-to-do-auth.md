@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/teaching-ai-how-to-do-auth/cover.jpg
-  alt: null
+  alt: 'Graduation cap with a starburst emblem on a purple and blue background'
 isFeatured: true
 seo:
   title: Teaching AI to Do Auth (So You Don’t Have To) - Neon
@@ -66,7 +66,7 @@ The [neon-auth.mdc](https://github.com/neondatabase-labs/ai-rules/blob/main/neon
 
 The next layer is [MCP prompt templates,](https://github.com/neondatabase/ai-rules/blob/main/mcp-prompts/neon-js-setup.md) which make those rules usable inside AI-powered IDEs.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/teaching-ai-how-to-do-auth/image-10-1024x296-ff1aecf8.png)
+![Terminal output: Claude Code listing the setup-neon-auth MCP prompt for setting up Neon Auth in a Vite and React project](https://cdn.neonapi.io/public/images/pages/blog/teaching-ai-how-to-do-auth/image-10-1024x296-ff1aecf8.png)
 
 These templates are intentionally lightweight, they don’t re-explain how Neon Auth works. Instead, they do two important things:
 
@@ -88,7 +88,7 @@ Instead of duplicating documentation into prompts (which would drift immediately
 
 If you’re using Claude, this all comes together today is the neon-auth [Claude skill](https://github.com/neondatabase-labs/ai-rules/blob/main/neon-plugin/skills/neon-auth/SKILL.md).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/teaching-ai-how-to-do-auth/image-11-f646b1f5.png)
+![Terminal output: Claude Code answering add neon auth to this project by loading the neon-plugin:neon-auth skill](https://cdn.neonapi.io/public/images/pages/blog/teaching-ai-how-to-do-auth/image-11-f646b1f5.png)
 
 If ai-rules is the knowledge, the skill is the workflow:
 
@@ -102,7 +102,7 @@ If ai-rules is the knowledge, the skill is the workflow:
 
 In addition to Neon’s own `ai-rules`, many agents rely on [Context7](https://context7.com/), a repository of LLM-friendly documentation for popular libraries. In the demo, perhaps you noticed how the AI knew what `neon-js` was in the first place via Context7. This is especially useful for [SDKs like `neon-js`](https://neon.com/docs/reference/javascript-sdk) that evolve quickly and are used across many projects.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/teaching-ai-how-to-do-auth/image-12-731x1024-1ae986b9.png)
+![AI agent chat using Context7 to fetch neon-js docs, then installing @neondatabase/neon-js with npm](https://cdn.neonapi.io/public/images/pages/blog/teaching-ai-how-to-do-auth/image-12-731x1024-1ae986b9.png)
 
 ## How to start building
 

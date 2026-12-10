@@ -1,16 +1,18 @@
 ---
 title: 'Neon vs Cloudflare D1: In-Depth Comparison (2026)'
-subtitle: Compare Neon and Cloudflare D1 on the database engine, free plans, branching, backups, backend services, limits, and pricing, with cost examples.
+subtitle: Neon runs Lakebase Postgres with branching and no 10 GB cap on paid plans; D1 runs SQLite on Workers. Compare free plans, limits, and pricing, with cost examples.
 author: neon-team
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-11-15T00:00:00.000Z'
-updatedOn: '2026-11-16T00:27:35.879Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 ---
 
 <Admonition type="note">
-Features and prices in this guide were checked against the Neon and Cloudflare documentation and pricing pages on November 15, 2026. Confirm the current rates on the [Neon pricing](/pricing) page and on Cloudflare's [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) page before you decide.
+Features and prices in this guide were checked against the Neon and Cloudflare documentation and pricing pages on December 3, 2026. Confirm the current rates on the [Neon pricing](/pricing) page and on Cloudflare's [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) page before you decide.
 </Admonition>
+
+**Short answer:** Choose Cloudflare D1 if your whole app runs on Workers and SQLite covers what you need. D1 is also inexpensive for apps whose queries touch only a few rows at a time. Choose Neon if you want Postgres rather than SQLite, a database that can grow past D1's 10 GB limit, branches for previews and AI agents, or auth, file storage, and functions next to your data. The [cost examples](#cost-examples) show where each one is cheaper.
 
 Neon and Cloudflare D1 are both serverless SQL databases that you don't have to size, and both stop charging for compute when nobody is querying them. The difference is what's underneath. D1 runs SQLite's SQL semantics on Cloudflare's network, is designed to be queried from Workers, and caps each database at 10 GB.
 
@@ -79,7 +81,7 @@ D1 is also designed for many small databases, and Workers Paid includes 100,000 
 
 On Neon's paid plans, storage has no hard limit and grows with your data, and compute autoscales up to 16 CU (≈64 GB RAM), or runs at a fixed size up to 56 CU (≈224 GB RAM) on Scale ([autoscaling](/docs/introduction/autoscaling), [plans](/docs/introduction/plans)). Postgres processes reads and writes from many connections at once, and [read replicas](/docs/introduction/read-replicas) take read traffic off the primary.
 
-**Each D1 database is capped at 10 GB, and Cloudflare says the limit can't be increased.** Each database is also single-threaded and processes queries one at a time, so its throughput depends on how long each query takes: at 1 ms per query it handles at most 1,000 queries a second. A database that gets too many concurrent requests returns an "overloaded" error once its queue is full (<a href="https://developers.cloudflare.com/d1/platform/limits/" target="_blank" rel="nofollow noopener noreferrer">source</a>). D1 is designed for spreading data across many small databases, for example one per user or tenant, so an app that outgrows 10 GB has to split its data.
+**Each D1 database is capped at 10 GB, and Cloudflare says the limit can't be increased.** Each database is also single-threaded and processes queries one at a time, so its throughput depends on how long each query takes: at 1 ms per query it handles at most 1,000 queries a second. A database that gets too many concurrent requests returns an "overloaded" error once its queue is full (<a href="https://developers.cloudflare.com/d1/platform/limits/" target="_blank" rel="nofollow noopener noreferrer">source</a>). D1's read replication adds read-only copies in other regions to spread read traffic, while every write still goes to the primary (<a href="https://developers.cloudflare.com/d1/best-practices/read-replication/" target="_blank" rel="nofollow noopener noreferrer">source</a>). D1 is designed for spreading data across many small databases, for example one per user or tenant, so an app that outgrows 10 GB has to split its data ([What to do when a D1 database reaches 10 GB](/faqs/cloudflare-d1-10-gb-limit)).
 
 ### 8. Production controls and compliance
 
@@ -89,16 +91,16 @@ Neon's Scale plan includes SOC 2, ISO 27001, GDPR, and self-serve HIPAA, plus [I
 
 ### Database
 
-| Feature                                       | Neon                                                                       | Cloudflare D1                                                          |
-| :-------------------------------------------- | :------------------------------------------------------------------------- | :--------------------------------------------------------------------- |
-| **Engine**                                    | Postgres 14 to 18                                                          | SQLite's SQL semantics                                                 |
-| **Largest database**                          | No hard limit on paid plans, 1 GB per project on Free                      | 10 GB on Workers Paid, 500 MB on Free, **and can't be increased**      |
-| **Concurrency**                               | Many concurrent reads and writes                                           | **Single-threaded, one query at a time per database**                  |
-| **Compute**                                   | Autoscales up to 16 CU (≈64 GB RAM), fixed up to 56 CU on Scale            | No compute to scale up: throughput is one query at a time per database |
-| **Scale to zero**<br/>Compute stops when idle | Yes, after 5 minutes, and it wakes in a few hundred milliseconds           | Yes, you're not billed for compute when there are no queries           |
-| **Access control**                            | Postgres roles and row-level security                                      | No users, roles, or row-level security                                 |
-| **Extensions**                                | `pgvector`, PostGIS, `pg_cron`, and [more](/docs/extensions/pg-extensions) | Not available                                                          |
-| **Where you query it from**                   | Any Postgres driver, the serverless driver, Hyperdrive, or the Data API    | A Workers binding, or the HTTP API                                     |
+| Feature                                       | Neon                                                                       | Cloudflare D1                                                                       |
+| :-------------------------------------------- | :------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| **Engine**                                    | Postgres 14 to 18                                                          | SQLite's SQL semantics                                                              |
+| **Largest database**                          | No hard limit on paid plans, 1 GB per project on Free                      | 10 GB on Workers Paid, 500 MB on Free. **The 10 GB limit can't be increased**       |
+| **Concurrency**                               | Many concurrent reads and writes                                           | **Single-threaded, one query at a time per database**, with read replicas for reads |
+| **Compute**                                   | Autoscales up to 16 CU (≈64 GB RAM), fixed up to 56 CU on Scale            | No compute to scale up: throughput is one query at a time per database              |
+| **Scale to zero**<br/>Compute stops when idle | Yes, after 5 minutes, and it wakes in a few hundred milliseconds           | Yes, you're not billed for compute when there are no queries                        |
+| **Access control**                            | Postgres roles and row-level security                                      | No users, roles, or row-level security                                              |
+| **Extensions**                                | `pgvector`, PostGIS, `pg_cron`, and [more](/docs/extensions/pg-extensions) | Not available                                                                       |
+| **Where you query it from**                   | Any Postgres driver, the serverless driver, Hyperdrive, or the Data API    | A Workers binding, or the HTTP API                                                  |
 
 ### Free plan
 
@@ -114,32 +116,31 @@ The usage limits work differently. On Neon, each project has its own monthly com
 
 ### Branching and recovery
 
-| Feature                        | Neon                                                                         | Cloudflare D1                                                  |
-| :----------------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------- |
-| **Branches**                   | A copy-on-write copy of the database, auth, files, and functions             | **Not available**                                              |
-| **Test a change on real data** | Create a branch, usually ready in under a second                             | Create a new database and import the data                      |
-| **Restore**                    | Instant, to any point in the history window, with a backup branch to undo it | Overwrites the database in place and cancels in-flight queries |
-| **Query a past state**         | Yes, without changing the live database                                      | No, a restore replaces the database's current state            |
-| **Snapshots**                  | 1 on Free, 100 on paid plans, plus scheduled backups                         | Not available                                                  |
+| Feature                        | Neon                                                                         | Cloudflare D1                                                                         |
+| :----------------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------ |
+| **Branches**                   | A copy-on-write copy of the database, auth, files, and functions             | **Not available**                                                                     |
+| **Test a change on real data** | Create a branch, usually ready in under a second                             | Create a new database and import the data                                             |
+| **Restore**                    | Instant, to any point in the history window, with a backup branch to undo it | Overwrites the database in place and cancels in-flight queries                        |
+| **Query a past state**         | Yes, without changing the live database                                      | No, a restore replaces the database's current state                                   |
+| **Snapshots**                  | 1 on Free, 100 on paid plans, plus scheduled backups                         | Not available. You can export to R2 with Workflows to keep a copy longer than 30 days |
 
 A Neon restore saves the previous state to a backup branch, so you can undo it ([source](/docs/postgres/backup-restore/branch-restore)). You can also query any point in the history window directly ([time travel queries](/docs/postgres/backup-restore/time-travel-assist)).
 
-D1's Time Travel restores a database to any minute in its window by overwriting the database in place and cancelling in-flight queries, and you can undo a restore by restoring to the bookmark it returns. It can't yet copy a database to a new one (<a href="https://developers.cloudflare.com/d1/reference/time-travel/" target="_blank" rel="nofollow noopener noreferrer">source</a>).
+D1's Time Travel restores a database to any minute in its window by overwriting the database in place and cancelling in-flight queries, and you can undo a restore by restoring to the bookmark it returns. It can't yet copy a database to a new one. To keep a copy longer than 30 days, you can export the database to R2 with Workflows (<a href="https://developers.cloudflare.com/d1/reference/time-travel/" target="_blank" rel="nofollow noopener noreferrer">source</a>).
 
 ### Backend services
 
 D1 is a database. On Cloudflare, file storage, compute, and other services are separate products, such as R2 for files and Workers for code, each with its own pricing and limits. User authentication isn't part of D1.
 
-| Feature                        | Neon                                                                                         | Cloudflare D1                       |
-| :----------------------------- | :------------------------------------------------------------------------------------------- | :---------------------------------- |
-| **Auth**                       | [Managed Better Auth](/docs/auth/overview), with users stored in your database               | Not part of D1                      |
-| **File storage**               | S3-compatible [Object Storage](/docs/storage/overview) that branches with the database       | Separate product (R2)               |
-| **Functions**                  | [Functions](/docs/compute/functions/overview) next to the data, up to 15 minutes per request | Separate product (Workers)          |
+| Feature                        | Neon                                                                                                                                                  | Cloudflare D1                       |
+| :----------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Auth**                       | [Managed Better Auth](/docs/auth/overview), with users stored in your database                                                                        | Not part of D1                      |
+| **File storage**               | S3-compatible [Object Storage](/docs/storage/overview) that branches with the database                                                                | Separate product (R2)               |
 | **Functions**                  | [Functions](/docs/compute/functions/overview) next to the data, which start responding within 15 minutes and can keep streaming as long as data flows | Separate product (Workers)          |
-| **HTTP API with access rules** | PostgREST-compatible [Data API](/docs/data-api/overview) that enforces row-level security    | HTTP API without row-level security |
-| **AI models**                  | [AI Gateway](/docs/ai-gateway/overview) with one credential for several providers            | Separate product                    |
+| **HTTP API with access rules** | PostgREST-compatible [Data API](/docs/data-api/overview) that enforces row-level security                                                             | HTTP API without row-level security |
+| **AI models**                  | [AI Gateway](/docs/ai-gateway/overview) with one credential for several providers                                                                     | Separate product                    |
 
-On Neon, these services live in the same project as the database, so a branch carries all of them. A preview branch gets its own auth users and files, and an AI agent working on a branch can't change production users or uploads.
+On Neon, these services live in the same project as the database, so a branch carries all of them. Object Storage and Functions are available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions) ([backend overview](/docs/get-started/backend-overview)). A preview branch gets its own auth users and files, and an AI agent working on a branch can't change production users or uploads.
 
 ### Pricing and plans
 
@@ -150,12 +151,15 @@ On Neon, these services live in the same project as the database, so a branch ca
 | **Compute**                         | $0.106/CU-hour on Launch, $0.222/CU-hour on Scale                                            | Billed per row read and written instead, and the Workers that query it bill separately                  |
 | **Reads and writes**                | Not billed separately                                                                        | 25B rows read and 50M rows written included, then $0.001 per million reads and $1.00 per million writes |
 | **Storage**                         | $0.35/GB-month                                                                               | 5 GB included, then $0.75/GB-month                                                                      |
+| **Egress**                          | 500 GB per project included on Launch and Scale, then $0.09/GB                               | Not charged                                                                                             |
 | **Databases**                       | 100 projects on Launch, 1,000 on Scale, unlimited on the Agent Plan, with no per-project fee | 100,000 included, then $0.10 per database per month even when idle, up to 1 million per account         |
 | **Your platform's free-tier users** | On the Agent Plan, their databases run in a free organization that Neon sponsors             | Billed like any other database                                                                          |
 
 Neon bills for the time your compute runs, so the cost of a query depends on how long it keeps the compute busy, not on how many rows it touches ([plans](/docs/introduction/plans)). D1 bills for every row a query scans or writes: a `SELECT` that scans a 5,000-row table counts as 5,000 rows read, and inserts, updates, and deletes each count as rows written. Every index on a written column adds another row written (<a href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="nofollow noopener noreferrer">source</a>).
 
 That makes D1 inexpensive for apps whose queries touch a few rows at a time, and expensive for write-heavy apps and for reports that scan many rows.
+
+D1 doesn't charge for egress (<a href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="nofollow noopener noreferrer">source</a>). On Neon, each project includes 5 GB of egress a month on Free and 500 GB on Launch and Scale, shared by the database, Object Storage, and Functions ([plans](/docs/introduction/plans#public-network-transfer)).
 
 ## How much does Neon cost compared to D1? (#cost-examples)
 
@@ -240,7 +244,7 @@ On D1, an idle database still costs $0.10 a month, and every database you create
 Choose **Neon** if:
 
 - You want Postgres, with your existing ORM, tools, extensions, and the access control that comes with it.
-- You want a free plan with 100 projects, 1 GB per project, and auth, file storage, and functions included.
+- You want a free plan with 100 projects, 1 GB per project (20 GB in total), and auth, file storage, and functions included.
 - You want a branch with your data, auth users, and files for every pull request, experiment, or AI agent.
 - You're building a platform that gives every user, app, or agent its own database, and you don't want to pay for the ones nobody uses.
 - Your database could grow past 10 GB, or needs many concurrent writes.
@@ -253,10 +257,12 @@ Choose **Cloudflare D1** if:
 - Your whole app runs on Workers, and you want the database in the same platform and bill.
 - SQLite's feature set covers what you need.
 
+If you're already on D1 and need Postgres, see [How do I migrate from Cloudflare D1 to Postgres?](/faqs/migrate-cloudflare-d1-to-postgres).
+
 ### Recommendations by project type
 
-- **For side projects and vibe-coded apps:** Neon, since Free includes 100 projects of up to 1 GB each, with auth and file storage, and projects scale to zero instead of hitting a daily query limit.
-- **For apps built on Cloudflare Workers:** Neon, when you want Postgres and a database that grows past 10 GB. Keep the rest of your app on Workers and R2, and connect through Hyperdrive or the serverless driver ([Cloudflare Workers guide](/docs/guides/cloudflare-workers)).
+- **For side projects and vibe-coded apps:** Neon, since Free includes 100 projects of up to 1 GB each (20 GB in total), with auth and file storage, and projects scale to zero instead of hitting a daily limit on rows read and written.
+- **For apps built on Cloudflare Workers:** Neon, when you want Postgres and a database that grows past 10 GB. Keep the rest of your app on Workers and R2, and connect through Hyperdrive or the serverless driver ([Cloudflare Workers guide](/docs/guides/cloudflare-workers), [D1 alternatives for Postgres apps](/faqs/cloudflare-d1-alternative-postgres)).
 - **For AI agents that change your app:** Neon, since an agent can work on a branch with real data and auth, and let it expire.
 - **For write-heavy apps like analytics, logging, or IoT:** Neon, since writes aren't billed per row and a database isn't limited to one query at a time.
 - **For B2B SaaS:** Neon, since one Postgres database grows past 10 GB, and Scale includes SOC 2, HIPAA, and an uptime SLA.
@@ -298,7 +304,7 @@ It can't grow further. Cloudflare says the 10 GB limit per database can't be inc
 
 <FaqItem question="Which is cheaper, Neon or D1?">
 
-For most apps, Neon. It starts cheaper: the Free plan gives you 100 projects at $0, while D1 needs the $5 Workers Paid plan once a database passes 500 MB or your app goes over the daily query limits, and Neon's paid plans have no monthly minimum. It also stays cheaper as your app grows. D1 bills for every row a query scans or writes, so write-heavy apps, dashboards, search, and reports get expensive quickly. Neon bills only for compute time and storage, however many rows your queries touch, so the same workloads run on a small compute for a fraction of the price, as the [cost examples](#cost-examples) show. The gap is widest for platforms with a database per user or app, where D1 charges for every database, used or not.
+For most apps, Neon. It starts cheaper: the Free plan gives you 100 projects at $0, while D1 needs the $5 Workers Paid plan once a database passes 500 MB or your app goes over the daily limits on rows read and written, and Neon's paid plans have no monthly minimum. It also stays cheaper as your app grows. D1 bills for every row a query scans or writes, so write-heavy apps, dashboards, search, and reports get expensive quickly. Neon bills only for compute time and storage, however many rows your queries touch, so the same workloads run on a small compute for a fraction of the price, as the [cost examples](#cost-examples) show. The gap is widest for platforms with a database per user or app, where D1 charges for every database, used or not.
 
 </FaqItem>
 
@@ -310,7 +316,7 @@ Neither one takes your database offline. D1 doesn't bill for compute when there 
 
 <FaqItem question="How do I move from D1 to Neon?">
 
-Export your D1 database to a `.sql` file with `wrangler d1 export` ([D1 import and export](https://developers.cloudflare.com/d1/best-practices/import-export-data/)), load it into a local SQLite database, and migrate that to Lakebase Postgres with `pgloader`, which maps SQLite types to Postgres types ([Migrate from SQLite](/docs/import/migrate-sqlite)). Then point your Worker at Neon through Hyperdrive or the serverless driver ([Cloudflare Workers guide](/docs/guides/cloudflare-workers)).
+Export your D1 database to a `.sql` file with `wrangler d1 export` ([D1 import and export](https://developers.cloudflare.com/d1/best-practices/import-export-data/)), load it into a local SQLite database, and migrate that to Lakebase Postgres with `pgloader`, which maps SQLite types to Postgres types ([Migrate from SQLite](/docs/import/migrate-sqlite)). Then point your Worker at Neon through Hyperdrive or the serverless driver ([Cloudflare Workers guide](/docs/guides/cloudflare-workers)). For each step and the SQLite features to check before you move, see [How do I migrate from Cloudflare D1 to Postgres?](/faqs/migrate-cloudflare-d1-to-postgres).
 
 </FaqItem>
 
