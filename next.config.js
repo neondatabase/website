@@ -3110,6 +3110,11 @@ const defaultConfig = {
         // /feedback.md is the agent feedback discovery URL; it serves the Send feedback
         // docs page mirror. Keep in sync with CUSTOM_MARKDOWN_PATHS in ai-agent-detection.js.
         { source: '/feedback.md', destination: '/md/docs/introduction/feedback.md' },
+        // Design system aliases for public/design.md (the DESIGN.md convention and the
+        // brand page's .md). Keep in sync with CUSTOM_MARKDOWN_PATHS in ai-agent-detection.js.
+        { source: '/DESIGN.md', destination: '/design.md' },
+        { source: '/brand.md', destination: '/design.md' },
+        { source: '/.well-known/design.md', destination: '/design.md' },
         ...Object.entries(GENERATED_PAGE_MARKDOWN_PATHS)
           // /auth.md is the existing Claimable Neon protocol. The Auth product
           // page exposes its separate Markdown mirror at /md/auth-page.md.
