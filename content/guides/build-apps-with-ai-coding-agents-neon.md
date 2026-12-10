@@ -4,7 +4,7 @@ subtitle: 'Follow a repeatable prompting workflow from a rough brief to a deploy
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-08T00:00:00.000Z'
-updatedOn: '2026-12-10T13:37:08.699Z'
+updatedOn: '2026-12-10T13:50:06.077Z'
 ---
 
 [Neon Functions](/docs/compute/functions/overview) and [Function Triggers](/docs/compute/functions/triggers/overview) let you deploy long-running Node.js handlers and scheduled cron jobs right next to Postgres. Today, you build and deploy them in code with the Neon CLI. That sparked a practical idea: build a visual workflow studio on top of Functions. You describe an automation in plain English, edit the node graph, test runs against live branch data, and deploy a working function without writing boilerplate.
@@ -17,6 +17,10 @@ To test that idea, I built NodeRunner end to end using Antigravity. You can [try
 - Create isolated experiment branches to test workflow edits before promoting to `main`
 
 This guide shares the exact prompts, skills, and review checks used to build it from scratch. Follow the same process for your own app, and adapt the prompts for any AI coding agent.
+
+<Admonition type="important" title="Community-built demo">
+NodeRunner is a community-built demo, not an official Neon product or supported service. It's provided as-is as a reference example and may break as APIs change. It shows what you can build with the [Neon API](/docs/reference/api). Because every Neon primitive is accessible over an API, you can build custom dashboards, visual studios, or extensions tailored to your own needs.
+</Admonition>
 
 ## The developer's role when building with AI
 
@@ -351,7 +355,7 @@ Open your deployed app in an incognito browser tab to verify every link, onboard
 
 ## Next steps and extending your app
 
-Once your first version is running, you can keep extending it with the same prompt-and-verify loop. Because Neon bundles backend primitives around Lakebase Postgres and exposes them through `neondatabase/agent-skills`, adding new capabilities takes a few focused prompts rather than wiring up separate services.
+Once your first version is running, you can keep extending it with the same prompt-and-verify loop. Because Neon exposes its backend primitives around Lakebase Postgres through the [Neon API](/docs/reference/api) and `neondatabase/agent-skills`, adding new capabilities or custom tooling takes a few focused prompts rather than wiring up separate services.
 
 For example, you can link the docs and prompt your agent to add:
 
@@ -369,6 +373,7 @@ See [I Slop Forked Neon. You Should Too.](/blog/slop-fork-neon) for another walk
 - [NodeRunner live demo](https://noderunner.vercel.app/)
 - [NodeRunner source code on GitHub](https://github.com/dhanushreddy291/node-runner)
 - [Agent Skills](/docs/ai/agent-skills)
+- [Neon API](/docs/reference/api)
 - [Neon Functions](/docs/compute/functions/overview)
 - [Neon AI Gateway](/docs/ai-gateway/overview)
 
