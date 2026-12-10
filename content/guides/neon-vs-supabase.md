@@ -5,11 +5,13 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-05-06T00:00:00.000Z'
-updatedOn: '2026-12-09T15:32:12.269Z'
+updatedOn: '2026-12-10T23:23:20.841Z'
 ---
 
+For a full backend, pick **Neon** if you want to pay for the compute you use instead of a fixed instance, branch your whole backend (data, auth users, files, and functions) for every pull request or AI agent, run AI agents and long jobs in functions, or create many backends. Pick **Supabase** if your team already builds on it, your app has steady traffic that fits one fixed instance, or you need generally available realtime, image transformations, or files bigger than 10 GiB.
+
 <Admonition type="note">
-Features and prices in this guide were checked against the Neon and Supabase documentation and pricing pages on October 14, 2026. Confirm the current rates on the [Neon pricing](/pricing) page and on Supabase's pricing page before you decide.
+Features and prices in this guide were checked against the Neon and Supabase documentation and pricing pages on October 14, 2026, and product status on December 10, 2026. Confirm the current rates on the [Neon pricing](/pricing) page and on Supabase's pricing page before you decide.
 </Admonition>
 
 Neon and Supabase both give you a Postgres backend with managed authentication, a Data API, serverless functions, and S3-compatible file storage. The biggest difference is the architecture: Neon runs every service on a serverless core that autoscales, scales to zero, and branches with your data, while Supabase runs each project on a fixed Postgres instance that's billed every hour on paid plans.
@@ -21,6 +23,23 @@ This guide compares the two service by service, shows what each one costs at thr
 <a href="/guides/neon-launch-plan-vs-supabase-pro-plan" title="Launching an MVP or startup" description="Compare the Neon Launch and Supabase Pro plans for an app with real users" icon="wallet">Stage 2: MVP and startup</a>
 <a href="/guides/neon-scale-plan-vs-supabase-team-plan" title="Scaling a business" description="Compare the Neon Scale and Supabase Team plans for larger production workloads" icon="scale-up">Stage 3: Scaling</a>
 </DetailIconCards>
+
+## Product-by-product status (#product-status)
+
+| Product           | Neon                                                                   | Supabase                                                     |
+| :---------------- | :--------------------------------------------------------------------- | :----------------------------------------------------------- |
+| Postgres database | Lakebase Postgres (GA)                                                 | Postgres database (GA)                                       |
+| Branching         | Branches of the whole backend: data, auth users, files, functions (GA) | Preview branches, each with its own instance (GA)            |
+| Auth              | Managed Better Auth (GA)                                               | Supabase Auth (GA)                                           |
+| Data API          | PostgREST-compatible Data API (GA)                                     | REST API through PostgREST (GA)                              |
+| Functions         | Neon Functions on Node.js, up to 15 minutes (GA)                       | Edge Functions on Deno, up to 400 seconds on paid plans (GA) |
+| Scheduled jobs    | Function schedule triggers (GA)                                        | Supabase Cron (beta)                                         |
+| File storage      | S3-compatible Object Storage (GA)                                      | Storage, with S3 compatibility (GA)                          |
+| Model access      | AI Gateway, one credential for models from several providers (GA)      | No model gateway; OpenAI and Hugging Face integrations (GA)  |
+| Realtime          | Realtime, live SQL queries (beta)                                      | Realtime Postgres changes, Broadcast, and Presence (GA)      |
+| Queues            | Not offered                                                            | Supabase Queues (public alpha)                               |
+
+Neon status comes from the [Neon backend GA announcement](/blog/neon-backend-is-ga), the [Data API](/docs/data-api/overview), [Function Triggers](/docs/compute/functions/triggers/overview), and [Realtime](/docs/realtime/overview) docs. Supabase status comes from its <a href="https://supabase.com/docs/guides/getting-started/features" target="_blank" rel="nofollow noopener noreferrer">features page</a>.
 
 ## How is Neon different?
 
@@ -130,7 +149,7 @@ Supabase includes 2M invocations on paid plans, so short handlers like webhooks 
 | **S3 access keys**<br/>What a server key can reach                  | **Read-only or read-write, limited to one branch**     | Full access to every bucket, bypassing RLS                           |
 | **Included storage**                                                | 5 GB per project on Free                               | 1 GB per organization on Free, 100 GB per organization on paid plans |
 | **Price**                                                           | $0.023/GB-month on paid plans, with no request charges | $0.0213/GB-month beyond the included 100 GB                          |
-| **Largest file**                                                    | 5 GiB                                                  | 50 MB on Free, up to 500 GB on paid plans                            |
+| **Largest file**                                                    | 5 GiB in one request, 10 GiB with multipart upload     | 50 MB on Free, up to 500 GB on paid plans                            |
 
 Neon Object Storage branches with your database. A new branch starts with every bucket and file from its parent, along with the rows that point at them, and uploads, overwrites, or deletes on that branch never reach production ([source](/docs/storage/buckets#bucket-branching)). A preview can test an upload flow against real files, and an AI agent can clean up files on its own branch without touching production. **A new Supabase branch starts without any files from your main project**, so a preview of a page that shows user uploads has nothing to show until you upload test files.
 
@@ -258,7 +277,7 @@ Choose **Supabase** if:
 - Your team already builds on Supabase and its client libraries.
 - You run one app with steady traffic that fits a single fixed instance all month.
 - Your database is large but rarely queried, so storage is most of your bill.
-- You need to store files larger than 5 GiB, like raw video or database backups.
+- You need to store files larger than 10 GiB, like raw video or database backups.
 - You need more than 224 GB of RAM on a single database instance.
 - Your functions handle up to 2M short requests a month, like webhooks.
 
@@ -313,7 +332,9 @@ Neon has SOC 2 Type 1 and Type 2, ISO 27001, ISO 27701, GDPR, and CCPA, plus sel
 
 Realtime, yes. [Neon Realtime](/docs/realtime/overview) (beta) makes any read-only SQL query live, including joins, aggregates, and ordering, and works with branching and scale to zero. Supabase Realtime pushes messages and row changes to clients, with subscriptions that filter on column values ([how they compare](/docs/realtime/overview#how-does-neon-realtime-compare-with-alternatives)). For a custom realtime server, [Functions](/docs/compute/functions/websockets) can also host WebSocket and SSE endpoints.
 
-Cron jobs and queues aren't managed services on Neon today. The [`pg_cron`](/docs/extensions/pg_cron) extension schedules jobs inside Postgres, though jobs run only while the compute is active.
+Cron jobs, yes. [Function schedule triggers](/docs/compute/functions/triggers/schedule) run a Function on a cron schedule outside the Postgres compute, so they fire even when the database has scaled to zero. Supabase Cron, which is in beta, runs `pg_cron` jobs inside the database. On Neon, the [`pg_cron`](/docs/extensions/pg_cron) extension also works, though its jobs run only while the compute is active.
+
+Queues aren't a managed service on Neon today. Supabase Queues is in public alpha.
 
 </FaqItem>
 
