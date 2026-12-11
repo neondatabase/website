@@ -11,7 +11,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/security/security
   - /docs/security
-updatedOn: '2026-12-10T17:55:35.038Z'
+updatedOn: '2026-12-11T19:07:16.673Z'
 ---
 
 At Neon, security is our highest priority. We are committed to implementing best practices and earning the trust of our users. A key aspect of earning this trust is by ensuring that every touchpoint in our system, from connections, to data storage, to our internal processes, adheres to the highest security standards.
@@ -123,6 +123,17 @@ To avoid leaking secrets, follow these security best practices:
 - Regularly rotate database credentials and API keys.
 
 If you have questions about this integration or need help securing your credentials, reach out on our [Discord server](/discord) or [submit a support ticket](/docs/introduction/support).
+
+## Least-privilege application roles
+
+Reserve roles with `neon_superuser` privileges (including the default database owner role and roles created in the Neon Console or API) for administrative tasks. For application workloads, provision a role scoped to the minimum privileges it needs:
+
+- Use the Neon CLI to create a read-only or read-write role for a single database and schema in one command: `neon roles create --name <role_name> --access read_only` or `neon roles create --name <role_name> --access read_write`.
+- For custom grants, create a role with SQL and rotate its initial password with `neon roles reset-password` so the final credential never appears in SQL query history.
+
+See [Manage roles](/docs/manage/roles) and [Manage database access](/docs/manage/database-access) for provisioning steps, SQL grant patterns, and default `public` schema privileges.
+
+Neon's system role `cloud_admin` owns the `postgres` and `template1` databases and built-in `pg_catalog` functions, so `neon_superuser` roles can't revoke `PUBLIC` privileges on those system objects. When you need a hard isolation boundary between databases, environments, or tenants, use separate Neon projects.
 
 ## Rotate credentials
 

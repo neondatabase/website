@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-08T23:11:09.728Z'
+updatedOn: '2026-12-11T19:07:16.673Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -327,14 +327,14 @@ REVOKE ALL ON DATABASE <database> FROM PUBLIC;
 
 This ensures users are unable to connect to a database by default unless this permission is explicitly granted.
 
-This works on the databases you create, which your roles own. The `postgres` and `template1` databases are owned by Neon's system role `cloud_admin`, so you can't revoke the `public` role's `CONNECT` on them. The statement completes with a warning and changes nothing:
+This works on the databases you create, which your roles own. Neon's system role `cloud_admin` owns the `postgres` and `template1` databases, so roles with `neon_superuser` privileges can't revoke `PUBLIC`'s `CONNECT` privilege on them. The statement completes with a warning and changes nothing:
 
 ```sql
 REVOKE CONNECT ON DATABASE postgres FROM PUBLIC;
 -- WARNING:  no privileges could be revoked for "postgres"
 ```
 
-Every role that can log in can therefore open a session on `postgres`. `CONNECT` on one database grants nothing in another, so access to your data still depends on the privileges you grant in your own databases.
+Every role with `LOGIN` can therefore open a session on `postgres` or `template1`. On Postgres 15 and higher, `PUBLIC` has no `CREATE` privilege on the `public` schema, so a restricted role connecting to `postgres` or `template1` can't create persistent objects in `public`, can't alter `template1` to affect future databases, and can't access data in other databases (`CONNECT` on one database grants no privileges in another). For hard isolation between databases or tenants, use separate Neon projects.
 
 ## Built-in function privileges
 
@@ -352,7 +352,7 @@ For large objects, you control access per object. A role can read a large object
 
 ## Privileges on functions you create
 
-Functions you create are yours to control. Their owner is the role that created them, not `cloud_admin`, so you don't need `cloud_admin` to grant or revoke `EXECUTE` on them. You might still see `cloud_admin` in the catalogs: it's the grantor of the `ADMIN` option your role gets on roles it creates with SQL, and the owner of the built-in functions described above.
+Functions you create are yours to control. Their owner is the role that created them, not `cloud_admin`, so you don't need `cloud_admin` to grant or revoke `EXECUTE` on them. You might still see `cloud_admin` in the catalogs: it's the grantor of the [`ADMIN` option your role gets on roles it creates with SQL](#createrole-memberships-on-postgres-16-and-higher), and the owner of the built-in functions described above.
 
 By default, Postgres grants `EXECUTE` on a new function to `PUBLIC`, so every role has `EXECUTE` on it. To limit who can call a function, revoke it from `PUBLIC` and grant it to the roles that need it:
 
@@ -380,6 +380,10 @@ ALTER FUNCTION public.order_total(int) OWNER TO app_owner;
 ```
 
 After the change, `app_owner` holds the grants on the function, and your role can still grant and revoke `EXECUTE` through its membership in `app_owner`.
+
+## CREATEROLE memberships on Postgres 16 and higher
+
+When a `neon_superuser` role creates a role with SQL on Postgres 16 and higher, Postgres automatically grants the creating role membership in the new role with `ADMIN TRUE, SET FALSE, INHERIT FALSE`, recorded in `pg_auth_members` with `grantor = cloud_admin`. Because `cloud_admin` is the grantor, that membership can't be revoked without Postgres superuser privileges. It adds no privileges beyond what the creating `neon_superuser` role already holds, and it doesn't grant the new role any privileges from its creator.
 
 ## More information
 
