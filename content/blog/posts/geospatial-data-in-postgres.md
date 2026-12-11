@@ -51,8 +51,6 @@ Geographic features represent anything in the real world with a location, modele
 
 Postgres ships built-in geometric types (`point`, `line`, `box`, `polygon`, `circle`), which can make adding an extension seem redundant at first. However, those native types only handle 2D flat shapes with no concept of Earth's curvature, map projections, or standard GIS formats.
 
-![Built-in Postgres point distance returns 0.015 degrees, not miles: no Earth curvature, projections, or GIS formats](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/postgres-native-geometric-types.png)
-
 Real geospatial workloads use [PostGIS](/docs/extensions/postgis), which implements the Open Geospatial Consortium (OGC) Simple Features specification, adds raster (`postgis_raster`) and 3D (`postgis_sfcgal`) support through companion extensions, and ships hundreds of spatial SQL functions.
 
 ![PostGIS on top of Postgres, with postgis_raster and postgis_sfcgal as companion extensions](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/postgis-extension-stack.png)
