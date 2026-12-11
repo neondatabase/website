@@ -1,8 +1,22 @@
+import Image from 'next/image';
 import PropTypes from 'prop-types';
 
 import Container from 'components/shared/container';
 import Link from 'components/shared/link';
 import SectionLabel from 'components/shared/section-label';
+import andreiDragus from 'images/pages/about/team/andrei-dragus.jpg';
+import davidWein from 'images/pages/about/team/david-wein.jpg';
+import hansNorheim from 'images/pages/about/team/hans-norheim.jpg';
+import haoyuHuang from 'images/pages/about/team/haoyu-huang.jpg';
+import heikkiLinnakangas from 'images/pages/about/team/heikki-linnakangas.jpg';
+import ippokratisPandis from 'images/pages/about/team/ippokratis-pandis.jpg';
+import jeffDavis from 'images/pages/about/team/jeff-davis.jpg';
+import johnSpray from 'images/pages/about/team/john-spray.jpg';
+import jonathanKatz from 'images/pages/about/team/jonathan-katz.jpg';
+import nikitaShamgunov from 'images/pages/about/team/nikita-shamgunov.jpg';
+import robertHaas from 'images/pages/about/team/robert-haas.jpg';
+import sergeyMelnik from 'images/pages/about/team/sergey-melnik.jpg';
+import stasKelvich from 'images/pages/about/team/stas-kelvich.jpg';
 import { cn } from 'utils/cn';
 
 const POSTGRES_CONTRIBUTORS_URL = 'https://www.postgresql.org/community/contributors/';
@@ -12,27 +26,31 @@ const LAKEBASE_PAPER_URL = 'https://www.vldb.org/pvldb/vol19/p4385-pandis.pdf';
 const COMMITTERS = [
   {
     name: 'Heikki Linnakangas',
+    photo: heikkiLinnakangas,
     role: 'Postgres committer, Neon co-founder',
     description:
-      'About two decades on Postgres internals, including replication and recovery. For Postgres 19, reworked how subsystems allocate shared memory.',
+      'Two decades on Postgres internals, including replication and recovery. Reworked shared memory allocation for Postgres 19.',
   },
   {
     name: 'Robert Haas',
+    photo: robertHaas,
     role: 'Postgres committer',
     description:
-      'Parallel query, incremental backup, and fast-path locking. Author of the pg_plan_advice extension that shipped with Postgres 19.',
+      'Parallel query, incremental backup, and fast-path locking. Author of pg_plan_advice in Postgres 19.',
   },
   {
     name: 'Jeff Davis',
+    photo: jeffDavis,
     role: 'Postgres committer',
     description:
-      'Range types, exclusion constraints, and hash aggregation that spills to disk. Locale and collation work in Postgres 19.',
+      'Range types, exclusion constraints, and hash aggregation that spills to disk. Collation work in Postgres 19.',
   },
   {
     name: 'Jonathan Katz',
+    photo: jonathanKatz,
     role: 'Postgres Core Team since 2020',
     description:
-      'Release coordination and project governance for Postgres, including the Postgres 19 release. Also contributes to pgvector.',
+      'Release coordination and project governance, including the Postgres 19 release. Contributes to pgvector.',
   },
 ];
 
@@ -56,7 +74,7 @@ const EARLIER_PAPERS = [
     author: 'Sergey Melnik',
   },
   {
-    title: 'Aurora PostgreSQL Limitless Database: Building a Highly Scalable OLTP Database',
+    title: 'Aurora PostgreSQL Limitless Database',
     venue: 'SIGMOD 2026',
     author: 'David Wein, Sergey Melnik',
   },
@@ -80,68 +98,85 @@ const EARLIER_PAPERS = [
 const VETERANS = [
   {
     name: 'Sergey Melnik',
+    photo: sergeyMelnik,
     role: 'Principal Engineer',
     description:
-      'Led Dremel at Google, the system behind BigQuery, then worked on Spanner. Worked on Aurora at AWS before Databricks.',
+      'Led Dremel at Google, the system behind BigQuery, then worked on Spanner and on Aurora at AWS.',
   },
   {
     name: 'David Wein',
+    photo: davidWein,
     role: 'Principal Engineer',
     description:
-      'Helped launch Aurora PostgreSQL and led Aurora Limitless Database at AWS. Thirty years in OLTP engines, starting at Sybase and SAP.',
+      'Helped launch Aurora PostgreSQL and led Aurora Limitless Database at AWS. Thirty years in OLTP engines.',
   },
   {
     name: 'Ippokratis Pandis',
+    photo: ippokratisPandis,
     role: 'Distinguished Engineer',
     description:
-      'A decade at AWS as VP and Distinguished Engineer on Amazon Redshift. General Chair of SIGMOD 2023 and President of HPTS.',
+      'A decade at AWS as VP and Distinguished Engineer on Amazon Redshift. General Chair of SIGMOD 2023.',
   },
   {
     name: 'Hans Norheim',
+    photo: hansNorheim,
     role: 'Lakebase tech lead',
     description:
-      'Years inside the SQL Server engine and Azure SQL Database at Microsoft, including hot patching it in production.',
+      'Years inside the SQL Server engine and Azure SQL Database at Microsoft, including hot patching in production.',
   },
   {
     name: 'John Spray',
+    photo: johnSpray,
     role: 'Lakebase storage lead',
     description: "Led Neon's storage team. Before that, Redpanda, and Ceph at Red Hat and Inktank.",
   },
   {
     name: 'Nikita Shamgunov',
+    photo: nikitaShamgunov,
     role: 'VP of Engineering, Neon co-founder',
     description:
       'Co-founded SingleStore. Earlier, SQL Server at Microsoft and core infrastructure at Facebook.',
   },
   {
     name: 'Stas Kelvich',
+    photo: stasKelvich,
     role: 'Neon co-founder',
     description:
       "Postgres internals at Postgres Professional, then designed Neon's split between storage and compute.",
   },
   {
     name: 'Andrei Dragus',
+    photo: andreiDragus,
     role: 'Principal Engineer',
     description:
-      "One of the first engineers on Databricks' own transactional database, before Neon joined. Previously at Google.",
+      "One of the first engineers on Databricks' transactional database, before Neon joined. Previously at Google.",
   },
   {
     name: 'Haoyu Huang',
+    photo: haoyuHuang,
     role: 'Staff Engineer',
     description:
       'Query processing on AlloyDB at Google. Works on the Lakebase Postgres compute cache.',
   },
 ];
 
-const PersonCard = ({ name, role, description }) => (
-  <li className="flex flex-col gap-2.5 border-t border-gray-new-20 pt-5 md:gap-2 md:pt-4">
-    <h4 className="text-xl leading-snug font-medium tracking-extra-tight text-white xl:text-lg md:text-base">
+const PersonCard = ({ name, role, description, photo }) => (
+  <li className="flex flex-col border-t border-gray-new-20 pt-5 md:pt-4">
+    <Image
+      className="size-16 rounded-sm object-cover brightness-[0.92] contrast-[1.08] grayscale xl:size-14 md:size-12"
+      src={photo}
+      alt={name}
+      width={64}
+      height={64}
+      quality={90}
+    />
+    <h4 className="mt-5 text-xl leading-snug font-medium tracking-extra-tight text-white xl:text-lg md:mt-4 md:text-base">
       {name}
     </h4>
-    <p className="font-mono text-xs leading-none font-normal tracking-extra-tight text-gray-new-50 uppercase md:text-[10px]">
+    <p className="mt-2.5 font-mono text-xs leading-none font-normal tracking-extra-tight text-gray-new-50 uppercase md:mt-2 md:text-[10px]">
       {role}
     </p>
-    <p className="mt-1 text-base leading-normal font-normal tracking-extra-tight text-gray-new-60 xl:text-[15px] md:text-sm">
+    <p className="mt-3.5 text-base leading-normal font-normal tracking-extra-tight text-gray-new-60 xl:text-[15px] md:mt-3 md:text-sm">
       {description}
     </p>
   </li>
@@ -151,6 +186,7 @@ PersonCard.propTypes = {
   name: PropTypes.string.isRequired,
   role: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
+  photo: PropTypes.oneOfType([PropTypes.string, PropTypes.object]).isRequired,
 };
 
 const Block = ({ label, title, children, className }) => (
@@ -193,21 +229,19 @@ const Team = () => (
           The team
         </SectionLabel>
         <h2 className="mt-6 text-[56px] leading-none font-normal tracking-[-0.05em] text-white xl:text-[48px] lg:text-[40px] md:mt-4 md:text-[32px]">
-          Built by people who have done this before.
+          Built by engineers with deep database expertise.
         </h2>
         <p className="mt-8 text-xl leading-normal font-normal tracking-extra-tight text-gray-new-60 xl:mt-7 xl:text-lg lg:mt-6 md:mt-5 md:text-base">
-          Lakebase Postgres keeps the Postgres engine and replaces the storage underneath it with a
-          layer that lives in cloud object stores. Changing that part of a thirty-year-old database
-          takes people who know the engine from the inside. The team includes Postgres committers,
-          the founders of Neon, and engineers who built Aurora, Dremel, Spanner, Redshift, and SQL
-          Server. Their records are public, so you can check them.
+          Lakebase Postgres rebuilds the storage layer under Postgres. The team doing it includes
+          Postgres committers, the founders of Neon, and engineers who built Aurora, Dremel,
+          Spanner, Redshift, and SQL Server.
         </p>
       </header>
 
       <div className="mt-28 flex flex-col gap-y-28 xl:mt-24 xl:gap-y-24 lg:mt-20 lg:gap-y-20 md:mt-14 md:gap-y-14">
         <Block
           label="Upstream Postgres"
-          title="Three Postgres committers and a Postgres Core Team member work on Lakebase Postgres. Their fixes land in Postgres itself first, where every Postgres user gets them."
+          title="Three Postgres committers and a Core Team member. Their fixes land upstream first."
         >
           <ul className="grid grid-cols-2 gap-x-12 gap-y-10 xl:gap-x-10 xl:gap-y-9 lg:gap-y-8 md:grid-cols-1 md:gap-y-6">
             {COMMITTERS.map((person) => (
@@ -216,8 +250,7 @@ const Team = () => (
           </ul>
           <p className="mt-10 max-w-[640px] text-base leading-normal font-normal tracking-extra-tight text-gray-new-60 xl:text-[15px] md:mt-8 md:text-sm">
             Matthias van de Meent, Konstantin Knizhnik, and Alexander Lakhin are also credited in
-            recent Postgres releases, for index access methods, long-running patch work, and the
-            bugs they found and reported.
+            recent Postgres releases.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 md:mt-6">
             <Link
@@ -236,7 +269,7 @@ const Team = () => (
 
         <Block
           label="Published research"
-          title="The architecture is written up and peer reviewed. The VLDB 2026 paper covers the storage layer, branching, scale to zero, and what production telemetry shows about how agents use databases."
+          title="Peer reviewed. The VLDB 2026 paper covers storage, branching, and scale to zero."
         >
           <article className="border-t border-gray-new-20 pt-5 md:pt-4">
             <h4 className="text-2xl leading-snug font-medium tracking-extra-tight text-white xl:text-xl md:text-lg">
@@ -280,7 +313,7 @@ const Team = () => (
 
         <Block
           label="Where they built before"
-          title="Most of the senior engineers spent years inside another database engine before this one. The lakebase architecture draws on what worked, and what did not, in each of them."
+          title="Years inside Aurora, Dremel, Spanner, Redshift, SQL Server, and Ceph before this one."
         >
           <ul className="grid grid-cols-2 gap-x-12 gap-y-10 xl:gap-x-10 xl:gap-y-9 lg:gap-y-8 md:grid-cols-1 md:gap-y-6">
             {VETERANS.map((person) => (
