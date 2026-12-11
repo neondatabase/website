@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-12-05T13:29:04.140Z'
+updatedOn: '2026-12-11T23:04:33.090Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -31,7 +31,7 @@ Every project comes with a default AI Gateway credential. With the [Neon CLI](/d
 neon env pull --service ai-gateway --file .env
 ```
 
-This sets `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`, so you can skip to [Install dependencies](#install-dependencies). Run it in a directory linked with [`neon link`](/docs/cli/link), or add `--project-id`. To create a separate, named credential instead, run `neon credentials create --scope ai_gateway:invoke --name <name>` (see [`neon credentials`](/docs/cli/credentials)).
+This sets `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`. If the CLI prints "new credential value", it means the token was written to the file, not that it created a new credential, because `neon env pull` reuses your project's existing AI Gateway credential. You can skip to [Install dependencies](#install-dependencies). Run it in a directory linked with [`neon link`](/docs/cli/link), or add `--project-id`. To create a separate, named credential instead, run `neon credentials create --scope ai_gateway:invoke --name <name>` (see [`neon credentials`](/docs/cli/credentials)).
 
 Or, in the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. Click **Reveal credential** to show `NEON_AI_GATEWAY_TOKEN`, or **Copy snippet** to copy it together with `NEON_AI_GATEWAY_BASE_URL`. Use **Rotate credential** to issue a new token.
 
