@@ -7,7 +7,7 @@ summary: >-
   reset, third-party login recovery, updating your email while you can still
   sign in, contacting Neon Support, and steps that prevent lockouts.
 enableTableOfContents: true
-updatedOn: '2026-12-11T22:43:26.391Z'
+updatedOn: '2026-12-11T22:50:45.289Z'
 ---
 
 How you recover a Neon account depends on how the account signs in and whether you can still reach that login method. Start with the section that matches your situation:
@@ -53,7 +53,12 @@ For security reasons, revoke access to company email accounts as soon as employe
 
 ## If you can't access the email or login method
 
-If you can't reach the account's email or login method, contact [Neon Support](/docs/introduction/support). Support reviews each request and may ask for more information to verify that you own the account before taking any action.
+If you can't reach the account's email or login method, how you get help depends on your plan:
+
+- **Scale plan:** [Open a support ticket](/docs/introduction/support#support-tickets) from the Neon Console.
+- **Free and Launch plans:** Ask for help in the **#support** channel on the [Neon Discord Server](https://neon.com/discord). Don't post account details or personal information in the channel.
+
+Neon reviews each request and may ask for more information to verify that you own the account before taking any action.
 
 <Admonition type="important">
 Account recovery without access to the original login method is a sensitive procedure that protects your data from unauthorized access.
