@@ -260,11 +260,11 @@ transparently replaces an expired subscription after connectivity returns.
 
 #### Members (#backend-realtimedirectserver-members)
 
-| Name                                                  | Type                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                      |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `close`                                               | `() => void`                                                                                                                                                                                                                                                                                                        | Permanently close every direct subscription and the shared WebSocket.                                                                                                                                                                                                                                            |
-| [`seal`](#backend-realtimedirectserverseal)           | `<ConcreteQuery>(input: SealInput<ConcreteQuery>) => Promise<SealedLiveQuery<QueryRow<ConcreteQuery>>>`                                                                                                                                                                                                             | Encrypt a concrete query as a short-lived sealed query. Raw queries produced by [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql) are always accepted. Other query objects are prepared by the configured adapter. SQL validation is deferred to the Realtime proxy when the capability is used. |
-| [`subscribe`](#backend-realtimedirectserversubscribe) | `<ConcreteQuery>(query: ConcreteQuery, options?: MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>) => Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>> & <ConcreteQuery>(query: ConcreteQuery, options: RawLiveQueryOptions) => Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>` | Subscribe to a query and retain its current materialized rows.                                                                                                                                                                                                                                                   |
+| Name                                                  | Type                                                                                                                                                                                                                                                                                                                                                                         | Description                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `close`                                               | `() => void`                                                                                                                                                                                                                                                                                                                                                                 | Permanently close every direct subscription and the shared WebSocket.                                                                                                                                                                                                                                            |
+| [`seal`](#backend-realtimedirectserverseal)           | `<ConcreteQuery>(input: SealInput<ConcreteQuery>) => Promise<SealedLiveQuery<QueryRow<ConcreteQuery>>>`                                                                                                                                                                                                                                                                      | Encrypt a concrete query as a short-lived sealed query. Raw queries produced by [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql) are always accepted. Other query objects are prepared by the configured adapter. SQL validation is deferred to the Realtime proxy when the capability is used. |
+| [`subscribe`](#backend-realtimedirectserversubscribe) | `<ConcreteQuery>(query: ConcreteQuery, options?: Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">) => Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>> & <ConcreteQuery>(query: ConcreteQuery, options: Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">) => Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>` | Subscribe to a query and retain its current materialized rows.                                                                                                                                                                                                                                                   |
 
 #### RealtimeDirectServer.seal (#backend-realtimedirectserverseal)
 
@@ -292,7 +292,7 @@ and expiry.
 #### RealtimeDirectServer.subscribe (#backend-realtimedirectserversubscribe)
 
 ```ts
-subscribe<ConcreteQuery>(query: ConcreteQuery, options?: MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>): Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>>
+subscribe<ConcreteQuery>(query: ConcreteQuery, options?: Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">): Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>>
 ```
 
 Subscribe to a query and retain its current materialized rows.
@@ -304,13 +304,13 @@ capability has been minted locally.
 
 **Parameters**
 
-| Name       | Type                                                    | Description                                          |
-| ---------- | ------------------------------------------------------- | ---------------------------------------------------- |
-| `query`    | `ConcreteQuery`                                         | Concrete raw SQL or adapter-native query.            |
-| `options?` | `MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>` | Materialization and optional preloaded-row settings. |
+| Name       | Type                                                                    | Description                                          |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
+| `query`    | `ConcreteQuery`                                                         | Concrete raw SQL or adapter-native query.            |
+| `options?` | `Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">` | Materialization and optional preloaded-row settings. |
 
 ```ts
-subscribe<ConcreteQuery>(query: ConcreteQuery, options: RawLiveQueryOptions): Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>
+subscribe<ConcreteQuery>(query: ConcreteQuery, options: Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">): Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>
 ```
 
 Subscribe to complete rows and atomic change batches without retaining rows.
@@ -322,10 +322,10 @@ capability has been minted locally.
 
 **Parameters**
 
-| Name      | Type                  | Description                                         |
-| --------- | --------------------- | --------------------------------------------------- |
-| `query`   | `ConcreteQuery`       | Concrete raw SQL or adapter-native query.           |
-| `options` | `RawLiveQueryOptions` | Set `materialize` to `false` to consume raw events. |
+| Name      | Type                                                           | Description                                         |
+| --------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| `query`   | `ConcreteQuery`                                                | Concrete raw SQL or adapter-native query.           |
+| `options` | `Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">` | Set `materialize` to `false` to consume raw events. |
 
 ### RealtimeDirectServerOptions (#backend-realtimedirectserveroptions)
 

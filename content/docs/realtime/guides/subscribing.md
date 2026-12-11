@@ -4,7 +4,7 @@ subtitle: 'Subscribe to live queries using the Realtime client.'
 summary: >-
   Subscribe to live queries from trusted backend code or the browser. Fetch sealed queries from your API, handle every callback and renew sealed queries before they expire.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-08T15:47:53.915Z'
 ---
 
 Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript/client#client-createrealtimeclient).
@@ -281,71 +281,14 @@ Each `changes` update also carries the ids of the Postgres transactions it cover
 
 ## Renew the sealed query
 
-Sealed queries are [short-lived](./queries#renewing-sealed-queries), so a subscription that outlives its sealed query needs a fresh one. Fetch a replacement before `expiresAt` and pass it to `renew()`. This scheduler renews 10 seconds before expiry, retries a failed fetch after 1 second, reschedules from each new `expiresAt` and stops if `renew()` fails:
+Sealed queries are [short-lived](./queries#renewing-sealed-queries). With `@neon/realtime` 0.2.4 or later, pass a `sealer.seal` callback and call `autoRenew()` to keep a subscription authorized. Your callback makes the authenticated request to your backend; the SDK schedules renewal 10 seconds before expiry and retries temporary failures every second.
 
-```ts filename="frontend/renewal.ts"
-import type { RawLiveQuerySubscription, SealedLiveQuery } from "@neon/realtime/client"
-
-// The same timing the React and TanStack DB bindings use
-const RENEW_EARLY_MS = 10_000
-const RETRY_MS = 1_000
-
-export function renewBeforeExpiry<Row>(
-  subscription: RawLiveQuerySubscription<Row>,
-  sealedQuery: SealedLiveQuery<Row>,
-  fetchSealedQuery: () => Promise<SealedLiveQuery<Row>>
-): () => void {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let stopped = false
-
-  function schedule(delay: number) {
-    clearTimeout(timer)
-
-    if (!stopped) {
-      timer = setTimeout(renew, delay)
-    }
-  }
-
-  function scheduleBeforeExpiry(expiresAt: number) {
-    schedule(Math.max(0, expiresAt - Date.now() - RENEW_EARLY_MS))
-  }
-
-  async function renew() {
-    let next: SealedLiveQuery<Row>
-
-    try {
-      next = await fetchSealedQuery()
-    } catch {
-      schedule(RETRY_MS)
-      return
-    }
-
-    scheduleBeforeExpiry(next.expiresAt)
-
-    // A rejected renewal means the subscription is in `error` or the query changed
-    subscription.renew(next).catch(stop)
-  }
-
-  function stop() {
-    stopped = true
-    clearTimeout(timer)
-  }
-
-  scheduleBeforeExpiry(sealedQuery.expiresAt)
-
-  return stop
-}
-```
-
-Start it after subscribing, with a function that fetches the same query again, and stop it when you unsubscribe:
-
-```ts filename="frontend/app.ts" {6,16,21}
+```ts filename="frontend/app.ts" {14-17}
 import type { LiveQuerySnapshot, LiveQueryState } from "@neon/realtime/client"
 
 import type { Message } from "../backend/schema"
 import { fetchSealedMessages } from "./api"
 import { client } from "./client"
-import { renewBeforeExpiry } from "./renewal"
 
 const list = document.querySelector<HTMLUListElement>("#messages")!
 const statusLine = document.querySelector<HTMLParagraphElement>("#status")!
@@ -354,13 +297,14 @@ const statusLine = document.querySelector<HTMLParagraphElement>("#status")!
 const channelId = 2
 
 const sealedQuery = await fetchSealedMessages(channelId)
-const subscription = client.subscribe(sealedQuery)
-const stopRenewing = renewBeforeExpiry(subscription, sealedQuery, () => fetchSealedMessages(channelId))
+const subscription = client.subscribe(sealedQuery, {
+  sealer: { seal: () => fetchSealedMessages(channelId) },
+})
+subscription.autoRenew()
 
 subscription.onChange(render)
 
 window.addEventListener("beforeunload", () => {
-  stopRenewing()
   subscription.unsubscribe()
   client.close()
 })
@@ -394,14 +338,18 @@ function renderMessage(message: Message): HTMLLIElement {
 }
 ```
 
-`renew()` replaces the sealed query for the same exact query, and it keeps the subscription object, its listeners and its rows:
+`autoRenew()` returns a stop function if you need to pause renewal without closing the subscription. Unsubscribing or closing the client stops renewal automatically. The SDK aborts pending sealing requests and ignores late results. A callback can accept `({ signal } = {})` and forward that signal to `fetch`.
+
+Without automatic renewal, call `subscription.renew(replacement)` yourself. An expired subscription stays `stale` until you provide a replacement. Both renewal paths keep the subscription object, its listeners and its rows:
 
 - Before expiry, the subscription stays `live`, with no new `rows` update.
 - After expiry, for example when a laptop wakes from sleep, the subscription is `stale`. `renew()` moves it to `connecting` while the client subscribes again behind the same object, and to `live` when the new result arrives.
 
 If the replacement's `queryFingerprint` doesn't match, the promise that `renew()` returns rejects. A changed parameter, like a different channel, makes a different query, so subscribe to the new one and unsubscribe from the old.
 
-You don't write this yourself when you use the bindings. The [React and TanStack&nbsp;DB bindings](./reactivity) take a `refreshQuery` function and renew with the same timing, 10 seconds before expiry with a 1-second retry. They're built on [`QueryRefreshController`](../sdks/typescript/client#client-queryrefreshcontroller), which you can use if you're writing a binding for another framework.
+The [React and TanStack&nbsp;DB bindings](./reactivity) keep their `refreshQuery` option and manage automatic renewal through the underlying subscription. They start and stop it with their subscription or collection lifecycle. Other framework integrations can delegate to `autoRenew()` too.
+
+A callback that returns a malformed sealed query or a different query fingerprint stops automatic renewal with a `QUERY_REFRESH_FAILED` error. To recover, fix the callback and call `subscription.renew(replacement)` with a valid sealed query for the same query. After successful renewal, automatic renewal resumes unless you explicitly stopped it. Temporary request failures keep retrying, including through capability expiry and transport outages.
 
 ## Handle errors
 
@@ -413,7 +361,7 @@ When automatic recovery stops, the subscription moves to `error`, and its `error
 - `sqlState`: the Postgres SQLSTATE code, when [debug mode](#debug-subscriptions) is on and the database supplied one
 - `cause`: the underlying error, when there is one
 
-A subscription never leaves `error` by itself, and `renew()` can't bring it back. Unsubscribe, show the error, and subscribe again with a fresh sealed query, for example when the user retries.
+A subscription never leaves `error` by itself. For `QUERY_REFRESH_FAILED`, use the manual renewal recovery described above. For other errors, `renew()` can't bring it back: unsubscribe, show the error, and subscribe again with a fresh sealed query, for example when the user retries.
 
 Errors stay with their own subscription. A row that fails to decode, for example, puts only its own subscription into `error`, and the others on the client carry on.
 
