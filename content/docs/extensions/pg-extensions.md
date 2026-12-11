@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/extensions/pg_extensions
   - /docs/extensions/overview
   - /docs/postgresql/extensions
-updatedOn: '2026-12-02T12:39:30.036Z'
+updatedOn: '2026-12-11T11:08:35.151Z'
 ---
 
 Neon supports the Postgres extensions shown below. Extension versions may differ by Postgres version. A dash (`-`) indicates an extension is not yet supported for that version.
@@ -110,7 +110,7 @@ Neon supports the Postgres extensions shown below. Extension versions may differ
 | [unaccent](/docs/extensions/unaccent)                                                            |    1.1 |    1.1 |    1.1 |    1.1 |    1.1 |    1.1 |                                                                                                                                                                                                                                                                                                                                                            |
 | [unit](https://github.com/df7cb/postgresql-unit)                                                 |      7 |      7 |      7 |      7 |      - |      - |                                                                                                                                                                                                                                                                                                                                                            |
 | [uuid-ossp](/docs/extensions/uuid-ossp)                                                          |    1.1 |    1.1 |    1.1 |    1.1 |    1.1 |    1.1 | Double-quote the extension name when installing: `CREATE EXTENSION "uuid-ossp"`                                                                                                                                                                                                                                                                            |
-| [wal2json](/docs/extensions/wal2json)                                                            |    2.6 |    2.6 |    2.6 |    2.6 |    2.6 |    2.7 | `CREATE EXTENSION` not required. This decoder plugin is available by default but requires enabling [logical replication](/docs/guides/logical-replication-guide) in Neon.                                                                                                                                                                                  |
+| [wal2json](/docs/extensions/wal2json)                                                            |    2.7 |    2.7 |    2.7 |    2.7 |    2.7 |    2.7 | `CREATE EXTENSION` not required. This decoder plugin is available by default but requires enabling [logical replication](/docs/guides/logical-replication-guide) in Neon.                                                                                                                                                                                  |
 | [xml2](/docs/extensions/xml2)                                                                    |    1.1 |    1.1 |    1.1 |    1.1 |    1.2 |    1.2 |                                                                                                                                                                                                                                                                                                                                                            |
 
 </StickyTable>
