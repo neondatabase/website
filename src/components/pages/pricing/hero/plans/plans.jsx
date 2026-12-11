@@ -72,7 +72,7 @@ const Plans = () => {
               ) {
                 const computeCost = Number(selectedResource.cu) * Number(computeRate);
                 const storageCost = Number(selectedResource.storage) * Number(storageRate);
-                displayPrice = Math.round(computeCost + storageCost);
+                displayPrice = selectedResource.total ?? Math.round(computeCost + storageCost);
               }
             } else {
               displayPrice = price !== undefined ? price : 0;
@@ -84,7 +84,7 @@ const Plans = () => {
                 : null;
             const tooltipText =
               selectedResource &&
-              `Estimated cost of a ${selectedResource.cu} CU-hour,<br/> ${selectedResource.storage} GB database workload.`;
+              `Full backend: Postgres (${selectedResource.cu.toLocaleString('en-US')} CU-hours, ${selectedResource.storage} GB),<br/> Auth, Object Storage, and Functions.`;
 
             return (
               <li
@@ -127,7 +127,7 @@ const Plans = () => {
                               tooltipId={`resource-size-${planId}`}
                               link={{
                                 text: 'Read more.',
-                                href: '#workload-cost-estimates',
+                                href: '#backend-cost-examples',
                               }}
                               clickable
                             />
