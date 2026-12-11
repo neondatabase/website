@@ -3,7 +3,7 @@ title: 'How do I migrate an existing Neon project to a different AWS region?'
 subtitle: 'Create a new project in the target region, copy data over with pg_dump and pg_restore, then cut over.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-12-08T00:11:49.262Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -46,7 +46,7 @@ For large databases, `-Z 1` gives light compression, and `pg_restore -j <njobs>`
 pg_restore -v --no-owner -d "postgresql://[user]:[password]@[new-host]/[dbname]" neon_dump.bak
 ```
 
-The `--no-owner` flag avoids errors from `ALTER OWNER` statements, which `neon_superuser` cannot execute. See [Database object ownership considerations](/docs/import/migrate-from-postgres#database-object-ownership-considerations).
+The `--no-owner` flag avoids errors from `ALTER OWNER` statements, which `neon_superuser` can't run by default. See [Database object ownership considerations](/docs/import/migrate-from-postgres#database-object-ownership-considerations).
 
 ### 4. Switch your applications over
 

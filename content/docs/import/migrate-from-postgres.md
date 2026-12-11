@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/cloud/tutorials
   - /docs/how-to-guides/import-an-existing-database
   - /docs/import/import-from-postgres
-updatedOn: '2026-12-11T18:38:59.806Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 ---
 
 This topic describes migrating data from one Postgres database to another using the `pg_dump` and `pg_restore`.
@@ -134,7 +134,7 @@ After migrating your data, update your applications to connect to your new datab
 Roles created in the Neon Console, including the default role created with your Neon project, are automatically granted membership in the [neon_superuser](/docs/manage/roles#the-neonsuperuser-role) role. This role can create roles and databases, select from all tables and views, and insert, update, or delete data in all tables. However, the `neon_superuser` is not a PostgreSQL `superuser`. By default, it can't make another role the owner of a database object, so `ALTER ... OWNER TO` statements fail. As a result, if you granted ownership of database objects in your source database to different roles, your dump file will contain `ALTER OWNER` statements, and those statements will cause non-fatal errors when you restore data to your Neon database.
 
 <Admonition type="note">
-Regardless of `ALTER OWNER` statement errors, a restore operation still succeeds because assigning ownership is not necessary for the data itself to be restored. The restore operation will still create tables, import data, and create other objects.
+Regardless of `ALTER OWNER` statement errors, the restore still creates tables, imports data, and creates other objects, because assigning ownership isn't needed to restore the data. `pg_restore` reports the errors it ignored and exits with status 1.
 </Admonition>
 
 To avoid the non-fatal errors, you can ignore database object ownership statements when restoring data by specifying the `-O, --no-owner` option in your `pg_restore` command:
@@ -151,7 +151,7 @@ On Postgres 16 and later, you can keep the owner your objects had in the source 
 
 Without these steps, `pg_restore` reports `must be able to SET ROLE "app_owner"` for each `ALTER ... OWNER TO` statement, and the restoring role owns the restored objects.
 
-1. Connected as the role you restore with (for example, `neondb_owner`), create the owner role, let your role act as it, and let it create schemas in the target database (`pagila` in this example):
+1. Connect as the role you restore with, for example `neondb_owner`. Create the owner role, let your role act as it, and let it create schemas in the target database (`pagila` in this example):
 
    ```sql
    CREATE ROLE app_owner NOLOGIN;
