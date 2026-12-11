@@ -118,6 +118,17 @@ Here's what turned up, split into bugs Effect helped us find and fixes Effect ma
 
 As far as we can measure, moving onto Effect cost nothing in compute. We checked after the first Effect slices shipped and again after the rest of the request path moved over. CPU per request stayed flat both times. For a change this big, I think that's still a great result.
 
+What did change is how easy it is to hunt for performance issues. With spans on every Effect operation, we could see where time was actually going in production, ship small surgical changes one by one and measure each deploy right away to see if the speedup was real or just extra code:
+
+| Change                                                                   | Metric                                | Before   | After          | PR                                                               |
+| ------------------------------------------------------------------------ | ------------------------------------- | -------- | -------------- | ---------------------------------------------------------------- |
+| Check API-key cache before the OAuth token table (1 database query vs 2) | `McpAuth.authenticate` p75            | 38.6 ms  | 24.3 ms (-37%) | [#529](https://github.com/neondatabase/mcp-server-neon/pull/529) |
+| Compile each tool's AJV validator on its first call                      | Peak cold-start `POST /mcp` self-time | 1,811 ms | 943 ms (-48%)  | [#530](https://github.com/neondatabase/mcp-server-neon/pull/530) |
+| Render the `/mcp` landing page Markdown on its first browser visit       | Cold-start active CPU p50             | 619 ms   | 602 ms (-3%)   | [#531](https://github.com/neondatabase/mcp-server-neon/pull/531) |
+| Enable `keepAlive: true` on Sentry's Node transport                      | Hot function duration p50             | 64.8 ms  | 43.3 ms (-33%) | [#532](https://github.com/neondatabase/mcp-server-neon/pull/532) |
+
+Across all four deploys, steady-state `POST /mcp` p50 dropped from 35.2 ms to 28.0 ms (and held around 26.7 ms over the next 14 hours). After the Sentry keep-alive change, post-response time on hot invocations fell from 32.7 ms to 12.4 ms (-62%). Some of these fixes didn't even touch Effect code, like the Sentry transport flag or lazy-rendering the landing page. Having consistent spans across the request path just made it obvious where to look and easy to check which changes actually mattered.
+
 ## What didn't go perfectly
 
 ### Promise code at the edges
