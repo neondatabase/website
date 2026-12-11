@@ -86,6 +86,12 @@ const Hero = ({
           </div>
         </div>
 
+        {content.description && (
+          <p className="mt-6 max-w-200 text-[1.25rem] leading-normal tracking-extra-tight text-pretty text-gray-new-60 lg:text-[1.125rem] md:mt-5">
+            {content.description}
+          </p>
+        )}
+
         <div className={cn('mt-12 md:mt-10', illustrationClassName)}>{illustration}</div>
 
         <div
@@ -107,6 +113,7 @@ const Hero = ({
 Hero.propTypes = {
   className: PropTypes.string.isRequired,
   content: PropTypes.shape({
+    description: PropTypes.string,
     label: PropTypes.string.isRequired,
     primaryAction: PropTypes.shape({
       label: PropTypes.string.isRequired,
