@@ -4,16 +4,16 @@ subtitle: Explore our demo note-taking app to learn about Data API queries with 
 summary: >-
   Neon Data API tutorial using a React/Vite note-taking app. The app runs
   PostgREST-compatible SELECT, INSERT, UPDATE, and DELETE queries from the
-  frontend via the @neondatabase/neon-js client. Row-Level Security policies
+  frontend via the @neon/neon-js client. Row-Level Security policies
   written with Drizzle ORM enforce per-user data isolation, with
   `auth.user_id()` extracting the caller's identity from JWTs. Use this page
   for a working end-to-end example of Data API query patterns, RLS setup, and
   ON DELETE CASCADE.
 enableTableOfContents: true
-updatedOn: '2026-10-13T12:53:23.000Z'
+updatedOn: '2026-12-10T21:50:24.854Z'
 ---
 
-This tutorial uses a note-taking app to show how Neon's Data API works with the `@neondatabase/neon-js` client library to write queries from your frontend code, with authentication and Row-Level Security (RLS) policies keeping your data secure. The Data API is compatible with PostgREST, so you can use any PostgREST client library.
+This tutorial uses a note-taking app to show how Neon's Data API works with the `@neon/neon-js` client library to write queries from your frontend code, with authentication and Row-Level Security (RLS) policies keeping your data secure. The Data API is compatible with PostgREST, so you can use any PostgREST client library.
 
 <Admonition type="important" title="Secure your data before exposing it">
 The Data API has no permission layer of its own. Every request is authorized entirely by your PostgreSQL `GRANT` statements and [Row-Level Security (RLS)](/docs/guides/row-level-security) policies, so a missing or misconfigured policy can expose a table to anyone with the endpoint URL. Before exposing data, follow [Access control & security](/docs/data-api/access-control) and [Secure your app with RLS](/docs/guides/rls-tutorial), and run the [Data API advisors](/docs/data-api/database-advisor) to catch misconfigurations.
@@ -63,19 +63,18 @@ bun install
 Create a `.env` file in the project root:
 
 ```env
-# Neon database URL for the client (no username, password, or query parameters)
-# Start from the Data API URL in Neon Console → Data API or `neon data-api get`;
-# remove the `.apirest` hostname label and trailing `/rest/v1` path.
-# The SDK derives the Managed Better Auth and Data API URLs from this value.
-VITE_NEON_DATABASE_URL=https://ep-example.c-2.us-east-1.aws.neon.tech/neondb
+# Neon database URL (HTTPS, no credentials or query parameters)
+# Your Data API URL without `.apirest` in the hostname and `/rest/v1` at the end.
+# Find the Data API URL in Neon Console → Data API, or run `neon data-api get`
+VITE_NEON_DATABASE_URL=https://ep-example.us-east-1.aws.neon.tech/neondb
 
 # Database Connection String (for migrations)
 # Find this in Neon Console → Dashboard → Connection string (select "Pooled connection")
-# This is a Postgres connection string, not the HTTPS URL used by VITE_NEON_DATABASE_URL above
+# This is a Postgres connection string, not the HTTPS URL above
 DATABASE_URL=postgresql://user:password@your-project-id.pooler.region.neon.tech/neondb?sslmode=require
 ```
 
-Prefer the older two-URL setup? See the [object-form alternative](/docs/reference/javascript-sdk#initializing) in the JavaScript SDK reference.
+The SDK derives the Data API URL and the Managed Better Auth URL from `VITE_NEON_DATABASE_URL`, so you set one value instead of two. For details, see [Initialize the client](/docs/reference/javascript-sdk#initializing) in the JavaScript SDK reference.
 
 ### Set up the database
 
@@ -104,11 +103,11 @@ Now that you have the app running, let's explore how it uses the Data API. The f
 
 ### Initialize the client
 
-The demo app uses `@neondatabase/neon-js` to connect to both the Data API and Managed Better Auth. Here's how the client is configured in `src/lib/auth.ts`:
+The demo app uses `@neon/neon-js` to connect to both the Data API and Managed Better Auth. Here's how the client is configured in `src/lib/auth.ts`:
 
 ```typescript
-import { createClient } from '@neondatabase/neon-js';
-import { BetterAuthReactAdapter } from '@neondatabase/neon-js/auth/react/adapters';
+import { createClient } from '@neon/neon-js';
+import { BetterAuthReactAdapter } from '@neon/neon-js/auth/react/adapters';
 import type { Database } from '../../types/database';
 
 export const client = createClient<Database>(import.meta.env.VITE_NEON_DATABASE_URL, {
