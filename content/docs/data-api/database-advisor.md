@@ -11,7 +11,7 @@ summary: >-
   levels INFO, WARN, or ERROR, and are accessible via the Neon Console or the
   REST API.
 enableTableOfContents: true
-updatedOn: '2026-11-11T12:30:27.000Z'
+updatedOn: '2026-12-07T16:31:41.173Z'
 ---
 
 The Data API Advisors analyze your database schema and configuration to detect security and performance issues for tables and objects exposed by the [Data API](/docs/data-api/overview) feature. They run a set of checks against your database and report issues with severity levels and recommended fixes.
@@ -220,7 +220,7 @@ Note: The `security_invoker` option requires PostgreSQL 15 or later. This check 
 
 ---
 
-### Managed Better Auth users exposed
+### Managed Better Auth users exposed (#neon-auth-users-exposed)
 
 **Severity:** ERROR
 
@@ -267,7 +267,7 @@ A `security_invoker` view of `neon_auth.user` only protects rows if RLS is enabl
 
 ---
 
-### RLS references Managed Better Auth metadata
+### RLS references Managed Better Auth metadata (#rls-references-neon-auth-metadata)
 
 **Severity:** ERROR
 
@@ -308,7 +308,7 @@ CREATE POLICY owner_access ON public.documents
 
 ---
 
-### FK to Managed Better Auth unique constraint
+### FK to Managed Better Auth unique constraint (#fk-to-neon-auth-unique-constraint)
 
 **Severity:** ERROR
 
