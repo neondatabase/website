@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/mcp
-updatedOn: '2026-12-05T00:51:38.564Z'
+updatedOn: '2026-12-11T19:24:00.758Z'
 ---
 
 The Neon MCP Server implements the Model Context Protocol (MCP), letting AI assistants interact with your Neon projects on your behalf. Your AI agent can interact with Neon via MCP tools or by running [Neon CLI](/docs/cli) commands directly.
@@ -88,7 +88,7 @@ https://mcp.neon.tech/mcp?readonly=true
 
 `run_sql` and `explain_sql_statement` keep their `destructiveHint: true` annotation in read-only mode, so a client that prompts on that hint still asks before running them.
 
-With OAuth, you can also choose read-only scope during the authorization flow instead of using the URL parameter.
+With OAuth and the plain `https://mcp.neon.tech/mcp` URL, you can choose **Read only** under **Permissions** on the authorization page instead of using the URL parameter.
 
 ### Project-scoped mode
 
@@ -100,6 +100,10 @@ https://mcp.neon.tech/mcp?projectId=<your-project-id>
 
 Cross-project search and navigation are disabled in this mode, and project management tools such as `list_projects` and `create_project` are hidden.
 
+With OAuth and the plain `https://mcp.neon.tech/mcp` URL, you can scope the connection on the authorization page instead: under **Project**, choose **One project** and enter its project ID. The default is **All projects you can access**. The page can't list your projects, because it appears before you sign in, so copy the ID from the Console first.
+
+If the URL includes `projectId` or another access parameter (`readonly`, `category`, `roleName`, or `secrets`), the authorization page shows that access and doesn't let you change it. The project, categories, role, and secrets setting appear under **Requested access**, and read-only appears under **Permissions**. To change the access, edit the URL and authorize again.
+
 Project scoping limits what the agent can reach, but it hides only a few tools. To also shorten the tool list, combine it with [category filtering](#category-filtering).
 
 ### Category filtering
@@ -109,6 +113,8 @@ Restrict active tools to specific categories using `?category=<name>` (repeatabl
 ```
 https://mcp.neon.tech/mcp?category=querying&category=schema
 ```
+
+With OAuth and the plain `https://mcp.neon.tech/mcp` URL, you can pick categories under **Tool categories** on the authorization page instead.
 
 See [Available tools](#available-tools) for the full category list. To verify which tools are active for a given config without authenticating:
 
