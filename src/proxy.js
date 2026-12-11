@@ -644,6 +644,7 @@ export const config = {
     '/brand',
     '/claimable-neon',
     '/contact-sales',
+    '/home-databricks', // Databricks-led homepage mockup, noindex
     '/mcp-server/stats',
     '/mts',
     '/onboard/agent-setup',
