@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-11T00:55:51.647Z'
+updatedOn: '2026-12-11T22:22:18.030Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -499,11 +499,11 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA <schema> GRANT SELECT ON TABLES TO readonly_u
 
 `ALTER DEFAULT PRIVILEGES` applies to tables created later by the role that runs it. For read-write and developer roles, and for using group roles to manage many users, see [Manage database access](/docs/manage/database-access).
 
-### Provision a restricted role without final credentials in SQL
+### Create a restricted role without exposing its password
 
-`pg_stat_statements` (used by the [Query performance](/docs/introduction/monitor-query-performance) view) and the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) query history record the text of `CREATE ROLE ... PASSWORD` and `ALTER ROLE ... PASSWORD` statements. To provision a least-privilege role without placing its final password in SQL:
+When you set a password in SQL, the full statement, password included, is saved in `pg_stat_statements` (which the [Query performance](/docs/introduction/monitor-query-performance) view reads). To keep a role's real password out of SQL, create the role with a throwaway password, then have Neon generate the real one:
 
-1. From a client such as [psql](/docs/connect/query-with-psql-editor), create the role with `NOLOGIN` and a temporary password (at least 60 bits of entropy), then grant only the privileges it needs:
+1. In [psql](/docs/connect/query-with-psql-editor), create the role with `NOLOGIN` so no one can sign in with the throwaway password, and grant only what the role needs. Don't use the [SQL Editor](/docs/get-started/query-with-neon-sql-editor) for this step, because it keeps the statement in its query history. The throwaway password still has to meet Neon's [password requirements](#manage-roles-with-sql).
 
    ```sql
    CREATE ROLE app_user NOLOGIN PASSWORD '<temporary_password>';
@@ -512,8 +512,13 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA <schema> GRANT SELECT ON TABLES TO readonly_u
    GRANT SELECT ON ALL TABLES IN SCHEMA <schema> TO app_user;
    ```
 
-2. [Reset the role's password](#reset-a-password) from the Neon Console, CLI (`neon roles reset-password app_user`), or API. The reset replaces the temporary password with a generated SCRAM password without recording plaintext in SQL history and preserves `NOLOGIN`, `VALID UNTIL`, `CONNECTION LIMIT`, and grants.
-3. Enable login once the final password is set:
+2. [Reset the role's password](#reset-a-password) from the Console, CLI, or API. Neon generates a new password, and the plaintext never appears in SQL. The role keeps `NOLOGIN` and its grants.
+
+   ```bash
+   neon roles reset-password app_user
+   ```
+
+3. Let the role log in:
 
    ```sql
    ALTER ROLE app_user LOGIN;
