@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-10T21:57:25.751Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -128,6 +128,57 @@ When you exceed a limit, the API returns **HTTP 429**:
   "message": "You've reached your AI Gateway daily spend limit. You can retry after it resets, or ask Neon support to raise it (we review all increases to prevent abuse): https://console.neon.tech/app/projects?modal=support"
 }
 ```
+
+### Verify your account with LinkedIn
+
+<Admonition type="note" title="Rolling out">
+LinkedIn verification is rolling out gradually, so your organization may not see
+it yet. If you don't see it and need higher limits, [contact Support](/docs/introduction/support).
+</Admonition>
+
+Verified accounts get higher AI Gateway limits than unverified accounts. If
+Neon's account check finishes without verifying your account, your project's
+**AI Gateway** page may show a strip that says how much verifying raises your
+tokens-per-minute limit, your daily spend limit, or both, with a
+**Verify with LinkedIn** button. You need to be an organization admin to use it.
+If you dismissed the strip, select **Raise limits** next to your current limits
+to show it again.
+
+The flow opens LinkedIn in a popup window. If your browser blocks it, allow
+popups for the Neon Console and try again.
+
+1. In the Neon Console, open your project's **AI Gateway** page.
+2. Select **Verify with LinkedIn**.
+3. Select **Verify on LinkedIn**.
+4. In the LinkedIn window, approve the request.
+
+When verification succeeds, the Console shows **You're verified on LinkedIn**.
+Your higher limits apply within a few minutes.
+
+LinkedIn's consent screen asks you to share your information with Databricks,
+because Databricks runs this verification for Neon. LinkedIn shares these
+details with Databricks:
+
+- Your name, email address, profile photo, and profile URL
+- Your current job title and company, and your most recent education
+- Your language and country settings
+- Verification details
+
+Neon receives only whether your verification succeeded. Neither Databricks nor
+Neon posts on your behalf or accesses your connections.
+
+If LinkedIn asks for additional verification, complete it on LinkedIn, then
+select **Verify with LinkedIn** again. If LinkedIn can't verify your account,
+or doesn't offer verification in your region or for your account type,
+[contact Support](/docs/introduction/support) to verify another way.
+
+If you can't use LinkedIn, the strip's menu may also offer
+**Request limit increase from support**.
+
+The Console doesn't show **Verify with LinkedIn** when your account is already
+verified, while Neon's check of your account is still running, or when verifying
+wouldn't raise any of your limits. On the Free plan, Neon checks your account
+after your first credit purchase.
 
 ## Model access
 
