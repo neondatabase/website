@@ -122,6 +122,8 @@ COPY (
 
 Add `FORCE_ARRAY` if your consumer expects a single JSON array of features instead of one feature per line.
 
+<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="COPY TO with FORMAT json writes one JSON row per line, and FORCE_ARRAY wraps the rows in a single array that a web map loads without a wrapper script" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/copy-to-format-json.mp4"></video>
+
 ### Maintenance, I/O profiling, and aggregate groundwork
 
 Three lower-level Postgres 19 additions also help busy spatial databases:
@@ -146,6 +148,8 @@ JOIN neighborhoods n
   ON ST_DWithin(s.geom, n.geom, 1609);
 ```
 
+<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="ST_DWithin prepares a large 2D neighborhood polygon once and caches it while checking nearby coffee shops" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/st-dwithin-prepared-geometry.mp4"></video>
+
 ### Minimum spanning trees in SQL with ST_MinimumSpanningTree
 
 `ST_MinimumSpanningTree` (requires GEOS 3.15+) runs as a SQL window function over `LINESTRING` geometries and flags the lowest-cost set of edges connecting a graph. Each row gets a `tree_id` (or a separate ID per component in a disconnected forest), and excluded edges return 0. Instead of pulling network geometries into Python or an external graph library, you can compute the optimal network inside SQL.
@@ -161,8 +165,6 @@ SELECT * FROM (
 WHERE tree_id > 0;
 ```
 
-<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="ST_MinimumSpanningTree keeps 9 of 18 Seattle fiber links, cutting cable length from 47.0 km to 17.5 km" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/01-st-minimumspanningtree-seattle.mp4"></video>
-
 ### Vertex-accurate smoothing with ST_CatmullRomSmoothing
 
 `ST_CatmullRomSmoothing(geom, nSegments = 5)` smooths lines and polygons (with at least 4 vertices) using an interpolating Catmull-Rom spline that passes through every original vertex. Existing `ST_ChaikinSmoothing` works by cutting corners, which rounds off turns and shifts the line away from the original coordinates.
@@ -175,7 +177,7 @@ SELECT ST_ChaikinSmoothing(geom, 3) FROM seattle_waterfront_route;
 SELECT ST_CatmullRomSmoothing(geom, 16) FROM seattle_waterfront_route;
 ```
 
-<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="Chaikin shifts 6 of 8 waterfront vertices up to 461 m; Catmull-Rom keeps all 8 with 0 m drift" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/02-st-catmullromsmoothing-seattle.mp4"></video>
+<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="ST_ChaikinSmoothing shifts 6 of 8 waterfront vertices by up to 461 m, while ST_CatmullRomSmoothing keeps all 8 with 0 m drift" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/st-catmullromsmoothing-vs-chaikin.mp4"></video>
 
 ### Unique coverage boundaries with ST_CoverageEdges
 
@@ -187,8 +189,6 @@ Across 9 adjacent Seattle neighborhoods, aggregating the polygons and calling `S
 SELECT ST_CoverageEdges(array_agg(geom), 0) AS edges
 FROM seattle_neighborhoods;
 ```
-
-<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="ST_CoverageEdges returns 21 unique edges across 9 Seattle neighborhoods with no duplicate borders" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/03-st-coverageedges-seattle.mp4"></video>
 
 ### Native NURBS curves and curved polygon rings
 
@@ -211,7 +211,7 @@ SELECT CG_GenerateRoof(
 FROM seattle_buildings;
 ```
 
-<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="CG_GenerateRoof turns Ballard footprints into 3D hipped, gable, skillion, and flat roofs" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/04-cg-generateroof-seattle.mp4"></video>
+<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="CG_GenerateRoof turns five Ballard footprints into hipped, gable, skillion, and flat 3D roofs returned as PolyhedralSurface Z" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/cg-generateroof-ballard.mp4"></video>
 
 ## Next steps
 
