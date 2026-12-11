@@ -15,19 +15,19 @@ authors:
   - john-spray
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/cover.jpg
-  alt: We let a software factory work on database storage for a month
+  alt: Database cylinder with two agent cursors labeled coordinating agent and pageserver, next to the post title
 isFeatured: true
 seo:
-  title: We let a software factory work on database storage for a month - Neon
+  title: A month of a software factory on database storage - Neon
   description: >-
-    Here's a breakdown of token costs and common bottlenecks, plus lessons to
-    help you run your own factory
+    A month of coding agents on Lakebase Postgres storage: 187 merged PRs, 69%
+    of token spend on review, and how the factory protects engineers' review time.
   keywords: []
   noindex: false
   ogTitle: We let a software factory work on database storage for a month - Neon
   ogDescription: >-
-    Here's a breakdown of token costs and common bottlenecks, plus lessons to
-    help you run your own factory
+    A month of coding agents on Lakebase Postgres storage: 187 merged PRs, 69%
+    of token spend on review, and how the factory protects engineers' review time.
   image: null
 ---
 

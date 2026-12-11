@@ -19,12 +19,12 @@ isFeatured: true
 seo:
   title: 'Build your first software factory on Neon - Neon'
   description: >-
-    A Neon Functions template for your first software factory: coding agents fix Sentry errors, implement GitHub issues and review pull requests in your repo.
+    Software factory template for Neon Functions: one function, a Postgres jobs table, and AI Gateway run coding agents that open PRs from Sentry and GitHub.
   keywords: []
   noindex: false
   ogTitle: 'Build your first software factory on Neon - Neon'
   ogDescription: >-
-    A Neon Functions template for your first software factory: coding agents fix Sentry errors, implement GitHub issues and review pull requests in your repo.
+    Software factory template for Neon Functions: one function, a Postgres jobs table, and AI Gateway run coding agents that open PRs from Sentry and GitHub.
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
