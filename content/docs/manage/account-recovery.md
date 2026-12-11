@@ -1,37 +1,44 @@
 ---
 title: Account recovery
-subtitle: Learn how to recover a lost Neon account
+subtitle: Learn how to recover access to a Neon account
 summary: >-
-  To recover a former employee's Neon account, either regain access through the
-  original login provider, or submit a support ticket with company letterhead
-  for manual identity verification. Use this page when ownership was not
-  transferred and your organization needs to recover projects, billing, or admin
-  access. Manual verification requires a government-issued ID.
+  How to regain access to a Neon account when you lose access to your email or
+  login method, or when a former employee owned the account. Covers password
+  reset, third-party login recovery, updating your email while you can still
+  sign in, contacting Neon Support, and steps that prevent lockouts.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-12-11T22:43:26.391Z'
 ---
 
-If a former employee owned a Neon account and didn’t shut it down or transfer access before leaving, you can follow the steps outlined below to recover the account.
+How you recover a Neon account depends on how the account signs in and whether you can still reach that login method. Start with the section that matches your situation:
 
-<Steps>
+- [Recover your own account](#recover-your-own-account)
+- [Recover a former employee's account](#recover-a-former-employees-account)
 
-## Regain access through the original login method
+## Recover your own account
 
-First, determine how the account was accessed.
+### If you forgot your password
 
-### A. If the account used a third-party login
+1. Go to the [Neon login page](https://console.neon.tech/login).
+2. Click **Forgot Password**.
+3. Enter your account email address.
+4. Open the password reset link in your inbox.
+5. Set a new password and sign in.
 
-If the former employee signed up with a third-party identity provider (for example, Google, GitHub, Microsoft, Hasura), you must recover access to that account through your organization's identity provider. Neon cannot bypass third-party authentication.
+### If you signed in with a third-party provider
 
-### B. If the account used email and password
+If you signed up with Google, GitHub, Microsoft, or another identity provider, recover access to that provider account first. Neon can't bypass third-party authentication.
 
-If you have access to the former employee's company email account:
+### If you're losing access to your email
 
-1. Go to the [Neon login page](https://console.neon.tech/login)
-2. Click **Forgot Password**
-3. Enter the former employee's email address
-4. Access the password reset link from their inbox
-5. Set a new password and sign in
+If you can still sign in to Neon but are about to lose access to your email address, for example because you're leaving a job, [update your email address](/docs/manage/accounts#update-personal-information) now. Your new address becomes your login.
+
+## Recover a former employee's account
+
+If a former employee owned a Neon account and didn't transfer access before leaving, regain access through the account's original login method.
+
+- **Third-party login:** If the former employee signed up with a third-party identity provider, such as Google, GitHub, or Microsoft, recover access to that account through your organization's identity provider.
+- **Email and password:** If you have access to the former employee's company email account, reset the password with **Forgot Password** on the [Neon login page](https://console.neon.tech/login) and open the reset link from their inbox.
 
 Once signed in, you can:
 
@@ -41,36 +48,23 @@ Once signed in, you can:
 - [Update billing details](/docs/introduction/manage-billing)
 
 <Admonition type="note">
-For security reasons, we recommend immediately revoking access to company email accounts when employees leave your organization.
+For security reasons, revoke access to company email accounts as soon as employees leave your organization.
 </Admonition>
 
-## If you cannot access the email or login method
+## If you can't access the email or login method
 
-If the original login method is inaccessible, we can assist through a manual identity verification process.
-
-To begin:
-
-1. Open a [Neon Support ticket](https://console.neon.tech/app/projects?modal=support) from your Neon account.
-2. Provide:
-   - A signed statement on company letterhead explaining the situation
-   - Contact details for another employee at your company
-
-Neon will:
-
-- Notify the email address associated with the account and wait 24 business hours (Mon–Fri) for a response
-- Send you a document to sign electronically
-- Schedule a short video call to verify your identity (please have a government-issued ID ready)
-
-<Admonition type="info">
-Neon will not store or copy your ID. It's used only to confirm that the person on the call is who they say they are.
-</Admonition>
-
-Once all steps are complete, we'll grant access to the account or transfer project ownership as needed.
+If you can't reach the account's email or login method, contact [Neon Support](/docs/introduction/support). Support reviews each request and may ask for more information to verify that you own the account before taking any action.
 
 <Admonition type="important">
-Neon Support may request additional information during or after the verification process. Manual account recovery is a sensitive procedure designed to protect your organization's data and prevent unauthorized access.
+Account recovery without access to the original login method is a sensitive procedure that protects your data from unauthorized access.
 </Admonition>
 
-</Steps>
+## Prevent lockouts
+
+A few steps now make recovery much less likely to be needed later:
+
+- **Turn on [two-factor authentication](/docs/manage/accounts#two-factor-authentication) or add a [passkey](/docs/manage/accounts#passkeys).** This protects your account if someone gets your password.
+- **Sign up with an email address you'll keep.** If you use a work email, update it before you leave the company.
+- **Keep a second admin in your organization.** If one admin loses access, another [admin](/docs/manage/orgs-manage#set-permissions) can still manage members, projects, and billing, so you don't need to recover the original account.
 
 <NeedHelp />
