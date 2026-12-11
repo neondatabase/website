@@ -15,14 +15,14 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/reference/cli-neon-auth
-updatedOn: '2026-12-03T18:26:29.455Z'
+updatedOn: '2026-12-10T00:54:52.853Z'
 ---
 
 The `neon-auth` command manages [Managed Better Auth](/docs/auth/overview) on a database branch from the terminal. You can enable or disable Managed Better Auth, configure OAuth providers, trusted domains, email settings, and webhooks, and manage auth users.
 
 <CliSubcommands command="neon-auth" />
 
-If `--project-id` or `--branch` are omitted, the CLI resolves them from your [context file](/docs/cli/link), auto-selects when there is only one option, and otherwise asks you to pass the flag.
+If `--project-id` or `--branch` are omitted, the CLI resolves them from your [context file](/docs/cli/link), auto-selects when there is only one option, and otherwise asks you to pass the flag. For the project, the CLI falls back to the `NEON_PROJECT_ID` environment variable when the context file names none.
 
 ## Enable and status (#enable-and-status)
 
