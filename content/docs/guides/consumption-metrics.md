@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/guides/partner-consumption-metrics
   - /docs/manage/orgs-api-consumption
 enableTableOfContents: true
-updatedOn: '2026-12-11T20:57:57.285Z'
+updatedOn: '2026-12-11T21:27:12.278Z'
 ---
 
 Using the Neon API, you can query consumption metrics to track your resource usage. This page covers the project and branch metrics endpoints for usage-based plans. To monitor usage in the Console instead, see [Monitor billing and usage](/docs/introduction/monitor-usage).
@@ -272,7 +272,7 @@ The [project metrics endpoint](#request-overview) on this page returns project u
 
 Common error responses you may encounter:
 
-- **400 Bad Request**: The request is invalid. For example, `from` is before March 1, 2024, or the endpoint doesn't support a metric (such as `extra_branches_month` on the branch endpoint). A request with `group_by=model` also returns `400` when it includes a metric that isn't an AI Gateway metric, or when per-model metrics aren't enabled for your organization. See [Split AI Gateway metrics by model](#split-ai-gateway-metrics-by-model).
+- **400 Bad Request**: The request is invalid. For example, `from` is before March 1, 2024, or the endpoint doesn't support a metric (such as `extra_branches_month` on the branch endpoint). A request with `group_by=model` also returns `400` when it includes a metric that isn't an AI Gateway metric, or when it reads AI Gateway metrics and your organization doesn't have per-model metrics enabled. See [Split AI Gateway metrics by model](#split-ai-gateway-metrics-by-model).
 - **403 Forbidden**: This endpoint is not available for your plan. It is only supported with Launch, Scale, Agent, and Enterprise plan accounts.
 - **404 Not Found**: Account is not a member of the organization specified by `org_id`.
 - **406 Not Acceptable**: The specified date-time range is outside the boundaries of the specified granularity. Adjust your `from` and `to` values or select a different `granularity`.
