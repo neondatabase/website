@@ -53,13 +53,9 @@ Postgres ships built-in geometric types (`point`, `line`, `box`, `polygon`, `cir
 
 Real geospatial workloads use [PostGIS](/docs/extensions/postgis), which implements the Open Geospatial Consortium (OGC) Simple Features specification, adds raster (`postgis_raster`) and 3D (`postgis_sfcgal`) support through companion extensions, and ships hundreds of spatial SQL functions.
 
-![PostGIS on top of Postgres, with postgis_raster and postgis_sfcgal as companion extensions](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/postgis-extension-stack.png)
-
 ## Coordinate systems, geometry, and geography
 
 A pair of coordinates does not mean much on its own until you know which map projection and unit of measurement it uses. PostGIS tracks this with a Spatial Reference Identifier (SRID). The most common one is SRID 4326 (WGS 84), the longitude and latitude system used by GPS. Projected coordinate systems, like UTM zones, flatten a region of the Earth onto a plane so distances can be measured directly in meters.
-
-![Inserting a Seattle POINT with SRID 4326, plotted on a WGS 84 longitude and latitude grid](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/srid-4326-wgs84.png)
 
 PostGIS gives you two main vector types:
 
