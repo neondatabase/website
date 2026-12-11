@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/extensions/pgaudit
-updatedOn: '2026-11-12T23:27:43.000Z'
+updatedOn: '2026-12-11T19:45:58.647Z'
 ---
 
 Neon offers HIPAA compliance as a self-serve feature available to customers on the [Scale](/docs/introduction/plans) plan.
@@ -81,7 +81,7 @@ To enable HIPAA compliance for an existing Neon project:
 
 <TabItem>
 
-To create a new HIPAA-compliant Neon project via the Neon API, set `audit_log_level` to `hipaa` in the `project settings` object, as shown below.
+To create a new HIPAA-compliant Neon project via the Neon API, set `hipaa` to `true` in the `project settings` object, as shown below.
 
 ```bash
 curl --request POST \
