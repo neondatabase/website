@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-10-30T00:00:00.000Z'
-updatedOn: '2026-12-03T16:44:36.171Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 A growing share of Postgres databases aren't long-running production apps. They're previews, experiments, and apps an AI agent built in a few minutes, and many of them become idle soon. AI agents now create [over 80% of the databases on Neon](https://www.databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems).
@@ -105,7 +105,7 @@ const handler = {
     const { rows } = await pool.query('SELECT * FROM invoices WHERE account_id = $1', [accountId]);
 
     const { text } = await generateText({
-      model: neon('gpt-5-mini'),
+      model: neon('gpt-5-4-mini'),
       prompt: `Summarize these invoices: ${JSON.stringify(rows)}`,
     });
 

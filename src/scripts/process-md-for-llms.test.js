@@ -136,8 +136,8 @@ describe('MDX to Markdown Conversion', () => {
 
       // Per-provider tables render under each tab
       expect(result).toContain('#### OpenAI');
-      expect(result).toContain('`gpt-5`');
-      expect(result).toContain('[GPT-5](https://neon.com/docs/ai-gateway/models/gpt-5.md)');
+      expect(result).toContain('`gpt-5-5`');
+      expect(result).toContain('[GPT-5.5](https://neon.com/docs/ai-gateway/models/gpt-5-5.md)');
 
       // Examples differ by model, so the index links to generated detail pages
       // instead of advertising a generic snippet that may not work.
