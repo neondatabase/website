@@ -13,7 +13,7 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-12-08T06:20:05.326Z'
+updatedOn: '2026-12-09T09:09:24.830Z'
 ---
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
@@ -195,7 +195,7 @@ All events share a common JSON envelope:
   "event_data": {
     "otp_code": "123456",
     "otp_type": "sign-in",
-    "expires_at": "2026-02-23T12:10:00.000Z",
+    "expires_at": "2026-02-23T12:05:00.000Z",
     "ip_address": "192.0.2.1",
     "user_agent": "Mozilla/5.0"
   }
@@ -226,7 +226,7 @@ The `user` object uses a fixed allowlist. Fields are optional and vary by event;
     "otp_code": "123456",
     "otp_type": "sign-in",
     "user_exists": false,
-    "expires_at": "2026-02-23T12:10:00.000Z",
+    "expires_at": "2026-02-23T12:05:00.000Z",
     "ip_address": "192.0.2.1",
     "user_agent": "Mozilla/5.0"
   }
