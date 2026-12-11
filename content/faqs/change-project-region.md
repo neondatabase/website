@@ -3,7 +3,7 @@ title: 'Can I change the region of my existing Neon project after creation?'
 subtitle: 'No. Region is fixed at project creation. Migrate to a new project to change regions.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-11-14T19:48:40.621Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -40,7 +40,7 @@ For a flowchart of migration paths, see [Region migration](/docs/import/region-m
 4. **Update your applications** to use the new connection string.
 5. **Delete the old project** once you've confirmed the new one is working. The old project keeps billing for storage until you delete it.
 
-Use [unpooled](/docs/reference/glossary#unpooled-connection-string) connection strings for both `pg_dump` and `pg_restore`, not pooled ones. If objects in the source are owned by other roles, add `--no-owner` to `pg_restore` to skip the `ALTER OWNER` statements, which Neon roles can't run. See [Migrate data from Postgres with pg_dump and pg_restore](/docs/import/migrate-from-postgres) for the full command reference, ownership notes, and options for large databases.
+Use [unpooled](/docs/reference/glossary#unpooled-connection-string) connection strings for both `pg_dump` and `pg_restore`, not pooled ones. If objects in the source are owned by other roles, add `--no-owner` to `pg_restore` to skip the `ALTER OWNER` statements, which Neon roles can't run by default. See [Migrate data from Postgres with pg_dump and pg_restore](/docs/import/migrate-from-postgres) for the full command reference, ownership notes, and options for large databases.
 
 <Admonition type="tip" title="For larger datasets or minimal downtime">
 If a dump and restore would mean more downtime than you can accept, use [logical replication](/docs/guides/logical-replication-neon-to-neon) to stream changes from the old project to the new one and cut over when it catches up. For databases under 10 GB, the [Import Data Assistant](/docs/import/import-data-assistant) runs the import from the Console with just a connection string. See [Migrate to another Neon region](/docs/import/migrate-neon-to-another-region) to compare the options.

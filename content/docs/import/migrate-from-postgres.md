@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/cloud/tutorials
   - /docs/how-to-guides/import-an-existing-database
   - /docs/import/import-from-postgres
-updatedOn: '2026-11-28T00:14:31.470Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 ---
 
 This topic describes migrating data from one Postgres database to another using the `pg_dump` and `pg_restore`.
@@ -131,10 +131,10 @@ After migrating your data, update your applications to connect to your new datab
 
 ## Database object ownership considerations
 
-Roles created in the Neon Console, including the default role created with your Neon project, are automatically granted membership in the [neon_superuser](/docs/manage/roles#the-neonsuperuser-role) role. This role can create roles and databases, select from all tables and views, and insert, update, or delete data in all tables. However, the `neon_superuser` is not a PostgreSQL `superuser`. It cannot run `ALTER OWNER` statements to grant ownership of database objects. As a result, if you granted ownership of database objects in your source database to different roles, your dump file will contain `ALTER OWNER` statements, and those statements will cause non-fatal errors when you restore data to your Neon database.
+Roles created in the Neon Console, including the default role created with your Neon project, are automatically granted membership in the [neon_superuser](/docs/manage/roles#the-neonsuperuser-role) role. This role can create roles and databases, select from all tables and views, and insert, update, or delete data in all tables. However, the `neon_superuser` is not a PostgreSQL `superuser`. By default, it can't make another role the owner of a database object, so `ALTER ... OWNER TO` statements fail. As a result, if you granted ownership of database objects in your source database to different roles, your dump file will contain `ALTER OWNER` statements, and those statements will cause non-fatal errors when you restore data to your Neon database.
 
 <Admonition type="note">
-Regardless of `ALTER OWNER` statement errors, a restore operation still succeeds because assigning ownership is not necessary for the data itself to be restored. The restore operation will still create tables, import data, and create other objects.
+Regardless of `ALTER OWNER` statement errors, the restore still creates tables, imports data, and creates other objects, because assigning ownership isn't needed to restore the data. `pg_restore` reports the errors it ignored and exits with status 1.
 </Admonition>
 
 To avoid the non-fatal errors, you can ignore database object ownership statements when restoring data by specifying the `-O, --no-owner` option in your `pg_restore` command:
@@ -144,6 +144,36 @@ pg_restore -v -O -d postgresql://[user]:[password]@[neon_hostname]/pagila mydump
 ```
 
 The Neon role performing the restore operation becomes the owner of all database objects.
+
+### Keep the original owner
+
+On Postgres 16 and later, you can keep the owner your objects had in the source database instead of using `--no-owner`. This works when one role owns the objects in the dump, such as a `NOLOGIN` role that owns your schema and tables.
+
+Without these steps, `pg_restore` reports `must be able to SET ROLE "app_owner"` for each `ALTER ... OWNER TO` statement, and the restoring role owns the restored objects.
+
+1. Connect as the role you restore with, for example `neondb_owner`. Create the owner role, let your role act as it, and let it create schemas in the target database (`pagila` in this example):
+
+   ```sql
+   CREATE ROLE app_owner NOLOGIN;
+   GRANT app_owner TO neondb_owner WITH SET TRUE, INHERIT FALSE;
+   GRANT CREATE ON DATABASE pagila TO app_owner;
+   ```
+
+   Create the role with SQL from the role you restore with. That gives you the `ADMIN` option on it, but not `SET`, so the `GRANT` is what lets the restore switch to it. `INHERIT FALSE` keeps your role from picking up the owner's privileges outside the restore.
+
+2. Restore as the owner role with `--role`:
+
+   ```bash shouldWrap
+   pg_restore -v --role=app_owner -d postgresql://[user]:[password]@[neon_hostname]/pagila mydumpfile.bak
+   ```
+
+3. Remove the grant you added in step 1:
+
+   ```sql
+   REVOKE app_owner FROM neondb_owner GRANTED BY neondb_owner;
+   ```
+
+   This removes only that grant. The `ADMIN` option you got when you created the role stays, so you can still grant and revoke the role.
 
 ## Advanced pg_dump and pg_restore options
 
