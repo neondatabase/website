@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/mcp
-updatedOn: '2026-12-11T19:19:12.674Z'
+updatedOn: '2026-12-11T19:24:00.758Z'
 ---
 
 The Neon MCP Server implements the Model Context Protocol (MCP), letting AI assistants interact with your Neon projects on your behalf. Your AI agent can interact with Neon via MCP tools or by running [Neon CLI](/docs/cli) commands directly.
@@ -102,7 +102,7 @@ Cross-project search and navigation are disabled in this mode, and project manag
 
 With OAuth and the plain `https://mcp.neon.tech/mcp` URL, you can scope the connection on the authorization page instead: under **Project**, choose **One project** and enter its project ID. The default is **All projects you can access**. The page can't list your projects, because it appears before you sign in, so copy the ID from the Console first.
 
-If the URL includes `projectId` or another access parameter (`readonly`, `category`, `roleName`, or `secrets`), the authorization page shows that access under **Requested access** and doesn't let you change it. To change it, edit the URL and authorize again.
+If the URL includes `projectId` or another access parameter (`readonly`, `category`, `roleName`, or `secrets`), the authorization page shows that access and doesn't let you change it. The project, categories, role, and secrets setting appear under **Requested access**, and read-only appears under **Permissions**. To change the access, edit the URL and authorize again.
 
 Project scoping limits what the agent can reach, but it hides only a few tools. To also shorten the tool list, combine it with [category filtering](#category-filtering).
 
