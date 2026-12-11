@@ -11,7 +11,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/security/security
   - /docs/security
-updatedOn: '2026-12-10T17:55:35.038Z'
+updatedOn: '2026-12-11T00:55:51.647Z'
 ---
 
 At Neon, security is our highest priority. We are committed to implementing best practices and earning the trust of our users. A key aspect of earning this trust is by ensuring that every touchpoint in our system, from connections, to data storage, to our internal processes, adheres to the highest security standards.
@@ -128,13 +128,15 @@ If you have questions about this integration or need help securing your credenti
 
 Rotate your database credentials regularly, and immediately if one is exposed. A Neon connection string is built from a role and its password, so you rotate it by resetting the role's password. See [Reset a password](/docs/manage/roles#reset-a-password) for the Console, CLI, API, and SQL methods.
 
-After you reset a password, the old one stops working on the next connection. Copy the new connection string from the **Connect** modal (**Connect** in the Console nav) and roll it out everywhere it is stored, including deployment platform environment variables, CI/CD secrets, secret managers, and local `.env` files, before clients reconnect.
+After you reset a password, the old one stops working on the next connection. Existing sessions, including already-authenticated pooled connections through PgBouncer, remain open until they disconnect or the compute restarts or suspends. To disconnect existing direct and pooled connections immediately and require every client to reconnect with the new password, [restart the compute](/docs/manage/computes#restart-a-compute).
+
+Copy the new connection string from the **Connect** modal (**Connect** in the Console nav) and roll it out everywhere it is stored, including deployment platform environment variables, CI/CD secrets, secret managers, and local `.env` files, before clients reconnect.
 
 ### Rotate after a leak or breach
 
 If a credential is exposed, for example through a leaked `.env` file, a compromised deployment target, or a stolen device, rotate every affected credential rather than just one:
 
-1. Reset the password for every role that can log in, starting with the default role (often `neondb_owner`). Roles are branch-scoped, so reset the role on every branch where it can log in.
+1. Reset the password for every role that can log in, starting with the default role (often `neondb_owner`), then [restart the compute](/docs/manage/computes#restart-a-compute) to drop existing direct and pooled sessions. Roles are branch-scoped, so reset the role on every branch where it can log in.
 2. Roll the new connection strings out to every secret store, then watch your application logs for `password authentication failed` errors, which flag a location you missed.
 3. Revoke any exposed Neon API keys and create new ones. See [Manage API keys](/docs/manage/api-keys).
 4. Tighten your [IP allowlist](#ip-allowlist-support) to limit which addresses can connect.

@@ -26,7 +26,7 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-11T00:55:51.647Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -130,7 +130,7 @@ Included per plan, counting the root branch:
 
 See [Extra branches](#extra-branches) for overage costs and [Storage](#storage) for how branch storage is billed.
 
-> Projects can have multiple root branches, with limits based on your plan. See [Branch types: Root branch](/docs/manage/branches#root-branch) for details.
+> Projects can have multiple [root branches](/docs/manage/branches#root-branch), with per-project limits based on your plan: **3 on Free**, **5 on Launch**, and **25 on Scale**. Restoring from a [snapshot](/docs/guides/backup-restore#restore-from-a-snapshot) creates a root branch and counts toward this limit.
 
 ### Extra branches
 
@@ -262,6 +262,8 @@ Allowances per plan:
 - **Free**: 5 GB per project per month
 - **Launch**: 500 GB per project per month, then $0.09/GB
 - **Scale**: 500 GB per project per month, then $0.09/GB
+
+When a Free plan project exceeds its 5 GB monthly public network transfer quota, its compute is suspended and HTTP requests return `HTTP 402` until the next billing period or until you upgrade.
 
 > On all plans, the network transfer allowance is per project and shared across all products in that project, including Postgres, [Object Storage](#object-storage), and [Functions](#functions). There's no account-wide egress total: unlike Free plan Postgres storage, which is also capped at 20 GB across all projects, egress has no cap across projects. For example, 10 Free projects can each use 5 GB in the same month.
 
@@ -630,7 +632,7 @@ The Free plan costs $0/month and includes 100 projects, 10 branches per project,
 </FaqItem>
 
 <FaqItem question="What happens if I exceed my Free plan limits?">
-On the Free plan, limits apply to each project separately. When a project runs out of its 100 CU-hours, that project's compute is suspended until the next billing period or until you upgrade. Each project also has its own 5 GB of public network transfer per month, shared by Postgres, Object Storage, and Neon Functions in that project. When the project uses it up, all three are restricted in that project until the next billing period or until you upgrade, and its compute is suspended. Your other projects aren't affected. Exceeding the 1 GB per-project storage cap, or the 20 GB total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
+On the Free plan, limits apply to each project separately. When a project runs out of its 100 CU-hours, that project's compute is suspended until the next billing period or until you upgrade. Each project also has its own 5 GB of public network transfer per month, shared by Postgres, Object Storage, and Neon Functions in that project. When the project uses it up, all three are restricted in that project until the next billing period or until you upgrade: its compute is suspended and HTTP requests return `HTTP 402`. Your other projects aren't affected. Exceeding the 1 GB per-project storage cap, or the 20 GB total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
 </FaqItem>
 
 <FaqItem question="How do I restore or export a Free plan project that hit its limits?">
