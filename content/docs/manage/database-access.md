@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-08T23:11:09.728Z'
+updatedOn: '2026-12-11T18:30:11.971Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -335,6 +335,13 @@ REVOKE CONNECT ON DATABASE postgres FROM PUBLIC;
 ```
 
 Every role that can log in can therefore open a session on `postgres`. `CONNECT` on one database grants nothing in another, so access to your data still depends on the privileges you grant in your own databases.
+
+Unless you grant it more, a role's session on `postgres` or `template1` is limited to this:
+
+- It can't create objects in the `public` schema, and it can't read the tables there.
+- It can read system catalogs such as `pg_database` and `pg_roles`, as any Postgres role can. They show the names of roles and databases, but no rows from your tables.
+- In `postgres`, it can create temporary tables, which Postgres drops when the session ends. `template1` doesn't allow them.
+- In `postgres`, it can query `pg_stat_statements`, but it sees only the text of its own statements. Other roles' statements show as `<insufficient privilege>`.
 
 ## Built-in function privileges
 
