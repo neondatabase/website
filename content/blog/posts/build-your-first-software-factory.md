@@ -36,7 +36,7 @@ Factories are apps themselves and need their own runtime, so we released a [soft
 
 A big part of engineering has always been designing the manufacturing process. A car company puts a lot of work into its production line: which parts come in, what each station does and where someone checks the work. Once the line runs, it builds the same car over and over again.
 
-Software has reached that level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A software factory is great at the same kind of repetition: the work you'd otherwise do by hand every day, such as triaging feedback, fixing Sentry errors and reviewing every pull request.
+Software has reached that level of abstraction now. Coding itself isn't the bottleneck anymore, so we can spend more time focusing on the things around programming like process automations. A software factory is great at anything repetitive, such as triaging feedback, fixing Sentry errors and reviewing pull requests.
 
 ## Different takes on factories
 
@@ -141,8 +141,6 @@ Then open an issue in your repository and start changing the assembly lines from
 ## What stays outside the factory
 
 We're still early with software factories and I don't think every kind of work belongs in one yet. Creative work like R&D needs quick back and forth with a coding agent: try something, look at the result and change direction. In the template, every request becomes a job with its own sandbox and ends in a pull request, which is a slow loop for that kind of exploration.
-
-So for now, R&D may just happen outside of your factory. That's how I build the Neon DX factory itself, in a chat with my coding agent. If you want R&D to happen inside your factory, make sure it supports a fast turnaround. For the boring stuff, I expect we'll hand more and more of it to factories.
 
 ## FAQ
 
