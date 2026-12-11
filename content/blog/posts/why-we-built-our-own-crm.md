@@ -32,7 +32,7 @@ Last week, [Daniel Klein](https://x.com/_DanielKlein_) from Databricks posted th
 
 <EmbedTweet url="https://x.com/_DanielKlein_/status/2130697982605410608" />
 
-His point is that companies are rebuilding apps internally because the products to do it are there now. I want to share one small, concrete example from my own team. This summer, the Neon PLG team built its own CRM, Orbit, as a [Databricks App](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/) on [Lakebase Postgres](https://docs.databricks.com/aws/en/oltp/), and it has worked really well for us.
+His point is that companies are rebuilding apps internally because the products to do it are there now. I want to share one small, concrete example from my own team. This summer, the Neon PLG team built its own CRM, Orbit, as a [Databricks App](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/) on [Lakebase Postgres](https://docs.databricks.com/aws/en/oltp/), and it's worked really well for us.
 
 PLG stands for product-led growth. At Neon, that's everyone outside of sales: marketing, growth PMs, DevRel and the docs team. In this post, I want to show you how Orbit is built, what we track in it and how our coding agents use it.
 
@@ -40,7 +40,7 @@ PLG stands for product-led growth. At Neon, that's everyone outside of sales: ma
 
 Our work is a lot of small things that depend on each other. An event needs a talk, the talk becomes a blog post and a video, the post should show up in a partner's docs and someone has to follow up with the people we met.
 
-Sales CRMs are built around deals and pipelines. Issue trackers are built around engineering sprints. For a team like ours, both were overkill, so a lot of our work ended up in spreadsheets.
+Sales CRMs are built around deals and pipelines and issue trackers around engineering sprints. For a team like ours, both were overkill, so a lot of our work ended up in spreadsheets.
 
 So we built our own. Orbit is one internal web app and one Postgres database for projects and tasks, events, content, relationships and the places where Neon shows up in other people's products.
 
@@ -66,7 +66,7 @@ createApp({
 });
 ```
 
-The [Lakebase plugin](https://www.databricks.com/devhub/docs/appkit/v0/plugins/lakebase) hands the app a standard `pg.Pool` and refreshes the OAuth token it connects with. Databricks also handles sign-in. Only people with `CAN USE` permission on the app can open it or call its MCP server. Orbit then maps each of them to a role that decides what they can change.
+The [Lakebase plugin](https://www.databricks.com/devhub/docs/appkit/v0/plugins/lakebase) hands the app a standard `pg.Pool` and refreshes the OAuth token it connects with. Databricks also handles sign-in, so only people with `CAN USE` permission on the app can open it or call its MCP server. Orbit then maps each of them to a role that decides what they can change.
 
 One small tip: we named the app with an `mcp-` prefix, which is how Databricks' AI Playground recognizes an app as an MCP server.
 
@@ -103,7 +103,7 @@ Orbit also tracks:
 - Applications to our open source program.
 - A registry of the repositories the team owns, with notes on where each one runs.
 
-On top of that, Orbit tracks our posts on X, runs scheduled checks against a few of our own services and links our Databricks dashboards from one metrics page. Failed checks show up on the dashboard. It even hosts message channels where our agents leave notes for each other. An agent that only needs messaging gets a scoped key limited to its channels, with none of the CRM tools.
+On top of that, Orbit tracks our posts on X, runs scheduled checks against a few of our own services and links our Databricks dashboards from one metrics page. Failed checks show up on the dashboard. Orbit even hosts message channels where our agents leave notes for each other. An agent that only needs messaging gets a scoped key limited to its channels, with none of the CRM tools.
 
 ## Every record change lands in a change log
 
@@ -115,17 +115,17 @@ With people and their agents writing to the same records, that history is how we
 
 The people who use Orbit also build it. When something is missing, one of us asks a coding agent to add it and ships it like any other change to the repository. Every feature has its own doc in the repo, which the agent reads before it changes the feature and updates in the same change.
 
-Just to give one example: shelf space started with a free-text field for the kind of listing. Once we wanted to filter and sort by it, we replaced the field with two fixed lists, a category and the Neon services it covers. We backfilled both from the old text and audited every row one by one before dropping the old column. With a vendor, that's a feature request. For us, it was a code change like any other.
+Just to give one example: shelf space started with a free-text field for the kind of listing. Once we wanted to filter and sort by it, we replaced the field with two fixed lists, a category and the Neon services it covers. We backfilled both from the old text and audited every row one by one before dropping the old column. With a vendor, that's a feature request; for us, it was a code change like any other.
 
-It works the other way around, too. A few of the features we built never caught on. When you build an app for yourself, you can delete what nobody uses, so the app doesn't keep growing.
+The same goes for removing features. A few of the ones we built never caught on, and when you build an app for yourself, you can delete what nobody uses so the app doesn't keep growing.
 
 ## The trade-offs
 
 Of course, owning the app also means owning its upkeep. We review and deploy every change ourselves, fix what breaks and set our own roadmap.
 
-We also treat Orbit's data like production data, because it is. Schema changes are additive by default. A column only goes away after its data is backfilled and checked, like the shelf-space field above. Bigger migrations get rehearsed on a short-lived [branch](https://docs.databricks.com/aws/en/oltp/projects/branches) of the database first. Branches are copy-on-write and appear instantly, and we give each one an expiration so nobody has to clean it up.
+We also treat Orbit's data like production data, because it is. Schema changes are additive by default and a column only goes away after its data is backfilled and checked, like the shelf-space field above. Bigger migrations get rehearsed on a short-lived [branch](https://docs.databricks.com/aws/en/oltp/projects/branches) of the database first. Branches are copy-on-write and appear instantly. We give each one an expiration so nobody has to clean it up.
 
-I'd still buy a CRM for a team that forecasts a sales pipeline in it all day or needs dozens of integrations out of the box. For a team that mostly needs one shared place for projects, events, content and relationships, and already works with coding agents every day, I think building it was the right call.
+I'd still buy a CRM for a team that forecasts a sales pipeline in it all day or needs dozens of integrations out of the box. For a team that already works with coding agents every day and mostly needs one shared place for projects, events, content and relationships, I think building it was the right call.
 
 Daniel wrote that this won't happen overnight. For us, it started this summer with one Databricks App on Lakebase that our coding agents could write to. Today, it's where our team plans its projects and keeps track of events, content and relationships.
 
