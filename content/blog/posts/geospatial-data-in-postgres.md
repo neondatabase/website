@@ -66,7 +66,7 @@ PostGIS gives you two main vector types:
 - **`geometry`:** Treats coordinates as points on a flat 2D plane. Planar math is fast and supports the full catalog of PostGIS functions, so `geometry` is the default choice for regional data in a projected coordinate system or heavy spatial analysis.
 - **`geography`:** Treats coordinates as points on a curved Earth (a spheroid). Distance and area calculations return meters and stay accurate across long distances, at the cost of slower math and a smaller set of supported functions.
 
-![geography measures meters on a curved Earth; geometry does fast planar math on a flat plane](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/geography-vs-geometry.png)
+![geography measures meters on a curved Earth; geometry does fast planar math on a flat plane](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/geography-vs-geometry-centered.png)
 
 PostGIS follows mathematical (X,Y) axis order, so coordinates are entered as (longitude, latitude), not (latitude, longitude). Swapping those two values is one of the easiest ways to put an address in the wrong hemisphere.
 
