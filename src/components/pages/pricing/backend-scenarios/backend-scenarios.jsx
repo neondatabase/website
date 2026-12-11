@@ -12,7 +12,6 @@ const COST_ROWS = [
   {
     key: 'branches',
     label: 'Branches',
-    note: '10 included on Launch, 25 on Scale',
     fixed: '$0',
   },
   { key: 'objectStorage', label: 'Object Storage' },

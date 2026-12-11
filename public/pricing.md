@@ -99,7 +99,7 @@ Launch rates (Scale for the high-traffic platform):
 | -------------------------------------- | ------------ | ------ | ------------ | --------------- | ----------------------------- |
 | Lakebase Postgres (compute + storage)  | $15.19       | $21.89 | $79.82       | $493            | $1,682                        |
 | Managed Better Auth                    | Included     | Included | Included   | Included        | Included                      |
-| Branches (10 included on Launch, 25 on Scale) | $0    | $0     | $0           | $0              | $0                            |
+| Branches                               | $0           | $0     | $0           | $0              | $0                            |
 | Object Storage                         | $0.05        | $0.57  | $1.15        | $23             | $69                           |
 | Functions                              | $0.39        | $3.90  | $12.96       | $38.99          | $227.92                       |
 | Egress beyond 500 GB per project       | $0           | $0     | $0           | $22.50          | $45                           |
