@@ -11,7 +11,7 @@ enableTableOfContents: true
 agentPrompt: I use Codex.
 redirectFrom:
   - /docs/ai/ai-codex-plugin
-updatedOn: '2026-11-05T23:08:56.000Z'
+updatedOn: '2026-12-11T11:11:37.115Z'
 ---
 
 The Neon plugin gives [OpenAI Codex](https://developers.openai.com/codex/) Neon's [agent skills](https://developers.openai.com/codex/skills/), so it knows how to build on Neon. It also adds the Neon MCP Server, so Codex can act on your Neon account. In Codex, the MCP Server appears as the **Neon** app.
@@ -65,6 +65,8 @@ npx add-mcp https://mcp.neon.tech/mcp -a codex
 This adds a `neon` entry to `.codex/config.toml` (add `-g` to write `~/.codex/config.toml` instead). Restart Codex. If Codex doesn't prompt you to sign in, run `codex mcp login neon` and click **Authorize** in the OAuth window.
 
 Or run [`npx neon@latest mcp --agent codex`](/docs/cli/mcp). For read-only mode and other access controls, see the [Neon MCP Server](/docs/ai/neon-mcp-server) reference.
+
+Codex reads a project's `.codex/config.toml` only for folders you trust in Codex. In an untrusted folder, Codex skips the file, and the Neon MCP Server doesn't load. If you run `npx neon@latest mcp --project --agent codex` in an untrusted folder, the CLI prints a warning that names the folder. To fix it, open Codex in that folder and choose to trust it, or add the folder with `trust_level = "trusted"` to `~/.codex/config.toml`.
 
 ### Skills only
 
