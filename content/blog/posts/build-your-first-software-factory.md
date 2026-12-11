@@ -36,7 +36,7 @@ Factories are apps themselves and need their own runtime, so we released a [soft
 
 A big part of engineering has always been designing the manufacturing process. A car company puts a lot of work into its production line: which parts come in, what each station does and where someone checks the work. Once the line runs, it builds the same car over and over again.
 
-Software has reached that level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A factory is great at the work you'd otherwise do by hand every day, like triaging feedback, fixing Sentry errors and reviewing every pull request. Creative feature work is a different story. It needs quick feedback cycles between you and the agent, so if you want R&D to happen inside your factory, make sure it supports a fast turnaround.
+Software has reached that level of abstraction now. Coding itself isn't the bottleneck anymore, so we can spend more time focusing on the things around programming like process automations. A software factory is great at anything repetitive, such as triaging feedback, fixing Sentry errors and reviewing pull requests.
 
 ## Different takes on factories
 
@@ -137,6 +137,10 @@ neon deploy --env .env.local
 The template's [README](https://github.com/neondatabase/examples/tree/main/registry/software-factory#scaffold-it) covers the supported regions, AI Gateway credits, the token permissions and how to connect your coding agent to the factory's MCP server.
 
 Then open an issue in your repository and start changing the assembly lines from there.
+
+## What stays outside the factory
+
+We're still early with software factories and I don't think every kind of work belongs in one yet. Creative work like R&D needs quick back and forth with a coding agent: try something, look at the result and change direction. In the template, every request becomes a job with its own sandbox and ends in a pull request, which is a slow loop for that kind of exploration.
 
 ## FAQ
 
