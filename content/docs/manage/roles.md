@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-11T18:50:43.160Z'
+updatedOn: '2026-12-11T19:04:08.904Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -307,7 +307,7 @@ For attribute definitions, find the [Delete role](/docs/reference/api/branches/d
 
 </Tabs>
 
-When you delete a role from the Console, CLI, or API, Neon gives the objects it owns in each database to that database's owner, removes the privileges granted to it, and then drops it.
+When you delete a role from the Console, CLI, or API, Neon first gives the objects it owns in each database to that database's owner. Then it removes the privileges granted to the role and drops it.
 
 #### Delete a role with SQL
 
@@ -325,7 +325,7 @@ DROP ROLE app_user;
   DETAIL:  1 object in database appdb
   ```
 
-  In each database where the role owns objects or holds privileges, move or remove them, then run `DROP ROLE` again. `REASSIGN OWNED` and `DROP OWNED` need the role's privileges, so grant yourself the role first:
+  In each database where the role owns objects or holds privileges, move or remove them, then run `DROP ROLE` again. On Postgres 16 and later, `REASSIGN OWNED` and `DROP OWNED` need the role's privileges, so grant yourself the role first. On Postgres 14 and 15, skip the `GRANT`:
 
   ```sql
   GRANT app_user TO neondb_owner WITH INHERIT TRUE, SET TRUE;
@@ -334,7 +334,7 @@ DROP ROLE app_user;
   ```
 
 - A role you drop with SQL stays dropped. It disappears from the branch's role list (for example, in `neon roles list`), and a compute restart doesn't bring it back.
-- You can't drop roles created in the Console, CLI, or API with SQL. Your role doesn't have the `ADMIN` option on them, so `DROP ROLE` fails with `permission denied to drop role`. Delete them from the Console, CLI, or API instead.
+- On Postgres 16 and later, you can't drop roles created in the Console, CLI, or API with SQL. Your role doesn't have the `ADMIN` option on them, so `DROP ROLE` fails with `permission denied to drop role`. Delete them from the Console, CLI, or API instead.
 
 ### Get a role's password
 
