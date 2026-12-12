@@ -4,7 +4,7 @@ subtitle: Automate database branching for your application with Neon and GitHub 
 enableTableOfContents: true
 author: dhanush-reddy
 createdAt: '2024-11-29T00:00:00.000Z'
-updatedOn: '2026-09-24T18:22:11.000Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 Database changes can be one of the trickiest parts of application development. When multiple developers work on features that require database modifications, they run into problems like conflicting schema changes, difficulty in testing migrations, and the risk of breaking the production database.
@@ -345,7 +345,7 @@ The workflow will:
 You can find the complete source code for this example on GitHub.
 
 <DetailIconCards>
-<a href="https://github.com/neondatabase-labs/neon-github-actions-integration" description="Get started with automated database branching using Neon and GitHub Actions" icon="github">Get started with automated database branching</a>
+<a href="https://github.com/neondatabase/neon-github-actions-integration" description="Get started with automated database branching using Neon and GitHub Actions" icon="github">Get started with automated database branching</a>
 </DetailIconCards>
 
 ## Resources

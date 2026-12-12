@@ -11,7 +11,7 @@ summary: >-
   LEVEL SECURITY` to expose the leak, then shows how `crudPolicy` restores
   isolation without touching application code.
 enableTableOfContents: true
-updatedOn: '2026-12-07T18:45:08.732Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 redirectFrom:
   - /docs/guides/neon-rls-authorize-tutorial
   - /docs/guides/neon-authorize-tutorial
@@ -20,7 +20,7 @@ redirectFrom:
 
 <InfoBlock>
 <DocsList title="Sample project" theme="repo">
-  <a href="https://github.com/neondatabase-labs/neon-data-api-neon-auth">Neon Data API + Managed Better Auth</a>
+  <a href="https://github.com/neondatabase/neon-data-api-neon-auth">Neon Data API + Managed Better Auth</a>
 </DocsList>
 
 <DocsList title="Related docs" theme="docs">
@@ -37,10 +37,10 @@ For authentication, **Managed Better Auth** issues a unique `userId` in a JSON W
 To get started, you'll need:
 
 - **Neon account**: Sign up at [Neon](https://neon.tech) and create your first project in **AWS** (note: Azure regions are not currently supported).
-- **Neon Data API + Managed Better Auth example application**: Clone the sample [Neon Data API + Managed Better Auth repository](https://github.com/neondatabase-labs/neon-data-api-neon-auth):
+- **Neon Data API + Managed Better Auth example application**: Clone the sample [Neon Data API + Managed Better Auth repository](https://github.com/neondatabase/neon-data-api-neon-auth):
 
   ```bash
-  git clone https://github.com/neondatabase-labs/neon-data-api-neon-auth.git
+  git clone https://github.com/neondatabase/neon-data-api-neon-auth.git
   ```
 
   Follow the instructions in the README to set up Neon Data API with Managed Better Auth, configure environment variables, and run database migrations.

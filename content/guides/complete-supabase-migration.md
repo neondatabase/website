@@ -4,7 +4,7 @@ subtitle: A guide to migrating your Postgres database, user accounts, and RLS po
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-09-03T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 This guide walks you through migrating your Postgres database, user accounts, and Row-Level Security (RLS) policies from Supabase to Neon. It covers the key differences between the two, including the reassignment of `user_id` values during the auth migration, and gives steps to remap IDs, restore data integrity, and update your application code.
@@ -746,9 +746,9 @@ Delete the following files and directories:
 
 Your application code now uses legacy Neon Auth and the Neon Data API.
 
-For a detailed example of the code migration process, refer to this example pull request: [Supabase to Neon Todo App Migration](https://github.com/neondatabase-labs/supabase-to-neon-todo-app/pull/3/files).
+For a detailed example of the code migration process, refer to this example pull request: [Supabase to Neon Todo App Migration](https://github.com/neondatabase/supabase-to-neon-todo-app/pull/3/files).
 
-The repository includes two branches: [supabase](https://github.com/neondatabase-labs/supabase-to-neon-todo-app/tree/supabase) and [neon](https://github.com/neondatabase-labs/supabase-to-neon-todo-app/tree/neon) with the before and after states of a sample todo application. They show the move from Supabase Auth, Row-Level Security (RLS), and the Supabase Postgres Data API to legacy Neon Auth, RLS, and the Neon PostgREST Data API.
+The repository includes two branches: [supabase](https://github.com/neondatabase/supabase-to-neon-todo-app/tree/supabase) and [neon](https://github.com/neondatabase/supabase-to-neon-todo-app/tree/neon) with the before and after states of a sample todo application. They show the move from Supabase Auth, Row-Level Security (RLS), and the Supabase Postgres Data API to legacy Neon Auth, RLS, and the Neon PostgREST Data API.
 
 ## Part 4: Branching for development workflows
 
