@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/quickstart
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-11T21:59:55.106Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -167,7 +167,9 @@ export const files = new Files({ adapter: neon({ bucket: 'my-bucket' }) });
 
 ```typescript shouldWrap
 import { S3Client } from '@aws-sdk/client-s3';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+
+dotenv.config({ path: ['.env', '.env.local'] });
 
 export const client = new S3Client({
   region: process.env.AWS_REGION,
@@ -192,6 +194,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+load_dotenv('.env.local')
 
 client = boto3.client(
     's3',
