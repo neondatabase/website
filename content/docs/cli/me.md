@@ -7,7 +7,7 @@ summary: >-
   account is active and how it's authenticated. JSON output (`-o json`) exposes
   additional fields, such as the account id, plan, and linked auth accounts.
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-12-02T04:05:14.025Z'
 redirectFrom:
   - /docs/reference/cli-me
 ---
@@ -47,6 +47,8 @@ Authentication  API key (profile work)
 ```
 
 With `-o json`, it prints `{"account_id": "org-…", "auth_method": "api_key_org"}`. Check `auth_method` to tell an organization key apart from a user.
+
+A [project-scoped API key](/docs/manage/api-keys#create-project-scoped-organization-api-keys) reaches one project, so `me` also names it: a `Project` row in the table, and `project_id` in JSON.
 
 When you're signed out, `me` doesn't start a browser sign-in. It prints a notice to stderr and exits with status `1`, so scripts and agents can run `neon me` as a sign-in check. The notice lists the ways to authenticate:
 
