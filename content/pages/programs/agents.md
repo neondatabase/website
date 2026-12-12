@@ -13,22 +13,22 @@ enableTableOfContents: true
 seo:
   title: 'Neon Agent Plan: Pricing for AI Agent Platforms'
   description: >-
-    For platforms that provision a database per app: unlimited projects, compute
+    For platforms that provision a backend per app: unlimited projects, compute
     from $0.106/CU-hour, a sponsored free tier, and up to $25K in credits.
-updatedOn: '2026-12-12T16:34:00.000Z'
+updatedOn: '2026-12-12T16:38:00.000Z'
 image: '/images/social-previews/use-cases/ai-agents.jpg'
 ---
 
 <ProgramForm type="agent" />
 
-If your agents generate apps from prompts, your users want to build apps, not manage databases. Platforms like [Replit and v0](/blog/postgresql-timeline-replit-v0) create databases on Neon because it fits how agents work: Postgres that provisions through an API in about a second, branches for checkpoints, scales to zero when idle, and stays invisible to the end user. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks). The Agent Plan prices it for fleets of thousands to millions of small databases.
+If your agents generate apps from prompts, your users want to build apps, not manage infrastructure. Every one of those apps still needs a backend: a database, sign-in, file storage, server code, and often a model API. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks). Your agent creates a project through the [Neon API](/docs/reference/api) in about a second, turns on [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions](/functions), and the [AI Gateway](/ai-gateway) as each app needs them, and the backend stays invisible to the end user. Platforms like [Replit and v0](/blog/postgresql-timeline-replit-v0) already provision on Neon. The Agent Plan prices it for fleets of thousands to millions of small backends.
 
 **What the Agent Plan gives agent platforms:**
 
-- **Instant provisioning:** your users never wait for infrastructure. New projects are ready in about a second through the [Neon API](/docs/reference/api)
-- **Snapshots:** let users switch between checkpoints of code and data together ([Database versioning](/docs/ai/ai-database-versioning))
-- **Low cost per database:** computes [scale to zero](/docs/introduction/scale-to-zero) when idle and resume within a few hundred milliseconds
-- **Auth and the Data API included:** [Managed Better Auth](/docs/auth/overview) and the PostgREST-compatible [Data API](/docs/data-api/overview) at no added charge
+- **A full backend per app, instantly:** a new project is ready in about a second through the [Neon API](/docs/reference/api), and your users never wait for infrastructure
+- **Every backend service your apps need:** [Managed Better Auth](/docs/auth/overview) and the [Data API](/docs/data-api/overview) at no added charge, plus [Object Storage](/docs/storage/overview), [Functions](/docs/compute/functions/overview), the [AI Gateway](/docs/ai-gateway/overview), and [Realtime](/docs/realtime/overview) (public beta), billed by usage
+- **Checkpoints and undo:** branches and [snapshots](/docs/ai/ai-database-versioning) let users roll back to a working version of their app, and Object Storage files branch with the database
+- **Low cost per app:** computes [scale to zero](/docs/introduction/scale-to-zero) when an app goes idle and resume within a few hundred milliseconds, so idle apps only pay for storage
 - **Granular API controls:** track and limit usage per project for flexible quotas and invoicing ([Consumption metrics](/docs/guides/consumption-metrics))
 
 <LogosSection containerClassName='py-3' logos={[
@@ -171,11 +171,11 @@ From there, you create and manage projects for your users through the [Neon API]
 <Faq>
 
 <FaqItem question="What is the Neon Agent Plan?">
-A Neon plan for AI agent platforms and app builders that create a database for every generated app or user. It includes unlimited projects, up to 1,000 branches per project, compute from $0.106 per CU-hour, higher API rate limits, a sponsored free organization for your free-tier users, and up to $25K in credits.
+A Neon plan for AI agent platforms and app builders that create a backend for every generated app or user. It includes unlimited projects, up to 1,000 branches per project, compute from $0.106 per CU-hour, higher API rate limits, a sponsored free organization for your free-tier users, and up to $25K in credits.
 </FaqItem>
 
 <FaqItem question="Who can apply for the Agent Plan?">
-Platforms whose agents or users create Neon projects at scale, such as AI app builders, cloud environments for coding agents, and agents that create their own databases. Your account must be on the Scale plan with a credit card on file. Apply with the [form at the top of this page](#agent-form).
+Platforms whose agents or users create Neon projects at scale, such as AI app builders, cloud environments for coding agents, and agents that create their own backends. Your account must be on the Scale plan with a credit card on file. Apply with the [form at the top of this page](#agent-form).
 </FaqItem>
 
 <FaqItem question="How much does the Agent Plan cost compared to Scale?">
