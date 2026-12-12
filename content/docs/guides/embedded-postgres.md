@@ -11,7 +11,7 @@ summary: >-
   quota enforcement, and usage monitoring via the metrics endpoint.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-13T14:28:33.000Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 Neon makes it easy to embed Postgres into your platform with one-second provisioning, autoscaling, and scale-to-zero, so each user gets an isolated database without the overhead. Databases are provisioned via API and fully integrated into your product, with no Neon signup or setup required by your users.
@@ -52,7 +52,7 @@ In Neon, resources such as branches, databases, roles, computes, and backend ser
 - **Simpler to manage**: Following Neon's established project-based structure is easier than working against it. The Neon API is designed around this model.
 
 <Admonition type="note">
-The project-per-user model implements a database-per-tenant architecture. For a deeper dive into this approach and how Neon compares to traditional solutions like RDS, read [Data Isolation at Scale](https://neon.com/use-cases/database-per-tenant).
+The project-per-user model implements a database-per-tenant architecture. For a deeper dive into this approach and how Neon compares to traditional solutions like RDS, read [Embedded Postgres for Platforms](https://neon.com/platforms).
 </Admonition>
 
 ## Getting started

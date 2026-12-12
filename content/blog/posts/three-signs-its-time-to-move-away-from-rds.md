@@ -75,7 +75,7 @@ There are different [hacks](https://aws.amazon.com/blogs/database/optimizing-cos
 
 ### Use branching for your ephemeral environments
 
-Neon’s [database branching](https://neon.com/branching) eliminates the need for syncing seed data or managing multiple [dev and test environments](https://neon.com/use-cases/dev-test) manually. You can spin up isolated branches in seconds, perfectly mirroring production, and tear them down just as quickly. This saves time and enables you to automate everything via CI/CD using the [Neon API](https://neon.com/docs/reference/api).
+Neon’s [database branching](https://neon.com/branching) eliminates the need for syncing seed data or managing multiple [dev and test environments](https://neon.com/use-cases/branching-workflows) manually. You can spin up isolated branches in seconds, perfectly mirroring production, and tear them down just as quickly. This saves time and enables you to automate everything via CI/CD using the [Neon API](https://neon.com/docs/reference/api).
 
 <blockquote>
 <p>“Neon’s branching paradigm has been great for us. It lets us create isolated environments without having to move huge amounts of data around. This has lightened the load on our ops team, now it’s effortless to spin up entire environments.” <em>Jonathan Reyes, Principal Engineer at Dispatch – </em><a href="https://neon.com/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora">Read case study</a></p>

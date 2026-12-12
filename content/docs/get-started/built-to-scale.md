@@ -9,7 +9,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/production-readiness
   - /docs/get-started/production-readiness
-updatedOn: '2026-10-15T14:51:27.000Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 Neon fits into every stage of growth, from the first side project to operating large fleets of production backends, without forcing you to rethink your architecture along the way.
@@ -63,7 +63,7 @@ At this stage, teams need performance, reliability, isolation, and automation wi
 
 ### Multi-tenancy
 
-- A [database-per-tenant setup](https://neon.com/use-cases/database-per-tenant) gives each customer a dedicated Neon project, providing strong isolation, eliminating noisy neighbors, and ensuring consistent performance
+- A [database-per-tenant setup](https://neon.com/platforms) gives each customer a dedicated Neon project, providing strong isolation, eliminating noisy neighbors, and ensuring consistent performance
 - [API-first tenant management](/blog/provision-postgres-neon-api) enables programmatic provisioning, configuration, scaling, recovery, and deletion of tenant databases, making it practical for small teams to manage thousands of tenants
 
 ### Fleet management for platforms and agents
