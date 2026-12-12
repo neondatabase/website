@@ -31,38 +31,36 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL!));
 const issuer = new URL(process.env.NEON_AUTH_BASE_URL!).origin;
 
-export default {
-  async fetch(request: Request) {
-    if (request.method === "OPTIONS")
-      return new Response(null, { status: 204, headers: cors(request) });
+export default async function handler(request: Request) {
+  if (request.method === "OPTIONS")
+    return new Response(null, { status: 204, headers: cors(request) });
 
-    const auth = request.headers.get("authorization");
-    if (!auth?.toLowerCase().startsWith("bearer ")) {
+  const auth = request.headers.get("authorization");
+  if (!auth?.toLowerCase().startsWith("bearer ")) {
+    return new Response("Unauthorized", {
+      status: 401,
+      headers: cors(request),
+    });
+  }
+  let userId: string;
+  try {
+    const { payload } = await jwtVerify(auth.slice(7), jwks, { issuer });
+    if (!payload.sub) {
       return new Response("Unauthorized", {
         status: 401,
         headers: cors(request),
       });
     }
-    let userId: string;
-    try {
-      const { payload } = await jwtVerify(auth.slice(7), jwks, { issuer });
-      if (!payload.sub) {
-        return new Response("Unauthorized", {
-          status: 401,
-          headers: cors(request),
-        });
-      }
-      userId = payload.sub;
-    } catch {
-      return new Response("Unauthorized", {
-        status: 401,
-        headers: cors(request),
-      });
-    }
-    // Authorize resource access by userId, then run the agent scoped to that user.
-    // ... return result.toUIMessageStreamResponse({ headers: cors(request) })
-  },
-};
+    userId = payload.sub;
+  } catch {
+    return new Response("Unauthorized", {
+      status: 401,
+      headers: cors(request),
+    });
+  }
+  // Authorize resource access by userId, then run the agent scoped to that user.
+  // ... return result.toUIMessageStreamResponse({ headers: cors(request) })
+}
 ```
 
 That snippet is Managed Auth verification. Mint the bearer token with `.token()` (`data.token`) on the default client, or `getSession()` then `data.session.access_token` on `SupabaseAuthAdapter()`. For another identity, pass that app's JWKS URL and issuer through Function `env` (see [Environment Variables](environment-variables.md#environment-variables)) and include `audience` only when that token contract requires it. https://neon.com/docs/compute/functions/authentication.md

@@ -9,17 +9,15 @@ A WebSocket server is the canonical Functions workload: a long-running handler h
 ```typescript
 import { upgradeWebSocket } from "@neon/functions";
 
-export default {
-  async fetch(req: Request): Promise<Response> {
-    if (req.headers.get("upgrade")?.toLowerCase() !== "websocket") {
-      return new Response("expected a websocket upgrade", { status: 426 });
-    }
+export default function handler(req: Request): Response {
+  if (req.headers.get("upgrade")?.toLowerCase() !== "websocket") {
+    return new Response("expected a websocket upgrade", { status: 426 });
+  }
 
-    const { socket, response } = upgradeWebSocket(req);
-    socket.addEventListener("message", (event) => socket.send(event.data));
-    return response;
-  },
-};
+  const { socket, response } = upgradeWebSocket(req);
+  socket.addEventListener("message", (event) => socket.send(event.data));
+  return response;
+}
 ```
 
 `socket` is a standard [`WebSocket`](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket), so `addEventListener` and the `onopen`/`onmessage`/`onclose`/`onerror` properties both work. It is still `CONNECTING` when you get it — the runtime writes the `101` only once your handler returns `response`, and the socket opens then.
@@ -38,26 +36,24 @@ import { upgradeWebSocket } from "@neon/functions";
 
 const clients = new Set<WebSocket>();
 
-export default {
-  async fetch(request: Request): Promise<Response> {
-    if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") {
-      return new Response("WebSocket endpoint — connect with ?token=<jwt>");
-    }
+export default async function handler(request: Request): Promise<Response> {
+  if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") {
+    return new Response("WebSocket endpoint — connect with ?token=<jwt>");
+  }
 
-    const url = new URL(request.url);
-    const identity = await verifyToken(url.searchParams.get("token"));
-    if (!identity) return new Response("unauthorized", { status: 401 });
+  const url = new URL(request.url);
+  const identity = await verifyToken(url.searchParams.get("token"));
+  if (!identity) return new Response("unauthorized", { status: 401 });
 
-    const { socket, response } = upgradeWebSocket(request);
-    clients.add(socket);
-    socket.addEventListener("close", () => clients.delete(socket));
-    socket.addEventListener("message", (event) => {
-      if (typeof event.data !== "string") return;
-      persist(identity.id, event.data); // fan out to every isolate — see below
-    });
-    return response;
-  },
-};
+  const { socket, response } = upgradeWebSocket(request);
+  clients.add(socket);
+  socket.addEventListener("close", () => clients.delete(socket));
+  socket.addEventListener("message", (event) => {
+    if (typeof event.data !== "string") return;
+    persist(identity.id, event.data); // fan out to every isolate — see below
+  });
+  return response;
+}
 ```
 
 **Subprotocols.** Pass `{ protocol }` to select one the client offered; it is echoed in `Sec-WebSocket-Protocol` and exposed as `socket.protocol`. Selecting one the client did not offer throws a `TypeError`. Omit it and no protocol is negotiated. No extensions are negotiated either — `socket.extensions` is always `""` and `permessage-deflate` is not available.

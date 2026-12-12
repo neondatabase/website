@@ -6,43 +6,41 @@ Reach for SSE over WebSockets when you only need server → client updates (live
 
 ## Minimal SSE endpoint (no framework)
 
-A function's default export is `{ fetch }`; SSE needs nothing more. Return a `ReadableStream` and write `data:` frames into it:
+Export a request handler that returns a `ReadableStream` and write `data:` frames into it:
 
 ```typescript
 // src/index.ts
 const encoder = new TextEncoder();
 
-export default {
-  fetch(request: Request): Response {
-    const url = new URL(request.url);
-    if (url.pathname !== "/events") return new Response("ok");
+export default function handler(request: Request): Response {
+  const url = new URL(request.url);
+  if (url.pathname !== "/events") return new Response("ok");
 
-    let timer: ReturnType<typeof setInterval>;
-    const stream = new ReadableStream<Uint8Array>({
-      start(controller) {
-        // An SSE frame is `data: <payload>\n\n`. A line starting with `:` is a
-        // comment — used here as a heartbeat to keep the stream from going idle.
-        controller.enqueue(encoder.encode("data: hello\n\n"));
-        timer = setInterval(
-          () => controller.enqueue(encoder.encode(": ping\n\n")),
-          25_000,
-        );
-      },
-      // cancel() fires when the client disconnects.
-      cancel() {
-        clearInterval(timer);
-      },
-    });
+  let timer: ReturnType<typeof setInterval>;
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      // An SSE frame is `data: <payload>\n\n`. A line starting with `:` is a
+      // comment — used here as a heartbeat to keep the stream from going idle.
+      controller.enqueue(encoder.encode("data: hello\n\n"));
+      timer = setInterval(
+        () => controller.enqueue(encoder.encode(": ping\n\n")),
+        25_000,
+      );
+    },
+    // cancel() fires when the client disconnects.
+    cancel() {
+      clearInterval(timer);
+    },
+  });
 
-    return new Response(stream, {
-      headers: {
-        "Content-Type": "text/event-stream",
-        "Cache-Control": "no-cache, no-transform",
-        Connection: "keep-alive",
-      },
-    });
-  },
-};
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache, no-transform",
+      Connection: "keep-alive",
+    },
+  });
+}
 ```
 
 > `cancel()` is a method on the stream's underlying source; it fires when the client disconnects. Use it to drop the client from any broadcast set and clear timers. A cleanup function returned from `start()` is ignored, so it has to be a real `cancel()` method.
