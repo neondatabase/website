@@ -19,7 +19,7 @@ redirectFrom:
   - /docs/integrations/draxlr
   - /docs/guides/logical-replication-decodable
   - /docs/guides/logical-replication-stacksync
-updatedOn: '2026-11-27T05:28:08.327Z'
+updatedOn: '2026-12-03T10:02:02.226Z'
 ---
 
 ## Authentication
@@ -65,6 +65,8 @@ updatedOn: '2026-11-27T05:28:08.327Z'
 ## Develop
 
 <TechCards>
+
+<a href="/guides/codeless-sync" title="Codeless Sync" description="Sync Stripe, QuickBooks, Xero, and Paddle data to Neon with Codeless Sync" icon="codeless-sync"></a>
 
 <a href="/guides/convex-neon" title="Convex" description="Integrate Convex with Neon" icon="convex"></a>
 
