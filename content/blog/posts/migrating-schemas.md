@@ -45,7 +45,7 @@ But first,
 
 ## What is Database Per Tenant?
 
-A database-per-tenant model is an [architectural approach](https://neon.com/use-cases/database-per-tenant) in which each tenant (user, client, or project) has its own dedicated database instance.
+A database-per-tenant model is an [architectural approach](https://neon.com/platforms) in which each tenant (user, client, or project) has its own dedicated database instance.
 
 While the databases are separate, they often share the same schema. For example, a project management tool like Asana or Trello might implement this model, where each company or team using the software has its own dedicated database to store project data, tasks, user information, permissions, and more. However, the structure and method of data storage remain consistent across all companies or teams.
 
@@ -448,4 +448,4 @@ If you have any further thoughts on this workflow, and want to have a chat about
 
 ---
 
-_Neon is a serverless Postgres platform that helps you ship faster via instant provisioning, autoscaling, and database branching. Its serverless nature makes it ideal for [database-per-tenant architectures](https://neon.com/use-cases/database-per-tenant). We have a generous Free Plan – sign up [here](https://console.neon.tech/signup)._
+_Neon is a serverless Postgres platform that helps you ship faster via instant provisioning, autoscaling, and database branching. Its serverless nature makes it ideal for [database-per-tenant architectures](https://neon.com/platforms). We have a generous Free Plan – sign up [here](https://console.neon.tech/signup)._

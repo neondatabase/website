@@ -33,7 +33,7 @@ seo:
 
 ![Illustration of a RAG Pipeline cloud linking three databases to three users](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-rag/neon-multi-tenant-1-1024x576-5dd11a94.jpg)
 
-<p><strong>A common SaaS pattern involves deploying a</strong> <a href="https://neon.com/blog/shared-application-environment">single application environment shared among all users</a> <strong>. However, RAG presents additional reliability and security challenges, relying heavily on user-provided information and unpredictable model APIs. This article covers a multi-tenant RAG pipeline example (</strong> <a href="https://github.com/inngest/multi-tenant-rag-example">available on GitHub</a> <strong>) that leverages Neon’s</strong> <a href="https://neon.com/use-cases/database-per-tenant">database-per-user design</a> <strong>and the multi-tenancy features of the Inngest workflow engine.</strong></p>
+<p><strong>A common SaaS pattern involves deploying a</strong> <a href="https://neon.com/blog/shared-application-environment">single application environment shared among all users</a> <strong>. However, RAG presents additional reliability and security challenges, relying heavily on user-provided information and unpredictable model APIs. This article covers a multi-tenant RAG pipeline example (</strong> <a href="https://github.com/inngest/multi-tenant-rag-example">available on GitHub</a> <strong>) that leverages Neon’s</strong> <a href="https://neon.com/platforms">database-per-user design</a> <strong>and the multi-tenancy features of the Inngest workflow engine.</strong></p>
 
 ## The Noisy Neighbor Problem: RAG Edition
 
@@ -119,7 +119,7 @@ async function seed() {
 
 In a real-world application, each workspace creation sets up the Neon project and creates the schema, [as covered in the db-per-tenant repository](https://github.com/neondatabase/db-per-tenant#:~:text=Code%20snippet%20example%20of%20provisioning%20a%20vector%20database). Creating a new workspace and its associated databases only takes a few seconds and can be easily integrated into a Next.js API route.
 
-Note that Neon’s [database-per-user design](https://neon.com/use-cases/database-per-tenant) differs from regular isolated database architecture. By leveraging Neon projects, our end-users benefit from complete data isolation [without the usual associated cost](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) of duplicated architecture.
+Note that Neon’s [database-per-user design](https://neon.com/platforms) differs from regular isolated database architecture. By leveraging Neon projects, our end-users benefit from complete data isolation [without the usual associated cost](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) of duplicated architecture.
 
 ### Querying multi-tenant databases
 

@@ -3056,6 +3056,26 @@ const defaultConfig = {
         destination: '/use-cases/branching-workflows',
         permanent: true,
       },
+      {
+        source: '/use-cases/dev-test',
+        destination: '/use-cases/branching-workflows',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-tenant',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-user',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/postgres-for-saas',
+        destination: '/platforms',
+        permanent: true,
+      },
       ...docsRedirects,
       ...changelogRedirects,
     ];

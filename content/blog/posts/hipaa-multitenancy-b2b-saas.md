@@ -94,7 +94,7 @@ Some companies work around these issues by tagging customer-specific data for ea
 
 ## How Neon’s One-Project-Per-Customer Approach Fixes This
 
-Instead of putting all customers in a single database, Neon lets you spin up [a separate project for each customer](https://neon.com/use-cases/database-per-tenant). Each project has its own dedicated Postgres instance, which means:
+Instead of putting all customers in a single database, Neon lets you spin up [a separate project for each customer](https://neon.com/platforms). Each project has its own dedicated Postgres instance, which means:
 
 ### Better compliance and security
 
