@@ -81,7 +81,7 @@ export default {
             {
               title: 'Full-stack apps',
               to: `${LINKS.useCases}/full-stack-apps`,
-              description: 'Deploy backends via your agent',
+              description: 'Build apps with your coding agent',
             },
             {
               title: 'Branching workflows',

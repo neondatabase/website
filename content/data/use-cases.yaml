@@ -1,6 +1,6 @@
 - icon: 'full-stack-apps'
   title: 'Full-stack apps'
-  description: 'Deploy a complete Neon backend from your editor or coding agent: Lakebase Postgres plus Auth, Object Storage, Functions, and AI Gateway.'
+  description: 'Build apps with your coding agent on one backend: Lakebase Postgres, Managed Better Auth, Object Storage, Functions, AI Gateway, and Realtime, declared in neon.ts.'
   link: '/use-cases/full-stack-apps'
   linkedCaseStudy: 'daisy'
   tags:
