@@ -10,7 +10,7 @@ summary: >-
   automatic retries, readiness polling, and auto-pagination built in. A raw
   1:1 layer exposes every endpoint and is generated from the Neon OpenAPI spec.
 enableTableOfContents: true
-updatedOn: '2026-12-04T00:02:11.026Z'
+updatedOn: '2026-12-09T21:35:23.574Z'
 ---
 
 <InfoBlock>
@@ -120,16 +120,16 @@ const { data } = await neon.projects.get({ projectId: "my-project" }, { throwOnE
 
 The error channel, and what `throwOnError` throws, is one hierarchy of `Error` subclasses, discriminated on `kind`:
 
-| kind         | Class                | Raised when                                                              |
-| ------------ | -------------------- | ------------------------------------------------------------------------ |
-| `api`        | `NeonApiError`       | Non-2xx response; carries `status`, `code`, `requestId`, `cfRay`, `body` |
-| `not_found`  | `NeonNotFoundError`  | 404 (extends `NeonApiError`)                                             |
-| `auth`       | `NeonAuthError`      | 401 or 403                                                               |
-| `rate_limit` | `NeonRateLimitError` | 429, after retries                                                       |
-| `operation`  | `NeonOperationError` | An awaited operation failed; carries `operationId`, `status`             |
-| `timeout`    | `NeonTimeoutError`   | A readiness or wait deadline was exceeded                                |
-| `network`    | `NeonNetworkError`   | Transport failure, no response received                                  |
-| `client`     | `NeonError`          | SDK-side error, such as ambiguous connection-string selection            |
+| kind         | Class                | Raised when                                                                 |
+| ------------ | -------------------- | --------------------------------------------------------------------------- |
+| `api`        | `NeonApiError`       | Non-2xx response; carries `status`, `code`, `requestId`, `cfRay`, `body`    |
+| `not_found`  | `NeonNotFoundError`  | 404 (extends `NeonApiError`)                                                |
+| `auth`       | `NeonAuthError`      | 401 or 403                                                                  |
+| `rate_limit` | `NeonRateLimitError` | 429, after retries                                                          |
+| `operation`  | `NeonOperationError` | An awaited operation failed; carries `operationId`, `status`                |
+| `timeout`    | `NeonTimeoutError`   | A readiness or wait deadline was exceeded                                   |
+| `network`    | `NeonNetworkError`   | Transport failure: no response received, or the connection dropped mid-body |
+| `client`     | `NeonError`          | SDK-side error, such as ambiguous connection-string selection               |
 
 `cfRay` is the Cloudflare Ray ID from the `CF-Ray` response header. A response that Cloudflare generates itself, such as a 524 timeout, never reaches Neon and has no `requestId`, so include `cfRay`, and `requestId` when present, when you [contact support](/docs/introduction/support).
 
