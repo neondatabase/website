@@ -107,7 +107,7 @@ export default {
             {
               title: 'Agents',
               to: `${LINKS.useCases}/ai-agents`,
-              description: 'Infra for app-generation agents like Replit & v0',
+              description: 'Backends for agent platforms & app builders',
               graphic: 'agents',
             },
             {
