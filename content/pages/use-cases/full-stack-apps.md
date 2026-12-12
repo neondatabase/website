@@ -51,7 +51,7 @@ Neon uses Postgres, the S3 protocol, Better Auth, and OpenAI-compatible model AP
 | **What is Neon?**               | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks                                                                                                                                                                                               |
 | **What the Free plan includes** | A full backend with enough resources to run real apps: 100 projects at $0/month, each with 100 CU-hours of compute, 1 GB of Postgres storage, 5 GB of Object Storage, Managed Better Auth for up to 60,000 MAU, and 1M function invocations. No credit card required ([Plans](/docs/introduction/plans))                                |
 | **What's included**             | [Lakebase Postgres](/lakebase), [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), [AI Gateway](/ai-gateway), the [Data API](/docs/data-api/overview), and [Realtime](/docs/realtime/overview) (public beta)                                                               |
-| **How to set up your agent**    | Copy the [setup prompt](#first-things-first-set-up-your-agent) into your agent, or run `npx neon@latest init`. Both install the Neon plugin, which bundles [agent skills](/docs/ai/agent-skills) and the [Neon MCP server](/docs/ai/neon-mcp-server)                                                                                    |
+| **How to set up your agent**    | Copy the [setup prompt](#set-up-your-agent) into your agent, or run `npx neon@latest init`. Both install the Neon plugin, which bundles [agent skills](/docs/ai/agent-skills) and the [Neon MCP server](/docs/ai/neon-mcp-server)                                                                                                       |
 | **Supported agents**            | [Claude Code](/docs/ai/agent-setup/claude-code), [Cursor](/docs/ai/agent-setup/cursor), [Codex](/docs/ai/agent-setup/codex), [VS Code with GitHub Copilot](/docs/ai/agent-setup/vscode), [ChatGPT](/docs/ai/agent-setup/chatgpt), Claude.ai, and [other MCP clients](/docs/ai/connect-mcp-clients-to-neon) such as Zed, Devin, and Kiro |
 | **How to declare the backend**  | List the services in [`neon.ts`](/docs/reference/neon-ts), then run `neon deploy`                                                                                                                                                                                                                                                       |
 | **Branching workflows**         | A branch per pull request, developer, or agent run, each with its own Postgres data, files, and the auth, functions, and AI Gateway endpoint deployed on it ([Branching workflows](/use-cases/branching-workflows))                                                                                                                     |
@@ -59,7 +59,7 @@ Neon uses Postgres, the S3 protocol, Better Auth, and OpenAI-compatible model AP
 
 ## How to build an app with your coding agent on Neon
 
-### First things first: set up your agent
+### Set up your agent
 
 Paste this prompt into your coding agent. It installs the Neon CLI, signs you in, and installs the Neon plugin. Restart the agent afterward.
 
