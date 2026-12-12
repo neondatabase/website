@@ -225,16 +225,16 @@ const Team = () => (
       className="border-t border-gray-new-20 pt-[153px] pb-[200px] xl:px-32 xl:pt-[136px] xl:pb-[184px] lg:pt-[108px] lg:pb-[136px] md:pt-[88px] md:pb-[104px]"
     >
       <header className="max-w-[800px] xl:max-w-[696px] lg:max-w-[600px]">
-        <SectionLabel theme="white" icon="arrow">
-          The team
+        <SectionLabel theme="white" icon="databricks">
+          The Lakebase Postgres team at Databricks
         </SectionLabel>
         <h2 className="mt-6 text-[56px] leading-none font-normal tracking-[-0.05em] text-white xl:text-[48px] lg:text-[40px] md:mt-4 md:text-[32px]">
-          Built by engineers with deep database expertise.
+          Built at Databricks by engineers with deep database expertise.
         </h2>
         <p className="mt-8 text-xl leading-normal font-normal tracking-extra-tight text-gray-new-60 xl:mt-7 xl:text-lg lg:mt-6 md:mt-5 md:text-base">
-          Lakebase Postgres rebuilds the storage layer under Postgres. The team doing it includes
-          Postgres committers, the founders of Neon, and engineers who built Aurora, Dremel,
-          Spanner, Redshift, and SQL Server.
+          Lakebase Postgres is built by a team at Databricks that rebuilds the storage layer under
+          Postgres. It includes Postgres committers, the founders of Neon, and engineers who built
+          Aurora, Dremel, Spanner, Redshift, and SQL Server.
         </p>
       </header>
 
