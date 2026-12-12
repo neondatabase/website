@@ -44,7 +44,7 @@
 
 - icon: 'agents'
   title: 'Agents'
-  description: 'Infra for app generation agents - used by Replit, v0, and others. Provision full-stack backends for every generated app.'
+  description: 'Give every generated app, user, or agent its own backend through the Neon API, as Retool, Replit, and Specific do. Provisions in about a second and scales to zero when idle.'
   link: '/use-cases/ai-agents'
   linkedCaseStudy: 'replit'
   tags:
