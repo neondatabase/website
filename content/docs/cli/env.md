@@ -6,11 +6,11 @@ summary: >-
   variables to a local .env file. By default it targets an existing .env file,
   else an existing .env.local, and creates .env in a Nuxt app or .env.local
   otherwise. Only Neon-managed variables are rewritten; other lines in the file
-  are preserved. Use --file to target a specific file,
-  --branch to pull from a specific branch, and --service to pull only selected
-  services.
+  are preserved. List several files with envFiles in neon.ts, use --file to
+  target a specific file, --branch to pull from a specific branch, and
+  --service to pull only selected services.
 enableTableOfContents: true
-updatedOn: '2026-12-03T22:50:52.171Z'
+updatedOn: '2026-12-10T19:14:44.588Z'
 ---
 
 The `env` command manages a branch's Neon environment variables locally. [`neon link`](/docs/cli/link) and [`neon checkout`](/docs/cli/checkout) pull env variables automatically by default.
@@ -32,6 +32,19 @@ If `neon.ts` declares a service the branch doesn't have yet, such as a bucket yo
 ```text
   Not deployed    bucket uploads, declared in neon.ts. Run `neon deploy` to provision it and pull its variables.
 ```
+
+In a monorepo, list each app's env file with [`envFiles`](/docs/reference/neon-ts#envfiles) in `neon.ts`. The pull then writes the same variables to every listed file instead of the default one, and `--file` writes only the file it names. `envFiles` can be a list or a function of the branch being pulled:
+
+```ts
+export default defineConfig({
+  envFiles: (branch) =>
+    branch.isProtected
+      ? ['apps/web/.env.local']
+      : ['apps/web/.env.local', 'packages/database/.env'],
+});
+```
+
+A file the list leaves out keeps what an earlier pull wrote, so a framework that loads it after a listed file (Next.js loads `.env.local` over `.env`) keeps its old values in effect. `envFiles` requires Neon CLI 9.16.0 or later and `@neon/config` 1.15.0 or later.
 
 Unset function env vars don't block a pull. If a declared function reads a `process.env.*` value that isn't set, `neon env pull` (and the pull that [`neon link`](/docs/cli/link) and [`neon checkout`](/docs/cli/checkout) run) skips that value and writes everything else instead of failing. The commands that actually build or run your functions still require every declared value: `neon deploy`, `neon dev`, and `neon-env run`.
 
