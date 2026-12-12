@@ -27,6 +27,7 @@ export default {
   pricing: '/pricing',
   programs: '/programs',
   programsAgents: '/programs/agents',
+  realtimePage: '/realtime',
   scaleTrial: '/scale-trial',
   security: '/security',
   startups: '/startups',

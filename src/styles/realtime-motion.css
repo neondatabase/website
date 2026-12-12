@@ -1,0 +1,245 @@
+@theme {
+  /* Hero: a formatting suffix (".00") sharpens in on commit. */
+  --animate-realtime-hero-suffix: realtime-hero-suffix 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-realtime-access-signal: realtime-access-signal 700ms
+    cubic-bezier(0.72, 0.055, 0.862, 0.62) both;
+  --animate-realtime-reactive-flash: realtime-reactive-flash 650ms ease-in both;
+  /* The signal grows in from 40 % over the first 15 % of its 700 ms trip and shrinks
+     back, fading, over the last 15 %: it never appears from nothing. */
+  --animate-realtime-signal-scale: realtime-signal-scale 700ms linear both;
+  /* The tail stays hidden for the first 10 % of the trip, fades in, and fades out before
+     the signal arrives. */
+  --animate-realtime-signal-trail:
+    realtime-signal-trail 700ms linear both,
+    realtime-signal-trail-grow 700ms cubic-bezier(0.72, 0.055, 0.862, 0.62) both;
+  --animate-realtime-signal-trail-y:
+    realtime-signal-trail 700ms linear both,
+    realtime-signal-trail-grow-y 700ms cubic-bezier(0.72, 0.055, 0.862, 0.62) both;
+  /* A clicked button presses in to 98 % with the cursor's click: in fast (80 ms),
+     out softly (240 ms). The cursor itself presses to 90 % the same way. */
+  --animate-realtime-reactive-press: realtime-reactive-press 320ms both;
+  --animate-realtime-cursor-click: realtime-cursor-click 320ms both;
+  --animate-realtime-access-signal-mobile: realtime-access-signal-mobile 700ms
+    cubic-bezier(0.72, 0.055, 0.862, 0.62) both;
+  /* The way back uses its own keyframes, so it keeps the same easing
+     (animation-direction: reverse would mirror the curve). */
+  --animate-realtime-access-signal-back: realtime-access-signal-back 700ms
+    cubic-bezier(0.72, 0.055, 0.862, 0.62) both;
+  --animate-realtime-access-signal-mobile-back: realtime-access-signal-mobile-back 700ms
+    cubic-bezier(0.72, 0.055, 0.862, 0.62) both;
+
+  /* Architecture hotspots: curves and timings from the homepage Lakebase Rive file.
+     The popup starts at 255 ms, when the 300 ms connector line is 85 % drawn;
+     the card fades in softly over 280 ms. */
+  --animate-realtime-arch-line: realtime-arch-line 300ms cubic-bezier(0.42, 0, 0.9017, 0.8243) both;
+  --animate-realtime-arch-pulse: realtime-arch-pulse 167ms linear;
+  --animate-realtime-arch-fade: realtime-arch-fade 280ms cubic-bezier(0.25, 0, 0.25, 1) 255ms both;
+  --animate-realtime-arch-pop: realtime-arch-pop 500ms cubic-bezier(0, 0.38, 0, 1) 255ms both;
+  --animate-realtime-arch-corner: realtime-arch-corner 500ms cubic-bezier(0, 0.38, 0, 1) 255ms both;
+  --animate-realtime-arch-title: realtime-arch-fade 167ms cubic-bezier(0, 0.1922, 0, 1) 255ms both;
+  --animate-realtime-arch-line-in: realtime-arch-line-in 200ms cubic-bezier(0, 0.28, 0, 1) both;
+  --animate-realtime-arch-char: realtime-arch-char 80ms linear both;
+
+  @keyframes realtime-hero-suffix {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+    }
+  }
+
+  @keyframes realtime-access-signal {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(calc(100cqw - 6px));
+    }
+  }
+
+  @keyframes realtime-arch-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes realtime-arch-pulse {
+    50% {
+      scale: 1.05;
+    }
+  }
+
+  @keyframes realtime-arch-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes realtime-arch-pop {
+    from {
+      scale: 0.8;
+    }
+  }
+
+  @keyframes realtime-arch-corner {
+    from {
+      translate: var(--corner-from);
+    }
+  }
+
+  @keyframes realtime-arch-line-in {
+    from {
+      opacity: 0;
+      translate: 0 2.5px;
+    }
+  }
+
+  @keyframes realtime-arch-char {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes realtime-signal-scale {
+    from {
+      scale: 0.4;
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    15% {
+      scale: 1;
+      opacity: 1;
+    }
+
+    85% {
+      scale: 1;
+      opacity: 1;
+      animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+    }
+
+    to {
+      scale: 0.4;
+      opacity: 0;
+    }
+  }
+
+  @keyframes realtime-signal-trail {
+    from,
+    10% {
+      opacity: 0;
+      animation-timing-function: ease-in;
+    }
+
+    45% {
+      opacity: 1;
+    }
+
+    70% {
+      opacity: 1;
+      animation-timing-function: ease-out;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* The tail is as long as the distance travelled: it grows with the move. */
+  @keyframes realtime-signal-trail-grow {
+    from {
+      scale: 0 1;
+    }
+
+    to {
+      scale: 1 1;
+    }
+  }
+
+  @keyframes realtime-signal-trail-grow-y {
+    from {
+      scale: 1 0;
+    }
+
+    to {
+      scale: 1 1;
+    }
+  }
+
+  @keyframes realtime-reactive-press {
+    from {
+      scale: 1;
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    25% {
+      scale: 0.98;
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    to {
+      scale: 1;
+    }
+  }
+
+  @keyframes realtime-cursor-click {
+    from {
+      scale: 1;
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    25% {
+      scale: 0.9;
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    to {
+      scale: 1;
+    }
+  }
+
+  @keyframes realtime-reactive-flash {
+    0%,
+    35% {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes realtime-access-signal-back {
+    from {
+      transform: translateX(calc(100cqw - 6px));
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes realtime-access-signal-mobile-back {
+    from {
+      transform: translateY(27px);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes realtime-access-signal-mobile {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(27px);
+    }
+  }
+}
