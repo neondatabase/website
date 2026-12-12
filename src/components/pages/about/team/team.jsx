@@ -312,8 +312,8 @@ const Team = () => (
         </Block>
 
         <Block
-          label="Where they built before"
-          title="Years inside Aurora, Dremel, Spanner, Redshift, SQL Server, and Ceph before this one."
+          label="Deep database experience"
+          title="Lakebase Postgres is built by a team of engineers with decades of experience building databases at scale."
         >
           <ul className="grid grid-cols-2 gap-x-12 gap-y-10 xl:gap-x-10 xl:gap-y-9 lg:gap-y-8 md:grid-cols-1 md:gap-y-6">
             {VETERANS.map((person) => (
