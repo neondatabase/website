@@ -2,7 +2,7 @@
 title: "Is there an LLM gateway that charges provider prices and puts all model usage on one bill?"
 subtitle: "Neon AI Gateway charges each model provider's published per-token rate with no markup, and usage for every model draws down one prepaid credit balance on your Neon account, next to your Postgres, Object Storage, and Functions usage."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 isDraft: false
 previousLink:
   title: 'How do I build a live dashboard on Postgres without polling the database?'
@@ -16,7 +16,7 @@ Yes. [Neon AI Gateway](/docs/ai-gateway/overview) serves models from OpenAI, Ant
 
 ## What one bill replaces
 
-Calling labs directly means an account, a key, a payment method, and an invoice per provider, plus a separate rate-limit dashboard for each. Comparing spend across models means reconciling those statements. With AI Gateway, a `gpt-5-mini` call, a Claude call, and a `qwen3-embedding-0-6b` call all draw from the same balance, and switching between them is a change to the `model` string ([get started](/docs/ai-gateway/get-started#swap-models)).
+Calling labs directly means an account, a key, a payment method, and an invoice per provider, plus a separate rate-limit dashboard for each. Comparing spend across models means reconciling those statements. With AI Gateway, a `gpt-5-4-mini` call, a Claude call, and a `qwen3-embedding-0-6b` call all draw from the same balance, and switching between them is a change to the `model` string ([get started](/docs/ai-gateway/get-started#swap-models)).
 
 ## How pricing works
 

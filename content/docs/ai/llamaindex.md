@@ -10,7 +10,7 @@ summary: >-
   initialization and streaming, plus links to starter apps for chatbot, RAG,
   semantic search, reverse image search, and PDF chat.
 enableTableOfContents: true
-updatedOn: '2026-12-02T17:31:05.897Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 LlamaIndex is a popular framework for working with AI, Vectors, and embeddings. LlamaIndex supports using Neon as a vector store, using the `pgvector` extension.
@@ -99,7 +99,7 @@ import { OpenAI } from '@llamaindex/openai';
 import { ContextChatEngine, Settings, VectorStoreIndex } from 'llamaindex';
 
 Settings.llm = new OpenAI({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   temperature: 1,
   apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
