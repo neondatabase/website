@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/compute/functions/limits
   - /docs/functions/runtime-limits
   - /docs/functions/limits
-updatedOn: '2026-11-11T12:31:00.000Z'
+updatedOn: '2026-12-11T11:14:14.750Z'
 ---
 
 Neon Functions run on Node.js 24.
@@ -64,13 +64,18 @@ Slugs must match `^[a-z0-9]{1,20}$` and are immutable after the first deployment
 
 ## Runtime
 
-| Property          | Value                                                                                                                                           |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Runtime           | Node.js 24                                                                                                                                      |
-| Isolation         | microVM per isolate                                                                                                                             |
-| Concurrency       | Multiple requests in flight per isolate (interleaved on the event loop), scaling out with additional isolates. See [Concurrency](#concurrency). |
-| Concurrency limit | 100 concurrent invocations per account (default). See [Concurrency](#concurrency).                                                              |
-| Memory            | 2048 MiB (fixed, not configurable)                                                                                                              |
+| Property                | Value                                                                                                                                                                               |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime                 | Node.js 24                                                                                                                                                                          |
+| Isolation               | microVM per isolate                                                                                                                                                                 |
+| Concurrency             | Multiple requests in flight per isolate (interleaved on the event loop), scaling out with additional isolates. See [Concurrency](#concurrency).                                     |
+| Concurrency limit       | 100 concurrent invocations per account (default). See [Concurrency](#concurrency).                                                                                                  |
+| Memory                  | 2048 MiB (fixed, not configurable)                                                                                                                                                  |
+| Bundle size (ZIP)       | 256 MiB compressed                                                                                                                                                                  |
+| Bundle size (extracted) | 1 GiB total. A single file can use all of it.                                                                                                                                       |
+| Bundle entries          | 262,144 ZIP entries and 262,144 directories, counting those implied by file paths. Archives with more than 65,535 entries need ZIP64, which standard zip tools write automatically. |
+
+Neon rejects a ZIP over 256 MiB with HTTP 413 and the message `compressed ZIP exceeds the 256 MiB limit`, before it creates a deployment. An archive that passes that check but breaks the extracted-size, entry, or directory limits fails the build with an error code such as `too_many_entries` or `zip_bomb`. A build also fails with `image_too_large` when the compressed image doesn't fit the build's 256 MiB of scratch space. That's most likely for an archive near 256 MiB made mostly of large, highly compressible files. Remove files the function doesn't need, or split the code across functions.
 
 ## Network controls
 
