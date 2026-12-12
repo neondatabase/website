@@ -14,7 +14,7 @@ seo:
   description: >-
     Build full-stack apps with Claude Code, Cursor, or Codex. Postgres, auth,
     file storage, functions, and AI models in one neon.ts file. Free plan.
-updatedOn: '2026-12-12T15:00:00.000Z'
+updatedOn: '2026-12-12T14:47:00.000Z'
 image: '/images/social-previews/use-cases/full-stack-apps.jpg'
 ---
 
