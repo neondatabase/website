@@ -241,7 +241,7 @@ const Team = () => (
       <div className="mt-28 flex flex-col gap-y-28 xl:mt-24 xl:gap-y-24 lg:mt-20 lg:gap-y-20 md:mt-14 md:gap-y-14">
         <Block
           label="Upstream Postgres"
-          title="Three Postgres committers and a Core Team member. Their fixes land upstream first."
+          title="The Postgres team at Databricks contributes directly to the PostgreSQL open-source project."
         >
           <ul className="grid grid-cols-2 gap-x-12 gap-y-10 xl:gap-x-10 xl:gap-y-9 lg:gap-y-8 md:grid-cols-1 md:gap-y-6">
             {COMMITTERS.map((person) => (
