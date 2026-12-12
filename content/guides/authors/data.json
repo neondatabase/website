@@ -147,5 +147,13 @@
       "url": "https://github.com/ashishsinha1602"
     },
     "photo": "https://cdn.neonapi.io/public/guides/authors/ashish-sinha.jpg"
+  },
+  "luan-lorenzo": {
+    "name": "Luan Lorenzo",
+    "position": "Hoop",
+    "link": {
+      "title": "GitHub",
+      "url": "https://github.com/luanlorenzo"
+    }
   }
 }
