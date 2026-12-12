@@ -15,7 +15,7 @@ seo:
   description: >-
     For platforms that provision a database per app: unlimited projects, compute
     from $0.106/CU-hour, a sponsored free tier, and up to $25K in credits.
-updatedOn: '2026-12-12T15:04:00.000Z'
+updatedOn: '2026-12-12T16:34:00.000Z'
 image: '/images/social-previews/use-cases/ai-agents.jpg'
 ---
 
@@ -81,35 +81,43 @@ For the full comparison, see the [Agent Plan docs](/docs/introduction/agent-plan
 
 ## How it works
 
-<FeatureList icons={['agent', 'speedometer', 'branching', 'database', 'lock', 'scale', 'api']}>
+<FeatureList icons={['agent', 'speedometer', 'database', 'branching', 'scale', 'api', 'lock']}>
 
 ### Your agent creates an app
 
-A vibe coder describes an app and your agent builds it, full-stack. Real apps need a database, not only UI scaffolds and code snippets. Neon lets your agent add a working Postgres database to every app it builds, so your users get persistence from the first prompt, whether they're prototyping, testing, or deploying.
+A vibe coder describes an app and your agent builds it, full-stack. Real apps need a backend, not only UI scaffolds and code snippets: somewhere to store data, sign users in, keep files, run server code, and call models. Neon lets your agent give every app it builds that backend from the first prompt.
 
-### The app gets a database in about a second
+### The app gets a backend in about a second
 
-Your platform calls the [Neon API](/docs/reference/api) and gets back a live Postgres database with a connection string. Your user never leaves your product or signs up for another service. [Specific](/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon) provisions new projects within a second this way.
+Your platform calls the [Neon API](/docs/reference/api) and gets back a new project with a live Postgres database and its connection string. Your user never leaves your product or signs up for another service. [Specific](/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon) provisions new projects within a second this way.
 
-### Your agent adds auth
+### Your agent adds the services the app needs
 
-[Managed Better Auth](/docs/auth/overview) gives agent-generated apps sign-up, sign-in, and access control without your users wiring it up. Users and sessions live in the app's own database, and its JWTs work with the [Data API](/docs/data-api/overview) and row-level security.
+Every project starts with [Lakebase Postgres](/lakebase). From there, your agent turns on what the app needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file:
+
+- [Managed Better Auth](/docs/auth/overview) for sign-up and sign-in, with users stored in the app's database
+- [Object Storage](/docs/storage/overview) for uploads and generated files, through any S3 SDK
+- [Functions](/docs/compute/functions/overview) for APIs, webhooks, and agent loops next to the data, with [Function Triggers](/docs/compute/functions/triggers/overview) for cron jobs and new uploads
+- [AI Gateway](/docs/ai-gateway/overview) for models from Anthropic, OpenAI, Google, and open-weight labs with one Neon credential, so the app never holds your provider keys
+- The [Data API](/docs/data-api/overview) for querying over HTTPS, and [Realtime](/docs/realtime/overview) (public beta) for live queries in the UI
+
+These services are available on all Neon plans and bill by usage. See [Neon for AI agent platforms](/use-cases/ai-agents) for how platforms combine them.
+
+### Branches and snapshots give users undo
+
+[Branching](/docs/introduction/branching) and [snapshots](/docs/ai/ai-database-versioning) build version history into your product. Your agent can save the app's state before a risky change, test a migration on a branch, and roll back if it breaks, without changing the app's connection string. Object Storage buckets branch with the database, so the files match the data on every branch.
 
 ### Costs stay low as more apps are created
 
 Spinning up a new RDS instance every few seconds would blow your budget on the first invoice. Neon computes [scale to zero](/docs/introduction/scale-to-zero) when an app goes idle and resume within a few hundred milliseconds on the next query. You aren't billed for compute while a database is suspended, only for the storage it keeps.
 
-### Branches and snapshots give users undo
-
-[Branching](/docs/introduction/branching) and [snapshots](/docs/ai/ai-database-versioning) build version history into your product. Your agent can save schema and data at any moment, and vibe coders can roll back to a working version, preview earlier states, or test changes safely, all without changing the app's connection string.
-
 ### Quotas keep you in control
 
 The Neon API reports compute time, storage, and network transfer per project and branch. You can enforce quotas through the API to match your own free and paid plans ([Consumption metrics](/docs/guides/consumption-metrics)).
 
-### It's all Postgres
+### Standard interfaces, no lock-in
 
-Postgres is the database your agent already knows best. Neon runs standard Postgres, with full SQL, the extensions your generated code expects, and any driver or ORM. For the rest of the backend your agents can use, including Object Storage, Functions, and the AI Gateway, see [Neon for AI agent platforms](/use-cases/ai-agents).
+Your agent already knows the interfaces: Postgres with full SQL and extensions, the S3 API, Better Auth, and OpenAI-compatible model APIs. Generated code works with any driver, ORM, or SDK, and users can [claim their project](/claimable-neon) (private preview) and take it with them.
 
 </FeatureList>
 
