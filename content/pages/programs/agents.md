@@ -21,7 +21,9 @@ image: '/images/social-previews/use-cases/ai-agents.jpg'
 
 <ProgramForm type="agent" />
 
-If your agents generate apps from prompts, your users want to build apps, not manage infrastructure. Every one of those apps still needs a backend: a database, sign-in, file storage, server code, and often a model API. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks). Your agent creates a project through the [Neon API](/docs/reference/api) in about a second, turns on [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions](/functions), and the [AI Gateway](/ai-gateway) as each app needs them, and the backend stays invisible to the end user. Platforms like [Replit and v0](/blog/postgresql-timeline-replit-v0) already provision on Neon. The Agent Plan prices it for fleets of thousands to millions of small backends.
+If your agents generate apps from prompts, every app needs a backend: a database, sign-in, file storage, server code, and often a model API. Your users want to build apps, not manage any of that.
+
+Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks). Platforms like [Replit and v0](/blog/postgresql-timeline-replit-v0) already provision on Neon, and the Agent Plan prices it for fleets of thousands to millions of small backends.
 
 **What the Agent Plan gives agent platforms:**
 
