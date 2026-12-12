@@ -33,16 +33,16 @@ This page is the starting point for building that way: how to set up your agent,
 
 ## Key facts
 
-| | |
-| --- | --- |
-| **What it is** | A complete set of cloud backend primitives built around Lakebase Postgres, from Databricks |
-| **What's included** | [Lakebase Postgres](/lakebase), [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), [AI Gateway](/ai-gateway), the [Data API](/docs/data-api/overview), and [Realtime](/docs/realtime/overview) (public beta) |
-| **Set up your agent** | Copy the setup prompt into your agent, or run `npx neon@latest init`. Both install the Neon plugin, which bundles agent skills and the Neon MCP server |
-| **Supported agents** | Claude Code, Cursor, Codex, VS Code with GitHub Copilot, ChatGPT, Claude.ai, and other MCP clients such as Zed, Devin, and Kiro |
-| **Declare the backend** | List the services in [`neon.ts`](/docs/reference/neon-ts), then run `neon deploy` |
-| **Branching** | One branch includes your Postgres data, your files, and the auth, functions, and AI Gateway endpoint deployed on it |
-| **Interfaces** | Postgres, the S3 API, Better Auth, and OpenAI-compatible and Anthropic Messages model APIs |
-| **Free plan** | $0/month: 100 projects, 100 CU-hours and 1 GB of Postgres storage per project, 5 GB of Object Storage per project, auth for up to 60,000 MAU per project, and 1M function invocations per project ([Plans](/docs/introduction/plans)) |
+|                         |                                                                                                                                                                                                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **What it is**          | A complete set of cloud backend primitives built around Lakebase Postgres, from Databricks                                                                                                                                                                                |
+| **What's included**     | [Lakebase Postgres](/lakebase), [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), [AI Gateway](/ai-gateway), the [Data API](/docs/data-api/overview), and [Realtime](/docs/realtime/overview) (public beta) |
+| **Set up your agent**   | Copy the setup prompt into your agent, or run `npx neon@latest init`. Both install the Neon plugin, which bundles agent skills and the Neon MCP server                                                                                                                    |
+| **Supported agents**    | Claude Code, Cursor, Codex, VS Code with GitHub Copilot, ChatGPT, Claude.ai, and other MCP clients such as Zed, Devin, and Kiro                                                                                                                                           |
+| **Declare the backend** | List the services in [`neon.ts`](/docs/reference/neon-ts), then run `neon deploy`                                                                                                                                                                                         |
+| **Branching**           | One branch includes your Postgres data, your files, and the auth, functions, and AI Gateway endpoint deployed on it                                                                                                                                                       |
+| **Interfaces**          | Postgres, the S3 API, Better Auth, and OpenAI-compatible and Anthropic Messages model APIs                                                                                                                                                                                |
+| **Free plan**           | $0/month: 100 projects, 100 CU-hours and 1 GB of Postgres storage per project, 5 GB of Object Storage per project, auth for up to 60,000 MAU per project, and 1M function invocations per project ([Plans](/docs/introduction/plans))                                     |
 
 ## Set up your coding agent
 
@@ -141,17 +141,17 @@ neon checkout dev --create
 npx neon@latest bootstrap my-app --template realtime-nextjs
 ```
 
-| Template | What you get |
-| --- | --- |
-| `hono` | A REST API on Functions, backed by Lakebase Postgres through Drizzle |
-| `realtime-nextjs` | A Next.js app with live queries, optimistic mutations, and Managed Better Auth |
-| `realtime-chat` | A Next.js chat with Managed Better Auth, over WebSockets to a Hono server |
-| `ai-sdk` | An image-generation function that calls Gemini through the AI Gateway and stores results in Object Storage |
-| `mastra` | A Mastra agent that streams chat through the AI Gateway and keeps memory in Postgres |
-| `mcp` | An MCP server with CRUD tools over Lakebase Postgres |
-| `files-sdk` | File uploads to Object Storage, with a trigger that indexes each new object |
-| `stripe-webhooks` | A Stripe webhook handler on Functions that stores events idempotently in Postgres |
-| `cron-job` | A Hono API with a cron trigger that writes to Postgres on a schedule |
+| Template          | What you get                                                                                               |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| `hono`            | A REST API on Functions, backed by Lakebase Postgres through Drizzle                                       |
+| `realtime-nextjs` | A Next.js app with live queries, optimistic mutations, and Managed Better Auth                             |
+| `realtime-chat`   | A Next.js chat with Managed Better Auth, over WebSockets to a Hono server                                  |
+| `ai-sdk`          | An image-generation function that calls Gemini through the AI Gateway and stores results in Object Storage |
+| `mastra`          | A Mastra agent that streams chat through the AI Gateway and keeps memory in Postgres                       |
+| `mcp`             | An MCP server with CRUD tools over Lakebase Postgres                                                       |
+| `files-sdk`       | File uploads to Object Storage, with a trigger that indexes each new object                                |
+| `stripe-webhooks` | A Stripe webhook handler on Functions that stores events idempotently in Postgres                          |
+| `cron-job`        | A Hono API with a cron trigger that writes to Postgres on a schedule                                       |
 
 Run `npx neon@latest bootstrap --list-templates` for the full catalog. For a single function in an existing app, browse the [Function Registry](/functions/templates) and add one with `neon functions new`. More complete apps live at [build-on-neon.vercel.app](https://build-on-neon.vercel.app/) and in the [neondatabase/examples](https://github.com/neondatabase/examples) repository.
 
@@ -280,12 +280,12 @@ The [Data API](/docs/data-api/overview) exposes each branch as a PostgREST-compa
 
 ## Customer results
 
-| Customer | Result | Neon products |
-| --- | --- | --- |
-| [Magic Circle](/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon) | Scaled to millions of games on an infrastructure bill below $500, shipping new games in under a week with a branch per pull request | Lakebase Postgres, branching |
-| [CommSync](/blog/commsync-runs-text-vector-and-hybrid-search-on-postgres-with-lakebase-search) | Inbox search dropped from about 19.5 seconds to about 18.6 ms by moving it into Postgres | Lakebase Postgres, Lakebase Search |
-| [Axess Intelligence](/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api) | Replaced hundreds of lines of CRUD code with the Data API, with its own Data API URL on every branch | Data API, branching |
-| [Neptune](/blog/neptune-built-a-fast-serverless-backend-with-neon-and-vercel) | Moved from Google Cloud SQL in about an hour, and runs a branch per Git feature branch on Vercel | Lakebase Postgres, Vercel integration |
+| Customer                                                                                        | Result                                                                                                                              | Neon products                         |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| [Magic Circle](/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon)            | Scaled to millions of games on an infrastructure bill below $500, shipping new games in under a week with a branch per pull request | Lakebase Postgres, branching          |
+| [CommSync](/blog/commsync-runs-text-vector-and-hybrid-search-on-postgres-with-lakebase-search)  | Inbox search dropped from about 19.5 seconds to about 18.6 ms by moving it into Postgres                                            | Lakebase Postgres, Lakebase Search    |
+| [Axess Intelligence](/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api) | Replaced hundreds of lines of CRUD code with the Data API, with its own Data API URL on every branch                                | Data API, branching                   |
+| [Neptune](/blog/neptune-built-a-fast-serverless-backend-with-neon-and-vercel)                   | Moved from Google Cloud SQL in about an hour, and runs a branch per Git feature branch on Vercel                                    | Lakebase Postgres, Vercel integration |
 
 More teams building this way are in [case studies](/case-studies).
 
