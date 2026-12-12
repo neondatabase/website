@@ -12,7 +12,7 @@ summary: >-
   `NEON_API_KEY` env var, then the credentials file, then triggers browser
   login if none are found.
 enableTableOfContents: true
-updatedOn: '2026-11-19T18:35:00.025Z'
+updatedOn: '2026-12-07T13:46:10.600Z'
 redirectFrom:
   - /docs/reference/cli-auth
   - /docs/cli/auth
@@ -44,6 +44,7 @@ The Neon CLI resolves authentication in this order:
 - The `NEON_API_KEY` environment variable, if set.
 - The `credentials.json` file created by `neon login`.
 - If none are found, the CLI starts the `neon login` web authentication flow. `neon me` is the exception: it reports that you're signed out instead. When stdin, stdout, and stderr are all pipes or files, as in a coding agent's shell or a script, the command exits with an error that names `neon login` and the API key options instead of waiting for a browser. `neon login` itself still starts the browser sign-in there.
+- If the saved sign-in has expired and Neon no longer accepts its refresh token, a command run in a terminal, including a coding agent's shell that has one, prints `Profile "DEFAULT" holds a session that has expired. Signing in again.`, starts the browser sign-in, and then finishes. In CI, the command exits with `Cannot run interactive auth in CI` and points to `NEON_API_KEY`. Outside CI, when stdin, stdout, and stderr are all pipes or files, it exits with `Not signed in: profile "DEFAULT" holds a session that has expired` and the same `neon login` and API key options. The expired credential stays in `credentials.json` until a new sign-in replaces it.
 
 </Admonition>
 
