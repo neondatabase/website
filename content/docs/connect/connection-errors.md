@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-04T17:32:02.335Z'
+updatedOn: '2026-12-12T01:17:11.006Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -33,6 +33,7 @@ This topic describes how to resolve connection errors you may encounter when usi
 - [query_wait_timeout SSL connection has been closed unexpectedly](#querywaittimeout-ssl-connection-has-been-closed-unexpectedly)
 - [The request could not be authorized due to an internal error](#the-request-could-not-be-authorized-due-to-an-internal-error)
 - [Terminating connection due to idle-in-transaction timeout](#terminating-connection-due-to-idle-in-transaction-timeout)
+- [Could not extend file because project size limit has been exceeded](#could-not-extend-file-because-project-size-limit-has-been-exceeded)
 - [Tables page can't reach the database](#tables-page-cant-reach-the-database)
 - [DNS resolution issues](#dns-resolution-issues)
 
@@ -302,6 +303,21 @@ If you encounter this error, you can adjust the `idle_in_transaction_session_tim
 
 Be aware that leaving transactions idle for extended periods can prevent vacuuming and increase the number of open connections. Please use caution and consider only changing the value temporarily, as needed.
 
+## Could not extend file because project size limit has been exceeded
+
+You may see this error when a write fails because your project has reached its storage limit. The message shows the limit in MB, for example:
+
+```txt shouldWrap
+ERROR: could not extend file because project size limit (1024 MB) has been exceeded
+HINT: This limit is defined externally by the project size limit, and internally by neon.max_cluster_size GUC
+```
+
+Older computes print `cluster size limit` instead of `project size limit`. Both mean the same thing.
+
+On the Free plan, writes that add data, such as inserts and updates, fail once a project reaches its storage limit. Your compute stays available, so you can still run read queries and export your data. To write again, free up space or [upgrade to a paid plan](/docs/introduction/manage-billing#change-your-plan). For the Free plan storage limits, see [Plans](/docs/introduction/plans).
+
+If you recently upgraded and still see this error, restart your compute. A compute picks up the new plan's limits the next time it restarts. See [Restart a compute](/docs/manage/computes#restart-a-compute).
+
 ## Tables page can't reach the database
 
 This error appears on the **Tables** page in the Neon Console when the Console's request to your compute doesn't complete. The page shows it under **Couldn't load schemas** in the sidebar or **Couldn't load table** in the grid, with a **Retry** button:
@@ -321,6 +337,14 @@ The most common causes, in order, are:
 ## DNS resolution issues
 
 Some users encounter DNS resolution failures when connecting to their Neon database. These issues are often reported when using the **Tables** page in the Neon Console, where they appear as a [Tables page can't reach the database](#tables-page-cant-reach-the-database) error.
+
+With the [Neon serverless driver](/docs/serverless/serverless-driver), a failed HTTP request to your database appears as an error like this:
+
+```txt shouldWrap
+NeonDbError: Error connecting to database: TypeError: Failed to fetch
+```
+
+The text after `Error connecting to database:` comes from the underlying network request, so it varies by runtime. For example, Node.js reports `TypeError: fetch failed`. A DNS resolution failure is one possible cause. Run the checks below to rule it in or out.
 
 To check for a DNS resolution issue, you can run `nslookup` on your Neon hostname, which is the part of your Neon database [connection string](/docs/reference/glossary#connection-string) starting with your endpoint ID (for example, `ep-cool-darkness-a1b2c3d4`) and ending with `neon.tech`. For example:
 
