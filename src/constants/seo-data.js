@@ -130,9 +130,9 @@ export default {
     robotsNoindex: 'noindex',
   },
   pricing: {
-    title: 'Neon Pricing: Free Plan With 100 Projects, Typical Spend $15/Month',
+    title: 'Neon Pricing: Free Plan With 100 Projects, Typical Spend $16/Month',
     description:
-      "Neon's Free plan is $0 with no credit card: 100 projects, each with 100 CU-hours, 1 GB of storage, and 5 GB of egress. Paid plans are usage-based with no monthly minimum and no per-project fee; typical spend is about $15/month for a small database on Launch and $701/month for a production workload on Scale.",
+      "Neon's Free plan is $0 with no credit card: 100 projects, each with 100 CU-hours, 1 GB of storage, and 5 GB of egress. Paid plans are usage-based with no monthly minimum and no per-project fee; a full backend typically costs about $16/month for a side project on Launch and $932/month for a production SaaS on Scale.",
     imagePath: '/images/social-previews/pricing.jpg',
     pathname: LINKS.pricing,
   },

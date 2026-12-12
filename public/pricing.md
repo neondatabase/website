@@ -1,8 +1,8 @@
 # Neon Pricing Plans
 
-> Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks. Services include Lakebase Postgres, Managed Better Auth, a Data API, Functions, Object Storage, and an AI Gateway, on three plans: Free, Launch, and Scale. Lakebase Postgres on Neon includes autoscaling, instant restore, and scale-to-zero, and works with any language, framework, or ORM that supports Postgres. Storage is unlimited on paid plans and grows with your usage. Pay only for what you use on paid plans; no monthly minimum and no per-project fee. The Free plan includes 100 projects, which with usage-based paid plans suits a database per tenant or per agent (see [How much does a database per tenant or per agent cost?](#how-much-does-a-database-per-tenant-or-per-agent-cost-on-neon)). Typical spend is about $15/month on Launch for a small database and $701/month on Scale for a production workload (see [Typical monthly cost](#typical-monthly-cost)).
+> Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks. Services include Lakebase Postgres, Managed Better Auth, a Data API, Functions, Object Storage, and an AI Gateway, on three plans: Free, Launch, and Scale. Lakebase Postgres on Neon includes autoscaling, instant restore, and scale-to-zero, and works with any language, framework, or ORM that supports Postgres. Storage is unlimited on paid plans and grows with your usage. Pay only for what you use on paid plans; no monthly minimum and no per-project fee. The Free plan includes 100 projects, which with usage-based paid plans suits a database per tenant or per agent (see [How much does a database per tenant or per agent cost?](#how-much-does-a-database-per-tenant-or-per-agent-cost-on-neon)). Typical spend for a full backend (Postgres, Auth, Object Storage, and Functions) is about $16/month on Launch for a side project and $932/month on Scale for a production SaaS (see [Typical monthly cost](#typical-monthly-cost)).
 
-Last updated: 2026-12-08
+Last updated: 2026-12-11
 
 ## How billing works
 
@@ -79,17 +79,92 @@ See [Plans](https://neon.com/docs/introduction/plans.md) for full details.
 
 ## Typical monthly cost
 
-Estimated monthly cost of representative database workloads: CU-hours × the plan's CU-hour rate, plus storage GB-months × $0.35. Covers Postgres compute and storage only; Object Storage, Functions, and AI Gateway are billed separately. The pricing page shows Intermittent load on Launch ($15/month) and High load on Scale ($701/month) by default.
+Estimated monthly cost of five example apps on the full Neon backend: Lakebase Postgres, Managed Better Auth, Object Storage, and Functions. Pricing is usage-based, with no minimums or add-ons. The pricing page shows the side project on Launch ($16/month) and the production SaaS on Scale ($932/month) by default.
 
-| Workload          | Compute         | Storage | What it represents                                                       | Launch | Scale  |
-| ----------------- | --------------- | ------- | ------------------------------------------------------------------------ | ------ | ------ |
-| Intermittent load | 140 CU-hours    | 1 GB    | Small database that scales to zero when idle (0.25 to 2 CU when running) | $15    | $31    |
-| Low load          | 190 CU-hours    | 5 GB    | Small always-on database (scale to zero disabled, mostly at 0.25 CU)     | $22    | $44    |
-| Medium load       | 720 CU-hours    | 10 GB   | Constant-load app database scaling between 0.5 and 4 CU                  | $80    | $163   |
-| High load         | 3,000 CU-hours  | 100 GB  | Production app with sustained traffic, scaling between 3 and 7 CU        | $353   | $701   |
-| XL load           | 6,000 CU-hours  | 1 TB    | Large-scale production workload scaling between 6 and 14 CU              | Not listed | $1,682 |
+| App                      | Load              | Compute        | Storage | Launch     | Scale      |
+| ------------------------ | ----------------- | -------------- | ------- | ---------- | ---------- |
+| Side project or MVP      | Low load          | 140 CU-hours   | 1 GB    | $16        | Not listed |
+| SaaS with paying users   | Intermittent load | 190 CU-hours   | 5 GB    | $26        | Not listed |
+| AI agent app, a backend per user | Medium load | 720 CU-hours | 10 GB | $94 | $180 |
+| Production SaaS at scale | High load         | 3,000 CU-hours | 500 GB  | $577       | $932       |
+| High-traffic platform    | XL load           | 6,000 CU-hours | 1 TB    | Not listed | $2,024     |
 
-Actual cost depends on how much your database autoscales, how long computes run before scaling to zero, your data size and number of branches, and your history window.
+The two smaller apps rarely need Scale, and the high-traffic platform is shown on Scale only. Pick Scale if you need compliance (SOC 2, HIPAA), security features like IP Allow and Private Networking, an uptime SLA, or longer restore windows. Launch covers everything else.
+
+### Monthly cost per product
+
+Launch rates (Scale for the high-traffic platform):
+
+| Product                                | Side project | SaaS   | AI agent app | Production SaaS | High-traffic platform (Scale) |
+| -------------------------------------- | ------------ | ------ | ------------ | --------------- | ----------------------------- |
+| Lakebase Postgres (compute + storage)  | $15.19       | $21.89 | $79.82       | $493            | $1,682                        |
+| Managed Better Auth                    | Included     | Included | Included   | Included        | Included                      |
+| Branches                               | $0           | $0     | $0           | $0              | $0                            |
+| Object Storage                         | $0.05        | $0.57  | $1.15        | $23             | $69                           |
+| Functions                              | $0.39        | $3.90  | $12.96       | $38.99          | $227.92                       |
+| Egress beyond 500 GB per project       | $0           | $0     | $0           | $22.50          | $45                           |
+| **Total on Launch**                    | **$16**      | **$26** | **$94**     | **$577**        | Not listed                    |
+| **Total on Scale**                     | Not listed   | Not listed | **$180** | **$932**        | **$2,024**                    |
+
+Scale totals for the agent app and production SaaS: Lakebase Postgres $163.34 and $841, Functions $15.42 and $45.58; Object Storage and egress are the same as on Launch.
+
+### The example apps
+
+**Side project or MVP (Low load).** An app with its first users, used a few hours a day. Users sign in, upload files, and a few webhooks run in the background. Neon setup: one project with a production branch that scales to zero when idle, plus short-lived preview branches.
+
+- Database: one Postgres database, 1 GB. Active about 9 hours a day, mostly at 0.25 to 1 CU (≈1 to 4 GB RAM), peaking at 2 CU (≈8 GB RAM). Scales to zero when idle: 140 CU-hours a month.
+- Users: 1,000 monthly active users, with email and social sign-in.
+- Files: 2 GB stored in Object Storage.
+- Functions: 100,000 API and webhook calls a month, about 0.25 s each.
+- Egress: 10 GB a month.
+- Branches: production, plus preview branches that live a few hours.
+
+**SaaS with paying users (Intermittent load).** A small B2B SaaS with steady traffic during the day and background jobs at night. The production database stays on around the clock. Neon setup: one project with an always-on production branch, plus a staging branch kept all month that scales to zero when nobody is testing.
+
+- Database: one Postgres database, 5 GB. Always on (730 hours a month), mostly at 0.25 CU (≈1 GB RAM), with short bursts to 0.5 CU (≈2 GB RAM): 190 CU-hours a month.
+- Users: 10,000 monthly active users.
+- Files: 25 GB stored in Object Storage.
+- Functions: 1 million API calls and background jobs a month, about 0.25 s each.
+- Egress: 50 GB a month.
+- Branches: production, plus one staging branch kept all month, used about an hour a day.
+
+**AI agent app, a backend per user (Medium load).** An AI agent app where each user's agent deploys its own isolated backend (memory, tool results, and files). Neon setup: one project per user: 100 projects, each with its own backend that scales to zero when the agent is idle. Functions run the agent loop.
+
+- Database: 100 separate Postgres databases, 100 MB each (10 GB in total). Each one is active about an hour a day at 0.25 CU (≈1 GB RAM) and idle the rest: 720 CU-hours a month in total.
+- Users: 5,000 monthly active users.
+- Files: 50 GB stored in Object Storage.
+- Functions: 50,000 agent runs a month of about 20 s each (mostly waiting on model APIs), plus 1 million API calls of about 0.25 s.
+- Egress: 200 GB a month.
+- Branches: production, plus one dev branch per project (100 in total) kept all month for versioning, idle most of the time.
+
+**Production SaaS at scale (High load).** A production app with sustained traffic all day, a growing user base, and a team shipping changes through pull requests. Neon setup: one project with an autoscaling production branch, a staging branch kept all month, and a preview branch for each open pull request.
+
+- Database: one Postgres database, 500 GB. Always on, autoscaling from 3 to 7 CU (≈12 to 28 GB RAM) and averaging about 4 CU (≈16 GB RAM): 3,000 CU-hours a month.
+- Users: 250,000 monthly active users.
+- Files: 1 TB stored in Object Storage.
+- Functions: 10 million API calls a month, about 0.25 s each.
+- Egress: 750 GB a month.
+- Branches: production, one staging branch kept all month, and about 2 preview branches open at any time.
+
+**High-traffic platform (XL load).** A consumer platform with a 1 TB database, heavy file traffic, and a busy API, with compliance and SLA needs. Neon setup: one project on Scale with an autoscaling production branch, a staging branch kept all month, and a preview branch for each open pull request.
+
+- Database: one Postgres database, 1 TB. Always on, autoscaling from 6 to 14 CU (≈24 to 56 GB RAM) and averaging about 8 CU (≈32 GB RAM): 6,000 CU-hours a month.
+- Users: 750,000 monthly active users.
+- Files: 3 TB stored in Object Storage.
+- Functions: 50 million API calls a month, about 0.25 s each.
+- Egress: 1 TB a month.
+- Branches: production, one staging branch kept all month, and about 2 preview branches open at any time.
+
+### How the totals are calculated
+
+- **Lakebase Postgres:** CU-hours × $0.106 (Launch) or $0.222 (Scale), plus storage × $0.35/GB-month.
+- **Managed Better Auth:** included up to 1M MAU per project on paid plans.
+- **Branches:** no per-branch fee within the plan's included branches (10 per project on Launch, 25 on Scale). A branch's compute counts toward CU-hours only while it runs, so each app's CU-hours include the branches in its setup. Branches use copy-on-write storage and add storage only for data that changes on them.
+- **Object Storage:** $0.023/GB-month.
+- **Functions:** API calls run about 0.25 s at 30% CPU; agent runs about 20 s at 10% CPU. Active time is billed at $0.10 (Launch) or $0.12 (Scale) per Capacity-Hour, waiting time at $0.025 or $0.03, plus $0.60 per million invocations.
+- **Egress:** 500 GB per project included, then $0.09/GB.
+
+Not included: instant restore history ($0.20/GB-month), snapshots ($0.09/GB-month), branches beyond the plan's included ones ($1.50/branch-month), and AI Gateway usage (prepaid credits at model provider list prices, no markup). Realtime is free during the beta. Actual cost depends on how much your database autoscales, how long computes run before scaling to zero, your data size and number of branches, and your history window.
 
 ## Common questions
 
