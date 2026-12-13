@@ -17,7 +17,7 @@ seo:
     Give each user their own Postgres database or full backend via API.
     Provisions in about a second, scales to zero, with quotas and usage metrics
     per project.
-updatedOn: '2026-12-13T03:30:00.000Z'
+updatedOn: '2026-12-13T03:41:00.000Z'
 image: '/images/social-previews/platforms.jpg'
 ---
 
