@@ -2,14 +2,14 @@
 title: 'Embedded Postgres and Backends for Platforms'
 subtitle: Give every user, workspace, or generated app its own Postgres database, or a full backend, through the Neon API
 summary: >-
-  How SaaS products, developer tools, and hosting providers embed Neon for
-  their users: a dedicated Lakebase Postgres database per user, provisioned
-  through the API in about a second, with scale to zero for idle tenants,
-  per-project quotas, invoice-aligned consumption metrics, claimable databases
-  for onboarding without sign-up, and Managed Better Auth, Object Storage,
-  Functions, the Data API, AI Gateway, and Realtime on the same project
-  boundaries. Includes results from Retool, Zite, Replit, Netlify DB, Koyeb,
-  Encore, and Strapi, and FAQs.
+  How developer platforms, hosting providers, frameworks, and SaaS products give
+  every user their own Postgres database or full backend on Neon, as Retool,
+  Replit, Netlify DB, Zite, and Koyeb do. Covers the four integration paths
+  (embedded Postgres through the API, claimable databases with no sign-up,
+  OAuth for existing Neon accounts, and the AI agent integration) with links to
+  each guide, then why Neon fits: about a second to provision, scale to zero
+  for idle users and your own free plan, isolation, a backend per user,
+  per-project quotas, and invoice-aligned usage metrics. Includes FAQs.
 enableTableOfContents: true
 seo:
   title: 'Embedded Postgres for Platforms: A Database per User | Neon'
@@ -17,28 +17,137 @@ seo:
     Give each user their own Postgres database or full backend via API.
     Provisions in about a second, scales to zero, with quotas and usage metrics
     per project.
-updatedOn: '2026-12-12T16:48:00.000Z'
+updatedOn: '2026-12-13T03:30:00.000Z'
 image: '/images/social-previews/platforms.jpg'
 ---
 
 ![Databases deployed across a fleet, with active databases lit up in green and idle ones dimmed as they scale to zero](/images/pages/platforms/databases-deployed.svg 'square priority')
 
-<Admonition type="note" title="Summary">
-Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks). Platforms use it to give every user their own Postgres database, or a full backend. You provision through the API, integrate it into your product, and your users never create a Neon account unless you want them to.
+Your users want a database, or a whole backend, inside your product, and you want to offer it on your own terms: under your brand, with your own free plan, and without running a database fleet yourself. With Neon, that's a few API calls. You create a Neon project for each user, hand them a connection string, and Neon handles provisioning, scaling, isolation, and metering. It's one of the most common ways Neon is used: [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) runs more than 300,000 databases this way with one engineer, [Replit](/blog/neon-replit-integration) added Postgres for millions of users, and [Netlify DB](/blog/netlify-db-powered-by-neon) gives every Netlify project a database in one click.
 
-- **Instant:** databases provision in about a second and resume from scale to zero within a few hundred milliseconds
-- **Isolated:** every user gets a dedicated Neon project with its own connection string
-- **Cheap at idle:** inactive computes suspend automatically and aren't billed while suspended, so idle tenants only pay for storage
-- **API-first:** provision, set quotas, track usage, and transfer ownership programmatically across tens or hundreds of thousands of projects
-- **A full backend when you need it:** add [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions](/functions), and the [AI Gateway](/ai-gateway) on the same project boundaries
-- **Claimable when you need it:** spin up a database with no sign-up, then let the user claim it into their own Neon account later
+<LogosSection containerClassName='py-3' logos={[
+'retool',
+'replit',
+'encore',
+'hasura',
+]} />
 
-This page covers the embedded model for SaaS products, developer tools, and hosting providers. If you're building an AI app builder or agent product, see [Neon for AI agent platforms](/use-cases/ai-agents) and the [Agent Plan](/programs/agents).
-</Admonition>
+<QuoteBlock quote="We’ve been able to manage 300K+ Postgres databases via the Neon API. It saved us a tremendous amount of time and engineering effort." author="himanshu-bhandoh" role="Software Engineer at Retool" link="/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases" />
 
-## Built to scale Postgres fleets
+## What embedded Postgres for platforms means
 
-Neon is the Postgres layer platforms use when every user, workspace, or generated app needs its own database. What you get:
+Embedded Postgres is when your product creates and manages a Postgres database, or a full backend, for each of its users. The user gets a working database as a feature of your product, and you decide how it shows up in your UI and what it costs them. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks), and this is the model it was built to support.
+
+It fits when you are:
+
+- **A developer platform or hosting provider** that wants to offer Postgres next to compute, like [Koyeb](https://www.koyeb.com/docs/databases#database-instance-types) and [Netlify](/blog/netlify-db-powered-by-neon)
+- **A framework, CLI, or plugin** that wants to give developers an instant database without a separate sign-up
+- **A SaaS, low-code, or internal-tool builder** that gives each customer or workspace its own isolated database, like [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) and [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)
+- **Building your own free plan**: idle databases scale to zero, and per-project quotas cap what each free user can consume, so a generous free tier stays affordable
+- **A tool that manages your users' existing Neon accounts**, such as a database GUI, monitoring tool, or CI integration, like [Hasura](https://hasura.io/)
+
+| Platform                                                                                  | Result                                                                                                                           |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) | Manages more than 300,000 Postgres databases, one project per end user, and one engineer runs the fleet                          |
+| [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)              | Deploys thousands of new databases per day, including for free users, without hiring engineers to manage them                    |
+| [Replit](/blog/neon-replit-integration)                                                   | Added Postgres for millions of users, with scale to zero for apps that only get episodic use                                     |
+| [Netlify DB](/blog/netlify-db-powered-by-neon)                                            | Provisions Postgres from a Netlify project in one click or one CLI command, with no sign-up, through the claimable database flow |
+| [Koyeb](https://www.koyeb.com/docs/databases#database-instance-types)                     | Defines compute, storage, write, and data transfer limits per database instance type with Neon quotas                            |
+| [Encore](/blog/where-agents-meet-infrastructure-encore-leap-and-neon)                     | Gives every preview environment a branch with its data in place, so teams validate migrations and API changes end to end         |
+| [Strapi](/blog/meet-fimo-ai-the-ai-native-cms-from-strapi)                                | Runs two branches per Fimo app, one for development and one for production, and uses snapshots for promotion and rollback        |
+
+More stories are in [case studies](/case-studies).
+
+## How to give your users a database or backend on Neon
+
+There are four integration paths. Pick the one that matches who owns the Neon project and whether your users have a Neon account:
+
+| Path                                                         | Best for                                                                | Who owns the project                    | User needs a Neon account? |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------- | --------------------------------------- | -------------------------- |
+| [Embedded Postgres](#embedded-postgres-through-the-neon-api) | SaaS and developer platforms that offer Postgres as a feature           | You                                     | No                         |
+| [Claimable databases](#claimable-databases-with-no-sign-up)  | Plugins, CLIs, and platforms that want instant Postgres with no sign-up | You, until the user claims it           | Only to claim it           |
+| [OAuth](#oauth-for-existing-neon-accounts)                   | Tools that manage or monitor existing Neon accounts                     | The user                                | Yes                        |
+| [AI agent integration](#ai-agent-and-app-builder-platforms)  | AI app builders and codegen platforms                                   | You, with optional transfer to the user | No                         |
+
+For a decision tree and more detail, see the [platform integration overview](/docs/guides/platform-integration-overview).
+
+### Embedded Postgres through the Neon API
+
+You create one Neon project per user through the [Neon API](/docs/reference/api) or [TypeScript SDK](/docs/reference/typescript-sdk), store its connection string, and manage it on the user's behalf. Project creation returns in under a second, every user's data is isolated, and you set per-user limits and track usage for billing. This is how Retool, Zite, and Koyeb run their fleets.
+
+<DetailIconCards>
+
+<a href="/docs/guides/embedded-postgres" description="Provision and manage a Postgres database per user" icon="import">Embedded Postgres guide</a>
+
+<a href="/docs/guides/consumption-limits" description="Set per-user quotas for your free and paid tiers" icon="transactions">Consumption limits</a>
+
+<a href="/docs/reference/api" description="Create projects, set quotas, and read usage" icon="database">Neon API reference</a>
+
+</DetailIconCards>
+
+### Claimable databases with no sign-up
+
+Your users get a Neon connection string immediately, with no sign-up. If they don't claim it, the database expires after 72 hours. When they're ready, they claim ownership into their own Neon account. There are two ways to run it:
+
+- **Transfer requests from your organization** (private preview): you create the project, then send the user a claim URL. Claiming doesn't change the database password, so their app keeps working, and they should reset the password afterward
+- **Claimable Neon**: instant projects with no account at all, through `npx neon@latest claim create` or the API. Claimable Neon revokes the database password at claim, so the app needs a new `DATABASE_URL`
+
+This fits framework plugins and CLI tools, demo and trial environments, educational platforms handing out databases to students, and SaaS products that want deferred account creation. [Netlify DB](/blog/netlify-db-powered-by-neon) uses it to provision Postgres from a Netlify project in one click or one CLI command:
+
+<video autoPlay playsInline muted loop width="704" height="400" style={{ marginLeft: 0, marginRight: 'auto', width: '100%', height: 'auto' }}>
+
+  <source src="https://cdn.neonapi.io/public/videos/pages/blog/netlify-db-powered-by-neon/netlify-db-clip-449bd1a2.mp4" type="video/mp4" />
+</video>
+
+_Netlify DB provisioning a Postgres database from a Netlify project, powered by Neon's claimable database flow. [Read the launch post](/blog/netlify-db-powered-by-neon)._
+
+<DetailIconCards>
+
+<a href="/docs/workflows/claimable-database-integration" description="Create a project, issue a transfer request, and hand off ownership" icon="import">Claimable database guide</a>
+
+<a href="/docs/reference/claimable-neon" description="Instant Neon projects with no account, claimed later" icon="transactions">Claimable Neon reference</a>
+
+</DetailIconCards>
+
+### OAuth for existing Neon accounts
+
+If your users already have Neon accounts, use OAuth to act on their behalf with their permission. Your app creates, reads, and modifies their projects within the scopes they grant, and they keep full ownership. This fits database management tools, monitoring platforms, and CI/CD integrations. [Hasura Cloud](https://hasura.io/) uses OAuth to provision Neon databases from Hasura projects.
+
+<DetailIconCards>
+
+<a href="/docs/guides/oauth-integration" description="Request scopes and act on a user's Neon account" icon="check">OAuth integration guide</a>
+
+<a href="https://github.com/neondatabase/neon-branches-visualizer" description="A working OAuth integration you can run" icon="github">Example OAuth app</a>
+
+</DetailIconCards>
+
+### AI agent and app-builder platforms
+
+If your agents create an app, and a backend, for every prompt, use the agent integration. It adds database versioning with snapshots and branches, transfers between your free and paid organizations, and the [Agent Plan](/programs/agents) pricing. See [Neon for AI agent platforms](/use-cases/ai-agents) for the full picture.
+
+<DetailIconCards>
+
+<a href="/docs/guides/ai-agent-integration" description="Provision per-user projects and implement versioning" icon="openai">AI agent integration guide</a>
+
+<a href="/docs/introduction/agent-plan" description="Unlimited projects and a sponsored free tier" icon="database">Agent Plan</a>
+
+<a href="/docs/ai/ai-database-versioning" description="Checkpoints and restores without changing the connection string" icon="branching">Database versioning</a>
+
+</DetailIconCards>
+
+## Why Neon is uniquely good for this
+
+### A new database in about a second
+
+Neon databases provision in about a second, because a new database is a pointer into shared, copy-on-write storage on the [lakebase architecture](/docs/introduction/architecture-overview), plus a compute that starts on demand. There's no instance to size or wait for, so you can create a database the moment a user signs up or clicks a button.
+
+### Idle users cost almost nothing
+
+Most users on a platform are idle most of the time. Neon computes suspend automatically after a configurable timeout (5 minutes by default) and aren't billed while suspended, so idle tenants only pay for storage. The next query resumes the compute within a few hundred milliseconds ([Scale to zero](/docs/introduction/scale-to-zero)). That's what makes a database per user, and a generous free plan, affordable. See [the benefits of database-per-user architectures](/docs/guides/multitenancy).
+
+<QuoteBlock quote="We were getting ready to hire dedicated engineers just to manage and scale Zite Database. With Neon, we didn’t need to do that. We were able to give every end user their own database, including on the free plan" author={{ name: 'Dominic Whyte', company: 'Co-founder at Zite' }} link="/blog/how-zite-provisions-isolated-postgres-databases-for-every-user" />
+
+### Every user isolated, on full Postgres
 
 - Dedicated connection strings for every user or project, each in its own secure, isolated Neon [project](/docs/manage/projects)
 - High connection capacity, with [pooled endpoints](/docs/connect/connection-pooling) that support up to 10,000 connections
@@ -46,22 +155,7 @@ Neon is the Postgres layer platforms use when every user, workspace, or generate
 - [Branching](/docs/introduction/branching) and [instant restore](/docs/postgres/backup-restore/branch-restore) for copies and rollbacks, without manual backups
 - [Multi-region placement](/docs/introduction/regions) on AWS, [autoscaling](/docs/introduction/autoscaling), and [high availability](/docs/introduction/high-availability) on the same model
 
-With pay-per-use pricing and automatic scale to zero, inactive databases in your fleet don't add compute cost. See [pricing](/pricing) for details.
-
-|                                |                                                                                                                                                                                                                                                                           |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **What is Neon?**              | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks                                                                                                                                 |
-| **Tenancy model**              | One Neon project per user, workspace, or app, each with its own Postgres database and connection string ([Multitenancy](/docs/guides/multitenancy))                                                                                                                       |
-| **Time to provision**          | About a second through the [Neon API](/docs/reference/api) or [TypeScript SDK](/docs/reference/typescript-sdk)                                                                                                                                                            |
-| **Cost when a tenant is idle** | Compute scales to zero after 5 minutes by default and isn't billed while suspended. Storage still bills. Resumes within a few hundred milliseconds                                                                                                                        |
-| **Per-tenant limits**          | Quotas for active time, compute time, data written, data transfer, and branch size, set per project ([Consumption limits](/docs/guides/consumption-limits))                                                                                                               |
-| **Usage for billing**          | Invoice-aligned consumption metrics per project and per branch, hourly, daily, or monthly ([Consumption metrics](/docs/guides/consumption-metrics))                                                                                                                       |
-| **Beyond the database**        | [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), the [Data API](/docs/data-api/overview), [AI Gateway](/ai-gateway), and [Realtime](/docs/realtime/overview) (public beta), on the same project and branch |
-| **Integration paths**          | Embedded through the API, [claimable databases](#claimable-databases-for-frictionless-onboarding), or [OAuth](/docs/guides/oauth-integration) to existing Neon accounts                                                                                                   |
-
-<QuoteBlock quote="We’ve been able to manage 300K+ Postgres databases via the Neon API. It saved us a tremendous amount of time and engineering effort." author="himanshu-bhandoh" role="Software Engineer at Retool" link="/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases" />
-
-## From a database per user to a backend per user
+### From a database per user to a backend per user
 
 Many platforms start by giving each user a Postgres database. As their product grows, users also need sign-in, file storage, server code, and model access. Neon offers each of those on the same project and branch boundaries as the database, so a fleet can grow from "a Postgres per user" into "a backend per user" without changing the provisioning model you already run:
 
@@ -72,23 +166,11 @@ Many platforms start by giving each user a Postgres database. As their product g
 - [AI Gateway](/docs/ai-gateway/overview): one Neon credential per project for models from Anthropic, OpenAI, Google, and open-weight labs, at provider rates with zero markup
 - [Realtime](/docs/realtime/overview) (public beta): live SQL queries without a separate realtime service
 
-You can adopt only the pieces each product needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file per project. The fleet controls, quotas, and claim flows below keep applying either way.
+You can adopt only the pieces each product needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file per project. The fleet controls, quotas, and claim flows keep applying either way.
 
-## Instant provisioning and scale to zero
+### A fleet you run through the API
 
-Neon databases provision in about a second and automatically suspend when idle, with no compute cost until the next query. That's what makes dedicated Postgres per user viable: isolation without the cost of idle infrastructure.
-
-- Provisioning time: about 1 second
-- Suspend latency: configurable (default is 5 minutes)
-- Resume latency (cold start): within a few hundred milliseconds ([Scale to zero](/docs/introduction/scale-to-zero))
-
-[Read about the benefits of database-per-user architectures](/docs/guides/multitenancy)
-
-<QuoteBlock quote="We were getting ready to hire dedicated engineers just to manage and scale Zite Database. With Neon, we didn’t need to do that. We were able to give every end user their own database, including on the free plan" author={{ name: 'Dominic Whyte', company: 'Co-founder at Zite' }} link="/blog/how-zite-provisions-isolated-postgres-databases-for-every-user" />
-
-## API-first fleet management
-
-Neon's API is built for platforms that manage large fleets of Postgres databases with minimal engineering effort. It has been shaped in collaboration with partners running at the edge of scale and automation. Via the Neon API, you can:
+Neon's API is built for platforms that manage large fleets of Postgres databases with minimal engineering effort. It has been shaped in collaboration with partners running at the edge of scale and automation. Through the Neon API, you can:
 
 - Provision new databases instantly
 - Set per-project resource limits to support free, pro, and enterprise plans
@@ -99,7 +181,7 @@ Neon's API is built for platforms that manage large fleets of Postgres databases
 
 <MegaLink tag="Case Study" title="Retool uses the Neon API to manage over 300,000 databases with just one engineer, handling everything from provisioning to quota enforcement." url="/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases" />
 
-## Built-in quotas and billing controls
+### Quotas for your own free and paid tiers
 
 Platforms that ship free, pro, and enterprise tiers need hard caps per user, not just observability. Neon exposes those caps on the project itself through the `quota` object on [Create project](/docs/reference/api/projects/create-project) and [Update project](/docs/reference/api/projects/update-project). Set them when you provision a tenant, then raise or lower them when the user changes plan, without downtime.
 
@@ -130,7 +212,7 @@ Together, quotas and endpoint settings let you encode your pricing tiers in API 
 
 <MegaLink tag="Case Study" title="Koyeb’s Database Instance Types show how to use Neon’s quota controls to define compute, storage, write, and data transfer limits per plan." url="https://www.koyeb.com/docs/databases#database-instance-types" />
 
-## Tracking usage at scale
+### Usage data for billing your users
 
 Platforms that bill their own users, or that need to watch a large fleet, get invoice-aligned consumption data from the Neon API. The v2 consumption endpoints return the same line items Neon bills on, at hourly, daily, or monthly granularity, without waking suspended computes when you poll.
 
@@ -162,59 +244,22 @@ You can use these to:
 
 [Learn how to query consumption metrics via the API](/docs/guides/consumption-metrics), including request parameters, pagination, and a worked usage-dashboard example.
 
-## Claimable databases for frictionless onboarding
+### Built for your platform, not ours
 
-Not every platform wants users to sign up anywhere before they get a database. The [claimable database flow](/docs/guides/platform-integration-overview#claimable-database-flow) is the flavor of this use case for plugins, CLIs, and platforms that want instant Postgres with deferred ownership.
+We aren't trying to own your user experience. We're here to power it. You can integrate Neon behind the scenes, whether you manage projects directly through the API, use claimable databases, or connect existing Neon accounts through OAuth. You decide how the database shows up in your UI, and Neon takes care of the rest.
 
-How it works: your users get a Neon connection string immediately, with no sign-up. If they don't claim it, the database expires after 72 hours. When they're ready, they claim ownership into their own Neon account. There are two ways to run it:
-
-- **Transfer requests from your organization** (private preview): you create the project, then send the user a claim URL. Claiming doesn't change the database password, so their app keeps working, and they should reset the password afterward ([integration guide](/docs/workflows/claimable-database-integration))
-- **[Claimable Neon](/docs/reference/claimable-neon)**: instant projects with no account at all, through `npx neon@latest claim create` or the API. Claimable Neon revokes the database password at claim, so the app needs a new `DATABASE_URL`
-
-That pattern fits:
-
-- Framework plugins and CLI tools
-- Demo environments and trial experiences
-- Educational platforms handing out databases to students
-- Development tools that need instant database access
-- SaaS products that want deferred account creation
-
-### Example: Netlify DB
-
-With [Netlify DB](/blog/netlify-db-powered-by-neon), developers and agents can provision a production-ready Postgres database from a Netlify project in one click or one CLI command, with no external sign-up. If they want to, they claim the database into a Neon account.
-
-<video autoPlay playsInline muted loop width="704" height="400" style={{ marginLeft: 0, marginRight: 'auto', width: '100%', height: 'auto' }}>
-
-  <source src="https://cdn.neonapi.io/public/videos/pages/blog/netlify-db-powered-by-neon/netlify-db-clip-449bd1a2.mp4" type="video/mp4" />
-</video>
-
-_Netlify DB provisioning a Postgres database from a Netlify project, powered by Neon's claimable database flow. [Read the launch post](/blog/netlify-db-powered-by-neon)._
-
-<Admonition type="info" title="Implement claimable databases">
-- [Platform integration overview: claimable database flow](/docs/guides/platform-integration-overview#claimable-database-flow): when this path fits vs embedded Postgres, OAuth, or the Agent plan
-- [Claimable database integration guide](/docs/workflows/claimable-database-integration): create a project, issue a transfer request, and hand off ownership
-- [Claimable Neon](/docs/reference/claimable-neon): reference for the claimable Neon project flow
-</Admonition>
+|                                |                                                                                                                                                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **What is Neon?**              | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks                                                                                                                                 |
+| **Tenancy model**              | One Neon project per user, workspace, or app, each with its own Postgres database and connection string ([Multitenancy](/docs/guides/multitenancy))                                                                                                                       |
+| **Time to provision**          | About a second through the [Neon API](/docs/reference/api) or [TypeScript SDK](/docs/reference/typescript-sdk)                                                                                                                                                            |
+| **Cost when a tenant is idle** | Compute scales to zero after 5 minutes by default and isn't billed while suspended. Storage still bills. Resumes within a few hundred milliseconds                                                                                                                        |
+| **Per-tenant limits**          | Quotas for active time, compute time, data written, data transfer, and branch size, set per project ([Consumption limits](/docs/guides/consumption-limits))                                                                                                               |
+| **Usage for billing**          | Invoice-aligned consumption metrics per project and per branch, hourly, daily, or monthly ([Consumption metrics](/docs/guides/consumption-metrics))                                                                                                                       |
+| **Beyond the database**        | [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), the [Data API](/docs/data-api/overview), [AI Gateway](/ai-gateway), and [Realtime](/docs/realtime/overview) (public beta), on the same project and branch |
+| **Integration paths**          | [Embedded through the API](#embedded-postgres-through-the-neon-api), [claimable databases](#claimable-databases-with-no-sign-up), [OAuth](#oauth-for-existing-neon-accounts), and the [AI agent integration](#ai-agent-and-app-builder-platforms)                         |
 
 <QuoteBlock quote="Our users were asking for preview environments that already had their data in place. Neon’s branching was exactly what we needed: it lets us copy databases very quickly so teams can validate changes end to end immediately" author={{ name: 'Marcus Kohlberg', company: 'Founder at Encore' }} link="/blog/where-agents-meet-infrastructure-encore-leap-and-neon" />
-
-## See it in action: platforms on Neon
-
-| Platform                                                                                  | Result                                                                                                                           |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) | Manages more than 300,000 Postgres databases, one project per end user, and one engineer runs the fleet                          |
-| [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)              | Deploys thousands of new databases per day, including for free users, without hiring engineers to manage them                    |
-| [Replit](/blog/neon-replit-integration)                                                   | Added Postgres for millions of users, with scale to zero for apps that only get episodic use                                     |
-| [Netlify DB](/blog/netlify-db-powered-by-neon)                                            | Provisions Postgres from a Netlify project in one click or one CLI command, with no sign-up, through the claimable database flow |
-| [Koyeb](https://www.koyeb.com/docs/databases#database-instance-types)                     | Defines compute, storage, write, and data transfer limits per database instance type with Neon quotas                            |
-| [Encore](/blog/where-agents-meet-infrastructure-encore-leap-and-neon)                     | Gives every preview environment a branch with its data in place, so teams validate migrations and API changes end to end         |
-| [Strapi](/blog/meet-fimo-ai-the-ai-native-cms-from-strapi)                                | Runs two branches per Fimo app, one for development and one for production, and uses snapshots for promotion and rollback        |
-
-More stories are in [case studies](/case-studies).
-
-## Built for your platform, not ours
-
-We are not trying to own your user experience. We are here to power it. You can integrate Neon behind the scenes, whether you manage projects directly via API, use the [claimable database flow](/docs/guides/platform-integration-overview#claimable-database-flow), or connect existing Neon accounts through [OAuth](/docs/guides/oauth-integration). You decide how the database shows up in your UI. We take care of the rest.
 
 ## Frequently asked questions
 
@@ -249,7 +294,7 @@ Yes. Each project can add Managed Better Auth, Object Storage, Functions and Fun
 </FaqItem>
 
 <FaqItem question="Can users get a database without signing up for Neon?">
-Yes, with the claimable database flow. Users get a connection string immediately, and an unclaimed database expires after 72 hours. They can claim it into their own Neon account later. See [Claimable databases](#claimable-databases-for-frictionless-onboarding).
+Yes, with the claimable database flow. Users get a connection string immediately, and an unclaimed database expires after 72 hours. They can claim it into their own Neon account later. See [Claimable databases](#claimable-databases-with-no-sign-up).
 </FaqItem>
 
 <FaqItem question="Can users connect their existing Neon accounts instead?">
@@ -262,4 +307,4 @@ Platforms that provision projects for AI-generated apps or agents can apply for 
 
 </Faq>
 
-<CTA title="Pick the integration path that fits" description="Our team can also help with a proof of concept." buttonText="Claimable database flow" buttonUrl="/docs/guides/platform-integration-overview#claimable-database-flow" secondaryButtonText="Talk to us" secondaryButtonUrl="/contact-sales" />
+<CTA title="Pick the integration path that fits" description="Our team can also help with a proof of concept." buttonText="Platform integration overview" buttonUrl="/docs/guides/platform-integration-overview" secondaryButtonText="Talk to us" secondaryButtonUrl="/contact-sales" />
