@@ -148,9 +148,9 @@ If your agents create an app, and a backend, for every prompt, use the agent int
 
 ## Why Neon is uniquely good for this
 
-### A new database in about a second
+### A new backend for every user, on demand
 
-Neon databases provision in about a second, because a new database is a pointer into shared, copy-on-write storage on the [lakebase architecture](/docs/introduction/architecture-overview), plus a compute that starts on demand. There's no instance to size or wait for, so you can create a database the moment a user signs up or clicks a button.
+A new Neon project, with its Postgres database, is ready in about a second, because the database is a pointer into shared, copy-on-write storage on the [lakebase architecture](/docs/introduction/architecture-overview), plus a compute that starts on demand. There's no instance to size or wait for, so you can create a user's backend the moment they sign up or click a button, then turn on [Managed Better Auth](/docs/auth/overview), [Object Storage](/docs/storage/overview), [Functions](/docs/compute/functions/overview), or the [AI Gateway](/docs/ai-gateway/overview) on the same project through the API or a [`neon.ts`](/docs/reference/neon-ts) file.
 
 ### Idle users cost almost nothing
 
