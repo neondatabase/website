@@ -23,7 +23,7 @@ image: '/images/social-previews/platforms.jpg'
 
 ![Databases deployed across a fleet, with active databases lit up in green and idle ones dimmed as they scale to zero](/images/pages/platforms/databases-deployed.svg 'square priority')
 
-Your users want a database, or a whole backend, inside your product, and you want to offer it on your own terms: under your brand, with your own free plan, and without running a database fleet yourself. With Neon, that's a few API calls. You create a Neon project for each user, hand them a connection string, and Neon handles provisioning, scaling, isolation, and metering. It's one of the most common ways Neon is used: [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) runs more than 300,000 databases this way with one engineer, [Replit](/blog/neon-replit-integration) added Postgres for millions of users, and [Netlify DB](/blog/netlify-db-powered-by-neon) gives every Netlify project a database in one click.
+Your users want a database, or a whole backend, inside your product, and you want to offer it on your own terms: under your brand, with your own free plan, and without running a database fleet yourself. With Neon, that's a few API calls. You create a Neon project for each user, hand them a connection string, and Neon handles provisioning, scaling, isolation, and metering. It's one of the most common ways Neon is used.
 
 <LogosSection containerClassName='py-3' logos={[
 'retool',
