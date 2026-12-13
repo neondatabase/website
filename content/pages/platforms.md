@@ -80,7 +80,7 @@ There are four integration paths. Pick the one that matches who owns the Neon pr
 | [OAuth](#oauth-for-existing-neon-accounts)                   | Tools that manage or monitor existing Neon accounts                     | The user                                | Yes                        |
 | [AI agent integration](#ai-agent-and-app-builder-platforms)  | AI app builders and codegen platforms                                   | You, with optional transfer to the user | No                         |
 
-For a decision tree and more detail, see the [platform integration overview](/docs/guides/platform-integration-overview).
+For a decision tree and more detail, see the [platform integration overview](/docs/guides/platform-integration-overview). Here's a closer look at each path, with links to its guides.
 
 ### Embedded Postgres through the Neon API
 
