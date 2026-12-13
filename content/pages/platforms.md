@@ -36,7 +36,7 @@ Your users want a database, or a whole backend, inside your product, and you wan
 
 ## From Postgres to an entire backend
 
-Most platforms start with the database. Your product creates a Postgres database for each user through the Neon API, and the user gets it as a feature of your product: under your brand, in your UI, at the price you set. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks).
+Most platforms start by offering a Neon database to their end users. Your product creates a Postgres database for each user through the Neon API, and the user gets it as a feature of your product: under your brand, in your UI, at the price you set. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks).
 
 As your product grows, your end users need more than a database: sign-in, file storage, server code, and model access. Neon offers each of those on the same project and branch as the database, so you can expand from a Postgres per user to a backend per user without changing how you provision:
 
@@ -301,6 +301,58 @@ Yes. Use the [OAuth integration](/docs/guides/oauth-integration) to act on a use
 
 <FaqItem question="Is there a plan for platforms that create many projects?">
 Platforms that provision projects for AI-generated apps or agents can apply for the [Agent Plan](/programs/agents), with unlimited projects, Launch-rate compute, and a sponsored free tier. For other platforms, [talk to us](/contact-sales) about volume and limits.
+</FaqItem>
+
+<FaqItem question="What is the best database for a platform that gives each user their own Postgres?">
+One where creating a database is an API call, idle databases cost almost nothing, and you can cap and meter each one. Neon provisions a project in about a second, scales idle computes to zero, and exposes per-project quotas and invoice-aligned usage metrics, which is why Retool, Zite, Replit, and Koyeb build on it.
+</FaqItem>
+
+<FaqItem question="How fast can I create a database for a new user?">
+About a second. A new Neon project is a pointer into shared, copy-on-write storage plus a compute that starts on demand, so there's no instance to size or wait for. You can create it the moment a user signs up, or keep a pool of pre-created projects as Retool does.
+</FaqItem>
+
+<FaqItem question="How do I offer a free tier on my platform without losing money?">
+Combine scale to zero with quotas. Idle free users only cost storage, because their computes suspend after 5 minutes by default. Per-project quotas on active time, compute time, data written, data transfer, and branch size cap what each free user can consume. Zite gives every end user their own database, including on its free plan.
+</FaqItem>
+
+<FaqItem question="What happens when a user hits their quota?">
+When a project-level quota is reached, Neon suspends the project's computes, and connections fail with a quota error until the next billing period starts or you raise the quota and reset the project. When a branch hits its size quota, only writes to that branch fail. See [Configure consumption limits](/docs/guides/consumption-limits).
+</FaqItem>
+
+<FaqItem question="How do I move a user to a higher tier?">
+Update the project's quotas and its compute's autoscaling limits through the [Update project](/docs/reference/api/projects/update-project) API. The change applies without downtime, and you can set a quota to `0` to remove the limit.
+</FaqItem>
+
+<FaqItem question="Will I run into connection limits with thousands of databases?">
+No. Each user's project has its own compute, so one tenant's connections don't count against another's. Within a project, the [connection pooler](/docs/connect/connection-pooling) accepts up to 10,000 client connections per compute.
+</FaqItem>
+
+<FaqItem question="Can I choose the region for each user's database?">
+Yes. You set the region when you create each project, so you can place a user's data close to them or meet data residency requirements. Neon runs on AWS. See [Regions](/docs/introduction/regions).
+</FaqItem>
+
+<FaqItem question="Can I give my users branches or preview environments?">
+Yes. Every project supports [branching](/docs/introduction/branching), so you can offer users a copy of their database for previews, testing, or rollback. Encore gives every preview environment a branch with its data in place, and Strapi runs a development and a production branch for each Fimo app.
+</FaqItem>
+
+<FaqItem question="How do I remove or hand over a user's database?">
+To remove it, delete the project through the API, and everything in it goes away. To hand it over, transfer the project to the user's Neon account with a claim URL, or move it between your own organizations with the transfer projects API. See the [claimable database guide](/docs/workflows/claimable-database-integration).
+</FaqItem>
+
+<FaqItem question="Does the connection string keep working after a user claims a database?">
+It depends on the flow. With transfer requests from your organization (private preview), claiming doesn't change the database password, so the app keeps working, and the user should reset the password afterward. [Claimable Neon](/docs/reference/claimable-neon) revokes the database password at claim, so the app needs a new `DATABASE_URL`.
+</FaqItem>
+
+<FaqItem question="Do my users see Neon?">
+Only if you want them to. With the embedded path, projects live in your Neon organization and you decide how the database shows up in your UI. With claimable databases or OAuth, users interact with their own Neon account.
+</FaqItem>
+
+<FaqItem question="How does this compare to running RDS or Aurora per tenant?">
+A provisioned instance per tenant bills for its compute around the clock, even when the tenant is idle, and takes minutes to create. On Neon, a tenant's database is ready in about a second, its compute scales to zero when idle, and quotas and usage metrics are built in, so a database per tenant stays affordable as most of your users go quiet.
+</FaqItem>
+
+<FaqItem question="What is the Built On Databricks partner program?">
+A nomination-only program for large platforms that use Neon as the operational database of a commercial product, with a dedicated Neon project per customer, app, or agent. See [Built On Databricks](/docs/guides/platform-integration-overview#built-on-databricks-partner-program) in the platform integration overview.
 </FaqItem>
 
 </Faq>
