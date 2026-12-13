@@ -2819,6 +2819,35 @@ const throwIfProcessingErrors = () => {
 };
 
 /**
+ * Convert single MDX pages outside CONTENT_ROUTES to public/md/<route>.md.
+ * @param {Object<string, string>} pages - Map of public route to source path
+ * @param {string} rootDir - Project root directory
+ * @returns {Promise<string[]>} Paths of the files written
+ */
+async function processStandalonePages(pages, rootDir) {
+  if (!navigationMap) {
+    navigationMap = buildNavigationMap(rootDir);
+  }
+
+  const outputDir = path.join(rootDir, 'public/md');
+  await fs.mkdir(outputDir, { recursive: true });
+
+  const written = [];
+  for (const [route, srcPath] of Object.entries(pages)) {
+    const relativePath = `${route}.md`;
+    const outputPath = path.join(outputDir, relativePath);
+    const { content } = await processFile(
+      path.join(rootDir, srcPath),
+      `${BASE_URL}/${route}`,
+      rootDir
+    );
+    await fs.writeFile(outputPath, addNavigationContext(content, relativePath, navigationMap));
+    written.push(outputPath);
+  }
+  return written;
+}
+
+/**
  * Process all content routes (sequential mode)
  */
 async function processAllContent(contentRoutes, rootDir) {
@@ -2916,6 +2945,7 @@ async function processAllContentParallel(contentRoutes, rootDir, options = {}) {
 module.exports = {
   processFile,
   processDirectory,
+  processStandalonePages,
   processAllContent,
   processAllContentParallel,
   processContentRoute,
