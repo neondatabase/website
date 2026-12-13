@@ -34,17 +34,28 @@ Your users want a database, or a whole backend, inside your product, and you wan
 
 <QuoteBlock quote="We’ve been able to manage 300K+ Postgres databases via the Neon API. It saved us a tremendous amount of time and engineering effort." author="himanshu-bhandoh" role="Software Engineer at Retool" link="/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases" />
 
-## What embedded Postgres for platforms means
+## From Postgres to an entire backend
 
-Embedded Postgres is when your product creates and manages a Postgres database, or a full backend, for each of its users. The user gets a working database as a feature of your product, and you decide how it shows up in your UI and what it costs them. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks), and this is the model it was built to support.
+Most platforms start with the database. Your product creates a Postgres database for each user through the Neon API, and the user gets it as a feature of your product: under your brand, in your UI, at the price you set. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks).
 
-It fits when you are:
+As your product grows, your end users need more than a database: sign-in, file storage, server code, and model access. Neon offers each of those on the same project and branch as the database, so you can expand from a Postgres per user to a backend per user without changing how you provision:
 
-- **A developer platform or hosting provider** that wants to offer Postgres next to compute, like [Koyeb](https://www.koyeb.com/docs/databases#database-instance-types) and [Netlify](/blog/netlify-db-powered-by-neon)
-- **A framework, CLI, or plugin** that wants to give developers an instant database without a separate sign-up
-- **A SaaS, low-code, or internal-tool builder** that gives each customer or workspace its own isolated database, like [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) and [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)
-- **Building your own free plan**: idle databases scale to zero, and per-project quotas cap what each free user can consume, so a generous free tier stays affordable
-- **A tool that manages your users' existing Neon accounts**, such as a database GUI, monitoring tool, or CI integration, like [Hasura](https://hasura.io/)
+- [Managed Better Auth](/docs/auth/overview): Better Auth, run by Neon, with users and sessions stored in each tenant's own database
+- [Object Storage](/docs/storage/overview): S3-compatible buckets per project that branch with the database
+- [Functions](/docs/compute/functions/overview): long-running Node.js code deployed next to each tenant's data, with [Function Triggers](/docs/compute/functions/triggers/overview) for cron jobs and new uploads
+- [Data API](/docs/data-api/get-started): a PostgREST-compatible REST endpoint for every database and branch
+- [AI Gateway](/docs/ai-gateway/overview): one Neon credential per project for models from Anthropic, OpenAI, Google, and open-weight labs, at provider rates with zero markup
+- [Realtime](/docs/realtime/overview) (public beta): live SQL queries without a separate realtime service
+
+You add only the pieces each product needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file per project, and the same quotas, usage metrics, and claim flows keep applying.
+
+Platforms that build this way include:
+
+- **Developer platforms and hosting providers** that offer Postgres next to compute, like [Koyeb](https://www.koyeb.com/docs/databases#database-instance-types) and [Netlify](/blog/netlify-db-powered-by-neon)
+- **Frameworks, CLIs, and plugins** that give developers an instant database without a separate sign-up
+- **SaaS, low-code, and internal-tool builders** that give each customer or workspace its own isolated database, like [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) and [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)
+- **Products with their own free plan**, where idle databases scale to zero, and per-project quotas cap what each free user can consume, so a generous free tier stays affordable
+- **Tools that manage their users' existing Neon accounts**, such as a database GUI, monitoring tool, or CI integration, like [Hasura](https://hasura.io/)
 
 | Platform                                                                                  | Result                                                                                                                           |
 | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,19 +165,6 @@ Most users on a platform are idle most of the time. Neon computes suspend automa
 - Full Postgres compatibility, with no proprietary query layer
 - [Branching](/docs/introduction/branching) and [instant restore](/docs/postgres/backup-restore/branch-restore) for copies and rollbacks, without manual backups
 - [Multi-region placement](/docs/introduction/regions) on AWS, [autoscaling](/docs/introduction/autoscaling), and [high availability](/docs/introduction/high-availability) on the same model
-
-### From a database per user to a backend per user
-
-Many platforms start by giving each user a Postgres database. As their product grows, users also need sign-in, file storage, server code, and model access. Neon offers each of those on the same project and branch boundaries as the database, so a fleet can grow from "a Postgres per user" into "a backend per user" without changing the provisioning model you already run:
-
-- [Managed Better Auth](/docs/auth/overview): Better Auth, run by Neon, with users and sessions stored in each tenant's own database
-- [Object Storage](/docs/storage/overview): S3-compatible buckets per project that branch with the database
-- [Functions](/docs/compute/functions/overview): long-running Node.js code deployed next to each tenant's data, with [Function Triggers](/docs/compute/functions/triggers/overview) for cron jobs and new uploads
-- [Data API](/docs/data-api/get-started): a PostgREST-compatible REST endpoint for every database and branch
-- [AI Gateway](/docs/ai-gateway/overview): one Neon credential per project for models from Anthropic, OpenAI, Google, and open-weight labs, at provider rates with zero markup
-- [Realtime](/docs/realtime/overview) (public beta): live SQL queries without a separate realtime service
-
-You can adopt only the pieces each product needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file per project. The fleet controls, quotas, and claim flows keep applying either way.
 
 ### A fleet you run through the API
 
