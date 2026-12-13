@@ -69,7 +69,7 @@ Platforms that build this way include:
 
 More stories are in [case studies](/case-studies).
 
-## How to give your users a database or backend on Neon
+## Embedding Neon takes a few API calls
 
 There are four integration paths. Pick the one that matches who owns the Neon project and whether your users have a Neon account:
 
