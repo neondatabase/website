@@ -246,7 +246,7 @@ The Neon API also provides endpoints for managing auth configuration at the bran
 | `/users`                               | POST               | Create a user                                                                                             |
 | `/users/{auth_user_id}`                | DELETE             | Delete a user                                                                                             |
 | `/users/{auth_user_id}/role`           | PUT                | Set a user's role                                                                                         |
-| `/plugins`                             | GET, PATCH         | View and configure [auth plugins](/docs/auth/guides/plugins)                                              |
+| `/plugins`                             | GET                | View and configure [auth plugins](/docs/auth/guides/plugins)                                              |
 | `/plugins/magic-link`                  | PATCH              | Configure the [Magic Link plugin](/docs/auth/guides/plugins/magic-link)                                   |
 | `/plugins/phone-number`                | GET, PATCH         | Configure the [Phone Number plugin](/docs/auth/guides/plugins/phone-number)                               |
 | `/plugins/oauth-provider`              | GET, PATCH         | Configure the [OAuth provider plugin](/docs/auth/guides/plugins/oauth-provider)                           |
