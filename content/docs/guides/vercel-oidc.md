@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-14T19:53:46.149Z'
+updatedOn: '2026-12-14T22:21:23.785Z'
 ---
 
 <InfoBlock>
@@ -41,11 +41,11 @@ OIDC token authentication is in beta. You opt in through Vercel when you create 
 Check that token authentication fits your app. These are the cases most likely to block you:
 
 - **Neon Functions and Neon Realtime** don't work with a database that uses token authentication yet.
-- **Migrations in the Vercel build step** (`prisma migrate deploy`, `drizzle-kit migrate`) read `DATABASE_URL`, which has no password, so they fail without extra setup.
+- **Migrations in the Vercel build step** (`prisma migrate deploy`, `drizzle-kit migrate`) read `DATABASE_URL`, which has no password, so they need a small wrapper script. See [Run migrations in the build step](#run-migrations-in-the-build-step).
 - **Apps not written in JavaScript or TypeScript**: getting a token requires the `@vercel/integrations` npm package. Support for Python and Go is planned.
 - **Local development, tools like `psql`, and CI** can get tokens only for your production branch, and CI on a Vercel team that enforces SAML single sign-on can't get them at all. In those cases, you'll connect with a separate role that has a password.
 
-See [Limitations](#limitations) for the full list. If one of the first three applies, use a database with password authentication for now.
+See [Limitations](#limitations) for the full list. If your app uses Neon Functions or Neon Realtime, or isn't written in JavaScript or TypeScript, use a database with password authentication for now.
 
 You also need a Vercel project that runs on [Fluid compute](https://vercel.com/docs/fluid-compute), the default for Vercel Functions, and Node.js code that connects with node-postgres, the Neon serverless driver, Drizzle, or Prisma.
 
@@ -202,6 +202,38 @@ const password = () =>
 - Pass `password` to your driver as in [Connect your app](#connect-your-app). The token is for your production branch.
 - On a Vercel team that enforces SAML single sign-on, access tokens can't mint tokens, and the call fails with `forbidden`. Use a role with a password instead, and store its connection string as a CI secret. See [Set up local development](#set-up-local-development).
 
+### Run migrations in the build step
+
+Vercel builds can get a token too. Migration tools such as `drizzle-kit migrate` read the password from `DATABASE_URL`, so run them through a small script that adds a token to it. Save this as `scripts/with-token.mjs`:
+
+```javascript
+import { spawnSync } from 'node:child_process';
+import { getIntegrationToken } from '@vercel/integrations';
+
+const url = new URL(process.env.DATABASE_URL);
+url.password = await getIntegrationToken('neon');
+
+const [command, ...args] = process.argv.slice(2);
+const result = spawnSync(command, args, {
+  stdio: 'inherit',
+  env: { ...process.env, DATABASE_URL: url.toString() },
+});
+process.exit(result.status ?? 1);
+```
+
+Then run your migration command through it in your build script, for example:
+
+```json
+"build": "node scripts/with-token.mjs npx drizzle-kit migrate && next build"
+```
+
+- Production builds get a token for your production branch. Preview builds get a token for the deployment's [preview branch](#branches-and-preview-deployments), so their migrations run there.
+- The migrations run as `neondb_owner`, which owns the tables your app creates.
+
+<Admonition type="warning" title="Preview builds without a preview branch run against production">
+Neon creates a preview branch only when preview branching is on and the deployment comes from a Git branch. Without one, for example when you run `vercel deploy` from a directory that isn't a Git repository, a preview build gets a token for your production branch, and its migrations change your production schema.
+</Admonition>
+
 ### Support both token and password databases
 
 If the same code runs against databases with either kind of authentication, or with a password role on your machine, add the password function only when `DATABASE_URL` has no password:
@@ -328,7 +360,6 @@ During the beta, these cases aren't supported or haven't been tested with token 
 | Token roles other than `neondb_owner`                                                                                                                                                         | Not supported     | Connect as `neondb_owner`, or create a separate role with a password and connect with it.                                                                                                                                                                                                                             |
 | Moving an existing database to token authentication                                                                                                                                           | Not available yet | Keep using password authentication. See [Existing databases](#existing-databases).                                                                                                                                                                                                                                    |
 | Switching authentication on a [protected branch](/docs/guides/protected-branches)                                                                                                             | Not supported     | Switch on an unprotected branch, or use the method the branch already has.                                                                                                                                                                                                                                            |
-| Migrations in the build step, such as `prisma migrate deploy` or `drizzle-kit migrate`                                                                                                        | Not tested yet    | Vercel's OIDC token is available during builds, so a build script can get a token, but there's no tested approach yet. Migration tools that read only `DATABASE_URL` fail, because it has no password. Use a database with password authentication until a supported approach is documented.                          |
 | Apps not written in JavaScript or TypeScript                                                                                                                                                  | Not supported yet | `getIntegrationToken()` is only available in the `@vercel/integrations` npm package. Support for Python and Go is planned. Until then, use a database with password authentication.                                                                                                                                   |
 | Local development and tools like `psql` on a branch other than production                                                                                                                     | Not supported yet | Tokens minted outside a deployment are issued for your production branch. Connect to other branches with a role that has a password. See [Set up local development](#set-up-local-development).                                                                                                                       |
 | Scripts and CI with a Vercel access token                                                                                                                                                     | Not tested yet    | Teams that enforce SAML single sign-on can't use access tokens to mint tokens. Connect with a role that has a password. See [Connect from scripts and CI](#connect-from-scripts-and-ci).                                                                                                                              |

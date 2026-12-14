@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-14T15:03:35.241Z'
+updatedOn: '2026-12-14T22:21:23.785Z'
 ---
 
 <InfoBlock>
@@ -120,7 +120,7 @@ To set it up, see [Connect from Vercel with OIDC tokens](/docs/guides/vercel-oid
 
 ### Token authentication limitations
 
-Some Neon features and workflows don't work with token authentication yet, including Neon Functions, Neon Realtime, and migrations in the build step. See [Limitations](/docs/guides/vercel-oidc#limitations) before you opt in.
+Some Neon features and workflows don't work with token authentication yet, including Neon Functions and Neon Realtime, and migrations in the build step need a wrapper script. See [Limitations](/docs/guides/vercel-oidc#limitations) before you opt in.
 
 ---
 
@@ -132,7 +132,7 @@ Preview branching creates an isolated Neon branch (copy-on-write) for each Git b
 If you've enabled [Managed Better Auth](/docs/auth/overview) on your production branch, it's automatically provisioned on preview branches too. Preview deployments receive `NEON_AUTH_BASE_URL` and `VITE_NEON_AUTH_URL` environment variables, letting you test authentication in isolated environments. Auth data branches with your database, so each preview has its own independent user profiles and sessions.
 </Admonition>
 
-To enable it, select **Preview** under **Create database branch for deployment** when you connect the project (step above).
+To enable it, select **Preview** under **Create database branch for deployment** when you connect the project (step above). For a project that's already connected, open the database in Vercel, select **Projects**, open the menu (**⋮**) next to the project, select **Update Project Connection**, and select **Preview**.
 
 Once enabled, the flow looks like this:
 
@@ -154,7 +154,7 @@ Once enabled, the flow looks like this:
 
     This ensures schema changes in your commits are applied to each preview deployment's database branch.
 
-    If your database uses [OIDC token authentication](/docs/guides/vercel-oidc), migration commands that read only `DATABASE_URL` fail in the build step, because the connection string has no password. See [Token authentication limitations](/docs/guides/vercel-oidc#limitations).
+    If your database uses [OIDC token authentication](/docs/guides/vercel-oidc), migration commands that read only `DATABASE_URL` fail in the build step, because the connection string has no password. Run them through a script that adds a token. See [Run migrations in the build step](/docs/guides/vercel-oidc#run-migrations-in-the-build-step).
 
 <Admonition type="note" title="Preview branches count toward your active compute limit">
 Each preview branch gets its own compute, and every running compute counts toward your [concurrently active compute limit](/docs/reference/glossary#concurrently-active-compute-limit). If many preview deployments run at once, computes beyond the limit stay suspended and connections to them fail. Preview computes [scale to zero](/docs/introduction/scale-to-zero) when idle, and [cleaning up stale preview branches](/docs/guides/vercel-branch-cleanup) keeps the count down. If your team regularly runs into the limit, [contact Support](/docs/introduction/support) to request an increase.
