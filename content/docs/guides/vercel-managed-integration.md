@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-14T13:21:12.949Z'
+updatedOn: '2026-12-14T15:03:35.241Z'
 ---
 
 <InfoBlock>
@@ -104,7 +104,7 @@ You can connect a project during installation (the **Connect a Project** step) o
 
 1. Choose the Vercel **Project** and the **Environments** that should receive database variables. **Production** and **Preview** are selected by default. Add **Development** if you also want the variables in that environment.
 2. (Optional) Under **Create database branch for deployment**, select **Preview** to turn on _Preview Branching_ (see next section). Leave **Production** unchecked: production deployments use your [production branch](#choose-a-production-branch).
-3. (Optional) Set a **Custom Prefix** for the environment variables. You only need one if your Vercel project already uses the unprefixed variable names, for example from a database you connected earlier.
+3. (Optional) Set a **Connection Name**, which prefixes the environment variables. You only need one if your Vercel project already uses the unprefixed variable names, for example from a database you connected earlier.
 4. (Optional) Leave **Sensitive** on (the default) to store the variables as [sensitive environment variables](https://vercel.com/docs/environment-variables/sensitive-environment-variables), which can't be read back from the Vercel dashboard or CLI. Turn it off if you need to view or pull the values.
 5. Click **Connect**.
 
@@ -114,7 +114,7 @@ To change these settings later, open **Storage → `<your database>` → Project
 
 ## OIDC token authentication (beta)
 
-A database you create from the Vercel Marketplace can authenticate with short-lived tokens that Vercel issues, instead of a stored database password. Your app gets a token at runtime and passes it as the Postgres password. Token authentication is in beta: you opt in when you create a database, and it applies to new databases only.
+A database you create from the Vercel Marketplace can authenticate with short-lived tokens that Vercel issues, instead of a stored database password. Your app gets a token at runtime and passes it as the Postgres password. Token authentication is in beta: you opt in when you create a database, by selecting **OIDC tokens** under **Credential Types** on the **Confirmation** step, and it applies to new databases only.
 
 To set it up, see [Connect from Vercel with OIDC tokens](/docs/guides/vercel-oidc).
 
@@ -268,7 +268,7 @@ You can't transfer a project out of a Vercel-managed organization, for example t
 1. Go to **Integrations → Neon → Manage**, then under **More Products**, click **Install** on the Neon card
 2. Choose a region and the Auth and Realtime settings for the new database
 3. On the **Confirmation** step, check the **Resource Name** and parameters, then click **Create**
-4. Connect it to a project. Both **Create database branch for deployment** options start unchecked, and if the project already uses another database's variables, set a **Custom Prefix**
+4. Connect it to a project. Both **Create database branch for deployment** options start unchecked, and if the project already uses another database's variables, set a **Connection Name**
 
 ### Change compute / scale settings
 
@@ -352,7 +352,7 @@ The integration sets one `NEON_FUNCTION_<SLUG>_BASE_URL` per function. Unlike [`
 Check how the database is connected under **Storage → `<your database>` → Projects**:
 
 - **Environment not selected**: The integration only sets variables for the environments (Development, Preview, Production) you selected when you [connected the project](#connecting-the-database-to-a-vercel-project).
-- **Custom prefix**: If you set a **Custom Prefix**, the variable names include it (for example, `MYDB_DATABASE_URL` instead of `DATABASE_URL`). Update your code or remove the prefix.
+- **Connection name**: If you set a **Connection Name**, the variable names include it (for example, `MYDB_DATABASE_URL` instead of `DATABASE_URL`). Update your code or remove the prefix.
 - **Preview branching off**: Without **Preview** selected under **Create database branch for deployment**, preview deployments use the same database variables as other environments instead of a dedicated branch.
 - **Branch-specific values not visible**: With preview branching on, each preview deployment's branch credentials are injected at deployment time. They don't appear in your Vercel project's environment variable settings. Check the Neon Console **Branches** page to confirm a `preview/<git-branch>` branch was created.
 
@@ -370,7 +370,7 @@ If a Vercel project already uses a database's unprefixed variables, connecting a
 Resource "<database>" is already connected to this project without a prefix in one of the chosen environments. Choose a prefix.
 ```
 
-Set a **Custom Prefix** for the second database. For example, the prefix `RT` gives variables such as `RT_DATABASE_URL` and `RT_NEON_REALTIME_URL`.
+Set a **Connection Name** for the second database. For example, the prefix `RT` gives variables such as `RT_DATABASE_URL` and `RT_NEON_REALTIME_URL`.
 
 ### Realtime shows as off in Vercel
 
