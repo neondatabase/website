@@ -214,6 +214,9 @@
     - title: "Start anonymization"
       slug: reference/api/branches/start-anonymization
       method: POST
+    - title: "Switch role authentication"
+      slug: reference/api/branches/update-project-branch-role
+      method: PATCH
     - title: "Update branch"
       slug: reference/api/branches/update-project-branch
       method: PATCH
@@ -403,6 +406,9 @@
     - title: "Delete VPC endpoint"
       slug: reference/api/organizations/delete-organization-vpc-endpoint
       method: DELETE
+    - title: "Disable organization spending limit enforcement"
+      slug: reference/api/organizations/disable-organization-spending-limit
+      method: POST
     - title: "List organization API keys"
       slug: reference/api/organizations/list-org-api-keys
       method: GET
