@@ -776,6 +776,14 @@
                   slug: manage/backups-aws-s3-backup-part-1
                 - title: Part 2 - Automate nightly backups
                   slug: manage/backups-aws-s3-backup-part-2
+        # Cross-link to the canonical section under Platform > Manage & operate.
+        # The site-absolute slug keeps those pages on the Platform sidebar:
+        # a relative slug here would claim them for Postgres (first match wins).
+        - section: Monitoring
+          icon: status
+          items:
+            - title: Monitoring & observability
+              slug: /docs/introduction/monitoring
     - title: Auth
       icon: auth
       slug: auth/overview
