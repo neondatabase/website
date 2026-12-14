@@ -47,7 +47,7 @@ Geographic features represent anything in the real world with a location, modele
 - **Entities (vector data):** Discrete objects with defined boundaries, stored as coordinates and shapes using geometry subtypes. A coffee shop is a `POINT`, a road is a `LINESTRING`, a city parcel is a `POLYGON`, and an archipelago is a `MULTIPOLYGON`.
 - **Space (raster data):** Continuous measurements spread across a grid of cells, such as elevation, temperature, or satellite imagery, stored as a `raster` type via the `postgis_raster` extension.
 
-![Vector entities (POINT, LINESTRING, POLYGON, MULTIPOLYGON) next to raster grids for imagery, temperature, and elevation](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/vector-vs-raster-data.png)
+![Vector entities (POINT, LINESTRING, POLYGON, MULTIPOLYGON) next to raster grids for imagery, temperature, and elevation](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-vector-vs-raster.png)
 
 Postgres ships built-in geometric types (`point`, `line`, `box`, `polygon`, `circle`), which can make adding an extension seem redundant at first. However, those native types only handle 2D flat shapes with no concept of Earth's curvature, map projections, or standard GIS formats.
 
@@ -62,7 +62,7 @@ PostGIS gives you two main vector types:
 - **`geometry`:** Treats coordinates as points on a flat 2D plane. Planar math is fast and supports the full catalog of PostGIS functions, so `geometry` is the default choice for regional data in a projected coordinate system or heavy spatial analysis.
 - **`geography`:** Treats coordinates as points on a curved Earth (a spheroid). Distance and area calculations return meters and stay accurate across long distances, at the cost of slower math and a smaller set of supported functions.
 
-![geography measures meters on a curved Earth; geometry does fast planar math on a flat plane](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/geography-vs-geometry-centered.png)
+![geography measures meters on a curved Earth; geometry does fast planar math on a flat plane](https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-geography-vs-geometry.png)
 
 PostGIS follows mathematical (X,Y) axis order, so coordinates are entered as (longitude, latitude), not (latitude, longitude). Swapping those two values is one of the easiest ways to put an address in the wrong hemisphere.
 
@@ -122,7 +122,10 @@ COPY (
 
 Add `FORCE_ARRAY` if your consumer expects a single JSON array of features instead of one feature per line.
 
-<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="COPY TO with FORMAT json writes one JSON row per line, and FORCE_ARRAY wraps the rows in a single array that a web map loads without a wrapper script" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/copy-to-format-json.mp4"></video>
+<video autoPlay muted loop playsInline width="708" height="355" aria-label="COPY TO with FORMAT json writes one JSON row per line, and FORCE_ARRAY wraps the rows in a single array that a web map loads without a wrapper script">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-copy-to-format-json.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-copy-to-format-json.mp4" type="video/mp4" />
+</video>
 
 ### Maintenance, I/O profiling, and aggregate groundwork
 
@@ -148,7 +151,10 @@ JOIN neighborhoods n
   ON ST_DWithin(s.geom, n.geom, 1609);
 ```
 
-<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="ST_DWithin prepares a large 2D neighborhood polygon once and caches it while checking nearby coffee shops" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/st-dwithin-prepared-geometry.mp4"></video>
+<video autoPlay muted loop playsInline width="708" height="355" aria-label="ST_DWithin prepares a large 2D neighborhood polygon once and caches it while checking nearby coffee shops">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-st-dwithin-prepared-geometry.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-st-dwithin-prepared-geometry.mp4" type="video/mp4" />
+</video>
 
 ### Minimum spanning trees in SQL with ST_MinimumSpanningTree
 
@@ -177,7 +183,10 @@ SELECT ST_ChaikinSmoothing(geom, 3) FROM seattle_waterfront_route;
 SELECT ST_CatmullRomSmoothing(geom, 16) FROM seattle_waterfront_route;
 ```
 
-<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="ST_ChaikinSmoothing shifts 6 of 8 waterfront vertices by up to 461 m, while ST_CatmullRomSmoothing keeps all 8 with 0 m drift" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/st-catmullromsmoothing-vs-chaikin.mp4"></video>
+<video autoPlay muted loop playsInline width="708" height="355" aria-label="ST_ChaikinSmoothing shifts 6 of 8 waterfront vertices by up to 461 m, while ST_CatmullRomSmoothing keeps all 8 with 0 m drift">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-catmullrom-vs-chaikin.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-catmullrom-vs-chaikin.mp4" type="video/mp4" />
+</video>
 
 ### Unique coverage boundaries with ST_CoverageEdges
 
@@ -211,7 +220,10 @@ SELECT CG_GenerateRoof(
 FROM seattle_buildings;
 ```
 
-<video autoPlay muted loop playsInline width="1920" height="1080" aria-label="CG_GenerateRoof turns five Ballard footprints into hipped, gable, skillion, and flat 3D roofs returned as PolyhedralSurface Z" src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/cg-generateroof-ballard.mp4"></video>
+<video autoPlay muted loop playsInline width="708" height="355" aria-label="CG_GenerateRoof turns five Ballard footprints into hipped, gable, skillion, and flat 3D roofs returned as PolyhedralSurface Z">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-cg-generateroof-ballard.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-cg-generateroof-ballard.mp4?v=1" type="video/mp4" />
+</video>
 
 ## Next steps
 
