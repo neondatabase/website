@@ -13,13 +13,16 @@ authors:
   - carlota-soto
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/claude-duet-neon-stripe-provisioning/cover.jpg
-  alt: Claude Duet provisions a Neon database with Stripe
+  alt: 'Stripe project listing Vercel, Neon, Squarespace, and Stripe Checkout, beside a Neon "Database ready" card from Claude Duet'
 isFeatured: false
 seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/claude-duet-neon-stripe-provisioning/social.jpg
-  title: 'Claude Duet can now provision a Neon database with Stripe - Neon'
+  title: 'Claude Duet can now provision a Neon database with Stripe'
   description: >-
-    Stripe Provisioning lets Claude Duet find, pay for, and set up the services a project needs, including a Neon database.
+    Stripe Provisioning in Claude Duet sets up a free Neon Postgres database, Vercel hosting, a domain, and Stripe Checkout, wiring in DATABASE_URL for you.
+  ogTitle: 'Claude Duet can now provision a Neon database with Stripe - Neon'
+  ogDescription: >-
+    Stripe Provisioning in Claude Duet sets up a free Neon Postgres database, Vercel hosting, a domain, and Stripe Checkout, wiring in DATABASE_URL for you.
 ---
 
 [Stripe Provisioning](https://docs.stripe.com/projects/mcp) is a new product available through the Stripe MCP that lets agents provision software services. When an agent provisions services through Stripe Provisioning, everything it sets up is tied to your Stripe account. You add a payment method once, set spending limits, and approve each purchase; then the agent signs up for each service, picks the plan, and connects the credentials to your app.

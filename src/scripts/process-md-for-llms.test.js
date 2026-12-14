@@ -89,7 +89,7 @@ describe('MDX to Markdown Conversion', () => {
     });
 
     it('should unwrap QuoteBlocksWrapper and preserve all quotes', async () => {
-      const inputPath = 'content/pages/use-cases/dev-test.md';
+      const inputPath = 'content/pages/use-cases/unused/dev-test.md';
       const pageUrl = 'https://neon.com/use-cases/dev-test';
       const projectRoot = process.cwd();
 
@@ -521,7 +521,7 @@ ${mdxContent}`;
     });
 
     it('should handle QuoteBlock with object author and link in real file', async () => {
-      const inputPath = 'content/pages/use-cases/dev-test.md';
+      const inputPath = 'content/pages/use-cases/unused/dev-test.md';
       const pageUrl = 'https://neon.com/use-cases/dev-test';
       const { content: result } = await processFile(inputPath, pageUrl, process.cwd());
 

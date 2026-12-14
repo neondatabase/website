@@ -16,12 +16,12 @@ layout: wide
 redirectFrom:
   - /docs/auth/reference/javascript-sdk
   - /docs/auth/reference/nextjs-client
-updatedOn: '2026-12-01T22:04:40.081Z'
+updatedOn: '2026-12-02T09:52:10.457Z'
 ---
 
 This page documents `@neon/neon-js`, which combines Managed Better Auth and the Data API in a single client. Neon also publishes standalone packages:
 
-- [`@neon/postgrest-js`](/docs/data-api/get-started#any-authentication-provider): Data API with any authentication provider
+- [`@neon/postgrest-js`](/docs/data-api/get-started#option-1-using-a-client-library): Data API with any authentication provider
 - [`@neon/auth`](https://www.npmjs.com/package/@neon/auth): Managed Better Auth without the Data API
 
 Authentication is provided through an adapter-based architecture, letting you work more easily with your existing code or preferred framework. Available adapters:

@@ -8,6 +8,7 @@ import ArrowRightIcon from 'icons/arrow-right.inline.svg';
 import ExternalIcon from 'icons/external.inline.svg';
 import GlossaryIcon from 'icons/glossary.inline.svg';
 import { cn } from 'utils/cn';
+import getDefaultPrefetch from 'utils/get-default-prefetch';
 import getNodeText from 'utils/get-node-text';
 import getNofollowRel from 'utils/get-nofollow-rel';
 import isFileHref from 'utils/is-file-href';
@@ -173,7 +174,7 @@ const Link = forwardRef(
           className={className}
           href={to}
           ref={ref}
-          prefetch={prefetch}
+          prefetch={prefetch ?? getDefaultPrefetch(to)}
           rel={rel}
           onClick={handleClick}
           {...props}
