@@ -4,7 +4,7 @@ subtitle: Receive support email with Resend, store each thread in Lakebase Postg
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-04T09:46:54.558Z'
+updatedOn: '2026-12-14T18:47:33.627Z'
 ---
 
 In Freshworks' [Customer Service Benchmark Report 2025](https://www.freshworks.com/assets/resources/Customer-Service-Benchmark-Report-2025.pdf), AI agents handled about half of incoming questions without a human. An agent that is able to answer from your product facts and the thread's history can reply in seconds and leave the rest to your team.
@@ -152,7 +152,14 @@ If no reply arrives, check the email's `status` and `error` in `messages`, and r
 neon logs query --source function --service-name neon-function/supportinbox --since 30m
 ```
 
-If there's no row in `messages`, check the webhook's deliveries. Resend doesn't have an API for them, so open the webhook on the Resend [Webhooks](https://resend.com/webhooks) page, which lists each delivery and its response code:
+If there's no row in `messages`, check the webhook's deliveries. List the webhook's latest events with the `id` from its create response, then the delivery attempts for one event:
+
+```bash shouldWrap
+curl -s "https://api.resend.com/webhooks/<webhook-id>/events?limit=5" -H "Authorization: Bearer $RESEND_API_KEY"
+curl -s https://api.resend.com/webhooks/<webhook-id>/events/<event-id>/attempts -H "Authorization: Bearer $RESEND_API_KEY"
+```
+
+Each attempt has the `http_status_code` and the `response` body that the function returned:
 
 - A `401` with `Invalid webhook signature` means `RESEND_WEBHOOK_SECRET` belongs to a different webhook.
 - A `500` with `RESEND_WEBHOOK_SECRET is not set` means the request reached the previous deployment.

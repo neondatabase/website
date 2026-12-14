@@ -4,7 +4,7 @@ subtitle: Learn how to use Managed Better Auth webhooks to build custom authenti
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-24T00:00:00.000Z'
-updatedOn: '2026-12-04T09:46:54.558Z'
+updatedOn: '2026-12-14T18:47:33.627Z'
 ---
 
 Managed Better Auth is a managed authentication and user management service that stores its data in your Neon database. By default, it handles common authentication flows and delivers OTPs for email verification and passwordless login.
@@ -19,7 +19,7 @@ You may need to customize how these messages are delivered or add extra logic to
 
 For these cases, Managed Better Auth provides [**webhooks**](/docs/auth/guides/webhooks). Webhooks let you intercept authentication events (such as `send.otp`, `send.magic_link`, and `user.before_create`) and handle them with your own backend logic. For example, when you subscribe to `send.otp`, Managed Better Auth skips its default delivery, leaving your webhook handler in charge of sending the OTP. You control the content, the delivery method, and any side effects.
 
-This guide walks through building a custom webhook handler in a Next.js application. You’ll learn how to send OTPs via email using Resend, with [React Email](https://react.email) templates or [Resend Templates](https://resend.com/docs/dashboard/templates/introduction), implement a blocking handler to prevent sign-ups from disposable email providers, and optionally modify the handler to send SMS or WhatsApp messages using Twilio.
+This guide shows you how to set up your own webhook handler in a Next.js app. You'll send OTPs with Resend, with email templates from [React Email](https://react.email) or [Resend Templates](https://resend.com/docs/dashboard/templates/introduction). You'll also set up a blocking webhook handler that rejects sign-ups with disposable email addresses. You can modify it to send SMS or WhatsApp messages with Twilio, if you like.
 
 ## Prerequisites
 

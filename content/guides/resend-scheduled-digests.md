@@ -4,10 +4,10 @@ subtitle: Email each user a weekly summary from Lakebase Postgres on Neon with a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-04T09:46:54.558Z'
+updatedOn: '2026-12-14T18:47:33.627Z'
 ---
 
-In a [field experiment](https://doi.org/10.1287/msom.2022.1122) at a U.S. car wash subscription business, two engagement emails sent two weeks apart cut the odds that a subscriber canceled by 26.3% over five months. The researchers found that the emails worked as reminders and helped subscribers build a habit. A weekly digest of each user's activity can do the same for your app.
+In a [field experiment](https://doi.org/10.1287/msom.2022.1122) at a U.S. car wash subscription business, subscribers got two engagement emails, sent two weeks apart. Over five months, the emails cut the odds that a subscriber canceled by 26.3%. The researchers found that the emails worked as reminders and helped subscribers build a habit. A weekly digest of each user's activity can do the same for your app.
 
 Such a digest needs each user's activity, a weekly schedule, and a way to send one email per user. In this guide, you'll build a [Neon Function](/docs/compute/functions/overview) that reads the activity from Postgres, runs on a schedule, and sends the emails with Resend. It has two routes:
 
@@ -284,16 +284,16 @@ const firstName = user.name?.split(' ')[0] ?? '';
 const contact = await resend.contacts.create({ email: user.email, firstName });
 if (contact.error) return Response.json({ error: contact.error.message }, { status: 500 });
 
-// The event starts every enabled Automation whose trigger is user.created.
-const sentEvent = await resend.events.send({
-  event: 'user.created',
-  contactId: contact.data.id,
-  payload: { firstName },
-});
+// The event starts every enabled Automation whose trigger is user.created. The idempotency key
+// names the user, so a retried webhook can't start a second onboarding run.
+const sentEvent = await resend.events.send(
+  { event: 'user.created', contactId: contact.data.id, payload: { firstName } },
+  { headers: { 'Idempotency-Key': `user-created/${user.id}` } }
+);
 if (sentEvent.error) return Response.json({ error: sentEvent.error.message }, { status: 500 });
 ```
 
-Managed Better Auth calls `/auth` with a `user.created` [webhook](/docs/auth/guides/webhooks) after each sign-up. `functions/verify-webhook.js`, the [Node.js example](/docs/auth/guides/webhooks#nodejs-example) from the webhooks reference, verifies its signature. The function then adds the user to Resend Contacts and sends the `user.created` event with the user's first name. Creating a contact for an email that already has one returns the existing contact, and `contact_syncs` skips users who are already synced.
+Managed Better Auth calls `/auth` with a `user.created` [webhook](/docs/auth/guides/webhooks) after each sign-up. `functions/verify-webhook.js`, the [Node.js example](/docs/auth/guides/webhooks#nodejs-example) from the webhooks reference, verifies its signature. The function then adds the user to Resend Contacts and sends the `user.created` event with the user's first name. Creating a contact for an email that already has one returns the existing contact. The event has an `Idempotency-Key` header named after the user, so if Managed Better Auth retries the webhook, Resend doesn't start a second onboarding run. After a sync, `contact_syncs` skips the user on any later delivery.
 
 ### Onboarding Automation setup
 
@@ -377,7 +377,7 @@ WHERE t.completed_at > now() - interval '7 days'
   );
 ```
 
-If you store Resend webhook events in the same database, as in [Store Resend webhook events in Postgres](/docs/guides/resend-webhooks), join `digest_sends.email_id` with `resend_wh_emails.email_id` to see which digests bounced.
+If you store Resend webhook events in the same database, as in [Store Resend webhook events in Lakebase Postgres](/docs/guides/resend-webhooks), join `digest_sends.email_id` with `resend_wh_emails.email_id` to see which digests bounced.
 
 ## Test changes on a Neon branch
 
@@ -432,8 +432,8 @@ neon branches delete preview/digests
 ## Production considerations
 
 - **Rate limits:** By default, Resend allows each team 10 API requests per second. Each batch is one request for up to 100 emails, so a run with 10,000 users makes 100 requests. If a request returns `429`, the run fails and Neon retries it, and users who already got their digest are skipped.
-- **Run time:** A function run has a [time limit](/docs/compute/functions/reference/runtime-limits). For a very large user base, process a slice of users per run, such as with more frequent triggers that each pick up users without a digest for the week.
-- **Unsubscribes:** Users should be able to stop a recurring email. Add an unsubscribe link, store the choice in your own table, and leave those users out of the digest query.
+- **Run time:** A function run has a [time limit](/docs/compute/functions/reference/runtime-limits). For a large user base, process a slice of users per run. For example, run the trigger more often, and have each run pick up users who don't have a digest for the week yet.
+- **Unsubscribes:** Let users opt out of a recurring email. You can add an unsubscribe link and track their choice in your own table. Then exclude them in your digest query. Gmail and Yahoo require bulk senders (those sending more than 5,000 emails a day to their domains) to offer one-click unsubscribe. You can do this by setting a `List-Unsubscribe` header with the URL to your unsubscribe page, and a `List-Unsubscribe-Post: List-Unsubscribe=One-Click` header on the emails you send with `resend.batch.send`. See [Add unsubscribe to transactional emails](https://resend.com/docs/dashboard/emails/add-unsubscribe-to-transactional-emails).
 - **Changed emails:** The function adds a contact only when a user signs up. Managed Better Auth has no webhook event for later changes, so update the contact when your app changes a user's email.
 
 <NeedHelp/>

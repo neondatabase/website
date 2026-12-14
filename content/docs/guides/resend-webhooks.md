@@ -1,5 +1,5 @@
 ---
-title: Store Resend webhook events in Lakebase Postgres
+title: Store Resend webhook events in Lakebase Postgres on Neon
 subtitle: Deploy Resend's webhook ingester with its Neon route to keep every delivery, bounce, complaint, and inbound email in Lakebase Postgres on Neon
 summary: >-
   How to store Resend webhook events in Lakebase Postgres on Neon with the
@@ -9,7 +9,7 @@ summary: >-
   addresses to stop emailing and to count outcomes per day, and shows how to
   test on a Neon branch with a Vercel preview deployment.
 enableTableOfContents: true
-updatedOn: '2026-12-04T09:46:54.558Z'
+updatedOn: '2026-12-14T18:47:33.627Z'
 ---
 
 To stop emailing addresses that bounce or mark your email as spam, your app needs to know which addresses they are. [Resend](https://resend.com) sends a [webhook](https://resend.com/docs/webhooks/introduction) for each of these outcomes, and for each email that is sent, delivered, or received.
