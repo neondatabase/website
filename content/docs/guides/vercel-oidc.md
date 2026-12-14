@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-14T19:45:41.320Z'
+updatedOn: '2026-12-14T19:53:46.149Z'
 ---
 
 <InfoBlock>
@@ -361,6 +361,9 @@ Check these first:
 - **`ambiguous_resource`**: Two Neon databases are connected to the project with the same connection name, or both with none. Give one of the connections a different [connection name](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project) and pass it (`'neon/MYDB'`), or pass the resource ID. See [Choose which database a token is for](#choose-which-database-a-token-is-for).
 - **`invalid_resource`**: The argument is empty or isn't a valid `'neon'` or `'neon/PREFIX'` value.
 - **`forbidden`** with a Vercel access token: If the message names your personal account, the token is scoped to one team: create one with **Full Account** scope. If it says SAML re-authentication is required, your team enforces SAML single sign-on, and access tokens can't mint tokens: connect with a role that has a password. See [Connect from scripts and CI](#connect-from-scripts-and-ci).
+
+  The Vercel CLI reports the same problems with `vercel integration resource token --token`. A token scoped to one team gives `This token can't read your account` or `You don't have permission to access this resource`, and a team that enforces SAML gives `SAML re-authentication is required`.
+
 - **`VercelOidcTokenError`** outside a deployment: There's no Vercel OIDC token to use, or it expired. Run `vercel env pull` to get a new `VERCEL_OIDC_TOKEN`. See [Set up local development](#set-up-local-development).
 
 ### Neon rejects a password reset or reveal
