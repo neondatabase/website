@@ -6,12 +6,12 @@ summary: >-
   Neon AI Gateway. Return a typed summary and bullet points with structured
   output and stream plain-text summaries.
 enableTableOfContents: true
-updatedOn: '2026-12-06T06:04:24.839Z'
+updatedOn: '2026-12-14T12:26:06.231Z'
 ---
 
 This recipe covers three summarization patterns: structured output when you need separate fields for storage or UI rendering, streaming for responsive interfaces, and chunked map-reduce for documents that don't fit in one prompt.
 
-The examples use the [chat completions](/docs/ai-gateway/chat-completions) endpoint, so you can swap in any model from the [model catalog](https://neon.com/ai-gateway#models) by changing the `model` field.
+The OpenAI SDK and cURL examples use the [chat completions](/docs/ai-gateway/chat-completions) endpoint. The AI SDK examples use `@neon/ai-sdk-provider`, which picks the endpoint for each model: GPT models go to the [Responses](/docs/ai-gateway/openai-responses) endpoint, Claude models to the [Anthropic Messages](/docs/ai-gateway/anthropic-messages) endpoint, and other models to chat completions. Either way, you can swap in any model from the [model catalog](https://neon.com/ai-gateway#models) by changing the `model` field.
 
 ## Setup
 
