@@ -6,12 +6,12 @@ summary: >-
   Use a system prompt for tone and glossary terms, and structured output to keep
   JSON keys and {placeholder} variables intact.
 enableTableOfContents: true
-updatedOn: '2026-12-14T12:26:25.923Z'
+updatedOn: '2026-12-14T12:27:18.172Z'
 ---
 
 Translate text with a chat model on Neon AI Gateway. Use a system prompt to control tone and glossary terms, and structured output to keep JSON keys and `{placeholder}` variables intact.
 
-The OpenAI SDK and cURL examples call the [chat completions](/docs/ai-gateway/chat-completions) endpoint. The AI SDK examples use `@neon/ai-sdk-provider`, which picks the endpoint for each model: [Responses](/docs/ai-gateway/openai-responses) for GPT models, [Anthropic Messages](/docs/ai-gateway/anthropic-messages) for Claude models, and chat completions for the rest. To try another model from the [model catalog](https://neon.com/ai-gateway#models), change the `model` field.
+The OpenAI SDK and cURL examples call the [chat completions](/docs/ai-gateway/chat-completions) endpoint. The AI SDK examples use `@neon/ai-sdk-provider`, which picks the endpoint for each model: [Responses](/docs/ai-gateway/openai-responses) for OpenAI GPT and Codex models, [Anthropic Messages](/docs/ai-gateway/anthropic-messages) for Claude models, and chat completions for the rest, including `gpt-oss`. To try another model from the [model catalog](https://neon.com/ai-gateway#models), change the `model` field.
 
 ## Setup
 
