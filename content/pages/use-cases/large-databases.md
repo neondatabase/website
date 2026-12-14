@@ -1,5 +1,5 @@
 ---
-title: 'Postgres for Large Platforms That Need Uptime'
+title: 'Always-On Postgres for Large Databases'
 subtitle: Restore a multi-TB database in seconds, stay up through failures and maintenance, and give staging and analytics their own copy of production without copying data
 summary: >-
   How Neon keeps large, always-on Postgres databases available: why restores,
@@ -16,7 +16,7 @@ seo:
   description: >-
     Restore multi-TB Postgres in seconds. Neon restores, branches, and read
     replicas don't copy data, so recovery time doesn't grow with your database.
-updatedOn: '2026-12-14T16:30:11.000Z'
+updatedOn: '2026-12-14T17:03:05.000Z'
 image: '/images/social-previews/use-cases/large-databases.jpg'
 ---
 
