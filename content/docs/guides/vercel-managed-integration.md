@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-14T22:21:23.785Z'
+updatedOn: '2026-12-14T22:23:28.746Z'
 ---
 
 <InfoBlock>
@@ -120,7 +120,7 @@ To set it up, see [Connect from Vercel with OIDC tokens](/docs/guides/vercel-oid
 
 ### Token authentication limitations
 
-Some Neon features and workflows don't work with token authentication yet, including Neon Functions and Neon Realtime, and migrations in the build step need a wrapper script. See [Limitations](/docs/guides/vercel-oidc#limitations) before you opt in.
+Some Neon features and workflows don't work with token authentication yet, including Neon Functions, Neon Realtime, and migrations in the build step. See [Limitations](/docs/guides/vercel-oidc#limitations) before you opt in.
 
 ---
 
@@ -154,7 +154,7 @@ Once enabled, the flow looks like this:
 
     This ensures schema changes in your commits are applied to each preview deployment's database branch.
 
-    If your database uses [OIDC token authentication](/docs/guides/vercel-oidc), migration commands that read only `DATABASE_URL` fail in the build step, because the connection string has no password. Run them through a script that adds a token. See [Run migrations in the build step](/docs/guides/vercel-oidc#run-migrations-in-the-build-step).
+    If your database uses [OIDC token authentication](/docs/guides/vercel-oidc), migration commands that read only `DATABASE_URL` fail in the build step, because the connection string has no password. See [Token authentication limitations](/docs/guides/vercel-oidc#limitations).
 
 <Admonition type="note" title="Preview branches count toward your active compute limit">
 Each preview branch gets its own compute, and every running compute counts toward your [concurrently active compute limit](/docs/reference/glossary#concurrently-active-compute-limit). If many preview deployments run at once, computes beyond the limit stay suspended and connections to them fail. Preview computes [scale to zero](/docs/introduction/scale-to-zero) when idle, and [cleaning up stale preview branches](/docs/guides/vercel-branch-cleanup) keeps the count down. If your team regularly runs into the limit, [contact Support](/docs/introduction/support) to request an increase.
