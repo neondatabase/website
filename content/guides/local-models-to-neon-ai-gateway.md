@@ -4,7 +4,7 @@ subtitle: 'Run your AI SDK app on local Ollama models in development, then switc
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-13T00:00:00.000Z'
-updatedOn: '2026-12-14T14:37:57.423Z'
+updatedOn: '2026-12-14T17:25:14.750Z'
 ---
 
 Developing AI features against hosted APIs burns tokens on every prompt tweak, slows down iteration, and ties development to an internet connection. Running local models with [Ollama](https://ollama.com) lets you experiment for free without API costs, while [Neon AI Gateway](/docs/ai-gateway) gives you hosted open-weight and frontier models in production.
@@ -15,7 +15,7 @@ In this guide, you'll build a TypeScript CLI customer support agent that:
 
 - Triages tickets with a [decision model](/docs/ai-gateway/decisions) to classify category, score urgency, and check whether an order lookup is needed
 - Streams replies with a chat model and attaches an order-lookup tool only when triage flags an order question
-- Runs both models on Ollama locally without touching Neon credentials, then switches to hosted models on Neon AI Gateway with no code changes
+- Runs both models on Ollama locally without touching Neon credentials, then switches to hosted models on AI Gateway with no code changes
 
 <CopyPrompt
   src="/prompts/local-models-to-neon-ai-gateway-prompt.md"
@@ -72,7 +72,7 @@ Create `tsconfig.json` in the project root:
 
 ## Pull local Ollama models
 
-You can start the Ollama server if you haven't already. Keep it running while you work through this guide, and use a second terminal for the commands below:
+Start the Ollama server if it isn't already active. Keep the server open while you work through this guide, and use a second terminal to run the commands below.
 
 ```bash filename="Terminal"
 ollama serve
@@ -110,7 +110,7 @@ The `neon link` command writes the `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, a
 
 ## Update the environment file
 
-Add `AI_PROVIDER=ollama` to the file `neon link` wrote to default to Ollama locally. You can also optionally override the default Ollama and Neon AI Gateway models. This guide assumes `.env.local`; if you already had a `.env`, use that file instead. It should look like this:
+Add `AI_PROVIDER=ollama` to the environment file that `neon link` created to default to Ollama locally. Optionally override the default Ollama and AI Gateway models. This guide assumes `.env.local`; if you already had a `.env`, use that file instead. It should look like this:
 
 ```env filename=".env.local"
 AI_PROVIDER=ollama
@@ -120,7 +120,7 @@ AI_PROVIDER=ollama
 # OLLAMA_MODEL=qwen3.5:9b
 # OLLAMA_DECISION_MODEL=nimble
 
-# Optional Neon AI Gateway overrides (the code defaults to these; uncomment to change)
+# Optional AI Gateway overrides (the code defaults to these; uncomment to change)
 # NEON_MODEL=qwen35-122b-a10b
 # NEON_DECISION_MODEL=typesafeai-jev-1-14-0
 
@@ -132,7 +132,7 @@ NEON_AI_GATEWAY_BASE_URL=https://br-example-branch-123456-api.ai.c-2.us-east-2.a
 
 ## Create the model switcher
 
-You will need to create a simple helper to select between Ollama and Neon AI Gateway based on the `AI_PROVIDER` environment variable. This keeps your application code provider-agnostic. Create `src/model.ts` with the following code:
+Create a helper to select between Ollama and AI Gateway based on the `AI_PROVIDER` environment variable. This keeps your application code provider-agnostic. Create `src/model.ts` with the following code:
 
 ```ts filename="src/model.ts" showLineNumbers
 import { neon } from '@neon/ai-sdk-provider';
@@ -202,7 +202,7 @@ export function getDecisionModel(): Experimental_DecisionModel {
 }
 ```
 
-The `getModel()` and `getDecisionModel()` helpers return the correct model instance based on the `AI_PROVIDER` environment variable. You will use these helpers to call the chat and decision models in your triage and reply code.
+The `getModel()` and `getDecisionModel()` helpers return the correct model instance based on the `AI_PROVIDER` environment variable. Use these helpers to call the chat and decision models in your triage and reply code.
 
 <Callout title="Using official @ai-sdk providers or another local server">
 To use official `@ai-sdk/*` packages or another OpenAI-compatible server (`llama.cpp`, LM Studio, or vLLM), swap `createOllama` in `getModel()` for [`@ai-sdk/openai-compatible`](https://www.npmjs.com/package/@ai-sdk/openai-compatible). For local decision models in `getDecisionModel()`, use [`@ai-sdk/typesafe-ai`](https://www.npmjs.com/package/@ai-sdk/typesafe-ai) pointed at your local server's `/v1` base URL.
@@ -210,7 +210,7 @@ To use official `@ai-sdk/*` packages or another OpenAI-compatible server (`llama
 
 ## Add ticket triage
 
-You will now add a triage step that inspects each incoming message before drafting a reply. It uses a decision model to classify the ticket, score its urgency, and check if an order lookup is needed in a single pass. Create `src/triage.ts` with the following code:
+Add a triage step that inspects each incoming message before drafting a reply. It uses a decision model to classify the ticket, score its urgency, and check if an order lookup is needed in a single pass. Create `src/triage.ts` with the following code:
 
 ```ts filename="src/triage.ts" showLineNumbers
 import { experimental_decide as decide } from 'ai';
@@ -268,7 +268,7 @@ The `triageMessage()` function extracts structured information from the customer
 
 ## Add tool calling and replies
 
-You will now build the reply generator that responds to the customer using the triage result. When triage flags an order question, it gives the chat model access to a `lookupOrder` tool so the reply can include real order details. Create `src/reply.ts` with the following code:
+Build the reply generator that responds to the customer using the triage result. When triage flags an order question, it gives the chat model access to a `lookupOrder` tool so the reply can include real order details. Create `src/reply.ts` with the following code:
 
 ```ts filename="src/reply.ts" showLineNumbers
 import { isStepCount, streamText, tool } from 'ai';
@@ -336,7 +336,7 @@ The `draftReply()` function streams the model's response directly to the termina
 
 ## Create the script entry point
 
-You will now create a simple script that runs the triage and reply steps in sequence. Create `src/index.ts` with the following code:
+Create `src/index.ts` to run the triage and reply steps in sequence:
 
 ```ts filename="src/index.ts" showLineNumbers
 import { getModelInfo } from './model';
@@ -402,7 +402,7 @@ Order ORD-1042 is currently in transit with UPS. The item is a Mechanical Keyboa
 Steps: 2 | Tokens: 1044 in / 307 out
 ```
 
-Next, run the same command against Neon AI Gateway by overriding `AI_PROVIDER` in your shell. This switches both triage and replies to hosted models without changing any code:
+Next, run the same command against AI Gateway by overriding `AI_PROVIDER` in your shell. This switches both triage and replies to hosted models without changing any code:
 
 ```bash filename="Terminal"
 AI_PROVIDER=neon npm run triage
@@ -443,19 +443,19 @@ npm run triage -- "How do I update the billing email on my account?"
 
 ## Switch models
 
-You can also swap the chat or decision model on Neon AI Gateway by overriding `NEON_MODEL` or `NEON_DECISION_MODEL` in your environment. `NEON_DECISION_MODEL` must be a decision model. For example, run the CLI with `gpt-6-1-terra` for replies and `openjev-qwen35-4b` for triage:
+You can also swap the chat or decision model on AI Gateway by overriding `NEON_MODEL` or `NEON_DECISION_MODEL` in your environment. `NEON_DECISION_MODEL` must be a decision model. For example, run the script with `gpt-6-1-terra` for replies and `openjev-qwen35-4b` for triage:
 
 ```bash filename="Terminal"
 AI_PROVIDER=neon NEON_MODEL=gpt-6-1-terra NEON_DECISION_MODEL=openjev-qwen35-4b npm run triage
 ```
 
-`@neon/ai-sdk-provider` automatically routes each model ID to the right gateway endpoint (decision models, OpenAI, Anthropic, Gemini, and open-weight models). You can browse all available models and pricing in the [model catalog](/docs/ai-gateway/models).
+`@neon/ai-sdk-provider` automatically routes each model ID to the right gateway API (decision models, OpenAI, Anthropic, Gemini, and open-weight models). You can browse all available models and pricing in the [model catalog](/docs/ai-gateway/models).
 
 </Steps>
 
 ## Deploy to production
 
-When you're ready to deploy, set `AI_PROVIDER=neon`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN` in your hosting environment (along with `NEON_MODEL` or `NEON_DECISION_MODEL` if you want to override the defaults). If you deploy to [Neon Functions](/docs/compute/functions/overview), Neon injects the gateway URL and token automatically, so you only need to set `AI_PROVIDER=neon`.
+When you're ready to deploy, set `AI_PROVIDER=neon`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN` in your hosting environment. Set `NEON_MODEL` or `NEON_DECISION_MODEL` as well if you want to override the defaults. If you deploy to [Neon Functions](/docs/compute/functions/overview), Neon injects the gateway URL and token automatically (see [Environment variables](/docs/compute/functions/environment-variables)), so you only need to set `AI_PROVIDER=neon`.
 
 ## Resources
 
