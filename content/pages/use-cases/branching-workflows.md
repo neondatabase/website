@@ -17,7 +17,7 @@ seo:
     Copy production Postgres in seconds, at any size, without duplicating
     storage. A branch per PR, preview, CI run, or agent, with files, auth, and
     functions.
-updatedOn: '2026-12-14T15:28:00.000Z'
+updatedOn: '2026-12-14T16:17:57.000Z'
 image: '/images/social-previews/use-cases/branching-workflows.jpg'
 ---
 
@@ -38,7 +38,7 @@ That's because Neon is more than a database: it's a complete set of cloud backen
 | [Proposales](/blog/frictionless-development-experience-with-neon-branching)                      | Moved development off RDS and Docker to Neon branches, lowering cost                                                   |
 | [ketteQ](/blog/database-branching-for-postgres-with-neon)                                        | A branch per customer scenario, with hundreds of branches running simulations against production data                  |
 
-More teams building this way are in [case studies](/case-studies#fast-moving-teams).
+More teams building this way are in [case studies](/case-studies#fast-moving-teams). Lakebase Postgres runs on both Neon and Databricks, and [branches](https://docs.databricks.com/aws/en/oltp/projects/branches) work the same way in both. See [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
 
 <QuoteBlock quote="Neon’s branching gave us the last missing piece in our RISE (Robust Isolated Staging Environment): true database isolation. The services that touched schema changes or write-heavy paths could never share a database safely. Now every sandbox gets its own isolated Postgres DB whenever required" author="joe-horsnell" role="Principal Platform Engineer at Bitso" link="/blog/bitso-branching-workflow" />
 
