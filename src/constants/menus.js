@@ -86,7 +86,7 @@ export default {
             {
               title: 'Branching workflows',
               to: `${LINKS.useCases}/branching-workflows`,
-              description: 'Simplify DB ops to ship faster & safer',
+              description: 'A copy of production per PR & preview',
             },
             {
               title: 'Bursty workloads',
