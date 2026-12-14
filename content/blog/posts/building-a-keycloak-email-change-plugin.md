@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-a-keycloak-email-change-plugin/cover.jpg
-  alt: null
+  alt: 'Envelope sealed with the Keycloak logo above an Email change event notification: New user data is synchronized'
 isFeatured: true
 seo:
   title: Building a Keycloak Email Change Plugin - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-a-keycloak-email-change-plugin/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-keycloak-email-change-plugin/neon-email-change-1-1-1024x576-96ac6966.jpg)
+![Envelope with a Keycloak seal and a notification reading Email change event, New user data is synchronized](https://cdn.neonapi.io/public/images/pages/blog/building-a-keycloak-email-change-plugin/neon-email-change-1-1-1024x576-96ac6966.jpg)
 
 In this post, I’ll share my experience creating a custom Keycloak plugin that adds functionality for email change events. This plugin solves a common integration challenge: how to trigger actions in your application when users change their email addresses through Keycloak.
 
@@ -209,7 +209,7 @@ To use the plugin, you’ll need to:
 1. Add a text file that points to the added provider: `META-INF/services/org.keycloak.services.resource.RealmResourceProviderFactory`
 2. Build and deploy the plugin jar to your Keycloak instance:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-keycloak-email-change-plugin/image-6-1024x156-4632ecda.png)
+![Dockerfile that builds from the Keycloak image and copies neon-plugins.jar into /opt/keycloak/providers/](https://cdn.neonapi.io/public/images/pages/blog/building-a-keycloak-email-change-plugin/image-6-1024x156-4632ecda.png)
 
 3\. Use update-user-email API extension to on user request to change email.
 

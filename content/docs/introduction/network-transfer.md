@@ -9,7 +9,7 @@ summary: >-
   replication syncs, and to monitor usage via the Console or Consumption API.
   Reduction strategies include scoping SELECT columns, using Neon snapshots,
   adding replication filters, and routing traffic over Private Link.
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-07T14:28:44.524Z'
 ---
 
 Network transfer is one of the usage metrics that affects your Neon bill. This guide explains what network transfer is, what causes it to increase, how to monitor it, and how to reduce it. For broader cost guidance, see [Cost optimization](/docs/introduction/cost-optimization). For plan allowances and pricing, see [Plans](/docs/introduction/plans).
@@ -21,7 +21,7 @@ Neon measures data sent from your databases through the [Neon proxy](/docs/intro
 There are two types of network transfer:
 
 - **Public network transfer**: Data sent over the public internet. [Logical replication](/docs/guides/logical-replication-neon) to any destination counts as public network transfer.
-  - **Free plan**: 5 GB per project per month included, shared by Postgres, Object Storage, and Neon Functions. Exceeding it restricts all three and suspends your compute until the next billing cycle or until you upgrade.
+  - **Free plan**: 5 GB per project per month included, shared by Postgres, Object Storage, and Neon Functions in that project. There's no account-wide total: each of your projects gets its own 5 GB. When a project exceeds it, all three are restricted in that project and its compute is suspended until the next billing cycle or until you upgrade. Your other projects aren't affected.
   - **Launch / Scale plans**: 500 GB per project per month included, then $0.09/GB.
 - **Private network transfer**: Traffic routed over AWS PrivateLink. Available on the Scale plan only. Billed at $0.01/GB, bi-directional. Unlike public network transfer, which only counts outbound data, private network transfer counts traffic in both directions: data sent from your database to clients and data sent from clients to your database.
 

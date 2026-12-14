@@ -17,11 +17,11 @@ cover:
 isFeatured: false
 seo:
   title: Rethinking streaming for agents - Neon
-  description: Agents need Durable Streams for long-lived output. Run them on Neon
+  description: 'Durable Streams store agent output at a URL so readers can resume after a refresh. How to run them on Neon with Postgres, Object Storage, and Realtime.'
   keywords: []
   noindex: false
   ogTitle: Rethinking streaming for agents - Neon
-  ogDescription: Agents need Durable Streams for long-lived output. Run them on Neon
+  ogDescription: 'Durable Streams store agent output at a URL so readers can resume after a refresh. How to run them on Neon with Postgres, Object Storage, and Realtime.'
   image: null
 ---
 

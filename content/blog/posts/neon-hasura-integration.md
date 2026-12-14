@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-hasura-integration/cover.jpg
-  alt: null
+  alt: 'Neon and Hasura logos side by side on a dark background'
 isFeatured: false
 seo:
   title: Introducing the Neon Hasura integration - Neon
-  description: Create a Neon Serverless Postgres project with 1 click with Hasura
+  description: 'Neon and Hasura launched a native integration that creates a Neon Postgres project in one click from the Hasura console, with an instant GraphQL API.'
   keywords: []
   noindex: false
   ogTitle: Introducing the Neon Hasura integration - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-hasura-integration/social.png
 ---
 
-<span aria-owns="rmiz-modal-" data-rmiz=""><span data-rmiz-content="not-found" style={{ visibility: 'visible' }}><img alt="Post image" width="1024" height="538" decoding="async" data-nimg="1" className="wp-image-298" style={{ color: 'transparent' }} sizes="(max-width: 767px) 100vw" src="https://cdn.neonapi.io/public/images/pages/blog/neon-hasura-integration/neon-hasura-1024x538-8115e0c6.jpeg" /></span></span>
+<span aria-owns="rmiz-modal-" data-rmiz=""><span data-rmiz-content="not-found" style={{ visibility: 'visible' }}><img alt="Neon and Hasura logos side by side, separated by a vertical line, on a dark background" width="1024" height="538" decoding="async" data-nimg="1" className="wp-image-298" style={{ color: 'transparent' }} sizes="(max-width: 767px) 100vw" src="https://cdn.neonapi.io/public/images/pages/blog/neon-hasura-integration/neon-hasura-1024x538-8115e0c6.jpeg" /></span></span>
 
 Neon and Hasura have partnered to provide developers with instant GraphQL API with Serverless Postgres.
 

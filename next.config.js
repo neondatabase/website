@@ -3056,6 +3056,26 @@ const defaultConfig = {
         destination: '/use-cases/branching-workflows',
         permanent: true,
       },
+      {
+        source: '/use-cases/dev-test',
+        destination: '/use-cases/branching-workflows',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-tenant',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-user',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/postgres-for-saas',
+        destination: '/platforms',
+        permanent: true,
+      },
       ...docsRedirects,
       ...changelogRedirects,
     ];
@@ -3103,6 +3123,16 @@ const defaultConfig = {
           source: '/docs/.well-known/skills/:name/SKILL.md',
           destination: '/docs/ai/skills/:name/SKILL.md',
         },
+        // SKILL.md links its references relatively, so an agent that loaded it
+        // from a .well-known URL requests the references there too.
+        {
+          source: '/docs/.well-known/agent-skills/:name/references/:file',
+          destination: '/docs/ai/skills/:name/references/:file',
+        },
+        {
+          source: '/docs/.well-known/skills/:name/references/:file',
+          destination: '/docs/ai/skills/:name/references/:file',
+        },
         // /docs.md serves the canonical, curated docs index (llms.txt) instead of a
         // generated page-listing. beforeFiles so the [slug] catch-all doesn't intercept it.
         { source: '/docs.md', destination: '/docs/llms.txt' },
@@ -3110,6 +3140,11 @@ const defaultConfig = {
         // /feedback.md is the agent feedback discovery URL; it serves the Send feedback
         // docs page mirror. Keep in sync with CUSTOM_MARKDOWN_PATHS in ai-agent-detection.js.
         { source: '/feedback.md', destination: '/md/docs/introduction/feedback.md' },
+        // Design system aliases for public/design.md (the DESIGN.md convention and the
+        // brand page's .md). Keep in sync with CUSTOM_MARKDOWN_PATHS in ai-agent-detection.js.
+        { source: '/DESIGN.md', destination: '/design.md' },
+        { source: '/brand.md', destination: '/design.md' },
+        { source: '/.well-known/design.md', destination: '/design.md' },
         ...Object.entries(GENERATED_PAGE_MARKDOWN_PATHS)
           // /auth.md is the existing Claimable Neon protocol. The Auth product
           // page exposes its separate Markdown mirror at /md/auth-page.md.
@@ -3152,6 +3187,14 @@ const defaultConfig = {
         {
           source: '/.well-known/skills/:name/SKILL.md',
           destination: '/docs/ai/skills/:name/SKILL.md',
+        },
+        {
+          source: '/.well-known/agent-skills/:name/references/:file',
+          destination: '/docs/ai/skills/:name/references/:file',
+        },
+        {
+          source: '/.well-known/skills/:name/references/:file',
+          destination: '/docs/ai/skills/:name/references/:file',
         },
         { source: '/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
         { source: '/docs/changelog/:path*.md', destination: '/md/changelog/:path*.md' },

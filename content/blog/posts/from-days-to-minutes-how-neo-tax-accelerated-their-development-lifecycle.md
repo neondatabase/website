@@ -16,15 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle/cover.jpg
-  alt: null
+  alt: 'Calculator whose display reads Neo.Tax and database branching, on an orange and yellow background'
 isFeatured: false
 seo:
-  title: >-
-    From days to minutes: how Neo.Tax accelerated their development lifecycle -
-    Neon
-  description: >-
-    By adopting database branches in Neon, they could speed up their end-to-end
-    testing process and start fixing bugs quickly.
+  title: 'From days to minutes: how Neo.Tax accelerated development'
+  description: 'Neo.Tax automates tax credit calculations and uses Neon branches for deploy previews, end-to-end testing, and reproducing bugs.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -37,7 +33,18 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle/neon-neotax-1-1-1024x576-cee0d102.jpg)
+<Admonition type="info" title="At a glance">
+Neo.Tax automates tax credit calculations and uses Neon branches for deploy previews, end-to-end testing, and reproducing bugs.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - Then an engineer would have to go into the database, look at all the values, and handwrite them into fixtures for our end-to-end tests… That’s multiple days for every single change.
+  - If data becomes corrupted or needs to be reset for any reason, developers can simply reset the branch from the parent development branch. This takes one second.
+  - For their enterprise customers, who oftentimes need a dedicated tenant, Neo.Tax creates a separate project for that customer.
+</Admonition>
+
+![Calculator whose display reads Neo.Tax and database branching, on an orange and yellow background](https://cdn.neonapi.io/public/images/pages/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle/neon-neotax-1-1-1024x576-cee0d102.jpg)
 
 <blockquote>
 <p><strong>“Database branching is the best quality-of-life improvement to my tech stack that I can think of in recent years. Second to maybe only Copilot”</strong></p>
@@ -46,7 +53,7 @@ seo:
 
 [Neo.Tax](https://www.neo.tax/) specializes in automating the calculation of tax credits for startups, enterprises, and mid-market companies through the use of AI and machine learning. With a team armed with previous experience at Intuit and the IRS, Neo.Tax is inspired to make it simple for businesses to uncover (and claim!) valuable tax advantages, maximizing potential savings with 100% accuracy and security.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle/9p2vksgvwnhnoylqoztuuxxg3ukspwggfpwhv25k7wbrcmuh6qeq0l-1ppxxlj8tg440bg9fj-rfablhebxwu8rpwwicza0xgptaoitbn38aeugl3jw9ukfp4v03o0owmnwalm2iqjzzabbelj0fm-db69dca2.png)
+![Neo.Tax Projects view with a project timeline and a ticket panel that pulls data from Rippling, Jira and NetSuite](https://cdn.neonapi.io/public/images/pages/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle/9p2vksgvwnhnoylqoztuuxxg3ukspwggfpwhv25k7wbrcmuh6qeq0l-1ppxxlj8tg440bg9fj-rfablhebxwu8rpwwicza0xgptaoitbn38aeugl3jw9ukfp4v03o0owmnwalm2iqjzzabbelj0fm-db69dca2.png)
 
 ## E2E testing with accurate data is hard
 
@@ -69,7 +76,7 @@ To ensure the accuracy of their calculations, the team put a QA process in place
 <cite>Miguel Hernandez, Backend Tech Lead at Neo.tax</cite>
 </blockquote>
 
-Now, Neo.Tax uses Neon to streamline this process. The big difference is this: with Neon, the team can create accurate [deploy previews](https://neon.tech/flow) by leveraging [database branching](https://neon.com/docs/introduction/branching). Here’s how the new process works:
+Now, Neo.Tax uses Neon to streamline this process. The big difference is this: with Neon, the team can create accurate [deploy previews](https://neon.com/branching) by leveraging [database branching](https://neon.com/docs/introduction/branching). Here’s how the new process works:
 
 1. When a PR is open, Neo.Tax uses the [Neon CLI](https://neon.com/docs/cli) to create a new branch from the development database. The branch name is associated with the GitHub branch name for consistency.
 2. The new branch URL is injected into their Cloud Run instances via environment variables in CircleCI.
@@ -95,11 +102,11 @@ This method is not only more convenient but also more secure, as it avoids the r
 
 ## A note on Neon design: environments, branches, projects
 
-Especially for those users already familiar with Neon [and its object hierarchy,](https://neon.com/docs/manage/overview) you might be curious to know how Neo.Tax structured their Neon deployment. Here’s an overview:
+Especially for those users already familiar with Neon [and its object hierarchy,](https://neon.com/docs/concepts/the-object-model) you might be curious to know how Neo.Tax structured their Neon deployment. Here’s an overview:
 
 **Environments**
 
-Neo.Tax uses three primary environments, each one with its own separate [project](https://neon.com/docs/manage/overview#projects) in Neon: development, staging, and production. Each of these projects has a main branch that serves as the base for creating other branches.
+Neo.Tax uses three primary environments, each one with its own separate [project](https://neon.com/docs/concepts/the-object-model#projects) in Neon: development, staging, and production. Each of these projects has a main branch that serves as the base for creating other branches.
 
 - `development` isused for day-to-day development tasks.
 - `staging` acts as a middle ground where features and fixes from development are tested before being released to production.
@@ -125,4 +132,4 @@ In reality, Neo.Tax handles more than one production project:
 
 Database management and taxes have one thing in common: the less you have to do them, the better.
 
-If you’re also struggling with your database workflows, [try out Neon](https://console.neon.tech/realms/prod-realm/protocol/openid-connect/registrations?client_id=neon-console&redirect_uri=https%3A%2F%2Fconsole.neon.tech%2Fauth%2Fkeycloak%2Fcallback&response_type=code&scope=openid+profile+email&state=9r-s37V5ewTKwMpF_bbqBQ%3D%3D%2C%2C%2C) and [experiment with database branches](https://neon.tech/flow). And if your startup could get some help with taxes (_and who doesn’t?_), [sign up for Neo.Tax for free](https://app.neo.tax/signup?_gl=1*r4t96k*_gcl_au*MTA1OTkxMDQ2Ny4xNzE2MjI4MTMy) and explore the platform.
+If you’re also struggling with your database workflows, [try out Neon](https://console.neon.tech/realms/prod-realm/protocol/openid-connect/registrations?client_id=neon-console&redirect_uri=https%3A%2F%2Fconsole.neon.tech%2Fauth%2Fkeycloak%2Fcallback&response_type=code&scope=openid+profile+email&state=9r-s37V5ewTKwMpF_bbqBQ%3D%3D%2C%2C%2C) and [experiment with database branches](https://neon.com/branching). And if your startup could get some help with taxes (_and who doesn’t?_), [sign up for Neo.Tax for free](https://app.neo.tax/signup?_gl=1*r4t96k*_gcl_au*MTA1OTkxMDQ2Ny4xNzE2MjI4MTMy) and explore the platform.

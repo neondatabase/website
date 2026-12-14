@@ -11,7 +11,7 @@ summary: >-
   LEVEL SECURITY` to expose the leak, then shows how `crudPolicy` restores
   isolation without touching application code.
 enableTableOfContents: true
-updatedOn: '2026-11-10T13:23:46.000Z'
+updatedOn: '2026-12-07T18:45:08.732Z'
 redirectFrom:
   - /docs/guides/neon-rls-authorize-tutorial
   - /docs/guides/neon-authorize-tutorial
@@ -338,4 +338,4 @@ shared_policy                    | SELECT | (shared = true)                     
 (5 rows)
 ```
 
-To get an understanding of `auth.user_id()` and the role it plays in these policies, see this [explanation](/docs/data-api/get-started#what-is-authuserid-and-authuid).
+To get an understanding of `auth.user_id()` and the role it plays in these policies, see this [explanation](/docs/data-api/access-control#the-userid-column-pattern).

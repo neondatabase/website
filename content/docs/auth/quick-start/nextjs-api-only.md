@@ -9,11 +9,10 @@ summary: >-
   reference when you need custom sign-up and sign-in forms. Requires Next.js
   App Router.
 enableTableOfContents: true
-updatedOn: '2026-11-30T20:49:30.082Z'
+updatedOn: '2026-12-06T11:28:25.732Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/nextjs
-  - /docs/auth/quick-start/nextjs/
   - /docs/auth/quick-start
   - /docs/neon-auth/quick-start
 ---

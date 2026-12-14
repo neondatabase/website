@@ -1,0 +1,85 @@
+<svg viewBox="0 50 880 302" width="880" height="302" xmlns="http://www.w3.org/2000/svg" data-name="instabox-grading-platform-leaderboard" role="img" aria-label="The student sends a Managed Better Auth JWT whose o claim names the class. The function seals a live query for that class and user, and Neon Realtime streams its rows. The query checks the class membership in neon_auth.member, so a student who leaves the class gets an empty result.">
+<defs><marker id="instabox-grading-platform-leaderboard-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="instabox-grading-platform-leaderboard-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="instabox-grading-platform-leaderboard"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="instabox-grading-platform-leaderboard"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="instabox-grading-platform-leaderboard"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="instabox-grading-platform-leaderboard"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .code, svg[data-name="instabox-grading-platform-leaderboard"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .green { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .code.ok { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .pill.ok { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .mark.ok { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .mark.no { stroke: var(--no); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .ln.green { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .tick { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="instabox-grading-platform-leaderboard"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="instabox-grading-platform-leaderboard"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="70" width="196" height="74" rx="10" class="box"/>
+  <g transform="translate(40,84.5) scale(1.3750)" fill="none"><path d="M13.5 11.5H7.5V15.5H13.5V11.5Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.5 11.5V9.5C8.5 8.96957 8.71071 8.46086 9.08579 8.08579C9.46086 7.71071 9.96957 7.5 10.5 7.5C11.0304 7.5 11.5391 7.71071 11.9142 8.08579C12.2893 8.46086 12.5 8.96957 12.5 9.5V11.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 11.5H1.5C1.23478 11.5 0.98043 11.3946 0.792893 11.2071C0.605357 11.0196 0.5 10.7652 0.5 10.5V1.5C0.5 1.23478 0.605357 0.98043 0.792893 0.792893C0.98043 0.605357 1.23478 0.5 1.5 0.5H14.5C14.7652 0.5 15.0196 0.605357 15.2071 0.792893C15.3946 0.98043 15.5 1.23478 15.5 1.5V8.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="100.5" class="label" text-anchor="start">Student</text>
+  <text x="74" y="120.5" class="code" text-anchor="start">JWT: o = class</text>
+  <path d="M220,107 L296,107" class="ln green" marker-end="url(#instabox-grading-platform-leaderboard-g)"/>
+  <rect x="300" y="70" width="250" height="74" rx="10" class="box accent"/>
+  <g transform="translate(316,84.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="350" y="100.5" class="label" text-anchor="start">Neon Function</text>
+  <text x="350" y="120.5" class="code" text-anchor="start">realtime.seal()</text>
+  <path d="M550,107 L636,107" class="ln green" marker-end="url(#instabox-grading-platform-leaderboard-g)"/>
+  <text x="593.0" y="98" class="small green" text-anchor="middle">sealed</text>
+  <rect x="640" y="70" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(656,84.5) scale(0.34375) translate(0,0)"><path d="M63 0.0177909V63.5526L38.4178 42.2501V63.5526H0V0L63 0.0177909ZM7.72251 55.8389H30.6953V25.3238L55.2779 47.0476V7.72922L7.72251 7.71559V55.8389Z" fill="var(--brand)"/></g>
+  <text x="690" y="100.5" class="label" text-anchor="start">Neon Realtime</text>
+  <text x="690" y="120.5" class="code" text-anchor="start">live query</text>
+  <rect x="300" y="162" width="262" height="28" rx="6" class="chip "/>
+  <text x="311" y="180.5" class="code" text-anchor="start">EXISTS (... neon_auth.member ...)</text>
+  <path d="M748,144 L748,200" class="ln green" marker-end="url(#instabox-grading-platform-leaderboard-g)"/>
+  <rect x="560" y="204" width="296" height="128" rx="10" class="box"/>
+  <text x="580" y="230" class="lane" text-anchor="start">Student</text>
+  <text x="836" y="230" class="lane" text-anchor="end">Best</text>
+  <text x="580" y="258" class="small" text-anchor="start">Ada Lovelace</text>
+  <text x="836" y="258" class="small code" text-anchor="end">5/5</text>
+  <text x="580" y="284" class="small" text-anchor="start">Alan Turing</text>
+  <text x="836" y="284" class="small code" text-anchor="end">5/5</text>
+  <text x="580" y="310" class="small" text-anchor="start">Linus Torvalds</text>
+  <text x="836" y="310" class="small code" text-anchor="end">4/5</text>
+  <rect x="24" y="214" width="290" height="34" rx="17" class="pill ok"/>
+  <path d="M40 231 l4 4 l8 -8" class="mark ok"/>
+  <text x="60" y="236" class="small ok" text-anchor="start">In the class: rows update live</text>
+  <rect x="24" y="268" width="290" height="34" rx="17" class="pill no"/>
+  <path d="M40 280 l9 10 M49 280 l-9 10" class="mark no"/>
+  <text x="60" y="290" class="small no" text-anchor="start">Removed: the result is empty</text>
+</svg>
