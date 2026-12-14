@@ -59,7 +59,7 @@ If we support your project with GitHub Sponsors payments, the repository or its 
 
 ## How we choose projects
 
-Meeting the checklist makes a project eligible. We then review each application and decide whether it fits the open source community we support. We look at the project's popularity, how unique it is, and the activity on the repository, along with other signals. Based on that review, we decide how to support the project and by how much: credits, a GitHub Sponsors payment, or both.
+Meeting the checklist makes a project eligible. We then review each application and decide whether it fits the open source community we support. We look at the project's popularity, how unique it is, and the activity on the repository, along with other signals. Based on that review, we set the credit amounts and decide whether to add a GitHub Sponsors payment, and how much.
 
 ## How to apply
 
@@ -91,7 +91,7 @@ When we support a project with payments, Neon sends them through GitHub Sponsors
 <details>
 <summary>**How much does Neon give?**</summary>
 
-It depends on the project. During review, we decide whether to offer credits, a payment, or both, and how much, based on the same signals we use to choose projects.
+It depends on the project. During review, we set the credit amounts and decide whether to add a GitHub Sponsors payment, based on the same signals we use to choose projects.
 
 </details>
 <br/>
