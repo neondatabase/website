@@ -16,7 +16,7 @@ seo:
   description: >-
     Stop sizing Postgres for peak traffic. Neon resizes compute in seconds,
     scales to zero when idle, and bills by usage. 2.4x less compute on average.
-updatedOn: '2026-12-14T16:10:26.000Z'
+updatedOn: '2026-12-14T16:13:30.000Z'
 image: '/images/social-previews/use-cases/bursty-workloads.jpg'
 ---
 
@@ -26,15 +26,16 @@ Most apps don't have steady traffic. A launch, a marketing email, an agent that 
 
 The rest of the backend works the same way. Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, [startups](/startups), and [agent platforms](/platforms), from [Databricks](/blog/neon-and-databricks), and [Functions](/functions), [Object Storage](/object-storage), [Managed Better Auth](/auth), and the [AI Gateway](/ai-gateway) all bill by usage too. This page covers why provisioning for peak fails, how autoscaling works, what it saves across every production database on Neon, and the results customers have seen. The numbers come from the [compute autoscaling report](/autoscaling-report).
 
-| Customer                                                                 | Result                                                                                                                                 |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [SMASHSEND](/blog/smashsend-from-rds-to-neon)                            | Cut its database bill by 95%, from $1,500 to $70 a month, after moving a bursty workload off RDS, where it paid in full even when idle |
-| [Invenco](/blog/why-invenco-migrated-from-aurora-serverless-v2-to-neon)  | Pays about 1/6 of its Aurora Serverless v2 bill, and handles hundreds of Lambdas without connection issues                             |
-| [Vapi](/blog/vapi-voice-agents-neon)                                     | Absorbs spikes of thousands of concurrent voice agent calls; moved from Supabase for real-time autoscaling                             |
-| [222](/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand) | Handles night and weekend peaks from thousands of members, and charted on the App Store at its iOS launch without database work        |
-| [traconiq](/blog/why-traconiq-migrated-from-aws-rds-to-neon)             | Ingests hundreds of records per second from thousands of vehicles into several TB of Postgres, after leaving RDS over rising costs     |
+| Customer                                                                     | Result                                                                                                                                 |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [SMASHSEND](/blog/smashsend-from-rds-to-neon)                                | Cut its database bill by 95%, from $1,500 to $70 a month, after moving a bursty workload off RDS, where it paid in full even when idle |
+| [Invenco](/blog/why-invenco-migrated-from-aurora-serverless-v2-to-neon)      | Pays about 1/6 of its Aurora Serverless v2 bill, and handles hundreds of Lambdas without connection issues                             |
+| [Vapi](/blog/vapi-voice-agents-neon)                                         | Absorbs spikes of thousands of concurrent voice agent calls; moved from Supabase for real-time autoscaling                             |
+| [222](/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand)     | Handles night and weekend peaks from thousands of members, and charted on the App Store at its iOS launch without database work        |
+| [traconiq](/blog/why-traconiq-migrated-from-aws-rds-to-neon)                 | Ingests hundreds of records per second from thousands of vehicles into several TB of Postgres, after leaving RDS over rising costs     |
+| [Retool on Databricks](https://www.databricks.com/customers/retool/lakebase) | Runs more than 1 million Lakebase databases with 80% lower annual operating costs, driven by scale to zero and API-driven provisioning |
 
-More teams building this way are in [case studies](/case-studies).
+More teams building this way are in [case studies](/case-studies). Lakebase Postgres runs on both Neon and Databricks. Rows marked "on Databricks" come from [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
 
 <QuoteBlock quote="Neon’s serverless model is a perfect fit for us. Some of our AI voice agents handle thousands of calls in an instant, and then traffic drops off just as fast. With Neon, we don’t have to think about scaling—it just happens" author="tejas-siripurapu" role="Founding Engineer at Vapi.ai" link="/blog/vapi-voice-agents-neon" />
 
