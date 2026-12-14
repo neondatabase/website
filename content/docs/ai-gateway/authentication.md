@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:24:35.702Z'
+updatedOn: '2026-12-14T14:51:57.300Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -214,14 +214,14 @@ curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{b
     "scopes": ["ai_gateway:invoke"],
     "principal_type": "user",
     "aigw_policy": {
-      "allowed_models": ["gpt-5-mini", "claude-opus-4-8"],
+      "allowed_models": ["gpt-5-4-mini", "claude-opus-4-8"],
       "tpm_limit": 100000,
       "daily_spend_limit_cents": 500
     }
   }'
 ```
 
-This credential can call only `gpt-5-mini` and `claude-opus-4-8`, up to 100,000 input and 100,000 output tokens per minute, and up to $5.00 per day.
+This credential can call only `gpt-5-4-mini` and `claude-opus-4-8`, up to 100,000 input and 100,000 output tokens per minute, and up to $5.00 per day.
 
 To change the limits of an existing credential, send the new policy with `PUT`. Each `PUT` replaces the whole policy, so include every limit you want to keep:
 
@@ -229,7 +229,7 @@ To change the limits of an existing credential, send the new policy with `PUT`. 
 curl -X PUT "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/credentials/{token_id}/aigw_policy" \
   -H "Authorization: Bearer $NEON_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"allowed_models": ["gpt-5-mini"], "daily_spend_limit_cents": 1000}'
+  -d '{"allowed_models": ["gpt-5-4-mini"], "daily_spend_limit_cents": 1000}'
 ```
 
 To read a credential's limits, send a `GET` to the same path. It returns `404` when the credential has no policy. To remove every limit, send a `DELETE`, which returns `204` even when the credential has no policy.
