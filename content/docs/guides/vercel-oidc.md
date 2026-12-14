@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-14T18:31:30.644Z'
+updatedOn: '2026-12-14T19:45:41.320Z'
 ---
 
 <InfoBlock>
@@ -43,7 +43,7 @@ Check that token authentication fits your app. These are the cases most likely t
 - **Neon Functions and Neon Realtime** don't work with a database that uses token authentication yet.
 - **Migrations in the Vercel build step** (`prisma migrate deploy`, `drizzle-kit migrate`) read `DATABASE_URL`, which has no password, so they fail without extra setup.
 - **Apps not written in JavaScript or TypeScript**: getting a token requires the `@vercel/integrations` npm package. Support for Python and Go is planned.
-- **Local development and tools like `psql`** can get tokens only for your production branch, and **CI** can't get tokens yet. To work against another branch, or from CI, you'll connect with a separate role that has a password.
+- **Local development, tools like `psql`, and CI** can get tokens only for your production branch, and CI on a Vercel team that enforces SAML single sign-on can't get them at all. In those cases, you'll connect with a separate role that has a password.
 
 See [Limitations](#limitations) for the full list. If one of the first three applies, use a database with password authentication for now.
 
@@ -185,7 +185,22 @@ GUI tools that save a password can't keep using a token, because it expires. For
 
 ### Connect from scripts and CI
 
-Scripts and CI jobs run outside a Vercel deployment, and there's no tested way for them to get a token yet. Use a role with a password, and store its connection string as a CI secret. See [Set up local development](#set-up-local-development).
+Scripts and CI jobs run outside a Vercel deployment, so they get a token with a [Vercel access token](https://vercel.com/kb/guide/how-do-i-use-a-vercel-api-access-token) instead:
+
+```typescript
+import { getIntegrationToken } from '@vercel/integrations';
+
+const password = () =>
+  getIntegrationToken(process.env.NEON_RESOURCE_ID!, {
+    vercelToken: process.env.VERCEL_TOKEN,
+    teamId: process.env.VERCEL_TEAM_ID,
+  });
+```
+
+- Create the access token with **Full Account** scope, and store it as a CI secret. A token scoped to one team can't mint tokens.
+- `NEON_RESOURCE_ID` is the database's Vercel resource ID (`store_...`). To find it, run `vercel integration list --format json`. `VERCEL_TEAM_ID` is the ID of the Vercel team that owns the database.
+- Pass `password` to your driver as in [Connect your app](#connect-your-app). The token is for your production branch.
+- On a Vercel team that enforces SAML single sign-on, access tokens can't mint tokens, and the call fails with `forbidden`. Use a role with a password instead, and store its connection string as a CI secret. See [Set up local development](#set-up-local-development).
 
 ### Support both token and password databases
 
@@ -316,7 +331,7 @@ During the beta, these cases aren't supported or haven't been tested with token 
 | Migrations in the build step, such as `prisma migrate deploy` or `drizzle-kit migrate`                                                                                                        | Not tested yet    | Vercel's OIDC token is available during builds, so a build script can get a token, but there's no tested approach yet. Migration tools that read only `DATABASE_URL` fail, because it has no password. Use a database with password authentication until a supported approach is documented.                          |
 | Apps not written in JavaScript or TypeScript                                                                                                                                                  | Not supported yet | `getIntegrationToken()` is only available in the `@vercel/integrations` npm package. Support for Python and Go is planned. Until then, use a database with password authentication.                                                                                                                                   |
 | Local development and tools like `psql` on a branch other than production                                                                                                                     | Not supported yet | Tokens minted outside a deployment are issued for your production branch. Connect to other branches with a role that has a password. See [Set up local development](#set-up-local-development).                                                                                                                       |
-| Scripts and CI                                                                                                                                                                                | Not tested yet    | Getting a token with a Vercel access token didn't work in testing. Connect with a role that has a password. See [Connect from scripts and CI](#connect-from-scripts-and-ci).                                                                                                                                          |
+| Scripts and CI with a Vercel access token                                                                                                                                                     | Not tested yet    | Teams that enforce SAML single sign-on can't use access tokens to mint tokens. Connect with a role that has a password. See [Connect from scripts and CI](#connect-from-scripts-and-ci).                                                                                                                              |
 | Branches you create in Neon with the Console, CLI, or API                                                                                                                                     | Not supported yet | Deployments only get tokens for branches the integration created, and tokens minted outside a deployment are for your production branch. Connect to other branches with a role that has a password.                                                                                                                   |
 | Restoring or resetting a branch                                                                                                                                                               | Not tested yet    | Neon updates Vercel when your production branch is restored. Redeploy preview deployments afterward so they connect to their restored branches.                                                                                                                                                                       |
 | [postgres.js](https://github.com/porsager/postgres) with `attachDatabasePool()`                                                                                                               | Not supported     | Use node-postgres or the Neon serverless driver, which `attachDatabasePool()` supports. postgres.js accepts a password function, but its idle connections aren't closed before the function suspends.                                                                                                                 |
@@ -345,6 +360,7 @@ Check these first:
 - **`not_found`**: No matching database is connected to the project for this deployment's environment. Check the argument you passed and the environments you selected when you [connected the project](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project). In local development, the database must be connected to the **Development** environment.
 - **`ambiguous_resource`**: Two Neon databases are connected to the project with the same connection name, or both with none. Give one of the connections a different [connection name](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project) and pass it (`'neon/MYDB'`), or pass the resource ID. See [Choose which database a token is for](#choose-which-database-a-token-is-for).
 - **`invalid_resource`**: The argument is empty or isn't a valid `'neon'` or `'neon/PREFIX'` value.
+- **`forbidden`** with a Vercel access token: If the message names your personal account, the token is scoped to one team: create one with **Full Account** scope. If it says SAML re-authentication is required, your team enforces SAML single sign-on, and access tokens can't mint tokens: connect with a role that has a password. See [Connect from scripts and CI](#connect-from-scripts-and-ci).
 - **`VercelOidcTokenError`** outside a deployment: There's no Vercel OIDC token to use, or it expired. Run `vercel env pull` to get a new `VERCEL_OIDC_TOKEN`. See [Set up local development](#set-up-local-development).
 
 ### Neon rejects a password reset or reveal
