@@ -1,8 +1,4 @@
 const formatUsd = (value) =>
-  value === 0
-    ? '$0'
-    : value < 1
-      ? `$${value.toFixed(2)}`
-      : `$${Math.round(value).toLocaleString('en-US')}`;
+  `$${value.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 export default formatUsd;

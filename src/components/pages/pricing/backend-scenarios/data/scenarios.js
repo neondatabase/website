@@ -50,11 +50,11 @@ const scenarios = [
       { label: 'Egress', value: '50 GB a month.' },
       {
         label: 'Branches',
-        value: 'Production, plus one staging branch kept all month, used about an hour a day.',
+        value: 'Production, plus one staging branch kept all month, used about 30 minutes a day.',
       },
     ],
     functions: '1M API calls of 0.25 s: about 21 active and 49 waiting Capacity-Hours',
-    launch: { database: 21.89, objectStorage: 0.57, functions: 3.9, egress: 0, total: 26 },
+    launch: { database: 21.89, objectStorage: 0.58, functions: 3.9, egress: 0, total: 26 },
     scale: null,
   },
   {
@@ -66,14 +66,17 @@ const scenarios = [
     description:
       "An AI agent app where each user's agent deploys its own isolated backend (memory, tool results, and files).",
     architecture:
-      'One project per user: 100 projects, each with its own backend that scales to zero when the agent is idle. Functions run the agent loop.',
+      'One project per creator. Each of the 100 backends has its own Postgres compute that scales to zero when idle. Functions run the agent loop. Usage and prices cover all 100 projects.',
     specs: [
       {
         label: 'Database',
         value:
           '100 separate Postgres databases, 100 MB each (10 GB in total). Each one is active about an hour a day at 0.25 CU (≈1 GB RAM) and idle the rest: 720 CU-hours a month in total.',
       },
-      { label: 'Users', value: '5,000 monthly active users.' },
+      {
+        label: 'Users',
+        value: '100 creators serving 5,000 monthly active users across all projects.',
+      },
       { label: 'Files', value: '50 GB stored in Object Storage.' },
       {
         label: 'Functions',
@@ -108,7 +111,7 @@ const scenarios = [
         value:
           'One Postgres database, 500 GB. Always on, autoscaling from 3 to 7 CU (≈12 to 28 GB RAM) and averaging about 4 CU (≈16 GB RAM): 3,000 CU-hours a month.',
       },
-      { label: 'Users', value: '250,000 monthly active users.' },
+      { label: 'Users', value: '250,000 monthly active users on Managed Better Auth.' },
       { label: 'Files', value: '1 TB stored in Object Storage.' },
       { label: 'Functions', value: '10 million API calls a month, about 0.25 s each.' },
       { label: 'Egress', value: '750 GB a month.' },
@@ -138,7 +141,7 @@ const scenarios = [
         value:
           'One Postgres database, 1 TB. Always on, autoscaling from 6 to 14 CU (≈24 to 56 GB RAM) and averaging about 8 CU (≈32 GB RAM): 6,000 CU-hours a month.',
       },
-      { label: 'Users', value: '750,000 monthly active users.' },
+      { label: 'Users', value: '750,000 monthly active users on Managed Better Auth.' },
       { label: 'Files', value: '3 TB stored in Object Storage.' },
       { label: 'Functions', value: '50 million API calls a month, about 0.25 s each.' },
       { label: 'Egress', value: '1 TB a month.' },
