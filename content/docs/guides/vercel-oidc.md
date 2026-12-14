@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-14T15:03:35.241Z'
+updatedOn: '2026-12-14T18:31:30.644Z'
 ---
 
 <InfoBlock>
@@ -170,7 +170,7 @@ A token for the Development environment is issued for your production branch, so
 
 ### Connect with psql or a GUI tool
 
-Get a token as yourself with the Vercel CLI (version 68.8.0 or later), and pass it to `psql` as the password:
+Get a token as yourself with the Vercel CLI (version 68.8.0 or later; the command is in beta), and pass it to `psql` as the password:
 
 ```bash shouldWrap
 PGPASSWORD="$(vercel integration resource token <database-name>)" psql "postgresql://neondb_owner@<host>/neondb?sslmode=verify-full&sslrootcert=system"
@@ -321,7 +321,6 @@ During the beta, these cases aren't supported or haven't been tested with token 
 | Restoring or resetting a branch                                                                                                                                                               | Not tested yet    | Neon updates Vercel when your production branch is restored. Redeploy preview deployments afterward so they connect to their restored branches.                                                                                                                                                                       |
 | [postgres.js](https://github.com/porsager/postgres) with `attachDatabasePool()`                                                                                                               | Not supported     | Use node-postgres or the Neon serverless driver, which `attachDatabasePool()` supports. postgres.js accepts a password function, but its idle connections aren't closed before the function suspends.                                                                                                                 |
 | Tools that reconnect later or store a connection string, such as GUI clients, `pg_dump`, logical replication subscribers, and the [Import Data Assistant](/docs/import/import-data-assistant) | Not supported yet | These tools need a credential that lasts, and tokens are short-lived. Use a role with a password, or [switch `neondb_owner` to a password](#switch-back-to-a-password). See [Move a database to a Neon-managed organization](/docs/guides/vercel-managed-integration#move-a-database-to-a-neon-managed-organization). |
-| The **Query**, **Data Editor**, and **Schema** tabs on the database's page in Vercel                                                                                                          | Not supported yet | Use the **SQL Editor** and **Tables** pages in the Neon Console, which work with token authentication, or [connect with psql](#connect-with-psql-or-a-gui-tool).                                                                                                                                                      |
 | Object Storage, AI Gateway, the Data API, and Managed Better Auth                                                                                                                             | Not tested yet    | Use a database with password authentication if you depend on them.                                                                                                                                                                                                                                                    |
 | [Transferring the Vercel project to another team](/docs/guides/vercel-managed-integration#project-transfers-between-teams)                                                                    | Not tested yet    | Use a database with password authentication if you plan to move the project.                                                                                                                                                                                                                                          |
 
@@ -347,25 +346,6 @@ Check these first:
 - **`ambiguous_resource`**: Two Neon databases are connected to the project with the same connection name, or both with none. Give one of the connections a different [connection name](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project) and pass it (`'neon/MYDB'`), or pass the resource ID. See [Choose which database a token is for](#choose-which-database-a-token-is-for).
 - **`invalid_resource`**: The argument is empty or isn't a valid `'neon'` or `'neon/PREFIX'` value.
 - **`VercelOidcTokenError`** outside a deployment: There's no Vercel OIDC token to use, or it expired. Run `vercel env pull` to get a new `VERCEL_OIDC_TOKEN`. See [Set up local development](#set-up-local-development).
-
-### The Query, Data Editor, or Schema tab in Vercel shows an error
-
-`An unexpected internal error occurred` or `Failed to load database schema: An unexpected internal error occurred` on the database's page in Vercel means those tabs don't support token authentication yet. Use the **SQL Editor** and **Tables** pages in the Neon Console instead. See [Limitations](#limitations).
-
-To see why a call failed, catch `IntegrationTokenError`, which has `status`, `code`, and `message` fields:
-
-```typescript
-import { getIntegrationToken, IntegrationTokenError } from '@vercel/integrations';
-
-try {
-  await getIntegrationToken('neon');
-} catch (error) {
-  if (error instanceof IntegrationTokenError) {
-    console.error(`Token request failed: ${error.code} (${error.status ?? 'no status'}): ${error.message}`);
-  }
-  throw error;
-}
-```
 
 ### Neon rejects a password reset or reveal
 
