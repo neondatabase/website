@@ -223,6 +223,14 @@ function validateCaseStudies(caseStudies, categorySlugs, useCaseSlugs = new Set(
           item.caseStudiesPage.testimonialOrder
         );
 
+        if (item.caseStudiesPage.hideFromGrid !== undefined) {
+          expectBoolean(
+            errors,
+            `${base}.caseStudiesPage.hideFromGrid`,
+            item.caseStudiesPage.hideFromGrid
+          );
+        }
+
         if (item.caseStudiesPage.testimonialLogo !== undefined) {
           if (
             expectObject(

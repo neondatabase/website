@@ -22,11 +22,11 @@ cover:
 isFeatured: true
 seo:
   title: LLMs belong in your backend - Neon
-  description: AI Gateway brings Databricks-scale inference to your Neon branch
+  description: 'Neon AI Gateway lets you call frontier and open-weight LLMs with one Neon credential, billed through Neon with no markup and a gateway host per branch.'
   keywords: []
   noindex: false
   ogTitle: LLMs belong in your backend - Neon
-  ogDescription: AI Gateway brings Databricks-scale inference to your Neon branch
+  ogDescription: 'Neon AI Gateway lets you call frontier and open-weight LLMs with one Neon credential, billed through Neon with no markup and a gateway host per branch.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/llms-belong-in-your-backend/cover.jpg
 ---

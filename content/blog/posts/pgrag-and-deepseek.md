@@ -18,12 +18,10 @@ authors:
   - george-mackerron
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/cover.png'
-  alt: null
+  alt: 'Illustration of a DeepSeek box with Upload your data flowing in from above and Ask questions from below'
 isFeatured: false
 seo:
-  title: >-
-    Build an end-to-end RAG pipeline entirely in psql using pgrag and DeepSeek -
-    Neon
+  title: End-to-end RAG pipeline in psql using pgrag and DeepSeek
   description: >-
     We've built an open-source Postgres extension (pgrag) offering PDF-to-text,
     local embedding generation, AI API requests, and more.
@@ -38,7 +36,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/cover.png'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/screenshot-2025-01-29-at-113548percente2percent80percentafam-1024x573-a1211222.png)
+![Illustration of a RAG flow: Upload your data and Ask questions both feed into a DeepSeek model](https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/screenshot-2025-01-29-at-113548percente2percent80percentafam-1024x573-a1211222.png)
 
 Retrieval-Augmented Generation (RAG) works by taking a user’s question, searching for information relevant to that question, and then including the retrieved information alongside the question in a prompt to an AI chat model:
 
@@ -52,7 +50,7 @@ It’s a simple enough idea, but it does have a few moving parts. So we created 
 
 ## What a RAG pipeline looks like
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/diagram-1-10-bd31c0da.svg)
+![Diagram: RAG pipeline steps, from splitting documents into chunks and embeddings to re-ranking matches and prompting an LLM for an answer](https://cdn.neonapi.io/public/images/pages/blog/pgrag-and-deepseek/diagram-1-10-bd31c0da.svg)
 
 As illustrated in this diagram, there are two main stages of a RAG pipeline.
 
@@ -139,7 +137,7 @@ One thing you may have noticed is that the local embedding and reranking models 
 Let’s see how to glue these functions together to create a full RAG pipeline in psql.
 
 <Admonition type="tip" title="Note">
-If you’re running this on [Neon](https://neon.tech/home), you may need to set the compute size for the relevant branch to 2GB RAM or more in order to use the local embedding and reranking models together.
+If you’re running this on [Neon](https://neon.com/), you may need to set the compute size for the relevant branch to 2GB RAM or more in order to use the local embedding and reranking models together.
 </Admonition>
 
 The documents we’ll use here are the presenters’ slides from [PGConf EU 2023](https://2023.pgconf.eu/). If you plan to follow along, you can get these PDFs using the following `wget` command:

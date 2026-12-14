@@ -21,11 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: Postgres 19 is late, and it's AI's fault - Neon
-  description: LLMs are finding bugs faster than committers can fix them
+  description: 'Why Postgres 19 will likely slip to November: LLM-found bugs pushed back-patched commits up over 60%, and three major features were reverted late in beta.'
   keywords: []
   noindex: false
   ogTitle: Postgres 19 is late, and it's AI's fault - Neon
-  ogDescription: LLMs are finding bugs faster than committers can fix them
+  ogDescription: 'Why Postgres 19 will likely slip to November: LLM-found bugs pushed back-patched commits up over 60%, and three major features were reverted late in beta.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-19-is-late-and-its-ais-fault/cover.jpg
 ---

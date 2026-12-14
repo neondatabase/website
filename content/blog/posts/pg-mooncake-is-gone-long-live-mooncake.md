@@ -18,11 +18,11 @@ cover:
 isFeatured: false
 seo:
   title: 'pg_mooncake is gone, long live mooncake - Neon'
-  description: 'And the case for the LTAP dream'
+  description: 'Why pg_mooncake and pg_duckdb are deprecated on Neon, what CDC replication taught the Mooncake team, and how LTAP runs analytics on Postgres with no lag.'
   keywords: []
   noindex: false
   ogTitle: 'pg_mooncake is gone, long live mooncake - Neon'
-  ogDescription: 'And the case for the LTAP dream'
+  ogDescription: 'Why pg_mooncake and pg_duckdb are deprecated on Neon, what CDC replication taught the Mooncake team, and how LTAP runs analytics on Postgres with no lag.'
   image: https://cdn.neonapi.io/public/images/pages/blog/pg-mooncake-is-gone-long-live-mooncake/social.png
 ---
 
