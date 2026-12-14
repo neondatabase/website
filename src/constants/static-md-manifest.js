@@ -108,6 +108,7 @@ export const STATIC_MD_PATHS = [
   '/prompts/lakebase-search-landing.md',
   '/prompts/laravel-prompt.md',
   '/prompts/llm-proxy-neon-functions-prompt.md',
+  '/prompts/local-models-to-neon-ai-gateway-prompt.md',
   '/prompts/mastra-upstash-box-neon-prompt.md',
   '/prompts/mcp-server-on-neon-functions-prompt.md',
   '/prompts/medusajs-prompt.md',
