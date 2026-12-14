@@ -171,12 +171,13 @@ const ProvisionResult = ({ result, onReset }) => {
     granted.has('data_api') ? 'the Data API' : null,
     granted.has('realtime') ? 'Realtime' : null,
   ].filter(Boolean);
+  const stayEnabledList = capabilityListFormatter.format(stayEnabled);
   const stayEnabledSentence =
     stayEnabled.length === 0
       ? ''
-      : stayEnabled.length === 1
-        ? ` ${stayEnabled[0][0].toUpperCase()}${stayEnabled[0].slice(1)} stays enabled.`
-        : ` ${capabilityListFormatter.format(stayEnabled)} stay enabled.`;
+      : ` ${stayEnabledList[0].toUpperCase()}${stayEnabledList.slice(1)} ${
+          stayEnabled.length === 1 ? 'stays' : 'stay'
+        } enabled.`;
   const hasRealtime = granted.has('realtime');
 
   useEffect(() => {

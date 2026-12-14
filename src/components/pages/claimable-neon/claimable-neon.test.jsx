@@ -229,6 +229,20 @@ describe('Claimable Neon provisioning form', () => {
     expect(await screen.findByRole('tooltip')).toHaveTextContent('The Data API stays enabled.');
   });
 
+  it('capitalizes the stay-enabled list when it starts with the Data API', async () => {
+    resolveRequest(createResult(['data-api', 'realtime']));
+    render(<Provisioner />);
+    submit();
+    await screen.findByText('Project ready');
+    await waitFor(() => {
+      fireEvent.click(screen.getByRole('button', { name: 'More info.' }));
+      expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    });
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'The Data API and Realtime stay enabled.'
+    );
+  });
+
   it('shows Realtime credentials and says the claim rotates the Realtime secret', async () => {
     const result = createResult(['data-api', 'auth', 'realtime']);
     resolveRequest(result);
