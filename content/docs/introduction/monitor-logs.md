@@ -8,7 +8,7 @@ summary: >-
   name, search log bodies, poll for new lines with Go live, and download the
   current view as a .log file.
 enableTableOfContents: true
-updatedOn: '2026-12-14T15:25:09.399Z'
+updatedOn: '2026-12-14T17:00:16.111Z'
 ---
 
 The Monitoring page shows service logs in tabs: **Functions**, **Storage**, **Realtime**, **Auth**, and **AI Gateway**. Each tab is a log viewer for that service on the current branch; there is no combined, all-services view. The tabs share the same controls, described below, except that the **AI Gateway** tab has no service name field. The **Realtime** tab appears only on branches where [Realtime](/docs/realtime/overview) is available. The **Auth** tab shows [Managed Better Auth](/docs/auth/overview) events, such as sign-ups and sign-ins. The **AI Gateway** tab shows one line per [AI Gateway](/docs/ai-gateway/overview) request with a valid credential. AI Gateway logs are rolling out, so the tab appears only for projects where AI Gateway logs are enabled.
@@ -32,7 +32,7 @@ You can also jump straight to a service's tab without visiting Monitoring first:
 
 Both land you on the matching tab.
 
-Each row shows a timestamp, a level, and the log message. On every tab except **AI Gateway**, expand a row to see its full context: `timestamp`, `severity`, `entity_type`, `scope_name`, and `service_name`. `entity_type` identifies the kind of service a line came from (`function` or `storage`); `service_name` identifies the specific one (`neon-function/<slug>` or `neon-storage/<bucket>`). Managed Better Auth lines use the service name `neon-auth`, with scope names such as `neon.auth.sign_in` and `neon.auth.sign_up`. AI Gateway lines use the service name `neon-ai-gateway`, with scope names such as `neon.ai_gateway.chat_completions`. AI Gateway rows show only the log line.
+Each row shows a timestamp, a level, the entity type, the scope name, and the log message. Expand a row to see its full context: `timestamp`, `severity`, `entity_type`, `scope_name`, and `service_name`. `entity_type` identifies the kind of service a line came from (`function` or `storage`); `service_name` identifies the specific one (`neon-function/<slug>` or `neon-storage/<bucket>`). Managed Better Auth lines use the service name `neon-auth`, with scope names such as `neon.auth.sign_in` and `neon.auth.sign_up`. AI Gateway lines use the service name `neon-ai-gateway`, with scope names such as `neon.ai_gateway.chat_completions`.
 
 For what these fields mean for a given service, and how each service maps its own output onto the shared level set, see [Function logs](/docs/compute/functions/logs), [Object Storage logs](/docs/storage/logs), [AI Gateway logs](/docs/ai-gateway/logs), or [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
 
