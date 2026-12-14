@@ -8,7 +8,7 @@ summary: >-
   name, search log bodies, poll for new lines with Go live, and download the
   current view as a .log file.
 enableTableOfContents: true
-updatedOn: '2026-12-10T18:03:55.265Z'
+updatedOn: '2026-12-14T15:25:09.399Z'
 ---
 
 The Monitoring page shows service logs in tabs: **Functions**, **Storage**, **Realtime**, **Auth**, and **AI Gateway**. Each tab is a log viewer for that service on the current branch; there is no combined, all-services view. The tabs share the same controls, described below, except that the **AI Gateway** tab has no service name field. The **Realtime** tab appears only on branches where [Realtime](/docs/realtime/overview) is available. The **Auth** tab shows [Managed Better Auth](/docs/auth/overview) events, such as sign-ups and sign-ins. The **AI Gateway** tab shows one line per [AI Gateway](/docs/ai-gateway/overview) request with a valid credential. AI Gateway logs are rolling out, so the tab appears only for projects where AI Gateway logs are enabled.

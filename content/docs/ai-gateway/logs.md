@@ -8,7 +8,7 @@ summary: >-
   in the Neon Console, or with neon logs query --source ai_gateway. Levels come
   from the HTTP status, and requests the client closes early log at ERROR.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:32:24.554Z'
+updatedOn: '2026-12-14T15:25:09.399Z'
 ---
 
 <Admonition type="note" title="Rolling out">
