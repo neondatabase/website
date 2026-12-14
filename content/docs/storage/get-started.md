@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/quickstart
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-14T12:42:23.517Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -55,6 +55,8 @@ neon deploy          # provisions buckets and writes AWS_* vars to .env (or .env
 After deploy, your env file (`.env` if you have one, otherwise `.env.local`) contains `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Skip to [Configure your client](#configure-your-client) below.
 
 <Admonition type="note" title="Using AWS services in the same app?">
+If your env file already has `AWS_ACCESS_KEY_ID` or `AWS_SECRET_ACCESS_KEY` from another provider, `neon deploy` keeps them. It writes none of the Neon storage variables and prints a **Not pulled** line instead. To replace them with the Neon values, run `neon env pull -s object-storage`.
+
 These are the standard AWS variable names, so every AWS SDK client in the app reads them, not only your storage client. If the app also calls AWS itself (for example, Amazon SES or your own S3 buckets), those calls would sign with your Neon credential. In that case, store the Neon values under your own names and pass them to the storage client explicitly: the Files SDK `neon()` adapter accepts `endpoint`, `region`, `accessKeyId`, and `secretAccessKey`.
 </Admonition>
 
