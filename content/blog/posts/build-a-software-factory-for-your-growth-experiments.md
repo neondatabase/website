@@ -14,8 +14,8 @@ categories:
 authors:
   - rodney-sherwin-shibu
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/cover.jpg
+  alt: Build a software factory for your growth experiments
 isFeatured: false
 seo:
   title: Build a software factory for your growth experiments - Neon
@@ -28,7 +28,7 @@ seo:
   ogDescription: >-
     Every week, agents check the Neon console's funnels, propose growth
     experiments, and turn the ones we pick into flag-gated A/B tests
-  image: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/social.jpg
 ---
 
 With agents and factories speeding up how fast new features ship, growth work has to keep up. We mean the kind of product tasks that look at your funnels and refine them: finding where users drop off, trying a change and measuring whether it helped. More changes mean more paths to track and more experiments to run to keep user journeys lean and optimized.
