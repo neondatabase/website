@@ -14,7 +14,7 @@ seo:
   description: >-
     Build full-stack apps with Claude Code, Cursor, or Codex. Postgres, auth,
     file storage, functions, and AI models in one neon.ts file. Free plan.
-updatedOn: '2026-12-14T16:12:50.000Z'
+updatedOn: '2026-12-12T14:47:00.000Z'
 image: '/images/social-previews/use-cases/full-stack-apps.jpg'
 ---
 
@@ -281,16 +281,14 @@ The [Data API](/docs/data-api/overview) exposes each branch as a PostgREST-compa
 
 ## See it in action: teams shipping on Neon
 
-| Customer                                                                                        | Result                                                                                                                                             | Neon products                         |
-| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| [Magic Circle](/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon)            | Scaled to millions of games on an infrastructure bill below $500, shipping new games in under a week with a branch per pull request                | Lakebase Postgres, branching          |
-| [CommSync](/blog/commsync-runs-text-vector-and-hybrid-search-on-postgres-with-lakebase-search)  | Inbox search dropped from about 19.5 seconds to about 18.6 ms by moving it into Postgres                                                           | Lakebase Postgres, Lakebase Search    |
-| [Axess Intelligence](/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api) | Replaced hundreds of lines of CRUD code with the Data API, with its own Data API URL on every branch                                               | Data API, branching                   |
-| [Neptune](/blog/neptune-built-a-fast-serverless-backend-with-neon-and-vercel)                   | Moved from Google Cloud SQL in about an hour, and runs a branch per Git feature branch on Vercel                                                   | Lakebase Postgres, Vercel integration |
-| [Procore](https://www.databricks.com/customers/procore/lakebase)                                | Runs Compass, an internal customer health app, with 3 to 4 ms point lookups at 100M records on the smallest tier                                   | Lakebase Postgres on Databricks       |
-| [PRADA Group](https://www.databricks.com/customers/pradagroup/lakebase)                         | Serves real-time KPIs to stores, e-commerce, dashboards, and agents about 130x faster (about 2 s to 15 ms), at about 50% lower infrastructure cost | Lakebase Postgres on Databricks       |
+| Customer                                                                                        | Result                                                                                                                              | Neon products                         |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| [Magic Circle](/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon)            | Scaled to millions of games on an infrastructure bill below $500, shipping new games in under a week with a branch per pull request | Lakebase Postgres, branching          |
+| [CommSync](/blog/commsync-runs-text-vector-and-hybrid-search-on-postgres-with-lakebase-search)  | Inbox search dropped from about 19.5 seconds to about 18.6 ms by moving it into Postgres                                            | Lakebase Postgres, Lakebase Search    |
+| [Axess Intelligence](/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api) | Replaced hundreds of lines of CRUD code with the Data API, with its own Data API URL on every branch                                | Data API, branching                   |
+| [Neptune](/blog/neptune-built-a-fast-serverless-backend-with-neon-and-vercel)                   | Moved from Google Cloud SQL in about an hour, and runs a branch per Git feature branch on Vercel                                    | Lakebase Postgres, Vercel integration |
 
-More teams building this way are in [case studies](/case-studies). Lakebase Postgres runs on both Neon and Databricks. Rows marked "on Databricks" come from [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
+More teams building this way are in [case studies](/case-studies).
 
 ## A Free plan with room to build
 
