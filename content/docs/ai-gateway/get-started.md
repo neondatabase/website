@@ -70,7 +70,7 @@ This is different from your database connection string.
 
 ## Install dependencies
 
-The quickstart uses the OpenAI SDK because the chat completions endpoint is OpenAI-compatible. It works with any model in the catalog, including GPT and Gemini.
+The quickstart uses the OpenAI SDK because the chat completions endpoint is OpenAI-compatible. It works with most models in the catalog; a few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, use the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint.
 
 <CodeTabs labels={["npm", "yarn", "pnpm", "pip"]}>
 
