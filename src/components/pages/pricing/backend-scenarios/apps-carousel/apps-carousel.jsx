@@ -11,7 +11,7 @@ import AppCard from '../app-card';
 const AUTOPLAY_MS = 7000;
 
 const controlClassName =
-  'flex size-9 items-center justify-center border border-gray-new-30 text-white transition-colors hover:border-gray-new-50 hover:bg-gray-new-10 focus-visible:border-white focus-visible:outline-hidden';
+  'flex size-9 items-center justify-center border border-gray-new-30 text-white transition-colors hover:border-gray-new-50 hover:bg-gray-new-10';
 
 // Fades only the edges that have more content behind them. The chips stay in
 // the DOM; the mask is purely visual.
@@ -192,7 +192,7 @@ const AppsCarousel = ({ scenarios }) => {
     >
       <ul
         ref={chipsRef}
-        className="relative no-scrollbars flex gap-1.5 overflow-x-auto [--fade:32px] md:-mx-5 md:px-5"
+        className="relative -m-1 no-scrollbars flex gap-1.5 overflow-x-auto p-1 [--fade:32px] md:-mx-5 md:px-5"
         style={{ maskImage: edgeMask(!chips.atStart, !chips.atEnd) }}
         aria-label="Choose an example app"
       >
@@ -201,10 +201,10 @@ const AppsCarousel = ({ scenarios }) => {
             <button
               type="button"
               className={cn(
-                'h-9 border px-3 text-[14px] leading-none tracking-extra-tight whitespace-nowrap transition-colors focus-visible:outline-hidden',
+                'h-9 border px-3 text-[14px] leading-none tracking-extra-tight whitespace-nowrap transition-colors',
                 index === active
                   ? 'border-white bg-white text-black'
-                  : 'border-gray-new-20 text-gray-new-70 hover:border-gray-new-50 hover:text-white focus-visible:border-white focus-visible:text-white'
+                  : 'border-gray-new-20 text-gray-new-70 hover:border-gray-new-50 hover:text-white focus-visible:text-white'
               )}
               aria-current={index === active}
               onClick={() => goTo(index)}
@@ -217,7 +217,7 @@ const AppsCarousel = ({ scenarios }) => {
 
       <div
         ref={trackRef}
-        className="mt-5 no-scrollbars flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth"
+        className="mt-5 no-scrollbars flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38A57D]"
       >
         {scenarios.map((scenario, index) => (
           <div
