@@ -68,17 +68,24 @@ const BackendScenarios = () => (
         What a full backend costs on Neon
       </h2>
       <p className="mt-4 max-w-[760px] text-lg leading-normal -tracking-wide text-gray-new-60">
-        Our pricing is usage-based, with no minimums or add-ons. We&apos;ve modeled five example
-        apps to give you an idea of typical ranges among our customers.
+        Neon charges for usage, with no monthly minimum or per-project fee. These five estimates
+        cover Postgres, Auth, Object Storage, Functions, and egress.
       </p>
 
       <AppsCarousel scenarios={scenarios} />
 
-      <h3 className="mt-16 text-2xl leading-tight font-normal tracking-tighter text-white">
+      <h3
+        id="monthly-cost-breakdown"
+        className="mt-16 text-2xl leading-tight font-normal tracking-tighter text-white"
+      >
         Monthly cost breakdown
       </h3>
       <div className="mt-6 no-scrollbars overflow-x-auto lg:-mr-8 lg:pr-8 md:-mr-5 md:pr-5">
-        <table className="w-full min-w-[880px] border-separate border-spacing-0 text-left text-[15px] leading-snug tracking-extra-tight tabular-nums">
+        <table
+          aria-labelledby="monthly-cost-breakdown"
+          aria-describedby="monthly-cost-basis"
+          className="w-full min-w-[880px] border-separate border-spacing-0 text-left text-[15px] leading-snug tracking-extra-tight tabular-nums"
+        >
           <thead>
             <tr className="align-bottom [&>*]:border-b [&>*]:border-gray-new-30">
               <th
@@ -157,11 +164,11 @@ const BackendScenarios = () => (
       <div className="mt-4 flex flex-col gap-1.5 text-sm text-gray-new-60">
         <p>
           * Pick Scale if you need compliance (SOC 2, HIPAA), security features like IP Allow and
-          Private Networking, an uptime SLA, or longer restore windows. Launch covers everything
-          else.
+          Private Networking, an uptime SLA, or longer restore windows.
         </p>
-        <p>
-          Line items show Launch rates (Scale for the high-traffic platform).{' '}
+        <p id="monthly-cost-basis">
+          Line items use Launch rates except for the high-traffic platform (Scale). Totals are
+          rounded to the nearest dollar.{' '}
           <a
             className="text-white underline decoration-white/40 decoration-dashed underline-offset-4 transition-colors hover:decoration-white"
             href="#workload-cost-estimates"

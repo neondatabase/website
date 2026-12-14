@@ -130,9 +130,9 @@ export default {
     robotsNoindex: 'noindex',
   },
   pricing: {
-    title: 'Neon Pricing: Free Plan With 100 Projects, Typical Spend $16/Month',
+    title: 'Neon Pricing: 100 Free Projects and Monthly Backend Cost Examples',
     description:
-      "Neon's Free plan is $0 with no credit card: 100 projects, each with 100 CU-hours, 1 GB of storage, and 5 GB of egress. Paid plans are usage-based with no monthly minimum and no per-project fee; a full backend typically costs about $16/month for a side project on Launch and $932/month for a production SaaS on Scale.",
+      'Neon has no monthly minimum or per-project fee. Example backend costs: $16/month for a side project on Launch. A SaaS with 250,000 monthly active users costs about $577/month on Launch or $932/month on Scale.',
     imagePath: '/images/social-previews/pricing.jpg',
     pathname: LINKS.pricing,
   },

@@ -4,25 +4,26 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import scenarios from 'components/pages/pricing/backend-scenarios/data/scenarios';
+import formatUsd from 'components/pages/pricing/backend-scenarios/format-usd';
 import SEO_DATA from 'constants/seo-data';
 
 import { LAUNCH_RESOURCE_SIZES, SCALE_RESOURCE_SIZES } from './resource-size-select';
 
 const pricingMd = readFileSync(join(process.cwd(), 'public', 'pricing.md'), 'utf8');
 
-const formatUsd = (value) => `$${value.toLocaleString('en-US')}`;
-
 const LAUNCH_DEFAULT = LAUNCH_RESOURCE_SIZES.find(({ id }) => id === 'small');
 const SCALE_DEFAULT = SCALE_RESOURCE_SIZES.find(({ id }) => id === 'xlarge');
 
-describe('typical spend quoted outside the hero', () => {
-  const launch = formatUsd(LAUNCH_DEFAULT.total);
-  const scale = formatUsd(SCALE_DEFAULT.total);
-
-  it('matches the hero defaults in the pricing page title and description', () => {
-    expect(SEO_DATA.pricing.title).toContain(`${launch}/Month`);
-    expect(SEO_DATA.pricing.description).toMatch(new RegExp(`\\${launch}/month[^;]*on Launch`));
-    expect(SEO_DATA.pricing.description).toMatch(new RegExp(`\\${scale}/month[^;]*on Scale`));
+describe('backend estimates quoted outside the hero', () => {
+  it('distinguishes example prices from plan fees and quotes both production options', () => {
+    const productionLaunch = LAUNCH_RESOURCE_SIZES.find(({ id }) => id === SCALE_DEFAULT.id);
+    expect(SEO_DATA.pricing.title).not.toContain('$');
+    expect(SEO_DATA.pricing.description).toContain(
+      `${formatUsd(LAUNCH_DEFAULT.total)}/month for a side project on Launch`
+    );
+    expect(SEO_DATA.pricing.description).toContain(
+      `${formatUsd(productionLaunch.total)}/month on Launch or ${formatUsd(SCALE_DEFAULT.total)}/month on Scale`
+    );
   });
 
   it('matches the example apps in the pricing.md summary table', () => {

@@ -84,7 +84,7 @@ const Plans = () => {
                 : null;
             const tooltipText =
               selectedResource &&
-              `Full backend: Postgres (${selectedResource.cu.toLocaleString('en-US')} CU-hours, ${selectedResource.storage} GB),<br/> Auth, Object Storage, and Functions.`;
+              `Full backend: Postgres (${selectedResource.cu.toLocaleString('en-US')} CU-hours, ${selectedResource.storage} GB),<br/> Auth, Object Storage, Functions, and egress.`;
 
             return (
               <li
@@ -113,7 +113,7 @@ const Plans = () => {
                         <div className="flex min-h-7 items-center gap-1.5">
                           <div className="leading-snug">
                             <span className="text-[15px] -tracking-wide text-gray-new-60">
-                              Typical spend:
+                              Estimated cost:
                             </span>{' '}
                             <span className="text-xl -tracking-wide text-white">
                               ${displayPrice}

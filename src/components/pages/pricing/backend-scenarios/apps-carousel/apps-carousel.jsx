@@ -97,7 +97,7 @@ const AppsCarousel = ({ scenarios }) => {
     setActive(targetIndex);
     trackElement.scrollTo({
       left: slides[targetIndex].offsetLeft - trackElement.offsetLeft,
-      behavior: 'smooth',
+      behavior: 'auto',
     });
   }, []);
 
@@ -217,7 +217,7 @@ const AppsCarousel = ({ scenarios }) => {
 
       <div
         ref={trackRef}
-        className="mt-5 no-scrollbars flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38A57D]"
+        className="mt-5 no-scrollbars flex snap-x snap-mandatory gap-4 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38A57D] motion-safe:scroll-smooth"
       >
         {scenarios.map((scenario, index) => (
           <div
@@ -234,11 +234,11 @@ const AppsCarousel = ({ scenarios }) => {
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4" aria-hidden>
+        <div className="flex min-w-0 items-center gap-4" aria-hidden>
           <span className="font-sans text-[13px] leading-none tracking-extra-tight whitespace-nowrap text-gray-new-60 tabular-nums">
             {String(active + 1).padStart(2, '0')} / {String(scenarios.length).padStart(2, '0')}
           </span>
-          <div className="flex gap-1">
+          <div className="flex min-w-0 gap-1">
             {scenarios.map(({ id }, index) => (
               <span key={id} className="relative h-0.5 w-10 overflow-hidden bg-gray-new-20 sm:w-6">
                 {index === active && (
@@ -253,6 +253,21 @@ const AppsCarousel = ({ scenarios }) => {
           </div>
         </div>
         <div className="flex shrink-0 gap-2">
+          {!reduceMotion && (
+            <button
+              type="button"
+              className={controlClassName}
+              aria-label={isStopped ? 'Resume slideshow' : 'Pause slideshow'}
+              onClick={() => {
+                setIsStopped(!isStopped);
+                if (isStopped) setIsPaused(false);
+              }}
+            >
+              <svg aria-hidden="true" className="size-4" viewBox="0 0 16 16" fill="currentColor">
+                <path d={isStopped ? 'M4 2v12l10-6z' : 'M3 2h3v12H3zM10 2h3v12h-3z'} />
+              </svg>
+            </button>
+          )}
           <ArrowButton direction="prev" onClick={() => goTo(active - 1)} />
           <ArrowButton direction="next" onClick={() => goTo(active + 1)} />
         </div>

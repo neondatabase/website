@@ -17,7 +17,7 @@ const Price = ({ label, total, isAccent }) => (
     >
       {formatUsd(total)}
     </span>
-    /mo
+    /mo{' '}
   </p>
 );
 
@@ -46,12 +46,12 @@ const AppCard = ({
     id={id}
   >
     <div className="col-start-1 row-start-1 px-7 pt-6 lg:px-6 lg:pt-6 md:px-5 md:pt-5">
-      <span className={cn(labelClassName, 'block')}>{load}</span>
+      <span className={cn(labelClassName, 'block')}>{load}</span>{' '}
       <h3 className="mt-3 text-[32px] leading-[1.125] font-normal tracking-tighter text-white lg:text-[28px] md:text-[26px]">
-        {name}
+        {name}{' '}
       </h3>
       <p className="mt-2.5 max-w-[480px] text-lg leading-snug tracking-extra-tight text-gray-new-80 lg:text-[17px] md:text-base">
-        {description}
+        {description}{' '}
       </p>
     </div>
 
@@ -61,8 +61,8 @@ const AppCard = ({
         {scale && <Price label="Scale" total={scale.total} />}
       </div>
       <dl className="mt-auto border-t border-dashed border-gray-new-20 pt-4 text-[15px] leading-normal tracking-extra-tight lg:mt-5">
-        <dt className={labelClassName}>Neon setup</dt>
-        <dd className="mt-1.5 text-white">{architecture}</dd>
+        <dt className={labelClassName}>Neon setup</dt>{' '}
+        <dd className="mt-1.5 text-white">{architecture} </dd>
       </dl>
     </div>
 
@@ -72,8 +72,8 @@ const AppCard = ({
           key={label}
           className="grid grid-cols-[112px_minmax(0,1fr)] gap-x-6 border-t border-dashed border-gray-new-20 py-2.5 last:pb-0 lg:first:border-t-0 lg:first:pt-0 md:grid-cols-[84px_minmax(0,1fr)] md:gap-x-3"
         >
-          <dt className={cn(labelClassName, 'pt-1.5')}>{label}</dt>
-          <dd className="text-white">{value}</dd>
+          <dt className={cn(labelClassName, 'pt-1.5')}>{label}</dt>{' '}
+          <dd className="text-white">{value} </dd>
         </div>
       ))}
     </dl>
