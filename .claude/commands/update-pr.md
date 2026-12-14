@@ -1,5 +1,5 @@
 ---
-description: 'Draft or update a PR title and description from changed files and commits. Run /add-preview-links separately to add Vercel preview links.'
+description: 'Draft or update a PR title and description from changed files and commits.'
 ---
 
 # Update PR
@@ -48,6 +48,8 @@ If a title already exists and is good, keep it. Suggest a replacement only if it
 
 ### 4. Draft the description
 
+Write the title and description in the house voice from the canonical style guide (`content/docs/community/style-guide.md`): plain, direct, sentence case, no em dashes.
+
 Include these sections as applicable:
 
 ```
@@ -84,6 +86,4 @@ Call `mcp__github__github_write_api_call` with endpoint `pull_requests.update` t
 
 ### 7. Confirm and suggest next step
 
-Print the PR URL and add:
-
-> "Run `/add-preview-links <PR URL>` to add Vercel preview links for the changed pages."
+Print the PR URL.

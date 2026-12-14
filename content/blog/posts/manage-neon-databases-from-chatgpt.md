@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/manage-neon-databases-from-chatgpt/cover.png
-  alt: null
+  alt: 'Neon MCP Client Authorization Request dialog for ChatGPT with Cancel and Approve buttons'
 isFeatured: false
 seo:
   title: Manage Neon Databases from ChatGPT - Neon

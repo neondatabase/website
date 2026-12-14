@@ -579,10 +579,10 @@ RETURNING *;
 
 1.  **Review application queries:** Identify the key queries in your application that interact with FaunaDB.
 2.  **Translate FQL to SQL (focus on key queries):** Translate these queries into SQL, using the patterns shown in the examples above.
-3.  **Test SQL queries:** Test your translated SQL queries against your Lakebase Postgres database to ensure they function correctly, return the expected data, and are performant. You might need to use [`EXPLAIN ANALYZE`](/postgresql/postgresql-tutorial/postgresql-explain) in Postgres to analyze query performance and optimize indexes if needed.
+3.  **Test SQL queries:** Test your translated SQL queries against your Lakebase Postgres database to ensure they function correctly, return the expected data, and are performant. You might need to use [`EXPLAIN ANALYZE`](/postgresql/tutorial/explain) in Postgres to analyze query performance and optimize indexes if needed.
 
 <Admonition type="note" title="Recommendation for complex queries">
-Your application may have many queries that insert and retrieve unstructured data, and translating all of them takes time. Start with the queries most critical to your application's core functionality and performance. For deeply nested unstructured data, consider the [JSONB data type in Postgres](/postgresql/postgresql-tutorial/postgresql-json).
+Your application may have many queries that insert and retrieve unstructured data, and translating all of them takes time. Start with the queries most critical to your application's core functionality and performance. For deeply nested unstructured data, consider the [JSONB data type in Postgres](/postgresql/tutorial/json).
 </Admonition>
 
 ## Resources

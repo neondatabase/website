@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/database-per-user
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 Neon's serverless, API-first design suits database-per-user applications, where each user or customer has their own Postgres database. Neon fits architectures that need strong database isolation, with the equivalent of instance-level isolation.
@@ -85,7 +85,7 @@ We recommend setting up one project per user, rather than, for example, using a 
   Each Neon project can be deployed in a specific region, making it easy to host customer data closer to their location.
 
 - **Per-customer PITR**  
-  Setting up a project per customer allows you to run [PITR on individual customers](/docs/guides/branch-restore) instantly, without risking disruption to your entire fleet.
+  Setting up a project per customer allows you to run [PITR on individual customers](/docs/postgres/backup-restore/branch-restore) instantly, without risking disruption to your entire fleet.
 
 ## Managing many projects
 
@@ -98,7 +98,7 @@ As you scale, following a project-per-user design means eventually managing thou
   New Neon projects are ready within a few seconds. You can set things up to create new projects instantly when new customers join, without the need to manually pre-provision instances.
 
 - **You only pay for active projects**  
-  Empty projects are virtually free thanks to Neon's [scale-to-zero](/docs/guides/auto-suspend-guide) feature. If, on a given day, you have a few hundred projects that were only active for a few minutes, that's fine; your bill won't suffer.
+  Empty projects are virtually free thanks to Neon's [scale-to-zero](/docs/guides/scale-to-zero-guide) feature. If, on a given day, you have a few hundred projects that were only active for a few minutes, that's fine; your bill won't suffer.
 
 - **Subscription plans**  
   The [Launch plan](/docs/introduction/plans) includes 100 projects, and the Scale plan includes 1,000.
@@ -107,7 +107,7 @@ As you scale, following a project-per-user design means eventually managing thou
 
 In Neon, [database branching](/docs/introduction/branching) lets you create fast, isolated copies of your data for development and testing. You can use child branches as ephemeral environments that mirror your main testing database but operate independently. Child branches share storage with their parent until data diverges, which keeps non-prod costs down. This reduces the work of managing multiple test databases.
 
-To handle [dev/test](/use-cases/dev-test) in a project-per-user design, consider creating a dedicated Neon project as your non-prod environment. This Neon project can serve as a substitute for the numerous non-prod instances you might maintain in RDS.
+To handle [dev/test](/use-cases/branching-workflows) in a project-per-user design, consider creating a dedicated Neon project as your non-prod environment. This Neon project can serve as a substitute for the numerous non-prod instances you might maintain in RDS.
 
 The methodology:
 

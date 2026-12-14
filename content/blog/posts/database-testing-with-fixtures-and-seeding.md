@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-testing-with-fixtures-and-seeding/cover.jpg
-  alt: null
+  alt: 'Test Report card with three checked items and Status: Approved, beside a database with a check mark'
 isFeatured: false
 seo:
   title: Database testing with fixtures and seeding - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/database-testing-with-fixtures-and-seeding/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-testing-with-fixtures-and-seeding/neon-database-testing-1-1024x576-40cc951e.jpg)
+![Test Report card marked Status: Approved next to a database stack with a green check mark](https://cdn.neonapi.io/public/images/pages/blog/database-testing-with-fixtures-and-seeding/neon-database-testing-1-1024x576-40cc951e.jpg)
 
 To test a new database, you need data, and not just any data. You need consistent, reliable data that behaves the same way every time you run your tests. Otherwise, how can you trust that your database and code is working correctly? This is where the twin concepts of seeding and fixtures come into play, each serving a role in populating your database for different purposes. One provides the foundation your application needs to function; the other sets up specific scenarios for your tests to validate.
 
@@ -238,7 +238,7 @@ Use static seeds for core data your application needs to function and dynamic se
 
 Here’s a fixture:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-testing-with-fixtures-and-seeding/ad4nxftstzgkqc7fycr6wcfwflscstw1cilnstghxzseraop3sdmjekfjvlpve8oe1rpdxufeekqktxskzd6hxbcl0rlssvlpbtiyz3vsktwu9zbkx7ghs-o1xadczzjj9uwffgezhcmlqqqza8osiayke4u-c5b9b7a5.jpg)
+![Instron 4486 testing machine bending a beam, with red arrows labeling the supports as Fixtures](https://cdn.neonapi.io/public/images/pages/blog/database-testing-with-fixtures-and-seeding/ad4nxftstzgkqc7fycr6wcfwflscstw1cilnstghxzseraop3sdmjekfjvlpve8oe1rpdxufeekqktxskzd6hxbcl0rlssvlpbtiyz3vsktwu9zbkx7ghs-o1xadczzjj9uwffgezhcmlqqqza8osiayke4u-c5b9b7a5.jpg)
 
 In engineering (the physical kind), fixtures securely hold a workpiece in a precise position during testing. They ” fix” them, ensuring consistency and repeatability.
 

@@ -10,7 +10,7 @@ summary: >-
   enforces existing Postgres role permissions and row-level security policies,
   and supports customization via `@graphql` comment directives.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T11:53:07.866Z'
 ---
 
 The `pg_graphql` extension adds a GraphQL API layer directly to your Postgres database. It introspects your SQL schema, tables, columns, relationships, and functions and automatically generates a corresponding GraphQL schema. This allows you to query your database using GraphQL through a single SQL function call, `graphql.resolve()`, eliminating the need for external GraphQL servers or middleware.
@@ -40,7 +40,7 @@ The `graphql.resolve()` function is the main entry point for executing GraphQL q
 **Basic signature:**
 
 ```sql
-graphql.resolve(query TEXT, variables JSONB DEFAULT '{}') RETURNS JSONB;
+graphql.resolve(query TEXT, variables JSONB DEFAULT '{}', "operationName" TEXT DEFAULT NULL, extensions JSONB DEFAULT NULL) RETURNS JSONB;
 ```
 
 ### Schema reflection
@@ -97,7 +97,9 @@ This will convert all table and column names to their GraphQL equivalents. For e
 - `published_at` column becomes `publishedAt` field
 - `published_year` column becomes `publishedYear` field
 
-It is optional to use this directive, but it is recommended for consistency and readability. The guide uses the inflected names for clarity. Learn more about Inflection in the [pg_graphql documentation](https://supabase.github.io/pg_graphql/configuration/#inflection).
+It is optional to use this directive, but it is recommended for consistency and readability. The guide uses the inflected names for clarity.
+
+On Postgres 14, the `public` schema is owned by `cloud_admin`, so this command fails with `must be owner of schema public`. On Postgres 14, skip this command and use the `snake_case` field names in the examples, for example `published_year` instead of `publishedYear`. Learn more about Inflection in the [pg_graphql documentation](https://supabase.github.io/pg_graphql/configuration/#inflection).
 </Admonition>
 
 #### Fetch all books
@@ -201,7 +203,7 @@ $$);
 ```json shouldWrap
 {
   "data": {
-    "bookCollection": { "edges": [{ "node": { "title": "1984", "published_year": 1949 } }] }
+    "bookCollection": { "edges": [{ "node": { "title": "1984", "publishedYear": 1949 } }] }
   }
 }
 ```
@@ -343,7 +345,9 @@ $$);
 
 `pg_graphql` automatically infers relationships from foreign key constraints.
 
-**Example: Authors and Books**
+**Example: Authors and novels**
+
+This example uses new `"Author"` and `"Novel"` tables, so it doesn't conflict with the `"Book"` table from the earlier examples.
 
 ```sql
 CREATE TABLE "Author" (
@@ -351,22 +355,22 @@ CREATE TABLE "Author" (
   name TEXT NOT NULL
 );
 
-CREATE TABLE "Book" (
+CREATE TABLE "Novel" (
   id SERIAL PRIMARY KEY,
   title TEXT NOT NULL,
   author_id INT REFERENCES "Author"(id) -- Foreign key
 );
 
 INSERT INTO "Author" (name) VALUES ('George Orwell');
-INSERT INTO "Book" (title, author_id) VALUES ('1984', 1), ('Animal Farm', 1);
+INSERT INTO "Novel" (title, author_id) VALUES ('1984', 1), ('Animal Farm', 1);
 ```
 
-Query books and their author:
+Query novels and their author:
 
 ```sql
 SELECT graphql.resolve($$
-  query BooksWithAuthors {
-    bookCollection {
+  query NovelsWithAuthors {
+    novelCollection {
       edges {
         node {
           title
@@ -383,7 +387,7 @@ $$);
 ```json shouldWrap
 {
   "data": {
-    "bookCollection": {
+    "novelCollection": {
       "edges": [
         { "node": { "title": "1984", "author": { "name": "George Orwell" } } },
         { "node": { "title": "Animal Farm", "author": { "name": "George Orwell" } } }
@@ -393,16 +397,16 @@ $$);
 }
 ```
 
-Query authors and their books:
+Query authors and their novels:
 
 ```sql
 SELECT graphql.resolve($$
-  query AuthorsWithBooks {
+  query AuthorsWithNovels {
     authorCollection {
       edges {
         node {
           name
-          bookCollection { # Collection of related Books
+          novelCollection { # Collection of related Novels
             edges {
               node {
                 title
@@ -424,7 +428,7 @@ $$);
         {
           "node": {
             "name": "George Orwell",
-            "bookCollection": {
+            "novelCollection": {
               "edges": [{ "node": { "title": "1984" } }, { "node": { "title": "Animal Farm" } }]
             }
           }
@@ -555,7 +559,7 @@ $$);
 {
   "data": {
     "publicationCollection": {
-      "edges": [{ "node": { "headline": "1984" } }, { "node": { "headline": "Animal Farm" } }]
+      "edges": [{ "node": { "headline": "To Kill a Mockingbird" } }, { "node": { "headline": "1984" } }, { "node": { "headline": "Brave New World" } }]
     }
   }
 }
@@ -604,7 +608,7 @@ $$);
 ```
 
 ```json shouldWrap
-{ "data": { "bookCollection": { "totalCount": 2 } } }
+{ "data": { "bookCollection": { "totalCount": 3 } } }
 ```
 
 ## Views and foreign tables

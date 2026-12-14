@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/quickstart/tanstack-start
   - /docs/integrations/tanstack-start
-updatedOn: '2026-11-19T01:52:12.257Z'
+updatedOn: '2026-11-28T14:52:46.851Z'
 ---
 
 <Callout title="Realtime with TanStack">
@@ -355,6 +355,7 @@ node --env-file-if-exists=.env --env-file-if-exists=.env.local .output/server/in
 
 - Use your default branch for production. Get its connection string with `neon connection-string main --pooled` (or `production`), or from **Connect** in the Console.
 - The `--deployment nitro` scaffold builds the server to `.output`, the directory the hosting guide runs with `node`. For other hosts, such as Cloudflare, Netlify, Railway, or Vercel, follow [Hosting](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) in the TanStack docs. Run its [production checklist](https://tanstack.com/start/latest/docs/framework/react/guide/production-checklist) before you go live.
+- On Cloudflare Workers, Postgres.js can't connect directly with `channel_binding=require`: sign-in fails, and the error shows as `CONNECTION_CLOSED`. Connect through [Hyperdrive](/docs/guides/cloudflare-hyperdrive), which works with Postgres.js, or use the [Neon serverless driver](/docs/serverless/serverless-driver).
 - On Vercel, [Integrating Neon with Vercel](/docs/guides/vercel-overview) sets `DATABASE_URL` for you and can create a Neon branch for each preview deployment.
 
 <Admonition type="warning">

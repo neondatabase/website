@@ -4,7 +4,7 @@ subtitle: Build a Todo app using React, Managed Better Auth, and the Neon Data A
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-12-24T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-03T18:26:29.455Z'
 ---
 
 This guide walks you through building a Todo application using **React**, [Managed Better Auth](/docs/auth/overview), and the [Neon Data API](/docs/data-api/overview).
@@ -143,7 +143,7 @@ This guide uses Drizzle ORM to define **Row-Level Security (RLS)** policies decl
 Drizzle is used only for **managing the database** (migrations). The React application itself uses the **Neon JS SDK** to query data via the Data API.
 </Admonition>
 
-You'll use Drizzle ORM to define the schema for the `todos` table and to reference the Managed Better Auth tables. You'll also configure [Row-Level Security (RLS)](/postgresql/postgresql-administration/postgresql-row-level-security) policies so users can only access their own data.
+You'll use Drizzle ORM to define the schema for the `todos` table and to reference the Managed Better Auth tables. You'll also configure [Row-Level Security (RLS)](/postgresql/administration/row-level-security) policies so users can only access their own data.
 
 ### Create Drizzle config
 
@@ -357,7 +357,7 @@ createRoot(document.getElementById('root')!).render(
 ```
 
 <Admonition type="tip" title="Setting up OAuth providers">
-In this example, Google OAuth is enabled for social login using the shared credentials provided by Managed Better Auth. You can customize the setup by adding your own OAuth credentials in the Managed Better Auth settings. You can also configure other providers, such as GitHub and Vercel.
+In this example, Google OAuth is enabled for social login using the shared credentials provided by Managed Better Auth, which are for development only ([details](/docs/auth/guides/setup-oauth#development-mode)). Before you go live, add your own OAuth credentials in the Managed Better Auth settings. You can also configure other providers, such as GitHub and Vercel.
 
 For more details, see [Set up OAuth](/docs/auth/guides/setup-oauth).
 </Admonition>

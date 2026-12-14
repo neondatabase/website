@@ -15,7 +15,7 @@ updatedOn: '2026-07-15T00:08:00.682Z'
 </DocsList>
 
 <DocsList title="Related topics" theme="docs">
-<a href="/docs/guides/vercel-previews-integration">Neon Postgres Previews Integration</a>
+<a href="/docs/guides/neon-managed-vercel-integration">Neon Postgres Previews Integration</a>
 <a href="/docs/introduction/plans">Neon plans</a>
 </DocsList>
 </InfoBlock>
@@ -34,7 +34,7 @@ The [Vercel Marketplace](https://vercel.com/marketplace) allows you to add Neon 
 The **Neon Postgres Native Integration** is intended for Vercel users who want to add Neon Postgres to their Vercel project as a first-party native integration.
 - You cannot install this integration if you currently have Vercel Postgres installed. Please see [Transitioning from Vercel Postgres](/docs/guides/vercel-overview#transitioning-from-vercel-postgres) for details about when Vercel will transition Vercel Postgres users to Neon.
 - If you are an existing Neon user, installing the integration will add a new Neon organization named **Vercel: `<vercel_team_name>`** to your existing Neon account, assuming your Neon and Vercel accounts use the same email address.
-- If you are an existing Neon user and want create a database branch for each preview deployment in Vercel, use the [Neon Postgres Previews Integration](/docs/guides/vercel-previews-integration) instead. The native integration does not yet support automatic database branches for Vercel preview deployments.
+- If you are an existing Neon user and want create a database branch for each preview deployment in Vercel, use the [Neon Postgres Previews Integration](/docs/guides/neon-managed-vercel-integration) instead. The native integration does not yet support automatic database branches for Vercel preview deployments.
 </Admonition>
 
 ## How to install
@@ -128,7 +128,7 @@ To connect your Vercel project to your Neon database:
 
    If you enabled database branching for preview deployments, each commit to a new branch in GitHub creates a database branch in Neon.
 
-   For more about this database branching setup, refer to our detailed guide: [Vercel Native Integration Previews](/docs/guides/vercel-native-integration-previews).
+   For more about this database branching setup, refer to our detailed guide: [Vercel Native Integration Previews](/docs/guides/vercel-managed-integration).
 
 ## Changing your Database configuration
 
@@ -220,7 +220,7 @@ The environment variables listed below are set in your Vercel project by the Neo
 - `DATABASE_URL_UNPOOLED` is an direct connection string for your database, often required by schema migration tools. For more, see [Connection pooling with schema migration tools](/docs/connect/connection-pooling#connection-pooling-with-schema-migration-tools).
 - There are several variables provided for constructing your own connection settings.
 - The integration sets variables that were previously used by Vercel Postgres.
-- Managed Better Auth environment variables allow you to easily add authentication to your Vercel project. The Managed Better Auth feature automatically syncs user profiles to your Neon database, making them available in the `neon_auth.users_sync` table for querying. To try Managed Better Auth, you can quickly deploy the [Next.js template for Managed Better Auth](https://github.com/neondatabase-labs/neon-auth-nextjs-template), which is preconfigured to use these variables. Learn more in the [Managed Better Auth guide](/docs/guides/neon-auth).
+- Managed Better Auth environment variables allow you to easily add authentication to your Vercel project. The Managed Better Auth feature automatically syncs user profiles to your Neon database, making them available in the `neon_auth.users_sync` table for querying. To try Managed Better Auth, you can quickly deploy the [Next.js template for Managed Better Auth](https://github.com/neondatabase-labs/neon-auth-nextjs-template), which is preconfigured to use these variables. Learn more in the [Managed Better Auth guide](/docs/auth/migrate/from-legacy-auth).
 
 ```bash
 # Recommended for most uses
@@ -254,7 +254,7 @@ STACK_SECRET_SERVER_KEY
 
 ## Limitations
 
-- When using the Neon Postgres Native Integration, installing the [Neon Postgres Previews Integration](/docs/guides/vercel-previews-integration) on the same Vercel Project is not supported. However, the Neon Postgres Native Integration also supports database branches for preview deployments. See [Vercel Native Integration Previews](/docs/guides/vercel-native-integration-previews).
+- When using the Neon Postgres Native Integration, installing the [Neon Postgres Previews Integration](/docs/guides/neon-managed-vercel-integration) on the same Vercel Project is not supported. However, the Neon Postgres Native Integration also supports database branches for preview deployments. See [Vercel Native Integration Previews](/docs/guides/vercel-managed-integration).
 
 - To use the Neon CLI with the Neon Postgres Native Integration, you must authenticate connections from the CLI client using a Neon API key. Please see [Neon CLI — API keys](/docs/cli/install#api-key). The `neon auth` command requires an account registered through Neon rather than Vercel.
 

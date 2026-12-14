@@ -10,7 +10,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/user-permissions-preview
-updatedOn: '2026-11-18T21:57:37.000Z'
+updatedOn: '2026-11-29T23:30:57.194Z'
 ---
 
 In Neon, access works in two layers. Your **organization role** sets a baseline level of access across every project in the org, and **per-project permissions** grant additional access on individual projects. This page explains how the two layers combine and what each role and permission lets you do.
@@ -145,7 +145,7 @@ When a user has both an organization-role default and an explicit grant, the hig
 
 ## Manage project access with the API
 
-You can manage project access programmatically with the [Neon API](/docs/reference/api). These calls require an [organization API key](/docs/manage/api-keys) with the Admin role. Roles are sent in the request as lowercase values (`viewer`, `editor`, `admin`) and returned in responses as uppercase permission levels (`VIEWER`, `EDITOR`, `ADMIN`). Response fields vary by endpoint; get a member's `member_id` from the [List project members](#list-project-members) response.
+You can manage project access programmatically with the [Neon API](/docs/reference/api). These calls need a user-backed credential: a [personal API key](/docs/manage/api-keys) or OAuth token for an organization member with Admin access to the project. Organization API keys get a `404` response with the message `Project permissions can only be managed by user-backed requests`. Send roles in requests as lowercase values (`viewer`, `editor`, `admin`). In responses, `org_role` and `project_role` are lowercase, and the permission fields (`org_default_project_permission`, `explicit_project_permission`, `effective_project_permission`) are uppercase (`VIEWER`, `EDITOR`, `ADMIN`). Response fields vary by endpoint; get a member's `member_id` from the [List project members](#list-project-members) response.
 
 The Neon CLI doesn't have a dedicated command for these operations yet. You can call the same routes with the [`neon api`](/docs/cli/api) passthrough command, for example `neon api /projects/{project_id}/members/{member_id}/role -X PUT -F role=editor`.
 
@@ -157,7 +157,7 @@ Lists the organization members who have access to a project, with each member's 
 curl --request GET \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members' \
      --header 'accept: application/json' \
-     --header "authorization: Bearer $ORG_API_KEY" | jq
+     --header "authorization: Bearer $PERSONAL_API_KEY" | jq
 ```
 
 Example response:
@@ -187,7 +187,7 @@ Grants or updates an organization member's role on a project. Send `viewer`, `ed
 curl --request PUT \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members/{member_id}/role' \
      --header 'accept: application/json' \
-     --header "authorization: Bearer $ORG_API_KEY" \
+     --header "authorization: Bearer $PERSONAL_API_KEY" \
      --header 'content-type: application/json' \
      --data '{"role": "editor"}' | jq
 ```
@@ -215,8 +215,13 @@ Removes a member's explicit role on a project. Their organization role's default
 curl --request DELETE \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members/{member_id}/role' \
      --header 'accept: application/json' \
-     --header "authorization: Bearer $ORG_API_KEY"
+     --header "authorization: Bearer $PERSONAL_API_KEY"
 ```
+
+The response from the set and remove calls can include two rotation hints:
+
+- `credential_rotation_recommended` is `true` when the change drops the member from Editor or Admin access to Viewer or no access. Database credentials may need rotation.
+- `org_api_key_rotation_recommended` is `true` when the change removes Admin access and the member created project-scoped API keys for this project. Those keys may need rotation.
 
 ## Legacy permissions
 

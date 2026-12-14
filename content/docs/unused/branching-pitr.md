@@ -10,7 +10,7 @@ updatedOn: '2026-09-16T19:45:35.340Z'
 ---
 
 <Admonition type="comingSoon" title="New feature: Branch restore">
-A simpler one-click branch restore operation is now available. Read more about it [here](/docs/guides/branch-restore). The restore procedure described on this page is still valid and might fit your specific use case.
+A simpler one-click branch restore operation is now available. Read more about it [here](/docs/postgres/backup-restore/branch-restore). The restore procedure described on this page is still valid and might fit your specific use case.
 </Admonition>
 
 Neon retains a history of changes for all branches in a Neon project, which allows you to create a branch that restores data to any time within the defined history window. You can use this capability to recover lost data, which is a form of Instant restore (PITR).

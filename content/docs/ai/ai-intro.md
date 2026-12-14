@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-app-build
-updatedOn: '2026-08-04T05:05:30.414Z'
+updatedOn: '2026-12-02T17:40:08.692Z'
 ---
 
 Build AI applications and agents on Neon. This guide collects resources for AI workloads: core concepts, starter applications, framework integrations, and deployment guides. Use them to build applications like RAG chatbots, semantic search engines, or custom AI tools.
@@ -38,15 +38,15 @@ Build AI applications faster with these popular frameworks, tools, and services:
 
 <DetailIconCards>
 
-<a href="/docs/ai/langchain" description="Create AI applications using LangChain with OpenAI and Neon" icon="langchain">LangChain</a>
+<a href="/docs/ai/langchain" description="Create AI applications using LangChain with Neon AI Gateway and Postgres" icon="langchain">LangChain</a>
 
-<a href="/docs/ai/llamaindex" description="Build RAG applications using LlamaIndex with OpenAI and Neon" icon="llamaindex">LlamaIndex</a>
+<a href="/docs/ai/llamaindex" description="Build RAG applications using LlamaIndex with Neon AI Gateway and Postgres" icon="llamaindex">LlamaIndex</a>
 
-<a href="/docs/ai/semantic-kernel" description="Develop AI applications using Semantic Kernel with Azure OpenAI" icon="openai">Semantic Kernel</a>
+<a href="/docs/ai/semantic-kernel" description="Develop AI applications using Semantic Kernel with Neon AI Gateway" icon="openai">Semantic Kernel</a>
 
 <a href="/docs/ai/inngest" description="Build reliable AI workflows with Inngest and Neon" icon="openai">Inngest</a>
 
-<a href="/docs/ai/ai-app-build" description="Generate and deploy web applications using the open-source app.build agent" icon="gear">app.build</a>
+<a href="/docs/ai/ai-intro" description="Generate and deploy web applications using the open-source app.build agent" icon="gear">app.build</a>
 
 </DetailIconCards>
 
@@ -56,7 +56,7 @@ Hackable, fully-featured, pre-built starter apps to get you up and running:
 
 <DetailIconCards>
 
-<a href="https://github.com/neondatabase/examples/tree/main/ai/llamaindex/chatbot-nextjs" description="A Next.js AI chatbot starter app built with OpenAI and LlamaIndex" icon="github">AI chatbot (OpenAI + LllamIndex)</a>
+<a href="https://github.com/neondatabase/examples/tree/main/ai/llamaindex/chatbot-nextjs" description="A Next.js AI chatbot starter app built with OpenAI and LlamaIndex" icon="github">AI chatbot (OpenAI + LlamaIndex)</a>
 
 <a href="https://github.com/neondatabase/examples/tree/main/ai/langchain/chatbot-nextjs" description="A Next.js AI chatbot starter app built with OpenAI and LangChain" icon="github">AI chatbot (OpenAI + LangChain)</a>
 

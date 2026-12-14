@@ -29,7 +29,7 @@ The trigger name is the `neon.ts` map key (CLI `--name`). It must be unique amon
 | `bucket`       | storage  | Bucket name. REST: `storage_object_created.bucket_name`               |
 | `prefix`       | no       | Object-key prefix filter. REST: `storage_object_created.prefix`       |
 | `functionPath` | no       | Path on the function. Default `/`. CLI: `--function-path`             |
-| `enabled`      | no       | Default `true`. CLI: `--enabled false` to create disabled             |
+| `enabled`      | no       | Omitted: enabled on create only ([Inheritance](#inheritance))         |
 
 ## neon.ts (preferred)
 
@@ -238,7 +238,7 @@ A public POST to the **deployed** function that includes that header still retur
 
 Triggers are branch-scoped. A trigger created on a parent is visible on children (`inherited: true`, `source_branch_id` points at the origin) and starts disabled there.
 
-`neon deploy` of a `neon.ts` that declares the same trigger (default `enabled: true`) enables that inherited copy on the child. Omit it from `neon.ts` to leave the inherited trigger disabled. Enable without applying `neon.ts` with `neon triggers enable <id> --branch <branch>`.
+When `enabled` is omitted, `neon deploy` enables a trigger only when it creates it, so an inherited copy stays disabled. Set `enabled: true` to have every deploy enable it on the target branch.
 
 ## Logs
 

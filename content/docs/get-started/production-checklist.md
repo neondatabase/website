@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/production-checklist
-updatedOn: '2026-11-24T10:56:47.700Z'
+updatedOn: '2026-11-28T16:33:22.468Z'
 ---
 
 <CheckList title="Production checklist">
@@ -72,7 +72,7 @@ Neon's paid plans are fully usage-based, which means your database is never subj
 
 The Free plan is designed to support experimentation and prototyping and includes compute hour limits. It should be avoided for production workloads where uninterrupted availability matters.
 
-If you need technical support beyond billing, the Scale plan includes priority support with access to Neon's support team.
+If you need technical support beyond billing, the Scale plan includes standard support from Neon's support team.
 
 Keep reading: [Neon plans](/docs/introduction/plans)
 

@@ -52,6 +52,8 @@ project. The name stays after the claim.
 
 The CLI writes `DATABASE_URL` (and granted service URLs) to `.env` or `.env.local`. Then
 skip to Claim when the human is ready.
+Connect with any Postgres client: the `neon-postgres` skill and
+https://neon.com/docs/connect/choose-connection.md cover which driver to use.
 
 ### CLI only
 
@@ -130,6 +132,8 @@ neon claim accept --no-open
 
 Report the printed verification URL. Then run `neon claim status` until it reports
 reconciled.
+Tell the human that an unclaimed project is deleted 72 hours after it was created
+(`neon claim status` shows when).
 
 Otherwise HTTP. `project_id` is `project.id`. The access token is from the token call above.
 

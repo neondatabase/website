@@ -11,7 +11,7 @@ summary: >-
   require manual intervention on the subscriber.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-12T18:51:28.000Z'
+updatedOn: '2026-12-05T08:23:04.819Z'
 ---
 
 This topic provides commands for managing publications, subscriptions, and replication slots.
@@ -160,6 +160,16 @@ This command drops an existing subscription:
 DROP SUBSCRIPTION my_subscription;
 ```
 
+### Logical replication workers
+
+On a Neon subscriber, logical replication workers apply changes for each enabled subscription and copy tables during a subscription's initial sync. `max_logical_replication_workers` caps them and defaults to 4. When every worker is busy, a new or re-enabled subscription doesn't start, and Postgres logs a warning like this one:
+
+```txt
+WARNING:  out of logical replication worker slots
+```
+
+You can't change `max_logical_replication_workers` yourself. `ALTER SYSTEM` is denied, `SET` fails because the setting only changes on restart, and the endpoint `pg_settings` in the Neon API rejects it. To run more subscriptions on one compute, ask [Neon Support](/docs/introduction/support) to raise the limit, and include the project IDs and the number of workers you need.
+
 ## Replication slots
 
 Replication slots are created on the publisher database to track replication progress, ensuring that no data in the WAL is purged before the subscriber has successfully replicated it. This mechanism serves to maintain data consistency and prevent data loss in cases of network interruption or subscriber downtime.
@@ -217,6 +227,8 @@ Additionally, the [pg_replication_slots](https://www.postgresql.org/docs/current
 ```sql
 SELECT * FROM pg_replication_slots;
 ```
+
+The results also include the internal physical slots `wal_proposer_slot` and `wal_retention_slot`. Neon manages these slots, and they aren't part of logical replication.
 
 It's important to keep an eye on replication lag, which indicates how far behind the subscriber is from the publisher. A significant replication lag could mean that the subscriber isn't receiving updates in a timely manner, which could lead to data inconsistencies.
 

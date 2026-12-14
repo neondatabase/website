@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/rag-with-autoscaling/social.png
-  alt: null
+  alt: 'Cover reading RAG with Neon Autoscaling, with a metallic RAG cube and arrows pointing outward to suggest scaling'
 isFeatured: false
 seo:
-  title: >-
-    RAG With Autoscaling: Better Performance With Lower Costs For pgvector -
-    Neon
+  title: 'RAG With Autoscaling: pgvector Performance at Lower Costs'
   description: >-
     Neon’s autoscaling enables pgvector to dynamically scale up memory and CPU
     for HNSW index builds, avoiding constant overprovisioning.
@@ -37,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/rag-with-autoscaling/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/rag-with-autoscaling/image-3-1024x576-ca9bd983.png)
+![Metallic cube labeled RAG with arrows pointing outward over purple and orange shapes, illustrating autoscaling for pgvector](https://cdn.neonapi.io/public/images/pages/blog/rag-with-autoscaling/image-3-1024x576-ca9bd983.png)
 
 **Neon’s autoscaling, [now GA and available in all pricing plans](https://neon.com/blog/neon-autoscaling-is-generally-available), enables Postgres instances to dynamically scale up for the high memory and CPU demands of HNSW index builds, avoiding constant overprovisioning. With memory extension through disk swaps, Neon efficiently handles large index builds even with lower resource limits, ensuring optimal performance.** **[Start using Neon autoscaling by creating a free account.](https://console.neon.tech/signup)**
 
@@ -124,4 +122,4 @@ The challenge with scaling index build such as pgvector’s is that `maintenance
 
 Neon’s autoscaling feature is beneficial for handling the intensive resource demands of index build operations. It allows for dynamic resizing of Postgres instances based on load, optimizing both performance and cost. The ability to scale up for resource-heavy tasks, like creating an HNSW index, and scale down during normal operations ensures that the system remains cost-efficient without compromising on performance.
 
-Autoscaling is available for all Neon databases, [including the Free plan](https://neon.tech/pricing). [Create a Neon account today if you haven’t already](https://console.neon.tech/signup). Join us on [Discord](https://neon.com/discord), follow us on [X](https://x.com/neondatabase), and let us know what you think.
+Autoscaling is available for all Neon databases, [including the Free plan](https://neon.com/pricing). [Create a Neon account today if you haven’t already](https://console.neon.tech/signup). Join us on [Discord](https://neon.com/discord), follow us on [X](https://x.com/neondatabase), and let us know what you think.

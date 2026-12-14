@@ -6,10 +6,10 @@ summary: >-
   returns the current number of CPU cores allocated to a Neon compute by the
   Autoscaling feature. Use it to observe real-time CPU scaling during load
   tests or to verify that autoscaling is responding to workload as expected.
-  `num_cpus()` rounds fractional CU values up and only returns correct results
-  on autoscaling-enabled computes, not fixed-size computes.
+  `num_cpus()` rounds fractional CU values up to the next whole number, and it
+  only shows changes on autoscaling-enabled computes.
 enableTableOfContents: true
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-11-29T11:54:06.024Z'
 ---
 
 The `neon_utils` extension provides a `num_cpus()` function you can use to monitor how Neon's _Autoscaling_ feature allocates CPU resources in response to workload. The function returns the current number of allocated CPU cores.
@@ -47,7 +47,7 @@ For autoscaling configuration instructions, see [Compute size and autoscaling co
 The following limitations apply:
 
 - The `num_cpus()` function does not return fractional CU sizes. The _Autoscaling_ feature can scale by fractional CU, but the `num_cpus()` function reports the next whole number. For example, if the current number of allocated CU is `.25` or `.5`, the `num_cpus()` function returns `1`.
-- The `num_cpus()` function only works on computes that have the _Autoscaling_ feature enabled. Running the function on a fixed-size compute does not return a correct value.
+- The `num_cpus()` function only shows changes on computes that have the _Autoscaling_ feature enabled. On a fixed-size compute, the value never changes. For a fixed size with a fractional CU, the function returns the next whole number. For example, a fixed 0.5 CU compute returns `1`.
 
 ## Observe autoscaling with `neon_utils` and `pgbench`
 
@@ -129,7 +129,7 @@ The following instructions demonstrate how you can use the `num_cpus()` function
 5. Call the `num_cpus()` function to retrieve the current number of allocated CPU cores.
 
    ```sql
-   ​​neondb=> SELECT num_cpus();
+   neondb=> SELECT num_cpus();
    num_cpus
    ----------
            4

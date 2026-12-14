@@ -11,7 +11,7 @@ summary: >-
   configure GRANT statements, enable RLS, and write per-row policies with
   `auth.user_id()`, which extracts the `sub` claim from the request JWT.
 enableTableOfContents: true
-updatedOn: '2026-10-30T20:07:37.000Z'
+updatedOn: '2026-12-07T16:39:37.826Z'
 ---
 
 <InfoBlock>
@@ -44,7 +44,7 @@ When a token's `role` claim is `authenticated`, the API switches to the `authent
 
 ### 2. The `anonymous` role
 
-**Used for:** Requests whose token carries no `role` claim, including unauthenticated or guest access.
+**Used for:** Requests whose token carries `"role": "anonymous"`, such as Neon Auth anonymous tokens, or no `role` claim at all. Requests with no token are rejected with `401`.
 
 Anonymous access still uses a JWT, but no user sign-in is required. How you obtain that token depends on your auth setup:
 
@@ -67,7 +67,7 @@ const { data, error } = await client.from('public_items').select('*');
 
 - By default, this role has **no permissions**.
 - You can explicitly `GRANT` SELECT permissions to this role to expose public data (for example, a product list or public blog posts) without requiring users to log in.
-- Typically, you'd only `GRANT SELECT` to this role, not write permissions. The syntax follows the same pattern as for the `authenticated` role. See [Configure schema access](/docs/data-api/get-started#3-configure-schema-access) for an example.
+- Typically, you'd only `GRANT SELECT` to this role, not write permissions. The syntax follows the same pattern as for the `authenticated` role. See [Configure schema access](/docs/data-api/get-started#3-configure-schema-access-optional) for an example.
 
 ### 3. Custom roles
 
@@ -186,3 +186,7 @@ CREATE TABLE posts (
     ```
 
 Now, even though the `authenticated` role has `SELECT` permission on the table, the database will only return rows where the `user_id` column matches the ID in the user's token.
+
+<Admonition type="warning" title="Don't allow a missing user in a policy">
+`auth.user_id()` returns `NULL` when the request's token has no `sub` claim, for example an anonymous request. A policy that allows that case, such as `USING (auth.user_id() IS NULL OR auth.user_id() = user_id)`, returns every row in the table to those requests. Compare `user_id` to `auth.user_id()` directly, as in the policy above: the comparison is never true for `NULL`, so a request without a user sees no rows.
+</Admonition>

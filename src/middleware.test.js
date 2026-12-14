@@ -658,6 +658,7 @@ describe('Middleware - AI Agent Integration Tests', () => {
       // Unknown skill via a discovery alias: the rewrite target doesn't exist, so
       // return a markdown 404 (not a mislabeled read + HTML 404).
       ['unknown skill alias', '/.well-known/agent-skills/does-not-exist/SKILL.md'],
+      ['missing reference via an alias', '/.well-known/agent-skills/neon/references/gone.md'],
     ])('returns a markdown 404 for a missing %s and tracks it', async (_label, path) => {
       const req = createMockRequest(path, 'Mozilla/5.0', 'text/html');
 
@@ -687,6 +688,16 @@ describe('Middleware - AI Agent Integration Tests', () => {
       ['/skill.md alias', '/skill.md'],
       ['.well-known agent-skills alias', '/.well-known/agent-skills/neon-postgres/SKILL.md'],
       ['docs .well-known alias', '/docs/.well-known/agent-skills/neon-postgres/SKILL.md'],
+      // SKILL.md links references relatively, so agents request them under the alias too.
+      [
+        '.well-known agent-skills reference',
+        '/.well-known/agent-skills/neon/references/getting-started.md',
+      ],
+      ['.well-known skills reference', '/.well-known/skills/neon/references/getting-started.md'],
+      [
+        'docs .well-known reference',
+        '/docs/.well-known/agent-skills/neon/references/getting-started.md',
+      ],
       // Route-handler sitemap and its rewrite-backed aliases: no file in public/.
       ['Markdown sitemap', '/docs/sitemap.md'],
       ['root Markdown sitemap alias', '/sitemap.md'],
@@ -709,6 +720,58 @@ describe('Middleware - AI Agent Integration Tests', () => {
         }),
       ]);
     });
+  });
+
+  describe('OAuth discovery probes', () => {
+    it.each([
+      '/.well-known/oauth-protected-resource',
+      '/.well-known/oauth-protected-resource/docs/mcp',
+      '/.well-known/oauth-authorization-server',
+      '/.well-known/openid-configuration',
+      '/docs/mcp/.well-known/oauth-protected-resource',
+      '/docs/mcp/.well-known/openid-configuration',
+    ])('answers %s with a small JSON 404', async (path) => {
+      const response = await middleware(
+        createMockRequest(path, 'codex-mcp-client/0.174.0', 'application/json')
+      );
+
+      expect(response.status).toBe(404);
+      expect(response.headers.get('content-type')).toContain('application/json');
+      expect(await response.json()).toEqual(expect.objectContaining({ error: 'not_found' }));
+    });
+
+    it('leaves other .well-known files alone', async () => {
+      const response = await middleware(
+        createMockRequest('/.well-known/security.txt', 'Mozilla/5.0', 'text/plain')
+      );
+
+      expect(response.status).not.toBe(404);
+    });
+  });
+
+  describe('Trailing punctuation on content paths', () => {
+    it.each([
+      ['/docs/introduction/regions)', '/docs/introduction/regions'],
+      ["/docs/data-types/json'", '/docs/data-types/json'],
+      ['/docs/introduction/regions%60', '/docs/introduction/regions'],
+      ['/docs/introduction/regions%22', '/docs/introduction/regions'],
+      ['/docs/introduction/regions).', '/docs/introduction/regions'],
+      ['/postgresql/tutorial/select]', '/postgresql/tutorial/select'],
+    ])('308s %s to %s', async (path, target) => {
+      const response = await middleware(createMockRequest(path, 'Mozilla/5.0', 'text/html'));
+
+      expect(response.status).toBe(308);
+      expect(new URL(response.headers.get('location')).pathname).toBe(target);
+    });
+
+    it.each(['/docs/introduction/regions', '/guides/next-upload-files', '/about-us)'])(
+      'does not redirect %s',
+      async (path) => {
+        const response = await middleware(createMockRequest(path, 'Mozilla/5.0', 'text/html'));
+
+        expect(response.status).not.toBe(308);
+      }
+    );
   });
 
   describe('Single-beacon invariant on transient error', () => {
@@ -1236,16 +1299,16 @@ describe('Middleware - AI Agent Integration Tests', () => {
     // once. Counting it on the server too would double it.
     it.each([
       [
-        'a search crawler rendering the page',
-        'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)',
-        {},
-      ],
-      [
         'a headless browser',
         'Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/131.0 Safari/537.36',
         {},
       ],
       ['an agent UA browser', `${BROWSER} (compatible; Claude-Agent/1.0)`, {}],
+      [
+        'Google-Agent',
+        `${BROWSER} (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)`,
+        {},
+      ],
       ['ChatGPT agent (Signature-Agent)', BROWSER, { 'signature-agent': '"https://chatgpt.com"' }],
     ])(
       'leaves %s navigating to an HTML page to the browser script (no server pageview)',
@@ -1258,6 +1321,91 @@ describe('Middleware - AI Agent Integration Tests', () => {
         expect(global.fetch).not.toHaveBeenCalled();
       }
     );
+
+    // Named AI assistants, AI crawlers and search crawlers are counted on the
+    // server even when they send browser navigation headers: for some
+    // (PerplexityBot, Bytespider, meta-externalagent, some ChatGPT-User and
+    // Claude-User fetches) no browser-script pageview arrives, so they'd be
+    // counted nowhere otherwise.
+    it.each([
+      [
+        'ChatGPT-User',
+        'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot',
+        'ai-assistant',
+      ],
+      ['Claude-User', 'Claude-User/1.0', 'ai-assistant'],
+      [
+        'Perplexity-User',
+        'Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)',
+        'ai-assistant',
+      ],
+      [
+        'a ChatGPT-User fetch rendered in headless Chrome',
+        'Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/131.0 Safari/537.36 (compatible; ChatGPT-User/1.0)',
+        'ai-assistant',
+      ],
+      [
+        'PerplexityBot',
+        'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)',
+        'ai-crawler',
+      ],
+      [
+        'Bytespider',
+        'Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)',
+        'ai-crawler',
+      ],
+      [
+        'meta-externalagent',
+        'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)',
+        'ai-crawler',
+      ],
+      [
+        'Baiduspider-render',
+        'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)',
+        'search-crawler',
+      ],
+    ])(
+      'counts %s navigating to an HTML page once on the server',
+      async (_label, userAgent, reader) => {
+        const response = await middleware(
+          withClone(createBrowserRequest('/blog/example-post', userAgent, 'text/html'))
+        );
+
+        expect(response.type).toBe('next');
+        expect(beaconCalls()).toHaveLength(1);
+        expect(readerOf()).toMatchObject({ llm_agent: true, llm_reader: reader });
+      }
+    );
+
+    it('counts a ChatGPT-User fetch that signs with Web Bot Auth and navigates like a browser', async () => {
+      const req = withClone(
+        createBrowserRequest(
+          '/blog/example-post',
+          'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot',
+          'text/html'
+        )
+      );
+      req.headers.set('signature-agent', '"https://chatgpt.com"');
+      await middleware(req);
+
+      expect(beaconCalls()).toHaveLength(1);
+      expect(readerOf()).toMatchObject({ llm_agent: true, llm_reader: 'ai-assistant' });
+    });
+
+    it('does not count a named crawler prefetching a page (Sec-Fetch-Mode: cors)', async () => {
+      const req = withClone(
+        createMockRequest(
+          '/docs/introduction',
+          'Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)',
+          '*/*'
+        )
+      );
+      req.headers.set('sec-fetch-mode', 'cors');
+      req.headers.set('sec-fetch-dest', 'empty');
+      await middleware(req);
+
+      expect(global.fetch).not.toHaveBeenCalled();
+    });
 
     it.each([
       [
@@ -1400,6 +1548,12 @@ describe('Middleware - AI Agent Integration Tests', () => {
         );
       };
       const isMatched = (pathname) => matchers().some((regex) => regex.test(pathname));
+
+      it('leaves Function Registry READMEs to the registry route', () => {
+        expect(isMatched('/functions/registry/upload-alt-text/README.md')).toBe(false);
+        expect(isMatched('/foo/bar.md')).toBe(true);
+        expect(isMatched('/functions/templates/upload-alt-text.md')).toBe(true);
+      });
 
       // Pages under src/app, as URL paths with sample values for dynamic segments.
       const appPagePaths = () => {

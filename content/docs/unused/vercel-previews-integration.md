@@ -15,7 +15,7 @@ updatedOn: '2025-11-13T02:12:26.600Z'
 </DocsList>
 
 <DocsList title="Related topics" theme="docs">
-<a href="/docs/guides/vercel-native-integration">Neon Postgres Native Integration</a>
+<a href="/docs/guides/vercel-managed-integration">Neon Postgres Native Integration</a>
 <a href="https://vercel.com/docs/deployments/preview-deployments">Vercel Preview Deployments</a>
 </DocsList>
 </InfoBlock>
@@ -40,7 +40,7 @@ Neon’s database branching feature addresses these challenges. A branch is an i
 When you push changes to your application repository, triggering a preview deployment in Vercel, the integration automatically creates a database branch in Neon and connects it to your preview deployment by setting Vercel preview environment variables. Like any new branch, it inherits your project's default compute settings, which determine the compute resources allocated to the branch — like compute size and autoscaling configuration (see [configure default compute](/docs/manage/projects#change-your-projects-default-compute-settings) for more info).
 
 <Admonition type="tip" title="Postgres Previews video introduction">
-For a video introduction to the integration, see [Video: A Postgres database for Every Preview Deployment](/docs/guides/vercel#video-a-postgres-database-for-every-preview-deployment).
+For a video introduction to the integration, see [Video: A Postgres database for Every Preview Deployment](/docs/guides/vercel-overview).
 </Admonition>
 
 ## Prerequisites
@@ -59,7 +59,7 @@ This section describes how to add the Neon Postgres Previews Integration to your
 <Admonition type="important">
 - The Neon Postgres Previews Integration can be used with more than one Vercel project, but it can only connect one Vercel project to one Neon project. It does not support connecting multiple Vercel projects to one Neon project or connecting multiple Neon projects to one Vercel project. 
 - If you connect another Vercel project to the same Neon project, the integration will overwrite the settings configured in Neon for the current Vercel project.
-- The integration cannot be used together with the with the [Neon Postgres Native Integration](/docs/guides/vercel-native-integration) in the same Vercel project.
+- The integration cannot be used together with the with the [Neon Postgres Native Integration](/docs/guides/vercel-managed-integration) in the same Vercel project.
 </Admonition>
 
 To add the integration:
@@ -83,7 +83,7 @@ To add the integration:
     1.  Select the Neon project that you want to connect to your Vercel project by selecting the Neon project, database, and role that Vercel will use to connect.
 
       <Admonition type="note">
-      The integration is dependent on the selected Postgres role. Removing it would cause the integration to stop functioning. If you need to change the role used by the integration in the future, see [Change the database and role for preview branches](/docs/guides/vercel#change-the-database-and-role-for-preview-branches).
+      The integration is dependent on the selected Postgres role. Removing it would cause the integration to stop functioning. If you need to change the role used by the integration in the future, see [Change the database and role for preview branches](/docs/guides/vercel-overview).
       </Admonition>
         ![Connect to Neon](/docs/guides/vercel_connect_neon.png)
 
@@ -350,7 +350,7 @@ Neon projects created after March, 2023 store role passwords in a secure storage
 
 ### The integration stops working after removing Postgres roles in Neon
 
-The integration is dependent on the Postgres role you specify when installing the integration. Removing this role will cause the integration to stop creating preview deployment branches. If you need to change the role used by the integration, see [Change the database and role for preview branches](/docs/guides/vercel#change-the-database-and-role-for-preview-branches).
+The integration is dependent on the Postgres role you specify when installing the integration. Removing this role will cause the integration to stop creating preview deployment branches. If you need to change the role used by the integration, see [Change the database and role for preview branches](/docs/guides/vercel-overview).
 
 ## Video: A Postgres database for Every Preview Deployment
 

@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/cover.jpg
-  alt: null
+  alt: 'Database stack beside a warning dialog reading Read replicas are always on, even when not needed, stamped Solved'
 isFeatured: false
 seo:
   title: The problem with Postgres replicas - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/neon-read-replicas-1-1-1024x576-899e7525.jpg)
+![Database stack beside a warning dialog reading Read replicas are always on, even when not needed, stamped Solved](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/neon-read-replicas-1-1-1024x576-899e7525.jpg)
 
 **Read replicas in Neon are different from what you’re used to – they’re lightweight, affordable, and fast to provision. You can rely on them to scale your performance horizontally when you need a boost. We’ve been working hard on our read replicas lately, improving their stability via numerous fixes. [Explore our code in Github (Neon is open source)](https://github.com/neondatabase/neon).**
 
@@ -74,7 +74,7 @@ Another problem that comes with this (unwanted) duplication of storage is all th
 
 All combined, this experience sucks. The result is not what was originally promised (an agile way to horizontally scale database performance by leveraging cloud infra) but an expensive architecture full of redundancies that’s too slow to meet the needs of modern apps.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/screenshot-2024-06-27-at-111648percente2percent80percentafam-1024x553-f22783d6.png)
+![Diagram: RDS-style Postgres where production, dev, test and read replica instances each have their own block storage](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/screenshot-2024-06-27-at-111648percente2percent80percentafam-1024x553-f22783d6.png)
 
 Neon’s architecture is very different from the traditional managed database. [It has a natively decoupled architecture with separated compute and storage](https://neon.com/blog/architecture-decisions-in-neon), and it also incorporates an [innovative storage engine](https://neon.com/blog/get-page-at-lsn) that records database history and combines SSDs for performance with S3 for durability.
 
@@ -83,7 +83,7 @@ This allows Neon to reimagine Postgres replicas:
 - Since Neon’s storage is already highly durable and separate from compute, the primary need for replicas for HA is diminished. The storage layer is designed to be resilient and can survive failures without relying on replicas.
 - Read replicas can be implemented differently to focus solely on scaling read operations without the redundancy associated with traditional replicas. Compute nodes can be provisioned as needed to handle read queries, leveraging the shared durable storage.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/screenshot-2024-06-27-at-112258percente2percent80percentafam-1024x530-0be5a51c.png)
+![Diagram: Neon computes, including a read replica, share one storage layer of safekeepers, pageserver and S3](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/screenshot-2024-06-27-at-112258percente2percent80percentafam-1024x530-0be5a51c.png)
 
 ### Read replicas in Neon don’t duplicate storage
 
@@ -113,11 +113,11 @@ This gets combined with autoscaling to scale up Postgres performance scaling wit
 
 ## How to try it
 
-You can create and configure read replicas to any database branch in Neon [using the console, the CLI, or the API](https://neon.com/docs/guides/read-replica-guide#create-a-read-replica). When specifying the compute capacity of the read replica, you can select the [autoscaling range](https://neon.com/docs/manage/endpoints#compute-size-and-autoscaling-configuration) (e.g. from 0.25-1 CU) and also [configure scale to zero](https://neon.com/docs/guides/auto-suspend-guide#configure-autosuspend-for-a-compute-endpoint).
+You can create and configure read replicas to any database branch in Neon [using the console, the CLI, or the API](https://neon.com/docs/guides/read-replica-guide#create-a-read-replica). When specifying the compute capacity of the read replica, you can select the [autoscaling range](https://neon.com/docs/manage/computes#compute-size-and-autoscaling-configuration) (e.g. from 0.25-1 CU) and also [configure scale to zero](https://neon.com/docs/guides/scale-to-zero-guide#configure-autosuspend-for-a-compute-endpoint).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/screenshot-2024-06-27-at-113428percente2percent80percentafam-1024x384-480000e5.png)
+![Screenshot of the Neon Console: main branch Computes tab with an arrow pointing to the Add RO compute button](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/screenshot-2024-06-27-at-113428percente2percent80percentafam-1024x384-480000e5.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/screenshot-2024-06-27-at-113455percente2percent80percentafam-1024x696-24c303a5.png)
+![Screenshot of the Neon Console Add compute endpoint panel: RO replica selected, autoscaling range and autosuspend highlighted](https://cdn.neonapi.io/public/images/pages/blog/the-problem-with-postgres-replicas/screenshot-2024-06-27-at-113455percente2percent80percentafam-1024x696-24c303a5.png)
 
 Connecting to a branch via a read replica is equivalent to doing it via the main compute. You can view the dedicated URL via the console or by running [get endpoints](https://neon.com/docs/reference/api/endpoints/list-project-endpoints) in the API. [Check our docs for all the info on how to work with read replicas.](https://neon.com/docs/guides/read-replica-guide)
 

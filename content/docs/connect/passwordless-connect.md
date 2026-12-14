@@ -12,7 +12,7 @@ updatedOn: '2026-07-24T15:46:49.998Z'
 ---
 
 <Admonition type="tip" title="Try neon psql instead">
-The [Neon CLI](/docs/cli) offers a more capable way to open a `psql` session: [`neon psql`](/docs/cli/psql). It connects to any branch, role, and database in your project, works without a local `psql` install, and supports [pooled connections](/docs/connect/connection-pooling) and [time travel](/docs/guides/time-travel-assist). The `psql -h pg.neon.tech` flow on this page is planned for deprecation in favor of it.
+The [Neon CLI](/docs/cli) offers a more capable way to open a `psql` session: [`neon psql`](/docs/cli/psql). It connects to any branch, role, and database in your project, works without a local `psql` install, and supports [pooled connections](/docs/connect/connection-pooling) and [time travel](/docs/postgres/backup-restore/time-travel-assist). The `psql -h pg.neon.tech` flow on this page is planned for deprecation in favor of it.
 
 ```bash
 neon psql

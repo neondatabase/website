@@ -68,7 +68,7 @@ SELECT * FROM neon_auth.user;
 
 Want to learn more or go deeper?
 
-- [How Managed Better Auth works](/docs/guides/neon-auth-how-it-works): See a before and after showing the benefits of having your user data right in your database
-- [Managed Better Auth tutorial](/docs/guides/neon-auth-demo): Walk through our demo app for more examples of how Managed Better Auth can simplify your code
-- [Best Practices & FAQ](/docs/guides/neon-auth-best-practices): Tips, patterns, and troubleshooting
+- [How Managed Better Auth works](/docs/auth/about): See a before and after showing the benefits of having your user data right in your database
+- [Managed Better Auth tutorial](/docs/auth/migrate/from-legacy-auth): Walk through our demo app for more examples of how Managed Better Auth can simplify your code
+- [Best Practices & FAQ](/docs/auth/about): Tips, patterns, and troubleshooting
 - [Manage Managed Better Auth via the API](/docs/auth/guides/manage-auth-api): Automate and manage Managed Better Auth via the API

@@ -13,7 +13,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/get-started/get-started-branching
-updatedOn: '2026-11-24T10:56:47.700Z'
+updatedOn: '2026-12-08T06:38:24.345Z'
 ---
 
 Data resides in a branch. Each Neon project is created with a [root branch](#root-branch), which is also designated as your [default branch](#default-branch). Projects created in the Neon Console have a root branch named `production`, while projects created via the API or CLI have a root branch named `main`. You can create child branches from your root branch or from previously created branches. A branch can contain multiple databases and roles. Neon's [plan allowances](/docs/introduction/plans) define the number of branches you can create.
@@ -24,7 +24,7 @@ For more information about branches and how you can use them in your development
 You can create and manage branches using the Neon Console, [Neon CLI](/docs/cli), or [Neon API](/docs/reference/api).
 
 <Admonition type="important">
-When working with branches, it is important to remove old and unused branches. Branches hold a lock on the data they contain, which will add to your storage usage as they age out of your project's [history window](/docs/introduction/history-window).
+When working with branches, it is important to remove old and unused branches. Branches hold a lock on the data they contain, which will add to your storage usage as they age out of your project's [history window](/docs/postgres/backup-restore/history-window).
 </Admonition>
 
 ## Branch naming requirements
@@ -56,7 +56,7 @@ To create a branch:
    - **Current data**: Creates a copy of the parent branch’s latest data and schema, resulting in an isolated database that reflects the parent at the time of creation.
    - **Past data**: Creates a copy using data from a specific past date and time of the parent branch. The parent branch must have the relevant history.
      <Admonition type="note">
-     You can only specify a date and time that falls within your [history window](/docs/introduction/history-window).
+     You can only specify a date and time that falls within your [history window](/docs/postgres/backup-restore/history-window).
      </Admonition>
    - **Schema only**: Replicates only the database schema (tables, views, roles, etc.) from the parent branch, without copying any of the actual data. This is useful for testing migrations or building new test data without exposing sensitive real-world data. See [Schema-only branches](/docs/guides/branching-schema-only).
    - **Anonymized data**: Creates a branch with masked sensitive data. You can configure data anonymization rules to protect personally identifiable information while preserving realistic data sets for development. See [Data anonymization](/docs/workflows/data-anonymization).
@@ -537,7 +537,7 @@ To set or update a branch's expiration (auto-deletion TTL):
 Set an expiration with [`neon branches set-expiration`](/docs/cli/branches#set-expiration). Omit `--expires-at` to remove it:
 
 ```bash
-neon branches set-expiration br-curly-wave-123456 --expires-at 2025-08-15T18:00:00Z
+neon branches set-expiration br-curly-wave-123456 --expires-at 2026-12-15T18:00:00Z
 ```
 
 </TabItem>
@@ -551,14 +551,14 @@ curl -X PATCH 'https://console.neon.tech/api/v2/projects/dry-heart-13671059/bran
   -H 'Accept: application/json' \
   -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"branch": {"expires_at": "2025-08-15T18:00:00Z"}}'
+  -d '{"branch": {"expires_at": "2026-12-15T18:00:00Z"}}'
 ```
 
 </TabItem>
 
 </Tabs>
 
-For details and configuration instructions, refer to our [Branch expiration guide](/docs/guides/branch-expiration).
+The expiration time must be in the future and within the maximum expiration interval for your plan. For details and configuration instructions, refer to our [Branch expiration guide](/docs/guides/branch-expiration).
 
 ## Connect to a branch
 
@@ -625,7 +625,7 @@ There are several restore operations available using Neon's instant restore feat
 - Restore a branch to the head of another branch
 - Restore a branch to the history of another branch
 
-You can use the Neon Console, CLI, or API. For more details, see [Instant restore](/docs/guides/branch-restore).
+You can use the Neon Console, CLI, or API. For more details, see [Instant restore](/docs/postgres/backup-restore/branch-restore).
 
 ## Delete a branch
 
@@ -791,7 +791,7 @@ The number of root branches allowed in a project depends on your Neon plan.
 
 Some projects use a child branch as their production branch, for example a `main` branch created from `production` and then set as the default. Snapshots and backup schedules aren't available on a child branch. Instant restore still works on it. Your existing snapshots and schedules on the root branch keep working after you change the default branch.
 
-You can't convert a child branch to a root branch yourself. To get snapshots and backup schedules on your production data, contact [Neon Support](/docs/introduction/support) to ask about converting the branch to a root branch.
+You can't convert a child branch to a root branch in place. To get snapshots and backup schedules on your production data yourself, copy the branch into a new project with the [Import Data Assistant](/docs/import/import-data-assistant). The assistant imports your database into a new root branch named `import` in the new project, which you then set as the default branch. The new project has new connection strings, so point your applications at it. The assistant supports databases under 10 GB. For a larger database, or to keep the branch in its current project, contact [Neon Support](/docs/introduction/support) to ask about converting it to a root branch.
 
 <Admonition type="warning">
 Don't use instant restore to copy your child branch's data onto the root branch. Restoring a root branch from another branch makes it a child of that branch, so it loses snapshot and backup schedule eligibility. See [How a restore affects root branches](/docs/postgres/backup-restore/branch-restore#how-a-restore-affects-root-branches).
@@ -831,7 +831,7 @@ See [Schema-only branches](/docs/guides/branching-schema-only).
 
 ### Backup branch
 
-A branch created by an [instant restore](/docs/introduction/branch-restore) operation. When you restore a branch from a particular point in time, the current branch is saved as a backup branch. Performing a restore operation on a root branch, creates a backup branch without a parent branch (a root branch). See [Instant restore](/docs/guides/branch-restore).
+A branch created by an [instant restore](/docs/postgres/backup-restore/branch-restore) operation. When you restore a branch from a particular point in time, the current branch is saved as a backup branch. Performing a restore operation on a root branch, creates a backup branch without a parent branch (a root branch). See [Instant restore](/docs/postgres/backup-restore/branch-restore).
 
 ### Branch with expiration
 
@@ -843,7 +843,7 @@ The Neon CLI supports creating and managing branches. See [Neon CLI commands —
 
 ## Branching with the Neon API
 
-Branch actions performed in the Neon Console can also be performed using the [Neon API](/docs/reference/api). Each operation above includes an example in its **API** tab; see the [Neon API Reference](/docs/reference/api) for complete request and response schemas. A request requires an API key: see [Create an API key](/docs/manage/api-keys#create-an-api-key), where `$NEON_API_KEY` stands in for your key.
+Branch actions performed in the Neon Console can also be performed using the [Neon API](/docs/reference/api). Each operation above includes an example in its **API** tab; see the [Neon API Reference](/docs/reference/api) for complete request and response schemas. A request requires an API key: see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key), where `$NEON_API_KEY` stands in for your key.
 
 ### Create a branch with the API
 

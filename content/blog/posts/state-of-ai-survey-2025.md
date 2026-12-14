@@ -18,10 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/cover.jpg
-  alt: null
+  alt: 'Robotic hand holding cards with the GitHub Copilot, v0 and OpenAI logos on a blue background'
 isFeatured: false
 seo:
-  title: 'State of AI 2025: How Developers Are Adopting AI Coding Tools - Neon'
+  title: 'State of AI 2025: Developers Adopting AI Coding Tools - Neon'
   description: >-
     Insights from the 2025 State of AI survey on IDE trends, codegen workflows,
     and the rise of Cursor & v0.
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/screenshot-2025-04-23-at-113504percente2percent80percentafam-1024x535-ea8addd3.png)
+![State of Web Dev AI 2025 survey logo in white and light blue on a black background](https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/screenshot-2025-04-23-at-113504percente2percent80percentafam-1024x535-ea8addd3.png)
 
 The first-ever [State of AI 2025 survey](https://2025.stateofai.dev/en-US/) polled thousands of developers to see how AI tools fit into real workflows, from brainstorming features to debugging in production.
 
@@ -49,7 +49,7 @@ Here are a few takeaways:
 
 <figure>
 <a href="https://2025.stateofai.dev/en-US/ides/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxctmmwhqxwfbgsi886nerpzurltnsosu1udmcyxjqf9mzzknhxs5w-iwumxdftd07ea9hnnbxddqcxo9quze9hrtox2lrw0otwcy5ylq81bf-bygncexqlnpunuiui5zwtf9hzkg-b01470a7.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxctmmwhqxwfbgsi886nerpzurltnsosu1udmcyxjqf9mzzknhxs5w-iwumxdftd07ea9hnnbxddqcxo9quze9hrtox2lrw0otwcy5ylq81bf-bygncexqlnpunuiui5zwtf9hzkg-b01470a7.png" alt="Chart: AI IDE usage from State of AI 2025, Cursor leads with 33.1% used, ahead of Zed, Windsurf Editor and Void" />
 </a>
 <figcaption><a href="https://2025.stateofai.dev/en-US/ides/">Source</a></figcaption>
 </figure>
@@ -76,7 +76,7 @@ In general, commentary on AI IDES is quite positive, making them a big winner on
 
 <figure>
 <a href="https://2025.stateofai.dev/en-US/code-generation/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxdf8ui7xrydb7mwl6vyggd-a4lclvjzawrgftfwnrqspr3ugghemklburpx0qz7ke8xfgw8vz3xxlxhjv64feoepncpmaaf5118oitqdoa9vscph6ye8m9mcpska0ie28q0zscng-909a17be.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxdf8ui7xrydb7mwl6vyggd-a4lclvjzawrgftfwnrqspr3ugghemklburpx0qz7ke8xfgw8vz3xxlxhjv64feoepncpmaaf5118oitqdoa9vscph6ye8m9mcpska0ie28q0zscng-909a17be.png" alt="Chart: codegen tool usage from State of AI 2025, v0 leads with 26.5% used, followed by Bolt, Replit, Lovable and OpenUI" />
 <figcaption>Source</figcaption>
 </a>
 </figure>
@@ -111,7 +111,7 @@ The survey also shows **skepticism with codegen**, especially around code qualit
 
 <figure>
 <a href="https://2025.stateofai.dev/en-US/code-generation/#code_generation_pain_points">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxdbvgey6kgunylddqyvhogncjxh8ngyszxngb-xwm-xdn1rya4qhtzngybhpuy2cy-2bz2en9znaptgfqyny7hjit9gf4u4eiespv26oew6hdqqhzt0grf0umv6ngnatpcv0tva-e2e2de6a.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxdbvgey6kgunylddqyvhogncjxh8ngyszxngb-xwm-xdn1rya4qhtzngybhpuy2cy-2bz2en9znaptgfqyny7hjit9gf4u4eiespv26oew6hdqqhzt0grf0umv6ngnatpcv0tva-e2e2de6a.png" alt="Bar chart: top pain points with codegen tools, poor generated code quality leads at 53%, then limited usefulness at 15%" />
 <figcaption>Source</figcaption>
 </a>
 </figure>
@@ -120,7 +120,7 @@ The survey also shows **skepticism with codegen**, especially around code qualit
 
 <figure>
 <a href="https://2025.stateofai.dev/en-US/models/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxcb3vh1xpmzbwcgprtqql292nghhyofsjgflav8m8p-4nxe4uttlv8bmmp2wu86bwnytdsmwuut8fcajpkovt7xo5kajyeejzzkcmzdklb5rgjibundqv6bodxbsshgfemunrka-819b2248.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxcb3vh1xpmzbwcgprtqql292nghhyofsjgflav8m8p-4nxe4uttlv8bmmp2wu86bwnytdsmwuut8fcajpkovt7xo5kajyeejzzkcmzdklb5rgjibundqv6bodxbsshgfemunrka-819b2248.png" alt="Chart: model provider usage from State of AI 2025, ChatGPT leads with 91.2% used, followed by Claude at 57%" />
 <figcaption>Source</figcaption>
 </a>
 </figure>
@@ -131,7 +131,7 @@ The survey also shows **skepticism with codegen**, especially around code qualit
 
 <figure>
 <a href="https://2025.stateofai.dev/en-US/coding-assistants/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxfbhilhuystw-xjnx4qgklmnlryv8-eaer8xrvctipoyrln0jwpik3zkdtklpo0ukk7oojxlzevduy3tw5zjrz-idjbjxk5wd-sv7jgkt4pqsw7hpqq6nddjfbbdidzvs4w4yjw-73afd9a8.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/state-of-ai-survey-2025/ad4nxfbhilhuystw-xjnx4qgklmnlryv8-eaer8xrvctipoyrln0jwpik3zkdtklpo0ukk7oojxlzevduy3tw5zjrz-idjbjxk5wd-sv7jgkt4pqsw7hpqq6nddjfbbdidzvs4w4yjw-73afd9a8.png" alt="Chart: coding assistant usage from State of AI 2025, GitHub Copilot leads with 71.1% used, far ahead of Tabnine" />
 <figcaption>Source</figcaption>
 </a>
 </figure>
@@ -150,4 +150,4 @@ It seems like developers won’t be replaced anytime soon after all 😉
 
 ---
 
-_Neon is a serverless Postgres database used by v0 and Replit Agent. It also works like a charm with AI IDEs like Cursor [via its MCP Server](https://neon.tech/guides/cursor-mcp-neon). [Sign up for Neon](https://console.neon.tech/signup) (we have a Free Plan) and start building._
+_Neon is a serverless Postgres database used by v0 and Replit Agent. It also works like a charm with AI IDEs like Cursor [via its MCP Server](https://neon.com/guides/cursor-mcp-neon). [Sign up for Neon](https://console.neon.tech/signup) (we have a Free Plan) and start building._

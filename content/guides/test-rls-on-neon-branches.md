@@ -4,7 +4,7 @@ subtitle: Validate row level security policies on production-like branches with 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-07-02T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-03T21:02:17.212Z'
 ---
 
 Row level security (RLS) is a Postgres feature that attaches per-row access rules to a table, so a SELECT, INSERT, UPDATE, or DELETE only accesses the rows the current role is permitted to see or change. You define this with a policy, and as that policy changes over time, it gets hard to prove on every change that it still runs for every caller you have in production. That includes your web app, but also cron jobs, serverless functions, background workers, and internal services, each connecting with its own role and level of access.
@@ -119,7 +119,7 @@ Even though it's the same policy over the same data, the result is different. Th
 
 ```sql
 -- run while connected as the owner / migration role
-CREATE ROLE app_user LOGIN PASSWORD 'AbC123dEf';
+CREATE ROLE app_user LOGIN PASSWORD 'Str0ng-Example-Passw0rd';
 GRANT SELECT, INSERT, UPDATE, DELETE ON projects TO app_user;
 
 -- app_user has no BYPASSRLS, so policies always apply
@@ -128,7 +128,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON projects TO app_user;
 Then point the application's connection string at that role, everywhere, including previews.
 
 ```text
-DATABASE_URL=postgresql://app_user:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require
+DATABASE_URL=postgresql://app_user:Str0ng-Example-Passw0rd@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require
 ```
 
 To validate against the bypass, fail the application build when the app's connection string uses a privileged role. Here's a short guard you can use:
@@ -154,7 +154,7 @@ Here's the step-by-step workflow for testing an RLS change with a Neon branch:
 
 ## Create a branch from production
 
-Use the [Neon CLI](/docs/reference/cli-branches) to branch off your production database.
+Use the [Neon CLI](/docs/cli/branches) to branch off your production database.
 
 ```bash
 neon branches create --name pr-1234 --parent production
@@ -162,7 +162,7 @@ neon branches create --name pr-1234 --parent production
 
 ## Get a restricted connection string
 
-Grab a [connection string](/docs/reference/cli-connection-string) for the `app_user` role, not the owner. Add `--pooled` so you test through the same pooled endpoint your app uses.
+Grab a [connection string](/docs/cli/connection-string) for the `app_user` role, not the owner. Add `--pooled` so you test through the same pooled endpoint your app uses.
 
 ```bash
 neon connection-string pr-1234 --role-name app_user --database-name dbname --pooled

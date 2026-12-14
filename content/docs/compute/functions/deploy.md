@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-11-09T15:31:27.000Z'
+updatedOn: '2026-12-07T15:30:45.871Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -29,7 +29,7 @@ neon deploy
 | `--allow-protected` | `false`                   | Apply to a branch marked protected on Neon without asking                                            |
 | `--yes`, `-y`       | `false`                   | Answer yes to both confirmations: `--update-existing` and `--allow-protected`                        |
 
-In a terminal, `neon deploy` asks before it overrides branch settings or applies to a protected branch. In CI, or anywhere without a terminal, it stops and names the flag to pass instead. `neon deploy` is an alias for `neon config apply`. To preview what a deploy would change without applying it, run `neon config plan`.
+In a terminal, `neon deploy` asks before it overrides branch settings or applies to a protected branch. In CI, or anywhere without a terminal, it stops and names the flag to pass instead. `neon deploy` waits for each function's build to finish before it returns; pass `--no-wait` to return once each deployment is accepted. `neon deploy` is an alias for `neon config apply`. To preview what a deploy would change without applying it, run `neon config plan`.
 
 You can declare scheduled [Function Triggers](/docs/compute/functions/triggers/schedule) and [custom domains](/docs/compute/functions/custom-domains) in the same `neon.ts` config, so they deploy alongside the function.
 
@@ -133,7 +133,7 @@ curl -X POST \
 
 The deploy endpoint accepts `multipart/form-data`. Use a `zip` part for code deploys and a single `environment` part containing the JSON-encoded map; don't send bracketed fields such as `environment[KEY]=value`. The first deployment for a function must include `zip`; later deployments can omit it for config-only changes.
 
-The API returns immediately for code deploys. Poll the get endpoint (see [Check status](#check-status)) until the deployment completes. Config-only deployments can complete synchronously because they reuse the latest bundle. Builds have an absolute 2-minute budget from the time the deploy is accepted; if the build can't complete within that window, the deployment fails.
+The API returns immediately for code deploys. Poll the get endpoint (see [Check status](#check-status)) until the deployment completes. Config-only deployments can complete synchronously because they reuse the latest bundle. Builds have an absolute 5-minute budget from the time the deploy is accepted; if the build can't complete within that window, the deployment fails.
 
 ### Deploy with `@neon/sdk`
 
@@ -182,6 +182,8 @@ The slug is assigned at first deploy: either the key in `neon.ts` or the positio
 | `building`  | Source is being compiled and bundled    |
 | `completed` | Function is live and accepting requests |
 | `failed`    | Build or deployment error               |
+
+When you redeploy a function, the previous version can keep answering some requests for up to about a minute after the new deployment reaches `completed`. During that window, requests can reach either version. If a change has to take effect at a known time, such as rotating a secret the function checks, wait a minute after the deploy before you rely on it.
 
 ## Manage functions
 

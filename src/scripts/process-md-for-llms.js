@@ -2600,8 +2600,9 @@ function buildPageHeader(slug, navMap, relativePath) {
     }
   }
 
-  // Index line (always) and agent skills line (not on changelog markdown)
-  lines.push(...agentHeaderLines({ skills: !isChangelogPath(relativePath) }));
+  // Index line (always); platform summary and agent skills line (not on changelog markdown)
+  const agentLines = !isChangelogPath(relativePath);
+  lines.push(...agentHeaderLines({ platform: agentLines, skills: agentLines }));
 
   return `${lines.join('\n')}\n\n`;
 }
@@ -2666,7 +2667,7 @@ function addNavigationContext(content, relativePath, navMap) {
  */
 function stripNavigationContext(content) {
   let stripped = content.replace(
-    /^(?:> This page location:[^\n]*\n)?> Full Neon documentation index:[^\n]*\n(?:>\n> Agent skills:[^\n]*\n)?(?:> IMPORTANT: If this page[^\n]*\n)?\n/,
+    /^(?:> This page location:[^\n]*\n)?(?:> Neon is a [^\n]*\n)?> Full Neon documentation index:[^\n]*\n(?:>\n> Agent skills:[^\n]*\n)?(?:> IMPORTANT: If this page[^\n]*\n)?\n/,
     ''
   );
 

@@ -19,10 +19,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/cover.jpg
-  alt: null
+  alt: 'Daisy app card with a generated image of flowers in bubbles, its prompt, style settings and an Animate button'
 isFeatured: false
 seo:
-  title: 'Integrating Postgres and Auth the Easy Way: Daisy’s Neon Setup - Neon'
+  title: 'Postgres and Auth the Easy Way: Daisy''s Neon Setup'
   description: >-
     Daisy built a simple, peformant backend with Neon and Neon Auth: one
     database, one auth layer, and a smooth path to frequent releases.
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/neon-daisy-1-1024x576-c6faef41.jpg)
+![Daisy generative media card showing a floral bubble image, the prompt that made it, and an Animate button](https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/neon-daisy-1-1024x576-c6faef41.jpg)
 
 <blockquote>
 <p><strong>“Using Neon with Neon Auth just made everything simpler. Our database and auth live in the same place, and it’s the kind of backend you forget it exists. That’s exactly how it should be”</strong> <br></br><br></br><em>Gabriel Tumlos, Founder of <a href="https://daisy.so/">Daisy</a></em></p>
@@ -48,7 +48,7 @@ That rhythm of constant release defines Daisy’s philosophy. The team builds fo
 
 <figure>
 <a href="https://app.daisy.so/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/screenshot-2025-11-18-at-110913-am-1024x638-b000fea0.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/integrating-postgres-and-auth-the-easy-way-daisys-neon-setup/screenshot-2025-11-18-at-110913-am-1024x638-b000fea0.png" alt="Daisy Explore page showing a grid of generated photos, including portraits, leaves and landscapes, with a library search bar" />
 </a>
 <figcaption><em>Try it: https://app.daisy.so/</em></figcaption>
 </figure>
@@ -67,7 +67,7 @@ When they first came across Neon, they adopted it almost immediately. Setup was 
 
 Authentication was one of the trickiest parts of Daisy’s early setup. Each new app needed to manage user signups, sessions, and permissions, but rebuilding that flow for every release would become unmanageable. So Daisy wanted a single authentication system that could cover every app in their ecosystem without extra services or synchronization.
 
-That’s where [Neon Auth](https://neon.com/docs/neon-auth/overview) comes in. It lets Neon developers manage users and sessions within the same database that stores their application data, avoiding them to setup a separate auth database or API proxy and simplifying their setup.
+That’s where [Neon Auth](https://neon.com/docs/auth/overview) comes in. It lets Neon developers manage users and sessions within the same database that stores their application data, avoiding them to setup a separate auth database or API proxy and simplifying their setup.
 
 <blockquote>
 <p><strong>“Neon Auth was already part of our database, so it just made sense. It speeds things up and keeps everything in one place” </strong> <em>(Gabriel Tumlos, Founder of <a href="https://daisy.so/">Daisy</a>)</em></p>
@@ -87,6 +87,6 @@ Here’s what that looks like in practice for them:
 
 ## Wrap Up
 
-Daisy’s setup is simple and effective – one database, one auth layer, and a smooth backend that allows them to keep their rhythm of steady releases. Try a similar setup for your own app with the [Neon Free Plan](https://console.neon.tech/signup), and don’t forget to explore [Neon Auth](https://neon.com/docs/neon-auth/overview).
+Daisy’s setup is simple and effective – one database, one auth layer, and a smooth backend that allows them to keep their rhythm of steady releases. Try a similar setup for your own app with the [Neon Free Plan](https://console.neon.tech/signup), and don’t forget to explore [Neon Auth](https://neon.com/docs/auth/overview).
 
 **A big thank-you to Daisy for sharing their stack with us. Explore their platform:** [[https://app.daisy.so/](https://app.daisy.so/)](https://app.daisy.so/)

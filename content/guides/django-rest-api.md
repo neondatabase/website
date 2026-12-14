@@ -461,6 +461,6 @@ As a next step, you can extend it with user authentication, search and filtering
 
 - [Django REST Framework documentation](https://www.django-rest-framework.org/)
 - [Django documentation](https://docs.djangoproject.com/en/stable/)
-- [Neon documentation](/docs/)
+- [Neon documentation](/docs)
 
 <NeedHelp />

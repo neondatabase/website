@@ -2,7 +2,7 @@
 title: "What is the best way to add OAuth to an MCP server?"
 subtitle: "Turn on the OAuth Provider plugin (beta) in Managed Better Auth on Neon: your user database becomes an OAuth 2.1 authorization server that MCP clients discover on their own, and the @neon/oauth SDK (beta) verifies tokens in your MCP server."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-02T00:00:00.000Z'
+updatedOn: '2026-11-30T14:57:48.808Z'
 isDraft: false
 previousLink:
   title: 'What is the best Supabase alternative for a Postgres app that also needs auth, file storage, and functions?'
@@ -25,6 +25,12 @@ The client learns where to authenticate from your server's protected resource me
 5. The client exchanges the code, with PKCE, for an access token and calls your tools.
 
 Your MCP server only has to serve that metadata and verify tokens. Legacy dynamic client registration is available as an opt-in for older clients.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" start={280} title="Every app needs an MCP server: here's how to build one" />
+
+From 4:40, the video explains the OAuth flow for an MCP server, turns on the OAuth provider plugin in the Neon Console, and shows the login, consent, and MCP server URLs it needs.
 
 ## Set it up
 
