@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-12-14T14:51:57.300Z'
+updatedOn: '2026-12-14T14:53:43.775Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -188,7 +188,7 @@ This design lets you use a single credential across your entire development work
 
 <EarlyAccessProps feature_name="Per-credential limits" />
 
-You can give an AI Gateway credential its own limits, so one leaked or runaway credential can't call every model or spend your whole budget. A credential's policy can set any of these:
+You can give an AI Gateway credential its own limits, to control which models it can call and how much it can use. This limits the damage a leaked or runaway credential can do. A credential's policy can set any of these:
 
 | Limit             | API field                 | What it does                                                                                                                               |
 | ----------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -198,7 +198,7 @@ You can give an AI Gateway credential its own limits, so one leaked or runaway c
 
 A limit you leave out isn't applied. Leaving out `allowed_models` allows every model, and an empty list (`[]`) allows none. A credential with no policy has no per-credential limits.
 
-These limits apply on top of your account's [rate limits and daily spend limit](/docs/ai-gateway/models#rate-limits), not instead of them, so a request has to pass both. The gateway checks the limits before each request and records usage after it, so concurrent requests can go slightly over a limit.
+These limits apply on top of your account's [rate limits and daily spend limit](/docs/ai-gateway/models#rate-limits), not instead of them, so a request has to pass both. The gateway checks the limits before each request and records usage after it finishes. A request that's allowed in under a limit can end above it, and concurrent requests can push usage further over, so treat these limits as guardrails rather than exact caps.
 
 A policy belongs to the credential, not to a branch. It applies on every branch the credential is valid for.
 
@@ -221,7 +221,7 @@ curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{b
   }'
 ```
 
-This credential can call only `gpt-5-4-mini` and `claude-opus-4-8`, up to 100,000 input and 100,000 output tokens per minute, and up to $5.00 per day.
+This credential can call only `gpt-5-4-mini` and `claude-opus-4-8`. It has a limit of 100,000 input and 100,000 output tokens per minute, and a daily spend limit of $5.00.
 
 To change the limits of an existing credential, send the new policy with `PUT`. Each `PUT` replaces the whole policy, so include every limit you want to keep:
 
