@@ -256,18 +256,27 @@ function skillAliasTarget(pathname) {
 // RFC 9728 protected-resource metadata (also in its path-suffixed form, like
 // /.well-known/oauth-protected-resource/docs/mcp), RFC 8414 authorization
 // server metadata, and OpenID configuration, at the root or under the docs MCP
-// server (/docs/mcp needs no auth). Nothing on neon.com serves these, and the
-// HTML 404 page is ~150 KB, so answer with a small, cacheable JSON 404.
+// server (/docs/mcp needs no auth). Only the Claimable Neon authorization
+// server metadata route exists under these paths; everything else would hit
+// the ~150 KB HTML 404 page, so answer with a small, cacheable JSON 404.
+const CLAIMABLE_OAUTH_DISCOVERY_PATH = '/.well-known/oauth-authorization-server/claimable';
 const OAUTH_DISCOVERY_PATH =
   /^\/(?:docs\/mcp\/)?\.well-known\/(?:oauth-protected-resource|oauth-authorization-server|openid-configuration)(?:\/.*)?$/;
 
 function oauthDiscoveryNotFoundResponse(pathname) {
+  if (
+    pathname === CLAIMABLE_OAUTH_DISCOVERY_PATH ||
+    pathname === `${CLAIMABLE_OAUTH_DISCOVERY_PATH}/`
+  ) {
+    return null;
+  }
   if (!OAUTH_DISCOVERY_PATH.test(pathname)) return null;
 
   return NextResponse.json(
     {
       error: 'not_found',
-      error_description: 'neon.com does not use OAuth. The docs MCP server at /docs/mcp is public.',
+      error_description:
+        'No OAuth metadata at this path. The docs MCP server at /docs/mcp is public.',
     },
     { status: 404, headers: { 'Cache-Control': 'public, max-age=3600' } }
   );
