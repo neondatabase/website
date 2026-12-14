@@ -6,7 +6,7 @@ summary: >-
   AI Gateway. Required for codex model variants, which do not work with the
   chat completions endpoint.
 enableTableOfContents: true
-updatedOn: '2026-12-08T19:58:56.381Z'
+updatedOn: '2026-12-11T21:59:57.200Z'
 ---
 
 The OpenAI Responses endpoint exposes the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses) through Neon AI Gateway. Use it with the OpenAI SDK's `responses.create()` method by changing only the `baseURL`.
@@ -179,6 +179,23 @@ AI SDK `generateImage()` is not supported by AI Gateway. For OpenAI image models
 ## Web search
 
 The Responses endpoint supports OpenAI's `web_search` tool. Add `{ type: 'web_search' }` to the request's `tools` to let the model search the web and cite its sources. See [Search grounding](/docs/ai-gateway/recipes/search-grounding) for a complete example.
+
+## Use with Codex
+
+To run the [Codex CLI](https://github.com/openai/codex) on the gateway, add a model provider to `~/.codex/config.toml`. `env_key` names the environment variable that holds your token:
+
+```toml shouldWrap
+model = "gpt-5-4-mini"
+model_provider = "neon"
+
+[model_providers.neon]
+name = "Neon AI Gateway"
+base_url = "https://<branch-host>/openai/v1"
+env_key = "NEON_AI_GATEWAY_TOKEN"
+wire_api = "responses"
+```
+
+Replace `<branch-host>` with the host in `NEON_AI_GATEWAY_BASE_URL`. Any model in the [supported models](#supported-models) table works; Codex may warn that it is using fallback metadata for the model.
 
 ## Error handling
 
