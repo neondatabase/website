@@ -10,10 +10,48 @@ import AppCard from '../app-card';
 
 const AUTOPLAY_MS = 7000;
 
+const controlClassName =
+  'flex size-9 items-center justify-center border border-gray-new-30 text-white transition-colors hover:border-gray-new-50 hover:bg-gray-new-10 focus-visible:border-white focus-visible:outline-hidden';
+
+// Fades only the edges that have more content behind them. The chips stay in
+// the DOM; the mask is purely visual.
+const edgeMask = (fadeStart, fadeEnd) =>
+  `linear-gradient(to right, ${fadeStart ? 'transparent' : 'black'} 0, black var(--fade), black calc(100% - var(--fade)), ${fadeEnd ? 'transparent' : 'black'} 100%)`;
+
+const useScrollEdges = (ref) => {
+  const [edges, setEdges] = useState({ atStart: true, atEnd: false });
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return undefined;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const { scrollLeft, scrollWidth, clientWidth } = element;
+        setEdges({
+          atStart: scrollLeft <= 1,
+          atEnd: scrollLeft + clientWidth >= scrollWidth - 1,
+        });
+      });
+    };
+    update();
+    element.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      element.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [ref]);
+
+  return edges;
+};
+
 const ArrowButton = ({ direction, onClick }) => (
   <button
     type="button"
-    className="flex size-9 items-center justify-center border border-gray-new-30 text-white transition-colors hover:bg-gray-new-15 focus-visible:bg-gray-new-15 focus-visible:outline-hidden"
+    className={controlClassName}
     aria-label={direction === 'prev' ? 'Previous example app' : 'Next example app'}
     onClick={onClick}
   >
@@ -31,44 +69,114 @@ ArrowButton.propTypes = {
 
 const AppsCarousel = ({ scenarios }) => {
   const trackRef = useRef(null);
+  const chipsRef = useRef(null);
+  const fillRef = useRef(null);
+  const progressRef = useRef(null);
+  const isPausedRef = useRef(false);
+  const targetIndexRef = useRef(null);
+  const targetTimeoutRef = useRef(null);
   const [active, setActive] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isStopped, setIsStopped] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  const chips = useScrollEdges(chipsRef);
 
   const scrollToIndex = useCallback((index) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const slides = track.children;
-    const target = slides[(index + slides.length) % slides.length];
-    track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    const trackElement = trackRef.current;
+    if (!trackElement) return;
+    const slides = trackElement.children;
+    const targetIndex = (index + slides.length) % slides.length;
+    // Mark the target as active right away and ignore the slides the track
+    // passes on its way, so the chips and progress don't flicker.
+    targetIndexRef.current = targetIndex;
+    clearTimeout(targetTimeoutRef.current);
+    targetTimeoutRef.current = setTimeout(() => {
+      targetIndexRef.current = null;
+    }, 1500);
+    setActive(targetIndex);
+    trackElement.scrollTo({
+      left: slides[targetIndex].offsetLeft - trackElement.offsetLeft,
+      behavior: 'smooth',
+    });
   }, []);
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return undefined;
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduceMotion(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const trackElement = trackRef.current;
+    if (!trackElement) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(Number(entry.target.dataset.index));
+          if (!entry.isIntersecting) return;
+          const index = Number(entry.target.dataset.index);
+          if (targetIndexRef.current !== null && index !== targetIndexRef.current) return;
+          targetIndexRef.current = null;
+          setActive(index);
         });
       },
-      { root: track, threshold: 0.6 }
+      { root: trackElement, threshold: 0.6 }
     );
-    Array.from(track.children).forEach((slide) => observer.observe(slide));
-    return () => observer.disconnect();
+    Array.from(trackElement.children).forEach((slide) => observer.observe(slide));
+    return () => {
+      observer.disconnect();
+      clearTimeout(targetTimeoutRef.current);
+    };
   }, []);
 
+  // Keep the active chip in view when the chip row scrolls on smaller screens.
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isPaused || isStopped || reduceMotion) return undefined;
-    const timer = setTimeout(() => scrollToIndex(active + 1), AUTOPLAY_MS);
-    return () => clearTimeout(timer);
-  }, [active, isPaused, isStopped, scrollToIndex]);
+    const list = chipsRef.current;
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    const chip = list.children[active];
+    list.scrollTo({
+      left: chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  }, [active, reduceMotion]);
+
+  // The progress fill drives autoplay: the next slide shows when the fill
+  // completes, and hovering or focusing the carousel freezes both.
+  useEffect(() => {
+    const fill = fillRef.current;
+    if (!fill || isStopped || reduceMotion || typeof fill.animate !== 'function') {
+      return undefined;
+    }
+    const animation = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+      duration: AUTOPLAY_MS,
+      easing: 'linear',
+      fill: 'forwards',
+    });
+    if (isPausedRef.current) animation.pause();
+    animation.onfinish = () => scrollToIndex(active + 1);
+    progressRef.current = animation;
+    return () => {
+      animation.cancel();
+      progressRef.current = null;
+    };
+  }, [active, isStopped, reduceMotion, scrollToIndex]);
+
+  useEffect(() => {
+    isPausedRef.current = isPaused;
+    const animation = progressRef.current;
+    if (!animation) return;
+    if (isPaused) animation.pause();
+    else animation.play();
+  }, [isPaused]);
 
   const goTo = (index) => {
     setIsStopped(true);
     scrollToIndex(index);
   };
+
+  const isAutoplaying = !isStopped && !reduceMotion;
 
   return (
     <div
@@ -82,85 +190,72 @@ const AppsCarousel = ({ scenarios }) => {
       onBlur={() => setIsPaused(false)}
       onTouchStart={() => setIsPaused(true)}
     >
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <ul className="flex flex-wrap gap-1.5" aria-label="Choose an example app">
-          {scenarios.map(({ id, name }, index) => (
-            <li key={id}>
-              <button
-                type="button"
-                className={cn(
-                  'border px-3 py-1.5 text-[14px] tracking-extra-tight transition-colors',
-                  index === active
-                    ? 'border-white bg-white text-black'
-                    : 'border-gray-new-30 text-gray-new-70 hover:border-gray-new-50 hover:text-white'
-                )}
-                aria-current={index === active}
-                onClick={() => goTo(index)}
-              >
-                {name}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <div className="flex shrink-0 gap-2">
-          <button
-            type="button"
-            className="flex size-9 items-center justify-center border border-gray-new-30 text-white transition-colors hover:bg-gray-new-15 focus-visible:bg-gray-new-15 focus-visible:outline-hidden"
-            aria-label={isStopped ? 'Play carousel' : 'Pause carousel'}
-            aria-pressed={isStopped}
-            onClick={() => setIsStopped((stopped) => !stopped)}
-          >
-            {isStopped ? (
-              <svg className="size-3.5" viewBox="0 0 14 14" fill="currentColor" aria-hidden>
-                <path d="M3 1.5v11l9-5.5-9-5.5Z" />
-              </svg>
-            ) : (
-              <svg className="size-3.5" viewBox="0 0 14 14" fill="currentColor" aria-hidden>
-                <path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" />
-              </svg>
-            )}
-          </button>
-          <div className="flex gap-2 md:hidden">
-            <ArrowButton direction="prev" onClick={() => goTo(active - 1)} />
-            <ArrowButton direction="next" onClick={() => goTo(active + 1)} />
-          </div>
-        </div>
-      </div>
+      <ul
+        ref={chipsRef}
+        className="relative no-scrollbars flex gap-1.5 overflow-x-auto [--fade:32px] md:-mx-5 md:px-5"
+        style={{ maskImage: edgeMask(!chips.atStart, !chips.atEnd) }}
+        aria-label="Choose an example app"
+      >
+        {scenarios.map(({ id, name }, index) => (
+          <li className="shrink-0" key={id}>
+            <button
+              type="button"
+              className={cn(
+                'h-9 border px-3 text-[14px] leading-none tracking-extra-tight whitespace-nowrap transition-colors focus-visible:outline-hidden',
+                index === active
+                  ? 'border-white bg-white text-black'
+                  : 'border-gray-new-20 text-gray-new-70 hover:border-gray-new-50 hover:text-white focus-visible:border-white focus-visible:text-white'
+              )}
+              aria-current={index === active}
+              onClick={() => goTo(index)}
+            >
+              {name}
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <div
         ref={trackRef}
-        className="no-scrollbars flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth [scrollbar-width:none]"
+        className="mt-5 no-scrollbars flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth"
       >
         {scenarios.map((scenario, index) => (
           <div
             key={scenario.id}
-            className="w-[88%] shrink-0 snap-start lg:w-[92%] md:w-full"
+            className="w-full shrink-0 snap-start"
             data-index={index}
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${scenarios.length}: ${scenario.name}`}
           >
-            <AppCard
-              {...scenario}
-              className={cn(
-                'transition-opacity duration-500',
-                index === active ? 'opacity-100' : 'opacity-50'
-              )}
-            />
+            <AppCard {...scenario} />
           </div>
         ))}
       </div>
 
-      <div className="mt-4 flex justify-center gap-1.5" aria-hidden>
-        {scenarios.map(({ id }, index) => (
-          <span
-            key={id}
-            className={cn(
-              'h-1 transition-all duration-300',
-              index === active ? 'w-8 bg-green-52' : 'w-4 bg-gray-new-30'
-            )}
-          />
-        ))}
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-4" aria-hidden>
+          <span className="font-sans text-[13px] leading-none tracking-extra-tight whitespace-nowrap text-gray-new-60 tabular-nums">
+            {String(active + 1).padStart(2, '0')} / {String(scenarios.length).padStart(2, '0')}
+          </span>
+          <div className="flex gap-1">
+            {scenarios.map(({ id }, index) => (
+              <span key={id} className="relative h-0.5 w-10 overflow-hidden bg-gray-new-20 sm:w-6">
+                {index === active && (
+                  <span
+                    key={`${active}-${isAutoplaying}`}
+                    ref={fillRef}
+                    className="absolute inset-0 origin-left bg-white"
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <ArrowButton direction="prev" onClick={() => goTo(active - 1)} />
+          <ArrowButton direction="next" onClick={() => goTo(active + 1)} />
+        </div>
       </div>
     </div>
   );
