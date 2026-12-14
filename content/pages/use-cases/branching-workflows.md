@@ -17,7 +17,7 @@ seo:
     Copy production Postgres in seconds, at any size, without duplicating
     storage. A branch per PR, preview, CI run, or agent, with files, auth, and
     functions.
-updatedOn: '2026-12-14T15:00:00.000Z'
+updatedOn: '2026-12-14T15:13:00.000Z'
 image: '/images/social-previews/use-cases/branching-workflows.jpg'
 ---
 
@@ -81,6 +81,30 @@ With [`neon.ts`](/docs/reference/neon-ts), the services and per-branch settings 
 ![Two developer branches created from the production branch, each isolated from the other](/use-cases/branching-workflows/branch-per-developer.jpg)
 
 Each engineer gets their own branch, created from production or from an anonymized copy of it. Nobody steps on anyone else's schema changes, and everyone works against realistic data instead of a fixtures file. Because branches don't duplicate storage and idle compute scales to zero, this stays affordable as the team grows. If production holds PII, create developer branches with [data anonymization](/docs/workflows/data-anonymization), which masks sensitive columns on the branch and leaves the parent unchanged. When a branch drifts, [reset it from its parent](/docs/guides/reset-from-parent) to pick up the latest data.
+
+### Test file changes on a branch
+
+![A media-migration branch created from production, carrying both the database and the files in Object Storage](/use-cases/branching-workflows/branch-files.jpg)
+
+File changes usually have no undo. Replacing product images, moving objects to a new key prefix, or deleting attachments for closed accounts all touch files your users see. With [Object Storage](/docs/storage/overview), buckets [branch with the database](/docs/storage/buckets#bucket-branching): a branch sees every object that existed in the parent's buckets when it was created, and uploads, replacements, and deletes on the branch never reach production. Run the migration script on the branch, check the result in a preview of your app, then run it on production. See [Safely test file changes with Object Storage branching](/guides/safe-file-changes-neon-branching).
+
+### Test sign-up and login changes on a preview
+
+![A preview branch created from production, with its own database and its own Managed Better Auth users and sessions](/use-cases/branching-workflows/branch-auth.jpg)
+
+Auth changes are hard to test without real users. With [Managed Better Auth](/docs/auth/branching-authentication), users, sessions, configuration, and OAuth providers live in your database, so a preview branch starts with a copy of them and its own Auth URL. Users created on the preview don't exist in production, tokens from one branch aren't valid on another, and changing an email template or a sign-in method on the preview leaves production alone. When auth is enabled on production, the [Vercel integration](/docs/guides/vercel-overview) provisions it on each preview branch automatically. See [Test login and OAuth in preview environments](/faqs/how-to-test-login-oauth-preview-environments) and [Testing auth changes safely with Vercel and Neon branching](/guides/vercel-neon-auth-branching).
+
+### Try a new model on a branch
+
+![A model-eval branch created from production, with its own database and its own AI Gateway endpoint](/use-cases/branching-workflows/branch-model.jpg)
+
+A model change alters output, tool calling, and cost all at once, and a handful of hand-written prompts won't show how it behaves on real data. Each branch gets its own [AI Gateway](/docs/ai-gateway/overview) endpoint and its own [Functions](/docs/compute/functions/overview) deployment, so you can deploy the branch with a different model ID and run it against production-shaped data and files while production keeps its model. The same works for a new embedding model or chunking strategy: re-embed on the branch and compare search results with production. See [Test a different LLM on a preview branch](/faqs/test-different-llm-model-preview-branch) and [Test embedding and chunking changes on production data](/faqs/test-embedding-model-chunking-changes-production-data).
+
+### Test scheduled jobs and functions on a branch
+
+![A cron-test branch created from production, with its own database and its own Functions deployment](/use-cases/branching-workflows/branch-jobs.jpg)
+
+A branch runs its own deployment of your [Functions](/docs/compute/functions/overview) at branch-specific URLs, against the branch's data. [Function Triggers](/docs/compute/functions/triggers/overview) come along too, but inherited triggers start disabled, so cloning production doesn't double-run the nightly email or the billing sync. Enable the trigger you want on the branch, set its cron to run every minute, and check the rows it changed. Jobs that call outside services still need a guard: read `NEON_BRANCH` and skip external calls when the job isn't on production. See [Test scheduled jobs on a preview branch without double-running them](/faqs/test-scheduled-jobs-preview-branch-without-double-running).
 
 ### One branch per pull request
 
