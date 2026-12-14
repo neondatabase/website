@@ -51,6 +51,8 @@ Our growth factory has three layers:
 
 The team watches and steers runs from a web dashboard and talks to the factory in a team chat thread.
 
+**[ADD architecture diagram]**
+
 ### Workflows define the work: steps, roles and gates
 
 Each workflow is a YAML file that lists a sequence of steps. Each step has a role (analyst, engineer, designer, reviewer, validator), instructions, and the outputs it has to report. Every step ends at a gate, and the run only moves on when the gate passes. A gate can check the step's outputs, wait for an approval, wait for a PR to reach a given state or wait for a reviewer's verdict.
@@ -78,6 +80,8 @@ The factory runs three workflows that feed each other. The funnel report tells u
 | Funnel health    | Weekly               | A one-message report on what moved and why             | Nothing. It's read-only, apart from delivering its report |
 | Experiment ideas | Weekly               | List of proposed experiments, revised in a team thread | It starts an experiment run for each idea we pick         |
 | Experiment       | Once per picked idea | A tested, flag-gated PR and an A/B experiment          | A PR and an experiment definition                         |
+
+**[ADD flywheel diagram]**
 
 Let's break down each of the parts:
 
@@ -158,6 +162,8 @@ The experiment workflow turns one picked idea into two things:
 
 Once the PR merges and deploys, the experiment is ready to start. It runs in six steps:
 
+**[ADD six steps block diagram]**
+
 ### 1. Write a test that fails today
 
 The engineer agent finds the components and writes an automated test that fails against today's code. With the flag set to test, it expects the new behavior; with the flag set to control, it expects today's behavior. That failing test is the contract for every step after it.
@@ -192,9 +198,13 @@ So agents never touch chat at all, the orchestrator does it for them:
 - **The orchestrator posts to fixed channels:** once a step passes its gate, the orchestrator posts the message, only to channels its owner has mapped by name
 - **The orchestrator reads only its own threads:** It forwards the owner's replies to the run, and the owner's ✅ approves the step. Everyone else's messages are ignored.
 
+**[ADD agent thread block diagram]**
+
 ## Our vision: a factory that runs itself
 
 Three steps in our factory are still manual (choosing which ideas to proceed with, which design ships, and when to merge and launch). The end goal is to further require even less of a human-in-the-loop and build what we call the "factory brain" - a shared, searchable store of every decision people make in the loop, with the reasons and what happened next.
+
+**[ADD factory brain diagram]**
 
 The factory brain data will live on Neon, next to the runs it learns from. A rejected idea, the reviewer's note on a design and the experiment result it led to end up as rows the next run can query, not as messages buried in a thread.
 
