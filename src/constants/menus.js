@@ -91,7 +91,7 @@ export default {
             {
               title: 'Bursty workloads',
               to: `${LINKS.useCases}/bursty-workloads`,
-              description: 'Avoid overprovisioning & optimize performance',
+              description: 'Autoscale with traffic & pay for what you use',
             },
             {
               title: 'Large databases',
