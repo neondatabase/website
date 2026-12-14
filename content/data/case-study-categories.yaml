@@ -12,3 +12,6 @@
 
 - slug: 'backend'
   name: 'Backend'
+
+- slug: 'lakebase-on-databricks'
+  name: 'Lakebase Postgres on Databricks'
