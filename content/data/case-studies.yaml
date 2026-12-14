@@ -1118,6 +1118,7 @@
     post: 'Software Engineer at Retool'
   caseStudiesPage:
     testimonialOrder: 3
+    hideFromGrid: true
     testimonialLogo:
       mediaItemUrl: '/images/case-studies/retool-dark.svg'
       mediaDetails:
@@ -1908,8 +1909,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/retool/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'procore-lakebase'
   title: 'Procore'
@@ -1927,8 +1928,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/procore/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'ibotta-lakebase'
   title: 'Ibotta'
@@ -1946,8 +1947,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/ibotta/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'prada-group-lakebase'
   title: 'PRADA Group'
@@ -1965,8 +1966,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/pradagroup/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'superhuman-lakebase'
   title: 'Superhuman'
@@ -1984,8 +1985,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/superhuman/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'afresh-lakebase'
   title: 'Afresh'
@@ -2003,8 +2004,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/afresh/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'novo-nordisk-lakebase'
   title: 'Novo Nordisk'
@@ -2022,8 +2023,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/novo-nordisk/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'zillow-lakebase'
   title: 'Zillow'
@@ -2041,8 +2042,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/zillow/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'easyjet-lakebase'
   title: 'easyJet'
@@ -2060,8 +2061,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/easyjet/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'dxc-lakebase'
   title: 'DXC Technology'
@@ -2079,8 +2080,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/dxc/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'seduc-lakebase'
   title: 'SEDUC São Paulo'
@@ -2098,8 +2099,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/seduc/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'cmspi-lakebase'
   title: 'CMSPI'
@@ -2117,8 +2118,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/CMSPI/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'independer-lakebase'
   title: 'Independer'
@@ -2136,8 +2137,8 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/customers/independer/lakebase'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'
 
 - id: 'nops-lakebase'
   title: 'nOps'
@@ -2155,5 +2156,5 @@
   internalPostSlug: ''
   externalUrl: 'https://www.databricks.com/blog/how-nops-rebuilt-their-cloud-optimization-platform-databricks-lakebase-and-why-other-isvs'
   categories:
-    - slug: 'lakebase-on-databricks'
-      name: 'Lakebase Postgres on Databricks'
+    - slug: 'enterprise'
+      name: 'Enterprise'

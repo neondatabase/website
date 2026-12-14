@@ -84,11 +84,10 @@ const renderStory = (item) => {
 
 // Databricks customers run the same database on Databricks; listing them as Neon
 // customers would misstate who they buy from.
-const LAKEBASE_CATEGORY = 'lakebase-on-databricks';
 const ENTERPRISE_FAQ_URL = `${BASE_URL}/faqs/does-neon-have-enterprise-customers`;
 
 const isLakebaseStory = (item) =>
-  (item.categories || []).some((category) => category.slug === LAKEBASE_CATEGORY);
+  !item.isInternal && /^https:\/\/www\.databricks\.com\//.test(item.externalUrl || '');
 
 const renderCaseStudiesMarkdown = (allCaseStudies, useCases) => {
   const caseStudies = allCaseStudies.filter((item) => !isLakebaseStory(item));

@@ -73,7 +73,7 @@ describe('renderCaseStudiesMarkdown with Lakebase on Databricks stories', () => 
     isInternal: false,
     internalPostSlug: '',
     externalUrl: 'https://www.databricks.com/customers/acme/lakebase',
-    categories: [{ slug: 'lakebase-on-databricks', name: 'Lakebase Postgres on Databricks' }],
+    categories: [{ slug: 'enterprise', name: 'Enterprise' }],
     evidence: undefined,
   };
   const markdown = renderCaseStudiesMarkdown(
