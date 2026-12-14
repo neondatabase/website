@@ -3,13 +3,13 @@ title: Chat completions
 subtitle: The OpenAI-compatible unified endpoint
 summary: >-
   The chat completions endpoint is the recommended starting point for Neon AI
-  Gateway. It is OpenAI Chat Completions-compatible, works with any model in
+  Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-04T22:41:45.328Z'
+updatedOn: '2026-12-07T17:33:31.467Z'
 ---
 
-The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with every model in the [AI Gateway catalog](/docs/ai-gateway/models). Switch models by changing a single field.
+The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
 
 **Base URL:** `https://<branch-host>/v1`
 
@@ -162,7 +162,7 @@ For a few Claude and Gemini models, `message.content` comes back as an array of 
 
 Gemini models don't support `parallel_tool_calls: false`, and a request that sets it returns `400` with `Unknown name "parallel_tool_calls"`. Leave the field out instead. Gemini makes parallel tool calls by default, so your code needs to handle more than one tool call per turn.
 
-`gemini-4-argon` and `gemini-4-carbon` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work.
+`gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-nano-banana-2-1` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work. `gemini-4-hydrogen` also rejects both, and since this is its only endpoint, it has no way to set them.
 
 See [Models](/docs/ai-gateway/models) for the full list.
 
@@ -187,15 +187,16 @@ When the upstream provider rate-limits a request, AI Gateway forwards the releva
 
 ## Error handling
 
-| Status                         | Meaning                | Common cause                                                                                                                                                             |
-| ------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `400 Bad Request`              | Invalid request        | Unknown model ID, or model used on the wrong endpoint                                                                                                                    |
-| `413 Request Entity Too Large` | Body too large         | Request body exceeds 32 MiB. Reduce the size of your request.                                                                                                            |
-| `401 Unauthorized`             | Authentication failed  | Missing or invalid `NEON_AI_GATEWAY_TOKEN`                                                                                                                               |
-| `403 Forbidden`                | Access denied          | Credential lacks `ai_gateway:invoke` scope, branch not in credential lineage, or [no AI Gateway credits yet](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits) |
-| `429 Too Many Requests`        | Account quota exceeded | Your account's AI Gateway quota is blocked. Error code: `REQUEST_LIMIT_EXCEEDED`. Check `Retry-After` for when to retry, or contact support.                             |
-| `429 Too Many Requests`        | Upstream rate limited  | Upstream provider rate limit. Check the `Retry-After` and `X-Ratelimit-*` headers.                                                                                       |
-| `502 Bad Gateway`              | Upstream error         | Temporary issue with the upstream workspace. Retry the request.                                                                                                          |
+| Status                                  | Meaning                        | Common cause                                                                                                                                                             |
+| --------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `400 Bad Request`                       | Invalid request                | Unknown model ID, or model used on the wrong endpoint                                                                                                                    |
+| `413 Request Entity Too Large`          | Body too large                 | Request body exceeds 32 MiB. Reduce the size of your request.                                                                                                            |
+| `401 Unauthorized`                      | Authentication failed          | Missing or invalid `NEON_AI_GATEWAY_TOKEN`                                                                                                                               |
+| `403 Forbidden`                         | Access denied                  | Credential lacks `ai_gateway:invoke` scope, branch not in credential lineage, or [no AI Gateway credits yet](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits) |
+| `429 Too Many Requests`                 | Account quota exceeded         | Your account's AI Gateway quota is blocked. Error code: `REQUEST_LIMIT_EXCEEDED`. Check `Retry-After` for when to retry, or contact support.                             |
+| `429 Too Many Requests`                 | Upstream rate limited          | Upstream provider rate limit. Check the `Retry-After` and `X-Ratelimit-*` headers.                                                                                       |
+| `502 Bad Gateway`                       | Upstream unreachable or failed | The gateway couldn't reach the upstream workspace, or the upstream itself returned `502`. Retry the request.                                                             |
+| Upstream status, such as `500` or `503` | Upstream error                 | The upstream provider returned an error, and the gateway keeps its status code. See [Upstream errors](/docs/ai-gateway/troubleshooting#upstream-errors).                 |
 
 Errors the gateway generates itself, such as an unknown model, use an OpenAI-style `error.message` object:
 

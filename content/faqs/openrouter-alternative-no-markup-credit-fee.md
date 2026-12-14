@@ -2,7 +2,7 @@
 title: "Is there an OpenRouter alternative without a markup or credit fee?"
 subtitle: "Neon AI Gateway charges each provider's published per-token rate with no markup, and credits cost their face value: 1 credit is $1. OpenRouter also passes through provider prices, but adds a 5.5% fee (Standard) or 8% (Business) when you buy credits."
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-12-07T16:00:28.768Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'Where can I find Neon''s list of subprocessors?'
@@ -27,15 +27,15 @@ On a small budget the difference is a few dollars. On a large monthly model bill
 
 ## Side by side
 
-|                         | Neon AI Gateway                                  | OpenRouter (Standard)                   |
-| ----------------------- | ------------------------------------------------ | --------------------------------------- |
-| Inference pricing       | Provider list price, no markup                   | Provider list price, no markup          |
-| Fee when buying credits | None: 1 credit = $1                              | 5.5% ($0.80 minimum)                    |
-| Minimum purchase        | $5                                               | No minimum spend                        |
-| Credit expiry           | 12 months after purchase                         | May expire one year after purchase      |
-| Free option             | Buy credits on the Neon Free plan                | 25+ free models, 50 requests per day    |
-| Credentials             | One Neon credential, scoped to a branch          | OpenRouter API keys                     |
-| Default limits          | 200,000 tokens per minute, $20 per day spend cap | No plan-based rate limit on paid models |
+|                         | Neon AI Gateway                                    | OpenRouter (Standard)                   |
+| ----------------------- | -------------------------------------------------- | --------------------------------------- |
+| Inference pricing       | Provider list price, no markup                     | Provider list price, no markup          |
+| Fee when buying credits | None: 1 credit = $1                                | 5.5% ($0.80 minimum)                    |
+| Minimum purchase        | $5                                                 | No minimum spend                        |
+| Credit expiry           | 12 months after purchase                           | May expire one year after purchase      |
+| Free option             | Buy credits on the Neon Free plan                  | 25+ free models, 50 requests per day    |
+| Credentials             | One Neon credential, scoped to a branch            | OpenRouter API keys                     |
+| Default limits          | 200,000 tokens per minute, $20 per day spend limit | No plan-based rate limit on paid models |
 
 AI Gateway is available on every Neon plan, including Free: you add a payment card and buy credits without upgrading. Neon's default limits are soft and may vary by account ([usage limits](/docs/ai-gateway/prepaid-credits#usage-limits)).
 

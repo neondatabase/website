@@ -11,7 +11,7 @@ summary: >-
   configure GRANT statements, enable RLS, and write per-row policies with
   `auth.user_id()`, which extracts the `sub` claim from the request JWT.
 enableTableOfContents: true
-updatedOn: '2026-11-28T14:52:46.851Z'
+updatedOn: '2026-12-07T16:39:37.826Z'
 ---
 
 <InfoBlock>
@@ -44,7 +44,7 @@ When a token's `role` claim is `authenticated`, the API switches to the `authent
 
 ### 2. The `anonymous` role
 
-**Used for:** Requests whose token carries no `role` claim, including unauthenticated or guest access.
+**Used for:** Requests whose token carries `"role": "anonymous"`, such as Neon Auth anonymous tokens, or no `role` claim at all. Requests with no token are rejected with `401`.
 
 Anonymous access still uses a JWT, but no user sign-in is required. How you obtain that token depends on your auth setup:
 

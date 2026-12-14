@@ -47,7 +47,7 @@ Neon databases provision in less than a second and automatically suspend when id
 - Suspend latency: configurable (default is 5 minutes)
 - Resume latency (cold start): ~500ms
 
-[Read about the benefits of database-per-user architectures](/docs/use-cases/database-per-user#database-per-user)
+[Read about the benefits of database-per-user architectures](/docs/guides/multitenancy)
 
 <QuoteBlock quote="We were getting ready to hire dedicated engineers just to manage and scale Zite Database. With Neon, we didn’t need to do that. We were able to give every end user their own database, including on the free plan" author={{ name: 'Dominic Whyte', company: 'Co-founder at Zite' }} link="/blog/how-zite-provisions-isolated-postgres-databases-for-every-user" />
 

@@ -1,20 +1,22 @@
 ---
-title: 'Neon for AI Agent Platforms'
-subtitle: Build full-stack agents on Lakebase Postgres and Neon backend primitives
+title: 'The Backend for AI Agent Platforms and App Builders'
+subtitle: Give every agent, user, and generated app its own Postgres database, auth, files, functions, and model access, provisioned through an API in about a second
 summary: >-
-  Covers how agent platforms build on Neon: Lakebase Postgres plus Auth, Object
-  Storage, Functions, Data API, and AI Gateway. Instant provisioning, lakebase
-  architecture scale-to-zero, branching, and API-first fleet control for
-  full-stack agent backends.
+  How AI agent platforms and app builders use Neon: one backend per generated
+  app, agent, or tenant, provisioned through the Neon API in about a second,
+  with Lakebase Postgres, Managed Better Auth, Object Storage, Functions and
+  Function Triggers, AI Gateway, the Data API, and Realtime. Covers scale to
+  zero for idle apps, branches and snapshots for checkpoints and undo,
+  claimable projects, fleet quotas, the Agent Plan, and results from Retool,
+  Specific, QwikBuild, Zite, Ideavo, Skydive, and Replit.
 enableTableOfContents: true
 seo:
-  title: 'Neon for AI Agent Platforms: A Full Backend for Every Agent'
+  title: 'Backend for AI Agent Platforms and App Builders | Neon'
   description: >-
-    Agent platforms use Neon to give each agent or generated app its own
-    backend: Lakebase Postgres, Managed Better Auth, Object Storage, Functions,
-    Data API, and AI Gateway. Projects provision in about a second, scale to
-    zero when idle, and branch for checkpoints and undo.
-updatedOn: '2025-07-26T09:00:00.000Z'
+    Give every generated app or agent its own Postgres, auth, files, and
+    functions via API. Provisions in about a second, scales to zero, branches
+    for undo.
+updatedOn: '2026-12-12T14:53:00.000Z'
 image: '/images/social-previews/use-cases/ai-agents.jpg'
 ---
 
@@ -28,109 +30,181 @@ image: '/images/social-previews/use-cases/ai-agents.jpg'
 
 <ProgramForm type="agent" />
 
-**[Learn more about the Neon Agent Plan](https://neon.com/programs/agents#agent-plan-pricing)**
+**[Learn more about the Neon Agent Plan](/programs/agents#agent-plan-pricing)**
 
 <QuoteBlock quote="The combination of flexible resource limits and nearly instant database provisioning made Neon a no-brainer." author="lincoln-bergeson" role="Infrastructure Engineer at Replit" />
 
-## The Neon stack for agents
+[AI app builders](/blog/the-agent-builds-the-app-the-user-claims-the-database-how-ideavo-does-it), [cloud environments for coding agents](/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon), and [agents that build their own infrastructure](/blog/inside-skydive-building-virtual-coworkers-powered-by-neon) all hit the same wall: every generated app, user, or agent run needs its own backend, and most of them sit idle most of the time. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks). Your agent creates a backend through the [Neon API](/docs/reference/api) in about a second, with a Postgres database, [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions](/functions), and the [AI Gateway](/ai-gateway), and you only pay for the compute each one actually uses.
 
-Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks. The lakebase architecture aligns with how agents work:
+## Why agent platforms build on Neon
 
-**Lakebase Postgres at the core.**
-Agents get a serverless Postgres engine built on separated compute and storage. It provisions instantly, scales automatically, and idles to zero when not in use - a fit for the bursty, on-demand workloads that agents create.
+### A full backend per app, in about a second
 
-**With composable primitives for full-stack backends.**
-Around Lakebase Postgres, Neon includes [Managed Better Auth](https://neon.com/docs/auth/overview), a PostgREST-compatible [Neon Data API](https://neon.com/docs/data-api/get-started), [Neon Object Storage](https://neon.com/docs/storage/overview), [Neon Functions](https://neon.com/docs/compute/functions/overview), and a [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview). Agents and developers can assemble complete backends without stitching multiple vendors together, and adopt only the pieces each generated app needs.
+On the [lakebase architecture](/docs/introduction/architecture-overview), a Postgres database is a pointer into shared, copy-on-write storage plus a compute that starts on demand. Creating one is an API call, not an instance to size. [Specific](/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon) provisions new projects within a second, and [Skydive](/blog/inside-skydive-building-virtual-coworkers-powered-by-neon) agents deploy their own isolated backend mid-task in around a second, with no person in the loop. Each project can also turn on auth, buckets, functions, and the AI Gateway, so a generated app gets the whole backend, not only a database.
 
-**All API-first and programmable.**
-Every capability - provisioning, quotas, branching, and fleet management - is exposed through the Neon API, giving developers and agents precise control over their environments and usage at scale.
+### Idle apps cost almost nothing
 
-**And version-aware by design.**
-Copy-on-write storage in the lakebase architecture makes time travel cheap. Branching, snapshots, and point-in-time recovery enable undo, checkpoints, and safe experimentation across millions of databases.
+Most generated apps get a burst of use and then go quiet. Neon computes [scale to zero](/docs/introduction/scale-to-zero) after a period of inactivity and resume within a few hundred milliseconds on the next query. You aren't billed for compute while a database is suspended, only for the storage it keeps. [Autoscaling](/docs/introduction/autoscaling) handles the apps that take off. That's how [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user) deploys thousands of new databases per day without costs getting out of hand.
 
-## Lakebase Postgres
+### Checkpoints and undo for every app
 
-At the core of Neon is [Lakebase Postgres](https://neon.com/docs/postgres/overview), built on the [lakebase architecture](https://neon.com/docs/introduction/architecture-overview): compute separated from storage. Each database runs on ephemeral computes while the data itself lives on durable, high-performance storage. That is what agents provision for every generated app, and what every other Neon primitive is built around.
+Vibe coders try things, break things, and want to go back. [Branching](/docs/introduction/branching), [snapshots](/docs/ai/ai-database-versioning), and [instant restore](/docs/postgres/backup-restore/branch-restore) all build on copy-on-write storage, so a checkpoint costs almost nothing until the data changes. Your agent can test a migration on a branch, save a snapshot before a risky change, or restore the database to an earlier point, without changing the app's connection string. Files in Object Storage branch with the database, so a checkpoint covers uploads too.
 
-### API-first and serverless
+### A fleet you run through the API
 
-**This architecture makes it possible for agents to provision databases instantly on demand, operate them at massive scale, and still keep costs under control.** Tens of thousands of projects can spin up and idle as users create apps, all programmatically, without intervention from you.
+Everything the Console does is available through the [API](/docs/reference/api), the [TypeScript SDK](/docs/reference/typescript-sdk), and the [Neon MCP server](/docs/ai/neon-mcp-server): provisioning, per-project quotas, usage tracking, branching, restores, and ownership transfers. That's how small teams run very large fleets.
 
-<MegaLink tag="Tested at scale" title="A popular developer platform managed over 300k Postgres instances on Neon with only a single engineer. That’s how simple and efficient it is. " url="https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases" />
+<MegaLink tag="Tested at scale" title="Retool manages more than 300,000 Postgres databases on Neon, and one engineer runs the fleet." url="/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases" />
 
-### Instant autoscaling and scale-to-zero
+|                                   |                                                                                                                                                                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **What is Neon?**                 | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks                                                                                                                                 |
+| **What the Agent Plan includes**  | Unlimited projects, up to 1,000 branches per project, compute from $0.106 per CU-hour, higher API rate limits, a sponsored free organization for your free-tier users, and up to $25K in credits ([Agent Plan](/programs/agents))                                         |
+| **Time to provision**             | About a second for a new project through the API ([Specific](/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon), [Skydive](/blog/inside-skydive-building-virtual-coworkers-powered-by-neon))                                              |
+| **What each backend can include** | [Lakebase Postgres](/lakebase), [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), [AI Gateway](/ai-gateway), the [Data API](/docs/data-api/overview), and [Realtime](/docs/realtime/overview) (public beta) |
+| **Cost when an app is idle**      | Compute scales to zero and isn't billed while suspended. Storage still bills. Resumes within a few hundred milliseconds ([Scale to zero](/docs/introduction/scale-to-zero))                                                                                               |
+| **Checkpoints and undo**          | Branches, snapshots, and instant restore, without changing the connection string ([Database versioning](/docs/ai/ai-database-versioning))                                                                                                                                 |
+| **Handing an app to its user**    | Create the project on your account, then transfer it to the user, who keeps the same connection string ([Claimable projects](/claimable-neon), private preview)                                                                                                           |
+| **Fleet control**                 | Quotas, usage metrics, and ownership transfers per project through the [API](/docs/reference/api) and [TypeScript SDK](/docs/reference/typescript-sdk)                                                                                                                    |
+| **Interfaces**                    | Postgres, the S3 API, Better Auth, PostgREST-compatible REST, and OpenAI-compatible and Anthropic Messages model APIs                                                                                                                                                     |
 
-Traditional database management falls apart when every agent action can trigger new infrastructure. Lakebase Postgres handles this complexity automatically:
+## How agent platforms use Neon
 
-- [Compute scales up and down in real time based on workload](https://neon.com/docs/introduction/autoscaling)
-- [Scale-to-zero ensures that idle databases cost you nothing](https://neon.com/docs/introduction/scale-to-zero) while remaining instantly accessible
+### One backend per generated app
 
-This combination gives agent builders a sustainable model for large fleets: **you can create thousands of databases without worrying about resource exhaustion or runaway bills.**
+The most common pattern: when a user starts a new app, your agent creates a Neon project for it. [Riff](/blog/riff-neon-integration) spins up a dedicated project with its own storage, compute, and connection strings for every new app, plus Managed Better Auth. [QwikBuild](/blog/inside-qwikbuild-neon-powered-architecture) provisions one isolated project per app for more than 15,000 creators. [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) keeps a pool of pre-created projects and assigns one to each new user at sign-up. Because each app has its own project, one noisy app can't slow down another, and deleting an app deletes everything it used.
+
+<QuoteBlock quote="We were getting ready to hire dedicated engineers just to manage and scale Zite Database. With Neon, we didn’t need to do that – we were able to give every end user their own database, including on the free plan" author="dominic-whyte" role="Co-founder at Zite" />
+
+### Let users claim their backend
+
+Your agent can build the app before the user has a Neon account. Create the project on your organization, then send the user a claim URL. They take ownership, and the app keeps running against the same database with the same connection string. [Ideavo](/blog/the-agent-builds-the-app-the-user-claims-the-database-how-ideavo-does-it) maps each project to one Neon project that users can claim later, and [Netlify DB](/blog/netlify-db-powered-by-neon) uses the same flow. See [Claimable projects](/claimable-neon) and the [claimable database integration guide](/docs/workflows/claimable-database-integration) (private preview).
+
+### Agents that create their own infrastructure
+
+Some agents need durable state of their own: memory, tool configuration, session history, or a database to work in. [Skydive](/blog/inside-skydive-building-virtual-coworkers-powered-by-neon) agents create a Neon project mid-task and receive the pooled connection string as `DATABASE_URL`, and most of those databases stay at 0.25 CU (≈1 GB RAM). [xpander.ai](/blog/xpander-ai-agents-slack-neon-backend) provisions a Neon project per tenant for agent memory, tool configuration, and session history. Long-running [Functions](/docs/compute/functions/overview) give those agents a place to run tool loops next to their data, and [Function Triggers](/docs/compute/functions/triggers/overview) run them on a schedule, even while the database is scaled to zero.
+
+### Version history and previews for generated apps
+
+Branches turn an app's history into something users can browse. [Anything](/blog/from-idea-to-full-stack-app-in-one-conversation-with-create) generates each schema migration and applies it to a branch first. [Dyad](/blog/dyad-brings-postgres-to-local-ai-app-building-powered-by-neon) writes app edits to a development branch and uses the branching and instant restore APIs for undo. [Replit](/blog/replit-app-history-powered-by-neon-branches) builds app history on branches, and [Specific](/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon) gives every pull request a full-stack preview on its own branch.
 
 <QuoteBlock quote="The speed of provisioning and serverless scale-to-zero of Neon is critical for us" author="dhruv-amin" role="Co-founder at Anything" />
 
-### Checkpoints with snapshots and branching
+## What's in each backend
 
-**Vibe coders experiment constantly, going back and forward between versions - and sometimes breaking things. Neon’s [branching](https://neon.com/docs/introduction/branching) and [snapshots API](https://neon.com/docs/ai/ai-database-versioning) turn this into a feature, not a risk.**
+### Lakebase Postgres
 
-Branching, built on copy-on-write storage in the lakebase architecture, enables [instant point-in-time recovery](https://neon.com/docs/introduction/branch-restore) for any database. Developers and agents can migrate schemas or revert mistakes without complex restores.
+[Lakebase Postgres](/docs/postgres/overview) is the core of every Neon backend: Postgres on separated compute and storage, with [autoscaling](/docs/introduction/autoscaling), [scale to zero](/docs/introduction/scale-to-zero), [branching](/docs/introduction/branching), and [connection pooling](/docs/connect/connection-pooling) for up to 10,000 pooled connections per compute. Any Postgres driver, ORM, or extension your generated code uses works unchanged, including [pgvector](/docs/extensions/pgvector) for agent memory and retrieval.
 
-The Snapshots API builds on this foundation to create [agent-friendly, restorable checkpoints](https://neon.com/blog/checkpoints-for-agents-with-neon-snapshots). Agents can capture a moment-in-time version of the database (schema and data) and later roll back or compare states.
+### Managed Better Auth
 
-## Managed Better Auth
-
-Every app needs authentication, and agents shouldn’t have to reinvent it. **[Managed Better Auth](https://neon.com/docs/auth/overview) lets you build secure, multi-tenant systems [without extra glue code](https://neon.com/blog/riff-neon-integration)**.
-
-It issues JWTs that your agent or front-end can use directly in database queries or through the [Neon Data API](https://neon.com/docs/data-api/get-started). Each token maps to a Postgres role, enforcing granular access at the data level. And because Managed Better Auth supports standard JWKS configuration, you can also plug in external providers. Auth state lives in Postgres and branches with the database, so preview and agent environments get isolated users and sessions without touching production.
+Every generated app needs sign-in, and your agent shouldn't have to write it. [Managed Better Auth](/docs/auth/overview) is Better Auth, run by Neon, with users and sessions stored in the app's own database. It issues JWTs your agent or frontend can use with the [Data API](/docs/data-api/overview) and row-level security, and branches get their own users and sessions, so preview and agent environments never touch production sign-ins.
 
 <QuoteBlock quote="Our AI agent can now create, manage, and debug the entire stack, not just code." author="martin-skow-røed" role="CTO and co-founder of Riff" />
 
-## Neon Data API
+### Data API
 
-Giving your agents direct access to the database is simple with the [Neon Data API](https://neon.com/docs/data-api/get-started). It exposes each database (and every branch) as a REST endpoint you can query over HTTPS. Fully PostgREST-compatible.
+The [Data API](/docs/data-api/get-started) exposes each database and every branch as a PostgREST-compatible REST endpoint, so a generated frontend or an agent can query over HTTPS without a driver. It's a [Rust re-implementation of PostgREST that runs in the Neon proxy fleet](/blog/a-postgrest-compatible-data-api-now-on-neon), built to serve thousands of databases from shared infrastructure.
 
-Under the hood, Neon’s Data API is a [Rust-based re-implementation of PostgREST that runs natively in our proxy fleet](https://neon.com/blog/a-postgrest-compatible-data-api-now-on-neon). It’s lean, multi-tenant, and designed to scale across thousands of databases efficiently. Every Neon branch has its own API endpoint, perfect for preview environments, checkpoints, or dev branches.
+### Object Storage
 
-## Neon Object Storage
+Generated apps need files: uploads, attachments, generated images. [Object Storage](/docs/storage/overview) gives each project S3-compatible buckets, so you don't sign up a second storage vendor per app. Buckets branch with the database, so a checkpoint or preview has the files that match its data, and any AWS S3 SDK works by changing the endpoint.
 
-Generated apps need files: uploads, attachments, generated assets. **[Neon Object Storage](https://neon.com/docs/storage/overview)** is S3-compatible object storage built into the Neon backend, so agents don’t provision a separate bucket vendor per app.
+### Functions and Function Triggers
 
-Each branch gets its own isolated storage namespace. Agents can use any AWS S3-compatible SDK, point it at the branch endpoint, and authenticate with a Neon credential. Preview and agent branches can test uploads and deletions without touching production objects. Storage follows the same project and branch lifecycle as Lakebase Postgres.
+[Functions](/docs/compute/functions/overview) deploy Node.js code onto a Neon branch, in the same region as the database, with `DATABASE_URL` and the Object Storage and AI Gateway credentials injected. They can start responding within 15 minutes and keep streaming, which fits agent loops, MCP servers, webhooks, and WebSockets. [Function Triggers](/docs/compute/functions/triggers/overview) run a function on a cron schedule or when a file lands in a bucket. Each branch runs its own copy of each function at its own URL.
 
-## Neon Functions
+### AI Gateway
 
-Agents often need long-running backend code next to the data: APIs, tool-calling loops, webhooks, streaming handlers. **[Neon Functions](https://neon.com/docs/compute/functions/overview)** deploy serverless Node.js compute onto a Neon branch, in the same region as the database, with `DATABASE_URL` (and credentials for Object Storage and AI Gateway) injected automatically.
+Many generated apps call models. The [AI Gateway](/docs/ai-gateway/overview) gives each project one Neon credential for models from Anthropic, OpenAI, Google, and open-weight labs, so you don't hand out provider keys per app. Standard SDKs work by changing the base URL, you pay each provider's published rate with zero markup, and each branch has its own endpoint.
 
-Unlike short-lived lambdas, Functions can start responding within 15 minutes and keep streaming while work continues, which fits agent and WebSocket workloads. Each branch runs its own function at its own URL against its own database state, so generated apps stay isolated end to end.
+### Realtime (public beta)
 
-## Neon AI Gateway
+[Realtime](/docs/realtime/overview) turns a SQL query into a live query, so a generated app's UI updates when the data changes, including joins and aggregates. It runs inside Postgres, so there's no extra service to provision per app.
 
-Many generated apps call LLMs. **[Neon AI Gateway](https://neon.com/docs/ai-gateway/overview)** gives each project one credential for frontier and open-source models across providers, without standing up separate provider accounts per end user.
+## The Agent Plan
 
-Standard AI SDKs work with little or no code change: point them at the branch gateway endpoint. Each branch gets its own gateway endpoint, so agent previews and production stay separated. Combined with Functions, agents can run model-backed backends next to Lakebase Postgres without wiring a third-party AI stack into every generated app.
+The [Agent Plan](/programs/agents) is for platforms that provision backends for their users. You enroll from the Scale plan, then move to:
 
-## Quotas, fleet control, and dedicated pricing
+- **Unlimited projects**, with limits raised as your usage grows, and **up to 1,000 branches per project**
+- **Compute from $0.106 per CU-hour**, the Launch rate, below Scale's $0.222
+- **A sponsored free organization** for users on your free tier: Neon covers its infrastructure costs, so your free tier stays free
+- **Higher rate limits** for the Management API and the Data API
+- **Up to $25K in credits** for platforms not in the [Startup Program](/startups), and a shared Slack channel with the Neon team
 
-**We’ve been backing agent platforms since the start, and our API has evolved to support the needs of large fleets operated by small engineering teams.** [The Neon API lets you manage not only infra but also setting quotas, tracking compute/storage usage per project, billing limits, and much more](https://neon.com/blog/provision-postgres-neon-api).
+See the [Agent Plan docs](/docs/introduction/agent-plan) for the full comparison with Scale.
 
-Combined with usage-based pricing and agent-specific plans, it gives platform builders fine-grained control over cost, scale, and growth.
+<MegaLink tag="Pricing designed for agent platforms" title="The Agent Plan gives you everything you need, from early launch to millions of active databases." url="/programs/agents" />
 
-<MegaLink tag="Pricing designed for agent platforms" title="We know what it takes to scale agent platforms. The Agent Plan gives you everything you need, from early launch to millions of active databases." url="https://neon.com/programs/agents" />
+To build the integration, start with:
 
-## Documentation & case studies to get started
+- [AI agent integration guide](/docs/guides/ai-agent-integration): provision per-user projects, handle upgrades, and implement versioning
+- [Database versioning with snapshots](/docs/ai/ai-database-versioning): checkpoints and restores without changing the connection string
+- [Neon for platforms](/docs/guides/platform-integration-overview): the project-per-user model and how to manage a fleet
+- [Claimable database integration guide](/docs/workflows/claimable-database-integration): let users take ownership of what your agent built
+- [Neon API reference](/docs/reference/api) and [TypeScript SDK](/docs/reference/typescript-sdk)
 
-To get inspired, explore how others are building and scaling their agents on top of Neon:
+## See it in action: agent platforms on Neon
 
-- [Replit](https://neon.com/blog/replit-app-history-powered-by-neon-branches)
-- [Retool](https://neon.com/blog/retool-becomes-the-platform-for-enterprise-appgen)
-- [Anything](https://neon.com/blog/from-idea-to-full-stack-app-in-one-conversation-with-create)
-- [Riff](https://neon.com/blog/riff-neon-integration)
-- [Vapi](https://neon.com/blog/vapi-voice-agents-neon)
-- [Dyad](https://neon.com/blog/dyad-brings-postgres-to-local-ai-app-building-powered-by-neon)
-- [xpander.ai](https://neon.com/blog/xpander-ai-agents-slack-neon-backend)
+| Customer                                                                                      | Result                                                                                                                  | Neon products                         |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases)     | Manages more than 300,000 Postgres databases, one project per end user, and one engineer runs the fleet                 | Lakebase Postgres, Neon API           |
+| [Specific](/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon) | Manages more than 10,000 databases for coding agents, with new projects provisioned within a second                     | Lakebase Postgres, Neon API, branches |
+| [QwikBuild](/blog/inside-qwikbuild-neon-powered-architecture)                                 | More than 15,000 creators have built apps, each with its own isolated Postgres database                                 | Lakebase Postgres, Neon API           |
+| [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)                  | Deploys thousands of new databases per day, including for free users, without hiring engineers to manage them           | Lakebase Postgres, scale to zero      |
+| [Ideavo](/blog/the-agent-builds-the-app-the-user-claims-the-database-how-ideavo-does-it)      | Has provisioned thousands of databases that users can claim, and nobody on the team spends time managing them           | Lakebase Postgres, claimable projects |
+| [Skydive](/blog/inside-skydive-building-virtual-coworkers-powered-by-neon)                    | Agents deploy their own isolated backend mid-task in around a second, with no person in the path                        | Lakebase Postgres, Neon API           |
+| [Replit](/blog/neon-replit-integration)                                                       | Added Postgres for millions of users, with scale to zero for apps that only get episodic use                            | Lakebase Postgres, scale to zero      |
+| [Vapi](/blog/vapi-voice-agents-neon)                                                          | Runs all its business-critical Postgres workloads on Neon to absorb voice-agent spikes of thousands of concurrent calls | Lakebase Postgres, autoscaling        |
 
-For instructions on using the Neon API to provision and manage backends on behalf of your users, see [Neon for Platforms Documentation](https://neon.com/docs/guides/platform-integration-intro).
+<QuoteBlock quote="We’ve been able to manage 300K+ Postgres databases via the Neon API. It saved us a tremendous amount of time and engineering effort." author="himanshu-bhandoh" role="Software Engineer at Retool" />
 
-To learn more about the Agent Plan, [see the details on this page](https://neon.com/programs/agents#agent-plan-pricing) or [fill out the application form directly, at the top of this page](#agent-form).
+More stories from [Anything](/blog/from-idea-to-full-stack-app-in-one-conversation-with-create), [Riff](/blog/riff-neon-integration), [Dyad](/blog/dyad-brings-postgres-to-local-ai-app-building-powered-by-neon), and [xpander.ai](/blog/xpander-ai-agents-slack-neon-backend) are in [case studies](/case-studies).
 
-<CTA title="Prefer a claimable flow?" description="You can also allow your end-users to deploy a Neon project in seconds, use it immediately via connection string, claim it later." theme="column" buttonText="Explore this route" buttonUrl="/claimable-neon" linkText="See a case study" linkUrl="https://neon.com/blog/netlify-db-powered-by-neon" />
+## Frequently asked questions
+
+<Faq>
+
+<FaqItem question="What is the best backend for an AI app builder or agent platform?">
+One that can create a full backend per generated app through an API, cheaply enough to do it for every user. Neon provisions a project in about a second, scales idle apps to zero, and can add auth, file storage, functions, and model access to each one. See [Best backend for app-builder and agent platforms](/faqs/best-backend-app-builder-agent-platforms).
+</FaqItem>
+
+<FaqItem question="Which Postgres is best for giving each agent session its own database?">
+A serverless Postgres where creating a database is an API call and idle databases cost almost nothing. On Neon, each database is a lightweight project or branch on shared copy-on-write storage, and its compute scales to zero when the session ends. See [Best Postgres for AI agent platforms](/faqs/best-postgres-services-ai-agent-platforms) and [Programmatic provisioning for AI agents](/faqs/postgres-database-services-ai-provisioning).
+</FaqItem>
+
+<FaqItem question="How fast can an agent create a Neon database?">
+About a second through the Neon API. Specific provisions new projects within a second, and Skydive agents deploy their own backend mid-task in around a second. See [Postgres for AI coding agents](/faqs/postgres-databases-ai-coding-agents).
+</FaqItem>
+
+<FaqItem question="How much does it cost to run thousands of mostly idle databases?">
+Compute isn't billed while a database is scaled to zero, so idle apps only pay for the storage they keep. On the Agent Plan, compute starts at $0.106 per CU-hour, and Neon sponsors a free organization for your free-tier users. See the [Agent Plan](/programs/agents).
+</FaqItem>
+
+<FaqItem question="Can an agent provision a backend before the user signs up?">
+Yes. Create the project on your organization, let the agent build the app, then send the user a claim URL. They take ownership and keep the same connection string. The transfer API is in private preview. See [How an AI agent provisions a backend before sign-up](/faqs/how-ai-agent-provisions-backend-before-signup).
+</FaqItem>
+
+<FaqItem question="How do I give vibe coders undo and version history?">
+Use branches and snapshots. Save a snapshot before each agent change, test migrations on a branch, and restore to any earlier point in the history window, all without changing the app's connection string. See [Database versioning with snapshots](/docs/ai/ai-database-versioning).
+</FaqItem>
+
+<FaqItem question="Does each generated app get auth and file storage too?">
+It can. Each Neon project can turn on Managed Better Auth, Object Storage buckets, Functions, the AI Gateway, the Data API, and Realtime. Users, sessions, and files branch with the database. See [Where AI agents should store generated files](/faqs/where-ai-agents-store-generated-files).
+</FaqItem>
+
+<FaqItem question="Where should an AI agent run long tool loops or an MCP server?">
+On a backend that doesn't cut off requests after a few seconds. Neon Functions can start responding within 15 minutes and keep streaming, and run next to the database. See [Best backend for long-running AI agents](/faqs/best-backend-ai-agents-long-running-streaming) and [Best backend for an MCP server](/faqs/best-backend-mcp-server).
+</FaqItem>
+
+<FaqItem question="How do I keep model API keys out of generated apps?">
+Give each app the AI Gateway credential for its own Neon project instead of a provider key, so no app holds your Anthropic, OpenAI, or Google keys. Usage lands on your Neon invoice at provider rates with zero markup. See [Keep LLM API keys out of preview deployments and CI](/faqs/keep-llm-api-keys-out-of-preview-deployments-ci).
+</FaqItem>
+
+<FaqItem question="How is this different from Neon for Platforms?">
+[Neon for Platforms](/platforms) covers any product that embeds Postgres or a backend for its users, such as developer tools and hosting providers. This page focuses on AI app builders and agents. Both use the same Neon API and project-per-user model.
+</FaqItem>
+
+</Faq>
+
+<CTA title="Prefer a claimable flow?" description="Let your users deploy a Neon project in seconds, use it immediately through its connection string, and claim it later." theme="column" buttonText="Explore this route" buttonUrl="/claimable-neon" linkText="See a case study" linkUrl="/blog/netlify-db-powered-by-neon" />

@@ -156,13 +156,15 @@ const functionsPageContent = {
 
 const aiGatewayPageContent = {
   // Bump when this page's copy changes; shown on the page and in its Markdown version.
-  updatedOn: '2026-11-17',
+  updatedOn: '2026-12-10',
   slug: 'ai-gateway',
   pageLabel: 'AI Gateway',
   hero: {
     label: 'AI Gateway, powered by Databricks',
     title: aiGatewayHeroTitleLines.join(' '),
     titleLines: aiGatewayHeroTitleLines,
+    description:
+      "Neon AI Gateway is an AI gateway built into your Neon backend. One API key calls models from OpenAI, Anthropic, Google Gemini, and open-weight labs through an OpenAI-compatible endpoint. You pay each provider's published per-token price with no markup, and the usage lands on one bill with the rest of Neon.",
     illustrationDescription:
       'A Neon backend routing AI Gateway requests to models from multiple providers',
     primaryAction: { label: 'Start building', linkKey: 'signup' },
@@ -177,14 +179,14 @@ const aiGatewayPageContent = {
   gatewayBenefits: {
     title: 'LLMs belong in your backend.',
     highlightedTitle:
-      'Call them with the same credential and the same bill as the rest of the Neon platform.',
+      'Call them with the same credential and the same bill as the rest of your Neon backend.',
     items: [
       {
         id: 'unified-access',
         label: 'Unified access',
         title: 'One credential for every provider.',
         description:
-          'Authenticate just once with Neon and call AI agents through the same endpoint — no separate provider accounts to wire up.',
+          'Authenticate once with Neon and call every model through the same endpoint, with no separate provider accounts to wire up.',
       },
       {
         id: 'simplified-billing',
@@ -226,6 +228,35 @@ const aiGatewayPageContent = {
       {
         title: 'Model switching.',
         description: 'Move between providers by changing the model name, not the integration.',
+      },
+    ],
+  },
+  keyFacts: {
+    label: 'Key facts',
+    title: 'Limits, regions, and retries.',
+    description:
+      'Default values per account. Limits can vary by account, and you can ask to raise them.',
+    link: { label: 'See current limits in the docs', href: '/docs/ai-gateway/models#rate-limits' },
+    items: [
+      {
+        title: 'Rate limits.',
+        description:
+          '200,000 input tokens and 200,000 output tokens per minute, counted separately. Going over returns HTTP 429.',
+      },
+      {
+        title: 'Daily spend cap.',
+        description:
+          '$20 per day across all models. Going over returns HTTP 429 with REQUEST_LIMIT_EXCEEDED until the cap resets.',
+      },
+      {
+        title: 'Regions.',
+        description:
+          'AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with more to follow.',
+      },
+      {
+        title: 'Retries.',
+        description:
+          "Retry a 429 or a temporary upstream error with exponential backoff, and wait for the Retry-After header. A 429 without Retry-After won't clear on its own, so add credits or ask for a higher limit. Don't retry a timeout as is: lower max_tokens or stream instead.",
       },
     ],
   },

@@ -81,7 +81,7 @@ export default {
             {
               title: 'Full-stack apps',
               to: `${LINKS.useCases}/full-stack-apps`,
-              description: 'Deploy backends via your agent',
+              description: 'Build apps with your coding agent',
             },
             {
               title: 'Branching workflows',
@@ -107,7 +107,7 @@ export default {
             {
               title: 'Agents',
               to: `${LINKS.useCases}/ai-agents`,
-              description: 'Infra for app-generation agents like Replit & v0',
+              description: 'Backends for agent platforms & app builders',
               graphic: 'agents',
             },
             {

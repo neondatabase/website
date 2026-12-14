@@ -2,7 +2,7 @@
 
 > Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks. Services include Lakebase Postgres, Managed Better Auth, a Data API, Functions, Object Storage, and an AI Gateway, on three plans: Free, Launch, and Scale. Lakebase Postgres on Neon includes autoscaling, instant restore, and scale-to-zero, and works with any language, framework, or ORM that supports Postgres. Storage is unlimited on paid plans and grows with your usage. Pay only for what you use on paid plans; no monthly minimum and no per-project fee. The Free plan includes 100 projects, which with usage-based paid plans suits a database per tenant or per agent (see [How much does a database per tenant or per agent cost?](#how-much-does-a-database-per-tenant-or-per-agent-cost-on-neon)). Typical spend is about $15/month on Launch for a small database and $701/month on Scale for a production workload (see [Typical monthly cost](#typical-monthly-cost)).
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ## How billing works
 
@@ -31,7 +31,7 @@ Invoices under $0.50 are not collected.
 | Extra branches                   | -                                                      | $1.50/branch-month (prorated hourly)                  | $1.50/branch-month (prorated hourly)                             |
 | Compute                          | 100 CU-hours/project                                   | $0.106/CU-hour                                        | $0.222/CU-hour                                                   |
 | Autoscaling                      | Up to 2 CU (8 GB RAM)                                  | Up to 16 CU (64 GB RAM)                               | Up to 16 CU autoscaling, or fixed sizes up to 56 CU (224 GB RAM) |
-| Scale to zero                    | After 5 min                                            | After 5 min, can be disabled                          | Configurable (1 minute to always on)                             |
+| Scale to zero                    | After 5 min                                            | After 5 min, can be disabled                          | Configurable (1 minute to 1 week, or always on)                  |
 | Storage                          | 1 GB/project, 20 GB account total                    | $0.35/GB-month                                        | $0.35/GB-month                                                   |
 | Instant restore                  | -                                                      | $0.20/GB-month                                        | $0.20/GB-month                                                   |
 | History window                   | 6 hours (1 GB limit)                                   | Up to 7 days                                          | Up to 30 days                                                    |
@@ -53,7 +53,7 @@ Invoices under $0.50 are not collected.
 | HIPAA                            | -                                                      | -                                                     | Available                                                        |
 | SOC 2                            | -                                                      | -                                                     | Available                                                        |
 | Uptime SLA                       | -                                                      | -                                                     | Yes                                                              |
-| Support                          | Community                                              | Billing support                                       | Standard, Business, or Production                                |
+| Support                          | Community                                              | Billing support                                       | Standard (higher-volume customers can add Databricks support)    |
 
 A "-" means the feature is not available on that plan.
 
