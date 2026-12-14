@@ -4,13 +4,13 @@ subtitle: Build AI applications faster with LlamaIndex and Postgres
 summary: >-
   LlamaIndex integrates with Lakebase Postgres as a vector store via the pgvector
   extension, enabling RAG pipelines, semantic search, and AI chatbots backed by
-  serverless Postgres. Use this page to wire up PGVectorStore, generate OpenAI
-  embeddings, and stream chat completions through ContextChatEngine in a
-  Next.js API route. Includes TypeScript code for initialization and streaming,
-  plus links to starter apps for chatbot, RAG, semantic search, reverse image
-  search, and PDF chat.
+  serverless Postgres. Use this page to wire up PGVectorStore, generate
+  embeddings through Neon AI Gateway, and stream chat completions through
+  ContextChatEngine in a Next.js API route. Includes TypeScript code for
+  initialization and streaming, plus links to starter apps for chatbot, RAG,
+  semantic search, reverse image search, and PDF chat.
 enableTableOfContents: true
-updatedOn: '2026-11-25T00:45:56.825Z'
+updatedOn: '2026-12-02T17:31:05.897Z'
 ---
 
 LlamaIndex is a popular framework for working with AI, Vectors, and embeddings. LlamaIndex supports using Neon as a vector store, using the `pgvector` extension.
@@ -26,21 +26,25 @@ Here's how you can initialize Postgres Vector with LlamaIndex. `OpenAIEmbedding`
 ```tsx shouldWrap
 // File: vectorStore.ts
 
-import { OpenAIEmbedding, Settings } from 'llamaindex';
-import { PGVectorStore } from 'llamaindex/storage/vectorStore/PGVectorStore';
+import OpenAI from 'openai';
+import { OpenAIEmbedding } from '@llamaindex/openai';
+import { PGVectorStore } from '@llamaindex/postgres';
+import { Settings, VectorStoreIndex } from 'llamaindex';
+
+const gatewayClient = new OpenAI({
+  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
+  baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
+});
 
 Settings.embedModel = new OpenAIEmbedding({
   model: 'qwen3-embedding-0-6b', // 1024-dimensional; supports the `dimensions` parameter
   dimensions: 512,
-  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
-  additionalSessionOptions: {
-    baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
-  },
+  session: gatewayClient as any,
 });
 
 const vectorStore = new PGVectorStore({
   dimensions: 512,
-  connectionString: process.env.POSTGRES_URL,
+  clientConfig: { connectionString: process.env.DATABASE_URL as string },
 });
 
 export default vectorStore;
@@ -52,8 +56,9 @@ const index = await VectorStoreIndex.fromVectorStore(vectorStore);
 ```tsx
 // File: vectorStore.ts
 
-import { OpenAIEmbedding, Settings } from 'llamaindex';
-import { PGVectorStore } from 'llamaindex/storage/vectorStore/PGVectorStore';
+import { OpenAIEmbedding } from '@llamaindex/openai';
+import { PGVectorStore } from '@llamaindex/postgres';
+import { Settings, VectorStoreIndex } from 'llamaindex';
 
 Settings.embedModel = new OpenAIEmbedding({
   dimensions: 512,
@@ -62,7 +67,7 @@ Settings.embedModel = new OpenAIEmbedding({
 
 const vectorStore = new PGVectorStore({
   dimensions: 512,
-  connectionString: process.env.POSTGRES_URL,
+  clientConfig: { connectionString: process.env.DATABASE_URL as string },
 });
 
 export default vectorStore;
@@ -77,20 +82,28 @@ const index = await VectorStoreIndex.fromVectorStore(vectorStore);
 Set `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` from your branch (`neon env pull`, or the Neon Console's **Connect** panel). Keep the `PGVectorStore` `dimensions` in sync with the embedding model's output size. See [Embeddings](/docs/ai-gateway/embeddings) for model IDs and dimensions.
 </Admonition>
 
-## Generate Embeddings with OpenAI
+## Generate embeddings
 
 LlamaIndex handles embedding generation internally while adding vectors to the Postgres database, simplifying the process for users. For more detailed control over embeddings, refer to the respective [JavaScript](https://developers.llamaindex.ai/typescript/framework/modules/models/embeddings/openai/) and [Python](https://developers.llamaindex.ai/python/framework/integrations/embeddings/openai/) documentation.
 
-## Stream Chat Completions with OpenAI
+## Stream chat completions
 
-LlamaIndex can find similar documents to the user's latest query and invoke the OpenAI API to power [chat completion](https://platform.openai.com/docs/guides/text-generation/chat-completions-api) responses, providing a seamless integration for creating dynamic interactions.
+LlamaIndex can find similar documents to the user's latest query and invoke a chat model through Neon AI Gateway to power [chat completion](https://platform.openai.com/docs/guides/text-generation/chat-completions-api) responses, providing a seamless integration for creating dynamic interactions.
 
 Here's how you can power chat completions in an API route:
 
 ```tsx
 import vectorStore from './vectorStore';
 
-import { ContextChatEngine, VectorStoreIndex } from 'llamaindex';
+import { OpenAI } from '@llamaindex/openai';
+import { ContextChatEngine, Settings, VectorStoreIndex } from 'llamaindex';
+
+Settings.llm = new OpenAI({
+  model: 'gpt-5-mini',
+  temperature: 1,
+  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
+  baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
+});
 
 interface Message {
   role: 'user' | 'assistant' | 'system' | 'memory';
@@ -107,9 +120,13 @@ export async function POST(request: Request) {
   const chatEngine = new ContextChatEngine({ retriever });
   const customReadable = new ReadableStream({
     async start(controller) {
-      const stream = await chatEngine.chat({ message: query, chatHistory: messages, stream: true });
+      const stream = await chatEngine.chat({
+        message: query,
+        chatHistory: messages,
+        stream: true,
+      });
       for await (const chunk of stream) {
-        controller.enqueue(encoder.encode(chunk.response));
+        controller.enqueue(encoder.encode(chunk.response ?? ''));
       }
       controller.close();
     },
@@ -131,7 +148,7 @@ Hackable, fully-featured, pre-built [starter apps](https://github.com/neondataba
 
 <DetailIconCards>
 
-<a href="https://github.com/neondatabase/examples/tree/main/ai/llamaindex/chatbot-nextjs" description="A Next.js AI chatbot starter app built with OpenAI and LlamaIndex" icon="github">AI chatbot (OpenAI + LllamIndex)</a>
+<a href="https://github.com/neondatabase/examples/tree/main/ai/llamaindex/chatbot-nextjs" description="A Next.js AI chatbot starter app built with OpenAI and LlamaIndex" icon="github">AI chatbot (OpenAI + LlamaIndex)</a>
 
 <a href="https://github.com/neondatabase/examples/tree/main/ai/llamaindex/rag-nextjs" description="A Next.js RAG chatbot starter app built with OpenAI and LlamaIndex" icon="github">RAG chatbot (OpenAI + LlamaIndex)</a>
 

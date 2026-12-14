@@ -22,10 +22,10 @@ For deeper customization, use webhooks to intercept email events and send fully 
 
 Managed Better Auth fires two events when it needs to send an email to a user:
 
-| Event             | Triggers when                                      | Without webhook                           |
-| ----------------- | -------------------------------------------------- | ----------------------------------------- |
-| `send.otp`        | A verification code needs delivery                 | Neon sends the code via its default email |
-| `send.magic_link` | A magic link or password reset link needs delivery | Neon sends the link via its default email |
+| Event             | Triggers when                                                                | Without webhook                           |
+| ----------------- | ---------------------------------------------------------------------------- | ----------------------------------------- |
+| `send.otp`        | A verification code needs delivery                                           | Neon sends the code via its default email |
+| `send.magic_link` | A magic link, email verification link, or password reset link needs delivery | Neon sends the link via its default email |
 
 When you subscribe to either event, Managed Better Auth **skips its default email** and calls your webhook handler instead. Your handler receives the code or link in the payload and is responsible for sending it through [Resend](/docs/guides/resend), [Loops](/docs/guides/loops), SendGrid, Postmark, or any email provider you choose.
 

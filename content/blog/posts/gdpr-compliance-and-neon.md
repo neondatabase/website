@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/gdpr-compliance-and-neon/cover.jpg
-  alt: null
+  alt: 'Silver shield engraved with GDPR and a ring of EU stars on a blue and black background'
 isFeatured: false
 seo:
   title: 'GDPR Compliance and Neon: Everything You Need to Know - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/gdpr-compliance-and-neon/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/gdpr-compliance-and-neon/neon-gdpr-1024x576-6aeb67cc.jpg)
+![Metal shield marked GDPR inside a circle of stars, representing Neon's GDPR compliance](https://cdn.neonapi.io/public/images/pages/blog/gdpr-compliance-and-neon/neon-gdpr-1024x576-6aeb67cc.jpg)
 
 At Neon, we take pride in being GDPR-compliant. We adhere to the regulation’s strict standards, providing our customers with the tools and confidence to manage and protect personal data effectively. In this post, we’ll help you better understand what GDPR entails and how Neon ensures compliance.
 
@@ -64,20 +64,20 @@ Under GDPR definitions, **personal data** includes any information relating to a
 
 When you use Neon as your database and store Personal Data, we act as a _subprocessor_. This means we process data on behalf of your organization.
 
-As a subprocessor, Neon is responsible for ensuring that our systems, processes, and policies meet GDPR’s stringent requirements for data security and privacy. A [Data Processing Agreement](https://neon.tech/dpa) is used to legally document both our obligations to meet GDPR compliance.
+As a subprocessor, Neon is responsible for ensuring that our systems, processes, and policies meet GDPR’s stringent requirements for data security and privacy. A [Data Processing Agreement](https://neon.com/platform-terms) is used to legally document both our obligations to meet GDPR compliance.
 
 ## A closer look at Neon’s Data Processing Agreement
 
-**By becoming a Neon customer, you automatically benefit from a GDPR-compliant DPA embedded in our terms of service or master service agreement.** For added peace of mind, when you become a customer, you can also download and separately sign our DPA at [neon.tech/dpa](https://neon.tech/dpa). This option allows you to maintain a formal, signed agreement for your records or internal compliance needs.
+**By becoming a Neon customer, you automatically benefit from a GDPR-compliant DPA embedded in our terms of service or master service agreement.** For added peace of mind, when you become a customer, you can also download and separately sign our DPA at [neon.tech/dpa](https://neon.com/platform-terms). This option allows you to maintain a formal, signed agreement for your records or internal compliance needs.
 
 Neon’s DPA covers the following:
 
 1. **Data Protection Safeguards**: Commitments to secure the data you store with Neon, including encryption, access controls, and regular security audits.
 2. **Support for GDPR Rights**: Assistance in fulfilling GDPR obligations, such as responding to data subject access requests, enabling data deletion under the “right to be forgotten,” and facilitating data portability.
 3. **Breach Notification Protocols**: A promise to notify you promptly in the unlikely event of a data breach involving personal data.
-4. **Subprocessing Accountability**: Transparency regarding any third-party subprocessors engaged by Neon and ensuring their compliance with GDPR. More information on our subprocessors can be found here [https://neon.tech/subprocessors](https://neon.tech/subprocessors)
+4. **Subprocessing Accountability**: Transparency regarding any third-party subprocessors engaged by Neon and ensuring their compliance with GDPR. More information on our subprocessors can be found here [https://neon.com/legal/databricks-subprocessors](https://neon.com/legal/databricks-subprocessors)
 5. **Comprehensive GDPR Alignment**: Our DPA ensures that all data processing activities align with GDPR requirements, helping you demonstrate compliance and protect personal data effectively.
-6. **Facilitating International Data Transfers**: Neon relies on the **Data Privacy Framework** to enable lawful and secure transfer of personal data. This framework ensures compliance with GDPR’s cross-border data transfer requirements, providing customers with the confidence to store and process data globally while remaining fully compliant. More information can be found in our Privacy Guide [https://neon.tech/privacy-guide](https://neon.tech/privacy-guide)
+6. **Facilitating International Data Transfers**: Neon relies on the **Data Privacy Framework** to enable lawful and secure transfer of personal data. This framework ensures compliance with GDPR’s cross-border data transfer requirements, providing customers with the confidence to store and process data globally while remaining fully compliant. More information can be found in our Privacy Guide [https://neon.com/legal/privacynotice](https://neon.com/legal/privacynotice)
 7. **Security and Accountability**: The DPA includes a legal commitment to ensure robust security measures such as encryption, access controls, and breach notification protocols, ensuring your data is protected at all times. A full and detailed analysis on our security features can be found at [https://neon.com/docs/security/security-overview](https://neon.com/docs/security/security-overview)
 8. **Clear Roles and Responsibilities**: The DPA clearly defines the roles of Neon as the data processor and our customers as data controllers, ensuring clarity and accountability throughout the data lifecycle.
 
@@ -101,6 +101,6 @@ By choosing Neon, you simplify your path to GDPR compliance. Our platform is des
 For more information on how Neon supports your compliance efforts, please visit:
 
 - **Trust Center:** [https://trust.neon.com/](https://trust.neon.com/)
-- **Privacy Guide:** [https://neon.tech/privacy-guide](https://neon.tech/privacy-guide)
+- **Privacy Guide:** [https://neon.com/legal/privacynotice](https://neon.com/legal/privacynotice)
 - **Security Overview:** [https://neon.com/docs/security/security-overview](https://neon.com/docs/security/security-overview)
-- **Data Processing Agreement:** [https://neon.tech/dpa](https://neon.tech/dpa)
+- **Data Processing Agreement:** [https://neon.com/platform-terms](https://neon.com/platform-terms)

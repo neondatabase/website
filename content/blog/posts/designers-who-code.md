@@ -18,7 +18,7 @@ authors:
   - lachezar-petkov
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/designers-who-code/cover.jpg'
-  alt: null
+  alt: 'Figma logo card next to a Devin card showing React component code on a purple background'
 isFeatured: false
 seo:
   title: 'Designers Who Code: Can AI End Your Papercut Backlog? - Neon'
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/designers-who-code/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/designers-who-code/neon-designers-who-code-1-1024x576-6d1fc31b.jpg)
+![Figma logo card next to a Devin card showing React component code on a purple background](https://cdn.neonapi.io/public/images/pages/blog/designers-who-code/neon-designers-who-code-1-1024x576-6d1fc31b.jpg)
 
 Designers often spot a long list of UX papercuts—those small, frustrating issues that quietly erode a products quality—but development teams are often focused on bigger priorities and buried under long backlogs. This is where vibe coding can empower designers to break this cycle.
 
@@ -59,7 +59,7 @@ Devin submitted the PR, and I looped in the original engineer for a quick review
 
 **What Devin helped launch:**
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/designers-who-code/ad4nxfgbv1yuntivp0xcannnhgs7jukmwytgrdchya6wpd9cjwmompddgm4dhsbxrw2tgbpt33-dnbn7khrvb-o0eniq8umrbb3ng1go7thmnd2cc2-1whddsdnxingkvasnjeoq-ea963484.png)
+![Screenshot of the Neon Console Backup and Restore page with a Delete snapshot confirmation dialog shipped with Devin](https://cdn.neonapi.io/public/images/pages/blog/designers-who-code/ad4nxfgbv1yuntivp0xcannnhgs7jukmwytgrdchya6wpd9cjwmompddgm4dhsbxrw2tgbpt33-dnbn7khrvb-o0eniq8umrbb3ng1go7thmnd2cc2-1whddsdnxingkvasnjeoq-ea963484.png)
 
 Imagine if you did this the old way you. You submit a task with a figma screen, it goes into a backlog and you could be waiting weeks for this to be prioritized then shipped. This is why tools like Devin can really aid in unlocking the best capabilities of your design team.
 
@@ -87,4 +87,4 @@ By unlocking these new capabilities, we’re not just designing better products�
 
 ---
 
-_Neon is a serverless Postgres database used by v0 and Replit Agent. It also works like a charm with AI IDEs like Cursor [via its MCP Server](https://neon.tech/guides/cursor-mcp-neon). [Sign up for Neon](https://console.neon.tech/signup) (we have a Free Plan) and start building._
+_Neon is a serverless Postgres database used by v0 and Replit Agent. It also works like a charm with AI IDEs like Cursor [via its MCP Server](https://neon.com/guides/cursor-mcp-neon). [Sign up for Neon](https://console.neon.tech/signup) (we have a Free Plan) and start building._

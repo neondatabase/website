@@ -88,6 +88,13 @@
       "type": "application/agent-skills+md",
       "url": "https://neon.com/.well-known/agent-skills/neon-realtime/SKILL.md",
       "description": "Neon Realtime makes any SQL query live. Build realtime, reactive apps and agents on Lakebase Postgres with live SQL queries and reactivity primitives. Use when app UI or agent state must update live from database rows (dashboards, feeds, collaboration, multi-user or multi-device sync), for optimistic mutations, or to replace polling or other realtime sync systems. Triggers include \"live query\", \"subscribe\", \"sync engine\", \"useLiveQuery\", \"TanStack DB\", \"optimistic updates\", \"@neon/realtime\". For push that doesn't come from database rows (presence, typing, LLM streams), use neon-functions."
+    },
+    {
+      "identifier": "urn:air:neon.com:skill:postgres-best-practices",
+      "displayName": "Postgres Best Practices",
+      "type": "application/agent-skills+md",
+      "url": "https://neon.com/.well-known/agent-skills/postgres-best-practices/SKILL.md",
+      "description": "Best practices and guidelines for working with Postgres. Covers schema design, indexing strategies, query optimization, migrations, and common pitfalls. Use when writing SQL, designing database schemas, optimizing queries, or setting up a Postgres database."
     }
   ]
 }

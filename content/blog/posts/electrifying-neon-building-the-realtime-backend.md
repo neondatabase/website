@@ -19,11 +19,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Electrifying Neon: building the realtime backend - Neon'
-  description: What's next for realtime on Postgres
+  description: 'Electric co-founder James Arthur on why Electric joined Neon at Databricks, and building realtime sync into Neon with scale to zero and branching support.'
   keywords: []
   noindex: false
   ogTitle: 'Electrifying Neon: building the realtime backend - Neon'
-  ogDescription: What's next for realtime on Postgres
+  ogDescription: 'Electric co-founder James Arthur on why Electric joined Neon at Databricks, and building realtime sync into Neon with scale to zero and branching support.'
   image: https://cdn.neonapi.io/public/images/pages/blog/electrifying-neon-building-the-realtime-backend/social.jpg
 ---
 

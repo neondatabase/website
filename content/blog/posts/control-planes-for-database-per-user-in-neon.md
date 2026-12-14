@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/cover.jpg
-  alt: null
+  alt: 'Mixing board panel labeled Control plane with Current and Target sliders on a purple and red background'
 isFeatured: false
 seo:
   title: Control Planes for Database-Per-User in Neon - Neon
@@ -33,9 +33,9 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/neon-control-planes-1-1024x576-cc6a7102.jpg)
+![Control plane panel with Current and Target sliders, illustrating managing many Neon projects](https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/neon-control-planes-1-1024x576-cc6a7102.jpg)
 
-Due to its serverless architecture, [Neon](https://neon.tech/) is a great option for building multi-tenant, database-per-user applications in Postgres. [In a previous post](https://neon.com/blog/multi-tenancy-and-database-per-user-design-in-postgres), we explored the various approaches to multi-tenancy in Postgres, with a particular focus on the database-per-user architecture and its advantages for isolating customer data.
+Due to its serverless architecture, [Neon](https://neon.com/) is a great option for building multi-tenant, database-per-user applications in Postgres. [In a previous post](https://neon.com/blog/multi-tenancy-and-database-per-user-design-in-postgres), we explored the various approaches to multi-tenancy in Postgres, with a particular focus on the database-per-user architecture and its advantages for isolating customer data.
 
 In this second post, we dive into a crucial component of managing database-per-user systems: the control plane. Understanding and implementing an effective control plane is key to scaling your application while maintaining operational efficiency and security.
 
@@ -43,13 +43,13 @@ In this second post, we dive into a crucial component of managing database-per-u
 
 Before we get into the specifics of control planes, let’s review the core concepts that make up the Neon ecosystem so that you can follow through the logic of the sections below.
 
-[Neon](https://neon.tech) is a Postgres service with a [custom-built storage engine](https://neon.com/blog/get-page-at-lsn) that separates compute from persistence. When you build on Neon, you organize your backend in a [hierarchy](https://neon.com/docs/manage/overview) of three primary elements: **projects**, **branches**, and **databases**.
+[Neon](https://neon.com/) is a Postgres service with a [custom-built storage engine](https://neon.com/blog/get-page-at-lsn) that separates compute from persistence. When you build on Neon, you organize your backend in a [hierarchy](https://neon.com/docs/concepts/the-object-model) of three primary elements: **projects**, **branches**, and **databases**.
 
 - A **project** in Neon acts as a container for all your database resources. Each project can host multiple branches and databases, making projects the top-level unit within your Neon organization.
 - **Branches** in Neon are similar to branches in version control systems like Git. They allow you to create copies of your database environment at specific points in time and make changes in an isolated sandbox. This feature is particularly useful for testing, development, or experimenting with new features without affecting the main branch.
 - Within each branch, you can have one or more Postgres **databases**. These databases store the actual data and are isolated from each other, even within the same branch.
 
-When talking about database-per-user architectures in Neon, we’re usually speaking of a [project-per-user](https://neon.com/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers) design. Projects offer the highest level of isolation, and features like branching and [PITR](https://neon.com/docs/guides/branch-restore) are difficult if not impossible to use safely without each user’s data in its own project.
+When talking about database-per-user architectures in Neon, we’re usually speaking of a [project-per-user](https://neon.com/blog/how-opusflow-achieves-tenant-isolation-in-postgres-without-managing-servers) design. Projects offer the highest level of isolation, and features like branching and [PITR](https://neon.com/docs/postgres/backup-restore/branch-restore) are difficult if not impossible to use safely without each user’s data in its own project.
 
 If you’re creating one Neon project per user, the number of Neon projects will quickly grow. Managing them individually becomes increasingly complex and time-consuming — so a centralized approach will be necessary to stay on top of operations. This is where the **control plane** comes into play.
 
@@ -74,7 +74,7 @@ The [Neon console](https://console.neon.tech/) provides a standard set of metada
 The first and most important component of the catalog database is a **manifest of users** (or accounts, or however you name them in your system). This manifest is essentially a list of all your customers or organizational units for whom you provision Neon projects. From this starting point, you can build out the catalog database to include your other metadata:
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/screenshot-2024-09-13-at-10202percente2percent80percentafpm-1024x919-4bba77c1.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/screenshot-2024-09-13-at-10202percente2percent80percentafpm-1024x919-4bba77c1.png" alt="Diagram: catalog database schema with account, payment and project tables, where projects track schema_version and limits" />
 <figcaption><em>A catalog db schema example, including simple payment tracking and allowing multiple Neon projects for each user. Each project tracks its currently deployed schema version, among other quantities.</em></figcaption>
 </figure>
 
@@ -110,7 +110,7 @@ Monitoring and observability is a big space in the 2020s. When developing on Neo
 **There’s a whole class of useful data which neither the console nor traditional monitoring or observability software makes visible: the sorts of things someone asks, “can we run a query to see **\_\_\_\_\_**?”.** There’s any number of ways to fill in that blank. If you sell features, support tiers, or anything else à la carte; if counts, frequencies, and other point-in-time aggregates need to be reported; if you have all-Postgres background processes that can’t easily push metrics to an integrated provider: **the dedicated control plane is the obvious place to make this kind of information visible.**
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/screenshot-2024-09-11-at-92504percente2percent80percentafam-1024x916-a15f8154.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/screenshot-2024-09-11-at-92504percente2percent80percentafam-1024x916-a15f8154.png" alt="Mockup of a control plane monitoring view listing Neon projects at schema version 1.6.1 with plan usage and actions" />
 <figcaption>A mature control plane offers visibility into system status and usage, along with mechanisms for deploying new Neon projects and managing or modifying existing projects.</figcaption>
 </figure>
 
@@ -129,7 +129,7 @@ And there’s one big part of maintenance that it’s crucial to centralize soon
 **One of the most important things the control plane can tell you, full stop, is the deployed schema version for each and every per-user database.** It’s critical to use a migration framework such as [sqitch](https://sqitch.org/), [graphile-migrate](https://github.com/graphile/migrate), [Flyway](https://www.red-gate.com/products/flyway/community/), or whatever built-in migration support is supplied by your web framework or data access layer of choice; every one of these worth its salt has an in-database version registry your control plane can query. Many also support a “baseline” operation that converts an existing schema to an initial migration script.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/screenshot-2024-09-13-at-10815percente2percent80percentafpm-1024x489-027d68e8.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/control-planes-for-database-per-user-in-neon/screenshot-2024-09-13-at-10815percente2percent80percentafpm-1024x489-027d68e8.png" alt="Rollout table: four projects moving from 1.6.1 to 1.7.0, with diagonal-feldspar failing in a branch and blocking the rollout" />
 <figcaption>The 17.0 migration is tested in a branched database from each project, and something in diagonal-feldspar is causing a failure. The fact that all projects are versioned in lockstep suggests that this is likely a shared application environment. The problem will need to be found and fixed before it’s safe to roll out 17.0; if the resolution requires a change to the migration script, and an older version of that script has been applied to the older projects, the schema divergence could be very difficult to track down and reconcile.</figcaption>
 </figure>
 

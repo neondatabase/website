@@ -157,4 +157,4 @@ For most apps, yes. Both charge $0.09/GB for uncached egress after the allowance
 
 ### How do I keep egress from showing up on my bill?
 
-Most apps stay inside the 500 GB per project. To keep an eye on it, set a [spending limit](/docs/introduction/spending-limits), which emails you at 80% and 100% and can suspend services when you reach it, or use [consumption limits](/docs/guides/consumption-limits), set with the Neon API, to suspend a project's compute when it reaches a data transfer quota you choose. If egress is turning into a large cost, [talk to us](/contact-sales).
+Most apps stay inside the 500 GB per project. To keep an eye on it, set a [spending limit](/docs/introduction/spending-notifications), which emails you at 80% and 100% and can suspend services when you reach it, or use [consumption limits](/docs/guides/consumption-limits), set with the Neon API, to suspend a project's compute when it reaches a data transfer quota you choose. If egress is turning into a large cost, [talk to us](/contact-sales).

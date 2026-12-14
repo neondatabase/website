@@ -9,6 +9,7 @@ import HeroIllustration from 'components/pages/lakebase/hero/illustration';
 import Configuration from 'components/shared/configuration';
 import Faq from 'components/shared/faq';
 import { lakebasePageContent } from 'constants/backend-platform-page-content';
+import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
 import getWebPageJsonLd from 'utils/get-web-page-json-ld';
@@ -44,6 +45,7 @@ const LakebasePage = () => (
       variant="lakebase"
     />
     <BackendServices
+      currentProduct={LINKS.lakebase}
       className="pb-40 lg:pt-12 md:pt-10"
       contentClassName="mt-[73.5px] min-h-[441px]"
     />

@@ -2,7 +2,7 @@
 title: "Is there an LLM gateway that charges provider prices and puts all model usage on one bill?"
 subtitle: "Neon AI Gateway charges each model provider's published per-token rate with no markup, and usage for every model draws down one prepaid credit balance on your Neon account, next to your Postgres, Object Storage, and Functions usage."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'How do I build a live dashboard on Postgres without polling the database?'
@@ -34,8 +34,7 @@ To avoid running dry, turn on **auto-reload**: when the balance drops below a th
 ## Limits to plan around
 
 - **Rate limits**: soft limits of 200,000 input and 200,000 output tokens per minute by default, counted separately, though this may vary by account. Upstream output limits can also return `429` ([rate limits](/docs/ai-gateway/models#rate-limits)).
-- **Daily spend cap**: an account-level daily cap guards against runaway cost. If you exceed it, every AI Gateway endpoint returns `429` with `REQUEST_LIMIT_EXCEEDED` until it resets ([troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded)).
-- **Auto-reload needs a paid plan**: on the Free plan you top up by hand ([automatic top-up](/docs/ai-gateway/prepaid-credits#automatic-top-up)).
+- **Daily spend limit**: an account-level daily limit guards against runaway cost. If you exceed it, every AI Gateway endpoint returns `429` with `REQUEST_LIMIT_EXCEEDED` until it resets ([troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded)).
 - **Some accounts can't self-serve**: sales-invoiced, marketplace, trial, sponsored, and shared-token accounts can't buy credits through the Console flow.
 - **Regions**: AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions).
 
