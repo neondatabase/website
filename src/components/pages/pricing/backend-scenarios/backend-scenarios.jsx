@@ -20,9 +20,10 @@ const COST_ROWS = [
 const MUTED_VALUES = ['$0', 'Included'];
 
 // The first column stays in place while the table scrolls sideways on smaller
-// screens; the line on its right edge shows only when the table can scroll.
+// screens; the line on its right edge shows only when the table can scroll, and
+// the next cell gets extra space so it does not run into that line.
 const stickyColumnClassName =
-  'sticky left-0 z-10 w-[18%] bg-black-pure pr-4 text-left after:absolute after:inset-y-0 after:right-0 after:hidden after:w-px after:bg-gray-new-30 lg:w-[152px] lg:min-w-[152px] lg:after:block md:w-[128px] md:min-w-[128px]';
+  'sticky left-0 z-10 w-[18%] bg-black-pure pr-4 text-left after:absolute after:inset-y-0 after:right-0 after:hidden after:w-px after:bg-gray-new-30 lg:w-[152px] lg:min-w-[152px] lg:after:block lg:[&+*]:pl-4 md:w-[128px] md:min-w-[128px]';
 
 const RowLabel = ({ label, note }) => (
   <th
@@ -76,7 +77,7 @@ const BackendScenarios = () => (
       <h3 className="mt-16 text-2xl leading-tight font-normal tracking-tighter text-white">
         Monthly cost breakdown
       </h3>
-      <div className="mt-6 overflow-x-auto">
+      <div className="mt-6 no-scrollbars overflow-x-auto lg:-mr-8 lg:pr-8 md:-mr-5 md:pr-5">
         <table className="w-full min-w-[880px] border-separate border-spacing-0 text-left text-[15px] leading-snug tracking-extra-tight tabular-nums">
           <thead>
             <tr className="align-bottom [&>*]:border-b [&>*]:border-gray-new-30">
