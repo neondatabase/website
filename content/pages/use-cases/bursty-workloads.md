@@ -16,7 +16,7 @@ seo:
   description: >-
     Stop sizing Postgres for peak traffic. Neon resizes compute in seconds,
     scales to zero when idle, and bills by usage. 2.4x less compute on average.
-updatedOn: '2026-12-14T16:16:52.000Z'
+updatedOn: '2026-12-14T16:17:34.000Z'
 image: '/images/social-previews/use-cases/bursty-workloads.jpg'
 ---
 
@@ -40,6 +40,18 @@ The rest of the backend works the same way. Neon is a complete set of cloud back
 More teams building this way are in [case studies](/case-studies). Lakebase Postgres runs on both Neon and Databricks. Rows marked "on Databricks" come from [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
 
 <QuoteBlock quote="Neon’s serverless model is a perfect fit for us. Some of our AI voice agents handle thousands of calls in an instant, and then traffic drops off just as fast. With Neon, we don’t have to think about scaling—it just happens" author="tejas-siripurapu" role="Founding Engineer at Vapi.ai" link="/blog/vapi-voice-agents-neon" />
+
+|                               |                                                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **What is Neon?**             | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks              |
+| **How compute is billed**     | By the [CU-hour](/docs/introduction/plans#compute) actually used: $0.106 on Launch and $0.222 on Scale. Free includes 100 CU-hours per project         |
+| **Autoscaling range**         | Up to 2 CU on Free and 16 CU on Launch and Scale, with up to 8 CU between minimum and maximum. Scale also offers fixed sizes up to 56 CU               |
+| **How often compute resizes** | About once every 81 seconds for the average production database                                                                                        |
+| **Scale to zero**             | After 5 minutes on Free and Launch (Launch can turn it off); 1 minute to 1 week, or always on, on Scale. Reactivates within a few hundred milliseconds |
+| **Compute savings**           | On average, [2.4x less compute](/autoscaling-report) and about 50% lower compute cost than provisioned                                                 |
+| **Connection spikes**         | Up to 10,000 pooled client connections per compute                                                                                                     |
+| **Read replicas**             | Autoscale and scale to zero independently, with no extra storage                                                                                       |
+| **Rest of the backend**       | Functions bill per request and runtime, Object Storage per GB stored, AI Gateway at provider rates                                                     |
 
 ## Buying for peak means paying for peak
 
@@ -130,20 +142,6 @@ Database compute is where fixed allocation wastes the most, but the parts of you
 You describe what your application needs, and Neon decides how much of it to run at any given moment.
 
 <QuoteBlock quote="Moving from legacy infrastructure to a fully serverless stack has been a huge upgrade. We wanted our backend to be as hands-off as possible. Now we get all the power of Postgres, without having to think about it" author="james-ross" role="Co-founder and CTO at Nodecraft" link="/blog/nodecraft-cloudflare-neon" />
-
-## Bursty workloads on Neon at a glance
-
-|                               |                                                                                                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **What is Neon?**             | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks              |
-| **How compute is billed**     | By the [CU-hour](/docs/introduction/plans#compute) actually used: $0.106 on Launch and $0.222 on Scale. Free includes 100 CU-hours per project         |
-| **Autoscaling range**         | Up to 2 CU on Free and 16 CU on Launch and Scale, with up to 8 CU between minimum and maximum. Scale also offers fixed sizes up to 56 CU               |
-| **How often compute resizes** | About once every 81 seconds for the average production database                                                                                        |
-| **Scale to zero**             | After 5 minutes on Free and Launch (Launch can turn it off); 1 minute to 1 week, or always on, on Scale. Reactivates within a few hundred milliseconds |
-| **Compute savings**           | On average, [2.4x less compute](/autoscaling-report) and about 50% lower compute cost than provisioned                                                 |
-| **Connection spikes**         | Up to 10,000 pooled client connections per compute                                                                                                     |
-| **Read replicas**             | Autoscale and scale to zero independently, with no extra storage                                                                                       |
-| **Rest of the backend**       | Functions bill per request and runtime, Object Storage per GB stored, AI Gateway at provider rates                                                     |
 
 ## Frequently asked questions
 
