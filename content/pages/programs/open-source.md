@@ -16,23 +16,23 @@ image: '/images/social-previews/programs/open-source.jpg'
 
 Developers build on open source that a small number of maintainers keep running. Neon commits a minimum of $200,000 a year to supporting those maintainers. Depending on the project, that support is a GitHub Sponsors payment, Neon and AI Gateway credits, merch, or a mix. In return, your project shows the Neon logo in one place you choose.
 
-Your project doesn't need to use Neon or Postgres to apply.
+Your project doesn't need to use Neon or Postgres to apply. If it does run on Neon, we can also add credits and an extended Free plan to your Neon organization.
 
 ## What you get
 
 <FeatureList>
 
-### Neon and AI Gateway credits
+### Sponsored by Neon
 
-If your project runs on Neon, we can add Neon credits, AI Gateway credits, and an extended Free plan to your Neon organization. Projects that don't run on Neon can get AI Gateway credits, and Neon credits if they want to build on Neon.
+For open source that developers rely on, whatever database it uses, if any. Depending on the project, we support it with a GitHub Sponsors payment, either once or monthly for the length of the term, AI Gateway credits, Neon credits if you want to build on Neon, and merch. Your project shows the Neon logo labeled "Sponsored by Neon".
 
-### GitHub Sponsors payments
+### Powered by Neon
 
-Some projects receive a payment through GitHub Sponsors, either once or monthly for the length of the term. We decide the amount during review. You set up payouts and tax details in your GitHub Sponsors profile.
+For open source projects that run on Neon. We add Neon credits, AI Gateway credits, and an extended Free plan to your Neon organization, and send merch. Some projects also receive a GitHub Sponsors payment. Your project shows the Neon logo labeled "Powered by Neon".
 
-### Merch and the maintainers' channel
+### The maintainers' channel
 
-Neon merch for your maintainers, and an invite to the program's private channel in the Neon Discord.
+Every project in the program gets an invite to its private channel in the Neon Discord.
 
 ### A relationship if you want one
 
@@ -43,7 +43,7 @@ We're happy to work with maintainers on content, events, integrations, or produc
 ## What we ask in return
 
 - Show the Neon logo with a link to neon.com in one agreed place: your README, your project homepage, your documentation site, or a sponsors page.
-- Label it "Powered by Neon" if your project runs on Neon, or "Sponsored by Neon" if it doesn't.
+- Label it "Sponsored by Neon", or "Powered by Neon" if your project runs on Neon.
 - Keep the placement live for the full term, and tell us if it moves or if the project's ownership changes.
 
 Neon doesn't ask for exclusivity, product endorsements, editorial control, or a say in your roadmap or license. A shared sponsor grid next to other sponsors is fine.
@@ -84,7 +84,7 @@ Yes, as long as the open source project and its community are substantial, devel
 <details>
 <summary>**How do payments work?**</summary>
 
-When we support a project with payments, Neon sends them through GitHub Sponsors: a one-time payment, or a recurring monthly sponsorship for the length of the term. If you haven't enabled GitHub Sponsors yet, you can set up a profile at [github.com/sponsors](https://github.com/sponsors).
+When we support a project with payments, Neon sends them through GitHub Sponsors: a one-time payment, or a recurring monthly sponsorship for the length of the term. You set up payouts and tax details in your GitHub Sponsors profile. If you haven't enabled GitHub Sponsors yet, you can set up a profile at [github.com/sponsors](https://github.com/sponsors).
 
 </details>
 <br/>
