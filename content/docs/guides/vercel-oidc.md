@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-14T11:57:34.171Z'
+updatedOn: '2026-12-14T13:21:12.949Z'
 ---
 
 <InfoBlock>
@@ -193,6 +193,17 @@ For a database created with token authentication, you can switch the `neondb_own
 3. Open the menu next to `neondb_owner`, then select **Switch to password** or **Switch to OIDC**.
 4. Review the warning, then click **Switch authentication**.
 
+To switch with the [Neon API](/docs/reference/api/branches/update-project-branch-role), send the method you want, `password` or `oidc`:
+
+```bash
+curl -X PATCH "https://console.neon.tech/api/v2/projects/$PROJECT_ID/branches/$BRANCH_ID/roles/neondb_owner" \
+  -H "Authorization: Bearer $NEON_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"role": {"type": "password"}}'
+```
+
+The response includes the role and the operations that apply the change. Wait for the operations to finish before your app reconnects. When you switch to a password, the response also includes the new password.
+
 When you switch to password authentication, Neon generates a new password and shows it once. Save it, then update your app and Vercel environment variables before your app reconnects. The old password, if the role had one, isn't restored. When you switch to token authentication, the role's password stops working, so update your app to use tokens first.
 
 Switching:
@@ -285,6 +296,7 @@ During the beta, these cases aren't supported or haven't been tested with token 
 | [postgres.js](https://github.com/porsager/postgres) with `attachDatabasePool()`                                                                                                               | Not supported     | Use node-postgres or the Neon serverless driver, which `attachDatabasePool()` supports. postgres.js accepts a password function, but its idle connections aren't closed before the function suspends.                                                                                                                                          |
 | Tools that reconnect later or store a connection string, such as GUI clients, `pg_dump`, logical replication subscribers, and the [Import Data Assistant](/docs/import/import-data-assistant) | Not supported yet | These tools need a credential that lasts, and tokens can't be minted outside a deployment yet. Use a role with a password, or [switch `neondb_owner` to a password](#switch-back-to-a-password). See [Move a database to a Neon-managed organization](/docs/guides/vercel-managed-integration#move-a-database-to-a-neon-managed-organization). |
 | The Neon Console SQL Editor and Tables page                                                                                                                                                   | Not tested yet    | Connect with `psql` and a role that has a password. See [Connect with psql or a GUI tool](#connect-with-psql-or-a-gui-tool).                                                                                                                                                                                                                   |
+| The **Query** tab on the database's page in Vercel                                                                                                                                            | Not supported yet | Connect with `psql` and a role that has a password. See [Connect with psql or a GUI tool](#connect-with-psql-or-a-gui-tool).                                                                                                                                                                                                                   |
 | Object Storage, AI Gateway, the Data API, and Managed Better Auth                                                                                                                             | Not tested yet    | Use a database with password authentication if you depend on them.                                                                                                                                                                                                                                                                             |
 | [Transferring the Vercel project to another team](/docs/guides/vercel-managed-integration#project-transfers-between-teams)                                                                    | Not tested yet    | Use a database with password authentication if you plan to move the project.                                                                                                                                                                                                                                                                   |
 
@@ -296,8 +308,8 @@ Check these first:
 
 - **No password in the connection**: Pass `getIntegrationToken()` as the password. The connection strings in your environment variables don't include one.
 - **Connections fail a few minutes after a deploy**: You're probably passing a token value instead of a function. Pass `() => getIntegrationToken('neon')` so each new connection gets a current token.
-- **`This JWT does not have authorization to access this resource`**: The token was minted outside a Vercel deployment, for example with the Vercel CLI. Neon doesn't accept these tokens yet. Connect with a role that has a password. See [Set up local development](#set-up-local-development).
-- **Wrong branch**: A token works only on the branch it was issued for. Get the token in the same deployment that connects, rather than reusing one from another environment.
+- **`This JWT does not have authorization to access this resource`**: The token isn't valid for this connection. Either it was issued for another branch, project, or role, or it was minted outside a Vercel deployment, for example with the Vercel CLI. A token works only on the branch it was issued for, so get it in the same deployment that connects. Neon doesn't accept tokens minted outside a deployment yet: connect with a role that has a password instead. See [Set up local development](#set-up-local-development).
+- **`JWT token has expired`**: The connection used a token after it expired. Pass `getIntegrationToken` as a function, not a token value, so each new connection gets a current token.
 - **Channel binding**: Remove `channel_binding=require` if you added it. It requires a stored password.
 - **Certificate errors**: Keep `sslmode=verify-full`. `parseIntoClientConfig()` turns it into certificate and hostname checks; if you build the connection options yourself, set `ssl: { rejectUnauthorized: true }` for node-postgres. For `psql`, add `sslrootcert=system` (libpq 16 or later).
 
