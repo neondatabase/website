@@ -6,7 +6,7 @@ summary: >-
   template.json and registry.json fields, layouts, categories, features, limits, local
   testing with NEON_FUNCTION_REGISTRY_DIR, and the review checklist.
 enableTableOfContents: true
-updatedOn: '2026-12-14T13:02:14.536Z'
+updatedOn: '2026-12-14T17:19:13.072Z'
 ---
 
 The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
@@ -28,7 +28,7 @@ registry/
         └── <operation>.ts   # one module per operation
 ```
 
-The CLI lists templates from `registry.json`, which it reads from neon.com. Installing a template fetches the files in `registry/<id>/` one by one from `neondatabase/examples` on GitHub. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
+The CLI lists templates from `registry.json`, and installing one copies the files in `registry/<id>/` into the project. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
 
 <Steps>
 
@@ -211,7 +211,7 @@ Write each feature as its id, and list each one once. For Function Triggers, you
 
 ## Test your template locally
 
-Point the CLI at your checkout with `NEON_FUNCTION_REGISTRY_DIR`. In this mode, the CLI reads the index and template files from that folder instead of fetching them.
+Point the CLI at your checkout with `NEON_FUNCTION_REGISTRY_DIR`. In this mode, the CLI reads `registry.json` and the templates from that folder.
 
 ```bash
 export NEON_FUNCTION_REGISTRY_DIR=/path/to/examples/registry
