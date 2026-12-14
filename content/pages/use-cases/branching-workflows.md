@@ -7,9 +7,9 @@ summary: >-
   CI run, and coding agent, created in seconds at any database size. Covers how
   branching works on the lakebase architecture, how files, Managed Better Auth,
   Functions, and the AI Gateway branch with the data, how to automate branches
-  with GitHub Actions, Vercel, the CLI, and neon.ts, instant restore, how to
-  keep production on another Postgres provider, what branches cost, and
-  customer results from Bitso, Mindvalley, Neo.Tax, Dispatch, and others.
+  with GitHub Actions, Vercel, the CLI, and neon.ts, instant restore, what
+  branches cost, and customer results from Bitso, Mindvalley, Neo.Tax,
+  Dispatch, and others.
 enableTableOfContents: true
 seo:
   title: 'Postgres Branching Workflows: A Database per PR | Neon'
@@ -138,19 +138,6 @@ The same mechanism works backwards. Neon keeps change history for each project w
 
 To roll the whole branch back instead, use [instant restore](/docs/postgres/backup-restore/branch-restore). See [Use branches to restore instantly](/branching/recovery-workflows) and [I dropped a table in production, now what?](/blog/recover-production-database).
 
-### Keep production where it is
-
-You don't have to migrate production to use branching. Teams like [Dispatch](/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora) (production on Aurora), [Proposales](/blog/frictionless-development-experience-with-neon-branching) (production on RDS), and [Mindvalley](/blog/how-mindvalley-minimizes-time-to-launch-with-neon-branches) (production on Cloud SQL) run development and testing on Neon:
-
-1. Create one Neon project for development and testing
-2. Load a copy or subset of production data into its root branch, on a schedule
-3. Create child branches from that root for developers, pull requests, previews, and CI
-4. Apply tested changes back to production, and let automation delete the branches
-
-The root branch is the only place you load data, and every child branch picks it up instantly. See [Seed a test environment with production data](/faqs/postgres-seed-test-environment-production-data).
-
-<QuoteBlock quote="Neon’s branching paradigm has been great for us. It lets us create isolated environments without having to move huge amounts of data around. This has lightened the load on our ops team, now it’s effortless to spin up entire environments." author="jonathan-reyes" role="Principal Engineer at Dispatch" link="/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora" />
-
 ## Automate branch creation and cleanup
 
 Branching becomes a workflow once nobody has to think about it. Every operation is available through the [Neon API](/docs/guides/branching-neon-api), the [CLI](/docs/guides/branching-neon-cli), the [TypeScript SDK](/docs/reference/typescript-sdk), and the [Neon MCP server](/docs/ai/neon-mcp-server), so the branch lifecycle can follow the events your pipeline already reacts to:
@@ -267,7 +254,7 @@ Create branches with [data anonymization](/docs/workflows/data-anonymization), w
 </FaqItem>
 
 <FaqItem question="Can I use Neon branches if production runs on RDS, Aurora, or Cloud SQL?">
-Yes. Load a copy or subset of production into a Neon project's root branch on a schedule, then create child branches from it for development, previews, and CI. Dispatch, Proposales, and Mindvalley work this way. See [Keep production where it is](#keep-production-where-it-is).
+Yes. Load a copy or subset of production into a Neon project's root branch on a schedule, then create child branches from it for development, previews, and CI. Dispatch, Proposales, and Mindvalley work this way. See [Seed a test environment with production data](/faqs/postgres-seed-test-environment-production-data).
 </FaqItem>
 
 <FaqItem question="Can coding agents work on their own branches?">
