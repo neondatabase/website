@@ -1,22 +1,22 @@
 ---
 title: 'Neon Open Source Program'
-subtitle: Neon commits a minimum of $200,000 a year to open source maintainers, with GitHub Sponsors payments, Neon and AI Gateway credits, and merch.
+subtitle: Neon commits a minimum of $200,000 a year to open source maintainers in GitHub Sponsors payments. On top of that, every approved project gets Neon platform credits, AI Gateway credits, and merch.
 enableTableOfContents: true
 seo:
   title: 'Neon Open Source Program: $200K a Year for Maintainers, Plus Credits'
   description: >-
-    Neon commits a minimum of $200,000 a year to open source maintainers.
-    Depending on the project, support is a GitHub Sponsors payment, Neon and
-    AI Gateway credits, merch, or a mix.
+    Neon commits a minimum of $200,000 a year to open source maintainers in
+    GitHub Sponsors payments. On top of that, every approved project gets Neon
+    platform credits, AI Gateway credits, and merch.
 updatedOn: '2026-12-14T20:00:00.000Z'
 image: '/images/social-previews/programs/open-source.jpg'
 ---
 
 <ProgramForm type="openSource" />
 
-Developers build on open source that a small number of maintainers keep running. Neon commits a minimum of $200,000 a year to supporting those maintainers. Depending on the project, that support is a GitHub Sponsors payment, Neon and AI Gateway credits, merch, or a mix. In return, your project shows the Neon logo in one place you choose.
+Developers build on open source that a small number of maintainers keep running. Neon commits a minimum of $200,000 a year to paying those maintainers through GitHub Sponsors. On top of that, every approved project gets Neon platform credits, AI Gateway credits, and merch. In return, your project shows the Neon logo in one place you choose.
 
-Your project doesn't need to use Neon or Postgres to apply. If it does run on Neon, we can also add credits and an extended Free plan to your Neon organization.
+Your project doesn't need to use Neon or Postgres to apply. If it runs on Neon, we also add an extended Free plan to your Neon organization.
 
 ## What you get
 
@@ -24,11 +24,11 @@ Your project doesn't need to use Neon or Postgres to apply. If it does run on Ne
 
 ### Sponsored by Neon
 
-For open source that developers rely on, whatever database it uses, if any. Depending on the project, we support it with a GitHub Sponsors payment, either once or monthly for the length of the term, AI Gateway credits, Neon credits if you want to build on Neon, and merch. Your project shows the Neon logo labeled "Sponsored by Neon".
+For open source that developers rely on, whatever database it uses, if any. Your project gets Neon platform credits, AI Gateway credits, and merch, and depending on the project, a GitHub Sponsors payment, either once or monthly for the length of the term. Your project shows the Neon logo labeled "Sponsored by Neon".
 
 ### Powered by Neon
 
-For open source projects that run on Neon. We add Neon credits, AI Gateway credits, and an extended Free plan to your Neon organization, and send merch. Some projects also receive a GitHub Sponsors payment. Your project shows the Neon logo labeled "Powered by Neon".
+For open source projects that run on Neon. We add Neon platform credits, AI Gateway credits, and an extended Free plan to your Neon organization, and send merch. Some projects also receive a GitHub Sponsors payment. Your project shows the Neon logo labeled "Powered by Neon".
 
 ### The maintainers' channel
 
@@ -70,7 +70,7 @@ Fill out the [application form](#openSource-form) at the top of this page with y
 <details>
 <summary>**Do I need to use Neon or Postgres?**</summary>
 
-No. The program supports open source that developers rely on, whatever database it uses, if any. If you build on Neon, we can add Neon credits, AI Gateway credits, and an extended Free plan to your Neon organization.
+No. The program supports open source that developers rely on, whatever database it uses, if any. If you build on Neon, we also add an extended Free plan to your Neon organization.
 
 </details>
 <br/>
