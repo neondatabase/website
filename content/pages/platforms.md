@@ -17,7 +17,7 @@ seo:
     Give each user their own Postgres database or full backend via API.
     Provisions in about a second, scales to zero, with quotas and usage metrics
     per project.
-updatedOn: '2026-12-13T03:41:00.000Z'
+updatedOn: '2026-12-14T16:12:50.000Z'
 image: '/images/social-previews/platforms.jpg'
 ---
 
@@ -57,17 +57,18 @@ Platforms that build this way include:
 - **Products with their own free plan**, where idle databases scale to zero, and per-project quotas cap what each free user can consume, so a generous free tier stays affordable
 - **Tools that manage their users' existing Neon accounts**, such as a database GUI, monitoring tool, or CI integration, like [Hasura](https://hasura.io/)
 
-| Platform                                                                                  | Result                                                                                                                           |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) | Manages more than 300,000 Postgres databases, one project per end user, and one engineer runs the fleet                          |
-| [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)              | Deploys thousands of new databases per day, including for free users, without hiring engineers to manage them                    |
-| [Replit](/blog/neon-replit-integration)                                                   | Added Postgres for millions of users, with scale to zero for apps that only get episodic use                                     |
-| [Netlify DB](/blog/netlify-db-powered-by-neon)                                            | Provisions Postgres from a Netlify project in one click or one CLI command, with no sign-up, through the claimable database flow |
-| [Koyeb](https://www.koyeb.com/docs/databases#database-instance-types)                     | Defines compute, storage, write, and data transfer limits per database instance type with Neon quotas                            |
-| [Encore](/blog/where-agents-meet-infrastructure-encore-leap-and-neon)                     | Gives every preview environment a branch with its data in place, so teams validate migrations and API changes end to end         |
-| [Strapi](/blog/meet-fimo-ai-the-ai-native-cms-from-strapi)                                | Runs two branches per Fimo app, one for development and one for production, and uses snapshots for promotion and rollback        |
+| Platform                                                                                  | Result                                                                                                                                                                                  |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) | Manages more than 300,000 Postgres databases, one project per end user, and one engineer runs the fleet                                                                                 |
+| [Retool on Databricks](https://www.databricks.com/customers/retool/lakebase)              | Runs more than 1 million Lakebase databases for Retool Database, one per customer organization, with 80% lower annual operating costs and provisioning cut from minutes to milliseconds |
+| [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)              | Deploys thousands of new databases per day, including for free users, without hiring engineers to manage them                                                                           |
+| [Replit](/blog/neon-replit-integration)                                                   | Added Postgres for millions of users, with scale to zero for apps that only get episodic use                                                                                            |
+| [Netlify DB](/blog/netlify-db-powered-by-neon)                                            | Provisions Postgres from a Netlify project in one click or one CLI command, with no sign-up, through the claimable database flow                                                        |
+| [Koyeb](https://www.koyeb.com/docs/databases#database-instance-types)                     | Defines compute, storage, write, and data transfer limits per database instance type with Neon quotas                                                                                   |
+| [Encore](/blog/where-agents-meet-infrastructure-encore-leap-and-neon)                     | Gives every preview environment a branch with its data in place, so teams validate migrations and API changes end to end                                                                |
+| [Strapi](/blog/meet-fimo-ai-the-ai-native-cms-from-strapi)                                | Runs two branches per Fimo app, one for development and one for production, and uses snapshots for promotion and rollback                                                               |
 
-More stories are in [case studies](/case-studies).
+More stories are in [case studies](/case-studies). Lakebase Postgres runs on both Neon and Databricks. Rows marked "on Databricks" come from [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
 
 ## Embedding Neon takes a few API calls
 
