@@ -14,7 +14,7 @@ authors:
   - savannah-longoria
 cover:
   image: >-
-    https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/cover.png
+    https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/cover.jpg
   alt: 'Geospatial Data in Postgres: PostGIS 3.7.0 and Postgres 19 for spatial workloads'
 isFeatured: false
 seo:
@@ -29,7 +29,7 @@ seo:
     How PostGIS stores and indexes spatial data in Postgres, plus REPACK, lz4
     TOAST, and the new PostGIS 3.7.0 SQL functions for networks, curves, and 3D.
   image: >-
-    https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/social.png
+    https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/social.jpg
 ---
 
 Rows and columns work fine until you need to put your data on a map. Standard scalar columns sort cleanly in a B-tree index, while geospatial data, or geodata, represents points, lines, and polygons in multi-dimensional space tied to locations on Earth. Postgres handles this natively through custom data types and GiST indexes, letting extensions like PostGIS store and query spatial relationships alongside the rest of your data.
