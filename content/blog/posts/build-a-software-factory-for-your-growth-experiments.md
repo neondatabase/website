@@ -14,8 +14,8 @@ categories:
 authors:
   - rodney-sherwin-shibu
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/cover.jpg
+  alt: Build a software factory for your growth experiments
 isFeatured: false
 seo:
   title: Build a software factory for your growth experiments - Neon
@@ -28,7 +28,7 @@ seo:
   ogDescription: >-
     Every week, agents check the Neon console's funnels, propose growth
     experiments, and turn the ones we pick into flag-gated A/B tests
-  image: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/social.jpg
 ---
 
 With agents and factories speeding up how fast new features ship, growth work has to keep up. We mean the kind of product tasks that look at your funnels and refine them: finding where users drop off, trying a change and measuring whether it helped. More changes mean more paths to track and more experiments to run to keep user journeys lean and optimized.
@@ -51,7 +51,7 @@ Our growth factory has three layers:
 
 The team watches and steers runs from a web dashboard and talks to the factory in a team chat thread.
 
-**[ADD architecture diagram]**
+![The control plane tracks work while the orchestrator runs agents in sandboxes with access to approved systems](https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/diagram-architecture.png)
 
 ### Workflows define the work: steps, roles and gates
 
@@ -81,7 +81,7 @@ The factory runs three workflows that feed each other. The funnel report tells u
 | Experiment ideas | Weekly               | List of proposed experiments, revised in a team thread | It starts an experiment run for each idea we pick         |
 | Experiment       | Once per picked idea | A tested, flag-gated PR and an A/B experiment          | A PR and an experiment definition                         |
 
-**[ADD flywheel diagram]**
+![Weekly funnel reports guide experiment ideas, and the next scan measures the impact of launched experiments](https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/diagram-weekly-cycle.png)
 
 Let's break down each of the parts:
 
@@ -162,7 +162,7 @@ The experiment workflow turns one picked idea into two things:
 
 Once the PR merges and deploys, the experiment is ready to start. It runs in six steps:
 
-**[ADD six steps block diagram]**
+![Six steps from a failing test through design, implementation, review, experiment setup, and merging the pull request](https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/diagram-experiment-pipeline.png)
 
 ### 1. Write a test that fails today
 
@@ -198,13 +198,13 @@ So agents never touch chat at all, the orchestrator does it for them:
 - **The orchestrator posts to fixed channels:** once a step passes its gate, the orchestrator posts the message, only to channels its owner has mapped by name
 - **The orchestrator reads only its own threads:** It forwards the owner's replies to the run, and the owner's ✅ approves the step. Everyone else's messages are ignored.
 
-**[ADD agent thread block diagram]**
+![The orchestrator posts agent output to a chat thread and passes the owner’s approval back to the run](https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/diagram-approval-thread.png)
 
 ## Our vision: a factory that runs itself
 
 Three steps in our factory are still manual (choosing which ideas to proceed with, which design ships, and when to merge and launch). The end goal is to further require even less of a human-in-the-loop and build what we call the "factory brain" - a shared, searchable store of every decision people make in the loop, with the reasons and what happened next.
 
-**[ADD factory brain diagram]**
+![The factory brain stores decisions, reasons, and experiment results in Neon for future runs to query](https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/diagram-factory-brain.png)
 
 The factory brain data will live on Neon, next to the runs it learns from. A rejected idea, the reviewer's note on a design and the experiment result it led to end up as rows the next run can query, not as messages buried in a thread.
 
