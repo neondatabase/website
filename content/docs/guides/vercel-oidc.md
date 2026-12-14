@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-14T13:21:12.949Z'
+updatedOn: '2026-12-14T13:40:51.237Z'
 ---
 
 <InfoBlock>
@@ -309,6 +309,8 @@ Check these first:
 - **No password in the connection**: Pass `getIntegrationToken()` as the password. The connection strings in your environment variables don't include one.
 - **Connections fail a few minutes after a deploy**: You're probably passing a token value instead of a function. Pass `() => getIntegrationToken('neon')` so each new connection gets a current token.
 - **`This JWT does not have authorization to access this resource`**: The token isn't valid for this connection. Either it was issued for another branch, project, or role, or it was minted outside a Vercel deployment, for example with the Vercel CLI. A token works only on the branch it was issued for, so get it in the same deployment that connects. Neon doesn't accept tokens minted outside a deployment yet: connect with a role that has a password instead. See [Set up local development](#set-up-local-development).
+- **`Provided authentication token is not a valid JWT encoding`**: The password isn't a token, for example a stored password, an empty value, or a token cut short when you copied it. Pass the value from `getIntegrationToken()`.
+- **`signature error`**: The token's signature doesn't check out, usually because it was changed or damaged after Vercel issued it. Get a new token.
 - **`JWT token has expired`**: The connection used a token after it expired. Pass `getIntegrationToken` as a function, not a token value, so each new connection gets a current token.
 - **Channel binding**: Remove `channel_binding=require` if you added it. It requires a stored password.
 - **Certificate errors**: Keep `sslmode=verify-full`. `parseIntoClientConfig()` turns it into certificate and hostname checks; if you build the connection options yourself, set `ssl: { rejectUnauthorized: true }` for node-postgres. For `psql`, add `sslrootcert=system` (libpq 16 or later).
