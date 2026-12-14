@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-11T11:30:12.761Z'
+updatedOn: '2026-12-14T11:57:34.171Z'
 ---
 
 <InfoBlock>
@@ -251,7 +251,7 @@ Transfers of projects whose database uses [OIDC token authentication](/docs/guid
 
 You can't transfer a project out of a Vercel-managed organization, for example to move billing from Vercel to Neon. Instead, copy your data into a new project in a Neon-managed organization:
 
-1. Get the source connection string. In the Neon Console, open your project in the `Vercel: <team-name>` organization, click **Connect**, and turn off **Connection pooling** to copy the direct connection string. If the integration stored your variables as **Sensitive**, you can't copy them from Vercel. If the database uses [OIDC token authentication](/docs/guides/vercel-oidc), the connection string has no password. [Switch `neondb_owner` to password authentication](/docs/guides/vercel-oidc#switch-back-to-a-password) first, or add a [token](/docs/guides/vercel-oidc#get-a-token-in-scripts-and-ci) as the password.
+1. Get the source connection string. In the Neon Console, open your project in the `Vercel: <team-name>` organization, click **Connect**, and turn off **Connection pooling** to copy the direct connection string. If the integration stored your variables as **Sensitive**, you can't copy them from Vercel. If the database uses [OIDC token authentication](/docs/guides/vercel-oidc), the connection string has no password. [Switch `neondb_owner` to password authentication](/docs/guides/vercel-oidc#switch-back-to-a-password) first, so the connection string includes a password.
 2. Switch to (or [create](/docs/manage/orgs-manage#create-an-organization)) a Neon-managed organization, and copy your data with one of these options. The first two are one-time copies, so plan a short write freeze before you cut over.
    - **Import Data Assistant**: For databases under 10 GB. On the **Projects** page, click **Import data**, paste the connection string, and follow the steps. The assistant creates the new project for you. Choose the same Postgres version as your source or newer (new Vercel-managed databases use Postgres 18). If the checks list `plpgsql` as an unsupported extension, continue anyway: it's a false warning for Postgres 18 sources. The data lands on a new root branch named `import`, not the project's default branch, so after the import, [set `import` as the default branch](/docs/manage/branches#set-a-branch-as-default) and [delete](/docs/manage/branches#delete-a-branch) the empty one. See [Import Data Assistant](/docs/import/import-data-assistant).
    - **Dump and restore**: [Create a project](/docs/manage/projects#create-a-project) in the region and Postgres version you want, then copy the data with `pg_dump` and `pg_restore`. Works for any size. See [Migrate data from another Neon project](/docs/import/migrate-from-neon).
