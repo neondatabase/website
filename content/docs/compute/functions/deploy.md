@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-14T15:45:41.410Z'
+updatedOn: '2026-12-14T20:08:14.237Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -127,11 +127,11 @@ curl -X POST \
   -F 'environment={"MY_SECRET":"value"}'
 ```
 
-| Field         | Type   | Required          | Description                                                                                                                                                                                                                                    |
-| ------------- | ------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `zip`         | binary | When code changes | ZIP of the bundled function. Omit only to update `environment` on an existing deployment                                                                                                                                                       |
-| `runtime`     | string | No                | `nodejs24` or `python314`. A new function without it runs on `nodejs24`, and an existing one keeps its runtime. Naming a different runtime than an existing function's is refused. `python314` returns 403 for an account it isn't enabled for |
-| `environment` | string | No                | JSON-encoded string-to-string map                                                                                                                                                                                                              |
+| Field         | Type   | Required          | Description                                                                                                                                                                                                                                                                                                      |
+| ------------- | ------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zip`         | binary | When code changes | ZIP of the bundled function. Omit only to update `environment` on an existing deployment                                                                                                                                                                                                                         |
+| `runtime`     | string | No                | `nodejs24` or `python314`. A new function without it runs on `nodejs24`, and an existing one keeps its runtime. Naming a different runtime than an existing function's is refused. For an account `python314` isn't enabled for, the deploy returns 404 with `Python functions are not enabled for this account` |
+| `environment` | string | No                | JSON-encoded string-to-string map                                                                                                                                                                                                                                                                                |
 
 The deploy endpoint accepts `multipart/form-data`. Use a `zip` part for code deploys and a single `environment` part containing the JSON-encoded map; don't send bracketed fields such as `environment[KEY]=value`. The first deployment for a function must include `zip`; later deployments can omit it for config-only changes.
 
