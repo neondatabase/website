@@ -6,7 +6,7 @@ summary: >-
   and HTTP 403 Cloudflare challenges before building automation with the Neon
   API.
 enableTableOfContents: true
-updatedOn: '2026-12-14T18:26:40.867Z'
+updatedOn: '2026-12-14T18:30:05.704Z'
 ---
 
 Review these API behavior notes before you build scripts, CI/CD workflows, or control-plane integrations on top of Neon.
@@ -75,7 +75,7 @@ These constraints apply when building automation with the Neon API:
 
 Requests to `https://console.neon.tech/api/v2/*` can return HTTP `403` with a `cf-mitigated: challenge` response header and an HTML body instead of JSON. This affects calls from the Neon API, the [Neon CLI](/docs/cli) (`neon` or `neonctl`), `neon deploy`, and Neon SDKs.
 
-Cloudflare security rules in front of `console.neon.tech` run before API authentication and can challenge traffic from some hosting or datacenter IP ranges, VPNs, or regional networks. Because Cloudflare intercepts the request before it reaches Neon, changing the `Authorization` or `User-Agent` header has no effect. Direct Postgres connections to `*.aws.neon.tech` don't pass through Cloudflare and aren't affected.
+Cloudflare security rules in front of `console.neon.tech` run before API authentication and can challenge traffic from some hosting or datacenter IP ranges, VPNs, or regional networks. Because Cloudflare challenges trigger before authentication, changing your API key or `Authorization` header won't bypass a challenge page. Direct Postgres connections to `*.aws.neon.tech` don't pass through Cloudflare and aren't affected.
 
 To diagnose and work around a Cloudflare `403`:
 
@@ -83,10 +83,10 @@ To diagnose and work around a Cloudflare `403`:
 
    ```bash
    curl -i -sS -H "Authorization: Bearer $NEON_API_KEY" \
-     https://console.neon.tech/api/v2/projects
+     https://console.neon.tech/api/v2/auth
    ```
 
-   If one network returns `403` with `cf-mitigated: challenge` and another returns a JSON response from Neon, the block is on the egress network rather than your API key.
+   If one network returns HTTP `403` with `cf-mitigated: challenge` and another returns HTTP `200`, the block is on the egress network rather than your API key.
 
 2. **Check your egress network.** Inspect the ASN and region for the affected host:
 
@@ -97,7 +97,7 @@ To diagnose and work around a Cloudflare `403`:
 3. **Route API and CLI traffic through a different egress IP.** The Neon CLI honors the `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY` environment variables (and their lowercase variants `https_proxy`, `http_proxy`, and `no_proxy`) for API requests, including `neon deploy`:
 
    ```bash
-   HTTPS_PROXY=http://<proxy-host>:<port> neon projects list
+   HTTPS_PROXY=http://proxy.example.com:8080 neon projects list
    ```
 
    In CI or server environments, you can also run deployment and API jobs from another cloud region or runner network.
