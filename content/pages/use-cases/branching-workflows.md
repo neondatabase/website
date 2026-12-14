@@ -1,5 +1,5 @@
 ---
-title: 'Branching Workflows for Postgres and Your Whole Backend'
+title: 'Branching Workflows for Your Whole Backend'
 subtitle: Give every developer, pull request, preview, test run, and coding agent its own copy of production, without copying data
 summary: >-
   How teams use Neon branching as their development workflow: a copy-on-write
