@@ -6,7 +6,7 @@ summary: >-
   and HTTP 403 Cloudflare challenges before building automation with the Neon
   API.
 enableTableOfContents: true
-updatedOn: '2026-12-14T18:30:05.704Z'
+updatedOn: '2026-12-14T18:32:15.057Z'
 ---
 
 Review these API behavior notes before you build scripts, CI/CD workflows, or control-plane integrations on top of Neon.
@@ -97,7 +97,7 @@ To diagnose and work around a Cloudflare `403`:
 3. **Route API and CLI traffic through a different egress IP.** The Neon CLI honors the `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY` environment variables (and their lowercase variants `https_proxy`, `http_proxy`, and `no_proxy`) for API requests, including `neon deploy`:
 
    ```bash
-   HTTPS_PROXY=http://proxy.example.com:8080 neon projects list
+   HTTPS_PROXY=http://proxy.example.com:8080 neon me
    ```
 
    In CI or server environments, you can also run deployment and API jobs from another cloud region or runner network.
