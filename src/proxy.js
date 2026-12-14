@@ -275,7 +275,8 @@ function oauthDiscoveryNotFoundResponse(pathname) {
   return NextResponse.json(
     {
       error: 'not_found',
-      error_description: 'neon.com does not use OAuth. The docs MCP server at /docs/mcp is public.',
+      error_description:
+        'No OAuth metadata at this path. The docs MCP server at /docs/mcp is public.',
     },
     { status: 404, headers: { 'Cache-Control': 'public, max-age=3600' } }
   );
