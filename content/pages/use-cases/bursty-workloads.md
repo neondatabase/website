@@ -1,6 +1,6 @@
 ---
 title: 'A Usage-Based Backend for Bursty Workloads'
-subtitle: Traffic moves constantly, and your compute should too. Neon resizes Postgres in seconds, scales it to zero when idle, and bills only what you use.
+subtitle: Traffic moves constantly, and your backend should too. On Neon, the database and functions scale with load and down to zero when idle, and every service bills only for what you use.
 summary: >-
   How Neon handles bursty and spiky workloads: why sizing a provisioned
   instance for peak traffic wastes compute and still fails during spikes, how
@@ -16,7 +16,7 @@ seo:
   description: >-
     Stop sizing Postgres for peak traffic. Neon resizes compute in seconds,
     scales to zero when idle, and bills by usage. 2.4x less compute on average.
-updatedOn: '2026-12-14T16:02:45.000Z'
+updatedOn: '2026-12-14T16:10:26.000Z'
 image: '/images/social-previews/use-cases/bursty-workloads.jpg'
 ---
 
