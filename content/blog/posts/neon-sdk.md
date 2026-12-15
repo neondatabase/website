@@ -23,23 +23,17 @@ cover:
   alt: 'Blog cover graphic on a blue dotted background with the Neon logo, the headline "Introducing @neon/sdk: TypeScript client for the Neon API", and a wireframe toolbox illustration labeled "SDK module" and "all-in-one".'
 isFeatured: false
 seo:
-  title: "Introducing @neon/sdk, our new TypeScript client for the Neon API - Neon"
-  description: >-
-    Meet @neon/sdk, the new fetch-based, zero-dependency TypeScript client for
-    the Neon API. Generated from our OpenAPI spec with an ergonomic layer on
-    top, it replaces @neondatabase/api-client.
+  title: '@neon/sdk: our new TypeScript client for the Neon API'
+  description: '@neon/sdk is a zero-dependency TypeScript client for the Neon API with readiness polling, createAndConnect, snapshot restore previews, and org transfers.'
   keywords: []
   noindex: false
   ogTitle: "Introducing @neon/sdk, our new TypeScript client for the Neon API - Neon"
-  ogDescription: >-
-    Meet @neon/sdk, the new fetch-based, zero-dependency TypeScript client for
-    the Neon API. Generated from our OpenAPI spec with an ergonomic layer on
-    top, it replaces @neondatabase/api-client.
+  ogDescription: '@neon/sdk is a zero-dependency TypeScript client for the Neon API with readiness polling, createAndConnect, snapshot restore previews, and org transfers.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-sdk/cover.jpg
 ---
 
-Today, we're introducing [`@neon/sdk`](https://www.npmjs.com/package/@neon/sdk), the best way to work with the [Neon API](https://neon.com/docs/reference/api-reference) from TypeScript: project creation, branch & database management, project transfers and much more.
+Today, we're introducing [`@neon/sdk`](https://www.npmjs.com/package/@neon/sdk), the best way to work with the [Neon API](https://neon.com/docs/reference/api) from TypeScript: project creation, branch & database management, project transfers and much more.
 
 In this post, we'll highlight some of `@neon/sdk` capabitilies, cover how the package is structured, explain why we built it in the age of AI and discuss when you should use it.
 
@@ -149,7 +143,7 @@ const { data } = await raw.getProjectBranchSchema({
 
 ## Why we built a new client
 
-An expansive open APIs matters more than ever. We aim to expose every platform capability through our open API and follow the OpenAPI spec. If you can do it in the Neon console, you should be able to do it through the API too. I made that case recently when I [slop forked the Neon console](https://neon.com/blog/slop-fork-neon) and rebuilt most of the dashboard on top of the public API alone. In fact, I've already moved that [Neon Slop Fork](https://github.com/andrelandgraf/neon-slop-fork) over to `@neon/sdk` under the hood.
+An expansive open APIs matters more than ever. We aim to expose every platform capability through our open API and follow the OpenAPI spec. If you can do it in the Neon console, you should be able to do it through the API too. I made that case recently when I [slop forked the Neon console](https://neon.com/blog/slop-fork-neon) and rebuilt most of the dashboard on top of the public API alone. In fact, I've already moved that [Neon Slop Fork](https://github.com/neon-solutions/neon-slop-fork) over to `@neon/sdk` under the hood.
 
 We'd shipped a TypeScript client before this one: `@neondatabase/api-client`, generated with [openapi-typescript](https://openapi-ts.dev/). It did the job, but it was auto-generated and published straight from our private cloud platform repo, so there was no open source repo where we could add to it directly. That's why it stayed a thin generated wrapper and started to show its age (axios-based, no errors as values, etc.)
 

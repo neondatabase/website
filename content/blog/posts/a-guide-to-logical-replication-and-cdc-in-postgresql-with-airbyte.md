@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/a-guide-to-logical-replication-and-cdc-in-postgresql-with-airbyte/cover.jpg
-  alt: null
+  alt: 'Airbyte and PostgreSQL elephant logos beside a metallic Neon database stack on green and yellow shapes'
 isFeatured: false
 seo:
-  title: A Guide to Logical Replication and CDC in PostgreSQL with Airbyte - Neon
-  description: Synchronize your PostgreSQL and Airbyte data with Logical Replication
+  title: Logical Replication and CDC in PostgreSQL with Airbyte
+  description: 'How Postgres logical replication and CDC work, from the WAL and replication slots to publications, and how to sync Postgres or Neon data with Airbyte.'
   keywords: []
   noindex: false
   ogTitle: A Guide to Logical Replication and CDC in PostgreSQL with Airbyte - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/a-guide-to-logical-replication-and-cdc-in-postgresql-with-airbyte/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/a-guide-to-logical-replication-and-cdc-in-postgresql-with-airbyte/neon-logical-replication-1-1024x576-2d7412cb.jpg)
+![Airbyte and PostgreSQL logos next to a metallic Neon database stack, illustrating replication between them](https://cdn.neonapi.io/public/images/pages/blog/a-guide-to-logical-replication-and-cdc-in-postgresql-with-airbyte/neon-logical-replication-1-1024x576-2d7412cb.jpg)
 
 PostgreSQL is a database that needs no introduction. Started as an [open-source project](https://dsf.berkeley.edu/papers/ERL-M85-95.pdf) out of UC Berkeley, it has evolved through decades of careful stewardship to become one of the world’s most relied on and [beloved relational database management systems](https://db-engines.com/en/blog_post/106#:~:text=PostgreSQL%20is%20the%20database%20management,DBMS%20of%20the%20Year%202023.) (RDBMS).
 
@@ -62,7 +62,7 @@ WAL records are created every time a table’s contents are modified. They are f
 
 Each WAL record entry describes a change at the byte or block level in the database. The insert position of the record is described by its Log Sequence Number (LSN), a byte offset that increases with each new record. WAL files are stored in the pg_wal directory, and are a maximum of 16 MB by default (though this is configurable).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/a-guide-to-logical-replication-and-cdc-in-postgresql-with-airbyte/56-1024x649-51009158.jpg)
+![Diagram: an INSERT writes to the buffer cache and a WAL entry to the WAL buffer, later flushed to pg_wal and table files](https://cdn.neonapi.io/public/images/pages/blog/a-guide-to-logical-replication-and-cdc-in-postgresql-with-airbyte/56-1024x649-51009158.jpg)
 
 _How incoming data and WAL records move through PostgreSQL_
 
@@ -124,7 +124,7 @@ From there, it’s as simple as walking through Airbyte’s UI to set up your Po
 
 **Replicating Data Between Neon and External Data Stores with Airbyte**
 
-Effectively managing and scaling PostgreSQL deployments in the cloud can be expensive and impractical for smaller teams. Several companies now offer Postgres database maintenance with cloud-native scalability. [Neon](https://neon.tech/) is one such platform for serverless PostgreSQL. It comes with features you’d expect from a managed cloud solution, like autoscaling and the separation of compute and storage, but also supports advanced features like [database branching](https://neon.tech/branching).
+Effectively managing and scaling PostgreSQL deployments in the cloud can be expensive and impractical for smaller teams. Several companies now offer Postgres database maintenance with cloud-native scalability. [Neon](https://neon.com/) is one such platform for serverless PostgreSQL. It comes with features you’d expect from a managed cloud solution, like autoscaling and the separation of compute and storage, but also supports advanced features like [database branching](https://neon.com/branching).
 
 Neon recently added support for [logical replication](https://neon.com/blog/change-data-capture-with-serverless-postgres), and is fully-compatible with Airbyte’s CDC solution. Pairing a cloud database like Neon with Airbyte’s own managed offering, Airbyte Cloud, can deliver a scalable, reliable, and low-cost solution for your OLTP and replication needs.
 

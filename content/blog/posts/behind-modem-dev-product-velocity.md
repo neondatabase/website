@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/behind-modem-dev-product-velocity/cover.jpg
-  alt: null
+  alt: 'Modem chat window listing high-priority customer issues next to a gauge labeled product flow'
 isFeatured: false
 seo:
   title: Behind Modem.dev’s Product Velocity - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/behind-modem-dev-product-velocity/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/behind-modem-dev-product-velocity/neon-modem-devs-1-1024x576-0f7c9eb0.jpg)
+![Modem agent answering what are the biggest issues my customers are facing with high-priority tickets, beside a product flow gauge](https://cdn.neonapi.io/public/images/pages/blog/behind-modem-dev-product-velocity/neon-modem-devs-1-1024x576-0f7c9eb0.jpg)
 
 <blockquote>
 <p><strong>“Neon branching fundamentally accelerates our developer experience. It’s a huge reason we’re able to ship faster without worrying about breaking things”</strong><br></br><br></br>(<a href="https://www.linkedin.com/in/benvinegar/">Ben Vinegar</a>, Co-founder at <a href="https://modem.dev/">Modem</a>)</p>
@@ -73,7 +73,7 @@ The idea is to help teams with:
 - **Preserving context.** Each topic retains links back to the original conversations, making it easier to understand why something matters for prioritization.
 - **Automating follow-ups and next steps.** Modem can also trigger direct follow-ups with users, create tickets, and kick off workflows.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/behind-modem-dev-product-velocity/full-ui-example-aaaf0e44.svg)
+![Modem topic page for Add dark mode to the web app, with a summary, Slack thread, message chart, linked ticket and participants](https://cdn.neonapi.io/public/images/pages/blog/behind-modem-dev-product-velocity/full-ui-example-aaaf0e44.svg)
 
 <EmbedTweet url="https://twitter.com/bentlegen/status/2015885593792712733?ref_src=twsrc%5Etfw" />
 
