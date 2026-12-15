@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/guides/connection-pooling
   - /docs/introduction/connection-pooling
   - /docs/manage/connection-pooling
-updatedOn: '2026-11-26T17:18:03.547Z'
+updatedOn: '2026-12-15T15:20:26.503Z'
 ---
 
 For most apps, use a pooled connection. It reuses database connections to help you avoid connection limits. Direct connections are typically used for schema migrations, backups, and other work that needs a single continuous session.
@@ -169,6 +169,14 @@ To work around this, you have a few options:
    SELECT * FROM mytable;
    COMMIT;
    ```
+   For per-request values, such as a tenant ID used by [Row-Level Security](/docs/guides/rls-query-execution) policies, call `set_config` with `true` as the third argument. The value applies only to the current transaction and clears on commit or rollback, so it can't leak to another client on the same pooled connection:
+   ```sql
+   BEGIN;
+   SELECT set_config('app.tenant_id', 'tenant-a', true);
+   SELECT * FROM orders;  -- Policies can read current_setting('app.tenant_id')
+   COMMIT;
+   ```
+   Don't use `set_config('app.tenant_id', 'tenant-a', false)` on a pooled connection. It sets the value for the whole session, like `SET`, and a later client can inherit it.
 2. Specify the schema explicitly in your queries: `SELECT * FROM myschema.mytable`
 3. Set it at the role level (applies to new server connections, so pooled connections that are already open keep the old value until they close):
    ```sql
