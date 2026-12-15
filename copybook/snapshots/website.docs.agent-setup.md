@@ -7,6 +7,7 @@ placements:
   - docs/agent-setup-button
   - docs/home-composer
   - docs/setup-card
+  - home/hero-prompt
 params:
   url: https://neon.com/prompts/agent-setup.md
   pageNote: null

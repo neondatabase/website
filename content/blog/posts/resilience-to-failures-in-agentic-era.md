@@ -18,21 +18,15 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/resilience-to-failures-in-agentic-era/neon-cloud-failures.jpg
-  alt: null
+  alt: 'Neon cover reading Building an agentic data platform resilient to cloud failures, with cloud_service and 99.99% availability labels'
 isFeatured: false
 seo:
-  title: How Neon's lakebase architecture stays resilient to cloud failures
-  description: >-
-    How Neon is engineered to withstand cloud failures in the age of
-    agentic workloads, with HA architecture, cell-based isolation, and
-    minimal critical-path dependencies.
+  title: 'Neon''s lakebase architecture: resilient to cloud failures'
+  description: 'How Neon''s lakebase architecture handles cloud failures: stateless Postgres compute, zone-redundant storage, cell isolation, and chaos testing.'
   keywords: []
   noindex: false
   ogTitle: How Neon's lakebase architecture stays resilient to cloud failures
-  ogDescription: >-
-    How Neon is engineered to withstand cloud failures in the age of
-    agentic workloads, with HA architecture, cell-based isolation, and
-    minimal critical-path dependencies.
+  ogDescription: 'How Neon''s lakebase architecture handles cloud failures: stateless Postgres compute, zone-redundant storage, cell isolation, and chaos testing.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/resilience-to-failures-in-agentic-era/neon-cloud-failures.jpg
 ---
@@ -65,7 +59,7 @@ For databases that require the highest levels of availability, you can configure
 
 ### Zone redundant storage for all
 
-Monolithic Postgres setups are usually backed by local block devices that are rarely zone-redundant. This necessitates physical replication and costly hot standby replicas across multiple availability zones. In [Neon](https://neon.com/docs/introduction), all databases, regardless of tier and configuration, are backed by [distributed, zone-redundant, highly available storage.](https://neon.com/storage) Data is stored in highly durable, zone-redundant object storage, and performance is accelerated by NVMe SSD caches across multiple availability zones at no additional cost to you.
+Monolithic Postgres setups are usually backed by local block devices that are rarely zone-redundant. This necessitates physical replication and costly hot standby replicas across multiple availability zones. In [Neon](https://neon.com/docs), all databases, regardless of tier and configuration, are backed by [distributed, zone-redundant, highly available storage.](https://neon.com/storage) Data is stored in highly durable, zone-redundant object storage, and performance is accelerated by NVMe SSD caches across multiple availability zones at no additional cost to you.
 
 ## Control plane is the new data plane
 

@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/api-track-schema-changes/cover.jpg
-  alt: null
+  alt: 'Diagram: main and dev branches feed an API Endpoint that returns a JSON schema_diff of table changes'
 isFeatured: true
 seo:
   title: An API to Track Database Schema Changes - Neon
@@ -36,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/api-track-schema-changes/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/api-track-schema-changes/neon-api-1-1024x576-78a92fa9.jpg)
+![Diagram: main and dev branches feed an API Endpoint that returns a JSON schema_diff of table changes](https://cdn.neonapi.io/public/images/pages/blog/api-track-schema-changes/neon-api-1-1024x576-78a92fa9.jpg)
 
 <Admonition type="important" title="Free plan limits have changed since this post">
 This post quotes Free plan limits from January 2025. As of November 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month and 1 GB of storage (up to 20 GB across all projects). See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
@@ -117,4 +117,4 @@ The (-) lines indicate schema elements removed from the base branch, and the (+)
 
 ## Getting started
 
-Review our [API reference](https://neon.com/docs/reference/api/branches/get-project-branch-schema-comparison) for detailed instructions. If you don’t have a Neon account yet, you can create one for free [here](https://console.neon.tech/signup). Neon has a [Free Plan](https://neon.tech/pricing) that includes 10 projects, with 10 branches per project.
+Review our [API reference](https://neon.com/docs/reference/api/branches/get-project-branch-schema-comparison) for detailed instructions. If you don’t have a Neon account yet, you can create one for free [here](https://console.neon.tech/signup). Neon has a [Free Plan](https://neon.com/pricing) that includes 10 projects, with 10 branches per project.

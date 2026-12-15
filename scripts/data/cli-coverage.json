@@ -10,60 +10,26 @@
   "listBranchNeonAuthTrustedDomains": "neon neon-auth domain list",
   "addBranchNeonAuthTrustedDomain": "neon neon-auth domain add <domain>",
   "deleteBranchNeonAuthTrustedDomain": "neon neon-auth domain delete <domain>",
-  "getNeonAuthAllowLocalhost": "neon neon-auth domain allow-localhost get",
-  "updateNeonAuthAllowLocalhost": {
-    "commands": [
-      {
-        "cmd": "neon neon-auth domain allow-localhost enable",
-        "covers": [
-          "allow_localhost"
-        ]
-      },
-      {
-        "cmd": "neon neon-auth domain allow-localhost disable",
-        "covers": [
-          "allow_localhost"
-        ]
-      }
-    ],
-    "uncovered": []
-  },
-  "getNeonAuthEmailAndPasswordConfig": "neon neon-auth config email-password get",
-  "updateNeonAuthEmailAndPasswordConfig": "neon neon-auth config email-password update",
-  "getNeonAuthEmailProvider": "neon neon-auth config email-provider get",
-  "updateNeonAuthEmailProvider": "neon neon-auth config email-provider update",
-  "sendNeonAuthEmailProviderTest": "neon neon-auth config email-provider test",
-  "getNeonAuthPluginConfigs": {
-    "commands": [
-      {
-        "cmd": "neon neon-auth plugins list",
-        "covers": []
-      },
-      {
-        "cmd": "neon neon-auth plugins get <plugin-name>",
-        "covers": []
-      },
-      {
-        "cmd": "neon neon-auth config organization get",
-        "covers": []
-      }
-    ],
-    "uncovered": []
-  },
-  "updateNeonAuthOrganizationPlugin": "neon neon-auth config organization update",
-  "getNeonAuthWebhookConfig": "neon neon-auth config webhook get",
-  "updateNeonAuthWebhookConfig": "neon neon-auth config webhook update",
+  "getNeonAuthOAuthProviderPlugin": "neon neon-auth config oauth-server get",
+  "updateNeonAuthOAuthProviderPlugin": "neon neon-auth config oauth-server update",
+  "listNeonAuthOAuthClients": "neon neon-auth oauth-client list",
+  "createNeonAuthOAuthClient": "neon neon-auth oauth-client create",
+  "getNeonAuthOAuthClient": "neon neon-auth oauth-client get <client-id>",
+  "updateNeonAuthOAuthClient": "neon neon-auth oauth-client update <client-id>",
+  "deleteNeonAuthOAuthClient": "neon neon-auth oauth-client delete <client-id>",
+  "rotateNeonAuthOAuthClientSecret": "neon neon-auth oauth-client rotate-secret <client-id>",
   "createBranchNeonAuthNewUser": "neon neon-auth user create",
   "deleteBranchNeonAuthUser": "neon neon-auth user delete <user-id>",
   "updateNeonAuthUserRole": "neon neon-auth user set-role <user-id>",
-  "getCurrentUserOrganizations": "neon orgs list",
+  "getAuthDetails": "neon me",
   "listProjects": "neon projects list",
+  "getCurrentUserOrganizations": "neon orgs list",
   "listSharedProjects": "neon projects list",
+  "getProject": "neon projects get",
   "createProject": "neon projects create",
   "deleteProject": "neon projects delete",
   "updateProject": "neon projects update",
   "recoverProject": "neon projects recover",
-  "getProject": "neon projects get",
   "listOrganizationVPCEndpoints": "neon vpc endpoint list --org-id <id> --region-id <region_id>",
   "deleteOrganizationVPCEndpoint": "neon vpc endpoint remove <vpc_endpoint_id> --org-id <id> --region-id <region_id>",
   "getOrganizationVPCEndpointDetails": "neon vpc endpoint status <vpc_endpoint_id> --org-id <id> --region-id <region_id>",
@@ -103,11 +69,8 @@
   "deleteProjectBranchRole": "neon roles delete",
   "listProjectOperations": "neon operations list",
   "getProjectBranchRolePassword": "neon connection-string [branch] get",
-  "listOrgApiKeys": "neon api-keys list",
   "listApiKeys": "neon api-keys list",
   "createApiKey": "neon api-keys create",
-  "createOrgApiKey": "neon api-keys create",
-  "revokeOrgApiKey": "neon api-keys revoke <id>",
   "revokeApiKey": "neon api-keys revoke <id>",
   "listSnapshots": "neon snapshots list",
   "createSnapshot": "neon snapshots create",
@@ -133,11 +96,57 @@
   "listProjectBranchLogFieldValues": "neon logs field-values",
   "getProjectBranchSchema": "neon branches schema-diff [base] [compare]",
   "getConnectionURI": "neon connection-string [branch]",
+  "getNeonAuthAllowLocalhost": "neon neon-auth domain allow-localhost get",
+  "updateNeonAuthAllowLocalhost": {
+    "commands": [
+      {
+        "cmd": "neon neon-auth domain allow-localhost enable",
+        "covers": [
+          "allow_localhost"
+        ]
+      },
+      {
+        "cmd": "neon neon-auth domain allow-localhost disable",
+        "covers": [
+          "allow_localhost"
+        ]
+      }
+    ],
+    "uncovered": []
+  },
+  "getNeonAuthEmailAndPasswordConfig": "neon neon-auth config email-password get",
+  "updateNeonAuthEmailAndPasswordConfig": "neon neon-auth config email-password update",
+  "getNeonAuthEmailProvider": "neon neon-auth config email-provider get",
+  "updateNeonAuthEmailProvider": "neon neon-auth config email-provider update",
   "sendNeonAuthTestEmail": "neon neon-auth config email-provider test",
+  "getNeonAuthPluginConfigs": {
+    "commands": [
+      {
+        "cmd": "neon neon-auth plugins list",
+        "covers": []
+      },
+      {
+        "cmd": "neon neon-auth plugins get <plugin-name>",
+        "covers": []
+      },
+      {
+        "cmd": "neon neon-auth config organization get",
+        "covers": []
+      }
+    ],
+    "uncovered": []
+  },
+  "updateNeonAuthOrganizationPlugin": "neon neon-auth config organization update",
+  "getNeonAuthWebhookConfig": "neon neon-auth config webhook get",
+  "updateNeonAuthWebhookConfig": "neon neon-auth config webhook update",
   "assignOrganizationVPCEndpoint": "neon vpc endpoint assign <vpc_endpoint_id> --org-id <id> --region-id <region_id>",
   "assignProjectVPCEndpoint": "neon vpc project restrict <vpc_endpoint_id> --project-id <id>",
+  "sendNeonAuthEmailProviderTest": "neon neon-auth config email-provider test",
   "createProjectBranchFunctionDeployment": "neon functions deploy",
   "getProjectBranchFunction": "neon functions get",
   "listProjectBranchFunctions": "neon functions list",
-  "deleteProjectBranchFunction": "neon functions delete"
+  "deleteProjectBranchFunction": "neon functions delete",
+  "revokeOrgApiKey": "neon api-keys revoke <id>",
+  "listOrgApiKeys": "neon api-keys list",
+  "createOrgApiKey": "neon api-keys create"
 }

@@ -23,15 +23,11 @@ cover:
 isFeatured: true
 seo:
   title: Give your agent Neon tools - Neon
-  description: >-
-    @neon/tools now publishes the Neon SDK as typed agent tools. Plus, the Neon
-    MCP Server now exposes far more of the API
+  description: '@neon/tools turns the Neon SDK into typed agent tools with adapters for MCP, Mastra, and Eve, and it grows the hosted Neon MCP Server to 104 tools.'
   keywords: []
   noindex: false
   ogTitle: Give your agent Neon tools - Neon
-  ogDescription: >-
-    @neon/tools now publishes the Neon SDK as typed agent tools. Plus, the Neon
-    MCP Server now exposes far more of the API
+  ogDescription: '@neon/tools turns the Neon SDK into typed agent tools with adapters for MCP, Mastra, and Eve, and it grows the hosted Neon MCP Server to 104 tools.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/give-your-agent-neon-tools/cover.jpg
 ---

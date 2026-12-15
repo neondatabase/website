@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-joins-githubs-secret-scanning-partner-program-to-strengthen-database-security/cover.jpg
-  alt: null
+  alt: 'Card with the GitHub logo, the title Secret program and an Unlock access button on a purple background'
 isFeatured: true
 seo:
-  title: >-
-    Neon Joins GitHub's Secret Scanning Partner Program to Strengthen Database
-    Security - Neon
+  title: Neon Joins GitHub's Secret Scanning Partner Program
   description: >-
     Neon is now a GitHub Secret Scanning Partner, joining a group of leading
     enterprises and technology firms working to enhance security.
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-joins-githubs-secret-scanning-partner-program-to-strengthen-database-security/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-joins-githubs-secret-scanning-partner-program-to-strengthen-database-security/neon-github-notxt-1024x576-7b3a8ecb.jpg)
+![GitHub logo on a Secret program card with an Unlock access button, marking Neon joining GitHub secret scanning](https://cdn.neonapi.io/public/images/pages/blog/neon-joins-githubs-secret-scanning-partner-program-to-strengthen-database-security/neon-github-notxt-1024x576-7b3a8ecb.jpg)
 
 We’re excited to announce that Neon is now a [GitHub Secret Scanning Partner](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning-for-partners), joining a group of leading enterprises and technology firms working to enhance security. This partnership helps protect Neon users by automatically detecting exposed Neon database credentials and API keys in public repositories and npm packages before they can be exploited.
 

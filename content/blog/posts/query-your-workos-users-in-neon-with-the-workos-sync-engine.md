@@ -22,7 +22,7 @@ cover:
   alt: Query your WorkOS users in Neon with the WorkOS Sync Engine
 isFeatured: false
 seo:
-  title: "Query your WorkOS users in Neon with the WorkOS Sync Engine - Neon"
+  title: Query your WorkOS users in Neon with the WorkOS Sync Engine
   description: >-
     WorkOS Sync Engine mirrors identity data into a workos schema in Postgres.
     On Neon, the engine runs as a Function on your branch with Function Triggers.

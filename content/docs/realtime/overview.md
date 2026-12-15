@@ -4,6 +4,7 @@ subtitle: "Live queries that update your app's UI the moment your data changes."
 summary: >-
   Neon's Realtime makes any SQL query live. Subscribe in realtime to your Lakebase Postgres database. Develop apps and agents with end-to-end reactivity using type-safe live queries and optimistic mutations.
 enableTableOfContents: true
+tag: beta
 titleWidth: '530'
 redirectFrom:
   - /docs/realtime
@@ -12,7 +13,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-10T20:55:16.989Z'
 ---
 
 <div className="mb-6">
@@ -310,7 +311,7 @@ No. You enable it per project and branch. Child branches created from a Realtime
 
 Enable it on a branch with [`neon realtime enable`](/docs/cli/realtime#enable). Or, if you manage your project with `neon.ts`, declare it with `neon config add realtime` and apply it with `neon deploy`. You can also enable it in the Neon Console. See the [Quickstart](/docs/realtime/quickstart) for more details.
 
-Realtime isn't available on [Claimable projects](/docs/reference/claimable-neon) until they're claimed.
+Realtime is available on unclaimed [Claimable projects](/docs/reference/claimable-neon) created in a supported region. Claiming the project rotates its Realtime secret.
 
 </FaqItem>
 
