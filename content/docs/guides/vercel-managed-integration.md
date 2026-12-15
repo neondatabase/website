@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-04T18:03:56.506Z'
+updatedOn: '2026-12-11T11:30:12.761Z'
 ---
 
 <InfoBlock>
@@ -298,18 +298,21 @@ Branches you don't delete are eventually [archived](/docs/guides/branch-archivin
 
 ## Environment variables set by the integration
 
-| Variable                                                                          | Purpose                                                                                                                                     |
-| :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| `DATABASE_URL`                                                                    | Pooled connection string (PgBouncer)                                                                                                        |
-| `DATABASE_URL_UNPOOLED`                                                           | Direct connection string                                                                                                                    |
-| `PGHOST`, `PGHOST_UNPOOLED`, `PGUSER`, `PGDATABASE`, `PGPASSWORD`                 | Raw pieces to build custom strings                                                                                                          |
-| `POSTGRES_*` (legacy)                                                             | Provided for backwards compatibility with Vercel Postgres templates                                                                         |
-| `NEON_PROJECT_ID`                                                                 | ID of the Neon project behind the database                                                                                                  |
-| `NEON_AUTH_BASE_URL`, `VITE_NEON_AUTH_URL`                                        | Managed Better Auth endpoints (when enabled on production branch)                                                                           |
-| `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`                                       | [Neon Realtime](/docs/realtime/overview) endpoint and secret (when Realtime is enabled). Preview deployments get their own branch's values. |
-| `NEON_DATA_API_URL`                                                               | Base URL for the [Data API](/docs/data-api/get-started) (when the Data API is enabled)                                                      |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | [Object Storage](/docs/storage/overview) credentials and endpoint for the AWS SDK (when the branch has a bucket)                            |
-| `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN`                               | [AI Gateway](/docs/ai-gateway/overview) endpoint and credential                                                                             |
+| Variable                                                                          | Purpose                                                                                                                                                                      |
+| :-------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                                    | Pooled connection string (PgBouncer)                                                                                                                                         |
+| `DATABASE_URL_UNPOOLED`                                                           | Direct connection string                                                                                                                                                     |
+| `PGHOST`, `PGHOST_UNPOOLED`, `PGUSER`, `PGDATABASE`, `PGPASSWORD`                 | Raw pieces to build custom strings                                                                                                                                           |
+| `POSTGRES_*` (legacy)                                                             | Provided for backwards compatibility with Vercel Postgres templates                                                                                                          |
+| `NEON_PROJECT_ID`                                                                 | ID of the Neon project behind the database                                                                                                                                   |
+| `NEON_AUTH_BASE_URL`, `VITE_NEON_AUTH_URL`                                        | Managed Better Auth endpoints (when enabled on production branch)                                                                                                            |
+| `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`                                       | [Neon Realtime](/docs/realtime/overview) endpoint and secret (when Realtime is enabled). Preview deployments get their own branch's values.                                  |
+| `NEON_DATA_API_URL`                                                               | Base URL for the [Data API](/docs/data-api/get-started) (when the Data API is enabled)                                                                                       |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | [Object Storage](/docs/storage/overview) credentials and endpoint for the AWS SDK (when the branch has a bucket)                                                             |
+| `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN`                               | [AI Gateway](/docs/ai-gateway/overview) endpoint and credential                                                                                                              |
+| `NEON_FUNCTION_<SLUG>_BASE_URL`                                                   | [Neon Function](/docs/compute/functions/overview) base URL, one per function on the branch (Production and Preview only). Preview deployments get their own branch's values. |
+
+The integration sets one `NEON_FUNCTION_<SLUG>_BASE_URL` per function. Unlike [`neon env pull`](/docs/cli/env), which writes a single `NEON_FUNCTION_HOST_SUFFIX`, these variables hold the full URL. See [Call another function](/docs/compute/functions/environment-variables#call-another-function) for building function URLs in code.
 
 ---
 
@@ -334,6 +337,10 @@ Check how the database is connected under **Storage → `<your database>` → Pr
 - **Branch-specific values not visible**: With preview branching on, each preview deployment's branch credentials are injected at deployment time. They don't appear in your Vercel project's environment variable settings. Check the Neon Console **Branches** page to confirm a `preview/<git-branch>` branch was created.
 
 Variables only apply to deployments created after you change the connection, so redeploy after updating it.
+
+### Function URL variables are missing
+
+Neon publishes the `NEON_FUNCTION_<SLUG>_BASE_URL` variables when you create a function. Publishing to Vercel is best effort, so a variable can occasionally be missing. To fix it, add the variable to your Vercel project yourself, using the function's URL from [`neon functions get <slug>`](/docs/cli/functions), then redeploy on Vercel.
 
 ### Connecting another database fails with a prefix error
 
