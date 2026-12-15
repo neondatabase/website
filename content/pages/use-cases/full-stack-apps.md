@@ -1,6 +1,12 @@
 ---
 title: 'Build Full-Stack Apps with Coding Agents'
 subtitle: One backend your coding agent can set up from a prompt, with Postgres, auth, files, functions, models, and live queries
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/full-stack-apps.svg
+  alt: Postgres, auth, storage, functions, AI Gateway, and Realtime connected in one Neon project
+  buttonText: Get started
+  buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
   A coding agent can set up a full-stack app on Neon with one neon.ts file.
   Start with Lakebase Postgres, add auth, file uploads, functions, model
@@ -14,19 +20,9 @@ seo:
     Build a full-stack app with Claude Code, Cursor, or Codex. Define
     Postgres, auth, storage, functions, and AI model access in one neon.ts
     file.
-updatedOn: '2026-12-15T14:50:59.701Z'
+updatedOn: '2026-12-15T15:16:36.142Z'
 image: '/images/social-previews/use-cases/full-stack-apps.jpg'
 ---
-
-<ImageWithCommand
-  src="/use-cases/full-stack-apps/neon-init-editor.jpg"
-  alt="Running neon init in a code editor to install Neon agent tooling and link a project"
-  width={1416}
-  height={956}
-  description="Set up Neon in your coding agent with one command."
-  command="npx neon@latest init"
-  loading="eager"
-/>
 
 With Neon, your [coding agent](/docs/ai/agent-setup) can set up a full-stack app's backend from one [`neon.ts` file](/docs/reference/neon-ts). Start with [Lakebase Postgres](/lakebase), then add [sign-in](/auth), [file uploads](/object-storage), [serverless functions](/functions), and [AI models](/ai-gateway) as you need them. Your frontend can stay on Vercel, Netlify, or another host.
 
@@ -76,9 +72,14 @@ Paste this prompt into your coding agent. It installs the Neon CLI, signs you in
 
 If you'd rather run the setup yourself, use the CLI from your project root:
 
-```bash
-npx neon@latest init
-```
+<ImageWithCommand
+  src="/use-cases/full-stack-apps/neon-init-editor.jpg"
+  alt="Running neon init in a code editor to install Neon agent tooling and link a project"
+  width={1416}
+  height={956}
+  description="Set up Neon in your coding agent with one command."
+  command="npx neon@latest init"
+/>
 
 [`neon init`](/docs/cli/init) does three things in the current directory:
 

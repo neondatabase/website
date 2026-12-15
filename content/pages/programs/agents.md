@@ -1,6 +1,12 @@
 ---
 title: 'The Neon Agent Plan'
 subtitle: Pricing, limits, and incentives for platforms whose agents create a backend for every app, user, or session
+hero:
+  label: Programs
+  image: /images/pages/use-cases/agent-plan.svg
+  alt: Agent Plan benefits include Launch-rate compute, a sponsored free tier, and a shared Slack channel
+  buttonText: Apply for the Agent Plan
+  buttonUrl: '#agent-form'
 summary: >-
   The Neon Agent Plan is for platforms that provision a backend per
   generated app or user. Apply from Scale with a credit card on file.
@@ -14,7 +20,7 @@ seo:
     Compare Neon Agent Plan pricing and limits with Scale. See who
     qualifies for a sponsored free tier and up to $25K in credits, and how
     to apply.
-updatedOn: '2026-12-15T14:50:59.701Z'
+updatedOn: '2026-12-15T15:16:36.142Z'
 image: '/images/social-previews/use-cases/ai-agents.jpg'
 ---
 
