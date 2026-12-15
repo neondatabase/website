@@ -7,7 +7,7 @@ summary: >-
   options aligned with Databricks Support. Use this page to find which
   channels your plan includes and review the general support policy.
 enableTableOfContents: true
-updatedOn: '2026-12-08T21:55:20.823Z'
+updatedOn: '2026-12-15T20:14:28.485Z'
 ---
 
 This page covers Neon's support plans, channels, and policies. To share ideas or report a docs gap without opening a support request, see [Send feedback](/docs/introduction/feedback).
@@ -20,7 +20,7 @@ The help you can get depends on your plan:
 - **Launch**: Open [support tickets](#support-tickets) for billing questions.
 - **Scale**: Open support tickets for any Neon issue.
 
-On any plan, if you think you've found a bug in Neon, such as an unexpected error from Postgres, [send feedback](/docs/introduction/feedback) with the error message and what you ran. Leave out passwords, connection strings, and other secrets. To ask the community about it, post in **#support** on the [Neon Discord Server](#neon-discord-server).
+On any plan, if you think you've found a bug in Neon, such as an unexpected error from Postgres, report it with [send feedback](/docs/introduction/feedback). Include the error message and what you ran, and leave out passwords, connection strings, and other secrets. Feedback reaches the Neon team, but it isn't a support channel. To get help with the problem, use the option for your plan above, such as **#support** on the [Neon Discord Server](#neon-discord-server).
 
 To open a support ticket, go to the [Neon Console](https://console.neon.tech) and select **Help** > **Get help** from the organization menu in the top right corner. See [Open the support center](#open-the-support-center).
 
