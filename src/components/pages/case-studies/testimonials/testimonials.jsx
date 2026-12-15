@@ -2,6 +2,7 @@ import Image from 'next/image';
 import PropTypes from 'prop-types';
 
 import Container from 'components/shared/container';
+import Link from 'components/shared/link';
 import triangleIcon from 'icons/triangle.svg';
 import backgroundSvg from 'images/pages/case-studies/testimonials/background.svg';
 
@@ -73,13 +74,40 @@ const Testimonials = ({ items }) => (
           </span>
         </div>
         <h2 className="mt-5 max-w-[800px] text-[48px] leading-dense font-normal tracking-tighter text-black xl:max-w-[667px] xl:text-[40px] lt:max-w-[600px] lt:text-[36px] lg:max-w-[533px] lg:text-[32px] md:max-w-[400px] md:text-2xl sm:max-w-none sm:text-[28px]">
-          Powering ambitious product teams{' '}
-          <span className="text-gray-new-40">of all shapes and sizes with Postgres.</span>
+          Why startups and AI agent platforms{' '}
+          <span className="text-gray-new-40">choose the Neon backend</span>
         </h2>
         <div className="mt-40 grid grid-cols-3 gap-16 2xl:gap-12 xl:mt-36 xl:gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-12 md:mt-14 sm:grid-cols-1 sm:gap-y-14">
           {items.map((item) => (
             <TestimonialCard key={item.id} {...item} />
           ))}
+        </div>
+        <div className="mt-32 border-t border-gray-new-50 pt-16 xl:mt-28 lg:mt-16 lg:pt-12 md:mt-14 md:pt-10">
+          <div className="flex items-end gap-2 sm:gap-1.5">
+            <Image
+              src={triangleIcon}
+              alt=""
+              width={12}
+              height={14}
+              className="sm:h-2.5 sm:w-2.5"
+              aria-hidden
+            />
+            <span className="font-mono text-xs leading-none font-medium text-[#303236] uppercase sm:text-[10px]">
+              Powering the Fortune 500
+            </span>
+          </div>
+          <h2 className="mt-5 max-w-[800px] text-[48px] leading-dense font-normal tracking-tighter text-black xl:max-w-[667px] xl:text-[40px] lt:max-w-[600px] lt:text-[36px] lg:max-w-[533px] lg:text-[32px] md:max-w-[400px] md:text-2xl sm:max-w-none sm:text-[28px]">
+            Lakebase Postgres runs on Neon <span className="text-gray-new-40">and Databricks.</span>
+          </h2>
+          <Link
+            className="mt-8 font-mono text-[15px] leading-snug font-medium -tracking-wide text-black underline decoration-black/40 underline-offset-4 transition-colors duration-200 hover:decoration-black lg:mt-6"
+            to="https://www.databricks.com/customers?platform=2863"
+            target="_blank"
+            isExternal
+            withArrow
+          >
+            See enterprise customers
+          </Link>
         </div>
       </div>
     </Container>
