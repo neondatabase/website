@@ -3,12 +3,15 @@
 # The Neon DevRel team maintains every app listed here.
 #
 # services: postgres, auth, functions, object-storage, ai-gateway, realtime
+# seoTitle: the <title> tag, 60 characters or fewer, with the search terms people use.
+#   Defaults to '<title> | Neon'. The visible h1 is title.
 # description: the meta description, 160 characters or fewer.
 # image: a screenshot in public/images/pages/examples/.
 
 - slug: realtime-chat
   name: Chat with Neon
   title: Realtime group chat with an AI assistant
+  seoTitle: 'Realtime chat app example with AI and Postgres | Neon'
   tagline: A shared chat over WebSockets with AI moderation and an @neon assistant.
   description: 'Realtime group chat built on Neon: WebSockets on Functions, sign-in with Managed Better Auth, AI moderation, and an @neon assistant. Live demo and code.'
   about: >-
@@ -30,6 +33,7 @@
 - slug: pricing-page-scorer
   name: Rate My Pricing
   title: AI agent that scores how clear a pricing page is
+  seoTitle: 'AI agent that scores pricing pages: example app | Neon'
   tagline: 'Paste a pricing URL and get two scores: pricing clarity and agent friendliness.'
   description: 'An AI agent on Neon Functions reads any pricing page and scores how clear it is and how easily agents can parse it. Built with Lakebase Postgres and AI Gateway.'
   about: >-
@@ -50,6 +54,7 @@
 - slug: ai-image-studio
   name: Vibecastly
   title: AI image studio with shared team workspaces
+  seoTitle: 'AI image generation app example with team workspaces | Neon'
   tagline: Upload photos, @-mention people in a prompt, and share a live team gallery.
   description: 'Vibecastly is an AI image studio built on Neon: @-mention people in a prompt, moderate prompts with an agent, and share a live team gallery. Live demo and code.'
   about: >-
@@ -71,6 +76,7 @@
 - slug: database-storage-branching
   name: Branch Explorer
   title: Branch a Postgres database and its object storage together
+  seoTitle: 'Branch Postgres and object storage together: demo | Neon'
   tagline: Fork a branch to copy its tables and files at once, then explore the copy.
   description: 'Branch Explorer forks a Neon branch to copy its Postgres database and object storage together. Change the fork and the parent stays as it was. Demo and code.'
   about: >-
@@ -91,6 +97,7 @@
 - slug: regional-latency-benchmark
   name: Regional Latency Benchmark
   title: Postgres query latency from Neon Functions and Vercel Functions, by region
+  seoTitle: 'Postgres query latency by region: Neon vs Vercel Functions'
   tagline: Where should your function run? See 30-day query times across regions.
   description: 'Compare 30-day average Postgres query latency from Neon Functions and Vercel Functions to Neon databases across AWS regions, measured every 15 minutes.'
   about: >-
@@ -111,6 +118,7 @@
 - slug: realtime-todos
   name: Neon Realtime Todos
   title: Realtime todo app with TanStack DB and Postgres
+  seoTitle: 'TanStack DB realtime todo example with Postgres | Neon'
   tagline: Check off a task and watch it update in a second tab.
   description: 'A realtime todo app on TanStack Start and TanStack DB. Neon Realtime keeps each list in sync with Postgres across tabs, with optimistic writes. Demo and code.'
   about: >-
@@ -133,6 +141,7 @@
 - slug: github-issues-to-prs
   name: Neon Factory
   title: Software factory that turns GitHub issues into pull requests
+  seoTitle: 'AI software factory: GitHub issues to pull requests | Neon'
   tagline: Agents on Neon Functions implement issues, review pull requests, and fix Sentry errors.
   description: 'Neon Factory runs coding agents on Neon Functions that implement GitHub issues, review pull requests, and fix new Sentry errors for a live app. Code on GitHub.'
   about: >-
@@ -154,6 +163,7 @@
 - slug: coding-agent-evals
   name: Prompt Evals
   title: Compare coding agents on the same setup prompt
+  seoTitle: 'Coding agent evals: compare agents on one prompt | Neon'
   tagline: Run one prompt across coding agents and compare scores, traces, and costs.
   description: "Prompt Evals runs one setup prompt across coding agents in sandboxes and compares each agent's score, trace, and cost. Built on Neon Functions and Postgres."
   about: >-
@@ -169,6 +179,7 @@
 - slug: collaborative-markdown
   name: Collaborative Markdown
   title: Collaborative Markdown editor with realtime sync
+  seoTitle: 'Collaborative Markdown editor example with Yjs | Neon'
   tagline: Edit a Markdown document together in real time.
   description: 'A collaborative Markdown editor where a sync engine on Neon Functions shares edits between writers. Built with Electric, TanStack DB, Yjs, and Better Auth.'
   about: >-
@@ -186,6 +197,7 @@
 - slug: neon-console-clone
   name: Neon Slop Fork
   title: Neon Console clone built on the public Neon API
+  seoTitle: 'Neon Console clone built on the public Neon API'
   tagline: Manage real Neon projects and branches in a console rebuilt from the API.
   description: 'A clone of the Neon Console built from scratch on the public Neon API, with live updates across tabs through Neon Realtime. Try it or read the code.'
   about: >-
@@ -206,6 +218,7 @@
 - slug: mastra-studio
   name: Mastra Studio on Neon
   title: Self-host Mastra Studio on Neon
+  seoTitle: 'Self-host Mastra Studio with Postgres on Neon'
   tagline: Inspect agent conversations, tool calls, and traces in your own Mastra Studio.
   description: 'Self-host Mastra Studio on Neon: Functions serve the API, Object Storage hosts the assets, and Lakebase Postgres stores memory and traces. Code and setup.'
   about: >-
@@ -226,6 +239,7 @@
 - slug: agent-checkpoints
   name: Snapshots as Checkpoints
   title: Undo agent changes with database checkpoints
+  seoTitle: 'Undo AI agent changes with database checkpoints | Neon'
   tagline: Every prompt saves a snapshot, so you can restore any earlier schema and data.
   description: 'Build checkpoints for coding agents with Neon snapshots: each prompt saves the database, and restoring a snapshot reverts its schema and data. Demo and code.'
   about: >-

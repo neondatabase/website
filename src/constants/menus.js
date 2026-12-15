@@ -145,6 +145,11 @@ export default {
               description: 'Explore customer stories',
             },
             {
+              title: 'Example apps',
+              to: LINKS.examples,
+              description: 'Live demos and source code',
+            },
+            {
               title: 'Changelog',
               to: LINKS.changelog,
               description: 'Product updates',

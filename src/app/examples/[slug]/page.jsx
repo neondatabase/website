@@ -4,7 +4,12 @@ import { notFound } from 'next/navigation';
 import ExampleDetail from 'components/pages/examples/example-detail';
 import JsonLd from 'components/shared/json-ld';
 import VERCEL_URL from 'constants/base';
-import { EXAMPLE_SERVICES, EXAMPLES_PATHNAME, examplePageHref } from 'constants/examples';
+import {
+  EXAMPLE_SERVICES,
+  EXAMPLES_PATHNAME,
+  examplePageHref,
+  exampleSeoTitle,
+} from 'constants/examples';
 import { getExamples } from 'utils/examples';
 import getMetadata from 'utils/get-metadata';
 
@@ -22,7 +27,7 @@ export async function generateMetadata({ params }) {
   const pathname = examplePageHref(slug);
 
   return getMetadata({
-    title: `${example.title} | Neon example app`,
+    title: exampleSeoTitle(example),
     description: example.description,
     imagePath: `${VERCEL_URL}${pathname}/og`,
     pathname,

@@ -42,4 +42,6 @@ const EXAMPLE_SERVICES = {
 
 const examplePageHref = (slug) => `${EXAMPLES_PATHNAME}/${slug}`;
 
-module.exports = { EXAMPLES_PATHNAME, EXAMPLE_SERVICES, examplePageHref };
+const exampleSeoTitle = (example) => example.seoTitle || `${example.title} | Neon`;
+
+module.exports = { EXAMPLES_PATHNAME, EXAMPLE_SERVICES, examplePageHref, exampleSeoTitle };

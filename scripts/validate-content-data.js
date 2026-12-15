@@ -5,7 +5,7 @@ const path = require('path');
 
 const yaml = require('js-yaml');
 
-const { EXAMPLE_SERVICES } = require('../src/constants/examples');
+const { EXAMPLE_SERVICES, exampleSeoTitle } = require('../src/constants/examples');
 
 const DATA_DIR = path.join(process.cwd(), 'content/data');
 
@@ -355,6 +355,7 @@ function validateUseCases(useCases, caseStudyIds) {
 
 const EXAMPLE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const META_DESCRIPTION_MAX_LENGTH = 160;
+const SEO_TITLE_MAX_LENGTH = 60;
 
 function expectHttpsUrl(errors, location, value) {
   if (!expectString(errors, location, value)) return;
@@ -382,6 +383,18 @@ function validateExamples(examples) {
     ['name', 'title', 'tagline', 'about'].forEach((field) =>
       expectString(errors, `${base}.${field}`, item[field])
     );
+
+    if (item.seoTitle !== undefined) expectString(errors, `${base}.seoTitle`, item.seoTitle);
+    if (typeof item.title === 'string') {
+      const seoTitle = exampleSeoTitle(item);
+      if (seoTitle.length > SEO_TITLE_MAX_LENGTH) {
+        pushError(
+          errors,
+          item.seoTitle === undefined ? `${base}.title` : `${base}.seoTitle`,
+          `title tag "${seoTitle}" is ${seoTitle.length} characters, expected ${SEO_TITLE_MAX_LENGTH} or fewer (add or shorten seoTitle)`
+        );
+      }
+    }
 
     if (expectString(errors, `${base}.description`, item.description)) {
       if (item.description.length > META_DESCRIPTION_MAX_LENGTH) {
