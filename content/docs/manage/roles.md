@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-11T23:10:39.143Z'
+updatedOn: '2026-12-15T22:57:33.107Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -450,6 +450,18 @@ Set a first password with SQL, then reset it from the Console, CLI, or API:
 ```sql
 ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
 ```
+
+If the role's `VALID UNTIL` timestamp is in the past, any SQL `ALTER ROLE ... PASSWORD` statement fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`) because Neon reads the role's password with Postgres's `get_role_password()` before forwarding the change. The transaction rolls back on the compute and never reaches the control plane. Move `VALID UNTIL` forward in the same statement from a client such as [psql](/docs/connect/query-with-psql-editor) (avoid the SQL Editor so the temporary value is not saved in query history), then reset the password from the Console, CLI, or API:
+
+```sql
+ALTER ROLE app_user PASSWORD '<temporary_password>' VALID UNTIL 'infinity';
+```
+
+```bash
+neon roles reset-password app_user
+```
+
+If you intentionally keep the role's password expired between maintenance windows, set `VALID UNTIL` back to a past timestamp afterward (`ALTER ROLE app_user VALID UNTIL '<past_timestamp>';`). The role keeps its `LOGIN`/`NOLOGIN` attribute, memberships, and grants. Anyone with access to the project can view a role's password in Neon; resetting a password does not clear `NOLOGIN`, so another `neon_superuser` role must run `ALTER ROLE app_user LOGIN` when you are ready to allow logins.
 
 A password set in SQL is saved in `pg_stat_statements` and in the SQL Editor's query history. To keep a role's real password out of both, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
 

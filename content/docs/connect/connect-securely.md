@@ -17,7 +17,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/security/secure-connections
-updatedOn: '2026-12-10T20:27:24.428Z'
+updatedOn: '2026-12-15T22:57:33.107Z'
 ---
 
 Neon requires that all connections use SSL/TLS encryption to ensure that data sent over the Internet cannot be viewed or manipulated by third parties. Neon rejects connections that do not use SSL/TLS, behaving in the same way as standalone Postgres with only `hostssl` records in a `pg_hba.conf` configuration file.
@@ -145,7 +145,9 @@ To check which key exchange a connection uses, see [Check the key exchange](#che
 
 ## Check that a connection is encrypted
 
-Neon's proxy terminates SSL/TLS for every connection, direct and pooled. Postgres on your compute sees the connection from the proxy, not from your client, so server-side checks report it as unencrypted:
+Neon's proxy terminates SSL/TLS for every connection, direct and pooled. Traffic between the Neon Proxy and the Postgres compute stays on Neon's private VPC network (using AWS network-layer encryption) and does not use TLS. No Neon plan, HIPAA setting, or Private Networking (AWS PrivateLink) option enables TLS between the proxy and compute.
+
+Postgres on your compute sees the connection from the proxy, not from your client, so server-side checks report it as unencrypted:
 
 ```sql
 SELECT ssl, version FROM pg_stat_ssl WHERE pid = pg_backend_pid();

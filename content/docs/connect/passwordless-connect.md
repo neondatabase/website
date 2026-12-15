@@ -8,7 +8,7 @@ summary: >-
   `psql -h pg.neon.tech` passwordless auth flow, which connects only to the
   first database on the branch and is planned for deprecation in favor of `neon psql`.
 enableTableOfContents: true
-updatedOn: '2026-07-24T15:46:49.998Z'
+updatedOn: '2026-12-15T22:57:33.107Z'
 ---
 
 <Admonition type="tip" title="Try neon psql instead">
@@ -64,6 +64,10 @@ To connect using Neon's `psql` passwordless auth feature:
    ```
 
    Switching databases from the `psql` prompt (using `\c <database_name>`, for example) after you have authenticated restarts the passwordless auth authentication process to authenticate a connection to the new database.
+
+## Disabling passwordless auth
+
+Passwordless auth through `psql -h pg.neon.tech` cannot be disabled per endpoint (`passwordless_access` in the API is not implemented), and rotating role passwords does not disable it. Connecting still requires Neon Console access to the project and explicit browser approval, so control access by limiting project members.
 
 ## Running queries
 
