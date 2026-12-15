@@ -41,6 +41,7 @@ export default function getMetadata({
   modifiedTime = null,
   authors = [],
   imagePath = DEFAULT_IMAGE_PATH,
+  imageAlt,
   isPostgres = false,
   currentSlug = null,
   markdownPath = null,
@@ -106,6 +107,7 @@ export default function getMetadata({
       images: [
         {
           url: metaImageUrl,
+          ...(imageAlt && { alt: imageAlt }),
         },
       ],
       type,

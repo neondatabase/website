@@ -7,7 +7,7 @@ summary: >-
   login; use `--output json` for machine-readable output when scripting or
   calling it from an agent.
 enableTableOfContents: true
-updatedOn: '2026-12-09T09:58:09.817Z'
+updatedOn: '2026-12-10T22:22:30.654Z'
 ---
 
 The `ask` command sends a question to the Neon assistant and prints the answer to your terminal: `neon ask "<question>"`. The assistant answers from Neon's documentation, so keep questions scoped to Neon and Lakebase Postgres rather than general chat. No login is required, and it doesn't touch your projects or account. To find docs pages on a topic, use [`neon docs search`](/docs/cli/docs). To send feedback to the Neon team instead, use [`neon feedback`](/docs/cli/feedback).
@@ -18,7 +18,7 @@ The answer is natural-language text, not structured data. By default it streams 
 
 <CliUsage command="ask" />
 
-Pass your question as an argument, `neon ask "<question>"`, or with `--prompt "<question>"`. Use one or the other: passing both is an error.
+Pass your question as an argument, as in `neon ask "<question>"`. The `--prompt` flag takes the same question, so scripts that already use it keep working. Pass one or the other, not both.
 
 ## Options
 
@@ -37,5 +37,5 @@ neon ask "How do schema-only branches work?"
 Get the answer as JSON so you can process it in a script:
 
 ```bash
-neon ask --prompt "What is a Neon project?" --output json
+neon ask "What is a Neon project?" --output json
 ```
