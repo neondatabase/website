@@ -43,7 +43,7 @@ const LANES = [
 ];
 
 const openMenu = () => {
-  fireEvent.click(screen.getByRole('button', { name: 'More' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
   return screen.getByRole('button', { name: 'Close menu' });
 };
 

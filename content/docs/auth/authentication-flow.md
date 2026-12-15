@@ -10,7 +10,7 @@ summary: >-
   Security policies via the Data API. All auth state lands directly in your
   Neon database with no sync delay, and each branch holds isolated auth data.
 enableTableOfContents: true
-updatedOn: '2026-11-09T18:18:56.726Z'
+updatedOn: '2026-12-11T21:59:22.802Z'
 ---
 
 This guide explains the authentication flow: how sign-in works from SDK call to session creation.
@@ -133,6 +133,8 @@ const { data, error } = await client.auth.signUp.email({
 ```
 
 The SDK posts to `{NEON_AUTH_BASE_URL}/sign-up/email`. The Auth service creates a new row in `neon_auth.user`, stores hashed credentials in `neon_auth.account`, and returns user data. If email verification is required, it creates a verification token in `neon_auth.verification` and may delay session creation until verification.
+
+Calling the REST API from a script? Send an `Origin` header, or sign-up fails. See [Origin errors](/docs/auth/troubleshooting#origin-errors).
 
 <Admonition type="note">
 By default, anyone can sign up for your application. To add an additional verification layer, enable email verification (see [Email Verification](/docs/auth/guides/email-verification)). Built-in signup restrictions are coming soon.
