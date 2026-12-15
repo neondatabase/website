@@ -81,17 +81,17 @@ export default {
             {
               title: 'Full-stack apps',
               to: `${LINKS.useCases}/full-stack-apps`,
-              description: 'Deploy backends via your agent',
+              description: 'Build apps with your coding agent',
             },
             {
               title: 'Branching workflows',
               to: `${LINKS.useCases}/branching-workflows`,
-              description: 'Simplify DB ops to ship faster & safer',
+              description: 'A copy of production per PR & preview',
             },
             {
               title: 'Bursty workloads',
               to: `${LINKS.useCases}/bursty-workloads`,
-              description: 'Avoid overprovisioning & optimize performance',
+              description: 'Autoscale with traffic & pay for what you use',
             },
             {
               title: 'Large databases',
@@ -112,7 +112,7 @@ export default {
             {
               title: 'Agents',
               to: `${LINKS.useCases}/ai-agents`,
-              description: 'Infra for app-generation agents like Replit & v0',
+              description: 'Backends for agent platforms & app builders',
               graphic: 'agents',
             },
             {

@@ -4,7 +4,7 @@ subtitle: A guide on how to manage your Postgres database using pgAdmin4.
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-11-29T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 pgAdmin4 is a web-based administration tool for managing Postgres databases. This guide will walk you through the steps to set up and use pgAdmin4 with a hosted Postgres database, so you can perform common database operations.
@@ -61,7 +61,7 @@ You'll use these connection string components in the next section to connect pgA
 
 4. **Save the connection**: Click "Save" to create the server connection. You should now see your server listed in the left sidebar.
 
-![](/guides/images/pg-notify/pgAdmin4.png)
+![](https://cdn.neonapi.io/public/guides/images/pg-notify/pgAdmin4.png)
 
 ## Basic operations in pgAdmin4
 

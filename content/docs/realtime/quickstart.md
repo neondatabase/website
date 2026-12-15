@@ -6,7 +6,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/realtime/get-started
-updatedOn: '2026-11-20T15:53:09.183Z'
+updatedOn: '2026-12-10T21:14:50.844Z'
 ---
 
 [Enable Realtime](#enable-realtime), run your [first live SQL queries](#subscribe-to-a-live-query) and [build an app with realtime&nbsp;reactivity](#build-a-realtime-app), or [add Realtime to an existing&nbsp;app](#add-realtime-to-an-existing-app).
@@ -14,7 +14,7 @@ updatedOn: '2026-11-20T15:53:09.183Z'
 <Admonition type="important" title="Create your project in a supported region">
 Realtime is currently [available in limited regions](./overview#which-regions-is-it-enabled-in). Support is expanding toward [all regions](/docs/introduction/regions#product-availability).
 
-Realtime isn't available on [Claimable projects](/docs/reference/claimable-neon) until they're claimed.
+[Claimable projects](/docs/reference/claimable-neon) default to `aws-us-east-2`, which supports Realtime. If you pass `--region-id` to `neon claim create`, pick a supported region.
 </Admonition>
 
 ## Get started

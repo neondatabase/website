@@ -4,7 +4,7 @@ subtitle: Query Lakebase Postgres on a schedule for inactive users and accounts 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-26T00:00:00.000Z'
-updatedOn: '2026-11-27T17:58:41.410Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 Some emails depend on what's in your database rather than on a user action: a nudge to a user who hasn't been active for a week, or a heads-up to an account that has used most of its plan. [Loops](https://loops.so) sends those emails from [workflows](https://loops.so/docs/workflows) that start when an [event](https://loops.so/docs/events) arrives. Your app still has to notice the condition and send the event.
@@ -238,15 +238,15 @@ In Loops, create a [workflow](https://loops.so/docs/workflows) for each event, w
 
 Each event starts the workflow for the contact with the row's email or `userId`. If no contact matches, Loops creates one.
 
-![The Select trigger menu of a new Loops workflow, with Event received highlighted](/guides/images/loops-lifecycle-emails/loops-event-received-trigger.png)
+![The Select trigger menu of a new Loops workflow, with Event received highlighted](https://cdn.neonapi.io/public/guides/images/loops-lifecycle-emails/loops-event-received-trigger.png)
 
 Loops creates an event the first time it receives one with a new name. To pick the event in a workflow trigger before the first run, create it on the Loops [Events](https://app.loops.so/settings?page=events) page. Add its [event properties](https://loops.so/docs/events/properties) there too, so you can use them in your emails: `daysInactive` and `usagePercent`, both numbers.
 
-![The Edit Event dialog for inactive7Days in Loops, with the daysInactive property set to Number highlighted](/guides/images/loops-lifecycle-emails/loops-event-properties.png)
+![The Edit Event dialog for inactive7Days in Loops, with the daysInactive property set to Number highlighted](https://cdn.neonapi.io/public/guides/images/loops-lifecycle-emails/loops-event-properties.png)
 
 Set each workflow's [trigger frequency](https://loops.so/docs/workflows/triggers#trigger-frequency) to **Every time**. A new workflow starts with **One time**, which runs it only once per contact, so a user who goes inactive a second time, or nears the plan limit again next month, wouldn't get the email. `lifecycle_sends` already decides how often a user gets each event.
 
-![The Event received trigger settings in Loops, with the inactive7Days event and the Every time trigger frequency highlighted](/guides/images/loops-lifecycle-emails/loops-workflow-trigger-settings.png)
+![The Event received trigger settings in Loops, with the inactive7Days event and the Every time trigger frequency highlighted](https://cdn.neonapi.io/public/guides/images/loops-lifecycle-emails/loops-workflow-trigger-settings.png)
 
 ## Test the function locally
 
@@ -277,7 +277,7 @@ SELECT user_id, event_name, period, sent_at FROM lifecycle_sends ORDER BY id;
 
 The events appear in the **Event log** on the Loops [Events](https://app.loops.so/settings?page=events) page. Without the header, the function returns `401`.
 
-![The Loops Event log, with the nearPlanLimit event for alex.lopez@example.com and the inactive7Days event for zhang.kai@example.com highlighted](/guides/images/loops-lifecycle-emails/loops-event-log.png)
+![The Loops Event log, with the nearPlanLimit event for alex.lopez@example.com and the inactive7Days event for zhang.kai@example.com highlighted](https://cdn.neonapi.io/public/guides/images/loops-lifecycle-emails/loops-event-log.png)
 
 ## Deploy
 

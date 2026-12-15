@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Breaking Changes and Upgrade Notes'
 page_title: 'PostgreSQL 19 Breaking Changes - What to Check Before Upgrading'
 page_description: 'Review PostgreSQL 19 breaking changes including JIT disabled by default, LZ4 TOAST compression, RADIUS removal, and string handling changes before upgrading your database.'
 ogImage: ''
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 Monitoring and Operations'
@@ -277,6 +277,12 @@ SET standard_conforming_strings = on;
 ```
 
 This catches most compatibility issues before the actual upgrade.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={415} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 6:55, the video covers the defaults and compatibility changes to check before upgrading: password expiration and MD5 warnings, JIT off by default, LZ4 for TOAST, RADIUS removal, and the btree_gist inet/cidr check in pg_upgrade.
 
 ## Summary
 

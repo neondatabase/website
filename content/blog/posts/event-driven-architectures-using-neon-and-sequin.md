@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/event-driven-architectures-using-neon-and-sequin/cover.jpg
-  alt: null
+  alt: 'Joystick controller with two green-lit switches labeled Neon and Sequin on a blue background'
 isFeatured: false
 seo:
   title: Event-driven architectures using Neon and Sequin - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/event-driven-architectures-using-neon-and-sequin/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/event-driven-architectures-using-neon-and-sequin/event-driven-architectures-using-neon-and-sequin-1-1024x576-f98b77f4.jpg)
+![Joystick controller with two green-lit switches labeled Neon and Sequin on a blue background](https://cdn.neonapi.io/public/images/pages/blog/event-driven-architectures-using-neon-and-sequin/event-driven-architectures-using-neon-and-sequin-1-1024x576-f98b77f4.jpg)
 
 You’ll often want changes in your database to trigger changes in your application. Or want to replicate a database change to another service. Think of fanning out work when a new order comes in, updating a materialized view as sales finalize, or logging a change to an audit system.
 
@@ -55,7 +55,7 @@ Let’s see how to get this set up:
 
 You can use Sequin as an open-source, self-hosted Docker container in front of your Neon database, or take advantage of their hosted service.
 
-You’ll then connect your Neon database to Sequin, configure the tables you want to stream, and then begin processing changes in real-time using Sequin’s APIs. We’ll walk through the steps below, but feel free to check out the [integration guide in the Neon docs](https://neon.com/docs/guides/sequin) if you need more details.
+You’ll then connect your Neon database to Sequin, configure the tables you want to stream, and then begin processing changes in real-time using Sequin’s APIs. We’ll walk through the steps below, but feel free to check out the [integration guide in the Neon docs](https://neon.com/docs/guides/logical-replication-guide) if you need more details.
 
 ### Connect your Neon database to Sequin
 
@@ -180,7 +180,7 @@ Every change to your orders table will be captured, added to the Sequence, and m
 
 You can start streaming data from your Neon database right now:
 
-- Create a [Neon project](https://neon.tech/)
+- Create a [Neon project](https://neon.com/)
 - Create a [Sequin account](https://sequinstream.com/)
 
 If you have any questions, we’ll be happy to help on the [Neon](https://neon.com/discord) or [Sequin](https://discord.gg/BV8wFXvNtY) Discord servers.

@@ -4,7 +4,7 @@ subtitle: Add Google, GitHub, Vercel, Microsoft, Apple, or Discord sign-in to yo
 summary: >-
   Managed Better Auth OAuth setup adds Google, GitHub, Vercel, Microsoft, Apple, and
   Discord social sign-in to an application using `signIn.social()`, with Google enabled in
-  development via shared credentials and the other providers requiring custom OAuth
+  development via shared keys and the other providers requiring custom OAuth
   app credentials.
   For production, register the provider's authorized redirect URI as
   `{NEON_AUTH_BASE_URL}/callback/{provider}` in each provider's console (not the
@@ -15,27 +15,38 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-11-13T23:21:42.611Z'
+updatedOn: '2026-12-09T16:34:20.004Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
 
+These six are the only providers Managed Better Auth supports. Generic OAuth and OpenID Connect (OIDC) providers, such as Kakao or Naver, aren't supported. Neon prioritizes new providers based on demand, so if you need one, let us know on [Discord](https://neon.com/discord).
+
 ## Development mode
 
-Google OAuth is enabled by default with shared credentials for development and testing. You can start using Google sign-in immediately without any configuration.
+<Admonition type="important" title="Shared Google keys are for development only">
+Don't use the Neon Google client for your production apps. Google sign-in with shared keys is for development and pre-production testing only. Use it only for your own team to build and test your application, not for sign-in by your application's end users. Shared keys use a Google OAuth app that Neon owns, so Google's consent screen shows Neon's name and logo. Before you go live, replace them with your own Google OAuth credentials. See [Production setup](/docs/auth/guides/setup-oauth#production-setup).
+</Admonition>
 
-### About shared credentials
+Google OAuth is enabled by default with shared keys (also called shared credentials), so you can test Google sign-in while you build without creating your own OAuth app. In the Neon Console, a provider that uses them shows a **Shared keys** badge. In the Neon CLI, `neon neon-auth oauth-provider list` shows its type as `shared`.
 
-Shared credentials let you add Google sign-in with no setup, using a Google OAuth app that Neon owns. That one app is shared by every project that uses shared credentials, including projects belonging to other Neon users. It isn't unique to you.
+### About shared keys
 
-When someone signs in, Google shows them Neon's name and logo, not your app's, because the sign-in runs through Neon's app rather than one you own. Your users are effectively trusting Neon, and you don't control the app's branding, its permission scopes, or the credentials.
+Shared keys let you add Google sign-in with no setup, using a Google OAuth app that Neon owns. That one app is shared by every project that uses shared keys, including projects belonging to other Neon users. It isn't unique to you.
 
-This is safe for development and testing. An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. The reason not to use it in production is trust and control. Real users should see your app on the consent screen, and you should own the credentials.
+Because the app belongs to Neon:
 
-For production, add your own Google Client ID and secret. See [Production setup](#production-setup).
+- Google's consent screen shows Neon's name and logo, not your app's. Your users are effectively trusting Neon.
+- You can't change the app's branding, permission scopes, or Google verification status.
+- Other Neon projects use the same keys.
+- Neon can rotate or revoke the keys at any time.
+
+An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. The reason to replace it before launch is trust and control. Real users should see your app on the consent screen, and you should own the credentials.
+
+For production, add your own Google Client ID and secret. See [Replace shared Google keys](#replace-shared-google-keys).
 
 <Admonition type="note">
-GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials and are not available with shared credentials. See [Production setup](#production-setup) to configure your own OAuth apps.
+GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials and are not available with shared keys. See [Production setup](#production-setup) to configure your own OAuth apps.
 </Admonition>
 
 ## Sign in with OAuth
@@ -168,7 +179,7 @@ await authClient.signIn.social({
 
 ## Production setup
 
-For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials, while Google OAuth works with shared credentials for development but should use custom credentials in production.
+For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials. Replace Google's shared keys with your own too, because the Neon Google client isn't for production apps.
 
 ### 1. Register redirect URIs with each provider
 
@@ -247,7 +258,7 @@ In the Neon Console, open your **project** and select the **branch**, then go to
 
 The dialog shows the exact **authorization callback URL** to register with the provider (for example, `{NEON_AUTH_BASE_URL}/callback/github`). Copy it from the dialog rather than assembling it by hand, then enter your **Client ID** and **Client Secret**.
 
-Click **Add** (or **Update** when editing an existing provider) to save. Neon applies the change to the branch and confirms with a success message. Your app uses the new credentials on the next sign-in. A provider using Neon's shared credentials shows a **Shared credentials** badge until you add your own.
+Click **Add** (or **Update** when editing an existing provider) to save. Neon applies the change to the branch and confirms with a success message. Your app uses the new credentials on the next sign-in. A provider using Neon's shared keys shows a **Shared keys** badge until you add your own.
 
 To disable a provider, open its **⋮** menu and choose **Remove**. Its sign-in button no longer appears in your app.
 
@@ -313,11 +324,25 @@ Apple and Microsoft accept additional fields. For Apple, `client_secret` is the 
 
 Managed Better Auth will use your configured credentials for that branch.
 
+### Replace shared Google keys
+
+Google is enabled with shared keys by default, so switching to your own Google OAuth app replaces an existing provider rather than adding a new one.
+
+- **CLI or API:** Update the provider in place with [`neon neon-auth oauth-provider update`](/docs/cli/neon-auth#oauth-provider-update) or the [update OAuth provider](/docs/reference/api/auth/update-branch-neon-auth-oauth-provider) endpoint. You don't need to remove the provider first.
+
+  ```bash shouldWrap
+  neon neon-auth oauth-provider update --provider-id google --oauth-client-id <client-id> --oauth-client-secret <client-secret>
+  ```
+
+- **Neon Console:** The Console can't switch a provider from shared keys to your own credentials. Open the Google provider's **⋮** menu, choose **Remove Google**, and confirm. Then click **Add OAuth provider**, choose Google, and enter your Client ID and secret. Google sign-in is unavailable between removing and adding the provider, so do it before launch or use the CLI. The Console can't add Google back with shared keys. To return to them, run `neon neon-auth oauth-provider add --provider-id google` without a Client ID and secret.
+
+Run `neon neon-auth oauth-provider list` to confirm the change. The provider type changes from `shared` to `standard` and shows your Client ID.
+
 ### Branches and preview deployments
 
 Each branch has its own **`NEON_AUTH_BASE_URL`**. Register **`{NEON_AUTH_BASE_URL}/callback/google`** (and other providers you use) for every branch you test against (for example preview databases).
 
-For preview deployments, trusted domains support **wildcard patterns** (for example `https://*.my-app-preview.vercel.app`), so you can cover many preview hosts without listing each one. See [Configure trusted domains](/docs/auth/guides/configure-domains), [Branching authentication](/docs/auth/branching-authentication), and the API for [trusted domains](/docs/reference/api/auth/add-branch-neon-auth-trusted-domain).
+For preview deployments, trusted domains support **wildcard patterns** on the leftmost label (for example `https://*.preview.example.com`), so you can cover many preview hosts without listing each one. Vercel's generated `*.vercel.app` preview URLs can't be matched safely by a wildcard. See [Wildcard domains for previews](/docs/auth/guides/configure-domains#wildcard-domains-for-previews). See [Configure trusted domains](/docs/auth/guides/configure-domains), [Branching authentication](/docs/auth/branching-authentication), and the API for [trusted domains](/docs/reference/api/auth/add-branch-neon-auth-trusted-domain).
 
 ## Microsoft setup
 

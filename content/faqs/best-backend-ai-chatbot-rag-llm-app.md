@@ -2,7 +2,7 @@
 title: "What is the best backend for an AI chatbot or RAG app that needs vector search and LLM access?"
 subtitle: "Neon gives a RAG app pgvector and Lakebase Search in Postgres, an AI Gateway that serves OpenAI, Google, and open-weight models from one credential, and compute that scales to zero between conversations."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for AI agents that stream responses and call tools for minutes at a time?'
@@ -43,7 +43,7 @@ To keep the index current as people add documents, upload files to [Object Stora
 
 ## One credential for models
 
-The AI Gateway serves foundation models like `gpt-5` and `gemini-3-flash` alongside open-weight models like Qwen and `gpt-oss-120b` ([model catalog](/docs/ai-gateway/models)). Your existing OpenAI SDK works once you change the base URL and API key:
+The AI Gateway serves foundation models like `gpt-5-5` and `gemini-3-flash` alongside open-weight models like Qwen and `gpt-oss-120b` ([model catalog](/docs/ai-gateway/models)). Your existing OpenAI SDK works once you change the base URL and API key:
 
 ```typescript
 import OpenAI from 'openai';
@@ -54,7 +54,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Hello!' }],
 });
 ```
