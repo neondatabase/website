@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 New Features'
 page_title: "PostgreSQL 19 New Features: What's New and Why It Matters"
 page_description: 'Explore PostgreSQL 19 new features including SQL/PGQ property graph queries, ON CONFLICT DO SELECT, temporal data operations, pg_plan_advice, REPACK, parallel autovacuum, and more.'
 ogImage: ''
-updatedOn: '2026-09-08T18:29:23.000Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 enableTableOfContents: true
 nextLink:
   title: 'PostgreSQL 19 SQL/PGQ Graph Queries'
@@ -28,6 +28,12 @@ The release spans six areas:
 - **Maintenance**: Online table repacking and parallel autovacuum
 - **Operations**: Better logical replication, JSON export, and monitoring
 - **Upgrades**: Breaking changes and new defaults to review
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" title="Postgres 19 Is Out: Everything You Need to Know" />
+
+This 9-minute video walks through the Postgres 19 release: REPACK for online table rebuilds, plan advice, logical replication changes, the new developer features, observability, and the defaults to check before you upgrade.
 
 ## SQL/PGQ Property Graph Queries
 

@@ -1635,6 +1635,23 @@ const componentHandlers = {
     return { type: 'blockquote', children: paragraphs };
   },
 
+  // Preserve the screenshot and its copyable command, not the image layout props.
+  ImageWithCommand(node) {
+    const src = getAttr(node, 'src');
+    const alt = getAttr(node, 'alt') || '';
+    const description = getAttr(node, 'description');
+    const command = getAttr(node, 'command');
+    const blocks = [];
+    if (src) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'image', url: src, alt }] });
+    }
+    if (description) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'text', value: description }] });
+    }
+    if (command) blocks.push({ type: 'code', lang: 'bash', value: command });
+    return blocks;
+  },
+
   /**
    * CopyPrompt -> emit the description text and a link to the prompt source.
    * The copy button and icon are UI-only and are intentionally omitted.
@@ -2600,8 +2617,9 @@ function buildPageHeader(slug, navMap, relativePath) {
     }
   }
 
-  // Index line (always) and agent skills line (not on changelog markdown)
-  lines.push(...agentHeaderLines({ skills: !isChangelogPath(relativePath) }));
+  // Index line (always); platform summary and agent skills line (not on changelog markdown)
+  const agentLines = !isChangelogPath(relativePath);
+  lines.push(...agentHeaderLines({ platform: agentLines, skills: agentLines }));
 
   return `${lines.join('\n')}\n\n`;
 }
@@ -2666,7 +2684,7 @@ function addNavigationContext(content, relativePath, navMap) {
  */
 function stripNavigationContext(content) {
   let stripped = content.replace(
-    /^(?:> This page location:[^\n]*\n)?> Full Neon documentation index:[^\n]*\n(?:>\n> Agent skills:[^\n]*\n)?(?:> IMPORTANT: If this page[^\n]*\n)?\n/,
+    /^(?:> This page location:[^\n]*\n)?(?:> Neon is a [^\n]*\n)?> Full Neon documentation index:[^\n]*\n(?:>\n> Agent skills:[^\n]*\n)?(?:> IMPORTANT: If this page[^\n]*\n)?\n/,
     ''
   );
 

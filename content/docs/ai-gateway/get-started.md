@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-11-17T18:07:26.865Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -70,7 +70,7 @@ This is different from your database connection string.
 
 ## Install dependencies
 
-The quickstart uses the OpenAI SDK because the chat completions endpoint is OpenAI-compatible. It works with any model in the catalog, including GPT and Gemini.
+The quickstart uses the OpenAI SDK because the chat completions endpoint is OpenAI-compatible. It works with most models in the catalog; a few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, use the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint.
 
 <CodeTabs labels={["npm", "yarn", "pnpm", "pip"]}>
 
@@ -108,7 +108,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Hello!' }],
 });
 
@@ -128,7 +128,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 
@@ -140,7 +140,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
@@ -163,7 +163,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Write a haiku about serverless databases.' }],
   stream: true,
 });
@@ -186,12 +186,13 @@ client = OpenAI(
 )
 
 with client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[{"role": "user", "content": "Write a haiku about serverless databases."}],
     stream=True,
 ) as stream:
     for chunk in stream:
-        print(chunk.choices[0].delta.content or "", end="", flush=True)
+        if chunk.choices:
+            print(chunk.choices[0].delta.content or "", end="", flush=True)
 ```
 
 ```bash shouldWrap
@@ -199,7 +200,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [{"role": "user", "content": "Write a haiku about serverless databases."}],
     "stream": true
   }'
@@ -213,7 +214,7 @@ Change the `model` field to use a different provider. For most models, no other 
 
 ```typescript
 // OpenAI
-model: 'gpt-5-mini'
+model: 'gpt-5-4-mini'
 
 // Google
 model: 'gemini-3-flash'
@@ -226,9 +227,15 @@ See [Models](/docs/ai-gateway/models) for the full list of available model IDs.
 
 <Callout title="Using the AI SDK?">
 For TypeScript apps and agents, use [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider) with the Vercel AI SDK. It reads `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN`, then routes each catalog model to the best AI Gateway endpoint for that provider.
+
+Pass every model through the provider, as in `model: neon('gpt-5-4-mini')`. The AI SDK sends a plain model string such as `'openai/gpt-5-4-mini'` to Vercel's own AI Gateway, which is a separate product with its own credentials and billing.
 </Callout>
 
 </Steps>
+
+## Deploy to Vercel
+
+`neon env pull` writes `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` to your local env file only, and the [Vercel integrations](/docs/guides/vercel-overview) don't set them. To add them to your Vercel project from a terminal, see [Add AI Gateway variables](/docs/guides/vercel-manual#add-ai-gateway-variables).
 
 ## Next steps
 

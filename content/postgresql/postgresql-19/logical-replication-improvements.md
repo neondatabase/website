@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Logical Replication Improvements'
 page_title: 'PostgreSQL 19 Logical Replication - Sequence Sync, EXCEPT TABLE, and More'
 page_description: 'Learn about PostgreSQL 19 logical replication improvements including sequence synchronization, EXCEPT TABLE for publications, and dynamic WAL level configuration.'
 ogImage: ''
-updatedOn: '2026-06-04T14:03:00.799Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 REPACK Command'
@@ -159,6 +159,12 @@ SELECT slot_name,
 FROM pg_replication_slots
 WHERE slot_type = 'logical';
 ```
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={193} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 3:13, the video covers turning on logical replication without a server restart, synchronizing sequences before a cutover, and WAIT FOR LSN for read-your-writes on standbys.
 
 ## Summary
 

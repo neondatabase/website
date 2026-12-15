@@ -2,7 +2,7 @@
 author: paul-scanlon
 enableTableOfContents: true
 createdAt: '2025-04-30T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 title: How to set up Neon Local with Docker Compose and JavaScript Postgres clients
 subtitle: Use Neon Local with JavaScript and Docker Compose in development, and connect directly to Neon in production
 ---
@@ -51,7 +51,7 @@ This guide uses Docker for Mac. If you don’t have it installed yet, follow thi
 
 - [Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
 
-![Docker for Mac](/guides/images/neon-local-docker-compose-javascript/neon-local-docker-for-mac.jpg)
+![Docker for Mac](https://cdn.neonapi.io/public/guides/images/neon-local-docker-compose-javascript/neon-local-docker-for-mac.jpg)
 
 ## 3. Running the app
 

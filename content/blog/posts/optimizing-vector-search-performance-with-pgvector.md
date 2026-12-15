@@ -19,13 +19,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/cover.jpg
-  alt: null
+  alt: 'Hand-drawn Voronoi diagram on paper with a pencil, on a colorful background'
 isFeatured: false
 seo:
   title: Optimizing vector search performance with pgvector - Neon
-  description: >-
-    A Guide to Fine-Tuning Parameters for Efficient and Accurate Similarity
-    Searches in Postgres
+  description: 'pgvector benchmarks on GIST-960: when sequential scans stop scaling, and how to tune IVFFlat lists and probes to balance recall and speed in Postgres.'
   keywords: []
   noindex: false
   ogTitle: Optimizing vector search performance with pgvector - Neon
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/neon-pgvector-1024x576-0b60c837.jpg)
+![Hand-drawn Voronoi diagram on paper with a pencil, on a colorful background](https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/neon-pgvector-1024x576-0b60c837.jpg)
 
 According to the [StackOverflow Survey 2023](https://survey.stackoverflow.co/2023/#most-popular-technologies-database-prof), nearly half of professional developers use Postgres. It’s natural then that the Postgres extension for vector similarity search, [pgvector](https://github.com/pgvector/pgvector), is one of the most popular options for prototyping AI-powered applications.
 
@@ -83,7 +81,7 @@ Note the `Seq Scan on items` means that the query compares the query vector agai
 
 To understand how queries perform at scale, we ran sequential scan vector searches with pgvector on subsets of the GIST-960 dataset with 10k, 50k, 100k, 500k, and 1M rows using a Neon database instance with 4 vCPUs and 16 GB of RAM.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/sequential-scans-with-pgvector-1024x633-9187be6d.png)
+![Chart: pgvector sequential scan time grows linearly with rows, from 36 ms at 10k to about 4000 ms at 1M](https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/sequential-scans-with-pgvector-1024x633-9187be6d.png)
 
 The sequential scan searchperforms reasonably well for tables with 10k rows (~36ms). However, sequential scans start to become costly at 50k rows. For tables of this size and larger, you might consider adding an index to for better performance.
 
@@ -134,9 +132,9 @@ We experimented with lists equal to 1000, 2000, and 4000, and probes equal to 1,
 
 Although there is a substantial gain in recall for increasing the number of probes, we reach a point of diminishing returns when recall plateaus and execution time increases.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/indexing-with-ivfflat-1024x633-796852f7.png)
+![Chart: IVFFlat recall rises with probes and plateaus near 1.0, highest for lists=1000, lowest for lists=4000](https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/indexing-with-ivfflat-1024x633-796852f7.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/execution-time-1024x633-eb680206.png)
+![Chart: IVFFlat execution time rises linearly with probes, reaching about 475 ms for lists=1000 at 200 probes](https://cdn.neonapi.io/public/images/pages/blog/optimizing-vector-search-performance-with-pgvector/execution-time-1024x633-eb680206.png)
 
 Therefore, we encourage you to experiment with different values for the number of probes and list sizes to achieve optimal search performance for your queries. Good places to start are:
 
