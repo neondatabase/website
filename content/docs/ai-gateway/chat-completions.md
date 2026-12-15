@@ -3,13 +3,13 @@ title: Chat completions
 subtitle: The OpenAI-compatible unified endpoint
 summary: >-
   The chat completions endpoint is the recommended starting point for Neon AI
-  Gateway. It is OpenAI Chat Completions-compatible, works with any model in
+  Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-07T17:33:31.467Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
-The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with every model in the [AI Gateway catalog](/docs/ai-gateway/models). Switch models by changing a single field.
+The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
 
 **Base URL:** `https://<branch-host>/v1`
 
@@ -39,7 +39,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [
     { role: 'system', content: 'You are a helpful assistant.' },
     { role: 'user', content: 'What is Neon?' },
@@ -60,7 +60,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is Neon?"},
@@ -76,7 +76,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "What is Neon?"}
@@ -102,7 +102,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Explain branching in Postgres.' }],
   stream: true,
 });
@@ -122,12 +122,13 @@ client = OpenAI(
 )
 
 with client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[{"role": "user", "content": "Explain branching in Postgres."}],
     stream=True,
 ) as stream:
     for chunk in stream:
-        print(chunk.choices[0].delta.content or "", end="", flush=True)
+        if chunk.choices:
+            print(chunk.choices[0].delta.content or "", end="", flush=True)
 ```
 
 ```bash shouldWrap
@@ -135,7 +136,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [{"role": "user", "content": "Explain branching in Postgres."}],
     "stream": true
   }'
@@ -187,15 +188,16 @@ When the upstream provider rate-limits a request, AI Gateway forwards the releva
 
 ## Error handling
 
-| Status                         | Meaning                | Common cause                                                                                                                                                             |
-| ------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `400 Bad Request`              | Invalid request        | Unknown model ID, or model used on the wrong endpoint                                                                                                                    |
-| `413 Request Entity Too Large` | Body too large         | Request body exceeds 32 MiB. Reduce the size of your request.                                                                                                            |
-| `401 Unauthorized`             | Authentication failed  | Missing or invalid `NEON_AI_GATEWAY_TOKEN`                                                                                                                               |
-| `403 Forbidden`                | Access denied          | Credential lacks `ai_gateway:invoke` scope, branch not in credential lineage, or [no AI Gateway credits yet](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits) |
-| `429 Too Many Requests`        | Account quota exceeded | Your account's AI Gateway quota is blocked. Error code: `REQUEST_LIMIT_EXCEEDED`. Check `Retry-After` for when to retry, or contact support.                             |
-| `429 Too Many Requests`        | Upstream rate limited  | Upstream provider rate limit. Check the `Retry-After` and `X-Ratelimit-*` headers.                                                                                       |
-| `502 Bad Gateway`              | Upstream error         | Temporary issue with the upstream workspace. Retry the request.                                                                                                          |
+| Status                                  | Meaning                        | Common cause                                                                                                                                                             |
+| --------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `400 Bad Request`                       | Invalid request                | Unknown model ID, or model used on the wrong endpoint                                                                                                                    |
+| `413 Request Entity Too Large`          | Body too large                 | Request body exceeds 32 MiB. Reduce the size of your request.                                                                                                            |
+| `401 Unauthorized`                      | Authentication failed          | Missing or invalid `NEON_AI_GATEWAY_TOKEN`                                                                                                                               |
+| `403 Forbidden`                         | Access denied                  | Credential lacks `ai_gateway:invoke` scope, branch not in credential lineage, or [no AI Gateway credits yet](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits) |
+| `429 Too Many Requests`                 | Account quota exceeded         | Your account's AI Gateway quota is blocked. Error code: `REQUEST_LIMIT_EXCEEDED`. Check `Retry-After` for when to retry, or contact support.                             |
+| `429 Too Many Requests`                 | Upstream rate limited          | Upstream provider rate limit. Check the `Retry-After` and `X-Ratelimit-*` headers.                                                                                       |
+| `502 Bad Gateway`                       | Upstream unreachable or failed | The gateway couldn't reach the upstream workspace, or the upstream itself returned `502`. Retry the request.                                                             |
+| Upstream status, such as `500` or `503` | Upstream error                 | The upstream provider returned an error, and the gateway keeps its status code. See [Upstream errors](/docs/ai-gateway/troubleshooting#upstream-errors).                 |
 
 Errors the gateway generates itself, such as an unknown model, use an OpenAI-style `error.message` object:
 

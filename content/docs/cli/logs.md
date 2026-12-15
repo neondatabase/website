@@ -11,7 +11,7 @@ summary: >-
   available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt),
   and Asia Pacific (Singapore).
 enableTableOfContents: true
-updatedOn: '2026-12-04T14:07:47.815Z'
+updatedOn: '2026-12-11T11:13:32.401Z'
 ---
 
 The `logs` command reads the logs a branch's services emit. Today that covers Neon Functions, Object Storage, and Realtime; Postgres compute logs are coming. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
@@ -61,6 +61,8 @@ neon logs query --since 1h --logql '{entity_type="function"} |= "timeout"'
 ```
 
 When more records match than fit in one page, the command reports a pagination cursor on stderr. Re-run with the same window and filters plus `--cursor=<value>` to fetch the next page.
+
+`--limit` sets the page size, up to 1,000 records. A page can hold up to 2,000 records when that keeps records with the same timestamp together. If a page is too large to read within the response budget (10 MiB of response data, or 1 MiB of original attributes), the query fails with a `response_too_large` error. Retry with a smaller `--limit` or with more selective filters. The compiled query, including `--logql` and the structured filters, can be up to 16,384 bytes. Longer queries fail with an `invalid_logql` error. If more records match but no cursor is returned, that sequence can't continue, so narrow the window or filters to read the rest.
 
 ## neon logs fields (#fields)
 
