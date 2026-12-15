@@ -152,9 +152,9 @@ export default {
     type: 'article',
   },
   platforms: {
-    title: 'Embedded Postgres for Platforms: A Database per User via API | Neon',
+    title: 'Embedded Postgres for Platforms: A Database per User | Neon',
     description:
-      'Give every user, workspace, or generated app its own Postgres database. Neon projects provision in about a second, scale to zero when idle, and are managed through the API with per-project quotas. Retool manages 300,000+ databases this way.',
+      'Embed Postgres in your product with one database per user. Compare API provisioning, claimable projects, and OAuth, and set per-tenant quotas on Neon.',
     pathname: LINKS.platforms,
     type: 'article',
     imagePath: '/images/social-previews/platforms.jpg',
