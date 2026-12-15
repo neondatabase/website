@@ -11,6 +11,7 @@ export default {
   claimableNeon: '/claimable-neon',
   contactSales: '/contact-sales',
   onboardAgentSetup: '/onboard/agent-setup',
+  examples: '/examples',
   flow: '/flow',
   functions: '/functions',
   functionsTemplates: '/functions/templates',

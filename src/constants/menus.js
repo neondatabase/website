@@ -240,6 +240,10 @@ export default {
           to: LINKS.guides,
         },
         {
+          text: 'Example Apps',
+          to: LINKS.examples,
+        },
+        {
           text: 'FAQs',
           to: LINKS.faqs,
         },

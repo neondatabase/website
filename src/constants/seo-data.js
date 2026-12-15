@@ -87,6 +87,12 @@ export default {
       "Open-source function templates, built with tools like Vercel's Chat SDK, Mastra, and TanStack AI, that you or your agent add to a Neon project with one command and start from working code.",
     pathname: LINKS.functionsTemplates,
   },
+  examples: {
+    title: 'Neon example apps: live demos and source code',
+    description:
+      'Example apps built on Neon. Try live demos and read the code for Lakebase Postgres, Functions, Object Storage, AI Gateway, Auth and Realtime.',
+    pathname: LINKS.examples,
+  },
   auth: {
     title: 'Neon Auth — Managed Better Auth that branches with your backend',
     description:

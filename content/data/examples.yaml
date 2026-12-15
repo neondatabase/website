@@ -1,0 +1,243 @@
+# Official example apps built on Neon, rendered at /examples and /examples/<slug>,
+# and as Markdown for agents at /examples.md and /examples/<slug>.md.
+# The Neon DevRel team maintains every app listed here.
+#
+# services: postgres, auth, functions, object-storage, ai-gateway, realtime
+# description: the meta description, 160 characters or fewer.
+# image: a screenshot in public/images/pages/examples/.
+
+- slug: realtime-chat
+  name: Chat with Neon
+  title: Realtime group chat with an AI assistant
+  tagline: A shared chat over WebSockets with AI moderation and an @neon assistant.
+  description: 'Realtime group chat built on Neon: WebSockets on Functions, sign-in with Managed Better Auth, AI moderation, and an @neon assistant. Live demo and code.'
+  about: >-
+    Sign in and message everyone in one shared chat. Messages travel over WebSockets, you can
+    attach images and set a profile picture, and a moderation agent screens every message and
+    removes anything inappropriate. Tag @neon to ask the AI assistant about Neon: it replies in
+    the chat, using the Neon docs MCP server and Neon's agent skills.
+  howItWorks:
+    - A Next.js app on Vercel handles sign-in with Managed Better Auth and loads chat history from Postgres.
+    - The browser opens a WebSocket straight to a Hono server on Neon Functions, authenticated with a Managed Better Auth JWT.
+    - The function stores each message in Lakebase Postgres and fans it out to every connected client with Postgres LISTEN/NOTIFY.
+    - Mastra moderation and assistant agents call models through the Neon AI Gateway.
+    - Images and avatars live in Neon Object Storage.
+  services: [postgres, auth, functions, object-storage, ai-gateway]
+  liveUrl: https://chat-with-neon.vercel.app/
+  repoUrl: https://github.com/neon-solutions/chat-with-neon
+  image: /images/pages/examples/realtime-chat.png
+
+- slug: pricing-page-scorer
+  name: Rate My Pricing
+  title: AI agent that scores how clear a pricing page is
+  tagline: 'Paste a pricing URL and get two scores: pricing clarity and agent friendliness.'
+  description: 'An AI agent on Neon Functions reads any pricing page and scores how clear it is and how easily agents can parse it. Built with Lakebase Postgres and AI Gateway.'
+  about: >-
+    Paste a pricing page URL. An agent fetches the page, preferring Markdown when the site serves
+    it, extracts the plans, limits, add-ons, and hidden costs into a standard structure, and
+    scores the page out of 100 twice: once for pricing clarity and once for agent friendliness.
+    Each rating page shows how the score was calculated, like Lighthouse for pricing pages.
+  howItWorks:
+    - A Next.js app on Vercel shows the leaderboard and a report card for each rated page.
+    - A long-running Hono agent on Neon Functions fetches the page, extracts the pricing, and scores it.
+    - Model calls go through the Neon AI Gateway.
+    - Lakebase Postgres caches each rating for a day, so repeat visits load instantly.
+  services: [postgres, functions, ai-gateway]
+  liveUrl: https://ratemypricing.vercel.app/
+  repoUrl: https://github.com/neon-solutions/rate-my-pricing
+  image: /images/pages/examples/pricing-page-scorer.png
+
+- slug: ai-image-studio
+  name: Vibecastly
+  title: AI image studio with shared team workspaces
+  tagline: Upload photos, @-mention people in a prompt, and share a live team gallery.
+  description: 'Vibecastly is an AI image studio built on Neon: @-mention people in a prompt, moderate prompts with an agent, and share a live team gallery. Live demo and code.'
+  about: >-
+    Upload photos of people, @-mention them in a prompt, and the image model uses their photos as
+    a starting point. Invite teammates to a shared workspace where everyone sees the same gallery
+    and people, and new images appear without a reload. A moderation agent checks every prompt
+    before generation, and a profile agent learns each creator's style preferences.
+  howItWorks:
+    - A Next.js app on Vercel signs users in with Managed Better Auth and mints a short-lived JWT.
+    - The browser calls a JWT-protected Neon Function directly, so long image generations aren't cut off by a serverless timeout.
+    - Mastra agents for image generation, moderation, and style memory call models through the Neon AI Gateway.
+    - Photos and generated images live in Neon Object Storage, and workspaces, people, and images live in Lakebase Postgres.
+    - Neon Realtime pushes teammates' changes to every open browser.
+  services: [postgres, auth, functions, object-storage, ai-gateway, realtime]
+  liveUrl: https://vibecastly.vercel.app/
+  repoUrl: https://github.com/neon-solutions/vibecastly
+  image: /images/pages/examples/ai-image-studio.png
+
+- slug: database-storage-branching
+  name: Branch Explorer
+  title: Branch a Postgres database and its object storage together
+  tagline: Fork a branch to copy its tables and files at once, then explore the copy.
+  description: 'Branch Explorer forks a Neon branch to copy its Postgres database and object storage together. Change the fork and the parent stays as it was. Demo and code.'
+  about: >-
+    Fork any branch to copy its Postgres database and its object storage in one step, then
+    browse the tables, rows, and files in the fork. Delete rows, drop tables, add files, or
+    generate an AI image in a fork, then switch back to the parent: it's unchanged. A tree view
+    shows how the branches relate.
+  howItWorks:
+    - A Vite, React, and TanStack Router app on Vercel renders the UI, with no secrets in the browser.
+    - A Hono JSON API on Neon Functions holds the Neon API key, manages branches, and reads each branch's tables with the Neon serverless driver.
+    - The API reads and writes each branch's files in Neon Object Storage.
+    - Image generation goes through the Neon AI Gateway.
+  services: [postgres, functions, object-storage, ai-gateway]
+  liveUrl: https://branch-explorer.vercel.app/?b=br-late-credit-w2frw287
+  repoUrl: https://github.com/neon-solutions/branch-explorer
+  image: /images/pages/examples/database-storage-branching.png
+
+- slug: regional-latency-benchmark
+  name: Regional Latency Benchmark
+  title: Postgres query latency from Neon Functions and Vercel Functions, by region
+  tagline: Where should your function run? See 30-day query times across regions.
+  description: 'Compare 30-day average Postgres query latency from Neon Functions and Vercel Functions to Neon databases across AWS regions, measured every 15 minutes.'
+  about: >-
+    Pick where your code runs and see how long a query takes to reach a Neon database in each
+    region. Every 15 minutes, functions in each region time a SELECT 1 against a dedicated
+    database in each AWS region, first cold and then warm. The grid shows 30-day averages, and
+    you can filter by platform and connection method.
+  howItWorks:
+    - Vercel Cron and Neon Function triggers run the measurement every 15 minutes in each region.
+    - Each run times a cold and a warm SELECT 1 against an empty benchmark database.
+    - A central Lakebase Postgres database stores the measurements.
+    - A Next.js dashboard aggregates them into the latency grid.
+  services: [postgres, functions]
+  liveUrl: https://neon.com/demos/regional-latency
+  repoUrl: https://github.com/neondatabase/latency-benchmarks
+  image: /images/pages/examples/regional-latency-benchmark.png
+
+- slug: realtime-todos
+  name: Neon Realtime Todos
+  title: Realtime todo app with TanStack DB and Postgres
+  tagline: Check off a task and watch it update in a second tab.
+  description: 'A realtime todo app on TanStack Start and TanStack DB. Neon Realtime keeps each list in sync with Postgres across tabs, with optimistic writes. Demo and code.'
+  about: >-
+    Sign in to the same account in two tabs and change a task in one: the other updates within a
+    second. The first page load is server-rendered with your todos, and edits apply instantly,
+    then get confirmed when the transaction comes back over Neon Realtime. An AI software
+    factory maintains this app's repository.
+  howItWorks:
+    - TanStack Start renders the signed-in user's todos on the server.
+    - A TanStack DB live query reads a collection that Neon Realtime keeps in sync with Postgres.
+    - Server functions write changes to Lakebase Postgres with Drizzle ORM.
+    - Managed Better Auth handles sign-in, with Better Auth UI components.
+    - Sentry reports browser errors.
+  services: [postgres, auth, realtime]
+  liveUrl: https://neon-todo-six.vercel.app/
+  repoUrl: https://github.com/neon-solutions/neon-todo
+  image: /images/pages/examples/realtime-todos.png
+  related: [github-issues-to-prs]
+
+- slug: github-issues-to-prs
+  name: Neon Factory
+  title: Software factory that turns GitHub issues into pull requests
+  tagline: Agents on Neon Functions implement issues, review pull requests, and fix Sentry errors.
+  description: 'Neon Factory runs coding agents on Neon Functions that implement GitHub issues, review pull requests, and fix new Sentry errors for a live app. Code on GitHub.'
+  about: >-
+    This factory maintains the realtime todos example. When someone opens an issue, an agent
+    implements it and opens a pull request. Every pull request gets reviews from security, user
+    experience, and engineering agents. When Sentry reports a new error, an agent fixes it, and
+    the factory merges the fix and resolves the issue. Connect an MCP client to list jobs,
+    follow a job's live log, or ask for a change.
+  howItWorks:
+    - The factory runs on Neon Functions, deployed from the open-source neon-factory template.
+    - Lakebase Postgres tracks every job.
+    - Agents call models through the Neon AI Gateway.
+    - An MCP server on the function exposes list_jobs, get_job, and start_task.
+  services: [postgres, functions, ai-gateway]
+  repoUrl: https://github.com/neon-solutions/neon-todo-factory
+  image: /images/pages/examples/github-issues-to-prs.png
+  related: [realtime-todos]
+
+- slug: coding-agent-evals
+  name: Prompt Evals
+  title: Compare coding agents on the same setup prompt
+  tagline: Run one prompt across coding agents and compare scores, traces, and costs.
+  description: "Prompt Evals runs one setup prompt across coding agents in sandboxes and compares each agent's score, trace, and cost. Built on Neon Functions and Postgres."
+  about: >-
+    Sign in, pick a setup prompt, and run it across coding agents in sandboxes. Compare how each
+    agent did side by side: its score, a trace of what it did, and what it cost.
+  howItWorks:
+    - A Neon Function hosts the MCP server.
+    - Lakebase Postgres stores the evaluation data.
+  services: [postgres, functions]
+  liveUrl: https://prompt-evals.vercel.app/
+  image: /images/pages/examples/coding-agent-evals.png
+
+- slug: collaborative-markdown
+  name: Collaborative Markdown
+  title: Collaborative Markdown editor with realtime sync
+  tagline: Edit a Markdown document together in real time.
+  description: 'A collaborative Markdown editor where a sync engine on Neon Functions shares edits between writers. Built with Electric, TanStack DB, Yjs, and Better Auth.'
+  about: >-
+    Create an account and start writing. Everyone with the document open sees each other's edits
+    as they type, through a sync engine that runs on Neon Functions.
+  howItWorks:
+    - A Next.js app signs users in with Better Auth.
+    - Electric runs as the sync engine on Neon Functions.
+    - TanStack DB and Yjs merge edits in the browser.
+    - Data lives in Lakebase Postgres.
+  services: [postgres, functions]
+  liveUrl: https://neon-fn-electric-test.vercel.app/
+  image: /images/pages/examples/collaborative-markdown.png
+
+- slug: neon-console-clone
+  name: Neon Slop Fork
+  title: Neon Console clone built on the public Neon API
+  tagline: Manage real Neon projects and branches in a console rebuilt from the API.
+  description: 'A clone of the Neon Console built from scratch on the public Neon API, with live updates across tabs through Neon Realtime. Try it or read the code.'
+  about: >-
+    Every project, branch, compute, bucket, and credential you manage here goes through the same
+    Neon API endpoints you can call with an API key, from a script, an agent, or your own
+    platform. It shows that anything you can do in the Neon Console, you can do through the API.
+    Open two tabs, then create, rename, or delete something in one: the other updates without a
+    reload.
+  howItWorks:
+    - The Neon API handles all project, branch, and compute management.
+    - Neon Realtime and TanStack DB push changes to every open tab.
+    - On the Tables page, rows stream in when Realtime is on for the branch.
+  services: [postgres, realtime]
+  liveUrl: https://neon-slop-fork.vercel.app/
+  repoUrl: https://github.com/neon-solutions/neon-slop-fork
+  image: /images/pages/examples/neon-console-clone.png
+
+- slug: mastra-studio
+  name: Mastra Studio on Neon
+  title: Self-host Mastra Studio on Neon
+  tagline: Inspect agent conversations, tool calls, and traces in your own Mastra Studio.
+  description: 'Self-host Mastra Studio on Neon: Functions serve the API, Object Storage hosts the assets, and Lakebase Postgres stores memory and traces. Code and setup.'
+  about: >-
+    Mastra Studio lets you chat with your agents and inspect their conversations, tool calls,
+    logs, and traces. This example hosts it yourself on Neon. The hosted demo needs an access
+    token, so follow the repository's instructions to deploy your own copy.
+  howItWorks:
+    - A Neon Function serves the Mastra API and proxies the Studio app.
+    - Neon Object Storage holds the static Studio assets.
+    - The example assistant calls models through the Neon AI Gateway.
+    - Lakebase Postgres stores agent memory, logs, traces, and metrics.
+    - Mastra SimpleAuth protects Studio and the API routes.
+  services: [postgres, functions, object-storage, ai-gateway]
+  liveUrl: https://br-patient-waterfall-ay9ddjuk-studio.compute.c-5.us-east-2.aws.neon.tech/
+  repoUrl: https://github.com/neon-solutions/mastra-studio
+  image: /images/pages/examples/mastra-studio.png
+
+- slug: agent-checkpoints
+  name: Snapshots as Checkpoints
+  title: Undo agent changes with database checkpoints
+  tagline: Every prompt saves a snapshot, so you can restore any earlier schema and data.
+  description: 'Build checkpoints for coding agents with Neon snapshots: each prompt saves the database, and restoring a snapshot reverts its schema and data. Demo and code.'
+  about: >-
+    Step through a coding session where each agent prompt changes a contacts app: first names and
+    emails, then roles and companies, then tags. Each prompt creates a checkpoint backed by a
+    Neon snapshot. Jump to any checkpoint to restore the app's schema and data exactly as they
+    were.
+  howItWorks:
+    - A meta database runs Managed Better Auth and stores projects and checkpoints with Drizzle ORM.
+    - Each user gets their own app database, created as a Neon project when the demo starts.
+    - The Neon snapshot API saves a checkpoint after every prompt, and the restore API reverts to it.
+  services: [postgres, auth]
+  liveUrl: https://snapshots-as-checkpoints-demo.vercel.app/
+  repoUrl: https://github.com/neondatabase/snapshots-as-checkpoints-demo
+  image: /images/pages/examples/agent-checkpoints.png
