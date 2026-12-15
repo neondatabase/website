@@ -53,7 +53,7 @@ If the workload is a pure static site, or something that must run outside the su
 ## What It Does
 
 - **Long-running & serverless** — Built for WebSocket servers (see [WebSocket Servers](references/websockets.md)), SSE endpoints (see [Server-Sent Events (SSE)](#server-sent-events-sse)), long agent HTTP streams, and APIs. Still scales to zero when idle.
-- **Web-standard handler** — A function is any default export with a `fetch(request)` method returning a `Response` (Workers/WinterTC-compatible). A Hono app exports exactly that shape, so `export default app` just works. Runs on Node.js 24, so all Node APIs are available.
+- **Web-standard handler** — A function's default export is a `(request: Request) => Response` handler or an object with a `fetch(request)` method (Workers/WinterTC-compatible). A Hono app exports the object shape, so `export default app` just works. Runs on Node.js 24, so all Node APIs are available.
 - **Close to your database** — Runs in the branch's region; `DATABASE_URL` injected automatically when the branch has Postgres.
 - **Branchable** — Each branch runs its own function version at its own URL against its own isolated state.
 - **Same CLI/API** — Deploy and manage via `neon`, `neon.ts`, or the Neon API.

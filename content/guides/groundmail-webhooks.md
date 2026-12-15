@@ -4,7 +4,7 @@ subtitle: Receive Groundmail webhooks in a Neon Function, store each email event
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-01T00:00:00.000Z'
-updatedOn: '2026-12-01T14:47:29.606Z'
+updatedOn: '2026-12-09T09:16:06.326Z'
 ---
 
 Gmail's [email sender guidelines](https://support.google.com/mail/answer/81126) ask senders to keep their spam rate below 0.3%, and [since November 2025](https://support.google.com/mail/answer/14229414) Gmail rejects more email from senders that don't follow them. To stay under that limit, your app needs to know which users bounced or marked your email as spam. [Groundmail](https://groundmail.dev) sends a [webhook](https://docs.groundmail.dev/webhooks) for each such outcome, and for each email that arrives on a [receiving domain](https://docs.groundmail.dev/inbound).
@@ -356,7 +356,7 @@ LIMIT 5;
 
 Each delivery is also listed on the webhook's page under **Webhooks** in the Groundmail dashboard, with the function's response code and time:
 
-![The webhook page in the Groundmail dashboard, with 18 deliveries in the last 24 hours, 100% succeeded, and a list of email.received and email.delivered deliveries that each returned 200](/guides/images/groundmail-webhooks/groundmail-webhook-deliveries.png)
+![The webhook page in the Groundmail dashboard, with 18 deliveries in the last 24 hours, 100% succeeded, and a list of email.received and email.delivered deliveries that each returned 200](https://cdn.neonapi.io/public/guides/images/groundmail-webhooks/groundmail-webhook-deliveries.png)
 
 If no row appears, list the webhook's recent deliveries. Each one has the `event`, its `status`, the `attempt_count`, and the last `response_status`:
 
@@ -382,7 +382,7 @@ LIMIT 5;
 
 The same email is under **Inbound** in the Groundmail dashboard:
 
-![An inbound email in the Groundmail dashboard, with its message, its sender and recipient, and two attachments: a CSV file and a PDF file](/guides/images/groundmail-webhooks/groundmail-inbound-email.png)
+![An inbound email in the Groundmail dashboard, with its message, its sender and recipient, and two attachments: a CSV file and a PDF file](https://cdn.neonapi.io/public/guides/images/groundmail-webhooks/groundmail-inbound-email.png)
 
 The attachments are in the bucket:
 
@@ -392,7 +392,7 @@ neon buckets object list inbound-attachments --recursive
 
 In the Neon Console, they're on the branch's **Object storage** page, in a folder named after the email's ID:
 
-![The inbound-attachments bucket in the Neon Console, with a folder named after the inbound email's ID that has the two attachments, 0-Q3 invoice résumé #2.csv and 1-receipt.pdf](/guides/images/groundmail-webhooks/neon-bucket-attachments.png)
+![The inbound-attachments bucket in the Neon Console, with a folder named after the inbound email's ID that has the two attachments, 0-Q3 invoice résumé #2.csv and 1-receipt.pdf](https://cdn.neonapi.io/public/guides/images/groundmail-webhooks/neon-bucket-attachments.png)
 
 Download one with the key from the `attachments` column:
 
