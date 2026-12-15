@@ -17,11 +17,11 @@ enableTableOfContents: true
 seo:
   title: 'Build Full-Stack Apps with Coding Agents | Neon'
   description: >-
-    Build a full-stack app with Claude Code, Cursor, or Codex. Define
-    Postgres, auth, storage, functions, and AI model access in one neon.ts
-    file.
-updatedOn: '2026-12-15T15:16:36.142Z'
-image: '/images/social-previews/use-cases/full-stack-apps.jpg'
+    Use Claude Code, Cursor, or Codex to set up your app's backend on
+    Neon. Define Postgres, auth, storage, functions, and AI model access
+    in one neon.ts file.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/full-stack-apps-hero.jpg'
 ---
 
 With Neon, your [coding agent](/docs/ai/agent-setup) can set up a full-stack app's backend from one [`neon.ts` file](/docs/reference/neon-ts). Start with [Lakebase Postgres](/lakebase), then add [sign-in](/auth), [file uploads](/object-storage), [serverless functions](/functions), and [AI models](/ai-gateway) as you need them. Your frontend can stay on Vercel, Netlify, or another host.

@@ -9,19 +9,18 @@ hero:
   buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
   A Neon branch gives each pull request, preview, CI run, or coding agent
-  an isolated copy of a Postgres database in seconds without duplicating
-  storage. Files, auth, functions, and model endpoints branch with the
-  data. Automate creation and cleanup with the Neon CLI, GitHub Actions,
+  an isolated copy of your backend. Files, auth, functions, and the AI
+  Gateway endpoint branch with Lakebase Postgres without duplicating
+  storage. Automate creation and cleanup with the Neon CLI, GitHub Actions,
   Vercel, or neon.ts.
 enableTableOfContents: true
 seo:
-  title: 'Postgres Branching Workflows: A Database per PR | Neon'
+  title: 'Backend Branching for Pull Requests and CI | Neon'
   description: >-
-    Give each pull request, preview, or CI run an isolated Postgres branch
-    in seconds. Files, auth, and functions branch with it without copying
-    the data.
-updatedOn: '2026-12-15T15:16:36.142Z'
-image: '/images/social-previews/use-cases/branching-workflows.jpg'
+    Give every pull request, CI run, and coding agent an isolated backend.
+    Branch Postgres, files, auth, and functions together without copying data.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/branching-workflows-hero.jpg'
 ---
 
 A [Neon branch](/docs/introduction/branching) gives a developer, pull request, preview, CI run, or coding agent an isolated copy of your backend. It starts with a copy-on-write clone of [Lakebase Postgres](/lakebase), ready in seconds whether the database holds 1 GB or several TB.
