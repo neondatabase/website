@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-11T23:10:39.143Z'
+updatedOn: '2026-12-15T15:25:24.542Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -485,6 +485,14 @@ CREATE ROLE <name> WITH LOGIN PASSWORD 'password';
   Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported. A SCRAM or MD5 hash, including the one psql's `\password` command computes on your machine, fails with `Neon only supports being given plaintext passwords`. Use `ALTER ROLE <name> WITH PASSWORD '<password>'` instead of `\password`.
 
   The guidelines should help you create a password with approximately 60 bits of entropy. However, depending on the exact characters used, the actual entropy might vary slightly. Always aim for a longer and more complex password if you're uncertain. It's also recommended to use a trusted password manager to create and store your complex passwords safely.
+
+  Neon checks the password when the transaction commits. If the password is too weak, `CREATE ROLE` or `ALTER ROLE ... PASSWORD` fails, including when you run it inside a `DO` block, and no change is made. For example:
+
+  ```text shouldWrap
+  ERROR:  Received HTTP code 400 from control plane: {"request_id":"...","error":"insecure password, try including more special characters, using uppercase letters, using numbers or using a longer password"}
+  ```
+
+  Use a longer password with more character types, then run the statement again.
   </Admonition>
 
 For example, to create a read-only role for one schema:
