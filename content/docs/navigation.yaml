@@ -776,14 +776,6 @@
                   slug: manage/backups-aws-s3-backup-part-1
                 - title: Part 2 - Automate nightly backups
                   slug: manage/backups-aws-s3-backup-part-2
-        # Cross-link to the canonical section under Platform > Manage & operate.
-        # The site-absolute slug keeps those pages on the Platform sidebar:
-        # a relative slug here would claim them for Postgres (first match wins).
-        - section: Monitoring
-          icon: status
-          items:
-            - title: Monitoring & observability
-              slug: /docs/introduction/monitoring
     - title: Auth
       icon: auth
       slug: auth/overview
@@ -1195,36 +1187,6 @@
               slug: guides/tables
             - title: Integrations
               slug: manage/integrations
-        - section: Monitoring & observability
-          icon: report
-          items:
-            - title: Overview
-              slug: introduction/monitoring
-            - title: Metrics & logs
-              slug: reference/metrics-logs
-              icon: report
-            - title: Monitoring dashboard
-              slug: introduction/monitoring-page
-            - title: System operations
-              slug: manage/operations
-            - title: Active queries
-              slug: introduction/monitor-active-queries
-            - title: Query performance
-              slug: introduction/monitor-query-performance
-            - title: Logs
-              slug: introduction/monitor-logs
-            - title: Third-party monitoring
-              items:
-                - title: Datadog
-                  slug: guides/datadog
-                - title: Grafana Cloud
-                  slug: guides/grafana-cloud
-                - title: OpenTelemetry
-                  slug: guides/opentelemetry
-                - title: pgAdmin
-                  slug: introduction/monitor-pgadmin
-                - title: PgHero
-                  slug: introduction/monitor-pghero
         - section: Operations & maintenance
           icon: settings
           items:
@@ -1241,6 +1203,37 @@
                   slug: manage/updates
             - title: Regions
               slug: introduction/regions
+    - title: Monitoring & observability
+      slug: introduction/monitoring
+      icon: report
+      items:
+        - title: Overview
+          slug: introduction/monitoring
+        - title: Metrics & logs
+          slug: reference/metrics-logs
+          icon: report
+        - title: Monitoring dashboard
+          slug: introduction/monitoring-page
+        - title: System operations
+          slug: manage/operations
+        - title: Active queries
+          slug: introduction/monitor-active-queries
+        - title: Query performance
+          slug: introduction/monitor-query-performance
+        - title: Logs
+          slug: introduction/monitor-logs
+        - title: Third-party monitoring
+          items:
+            - title: Datadog
+              slug: guides/datadog
+            - title: Grafana Cloud
+              slug: guides/grafana-cloud
+            - title: OpenTelemetry
+              slug: guides/opentelemetry
+            - title: pgAdmin
+              slug: introduction/monitor-pgadmin
+            - title: PgHero
+              slug: introduction/monitor-pghero
     - title: Resilience & architecture
       slug: introduction/architecture-overview
       icon: architecture
