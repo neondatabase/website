@@ -331,6 +331,15 @@ describe('getMarkdownPath', () => {
     });
   });
 
+  describe('Design system', () => {
+    it.each(['/brand', '/brand.md', '/DESIGN.md', '/.well-known/design.md'])(
+      'should resolve %s to /design.md',
+      (path) => {
+        expect(getMarkdownPath(path)).toBe('/design.md');
+      }
+    );
+  });
+
   describe('Homepage', () => {
     it('should resolve the root path / to /index.md', () => {
       expect(getMarkdownPath('/')).toBe('/index.md');

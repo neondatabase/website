@@ -508,6 +508,12 @@ module.exports = {
       url: 'https://neon.com/blog.md',
       description: 'Engineering, product, and community posts from the Neon team',
     },
+    {
+      title: 'Enterprise case studies',
+      url: 'https://neon.com/faqs/does-neon-have-enterprise-customers.md',
+      description:
+        "Enterprises such as Retool, Procore, and PRADA Group run Neon's database, Lakebase Postgres, on Databricks",
+    },
     // Public source repos. Each has an AGENTS.md for coding agents.
     {
       title: 'neondatabase/website',
