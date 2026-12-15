@@ -19,7 +19,7 @@ const logos = {
 const SponsoredProjects = () => (
   <div className="sponsored-projects not-prose my-8 flex max-w-3xl items-center gap-8 md:flex-col md:items-start md:gap-4">
     <p className="m-0 min-w-[144px] text-base leading-snug tracking-tight text-black-new dark:text-[#C9CBCF]">
-      Sponsored by Neon.
+      Proudly sponsoring
     </p>
     <ul className="m-0! flex flex-wrap items-center gap-x-10 gap-y-4 p-0!">
       {SPONSORED_PROJECTS.map(({ id, name, url }) => {

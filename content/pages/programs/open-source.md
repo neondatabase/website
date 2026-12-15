@@ -32,16 +32,16 @@ In return, your project shows the Neon logo in one place you choose.
 
 Every project in the program is either sponsored by Neon or powered by Neon. The difference is whether it runs on Neon, and it decides the label next to the logo.
 
-|                         | Sponsored by Neon                                       | Powered by Neon                         |
-| ----------------------- | ------------------------------------------------------- | --------------------------------------- |
-| For                     | Open source developers rely on that doesn't run on Neon | Open source projects that run on Neon   |
-| Neon platform credits   | Yes                                                     | Yes                                     |
-| AI Gateway credits      | Yes                                                     | Yes                                     |
-| Extended Free plan      | —                                                       | Yes, on your Neon organization          |
-| GitHub Sponsors payment | Some projects, one-time or monthly                      | Some projects, one-time or monthly      |
-| Merch and Discord       | Yes                                                     | Yes                                     |
-| Your project shows      | The Neon logo labeled "Sponsored by Neon"               | The Neon logo labeled "Powered by Neon" |
-| Term                    | Six months                                              | Six months                              |
+|                         | Sponsored by Neon                         | Powered by Neon                         |
+| ----------------------- | ----------------------------------------- | --------------------------------------- |
+| For                     | Projects that don't run on Neon           | Open source projects that run on Neon   |
+| Neon platform credits   | Yes                                       | Yes                                     |
+| AI Gateway credits      | Yes                                       | Yes                                     |
+| Extended Free plan      | No                                        | Yes, on your Neon organization          |
+| GitHub Sponsors payment | Some projects, one-time or monthly        | Some projects, one-time or monthly      |
+| Merch and Discord       | Yes                                       | Yes                                     |
+| Your project shows      | The Neon logo labeled "Sponsored by Neon" | The Neon logo labeled "Powered by Neon" |
+| Term                    | Six months                                | Six months                              |
 
 ## How it works
 
@@ -57,7 +57,7 @@ We look at the repository and reply by email with what we can offer.
 
 ## Add the Neon logo
 
-Add the logo with a link to neon.com in your README, homepage, docs, or sponsors page, and send us the link. If your project runs on Neon, send your Neon organization ID too.
+Add the [Neon logo](/brand) with a link to neon.com in your README, homepage, docs, or sponsors page. Send us the link and your Neon organization ID, where we add the credits.
 
 ## Get your support
 
@@ -90,7 +90,7 @@ If we support your project with GitHub Sponsors payments, the repository or its 
 
 ### How we choose projects
 
-Meeting the checklist makes a project eligible. We then review each application and decide whether it fits the open source community we support. We look at the project's popularity, how unique it is, and the activity on the repository, along with other signals. Based on that review, we set the credit amounts and decide whether to add a GitHub Sponsors payment, and how much.
+Meeting the eligibility requirements makes a project eligible. We then review each application and decide whether it fits the open source community we support. We look at the project's popularity, how unique it is, and the activity on the repository, along with other signals. Based on that review, we set the credit amounts and decide whether to add a GitHub Sponsors payment, and how much.
 
 ### A relationship if you want one
 

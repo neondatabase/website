@@ -1257,10 +1257,10 @@ const componentHandlers = {
   /**
    * SponsoredProjects -> the label followed by a link to each sponsored project
    * <SponsoredProjects />
-   * -> Sponsored by Neon: [TanStack](https://github.com/TanStack), [node-postgres](...).
+   * -> Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](...).
    */
   SponsoredProjects() {
-    const children = [{ type: 'text', value: 'Sponsored by Neon: ' }];
+    const children = [{ type: 'text', value: 'Proudly sponsoring: ' }];
     SPONSORED_PROJECTS.forEach(({ name, url }, index) => {
       if (index > 0) children.push({ type: 'text', value: ', ' });
       children.push({ type: 'link', url, children: [{ type: 'text', value: name }] });

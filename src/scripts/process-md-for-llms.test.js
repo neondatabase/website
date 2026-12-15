@@ -199,7 +199,7 @@ Be careful with this setting.
 <SponsoredProjects />
 `);
       expect(result).toContain(
-        'Sponsored by Neon: [TanStack](https://github.com/TanStack), [node-postgres](https://github.com/brianc/node-postgres).'
+        'Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](https://github.com/brianc/node-postgres).'
       );
       expect(result).not.toContain('<SponsoredProjects');
     });
