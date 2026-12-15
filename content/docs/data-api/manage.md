@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-10T14:48:59.725Z'
+updatedOn: '2026-12-10T21:25:23.000Z'
 ---
 
 <InfoBlock>
@@ -86,7 +86,7 @@ Removing an authentication provider invalidates all tokens issued by that provid
 </Admonition>
 
 <Admonition type="tip" title="Auth API reference">
-If you're using Managed Better Auth, there's an interactive API reference for authentication endpoints at your Auth URL with `/reference` appended (for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`). See [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth) for details.
+If you're using Managed Better Auth, there's an interactive API reference for authentication endpoints at your Auth URL with `/reference` appended (for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`). See [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth) for details.
 </Admonition>
 
 ## Advanced settings
@@ -143,6 +143,10 @@ Controls which web domains are permitted to fetch data from your API via the bro
 
 - **Empty:** Allows `*` (any domain). Useful for development.
 - **Production:** List your specific domains (for example, `https://myapp.com`) to prevent unauthorized websites from querying your API.
+
+<Admonition type="warning" title="API updates can reset this setting">
+If you [update settings with the Neon API](#update-configuration), include `server_cors_allowed_origins` in every request. Its value is a string, for example `"https://example.com"`. The `settings` object replaces all settings, so a request without it resets CORS to allow all origins. This applies to scripts and tools that call the API for you. The [Neon CLI](#update-configuration-2) merges settings by default and only resets omitted settings when you pass `--replace`.
+</Admonition>
 
 ### OpenAPI specification
 
