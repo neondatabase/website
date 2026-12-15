@@ -6,7 +6,7 @@ summary: >-
   is a top-level alias of `neon config apply` with the same options, so you can
   reconcile a branch without the `config` prefix.
 enableTableOfContents: true
-updatedOn: '2026-11-27T01:32:36.472Z'
+updatedOn: '2026-12-15T18:48:13.967Z'
 ---
 
 The `deploy` command applies a `neon.ts` policy to a branch. It is a top-level alias of [`neon config apply`](/docs/cli/config#apply), with the same options.
@@ -16,6 +16,8 @@ The `deploy` command applies a `neon.ts` policy to a branch. It is a top-level a
 <CliOptions command="deploy" />
 
 In a terminal, `deploy` asks before it overrides branch settings that differ from `neon.ts` or applies to a branch marked protected on Neon. Declining applies nothing.
+
+After a successful deploy, the CLI refreshes the variables for services declared in `neon.ts` and for enabled services already in your local env file. For example, deploying a function keeps your existing Realtime variables even if `neon.ts` omits Realtime. Run [`neon env pull`](/docs/cli/env#pull) to restore missing variables or pass `--no-env-pull` to skip the refresh during deploy.
 
 If `neon.ts` declares [Realtime](/docs/cli/realtime) under `preview.realtime`, `neon deploy` enables it on the branch, and the default env pull waits until it's ready and writes `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET`.
 
