@@ -46,9 +46,9 @@ Find all `![...]( /docs/...)` image references in the file. For each, check that
 
 ### redirectFrom paths are well-formed
 
-If the frontmatter includes `redirectFrom`, check that each entry starts and ends with `/`. Flag any that don't:
+If the frontmatter includes `redirectFrom`, check that each entry starts with `/` and does not end with `/`. The site uses the Next.js default `trailingSlash: false`, so a source with a trailing slash never matches. Flag any that break this:
 
-> **Error:** `[file]` — `redirectFrom` entry `[value]` must start and end with `/`.
+> **Error:** `[file]` — `redirectFrom` entry `[value]` must start with `/` and must not end with `/`.
 
 ### No em dashes in content
 

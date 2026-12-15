@@ -12,7 +12,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/cover.jpg
-  alt: null
+  alt: 'VS Code Copilot chat: a dev says Help, I''m hungry and the copilot offers a cheeseburger from Jared''s Jive'
 isFeatured: false
 seo:
   title: Building a VSCode Chat Extension to Order Lunch - Neon
@@ -29,7 +29,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/neonvscode675-1024x576-5711b9f3.jpg)
+![VS Code Copilot chat mockup offering a cheeseburger from Jared's Jive after a dev says Help, I'm hungry](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/neonvscode675-1024x576-5711b9f3.jpg)
 
 <Admonition type="tip" title="About Layer">
 This is a guest blog post by our friends from [Layer](https://www.buildwithlayer.com), which helped us built [Neon Copilot](https://marketplace.visualstudio.com/items?itemName=buildwithlayer.neon-integration-expert-15j6N). Chech them out.
@@ -103,7 +103,7 @@ npx --package yo --package generator-code -- yo code`
 
 Let us step back for a moment, and take a look at the full project structure:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/diagram1-1024x552-d5da843c.jpg)
+![Diagram: extension.ts registers 9 Grubhub chat tools and a grubhub chat participant that call the API and settings core files](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/diagram1-1024x552-d5da843c.jpg)
 
 You can see there are two parts to our extension:
 
@@ -214,7 +214,7 @@ Thus, we must clean and simplify the API. So how can we accomplish these workflo
 
 A fully managed VSCode extension is a pain to maintain for most companies. Here a way to evaluate if you should build your own:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/diagram2-1024x621-d9c30737.jpg)
+![Flowchart: Should you build a VS Code extension? Most answers lead to Use Layer, VS Code only targets lead to building one](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/diagram2-1024x621-d9c30737.jpg)
 
 In this project, I hardcode them all. But if you are interested in _effortlessly_ cleaning your API for agents to use effectively, you should check out [Layer](https://buildwithlayer.com/).
 
@@ -225,11 +225,11 @@ For the most part, yes. But don’t you want to order some food? 🙂
 1. **Install the extension** [here](https://marketplace.visualstudio.com/items?itemName=buildwithlayer.grubhub). This will open a tab in VSCode where you can then actually add the extension.
 2. **Get your bearer token & POINT**: So, this took us so long anyways—so we’re still not handling auth well. You can get your bearer token and POINT by intercepting the `https://api-gtm.grubhub.com/restaurants/availability_summaries` request made as such:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/image-1024x474-d7e46092.png)
+![Grubhub site with Chrome DevTools Network tab open on the availability_summaries request, arrow pointing to the Authorization Bearer header](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/image-1024x474-d7e46092.png)
 
 3\. Input those values into the VSCode Grubhub extension settings:<br />
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/image-1-1024x656-2df16a45.png)
+![VS Code settings for the Grubhub extension with empty Address and Bearer Token fields](https://cdn.neonapi.io/public/images/pages/blog/building-a-vscode-chat-extension-to-order-lunch/image-1-1024x656-2df16a45.png)
 
 4\. Restart VSCode, and voilà 🎉!
 

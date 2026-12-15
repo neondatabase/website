@@ -31,8 +31,8 @@ function printMeta(): void {
             "POST /api/v2/projects/{project_id}/branches/{branch_id}/auth",
         },
         postgres: {
-          note: "Neon Auth syncs user data into the branch database (default schema `neon_auth`, e.g. table `users_sync`).",
-          listUsersExampleSql: "SELECT * FROM neon_auth.users_sync LIMIT 50;",
+          note: "Managed Better Auth stores application users in neon_auth.user on this branch.",
+          listUsersExampleSql: "SELECT * FROM neon_auth.user LIMIT 50;",
           rolesNote:
             "Database roles (connection users, privileges) are separate; use SQL or Console (Manage roles), not this REST API.",
         },

@@ -4,7 +4,7 @@ subtitle: Build your own e-commerce store in a Next.js application with Payload 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-06-06T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 In this guide, you will learn how to set up a Postgres database on Neon, configure Payload CMS with Postgres, and seed the database using the pre-populated data in the Payload CMS ecommerce template.
@@ -32,7 +32,7 @@ To get started, go to the [Neon Console](https://console.neon.tech/app/projects)
 
 Click **Connect** on your project dashboard to open the **Connect to your branch** modal, and copy the connection string. The **Connection pooling** toggle is enabled by default, which gives you a pooled connection string.
 
-![](/guides/images/payload/98592ce7-3b8a-411b-a769-a0b89eaac8a3.png)
+![](https://cdn.neonapi.io/public/guides/images/payload/98592ce7-3b8a-411b-a769-a0b89eaac8a3.png)
 
 All Neon connection strings have the following format:
 
@@ -61,7 +61,7 @@ npx create-payload-app@latest payload-neon-ecommerce-store
 
 When prompted, choose the following:
 
-![Welcome to Payload command line](/guides/images/payload/6c1f1650-7cc6-4b37-b293-611ba32dc6cc.png)
+![Welcome to Payload command line](https://cdn.neonapi.io/public/guides/images/payload/6c1f1650-7cc6-4b37-b293-611ba32dc6cc.png)
 
 - `ecommerce` as the project template.
 - `PostgreSQL (beta)` as the database.
@@ -74,7 +74,7 @@ cd payload-neon-ecommerce-store
 yarn && yarn dev
 ```
 
-![E-commerce template page](/guides/images/payload/e736400e-e52a-4b28-bb61-7f10fa7c2bc4.png)
+![E-commerce template page](https://cdn.neonapi.io/public/guides/images/payload/e736400e-e52a-4b28-bb61-7f10fa7c2bc4.png)
 
 The app should be running on [localhost:3000](http://localhost:3000). Let's keep the development server running as we work through the next steps.
 
@@ -84,11 +84,11 @@ Next, let's add e-commerce seed data to your database.
 
 The `ecommerce` template is pre-configured with a seed database. To add the seed data to your Postgres database, navigate to the Payload CMS admin console at [localhost:3000/admin](http://localhost:3000/admin). Enter only the required attributes: **Email**, **Password**, **Name** and **Role**.
 
-![Sign-in page](/guides/images/payload/fd54ff4f-400b-43fb-a08d-6f4fb0f8dd99.png)
+![Sign-in page](https://cdn.neonapi.io/public/guides/images/payload/fd54ff4f-400b-43fb-a08d-6f4fb0f8dd99.png)
 
 Once you are inside the admin view, click **Seed your database** to start the process of seeding your database with e-commerce data.
 
-![Welcome to your dashboard page](/guides/images/payload/086ae87d-d994-4fbf-b2fd-031ac711a4d1.png)
+![Welcome to your dashboard page](https://cdn.neonapi.io/public/guides/images/payload/086ae87d-d994-4fbf-b2fd-031ac711a4d1.png)
 
 Once you see the following message in your terminal, you are done with adding seed data to the database.
 
@@ -108,7 +108,7 @@ yarn build && yarn serve
 
 The app should now be running on [localhost:3000](http://localhost:3000). Navigate to http://localhost:3000/products/online-course to view the product display page of **Online Course** product.
 
-![Online course page](/guides/images/payload/906a90a5-a17c-4573-8e45-87b67606f0c6.png)
+![Online course page](https://cdn.neonapi.io/public/guides/images/payload/906a90a5-a17c-4573-8e45-87b67606f0c6.png)
 
 You have now built your own e-commerce store.
 
@@ -116,7 +116,7 @@ You have now built your own e-commerce store.
 
 While you set up this app, your Neon compute used [scale to zero](/docs/introduction/scale-to-zero), which suspends the compute after 5 minutes of inactivity. Open the **Monitoring** page in the Neon Console and view **System operations** to see when the compute started and when it was suspended.
 
-![Neon Monitoring page](/guides/images/payload/74a2aa54-6d28-4f47-b181-077957df6779.png)
+![Neon Monitoring page](https://cdn.neonapi.io/public/guides/images/payload/74a2aa54-6d28-4f47-b181-077957df6779.png)
 
 ## Summary
 

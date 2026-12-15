@@ -17,11 +17,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/pgbouncer-the-one-with-prepared-statements/cover.png
-  alt: null
+  alt: 'Notebook sketch of three users connecting through pgbouncer to a single database, on an orange and purple background'
 isFeatured: false
 seo:
   title: 'PgBouncer: The one with prepared statements - Neon'
-  description: Protocol-Level Support for Prepared Statements
+  description: 'Neon now supports PgBouncer 1.22.0 with protocol-level prepared statements on pooled connections. How they work, with psycopg2 and node-postgres examples.'
   keywords: []
   noindex: false
   ogTitle: 'PgBouncer: The one with prepared statements - Neon'
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/pgbouncer-the-one-with-prepared-statements/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pgbouncer-the-one-with-prepared-statements/image-26-1024x576-e9b9e6b4.png)
+![Notebook sketch of three client connections routed through pgbouncer to one Postgres database](https://cdn.neonapi.io/public/images/pages/blog/pgbouncer-the-one-with-prepared-statements/image-26-1024x576-e9b9e6b4.png)
 
 We’re happy to announce Neon’s support for [PgBouncer 1.22.0](https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_22_0). This latest release increases query throughput by 15% to 250% and includes support for `DEALLOCATE ALL` and `DISCARD ALL`, as well as protocol-level prepared statements released in [1.21.0](https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_21_0).
 

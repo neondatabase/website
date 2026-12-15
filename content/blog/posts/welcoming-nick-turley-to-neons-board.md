@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/welcoming-nick-turley-to-neons-board/cover.jpg
-  alt: null
+  alt: 'Neon Board badge for Nick Turley under a glowing neon Welcome sign'
 isFeatured: true
 seo:
   title: Neon Welcomes OpenAI's Nick Turley to Board of Directors - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/welcoming-nick-turley-to-neons-board/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/welcoming-nick-turley-to-neons-board/neon-nick-turley-1-1024x576-229c4648.jpg)
+![Neon ID badge reading Nick Turley, Neon Board, beneath a purple neon Welcome sign](https://cdn.neonapi.io/public/images/pages/blog/welcoming-nick-turley-to-neons-board/neon-nick-turley-1-1024x576-229c4648.jpg)
 
 **We are thrilled to announce that** [Nick Turley](https://www.linkedin.com/in/nicholasturley/)**, Head of Product for ChatGPT at OpenAI, is joining Neon’s Board of Directors**. Nick brings deep expertise in product leadership from his roles at OpenAI, Instacart, and Dropbox.
 

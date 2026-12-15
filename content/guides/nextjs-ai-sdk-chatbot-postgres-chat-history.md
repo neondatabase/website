@@ -4,7 +4,7 @@ subtitle: 'Stream replies from OpenAI, Anthropic, or Gemini models with the Verc
 author: neon-team
 enableTableOfContents: true
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-11-13T23:25:05.985Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 To build an AI chatbot with chat history in Next.js, stream the model's reply from a route handler with the [Vercel AI SDK](https://ai-sdk.dev), and save the conversation to Postgres when the stream ends. On the next visit, load the saved messages and pass them to `useChat` so the conversation picks up where it left off.
@@ -132,7 +132,7 @@ export async function POST(req: Request) {
   const messages = [...(await loadChat(id)), message];
 
   const result = streamText({
-    model: neon('gpt-5-mini'),
+    model: neon('gpt-5-4-mini'),
     system: 'You are a helpful assistant. Keep answers short.',
     messages: await convertToModelMessages(messages),
   });
@@ -256,7 +256,7 @@ SELECT position, role, parts FROM messages WHERE chat_id = '<chat-id>' ORDER BY 
 The model is a string. To move the chatbot from an OpenAI model to Anthropic or Google, change one line in the route handler:
 
 ```typescript filename="app/api/chat/route.ts"
-model: neon('gpt-5-mini'), // [!code --]
+model: neon('gpt-5-4-mini'), // [!code --]
 model: neon('claude-sonnet-4-6'), // [!code ++]
 ```
 

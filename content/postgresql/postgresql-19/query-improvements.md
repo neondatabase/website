@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Query Writing Improvements'
 page_title: 'PostgreSQL 19 Query Improvements - IGNORE NULLS and Memoize Estimates'
 page_description: 'Learn about PostgreSQL 19 query writing improvements including IGNORE NULLS for window functions and Memoize plan estimates in EXPLAIN.'
 ogImage: ''
-updatedOn: '2026-07-28T21:18:41.000Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 JSON COPY TO'
@@ -192,6 +192,12 @@ FROM orders o JOIN users u ON o.user_id = u.id;
 ```
 
 The ANALYZE output shows actual hits, misses, evictions, and memory usage, which you can compare against the estimates to validate the planner's assumptions.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={289} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 4:49, the developer experience chapter covers IGNORE NULLS for lead, lag, first_value, last_value, and nth_value, alongside ON CONFLICT DO SELECT and JSON output for COPY TO.
 
 ## Summary
 
