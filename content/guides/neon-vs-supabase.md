@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-05-06T00:00:00.000Z'
-updatedOn: '2026-12-10T23:31:11.322Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 For a full backend, pick **Neon** if you want services you can compose and a backend that branches. Every Neon service uses a standard interface (Postgres, the S3 protocol, Better Auth, and OpenAI-compatible model APIs), so you use only the services you need, point standard tools at any of them, and leave whenever you want. Coding agents already know these interfaces, so they get Neon right the first time. The whole backend also branches: every pull request, preview, or AI agent gets its own copy of the database, auth users, files, and functions, usually in under a second. Pick **Supabase** if you're looking for a backend-as-a-service (BaaS), where the database, auth, storage, and realtime are built to be used together through Supabase's client libraries and row-level security policies.
@@ -63,7 +63,7 @@ Supabase Free allows 2 active projects, and on paid plans each extra project add
 
 ### 4. Controls for platforms with many projects
 
-If you run a project for each of your users, Neon lets you control every project through the API. You can cap a project's compute time, written data, egress, and branch size, and Neon suspends that project's compute when it reaches a cap, so a user on your free tier can't use more than you allow ([source](/docs/guides/consumption-limits)). You can also give each project its own autoscaling range to match your pricing tiers, and read each project's usage from the consumption API to bill your users for what they use ([source](/docs/guides/consumption-metrics)). With [Claimable Neon](/claimable-neon), your app or an AI agent can create a project before the user has a Neon account, and the user claims it later. An unclaimed project expires after 72 hours ([source](/docs/guides/platform-integration-overview#claimable-database-flow)). The [database per user](/use-cases/database-per-user) use case shows how these fit together.
+If you run a project for each of your users, Neon lets you control every project through the API. You can cap a project's compute time, written data, egress, and branch size, and Neon suspends that project's compute when it reaches a cap, so a user on your free tier can't use more than you allow ([source](/docs/guides/consumption-limits)). You can also give each project its own autoscaling range to match your pricing tiers, and read each project's usage from the consumption API to bill your users for what they use ([source](/docs/guides/consumption-metrics)). With [Claimable Neon](/claimable-neon), your app or an AI agent can create a project before the user has a Neon account, and the user claims it later. An unclaimed project expires after 72 hours ([source](/docs/guides/platform-integration-overview#claimable-database-flow)). [Embedded Postgres for Platforms](/platforms) shows how these fit together.
 
 On Supabase, **the Spend Cap applies to the whole organization rather than to each project**, it's available only on Pro, and **it doesn't cover compute**, so you can't give each of your users their own usage limit.
 

@@ -130,9 +130,9 @@ export default {
     robotsNoindex: 'noindex',
   },
   pricing: {
-    title: 'Neon Pricing: Free Plan With 100 Projects, Typical Spend $15/Month',
+    title: 'Neon Pricing: 100 Free Projects and Monthly Backend Cost Examples',
     description:
-      "Neon's Free plan is $0 with no credit card: 100 projects, each with 100 CU-hours, 1 GB of storage, and 5 GB of egress. Paid plans are usage-based with no monthly minimum and no per-project fee; typical spend is about $15/month for a small database on Launch and $701/month for a production workload on Scale.",
+      'Neon has no monthly minimum or per-project fee. Example backend costs: $16/month for a side project on Launch. A SaaS with 250,000 monthly active users costs about $577/month on Launch or $932/month on Scale.',
     imagePath: '/images/social-previews/pricing.jpg',
     pathname: LINKS.pricing,
   },
@@ -150,14 +150,6 @@ export default {
     imagePath: '/images/social-previews/branching.jpg',
     pathname: LINKS.branching,
     type: 'article',
-  },
-  platforms: {
-    title: 'Embedded Postgres for Platforms: A Database per User via API | Neon',
-    description:
-      'Give every user, workspace, or generated app its own Postgres database. Neon projects provision in about a second, scale to zero when idle, and are managed through the API with per-project quotas. Retool manages 300,000+ databases this way.',
-    pathname: LINKS.platforms,
-    type: 'article',
-    imagePath: '/images/social-previews/platforms.jpg',
   },
   storage: {
     title: 'Lakebase Postgres Storage: Bottomless, Copy-on-Write Database Storage',
