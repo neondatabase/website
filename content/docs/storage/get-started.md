@@ -169,7 +169,9 @@ export const files = new Files({ adapter: neon({ bucket: 'my-bucket' }) });
 
 ```typescript shouldWrap
 import { S3Client } from '@aws-sdk/client-s3';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+
+dotenv.config({ path: ['.env', '.env.local'] });
 
 export const client = new S3Client({
   region: process.env.AWS_REGION,
@@ -194,6 +196,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+load_dotenv('.env.local')
 
 client = boto3.client(
     's3',

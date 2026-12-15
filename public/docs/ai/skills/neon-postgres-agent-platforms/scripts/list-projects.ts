@@ -4,7 +4,7 @@ import { neonClient } from "./utils.js";
 const apiKey = process.env.NEON_API_KEY?.trim();
 if (!apiKey) {
   throw new Error(
-    "NEON_API_KEY is required. Add it to .env (see .env.example) or export it in your shell.",
+    "NEON_API_KEY is required. Add it to .env or export it in your shell.",
   );
 }
 

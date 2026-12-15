@@ -2408,6 +2408,23 @@ const defaultConfig = {
         destination: '/docs/ai-gateway/overview',
         permanent: true,
       },
+      // Retired AI Gateway models: send their detail pages (and .md copies) to the successor.
+      ...[
+        ['gpt-5', 'gpt-5-5'],
+        ['gpt-5-mini', 'gpt-5-4-mini'],
+        ['gpt-5-nano', 'gpt-5-4-nano'],
+      ].flatMap(([from, to]) => [
+        {
+          source: `/docs/ai-gateway/models/${from}`,
+          destination: `/docs/ai-gateway/models/${to}`,
+          permanent: true,
+        },
+        {
+          source: `/docs/ai-gateway/models/${from}.md`,
+          destination: `/docs/ai-gateway/models/${to}.md`,
+          permanent: true,
+        },
+      ]),
       {
         source: '/docs/auth',
         destination: '/docs/auth/overview',
