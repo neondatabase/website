@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/handling-time-variant-dags-with-constraints-in-postgres/cover.jpg
-  alt: null
+  alt: 'Truck-Trailer Link card showing Status Connected, Source GPS, linking truck TK.5675342 to trailer TR.567657'
 isFeatured: true
 seo:
   title: Handling Time-Variant DAGs with Constraints in Postgres - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/handling-time-variant-dags-with-constraints-in-postgres/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/handling-time-variant-dags-with-constraints-in-postgres/neon-handling-time-1024x576-a27f46d0.jpg)
+![Fleet UI card for a connected Truck-Trailer Link with GPS source and 40 minutes uptime, joining a truck and a trailer](https://cdn.neonapi.io/public/images/pages/blog/handling-time-variant-dags-with-constraints-in-postgres/neon-handling-time-1024x576-a27f46d0.jpg)
 
 Managing dynamically changing directed acyclic graphs (DAGs) with constraints in Postgres enables robust tracking of relationships that evolve over time. At [traconiq](https://traconiq.ch/de/traconiq-ihre-zentrale-plattform-fuer-den-gesamten-fuhrpark/), this pattern is central to how we manage our vehicle fleet, where trucks and trailers attach and detach constantly, and where data can come from multiple systems with different levels of authority.
 

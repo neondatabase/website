@@ -8,10 +8,10 @@ summary: >-
   configurations. Use it when multilingual users search without consistent
   accent usage, such as typing "cafe" to find "café", so queries return
   relevant results regardless of diacritic variations. Creating indexes on
-  `unaccent()` requires an IMMUTABLE wrapper function; on Neon, customizing
-  `unaccent.rules` requires opening a support ticket.
+  `unaccent()` requires an IMMUTABLE wrapper function. On Neon, you can't add
+  custom `unaccent.rules` files, so only the default rules are available.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T23:22:37.579Z'
 ---
 
 The `unaccent` extension for Postgres enables handling of text data in a more user-friendly and language-tolerant way. It allows you to remove [accents/stress](<https://en.wikipedia.org/wiki/Stress_(linguistics)>) ([diacritic signs](https://en.wikipedia.org/wiki/Diacritic)) from text strings, making it easier to perform searches and comparisons that are insensitive to accents. Use it in multilingual applications where users might not consistently use accents when typing search queries.
@@ -122,7 +122,7 @@ id | name
 For even more flexible searching, you can combine `unaccent()` with the [`ILIKE`](/postgresql/tutorial/like#postgresql-extensions-of-the-like-operator) operator for case-insensitive and accent-insensitive searches. This comes in handy for free-text search scenarios.
 
 ```sql
-SELECT * FROM product WHERE unaccent(name) ILIKE unaccent('%cafe%');
+SELECT * FROM products WHERE unaccent(name) ILIKE unaccent('%cafe%');
 ```
 
 ```
@@ -136,14 +136,28 @@ id | name
 
 In this example, `ILIKE` handles case-insensitivity (matching 'cafe', 'Cafe', etc.), and `unaccent()` ensures that accents are ignored during the comparison. Applying `unaccent()` to both sides of the `ILIKE` condition is crucial for this to work effectively.
 
-### Integration with Full-Text search
+### Integration with full-text search
 
-While `unaccent()` can be used directly in `WHERE` clauses, its true power for search applications is realized when integrated into with Postgres full-text search capabilities. `unaccent` is designed as a text search dictionary. By incorporating it into your text search configurations, you can ensure that indexing and searching operations automatically handle accent removal.
+While `unaccent()` can be used directly in `WHERE` clauses, its real value for search applications comes when you combine it with Postgres full-text search. `unaccent` is designed as a text search dictionary. By incorporating it into your text search configurations, you can ensure that indexing and searching operations automatically handle accent removal.
 
 This involves creating or modifying text search configurations to include the `unaccent` dictionary in the analysis process. When text is indexed and queried using such a configuration, accents are automatically stripped, leading to efficient and accent-insensitive full-text searches.
 
+The following example creates a configuration that removes accents before it applies English stemming:
+
+```sql shouldWrap
+CREATE TEXT SEARCH CONFIGURATION public.unaccent_english ( COPY = pg_catalog.english );
+ALTER TEXT SEARCH CONFIGURATION public.unaccent_english
+  ALTER MAPPING FOR hword, hword_part, word WITH unaccent, english_stem;
+
+SELECT to_tsvector('public.unaccent_english', 'Hôtel café');
+-- 'cafe':2 'hotel':1
+
+SELECT to_tsvector('public.unaccent_english', 'Hôtel café') @@ to_tsquery('public.unaccent_english', 'hotel');
+-- t
+```
+
 <Admonition type="note" title="Configuration Modifications in Neon">
-It's important to note that because `unaccent` is managed by Neon, modifying the default `unaccent.rules` file or other configuration settings requires administrative privileges that are not available to Neon users.  If you have specific needs for customized `unaccent` rules or configurations, please [open a support ticket](https://console.neon.tech/app/projects?modal=support) to discuss your requirements with Neon support.
+Neon manages `unaccent`, so you can't add or change the `unaccent.rules` file. The extension uses the default rules, and `CREATE TEXT SEARCH DICTIONARY` with a custom `RULES` name fails. If you need different transliterations, apply them in your application or in a SQL function that calls `unaccent()`.
 </Admonition>
 
 ## Performance and Indexing Considerations

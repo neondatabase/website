@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-07-15T00:00:00.000Z'
-updatedOn: '2026-11-24T16:48:31.962Z'
+updatedOn: '2026-12-09T15:32:12.269Z'
 ---
 
 <Admonition type="note">
@@ -180,7 +180,7 @@ On Neon Scale, you add your Datadog API key or OpenTelemetry endpoint once, and 
 | Request duration | Up to 15 minutes to the first byte, then streams stay open while data flows | Up to 400 seconds      |
 | Memory           | 2,048 MiB                                                                   | 256 MB                 |
 
-A Neon Function can run for 15 minutes with 8 times the memory of a Supabase Edge Function, so it can run AI agents that chain several model calls, and WebSocket or SSE servers that hold connections open ([runtime limits](/docs/compute/functions/reference/runtime-limits)). Neon's invocation rate is less than a third of Supabase's, and Neon also bills the compute time each request uses, at $0.12 per active and $0.03 per waiting Capacity-Hour on Scale ([source](/docs/introduction/plans#functions)). Supabase Team includes 2M invocations before its rate applies.
+A Neon Function can run for 15 minutes with 8 times the memory of a Supabase Edge Function, so it can run AI agents that chain several model calls, and WebSocket or SSE servers that hold connections open ([runtime limits](/docs/compute/functions/reference/runtime-limits)). Neon's invocation rate is less than a third of Supabase's, and Neon also bills the compute time each request uses, at $0.12 per active and $0.03 per waiting Capacity-Hour on Scale ([source](/docs/introduction/plans#functions)). Supabase Team includes 2M invocations before its rate applies. For cron jobs, event triggers, branching, and more cost examples, read [Neon Functions vs Supabase Edge Functions](/guides/neon-functions-vs-supabase-edge-functions).
 
 <Admonition type="note">
 Neon Functions, Object Storage, and AI Gateway run in four AWS regions today: US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore). Create your project in one of them to use all three.
@@ -197,7 +197,7 @@ Neon Functions, Object Storage, and AI Gateway run in four AWS regions today: US
 | Read size and ETag in one call (`GetObjectAttributes`)           | Supported                                                  | Not supported                                                            |
 | Branches with the database                                       | Yes, every bucket and object, copy-on-write                | No, branches start with empty storage                                    |
 
-Neon supports more of the S3 API, so you can limit browser uploads to your own site, tag files without a database write, and read a file's size and ETag in one call ([S3 compatibility](/docs/storage/s3-compatibility)). A Neon preview branch also gets your production files along with your production rows. Neon bills storage from the first GB, and downloads come out of each project's 500 GB egress allowance instead of one shared organization quota ([source](/docs/introduction/plans#object-storage)). Supabase Team includes 100 GB of storage for the whole organization and doesn't branch storage, but it accepts files up to 500 GB, which suits apps that store raw video or large backups.
+Neon supports more of the S3 API, so you can limit browser uploads to your own site, tag files without a database write, and read a file's size and ETag in one call ([S3 compatibility](/docs/storage/s3-compatibility)). A Neon preview branch also gets your production files along with your production rows. Neon bills storage from the first GB, and downloads come out of each project's 500 GB egress allowance instead of one shared organization quota ([source](/docs/introduction/plans#object-storage)). Supabase Team includes 100 GB of storage for the whole organization and doesn't branch storage, but it accepts files up to 500 GB, which suits apps that store raw video or large backups. For CORS, access keys, CDN, and more cost examples, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 
 ### 14. Managed authentication
 
@@ -223,7 +223,7 @@ Neon AI Gateway lets your app call models from several providers with your Neon 
 |                   | Neon Scale                                             | Supabase Team                                       |
 | :---------------- | :----------------------------------------------------- | :-------------------------------------------------- |
 | Monthly allowance | 500 GB per project                                     | 250 GB uncached and 250 GB cached, per organization |
-| After that        | $0.10/GB                                               | $0.09/GB uncached, $0.03/GB cached                  |
+| After that        | $0.09/GB                                               | $0.09/GB uncached, $0.03/GB cached                  |
 | Shared by         | Postgres, Object Storage, and Functions in the project | Every service in every project in the organization  |
 | Adding a project  | Adds another 500 GB                                    | Shares the same allowance                           |
 
@@ -346,7 +346,7 @@ Choose **Supabase Team** if:
 | Managed authentication   | Up to 1M MAU                                                                     | 100K MAU, then $0.00325/MAU                                                     |
 | AI Gateway               | Models from multiple providers with one Neon credential, at provider list prices | Not offered                                                                     |
 | Data API                 | PostgREST-compatible REST API                                                    | REST plus GraphQL                                                               |
-| Egress                   | 500 GB per project, then $0.10/GB                                                | 250 GB uncached and 250 GB cached per organization, then $0.09/GB and $0.03/GB  |
+| Egress                   | 500 GB per project, then $0.09/GB                                                | 250 GB uncached and 250 GB cached per organization, then $0.09/GB and $0.03/GB  |
 
 Sources: [Neon plans](/docs/introduction/plans), [Neon read replicas](/docs/introduction/read-replicas), [Neon compliance](/docs/security/compliance), [Neon Functions limits](/docs/compute/functions/reference/runtime-limits), [Neon AI Gateway](/docs/ai-gateway/overview), [Neon Data API](/docs/data-api/overview), [Neon Object Storage](/docs/storage/overview).
 
@@ -412,6 +412,7 @@ Yes, on both. Neon Scale sends metrics and Postgres logs to Datadog or any OpenT
 <a href="/guides/neon-vs-supabase" title="Backend comparison" description="Compare the two backends service by service" icon="database">Neon vs Supabase overview</a>
 <a href="/guides/neon-vs-supabase-free-plan" title="Prototyping and vibe coding" description="Compare Neon Free and Supabase Free" icon="code">Stage 1: Prototyping</a>
 <a href="/guides/neon-launch-plan-vs-supabase-pro-plan" title="MVP and startup" description="Compare the Neon Launch and Supabase Pro plans" icon="wallet">Stage 2: MVP and startup</a>
+<a href="/guides/neon-functions-vs-supabase-edge-functions" title="Functions comparison" description="Compare run time, cron jobs, database latency, and pricing" icon="stopwatch">Neon Functions vs Supabase Edge Functions</a>
 </DetailIconCards>
 
 <NeedHelp/>

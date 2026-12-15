@@ -16,13 +16,11 @@ cover:
 isFeatured: true
 seo:
   title: 'Sync Stripe data in real-time to Neon - Neon'
-  description: >-
-    Stripe Data Pipeline now supports real-time sync to Postgres. Connect Neon from the Stripe Dashboard and query live payment, subscription, and customer data next to your app data, without building API or webhook integrations.
+  description: 'Stripe Data Pipeline now syncs payment, subscription, and invoice data to Neon Postgres in real time, so feature gates and billing pages become SQL joins.'
   keywords: []
   noindex: false
   ogTitle: 'Sync Stripe data in real-time to Neon - Neon'
-  ogDescription: >-
-    Stripe Data Pipeline now supports real-time sync to Postgres. Connect Neon from the Stripe Dashboard and query live payment, subscription, and customer data next to your app data, without building API or webhook integrations.
+  ogDescription: 'Stripe Data Pipeline now syncs payment, subscription, and invoice data to Neon Postgres in real time, so feature gates and billing pages become SQL joins.'
   image: https://cdn.neonapi.io/public/images/pages/blog/stripe-data-pipeline-realtime-sync-to-postgres/stripe-data-pipeline-realtime-sync-to-postgres-cover.jpg
 ---
 

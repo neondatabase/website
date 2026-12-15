@@ -8,7 +8,7 @@ summary: >-
   Neon MCP Server (https://mcp.neon.tech/mcp) with the Neon CLI or add-mcp, or
   configure the server by hand with OAuth or an API key.
 enableTableOfContents: true
-updatedOn: '2026-11-05T18:27:00.401Z'
+updatedOn: '2026-12-03T23:58:08.124Z'
 ---
 
 This page covers agents and MCP clients that don't have their own setup page. If you use Claude Code, Cursor, Codex, VS Code, Claude.ai, ChatGPT, or Grok Bot, start from [Set up your AI agent](/docs/ai/agent-setup) instead.
@@ -98,10 +98,10 @@ See [Set up Neon in VS Code and GitHub Copilot](/docs/ai/agent-setup/vscode).
 
 ## Antigravity
 
-Antigravity can install Neon's [agent-skills repository](https://github.com/neondatabase/agent-skills) as a plugin, which includes the skills and the Neon MCP Server:
+Antigravity can install the Neon plugin from Neon's [agent-skills repository](https://github.com/neondatabase/agent-skills). It includes the skills and the Neon MCP Server:
 
 ```bash
-agy plugin install https://github.com/neondatabase/agent-skills
+agy plugin install https://github.com/neondatabase/agent-skills/tree/main/plugins/antigravity
 ```
 
 Confirm that Antigravity found the plugin, its skills, and the MCP Server with `agy plugin list`. To authenticate, run `/mcp` in Antigravity, select the Neon MCP Server, and complete the OAuth flow.

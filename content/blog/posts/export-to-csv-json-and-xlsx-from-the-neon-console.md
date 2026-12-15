@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Export to CSV, JSON and XLSX from the Neon console - Neon'
-  description: 'New features, and new open-source libraries to power them'
+  description: 'The Neon SQL Editor now exports query results to CSV, JSON, and XLSX in the browser, built on two new open-source npm packages, littlezipper and xlsxtable.'
   keywords: []
   noindex: false
   ogTitle: 'Export to CSV, JSON and XLSX from the Neon console - Neon'
@@ -40,7 +40,7 @@ After spending a bit of time with Neon’s SQL Editor [making `\\d` and friends 
 
 The first was a simple expand-to-window control for the results pane, to get a better and less cramped look at query result tables and (especially) the graphical `EXPLAIN` output produced by PEV2. You can now find such a button at the bottom right of the SQL Editor any time there are query result on-screen.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/export-to-csv-json-and-xlsx-from-the-neon-console/expand-contract-0afee8bc.gif)
+![Animated GIF: Neon SQL Editor query results with the new expand-to-window control at the bottom right](https://cdn.neonapi.io/public/images/pages/blog/export-to-csv-json-and-xlsx-from-the-neon-console/expand-contract-0afee8bc.gif)
 
 The second was that I wanted to be able to download tables of results. One time, I ran a query in the SQL Editor, hoping to produce a simple chart of what came back, and was disappointed to find that my best next step was actually to open Terminal and connect via `psql` to re-run the same SQL using `\\COPY (...) TO '/path/to.csv' CSV HEADER`. I wanted to fix that.
 
@@ -58,7 +58,7 @@ Long story short, all three formats — CSV, JSON, and XSLX — can now be expor
 
 So for results like this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/export-to-csv-json-and-xlsx-from-the-neon-console/screenshot2024-05-03at091800-1024x520-f0cb377c.png)
+![Neon SQL Editor showing a VALUES query returning id, name and date_of_birth rows, with the download icon at bottom right](https://cdn.neonapi.io/public/images/pages/blog/export-to-csv-json-and-xlsx-from-the-neon-console/screenshot2024-05-03at091800-1024x520-f0cb377c.png)
 
 You get downloads like this:
 

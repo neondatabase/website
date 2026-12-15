@@ -344,6 +344,8 @@ Generate a time-limited URL that allows a browser or unauthenticated client to u
 
 The Files SDK and S3 clients sign presigned URLs locally with their credential, so there's no role check when you create one that way. A presigned URL works until it expires, for up to 7 days, even if the person who created it loses access to the project.
 
+Browsers can use presigned URLs on a bucket that Neon created without any CORS setup, since its default CORS rule allows every origin. To limit it to your app's origins, or to add CORS to a bucket created with the S3 API, see [CORS](/docs/storage/s3-compatibility#cors).
+
 **Presigned GET (download):**
 
 <CodeTabs labels={["Files SDK", "S3 Client", "Python"]}>

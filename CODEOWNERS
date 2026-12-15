@@ -1,2 +1,2 @@
-# Code owners for the repository (includes CI / .github supply-chain surface).
+# Code owners for the repository. The catch-all rule below covers every path, including .github/
 * @philip @andrelandgraf @danieltprice @ruf-io @bgrenon

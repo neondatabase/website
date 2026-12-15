@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/handling-auth-in-a-staging-environment/cover.jpg
-  alt: null
+  alt: 'Metal folder labeled Staging holding two sheets titled Auth and Database on a purple background'
 isFeatured: false
 seo:
   title: Handling Auth in a Staging Environment - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/handling-auth-in-a-staging-environment/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/handling-auth-in-a-staging-environment/neon-handling-auth-1-1024x576-7ea5a0f9.jpg)
+![Staging folder containing Auth and Database records, representing branching auth alongside the database](https://cdn.neonapi.io/public/images/pages/blog/handling-auth-in-a-staging-environment/neon-handling-auth-1-1024x576-7ea5a0f9.jpg)
 
 You just opened a PR that adds a new user role to your app. Your staging database has the schema changes. Your preview deploy is live. But when QA tries to test it, they hit a wall: the test users in your auth system still have the old roles. Someone needs to manually update them. Again.
 
@@ -215,7 +215,7 @@ When your auth system branches with your database, your staging environments fin
 - Password reset flows with real tokens
 - Multi-factor auth setup with actual verification codes
 
-When testing is finished, you [simply delete the branch](https://neon.com/docs/reference/cli-branches#delete). All 10,000 test users that were copied from production are instantly and completely removed and requires no manual cleanup. This means there’s no leftover test data, and more importantly, no sensitive information or personally identifiable information (PII) lingering in a staging environment that someone might forget about.
+When testing is finished, you [simply delete the branch](https://neon.com/docs/cli/branches#delete). All 10,000 test users that were copied from production are instantly and completely removed and requires no manual cleanup. This means there’s no leftover test data, and more importantly, no sensitive information or personally identifiable information (PII) lingering in a staging environment that someone might forget about.
 
 Your test data is tightly scoped to the lifetime of the branch, ensuring a secure and clean environment every time you develop and test new features.
 
