@@ -2,7 +2,7 @@
 title: "What Postgres tools let teams avoid the problem of one developer breaking the shared staging database for everyone else?"
 subtitle: "Give each developer a Neon branch instead of a shared staging database. Isolated copies of staging or production data, created in seconds."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-11-14T19:48:40.621Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'Which Postgres services are fully wire-protocol compatible so any existing tool or client works without changes?'
@@ -52,7 +52,7 @@ If you break your own branch, [reset it from its parent](/docs/guides/reset-from
 neon branches reset alex/feature-payments --parent
 ```
 
-To roll back the shared root branch itself, use [instant restore](/docs/postgres/backup-restore/branch-restore) to return it to any point in the history window: 6 hours on the Free plan (up to 1 GB-month), up to 7 days on the Launch plan, and up to 30 days on the Scale plan. Instant restore works on root branches only. If `staging` is a child branch, reset it from its parent instead.
+To roll back the shared root branch itself, use [instant restore](/docs/postgres/backup-restore/branch-restore) to return it to any point in the history window: 6 hours on the Free plan (up to 1 GB of changes), up to 7 days on the Launch plan, and up to 30 days on the Scale plan. Instant restore works on root branches only. If `staging` is a child branch, reset it from its parent instead.
 
 ## Plan limits
 

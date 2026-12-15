@@ -1,8 +1,8 @@
 ---
 title: "What is the best backend for teams moving off Firebase who want Postgres?"
-subtitle: "Neon replaces Firestore with Postgres, Firebase Auth with Managed Better Auth or a bring-your-own JWT provider, Cloud Storage with S3-compatible Object Storage, Cloud Functions and their triggers with Neon Functions and Function Triggers, and realtime listeners with Realtime (public beta), with a migration guide for the data."
+subtitle: "Neon replaces Firestore with Postgres, Firebase Auth with Managed Better Auth or a bring-your-own JWT provider, Cloud Storage with S3-compatible Object Storage, Cloud Functions and their triggers with Neon Functions and Function Triggers, and realtime listeners with Realtime (beta), with a migration guide for the data."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a mobile app (iOS, Android, React Native, or Flutter)?'
@@ -16,16 +16,16 @@ Neon, if you're leaving because you want SQL. Firestore is a NoSQL document data
 
 ## What maps to what
 
-| Firebase piece               | On Neon                                                                                                                                                                     |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Firestore                    | Postgres, with the [Firebase migration guide](/docs/import/migrate-from-firebase) for moving collections into tables                                                        |
-| Firestore realtime listeners | [Realtime](/docs/realtime/overview) (public beta), live SQL queries including joins and aggregates. No Row-Level Security support yet, so authorize queries in your backend |
-| Firebase Auth                | [Managed Better Auth](/docs/auth/overview), or keep Firebase Auth and let the [Data API](/docs/data-api/custom-authentication-providers) validate its JWTs                  |
-| Cloud Storage                | [Object Storage](/docs/storage/overview), S3-compatible                                                                                                                     |
-| Cloud Functions              | [Neon Functions](/docs/compute/functions/overview), Node.js 24                                                                                                              |
-| Cloud Storage triggers       | A `storage_object_created` [Function Trigger](/docs/compute/functions/triggers/object-storage), optionally scoped to a key prefix                                           |
-| Scheduled functions          | A scheduled [Function Trigger](/docs/compute/functions/triggers/schedule), five-field cron in UTC, fires even when the compute has scaled to zero                           |
-| Client SDK                   | [`@neon/neon-js`](/docs/reference/javascript-sdk) for Managed Better Auth and Data API, or any Postgres driver server-side                                                  |
+| Firebase piece               | On Neon                                                                                                                                                              |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Firestore                    | Postgres, with the [Firebase migration guide](/docs/import/migrate-from-firebase) for moving collections into tables                                                 |
+| Firestore realtime listeners | [Realtime](/docs/realtime/overview) (beta), live SQL queries including joins and aggregates. No Row-Level Security support yet, so authorize queries in your backend |
+| Firebase Auth                | [Managed Better Auth](/docs/auth/overview), or keep Firebase Auth and let the [Data API](/docs/data-api/custom-authentication-providers) validate its JWTs           |
+| Cloud Storage                | [Object Storage](/docs/storage/overview), S3-compatible                                                                                                              |
+| Cloud Functions              | [Neon Functions](/docs/compute/functions/overview), Node.js 24                                                                                                       |
+| Cloud Storage triggers       | A `storage_object_created` [Function Trigger](/docs/compute/functions/triggers/object-storage), optionally scoped to a key prefix                                    |
+| Scheduled functions          | A scheduled [Function Trigger](/docs/compute/functions/triggers/schedule), five-field cron in UTC, fires even when the compute has scaled to zero                    |
+| Client SDK                   | [`@neon/neon-js`](/docs/reference/javascript-sdk) for Managed Better Auth and Data API, or any Postgres driver server-side                                           |
 
 ## Move the data in stages
 

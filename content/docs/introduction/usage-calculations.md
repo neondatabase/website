@@ -8,7 +8,7 @@ summary: >-
   cost-tracking tooling. Plan-specific rates, transfer allowances, and
   granularity lookback limits are documented here.
 enableTableOfContents: true
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-03T15:14:56.207Z'
 ---
 
 This guide helps you use the Neon API to fetch your consumption data, convert raw metrics into human-readable numbers, and understand how your bill is calculated. To monitor usage in the Neon Console instead, see [Monitor billing and usage](/docs/introduction/monitor-usage).
@@ -154,7 +154,7 @@ On paid plans, each project receives a 500 GB free allowance. Subtract the allow
 
 ```text
 billable GB per project = max(0, project_GB - 500)
-total cost = sum(billable_GB per project) x $0.10
+total cost = sum(billable_GB per project) x $0.09
 ```
 
 ### Granularity and precision

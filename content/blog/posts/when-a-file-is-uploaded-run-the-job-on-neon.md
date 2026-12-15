@@ -21,13 +21,11 @@ cover:
 isFeatured: true
 seo:
   title: When a file is uploaded, run the job on Neon - Neon
-  description: >-
-    Function Triggers can now invoke a Neon Function on Object Storage upload
+  description: 'Neon Function Triggers now support storage_object_created: when a file lands in an Object Storage bucket, Neon invokes a Function with its bucket and key.'
   keywords: []
   noindex: false
   ogTitle: When a file is uploaded, run the job on Neon - Neon
-  ogDescription: >-
-    Function Triggers can now invoke a Neon Function on Object Storage upload
+  ogDescription: 'Neon Function Triggers now support storage_object_created: when a file lands in an Object Storage bucket, Neon invokes a Function with its bucket and key.'
   image: https://cdn.neonapi.io/public/images/pages/blog/when-a-file-is-uploaded-run-the-job-on-neon/social.jpg
 ---
 

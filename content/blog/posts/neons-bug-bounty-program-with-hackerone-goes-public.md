@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neons-bug-bounty-program-with-hackerone-goes-public/social.jpg
-  alt: null
+  alt: 'Neon''s bug bounty program with HackerOne goes public, beside metal Neon and HackerOne logo tiles'
 isFeatured: false
 seo:
   title: Neon’s Bug Bounty Program with HackerOne Goes Public - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neons-bug-bounty-program-with-hackerone-goes-public/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neons-bug-bounty-program-with-hackerone-goes-public/neon-bug-bounty-2-1024x576-52c3f76d.jpg)
+![Metal tiles with the Neon and HackerOne logos on a pink and blue background](https://cdn.neonapi.io/public/images/pages/blog/neons-bug-bounty-program-with-hackerone-goes-public/neon-bug-bounty-2-1024x576-52c3f76d.jpg)
 
 At Neon, speed and security go hand in hand. As we continue pushing the boundaries of database technology, we’re opening our platform to the world’s top security researchers to put it to the test. Security isn’t just something we do; it’s built into every layer of Neon. From our infrastructure to our API, we’re committed to creating a robust and resilient platform.
 
@@ -60,7 +60,7 @@ We value the time and expertise of security researchers, and we’re backing tha
 
 We’re here to recognize and reward the hard work of hackers who help keep Neon secure. If you find a bug, we’re here to pay you for it.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neons-bug-bounty-program-with-hackerone-goes-public/screenshot-2025-02-28-at-20138percente2percent80percentafpm-1024x267-a8fe32f1.png)
+![HackerOne bounty table: Low $150, Medium $500, High $1,500 and Critical $3,000 average bounties](https://cdn.neonapi.io/public/images/pages/blog/neons-bug-bounty-program-with-hackerone-goes-public/screenshot-2025-02-28-at-20138percente2percent80percentafpm-1024x267-a8fe32f1.png)
 
 ## Join Us on HackerOne
 

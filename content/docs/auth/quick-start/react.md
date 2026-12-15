@@ -8,11 +8,10 @@ summary: >-
   own auth UI rather than dropping in ready-made components. Registered users are
   automatically synced to the `neon_auth.user` table in your database.
 enableTableOfContents: true
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-12-06T11:28:25.732Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/react-router-components
-  - /docs/auth/quick-start/react-router-components/
 ---
 
 <AuthAISetupTip />
@@ -80,7 +79,7 @@ Replace the URL with your actual Auth Base URL from the Neon Console.
 <TwoColumnLayout.Block>
 
 ```bash filename=".env"
-VITE_NEON_AUTH_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.build/neondb/auth
+VITE_NEON_AUTH_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.tech/neondb/auth
 ```
 
 </TwoColumnLayout.Block>
