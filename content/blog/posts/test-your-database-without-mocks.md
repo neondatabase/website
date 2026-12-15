@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/cover.jpg
-  alt: null
+  alt: 'Metal database icon with an orange FAKE label on an orange background'
 isFeatured: false
 seo:
   title: Test Your Database Without Mocks - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/neon-mock-database-1-1024x576-71b232f0.jpg)
+![Metal database icon with an orange FAKE label on an orange background](https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/neon-mock-database-1-1024x576-71b232f0.jpg)
 
 <blockquote>
 <p><em>Mocks for databases are extremely brittle and complicated. –</em> <a href="https://news.ycombinator.com/item?id=42553345">javcasas</a></p>
@@ -144,9 +144,9 @@ There is another option–[branching](https://neon.com/docs/introduction/branchi
 
 Instead of creating mocks or maintaining separate test databases, you create lightweight, isolated copies of your actual database. But here’s the clever part–these aren’t full copies. Through copy-on-write technology, each branch initially references the same data as its parent, only creating new copies when changes are made. This means you get instant test environments with real data and real behavior but without the overhead of full database copies.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/671-1024x426-2fa9c82d.png)
+![Diagram: Neon project main branch with child branches for E2E tests, dev environments, preview environments and schema migrations](https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/671-1024x426-2fa9c82d.png)
 
-With [Neon’s Dev/Test paradigm](https://neon.com/docs/use-cases/dev-test), let’s look at how branching transforms common testing scenarios.
+With [Neon’s Dev/Test paradigm](https://neon.com/use-cases), let’s look at how branching transforms common testing scenarios.
 
 ### Isolated Testing Environments
 
@@ -189,7 +189,7 @@ The branch can be automatically deleted or reset when the tests are complete. Th
 
 Branching offers significant resource benefits. Because branches share storage through copy-on-write, you’re not paying to store multiple copies of the same data. Compute resources automatically scale to zero when not in use, so you only pay for active test runs. This can lead to substantial cost savings compared to maintaining separate test databases, investing time in maintaining mock implementations, or the costs associated with spinning up containers constantly.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/672-1024x469-84bb57e7.png)
+![Diagram: a PR triggers GitHub Actions, which creates a Neon branch and deploys an ephemeral environment for E2E tests](https://cdn.neonapi.io/public/images/pages/blog/test-your-database-without-mocks/672-1024x469-84bb57e7.png)
 
 ## The End of Mocking?
 
@@ -209,4 +209,4 @@ With branching, you’ll know the system works.
 
 ---
 
-_[Neon](https://neon.tech/home) is a serverless Postgres database with instant provisioning, autoscaling, and database branching, used in production by thousands of teams. Sign up to the Free Plan [here](https://console.neon.tech/signup)._
+_[Neon](https://neon.com/) is a serverless Postgres database with instant provisioning, autoscaling, and database branching, used in production by thousands of teams. Sign up to the Free Plan [here](https://console.neon.tech/signup)._

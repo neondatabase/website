@@ -18,10 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/search-in-milliseconds-pgsearch/cover.jpg
-  alt: null
+  alt: 'Neon logo book and a green Postgres elephant book in front of a long row of books'
 isFeatured: true
 seo:
-  title: Search From a Million Books in Milliseconds With Neon and pg_search - Neon
+  title: 'pg_search: Search a Million Books in Milliseconds With Neon'
   description: >-
     To demonstrate what pg_search can do, we built a book inventory with 1
     million titles—search it in milliseconds using nothing but Postgres.

@@ -10,7 +10,7 @@ summary: >-
   before wiring them into workflow YAML files. The schema diff action posts a
   branch comparison as a pull request comment.
 enableTableOfContents: true
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
 Neon provides a set of GitHub Actions to automate the creation, deletion, and management of database branches in your Neon projects.
@@ -28,7 +28,7 @@ The easiest way to get started is with the [Neon GitHub integration](/docs/guide
 
 ### Manually set up your repository
 
-1.  **Create a Neon API key.** For instructions, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+1.  **Create a Neon API key.** For instructions, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 2.  **Add the key to GitHub.** In your GitHub repository, navigate to **Settings** > **Secrets and variables** > **Actions**.
 3.  Click **New repository secret**.
 4.  Name the secret `NEON_API_KEY` and paste your API key into the value field.

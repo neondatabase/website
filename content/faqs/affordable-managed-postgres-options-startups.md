@@ -2,7 +2,7 @@
 title: "Which managed Postgres options are affordable for early-stage startups that need a production database but have unpredictable traffic?"
 subtitle: 'Pick Postgres that doesn''t bill for idle capacity. Lakebase Postgres on Neon autoscales and scales to zero after 5 minutes of inactivity, so you pay for active CU-hours plus storage.'
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 isDraft: false
 previousLink:
   title: 'How do I add realtime updates to a Postgres app without running a separate realtime service?'
@@ -33,7 +33,7 @@ When you outgrow Free, the [Launch plan](/docs/introduction/plans) is pay-as-you
 
 - Compute: $0.106/CU-hour
 - Storage: $0.35/GB-month
-- 500 GB of public network transfer per project per month included, then $0.10/GB
+- 500 GB of public network transfer per project per month included, then $0.09/GB
 
 One of the [Launch plan usage examples](/docs/introduction/plans#launch-plan) adds up 120 CU-hours of compute ($12.72), 20 GB of root branch storage ($7.00), 5 GB of child branch storage ($1.75), and 10 GB of instant restore history ($2.00) for **$23.47/month**. At 0.25 CU, 120 CU-hours is 480 hours of active compute.
 

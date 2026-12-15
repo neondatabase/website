@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/cover.png
-  alt: null
+  alt: 'Diagram: a parent Neon database branches into ephemeral environments, each with Lambda, API Gateway and a Neon branch'
 isFeatured: true
 seo:
-  title: >-
-    Simplify Serverless in AWS: How to Use Neon and Ephemeral Environments -
-    Neon
+  title: Serverless in AWS with Neon and Ephemeral Environments
   description: >-
     A step-by-step guide for using Neon with ephemeral environments in AWS.
     Guest blog post by Yan Cui (AWS Serverless Hero).
@@ -37,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/screenshot-2025-05-02-at-55701percente2percent80percentafpm-1024x577-974eb96c.png)
+![Diagram: a parent Neon database branches into ephemeral environments, each with Lambda, API Gateway and a Neon branch](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/screenshot-2025-05-02-at-55701percente2percent80percentafpm-1024x577-974eb96c.png)
 
 <Admonition type="info">
 This blog post was originally published in [TheBurningMonk.com](https://theburningmonk.com/2025/04/how-to-use-neon-and-ephemeral-environments-to-simplify-serverless-development/).
@@ -58,7 +56,7 @@ To mitigate the extra uptime cost, you can [share the same RDS cluster across mu
 - The RDS cluster must be deployed separately, so you can no longer review and update the whole system as a single unit.
 - You need scripts to create and delete environment-specific databases or schemas.
 
-Fortunately, [Neon Serverless Postgres](https://neon.tech/?ref=tbm-blog) solves these problems.
+Fortunately, [Neon Serverless Postgres](https://neon.com/?ref=tbm-blog) solves these problems.
 
 In this article, we will explore how Neon works, and I will provide a step-by-step guide for using Neon with ephemeral environments.
 
@@ -106,13 +104,13 @@ Let’s use a simple TODO API to demonstrate how to use Neon and how to use it w
 
 ### Create the todos database
 
-First, sign up for an account with Neon at [neon.tech](https://neon.tech/) and create a new project. Let’s call the database “**todos**”.
+First, sign up for an account with Neon at [neon.com](https://neon.com/) and create a new project. Let’s call the database “**todos**”.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-318e722e.png)
+![Neon Create Project dialog with project and database named todos, Postgres 17 and region AWS US East 1 (N. Virginia)](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-318e722e.png)
 
 By default, this creates a `production` and `development` branch of the new `todos` database. Notice that the `development` branch has less compute power and is not intended for production use or load testing.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-1-2a1ca2f0.png)
+![Neon Console Branches page listing the default production branch and a smaller development branch (0.25 to 1 CU)](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-1-2a1ca2f0.png)
 
 ### Seeding the todos database
 
@@ -132,7 +130,7 @@ You can run this script directly in the Neon console.
 
 Go to the “**SQL Editor**”, select the `development` branch, and click `Run` to execute the script.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/screenshot-2025-05-02-at-61318percente2percent80percentafpm-1024x590-eb9b161f.png)
+![Neon SQL Editor on the development branch with a CREATE TABLE todos script, arrows pointing to the branch and Run button](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/screenshot-2025-05-02-at-61318percente2percent80percentafpm-1024x590-eb9b161f.png)
 
 You can also save frequently used scripts.
 
@@ -140,11 +138,11 @@ Now that you have created a new `todos` table, you can also look at the data dir
 
 Go to “Tables” and select the `development` branch.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-3-cbf4c0e1.png)
+![Neon Console Tables view of the empty todos table on the development branch, with Schemas and Tables labeled](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-3-cbf4c0e1.png)
 
 Currently, there is no data. However, you can use the “**Add record**” button to add a row directly in the console.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-4-72378cdc.png)
+![Neon Tables editor with a new todos row added via Add record and a Save 1 change button](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-4-72378cdc.png)
 
 There is a lot more you can do in the Neon console. For example,
 
@@ -156,23 +154,23 @@ There is a lot more you can do in the Neon console. For example,
 
 To connect to the database, select the branch you want, and click `Connect`.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-5-44290e57.png)
+![Neon Console development branch overview with arrows pointing to the Overview tab and the Connect button](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-5-44290e57.png)
 
 Copy the connection string from the pop-up.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-6-b70b4a53.png)
+![Neon connection details dialog for the development branch showing a pooled postgresql:// connection string for todos](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-6-b70b4a53.png)
 
 ### The TODO API architecture
 
 This is the high-level architecture of the TODO API, where a different Lambda function handles each CRUD operation.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-7-67b311ee.png)
+![Diagram: API Gateway routes each todos CRUD endpoint to its own Lambda function, all connecting to Neon](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-7-67b311ee.png)
 
 Everything is configured with the [Serverless Framework](https://serverless.com/) and deployed as a single unit.
 
 As shown below, each function has its own handler module. Shared code between the functions is kept in the same project folder.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-8-663357c7.png)
+![serverless.yml and project tree annotated: function handlers, shared lib code, Lambda configs and DATABASE_URL env var](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-8-663357c7.png)
 
 The API path for each function is configured as follows.
 
@@ -332,7 +330,7 @@ In the demo app, you can see an [example workflow](https://github.com/theburning
 
 Again, creating and deleting database branches is instant (see below). It helps to keep the pipeline feeling fast and snappy despite doing quite a lot of things!
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-9-01ebd6d0.png)
+![CI pipeline steps with durations, arrows showing create Neon branch takes 1s and delete Neon branch takes 7s](https://cdn.neonapi.io/public/images/pages/blog/ephemeral-environments-aws-serverless/image-9-01ebd6d0.png)
 
 Here are the relevant steps for reference.
 

@@ -4,7 +4,7 @@ subtitle: A guide on how to manage your Postgres database using DBeaver.
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-12-21T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 DBeaver is a database management tool that works with many databases, including Postgres. This guide shows you how to set up DBeaver, connect it to a Postgres database on Neon, and run common database operations.
@@ -50,7 +50,7 @@ Save the connection details. You'll need them in the next steps.
 
 3. **Enter connection details**:
 
-   ![Connection Details in DBeaver](/guides/images/dbeaver/conn-1.png)
+   ![Connection Details in DBeaver](https://cdn.neonapi.io/public/guides/images/dbeaver/conn-1.png)
    - Fill in the required fields based on your Neon connection string:
      - **Host**: The endpoint of your hosted Postgres database. Enter the value of `PGHOST` you saved earlier from Neon.
      - **Port**: The port number. Enter 5432 (default for Postgres).
@@ -59,7 +59,7 @@ Save the connection details. You'll need them in the next steps.
      - **Password**: Your database password. Enter the value of `PGPASSWORD`.
    - Enable "Show all databases" to list all databases in your Neon project.
 
-   ![](/guides/images/dbeaver/conn-2.png)
+   ![](https://cdn.neonapi.io/public/guides/images/dbeaver/conn-2.png)
    - Click "Edit Driver Settings" if needed to enable SSL. Under the "Driver Properties" tab, set `sslmode` to `require`.
 
 4. **Test the connection**:
