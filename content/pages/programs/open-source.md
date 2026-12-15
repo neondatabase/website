@@ -34,7 +34,7 @@ Every project in the program is either sponsored by Neon or powered by Neon. The
 
 |                         | Sponsored by Neon                                       | Powered by Neon                         |
 | ----------------------- | ------------------------------------------------------- | --------------------------------------- |
-| For                     | Open source developers rely on, on any database or none | Open source projects that run on Neon   |
+| For                     | Open source developers rely on that doesn't run on Neon | Open source projects that run on Neon   |
 | Neon platform credits   | Yes                                                     | Yes                                     |
 | AI Gateway credits      | Yes                                                     | Yes                                     |
 | Extended Free plan      | —                                                       | Yes, on your Neon organization          |

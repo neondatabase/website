@@ -1,7 +1,4 @@
-import PropTypes from 'prop-types';
-
 import { SPONSORED_PROJECTS } from 'constants/sponsored-projects';
-import { cn } from 'utils/cn';
 
 import NodePostgresLogo from './images/node-postgres.inline.svg';
 import TanStackLogo from './images/tanstack.inline.svg';
@@ -19,15 +16,10 @@ const logos = {
   ),
 };
 
-const SponsoredProjects = ({ title = 'Sponsored by Neon.', className }) => (
-  <div
-    className={cn(
-      'sponsored-projects not-prose my-8 flex max-w-3xl items-center gap-8 md:flex-col md:items-start md:gap-4',
-      className
-    )}
-  >
+const SponsoredProjects = () => (
+  <div className="sponsored-projects not-prose my-8 flex max-w-3xl items-center gap-8 md:flex-col md:items-start md:gap-4">
     <p className="m-0 min-w-[144px] text-base leading-snug tracking-tight text-black-new dark:text-[#C9CBCF]">
-      {title}
+      Sponsored by Neon.
     </p>
     <ul className="m-0! flex flex-wrap items-center gap-x-10 gap-y-4 p-0!">
       {SPONSORED_PROJECTS.map(({ id, name, url }) => {
@@ -49,10 +41,5 @@ const SponsoredProjects = ({ title = 'Sponsored by Neon.', className }) => (
     </ul>
   </div>
 );
-
-SponsoredProjects.propTypes = {
-  title: PropTypes.string,
-  className: PropTypes.string,
-};
 
 export default SponsoredProjects;

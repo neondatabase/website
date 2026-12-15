@@ -1259,9 +1259,8 @@ const componentHandlers = {
    * <SponsoredProjects />
    * -> Sponsored by Neon: [TanStack](https://github.com/TanStack), [node-postgres](...).
    */
-  SponsoredProjects(node) {
-    const title = (getAttr(node, 'title') || 'Sponsored by Neon.').replace(/\.$/, '');
-    const children = [{ type: 'text', value: `${title}: ` }];
+  SponsoredProjects() {
+    const children = [{ type: 'text', value: 'Sponsored by Neon: ' }];
     SPONSORED_PROJECTS.forEach(({ name, url }, index) => {
       if (index > 0) children.push({ type: 'text', value: ', ' });
       children.push({ type: 'link', url, children: [{ type: 'text', value: name }] });
