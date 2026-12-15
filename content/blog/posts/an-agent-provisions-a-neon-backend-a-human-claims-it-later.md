@@ -21,22 +21,12 @@ cover:
   alt: Claimable Neon
 isFeatured: true
 seo:
-  title: 'Claimable Neon: Provisioned by agents, claimed by humans - Neon'
-  description: >-
-    We're launching Claimable Neon to give the agent another path. This flow
-    implements the anonymous registration method in auth.md, the open agent
-    registration protocol authored by WorkOS, to give agents a way to provision a
-    temporary Neon project without creating an account or collecting payment
-    details.
+  title: 'Claimable Neon: Provisioned by agents, claimed by humans'
+  description: 'Claimable Neon lets AI agents provision a temporary Neon project with no account, using the auth.md anonymous registration method. A human claims it later.'
   keywords: []
   noindex: false
   ogTitle: 'Claimable Neon: Backends provisioned by agents & claimed by humans - Neon'
-  ogDescription: >-
-    We're launching Claimable Neon to give the agent another path. This flow
-    implements the anonymous registration method in auth.md, the open agent
-    registration protocol authored by WorkOS, to give agents a way to provision a
-    temporary Neon project without creating an account or collecting payment
-    details.
+  ogDescription: 'Claimable Neon lets AI agents provision a temporary Neon project with no account, using the auth.md anonymous registration method. A human claims it later.'
   image: https://cdn.neonapi.io/public/images/pages/blog/an-agent-provisions-a-neon-backend-a-human-claims-it-later/social.jpg
 ---
 

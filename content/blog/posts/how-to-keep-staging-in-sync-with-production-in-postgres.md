@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-keep-staging-in-sync-with-production-in-postgres/cover.png
-  alt: null
+  alt: 'Two metal puzzle pieces labeled STAGE and PROD fitting together on a gold and black background'
 isFeatured: false
 seo:
   title: How to Keep Staging in Sync with Production in Postgres - Neon
@@ -43,7 +43,7 @@ seo:
 <p><em>This simple route works for small databases and not critical workloads, e.g. a database around 10 GB that only requires infrequent refreshes.</em></p>
 </blockquote>
 
-The classical way of copying your database is via [pg_dump](https://neon.com/docs/manage/backup-pg-dump) and [pg_restore](https://neon.com/postgresql/postgresql-administration/postgresql-restore-database): You dump your production database and restore it to staging. The main advantages of this method are its simplicity and the fact that it leverages tools already built into Postgres, i.e., no extra tooling is needed, and it technically supports databases of any size, albeit at a slow pace. This makes it approachable for most teams regardless of their setup.
+The classical way of copying your database is via [pg_dump](https://neon.com/docs/manage/backup-pg-dump) and [pg_restore](https://neon.com/postgresql/administration/restore-database): You dump your production database and restore it to staging. The main advantages of this method are its simplicity and the fact that it leverages tools already built into Postgres, i.e., no extra tooling is needed, and it technically supports databases of any size, albeit at a slow pace. This makes it approachable for most teams regardless of their setup.
 
 But the drawbacks are also clear:
 
@@ -112,7 +112,7 @@ If you’re using a Postgres platform that supports database branching (like [Ne
 
 Your [staging environment](https://neon.com/blog/practical-guide-to-database-branching#staging) becomes a branch of your production database. Creating branches is instantaneous in platforms like Neon, so you don’t have to wait when this happens – this is true no matter how large your production database. When you need to refresh staging, you reset it to the current state of production (this is also instant, because it’s using [copy-on-write technology](https://neon.com/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write) at the storage layer).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-keep-staging-in-sync-with-production-in-postgres/image-13-1024x265-5a91e675.png)
+![Diagram: a Staging branch created from the Production branch](https://cdn.neonapi.io/public/images/pages/blog/how-to-keep-staging-in-sync-with-production-in-postgres/image-13-1024x265-5a91e675.png)
 
 ```bash
 # Reset staging branch to match current production state
@@ -123,7 +123,7 @@ neon branches reset staging --parent main
 
 If your staging environment can’t contain production PII, Neon lets you build anonymization directly into your [branching workflow](https://neon.com/blog/practical-guide-to-database-branching). Instead of branching staging straight from production, you first [create an anonymized branch](https://neon.com/docs/reference/api/branches/create-project-branch-anonymized) from prod. Neon applies [masking rules](https://neon.com/docs/workflows/data-anonymization#manage-masking-rules) to sensitive columns like emails, names, phone numbers, and custom fields, replacing them with realistic synthetic values while preserving schema, data types, and relationships. You can then simply derive staging (and dev) branches from this anonymized version of prod.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-keep-staging-in-sync-with-production-in-postgres/image-14-1024x403-e17f6187.png)
+![Diagram: a Masked prod branch created from Production, with a Staging branch derived from Masked prod](https://cdn.neonapi.io/public/images/pages/blog/how-to-keep-staging-in-sync-with-production-in-postgres/image-14-1024x403-e17f6187.png)
 
 ### When branching is a game changer
 

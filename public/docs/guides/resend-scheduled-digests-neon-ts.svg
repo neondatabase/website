@@ -1,0 +1,73 @@
+<svg viewBox="0 52 880 226" width="880" height="226" xmlns="http://www.w3.org/2000/svg" data-name="resend-scheduled-digests-neon-ts" role="img" aria-label="neon.ts declares the digests function, with RESEND_API_KEY and DIGEST_FROM from .env.local, and the weekly-digest schedule trigger, which calls the function&#x27;s /digest path every Monday at 09:00 UTC. Neon injects DATABASE_URL.">
+<defs><marker id="resend-scheduled-digests-neon-ts-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-scheduled-digests-neon-ts-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="resend-scheduled-digests-neon-ts"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="resend-scheduled-digests-neon-ts"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="resend-scheduled-digests-neon-ts"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="resend-scheduled-digests-neon-ts"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .code, svg[data-name="resend-scheduled-digests-neon-ts"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .green { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .code.ok { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .pill.ok { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .mark.ok { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .mark.no { stroke: var(--no); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .ln.green { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .tick { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="resend-scheduled-digests-neon-ts"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="128.0" width="180" height="74" rx="10" class="box"/>
+  <g transform="translate(40,142.5) scale(0.34375) translate(0,0)"><path d="M63 0.0177909V63.5526L38.4178 42.2501V63.5526H0V0L63 0.0177909ZM7.72251 55.8389H30.6953V25.3238L55.2779 47.0476V7.72922L7.72251 7.71559V55.8389Z" fill="var(--brand)"/></g>
+  <text x="74" y="158.5" class="label" text-anchor="start">neon.ts</text>
+  <text x="74" y="178.5" class="code" text-anchor="start">one config file</text>
+  <path d="M204,165.0 L252,165.0 L252,109 L296,109" class="ln green" marker-end="url(#resend-scheduled-digests-neon-ts-g)"/>
+  <path d="M204,165.0 L252,165.0 L252,221 L296,221" class="ln green" marker-end="url(#resend-scheduled-digests-neon-ts-g)"/>
+  <rect x="300" y="72" width="260" height="74" rx="10" class="box"/>
+  <g transform="translate(316,86.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
+  <text x="350" y="102.5" class="label" text-anchor="start">weekly-digest</text>
+  <text x="350" y="122.5" class="code" text-anchor="start">cron: '0 9 * * 1'</text>
+  <rect x="300" y="184" width="260" height="74" rx="10" class="box accent"/>
+  <g transform="translate(316,198.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="350" y="214.5" class="label" text-anchor="start">digests</text>
+  <text x="350" y="234.5" class="code" text-anchor="start">Neon Function</text>
+  <path d="M430,146 L430,180" class="ln green" marker-end="url(#resend-scheduled-digests-neon-ts-g)"/>
+  <text x="442" y="169.0" class="small code green" text-anchor="start">/digest</text>
+  <text x="604" y="95.0" class="label" text-anchor="start">Function env</text>
+  <rect x="604" y="109.0" width="252" height="28" rx="6" class="chip ok"/>
+  <text x="615" y="127.5" class="code ok" text-anchor="start">DATABASE_URL  (Neon)</text>
+  <rect x="604" y="151.0" width="252" height="28" rx="6" class="chip "/>
+  <text x="615" y="169.5" class="code" text-anchor="start">RESEND_API_KEY  (.env.local)</text>
+  <rect x="604" y="193.0" width="252" height="28" rx="6" class="chip "/>
+  <text x="615" y="211.5" class="code" text-anchor="start">DIGEST_FROM  (.env.local)</text>
+</svg>

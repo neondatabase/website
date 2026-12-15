@@ -15,11 +15,11 @@ authors:
   - nikita-shamgunov
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-ga/cover.jpg'
-  alt: null
+  alt: 'Silver space shuttle launching with an orange and yellow exhaust plume on a dark dotted background'
 isFeatured: false
 seo:
   title: 'Neon: A New Approach to Database Development - Neon'
-  description: Neon is Generally Available
+  description: 'Neon is generally available after scaling to 700,000+ databases. Why it separates storage and compute for instant branching, autoscaling, and fast PITR.'
   keywords: []
   noindex: false
   ogTitle: 'Neon: A New Approach to Database Development - Neon'
@@ -33,7 +33,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-ga/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-ga/neon-available-1-1024x576-b9fdc521.jpg)
+![Silver space shuttle with the Neon logo on its tail, launching with an orange and yellow plume on a dark background](https://cdn.neonapi.io/public/images/pages/blog/neon-ga/neon-available-1-1024x576-b9fdc521.jpg)
 
 **Neon is now Generally Available. We’ve shipped major improvements to Neon internals that, combined with our operating experience scaling up to 700,000+ databases over the past year, give us the confidence that Neon is ready to support your business-critical workloads. If you’re building or scaling an application, you like Postgres, and you prioritize efficiency and engineering velocity, Neon is for you.** **[Sign up for free](https://console.neon.tech/signup).**
 
@@ -64,7 +64,7 @@ An additional benefit from separating storage and compute is – well we have a 
 
 This means we can create branches at any point in time and start a compute instance pointing to that database version. So, every developer can work on a different branch without colliding with their colleague’s work.
 
-![Project](https://cdn.neonapi.io/public/images/pages/blog/neon-ga/110-1024x551-511a354e.jpg)
+![Diagram: Neon project where two developers work on separate copy-on-write branches, each with its own compute node](https://cdn.neonapi.io/public/images/pages/blog/neon-ga/110-1024x551-511a354e.jpg)
 
 Compute can now scale independently of storage so the CPU size and count can accurately match the load. Even large database loads have peaks and troughs. We wanted to avoid developers having to size for the largest expected load.
 
@@ -86,7 +86,7 @@ During our Preview we’ve been focused on building a solid technical foundation
 - We made [**database** **branching**](https://www.youtube.com/watch?v=a1ZEY3W7sOI) available to everyone. Today, tens of thousands of branches are created weekly by Neon users. Neon branches include data and schema, allowing developers to create isolated copies of their data in 1 second.
 - Neon also included [**API support**](https://neon.com/docs/reference/api/get-started) right from the start. The Neon API has now matured into a robust tool that enables Neon partners to easily manage fleets of hundreds of thousands of databases. They automate all database operations via the API, removing the need for dedicated DevOps for managing Postgres fleets.
 - We also released a [**serverless driver**](https://neon.com/blog/serverless-driver-for-postgres). Today, the Neon serverless driver has +100,000 weekly downloads. Developers use it to speed up their JavaScript and Typescript deployments.
-- On the topic of speeding up deployments, we launched our [**Vercel integration**](https://neon.com/docs/guides/vercel), which creates one database branch for every preview. Today, thousands of Neon database branches have been created via the Vercel integration.
+- On the topic of speeding up deployments, we launched our [**Vercel integration**](https://neon.com/docs/guides/vercel-overview), which creates one database branch for every preview. Today, thousands of Neon database branches have been created via the Vercel integration.
 - A few months into our Preview, we released the first version of [**autoscaling**](https://neon.com/blog/scaling-serverless-postgres), a foundational feature that expands the Neon serverless experience. Today, thousands of autoscaling events are happening every week, saving developers the work of resizing manually.
 - We also made the [**Neon CLI**](https://neon.com/blog/cli) available to all users, so developers could simplify their integrations and automations by managing Neon directly from their terminal. Today, our CLI has hundreds of weekly active users (and counting).
 - During the months of Preview, we put a special focus on improving our [**scale to zero** **and cold start**](https://neon.com/blog/why-you-want-a-database-that-scales-to-zero) behavior. Today, tens of thousands of Neon databases scale to zero every day, saving developers money. And we keep working hard on our cold start metrics: we are now at a P50 of 500 ms to start a database, and we’re working to reduce it further.

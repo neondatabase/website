@@ -15,11 +15,11 @@ authors:
   - hans-norheim
 cover:
   image: "https://cdn.neonapi.io/public/images/pages/blog/prewarming/cover.jpg"
-  alt: null
+  alt: 'Neon cover: Improving database upgrades with prewarming, beside a thermostat at 86 degrees labeled cache: warm'
 isFeatured: true
 seo:
   title: "Zero-Downtime Patching Part 1: Prewarming - Neon"
-  description: The first of several features that make compute restarts invisible.
+  description: 'How Neon prewarms a new Postgres compute cache from the old primary before a planned restart, so throughput recovers almost instantly instead of dropping.'
   keywords: []
   noindex: false
   ogTitle: "Zero-Downtime Patching Part 1: Prewarming - Neon"
@@ -32,7 +32,7 @@ seo:
   image: "https://cdn.neonapi.io/public/images/pages/blog/prewarming/cover.jpg"
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/prewarming/neon-prewarming-1-1024x538-977e7280.jpg)
+![Neon banner: Improving database upgrades with prewarming, beside a thermostat at 86 degrees labeled cache: warm](https://cdn.neonapi.io/public/images/pages/blog/prewarming/neon-prewarming-1-1024x538-977e7280.jpg)
 
 <Admonition type="note">
 This is a cross-post of an engineering blog that was originally [published on Databricks](https://www.databricks.com/blog/zero-downtime-patching-lakebase-part-1-prewarming). Neon and Databricks Lakebase both run on the same technology, and this engineering optimization benefits customers of both platforms.
@@ -84,8 +84,8 @@ With Neon’s lakebase architecture, you get this at no additional cost, without
 
 To measure the impact of cold caches, we ran 10 GB pgbench (scale factor 670) on a database while restarting it – first _with_ prewarming enabled, then _without_ prewarming _._ The first chart shows a read-only workload (pgbench “select only”), while the second shows a read-write workload (pgbench “simple update”).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/prewarming/image-7-1024x519-83092c05.png)
+![Chart: 10 GB pgbench Select Only, TPS barely dips on restart with prewarm but falls to about 12k and recovers slowly without](https://cdn.neonapi.io/public/images/pages/blog/prewarming/image-7-1024x519-83092c05.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/prewarming/image-8-1024x523-d541d9b1.png)
+![Chart: 10 GB pgbench simple update, TPS recovers almost instantly after restart with prewarm and gradually without it](https://cdn.neonapi.io/public/images/pages/blog/prewarming/image-8-1024x523-d541d9b1.png)
 
 In both cases, we see that throughput recovers nearly instantly with prewarming. Without prewarming, recovery is much slower while the cold cache is warming up. The difference is starkest for the read-only workload because prewarming improves the cache hit ratio which helps reads proportionally more than writes.

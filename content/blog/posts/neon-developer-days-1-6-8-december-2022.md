@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-1-6-8-december-2022/cover.jpg
-  alt: null
+  alt: 'White mechanical keyboard over colorful shapes and yellow cables on a dark background'
 isFeatured: false
 seo:
   title: 'Neon Developer Days 1: 6-8 December 2022 - Neon'
-  description: Join us virtually to build better with Serverless Postgres
+  description: 'Announcing Neon Developer Days 1, the first Neon virtual event for developers, held December 6 to 8, 2022, with registration open to learn about Neon.'
   keywords: []
   noindex: false
   ogTitle: 'Neon Developer Days 1: 6-8 December 2022 - Neon'
@@ -40,9 +40,9 @@ We want to continue that partnership with the community and share some exciting 
 
 **This is why we are excited to announce the first-ever Neon Developer Days, which will take place from the 6th to the 8th of December, 2022.**
 
-[Register now](https://neon.tech/developer-days-1).
+[Register now](https://neon.com/blog/neon-developer-days-1-6-8-december-2022).
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-1-6-8-december-2022/screenshot-2022-11-17-at-1531-1024x571-cac6fc64.jpg)
+![Neon Developer Days landing page for December 6 to 8, 2022, with an email field and Register button](https://cdn.neonapi.io/public/images/pages/blog/neon-developer-days-1-6-8-december-2022/screenshot-2022-11-17-at-1531-1024x571-cac6fc64.jpg)
 
 Join us virtually to learn about Neon and how you can build better with Serverless Postgres.
 
