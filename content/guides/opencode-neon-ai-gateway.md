@@ -4,7 +4,7 @@ subtitle: Connect OpenCode V2 or V1 to Neon AI Gateway with its built-in Neon pr
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T09:56:55.000Z'
-updatedOn: '2026-12-15T17:27:29.191Z'
+updatedOn: '2026-12-15T17:58:42.408Z'
 ---
 
 OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line. Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). All of them use a single Neon credential, and usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. Since it's a Neon credential, you can use the Neon CLI to see when it was last used, rotate it, or revoke it.
@@ -292,7 +292,7 @@ You can switch models with `/models` in a session, as in the Models tab of each 
 | Llama 4 Maverick and gpt-oss-120b                  | Chat Completions |
 | GPT-6.1 Sol, GPT-5.3 Codex, and Grok 4.7           | OpenAI Responses |
 
-OpenCode V1 adds Anthropic prompt caching markers to Claude requests without any config. Later requests in a task read most of their input from the cache.
+OpenCode V1 adds Anthropic prompt caching markers to Claude requests without any config, but through the gateway those requests don't read from the cache, so they're billed at the full input price. To cache Claude requests, use OpenCode V2 with the `compatibility` entries from [Configure OpenCode to use the gateway](#configure-opencode-to-use-the-gateway).
 
 </TabItem>
 
