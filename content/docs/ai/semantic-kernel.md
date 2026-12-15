@@ -12,7 +12,7 @@ summary: >-
   NpgsqlDataSourceBuilder setup, embedding generation, and kernel-based prompt
   invocation, with a companion .NET RAG console app on GitHub.
 enableTableOfContents: true
-updatedOn: '2026-12-02T17:31:05.897Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/) is an open-source SDK developed by Microsoft that integrates large language models (LLMs) with traditional programming constructs. You can use it to build AI-powered applications by combining natural language processing, planning, and memory capabilities. Semantic Kernel supports orchestration of AI workflows, plugin-based extensibility, and vector-based memory storage for retrieval-augmented generation (RAG) use cases. It is commonly used to create intelligent agents, chatbots, and automation tools that leverage LLMs like OpenAI’s GPT models.
@@ -169,7 +169,7 @@ class Program
         // Step 3: Perform chat completion using Neon AI Gateway
         var kernel = Kernel.CreateBuilder()
             .AddOpenAIChatCompletion(
-                modelId: "gpt-5-mini",
+                modelId: "gpt-5-4-mini",
                 endpoint: gatewayEndpoint,
                 apiKey: gatewayToken
             ).Build();

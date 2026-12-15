@@ -75,7 +75,9 @@ service, wait until the human is ready, then Claim.
 `region_id` is optional and defaults to `aws-us-east-2`. Accepted values: `aws-us-east-1`,
 `aws-us-east-2`, `aws-us-west-2`, `aws-eu-central-1`, `aws-eu-west-2`, `aws-ap-southeast-1`,
 `aws-ap-southeast-2`, `aws-sa-east-1`. `project_name` is optional too, and the project keeps
-it after the claim.
+it after the claim. `realtime` requires `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`,
+or `aws-ap-southeast-1`; add `"realtime":{"allowed_origins":["http://localhost:3000"]}` to set
+its browser origins.
 
 ```http
 POST https://claimable.neon.tech/v1/agent/identity
@@ -118,7 +120,8 @@ Authorization: Bearer <access_token>
 ```
 
 Keep `database_url`. If granted: `services.data_api.url`, `services.auth.base_url`,
-`services.auth.jwks_url`. Use `database_url` with any Postgres client.
+`services.auth.jwks_url`, `services.realtime.url`, `services.realtime.secret`. Use
+`database_url` with any Postgres client.
 
 ## Claim
 
@@ -166,10 +169,10 @@ Authorization: Bearer <access_token>
 Stop when `reconciled` is `true`.
 
 If GET returns 401, re-exchange with the same token POST as above and keep polling. When they
-continue to Neon, `DATABASE_URL` is rotated. Do not restore the old `database_url`. If the
-transfer window expires before they accept, POST claim again.
+continue to Neon, `DATABASE_URL` and the Realtime secret are rotated. Do not restore the old
+`database_url`. If the transfer window expires before they accept, POST claim again.
 
 At `reconciled: true`, discard the identity assertion, access tokens, and pre-claim
-`database_url`. They no longer authorize project access. Auth and the Data API stay enabled
-and transfer with the project if they were granted. The human owns the project. You are
+`database_url`. They no longer authorize project access. Auth, the Data API, and Realtime stay
+enabled and transfer with the project if they were granted. The human owns the project. You are
 done.
