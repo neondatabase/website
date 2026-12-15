@@ -2,54 +2,69 @@
 title: 'Always-On Postgres for Large Databases'
 subtitle: Restore a multi-TB database in seconds, stay up through failures and maintenance, and give staging and analytics their own copy of production without copying data
 summary: >-
-  How Neon keeps large, always-on Postgres databases available: why restores,
-  replicas, and staging environments get slower and more expensive as a
-  conventional Postgres grows into the multi-TB range, how the lakebase
-  architecture makes those operations independent of data size, how instant
-  restore, snapshots, multi-AZ storage, prewarmed updates, and the Scale plan
-  SLA cover failures and maintenance, and what it costs. Includes results from
-  DEV, traconiq, Ibotta, Afresh, and Procore, restores survey data, plan
-  limits, and an FAQ.
+  Why Neon's Lakebase Postgres fits large, business-critical production
+  databases: why restores, replicas, and staging environments get slower and
+  more expensive as a conventional Postgres grows into the multi-TB range, how
+  the lakebase architecture makes those operations independent of data size,
+  how instant restore, snapshots, multi-AZ storage, prewarmed updates, and the
+  Scale plan SLA cover failures and maintenance, and what it costs. Includes
+  results and quotes from Neon customers (DEV, traconiq, Retool) and from
+  enterprises running Lakebase on Databricks (Retool, Ibotta, PRADA Group,
+  Procore, Afresh, Novo Nordisk), restores survey data, plan limits, and an
+  FAQ.
 enableTableOfContents: true
 seo:
   title: 'Multi-TB Postgres with Instant Restore in Seconds | Neon'
   description: >-
     Restore multi-TB Postgres in seconds. Neon restores, branches, and read
     replicas don't copy data, so recovery time doesn't grow with your database.
-updatedOn: '2026-12-14T17:03:05.000Z'
+updatedOn: '2026-12-15T14:12:53.000Z'
 image: '/images/social-previews/use-cases/large-databases.jpg'
 ---
 
 ![A production branch diverging after a failure, with a restored production branch created from the healthy point in history](/use-cases/large-databases/restore-branch-diagram.svg 'square priority')
 
-A large platform is one where Postgres holds terabytes of business-critical data, serves customers around the clock, and can't afford hours of downtime. For these teams, uptime means more than surviving a hardware failure. It means recovering in minutes when someone drops a table or ships a bad migration, applying patches without a slow restart, and keeping staging, analytics, and development close to production without standing up more full-size copies. On a conventional Postgres instance, every one of those operations moves data, so each one gets slower and more expensive as the database grows.
+Neon is where many teams start their first Postgres database, and it's also where large, business-critical databases run in production. This page is about the second case: Postgres that holds terabytes of data, serves customers around the clock, and can't be down for hours. For these databases, uptime means more than surviving a hardware failure. It means recovering in minutes when someone drops a table or ships a bad migration, applying patches without a slowdown, serving heavy reads without hurting writes, and keeping staging close to production without paying for more full-size copies. On a conventional Postgres instance, every one of those operations moves data, so each one gets slower and more expensive as the database grows.
 
-[Lakebase Postgres](/lakebase) separates compute from storage, so restores, [branches](/docs/introduction/branching), and [read replicas](/docs/introduction/read-replicas) don't copy data and take the same time at 10 GB or 10 TB. Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, [startups](/startups), and [agent platforms](/platforms), from [Databricks](/blog/neon-and-databricks). This page covers why large databases make operations hard, how the architecture changes that, how Neon handles failures and maintenance, what it costs, and the results teams have seen. The recovery figures come from the [Impact of Postgres restores survey](/restores-survey) of 50 developers running 1 TB+ Postgres in production.
+[Lakebase Postgres](/lakebase) separates compute from storage, so restores, [branches](/docs/introduction/branching), and [read replicas](/docs/introduction/read-replicas) don't copy data and take the same time at 10 GB or 10 TB. It's the same database on Neon and on Databricks, where enterprises such as Retool, Ibotta, PRADA Group, and Procore [run it as Lakebase](/faqs/does-neon-have-enterprise-customers). This page covers why large databases make operations hard, how the architecture changes that, how Neon handles failures, maintenance, and performance at scale, what it costs, and the results teams have published. The recovery figures come from the [Impact of Postgres restores survey](/restores-survey) of 50 developers running 1 TB+ Postgres in production.
 
-| Customer                                                                       | Result                                                                                                                                                 |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [DEV](/blog/dev-from-heroku-to-neon)                                           | Moved a 1.2 TB production database off Heroku, and points Metabase and internal automation at read replicas that add no storage                        |
-| [traconiq](/blog/why-traconiq-migrated-from-aws-rds-to-neon)                   | Ran four RDS instances across regions and environments, each sized for multi-terabyte storage; on Neon, branches replace the duplicated instances      |
-| [Ibotta on Databricks](https://www.databricks.com/customers/ibotta/lakebase)   | Serves 200M+ consumers; outages that happened about every other week on its previous serving system dropped to zero after moving to Lakebase           |
-| [Afresh on Databricks](https://www.databricks.com/customers/afresh/lakebase)   | Replaced Azure-hosted Postgres, where one version upgrade cut IOPS for several days, and serves 12,500+ grocery departments from one Lakebase instance |
-| [Procore on Databricks](https://www.databricks.com/customers/procore/lakebase) | Kept point lookups at 3 to 4 ms while scaling test data to 100M records on the smallest tier, at about 8,000 queries per second with no errors         |
+| Customer                                                                                  | Result                                                                                                                                                 |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [DEV](/blog/dev-from-heroku-to-neon)                                                      | Moved a 1.2 TB production database off Heroku, and points Metabase and internal automation at read replicas that add no storage                        |
+| [traconiq](/blog/why-traconiq-migrated-from-aws-rds-to-neon)                              | Ran four RDS instances across regions and environments, each sized for multi-terabyte storage; on Neon, branches replace the duplicated instances      |
+| [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) | Manages more than 300,000 Postgres databases through the Neon API, and one engineer runs the fleet                                                     |
+| [Retool on Databricks](https://www.databricks.com/customers/retool/lakebase)              | Runs more than 1 million Lakebase databases at 80% lower annual operating cost, with zero engineers working full-time on database upkeep               |
+| [Ibotta on Databricks](https://www.databricks.com/customers/ibotta/lakebase)              | Serves 200M+ consumers; outages that happened about every other week on its previous serving system dropped to zero after moving to Lakebase           |
+| [PRADA Group on Databricks](https://www.databricks.com/customers/pradagroup/lakebase)     | Serves thousands of KPIs to stores, e-commerce, dashboards, and agents about 130x faster (about 2 s to 15 ms), at about 50% lower infrastructure cost  |
+| [Procore on Databricks](https://www.databricks.com/customers/procore/lakebase)            | Kept point lookups at 3 to 4 ms while scaling test data to 100M records on the smallest tier, at about 8,000 queries per second with no errors         |
+| [Afresh on Databricks](https://www.databricks.com/customers/afresh/lakebase)              | Replaced Azure-hosted Postgres, where one version upgrade cut IOPS for several days, and serves 12,500+ grocery departments from one Lakebase instance |
 
-More teams building this way are in [case studies](/case-studies). Lakebase Postgres runs on both Neon and Databricks. Rows marked "on Databricks" come from [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
+Neon customer stories are in [case studies](/case-studies). Lakebase Postgres runs on both Neon and Databricks. Rows marked "on Databricks" come from [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
 
-<QuoteBlock quote="In RDS, there’s no realistic backup strategy at that scale besides snapshots. But they’re expensive, and restoring still takes a long time" author="thorsten-riess" role="Software Architect at traconiq" link="/blog/why-traconiq-migrated-from-aws-rds-to-neon" />
+<div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
+  <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Lakebase Postgres in production</p>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: '2rem' }}>
+    <StatBlock value="1M+">databases run on Lakebase for Retool Database, one per customer organization. [Retool case study](https://www.databricks.com/customers/retool/lakebase)</StatBlock>
+    <StatBlock value="200M+">consumers reached through Ibotta's ML recommendations and analytics API, served from Lakebase. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
+    <StatBlock value="12,500+">grocery departments served by Afresh's store-level product suite from one Lakebase instance. [Afresh case study](https://www.databricks.com/customers/afresh/lakebase)</StatBlock>
+    <StatBlock value="1.2 TB">production database DEV moved from Heroku to Neon, and it's growing steadily. [DEV case study](/blog/dev-from-heroku-to-neon)</StatBlock>
+  </div>
+</div>
 
-|                             |                                                                                                                                           |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **What is Neon?**           | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks |
-| **Restore time**            | Seconds, at any database size. A restore creates a branch from a point in history instead of replaying WAL                                |
-| **History window**          | 6 hours on Free, up to 7 days on Launch, up to 30 days on Scale                                                                           |
-| **Snapshots**               | Manual, or scheduled daily, weekly, or monthly on paid plans. Restore to a new branch in seconds                                          |
-| **Storage**                 | Unlimited on paid plans, at $0.35 per GB-month. Branches and read replicas add compute, not another copy of the data                      |
-| **Durability and failover** | Storage replicated across availability zones on object storage with 99.999999999% durability. Postgres restarts in seconds after a crash  |
-| **Maintenance**             | Updates restart compute in seconds with the cache prewarmed. Paid plans choose their update window                                        |
-| **Uptime SLA**              | 99.95% monthly uptime on the Scale plan                                                                                                   |
-| **Compute**                 | Autoscaling up to 16 CU (64 GB of RAM), or fixed sizes up to 56 CU on Scale                                                               |
-| **Security and compliance** | Protected branches on paid plans; SOC 2, ISO, GDPR, HIPAA, IP Allow, and Private Networking on Scale                                      |
+<QuoteBlock quote="A million databases in on Lakebase, we run at 80% lower cost with zero engineers keeping it alive and our customers never think about the database layer. They just ship." author={{ name: 'Ryan Wong', company: 'VP of Engineering at Retool' }} link="https://www.databricks.com/customers/retool/lakebase" />
+
+|                                |                                                                                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **What is Lakebase Postgres?** | Postgres with compute separated from storage, built by Neon. It runs on Neon and, as Lakebase, on Databricks                             |
+| **Restore time**               | Seconds, at any database size. A restore creates a branch from a point in history instead of replaying WAL                               |
+| **History window**             | 6 hours on Free, up to 7 days on Launch, up to 30 days on Scale                                                                          |
+| **Snapshots**                  | Manual, or scheduled daily, weekly, or monthly on paid plans. Restore to a new branch in seconds                                         |
+| **Storage**                    | Unlimited on paid plans, at $0.35 per GB-month. Branches and read replicas add compute, not another copy of the data                     |
+| **Durability and failover**    | Storage replicated across availability zones on object storage with 99.999999999% durability. Postgres restarts in seconds after a crash |
+| **Maintenance**                | Updates restart compute in seconds with the cache prewarmed. Paid plans choose their update window                                       |
+| **Uptime SLA**                 | 99.95% monthly uptime on the Scale plan                                                                                                  |
+| **Compute**                    | Autoscaling up to 16 CU (64 GB of RAM), or fixed sizes up to 56 CU on Scale, plus up to 6 read replicas per branch                       |
+| **Security and compliance**    | Protected branches on paid plans; SOC 2, ISO, GDPR, HIPAA, IP Allow, and Private Networking on Scale                                     |
 
 ## Your database will break, and recovery time is downtime
 
@@ -80,9 +95,9 @@ Conventional Postgres is a monolith. The Postgres process and its disk live on t
 - **Restores take hours.** Point-in-time recovery restores the latest snapshot to a new volume and replays WAL up to the target time. Both steps grow with the database, and [restoring a multi-TB snapshot alone can take 30 minutes to a few hours](/blog/postgres-snapshots-neon-vs-rds)
 - **Replicas double the storage bill.** Each read replica carries its own full copy of the data and takes longer to create as the dataset grows
 - **Staging drifts.** Refreshing staging with dump and restore grows linearly with the data: [a refresh that takes 30 minutes at 100 GB takes hours at 1 TB](/blog/why-your-staging-database-never-matches-production), so teams refresh less often and test against stale data
-- **Resizing means downtime.** Moving to a bigger instance usually means a failover or a maintenance window
+- **Resizing and maintenance mean downtime.** Moving to a bigger instance or applying a patch usually means a failover or a maintenance window
 
-<QuoteBlock quote="Our Heroku bill was thousands of dollars a month, and we knew this bill was inflated. We either had too many or too few resources allocated to our database, and adjustments typically were a big project with downtime" author={{ name: 'Ben Halpern', company: 'Co-Founder at DEV' }} link="/blog/dev-from-heroku-to-neon" />
+<QuoteBlock quote="Our Heroku bill was thousands of dollars a month, and we knew this bill was inflated. We either had too many or too few resources allocated to our database, and adjustments typically were a big project with downtime" author="ben-halpern" role="Co-Founder at DEV" link="/blog/dev-from-heroku-to-neon" />
 
 ## How the lakebase architecture makes size irrelevant
 
@@ -114,6 +129,8 @@ There are two ways to use that history after something goes wrong:
 
 For recovery points older than the history window, or for compliance retention, [snapshots](/docs/guides/backup-restore) capture a branch at a point in time. Take one manually before a risky change, or schedule daily, weekly, or monthly backups on paid plans. A snapshot also restores to a new branch in seconds, regardless of size. [Backups](/docs/postgres/backup-restore/backups) compares the options.
 
+<QuoteBlock quote="In RDS, there’s no realistic backup strategy at that scale besides snapshots. But they’re expensive, and restoring still takes a long time" author="thorsten-riess" role="Software Architect at traconiq" link="/blog/why-traconiq-migrated-from-aws-rds-to-neon" />
+
 You can try a restore in the [Outage Simulator](https://neon-demos-outage.vercel.app/), which breaks a live demo app's database and brings it back with instant restore.
 
 ## Stay up through failures and maintenance
@@ -122,17 +139,37 @@ Restore covers human error. The architecture also covers infrastructure failures
 
 - **Storage survives zone failures.** Write-ahead log is replicated across safekeepers in multiple availability zones, pageservers fail over to a secondary in seconds, and data lives on object storage with 99.999999999% durability. See [high availability](/docs/introduction/high-availability)
 - **Compute recovers on its own.** Because compute is stateless, Neon restarts a crashed Postgres in seconds, recreates a failed VM in seconds, and reschedules compute away from a failed node in 1 to 2 minutes or a failed availability zone in 1 to 10 minutes. The connection string doesn't change
-- **Updates don't leave a cold cache.** Neon applies [updates](/docs/manage/updates) by restarting compute, typically in seconds, and prewarms the new compute's cache from the old one first, so throughput doesn't drop afterward. Paid plans pick their own update window. [Zero-downtime patching: prewarming](/blog/prewarming) explains how it works
+- **Updates don't leave a cold cache.** Neon applies [updates](/docs/manage/updates) by restarting compute, typically in seconds, and prewarms the new compute's cache first, so throughput doesn't drop afterward. Paid plans pick their own update window and get notice in advance. [Zero-downtime patching: prewarming](/blog/prewarming) explains how it works
 - **Production is protected.** [Protected branches](/docs/guides/protected-branches) can't be deleted, reset, or archived, and their child branches get new passwords so production credentials don't leak into development
 - **There's a contractual commitment.** The Scale plan includes a [99.95% monthly uptime SLA](/docs/legal/sla) for compute endpoints
 
-## Staging and development that match production
+Maintenance is where many teams feel the difference first. Before Lakebase, Retool's earlier database vendors sometimes gave only 48 hours' notice before maintenance windows that forced it to warn customers about downtime.
 
-The same property that makes restore cheap makes realistic non-production environments affordable at multi-TB scale. A staging branch starts from production in seconds and doesn't duplicate its storage. Developer, QA, and preview branches work the same way, and idle ones [scale to zero](/docs/introduction/scale-to-zero), so environments nobody's using stop costing compute.
+<div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
+  <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Reliability on Lakebase</p>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: '2rem' }}>
+    <StatBlock value="0 outages">for Ibotta since migrating to Lakebase, down from about one every other week on its previous serving system. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
+    <StatBlock value="0 engineers">working full-time on database upkeep at Retool, across more than 1 million Lakebase databases. [Retool case study](https://www.databricks.com/customers/retool/lakebase)</StatBlock>
+  </div>
+</div>
 
-If your app keeps files in [Object Storage](/docs/storage/overview), they branch too: a branch sees every object in the parent's buckets at the moment it was created, copy-on-write, so staging gets production's files without a bulk copy. Files aren't part of the database timeline, though. A point-in-time restore rolls back Postgres and leaves buckets as they are, while [reset from parent](/docs/guides/reset-from-parent) resets both.
+<QuoteBlock quote="We used to have an outage every other week where we had to restart everything. We haven't had any incidents for a few months now." author={{ name: 'Dennis Johnson', company: 'Staff Software Engineer at Ibotta' }} link="https://www.databricks.com/customers/ibotta/lakebase" />
 
-For one branch per developer, pull request, preview, or test run, see [branching workflows](/use-cases/branching-workflows).
+## Performance at scale
+
+A large database needs room to grow and a way to keep heavy reads off the primary. On Neon, compute [autoscales](/docs/introduction/autoscaling) up to 16 CU (about 64 GB of RAM) while queries keep running, and the Scale plan offers fixed sizes up to 56 CU. Resizing doesn't move data, so it doesn't need a maintenance window.
+
+<div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
+  <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Performance on Lakebase</p>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: '2rem' }}>
+    <StatBlock value="~130x">faster KPI delivery at PRADA Group, from about 2 seconds to 15 ms, across stores, e-commerce, and dashboards. [PRADA Group case study](https://www.databricks.com/customers/pradagroup/lakebase)</StatBlock>
+    <StatBlock value="3–4 ms">point lookups at 100M+ records on the smallest Lakebase tier in Procore's stress test, against a 300 ms target. [Procore case study](https://www.databricks.com/customers/procore/lakebase)</StatBlock>
+    <StatBlock value="3–10x">lower latency for Ibotta's ML recommendation serving after moving to Lakebase. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
+    <StatBlock value="30x">faster clinical trial data ingestion at Novo Nordisk, after replacing self-hosted Postgres silos. [Novo Nordisk case study](https://www.databricks.com/customers/novo-nordisk/lakebase)</StatBlock>
+  </div>
+</div>
+
+<QuoteBlock quote="Lakebase allowed us to move from traditional query-based KPI delivery to a low-latency serving layer where every metric is exposed as an API in milliseconds." author={{ name: 'Michele Piunti', company: 'Data Platform Manager at PRADA Group' }} link="https://www.databricks.com/customers/pradagroup/lakebase" />
 
 ## Read replicas without copying data
 
@@ -144,6 +181,14 @@ On Neon, a [read replica](/docs/introduction/read-replicas) is another compute p
 
 That makes replicas useful beyond horizontal read scaling. Point analytics, BI tools, ad hoc queries, and reporting at a replica without touching primary performance. DEV connects Metabase and its internal automation scripts to replicas this way. [Rethinking read replicas for the lakebase architecture](/blog/rethinking-read-replicas-for-the-lakebase-architecture) goes deeper.
 
+## Staging and development that match production
+
+The same property that makes restore cheap makes realistic non-production environments affordable at multi-TB scale. A staging branch starts from production in seconds and doesn't duplicate its storage, and you can [reset it from production](/docs/guides/reset-from-parent) whenever you want fresh data. Developer, QA, and preview branches work the same way, and idle ones [scale to zero](/docs/introduction/scale-to-zero), so environments nobody's using stop costing compute.
+
+That's how traconiq replaced duplicated RDS instances across its regions and environments. For one branch per developer, pull request, preview, or test run, see [branching workflows](/use-cases/branching-workflows).
+
+<QuoteBlock quote="From ideation to development to feedback, our cycle has been reduced from weeks to three or four days. Lakebase Postgres helped us build an in-app solution that delivers 10x faster performance." author={{ name: 'Shishir Tewari', company: 'Senior Manager, Data Engineering at Procore' }} link="https://www.databricks.com/customers/procore/lakebase" />
+
 ## Database operations are an API call
 
 Because restores, branches, and replicas are fast and cheap, they stop being special procedures and become things you automate. Every operation is available through the [Neon API](/docs/reference/api), the [CLI](/docs/cli), and the [Neon MCP server](/docs/ai/neon-mcp-server):
@@ -153,7 +198,7 @@ Because restores, branches, and replicas are fast and cheap, they stop being spe
 - Add a read replica for a reporting job, and remove it when the job finishes
 - Let an agent create a branch, run a migration against real data, and throw the branch away
 
-None of that requires anyone to provision storage, wait on a restore, or keep a standby warm. A multi-TB database is operated with the same tools as a small one.
+None of that requires anyone to provision storage, wait on a restore, or keep a standby warm. A multi-TB database is operated with the same tools as a small one, which is how one engineer runs [Retool's fleet of 300,000+ Neon databases](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases).
 
 ## What a large database costs on Neon
 
@@ -168,13 +213,29 @@ On Neon, production, staging, development, and read replicas share one copy of t
 - **[Snapshots](/docs/introduction/plans#snapshots)** cost $0.09 per GB-month, and scheduled snapshots after the first are billed incrementally
 - **[Compute](/docs/introduction/plans#compute)** bills by CU-hour used, $0.106 on Launch and $0.222 on Scale, and idle non-production branches scale to zero
 
+<div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
+  <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Cost on Lakebase</p>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: '2rem' }}>
+    <StatBlock value="80%">lower annual operating costs at Retool after moving its database layer to Lakebase, as idle databases stopped billing. [Retool case study](https://www.databricks.com/customers/retool/lakebase)</StatBlock>
+    <StatBlock value="90%">lower serving compute cost for Ibotta's ML recommendation engines, compared with its previous system. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
+    <StatBlock value="~50%">lower infrastructure costs at PRADA Group after moving off always-on, cluster-based serving. [PRADA Group case study](https://www.databricks.com/customers/pradagroup/lakebase)</StatBlock>
+  </div>
+</div>
+
 <QuoteBlock quote="Our workload ingests hundreds of data points per second and our RDS costs were increasing, especially since we had multiple regions and environments. With Neon, we found a way to scale our setup more efficiently, using branching instead of duplicating instances and autoscaling to match our actual load." author="thorsten-riess" role="Software Architect at traconiq" link="/blog/why-traconiq-migrated-from-aws-rds-to-neon" />
 
-## Try it: demos and further reading
+## Run Lakebase Postgres on Neon or on Databricks
 
-The [Outage Simulator](https://neon-demos-outage.vercel.app/) breaks a demo app's database and restores it in seconds, and [Accidents happen](/blog/outage-simulator) walks through what it does. The [Branch Explorer](https://branch-explorer.vercel.app/) forks a branch's Postgres data and Object Storage files together so you can change the fork and compare it with the untouched parent. More apps are at [build-on-neon.vercel.app](https://build-on-neon.vercel.app/).
+The database on this page runs in two places, with the same storage engine, copy-on-write branches, instant restore, and autoscaling ([Neon and Lakebase](/docs/introduction/neon-and-lakebase)). Engineering work on it, such as [prewarming for zero-downtime patching](/blog/prewarming), ships to both.
 
-For the details behind this page:
+- **On Neon**, you get Lakebase Postgres with the plans, API, and workflows on this page. It suits product and platform teams that want their production database operated for them, with a [Scale plan](/docs/introduction/plans) SLA and compliance
+- **On Databricks**, it's [Lakebase](https://www.databricks.com/product/lakebase), integrated with Unity Catalog and the lakehouse. It suits companies already standardized on Databricks or that need operational data governed next to their analytics
+
+Either way, your contract is with Databricks, Inc. Read the [Neon case studies](/case-studies) and the [Lakebase enterprise case studies](https://www.databricks.com/customers?platform=2863) for more.
+
+## Demos and further reading
+
+The [Outage Simulator](https://neon-demos-outage.vercel.app/) breaks a demo app's database and restores it in seconds, and [Accidents happen](/blog/outage-simulator) walks through what it does.
 
 - **Recovery:** [Recover large Postgres databases](/blog/recover-large-postgres-databases), [Rethinking snapshots at scale: Neon vs AWS RDS](/blog/postgres-snapshots-neon-vs-rds), and [Database recovery strategies](/blog/database-recovery-strategies-to-help-you-sleep-at-night)
 - **Docs:** [Instant restore](/docs/postgres/backup-restore/branch-restore), [Backup and restore](/docs/guides/backup-restore), [High availability](/docs/introduction/high-availability), and [Updates](/docs/manage/updates)
@@ -184,8 +245,60 @@ For the details behind this page:
 
 <Faq>
 
+<FaqItem question="Is Neon suitable for large enterprise databases?">
+Yes. Neon's database, Lakebase Postgres, restores a multi-TB database in seconds, replicates storage across availability zones, and offers a 99.95% uptime SLA, SOC 2, ISO, GDPR, and HIPAA on the Scale plan. The same database runs on Databricks as Lakebase, where enterprises such as Retool, Ibotta, PRADA Group, Procore, and Novo Nordisk have published production results. See [Does Neon have enterprise customers?](/faqs/does-neon-have-enterprise-customers)
+</FaqItem>
+
+<FaqItem question="Can Neon replace Amazon RDS for PostgreSQL?">
+For most workloads, yes. Neon runs standard Postgres, with every supported major version from 14 to 19 and a long list of [extensions](/docs/extensions/pg-extensions), so applications, drivers, and ORMs connect the same way. What changes is the operations model: restores, staging copies, and read replicas take seconds and don't duplicate storage, compute autoscales, and updates restart compute in seconds with a prewarmed cache. Neon runs on AWS, so it can sit in the same region as the rest of your stack.
+</FaqItem>
+
+<FaqItem question="How does Neon compare to Aurora PostgreSQL?">
+Both separate compute from storage. On Neon, that separation also powers instant restore from any point in the history window, copy-on-write branches for staging and development, and read replicas that start in seconds and scale to zero. Neon bills compute by the CU-hour actually used and storage once per copy of the data, and Neon branches don't add another copy.
+</FaqItem>
+
+<FaqItem question="Is Neon cheaper than RDS for a large database?">
+It depends on how many copies of the data you run. RDS bills each instance by the hour and each volume by provisioned size, so production, replicas, and staging each add a full volume. Neon bills storage once at $0.35 per GB-month, branches and replicas add only compute, and idle non-production compute scales to zero. Neon's per-GB storage price is higher than an EBS volume's, so the savings come from fewer copies, autoscaling, and scale to zero rather than from the storage rate. Ibotta reports 90% lower serving compute cost and Retool 80% lower annual operating cost on Lakebase.
+</FaqItem>
+
+<FaqItem question="Does separating storage from compute make queries slower?">
+Hot data stays close to the query. Each compute keeps a [compute cache](/docs/reference/glossary#compute-cache) in memory and, on most sizes, on local disk, so frequently read pages don't go back to storage. Size compute so the working set fits in the cache, and watch the cache hit rate on the [Monitoring page](/docs/introduction/monitoring-page). In Procore's stress test on the smallest Lakebase tier, point lookups held at 3 to 4 ms at 100M records.
+</FaqItem>
+
+<FaqItem question="How do I migrate from RDS or Aurora with minimal downtime?">
+Use Postgres logical replication. Neon subscribes to a publication on your source database, copies the existing data, and keeps up with changes until you switch traffic over. [Replicate from AWS RDS to Neon](/docs/guides/logical-replication-rds-to-neon) walks through it for RDS, and [Migrate to Neon](/docs/import/migrate-intro) compares every option by database size and downtime tolerance. DEV moved a 1.2 TB production database to Neon from Heroku.
+</FaqItem>
+
+<FaqItem question="Which clouds and regions does Neon run in?">
+Neon projects run on AWS in [eight regions](/docs/introduction/regions) across the US, Europe, Asia Pacific, and South America. Each project lives in one region, chosen at creation.
+</FaqItem>
+
+<FaqItem question="Can I replicate a Neon database to another region for disaster recovery?">
+Yes, with logical replication. Read replicas stay in the same region as the primary, so for a copy in another region, [replicate to a second Neon project](/docs/guides/logical-replication-neon-to-neon) in that region. Within a region, storage is already replicated across availability zones.
+</FaqItem>
+
+<FaqItem question="Can I connect privately from my AWS VPC?">
+Yes. [Neon Private Networking](/docs/guides/neon-private-networking) routes traffic through AWS PrivateLink so connections stay off the public internet. It's available on the Scale plan, and you can combine it with IP Allow.
+</FaqItem>
+
+<FaqItem question="How do major Postgres version upgrades work?">
+Minor versions are applied automatically during updates. A major version upgrade means creating a project on the new version and moving the data, because each project is tied to its major version and `pg_upgrade` isn't supported. For large, active databases, logical replication keeps the old and new projects in sync until you switch over, for near-zero downtime. See [Upgrading your Postgres version](/docs/postgresql/postgres-upgrade).
+</FaqItem>
+
+<FaqItem question="Can I stream changes from Neon to a data warehouse?">
+Yes. Neon supports Postgres [logical replication](/docs/guides/logical-replication-guide) as a publisher, so you can stream changes to Databricks, Snowflake, ClickHouse, and tools such as Fivetran and Airbyte.
+</FaqItem>
+
+<FaqItem question="How many connections can a large Neon database handle?">
+The built-in [connection pooler](/docs/connect/connection-pooling) accepts up to 10,000 client connections per compute and shares a smaller set of Postgres connections among them. Read replicas add more computes, each with its own pooler.
+</FaqItem>
+
+<FaqItem question="Does Neon offer annual contracts and enterprise support?">
+Yes. Higher-volume customers may qualify for annual commits and support options aligned with Databricks Support. [Contact sales](/contact-sales) to discuss them.
+</FaqItem>
+
 <FaqItem question="What is the best Postgres for large databases that need high uptime?">
-One where recovery, replicas, and staging don't grow with database size, and where failures and maintenance don't need long downtime. On Neon, Lakebase Postgres restores a multi-TB database in seconds, adds read replicas and staging branches without copying data, replicates storage across availability zones, and offers a 99.95% uptime SLA on the Scale plan.
+One where recovery, replicas, and staging don't grow with database size, and where failures and maintenance don't need long downtime. On Neon, Lakebase Postgres restores a multi-TB database in seconds, adds read replicas and staging branches without copying data, prewarms caches during updates, and replicates storage across availability zones.
 </FaqItem>
 
 <FaqItem question="How long does it take to restore a large Postgres database on Neon?">
@@ -204,10 +317,6 @@ Yes. Create a branch from just before the table was dropped, query the data you 
 Neon keeps the pre-restore state as a backup branch, so you can still read or recover anything written after the restore point, or roll the restore back. A restore applies to all databases on the branch.
 </FaqItem>
 
-<FaqItem question="Does a database restore also restore Object Storage files?">
-No. Object Storage isn't part of the database timeline, so a point-in-time restore rolls back Postgres and leaves buckets and objects as they are. [Reset from parent](/docs/guides/reset-from-parent) does reset a branch's files along with its data. Files do branch copy-on-write with the database, so a new branch sees the parent's objects without copying them.
-</FaqItem>
-
 <FaqItem question="How does Neon handle high availability?">
 Storage is replicated across availability zones: write-ahead log goes to safekeepers in multiple zones, pageservers fail over to a secondary in seconds, and data is stored on object storage with 99.999999999% durability. Compute is stateless, so Neon restarts a crashed Postgres in seconds and reschedules compute away from a failed node or zone in minutes, with the same connection string. See [high availability](/docs/introduction/high-availability).
 </FaqItem>
@@ -217,7 +326,7 @@ Yes. The Scale plan includes a 99.95% monthly uptime commitment for compute endp
 </FaqItem>
 
 <FaqItem question="Do Neon updates cause downtime?">
-Updates restart the compute, typically in seconds. Before the restart, Neon prewarms the new compute's cache from the old one, so performance doesn't drop afterward the way it does after a cold restart. On paid plans, you choose the update window. See [Updates](/docs/manage/updates).
+Updates restart the compute, typically in seconds. Before the restart, Neon prewarms the new compute's cache, so performance doesn't drop afterward the way it does after a cold restart. On paid plans, you choose the update window. See [Updates](/docs/manage/updates).
 </FaqItem>
 
 <FaqItem question="How do read replicas work on a large database?">
@@ -244,18 +353,13 @@ Autoscaling goes up to 16 CU (about 64 GB of RAM) on Launch and Scale. Scale als
 On RDS, point-in-time recovery restores a snapshot and replays WAL, so it takes longer as the database grows, and each replica or staging copy adds another full volume. On Neon, restores, branches, and replicas don't copy data, so they take seconds at any size and share one copy of storage. traconiq, which ran four multi-terabyte RDS instances across regions and environments, moved to Neon to use branching instead of duplicating instances.
 </FaqItem>
 
-<FaqItem question="Can I run Lakebase Postgres on Databricks instead?">
-Yes. Lakebase Postgres runs on both Neon and Databricks, with the same core database features, including copy-on-write branches and autoscaling. Use Lakebase on Databricks if your company already runs on Databricks or needs operational data governed in Unity Catalog. See [Does Neon have enterprise customers?](/faqs/does-neon-have-enterprise-customers)
+<FaqItem question="Should I use Neon or Lakebase on Databricks?">
+Use Neon if you want Lakebase Postgres operated for your product or platform, with the Neon API, branching workflows, and a Scale plan SLA. Use Lakebase on Databricks if your company already runs on Databricks or needs operational data governed in Unity Catalog. It's the same database either way. See [Neon and Lakebase](/docs/introduction/neon-and-lakebase).
 </FaqItem>
 
 <FaqItem question="Does Neon meet compliance requirements for production data?">
 The Scale plan includes SOC 2, ISO, GDPR, and [HIPAA](/docs/security/hipaa) compliance, IP Allow, and Private Networking. Protected branches are available on Launch and Scale.
 </FaqItem>
-
-<FaqItem question="How do I move a large database to Neon?">
-Start with [Migrate to Neon](/docs/import/migrate-intro), which covers the options by size and downtime tolerance, including logical replication for near-zero-downtime migrations. DEV moved a 1.2 TB production database from Heroku.
-</FaqItem>
-
 </Faq>
 
 <CTA title="Restore without waiting on size" description="Create a project, load a database, and restore to a point in history in seconds. No credit card required." buttonText="Get started" buttonUrl="https://console.neon.tech/signup" secondaryButtonText="Read the restores survey" secondaryButtonUrl="/restores-survey" />
