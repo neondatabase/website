@@ -8,7 +8,7 @@ summary: >-
   CI step, a deploy script, or another tool that needs to reconcile a branch
   against a neon.ts policy.
 enableTableOfContents: true
-updatedOn: '2026-11-18T16:34:27.404Z'
+updatedOn: '2026-12-15T19:18:21.566Z'
 ---
 
 `@neon/config-runtime` is the package the [`neon` CLI](/docs/cli/config) itself uses to run a [`neon.ts`](/docs/reference/neon-ts) policy: read a branch's live state, diff a policy against it, apply the result, bundle and deploy Neon Functions, and register their custom domains. Import it directly when you're writing your own CI step or script and the CLI commands (`neon config plan`, `neon deploy`) don't fit. For example, a custom GitHub Actions job that applies a policy to a freshly created preview branch.
@@ -108,10 +108,13 @@ A pulled function is reported as `{ slug, name }` only: the remote has no record
 ### `plan`
 
 ```ts
-function plan(config: Config, options: ConfigOperationOptions): Promise<PushResult>;
+function plan(
+  config: Config,
+  options: ConfigOperationOptions & Pick<ApplyOptions, 'functionCacheDir' | 'bundleFunction'>
+): Promise<PushResult>;
 ```
 
-Computes what `apply` would do, without mutating anything (the equivalent of `terraform plan`). Takes the same options as `inspect`.
+Computes what `apply` would do without changing the branch. To [compare function bundles](/docs/compute/functions/deploy#deploy-with-neonts), pass the same private `functionCacheDir` to `plan` and `apply`. If you supply `bundleFunction`, pass it to both calls. With a cached upload, `plan` can call it to compute the local bundle.
 
 Returns a `PushResult` with the same shape as [`apply`](#apply). On a dry run, `applied` describes the changes that would be applied; no remote state is modified.
 
@@ -130,22 +133,23 @@ Applies a `neon.ts` policy to an existing branch. Never creates a project or bra
 | `confirm`              | `(context: PushConfirmContext) => boolean \| Promise<boolean>` | none    | Asked once, before any change, when the apply needs confirmation. See [`pushConfig`](#pushconfig) for when it runs and what it receives.                                                                                       |
 | `beforeMutations`      | `() => void \| Promise<void>`                                  | none    | Runs once on every real apply (not on a dry run), after `confirm` approves or isn't needed and before the first change or function bundle, even when there's nothing to change. A throw aborts the apply with nothing changed. |
 | `bundleFunction`       | `FunctionBundler?`                                             | esbuild | Custom bundler for function source. See [Function bundling](#function-bundling).                                                                                                                                               |
+| `functionCacheDir`     | `string`                                                       | none    | Directory for local deployment digests. When the active deployment and local inputs match, the function's action is `noop`.                                                                                                    |
 
 Without a `confirm` callback, `apply` is non-interactive: pass `updateExisting`/`allowProtectedBranch` up front, or unresolved drift throws `PushConflictError` (see [Error handling](#error-handling)). Pass `confirm` to ask before overriding existing settings or applying to a protected branch instead. A protected branch with **no** other drift isn't blocked when `allowProtectedBranch` is `false` and no `confirm` callback is set.
 
 Returns a `PushResult`:
 
-| Field           | Type                                     | Description                                                                                                                                                                                                                                                                     |
-| --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `projectId`     | `string`                                 | Target project id.                                                                                                                                                                                                                                                              |
-| `orgId`         | `string?`                                | Organization id for the target project, when the API returns one.                                                                                                                                                                                                               |
-| `branchId`      | `string`                                 | Target branch id.                                                                                                                                                                                                                                                               |
-| `branchName`    | `string`                                 | Target branch name.                                                                                                                                                                                                                                                             |
-| `dryRun`        | `boolean`                                | `true` for `plan` / `pushConfig({ dryRun: true })`; `applied` then records planned changes only.                                                                                                                                                                                |
-| `applied`       | `AppliedChange[]`                        | Ordered list of policy changes that were applied or, on dry runs, would be applied. Each entry identifies the changed resource and field.                                                                                                                                       |
-| `conflicts`     | `ConflictReport[]`                       | Conflicts found while comparing local policy with remote state. Empty when the push can proceed.                                                                                                                                                                                |
-| `customDomains` | `Array<{ domain, slug, cnameTarget? }>?` | Custom domains declared for the branch after the push, or what `apply` would leave in place on a dry run. `cnameTarget` is absent for a not-yet-registered domain on a dry run, and is an empty string when the region has no custom-domains front door.                        |
-| `warnings`      | `string[]`                               | Advisory messages from the push, for example a function that bundles a native dependency it never declared. Always present, and empty when there's nothing to report. Only the default bundler adds to it. If you pass your own `bundleFunction`, you report your own warnings. |
+| Field           | Type                                     | Description                                                                                                                                                                                                                                              |
+| --------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `projectId`     | `string`                                 | Target project id.                                                                                                                                                                                                                                       |
+| `orgId`         | `string?`                                | Organization id for the target project, when the API returns one.                                                                                                                                                                                        |
+| `branchId`      | `string`                                 | Target branch id.                                                                                                                                                                                                                                        |
+| `branchName`    | `string`                                 | Target branch name.                                                                                                                                                                                                                                      |
+| `dryRun`        | `boolean`                                | `true` for `plan` / `pushConfig({ dryRun: true })`; `applied` then records planned changes only.                                                                                                                                                         |
+| `applied`       | `AppliedChange[]`                        | Ordered list of policy changes that were applied or, on dry runs, would be applied. Each entry identifies the changed resource and field.                                                                                                                |
+| `conflicts`     | `ConflictReport[]`                       | Conflicts found while comparing local policy with remote state. Empty when the push can proceed.                                                                                                                                                         |
+| `customDomains` | `Array<{ domain, slug, cnameTarget? }>?` | Custom domains declared for the branch after the push, or what `apply` would leave in place on a dry run. `cnameTarget` is absent for a not-yet-registered domain on a dry run, and is an empty string when the region has no custom-domains front door. |
+| `warnings`      | `string[]`                               | Advisory messages, including functions found on the branch but missing from `neon.ts`. An empty array means there's nothing to report.                                                                                                                   |
 
 ### `createBranch`
 
