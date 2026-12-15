@@ -2,6 +2,7 @@
 import { notFound } from 'next/navigation';
 
 import Aside from 'components/pages/doc/aside';
+import IllustratedHero from 'components/pages/template/illustrated-hero';
 import Post from 'components/pages/template/post';
 import Container from 'components/shared/container';
 import Layout from 'components/shared/layout';
@@ -46,6 +47,9 @@ const TemplatePage = ({ params }) => {
   return (
     <Layout isHeaderSticky>
       <div className="flex flex-1 flex-col safe-paddings dark:bg-black-pure dark:text-white lg:block">
+        {data.hero && (
+          <IllustratedHero title={data.title} subtitle={data.subtitle} hero={data.hero} />
+        )}
         <Container
           className="grid w-full flex-1 grid-cols-12 gap-x-8 pt-[88px] pb-[116px] 2xl:gap-x-7 xl:pt-[62px] xl:pb-24 lg:block lg:gap-x-5 lg:pt-12 lg:pb-20 md:pb-[72px]"
           size="1600"

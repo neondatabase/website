@@ -1,6 +1,12 @@
 ---
 title: 'The Backend for AI Agent Platforms and App Builders'
 subtitle: Give each generated app its own Postgres database in about a second. Add auth, files, functions, and model access through the Neon API.
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/ai-agents.svg
+  alt: A coding agent creates a calendar app, a storefront, and a dashboard, each with its own backend
+  buttonText: Explore the Agent Plan
+  buttonUrl: '/programs/agents'
 summary: >-
   AI agent platforms and app builders can provision a Neon project per
   generated app in about a second through the Neon API. Use branches for
@@ -13,7 +19,7 @@ seo:
     Provision Postgres per generated app in about a second via the Neon
     API. Add auth, files, functions, and model access. Branch for previews
     and test changes.
-updatedOn: '2026-12-15T14:50:59.701Z'
+updatedOn: '2026-12-15T15:49:06.001Z'
 image: '/images/social-previews/use-cases/ai-agents.jpg'
 ---
 

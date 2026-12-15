@@ -1,6 +1,12 @@
 ---
 title: 'Embedded Postgres and Backends for Platforms'
 subtitle: Give every user, workspace, or generated app its own Postgres database, or a full backend, through the Neon API
+hero:
+  label: Platforms
+  image: /images/pages/use-cases/platforms.svg
+  alt: Three tenants with separate Postgres databases in a larger fleet
+  buttonText: Get started
+  buttonUrl: '/docs/guides/platform-integration-overview'
 summary: >-
   Embedded Postgres gives each user or workspace an isolated database
   inside your product. Use the Neon API for projects you manage, a claim
@@ -14,11 +20,9 @@ seo:
     Embed Postgres in your product with one database per user. Compare API
     provisioning, claimable projects, and OAuth, and set per-tenant quotas
     on Neon.
-updatedOn: '2026-12-15T14:50:59.701Z'
+updatedOn: '2026-12-15T15:16:36.142Z'
 image: '/images/social-previews/platforms.jpg'
 ---
-
-![Databases deployed across a fleet, with active databases lit up in green and idle ones dimmed as they scale to zero](/images/pages/platforms/databases-deployed.svg 'square priority')
 
 Embedded Postgres lets you offer a database inside your product, under your brand and pricing. Create a [Neon project](/docs/manage/projects) per user or workspace through the [Neon API](/docs/reference/api). Each tenant gets an isolated [Lakebase Postgres](/lakebase) database and connection string. You set quotas and meter usage without running the database fleet.
 

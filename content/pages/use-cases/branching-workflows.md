@@ -1,6 +1,12 @@
 ---
 title: 'Branching Workflows for Your Whole Backend'
 subtitle: Give every developer, pull request, preview, test run, and coding agent its own copy of production, without copying data
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/branching-workflows.svg
+  alt: A pull request preview and CI tests run on separate branches while production continues on main
+  buttonText: Get started
+  buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
   A Neon branch gives each pull request, preview, CI run, or coding agent
   an isolated copy of a Postgres database in seconds without duplicating
@@ -14,11 +20,9 @@ seo:
     Give each pull request, preview, or CI run an isolated Postgres branch
     in seconds. Files, auth, and functions branch with it without copying
     the data.
-updatedOn: '2026-12-15T14:50:59.701Z'
+updatedOn: '2026-12-15T15:16:36.142Z'
 image: '/images/social-previews/use-cases/branching-workflows.jpg'
 ---
-
-![Timeline showing preview, test, and dev branches created from a production branch and deleted when work finishes](/use-cases/branching-workflows/branch-timeline.jpg 'priority')
 
 A [Neon branch](/docs/introduction/branching) gives a developer, pull request, preview, CI run, or coding agent an isolated copy of your backend. It starts with a copy-on-write clone of [Lakebase Postgres](/lakebase), ready in seconds whether the database holds 1 GB or several TB.
 

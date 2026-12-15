@@ -1,6 +1,12 @@
 ---
 title: 'Always-On Postgres for Large Databases'
 subtitle: Restore a multi-TB database in seconds, isolate analytics from production writes, and refresh staging without copying terabytes of data
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/large-databases.svg
+  alt: A restore point selected in the history of a multi-terabyte Postgres database
+  buttonText: Get started
+  buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
   Lakebase Postgres on Neon restores multi-TB databases in seconds using
   versioned storage. Read replicas share that storage, and staging branches
@@ -13,11 +19,9 @@ seo:
   description: >-
     Run multi-TB Postgres on Neon with instant restore, multi-AZ storage,
     and read replicas that share data. Compare costs and recovery with RDS.
-updatedOn: '2026-12-15T14:50:59.701Z'
+updatedOn: '2026-12-15T15:16:36.142Z'
 image: '/images/social-previews/use-cases/large-databases.jpg'
 ---
-
-![A production branch diverging after a failure, with a restored production branch created from the healthy point in history](/use-cases/large-databases/restore-branch-diagram.svg 'square priority')
 
 When a migration goes wrong on a multi-terabyte production database, you need to recover without waiting for terabytes to copy. [Lakebase Postgres](/lakebase) on Neon separates compute from versioned storage. You can [restore Postgres in seconds](/docs/postgres/backup-restore/branch-restore), create a [staging branch](/docs/introduction/branching), or add a [read replica](/docs/introduction/read-replicas) for analytics without duplicating the database.
 
