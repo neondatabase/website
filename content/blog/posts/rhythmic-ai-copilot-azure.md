@@ -87,7 +87,7 @@ But when it came to choosing a database, Rhythmic doubled down on Neon. **Neon o
 - **Developer-first.** Neon offered a modern dev experience that fit naturally into their stack.
 - **No infrastructure babysitting**. Neon handled the operational complexity behind the scenes, liberating precious engineering time. As Chris put it: _“Databases should be like plumbing: you want good plumbing, but you don’t really want to care how it works.”_
 - **Enterprise-ready foundation**. Via Neon’s [tight integration into Azure](https://learn.microsoft.com/en-us/azure/partner-solutions/neon/overview), Rhythmic gets unified billing, Microsoft SSO support, and compatibility with Bicep, Terraform, and other tools their enterprise customers expect.
-- **Built to scale with privacy in mind**. Neon’s architecture opens the door to scale with [per-tenant isolation through project-level provisioning](https://neon.com/use-cases/database-per-tenant), setting the stage for Rhythmic’s future plans to offer dedicated environments for each customer.
+- **Built to scale with privacy in mind**. Neon’s architecture opens the door to scale with [per-tenant isolation through project-level provisioning](https://neon.com/platforms), setting the stage for Rhythmic’s future plans to offer dedicated environments for each customer.
 
 ## Making it Easy With the Neon Azure Native Integration
 

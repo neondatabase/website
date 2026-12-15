@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-01T22:52:39.079Z'
+updatedOn: '2026-12-11T23:10:39.143Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -420,16 +420,20 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 </Tabs>
 
 <Admonition type="note">
-Resetting a password in the Neon Console resets the password to a generated value. To set your own password value, you can reset the password using the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or an SQL client like [psql](/docs/connect/query-with-psql-editor) with the following syntax:
+Resetting a password in the Neon Console resets the password to a generated value. To set your own password value, reset the password from a client such as [psql](/docs/connect/query-with-psql-editor) with the following syntax:
 
 ```sql
 ALTER ROLE role_name WITH PASSWORD 'new_password';
 ```
 
-For password requirements, see [Manage roles with SQL](/docs/manage/roles#manage-roles-with-sql).
+For password requirements, see [Manage roles with SQL](/docs/manage/roles#manage-roles-with-sql). A password set in SQL is saved in your statement history. To avoid that, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
 </Admonition>
 
-A password reset takes effect immediately. The old password stops working on the next connection, so copy the new connection string from the **Connect** modal and update it wherever it is stored (deployment environment variables, secret managers, and `.env` files). Resets are branch-scoped, so reset the role on each branch where it is used.
+A password reset takes effect immediately: the old password stops working on the next connection, so copy the new connection string from the **Connect** modal and update it wherever it is stored (deployment environment variables, secret managers, and `.env` files). Resets are branch-scoped, so reset the role on each branch where it is used.
+
+A reset from the Console, CLI, or API changes only the password. The role keeps its other attributes (`NOLOGIN`, `VALID UNTIL`, `CONNECTION LIMIT`), memberships, and grants.
+
+Existing open sessions, including already-authenticated pooled connections through PgBouncer, remain connected until they close or the compute restarts or suspends. To disconnect existing direct and pooled connections immediately and require every client to re-authenticate with the new password, [restart the compute](/docs/manage/computes#restart-a-compute).
 
 Resetting a password is also how you rotate the credential behind a connection string. To rotate after a leak or as routine security practice, see [Rotate credentials](/docs/security/security-overview#rotate-credentials).
 
@@ -447,9 +451,7 @@ Set a first password with SQL, then reset it from the Console, CLI, or API:
 ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
 ```
 
-Setting or resetting a password doesn't change the role's other attributes. A `NOLOGIN` role stays `NOLOGIN`, and its memberships and grants stay as they were.
-
-The [Query performance](/docs/introduction/monitor-query-performance) view is built on `pg_stat_statements`, which records the text of `ALTER ROLE ... PASSWORD`, including the password you typed. A reset from the Console, CLI, or API applies the new password as a SCRAM verifier, so the plaintext password never appears there. To keep the password a role actually uses out of the statement history, set a temporary password with SQL, then reset it from the Console, CLI, or API. The [SQL Editor](/docs/get-started/query-with-neon-sql-editor) also keeps the statements you run in its query history, so run `ALTER ROLE ... PASSWORD` from a client such as [psql](/docs/connect/query-with-psql-editor).
+A password set in SQL is saved in `pg_stat_statements` and in the SQL Editor's query history. To keep a role's real password out of both, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
 
 ## Manage roles with SQL
 
@@ -496,6 +498,31 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA <schema> GRANT SELECT ON TABLES TO readonly_u
 ```
 
 `ALTER DEFAULT PRIVILEGES` applies to tables created later by the role that runs it. For read-write and developer roles, and for using group roles to manage many users, see [Manage database access](/docs/manage/database-access).
+
+### Create a restricted role without exposing its password
+
+When you set a password in SQL, the full statement, password included, is saved in `pg_stat_statements` (which the [Query performance](/docs/introduction/monitor-query-performance) view reads). To keep a role's real password out of SQL, create the role with a throwaway password, then have Neon generate the real one:
+
+1. In [psql](/docs/connect/query-with-psql-editor), create the role with `NOLOGIN` so no one can sign in with the throwaway password, and grant only what the role needs. Don't use the [SQL Editor](/docs/get-started/query-with-neon-sql-editor) for this step, because it keeps the statement in its query history. The throwaway password still has to meet Neon's [password requirements](#manage-roles-with-sql).
+
+   ```sql
+   CREATE ROLE app_user NOLOGIN PASSWORD '<temporary_password>';
+   GRANT CONNECT ON DATABASE <database> TO app_user;
+   GRANT USAGE ON SCHEMA <schema> TO app_user;
+   GRANT SELECT ON ALL TABLES IN SCHEMA <schema> TO app_user;
+   ```
+
+2. [Reset the role's password](#reset-a-password) from the Console, CLI, or API. Neon generates a new password, and the plaintext never appears in SQL. The role keeps `NOLOGIN` and its grants.
+
+   ```bash
+   neon roles reset-password app_user
+   ```
+
+3. Let the role log in:
+
+   ```sql
+   ALTER ROLE app_user LOGIN;
+   ```
 
 ## Creating NOLOGIN roles
 
