@@ -1,0 +1,73 @@
+<svg viewBox="0 40 880 222" width="880" height="222" xmlns="http://www.w3.org/2000/svg" data-name="resend-ai-support-inbox-answer" role="img" aria-label="The thread from Postgres, with received emails as user messages and replies as assistant messages, plus the INSTRUCTIONS with your product facts, goes to gpt-5-mini through Neon AI Gateway, which returns a plain-text answer. No model API key is needed.">
+<defs><marker id="resend-ai-support-inbox-answer-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-ai-support-inbox-answer-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="resend-ai-support-inbox-answer"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="resend-ai-support-inbox-answer"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="resend-ai-support-inbox-answer"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="resend-ai-support-inbox-answer"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="resend-ai-support-inbox-answer"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="resend-ai-support-inbox-answer"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="resend-ai-support-inbox-answer"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-answer"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-answer"] .code, svg[data-name="resend-ai-support-inbox-answer"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-answer"] .green { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-answer"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="resend-ai-support-inbox-answer"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="resend-ai-support-inbox-answer"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-answer"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="resend-ai-support-inbox-answer"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="resend-ai-support-inbox-answer"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="resend-ai-support-inbox-answer"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="resend-ai-support-inbox-answer"] .code.ok { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-answer"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-answer"] .pill.ok { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-answer"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="resend-ai-support-inbox-answer"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="resend-ai-support-inbox-answer"] .mark.ok { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-answer"] .mark.no { stroke: var(--no); }
+  svg[data-name="resend-ai-support-inbox-answer"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="resend-ai-support-inbox-answer"] .ln.green { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-answer"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="resend-ai-support-inbox-answer"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="resend-ai-support-inbox-answer"] .tick { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-answer"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-answer"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-answer"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="resend-ai-support-inbox-answer"] .tick.off { fill: var(--line); }
+</style>
+  <g transform="translate(24,60) scale(1.1250)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="50" y="74" class="label" text-anchor="start">Thread from Postgres</text>
+  <rect x="24" y="92" width="290" height="28" rx="6" class="chip "/>
+  <text x="35" y="110.5" class="code" text-anchor="start">user: Which plan fits a team of 8?</text>
+  <rect x="24" y="128" width="290" height="28" rx="6" class="chip "/>
+  <text x="35" y="146.5" class="code" text-anchor="start">assistant: The Team plan fits…</text>
+  <rect x="24" y="164" width="290" height="28" rx="6" class="chip "/>
+  <text x="35" y="182.5" class="code" text-anchor="start">user: And if we grow to 12?</text>
+  <rect x="24" y="214" width="290" height="28" rx="6" class="chip ok"/>
+  <text x="35" y="232.5" class="code ok" text-anchor="start">INSTRUCTIONS: plans, prices, limits</text>
+  <path d="M314,150 L396,150" class="ln green" marker-end="url(#resend-ai-support-inbox-answer-g)"/>
+  <rect x="400" y="104" width="230" height="92" rx="10" class="box"/>
+  <g transform="translate(416,118.0) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/>
+<path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="450" y="134.0" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="450" y="154.0" class="code" text-anchor="start">gpt-5-mini</text>
+  <text x="450" y="173.0" class="code" text-anchor="start">no model API key</text>
+  <path d="M630,150 L712,150" class="ln green" marker-end="url(#resend-ai-support-inbox-answer-g)"/>
+  <rect x="716" y="104" width="140" height="92" rx="10" class="box"/>
+  <g transform="translate(732,127.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g>
+  <text x="766" y="143.5" class="label" text-anchor="start">Answer</text>
+  <text x="766" y="163.5" class="code" text-anchor="start">plain text</text>
+</svg>

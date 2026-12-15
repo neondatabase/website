@@ -36,7 +36,7 @@ Factories are apps themselves and need their own runtime, so we released a [soft
 
 A big part of engineering has always been designing the manufacturing process. A car company puts a lot of work into its production line: which parts come in, what each station does and where someone checks the work. Once the line runs, it builds the same car over and over again.
 
-Software has reached that level now. Coding a feature isn't the bottleneck anymore, so more of my time goes into the processes around it: what comes in, what should happen to it and what comes out. A factory is great at the work you'd otherwise do by hand every day, like triaging feedback, fixing Sentry errors and reviewing every pull request. Creative feature work is a different story. It needs quick feedback cycles between you and the agent, so if you want R&D to happen inside your factory, make sure it supports a fast turnaround.
+Software has reached that level of abstraction now. Coding itself isn't the bottleneck anymore, so we can spend more time focusing on the things around programming like process automations. A software factory is great at anything repetitive, such as triaging feedback, fixing Sentry errors and reviewing pull requests.
 
 ## Different takes on factories
 
@@ -110,13 +110,13 @@ async function publish(job: Job, vmId: string, outcome: Outcome): Promise<string
 
 ## Example: a factory for my todo app
 
-To test the template, I first needed an app for the factory to work on. I built [neon-todo](https://github.com/andrelandgraf/neon-todo), a small todo app with a list per user, from Neon's [realtime TanStack example](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack). Then I created [neon-todo-factory](https://github.com/andrelandgraf/neon-todo-factory) from the template and pointed it at the app's GitHub repository and Sentry project. The todo app is just a demo, so I let this factory merge its Sentry fixes without waiting for me.
+To test the template, I first needed an app for the factory to work on. I built [neon-todo](https://github.com/neon-solutions/neon-todo), a small todo app with a list per user, from Neon's [realtime TanStack example](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack). Then I created [neon-todo-factory](https://github.com/neon-solutions/neon-todo-factory) from the template and pointed it at the app's GitHub repository and Sentry project. The todo app is just a demo, so I let this factory merge its Sentry fixes without waiting for me.
 
 ![The factory working on the todo app: a Sentry error comes in, the factory claims a job in Postgres, a Freestyle VM fixes the bug with AI Gateway and pull request #6 is merged. Then issue #1 becomes pull request #2, which gets three reviews. An MCP client lists the jobs at the end.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-todo-in-action.gif)
 
-The first signal came from Sentry. A new user opened the app and the page crashed, because the "done" count called `reduce` on an empty list without a starting value. Two minutes later, the factory had merged a one-line fix in [PR #6](https://github.com/andrelandgraf/neon-todo/pull/6) and resolved the Sentry issue.
+The first signal came from Sentry. A new user opened the app and the page crashed, because the "done" count called `reduce` on an empty list without a starting value. Two minutes later, the factory had merged a one-line fix in [PR #6](https://github.com/neon-solutions/neon-todo/pull/6) and resolved the Sentry issue.
 
-Then I opened [issue #1](https://github.com/andrelandgraf/neon-todo/issues/1) and asked for a "Clear completed" button. The factory opened [PR #2](https://github.com/andrelandgraf/neon-todo/pull/2) and its user experience review pointed out that one click deletes every completed todo with no confirmation and no undo. I want to make that call myself, so the PR is still open.
+Then I opened [issue #1](https://github.com/neon-solutions/neon-todo/issues/1) and asked for a "Clear completed" button. The factory opened [PR #2](https://github.com/neon-solutions/neon-todo/pull/2) and its user experience review pointed out that one click deletes every completed todo with no confirmation and no undo. I want to make that call myself, so the PR is still open.
 
 ## Try it on your own project
 
@@ -137,6 +137,10 @@ neon deploy --env .env.local
 The template's [README](https://github.com/neondatabase/examples/tree/main/registry/software-factory#scaffold-it) covers the supported regions, AI Gateway credits, the token permissions and how to connect your coding agent to the factory's MCP server.
 
 Then open an issue in your repository and start changing the assembly lines from there.
+
+## What stays outside the factory
+
+We're still early with software factories and I don't think every kind of work belongs in one yet. Creative work like R&D needs quick back and forth with a coding agent: try something, look at the result and change direction. In the template, every request becomes a job with its own sandbox and ends in a pull request, which is a slow loop for that kind of exploration.
 
 ## FAQ
 
