@@ -12,7 +12,7 @@ summary: >-
   through the Neon API, with autoscaling, scale-to-zero, branching, and
   point-in-time recovery included.
 enableTableOfContents: true
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-15T20:14:57.130Z'
 ---
 
 <InfoBlock>
@@ -153,7 +153,7 @@ The agent plan includes these benefits for participating platforms:
 | Benefit                    | Description                                                                                                                                                            |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Your Free Tier is free** | Neon sponsors projects in your free tier, covering infrastructure costs. Project limits are unlimited; we incrementally raise your limit to accommodate growing usage. |
-| **General use credits**    | Up to $25,000 in credits for paid tier usage (for platforms not already enrolled in the [Neon Startup Program](https://neon.com/startups)).                            |
+| **General use credits**    | Up to $25,000 in credits for paid tier usage (for platforms not already enrolled in the [Databricks Startup Program](/startups)).                                      |
 | **Higher rate limits**     | Custom rate limits for Management API and Data API to support high-volume operations.                                                                                  |
 | **Dedicated support**      | Shared Slack channel with direct access to the Neon team for technical support.                                                                                        |
 | **Co-marketing**           | Blog features, social promotions, hackathon support, and joint marketing opportunities.                                                                                |
