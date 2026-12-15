@@ -57,7 +57,7 @@ We look at the repository and reply by email with what we can offer.
 
 ## Add the Neon logo
 
-Add the [Neon logo](/brand) with a link to neon.com in your README, homepage, docs, or sponsors page. Send us the link and your Neon organization ID, where we add the credits.
+Add the [Neon logo](/brand) with a link to neon.com in your README, homepage, docs, or sponsors page. Send us the link and the ID of the Neon organization that should receive the credits. If you don't have one, [sign up](https://console.neon.tech/signup) for a free account first.
 
 ## Get your support
 
