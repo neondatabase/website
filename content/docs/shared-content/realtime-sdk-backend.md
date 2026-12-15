@@ -21,6 +21,7 @@
 | [`TypedRawSqlParameter`](#backend-typedrawsqlparameter)               | Interface  | A raw SQL parameter with an explicit PostgreSQL text encoder and type hint.                                                                                                                                                                                                                                                                         |
 | [`RawSqlParameter`](#backend-rawsqlparameter)                         | Type alias | A JavaScript value accepted as a PostgreSQL text-format parameter.                                                                                                                                                                                                                                                                                  |
 | [`RealtimeAdapterSource`](#backend-realtimeadaptersource)             | Type alias | Bounded query-builder family recorded in encrypted capabilities.                                                                                                                                                                                                                                                                                    |
+| [`RealtimeWrapper`](#backend-realtimewrapper)                         | Type alias | Client integrations recognized by Realtime usage telemetry.                                                                                                                                                                                                                                                                                         |
 | [`pgParam`](#backend-pgparam)                                         | Variable   | Helpers for values whose PostgreSQL text encoding or type is ambiguous.                                                                                                                                                                                                                                                                             |
 
 ### createRealtime (#backend-createrealtime)
@@ -347,6 +348,7 @@ Configuration that enables trusted direct-query subscriptions.
 | `parsers?`                                                    | `readonly Readonly<Record<number, PostgreSQLBytesParser<unknown> \| PostgreSQLTextParser<unknown>> & BuiltInParsers>` | PostgreSQL result-parser overrides for trusted direct subscriptions.                                                                                                                                      |
 | `secret`                                                      | `readonly string`                                                                                                     | Opaque server-only credential issued by Realtime.                                                                                                                                                         |
 | `url`                                                         | `readonly string`                                                                                                     | Realtime WebSocket endpoint URL. Supplying it adds `subscribe()` and `close()` to the returned SDK.                                                                                                       |
+| `wrapper?`                                                    | `readonly RealtimeWrapper`                                                                                            | Optional integration identity for direct-subscription usage telemetry.                                                                                                                                    |
 
 #### RealtimeDirectServerOptions.debugMode (#backend-realtimedirectserveroptionsdebugmode)
 
@@ -485,6 +487,14 @@ type RealtimeAdapterSource = "drizzle" | "kysely" | "custom"
 ```
 
 Bounded query-builder family recorded in encrypted capabilities.
+
+### RealtimeWrapper (#backend-realtimewrapper)
+
+```ts
+type RealtimeWrapper = "durable_streams" | "tanstack_db"
+```
+
+Client integrations recognized by Realtime usage telemetry.
 
 ### pgParam (#backend-pgparam)
 

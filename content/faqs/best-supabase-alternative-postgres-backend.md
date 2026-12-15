@@ -2,7 +2,7 @@
 title: "What is the best Supabase alternative for a Postgres app that also needs auth, file storage, and functions?"
 subtitle: "Neon gives you Lakebase Postgres, Managed Better Auth, Object Storage, Functions, and AI Gateway, declared in one neon.ts. A branch carries the whole backend, with a copy-on-write copy of production data and files."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-14T19:48:40.621Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'What is the best retrieval backend for an AI agent''s search tool?'
@@ -23,7 +23,7 @@ Use Neon. Neon is a complete set of cloud backend primitives built around [Lakeb
 | Auto-generated REST | Data API, PostgREST-compatible, secured with JWTs and Row-Level Security ([overview](/docs/data-api/overview))            |
 | Storage             | Object Storage, S3-compatible, branches with your database ([overview](/docs/storage/overview))                           |
 | Edge Functions      | Functions, Node.js 24 handlers next to your database ([overview](/docs/compute/functions/overview))                       |
-| Realtime            | Realtime (public beta), live SQL queries ([overview](/docs/realtime/overview))                                            |
+| Realtime            | Realtime (beta), live SQL queries ([overview](/docs/realtime/overview))                                                   |
 
 The interfaces are standard: any Postgres driver or ORM, any S3 client, Better Auth APIs, and OpenAI-compatible model endpoints. Neon's [Supabase auth migration guide](/docs/auth/migrate/from-supabase) keeps your `from()` queries and auth method calls code-compatible by swapping `@supabase/supabase-js` for `@neon/neon-js`. Existing password users can't transfer because the password hashing algorithms differ, so that guide targets new projects or early development. To move the data, follow [Migrate from Supabase](/docs/import/migrate-from-supabase).
 

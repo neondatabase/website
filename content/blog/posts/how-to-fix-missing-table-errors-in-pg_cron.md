@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-fix-missing-table-errors-in-pg_cron/cover.jpg
-  alt: null
+  alt: 'Crossed hammer and wrench behind an alert reading Error, table is dropped! Relation users does not exist'
 isFeatured: false
 seo:
   title: How to fix missing table errors in pg_cron - Neon
@@ -82,7 +82,7 @@ SELECT jobid, status, return_message
 
 We can see that we have a successful job running with pg_cron:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-fix-missing-table-errors-in-pg_cron/ad4nxchwjnj9e5ko7kih5rb7h-7ij4eaiefsareg9sfckxyoll8pcbwm6ijetsj9ui6z4454kacxty5jek2bkvrnb7db5hzlvqfmithgr4mubkhyqndq0r2gdrbxuqb7c41po3gnqwwa-ede8132c.png)
+![Query results from cron.job_run_details: three runs of job 1 with status succeeded and message INSERT 0 1](https://cdn.neonapi.io/public/images/pages/blog/how-to-fix-missing-table-errors-in-pg_cron/ad4nxchwjnj9e5ko7kih5rb7h-7ij4eaiefsareg9sfckxyoll8pcbwm6ijetsj9ui6z4454kacxty5jek2bkvrnb7db5hzlvqfmithgr4mubkhyqndq0r2gdrbxuqb7c41po3gnqwwa-ede8132c.png)
 
 Now, let’s drop our table and see what happens:
 
@@ -99,7 +99,7 @@ SELECT jobid, status, return_message
 
 You’ll see something like this in the results:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-fix-missing-table-errors-in-pg_cron/ad4nxcs55vboc9f36m0ycejjiqi04m-1ntabkypw1vb4b9dwpuqt3ofqnflb70jm3njk2v3ywe3p8djdxvyukvoyg5f2wup-ijhgo2js1mmfz55scke9sppg8ml5aoeysxgw-3nadgzw-5fdd25ce.png)
+![Query results showing pg_cron job 1 failed twice with ERROR: relation metrics_daily does not exist](https://cdn.neonapi.io/public/images/pages/blog/how-to-fix-missing-table-errors-in-pg_cron/ad4nxcs55vboc9f36m0ycejjiqi04m-1ntabkypw1vb4b9dwpuqt3ofqnflb70jm3njk2v3ywe3p8djdxvyukvoyg5f2wup-ijhgo2js1mmfz55scke9sppg8ml5aoeysxgw-3nadgzw-5fdd25ce.png)
 
 The job keeps firing every minute, failing each time with `ERROR: relation "metrics_daily" does not exist`. Your `cron.job_run_details` table is now filling up with failure logs, and there’s no automatic way to stop it.
 
@@ -233,7 +233,7 @@ WHERE jobname = 'test_job'
 
 In Neon, you’ll see this nifty toast popping up to tell you the job was cleaned up:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-fix-missing-table-errors-in-pg_cron/ad4nxcdtutzpr0zdbdb3cflodymfnl-f2v7xdvlijcp8vplnqkk4ck2cqx1hocn8bvbpagaxvw71cqfjkt2tujnd-m4sk3gx6tunppzhat4lzqesbfagpnyjfiq46k0fuzqcrro-fbf486c5.png)
+![Neon Console toast: Pg_cron job 5 removed because public.test_metrics was dropped](https://cdn.neonapi.io/public/images/pages/blog/how-to-fix-missing-table-errors-in-pg_cron/ad4nxcdtutzpr0zdbdb3cflodymfnl-f2v7xdvlijcp8vplnqkk4ck2cqx1hocn8bvbpagaxvw71cqfjkt2tujnd-m4sk3gx6tunppzhat4lzqesbfagpnyjfiq46k0fuzqcrro-fbf486c5.png)
 
 The trigger detected the drop and automatically cleaned up. No more error spam, no manual intervention required.
 

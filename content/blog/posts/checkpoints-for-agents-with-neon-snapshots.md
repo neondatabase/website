@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/checkpoints-for-agents-with-neon-snapshots/cover.jpg
-  alt: null
+  alt: 'Restoring checkpoint progress card at 76%, applying a snapshot to the main branch, with Neon, database and code cards'
 isFeatured: true
 seo:
   title: Build Checkpoints For Your Agent Using Neon Snapshots - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/checkpoints-for-agents-with-neon-snapshots/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/checkpoints-for-agents-with-neon-snapshots/neon-snapshots-api-1024x576-c6dedd99.jpg)
+![Restoring checkpoint card at 76% completed, applying a Neon snapshot to the main branch to go back to v2](https://cdn.neonapi.io/public/images/pages/blog/checkpoints-for-agents-with-neon-snapshots/neon-snapshots-api-1024x576-c6dedd99.jpg)
 
 You can now [create Neon snapshots via API](https://neon.com/docs/reference/api/snapshots/create-snapshot). This new capability isn’t just useful for backups or disaster recovery, but also serves as a [powerful building block for one of the most requested features in agentic platforms: versioning (or checkpoints).](https://neon.com/docs/ai/ai-database-versioning)
 
@@ -48,7 +48,7 @@ If you’re building a full-stack AI Agent, apply to our Agents Program for high
 
 [If you’re building an agentic platform](https://neon.com/use-cases/ai-agents), your users are probably already asking for the ability to go back in time. This is a tremendously useful feature to have when you’re vibe coding: it compensates for potential misunderstandings between you and the agent, and it allows for a lot of iteration – giving you an easy way to compare different versions and roll back to the best one.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/checkpoints-for-agents-with-neon-snapshots/image-2-1024x768-90bd2539.png)
+![Rollback to checkpoint dialog in an agent app listing files and agent memory, with an extra option to restore the database](https://cdn.neonapi.io/public/images/pages/blog/checkpoints-for-agents-with-neon-snapshots/image-2-1024x768-90bd2539.png)
 
 With code alone, it’s relatively easy to build a rollback feature: just deploy a previous commit or version of the generated code. But for agent-built apps, the database schema and data often change together with the code, and if you revert the code without also reverting the database, you risk giving your end users a wonky experience with broken queries, failed migrations, and mismatched data that causes more bugs down the line.
 

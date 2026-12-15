@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/change-data-capture-with-serverless-postgres/cover.png
-  alt: null
+  alt: 'Metallic Neon database stack surrounded by Postgres, Airbyte, Materialize and Kafka logos'
 isFeatured: false
 seo:
   title: Change Data Capture with Serverless Postgres - Neon
-  description: Announcing Logical Replication in Neon
+  description: 'Neon adds logical replication in beta to stream Postgres changes to external data stores for change data capture. How it uses the WAL and wal2json.'
   keywords: []
   noindex: false
   ogTitle: Change Data Capture with Serverless Postgres - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/change-data-capture-with-serverless-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/change-data-capture-with-serverless-postgres/image-8-1024x576-cd71c190.png)
+![Neon database stack with Postgres, Airbyte, Materialize and Kafka logos above it, representing logical replication targets](https://cdn.neonapi.io/public/images/pages/blog/change-data-capture-with-serverless-postgres/image-8-1024x576-cd71c190.png)
 
 Modern applications often require loosely coupled components and services that help teams and systems to scale. These data pipelines generate continuous data streams that need to be replicated, processed, or analyzed.
 
@@ -103,7 +103,7 @@ This action is also irreversible, and you will not be able to disable logical re
 <source src="https://cdn.neonapi.io/public/videos/pages/blog/change-data-capture-with-serverless-postgres/logical-replication-6fb5add7.mp4" />
 </video>
 
-Ensure that logical replication is enabled by running the following query in the [SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor) within the Neon console or using `psql` on your terminal.
+Ensure that logical replication is enabled by running the following query in the [SQL Editor](https://neon.com/docs/get-started/query-with-neon-sql-editor) within the Neon console or using `psql` on your terminal.
 
 ```sql
 SHOW wal_level;

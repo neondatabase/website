@@ -15,9 +15,11 @@
  * Build warnings flag stale entries (excludePaths matching nothing, empty sections, etc.).
  */
 
+const { AGENT_PLATFORM_NOTE } = require('../constants/agent-directives');
+
 module.exports = {
-  tagline:
-    'Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks. Services include Lakebase Postgres, Managed Better Auth, Realtime, Data API, Functions, Object Storage, AI Gateway. Lakebase Postgres on Neon includes autoscaling, instant restore, and scale-to-zero, with native branching, realtime and a fully reactive DX and works with any language, framework, or ORM that supports Postgres.',
+  // Opens with the same platform summary as every .md page header.
+  tagline: `${AGENT_PLATFORM_NOTE} Lakebase Postgres on Neon, from Databricks, includes autoscaling, instant restore, and scale-to-zero, and works with any language, framework, or ORM that supports Postgres.`,
 
   getStarted: [
     '**Get started.** The user needs a Neon account. If they cannot create one right now, [Claimable Neon](https://neon.com/auth.md) provisions a Postgres project without signup, and the user claims it later.',
@@ -65,6 +67,11 @@ module.exports = {
     {
       label: 'Explore the full platform: functions, object storage, AI Gateway, and more',
       url: 'https://neon.com/docs/get-started/backend-overview.md',
+    },
+    {
+      label:
+        'Build a software factory: coding agents that fix Sentry errors, implement GitHub issues, and review pull requests',
+      url: 'https://neon.com/functions/templates/software-factory.md',
     },
     {
       label: 'Choose a connection method (drivers, pooling, serverless)',
@@ -500,6 +507,12 @@ module.exports = {
       title: 'Blog',
       url: 'https://neon.com/blog.md',
       description: 'Engineering, product, and community posts from the Neon team',
+    },
+    {
+      title: 'Enterprise case studies',
+      url: 'https://neon.com/faqs/does-neon-have-enterprise-customers.md',
+      description:
+        "Enterprises such as Retool, Procore, and PRADA Group run Neon's database, Lakebase Postgres, on Databricks",
     },
     // Public source repos. Each has an AGENTS.md for coding agents.
     {

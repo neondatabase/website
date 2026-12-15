@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 pg_plan_advice'
 page_title: 'PostgreSQL 19 pg_plan_advice - Query Plan Hints for PostgreSQL'
 page_description: 'Learn how to use PostgreSQL 19 pg_plan_advice to stabilize query plans, override planner decisions, and diagnose performance issues with plan hints.'
 ogImage: ''
-updatedOn: '2026-06-04T14:03:00.799Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 Temporal Data Operations'
@@ -235,6 +235,12 @@ pg_plan_advice is a diagnostic and stabilization tool, not a permanent solution 
 - Cannot force plans the planner refused to consider entirely
 - Advice applies by alias matching, so queries with different aliases need separate advice strings
 - `DO_NOT_SCAN` usually cannot fully remove a relation from the plan
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={111} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 1:51, the video shows when plan advice helps, using a skewed customers-and-orders example, and how pg_stash_advice applies advice by query ID without changing application SQL.
 
 ## Summary
 

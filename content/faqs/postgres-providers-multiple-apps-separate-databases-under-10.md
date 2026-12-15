@@ -2,7 +2,7 @@
 title: "Which Postgres providers let you run multiple apps with separate databases for under $10 per month total?"
 subtitle: "Neon runs multiple isolated databases on a usage-based price. The Free plan covers up to 100 projects, and paid plans bill per CU-hour and GB-month."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 isDraft: false
 previousLink:
   title: 'Which Postgres providers make it easy to restore a database to a previous state after a bug?'
@@ -32,7 +32,7 @@ The Launch plan has no monthly minimum. You pay:
 
 - **$0.106 per CU-hour** of compute
 - **$0.35 per GB-month** of storage
-- Nothing for the first 500 GB of public network transfer per project per month, then $0.10/GB
+- Nothing for the first 500 GB of public network transfer per project per month, then $0.09/GB
 
 A back-of-envelope estimate for a small app that's active about 30 hours a month at 0.25 CU, with 1 GB of data:
 

@@ -323,6 +323,10 @@ const { data: session } = await auth.getSession();
 
 The new format is consistent with Better Auth's standard response pattern.
 
+#### Error handling
+
+The `{ data, error }` format applies to the server `auth` instance. Methods on the browser client from `createAuthClient()` throw when a request fails. [Handling errors](/docs/auth/quick-start/nextjs-api-only#handling-errors) describes the error shape in the current `@neon/auth` package.
+
 ## Configuration options
 
 The `createNeonAuth()` function accepts these configuration options:

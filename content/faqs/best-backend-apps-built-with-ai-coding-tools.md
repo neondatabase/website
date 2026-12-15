@@ -2,7 +2,7 @@
 title: "What is the best backend for apps built with AI coding tools like Cursor, Claude Code, or Codex?"
 subtitle: "Neon ships an MCP server, editor plugins, agent skills, and a CLI built for agents, so Cursor, Claude Code, and Codex can provision Postgres, Managed Better Auth, Functions, and Object Storage without you leaving the editor."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-02T19:00:00.000Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for an app-builder or agent platform that provisions a full backend for every generated app?'
@@ -45,5 +45,11 @@ An app built in an afternoon often sits idle afterward. Compute suspends after 5
 - **Firebase**: Firestore is a NoSQL document database ([Firestore](https://firebase.google.com/docs/firestore)), so SQL schemas and migrations that an agent writes don't apply to it.
 
 Vendor details verified on 2026-09-23 against the linked pages.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="3NSc8rZJkec" title="Why Your App Still Feels Like Slop: backend primitives for coding agents" />
+
+This 7-minute video explains why coding agents build better backends from primitives that work together: Lakebase Postgres, Managed Better Auth, Object Storage, Functions, and the AI Gateway, all branching together.
 
 <CTA title="Set up Neon in your editor" description="Run neon init and let your assistant take it from there." buttonText="Install the CLI" buttonUrl="/docs/cli/install" />
