@@ -16,14 +16,14 @@ redirectFrom:
   - /docs/postgresql/postgres-compatibility
   - /docs/introduction/compatibility
   - /docs/introduction/postgres-compatibility
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-04T00:58:04.714Z'
 ---
 
 **Neon is Postgres**. However, as a managed Postgres service, there are some differences you should be aware of.
 
 ## Postgres versions
 
-Neon supports Postgres 14, 15, 16, 17, 18, and 19. Postgres 18 is the default. You select the Postgres version you want to use when creating a Neon project. For information about creating a Neon project, see [Manage projects](/docs/manage/projects). Minor Postgres point releases are rolled out by Neon after extensive validation as part of regular platform maintenance.
+Neon supports Postgres 14, 15, 16, 17, 18, and 19. Postgres 18 is the default. Postgres 14 has reached community end of life, so choose a newer version for new projects. See [Postgres 14 end of life](/docs/postgresql/postgres-version-support#postgres-14-end-of-life). You select the Postgres version you want to use when creating a Neon project. For information about creating a Neon project, see [Manage projects](/docs/manage/projects). Minor Postgres point releases are rolled out by Neon after extensive validation as part of regular platform maintenance.
 
 For the current latest minor version available on Neon for each major version, and for details on how minor and major version updates work, see the [Lakebase Postgres version support policy](/docs/postgresql/postgres-version-support).
 

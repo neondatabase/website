@@ -10,14 +10,14 @@ summary: >-
   Billing is compute- and storage-based; autoscaling enforces a user-set maximum
   to prevent unexpected costs.
 enableTableOfContents: true
-updatedOn: '2026-11-07T13:43:38.000Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 Neon takes the world's most loved database, Postgres, and makes it serverless. As part of the Neon backend, Lakebase Postgres helps teams ship reliable and scalable applications faster.
 
 Enabling serverless Postgres begins with Neon's [lakebase architecture](/docs/introduction/architecture-overview), which natively decouples storage and compute. By separating these components, Neon can dynamically scale up during periods of high activity and down to zero when idle. Developers can be hands-off instead of sizing infrastructure manually.
 
-This serverless character also makes Neon databases highly agile and well-suited for use cases that require automatic creation, management, and deletion of a high number of Postgres databases, like [database-per-user architectures with thousands of tenants](/use-cases/database-per-tenant), as well as [database branching workflows](/branching) that accelerate development by enabling the management of dev/testing databases via CI/CD.
+This serverless character also makes Neon databases highly agile and well-suited for use cases that require automatic creation, management, and deletion of a high number of Postgres databases, like [database-per-user architectures with thousands of tenants](/platforms), as well as [database branching workflows](/branching) that accelerate development by enabling the management of dev/testing databases via CI/CD.
 
 ![Multi-tenant storage](/docs/introduction/neon_architecture_5.jpg)
 
@@ -49,6 +49,5 @@ _That you’ll get unpredictable costs due to traffic spikes_. We provide transp
 - [Autoscaling](/docs/introduction/autoscaling)
 - [Scale to Zero](/docs/introduction/scale-to-zero)
 - [Plans and billing](/docs/introduction/about-billing)
-- [Database-per-tenant use cases](/use-cases/database-per-tenant)
+- [Database-per-tenant use cases](/platforms)
 - [Bursty workload use cases](/use-cases/bursty-workloads)
-- [Postgres for SaaS use cases](/use-cases/postgres-for-saas)

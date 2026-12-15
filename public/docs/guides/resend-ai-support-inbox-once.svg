@@ -1,0 +1,73 @@
+<svg viewBox="0 52 880 162" width="880" height="162" xmlns="http://www.w3.org/2000/svg" data-name="resend-ai-support-inbox-once" role="img" aria-label="Resend can deliver the same webhook more than once. The insert uses the Resend email ID as the primary key, so only the first delivery adds a row. That delivery returns 200 and answers in the background with waitUntil; a retry adds no row and gets no second answer.">
+<defs><marker id="resend-ai-support-inbox-once-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-ai-support-inbox-once-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="resend-ai-support-inbox-once"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="resend-ai-support-inbox-once"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="resend-ai-support-inbox-once"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="resend-ai-support-inbox-once"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="resend-ai-support-inbox-once"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="resend-ai-support-inbox-once"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="resend-ai-support-inbox-once"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-once"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-once"] .code, svg[data-name="resend-ai-support-inbox-once"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-once"] .green { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-once"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="resend-ai-support-inbox-once"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="resend-ai-support-inbox-once"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-once"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="resend-ai-support-inbox-once"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="resend-ai-support-inbox-once"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="resend-ai-support-inbox-once"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="resend-ai-support-inbox-once"] .code.ok { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-once"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-once"] .pill.ok { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-once"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="resend-ai-support-inbox-once"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="resend-ai-support-inbox-once"] .mark.ok { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-once"] .mark.no { stroke: var(--no); }
+  svg[data-name="resend-ai-support-inbox-once"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="resend-ai-support-inbox-once"] .ln.green { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-once"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="resend-ai-support-inbox-once"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="resend-ai-support-inbox-once"] .tick { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-once"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-once"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-once"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="resend-ai-support-inbox-once"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="90" width="180" height="74" rx="10" class="box"/>
+  <g transform="translate(40,104.5) scale(0.02444) translate(-450,-450)"><path d="M1000.46 450C1174.77 450 1278.43 553.669 1278.43 691.282C1278.43 828.896 1174.77 932.563 1000.46 932.563H912.382L1350 1350H1040.82L707.794 1033.48C683.944 1011.47 672.936 985.781 672.935 963.765C672.935 932.572 694.959 905.049 737.161 893.122L908.712 847.244C973.85 829.812 1018.81 779.353 1018.81 713.298C1018.8 632.567 952.745 585.78 871.095 585.78H450V450H1000.46Z" fill="var(--fg)"/></g>
+  <text x="74" y="120.5" class="label" text-anchor="start">Resend</text>
+  <text x="74" y="140.5" class="code" text-anchor="start">same email ID</text>
+  <path d="M204,112 L300,112" class="ln green" marker-end="url(#resend-ai-support-inbox-once-g)"/>
+  <text x="252.0" y="103" class="small green" text-anchor="middle">delivery</text>
+  <path d="M204,142 L300,142" class="ln dash" marker-end="url(#resend-ai-support-inbox-once-a)"/>
+  <text x="252.0" y="162" class="small" text-anchor="middle">retry</text>
+  <rect x="304" y="82" width="260" height="90" rx="10" class="box"/>
+  <g transform="translate(320,95.0) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="354" y="111.0" class="label" text-anchor="start">INSERT … ON CONFLICT</text>
+  <text x="354" y="131.0" class="code" text-anchor="start">id = Resend email ID</text>
+  <text x="354" y="150.0" class="code" text-anchor="start">DO NOTHING</text>
+  <path d="M564,108 L628,92" class="ln green" marker-end="url(#resend-ai-support-inbox-once-g)"/>
+  <path d="M564,148 L628,176" class="ln dash" marker-end="url(#resend-ai-support-inbox-once-a)"/>
+  <rect x="632" y="72" width="226" height="34" rx="17" class="pill ok"/>
+  <path d="M648 89 l4 4 l8 -8" class="mark ok"/>
+  <text x="668" y="94" class="small ok" text-anchor="start">1 row: 200, then answer</text>
+  <text x="650" y="128" class="small code" text-anchor="start">waitUntil(answer())</text>
+  <rect x="632" y="160" width="226" height="34" rx="17" class="pill no"/>
+  <path d="M648 172 l9 10 M657 172 l-9 10" class="mark no"/>
+  <text x="668" y="182" class="small no" text-anchor="start">0 rows: no second reply</text>
+</svg>

@@ -14,7 +14,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/billing
-updatedOn: '2026-11-19T14:47:17.800Z'
+updatedOn: '2026-12-08T20:48:35.066Z'
 ---
 
 <InfoBlock>
@@ -72,7 +72,7 @@ If an auto-debit payment transaction fails, Neon sends a request to update your 
 
 ### Failing payments for Indian customers
 
-Neon’s billing system uses **Stripe Checkout**, which does not currently support **e-Mandates** (a requirement from the Reserve Bank of India) (RBI) for automatic recurring payments. Because of this, customers in India cannot set up automatic monthly payments. In the event of a payment failure, please [contact support](/docs/introduction/support) to request a link to your invoice to complete the payment manually.
+Neon’s billing system uses **Stripe Checkout**, which does not currently support **e-Mandates** (a requirement from the Reserve Bank of India) (RBI) for automatic recurring payments. Because of this, customers in India cannot set up automatic monthly payments. If a payment fails, you can complete it yourself: organization admins (or the account owner on a personal account) can select **Pay invoice** on the unpaid invoice. See [Pay an invoice](#pay-an-invoice).
 
 ## Update your billing email
 
