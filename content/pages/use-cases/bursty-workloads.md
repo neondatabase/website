@@ -4,7 +4,7 @@ subtitle: Postgres and functions scale with traffic and down to zero when idle. 
 hero:
   label: Use cases
   image: /images/pages/use-cases/bursty-workloads.svg
-  alt: Illustrative workload with compute rising and falling with demand, then scaling to zero
+  alt: Compute autoscales with demand and scales to zero when idle
   buttonText: Get started
   buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
@@ -20,7 +20,7 @@ seo:
     Handle traffic spikes with autoscaling Postgres and serverless
     functions. Set compute limits, pool connections, and scale to zero when
     idle on Neon.
-updatedOn: '2026-12-15T15:16:36.142Z'
+updatedOn: '2026-12-15T15:47:44.372Z'
 image: '/images/social-previews/use-cases/bursty-workloads.jpg'
 ---
 
