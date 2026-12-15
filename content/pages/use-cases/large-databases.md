@@ -18,7 +18,7 @@ seo:
   description: >-
     Restore multi-TB Postgres in seconds. Neon restores, branches, and read
     replicas don't copy data, so recovery time doesn't grow with your database.
-updatedOn: '2026-12-15T14:12:53.000Z'
+updatedOn: '2026-12-15T14:20:06.000Z'
 image: '/images/social-previews/use-cases/large-databases.jpg'
 ---
 
@@ -38,8 +38,6 @@ Neon is where many teams start their first Postgres database, and it's also wher
 | [PRADA Group on Databricks](https://www.databricks.com/customers/pradagroup/lakebase)     | Serves thousands of KPIs to stores, e-commerce, dashboards, and agents about 130x faster (about 2 s to 15 ms), at about 50% lower infrastructure cost  |
 | [Procore on Databricks](https://www.databricks.com/customers/procore/lakebase)            | Kept point lookups at 3 to 4 ms while scaling test data to 100M records on the smallest tier, at about 8,000 queries per second with no errors         |
 | [Afresh on Databricks](https://www.databricks.com/customers/afresh/lakebase)              | Replaced Azure-hosted Postgres, where one version upgrade cut IOPS for several days, and serves 12,500+ grocery departments from one Lakebase instance |
-
-Neon customer stories are in [case studies](/case-studies). Lakebase Postgres runs on both Neon and Databricks. Rows marked "on Databricks" come from [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
 
 <div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
   <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Lakebase Postgres in production</p>
