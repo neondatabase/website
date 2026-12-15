@@ -32,6 +32,8 @@ test.describe('critical acquisition journeys', () => {
       const copyButton = page.getByTestId(HOME_AGENT_PROMPT_CONTRACT.testId);
 
       await expect(copyButton, `${HOME_AGENT_PROMPT_CONTRACT.name} is missing`).toBeVisible();
+      // The accessible name must contain the visible label (WCAG 2.5.3).
+      await expect(copyButton).toHaveAccessibleName('Copy prompt');
       await expectReactHandlerReady(copyButton, 'onClick');
       await copyButton.click();
       await expectClipboardText(page, HOME_AGENT_PROMPT_CONTRACT.expectedText);

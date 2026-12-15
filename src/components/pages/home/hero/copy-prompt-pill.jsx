@@ -94,7 +94,8 @@ const CopyPromptPill = ({ className = null }) => {
         )}
         type="button"
         data-test="home-copy-prompt"
-        aria-label={isCopied ? 'Prompt copied' : 'Copy the Neon agent setup prompt'}
+        aria-label={isCopied ? 'Prompt copied' : 'Copy prompt'}
+        aria-live="polite"
         onClick={handleClick}
       >
         {/* Both labels share one grid cell, so the button keeps the wider label's width
