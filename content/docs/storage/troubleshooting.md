@@ -6,7 +6,7 @@ summary: >-
   failures, access denied errors, SDK configuration issues, and S3
   compatibility limitations.
 enableTableOfContents: true
-updatedOn: '2026-10-23T14:02:32.319Z'
+updatedOn: '2026-12-07T14:59:12.781Z'
 ---
 
 Every error described below also appears as a log line in the Console. See [Object storage logs](/docs/storage/logs) for how to view, filter, and search them.
@@ -31,10 +31,10 @@ The credential does not have the required scope for the operation.
 
 **Fix:** Check which scopes the credential was created with:
 
-- `storage:read` allows GetObject, HeadObject, ListBuckets, and ListObjectsV2
-- `storage:write` allows all reads plus PutObject, DeleteObject, CreateBucket, and DeleteBucket
+- `storage:read` allows GetObject, HeadObject, ListBuckets, ListObjectsV2, ListParts, and ListMultipartUploads
+- `storage:write` allows PutObject, DeleteObject, CreateBucket, and DeleteBucket. It doesn't include reads.
 
-To add write access, create a new credential with `storage:write`. You can't add scopes to an existing credential.
+To add a scope, create a new credential with every scope you need, such as both `storage:read` and `storage:write`. You can't add scopes to an existing credential.
 
 ### `403 AccessDenied`: wrong branch
 

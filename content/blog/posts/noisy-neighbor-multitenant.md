@@ -84,7 +84,7 @@ What might these edge cases be?
 
 Without proper isolation strategies, even a well-behaved tenant following its normal business processes can become an unintentional “noisy neighbor” during peak activity periods. The challenge for database architects is to design systems that can accommodate these varying workload patterns without allowing any single tenant to disrupt service quality for others.
 
-[Or just use Neon.](https://neon.com/use-cases/database-per-tenant)
+[Or just use Neon.](https://neon.com/platforms)
 
 ## How to Deal With Noisy Neighbors (if You Stick to AWS RDS)
 

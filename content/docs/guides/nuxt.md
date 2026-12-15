@@ -10,7 +10,7 @@ summary: >-
   with useFetch. Covers Nuxt 4, with a note for Nuxt 3, plus deployment,
   troubleshooting, and Neon's other backend services from Nuxt.
 enableTableOfContents: true
-updatedOn: '2026-12-02T16:18:24.756Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 <PromptBlock src="/prompts/nuxt-neon-prompt.md" labels={["Set up your agent and follow this guide", "Use Nuxt's docs server (optional)", "Connect your Nuxt app"]} />
@@ -282,7 +282,7 @@ Object Storage
 
 AI Gateway
 : One credential for models from Anthropic, OpenAI, Google, and more.
-: Add it with `neon config add ai-gateway`. In Nuxt, call models from a server route. [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider) reads the gateway's variables from `process.env`, so `neon('gpt-5-mini')` works with the AI SDK as is. See [AI Gateway](/docs/ai-gateway/overview).
+: Add it with `neon config add ai-gateway`. In Nuxt, call models from a server route. [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider) reads the gateway's variables from `process.env`, so `neon('gpt-5-4-mini')` works with the AI SDK as is. See [AI Gateway](/docs/ai-gateway/overview).
 
 Neon Functions
 : Long-running Node.js compute next to your database.

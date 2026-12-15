@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { GUIDES_DIR_PATH } from 'constants/content';
+import { GUIDES_DIR_PATH, TEMPLATE_PAGES_DIR_PATH } from 'constants/content';
 import SEO_DATA from 'constants/seo-data';
 
 import { getPostBySlug } from './api-content';
 import getMetadata from './get-metadata';
+import getTemplateMetadata from './get-template-metadata';
 
 describe('getMetadata', () => {
   const originalSiteUrl = process.env.NEXT_PUBLIC_DEFAULT_SITE_URL;
@@ -155,6 +156,37 @@ describe('getMetadata', () => {
 
     expect(metadata.openGraph.title).toBe('Search title - Neon');
     expect(metadata.openGraph.description).toBe('Search description');
+  });
+
+  it.each([
+    'use-cases/full-stack-apps',
+    'use-cases/branching-workflows',
+    'use-cases/bursty-workloads',
+    'use-cases/large-databases',
+    'use-cases/ai-agents',
+    'platforms',
+    'programs/agents',
+  ])('uses the SEO and social card from %s frontmatter', (slug) => {
+    const { data } = getPostBySlug(slug, TEMPLATE_PAGES_DIR_PATH);
+    const metadata = getTemplateMetadata(slug);
+    const url = `https://neon.com/${slug}`;
+
+    expect(metadata.title).toBe(data.seo.title);
+    expect(metadata.description).toBe(data.seo.description);
+    expect(metadata.alternates.canonical).toBe(url);
+    expect(metadata.openGraph).toMatchObject({
+      url,
+      title: data.seo.title,
+      description: data.seo.description,
+      modifiedTime: data.updatedOn,
+      images: [{ url: `https://neon.com${data.image}`, alt: data.hero.alt }],
+    });
+  });
+
+  it('keeps configured SEO for pages without SEO frontmatter', () => {
+    const metadata = getTemplateMetadata('storage');
+    expect(metadata.title).toBe(SEO_DATA.storage.title);
+    expect(metadata.description).toBe(SEO_DATA.storage.description);
   });
 });
 

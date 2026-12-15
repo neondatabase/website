@@ -2,11 +2,11 @@
 
 These `**curl**` examples are for an **application’s own HTTP API** (your product server), **not** Neon’s Management API. Route shapes mirror a common **Next.js App Router** layout (`src/app/api/.../route.ts`) so you can map URLs to handlers in your codebase. See **[COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md](../COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md)** for what a platform-owned checkpoint should bind together beyond a Neon branch id.
 
-Use **`APP_BASE_URL=http://localhost:3000`** (or your dev URL). Do **not** point these at Neon **`console.neon.tech`**; control-plane scripts are documented in **[README.md](../../../../README.md)** and **[MANAGEMENT_API_SAMPLES.md](../MANAGEMENT_API_SAMPLES.md)**.
+Use a disposable development environment. The script creates a project, creates a checkpoint and requests a restore through your app. For Neon control-plane operations see the [Management API samples](../MANAGEMENT_API_SAMPLES.md).
 
 ## Auth
 
-Authenticated routes typically expect a **browser session cookie** (or bearer token), not `NEON_API_KEY`. For `curl`, paste a `Cookie` or `Authorization` header from DevTools after signing in (keep it out of git), or expect `**401 Unauthorized`** when omitting it, still useful to verify the route exists.
+Use your app's own test authentication for these routes. Keep `NEON_API_KEY` in the control plane.
 
 ## Example handler paths (adjust for your app)
 
@@ -24,12 +24,10 @@ There is **no** dedicated `/health` route in this illustration; add one in your 
 
 ## Run
 
-From the **repository root**:
+From this reference's directory, after reviewing the [script](curl-examples.sh):
 
 ```bash
-cd skills/neon-postgres-agent-platforms/references/application-rest-api
-chmod +x curl-examples.sh   # once
-./curl-examples.sh
+bash curl-examples.sh
 ```
 
-Optional env (see `[.env.example](.env.example)` in this folder or `[../../../scripts/.env.example](../../../scripts/.env.example)` for Neon keys): `APP_BASE_URL`, `APP_PROJECT_ID`, `APP_VERSION_ID`, `STACK_SESSION_COOKIE`.
+Set `APP_BASE_URL` (default `http://localhost:3000`), `APP_PROJECT_ID` and `APP_VERSION_ID` for your test app. The script uses the supplied project and version IDs for the restore.
