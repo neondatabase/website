@@ -121,6 +121,7 @@ export const STATIC_MD_PATHS = [
   '/prompts/neon-realtime.md',
   '/prompts/nestjs-prompt.md',
   '/prompts/nextjs-prompt.md',
+  '/prompts/nextjs-upload-large-files-neon-object-storage-prompt.md',
   '/prompts/nuxt-neon-prompt.md',
   '/prompts/object-storage-landing.md',
   '/prompts/phoenix-prompt.md',
