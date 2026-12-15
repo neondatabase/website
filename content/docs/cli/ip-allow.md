@@ -68,7 +68,7 @@ neon ip-allow remove 192.0.2.3 --project-id cold-grass-40154007
 
 ## neon ip-allow reset (#reset)
 
-Resets the allowlist to the IP addresses you specify. If you specify no addresses, the currently defined IP addresses are removed.
+Resets the allowlist to the IP addresses you specify. If you specify no addresses, the currently defined IP addresses are removed, and the CLI warns that every database in the project is now open to the internet. Reset also turns off the `--protected-only` setting, so the new allowlist applies to all branches. To limit it to protected branches again, run `neon ip-allow add <address> --protected-only` afterward with one of the addresses already on the list.
 
 <CliUsage command="ip-allow reset" />
 
