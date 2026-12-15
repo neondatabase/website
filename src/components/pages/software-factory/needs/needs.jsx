@@ -43,7 +43,7 @@ const Needs = ({ label, title, highlightedTitle, groups }) => (
       <div className="mt-16 grid grid-cols-4 gap-x-8 xl:mt-14 xl:gap-x-6 lg:grid-cols-2 md:mt-10 sm:grid-cols-1">
         {groups.map(({ title: groupTitle, items }) => (
           <section
-            className="row-span-3 grid grid-rows-subgrid sm:[&:not(:first-child)]:mt-10 lg:[&:nth-child(n+3)]:mt-12"
+            className="row-span-3 grid grid-rows-subgrid sm:[&:not(:first-child)]:mt-14 lg:[&:nth-child(n+3)]:mt-12"
             key={groupTitle}
           >
             <h3 className="mb-7 border-b border-gray-new-20 pb-3 font-mono text-xs leading-none font-medium tracking-tight text-gray-new-50 uppercase">
@@ -51,7 +51,10 @@ const Needs = ({ label, title, highlightedTitle, groups }) => (
             </h3>
             <ul className="row-span-2 grid grid-rows-subgrid">
               {items.map(({ need, icon, feature, description, url }) => (
-                <li className="flex flex-col items-start pb-10 last:pb-0 md:pb-8" key={need}>
+                <li
+                  className="flex flex-col items-start not-last:pb-10 md:not-last:pb-8"
+                  key={need}
+                >
                   <h4 className="flex items-start gap-x-2 text-base leading-snug font-medium tracking-extra-tight text-white">
                     {/* As tall as one line of the title, so the icon stays by the first
                         line when the title wraps. */}
