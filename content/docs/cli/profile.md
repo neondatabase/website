@@ -9,7 +9,7 @@ summary: >-
 redirectFrom:
   - /docs/cli/profiles
 enableTableOfContents: true
-updatedOn: '2026-12-15T20:45:45.712Z'
+updatedOn: '2026-12-15T22:23:31.139Z'
 ---
 
 A profile is a pointer to a credentials file, so one machine can hold logins for several Neon accounts and pick between them per command.
@@ -147,6 +147,8 @@ The `rotate-key` error names the exact command to run for the profile's scope.
 ## neon profile remove (#remove)
 
 Revokes the profile's token, then removes the profile. Anything using that token stops working immediately.
+
+A key you stored with `--api-key` isn't revoked, because the CLI only revokes keys it minted. The command warns that the key stays live. Revoke it with `neon api-keys revoke` or in the [Neon Console](https://console.neon.tech).
 
 Pass `--yes` to skip the confirmation prompt. In CI, a removal without `--yes` is refused rather than assumed.
 
