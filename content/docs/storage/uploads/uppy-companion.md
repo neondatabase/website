@@ -6,7 +6,7 @@ summary: >-
   upload with companionEndpoint. Companion presigns every S3 request, including
   ListParts for resuming, while the browser sends file parts directly to Neon.
 enableTableOfContents: true
-updatedOn: '2026-11-26T11:46:18.830Z'
+updatedOn: '2026-12-07T14:59:12.781Z'
 ---
 
 [Uppy Companion](https://uppy.io/docs/companion/) is Uppy's server component. Point its S3 settings at your Neon branch and it presigns every request `@uppy/aws-s3` needs, so you don't write a signing route yourself. The browser still sends file parts directly to Neon. Companion only handles the small signing requests.
@@ -16,7 +16,7 @@ Use Companion if you already run it, or if you also want users to [import files 
 ## Prerequisites
 
 - Node.js 22 or later for Companion 7
-- A [bucket](/docs/storage/buckets) and a [credential](/docs/storage/authentication) with the `storage:write` scope
+- A [bucket](/docs/storage/buckets) and a [credential](/docs/storage/authentication) with the `storage:read` and `storage:write` scopes
 - A [CORS rule](/docs/storage/uploads/resumable-uploads#cors-configuration-for-browser-uploads) on the bucket that allows your app's origin and exposes `ETag`
 
 <Steps>

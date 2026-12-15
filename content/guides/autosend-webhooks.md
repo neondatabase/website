@@ -4,7 +4,7 @@ subtitle: Receive AutoSend delivery, bounce, spam, and unsubscribe events in a N
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-27T00:00:00.000Z'
-updatedOn: '2026-11-29T11:02:09.358Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 [AutoSend](https://autosend.com) can send a [webhook](https://docs.autosend.com/others/webhooks/introduction) when an email is delivered, bounces, or is reported as spam, when a recipient unsubscribes, and when a contact changes. In this guide, you'll receive those webhooks in a [Neon Function](/docs/compute/functions/overview) and write each one to Postgres. With the events in your database, you can join email outcomes with your own users and stop emailing addresses that bounce or complain.
@@ -165,11 +165,11 @@ In AutoSend, open [Webhooks](https://autosend.com/webhooks) and click **New Webh
 
 [Event types](https://docs.autosend.com/others/webhooks/event-type) describes the payload of each one.
 
-![The Create New Webhook dialog in AutoSend, with the function URL as the endpoint URL and the Delivered, Bounced, Contact Updated, Unsubscribed, and Spam Reported events highlighted](/guides/images/autosend-webhooks/autosend-create-webhook.png)
+![The Create New Webhook dialog in AutoSend, with the function URL as the endpoint URL and the Delivered, Bounced, Contact Updated, Unsubscribed, and Spam Reported events highlighted](https://cdn.neonapi.io/public/guides/images/autosend-webhooks/autosend-create-webhook.png)
 
 Click **Create Webhook**. To copy the webhook's secret, open the webhook's menu on the **Webhooks** page, select **Edit**, and click **Reveal** next to **Secret Token**.
 
-![The Secret Token field in the AutoSend webhook dialog, with the hidden secret and the Reveal button highlighted](/guides/images/autosend-webhooks/autosend-webhook-secret.png)
+![The Secret Token field in the AutoSend webhook dialog, with the hidden secret and the Reveal button highlighted](https://cdn.neonapi.io/public/guides/images/autosend-webhooks/autosend-webhook-secret.png)
 
 You can also create the webhook with the [Create Webhook API](https://docs.autosend.com/api-reference/webhooks/create-webhook), which returns the secret in `data.webhook.secret`:
 

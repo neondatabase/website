@@ -19,15 +19,11 @@ cover:
 isFeatured: false
 seo:
   title: What's new with the Neon backend - Neon
-  description: >-
-    A roundup of what we've shipped lately across Lakebase Postgres, Managed
-    Better Auth, Functions, Object Storage, AI Gateway, and Realtime
+  description: 'Recent Neon backend updates: 1 GB Free plan storage, CJK search in Lakebase Search, the Function Registry, Apple and Microsoft sign-in, AI Gateway credits.'
   keywords: []
   noindex: false
   ogTitle: What's new with the Neon backend - Neon
-  ogDescription: >-
-    A roundup of what we've shipped lately across Lakebase Postgres, Managed
-    Better Auth, Functions, Object Storage, AI Gateway, and Realtime
+  ogDescription: 'Recent Neon backend updates: 1 GB Free plan storage, CJK search in Lakebase Search, the Function Registry, Apple and Microsoft sign-in, AI Gateway credits.'
   image: https://cdn.neonapi.io/public/images/pages/blog/whats-new-with-the-neon-backend/social.jpg
 ---
 

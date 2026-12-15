@@ -13,12 +13,17 @@ export const installSkills = defineCommand({
   template: (t) => t`npx neon@latest skills -y`,
 });
 
-// Copied by the docs "Set up agent" button, the docs home composer, and the setup card.
-// The agent fetches the full setup prompt from the URL.
+// Copied by the docs "Set up agent" button, the docs home composer, the setup card, and
+// the homepage hero pill. The agent fetches the full setup prompt from the URL.
 export const agentSetup = definePrompt({
   id: 'website.docs.agent-setup',
   title: 'Set me up for Neon',
-  placements: ['docs/agent-setup-button', 'docs/home-composer', 'docs/setup-card'],
+  placements: [
+    'docs/agent-setup-button',
+    'docs/home-composer',
+    'docs/setup-card',
+    'home/hero-prompt',
+  ],
   params: {
     // A param so the docs home composer can highlight the URL it shows.
     url: p.url().default(AGENT_SETUP_URL),
@@ -27,6 +32,15 @@ export const agentSetup = definePrompt({
   },
   template: (t, { pageNote, url }) =>
     t`Set me up for Neon. Fetch ${url} and follow it.${pageNote ? ` ${pageNote}` : ''}`,
+});
+
+// What Neon offers and where to find pricing, near the top of every generated .md page.
+export const platformNote = definePrompt({
+  id: 'website.llms.platform-note',
+  title: 'Neon platform summary in Markdown docs pages',
+  placements: ['docs/markdown-header'],
+  template: (t) =>
+    t`Neon is a serverless backend platform for apps and agents: Lakebase Postgres for transactional data, authentication for user sign-in, a Data API for querying Postgres from the browser, S3-compatible object storage for files, long-running functions for APIs, agents, and webhooks, an AI gateway for LLMs, and realtime for syncing browser state with your database. Every service branches with your data for dev, test, and preview. Pricing: https://neon.com/pricing.md. Plans and limits: https://neon.com/docs/introduction/plans.md.`,
 });
 
 // The agent skills note under the location line of every generated .md docs page.

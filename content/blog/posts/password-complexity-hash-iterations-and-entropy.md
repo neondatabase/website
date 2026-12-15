@@ -18,24 +18,20 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/cover.jpg
-  alt: null
+  alt: 'Steel safe with a Neon logo combination dial ringed by letters, numbers and symbols'
 isFeatured: false
 seo:
   title: 'Password Complexity, Hash Iterations and Entropy - Neon'
-  description: >-
-    Exploring security and performance optimization through password factors
-    like complexity, hash iterations, and entropy.
+  description: 'Can Neon cut SCRAM-SHA-256 hash iterations from 4096 to 1? An entropy analysis shows longer random passwords offset fewer PBKDF2 iterations.'
   keywords: []
   noindex: false
   ogTitle: 'Password Complexity, Hash Iterations and Entropy - Neon'
-  ogDescription: >-
-    Exploring security and performance optimization through password factors
-    like complexity, hash iterations, and entropy.
+  ogDescription: 'Can Neon cut SCRAM-SHA-256 hash iterations from 4096 to 1? An entropy analysis shows longer random passwords offset fewer PBKDF2 iterations.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/neon-password-complexity-1-1024x576-2ab3b6d4.jpg)
+![Steel safe with a Neon logo combination dial ringed by letters, numbers and symbols](https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/neon-password-complexity-1-1024x576-2ab3b6d4.jpg)
 
 ### Introduction
 
@@ -44,7 +40,7 @@ Is it possible to safely reduce the number of SCRAM password hashing iterations 
 An engineer recently raised this question about our password generation to optimise CPU usage. **Why**? In Neon, every database is secured via a password. Verifying the password takes a certain amount of compute every time a connection is established. We want to make connections as fast as possible.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/image-1024x203-e1a67280.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/image-1024x203-e1a67280.png" alt="Neon connection string with the generated password segment highlighted" />
 <figcaption><em>Example of a database URL in Neon, don’t worry this one is long gone</em>.</figcaption>
 </figure>
 
@@ -135,6 +131,6 @@ This change underscores Neon’s commitment to always seek the right balance bet
 Turns out [xkcd](https://xkcd.com/936/) was right once again. 😉
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/xkcd-passwords-1024x832-e28af490.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/password-complexity-hash-iterations-and-entropy/xkcd-passwords-1024x832-e28af490.png" alt="xkcd comic: Tr0ub4dor&3 has 28 bits of entropy, while correct horse battery staple has 44 and is easier to remember" />
 <figcaption>Via xkcd https://www.explainxkcd.com/wiki/index.php/936:_Password_Strength</figcaption>
 </figure>

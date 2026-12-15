@@ -45,7 +45,7 @@ const SPEC_URL = 'https://neon.com/api_spec/release/v2.json';
 // the generator's tripwire cross-checks every cli-coverage command against the
 // committed schema, so coverage and schema should track the same CLI release.
 // mcp-server-neon does not tag releases, so SHA-pin it.
-const NEONCTL_VERSION = 'neon@4.3.0';
+const NEONCTL_VERSION = 'neon@9.13.0';
 const MCP_VERSION = 'cf0e3ee039dcf10c5a3b10a7d7dbfe30b4025a2a';
 const NEONCTL = `https://raw.githubusercontent.com/neondatabase/neon-pkgs/${encodeURIComponent(
   NEONCTL_VERSION
@@ -115,6 +115,20 @@ const CLI_MANUAL = {
   listBranchNeonAuthTrustedDomains: { cmd: 'neon neon-auth domain list' },
   addBranchNeonAuthTrustedDomain: { cmd: 'neon neon-auth domain add <domain>' },
   deleteBranchNeonAuthTrustedDomain: { cmd: 'neon neon-auth domain delete <domain>' },
+  // OAuth server and OAuth client commands are nested two levels deep
+  // (`config oauth-server`, `oauth-client`), which the parser can't resolve.
+  // getNeonAuthOAuthProviderPlugin and listNeonAuthOAuthClients are also
+  // called as helpers by the `config oauth-server resource` commands.
+  getNeonAuthOAuthProviderPlugin: { cmd: 'neon neon-auth config oauth-server get' },
+  updateNeonAuthOAuthProviderPlugin: { cmd: 'neon neon-auth config oauth-server update' },
+  listNeonAuthOAuthClients: { cmd: 'neon neon-auth oauth-client list' },
+  createNeonAuthOAuthClient: { cmd: 'neon neon-auth oauth-client create' },
+  getNeonAuthOAuthClient: { cmd: 'neon neon-auth oauth-client get <client-id>' },
+  updateNeonAuthOAuthClient: { cmd: 'neon neon-auth oauth-client update <client-id>' },
+  deleteNeonAuthOAuthClient: { cmd: 'neon neon-auth oauth-client delete <client-id>' },
+  rotateNeonAuthOAuthClientSecret: { cmd: 'neon neon-auth oauth-client rotate-secret <client-id>' },
+  // `neon me` is a top-level command with no subcommand.
+  getAuthDetails: { cmd: 'neon me' },
   getNeonAuthAllowLocalhost: { cmd: 'neon neon-auth domain allow-localhost get' },
   updateNeonAuthAllowLocalhost: {
     commands: [
@@ -196,8 +210,12 @@ const CLI_MANUAL = {
   // API-key revoke: the `revoke` handler calls a helper (revokeOrExplain) that
   // makes the API call, and the CLI parser doesn't trace fn -> fn indirection,
   // so pin both revoke operations to the command.
+  // Org keys (`--org-id`) go through an orgKeys() helper rather than
+  // apiClient, so the parser doesn't see list and create either.
   revokeApiKey: { cmd: 'neon api-keys revoke <id>' },
   revokeOrgApiKey: { cmd: 'neon api-keys revoke <id>' },
+  listOrgApiKeys: { cmd: 'neon api-keys list' },
+  createOrgApiKey: { cmd: 'neon api-keys create' },
 };
 
 // Maps action word from operationId prefix → subcommand name in neonctl

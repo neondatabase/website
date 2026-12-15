@@ -3,7 +3,7 @@ title: 'How do I migrate an existing Neon project to a different AWS region?'
 subtitle: 'Create a new project in the target region, copy data over with pg_dump and pg_restore, then cut over.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-11-14T19:48:40.621Z'
+updatedOn: '2026-12-08T00:11:49.262Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -28,7 +28,7 @@ From the CLI:
 neon projects create --name myproject-us-east-1 --region-id aws-us-east-1
 ```
 
-If you omit `--region-id`, the CLI defaults to `aws-us-east-2`. The [Regions](/docs/introduction/regions) page lists every region ID, and the [`neon projects create`](/docs/cli/projects#create) reference covers the other flags.
+If you omit `--region-id`, Neon uses its current default region (`aws-us-east-1` as of December 2026). The [Regions](/docs/introduction/regions) page lists every region ID, and the [`neon projects create`](/docs/cli/projects#create) reference covers the other flags.
 
 ### 2. Dump the source database
 
@@ -62,6 +62,6 @@ Writes to the source database during the dump and restore won't appear in the ne
 
 ## Data transfer costs
 
-Data you read out of the source project, whether through `pg_dump` or logical replication, counts as [public network transfer](/docs/introduction/plans#public-network-transfer) on that project. The Free plan includes 5 GB per project per month, which covers a Free plan database (1 GB storage cap) several times over. The Launch and Scale plans include 500 GB per project per month, then $0.10/GB.
+Data you read out of the source project, whether through `pg_dump` or logical replication, counts as [public network transfer](/docs/introduction/plans#public-network-transfer) on that project. The Free plan includes 5 GB per project per month, which covers a Free plan database (1 GB storage cap) several times over. The Launch and Scale plans include 500 GB per project per month, then $0.09/GB.
 
 <CTA title="Compare migration paths" description="The region migration guide compares the Import Data Assistant, dump and restore, and logical replication." buttonText="Region migration guide" buttonUrl="/docs/import/migrate-neon-to-another-region" />
