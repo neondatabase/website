@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-11-09T17:21:19.806Z'
+updatedOn: '2026-12-10T19:40:14.089Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -363,6 +363,49 @@ When `neon checkout` creates a new branch, the closure runs with `branch.exists 
 | `postgres.computeSettings.autoscalingLimitMaxCu` | `ComputeUnit`               | Maximum compute units. For an autoscaling range, keep both bounds at 16 or below and no more than 8 CU apart; sizes above 16 are fixed-size (`min` equals `max`) |
 | `postgres.computeSettings.suspendTimeout`        | `false \| string \| number` | Idle suspend timeout. `false` disables suspend                                                                                                                   |
 
+## Env files (#envfiles)
+
+By default, [`neon env pull`](/docs/cli/env) writes one `.env` or `.env.local` file in the project directory, next to `.neon`. In a monorepo with `neon.ts` at the root and an env file per app, list each app's file with `envFiles`. Paths are relative to the directory that holds `neon.ts`:
+
+```ts
+export default defineConfig({
+  envFiles: ['apps/web/.env.local', 'apps/api/.env.local'],
+});
+```
+
+`neon env pull` without `--file`, `--service`, or `--env`, and the pull that [`neon link`](/docs/cli/link), [`neon checkout`](/docs/cli/checkout), and [`neon deploy`](/docs/cli/config) run, then writes the same Neon variables to every listed file, from any directory under `neon.ts`. Each file keeps its other lines, and stale Neon variables are removed from each file separately. The output lists every file:
+
+```text
+Pulled 5 Neon variables into 2 files
+  Files           apps/web/.env.local
+                  apps/api/.env.local
+  Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
+```
+
+To pick the files per branch, pass a function. It receives the same [`BranchTarget`](#branchtarget-fields) as the `branch` policy, for the branch being pulled, and returns the list. With this one, the database package gets connection strings for every branch except protected ones:
+
+```ts
+export default defineConfig({
+  envFiles: (branch) =>
+    branch.isProtected
+      ? ['apps/web/.env.local']
+      : ['apps/web/.env.local', 'packages/database/.env'],
+});
+```
+
+A pull writes only the files the list names, so a file left out keeps the variables an earlier pull wrote. After a pull of a protected branch, `packages/database/.env` above still holds the previous branch's. Keep each app on one file across branches, too: if a function returns `apps/web/.env` for one branch and `apps/web/.env.local` for another, Next.js loads `.env.local` over `.env`, so the old `.env.local` values stay in effect.
+
+Rules for the list, whether static or returned by the function:
+
+- It can't be empty. Remove `envFiles` to go back to the default file.
+- Each path is relative, uses forward slashes, names a file (not a path ending in `/`), and stays inside the directory that holds `neon.ts`.
+- Two entries can't name the same file.
+- Each file's directory must already exist. A pull checks every entry before it issues a credential or writes a file, and fails if one is missing, not writable, or a symlink that leads outside the `neon.ts` directory. In `neon link`, `neon checkout`, and `neon deploy`, that failure is a warning and the command still succeeds.
+
+`--file` writes only the file it names and doesn't call an `envFiles` function. `--service`, `--env`, and `neon claim create` also write a single file. `envFiles` affects only the local files a pull writes. It requires Neon CLI 9.16.0 or later and `@neon/config` 1.15.0 or later; older versions reject it as an unknown key.
+
 ## Type-safe environment variables
 
 `@neon/env` gives you type-safe access to your branch's injected variables. It reads `process.env` at runtime and validates each variable against the services declared in your `neon.ts` config. Missing or empty variables throw with a clear error.
@@ -445,16 +488,16 @@ env.postgres.databaseUrl;
 
 ## CLI commands
 
-| Command                                     | What it does                                                                                              |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [`neon config init`](/docs/cli/config#init) | Scaffold a starter `neon.ts` and install the config packages                                              |
-| [`neon link`](/docs/cli/link)               | Connect the current directory to a Neon project. Required to use linked branch defaults in other commands |
-| [`neon deploy`](/docs/cli/config)           | Apply `neon.ts` to the linked branch (alias for `neon config apply`)                                      |
-| [`neon config plan`](/docs/cli/config)      | Preview what `neon deploy` would change, without applying                                                 |
-| [`neon config status`](/docs/cli/config)    | Show the current live state of the branch as a `neon.ts`-shaped config                                    |
-| [`neon env pull`](/docs/cli/env)            | Write the branch's Neon-managed variables to `.env.local` (or `.env` if it already exists)                |
-| [`neon checkout`](/docs/cli/checkout)       | Switch to or create a branch; new branches are created from the `neon.ts` policy (TTL, compute, services) |
-| [`neon dev`](/docs/cli/dev)                 | Run functions locally against the linked branch; watches for changes and hot-reloads                      |
+| Command                                     | What it does                                                                                                                  |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [`neon config init`](/docs/cli/config#init) | Scaffold a starter `neon.ts` and install the config packages                                                                  |
+| [`neon link`](/docs/cli/link)               | Connect the current directory to a Neon project. Required to use linked branch defaults in other commands                     |
+| [`neon deploy`](/docs/cli/config)           | Apply `neon.ts` to the linked branch (alias for `neon config apply`)                                                          |
+| [`neon config plan`](/docs/cli/config)      | Preview what `neon deploy` would change, without applying                                                                     |
+| [`neon config status`](/docs/cli/config)    | Show the current live state of the branch as a `neon.ts`-shaped config                                                        |
+| [`neon env pull`](/docs/cli/env)            | Write the branch's Neon-managed variables to `.env.local`, `.env` if it already exists, or each [`envFiles`](#envfiles) entry |
+| [`neon checkout`](/docs/cli/checkout)       | Switch to or create a branch; new branches are created from the `neon.ts` policy (TTL, compute, services)                     |
+| [`neon dev`](/docs/cli/dev)                 | Run functions locally against the linked branch; watches for changes and hot-reloads                                          |
 
 `neon deploy` is an alias for `neon config apply`. For its flags (`--branch`, `--project-id`, `--config`, `--env`, `--update-existing`, and more), see the [`neon config`](/docs/cli/config) reference.
 
@@ -533,5 +576,7 @@ ConfigValidationError: Invalid Neon config:
 ```
 
 Your `@neon/config` is older than 1.6.0, which introduced top-level `aiGateway`, `functions`, and `buckets`. Upgrade with `npm install @neon/config@latest` (and `npm install -g neon@latest`), or keep the services under `preview`.
+
+`unknown keys: "envFiles"` means your Neon CLI is older than 9.16.0 or your `@neon/config` is older than 1.15.0. Upgrade both the same way.
 
 <NeedHelp/>
