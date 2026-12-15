@@ -10,7 +10,7 @@ summary: >-
   API route and middleware changes, the updated `getSession()` return format,
   and a complete migration checklist.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-15T19:20:13.019Z'
 ---
 
 This guide helps you migrate from Managed Better Auth SDK v0.1.x to v0.2.x, which introduces a unified API and performance improvements through session caching.
@@ -365,7 +365,7 @@ NEON_AUTH_COOKIE_SECRET=$(openssl rand -base64 32)
 
 ### Error: "Dynamic server usage" on a page that calls getSession()
 
-Read the session in a component wrapped in `<Suspense>`, as in [Update server components](#6-update-server-components). See [Build fails on a page that calls getSession()](/docs/auth/troubleshooting#build-fails-on-a-page-that-calls-getsession).
+Read the session in a component wrapped in `<Suspense>`, as in [Update server components](#6-update-server-components). See [Build errors on a page that calls getSession()](/docs/auth/troubleshooting#build-errors-on-a-page-that-calls-getsession).
 
 ### Session not persisting
 
