@@ -74,8 +74,8 @@ const Testimonials = ({ items }) => (
           </span>
         </div>
         <h2 className="mt-5 max-w-[800px] text-[48px] leading-dense font-normal tracking-tighter text-black xl:max-w-[667px] xl:text-[40px] lt:max-w-[600px] lt:text-[36px] lg:max-w-[533px] lg:text-[32px] md:max-w-[400px] md:text-2xl sm:max-w-none sm:text-[28px]">
-          Powering ambitious product teams{' '}
-          <span className="text-gray-new-40">of all shapes and sizes with Postgres.</span>
+          Why startups and AI agent platforms{' '}
+          <span className="text-gray-new-40">choose the Neon backend</span>
         </h2>
         <div className="mt-40 grid grid-cols-3 gap-16 2xl:gap-12 xl:mt-36 xl:gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-12 md:mt-14 sm:grid-cols-1 sm:gap-y-14">
           {items.map((item) => (
