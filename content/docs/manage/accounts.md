@@ -9,7 +9,7 @@ summary: >-
   and passkey removal both have a 24-hour security delay. Deleted accounts can
   be reactivated within 30 days, after which all data is permanently removed.
 enableTableOfContents: true
-updatedOn: '2026-10-28T20:59:38.000Z'
+updatedOn: '2026-12-05T08:23:06.367Z'
 ---
 
 Your **Neon account** is your personal identity for logging in, managing your profile, and authenticating actions across all organizations you belong to.
@@ -151,6 +151,8 @@ Once you have no orgs left, you can then click **Delete**.
 - You'll receive a confirmation email.
 - If you change your mind, you can reactivate your account by logging in again within 30 days. Your personal info will be restored, though not your API keys.
 - After 30 days, your account and all related data will be permanently deleted.
+
+For a privacy request about your personal data, such as a data deletion request under GDPR or CCPA, email [privacy@databricks.com](mailto:privacy@databricks.com).
 
 </Steps>
 

@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/incident-review-pageserver-outage-in-us-east-1/cover.png
-  alt: null
+  alt: 'Silver 3D warning triangle with an exclamation mark on a green and teal background'
 isFeatured: false
 seo:
   title: 'Incident Review: Pageserver outage in us-east-1 - Neon'
-  description: Lessons learned and steps to a more resilient system
+  description: 'A failed EC2 pageserver in us-east-1 took 0.4% of Neon projects offline for up to 2 hours. What went wrong, and how the storage controller responds faster.'
   keywords: []
   noindex: false
   ogTitle: 'Incident Review: Pageserver outage in us-east-1 - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/incident-review-pageserver-outage-in-us-east-1/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/incident-review-pageserver-outage-in-us-east-1/image-1024x576-1ec3fac6.png)
+![Silver 3D warning triangle with an exclamation mark on a green and teal background, for the pageserver incident review](https://cdn.neonapi.io/public/images/pages/blog/incident-review-pageserver-outage-in-us-east-1/image-1024x576-1ec3fac6.png)
 
 On 2024-08-14, about 0.4% of customer projects in us-east-1 experienced an outage for up to 2 hours, after an EC2 instance hosting one of our services failed. We understand that these incidents have a significant impact on our customers, and we take them seriously. This post explains what went wrong, how we fixed it, and what we’re doing to avoid situations like this in the future.
 
@@ -65,7 +65,7 @@ The failure and subsequent recovery may be understood visually using the chart b
 
 Note that the number of Projects (internally, “tenant shards”) migrated is much higher than the number directly impacted by the incident: most of these projects were not being actively accessed at the time of the incident.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/incident-review-pageserver-outage-in-us-east-1/screenshot-2024-08-23-at-022848-1024x623-8a5dc289.png)
+![Chart: failed pageserver's blue line ends at about 17:25 as projects slowly migrate to two nodes between 18:00 and 18:40](https://cdn.neonapi.io/public/images/pages/blog/incident-review-pageserver-outage-in-us-east-1/screenshot-2024-08-23-at-022848-1024x623-8a5dc289.png)
 
 ## What took so long?
 
@@ -91,7 +91,7 @@ The storage controller uses its own heartbeat mechanism to decide when a pageser
 
 The chart below shows what happens when a pageserver managed by the storage controller fails. We see a node fail (the truncated green line), and by the next metric scrape, all the work that was on the failed node has been migrated to other nodes: this migration starts immediately, proceeds without human intervention, and takes seconds: by the next metric scrape interval, the system is fully restored.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/incident-review-pageserver-outage-in-us-east-1/screenshot-2024-08-23-at-022740-1024x623-d30cfc05.png)
+![Chart: a failed pageserver's green line ends at 08:07 and its work moves to other nodes by the next metric scrape](https://cdn.neonapi.io/public/images/pages/blog/incident-review-pageserver-outage-in-us-east-1/screenshot-2024-08-23-at-022740-1024x623-d30cfc05.png)
 
 ## What’s next?
 

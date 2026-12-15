@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/databutton-neon-integration/cover.jpg
-  alt: null
+  alt: 'Databutton agent chat requesting an OpenAI API key, with a Neon logo shield in front'
 isFeatured: true
 seo:
-  title: >-
-    Riff Just Made Their Agent Smarter, with Postgres and Auth Built In -
-    Neon
+  title: Riff's Agent Gets Smarter with Postgres and Auth Built In
   description: >-
     Riff is a vibe coding platform that helps you deploy full-stack apps
     with zero code. Now with Postgres and Auth powered by Neon.
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/databutton-neon-integration/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/databutton-neon-integration/neon-databutton-1024x576-52821599.jpg)
+![Databutton agent chat prompting the user for an OpenAI API key, overlaid by a shield with the Neon logo](https://cdn.neonapi.io/public/images/pages/blog/databutton-neon-integration/neon-databutton-1024x576-52821599.jpg)
 
 <Admonition type="important" title="Databutton is now Riff">
 Databutton became [Riff](https://riff.ai/) on October 23, 2025. This article describes the integration launched in June 2025 and has been updated to use the new company name.
@@ -87,7 +85,7 @@ Every time someone creates a new Riff app, Neon silently spins up a dedicated Po
 
 ### Postgres databases that spin up in a second, and scale to zero
 
-Neon separates storage and compute, which means databases can be provisioned in under a second, [suspended automatically when idle](https://neon.com/docs/introduction/scale-to-zero), and resumed in milliseconds. For Riff, this enables a [one-database-per-app model](https://neon.com/use-cases/database-per-tenant) without incurring the typical overhead of managing thousands of long-lived instances.
+Neon separates storage and compute, which means databases can be provisioned in under a second, [suspended automatically when idle](https://neon.com/docs/introduction/scale-to-zero), and resumed in milliseconds. For Riff, this enables a [one-database-per-app model](https://neon.com/platforms) without incurring the typical overhead of managing thousands of long-lived instances.
 
 Most platforms can’t afford to give every user a dedicated cloud instance. With Neon, that’s not only possible but highly efficient. Apps that sit idle don’t burn compute, and active apps scale on demand. It’s a perfect match for agent-native workflows, where infrastructure needs to appear instantly, do its job, and get out of the way.
 

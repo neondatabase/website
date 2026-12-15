@@ -10,7 +10,7 @@ summary: >-
   SSL workaround.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-09-29T17:10:40.931Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 ---
 
 This guide describes how to migrate your SQLite database to Lakebase Postgres using [pgloader](https://pgloader.readthedocs.io/en/latest/intro.html)
@@ -108,6 +108,10 @@ sqlite3 sample_library.db < seed.sql
 ```
 
 For more details on database dumps, see the [Turso CLI documentation](https://docs.turso.tech/cli/db/shell#database-dump).
+</Admonition>
+
+<Admonition type="note" title="Using Cloudflare D1?">
+Export your D1 database to a SQL file with `npx wrangler d1 export <database_name> --remote --output=./seed.sql`, generate a SQLite database file from it with `sqlite3 sample_library.db < seed.sql`, and follow the rest of this guide. For the D1 export limits and the changes to make in your Worker, see [How do I migrate from Cloudflare D1 to Postgres?](/faqs/migrate-cloudflare-d1-to-postgres). To compare the two first, see [Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1).
 </Admonition>
 
 Now that you have your Neon database and SQLite database ready, you can use `pgloader` to migrate the data. Follow these steps:

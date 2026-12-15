@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-available-as-an-azure-native-integration/cover.jpg
-  alt: null
+  alt: 'Azure Marketplace card for Neon Serverless Postgres with a Get it now button'
 isFeatured: true
 seo:
   title: Neon is Now Available as an Azure Native Integration - Neon
@@ -31,7 +31,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-available-as-an-azure-native-integration/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-available-as-an-azure-native-integration/neon-azure-1-3-1024x576-d3c56f8d.jpg)
+![Azure Marketplace listing for Neon Serverless Postgres with the Neon logo and a Get it now button](https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-available-as-an-azure-native-integration/neon-azure-1-3-1024x576-d3c56f8d.jpg)
 
 <Admonition type="important" title="Neon Azure regions are deprecated">
 Neon's Azure regions (`azure-eastus2`, `azure-westus3`, `azure-gwc`) were deprecated on April 7, 2026, and you can no longer create new projects in them. Active and paid projects in those regions keep running. See [Azure regions deprecation](/docs/import/azure-regions-deprecation) for your options and [regions](/docs/introduction/regions) for where you can create projects today.
