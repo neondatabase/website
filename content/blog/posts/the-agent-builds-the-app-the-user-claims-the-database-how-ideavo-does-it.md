@@ -22,13 +22,24 @@ cover:
 isFeatured: false
 seo:
   title: 'Ideavo: the agent builds the app, users claim the database'
-  description: 'How AI app builder Ideavo has its agent create a Neon project per app through the Neon API, then lets users claim the database into their own Neon account.'
+  description: 'Ideavo is a free AI app builder whose agent provisions a Neon database for each generated app through the Neon API, which users can claim later.'
   keywords: []
   noindex: false
   ogTitle: 'The agent builds the app, the user claims the database: how Ideavo does it - Neon'
   ogDescription: 'How AI app builder Ideavo has its agent create a Neon project per app through the Neon API, then lets users claim the database into their own Neon account.'
   image: https://cdn.neonapi.io/public/images/pages/blog/the-agent-builds-the-app-the-user-claims-the-database-how-ideavo-does-it/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Ideavo is a free AI app builder whose agent provisions a Neon database for each generated app through the Neon API, which users can claim later.
+
+- **Use case:** [Agents](/use-cases/ai-agents)
+- **Neon features:** Lakebase Postgres, Neon API, claimable databases
+- **From the story:**
+  - “We've provisioned thousands of databases and nobody on our team spends time managing them.”
+  - Each Ideavo project maps to exactly one Neon project, with one region and one default branch.
+  - The connection string stays the same, so the app keeps running against the same database through the transfer.
+</Admonition>
 
 <blockquote>
 <p>"Neon lets our agent create an isolated Postgres database for every user project over an API, and hand it to the user through a claim link. We've provisioned thousands of databases and nobody on our team spends time managing them"</p>

@@ -1,8 +1,8 @@
 ---
 title: "How do I migrate from Electric to Neon Realtime?"
-subtitle: "Neon Realtime (public beta) is built by the team behind Electric and is a drop-in replacement for Electric's role in your stack. Shapes become live SQL queries, your auth proxy becomes a sealing endpoint, and electricCollectionOptions() becomes realtimeCollectionOptions()."
+subtitle: "Neon Realtime (beta) is built by the team behind Electric and is a drop-in replacement for Electric's role in your stack. Shapes become live SQL queries, your auth proxy becomes a sealing endpoint, and electricCollectionOptions() becomes realtimeCollectionOptions()."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-03T16:44:36.171Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'How do I migrate from Cloudflare D1 to Postgres?'
@@ -12,7 +12,7 @@ nextLink:
   slug: move-supabase-js-app-without-rewriting-queries
 ---
 
-Move to [Neon Realtime](/docs/realtime/overview) (public beta). The Electric team [joined Neon](/blog/electric-joins-neon) and built Realtime from what they learned building Electric. Realtime isn't based on Electric's code, but it's a drop-in replacement for Electric's role, and Neon recommends that teams using Electric migrate ([Realtime FAQ](/docs/realtime/overview#frequently-asked-questions), [launch post](/blog/neon-now-has-realtime)).
+Move to [Neon Realtime](/docs/realtime/overview) (beta). The Electric team [joined Neon](/blog/electric-joins-neon) and built Realtime from what they learned building Electric. Realtime isn't based on Electric's code, but it's a drop-in replacement for Electric's role, and Neon recommends that teams using Electric migrate ([Realtime FAQ](/docs/realtime/overview#frequently-asked-questions), [launch post](/blog/neon-now-has-realtime)).
 
 ## What maps to what
 

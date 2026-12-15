@@ -9,7 +9,7 @@ summary: >-
   string format). Every other contribution guide, command, and agent references
   this page instead of restating the rules.
 enableTableOfContents: true
-updatedOn: '2026-12-06T11:49:46.763Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
 This page is the single source of truth for how Neon documentation reads. The contribution guide, the doc AI commands, and the writing agents all point here instead of repeating these rules, so there is one place to read and one place to change.
@@ -38,7 +38,7 @@ Write like one person explaining something to another: approachable and precise,
 
 ## Mechanical rules
 
-These rules are deterministic. The `/validate` and `/review-content` commands check pages against them.
+These rules are deterministic. `/review-content` checks pages against them, and `/validate` checks the em dash rule.
 
 ### No em dashes
 
@@ -49,7 +49,7 @@ No em dashes. Rewrite with a period, comma, colon, or parentheses. This targets 
 - Use sentence case for page titles and headings: "Create your first project", not "Create Your First Project".
 - Use lowercase wherever possible elsewhere.
 - UI text: match the interface exactly.
-- Feature names: lowercase by default.
+- Feature names: capitalize a named feature when you refer to it as the feature ("configure Scale to Zero"), and use lowercase when you describe the concept in prose ("the compute scales to zero"). `.claude/neon-terminology.md` lists the official names.
 - Methods and methodologies: capitalize (Continuous Integration, Continuous Deployment).
 - Keep headings short and literal: name what the section covers ("Pricing", "Connection limits"). Don't put a colon in a heading to set up a reveal or a subtitle ("Pooling: how it works").
 - Use sentence case after a colon in body text, unless a proper noun or code follows.

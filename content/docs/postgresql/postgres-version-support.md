@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/postgresql/postgres-version
   - /docs/postgres/postgres-versions
   - /docs/postgres/postgres-version-policy
-updatedOn: '2026-11-20T19:23:34.905Z'
+updatedOn: '2026-12-09T20:07:57.978Z'
 ---
 
 This topic outlines [PostgreSQL version support on Neon](#postgresql-version-support-on-neon).
@@ -94,9 +94,21 @@ In such cases, your action may occasionally be required. When this occurs, which
 
 ### Supported major versions
 
-Neon currently supports Postgres 14, 15, 16, 17, 18, and 19. Postgres 18 is the default version for new projects. To use Postgres 19, select it when you [create a project](/docs/manage/projects#create-a-project).
+Neon currently supports Postgres 14, 15, 16, 17, 18, and 19. Postgres 18 is the default version for new projects. To use Postgres 19, select it when you [create a project](/docs/manage/projects#create-a-project). Postgres 14 has reached community end of life. See [Postgres 14 end of life](#postgres-14-end-of-life).
 
 Postgres 19 doesn't support the [Data API](/docs/data-api/overview), [Realtime](/docs/realtime/overview), or [data anonymization](/docs/workflows/data-anonymization) yet, and some extensions aren't available yet, including `anon`. Check [Postgres extensions](/docs/extensions/pg-extensions) before you create a Postgres 19 project. Advice stashes created with `pg_stash_advice` aren't saved across compute restarts on Postgres 19 yet.
+
+### Postgres 14 end of life
+
+Postgres 14 reached end of life on November 12, 2026, when the PostgreSQL community released its final version, 14.25. The community no longer releases security or bug fixes for Postgres 14.
+
+What this means for your Neon projects:
+
+- Your Postgres 14 projects keep running on Neon. Nothing changes for them today.
+- Plan to move your Postgres 14 projects to a newer major version. For new projects, use Postgres 18 (the default) or 19. Postgres 15 reaches end of life on November 11, 2027.
+- To move a project to a newer version, create a new project on that version and migrate your data with the Import Data Assistant, `pg_dump` and `pg_restore`, or logical replication. See [Upgrading your Postgres version](/docs/postgresql/postgres-upgrade).
+
+To check a project's version, run `SELECT version();`.
 
 ### Major version upgrades
 

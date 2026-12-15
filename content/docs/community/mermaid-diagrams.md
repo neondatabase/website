@@ -10,7 +10,7 @@ summary: >-
   templates for Cursor and Claude, syntax error fixes, and a Mermaid Live
   Editor validation workflow.
 enableTableOfContents: true
-updatedOn: '2026-09-17T16:33:54.884Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
 This guide shows Neon documentation writers and contributors how to create visual diagrams using Mermaid, a markdown-like syntax for generating diagrams and flowcharts. Mermaid diagrams are automatically styled with Neon's brand colors and support both light and dark modes.
@@ -50,7 +50,7 @@ flowchart TD
 ```
 
 <Admonition type="note">
-**Keep diagrams simple**: Mermaid diagrams are constrained to a maximum width of 800px for readability. Keep your diagrams focused with 5-10 nodes maximum. For complex workflows, consider breaking them into multiple simpler diagrams.
+**Keep diagrams simple**: Wide diagrams scroll horizontally on narrow screens. Keep your diagrams focused with 5-10 nodes maximum. For complex workflows, consider breaking them into multiple simpler diagrams.
 </Admonition>
 
 ## Using AI to generate diagrams
