@@ -9,7 +9,7 @@ summary: >-
   rows, stale schema cache hiding new tables, and OpenAPI spec "Entry not
   found" errors.
 enableTableOfContents: true
-updatedOn: '2026-11-09T22:07:35.000Z'
+updatedOn: '2026-12-09T09:36:13.069Z'
 ---
 
 <InfoBlock>
@@ -115,12 +115,12 @@ Navigate to your Auth URL with `/reference` appended (for example, `https://ep-e
 3. Call `GET /get-session` and copy the JWT from the `Set-Auth-Jwt` response header.
 4. Use that JWT in your Data API requests.
 
-For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth).
+For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth).
 
 ## Permission denied for table
 
 ```bash
-{"code":"42501","detail":null,"hint":null,"message":"permission denied for table your_table_name"}
+{"code":"42501","details":null,"hint":null,"message":"permission denied for table your_table_name"}
 ```
 
 ### Why this happens (#why-this-happens-2)
@@ -235,7 +235,7 @@ curl -X GET 'https://your-data-api-endpoint/rest/v1/openapi.json' \
   -H 'Authorization: Bearer YOUR_JWT_TOKEN'
 ```
 
-To get a JWT token for testing, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth).
+To get a JWT token for testing, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth).
 
 ## New table not found or returns empty schema
 

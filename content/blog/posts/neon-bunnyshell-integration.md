@@ -22,7 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Bringing Postgres to Bunnyshell with Neon - Neon
-  description: 'Bunnyshell shipped a Neon connector so its on-demand and ephemeral environments get production-like Postgres databases, provisioned via Neon branching.'
+  description: 'Bunnyshell is an environments-as-a-service platform that shipped a Neon connector to provision Postgres for its users'' ephemeral environments.'
   keywords: []
   noindex: false
   ogTitle: Bringing Postgres to Bunnyshell with Neon - Neon
@@ -30,6 +30,15 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/social.png
 ---
+
+<Admonition type="info" title="At a glance">
+Bunnyshell is an environments-as-a-service platform that shipped a Neon connector to provision Postgres for its users' ephemeral environments.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - The Bunnyshell team recently shipped a Neon connector enabling users to provision a Neon Postgres instance for all of their environments.
+</Admonition>
 
 ![Neon and Bunnyshell logos above the title Bringing Postgres to Bunnyshell with Neon](https://cdn.neonapi.io/public/images/pages/blog/neon-bunnyshell-integration/neon-bunnyshell-1024x538-df99fad7.png)
 

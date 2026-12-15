@@ -31,10 +31,10 @@ The credential does not have the required scope for the operation.
 
 **Fix:** Check which scopes the credential was created with:
 
-- `storage:read` allows GetObject, HeadObject, ListBuckets, and ListObjectsV2
-- `storage:write` allows all reads plus PutObject, DeleteObject, CreateBucket, and DeleteBucket
+- `storage:read` allows GetObject, HeadObject, ListBuckets, ListObjectsV2, ListParts, and ListMultipartUploads
+- `storage:write` allows PutObject, DeleteObject, CreateBucket, and DeleteBucket. It doesn't include reads.
 
-To add write access, create a new credential with `storage:write`. You can't add scopes to an existing credential.
+To add a scope, create a new credential with every scope you need, such as both `storage:read` and `storage:write`. You can't add scopes to an existing credential.
 
 ### `403 AccessDenied`: wrong branch
 

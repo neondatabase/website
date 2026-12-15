@@ -99,7 +99,7 @@ If you’re already doing all these things, and you’re nearing the limit, make
 
 ### Keep an Eye on Network Transfer
 
-The Free Plan gives you 5 GB of outbound data transfer (egress) per month. This won’t be an issue for most projects, but egress can sneak up if your queries are inefficient – since every time you select data, it counts toward this limit. Returning more data than you actually need wastes bandwidth and eats into your free allowance.
+The Free Plan gives each project its own 5 GB of outbound data transfer (egress) per month. There's no account-wide total, so going over in one project doesn't affect your others. This won’t be an issue for most projects, but egress can sneak up if your queries are inefficient – since every time you select data, it counts toward this limit. Returning more data than you actually need wastes bandwidth and eats into your free allowance.
 
 A common issue here is ORMs and libraries that automatically fetch full rows after an `UPDATE` or `DELETE`, even if you don’t use those values. Similarly, queries that return entire objects when you only need a few fields can rack up transfer quickly.
 

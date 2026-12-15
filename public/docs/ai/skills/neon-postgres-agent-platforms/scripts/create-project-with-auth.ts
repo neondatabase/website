@@ -1,7 +1,7 @@
 /**
  * Create a Neon project, then enable Neon Auth on the default branch (Better Auth).
  *
- * Prints Neon Auth keys once; store pub_client_key / secret_server_key securely.
+ * Store any keys returned at creation securely. They can be empty for Better Auth.
  */
 import "dotenv/config";
 import { getProductionBranchId, neonClient } from "./utils.js";
@@ -38,9 +38,9 @@ const neonAuth = await neon.auth.create({
   ...(authDb ? { database_name: authDb } : {}),
 });
 
-console.error(
-  "[neon-auth] Keys below are shown once by Neon; save pub_client_key and secret_server_key.",
-);
+if (neonAuth.pub_client_key || neonAuth.secret_server_key) {
+  console.error("[neon-auth] Store the returned Auth keys securely now.");
+}
 
 console.log(
   JSON.stringify(

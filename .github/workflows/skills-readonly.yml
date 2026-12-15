@@ -20,6 +20,15 @@ on:
       - 'src/scripts/sync-skills.js'
       - 'scripts/check-skills-sync.mjs'
       - '.github/workflows/skills-readonly.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'public/docs/ai/skills/**'
+      - 'config/skills.json'
+      - 'src/scripts/sync-skills.js'
+      - 'scripts/check-skills-sync.mjs'
+      - '.github/workflows/skills-readonly.yml'
   schedule:
     # Every day at 8:30 AM UTC (just after the agent-discovery verify cadence)
     - cron: '30 8 * * *'

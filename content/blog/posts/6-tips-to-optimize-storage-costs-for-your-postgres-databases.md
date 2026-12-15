@@ -35,6 +35,10 @@ seo:
 
 ![Hot air balloon with dollar sign sandbags, one falling away, illustrating cutting Postgres storage costs](https://cdn.neonapi.io/public/images/pages/blog/6-tips-to-optimize-storage-costs-for-your-postgres-databases/neon-6-tips-e60bbd5a.jpg)
 
+<Admonition type="important" title="Pricing has changed since this post">
+The tips in this post still apply, but the plan details are from March 2024. As of December 2026, the restore window is up to 6 hours on Free, up to 7 days on Launch, and up to 30 days on Scale. Storage is $0.35 per GB-month on Launch and Scale, and instant restore history is $0.20 per GB-month. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
+</Admonition>
+
 As your data grows, so does your storage bill. Here are 6 quick tips that can help you streamline your storage usage, keeping your Postgres database running lean.
 
 ## 1. Remove unused indexes

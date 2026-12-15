@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Introducing the Neon integration on WunderGraph - Neon
-  description: >-
-    Learn how to connect your Neon project to WunderGraph using the newly
-    released integration.
+  description: 'WunderGraph is an open-source Backend for Frontend framework whose managed cloud added a Neon integration that sets the database connection string automatically.'
   keywords: []
   noindex: false
   ogTitle: Introducing the Neon integration on WunderGraph - Neon
@@ -34,6 +32,15 @@ seo:
   image: >-
     https://neon.com/images/social-previews/index.jpg?updated=2026-01-15
 ---
+
+<Admonition type="info" title="At a glance">
+WunderGraph is an open-source Backend for Frontend framework whose managed cloud added a Neon integration that sets the database connection string automatically.
+
+- **Use case:** [Platforms](/platforms)
+- **Neon features:** Lakebase Postgres
+- **From the story:**
+  - The integration syncs your Neon database settings and automatically sets the database connection string.
+</Admonition>
 
 ![Neon logo plus the WunderGraph logo above the text WunderGraph integration](https://cdn.neonapi.io/public/images/pages/blog/neon-wundergraph-integration/neon-wundergraph-1-1024x538-505b8c9e.png)
 
