@@ -11,12 +11,12 @@ summary: >-
   like `neon projects list`, `neon branches create`, and
   `neon connection-string`.
 enableTableOfContents: true
-updatedOn: '2026-11-30T22:07:48.464Z'
+updatedOn: '2026-12-15T21:27:47.531Z'
 redirectFrom:
   - /docs/reference/cli-quickstart
 ---
 
-The Neon CLI lets you manage Neon directly from the terminal. This guide helps you set up and start using it. The CLI is invoked as `neon`. The separate `neonctl` package (`npm i -g neonctl`) also provides a `neonctl` command, so existing scripts that use that name keep working.
+The Neon CLI lets you manage Neon directly from the terminal. This guide helps you set up and start using it. The CLI is invoked as `neon`. The separate `neonctl` package also provides a `neonctl` command, so existing scripts that use that name keep working. See [Install the Neon CLI](/docs/cli/install) for how to switch to it.
 
 <Steps>
 
