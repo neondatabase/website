@@ -94,9 +94,9 @@ export default {
               description: 'Autoscale with traffic & pay for what you use',
             },
             {
-              title: 'Large databases',
+              title: 'Always-on Postgres',
               to: `${LINKS.useCases}/large-databases`,
-              description: 'Restore & replicate your DB in seconds',
+              description: 'TB-size DBs that feel like GBs',
             },
           ],
         },
