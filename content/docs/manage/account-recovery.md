@@ -7,7 +7,7 @@ summary: >-
   reset, third-party login recovery, updating your email while you can still
   sign in, contacting Neon Support, and steps that prevent lockouts.
 enableTableOfContents: true
-updatedOn: '2026-12-11T22:50:45.289Z'
+updatedOn: '2026-12-15T22:30:29.965Z'
 ---
 
 How you recover a Neon account depends on how the account signs in and whether you can still reach that login method. Start with the section that matches your situation:
@@ -27,7 +27,14 @@ How you recover a Neon account depends on how the account signs in and whether y
 
 ### If you signed in with a third-party provider
 
-If you signed up with Google, GitHub, Microsoft, or another identity provider, recover access to that provider account first. Neon can't bypass third-party authentication.
+If you signed up with Google, GitHub, Microsoft, or another identity provider and sign-in fails (for example, after an email migration or with an error such as `Your account is already linked to the identity provider Google`):
+
+1. Go to the [Neon login page](https://console.neon.tech/login) and click **Forgot Password**.
+2. Enter the email address associated with your Neon account. If you changed or migrated emails, try both your old and new addresses.
+3. Open the password reset link from your inbox and set a password.
+4. Sign in with your email address and new password. Once signed in, you can [update your email address](/docs/manage/accounts#update-personal-information) in **Account settings** if needed.
+
+If you don't receive a reset email or no longer have access to that inbox, recover access through your third-party identity provider first. Neon can't bypass third-party authentication.
 
 ### If you're losing access to your email
 
