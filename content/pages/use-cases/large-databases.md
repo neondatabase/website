@@ -15,12 +15,12 @@ summary: >-
   and costs with Amazon RDS and Aurora PostgreSQL.
 enableTableOfContents: true
 seo:
-  title: 'Large Postgres Databases: Restore Terabytes in Seconds | Neon'
+  title: 'Always-On Postgres for Large Databases | Neon'
   description: >-
-    Run multi-TB Postgres on Neon with instant restore, multi-AZ storage,
-    and read replicas that share data. Compare costs and recovery with RDS.
-updatedOn: '2026-12-15T15:16:36.142Z'
-image: '/images/social-previews/use-cases/large-databases.jpg'
+    Restore multi-terabyte Postgres databases in seconds. Run analytics
+    on read replicas and refresh staging without copying production data.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/large-databases-hero.jpg'
 ---
 
 When a migration goes wrong on a multi-terabyte production database, you need to recover without waiting for terabytes to copy. [Lakebase Postgres](/lakebase) on Neon separates compute from versioned storage. You can [restore Postgres in seconds](/docs/postgres/backup-restore/branch-restore), create a [staging branch](/docs/introduction/branching), or add a [read replica](/docs/introduction/read-replicas) for analytics without duplicating the database.
