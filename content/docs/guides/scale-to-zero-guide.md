@@ -13,7 +13,7 @@ summary: >-
 redirectFrom:
   - /docs/guides/auto-suspend-guide
 enableTableOfContents: true
-updatedOn: '2026-11-10T19:07:12.000Z'
+updatedOn: '2026-12-15T23:20:42.539Z'
 ---
 
 Neon's [Scale to Zero](/docs/introduction/scale-to-zero) feature controls whether a Neon compute transitions to an idle state due to inactivity. For example, if scale to zero is enabled, your compute will transition to an idle state after it's been inactive for 5 minutes. Neon's paid plans allow you to disable scale to zero to keep your compute active. On the Scale plan, you can configure the scale to zero threshold.
@@ -26,13 +26,16 @@ This guide demonstrates how to configure the scale to zero setting for a new pro
 
 ### Scale to zero limits
 
-Paid plans permit disabling scale to zero. On the Scale plan, you can configure the scale to zero threshold.
+Paid plans permit disabling scale to zero. On the Scale and Agent plans, you can configure the scale to zero threshold.
 
-| Plan        | Scale to zero after               | Can be disabled? |
-| :---------- | :-------------------------------- | :--------------- |
-| Free plan   | 5 minutes                         |                  |
-| Launch plan | 5 minutes                         | &check;          |
-| Scale plan  | Configurable (1 minute to 1 week) | &check;          |
+| Plan                           | Scale to zero after               | Can be disabled? |
+| :----------------------------- | :-------------------------------- | :--------------- |
+| Free plan                      | 5 minutes                         |                  |
+| Launch plan                    | 5 minutes                         | &check;          |
+| Scale plan                     | Configurable (1 minute to 1 week) | &check;          |
+| Agent plan (paid organization) | Configurable (1 minute minimum)   | &check;          |
+
+On the Agent plan, projects in the sponsored free organization have a 5-minute minimum. See [AI agent integration](/docs/guides/ai-agent-integration#project-limits-by-organization).
 
 <Admonition type="note">
 Scale to zero is only available for computes up to 16 CU in size. Computes larger than 16 CU stay active. If you set a suspend timeout on a larger compute through the API, the request fails unless the value is `-1`, which disables scale to zero.
