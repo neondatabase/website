@@ -9,7 +9,7 @@ summary: >-
 redirectFrom:
   - /docs/cli/profiles
 enableTableOfContents: true
-updatedOn: '2026-11-30T22:09:30.105Z'
+updatedOn: '2026-12-15T20:45:45.712Z'
 ---
 
 A profile is a pointer to a credentials file, so one machine can hold logins for several Neon accounts and pick between them per command.
@@ -40,7 +40,7 @@ Credentials resolve from `--profile`, then `NEON_PROFILE`, then a profile named 
 Profiles live in `profiles.json` in the config directory, which is `~/.config/neon` by default (`XDG_CONFIG_HOME` moves it) and `--config-dir` overrides per command. That file maps each profile name to the credentials file that holds its token. The CLI manages it for you, so create and remove profiles with the commands below rather than editing it by hand.
 
 <Admonition type="note" title="Profiles carry credentials, not context">
-A profile sets which account you act as, not which organization or project. Commands that need one still resolve it from `--org-id`, the `.neon` context file, or a prompt:
+A profile sets which account you act as, not which organization or project. Commands that need one still resolve it from `--org-id` or the `.neon` context file. `neon projects list`, `neon projects create`, and `neon link` can also prompt for it. To pass it explicitly:
 
 ```bash
 neon projects list --profile work --org-id org-example-12345678

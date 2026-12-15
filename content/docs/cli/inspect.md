@@ -9,7 +9,7 @@ summary: >-
   performance and understand what a database is doing without leaving the
   terminal.
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-12-02T04:05:07.561Z'
 ---
 
 The `inspect` command runs a set of read-only diagnostic queries against a branch's Postgres and prints the results. Each query targets a common operational question, such as which tables are largest, which indexes go unused, what is holding locks, or how the cache is performing. Nothing is modified, so the command is safe to run against any branch.
@@ -217,7 +217,9 @@ neon inspect db replication-slots
 
 ### neon inspect db subscriptions (#db-subscriptions)
 
-Per-table logical replication progress on this subscriber. Run it on a database with a subscription to see which tables are still copying and which have caught up. On other databases it reports that no subscriptions were found.
+Logical replication progress for each table on this subscriber and, on Postgres 19, the sync state of each sequence. Run it on a database with a subscription to see which tables are still copying and which have caught up. On other databases it reports that no subscriptions were found.
+
+The `Kind` column (`kind` in JSON) says whether each row is a `table` or a `sequence`. For a sequence, the LSN is the publisher's sequence page LSN, not replication progress.
 
 ```bash
 neon inspect db subscriptions

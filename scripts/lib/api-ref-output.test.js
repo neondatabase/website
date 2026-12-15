@@ -32,7 +32,7 @@ describe('API reference page headers', () => {
     const md = readFileSync(join(paths.markdownTmp, 'branches.md'), 'utf8');
 
     expect(md).toMatch(
-      /^> API Reference \/ Branches\n> Full Neon documentation index: https:\/\/neon\.com\/docs\/llms\.txt\n>\n> Agent skills: [^\n]*\n\n# Branches\n/
+      /^> API Reference \/ Branches\n> Neon is a [^\n]*\n> Full Neon documentation index: https:\/\/neon\.com\/docs\/llms\.txt\n>\n> Agent skills: [^\n]*\n\n# Branches\n/
     );
     expect(md.split(AGENT_SKILLS_NOTE)).toHaveLength(2);
   });
@@ -42,7 +42,9 @@ describe('API reference page headers', () => {
     writeExtraApiDocs(paths, {});
     const md = readFileSync(join(paths.markdownTmp, 'getting-started.md'), 'utf8');
 
-    expect(md).toMatch(/^> API Reference \/ Getting Started\n> Full Neon documentation index: /);
+    expect(md).toMatch(
+      /^> API Reference \/ Getting Started\n> Neon is a [^\n]*\n> Full Neon documentation index: /
+    );
     expect(md).toContain(`>\n> ${AGENT_SKILLS_NOTE}\n\n# Getting Started\n\nStart here.\n`);
   });
 });

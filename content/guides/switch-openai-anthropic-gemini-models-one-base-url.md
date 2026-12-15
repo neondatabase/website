@@ -4,10 +4,10 @@ subtitle: 'Point the OpenAI SDK at Neon AI Gateway once, then call GPT, Claude, 
 author: neon-team
 enableTableOfContents: true
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-11-13T23:04:02.928Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
-To call OpenAI, Anthropic, and Google Gemini models from the same code, set the OpenAI SDK's base URL to your [Neon AI Gateway](/docs/ai-gateway/overview) endpoint and its API key to your Neon credential. After that one change, switching providers means changing the `model` string: `gpt-5-mini`, `claude-sonnet-4-6`, or `gemini-3-flash`. You don't need an Anthropic or Google SDK, and you don't need provider API keys.
+To call OpenAI, Anthropic, and Google Gemini models from the same code, set the OpenAI SDK's base URL to your [Neon AI Gateway](/docs/ai-gateway/overview) endpoint and its API key to your Neon credential. After that one change, switching providers means changing the `model` string: `gpt-5-4-mini`, `claude-sonnet-4-6`, or `gemini-3-flash`. You don't need an Anthropic or Google SDK, and you don't need provider API keys.
 
 This works because the gateway's [chat completions endpoint](/docs/ai-gateway/chat-completions) is compatible with the OpenAI Chat Completions API and accepts every chat model in the catalog.
 
@@ -26,7 +26,7 @@ const client = new OpenAI({
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 
-for (const model of ['gpt-5-mini', 'claude-sonnet-4-6', 'gemini-3-flash']) {
+for (const model of ['gpt-5-4-mini', 'claude-sonnet-4-6', 'gemini-3-flash']) {
   const response = await client.chat.completions.create({
     model,
     messages: [{ role: 'user', content: 'Explain database branching in one sentence.' }],
@@ -48,7 +48,7 @@ client = OpenAI(
     base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/v1",
 )
 
-for model in ["gpt-5-mini", "claude-sonnet-4-6", "gemini-3-flash"]:
+for model in ["gpt-5-4-mini", "claude-sonnet-4-6", "gemini-3-flash"]:
     response = client.chat.completions.create(
         model=model,
         messages=[{"role": "user", "content": "Explain database branching in one sentence."}],
@@ -58,7 +58,7 @@ for model in ["gpt-5-mini", "claude-sonnet-4-6", "gemini-3-flash"]:
 ```
 
 ```bash shouldWrap
-for model in gpt-5-mini claude-sonnet-4-6 gemini-3-flash; do
+for model in gpt-5-4-mini claude-sonnet-4-6 gemini-3-flash; do
   curl -s -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
     -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
     -H "Content-Type: application/json" \
@@ -100,7 +100,7 @@ client = OpenAI(
 
 </CodeTabs>
 
-Neon uses short model IDs, such as `gpt-5-mini` and `claude-sonnet-4-6`. The [model catalog](https://neon.com/ai-gateway#models) lists every ID, and [`neon.com/models.json`](https://neon.com/models.json) is the machine-readable version.
+Neon uses short model IDs, such as `gpt-5-4-mini` and `claude-sonnet-4-6`. The [model catalog](https://neon.com/ai-gateway#models) lists every ID, and [`neon.com/models.json`](https://neon.com/models.json) is the machine-readable version.
 
 ## Get your credential and base URL
 
@@ -134,14 +134,14 @@ Because the provider is just a string, you can move it out of the code and switc
 
 ```typescript shouldWrap
 const response = await client.chat.completions.create({
-  model: process.env.MODEL ?? 'gpt-5-mini',
+  model: process.env.MODEL ?? 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Explain database branching in one sentence.' }],
 });
 ```
 
 ```python shouldWrap
 response = client.chat.completions.create(
-    model=os.environ.get("MODEL", "gpt-5-mini"),
+    model=os.environ.get("MODEL", "gpt-5-4-mini"),
     messages=[{"role": "user", "content": "Explain database branching in one sentence."}],
 )
 ```
@@ -175,7 +175,8 @@ with client.chat.completions.create(
     stream=True,
 ) as stream:
     for chunk in stream:
-        print(chunk.choices[0].delta.content or "", end="", flush=True)
+        if chunk.choices:
+            print(chunk.choices[0].delta.content or "", end="", flush=True)
 ```
 
 </CodeTabs>

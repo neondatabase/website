@@ -1,7 +1,6 @@
 import AgentPlatform from 'components/pages/home/agent-platform';
 import Architecture from 'components/pages/home/architecture';
 import Autoscaling from 'components/pages/home/autoscaling';
-import BuildYourBackend from 'components/pages/home/build-your-backend';
 import BuiltBy from 'components/pages/home/built-by';
 import CTA from 'components/pages/home/cta';
 import Hero from 'components/pages/home/hero';
@@ -23,7 +22,6 @@ const Homepage = () => {
     <Layout isHeaderSticky isHeaderStickyOverlay>
       <JsonLd data={organizationSchema} />
       <Hero />
-      <BuildYourBackend />
       <OperateWithAgents />
       <ScaleYourApp />
       <TocWrapper>

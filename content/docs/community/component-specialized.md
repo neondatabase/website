@@ -10,7 +10,7 @@ summary: >-
   copy-paste MDX syntax, live rendering, dependency requirements, and guidance
   on when to choose a simpler alternative.
 enableTableOfContents: true
-updatedOn: '2026-11-09T22:07:35.000Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
 A comprehensive reference for specialized and less commonly used MDX components in Neon documentation. This guide covers components used in specific scenarios, specialized workflows, and edge cases.
@@ -30,7 +30,6 @@ Some components in this guide are currently unused or may be deprecated in futur
 <DocsList title="Related topics" theme="docs">
 <a href="/docs/community/component-guide">Component Guide</a>
 <a href="/docs/community/component-icon-guide">Component Icon Guide</a>
-<a href="/docs/community/component-architecture">Component Architecture</a>
 <a href="/docs/community/contribution-guide">Documentation Contribution Guide</a>
 </DocsList>
 </InfoBlock>
@@ -59,11 +58,7 @@ Embed code from external sources or files.
 <ExternalCode url="https://raw.githubusercontent.com/neondatabase/neon/master/README.md" />
 ```
 
-**Live preview:**
-
-_[External code loaded from GitHub README.md with syntax highlighting]_
-
-Example of external code loading (mocked for showcase):
+**Example output** (a static mock, not a live fetch):
 
 ```markdown
 # Neon Database
@@ -95,6 +90,8 @@ Components for embedding and displaying multimedia content.
 Set `title` to a descriptive video name for screen readers. Use `start={seconds}` to begin at a specific time. Existing query parameters in `embedId` are preserved.
 
 Embedded YouTube video player.
+
+The component emits schema.org `VideoObject` structured data from `src/utils/data/youtube-videos.json`. Run `npm run update:youtube-videos` after you embed a new video.
 
 ```mdx
 <YoutubeIframe embedId="IcoOpnAcO1Y" title="Create anonymized database previews with Neon and Neosync" />
@@ -184,7 +181,7 @@ Auto-generated components specifically for SDK documentation. These load content
 <SdkUseUser sdkName="Vue" />
 ```
 
-**Note**: These SDK components require corresponding files in the `content/docs/shared-content/` directory and proper configuration in `sharedMdxComponents`.
+**Note**: These SDK components require corresponding files in the `content/docs/shared-content/` directory and an entry in `content/docs/shared-content/index.js`.
 
 ---
 
@@ -196,7 +193,7 @@ Specialized UI components for specific use cases.
 
 Contact or request submission form.
 
-There are types (`extension` and `regions`) defined in `src/components/shared/request-form/data.js`. To define a new type, define a new config in `data.js` and register it in `DATA` there.
+The available types are `extension`, `region`, and `backend-platform`, defined in `src/components/shared/request-form/data.js`. To define a new type, define a new config in `data.js` and register it in `DATA` there.
 
 ```mdx
 <RequestForm type="extension" />
@@ -257,14 +254,14 @@ Components for community engagement and interaction.
 Community engagement banner for promoting community participation.
 
 ```mdx
-<CommunityBanner buttonText="Join Discord" buttonUrl="https://neon.com/discord" logo="discord">
+<CommunityBanner buttonText="Join Discord" buttonUrl="https://neon.com/discord">
   Connect with the Neon community!
 </CommunityBanner>
 ```
 
 **Live preview:**
 
-<CommunityBanner buttonText="Join Discord" buttonUrl="https://neon.com/discord" logo="discord">Connect with the Neon community!</CommunityBanner>
+<CommunityBanner buttonText="Join Discord" buttonUrl="https://neon.com/discord">Connect with the Neon community!</CommunityBanner>
 
 ---
 
