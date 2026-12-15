@@ -1,0 +1,103 @@
+<svg viewBox="0 37 880 427" width="880" height="427" xmlns="http://www.w3.org/2000/svg" data-name="resend-scheduled-digests-architecture" role="img" aria-label="Every Monday at 09:00 UTC, a schedule trigger calls the Neon Function, which queries the week&#x27;s tasks in Postgres, sends the digests with Resend batch sending, and records each send. On each sign-up, Managed Better Auth calls the function, which adds the user to Resend Contacts and sends an event that starts the onboarding Automation.">
+<defs><marker id="resend-scheduled-digests-architecture-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-scheduled-digests-architecture-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="resend-scheduled-digests-architecture"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="resend-scheduled-digests-architecture"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="resend-scheduled-digests-architecture"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="resend-scheduled-digests-architecture"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="resend-scheduled-digests-architecture"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="resend-scheduled-digests-architecture"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="resend-scheduled-digests-architecture"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-architecture"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-architecture"] .code, svg[data-name="resend-scheduled-digests-architecture"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-architecture"] .green { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-architecture"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="resend-scheduled-digests-architecture"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="resend-scheduled-digests-architecture"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-architecture"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="resend-scheduled-digests-architecture"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="resend-scheduled-digests-architecture"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="resend-scheduled-digests-architecture"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="resend-scheduled-digests-architecture"] .code.ok { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-architecture"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-architecture"] .pill.ok { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-architecture"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="resend-scheduled-digests-architecture"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="resend-scheduled-digests-architecture"] .mark.ok { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-architecture"] .mark.no { stroke: var(--no); }
+  svg[data-name="resend-scheduled-digests-architecture"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="resend-scheduled-digests-architecture"] .ln.green { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-architecture"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="resend-scheduled-digests-architecture"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="resend-scheduled-digests-architecture"] .tick { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-architecture"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-architecture"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-architecture"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="resend-scheduled-digests-architecture"] .tick.off { fill: var(--line); }
+</style>
+  <text x="24" y="70" class="lane" text-anchor="start">Every Monday at 09:00 UTC</text>
+  <rect x="24" y="84" width="226" height="72" rx="10" class="box"/>
+  <g transform="translate(40,97.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
+  <text x="74" y="113.5" class="label" text-anchor="start">Schedule trigger</text>
+  <text x="74" y="133.5" class="code" text-anchor="start">weekly-digest</text>
+  <rect x="290" y="84" width="196" height="72" rx="10" class="box accent"/>
+  <g transform="translate(306,97.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="340" y="113.5" class="label" text-anchor="start">Neon Function</text>
+  <text x="340" y="133.5" class="code" text-anchor="start">POST /digest</text>
+  <rect x="526" y="84" width="170" height="72" rx="10" class="box"/>
+  <g transform="translate(542,97.5) scale(0.02444) translate(-450,-450)"><path d="M1000.46 450C1174.77 450 1278.43 553.669 1278.43 691.282C1278.43 828.896 1174.77 932.563 1000.46 932.563H912.382L1350 1350H1040.82L707.794 1033.48C683.944 1011.47 672.936 985.781 672.935 963.765C672.935 932.572 694.959 905.049 737.161 893.122L908.712 847.244C973.85 829.812 1018.81 779.353 1018.81 713.298C1018.8 632.567 952.745 585.78 871.095 585.78H450V450H1000.46Z" fill="var(--fg)"/></g>
+  <text x="576" y="113.5" class="label" text-anchor="start">Resend</text>
+  <text x="576" y="133.5" class="code" text-anchor="start">batch.send</text>
+  <rect x="736" y="84" width="120" height="72" rx="10" class="box"/>
+  <g transform="translate(752,97.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g>
+  <text x="786" y="113.5" class="label" text-anchor="start">Inbox</text>
+  <text x="786" y="133.5" class="code" text-anchor="start">digest</text>
+  <rect x="290" y="196" width="196" height="72" rx="10" class="box"/>
+  <g transform="translate(306,209.5) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="340" y="225.5" class="label" text-anchor="start">Postgres</text>
+  <text x="340" y="245.5" class="code" text-anchor="start">query + record</text>
+  <path d="M250,120 L286,120" class="ln green" marker-end="url(#resend-scheduled-digests-architecture-g)"/>
+  <path d="M486,120 L522,120" class="ln green" marker-end="url(#resend-scheduled-digests-architecture-g)"/>
+  <path d="M696,120 L732,120" class="ln green" marker-end="url(#resend-scheduled-digests-architecture-g)"/>
+  <path d="M360,156 L360,192" class="ln green" marker-end="url(#resend-scheduled-digests-architecture-g)"/>
+  <path d="M416,196 L416,160" class="ln green" marker-end="url(#resend-scheduled-digests-architecture-g)"/>
+  <path d="M24 300 H856" class="rule"/>
+  <text x="24" y="334" class="lane" text-anchor="start">On each sign-up</text>
+  <rect x="24" y="348" width="226" height="72" rx="10" class="box"/>
+  <g transform="translate(40,361.5) scale(1.3750)" fill="none"><path d="M13.5 11.5H7.5V15.5H13.5V11.5Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.5 11.5V9.5C8.5 8.96957 8.71071 8.46086 9.08579 8.08579C9.46086 7.71071 9.96957 7.5 10.5 7.5C11.0304 7.5 11.5391 7.71071 11.9142 8.08579C12.2893 8.46086 12.5 8.96957 12.5 9.5V11.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 11.5H1.5C1.23478 11.5 0.98043 11.3946 0.792893 11.2071C0.605357 11.0196 0.5 10.7652 0.5 10.5V1.5C0.5 1.23478 0.605357 0.98043 0.792893 0.792893C0.98043 0.605357 1.23478 0.5 1.5 0.5H14.5C14.7652 0.5 15.0196 0.605357 15.2071 0.792893C15.3946 0.98043 15.5 1.23478 15.5 1.5V8.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="377.5" class="label" text-anchor="start">Managed Better Auth</text>
+  <text x="74" y="397.5" class="code" text-anchor="start">user.created</text>
+  <rect x="290" y="348" width="196" height="72" rx="10" class="box accent"/>
+  <g transform="translate(306,361.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="340" y="377.5" class="label" text-anchor="start">Neon Function</text>
+  <text x="340" y="397.5" class="code" text-anchor="start">POST /auth</text>
+  <rect x="526" y="348" width="170" height="72" rx="10" class="box"/>
+  <g transform="translate(542,361.5) scale(0.02444) translate(-450,-450)"><path d="M1000.46 450C1174.77 450 1278.43 553.669 1278.43 691.282C1278.43 828.896 1174.77 932.563 1000.46 932.563H912.382L1350 1350H1040.82L707.794 1033.48C683.944 1011.47 672.936 985.781 672.935 963.765C672.935 932.572 694.959 905.049 737.161 893.122L908.712 847.244C973.85 829.812 1018.81 779.353 1018.81 713.298C1018.8 632.567 952.745 585.78 871.095 585.78H450V450H1000.46Z" fill="var(--fg)"/></g>
+  <text x="576" y="377.5" class="label" text-anchor="start">Resend</text>
+  <text x="576" y="397.5" class="code" text-anchor="start">contact, event</text>
+  <rect x="736" y="348" width="120" height="72" rx="10" class="box"/>
+  <g transform="translate(752,361.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g>
+  <text x="786" y="377.5" class="label" text-anchor="start">Inbox</text>
+  <text x="786" y="397.5" class="code" text-anchor="start">welcome</text>
+  <path d="M250,384 L286,384" class="ln green" marker-end="url(#resend-scheduled-digests-architecture-g)"/>
+  <path d="M486,384 L522,384" class="ln green" marker-end="url(#resend-scheduled-digests-architecture-g)"/>
+  <path d="M696,384 L732,384" class="ln green" marker-end="url(#resend-scheduled-digests-architecture-g)"/>
+  <text x="716" y="440" class="small" text-anchor="middle">sent by the onboarding Automation</text>
+</svg>
