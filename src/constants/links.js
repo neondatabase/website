@@ -28,6 +28,7 @@ export default {
   pricing: '/pricing',
   programs: '/programs',
   programsAgents: '/programs/agents',
+  programsOpenSource: '/programs/open-source',
   scaleTrial: '/scale-trial',
   security: '/security',
   startups: '/startups',

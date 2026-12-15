@@ -145,11 +145,6 @@ export default {
               description: 'Explore customer stories',
             },
             {
-              title: 'Example apps',
-              to: LINKS.examples,
-              description: 'Live demos and source code',
-            },
-            {
               title: 'Changelog',
               to: LINKS.changelog,
               description: 'Product updates',
@@ -158,6 +153,11 @@ export default {
               title: 'Community',
               to: LINKS.discord,
               description: 'Connect on Discord',
+            },
+            {
+              title: 'Example apps',
+              to: LINKS.examples,
+              description: 'Live demos and source code',
             },
             {
               title: 'Startups',
@@ -183,6 +183,11 @@ export default {
               title: 'Contact sales',
               to: LINKS.contactSales,
               description: 'Contact sales team',
+            },
+            {
+              title: 'Open source',
+              to: LINKS.programsOpenSource,
+              description: 'Sponsorships for maintainers',
             },
             {
               title: 'Security',
