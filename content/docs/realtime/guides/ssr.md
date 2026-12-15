@@ -4,7 +4,7 @@ subtitle: 'Render sealed queries and initial query results on the server.'
 summary: >-
   Server-render pages that use live queries. Read and seal the same query for each request, send both to the browser, render the initial rows straight away and let the first result bring the page live.
 enableTableOfContents: true
-updatedOn: '2026-12-02T14:20:03.499Z'
+updatedOn: '2026-12-15T09:17:19.409Z'
 ---
 
 [Server-side rendering (SSR)](https://developer.mozilla.org/en-US/docs/Glossary/SSR) lets a page arrive with its rows already in the HTML, then subscribe to ongoing changes as soon as it hydrates.
@@ -443,7 +443,7 @@ Render `RealtimeRoot` around everything that calls `useLiveQuery()`, for example
 
 The initial rows and the live rows have to have the same shape. If they don't, the page renders one shape until the first result and another after it.
 
-In the running example, `created_at` is a `Date` on both sides: Drizzle reads `timestamptz` columns as `Date` objects, and so does the Realtime client. The Realtime clients on this page spread `drizzleParsers`, so the live rows match Drizzle's types for other columns too. The [subscribing guide](./subscribing#subscribe-to-the-sealed-query) explains what the parsers change. The hydration payload has to keep it that way. React Server Component props and TanStack Start's serializer both preserve `Date` values. Plain `JSON.stringify` turns them into strings, so if your payload goes through it, revive the dates in the browser or keep your row types JSON-safe.
+In the running example, `created_at` is a `Date` on both sides: Drizzle reads `timestamptz` columns as `Date` objects, and so does the Realtime client. The Realtime clients on this page spread `drizzleParsers`, so the live rows match Drizzle's types for other columns too. The TanStack client also spreads `nodePostgresParsers` to keep `timestamptz` values as `Date` objects. The [subscribing guide](./subscribing#subscribe-to-the-sealed-query) explains what the parsers change. The hydration payload has to keep it that way. React Server Component props and TanStack Start's serializer both preserve `Date` values. Plain `JSON.stringify` turns them into strings, so if your payload goes through it, revive the dates in the browser or keep your row types JSON-safe.
 
 Watch numeric types too: `int8` and `numeric` columns [arrive as strings](./subscribing#subscribe-to-the-sealed-query) on the live side, so read them as strings on the server.
 
@@ -523,6 +523,7 @@ import { DbClient } from "@tanstack/react-db"
 import { createRouter } from "@tanstack/react-router"
 import { routerWithDbClient } from "@tanstack/react-router-with-db"
 import { createRealtimeClient } from "@neon/realtime-tanstack"
+import { nodePostgresParsers } from "@neon/realtime/client"
 import { drizzleParsers } from "@neon/realtime-drizzle/client"
 
 import { routeTree } from "./routeTree.gen"
@@ -531,7 +532,7 @@ export function getRouter() {
   // Collections read it with db.requireDependency("realtime"). Nothing subscribes on the server, so it never connects there
   const realtime = createRealtimeClient({
     url: import.meta.env.VITE_NEON_REALTIME_URL,
-    parsers: { ...drizzleParsers }
+    parsers: { ...nodePostgresParsers, ...drizzleParsers }
   })
   const dbClient = new DbClient({ realtime })
   const router = createRouter({ routeTree, context: { dbClient } })

@@ -4,7 +4,7 @@ subtitle: 'Bind live queries to component and agent state.'
 summary: >-
   Bind live queries to React component state with useLiveQuery, change their parameters and handle errors, or sync a broader live query into a TanStack DB collection and derive instant, local queries from it.
 enableTableOfContents: true
-updatedOn: '2026-12-02T14:20:03.499Z'
+updatedOn: '2026-12-15T09:17:19.409Z'
 ---
 
 Build reactive apps and agents using higher-level reactivity primitives that manage live query [subscriptions](./subscribing) for you.
@@ -260,15 +260,16 @@ Then expose it. In `backend/server.ts`, import `inboxQuery` alongside `messagesQ
 
 ### Create the collection
 
-In `frontend/client.ts`, import `createRealtimeClient` from `@neon/realtime-tanstack` (0.4.0 or later). Keep the existing Drizzle parser overrides so decoded values still match the schema:
+In `frontend/client.ts`, import `createRealtimeClient` from `@neon/realtime-tanstack` (0.4.0 or later). Combine the core and Drizzle parser presets so `timestamptz` values stay `Date` objects and live rows match the schema:
 
 ```ts filename="frontend/client.ts"
 import { createRealtimeClient } from "@neon/realtime-tanstack"
+import { nodePostgresParsers } from "@neon/realtime/client"
 import { drizzleParsers } from "@neon/realtime-drizzle/client"
 
 export const client = createRealtimeClient({
   url: import.meta.env.VITE_NEON_REALTIME_URL,
-  parsers: { ...drizzleParsers }
+  parsers: { ...nodePostgresParsers, ...drizzleParsers }
 })
 ```
 
