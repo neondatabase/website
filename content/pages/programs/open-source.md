@@ -18,6 +18,8 @@ Developers build on open source that a small number of maintainers keep running.
 
 <StatBlock value="$200K+">a year in GitHub Sponsors payments to open source maintainers</StatBlock>
 
+<SponsoredProjects />
+
 **What approved projects get:**
 
 - **Neon platform and AI Gateway credits** for every approved project, plus an extended Free plan if it runs on Neon

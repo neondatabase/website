@@ -194,6 +194,16 @@ Be careful with this setting.
       expect(result).not.toContain('<StatBlock');
     });
 
+    it('should list each sponsored project as a link', async () => {
+      const result = await processInlineMdx(`
+<SponsoredProjects />
+`);
+      expect(result).toContain(
+        'Sponsored by Neon: [TanStack](https://github.com/TanStack), [node-postgres](https://github.com/brianc/node-postgres).'
+      );
+      expect(result).not.toContain('<SponsoredProjects');
+    });
+
     it('should drop image render flags from the markdown mirror', async () => {
       const result = await processInlineMdx(`
 ![A restored branch](/use-cases/large-databases/restore-branch-diagram.svg 'square priority')
