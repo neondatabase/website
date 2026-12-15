@@ -10,13 +10,13 @@ summary: >-
   to be installed and authenticated; scope to a specific project with
   `--project-id` when your account has multiple projects.
 enableTableOfContents: true
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-12-03T23:32:11.857Z'
 redirectFrom:
   - /docs/reference/cli-operations
   - /docs/cli/operation
 ---
 
-From the terminal, the `operations` command lists a project's operations and shows the details of one. For information about operations in Neon, see [System operations](/docs/manage/operations). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
+From the terminal, the `operations` command lists a project's operations and shows the details of one. For information about operations in Neon, see [System operations](/docs/manage/operations). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
 
 <CliSubcommands command="operations" />
 
