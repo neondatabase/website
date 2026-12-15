@@ -18,7 +18,7 @@ seo:
   description: >-
     Restore multi-TB Postgres in seconds. Neon restores, branches, and read
     replicas don't copy data, so recovery time doesn't grow with your database.
-updatedOn: '2026-12-15T14:21:48.000Z'
+updatedOn: '2026-12-15T14:22:35.000Z'
 image: '/images/social-previews/use-cases/large-databases.jpg'
 ---
 
@@ -230,14 +230,6 @@ The database on this page runs in two places, with the same storage engine, copy
 - **On Databricks**, it's [Lakebase](https://www.databricks.com/product/lakebase), integrated with Unity Catalog and the lakehouse. It suits companies already standardized on Databricks or that need operational data governed next to their analytics
 
 Either way, your contract is with Databricks, Inc. Read the [Neon case studies](/case-studies) and the [Lakebase enterprise case studies](https://www.databricks.com/customers?platform=2863) for more.
-
-## Demos and further reading
-
-The [Outage Simulator](https://neon-demos-outage.vercel.app/) breaks a demo app's database and restores it in seconds, and [Accidents happen](/blog/outage-simulator) walks through what it does.
-
-- **Recovery:** [Recover large Postgres databases](/blog/recover-large-postgres-databases), [Rethinking snapshots at scale: Neon vs AWS RDS](/blog/postgres-snapshots-neon-vs-rds), and [Database recovery strategies](/blog/database-recovery-strategies-to-help-you-sleep-at-night)
-- **Docs:** [Instant restore](/docs/postgres/backup-restore/branch-restore), [Backup and restore](/docs/guides/backup-restore), [High availability](/docs/introduction/high-availability), and [Updates](/docs/manage/updates)
-- **Moving a large database to Neon:** [Migrate to Neon](/docs/import/migrate-intro)
 
 ## Frequently asked questions
 
