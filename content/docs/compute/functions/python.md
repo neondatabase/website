@@ -7,7 +7,7 @@ summary: >-
   uv project for the runtime and deploys it next to your Postgres data.
 enableTableOfContents: true
 isDraft: true
-updatedOn: '2026-12-14T15:45:41.410Z'
+updatedOn: '2026-12-15T23:57:04.191Z'
 ---
 
 A Python function is an [ASGI](https://asgi.readthedocs.io) app in a [uv](https://docs.astral.sh/uv/) project. It runs on Python 3.14 on the same platform as Node.js functions, at the same branch-specific URLs, with `DATABASE_URL` and the other [Neon variables](/docs/compute/functions/environment-variables) injected, and you can invoke it on a schedule with [Function Triggers](/docs/compute/functions/triggers/overview).
@@ -58,11 +58,12 @@ export default defineConfig({
       name: 'API',
       source: './api',
       runtime: 'python314',
-      entrypoint: 'main:app',
     },
   },
 });
 ```
+
+The CLI leaves `entrypoint` out when the app is `main:app`, the default, and writes it for any other layout, such as `mysite.asgi:application`.
 
 Pass `-y` to accept what the CLI found, or answer the questions with `--runtime`, `--entrypoint`, `--framework`, and `--build` (or `--no-build`). `neon functions add` makes no API calls and needs no Neon account.
 
@@ -70,11 +71,11 @@ If the directory has no `uv.lock` yet, the CLI reminds you to run `uv lock` befo
 
 ### Function fields
 
-| Field        | Description                                                                                                         |
-| ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `runtime`    | `"python314"` for a Python function. Without it, a function is a Node.js function.                                  |
-| `entrypoint` | The ASGI app as `module:attr`, such as `"main:app"` or `"mysite.asgi:application"`. Required for a Python function. |
-| `build`      | Optional. A shell command the CLI runs before packaging, such as `"python manage.py collectstatic --noinput"`.      |
+| Field        | Description                                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `runtime`    | `"python314"` for a Python function. Without it, a function is a Node.js function.                                              |
+| `entrypoint` | Optional. The ASGI app as `module:attr`, such as `"mysite.asgi:application"`. Defaults to `"main:app"`, the `app` in `main.py`. |
+| `build`      | Optional. A shell command the CLI runs before packaging, such as `"python manage.py collectstatic --noinput"`.                  |
 
 A Python function can't set `bundler` or `externalPackages`, and `entrypoint` and `build` are only valid with `runtime: "python314"`. A function's runtime can't change after its first deployment. To move a function to another language, deploy it under a new slug.
 
@@ -86,19 +87,19 @@ Deploy everything in `neon.ts`:
 neon deploy
 ```
 
-Or deploy one function:
+To deploy one function without `neon.ts`, use `neon functions deploy`. It reads only its flags, never `neon.ts`, so pass `--runtime python314`:
 
 ```bash
-neon functions deploy api
+neon functions deploy api --src ./api --runtime python314
 ```
 
-`neon functions deploy` takes `--src`, `--runtime`, `--entrypoint`, and `--build`, and each one defaults to the function's declaration in `neon.ts`. Without a declaration, the runtime defaults to `nodejs24`, so pass `--runtime python314` and `--entrypoint` when you deploy a Python function that isn't in `neon.ts`:
+| Flag           | Default    | Description                                      |
+| -------------- | ---------- | ------------------------------------------------ |
+| `--src`        | `.`        | The uv project directory                         |
+| `--entrypoint` | `main:app` | The ASGI app as `module:attr`                    |
+| `--build`      | (none)     | A shell command run in the copy before packaging |
 
-```bash
-neon functions deploy api --src ./api --runtime python314 --entrypoint main:app
-```
-
-If `neon.ts` doesn't declare the function and you leave out `--runtime`, the CLI treats the directory as a Node.js function and fails with `No entry file found`. `--no-bundle` doesn't apply to Python functions.
+Without `--runtime`, the CLI deploys a Node.js function and fails on a Python directory with `No entry file found`. `--no-bundle` doesn't apply to Python functions.
 
 Once deployed, call it like any other function. See [Invoke](/docs/compute/functions/get-started#invoke).
 
@@ -216,6 +217,32 @@ async def notify():
 `wait_until` accepts a coroutine, a task, or a future, and returns immediately. Call it while a request is being handled, from an `async def` endpoint or a task it started. Work registered this way has the same 15-minute budget as [`waitUntil`](/docs/compute/functions/reference/runtime-limits#timeouts) in Node.js. Off Neon (uvicorn, your tests), `wait_until` schedules the work on the running event loop, so the same code works locally.
 
 Avoid blocking calls, such as a synchronous HTTP or SMTP client, inside `async` background work. They block the event loop, and the response waits until they finish.
+
+### Handle Function Trigger deliveries
+
+A [Function Trigger](/docs/compute/functions/triggers/overview) sends a `POST` with a JSON body and an `x-neon-trigger-invocation-id` header. `parse_trigger_delivery` from `neon-functions` checks that a request is a delivery and returns what it carries:
+
+```python
+from fastapi import HTTPException, Request
+from neon_functions import (
+    ScheduleTriggerInvocation,
+    TriggerDeliveryError,
+    parse_trigger_delivery,
+)
+
+
+@app.post("/on-trigger")
+async def on_trigger(request: Request):
+    try:
+        delivery = parse_trigger_delivery(request.headers, await request.body())
+    except TriggerDeliveryError as error:
+        raise HTTPException(error.status_code, str(error)) from None
+    if isinstance(delivery, ScheduleTriggerInvocation):
+        return {"scheduled_at": delivery.data.scheduled_at}
+    return {"bucket": delivery.data.bucket_name, "key": delivery.data.object_key}
+```
+
+It returns a `ScheduleTriggerInvocation` or a `StorageObjectCreatedTriggerInvocation`, which `isinstance` or `match` tells apart, and raises `TriggerDeliveryError` with a `status_code` of `401` (missing or mismatched header) or `400` (invalid body). Neon removes `x-neon-*` headers that clients send, so on Neon the header can only come from a trigger. With Django, pass `request.scope["headers"]` instead of `request.headers`.
 
 ### WebSockets and streaming
 

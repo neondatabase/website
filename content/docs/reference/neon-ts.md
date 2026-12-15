@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-14T15:45:41.410Z'
+updatedOn: '2026-12-15T23:55:31.217Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -124,7 +124,7 @@ functions: {
     name: string,       // display name shown in neon functions list and the console
     source: string,     // path to entry file (or Python project directory), relative to neon.ts
     runtime?: "nodejs24" | "python314",  // default "nodejs24"; fixed after the first deploy
-    entrypoint?: string, // python314 only, required: the ASGI app as "module:attr"
+    entrypoint?: string, // python314 only: the ASGI app as "module:attr"; default "main:app"
     build?: string,      // python314 only: shell command run before packaging
     env?: Record<string, string | FunctionEnvVar>,  // literal or declaration; see below
     bundler?: "esbuild" | "none" | ((fn) => Promise<FunctionBundle>),  // default "esbuild"
