@@ -2,36 +2,27 @@
 title: 'The Neon Agent Plan'
 subtitle: Pricing, limits, and incentives for platforms whose agents create a backend for every app, user, or session
 summary: >-
-  The Neon Agent Plan is a plan for AI agent platforms and app builders that
-  provision a Neon project for every generated app or user: unlimited projects,
-  up to 1,000 branches per project, compute from $0.106 per CU-hour (the Launch
-  rate), a sponsored free organization for free-tier users, higher Management
-  API and Data API rate limits, up to $25K in credits, and a shared Slack
-  channel. Accounts enroll from the Scale plan. Covers pricing, how Agent
-  differs from Scale, how it works, how to apply, and FAQs.
+  The Neon Agent Plan is for platforms that provision a backend per
+  generated app or user. Apply from Scale with a credit card on file.
+  Approved platforms get Launch-rate compute, unlimited projects with
+  limits raised as usage grows, and a sponsored free tier. Eligible
+  platforms can receive up to $25K in credits.
 enableTableOfContents: true
 seo:
   title: 'Neon Agent Plan: Pricing for AI Agent Platforms'
   description: >-
-    For platforms that provision a backend per app: unlimited projects, compute
-    from $0.106/CU-hour, a sponsored free tier, and up to $25K in credits.
-updatedOn: '2026-12-12T16:42:00.000Z'
+    Compare Neon Agent Plan pricing and limits with Scale. See who
+    qualifies for a sponsored free tier and up to $25K in credits, and how
+    to apply.
+updatedOn: '2026-12-15T14:50:59.701Z'
 image: '/images/social-previews/use-cases/ai-agents.jpg'
 ---
 
+The Neon Agent Plan is for [AI agent platforms and app builders](/use-cases/ai-agents) that create a backend for each app, user, or session. Compute starts at $0.106 per CU-hour. Neon can sponsor your free tier, and eligible platforms can receive up to $25K in credits.
+
+To apply, you need an active [Scale plan](/docs/introduction/plans) and a credit card on file. Submit your platform URL and email below. The Neon team reviews applications and moves approved accounts to Agent.
+
 <ProgramForm type="agent" />
-
-If your agents generate apps from prompts, every app needs a backend: a database, sign-in, file storage, server code, and often a model API. Your users want to build apps, not manage any of that.
-
-Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks). Platforms like [Replit and v0](/blog/postgresql-timeline-replit-v0) already provision on Neon, and the Agent Plan prices it for fleets of thousands to millions of small backends.
-
-**What the Agent Plan gives agent platforms:**
-
-- **A full backend per app, instantly:** a new project is ready in about a second through the [Neon API](/docs/reference/api), and your users never wait for infrastructure
-- **Every backend service your apps need:** [Managed Better Auth](/docs/auth/overview) and the [Data API](/docs/data-api/overview) at no added charge, plus [Object Storage](/docs/storage/overview), [Functions](/docs/compute/functions/overview), the [AI Gateway](/docs/ai-gateway/overview), and [Realtime](/docs/realtime/overview) (public beta), billed by usage
-- **Checkpoints and undo:** branches and [snapshots](/docs/ai/ai-database-versioning) let users roll back to a working version of their app, and Object Storage files branch with the database
-- **Low cost per app:** computes [scale to zero](/docs/introduction/scale-to-zero) when an app goes idle and resume within a few hundred milliseconds, so idle apps only pay for storage
-- **Granular API controls:** track and limit usage per project for flexible quotas and invoicing ([Consumption metrics](/docs/guides/consumption-metrics))
 
 <LogosSection containerClassName='py-3' logos={[
 'anything',
@@ -45,83 +36,43 @@ Neon is a complete set of cloud backend primitives built around [Lakebase Postgr
 
 ## Agent Plan pricing
 
-Agent plan pricing and limits differ from [Scale](/docs/introduction/plans). You enroll from Scale, then move to Agent for Launch-rate compute, unlimited projects, and fleet-oriented limits.
+These rates apply to your paid organization. Neon covers usage in a separate [sponsored organization](/docs/introduction/agent-plan#free-organization) for your free-tier users. Each free project has limits similar to the Neon Free plan.
 
-|                                 | Agent Plan                                                                                                                         |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Projects                        | **Unlimited** <br/> _We incrementally raise your limit to accommodate growing usage._                                              |
-| Branches per Project            | **Up to 1,000** <br/> _Agents use branches to quickly toggle between application states._                                          |
-| Compute                         | from **$0.106 per CU-hour** <br/> _Same as Launch; lower than Scale_                                                               |
-| Storage                         | **$0.35 per GB-month** <br/> _Same as Launch/Scale_                                                                                |
-| Instant Restore (PITR)          | **$0.2 per GB-month** <br/> _Up to 7-day history window (Scale allows up to 30 days)_                                              |
-| Public network transfer         | **100 GB per project included**, then $0.09/GB <br/> _Scale includes 500 GB_                                                       |
-| Managed Better Auth             | **Included** <br/> _Sign-up, sign-in, and user management, stored in each app's database_                                          |
-| Management API                  | **Higher Rate Limits Available** <br/> _API for instant provisioning and management of databases_                                  |
-| Data API (PostgREST-compatible) | **Higher Rate Limits Available**                                                                                                   |
-| Support                         | **Shared Slack Channel**                                                                                                           |
-| <br/>**Agent Incentives**       |                                                                                                                                    |
-| **Your Free Tier is Free**      | Neon pays for projects used in your free tier. Unlimited projects; we incrementally raise your limit to accommodate growing usage. |
-| **General Use Credits**         | Up to $25K in credits for those not eligible for the [Startup Program](/startups).                                                 |
-| **Co-Marketing**                | Blog and Social promotions, hackathons and more.                                                                                   |
+| Resource                    | Agent Plan pricing and benefits                                          |
+| --------------------------- | ------------------------------------------------------------------------ |
+| Compute                     | From $0.106 per CU-hour, the Launch rate                                 |
+| Postgres storage            | $0.35 per GB-month                                                       |
+| Instant restore history     | $0.20 per GB-month                                                       |
+| Public network transfer     | 100 GB per project included, then $0.09/GB                               |
+| Managed Better Auth         | Included                                                                 |
+| Management API and Data API | Higher rate limits available                                             |
+| Support                     | Shared Slack channel with the Neon team                                  |
+| General-use credits         | Up to $25K for platforms not already in the [Startup Program](/startups) |
+| Co-marketing                | Blog posts, social promotions, and hackathons                            |
 
 ### How Agent differs from Scale
 
-| Feature                      | Agent                                                                      | Scale          |
-| ---------------------------- | -------------------------------------------------------------------------- | -------------- |
-| Projects                     | Unlimited. We incrementally raise your limit to accommodate growing usage. | 1,000          |
-| Compute                      | $0.106/CU-hour                                                             | $0.222/CU-hour |
-| Max fixed compute            | 16 CU                                                                      | 56 CU          |
-| Read replicas                | Up to 3                                                                    | Unlimited      |
-| Root branches                | 5                                                                          | 25             |
-| Instant restore window       | Up to 7 days                                                               | Up to 30 days  |
-| Public network included      | 100 GB/project                                                             | 500 GB/project |
-| Automated snapshot schedules | Available upon request                                                     | Available      |
+| Feature                      | Agent                                        | Scale                             |
+| ---------------------------- | -------------------------------------------- | --------------------------------- |
+| Projects                     | Unlimited, with limits raised as usage grows | 1,000 by default, more on request |
+| Compute                      | $0.106/CU-hour                               | $0.222/CU-hour                    |
+| Max fixed compute            | 16 CU                                        | 56 CU                             |
+| Branches per project         | Up to 1,000                                  | Up to 5,000                       |
+| Read replicas                | Up to 3 per project                          | Up to 6 per branch                |
+| Root branches                | 5                                            | 25                                |
+| Instant restore window       | Up to 7 days                                 | Up to 30 days                     |
+| Public network included      | 100 GB/project                               | 500 GB/project                    |
+| Automated snapshot schedules | Available upon request                       | Available                         |
 
 For the full comparison, see the [Agent Plan docs](/docs/introduction/agent-plan#agent-vs-scale).
 
 <QuoteBlock quote="Integrating Neon was a no-brainer. It gives every Riff app a production-grade Postgres database in seconds, with zero overhead. Our AI agent can now create, manage, and debug the entire stack, not just code." author="martin-skow-røed" role="CTO and co-founder of Riff" />
 
-## How it works
+## How platforms manage free and paid apps
 
-<FeatureList icons={['agent', 'speedometer', 'database', 'branching', 'scale', 'api', 'lock']}>
+When a user creates an app, provision a project through the [Neon API](/docs/reference/api) or [TypeScript SDK](/docs/reference/typescript-sdk). Every project starts with [Lakebase Postgres](/lakebase). Your agent can declare the services each app needs in [`neon.ts`](/docs/reference/neon-ts).
 
-### Your agent creates an app
-
-A vibe coder describes an app and your agent builds it, full-stack. Real apps need a backend, not only UI scaffolds and code snippets: somewhere to store data, sign users in, keep files, run server code, and call models. Neon lets your agent give every app it builds that backend from the first prompt.
-
-### The app gets a backend in about a second
-
-Your platform calls the [Neon API](/docs/reference/api) and gets back a new project with a live Postgres database and its connection string. Your user never leaves your product or signs up for another service. [Specific](/blog/how-specific-provisions-thousands-of-databases-for-coding-agents-using-neon) provisions new projects within a second this way.
-
-### Your agent adds the services the app needs
-
-Every project starts with [Lakebase Postgres](/lakebase). From there, your agent turns on what the app needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file:
-
-- [Managed Better Auth](/docs/auth/overview) for sign-up and sign-in, with users stored in the app's database
-- [Object Storage](/docs/storage/overview) for uploads and generated files, through any S3 SDK
-- [Functions](/docs/compute/functions/overview) for APIs, webhooks, and agent loops next to the data, with [Function Triggers](/docs/compute/functions/triggers/overview) for cron jobs and new uploads
-- [AI Gateway](/docs/ai-gateway/overview) for models from Anthropic, OpenAI, Google, and open-weight labs with one Neon credential, so the app never holds your provider keys
-- The [Data API](/docs/data-api/overview) for querying over HTTPS, and [Realtime](/docs/realtime/overview) (public beta) for live queries in the UI
-
-These services are available on all Neon plans and bill by usage. See [Neon for AI agent platforms](/use-cases/ai-agents) for how platforms combine them.
-
-### Branches and snapshots give users undo
-
-[Branching](/docs/introduction/branching) and [snapshots](/docs/ai/ai-database-versioning) build version history into your product. Your agent can save the app's state before a risky change, test a migration on a branch, and roll back if it breaks, without changing the app's connection string. Object Storage buckets branch with the database, so the files match the data on every branch.
-
-### Costs stay low as more apps are created
-
-Spinning up a new RDS instance every few seconds would blow your budget on the first invoice. Neon computes [scale to zero](/docs/introduction/scale-to-zero) when an app goes idle and resume within a few hundred milliseconds on the next query. You aren't billed for compute while a database is suspended, only for the storage it keeps.
-
-### Quotas keep you in control
-
-The Neon API reports compute time, storage, and network transfer per project and branch. You can enforce quotas through the API to match your own free and paid plans ([Consumption metrics](/docs/guides/consumption-metrics)).
-
-### Standard interfaces, no lock-in
-
-Your agent already knows the interfaces: Postgres with full SQL and extensions, the S3 API, Better Auth, and OpenAI-compatible model APIs. Generated code works with any driver, ORM, or SDK, and users can [claim their project](/claimable-neon) (private preview) and take it with them.
-
-</FeatureList>
+Set [project quotas](/docs/guides/consumption-limits) to match your tiers and [track usage](/docs/guides/consumption-metrics) for billing. When a free user upgrades, [transfer their project](/docs/guides/ai-agent-integration#handling-user-upgrades) to the paid organization and raise its quotas. The user keeps the same database.
 
 ## Agent platforms on Neon
 
@@ -134,37 +85,13 @@ Your agent already knows the interfaces: Postgres with full SQL and extensions, 
 | [Ideavo](/blog/the-agent-builds-the-app-the-user-claims-the-database-how-ideavo-does-it)      | Has provisioned thousands of databases that users can claim, and nobody on the team spends time managing them |
 | [Replit](/blog/neon-replit-integration)                                                       | Added Postgres for millions of users, with scale to zero for apps that only get episodic use                  |
 
-More stories are in [case studies](/case-studies).
+Read how [Replit and v0 provision Postgres](/blog/postgresql-timeline-replit-v0) or browse more [customer stories](/case-studies).
 
 ## How to apply
 
-<Steps>
+[Submit your platform URL and email](#agent-form) from a Scale account with a credit card on file. After approval, the Neon team switches your account to Agent and helps set up the sponsored organization if you need one. See [enrollment requirements](/docs/introduction/agent-plan#enrollment-requirements).
 
-## Move to the Scale plan
-
-Your account must be on the [Scale plan](/docs/introduction/plans) with a credit card on file before you apply.
-
-## Fill out the application form
-
-Use the [form at the top of this page](#agent-form). Tell us what your platform builds and how many databases you expect to create.
-
-## Get moved to the Agent Plan
-
-Once you're accepted, a Neon admin moves your account to the Agent Plan and, if you need one, helps you set up a sponsored free organization for your free-tier users.
-
-## Manage your fleet through the API
-
-From there, you create and manage projects for your users through the [Neon API](/docs/reference/api) or the [TypeScript SDK](/docs/reference/typescript-sdk).
-
-</Steps>
-
-## Documentation
-
-- [Agent Plan docs](/docs/introduction/agent-plan): plan details, the sponsored free organization, and the full comparison with Scale
-- [AI agent integration guide](/docs/guides/ai-agent-integration): provision per-user projects, handle upgrades, and implement versioning
-- [Database versioning with snapshots](/docs/ai/ai-database-versioning): checkpoints and restores without changing the connection string
-- [Neon for platforms](/docs/guides/platform-integration-overview): the project-per-user model and how to manage a fleet
-- [Claimable database integration guide](/docs/workflows/claimable-database-integration): let users take ownership of what your agent built (private preview)
+For the integration, start with [Neon for platforms](/docs/guides/platform-integration-overview) and the [AI agent guide](/docs/guides/ai-agent-integration).
 
 <QuoteBlock quote="The combination of flexible resource limits and nearly instant database provisioning made Neon a no-brainer." author="lincoln-bergeson" role="Infrastructure Engineer at Replit" />
 
@@ -181,11 +108,11 @@ Platforms whose agents or users create Neon projects at scale: AI app builders, 
 </FaqItem>
 
 <FaqItem question="What does each app's backend include on the Agent Plan?">
-Every project starts with [Lakebase Postgres](/lakebase). [Managed Better Auth](/docs/auth/overview) and the [Data API](/docs/data-api/overview) are included at no added charge. [Object Storage](/docs/storage/overview), [Functions](/docs/compute/functions/overview) and Function Triggers, the [AI Gateway](/docs/ai-gateway/overview), and [Realtime](/docs/realtime/overview) (public beta) are available on all Neon plans and bill by usage. Your agent turns on only what each app needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file.
+Every project starts with [Lakebase Postgres](/lakebase). [Managed Better Auth](/docs/auth/overview) and the [Data API](/docs/data-api/overview) are included. Add [Object Storage](/docs/storage/overview), [Functions](/docs/compute/functions/overview) and [Function Triggers](/docs/compute/functions/triggers/overview) as needed. The [AI Gateway](/docs/ai-gateway/overview) uses prepaid credits. [Realtime](/docs/realtime/overview) has no separate fee during public beta. Compute and transfer still count toward usage.
 </FaqItem>
 
 <FaqItem question="How much does the Agent Plan cost compared to Scale?">
-Compute is $0.106 per CU-hour on Agent and $0.222 on Scale. Storage is $0.35 per GB-month on both. Agent includes 100 GB of public network transfer per project, against 500 GB on Scale, and caps fixed compute at 16 CU, read replicas at 3, root branches at 5, and the instant restore window at 7 days. See [How Agent differs from Scale](#how-agent-differs-from-scale).
+Compute is $0.106 per CU-hour on Agent and $0.222 on Scale. Storage is $0.35 per GB-month on both. Agent includes 100 GB of public network transfer per project, against 500 GB on Scale, and caps fixed compute at 16 CU, read replicas at 3 per project, root branches at 5, and the instant restore window at 7 days. See [How Agent differs from Scale](#how-agent-differs-from-scale).
 </FaqItem>
 
 <FaqItem question="Is my platform's free tier really free?">
@@ -201,7 +128,7 @@ The Neon API reports compute time, storage, and network transfer per project, so
 </FaqItem>
 
 <FaqItem question="Is there a limit on how many projects I can create?">
-No fixed limit. Projects are unlimited on the Agent Plan, and Neon raises your limit incrementally as your usage grows. Scale has a limit of 1,000 projects.
+No fixed limit. Projects are unlimited on the Agent Plan, and Neon raises your limit incrementally as your usage grows. Scale starts at 1,000 projects and can increase on request.
 </FaqItem>
 
 <FaqItem question="How fast can my agent create a new backend?">
@@ -217,11 +144,11 @@ Up to $25K in general-use credits for paid usage, for platforms not already in t
 </FaqItem>
 
 <FaqItem question="How do I give users checkpoints and undo?">
-Use branches and snapshots. Your agent can snapshot a database before each change, test migrations on a branch, and restore later without changing the connection string. Object Storage buckets branch with the database, so a branch has the files that match its data. The Agent Plan includes up to 1,000 branches per project. See [Database versioning with snapshots](/docs/ai/ai-database-versioning).
+Use [branches](/docs/introduction/branching) and [snapshots](/docs/ai/ai-database-versioning) to test changes and save database checkpoints. Agent supports up to 1,000 branches per project. [Object Storage files branch with the data](/docs/storage/buckets#bucket-branching), but a database restore doesn't roll back files.
 </FaqItem>
 
 <FaqItem question="Can users take ownership of the backend my agent created?">
-Yes. Create the project on your organization, then send the user a claim URL. They keep the same connection string. The transfer API is in private preview. See [Claimable projects](/claimable-neon) and [How an AI agent provisions a backend before sign-up](/faqs/how-ai-agent-provisions-backend-before-signup).
+Yes. With [transfer requests](/docs/workflows/claimable-database-integration) (private preview), the project moves from your organization to the user's. They should reset the password and update their connection string. [Claimable Neon](/claimable-neon) is a separate flow that revokes the password when the claim starts. See [Provision a backend before sign-up](/faqs/how-ai-agent-provisions-backend-before-signup).
 </FaqItem>
 
 <FaqItem question="What is the best backend for AI agent platforms and app builders?">

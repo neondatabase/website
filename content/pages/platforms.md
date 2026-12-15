@@ -2,28 +2,25 @@
 title: 'Embedded Postgres and Backends for Platforms'
 subtitle: Give every user, workspace, or generated app its own Postgres database, or a full backend, through the Neon API
 summary: >-
-  How developer platforms, hosting providers, frameworks, and SaaS products give
-  every user their own Postgres database or full backend on Neon, as Retool,
-  Replit, Netlify DB, Zite, and Koyeb do. Covers the four integration paths
-  (embedded Postgres through the API, claimable databases with no sign-up,
-  OAuth for existing Neon accounts, and the AI agent integration) with links to
-  each guide, then why Neon fits: about a second to provision, scale to zero
-  for idle users and your own free plan, isolation, a backend per user,
-  per-project quotas, and invoice-aligned usage metrics. Includes FAQs.
+  Embedded Postgres gives each user or workspace an isolated database
+  inside your product. Use the Neon API for projects you manage, a claim
+  link to hand off ownership, or OAuth for existing Neon accounts. Set
+  quotas per tenant and use consumption metrics for billing. Retool manages
+  more than 300,000 databases this way.
 enableTableOfContents: true
 seo:
   title: 'Embedded Postgres for Platforms: A Database per User | Neon'
   description: >-
-    Give each user their own Postgres database or full backend via API.
-    Provisions in about a second, scales to zero, with quotas and usage metrics
-    per project.
-updatedOn: '2026-12-14T16:12:50.000Z'
+    Embed Postgres in your product with one database per user. Compare API
+    provisioning, claimable projects, and OAuth, and set per-tenant quotas
+    on Neon.
+updatedOn: '2026-12-15T14:50:59.701Z'
 image: '/images/social-previews/platforms.jpg'
 ---
 
 ![Databases deployed across a fleet, with active databases lit up in green and idle ones dimmed as they scale to zero](/images/pages/platforms/databases-deployed.svg 'square priority')
 
-Your users want a database, or a whole backend, inside your product, and you want to offer it on your own terms: under your brand, with your own free plan, and without running a database fleet yourself. With Neon, that's a few API calls. You create a Neon project for each user, hand them a connection string, and Neon handles provisioning, scaling, isolation, and metering. It's one of the most common ways Neon is used.
+Embedded Postgres lets you offer a database inside your product, under your brand and pricing. Create a [Neon project](/docs/manage/projects) per user or workspace through the [Neon API](/docs/reference/api). Each tenant gets an isolated [Lakebase Postgres](/lakebase) database and connection string. You set quotas and meter usage without running the database fleet.
 
 <LogosSection containerClassName='py-3' logos={[
 'retool',
@@ -33,29 +30,6 @@ Your users want a database, or a whole backend, inside your product, and you wan
 ]} />
 
 <QuoteBlock quote="We’ve been able to manage 300K+ Postgres databases via the Neon API. It saved us a tremendous amount of time and engineering effort." author="himanshu-bhandoh" role="Software Engineer at Retool" link="/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases" />
-
-## From Postgres to an entire backend
-
-Most platforms start by offering a Neon database to their end users. Your product creates a Postgres database for each user through the Neon API, and the user gets it as a feature of your product: under your brand, in your UI, at the price you set. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, startups, and agent platforms, from [Databricks](/blog/neon-and-databricks).
-
-As your product grows, your end users need more than a database: sign-in, file storage, server code, and model access. Neon offers each of those on the same project and branch as the database, so you can expand from a Postgres per user to a backend per user without changing how you provision:
-
-- [Managed Better Auth](/docs/auth/overview): Better Auth, run by Neon, with users and sessions stored in each tenant's own database
-- [Object Storage](/docs/storage/overview): S3-compatible buckets per project that branch with the database
-- [Functions](/docs/compute/functions/overview): long-running Node.js code deployed next to each tenant's data, with [Function Triggers](/docs/compute/functions/triggers/overview) for cron jobs and new uploads
-- [Data API](/docs/data-api/get-started): a PostgREST-compatible REST endpoint for every database and branch
-- [AI Gateway](/docs/ai-gateway/overview): one Neon credential per project for models from Anthropic, OpenAI, Google, and open-weight labs, at provider rates with zero markup
-- [Realtime](/docs/realtime/overview) (public beta): live SQL queries without a separate realtime service
-
-You add only the pieces each product needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file per project, and the same quotas, usage metrics, and claim flows keep applying.
-
-Platforms that build this way include:
-
-- **Developer platforms and hosting providers** that offer Postgres next to compute, like [Koyeb](https://www.koyeb.com/docs/databases#database-instance-types) and [Netlify](/blog/netlify-db-powered-by-neon)
-- **Frameworks, CLIs, and plugins** that give developers an instant database without a separate sign-up
-- **SaaS, low-code, and internal-tool builders** that give each customer or workspace its own isolated database, like [Retool](/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) and [Zite](/blog/how-zite-provisions-isolated-postgres-databases-for-every-user)
-- **Products with their own free plan**, where idle databases scale to zero, and per-project quotas cap what each free user can consume, so a generous free tier stays affordable
-- **Tools that manage their users' existing Neon accounts**, such as a database GUI, monitoring tool, or CI integration, like [Hasura](https://hasura.io/)
 
 | Platform                                                                                  | Result                                                                                                                                                                                  |
 | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -70,18 +44,42 @@ Platforms that build this way include:
 
 More stories are in [case studies](/case-studies). Lakebase Postgres runs on both Neon and Databricks. Rows marked "on Databricks" come from [enterprise case studies](https://www.databricks.com/customers?platform=2863) on databricks.com.
 
-## Embedding Neon takes a few API calls
+| Embedded Postgres              | How it works on Neon                                                                                                                                                                                                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **What is Neon?**              | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, [startups](/startups), and [agent platforms](/use-cases/ai-agents), from [Databricks](/blog/neon-and-databricks)                                                               |
+| **Tenancy model**              | [One project per user, workspace, or app](/docs/guides/multitenancy), each with its own Postgres database and connection string                                                                                                                                           |
+| **Time to provision**          | About a second through the [Neon API](/docs/reference/api) or [TypeScript SDK](/docs/reference/typescript-sdk)                                                                                                                                                            |
+| **Cost when a tenant is idle** | Compute scales to zero after 5 minutes by default and isn't billed while suspended. Storage still bills. Resumes within a few hundred milliseconds                                                                                                                        |
+| **Per-tenant limits**          | [Set quotas](/docs/guides/consumption-limits) for active time, compute time, writes, transfer, and branch size                                                                                                                                                            |
+| **Usage for billing**          | [Consumption metrics](/docs/guides/consumption-metrics) per project and per branch, hourly, daily, or monthly                                                                                                                                                             |
+| **Beyond the database**        | [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), the [Data API](/docs/data-api/overview), [AI Gateway](/ai-gateway), and [Realtime](/docs/realtime/overview) (public beta), on the same project and branch |
+| **Integration paths**          | [Embedded through the API](#embedded-postgres-through-the-neon-api), [claimable databases](#claimable-databases-with-no-sign-up), [OAuth](#oauth-for-existing-neon-accounts), and the [AI agent integration](#ai-agent-and-app-builder-platforms)                         |
+
+## From Postgres to an entire backend
+
+You can add services to the same project and branch without changing how you provision each tenant:
+
+- [Managed Better Auth](/docs/auth/overview): Better Auth, run by Neon, with users and sessions stored in each tenant's own database
+- [Object Storage](/docs/storage/overview): S3-compatible buckets per project that branch with the database
+- [Functions](/docs/compute/functions/overview): long-running Node.js code deployed next to each tenant's data, with [Function Triggers](/docs/compute/functions/triggers/overview) for cron jobs and new uploads
+- [Data API](/docs/data-api/get-started): a PostgREST-compatible REST endpoint for every database and branch
+- [AI Gateway](/docs/ai-gateway/overview): one Neon credential per project for models from Anthropic, OpenAI, Google, and open-weight labs, at provider rates with zero markup
+- [Realtime](/docs/realtime/overview) (public beta): live SQL queries without a separate realtime service
+
+You add only the pieces each product needs, through the API or a [`neon.ts`](/docs/reference/neon-ts) file per project, and the same quotas, usage metrics, and claim flows keep applying.
+
+## Four ways to embed Postgres in your product
 
 There are four integration paths. Pick the one that matches who owns the Neon project and whether your users have a Neon account:
 
 | Path                                                         | Best for                                                                | Who owns the project                    | User needs a Neon account? |
 | ------------------------------------------------------------ | ----------------------------------------------------------------------- | --------------------------------------- | -------------------------- |
 | [Embedded Postgres](#embedded-postgres-through-the-neon-api) | SaaS and developer platforms that offer Postgres as a feature           | You                                     | No                         |
-| [Claimable databases](#claimable-databases-with-no-sign-up)  | Plugins, CLIs, and platforms that want instant Postgres with no sign-up | You, until the user claims it           | Only to claim it           |
+| [Claimable databases](#claimable-databases-with-no-sign-up)  | Plugins, CLIs, and platforms that want instant Postgres with no sign-up | Depends on the claim flow               | Only to claim it           |
 | [OAuth](#oauth-for-existing-neon-accounts)                   | Tools that manage or monitor existing Neon accounts                     | The user                                | Yes                        |
 | [AI agent integration](#ai-agent-and-app-builder-platforms)  | AI app builders and codegen platforms                                   | You, with optional transfer to the user | No                         |
 
-For a decision tree and more detail, see the [platform integration overview](/docs/guides/platform-integration-overview). Here's a closer look at each path, with links to its guides.
+The [platform integration guide](/docs/guides/platform-integration-overview) includes a decision tree.
 
 ### Embedded Postgres through the Neon API
 
@@ -99,10 +97,10 @@ You create one Neon project per user through the [Neon API](/docs/reference/api)
 
 ### Claimable databases with no sign-up
 
-Your users get a Neon connection string immediately, with no sign-up. If they don't claim it, the database expires after 72 hours. When they're ready, they claim ownership into their own Neon account. There are two ways to run it:
+Users can start without a Neon account and claim their project later. The two flows have different expiration and credential rules:
 
-- **Transfer requests from your organization** (private preview): you create the project, then send the user a claim URL. Claiming doesn't change the database password, so their app keeps working, and they should reset the password afterward
-- **Claimable Neon**: instant projects with no account at all, through `npx neon@latest claim create` or the API. Claimable Neon revokes the database password at claim, so the app needs a new `DATABASE_URL`
+- **[Transfer requests from your organization](/docs/workflows/claimable-database-integration)** (private preview): you own the project until the user claims it. The link expires after 24 hours by default. Claiming doesn't change the database password, so ask the user to reset it and update `DATABASE_URL` afterward.
+- **[Claimable Neon](/docs/reference/claimable-neon)**: unclaimed projects expire after 72 hours. Create one without an account through `npx neon@latest claim create` or the API. Starting a claim revokes the database password, so the app needs a new `DATABASE_URL`.
 
 This fits framework plugins and CLI tools, demo and trial environments, educational platforms handing out databases to students, and SaaS products that want deferred account creation. [Netlify DB](/blog/netlify-db-powered-by-neon) uses it to provision Postgres from a Netlify project in one click or one CLI command:
 
@@ -147,36 +145,21 @@ If your agents create an app, and a backend, for every prompt, use the agent int
 
 </DetailIconCards>
 
-## Why Neon is uniquely good for this
+## Running a database per tenant
 
-### A new backend for every user, on demand
+### Provisioning and idle costs
 
-A new Neon project, with its Postgres database, is ready in about a second, because the database is a pointer into shared, copy-on-write storage on the [lakebase architecture](/docs/introduction/architecture-overview), plus a compute that starts on demand. There's no instance to size or wait for, so you can create a user's backend the moment they sign up or click a button, then turn on [Managed Better Auth](/docs/auth/overview), [Object Storage](/docs/storage/overview), [Functions](/docs/compute/functions/overview), or the [AI Gateway](/docs/ai-gateway/overview) on the same project through the API or a [`neon.ts`](/docs/reference/neon-ts) file.
+On the [lakebase architecture](/docs/introduction/architecture-overview), compute starts on demand against shared storage. Create a project at sign-up in about a second, or assign one from a pool as Retool does.
 
-### Idle users cost almost nothing
-
-Most users on a platform are idle most of the time. Neon computes suspend automatically after a configurable timeout (5 minutes by default) and aren't billed while suspended, so idle tenants only pay for storage. The next query resumes the compute within a few hundred milliseconds ([Scale to zero](/docs/introduction/scale-to-zero)). That's what makes a database per user, and a generous free plan, affordable. See [the benefits of database-per-user architectures](/docs/guides/multitenancy).
+By default, idle computes [scale to zero](/docs/introduction/scale-to-zero) after 5 minutes and resume within a few hundred milliseconds on the next query. You pay for storage but not suspended compute. That makes a [database per user](/docs/guides/multitenancy) practical even on your free tier.
 
 <QuoteBlock quote="We were getting ready to hire dedicated engineers just to manage and scale Zite Database. With Neon, we didn’t need to do that. We were able to give every end user their own database, including on the free plan" author={{ name: 'Dominic Whyte', company: 'Co-founder at Zite' }} link="/blog/how-zite-provisions-isolated-postgres-databases-for-every-user" />
 
-### Every user isolated, on full Postgres
+### Isolation and scaling
 
-- Dedicated connection strings for every user or project, each in its own secure, isolated Neon [project](/docs/manage/projects)
-- High connection capacity, with [pooled endpoints](/docs/connect/connection-pooling) that support up to 10,000 connections
-- Full Postgres compatibility, with no proprietary query layer
-- [Branching](/docs/introduction/branching) and [instant restore](/docs/postgres/backup-restore/branch-restore) for copies and rollbacks, without manual backups
-- [Multi-region placement](/docs/introduction/regions) on AWS, [autoscaling](/docs/introduction/autoscaling), and [high availability](/docs/introduction/high-availability) on the same model
+Choose an [AWS region](/docs/introduction/regions) for each tenant's project. Set [autoscaling limits](/docs/introduction/autoscaling) per compute and use a [pooled endpoint](/docs/connect/connection-pooling) for up to 10,000 client connections per compute. One tenant's connections don't count against another's.
 
-### A fleet you run through the API
-
-Neon's API is built for platforms that manage large fleets of Postgres databases with minimal engineering effort. It has been shaped in collaboration with partners running at the edge of scale and automation. Through the Neon API, you can:
-
-- Provision new databases instantly
-- Set per-project resource limits to support free, pro, and enterprise plans
-- Scale compute up or down per user or tier
-- Automatically suspend inactive databases to reduce costs
-- Monitor usage across thousands of projects
-- Update quotas and configurations without downtime
+Each tenant gets [high availability](/docs/introduction/high-availability), [branching](/use-cases/branching-workflows) for previews, and [instant restore](/docs/postgres/backup-restore/branch-restore) for recovery without rolling back other tenants.
 
 <MegaLink tag="Case Study" title="Retool uses the Neon API to manage over 300,000 databases with just one engineer, handling everything from provisioning to quota enforcement." url="/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases" />
 
@@ -184,13 +167,13 @@ Neon's API is built for platforms that manage large fleets of Postgres databases
 
 Platforms that ship free, pro, and enterprise tiers need hard caps per user, not just observability. Neon exposes those caps on the project itself through the `quota` object on [Create project](/docs/reference/api/projects/create-project) and [Update project](/docs/reference/api/projects/update-project). Set them when you provision a tenant, then raise or lower them when the user changes plan, without downtime.
 
-| Quota                  | Scope                          | What it caps                                                                     |
-| ---------------------- | ------------------------------ | -------------------------------------------------------------------------------- |
-| `active_time_seconds`  | Project, per billing period    | How long computes can stay active, excluding idle scale-to-zero time             |
-| `compute_time_seconds` | Project, per billing period    | CPU-seconds across all computes in the project, weighted by compute size         |
-| `written_data_bytes`   | Project, per billing period    | Total data written across all branches                                           |
-| `data_transfer_bytes`  | Project, per billing period    | Egress through the Neon proxy                                                    |
-| `logical_size_bytes`   | Branch, lifetime of the branch | Maximum size of any one branch. Only that branch's compute is suspended when hit |
+| Quota                  | Scope                          | What it caps                                                             |
+| ---------------------- | ------------------------------ | ------------------------------------------------------------------------ |
+| `active_time_seconds`  | Project, per billing period    | How long computes can stay active, excluding idle scale-to-zero time     |
+| `compute_time_seconds` | Project, per billing period    | CPU-seconds across all computes in the project, weighted by compute size |
+| `written_data_bytes`   | Project, per billing period    | Total data written across all branches                                   |
+| `data_transfer_bytes`  | Project, per billing period    | Egress through the Neon proxy                                            |
+| `logical_size_bytes`   | Branch, lifetime of the branch | Blocks writes on that branch when exceeded. Reads still work.            |
 
 You can also size each endpoint from the same API surface, as project defaults, on branch create, or when creating or updating an endpoint.
 
@@ -200,14 +183,7 @@ You can also size each endpoint from the same API surface, as project defaults, 
 | `autoscaling_limit_max_cu` | Hard ceiling for autoscaling under load                   |
 | `suspend_timeout_seconds`  | How long an idle endpoint stays warm before scale-to-zero |
 
-Together, quotas and endpoint settings let you encode your pricing tiers in API calls:
-
-- Give free-tier users tight active-time, compute-time, write, and egress ceilings
-- Raise the same fields when a user upgrades, or set a quota to `0` to remove the limit
-- Force a suspend for abuse or unpaid accounts by dropping a quota to a near-zero threshold
-- Pair monthly quotas with per-endpoint autoscaling and suspend timeouts so each tier gets a different compute envelope
-
-[Configure consumption limits](/docs/guides/consumption-limits) covers setting quotas on create or update, querying current usage against them, and resetting a suspended project.
+When a user upgrades, raise the quotas and autoscaling limits for their tier. A quota of `0` removes that limit. An update replaces the entire `quota` object, so [include the limits you want to keep](/docs/guides/consumption-limits#update-an-existing-project).
 
 <MegaLink tag="Case Study" title="Koyeb’s Database Instance Types show how to use Neon’s quota controls to define compute, storage, write, and data transfer limits per plan." url="https://www.koyeb.com/docs/databases#database-instance-types" />
 
@@ -220,7 +196,7 @@ Platforms that bill their own users, or that need to watch a large fleet, get in
 | Project metrics       | `GET /consumption_history/v2/projects` | Usage-based metrics per project, cursor-paginated across the org               | Launch, Scale, Agent, Enterprise |
 | Branch metrics (beta) | `GET /consumption_history/v2/branches` | The same usage-based metrics broken down by branch across one or more projects | Launch, Scale, Agent, Enterprise |
 
-Project metrics cover the full billing surface. Branch metrics omit snapshot storage and extra-branch counts, and are meant for attributing compute and storage to CI branches, previews, or development environments inside a project.
+Use project metrics for billing. Branch metrics help attribute usage to previews and CI runs, but omit snapshot storage, Object Storage volume, and extra branch counts.
 
 | Metric                           | What it measures                                             | Useful for                                       |
 | -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------ |
@@ -233,30 +209,7 @@ Project metrics cover the full billing surface. Branch metrics omit snapshot sto
 | `private_network_transfer_bytes` | Egress over private networks                                 | PrivateLink and similar paths                    |
 | `extra_branches_month`           | Child branches beyond plan allowance (project endpoint only) | Enforcing or billing for branch headroom         |
 
-You can use these to:
-
-- Monitor total usage across all projects for a billing period, then page through the fleet with cursor-based pagination
-- Filter to specific projects or branches when you only need a subset of the fleet
-- Break metrics down by hour, day, or month (hourly for the last 7 days, daily for the last 60 days, monthly for the last year)
-- Power usage-based billing, free-tier enforcement, and internal dashboards from the same numbers that appear on a Neon invoice
-- Poll on your own schedule. Consumption data refreshes about every 15 minutes, and polling does not wake idle computes
-
-[Learn how to query consumption metrics via the API](/docs/guides/consumption-metrics), including request parameters, pagination, and a worked usage-dashboard example.
-
-### Built for your platform, not ours
-
-We aren't trying to own your user experience. We're here to power it. You can integrate Neon behind the scenes, whether you manage projects directly through the API, use claimable databases, or connect existing Neon accounts through OAuth. You decide how the database shows up in your UI, and Neon takes care of the rest.
-
-|                                |                                                                                                                                                                                                                                                                           |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **What is Neon?**              | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks                                                                                                                                 |
-| **Tenancy model**              | One Neon project per user, workspace, or app, each with its own Postgres database and connection string ([Multitenancy](/docs/guides/multitenancy))                                                                                                                       |
-| **Time to provision**          | About a second through the [Neon API](/docs/reference/api) or [TypeScript SDK](/docs/reference/typescript-sdk)                                                                                                                                                            |
-| **Cost when a tenant is idle** | Compute scales to zero after 5 minutes by default and isn't billed while suspended. Storage still bills. Resumes within a few hundred milliseconds                                                                                                                        |
-| **Per-tenant limits**          | Quotas for active time, compute time, data written, data transfer, and branch size, set per project ([Consumption limits](/docs/guides/consumption-limits))                                                                                                               |
-| **Usage for billing**          | Invoice-aligned consumption metrics per project and per branch, hourly, daily, or monthly ([Consumption metrics](/docs/guides/consumption-metrics))                                                                                                                       |
-| **Beyond the database**        | [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), the [Data API](/docs/data-api/overview), [AI Gateway](/ai-gateway), and [Realtime](/docs/realtime/overview) (public beta), on the same project and branch |
-| **Integration paths**          | [Embedded through the API](#embedded-postgres-through-the-neon-api), [claimable databases](#claimable-databases-with-no-sign-up), [OAuth](#oauth-for-existing-neon-accounts), and the [AI agent integration](#ai-agent-and-app-builder-platforms)                         |
+[Query consumption metrics](/docs/guides/consumption-metrics) by project or branch, or paginate through your fleet. Data refreshes about every 15 minutes. Request hourly data for the last 7 days, daily for 60 days, or monthly for a year.
 
 <QuoteBlock quote="Our users were asking for preview environments that already had their data in place. Neon’s branching was exactly what we needed: it lets us copy databases very quickly so teams can validate changes end to end immediately" author={{ name: 'Marcus Kohlberg', company: 'Founder at Encore' }} link="/blog/where-agents-meet-infrastructure-encore-leap-and-neon" />
 
@@ -285,7 +238,7 @@ Set quotas on each project for active time, compute time, data written, data tra
 </FaqItem>
 
 <FaqItem question="How do I bill my users for their database usage?">
-Use the v2 consumption endpoints. They return the same line items Neon bills on, per project or per branch, at hourly, daily, or monthly granularity, and polling doesn't wake suspended computes. See [Consumption metrics](/docs/guides/consumption-metrics).
+Use [project consumption metrics](/docs/guides/consumption-metrics) for invoice line items. Branch metrics break down usage within a project but exclude snapshot storage, Object Storage volume, and extra branches. Polling doesn't wake suspended computes.
 </FaqItem>
 
 <FaqItem question="Can I give each user auth, file storage, and functions too?">
@@ -293,7 +246,7 @@ Yes. Each project can add Managed Better Auth, Object Storage, Functions and Fun
 </FaqItem>
 
 <FaqItem question="Can users get a database without signing up for Neon?">
-Yes, with the claimable database flow. Users get a connection string immediately, and an unclaimed database expires after 72 hours. They can claim it into their own Neon account later. See [Claimable databases](#claimable-databases-with-no-sign-up).
+Yes. You can host a project in your organization and [transfer it later](/docs/workflows/claimable-database-integration) (private preview), or use [Claimable Neon](/docs/reference/claimable-neon) without an account. Only the latter has a 72-hour expiration for unclaimed projects.
 </FaqItem>
 
 <FaqItem question="Can users connect their existing Neon accounts instead?">
@@ -317,7 +270,7 @@ Combine scale to zero with quotas. Idle free users only cost storage, because th
 </FaqItem>
 
 <FaqItem question="What happens when a user hits their quota?">
-When a project-level quota is reached, Neon suspends the project's computes, and connections fail with a quota error until the next billing period starts or you raise the quota and reset the project. When a branch hits its size quota, only writes to that branch fail. See [Configure consumption limits](/docs/guides/consumption-limits).
+Neon suspends a project's computes until the next billing period or until you raise the quota. A [branch size quota](/docs/guides/consumption-limits#branch-size-quota) only blocks writes on that branch. Reads still work, and the limit doesn't reset each month.
 </FaqItem>
 
 <FaqItem question="How do I move a user to a higher tier?">
@@ -325,7 +278,7 @@ Update the project's quotas and its compute's autoscaling limits through the [Up
 </FaqItem>
 
 <FaqItem question="Will I run into connection limits with thousands of databases?">
-No. Each user's project has its own compute, so one tenant's connections don't count against another's. Within a project, the [connection pooler](/docs/connect/connection-pooling) accepts up to 10,000 client connections per compute.
+Connection limits apply per compute. Each user's project has its own compute, so one tenant's connections don't count against another's. Within a project, the [connection pooler](/docs/connect/connection-pooling) accepts up to 10,000 client connections per compute.
 </FaqItem>
 
 <FaqItem question="Can I choose the region for each user's database?">
@@ -353,7 +306,7 @@ A provisioned instance per tenant bills for its compute around the clock, even w
 </FaqItem>
 
 <FaqItem question="What is the Built On Databricks partner program?">
-A nomination-only program for large platforms that use Neon as the operational database of a commercial product, with a dedicated Neon project per customer, app, or agent. See [Built On Databricks](/docs/guides/platform-integration-overview#built-on-databricks-partner-program) in the platform integration overview.
+A nomination-only program for large platforms that use Lakebase Postgres on Neon for a commercial product, with a dedicated Neon project per customer, app, or agent. See [Built On Databricks](/docs/guides/platform-integration-overview#built-on-databricks-partner-program) in the platform integration overview.
 </FaqItem>
 
 </Faq>

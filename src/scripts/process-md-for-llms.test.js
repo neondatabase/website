@@ -194,6 +194,15 @@ Be careful with this setting.
       expect(result).not.toContain('<StatBlock');
     });
 
+    it('renders ImageWithCommand as an image, description, and shell command', async () => {
+      const result = await processInlineMdx(`
+<ImageWithCommand src="/setup.jpg" alt="Editor" width={800} height={600} loading="eager" description="Set up your agent." command="npx neon@latest init" />
+`);
+      expect(result).toContain('![Editor](https://neon.com/setup.jpg)');
+      expect(result).toContain('Set up your agent.\n\n```bash\nnpx neon@latest init\n```');
+      expect(result).not.toMatch(/ImageWithCommand|width:|loading:/);
+    });
+
     it('should drop image render flags from the markdown mirror', async () => {
       const result = await processInlineMdx(`
 ![A restored branch](/use-cases/large-databases/restore-branch-diagram.svg 'square priority')
