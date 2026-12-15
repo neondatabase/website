@@ -1652,6 +1652,23 @@ const componentHandlers = {
     return { type: 'blockquote', children: paragraphs };
   },
 
+  // Preserve the screenshot and its copyable command, not the image layout props.
+  ImageWithCommand(node) {
+    const src = getAttr(node, 'src');
+    const alt = getAttr(node, 'alt') || '';
+    const description = getAttr(node, 'description');
+    const command = getAttr(node, 'command');
+    const blocks = [];
+    if (src) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'image', url: src, alt }] });
+    }
+    if (description) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'text', value: description }] });
+    }
+    if (command) blocks.push({ type: 'code', lang: 'bash', value: command });
+    return blocks;
+  },
+
   /**
    * CopyPrompt -> emit the description text and a link to the prompt source.
    * The copy button and icon are UI-only and are intentionally omitted.
