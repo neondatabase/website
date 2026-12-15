@@ -3,7 +3,7 @@
 import { useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import PropTypes from 'prop-types';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import claudeLogo from 'images/pages/software-factory/mcp-access/claude.svg';
 import codexLogo from 'images/pages/software-factory/mcp-access/codex.svg';
@@ -209,54 +209,34 @@ const logoTile = ({ name, src, x, pair }, { top, className, style }) => (
 
 const McpAccess = ({ isActive, onEnded, shouldLoop }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [elapsed, setElapsed] = useState(null);
-  const onEndedRef = useRef(onEnded);
-  const shouldLoopRef = useRef(shouldLoop);
+  const [time, setTime] = useState(0);
 
   useEffect(() => {
-    onEndedRef.current = onEnded;
-  }, [onEnded]);
+    // Keep the first render identical to the server before showing the static frame.
+    setTime(prefersReducedMotion ? AT.error : 0);
+    if (!isActive || prefersReducedMotion) return undefined;
 
-  useEffect(() => {
-    shouldLoopRef.current = shouldLoop;
-  }, [shouldLoop]);
-
-  useEffect(() => {
-    if (!isActive) {
-      setElapsed(null);
-      return undefined;
-    }
-
-    if (prefersReducedMotion) {
-      const timeout = window.setTimeout(() => onEndedRef.current(), DURATION_MS);
-      return () => window.clearTimeout(timeout);
-    }
-
-    setElapsed(0);
     const interval = window.setInterval(() => {
-      // The updater stays pure (React may call it twice); the hand-over happens in the
-      // effect below once the time reaches the end.
-      setElapsed((value) => {
-        const next = (value ?? 0) + TICK_MS;
-        if (next < DURATION_MS) return next;
-        return shouldLoopRef.current ? 0 : DURATION_MS;
-      });
+      setTime((value) => Math.min(value + TICK_MS, DURATION_MS));
     }, TICK_MS);
 
     return () => window.clearInterval(interval);
   }, [isActive, prefersReducedMotion]);
 
   useEffect(() => {
-    if (isActive && !prefersReducedMotion && elapsed === DURATION_MS) {
-      onEndedRef.current();
-    }
-  }, [elapsed, isActive, prefersReducedMotion]);
+    if (!isActive || prefersReducedMotion || time !== DURATION_MS) return;
 
-  let time = elapsed ?? 0;
-  if (prefersReducedMotion) time = AT.error;
-  // At the very start of a run everything snaps back without a transition; the run ended on
-  // this same frame, so nothing visibly changes.
-  const isResetting = time === 0;
+    if (shouldLoop) setTime(0);
+    else onEnded();
+  }, [isActive, onEnded, prefersReducedMotion, shouldLoop, time]);
+
+  useEffect(() => {
+    if (!isActive || !prefersReducedMotion || shouldLoop) return undefined;
+    const timeout = window.setTimeout(onEnded, DURATION_MS);
+    return () => window.clearTimeout(timeout);
+  }, [isActive, onEnded, prefersReducedMotion, shouldLoop]);
+
+  const isResetting = time === 0 || prefersReducedMotion;
   const transition = isResetting ? 'duration-0' : 'duration-300';
   const isLeaving = time >= AT.leave;
 

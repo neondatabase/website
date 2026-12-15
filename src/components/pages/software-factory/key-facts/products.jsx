@@ -1,11 +1,5 @@
 'use client';
 
-// Based on the product cards in the homepage's second section
-// (components/pages/home/build-your-backend/services.jsx): the same staggered columns,
-// one video playing at a time, hover to play, and a slider on smaller screens. Here there
-// are four products, each with a link to its docs, and the MCP Server card is a coded animation
-// (McpAccess) that plays and hands over like the videos.
-
 import Image from 'next/image';
 import PropTypes from 'prop-types';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -154,8 +148,8 @@ ServiceVideo.propTypes = {
 };
 
 const Products = ({ items }) => {
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [autoPlayIndex, setAutoPlayIndex] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isAutoAdvancePaused, setAutoAdvancePaused] = useState(false);
   const [isSliderViewport, setIsSliderViewport] = useState(false);
   const [trailingSpacerWidth, setTrailingSpacerWidth] = useState(0);
   const listRef = useRef(null);
@@ -193,7 +187,7 @@ const Products = ({ items }) => {
     );
   }, [items.length]);
 
-  const syncAutoPlayIndexWithSliderScroll = useCallback(() => {
+  const syncActiveIndex = useCallback(() => {
     const list = listRef.current;
     if (!list) return;
 
@@ -210,9 +204,7 @@ const Products = ({ items }) => {
     ).index;
 
     if (closestIndex !== null) {
-      setAutoPlayIndex((currentIndex) =>
-        currentIndex === closestIndex ? currentIndex : closestIndex
-      );
+      setActiveIndex(closestIndex);
     }
   }, []);
 
@@ -220,10 +212,8 @@ const Products = ({ items }) => {
     const mediaQuery = window.matchMedia(SLIDER_VIEWPORT_QUERY);
     const update = () => {
       setIsSliderViewport(mediaQuery.matches);
-
-      if (!mediaQuery.matches) {
-        setTrailingSpacerWidth(0);
-      }
+      setAutoAdvancePaused(false);
+      if (!mediaQuery.matches) setTrailingSpacerWidth(0);
     };
 
     update();
@@ -233,31 +223,17 @@ const Products = ({ items }) => {
   }, []);
 
   useEffect(() => {
-    if (isSliderViewport) {
-      setHoveredIndex(null);
-    }
-  }, [isSliderViewport]);
-
-  useEffect(() => {
-    if (isAutoPlayInView && hoveredIndex === null) {
-      setAutoPlayIndex((currentIndex) => currentIndex ?? 0);
-    }
-  }, [hoveredIndex, isAutoPlayInView]);
-
-  useEffect(() => {
-    if (!isSliderViewport || !isAutoPlayInView || hoveredIndex !== null || autoPlayIndex === null) {
-      return;
-    }
+    if (!isSliderViewport || !isAutoPlayInView) return;
 
     const list = listRef.current;
-    const item = itemRefs.current[autoPlayIndex];
+    const item = itemRefs.current[activeIndex];
     if (!list || !item || isUserScrollingRef.current) return;
 
     list.scrollTo({
       left: item.offsetLeft - getScrollPaddingLeft(list),
       behavior: 'smooth',
     });
-  }, [autoPlayIndex, hoveredIndex, isAutoPlayInView, isSliderViewport]);
+  }, [activeIndex, isAutoPlayInView, isSliderViewport]);
 
   useEffect(() => {
     const list = listRef.current;
@@ -269,7 +245,7 @@ const Products = ({ items }) => {
     let userScrollTimeoutId;
 
     const finishUserScroll = () => {
-      syncAutoPlayIndexWithSliderScroll();
+      syncActiveIndex();
       isUserScrollingRef.current = false;
     };
 
@@ -284,11 +260,11 @@ const Products = ({ items }) => {
     };
 
     const handleScroll = () => {
-      if (!isUserScrollingRef.current || hoveredIndex !== null) return;
+      if (!isUserScrollingRef.current) return;
 
       scheduleUserScrollEnd();
       window.cancelAnimationFrame(animationFrameId);
-      animationFrameId = window.requestAnimationFrame(syncAutoPlayIndexWithSliderScroll);
+      animationFrameId = window.requestAnimationFrame(syncActiveIndex);
     };
 
     list.addEventListener('pointerdown', markUserScroll, { passive: true });
@@ -299,12 +275,13 @@ const Products = ({ items }) => {
     return () => {
       window.cancelAnimationFrame(animationFrameId);
       window.clearTimeout(userScrollTimeoutId);
+      isUserScrollingRef.current = false;
       list.removeEventListener('pointerdown', markUserScroll);
       list.removeEventListener('touchstart', markUserScroll);
       list.removeEventListener('wheel', markUserScroll);
       list.removeEventListener('scroll', handleScroll);
     };
-  }, [hoveredIndex, isAutoPlayInView, isSliderViewport, syncAutoPlayIndexWithSliderScroll]);
+  }, [isAutoPlayInView, isSliderViewport, syncActiveIndex]);
 
   useEffect(() => {
     if (!isSliderViewport || !isListInView) {
@@ -327,63 +304,49 @@ const Products = ({ items }) => {
   }, [isListInView, isSliderViewport, updateTrailingSpacerWidth]);
 
   const handleAutoPlayVideoEnd = useCallback(() => {
-    if (!isAutoPlayInView || hoveredIndex !== null) return;
+    if (!isAutoPlayInView || isAutoAdvancePaused) return;
 
-    setAutoPlayIndex((currentIndex) =>
-      currentIndex === null ? 0 : (currentIndex + 1) % items.length
-    );
-  }, [hoveredIndex, isAutoPlayInView, items.length]);
+    setActiveIndex((currentIndex) => (currentIndex + 1) % items.length);
+  }, [isAutoAdvancePaused, isAutoPlayInView, items.length]);
 
-  const handleMouseEnter = useCallback(
-    (index) => {
-      if (isSliderViewport) return;
-
-      setHoveredIndex(index);
-      setAutoPlayIndex(index);
-    },
-    [isSliderViewport]
-  );
-
-  const handleMouseLeave = useCallback(() => {
-    if (!isSliderViewport) {
-      setHoveredIndex(null);
-    }
-  }, [isSliderViewport]);
+  const selectItem = (index) => {
+    setActiveIndex(index);
+    setAutoAdvancePaused(true);
+  };
+  const resumeAutoAdvance = () => setAutoAdvancePaused(false);
+  const isPlaying = isAutoPlayInView || (!isSliderViewport && isAutoAdvancePaused);
 
   return (
     <ul
       className="grid grid-cols-4 items-end gap-4 lg:-mx-5 lg:no-scrollbars lg:flex lg:snap-x lg:snap-mandatory lg:scroll-px-5 lg:items-start lg:gap-x-6 lg:overflow-x-auto lg:px-5"
       ref={setListRef}
     >
-      {items.map((item, index) => {
-        const { product, description, url, media } = item;
-        const activeIndex = hoveredIndex ?? (isAutoPlayInView ? autoPlayIndex : null);
-        const isActive = activeIndex === index;
-        const shouldLoop = !isSliderViewport && hoveredIndex === index;
+      {items.map(({ product, description, url, media }, index) => {
+        const isActive = isPlaying && activeIndex === index;
+        const shouldLoop = isActive && isAutoAdvancePaused;
 
         return (
           <li
             className={cn(
-              'group flex min-w-0 cursor-default flex-col text-white transition-opacity duration-200',
+              'flex min-w-0 cursor-default flex-col text-white transition-opacity duration-200',
               'lg:w-72 lg:shrink-0 lg:snap-start',
-              isActive
-                ? 'opacity-100'
-                : cn('opacity-80', !isSliderViewport && 'group-hover:opacity-100')
+              isActive ? 'opacity-100' : 'opacity-80'
             )}
             key={product}
             ref={(node) => {
               itemRefs.current[index] = node;
             }}
-            onMouseEnter={() => handleMouseEnter(index)}
-            onMouseLeave={handleMouseLeave}
+            onMouseEnter={isSliderViewport ? undefined : () => selectItem(index)}
+            onMouseLeave={isSliderViewport ? undefined : resumeAutoAdvance}
           >
             <p className="max-w-72 text-lg leading-tight tracking-extra-tight text-gray-new-60 lg:text-base">
               <span className="font-medium text-white">{product}.</span> {description}
             </p>
-            {/* The link style of the homepage cards: white text, gray arrow that turns white. */}
             <Link
-              className="group/product-link mt-3 block w-fit rounded-sm text-base leading-normal text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-45"
+              className="group/product-link relative mt-3 block w-fit rounded-sm text-base leading-normal text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-45"
               to={url}
+              onFocus={isSliderViewport ? () => selectItem(index) : undefined}
+              onBlur={isSliderViewport ? resumeAutoAdvance : undefined}
             >
               <span className="inline-flex items-center gap-2">
                 Learn more

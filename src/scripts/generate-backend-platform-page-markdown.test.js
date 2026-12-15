@@ -15,6 +15,7 @@ import {
   renderFunctionsMarkdown,
   renderObjectStorageMarkdown,
   renderLakebaseMarkdown,
+  renderSoftwareFactoryMarkdown,
 } from './generate-backend-platform-page-markdown';
 
 const tempDirs = [];
@@ -147,6 +148,14 @@ describe('backend platform page Markdown', () => {
     expect(markdown).not.toContain('## Built for agents and the developers behind them.');
   });
 
+  it('formats Software Factory commands, FAQ links, and database requirements as Markdown', () => {
+    const markdown = renderSoftwareFactoryMarkdown();
+
+    expect(markdown).toContain('```bash\nneon functions new software-factory\n```');
+    expect(markdown).toContain('](https://neon.com/faqs/what-is-a-software-factory)');
+    expect(markdown).toContain('| --- | --- | --- | --- |');
+  });
+
   it('writes all mirrors without deleting other generated Markdown', async () => {
     const rootDir = await fs.mkdtemp(path.join(os.tmpdir(), 'neon-platform-markdown-'));
     tempDirs.push(rootDir);
@@ -157,28 +166,19 @@ describe('backend platform page Markdown', () => {
 
     const files = await generateBackendPlatformPageMarkdown(rootDir);
 
-    expect(files.map((file) => path.basename(file))).toEqual([
-      'functions.md',
-      'ai-gateway.md',
-      'object-storage.md',
-      'auth-page.md',
-      'lakebase.md',
-    ]);
-    expect(await fs.readFile(path.join(outputDir, 'functions.md'), 'utf8')).toContain(
-      '# Long-running functions'
-    );
-    expect(await fs.readFile(path.join(outputDir, 'ai-gateway.md'), 'utf8')).toContain(
-      '# Call the latest models'
-    );
-    expect(await fs.readFile(path.join(outputDir, 'object-storage.md'), 'utf8')).toContain(
-      '# Files that branch with your Neon database'
-    );
-    expect(await fs.readFile(path.join(outputDir, 'auth-page.md'), 'utf8')).toContain(
-      '# Better Auth that branches, managed by Neon'
-    );
-    expect(await fs.readFile(path.join(outputDir, 'lakebase.md'), 'utf8')).toContain(
-      '# The Neon database: Lakebase Postgres'
-    );
+    const headings = {
+      'functions.md': '# Long-running functions',
+      'ai-gateway.md': '# Call the latest models',
+      'object-storage.md': '# Files that branch with your Neon database',
+      'auth-page.md': '# Better Auth that branches, managed by Neon',
+      'lakebase.md': '# The Neon database: Lakebase Postgres',
+      'software-factory.md': '# How to build a software factory',
+    };
+
+    expect(files).toEqual(Object.keys(headings).map((filename) => path.join(outputDir, filename)));
+    for (const file of files) {
+      expect(await fs.readFile(file, 'utf8')).toContain(headings[path.basename(file)]);
+    }
     expect(await fs.readFile(sentinelPath, 'utf8')).toBe('keep me');
   });
 

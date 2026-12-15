@@ -8,7 +8,7 @@ import CTANew from 'components/shared/cta-new';
 import JsonLd from 'components/shared/json-ld';
 import Layout from 'components/shared/layout';
 import SEO_DATA from 'constants/seo-data';
-import { getSoftwareFactoryData } from 'utils/api-local-data';
+import { softwareFactoryPageContent } from 'constants/software-factory-page-content';
 import getMetadata from 'utils/get-metadata';
 import getWebPageJsonLd from 'utils/get-web-page-json-ld';
 
@@ -21,56 +21,46 @@ const htmlToText = (html) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-// All content comes from content/data/software-factory.yaml. To add a blog post,
-// template, or question, edit that file; this page does not need to change.
-const SoftwareFactoryPage = () => {
-  const { updatedOn, hero, keyFacts, needs, build, collections, faq, cta } =
-    getSoftwareFactoryData();
+const { updatedOn, hero, build, collections, faq, keyFacts, needs, cta } =
+  softwareFactoryPageContent;
 
-  const { '@context': context, ...webPage } = getWebPageJsonLd({
-    ...SEO_DATA.softwareFactory,
-    updatedOn,
-  });
+const { '@context': context, ...webPage } = getWebPageJsonLd({
+  ...SEO_DATA.softwareFactory,
+  updatedOn,
+});
 
-  const jsonLd = {
-    '@context': context,
-    '@graph': [
-      webPage,
-      {
-        '@type': 'FAQPage',
-        mainEntity: faq.items.map(({ question, answer }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: { '@type': 'Answer', text: htmlToText(answer) },
-        })),
-      },
-    ],
-  };
-
-  return (
-    <Layout
-      className="bg-black-pure"
-      headerClassName="h-15! lg:h-14!"
-      isHeaderSticky
-      isHeaderStickyOverlay
-    >
-      <JsonLd data={jsonLd} id="software-factory-json-ld" />
-      <Hero {...hero} />
-      <Build {...build} />
-      <Collections items={collections} />
-      <Faq {...faq} updatedOn={updatedOn} />
-      <KeyFacts {...keyFacts} />
-      <Needs {...needs} />
-      <CTANew
-        label={cta.label}
-        title={cta.title}
-        description={cta.description}
-        buttonText={cta.buttonText}
-        buttonUrl={cta.buttonUrl}
-      />
-    </Layout>
-  );
+const jsonLd = {
+  '@context': context,
+  '@graph': [
+    webPage,
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.items.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: htmlToText(answer) },
+      })),
+    },
+  ],
 };
+
+const SoftwareFactoryPage = () => (
+  <Layout
+    className="bg-black-pure"
+    headerClassName="h-15! lg:h-14!"
+    isHeaderSticky
+    isHeaderStickyOverlay
+  >
+    <JsonLd data={jsonLd} id="software-factory-json-ld" />
+    <Hero {...hero} />
+    <Build {...build} />
+    <Collections items={collections} />
+    <Faq {...faq} updatedOn={updatedOn} />
+    <KeyFacts {...keyFacts} />
+    <Needs {...needs} />
+    <CTANew {...cta} />
+  </Layout>
+);
 
 export const dynamic = 'force-static';
 

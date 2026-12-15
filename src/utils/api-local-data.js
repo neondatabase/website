@@ -134,6 +134,3 @@ export const getTopbarData = () => {
     return null;
   }
 };
-
-export const getSoftwareFactoryData = () =>
-  readYaml(path.join(process.cwd(), 'content/data/software-factory.yaml'));

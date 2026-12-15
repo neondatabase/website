@@ -18,7 +18,7 @@ Some steps use the network (the API spec, GitHub, the npm registry). They're wri
 | `npm run check:pricing-sync`                          | Warns when the pricing page, `content/docs/introduction/plans.md`, and `public/pricing.md` disagree. Never fails.                      |
 | `node scripts/docs-checks/neonctl/check-staleness.js` | Warns when the CLI reference is behind the latest Neon CLI on npm. Never fails.                                                        |
 | `npm run generate:ai-gateway-model-markdown`          | Generates the Markdown version of the AI Gateway model pages.                                                                          |
-| `npm run generate:backend-platform-page-markdown`     | Generates the Markdown version of the product pages (Functions, AI Gateway, Object Storage, Auth, and Lakebase).                       |
+| `npm run generate:backend-platform-page-markdown`     | Generates Markdown for Functions, AI Gateway, Object Storage, Auth, Lakebase, and Software Factory.                                    |
 | `npm run generate:case-studies-markdown`              | Generates the Markdown version of the case studies page, and checks that quotes match their source posts.                              |
 
 ## Before a production build: `prebuild`
