@@ -39,7 +39,7 @@ If you're using legacy Neon Auth with Stack Auth, you can continue using it. We'
 
 - **Simplified Configuration**
 
-  One environment variable instead of four. Easier setup, fewer moving parts.
+  Fewer environment variables: two for Next.js and one for a React SPA, instead of three for Stack Auth. Easier setup, fewer moving parts.
 
 - **Open-Source Foundation**
 
