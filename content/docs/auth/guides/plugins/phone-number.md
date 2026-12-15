@@ -8,7 +8,7 @@ summary: >-
   SMS provider (Twilio, Vonage, MessageBird, etc.). Use this page when you need
   phone OTP sign-in for users who already have a verified phone number linked to
   their account; phone-first sign-up is not supported. OTP expiry is
-  configurable, requests are rate-limited per phone number, and an OTP is invalidated
+  configurable, requests are rate-limited per IP, and an OTP is invalidated
   after too many incorrect attempts.
 enableTableOfContents: true
 updatedOn: '2026-12-02T09:32:27.047Z'
@@ -216,7 +216,7 @@ See the [Webhooks guide](/docs/auth/guides/webhooks) for payload structure, sign
 - **Bring your own SMS provider.** No built-in SMS delivery. Requires a `send.otp` webhook forwarding to your SMS provider.
 - **E.164 format required.** Phone numbers must match `^\+[1-9]\d{1,14}$` (for example, `+15551234567`). Numbers with spaces, dashes, or parentheses are rejected.
 - **OTP length is fixed at 6 digits.** Not configurable.
-- **Rate limit.** Each phone number can request 3 codes and make 9 verification attempts per minute. One client IP address gets 10 times those limits, so a server that sends codes for many users isn't throttled as a single caller. Managed Better Auth's global rate limits also apply.
+- **Rate limit.** Each client IP address can make 30 code requests and 30 verification attempts per minute, across all phone numbers. Managed Better Auth's global rate limits also apply.
 - **Attempt lockout.** After 3 incorrect codes, the OTP is invalidated. Request a new one to try again.
 
 <NeedHelp/>

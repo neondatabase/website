@@ -21,15 +21,11 @@ isFeatured: true
 seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/save-tokens-with-neon-function-templates/social.jpg
   title: Save tokens with Neon Function templates - Neon
-  description: >-
-    Introducing the Neon Function Registry. Add a template to your project with
-    one command so your agent starts from working code.
+  description: 'The Neon Function Registry offers Neon Function templates you add with one CLI command, so coding agents start from working code instead of researching.'
   keywords: []
   noindex: false
   ogTitle: Save tokens with Neon Function templates - Neon
-  ogDescription: >-
-    Introducing the Neon Function Registry. Add a template to your project with
-    one command so your agent starts from working code.
+  ogDescription: 'The Neon Function Registry offers Neon Function templates you add with one CLI command, so coding agents start from working code instead of researching.'
 ---
 
 A few weeks ago we launched [Neon Functions](/blog/neon-functions-backend-logic-next-to-your-data), Node.js functions that run in your Neon project in the same region as your Postgres database, with enough runtime for agents that stream for minutes or WebSockets that stay open.

@@ -18,13 +18,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/deploy-mistral-large-to-azure-and-chat-with-langchain/cover.jpg
-  alt: null
+  alt: 'Silver cloud with the Mistral logo cut into it on a blue and teal background'
 isFeatured: false
 seo:
-  title: >-
-    Deploy Mistral Large to Azure and create a conversation with Python and
-    LangChain - Neon
-  description: Step-by-step guide to deploying Mistral Large to Azure
+  title: Deploy Mistral Large to Azure with LangChain and Python
+  description: 'How to deploy Mistral Large in Azure AI Studio and build a Python chatbot with conversation memory using LangChain''s ChatMistralAI integration.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -47,7 +45,7 @@ seo:
   height="576"
 />
 
-**We’re Neon, and we’re redefining the database experience with our cloud-native serverless Postgres solution. If you’ve been looking for a database for your RAG apps that adapts to your application loads, you’re in the right place.** [Learn more about Neon and give it a try](https://neon.tech), **and let us know what you think. Neon is cloud-native Postgres and scales your AI apps to millions of users with pgvector. In this post, Raouf is going to tell you what you need to know about Mistral Large, the most advanced LLM by MistralAI.**
+**We’re Neon, and we’re redefining the database experience with our cloud-native serverless Postgres solution. If you’ve been looking for a database for your RAG apps that adapts to your application loads, you’re in the right place.** [Learn more about Neon and give it a try](https://neon.com/), **and let us know what you think. Neon is cloud-native Postgres and scales your AI apps to millions of users with pgvector. In this post, Raouf is going to tell you what you need to know about Mistral Large, the most advanced LLM by MistralAI.**
 
 [Mistral AI](https://mistral.ai/) has recently unveiled its most advanced open-source large language model (LLM) yet, [Mistral Large](https://mistral.ai/news/mistral-large/), alongside its ChatGPT competitor, [Le Chat (beta)](https://chat.mistral.ai/chat). Le Chat includes other models such as Next, and Small, to let you explore Mistral AI’s capabilities.
 
