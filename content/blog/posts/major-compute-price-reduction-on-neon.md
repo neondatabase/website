@@ -35,6 +35,10 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/major-compute-price-reduction-on-neon/social.jpg
 ---
 
+<Admonition type="important" title="Pricing has changed since this post">
+The compute prices in this post are still current: Launch compute is $0.106 per CU-hour and Scale compute is $0.222 per CU-hour. The $5 monthly minimum mentioned below no longer applies: paid plans have no monthly minimum. As of December 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month and 1 GB of storage (up to 20 GB across all projects). See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
+</Admonition>
+
 Databases are often one of the biggest infrastructure expenses for any company. From day one, Neon’s [mission](https://neon.com/blog/hello-world#:~:text=We%20realized%20that%20a%20modern%20Postgres%20service%20can%20be%20designed%20differently%20in%20order%20to%20be%20cheaper%20and%20more%20efficient%20in%20cloud%20environments%2C%20but%20it%20will%20require%20some%20real%20systems%20engineering.) has been to make databases radically more efficient through separation of storage and compute, allowing instant autoscaling and better unit economics.
 
 Now, with Neon running on Databricks’ global infrastructure, we’ve taken another major step forward: compute on Neon is now up to 25% cheaper across plans.

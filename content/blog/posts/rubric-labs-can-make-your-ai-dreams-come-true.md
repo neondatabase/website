@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: Rubric Labs can make your AI dreams come true  - Neon
-  description: >-
-    Rubric Labs is an applied AI lab that uses Neon for their internal and
-    client projects. They love Neon due to its premium developer experience.
+  description: 'Rubric Labs is an applied AI lab that uses Neon for internal tools and client projects, with a database branch per developer.'
   keywords: []
   noindex: false
   ogTitle: Rubric Labs can make your AI dreams come true  - Neon
@@ -34,6 +32,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Rubric Labs is an applied AI lab that uses Neon for internal tools and client projects, with a database branch per developer.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching, pgvector
+- **From the story:**
+  - Rubric Labs uses Neon for both internal and client projects.
+  - This includes GitHub branches for every developer, unique database branches for local and staging, plus their own auth tokens and URLs.
+</Admonition>
 
 ![Silver lab flask marked with the Rubric Labs logo, glowing vapor rising from it on a blue background](https://cdn.neonapi.io/public/images/pages/blog/rubric-labs-can-make-your-ai-dreams-come-true/neon-rubric-1024x576-f8bec070.jpg)
 

@@ -5,6 +5,7 @@
 export const STATIC_MD_PATHS = [
   '/agentic-provisioning-llm-context.md',
   '/auth.md',
+  '/design.md',
   '/docs/ai/skills/neon-ai-gateway/SKILL.md',
   '/docs/ai/skills/neon-auth/SKILL.md',
   '/docs/ai/skills/neon-auth/references/managed-auth.md',
@@ -138,6 +139,7 @@ export const STATIC_MD_PATHS = [
   '/prompts/rust-prompt.md',
   '/prompts/sentry-neon-functions-prompt.md',
   '/prompts/serverless-driver-prompt.md',
+  '/prompts/software-factory-starter-prompt.md',
   '/prompts/solidstart-prompt.md',
   '/prompts/sqlalchemy-prompt.md',
   '/prompts/sveltekit-prompt.md',

@@ -7,7 +7,7 @@ summary: >-
   and PR descriptions. Use this reference to choose the right command for each
   task. Commands are stored in .claude/commands/.
 enableTableOfContents: true
-updatedOn: '2026-12-06T11:49:46.763Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
 The Neon website repo includes Claude commands for common documentation tasks. All changes are reviewed by humans via pull requests.
@@ -28,11 +28,11 @@ The commands are the files under `.claude/commands/` in the [website repository]
 
 ## Docs quality
 
-| Command              | Description                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------- |
-| `/validate`          | Pre-commit check: frontmatter, stray h1 headings, navigation entry, image paths, em dashes, lint. |
-| `/check-consistency` | Find other pages that say the same thing; surface duplication and drift.                          |
-| `/redirect-update`   | After moving or renaming a file: add `redirectFrom`, update links and navigation.                 |
+| Command              | Description                                                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `/validate`          | Pre-commit check: frontmatter, stray h1 headings, navigation entry, image paths, `redirectFrom` format, em dashes, then Prettier. |
+| `/check-consistency` | Find other pages that say the same thing; surface duplication and drift.                                                          |
+| `/redirect-update`   | After moving or renaming a file: add `redirectFrom`, update links and navigation.                                                 |
 
 ## Pull requests
 

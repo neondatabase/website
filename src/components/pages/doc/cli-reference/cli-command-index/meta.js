@@ -47,7 +47,7 @@ const META = {
   },
   ask: {
     desc: 'Ask the Neon assistant a question from the terminal.',
-    examples: ['neon ask --prompt "How do schema-only branches work?"'],
+    examples: ['neon ask "How do schema-only branches work?"'],
   },
   docs: {
     desc: 'Search neon.com docs, guides, and more from the terminal.',

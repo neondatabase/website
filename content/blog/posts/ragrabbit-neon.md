@@ -21,9 +21,7 @@ cover:
 isFeatured: true
 seo:
   title: 'RagRabbit: Open Source RAG Search with Postgres - Neon'
-  description: >-
-    RagRabbit crawls your site, outputs LLM.txt and LLM-full.txt, generates
-    pgVector embeddings, and serves doc chunks via MCP. Built on Neon.
+  description: 'RagRabbit is an open-source RAG search tool that stores embeddings in Lakebase Postgres with pgvector and deploys on Vercel.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -34,6 +32,15 @@ seo:
     pgVector embeddings, and serves doc chunks via MCP. Built on Neon.
   image: "https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/social.jpg"
 ---
+
+<Admonition type="info" title="At a glance">
+RagRabbit is an open-source RAG search tool that stores embeddings in Lakebase Postgres with pgvector and deploys on Vercel.
+
+- **Use case:** [Full-stack apps](/use-cases/full-stack-apps)
+- **Neon features:** Lakebase Postgres, pgvector, scale to zero, Vercel integration
+- **From the story:**
+  - Instead of relying on an external vector DB, these embeddings are stored in Postgres with the pgVector extension.
+</Admonition>
 
 ![RagRabbit logo linked to icons for AI, a database and an LLM.txt file, illustrating the open source RAG search stack](https://cdn.neonapi.io/public/images/pages/blog/ragrabbit-neon/neon-ragrabbit-1024x576-ec2fe2ab.jpg)
 
