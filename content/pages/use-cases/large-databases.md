@@ -18,7 +18,7 @@ seo:
   description: >-
     Restore multi-TB Postgres in seconds. Neon restores, branches, and read
     replicas don't copy data, so recovery time doesn't grow with your database.
-updatedOn: '2026-12-15T14:20:06.000Z'
+updatedOn: '2026-12-15T14:21:48.000Z'
 image: '/images/social-previews/use-cases/large-databases.jpg'
 ---
 
@@ -213,10 +213,10 @@ On Neon, production, staging, development, and read replicas share one copy of t
 
 <div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
   <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Cost on Lakebase</p>
-  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: '2rem' }}>
-    <StatBlock value="80%">lower annual operating costs at Retool after moving its database layer to Lakebase, as idle databases stopped billing. [Retool case study](https://www.databricks.com/customers/retool/lakebase)</StatBlock>
-    <StatBlock value="90%">lower serving compute cost for Ibotta's ML recommendation engines, compared with its previous system. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
-    <StatBlock value="~50%">lower infrastructure costs at PRADA Group after moving off always-on, cluster-based serving. [PRADA Group case study](https://www.databricks.com/customers/pradagroup/lakebase)</StatBlock>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', columnGap: '1.5rem' }}>
+    <StatBlock value="80%">lower annual operating costs at Retool, as idle databases stopped billing. [Retool case study](https://www.databricks.com/customers/retool/lakebase)</StatBlock>
+    <StatBlock value="90%">lower serving compute cost for Ibotta's ML recommendation engines. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
+    <StatBlock value="~50%">lower infrastructure costs at PRADA Group after leaving always-on serving clusters. [PRADA Group case study](https://www.databricks.com/customers/pradagroup/lakebase)</StatBlock>
   </div>
 </div>
 
