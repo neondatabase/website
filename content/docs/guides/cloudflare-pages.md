@@ -11,7 +11,7 @@ summary: >-
   Wrangler, and adding DATABASE_URL as a Cloudflare environment variable for
   production deployment.
 enableTableOfContents: true
-updatedOn: '2026-11-16T20:37:57.000Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 ---
 
 <Admonition type="note">
@@ -353,6 +353,7 @@ To delete your Neon project, follow the steps outlined in the Neon documentation
 - [Cloudflare Pages](https://pages.cloudflare.com/)
 - [Cloudflare Pages - Documentation](https://developers.cloudflare.com/pages/)
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/)
+- [Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1)
 - [Neon](https://neon.tech)
 
 <NeedHelp/>

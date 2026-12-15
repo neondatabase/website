@@ -12,7 +12,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-a-rag-application-with-llama-3-1-and-pgvector/cover.jpg
-  alt: null
+  alt: 'Glowing sphere with the Neon logo connected to smaller spheres like a molecule on a dark background'
 isFeatured: false
 seo:
   title: Building a RAG application with Llama 3.1 and pgvector - Neon
@@ -29,7 +29,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-a-rag-application-with-llama-3-1-and-pgvector/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-rag-application-with-llama-3-1-and-pgvector/neon-rag-1024x576-4ed4f4ae.jpg)
+![Neon logo sphere connected to smaller orbs, illustrating a RAG application with Llama 3.1 and pgvector](https://cdn.neonapi.io/public/images/pages/blog/building-a-rag-application-with-llama-3-1-and-pgvector/neon-rag-1024x576-4ed4f4ae.jpg)
 
 The AI wars have begun. Not the one where the machines enslave us and use our body heat to power their compute–that’s at least 18 months off. 🙂 No, this AI war is between the tech giants and between closed, proprietary models and open source.
 
@@ -73,12 +73,12 @@ OK, so what are we going to build? We’re going to create a fairly simple appli
 Here’s what we’re going to use:
 
 - **Llama 3.1 for our model.** Llama 3.1 is Meta’s latest open-source large language model, providing state-of-the-art performance for natural language AI tasks without the restrictions of proprietary models.
-- **Neon for our vector database.** You probably know this, but [Neon](https://neon.tech) is a serverless Postgres database that offers vector operations via pgvector. Its serverless compute and storage scaling makes it ideal for storing and querying our embeddings efficiently.
+- **Neon for our vector database.** You probably know this, but [Neon](https://neon.com/) is a serverless Postgres database that offers vector operations via pgvector. Its serverless compute and storage scaling makes it ideal for storing and querying our embeddings efficiently.
 - **[OctoAI](https://octo.ai/) to stitch everything together.** OctoAI is a platform that simplifies the deployment and management of open-source AI models, allowing us to easily integrate Llama 3.1 and our Neon database into an application.
 
 ### Creating a vector database in Neon
 
-Neon has a Free plan: to start, [create an account here](https://console.neon.tech/signup) and follow [these instructions](https://neon.com/docs/get-started-with-neon/signing-up#step-1-sign-up) to connect to your database.
+Neon has a Free plan: to start, [create an account here](https://console.neon.tech/signup) and follow [these instructions](https://neon.com/docs/get-started/signing-up#step-1-sign-up) to connect to your database.
 
 Once you’re connected, to turn Neon into a vector database just takes three words:
 
@@ -204,7 +204,7 @@ What do each of these functions do?
 
 With that done, we can see our data in the [Neon tables page](https://neon.com/blog/edit-records-directly-from-the-neon-console-meet-the-new-tables-page):
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-rag-application-with-llama-3-1-and-pgvector/screenshot-2024-07-30-at-94721percente2percent80percentafam-1024x302-4aa7a1df.png)
+![Neon tables page showing rows of quotes and authors, each with an embedding column of long numeric vectors](https://cdn.neonapi.io/public/images/pages/blog/building-a-rag-application-with-llama-3-1-and-pgvector/screenshot-2024-07-30-at-94721percente2percent80percentafam-1024x302-4aa7a1df.png)
 
 This is also a good way to see what embeddings are–just long lists of numbers. These embeddings underpin everything within the AI revolution. It’s all about matching these numbers.
 

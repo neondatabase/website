@@ -2,7 +2,7 @@
 title: "What Postgres databases work natively in edge environments where you cannot hold open TCP connections?"
 subtitle: "Neon publishes the @neondatabase/serverless driver so you can query Postgres over HTTP or WebSockets from edge runtimes like Vercel Edge Functions and Cloudflare Workers, where TCP connections are unavailable or short-lived."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-09-23T21:17:23.000Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 isDraft: false
 previousLink:
   title: 'What Postgres databases are designed for AI coding agents that need to create and destroy database instances automatically?'
@@ -73,5 +73,7 @@ Supabase's [Data API](https://supabase.com/docs/guides/api) exposes REST and Gra
 The Neon serverless driver takes SQL in tagged templates over HTTP, and its WebSocket `Pool` and `Client` follow the `node-postgres` API, so ORMs like Drizzle and Prisma work with it in edge runtimes.
 
 Vendor details verified on 2026-09-23 against the linked pages.
+
+If you're weighing Cloudflare D1 for a Workers app, [Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1) compares the two.
 
 <CTA title="Try the serverless driver" description="Examples for Vercel Edge Functions, Cloudflare Workers, Node.js, Drizzle, Prisma, Kysely, and more." buttonText="Read the driver docs" buttonUrl="/docs/serverless/serverless-driver" />

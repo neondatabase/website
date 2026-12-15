@@ -368,6 +368,8 @@
                   slug: extensions/pg_graphql
                 - title: pg_mooncake
                   slug: extensions/pg_mooncake
+                  tag: deprecated
+                  tagTheme: gray
                 - title: pg_partman
                   slug: extensions/pg_partman
                 - title: pg_prewarm
@@ -867,6 +869,7 @@
     - title: Realtime
       icon: zap
       slug: realtime/overview
+      tag: beta
       items:
         - section: Introduction
           items:
@@ -965,6 +968,8 @@
               slug: compute/functions/agents
             - title: WebSockets and SSE
               slug: compute/functions/websockets
+            - title: Resumable agent streams
+              slug: compute/functions/durable-streams
             - title: Build an MCP server
               slug: compute/functions/mcp-server
         - section: Example apps
@@ -1052,6 +1057,44 @@
               slug: ai-gateway/anthropic-messages
             - title: Gemini API
               slug: ai-gateway/gemini
+        - section: Recipes
+          items:
+            - title: Overview
+              slug: ai-gateway/recipes
+            - title: Core patterns
+              items:
+                - title: Tool calling
+                  slug: ai-gateway/recipes/tool-calling
+                - title: Structured output
+                  slug: ai-gateway/recipes/structured-output
+                - title: Search grounding
+                  slug: ai-gateway/recipes/search-grounding
+                - title: Model fallback on 429 and 503
+                  slug: ai-gateway/recipes/model-fallback
+                - title: Vision, PDF, and audio input
+                  slug: ai-gateway/recipes/multimodal-input
+            - title: Text and image tasks
+              items:
+                - title: Summarize text
+                  slug: ai-gateway/recipes/summarize
+                - title: Classify text
+                  slug: ai-gateway/recipes/classify
+                - title: Translate text
+                  slug: ai-gateway/recipes/translate
+                - title: Image generation
+                  slug: ai-gateway/recipes/image-generation
+                - title: Caption images
+                  slug: ai-gateway/recipes/caption
+            - title: Full workflows
+              items:
+                - title: Invoice and receipt extraction
+                  slug: ai-gateway/recipes/invoice-extraction
+                - title: Audio transcription
+                  slug: ai-gateway/recipes/audio-transcription
+                - title: Per-user cost and rate limits
+                  slug: ai-gateway/recipes/per-user-cost-rate-limits
+                - title: Evals
+                  slug: ai-gateway/recipes/evals
         - section: Reference
           items:
             - title: Authentication
@@ -1068,6 +1111,8 @@
           slug: ai/lakebase-search
         - title: Get started
           slug: ai/lakebase-search-get-started
+        - title: Optimize
+          slug: ai/lakebase-search-optimization
         - section: Extension reference
           items:
             - title: lakebase_vector
@@ -1142,36 +1187,6 @@
               slug: guides/tables
             - title: Integrations
               slug: manage/integrations
-        - section: Monitoring & observability
-          icon: report
-          items:
-            - title: Overview
-              slug: introduction/monitoring
-            - title: Metrics & logs
-              slug: reference/metrics-logs
-              icon: report
-            - title: Monitoring dashboard
-              slug: introduction/monitoring-page
-            - title: System operations
-              slug: manage/operations
-            - title: Active queries
-              slug: introduction/monitor-active-queries
-            - title: Query performance
-              slug: introduction/monitor-query-performance
-            - title: Logs
-              slug: introduction/monitor-logs
-            - title: Third-party monitoring
-              items:
-                - title: Datadog
-                  slug: guides/datadog
-                - title: Grafana Cloud
-                  slug: guides/grafana-cloud
-                - title: OpenTelemetry
-                  slug: guides/opentelemetry
-                - title: pgAdmin
-                  slug: introduction/monitor-pgadmin
-                - title: PgHero
-                  slug: introduction/monitor-pghero
         - section: Operations & maintenance
           icon: settings
           items:
@@ -1188,6 +1203,37 @@
                   slug: manage/updates
             - title: Regions
               slug: introduction/regions
+    - title: Monitoring & observability
+      slug: introduction/monitoring
+      icon: report
+      items:
+        - title: Overview
+          slug: introduction/monitoring
+        - title: Metrics & logs
+          slug: reference/metrics-logs
+          icon: report
+        - title: Monitoring dashboard
+          slug: introduction/monitoring-page
+        - title: System operations
+          slug: manage/operations
+        - title: Active queries
+          slug: introduction/monitor-active-queries
+        - title: Query performance
+          slug: introduction/monitor-query-performance
+        - title: Logs
+          slug: introduction/monitor-logs
+        - title: Third-party monitoring
+          items:
+            - title: Datadog
+              slug: guides/datadog
+            - title: Grafana Cloud
+              slug: guides/grafana-cloud
+            - title: OpenTelemetry
+              slug: guides/opentelemetry
+            - title: pgAdmin
+              slug: introduction/monitor-pgadmin
+            - title: PgHero
+              slug: introduction/monitor-pghero
     - title: Resilience & architecture
       slug: introduction/architecture-overview
       icon: architecture
@@ -1347,6 +1393,8 @@
               slug: https://neon.com/use-cases/ai-agents
             - title: Database versioning
               slug: ai/ai-database-versioning
+            - title: Software factory starter prompt
+              slug: ai/software-factory-starter-prompt
             - title: Neon API Reference
               slug: reference/api
         - section: Agent frameworks
@@ -1602,6 +1650,13 @@
                   slug: guides/typeorm
             - title: Email
               items:
+                - title: Resend
+                  slug: guides/resend
+                  items:
+                    - title: Send email with Resend
+                      slug: guides/resend
+                    - title: Store Resend webhook events
+                      slug: guides/resend-webhooks
                 - title: Loops
                   slug: guides/loops
                   items:
@@ -1794,8 +1849,6 @@
               slug: community/component-specialized
             - title: Component icon guide
               slug: community/component-icon-guide
-            - title: Component architecture
-              slug: community/component-architecture
             - title: AI tools for documentation
               slug: community/ai-tools
             - title: Using docs as Markdown (LLMs)

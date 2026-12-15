@@ -4,7 +4,7 @@ subtitle: Cache your pages, block unwanted bots, and keep health checks off the 
 author: carlota-soto
 enableTableOfContents: true
 createdAt: '2026-11-16T00:00:00.000Z'
-updatedOn: '2026-11-16T03:24:20.042Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 AI companies, search engines, and SEO tools fetch pages around the clock. If every page they fetch runs a database query, your compute never gets a chance to sleep. This guide explains how that happens, how to check whether it's happening to you, and what to change so crawlers stop spending your compute.
@@ -23,7 +23,7 @@ On a paid plan, the pattern won't stop your app, but the extra consumption shows
 
 To check if this is happening to you, start with the shape of your compute usage. In the Neon Console, the project's [monitoring page](/docs/introduction/monitoring-page) shows when the compute was active. A healthy low-traffic app shows short bursts with gaps between them. A crawler problem shows a compute that's active almost all the time, including overnight in your users' time zone.
 
-![Monitoring graphs: a compute that scales to zero between visits, and one kept active all week by frequent requests](/guides/images/stop-ai-crawlers-cu-hours/compute-active-pattern.png 'no-border')
+![Monitoring graphs: a compute that scales to zero between visits, and one kept active all week by frequent requests](https://cdn.neonapi.io/public/guides/images/stop-ai-crawlers-cu-hours/compute-active-pattern.png 'no-border')
 
 Then look at who's requesting your pages. Your hosting platform's request logs or analytics usually break traffic down by user agent. Look for:
 

@@ -17,11 +17,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/cover.jpg
-  alt: null
+  alt: 'Road sign reading LIMIT 10 crossed out with a pink line, with a beetle perched on top'
 isFeatured: false
 seo:
   title: When LIMIT 9 works but LIMIT 10 hangs - Neon
-  description: A short debugging story
+  description: 'Why a query over Neon''s serverless driver hung on undici WebSockets: a 126-byte payload exposed a DataView byteOffset bug, fixed in undici 5.22.1.'
   keywords: []
   noindex: false
   ogTitle: When LIMIT 9 works but LIMIT 10 hangs - Neon
@@ -103,7 +103,7 @@ I then pointed Wireshark at `keylog.txt` (via _Preferences … > Protocols > TLS
 
 (1)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/image-25-1024x600-1725e350.png)
+![Wireshark capture of decrypted TLS: GET request and 101 Switching Protocols, then an unparsed 222-byte TLS packet](https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/image-25-1024x600-1725e350.png)
 
 Progress: now we can see the decrypted data. Highlighted in green we have a GET request followed by a `HTTP/1.1 101 Switching Protocols` message, indicating that the WebSocket connection got accepted by the server. But following that, Wireshark doesn’t identify **any** WebSocket traffic. Just a single substantive message is recorded, and Wireshark sees it only as a decrypted (but still opaque) TLS transmission.
 
@@ -113,7 +113,7 @@ How does this compare with what we get when we use the ws WebSocket package inst
 
 (2)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/image-27-1024x599-7576ba81.png)
+![Wireshark capture using the ws package: the 222-byte packet is decoded as a masked WebSocket Binary message](https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/image-27-1024x599-7576ba81.png)
 
 The next substantive packet after the `Switching Protocols` message has the same 222-byte length as before. But this time it’s identified as a `WebSocket Binary` message (we can also see that it’s [masked](https://security.stackexchange.com/questions/113297/whats-the-purpose-of-the-mask-in-a-websocket), and that it constitutes the final — and indeed only — installment of the data being sent in this particular transmission).
 
@@ -121,7 +121,7 @@ Let’s unmask the data by using the relevant tab at the bottom of the bottom-ri
 
 (3)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/image-26-1024x599-acc69d6e.png)
+![Wireshark Unmasked data tab showing Postgres startup, password and query messages ending in a LIMIT 10 query](https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/image-26-1024x599-acc69d6e.png)
 
 There are three separate short binary Postgres-protocol messages jammed together here: a [StartupMessage](https://www.postgresql.org/docs/current/protocol-message-formats.html#PROTOCOL-MESSAGE-FORMATS-STARTUPMESSAGE), a [PasswordMessage](https://www.postgresql.org/docs/current/protocol-message-formats.html#PROTOCOL-MESSAGE-FORMATS-PASSWORDMESSAGE), and [Query](https://www.postgresql.org/docs/current/protocol-message-formats.html#PROTOCOL-MESSAGE-FORMATS-QUERY) message (we pipeline these for speed, [as I’ve mentioned before](https://neon.com/blog/quicker-serverless-postgres)). This is all fine and just as expected.
 
@@ -190,7 +190,7 @@ At this point, I think I made a cup of tea.
 
 I came back to the laptop, recaffeinated, and it hit me! I remembered I’d had a similar _am-I-going-mad?_ run-in with JavaScript’s DataView while working on [subtls](https://github.com/jawj/subtls). Data wasn’t being written where it was supposed to be written, and I’d been at a loss to understand why. After a few minutes tearing my hair out, I’d figured out the fix, and as part of [a bigger overall commit](https://github.com/jawj/subtls/commit/2e86814506e6d70bd106648753b9c5199425fa91#diff-3d2b59189eeedc2d428ddd632e97658fe310f587f7cb63b01f9b98ffc11c0197) I’d added two additional arguments to new DataView():
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/screenshot-2023-05-24-at-144355-c836f21f.png)
+![JavaScript diff: new DataView now takes uint8Array.buffer with byteOffset and byteLength instead of the whole buffer](https://cdn.neonapi.io/public/images/pages/blog/when-limit-9-works-but-limit-10-hangs/screenshot-2023-05-24-at-144355-c836f21f.png)
 
 ## Buffers, ArrayBuffers and subarrays
 
