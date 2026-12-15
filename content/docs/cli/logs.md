@@ -11,7 +11,7 @@ summary: >-
   available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt),
   and Asia Pacific (Singapore).
 enableTableOfContents: true
-updatedOn: '2026-12-15T20:44:50.233Z'
+updatedOn: '2026-12-15T20:56:13.909Z'
 ---
 
 The `logs` command reads the logs a branch's services emit. Sources include Neon Functions, Object Storage, Realtime, and Postgres compute where log collection is enabled. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
@@ -32,7 +32,7 @@ Query log records over a time window. By default it returns the last hour of log
 
 Bound the window with `--since` (a duration like `30m` or `1h`, ending at `--end-time` or now) or with an explicit `--start-time`/`--end-time` pair. `--since` and `--start-time` are mutually exclusive, and the maximum window is 7 days.
 
-The structured content filters (`--source`, `--service-name`, `--scope-name`, `--severity-text`, `--body-contains`, and `--trace-id`) combine with each other. Passing `--logql` replaces all of them with a raw [LogQL](https://grafana.com/docs/loki/latest/query/) expression (stream selectors, line filters, and string metadata filters); the window, `--limit`, `--sort-order`, and `--cursor` still apply.
+The structured content filters (`--source`, `--service-name`, `--scope-name`, `--severity-text`, `--body-contains`, and `--trace-id`) combine with each other. Passing `--logql` replaces all of them with a raw [LogQL](https://grafana.com/docs/loki/latest/query/) expression (stream selectors, line filters, and string metadata filters); the window, `--limit`, `--sort-order`, and `--cursor` still apply. String metadata filters work even when CLI help or the options table lists only stream selectors and line filters.
 
 `--source` accepts `function` (or `functions`), `storage`, `pg_endpoint`, `neon_auth`, and `ai_gateway`. AI Gateway logs aren't enabled yet, so `--source ai_gateway` returns `ai_gateway logs are not enabled for this project` for now. Realtime records come back under `--source function`, with the service name `neon-function/neonrealtimesocket`. `--source pg_endpoint` returns Postgres compute logs for projects with Postgres log collection enabled. Available records depend on what the source emits and exports; an empty result does not prove there were no Postgres errors. `--source neon_auth` returns [Managed Better Auth events](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs), such as sign-ups and sign-ins, for branches that export them. If Managed Better Auth logs aren't available for your project yet, it fails with `neon_auth logs are not enabled for this project`, even when the other sources return logs.
 
@@ -160,7 +160,7 @@ The `query_range` endpoint also supports this metric-query form:
 sum by (<labels>) (count_over_time(<log query>[<duration>]))
 ```
 
-The inner log query supports the same stream selectors, line filters, and string metadata filters as log-line queries. Group by any combination of `service_name`, `severity_text`, `scope_name`, `entity_type`, `level`, and `detected_level`, without duplicates. `level` and `detected_level` are severity aliases. Use `sum by ()` for a single count across all matching records. The duration is the lookback for each count, such as `1m` or `5m`.
+The inner log query supports the same stream selectors, line filters, and string metadata filters as log-line queries. Group by any combination of `service_name`, `severity_text`, `scope_name`, `entity_type`, `level`, and `detected_level`, without duplicates. `level` and `detected_level` are severity aliases. Use `sum by ()` to combine matching records into one series. The duration is the lookback for each count, such as `1m` or `5m`.
 
 For example, count matching Postgres log records by severity over one-minute lookbacks:
 
