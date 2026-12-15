@@ -18,11 +18,11 @@ cover:
 isFeatured: false
 seo:
   title: BM25 is only as good as your tokens - Neon
-  description: Shipping custom dictionaries for Lakebase Search, managed as SQL tables
+  description: 'The lakebase_tokenizer extension defines Postgres synonym and stop-word dictionaries in SQL tables, so Lakebase Search BM25 can match k8s to Kubernetes.'
   keywords: []
   noindex: false
   ogTitle: BM25 is only as good as your tokens - Neon
-  ogDescription: Shipping custom dictionaries for Lakebase Search, managed as SQL tables
+  ogDescription: 'The lakebase_tokenizer extension defines Postgres synonym and stop-word dictionaries in SQL tables, so Lakebase Search BM25 can match k8s to Kubernetes.'
   image: https://cdn.neonapi.io/public/images/pages/blog/bm25-is-only-as-good-as-your-tokens/social.jpg
 ---
 

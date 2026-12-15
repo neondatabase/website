@@ -69,6 +69,11 @@ module.exports = {
       url: 'https://neon.com/docs/get-started/backend-overview.md',
     },
     {
+      label:
+        'Build a software factory: coding agents that fix Sentry errors, implement GitHub issues, and review pull requests',
+      url: 'https://neon.com/functions/templates/software-factory.md',
+    },
+    {
       label: 'Choose a connection method (drivers, pooling, serverless)',
       url: 'https://neon.com/docs/connect/choose-connection.md',
     },
@@ -502,6 +507,12 @@ module.exports = {
       title: 'Blog',
       url: 'https://neon.com/blog.md',
       description: 'Engineering, product, and community posts from the Neon team',
+    },
+    {
+      title: 'Enterprise case studies',
+      url: 'https://neon.com/faqs/does-neon-have-enterprise-customers.md',
+      description:
+        "Enterprises such as Retool, Procore, and PRADA Group run Neon's database, Lakebase Postgres, on Databricks",
     },
     // Public source repos. Each has an AGENTS.md for coding agents.
     {
