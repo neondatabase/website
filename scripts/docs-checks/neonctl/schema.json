@@ -2021,6 +2021,10 @@
               "type": "string",
               "describe": "Path to a neon.ts policy (defaults to the neon.ts next to .neon, or in cwd without one)"
             },
+            "create-storage-key": {
+              "type": "boolean",
+              "describe": "Create a new Object Storage key instead of reusing an existing one. Existing keys stay active."
+            },
             "env": {
               "type": "array",
               "alias": "e"

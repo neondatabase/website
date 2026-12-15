@@ -10,7 +10,7 @@ summary: >-
   --branch to pull from a specific branch, and --service to pull only selected
   services.
 enableTableOfContents: true
-updatedOn: '2026-12-03T22:50:52.171Z'
+updatedOn: '2026-12-15T19:20:51.772Z'
 ---
 
 The `env` command manages a branch's Neon environment variables locally. [`neon link`](/docs/cli/link) and [`neon checkout`](/docs/cli/checkout) pull env variables automatically by default.
@@ -55,6 +55,12 @@ Pull only the variables for the services you name, ignoring `neon.ts`. Repeat `-
 
 ```bash
 neon env pull --service ai-gateway --service postgres
+```
+
+The CLI [reuses an Object Storage key](/docs/storage/authentication#pull-credentials-with-neon) by default. If you explicitly request the key pair and there's no reusable key, the pull fails. To create a new key and keep existing keys active, run:
+
+```bash
+neon env pull --service object-storage --create-storage-key
 ```
 
 For [Realtime](/docs/realtime/overview), the pull writes `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET`. With `--service realtime`, if Realtime is still provisioning on the branch (for example, right after [`neon realtime enable`](/docs/cli/realtime#enable)) or [rotating its secret](/docs/cli/realtime#rotate-secret), the pull waits until it's ready. `--service realtime` on its own doesn't write `DATABASE_URL`, so name `postgres` too when you need both:

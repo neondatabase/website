@@ -6,7 +6,7 @@ summary: >-
   Each credential maps to an S3 Access Key ID and Secret Access Key. Credentials
   are scoped to a branch and valid for that branch and all its descendants.
 enableTableOfContents: true
-updatedOn: '2026-11-10T18:52:43.837Z'
+updatedOn: '2026-12-15T19:28:08.673Z'
 ---
 
 Neon Object Storage uses the same scoped-credential system as [AI Gateway](/docs/ai-gateway/authentication): one credential API mints branch-scoped tokens that differ by scope (Object Storage uses `storage:read` and `storage:write`). You create a scoped credential via the Neon API, and it maps directly to the S3 Access Key ID and Secret Access Key your SDK expects. No AWS account or IAM configuration required.
@@ -135,13 +135,28 @@ export AWS_REGION=us-east-2
 
 ## Pull credentials with neon
 
-For local development, `neon env pull` writes storage credentials to your `.env` file automatically. No manual copy-paste from the API response:
+For local development, pull the storage credentials for your current branch:
 
 ```bash
 neon env pull --file .env.local
 ```
 
-This populates `AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_REGION` for the current branch alongside your database connection string. To check the current credential status:
+This writes `AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_REGION` alongside your database connection string when the pull includes Object Storage.
+
+[`neon env pull`](/docs/cli/env#pull) and the pulls that `neon link`, `neon init`, `neon checkout`, and `neon deploy` run tell you which key they used:
+
+- **Kept the local Object Storage key** means the local pair is complete and its ID still has read and write access on this branch.
+- **Reused an existing Object Storage key** means the CLI retrieved the branch's default key. If there's no default, it can retrieve a CLI key (`neon env pull` or `neon-env <branch>`) when exactly one qualifies on the branch.
+
+Neither operation rotates the secret or revokes a storage key. Other apps can keep using their keys. If you rotated a secret separately, its ID stayed the same. Remove the stale pair from your env file before pulling the default again.
+
+If there's no reusable key, an automatic pull warns and pulls the other services' variables. Explicitly requesting the missing pair fails. To create a separate key in `.env.local`, run:
+
+```bash
+neon env pull --file .env.local --service object-storage --create-storage-key
+```
+
+Each run creates a key and replaces the local pair. The CLI reports that it created a key and left existing keys active. To check the current credential status:
 
 ```bash
 neon config status
