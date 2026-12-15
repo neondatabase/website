@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-private-access
-updatedOn: '2026-11-18T21:49:53.868Z'
+updatedOn: '2026-12-15T23:20:40.963Z'
 ---
 
 <Admonition type="info" title="Private Networking availability">
@@ -420,9 +420,11 @@ If you haven't blocked public internet access, these services connect over the p
 
 ## Private networking limits
 
-The Private Networking feature supports a maximum of **20 private networking configurations per AWS region**. Supported AWS regions are listed [above](#create-an-aws-vpc-endpoint). If you need more, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase-scale-plan) from the console.
+The Private Networking feature supports a maximum of **20 VPC endpoints per Neon organization in each AWS region**. Every VPC endpoint you assign to the organization counts toward this limit. If a region has several **Service Names**, you create one endpoint per service name in each VPC, and each of those endpoints counts. Supported AWS regions are listed [above](#create-an-aws-vpc-endpoint). If you need more, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase-scale-plan) from the console.
 
 ## Limitations
+
+A VPC endpoint can be assigned to only one Neon organization. If you try to assign an endpoint that's already assigned to a different organization, the request fails with an error.
 
 If you remove a VPC endpoint from a Neon organization, that VPC endpoint cannot be added back to the same Neon organization. Attempting to do so will result in an error. In this case, you must set up a new VPC endpoint.
 
