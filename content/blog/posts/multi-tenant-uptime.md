@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-uptime/cover.jpg
-  alt: null
+  alt: 'Traffic light showing green against a green and blue background'
 isFeatured: false
 seo:
   title: Measuring uptime for Neon's multi-tenant architecture - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-uptime/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-uptime/image-3-1024x576-d0dde65e.png)
+![Traffic light lit green on a teal and blue background, representing service uptime](https://cdn.neonapi.io/public/images/pages/blog/multi-tenant-uptime/image-3-1024x576-d0dde65e.png)
 
 In the past two months, we’ve had several incidents that affected different aspects of our service. We’ve been transparent about them, and we made sure that each major one included details on what happened, the size of the impact, and what we’re doing to prevent it from happening again.
 

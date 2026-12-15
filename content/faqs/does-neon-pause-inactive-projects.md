@@ -3,13 +3,13 @@ title: "Does Neon pause inactive projects?"
 subtitle: "No. Neon doesn't pause projects for inactivity on any plan, including the Free plan. An idle compute scales to zero after 5 minutes and resumes on the next query in a few hundred milliseconds, so there's nothing to restore from a dashboard."
 createdAt: '2026-11-15T00:00:00.000Z'
 isDraft: false
+updatedOn: '2026-12-14T15:23:48.861Z'
 previousLink:
-  title: 'Do I need a separate vector database for RAG?'
-  slug: do-i-need-separate-vector-database-rag
+  title: 'Does Neon have enterprise customers and case studies?'
+  slug: does-neon-have-enterprise-customers
 nextLink:
   title: 'How do I create and download a backup of my Neon database to my local machine?'
   slug: download-database-backup-locally
-updatedOn: '2026-11-15T14:59:27.573Z'
 ---
 
 No. A Neon project that nobody has touched for a week, a month, or longer still answers the next query. Neon has no inactivity rule that takes a project offline, on the Free plan or on paid plans ([plans](/docs/introduction/plans)).

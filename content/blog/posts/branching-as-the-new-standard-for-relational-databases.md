@@ -18,24 +18,20 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-new-standard-for-relational-databases/cover.jpg
-  alt: null
+  alt: 'Database branches test-362 and test-781 splitting from a main branch on a blue background'
 isFeatured: false
 seo:
   title: Branching as the New Standard for Relational Databases - Neon
-  description: >-
-    Modern software needs agile infrastructure, and branching is the missing
-    primitive for relational data.
+  description: 'Why database branching should be standard for Postgres, and how copy-on-write storage, time travel, and API-driven branches serve developers and AI agents.'
   keywords: []
   noindex: false
   ogTitle: Branching as the New Standard for Relational Databases - Neon
-  ogDescription: >-
-    Modern software needs agile infrastructure, and branching is the missing
-    primitive for relational data.
+  ogDescription: 'Why database branching should be standard for Postgres, and how copy-on-write storage, time travel, and API-driven branches serve developers and AI agents.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-new-standard-for-relational-databases/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-new-standard-for-relational-databases/neon-flow-1024x576-dd29dece.jpg)
+![Illustration of branches test-362 and test-781 forking from a main branch, representing database branching](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-new-standard-for-relational-databases/neon-flow-1024x576-dd29dece.jpg)
 
 Over the last decade, nearly every part of the software development stack has evolved to support faster iteration, better automation, and less oversight. But one layer has stubbornly resisted this evolution – the relational database.
 
@@ -94,12 +90,12 @@ The future of software won’t be built by humans alone. It’ll be built by age
 
 Replit already lets users preview and roll back to any version of their app – code and database included. Behind the scenes, [it’s Neon branching doing the work,](https://neon.com/blog/replit-app-history-powered-by-neon-branches) quietly making the whole thing feel effortless. This kind of experience simply wouldn’t be possible on legacy infrastructure.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-new-standard-for-relational-databases/screenshot-2025-07-09-at-43853percente2percent80percentafpm-653x1024-70aea39a.png)
+![Post on X by jordwalke saying Replit time travels both code and database, quoting a Replit checkpoint rollback demo crediting Neon](https://cdn.neonapi.io/public/images/pages/blog/branching-as-the-new-standard-for-relational-databases/screenshot-2025-07-09-at-43853percente2percent80percentafpm-653x1024-70aea39a.png)
 
 We’re convinced branching will become the default way of interacting with databases – not just because it’s faster or cheaper but because it fundamentally reshapes the relationship between developers, agents, and the database. It creates a new mindset – one where iteration is constant, rollback is instant, and the boundary between code and data begins to disappear.
 
 <Admonition type="note" title="Explore the workflow">
-If you’re ready to get started experimenting with branching, [check out our new page](https://neon.com/flow). We break down real-world branching architectures and the core concepts behind them. Try it with your [Neon Free account](https://console.neon.tech/signup).
+If you’re ready to get started experimenting with branching, [check out our new page](https://neon.com/branching). We break down real-world branching architectures and the core concepts behind them. Try it with your [Neon Free account](https://console.neon.tech/signup).
 </Admonition>
 
 <video autoPlay muted loop controls width="1560" height="1080">

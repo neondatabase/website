@@ -1,4 +1,4 @@
-text: 'Even senior Postgres developers still make these 5 mistakes'
+text: 'Our software factory now runs our growth experiments: funnel checks, A/B tests, flag-gated PRs'
 link:
-  url: 'https://neon.com/blog/postgres-mistakes-we-all-still-make'
+  url: 'https://neon.com/blog/build-a-software-factory-for-your-growth-experiments'
   target: '_blank'

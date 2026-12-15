@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/six-principles-for-production-ai-agents/cover.jpg
-  alt: null
+  alt: 'Card titled Principle #1, Good System Prompt, showing 87% coverage, 5 violations and 3 autofixed, on an orange background'
 isFeatured: true
 seo:
   title: Six Principles for Production AI Agents - Neon
@@ -63,7 +63,7 @@ A principle we found useful is to provide the bare minimum of knowledge in the f
 
 Simple [context compaction](https://github.com/appdotbuild/agent/blob/2a09b4e0c4ba1d7ddba04832514352f424852a04/agent/core/actors.py#L241) tools applied automatically can help a lot. Encapsulation was a hype word for object-oriented programming, but for context management it is even more important: separate the concerns, and provide every bit of your agentic solution only the context it absolutely needs.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/six-principles-for-production-ai-agents/729-960x1024-aa894a54.jpg)
+![Diagram: bad monolithic chain with bloated context versus good orchestrated tasks with lean prompts and a compaction agent](https://cdn.neonapi.io/public/images/pages/blog/six-principles-for-production-ai-agents/729-960x1024-aa894a54.jpg)
 
 ## Principle 3: Design tools carefully
 
@@ -102,7 +102,7 @@ That is why a simple meta-agentic loop is very powerful:
 
 Very often this will reveal blind spots in the context management or tools provided.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/six-principles-for-production-ai-agents/screenshot-2025-07-28-at-94002percente2percent80percentafam-1024x602-e4a6b5b7.png)
+![Flowchart: create baseline agent, deploy agents, generate logs, run LLM-based analysis, improve baseline, then loop back](https://cdn.neonapi.io/public/images/pages/blog/six-principles-for-production-ai-agents/screenshot-2025-07-28-at-94002percente2percent80percentafam-1024x602-e4a6b5b7.png)
 
 ## Principle 6: Frustrating behavior signals system issues
 

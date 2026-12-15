@@ -4,7 +4,7 @@ subtitle: 'Power your n8n Assistant with models served through the Neon AI Gatew
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-01T00:00:00.000Z'
-updatedOn: '2026-11-05T23:41:12.000Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 Neon is a complete set of cloud backend primitives built around Lakebase Postgres. [Neon Object Storage](/docs/storage/overview) gives you S3-compatible file storage that branches with your database. The [Neon AI Gateway](/docs/ai-gateway/overview) serves embedding and chat models through one credential and an OpenAI-compatible endpoint, and [Lakebase Postgres](/docs/postgres/overview) with [`pgvector`](/docs/extensions/pgvector) handles vector storage and similarity search. They all run alongside your database in the same project.
@@ -384,7 +384,7 @@ If you'd rather start from the exact workflows used in this guide instead of bui
 - [Index PDFs from Neon Object Storage (pgvector)](/docs/guides/n8n-ai-gateway/index-pdfs-from-neon-storage.json)
 - [Chat with PDFs (Neon pgvector RAG)](/docs/guides/n8n-ai-gateway/chat-with-pdfs.json)
 
-To import either file, create a new workflow in n8n, open the three-dot menu at the top left, and select **Import from File**. You can also copy a file's contents and paste them directly onto an empty canvas. Imported workflows carry no credentials, so nodes show a warning until you fill them in. The example chat workflow uses `gpt-5-mini` for its chat model; you can switch it to `glm-5-3-flash` or any other catalog model. Continue with [Fill in the Neon credentials](#fill-in-the-neon-credentials).
+To import either file, create a new workflow in n8n, open the three-dot menu at the top left, and select **Import from File**. You can also copy a file's contents and paste them directly onto an empty canvas. Imported workflows carry no credentials, so nodes show a warning until you fill them in. The example chat workflow uses `gpt-5-4-mini` for its chat model; you can switch it to `glm-5-3-flash` or any other catalog model. Continue with [Fill in the Neon credentials](#fill-in-the-neon-credentials).
 
 ## Fill in the Neon credentials
 

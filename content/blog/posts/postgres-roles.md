@@ -15,7 +15,7 @@ authors:
   - daniel-price
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/postgres-roles/cover.jpg'
-  alt: null
+  alt: 'White chess king and pawn with glowing rings on a dark board, suggesting role hierarchy'
 isFeatured: false
 seo:
   title: 'Postgres Roles: What to Know Before You Begin - Neon'
@@ -31,7 +31,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/postgres-roles/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-roles/neon-roles-1-1024x576-63177e35.jpg)
+![Chess king and pawn on a glowing board, representing Postgres roles with different privileges](https://cdn.neonapi.io/public/images/pages/blog/postgres-roles/neon-roles-1-1024x576-63177e35.jpg)
 
 You’re building your app on top of Postgres. Stellar idea. You’ve created a Postgres database, the initial tables, and even [seeded the initial data](https://neon.com/blog/database-testing-with-fixtures-and-seeding).
 
@@ -51,7 +51,7 @@ Most application developers will have at least a passing familiarity with role-b
 
 In Postgres, this concept is implemented with a twist. Unlike many other systems where users and roles are separate entities, in Postgres, _“_ [now there are only roles](https://www.postgresql.org/docs/8.1/user-manag.html#:~:text=now%20there%20are%20only%20roles)_.”_
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-roles/screenshot-2024-07-12-at-83932percente2percent80percentafam-1022x1024-e8a1ddcd.png)
+![Meme from Captain Phillips: LOOK AT ME, I AM THE ROLE NOW, joking that Postgres users are just roles](https://cdn.neonapi.io/public/images/pages/blog/postgres-roles/screenshot-2024-07-12-at-83932percente2percent80percentafam-1022x1024-e8a1ddcd.png)
 
 This will seem weird because, well, you seem to be able to log in as a user in Postgres. If Postgres doesn’t have users, how are you a user?
 

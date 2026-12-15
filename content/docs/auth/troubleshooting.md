@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-11-30T20:49:30.082Z'
+updatedOn: '2026-12-11T21:59:22.802Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -25,24 +25,25 @@ openssl rand -base64 32
 
 See the [Next.js Server SDK reference](/docs/auth/reference/nextjs-server) for the full list of required environment variables.
 
-## Missing force-dynamic on server components
+## Build fails on a page that calls getSession()
 
-If `next build` fails with a "Dynamic server usage" error on a page that calls `auth.getSession()`, the server component needs to opt out of static rendering:
+`next build` fails on a page that calls `auth.getSession()` with one of these errors:
 
-```typescript
-export const dynamic = 'force-dynamic';
+- `Dynamic server usage`
+- `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`, if the page exports `dynamic = 'force-dynamic'` and the app enables Cache Components
 
-export default async function Page() {
-  const { data: session } = await auth.getSession();
-  // ...
-}
-```
-
-This is required because `getSession()` reads cookies, which are only available at request time. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession) in the Next.js Server SDK reference.
+`getSession()` reads cookies, so the page must render at request time. Remove any `force-dynamic` export and read the session in a component wrapped in `<Suspense>`. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession) in the Next.js Server SDK reference for the full pattern.
 
 ## Managed Better Auth server logging in the terminal
 
 You may see structured **`warn`** or **`error`** lines in the Next.js server console when the auth proxy cannot reach Managed Better Auth or when session cookies fail validation. This is expected: the SDK defaults to **`logLevel: 'warn'`** (opt-out).
+
+You may also see these lines during `next build`, and in production logs when Next.js prerenders a page:
+
+- `[neon-auth] Cookie validation error before getSession upstream call`
+- `[neon-auth] Server API unexpected fetch error`
+
+The detail reads `During prerendering, cookies() rejects when the prerender is complete` (or `fetch() rejects`). Next.js stops the prerender at the session read, which is how request-time rendering works. These lines aren't failures, and the build still succeeds.
 
 To mute Managed Better Auth console output:
 
@@ -68,7 +69,7 @@ See [Upstream fetch errors](/docs/auth/reference/nextjs-server#upstream-fetch-er
 
 ## Origin errors from scripts and server-side calls (#origin-errors)
 
-Managed Better Auth checks the `Origin` header on `POST` requests such as sign-up, sign-in, and sign-out. Browsers send it for you, and so does the `@neon/auth` Next.js handler. Seed scripts, tests, and server code that call `NEON_AUTH_BASE_URL` directly have to send it themselves. Without a trusted `Origin`, the request fails:
+Managed Better Auth checks the `Origin` header on `POST` requests such as sign-up, sign-in, and sign-out. Browsers send it for you, and so does the `@neon/auth` Next.js handler. Seed scripts, tests, and server code that call `NEON_AUTH_BASE_URL` directly have to send it themselves. Without a trusted `Origin`, the request fails. A failed sign-up also makes the next sign-in return `INVALID_EMAIL_OR_PASSWORD`, because the user was never created:
 
 | Response                       | Cause                                                         |
 | ------------------------------ | ------------------------------------------------------------- |
@@ -93,16 +94,16 @@ Any `localhost` origin is trusted while [localhost access](/docs/auth/production
 
 ## Cookies blocked in iframe or cross-site embeds
 
-Managed Better Auth cookies default to **`SameSite=Strict`**. If your app runs inside another site's **iframe**, or needs cookies on top-level cross-site navigations, sessions may not persist.
+Managed Better Auth cookies default to **`SameSite=Lax`**, which allows top-level cross-site navigations such as OAuth callbacks but not third-party **iframe** embeds. If your app runs inside another site's iframe, cookies are not sent and sessions may not persist.
 
-Set an explicit SameSite mode when creating the auth instance:
+Set `sameSite: 'none'` when creating the auth instance so cookies are sent in a cross-site iframe:
 
 ```typescript
 export const auth = createNeonAuth({
   baseUrl: process.env.NEON_AUTH_BASE_URL!,
   cookies: {
     secret: process.env.NEON_AUTH_COOKIE_SECRET!,
-    sameSite: 'lax', // or 'none' for third-party iframe contexts (requires HTTPS)
+    sameSite: 'none', // required for third-party iframe contexts (requires HTTPS)
   },
 });
 ```
