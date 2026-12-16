@@ -193,6 +193,13 @@ const TemplateSidebar = ({ template, installCommand, installs }) => {
         )}
         <DetailRow label="Resources">
           <ul className="flex flex-col gap-2">
+            {template.id === 'software-factory' && (
+              <li>
+                <Link to={LINKS.softwareFactory} theme="green">
+                  How to build a software factory
+                </Link>
+              </li>
+            )}
             {sourceUrl && (
               <li>
                 <Link to={sourceUrl} theme="green" isExternal>

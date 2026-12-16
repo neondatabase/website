@@ -32,6 +32,8 @@ seo:
 
 A software factory is an agent pipeline that takes requests from Slack, GitHub issues or alerts through fixed stages (plan, build, verify, ship) and turns each one into a PR that an engineer reviews and merges. We run several at Neon, for our docs, our CLI, SDKs and MCP server, and UI changes. Each one keeps its state in Postgres and gives every request its own branch of the production database.
 
+For the template, guides, and FAQs, see [How to build a software factory](/software-factory).
+
 Here's what the workflow looks like on a regular day:
 
 1. A teammate asks for a change in a Slack thread

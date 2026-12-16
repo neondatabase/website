@@ -4,7 +4,7 @@ subtitle: 'Automate parallel feature development by giving every Claude Code sub
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-03T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 ---
 
 AI assistants generate code quickly, but the development process often stays sequential. You ask an agent to build a feature and wait. You request a query optimization and wait again. This workflow is bottlenecked by the linear nature of the standard AI interface, which can only run one agent at a time, completing one task before starting the next.
@@ -341,6 +341,7 @@ You now have a workflow where Claude Code subagents run in parallel instead of w
 
 ## Resources
 
+- [Build a software factory with parallel coding agents](/software-factory)
 - [Git Worktrees Documentation](https://git-scm.com/docs/git-worktree)
 - [Neon branching](/branching)
 - [Git worktrees and Neon branching](/guides/git-worktrees-neon-branching)
