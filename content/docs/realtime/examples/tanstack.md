@@ -4,7 +4,7 @@ subtitle: 'Full-stack example app using Realtime with TanStack.'
 summary: >-
   Build a per-user todo app with TanStack Start, TanStack DB, Drizzle and Managed Better Auth on Neon Realtime: seal live queries in server functions, seed a Realtime collection in a route loader, and settle optimistic writes by txid.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-11-30T23:44:16.570Z'
 ---
 
 This example shows how to use Neon Realtime with [TanStack&nbsp;Start](https://tanstack.com/start), [TanStack&nbsp;DB](https://tanstack.com/db), Drizzle and Neon's [Managed Better Auth](/docs/auth/overview), with support for [auth](#authorize-with-the-session), [SSR](#server-side-rendering), [client-side reactivity](#client-side-reactivity) and [optimistic mutations](#optimistic-mutations).
@@ -43,7 +43,7 @@ export default defineConfig({
 
 `allowedOrigins` lists the browser origins that can connect to Realtime, so add your app's origin when you deploy it. The [`neon.ts` reference](/docs/reference/neon-ts) covers the options.
 
-Link the directory and run `neon deploy`, as in the [queries guide's setup](../guides/queries#setup). It writes `DATABASE_URL`, `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET` and `NEON_AUTH_BASE_URL` to `.env.local`. If Realtime isn't ready before the deploy stops waiting, run `neon env pull` once it is.
+Link the directory and run `neon deploy`, as in the [queries guide's setup](../guides/queries#setup). It writes `DATABASE_URL`, `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET` and `NEON_AUTH_BASE_URL` to your env file (`.env` if one exists in your project directory, otherwise `.env.local`). If Realtime isn't ready before the deploy stops waiting, run `neon env pull` once it is.
 
 Two more variables come from you. The browser needs the Realtime URL, and Vite only exposes variables that start with `VITE_`. The Managed Better Auth server SDK needs a cookie secret of at least 32 characters:
 
