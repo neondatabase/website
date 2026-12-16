@@ -9,17 +9,15 @@ A WebSocket server is the canonical Functions workload: a long-running handler h
 ```typescript
 import { upgradeWebSocket } from "@neon/functions";
 
-export default {
-  async fetch(req: Request): Promise<Response> {
-    if (req.headers.get("upgrade")?.toLowerCase() !== "websocket") {
-      return new Response("expected a websocket upgrade", { status: 426 });
-    }
+export default function handler(req: Request): Response {
+  if (req.headers.get("upgrade")?.toLowerCase() !== "websocket") {
+    return new Response("expected a websocket upgrade", { status: 426 });
+  }
 
-    const { socket, response } = upgradeWebSocket(req);
-    socket.addEventListener("message", (event) => socket.send(event.data));
-    return response;
-  },
-};
+  const { socket, response } = upgradeWebSocket(req);
+  socket.addEventListener("message", (event) => socket.send(event.data));
+  return response;
+}
 ```
 
 `socket` is a standard [`WebSocket`](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket), so `addEventListener` and the `onopen`/`onmessage`/`onclose`/`onerror` properties both work. It is still `CONNECTING` when you get it — the runtime writes the `101` only once your handler returns `response`, and the socket opens then.
@@ -38,26 +36,24 @@ import { upgradeWebSocket } from "@neon/functions";
 
 const clients = new Set<WebSocket>();
 
-export default {
-  async fetch(request: Request): Promise<Response> {
-    if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") {
-      return new Response("WebSocket endpoint — connect with ?token=<jwt>");
-    }
+export default async function handler(request: Request): Promise<Response> {
+  if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") {
+    return new Response("WebSocket endpoint — connect with ?token=<jwt>");
+  }
 
-    const url = new URL(request.url);
-    const identity = await verifyToken(url.searchParams.get("token"));
-    if (!identity) return new Response("unauthorized", { status: 401 });
+  const url = new URL(request.url);
+  const identity = await verifyToken(url.searchParams.get("token"));
+  if (!identity) return new Response("unauthorized", { status: 401 });
 
-    const { socket, response } = upgradeWebSocket(request);
-    clients.add(socket);
-    socket.addEventListener("close", () => clients.delete(socket));
-    socket.addEventListener("message", (event) => {
-      if (typeof event.data !== "string") return;
-      persist(identity.id, event.data); // fan out to every isolate — see below
-    });
-    return response;
-  },
-};
+  const { socket, response } = upgradeWebSocket(request);
+  clients.add(socket);
+  socket.addEventListener("close", () => clients.delete(socket));
+  socket.addEventListener("message", (event) => {
+    if (typeof event.data !== "string") return;
+    persist(identity.id, event.data); // fan out to every isolate — see below
+  });
+  return response;
+}
 ```
 
 **Subprotocols.** Pass `{ protocol }` to select one the client offered; it is echoed in `Sec-WebSocket-Protocol` and exposed as `socket.protocol`. Selecting one the client did not offer throws a `TypeError`. Omit it and no protocol is negotiated. No extensions are negotiated either — `socket.extensions` is always `""` and `permessage-deflate` is not available.
@@ -128,7 +124,7 @@ The client skips these when handling messages. There is no protocol-level shortc
 
 Under load the runtime runs **several isolates in parallel, each with its own copy of module state** — so each isolate has its own `clients` set. Broadcasting only to that local set means a client on isolate A never sees an event produced on isolate B, and the feed silently fractures. It's easy to miss: `neon dev` runs a single process (one isolate), so in-process broadcast always _looks_ fine locally but breaks in production, where concurrent connections spread across many isolates.
 
-If the data is database rows (live dashboards, feeds, chat over stored messages), use Neon Realtime (the `neon-realtime` skill) instead of hand-rolling fan-out. Using Realtime does not prevent your database from scaling to zero. The strategies below are for push that doesn't come from database rows (presence, typing, LLM streams), and the fallback where Realtime isn't available, such as on Claimable projects until they're claimed.
+If the data is database rows (live dashboards, feeds, chat over stored messages), use Neon Realtime (the `neon-realtime` skill) instead of hand-rolling fan-out. Using Realtime does not prevent your database from scaling to zero. The strategies below are for push that doesn't come from database rows (presence, typing, LLM streams), and the fallback where Realtime isn't available, such as outside its [supported regions](https://neon.com/docs/realtime/overview.md#which-regions-is-it-enabled-in).
 
 Module state doesn't survive eviction anyway, so **Postgres is the shared source of truth**. Pick a fan-out strategy. In every snippet below, `pool` is a pooled `pg` client and `clients` is this isolate's `Set` of live connections.
 

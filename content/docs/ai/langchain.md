@@ -11,7 +11,7 @@ summary: >-
   completions via `createRetrievalChain`, and links to Next.js starter apps for
   chatbot, RAG, semantic search, and PDF chat.
 enableTableOfContents: true
-updatedOn: '2026-12-02T17:31:05.897Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 LangChain is a popular framework for working with AI, Vectors, and embeddings. LangChain supports using Neon as a vector store, using the `pgvector` extension.
@@ -113,7 +113,7 @@ const prompt = ChatPromptTemplate.fromMessages([
 
 export async function POST(request: Request) {
   const llm = new ChatOpenAI({
-    model: 'gpt-5-mini',
+    model: 'gpt-5-4-mini',
     apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
     configuration: {
       baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,

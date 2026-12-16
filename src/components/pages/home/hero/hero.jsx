@@ -1,11 +1,11 @@
 import BuildYourBackend from 'components/pages/home/build-your-backend';
-import Button from 'components/shared/button';
 import Container from 'components/shared/container';
 import Link from 'components/shared/link';
 import Logos from 'components/shared/logos';
 import SectionLabel from 'components/shared/section-label';
-import LINKS from 'constants/links';
 import lakebaseUnderline from 'images/pages/home/hero/lakebase-underline.svg';
+
+import CopyPromptPill from './copy-prompt-pill';
 
 const logos = [
   'replit',
@@ -51,14 +51,7 @@ const Hero = () => (
         Postgres.
       </h1>
 
-      <div className="mt-8 flex gap-x-5 lg:mt-7 lg:gap-x-4">
-        <Button data-test="home-signup" theme="white-filled" size="new" to={LINKS.signup}>
-          Get started
-        </Button>
-        <Button data-test="home-docs" theme="outlined" size="new" to={LINKS.docsHome}>
-          Read the docs
-        </Button>
-      </div>
+      <CopyPromptPill className="mt-8 lg:mt-7" />
 
       <div className="mt-28 3xl:mt-20 md:mt-15" id="build-your-backend">
         <BuildYourBackend />
