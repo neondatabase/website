@@ -6,20 +6,40 @@ import { useState } from 'react';
 import Link from 'components/shared/link';
 import { cn } from 'utils/cn';
 
+import ServiceIcon from '../registry/service-icon';
+
 const COLLAPSED_FEATURE_COUNT = 4;
 
-const FeatureLink = ({ feature, className }) =>
-  feature.href ? (
-    <Link className={cn('transition-colors duration-200', className)} to={feature.href}>
+const FeatureLink = ({ feature, className, withIcon = false }) => {
+  const content = (
+    <>
+      {withIcon && (
+        // 20px slot, the same as the Built by logo, so names in both rows start at the same x.
+        <span className="flex size-5 shrink-0 items-center justify-center">
+          <ServiceIcon id={feature.id} className="size-4" />
+        </span>
+      )}
       {feature.label}
-    </Link>
-  ) : (
-    <span className={className}>{feature.label}</span>
+    </>
   );
 
+  return feature.href ? (
+    <Link className={cn('transition-colors duration-200', className)} to={feature.href}>
+      {content}
+    </Link>
+  ) : (
+    <span className={className}>{content}</span>
+  );
+};
+
 FeatureLink.propTypes = {
-  feature: PropTypes.shape({ label: PropTypes.string, href: PropTypes.string }).isRequired,
+  feature: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    label: PropTypes.string.isRequired,
+    href: PropTypes.string,
+  }).isRequired,
   className: PropTypes.string,
+  withIcon: PropTypes.bool,
 };
 
 const BuiltWithList = ({ features }) => {
@@ -32,26 +52,23 @@ const BuiltWithList = ({ features }) => {
         {features.map((feature, index) => (
           <li
             key={feature.id}
-            className={cn(
-              'group/feature',
-              !isExpanded && index >= COLLAPSED_FEATURE_COUNT && 'hidden'
-            )}
+            className={cn(!isExpanded && index >= COLLAPSED_FEATURE_COUNT && 'hidden')}
           >
             <FeatureLink
               feature={feature}
-              className="text-white group-has-[ul_a:focus-visible]/feature:text-green-45 group-has-[ul_a:hover]/feature:text-green-45 hover:text-green-45"
+              className="inline-flex items-start gap-2.5 text-gray-new-80 hover:text-white"
+              withIcon
             />
             {feature.types.length > 0 && (
-              <ul className="mt-1.5 ml-1 flex flex-col" aria-label={`${feature.label} types`}>
+              // The tree line runs down from the centre of the 20px icon slot (left 9.5px), and the
+              // text starts at 30px (slot + 10px gap), in line with the feature names above.
+              <ul className="mt-0.5 flex flex-col" aria-label={`${feature.label} types`}>
                 {feature.types.map((type) => (
                   <li
                     key={type.id}
-                    className="relative py-1 pl-4 before:absolute before:top-0 before:left-0 before:h-full before:w-px before:bg-gray-new-30 after:absolute after:top-1/2 after:left-0 after:h-px after:w-2.5 after:bg-gray-new-30 last:before:h-1/2"
+                    className="relative py-1.5 pl-[30px] before:absolute before:top-0 before:left-[9.5px] before:h-full before:w-px before:bg-gray-new-30 after:absolute after:top-1/2 after:left-[9.5px] after:h-px after:w-3.5 after:bg-gray-new-30 last:before:h-1/2"
                   >
-                    <FeatureLink
-                      feature={type}
-                      className="text-sm text-gray-new-60 hover:text-white"
-                    />
+                    <FeatureLink feature={type} className="text-gray-new-80 hover:text-white" />
                   </li>
                 ))}
               </ul>
