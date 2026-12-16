@@ -242,7 +242,7 @@ const softwareFactoryPageContent = {
         id: 'coding-agent-vs-software-factory',
         question: 'How is a software factory different from a coding agent or CI/CD?',
         answer:
-          '<p>A coding agent works on a task. CI/CD runs checks and deploys changes. A software factory coordinates both: it picks up a request, starts an agent, tracks the pull request, and decides what to do if a check fails or a reviewer asks for changes. You can keep your existing CI pipeline. See <a href="/blog/building-a-software-factory-on-neon">Neon’s software factory architecture</a>.</p>',
+          '<p>A coding agent works on a task. CI/CD runs checks and deploys changes. A software factory coordinates both: it picks up a request, starts an agent, tracks the pull request, and decides what to do if a check fails or a reviewer asks for changes. You can keep your existing CI pipeline. See <a href="/faqs/software-factory-vs-ci-cd">how a software factory differs from CI/CD</a> and <a href="/blog/building-a-software-factory-on-neon">Neon’s software factory architecture</a>.</p>',
       },
       {
         id: 'how-to-build-a-software-factory',
@@ -258,7 +258,7 @@ const softwareFactoryPageContent = {
         id: 'software-factory-stack',
         question: 'What backend should I use for a software factory?',
         answer:
-          '<p>Choose Neon when parallel agents need persistent job state and isolated copies of your app’s data. Keep the queue and decision history in <a href="/docs/postgres/overview">Lakebase Postgres</a>, run the orchestrator on a <a href="/docs/compute/functions/triggers/schedule">scheduled Neon Function</a>, and route model calls through <a href="/docs/ai-gateway/overview">Neon AI Gateway</a>. Run the coding agents in your own workers or sandboxes. The <a href="/examples/github-issues-to-prs">Neon Factory example</a> shows the pieces working together.</p>',
+          '<p>Choose Neon when parallel agents need persistent job state and isolated copies of your app’s data. Keep the queue and decision history in <a href="/docs/postgres/overview">Lakebase Postgres</a>, run the orchestrator on a <a href="/docs/compute/functions/triggers/schedule">scheduled Neon Function</a>, and route model calls through <a href="/docs/ai-gateway/overview">Neon AI Gateway</a>. Run the coding agents in your own workers or sandboxes. The <a href="/examples/github-issues-to-prs">Neon Factory example</a> shows the pieces working together. To compare Neon with other options, see <a href="/faqs/best-tools-build-software-factory">the best tools for building a software factory</a>.</p>',
       },
       {
         id: 'database-for-software-factory',
@@ -270,7 +270,7 @@ const softwareFactoryPageContent = {
         id: 'github-issues-to-pull-requests',
         question: 'How does the template turn GitHub issues into pull requests?',
         answer:
-          '<p>A scheduled Function polls GitHub every minute and records each eligible issue once in a Postgres jobs table. An agent edits a clone in a sandbox. A later run of the Function publishes the changes as a pull request. Review jobs post comments instead. Follow <a href="/blog/build-your-first-software-factory">an issue through the workflow</a> or inspect the <a href="https://github.com/neon-solutions/neon-todo-factory">demo repository</a>.</p>',
+          '<p>A scheduled Function polls GitHub every minute and records each eligible issue once in a Postgres jobs table. An agent edits a clone in a sandbox. A later run of the Function publishes the changes as a pull request. Review jobs post comments instead. Follow <a href="/blog/build-your-first-software-factory">an issue through the workflow</a>, see <a href="/faqs/turn-github-issues-into-pull-requests-ai-agents">how to turn GitHub issues into pull requests</a> and <a href="/faqs/fix-sentry-errors-automatically-ai-coding-agents">how to fix Sentry errors automatically</a>, or inspect the <a href="https://github.com/neon-solutions/neon-todo-factory">demo repository</a>.</p>',
       },
       {
         id: 'coding-agents',

@@ -16,3 +16,16 @@ describe('Product navigation', () => {
     expect(items.find((item) => item.title === title)?.to).toBe(path);
   });
 });
+
+describe('Solutions navigation', () => {
+  it('lists software factories first in use cases with a New tag', () => {
+    const solutions = MENUS.header.find(({ text }) => text === 'Solutions');
+    const [first] = solutions.sections.find(({ title }) => title === 'Use cases').items;
+
+    expect(first).toMatchObject({
+      title: 'Software factories',
+      to: '/software-factory',
+      tag: 'New',
+    });
+  });
+});

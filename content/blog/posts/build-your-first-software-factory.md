@@ -28,6 +28,10 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
+<Admonition type="tip" title="More on software factories">
+This post walks through the template. For the starter prompt, more factories Neon teams run, and answers to common questions, see [How to build a software factory](/software-factory).
+</Admonition>
+
 Until recently, I worked on the Neon MCP server, CLI and SDKs by chatting with a coding agent. Now I chat with agents to build the Neon Developer Experience (DX) factory and the factory takes care of the boring stuff for me, like triaging errors and categorizing GitHub issues.
 
 Factories are apps themselves and need their own runtime, so we released a [software factory template](https://neon.com/functions/templates/software-factory) for [Neon Functions](https://neon.com/docs/compute/functions/overview). `neon functions new software-factory` scaffolds one Neon Function that fixes Sentry errors, implements GitHub issues and reviews pull requests on your repository.
