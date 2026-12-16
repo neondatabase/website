@@ -6,7 +6,7 @@ summary: >-
   Each credential maps to an S3 Access Key ID and Secret Access Key. Credentials
   are scoped to a branch and valid for that branch and all its descendants.
 enableTableOfContents: true
-updatedOn: '2026-12-09T09:41:59.410Z'
+updatedOn: '2026-12-16T08:25:39.464Z'
 ---
 
 Neon Object Storage uses the same scoped-credential system as [AI Gateway](/docs/ai-gateway/authentication): one credential API mints branch-scoped tokens that differ by scope (Object Storage uses `storage:read` and `storage:write`). You create a scoped credential via the Neon API, and it maps directly to the S3 Access Key ID and Secret Access Key your SDK expects. No AWS account or IAM configuration required.
@@ -234,11 +234,11 @@ To rotate a credential in place, run `neon credentials rotate <token_id>` or use
 
 ## Common errors
 
-| Error                       | Cause                                    | Fix                                                                                                                           |
-| --------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `403 InvalidAccessKeyId`    | `token_id` is wrong, revoked, or expired | Check `AWS_ACCESS_KEY_ID` is set correctly. If you rotated the credential, update the value. If it expired, create a new one. |
-| `403 SignatureDoesNotMatch` | Wrong secret access key                  | Check `AWS_SECRET_ACCESS_KEY` is the value from credential creation. If lost, [show it again](#listing-credentials).          |
-| `403 AccessDenied`          | Credential lacks the required scope      | Recreate with `storage:read` for downloads and listing, `storage:write` for uploads and deletes, or both                      |
-| `403 AccessDenied`          | Branch not in credential lineage         | Use a credential created on this branch or an ancestor                                                                        |
+| Error                       | Cause                                    | Fix                                                                                                                                                                           |
+| --------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `403 InvalidAccessKeyId`    | `token_id` is wrong, revoked, or expired | Check `AWS_ACCESS_KEY_ID` is set correctly. Rotating keeps the same ID, but if you replaced the credential with a new one, update the value. If it expired, create a new one. |
+| `403 SignatureDoesNotMatch` | Wrong secret access key                  | Check `AWS_SECRET_ACCESS_KEY` is the value from credential creation. If lost, [show it again](#listing-credentials).                                                          |
+| `403 AccessDenied`          | Credential lacks the required scope      | Recreate with `storage:read` for downloads and listing, `storage:write` for uploads and deletes, or both                                                                      |
+| `403 AccessDenied`          | Branch not in credential lineage         | Use a credential created on this branch or an ancestor                                                                                                                        |
 
 <NeedHelp/>
