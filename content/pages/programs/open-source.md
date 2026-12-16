@@ -22,7 +22,7 @@ Every open source project is welcome to apply: projects that run on Neon, like c
 
 **What approved projects get:**
 
-- **A GitHub Sponsors payment** to support maintenance, one-time or monthly for the six-month term
+- **A GitHub Sponsors payment**, one-time or monthly for the six-month term
 - **Neon platform credits and an extended Free plan** on your Neon organization, for the project or anything else you build
 - **AI Gateway credits** to run agents through the Neon AI Gateway
 - **An invite to the program's private channel** in the Neon Discord, and Neon merch if you'd like some
