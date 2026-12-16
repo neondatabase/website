@@ -7,7 +7,7 @@ summary: >-
   uv project for the runtime and deploys it next to your Postgres data.
 enableTableOfContents: true
 isDraft: true
-updatedOn: '2026-12-15T23:57:04.191Z'
+updatedOn: '2026-12-16T13:55:32.309Z'
 ---
 
 A Python function is an [ASGI](https://asgi.readthedocs.io) app in a [uv](https://docs.astral.sh/uv/) project. It runs on Python 3.14 on the same platform as Node.js functions, at the same branch-specific URLs, with `DATABASE_URL` and the other [Neon variables](/docs/compute/functions/environment-variables) injected, and you can invoke it on a schedule with [Function Triggers](/docs/compute/functions/triggers/overview).
@@ -32,6 +32,25 @@ The runtime runs any ASGI 3 app. When you add a function, the CLI recognizes Fas
 
 - **Django:** use the ASGI handler from `asgi.py`, not `wsgi.py`. The CLI proposes `python manage.py collectstatic --noinput` as the build command, which needs `STATIC_ROOT` set in your settings. The command collects the files into the bundle; serving them is up to your app.
 - **Flask:** Flask is a WSGI framework, so wrap the app with [a2wsgi](https://pypi.org/project/a2wsgi/). See [Run a Flask app](#run-a-flask-app).
+
+## Start from a template
+
+The `python` [function template](/docs/compute/functions/templates) is a minimal FastAPI app. From a directory [linked to a Neon project](/docs/cli/link), create and deploy it:
+
+```bash
+neon functions new python
+neon deploy
+```
+
+The CLI copies the app into `functions/python/`, locks its dependencies with its own uv, and declares it in `neon.ts` with `runtime: "python314"`. It asks before locking. Pass `--yes` to lock without asking, or `--no-install` to skip locking and run `uv lock` yourself.
+
+The app has one catch-all route that answers every path and method:
+
+```json
+{ "message": "Hello from Neon Functions!", "method": "GET" }
+```
+
+Replace that route in `functions/python/main.py` with your own. A route you add after it never matches, because the catch-all matches first.
 
 ## Add a Python function
 
