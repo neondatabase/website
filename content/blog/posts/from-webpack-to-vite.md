@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/from-webpack-to-vite/cover.jpg
-  alt: null
+  alt: 'Silver suitcase with the Neon logo next to a treasure map marked with the Vite logo'
 isFeatured: false
 seo:
   title: What We Learned Migrating From Webpack to Vite - Neon
@@ -33,13 +33,13 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/from-webpack-to-vite/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/from-webpack-to-vite/neon-vite-1-1024x576-e1ea80ac.jpg)
+![Silver suitcase with the Neon logo next to a treasure map marked with the Vite logo](https://cdn.neonapi.io/public/images/pages/blog/from-webpack-to-vite/neon-vite-1-1024x576-e1ea80ac.jpg)
 
 <Admonition type="info" title="About Neon">
 Neon is a serverless Postgres platform that helps teams ship faster via instant provisioning, autoscaling, and database branching. We have a generous Free Plan - sign up [here](https://console.neon.tech/signup).
 </Admonition>
 
-The [Neon](https://neon.tech/) Console is a Single Page Application (SPA), or rather, a collection of SPAs. Static assets like JavaScript and CSS are served through CloudFront, while the HTML is dynamically rendered by our Go backend.
+The [Neon](https://neon.com/) Console is a Single Page Application (SPA), or rather, a collection of SPAs. Static assets like JavaScript and CSS are served through CloudFront, while the HTML is dynamically rendered by our Go backend.
 
 In this post, we’ll dive into our journey of migrating from [webpack](https://webpack.js.org) to [Vite](https://vite.dev), the challenges we faced, and what we gained along the way.
 
@@ -86,7 +86,7 @@ Here’s how it works locally:
 5. Developers interact with an HMR-enabled app.
 6. End-to-end (E2E) tests bypass the proxy entirely, allowing us to test production bundles without being slowed down by Vite.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/from-webpack-to-vite/screenshot-2024-11-19-at-120139percente2percent80percentafpm-1024x328-74c9aaa3.png)
+![Diagram: browser hits nginx in a Docker network, which routes to the backend via a custom Vite proxy, while E2E tests bypass it](https://cdn.neonapi.io/public/images/pages/blog/from-webpack-to-vite/screenshot-2024-11-19-at-120139percente2percent80percentafpm-1024x328-74c9aaa3.png)
 
 Excluding comments, our custom proxy is only 150 lines of code and uses the `http-proxy` dependency—the same one Vite uses internally.
 

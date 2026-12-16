@@ -370,6 +370,11 @@ const CUSTOM_MARKDOWN_PATHS = {
   // /auth.md is the existing Claimable Neon protocol, distinct from the /auth product page.
   'auth.md': '/auth.md',
   pricing: '/pricing.md', // Hand-written, served from public/pricing.md (no CONTENT_ROUTES entry)
+  // Hand-written design system (public/design.md). /brand is the human brand page;
+  // agents asking for it, or for the DESIGN.md convention, get the same file.
+  brand: '/design.md',
+  'DESIGN.md': '/design.md',
+  '.well-known/design.md': '/design.md',
   // /feedback.md aliases the Send feedback docs page (the agent feedback discovery URL).
   // Two places enforce this alias — keep in sync:
   //   1. Here (getMarkdownPath — agent requests, and keeps /feedback.md out of the markdown 404)
@@ -417,6 +422,15 @@ export function getFunctionTemplatesMarkdownPath(normalizedPath) {
   return match[1] ? `/md/functions/templates/${match[1]}` : '/md/functions/templates';
 }
 
+// /examples and /examples/<slug> render content/data/examples.yaml; their markdown
+// is generated into public/md/examples/ at build time.
+const EXAMPLES_PATH = /^examples\/([a-z0-9][a-z0-9-]*)$/;
+
+export function getExamplesMarkdownPath(normalizedPath) {
+  const match = normalizedPath.match(EXAMPLES_PATH);
+  return match ? `/md/examples/${match[1]}.md` : null;
+}
+
 // Convert URL path to markdown file path
 // Example: /docs/get-started -> /md/docs/get-started.md (maps to public/md/)
 export function getMarkdownPath(pathname) {
@@ -445,6 +459,9 @@ export function getMarkdownPath(pathname) {
 
   const functionTemplatesPath = getFunctionTemplatesMarkdownPath(normalized);
   if (functionTemplatesPath) return functionTemplatesPath;
+
+  const examplesPath = getExamplesMarkdownPath(normalized);
+  if (examplesPath) return examplesPath;
 
   const matchedRoute = Object.keys(CONTENT_ROUTES).find(
     (route) => normalized === route || path.startsWith(`${route}/`)

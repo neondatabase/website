@@ -6,7 +6,7 @@ summary: >-
   directory to a Neon project, including interactive and non-interactive
   workflows for CI, scripts, and AI agents.
 enableTableOfContents: true
-updatedOn: '2026-10-09T12:00:08.310Z'
+updatedOn: '2026-12-10T00:54:52.853Z'
 redirectFrom:
   - /docs/reference/cli-link
 ---
@@ -31,7 +31,7 @@ For most workflows, use `neon link` instead of manually running `neon set-contex
 
 <CliOptions command="link" />
 
-By default, linking pulls the linked branch's environment variables (such as `DATABASE_URL`) into `.env.local` (or `.env` if present). Use `--no-env-pull` to skip this step, for example when you inject environment variables at runtime instead.
+By default, linking pulls the linked branch's environment variables (such as `DATABASE_URL`) into the project's `.env` or `.env.local`, the same file [`neon env pull`](/docs/cli/env) picks. Use `--no-env-pull` to skip this step, for example when you inject environment variables at runtime instead.
 
 After an interactive link, `link` also prompts you to create a [`neon.ts` config](/docs/cli/config) when the directory doesn't already have one, so you can manage the project's Neon setup as code. Accept the prompt to write `neon.ts`, or pass `--no-config` to skip it. This applies to interactive linking only; non-interactive runs never prompt.
 
@@ -80,6 +80,15 @@ Agents find the IDs with `neon orgs list --output json` and `neon projects list 
 
 `link` is a thin wrapper around [`set-context`](/docs/cli/set-context): both write to the same `.neon` file, so anything `link` can write, `set-context` can write too. `link` writes the file into the current working directory by default. If an existing `.neon` is found in any parent directory, that file is reused, so commands run from a subdirectory of a linked project still pick up the project's context. To pin the location explicitly, pass the global `--context-file <path>` option. See [Using a named context file](/docs/cli/set-context#using-a-named-context-file).
 
+To target a project without a `.neon` file, for example in a CI job or a script, set the `NEON_PROJECT_ID` environment variable. Commands that take `--project-id` resolve the project from the flag, then the closest `.neon`, then `NEON_PROJECT_ID`, so a linked directory keeps its project when the variable names another one. A blank value counts as unset, and an organization from `--org-id` or an org-only `.neon` skips the variable. `link`, `init`, `set-context`, `api-keys`, `profile`, and `mcp` don't read it.
+
+When the project in `NEON_PROJECT_ID` doesn't exist or your API key can't access it, the command fails and names the variable:
+
+```text
+ERROR: project not found
+The project ID <id> came from NEON_PROJECT_ID. Unset it, or pass --project-id.
+```
+
 Example `.neon` file:
 
 ```json
@@ -102,3 +111,4 @@ Organization-scoped API keys (those created at the organization level rather tha
 
 - If the API key is org-scoped and at least one project already exists in the org, the CLI auto-detects the `org_id` from the first project.
 - When the regions endpoint is not allowed, `link` falls back to a built-in static region list.
+- A project-scoped API key can't list the organization's projects. `link` uses the one project the key reaches, so you don't need to pass `--project-id`.

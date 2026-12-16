@@ -12,6 +12,7 @@ import {
   isBrowserBackgroundRequest,
   isBrowserNavigation,
   isNamedFetcherUserAgent,
+  getExamplesMarkdownPath,
   getFunctionTemplatesMarkdownPath,
   getMarkdownPath,
 } from './utils/ai-agent-detection';
@@ -82,7 +83,8 @@ function isContentRoute(pathname) {
   const normalized = path.endsWith('.md') ? path.slice(0, -3) : path;
   const isGeneratedPage =
     Object.hasOwn(GENERATED_PAGE_MARKDOWN_PATHS, normalized) ||
-    getFunctionTemplatesMarkdownPath(normalized) !== null;
+    getFunctionTemplatesMarkdownPath(normalized) !== null ||
+    getExamplesMarkdownPath(normalized) !== null;
   const isContentPage = Object.keys(CONTENT_ROUTES).some(
     (route) => normalized === route || path.startsWith(`${route}/`)
   );
@@ -238,16 +240,75 @@ function servedStaticMarkdown(analytics) {
   return response;
 }
 
-// Maps a skill-discovery alias to the real SKILL.md path a next.config rewrite
-// sends it to, or null if pathname isn't such an alias. These have no physical
-// file at the request path. Keep in sync with the skill-discovery rewrites in
-// next.config.js.
+// Maps a skill-discovery alias to the real file a next.config rewrite sends it
+// to, or null if pathname isn't such an alias. These have no physical file at
+// the request path. Covers SKILL.md and its `references/` files: SKILL.md links
+// references relatively, so an agent that loaded it from a .well-known URL
+// requests the references there too. Keep in sync with the skill-discovery
+// rewrites in next.config.js.
 function skillAliasTarget(pathname) {
   if (pathname === '/skill.md') return '/docs/ai/skills/neon-postgres/SKILL.md';
   const match = pathname.match(
-    /^\/(?:docs\/)?\.well-known\/(?:agent-skills|skills)\/([^/]+)\/SKILL\.md$/
+    /^\/(?:docs\/)?\.well-known\/(?:agent-skills|skills)\/([^/]+)\/(SKILL\.md|references\/[^/]+\.md)$/
   );
-  return match ? `/docs/ai/skills/${match[1]}/SKILL.md` : null;
+  return match ? `/docs/ai/skills/${match[1]}/${match[2]}` : null;
+}
+
+// OAuth and OpenID discovery URLs that MCP clients probe before connecting:
+// RFC 9728 protected-resource metadata (also in its path-suffixed form, like
+// /.well-known/oauth-protected-resource/docs/mcp), RFC 8414 authorization
+// server metadata, and OpenID configuration, at the root or under the docs MCP
+// server (/docs/mcp needs no auth). Only the Claimable Neon authorization
+// server metadata route exists under these paths; everything else would hit
+// the ~150 KB HTML 404 page, so answer with a small, cacheable JSON 404.
+const CLAIMABLE_OAUTH_DISCOVERY_PATH = '/.well-known/oauth-authorization-server/claimable';
+const OAUTH_DISCOVERY_PATH =
+  /^\/(?:docs\/mcp\/)?\.well-known\/(?:oauth-protected-resource|oauth-authorization-server|openid-configuration)(?:\/.*)?$/;
+
+function oauthDiscoveryNotFoundResponse(pathname) {
+  if (
+    pathname === CLAIMABLE_OAUTH_DISCOVERY_PATH ||
+    pathname === `${CLAIMABLE_OAUTH_DISCOVERY_PATH}/`
+  ) {
+    return null;
+  }
+  if (!OAUTH_DISCOVERY_PATH.test(pathname)) return null;
+
+  return NextResponse.json(
+    {
+      error: 'not_found',
+      error_description:
+        'No OAuth metadata at this path. The docs MCP server at /docs/mcp is public.',
+    },
+    { status: 404, headers: { 'Cache-Control': 'public, max-age=3600' } }
+  );
+}
+
+// Content paths with stray punctuation at the end, from links pasted out of
+// Markdown or chat output that swallowed a quote, bracket, or backtick:
+// /docs/introduction/regions), /docs/data-types/json', /docs/introduction/regions%60.
+// 308 to the path without it. Limited to content routes, where no real path
+// ends in these characters.
+const CONTENT_PATH_PREFIX = /^\/(?:docs|postgresql|guides|branching|programs|use-cases|faqs)\//;
+const TRAILING_PUNCTUATION = /[)\]}'"`.,;:!*>]+$/;
+
+function trailingPunctuationRedirectResponse(req, pathname) {
+  if (!CONTENT_PATH_PREFIX.test(pathname)) return null;
+
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+  if (!TRAILING_PUNCTUATION.test(decoded)) return null;
+
+  const cleaned = decoded.replace(TRAILING_PUNCTUATION, '').replace(/\/+$/, '');
+  if (!CONTENT_PATH_PREFIX.test(`${cleaned}/`) || cleaned === decoded) return null;
+
+  const url = new URL(req.url);
+  url.pathname = cleaned;
+  return NextResponse.redirect(url, 308);
 }
 
 function staticMarkdownResponse(pathname, analytics) {
@@ -410,6 +471,14 @@ async function handleProxy(req, analytics) {
     const skillRedirect = skillReferenceRedirectResponse(req, pathname);
     if (skillRedirect) return skillRedirect;
 
+    // MCP clients' OAuth discovery probes → small JSON 404 instead of the HTML page.
+    const oauthNotFound = oauthDiscoveryNotFoundResponse(pathname);
+    if (oauthNotFound) return oauthNotFound;
+
+    // /docs/foo) or /docs/foo' from a pasted link → 308 to /docs/foo.
+    const punctuationRedirect = trailingPunctuationRedirectResponse(req, pathname);
+    if (punctuationRedirect) return punctuationRedirect;
+
     // Missing `.md` with no generated /md sibling → markdown 404 (real static
     // files pass through). Covers skills, .well-known, and arbitrary paths.
     const staticMd = staticMarkdownResponse(pathname, analytics);
@@ -562,12 +631,16 @@ export const config = {
     '/auth', // Agent-friendly Auth product page
     '/lakebase', // Agent-friendly Lakebase page
     '/case-studies', // Agent-friendly case studies index
+    '/examples', // Agent-friendly example apps index
+    '/examples/:slug', // Agent-friendly example app pages
     '/docs', // Bare docs root: serve llms.txt for agents; browsers fall through to the docs front page
     '/blog', // Bare blog root: serve blog/llms.txt for agents; browsers fall through normally
     '/blog/:slug.md', // Individual blog post markdown
     '/(docs|postgresql|guides|branching|programs|use-cases|faqs)/:path*', // All markdown routes
     '/:path(docs|postgresql|guides|branching|programs|use-cases).md', // Top-level .md index URLs
-    '/(.*\\.md)', // Any .md anywhere: staticMarkdownResponse serves the file or a markdown 404
+    // Any .md anywhere: staticMarkdownResponse serves the file or a markdown 404. The Function
+    // Registry route serves its own README.md files and 404s, so its fetches skip the proxy.
+    '/((?!functions/registry/).*\\.md)',
     // Agent discovery files, counted for agents and people alike.
     '/llms.txt',
     '/llms-full.txt',

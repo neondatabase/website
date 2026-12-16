@@ -5,11 +5,14 @@ const path = require('path');
 
 const yaml = require('js-yaml');
 
+const { EXAMPLE_SERVICES, exampleSeoTitle } = require('../src/constants/examples');
+
 const DATA_DIR = path.join(process.cwd(), 'content/data');
 
 const CASE_STUDIES_FILE = path.join(DATA_DIR, 'case-studies.yaml');
 const CASE_STUDY_CATEGORIES_FILE = path.join(DATA_DIR, 'case-study-categories.yaml');
 const USE_CASES_FILE = path.join(DATA_DIR, 'use-cases.yaml');
+const EXAMPLES_FILE = path.join(DATA_DIR, 'examples.yaml');
 
 function isPlainObject(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -223,6 +226,14 @@ function validateCaseStudies(caseStudies, categorySlugs, useCaseSlugs = new Set(
           item.caseStudiesPage.testimonialOrder
         );
 
+        if (item.caseStudiesPage.hideFromGrid !== undefined) {
+          expectBoolean(
+            errors,
+            `${base}.caseStudiesPage.hideFromGrid`,
+            item.caseStudiesPage.hideFromGrid
+          );
+        }
+
         if (item.caseStudiesPage.testimonialLogo !== undefined) {
           if (
             expectObject(
@@ -342,10 +353,107 @@ function validateUseCases(useCases, caseStudyIds) {
   return errors;
 }
 
+const EXAMPLE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const META_DESCRIPTION_MAX_LENGTH = 160;
+const SEO_TITLE_MAX_LENGTH = 60;
+
+function expectHttpsUrl(errors, location, value) {
+  if (!expectString(errors, location, value)) return;
+  if (!/^https:\/\/\S+$/.test(value)) pushError(errors, location, 'expected an https:// URL');
+}
+
+function validateExamples(examples) {
+  const errors = [];
+  const slugs = new Set();
+
+  if (!expectArray(errors, 'examples', examples)) return errors;
+
+  examples.forEach((item, index) => {
+    const base = `examples[${index}]`;
+    if (!expectObject(errors, base, item)) return;
+
+    if (expectString(errors, `${base}.slug`, item.slug)) {
+      if (!EXAMPLE_SLUG.test(item.slug)) {
+        pushError(errors, `${base}.slug`, 'expected lowercase words separated by hyphens');
+      }
+      if (slugs.has(item.slug)) pushError(errors, `${base}.slug`, `duplicate slug "${item.slug}"`);
+      slugs.add(item.slug);
+    }
+
+    ['name', 'title', 'tagline', 'about'].forEach((field) =>
+      expectString(errors, `${base}.${field}`, item[field])
+    );
+
+    if (item.seoTitle !== undefined) expectString(errors, `${base}.seoTitle`, item.seoTitle);
+    if (typeof item.title === 'string') {
+      const seoTitle = exampleSeoTitle(item);
+      if (seoTitle.length > SEO_TITLE_MAX_LENGTH) {
+        pushError(
+          errors,
+          item.seoTitle === undefined ? `${base}.title` : `${base}.seoTitle`,
+          `title tag "${seoTitle}" is ${seoTitle.length} characters, expected ${SEO_TITLE_MAX_LENGTH} or fewer (add or shorten seoTitle)`
+        );
+      }
+    }
+
+    if (expectString(errors, `${base}.description`, item.description)) {
+      if (item.description.length > META_DESCRIPTION_MAX_LENGTH) {
+        pushError(
+          errors,
+          `${base}.description`,
+          `${item.description.length} characters, expected ${META_DESCRIPTION_MAX_LENGTH} or fewer`
+        );
+      }
+    }
+
+    if (expectArray(errors, `${base}.howItWorks`, item.howItWorks)) {
+      item.howItWorks.forEach((line, i) => expectString(errors, `${base}.howItWorks[${i}]`, line));
+    }
+
+    if (expectArray(errors, `${base}.services`, item.services)) {
+      item.services.forEach((service, i) => {
+        if (!Object.hasOwn(EXAMPLE_SERVICES, service)) {
+          pushError(errors, `${base}.services[${i}]`, `unknown service "${service}"`);
+        }
+      });
+    }
+
+    if (item.liveUrl === undefined && item.repoUrl === undefined) {
+      pushError(errors, base, 'expected a liveUrl, a repoUrl, or both');
+    }
+    if (item.liveUrl !== undefined) expectHttpsUrl(errors, `${base}.liveUrl`, item.liveUrl);
+    if (item.repoUrl !== undefined) {
+      expectHttpsUrl(errors, `${base}.repoUrl`, item.repoUrl);
+      if (typeof item.repoUrl === 'string' && !item.repoUrl.startsWith('https://github.com/')) {
+        pushError(errors, `${base}.repoUrl`, 'expected a GitHub repository URL');
+      }
+    }
+
+    if (expectString(errors, `${base}.image`, item.image)) {
+      if (!fs.existsSync(path.join(process.cwd(), 'public', item.image))) {
+        pushError(errors, `${base}.image`, `file not found in public/: ${item.image}`);
+      }
+    }
+  });
+
+  examples.forEach((item, index) => {
+    if (item?.related === undefined) return;
+    if (!expectArray(errors, `examples[${index}].related`, item.related)) return;
+    item.related.forEach((slug, i) => {
+      if (!slugs.has(slug)) {
+        pushError(errors, `examples[${index}].related[${i}]`, `unknown example slug "${slug}"`);
+      }
+    });
+  });
+
+  return errors;
+}
+
 function validateContentData() {
   const categories = parseYamlFile(CASE_STUDY_CATEGORIES_FILE);
   const caseStudies = parseYamlFile(CASE_STUDIES_FILE);
   const useCases = parseYamlFile(USE_CASES_FILE);
+  const examples = parseYamlFile(EXAMPLES_FILE);
 
   const categoriesResult = validateCategories(categories);
   const useCaseSlugs = new Set(
@@ -358,7 +466,12 @@ function validateContentData() {
   );
   const useCasesErrors = validateUseCases(useCases, caseStudiesResult.caseStudyIds);
 
-  return [...categoriesResult.errors, ...caseStudiesResult.errors, ...useCasesErrors];
+  return [
+    ...categoriesResult.errors,
+    ...caseStudiesResult.errors,
+    ...useCasesErrors,
+    ...validateExamples(examples),
+  ];
 }
 
 function run() {
@@ -386,4 +499,5 @@ if (require.main === module) {
 module.exports = {
   toPlainText,
   validateContentData,
+  validateExamples,
 };

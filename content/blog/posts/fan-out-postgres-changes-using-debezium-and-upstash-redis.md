@@ -26,25 +26,19 @@ cover:
     Debezium, and Upstash Redis
 isFeatured: false
 seo:
-  title: >-
-    Fan-out from Postgres with Change Data Capture using Debezium and Upstash
-    Redis - Neon
-  description: >-
-    Learn how to implement Change Data Capture with Neon's serverless Postgres,
-    Debezium, and Upstash Redis
+  title: Postgres CDC Fan-out with Debezium and Upstash Redis
+  description: 'Stream Postgres changes from Neon to Upstash Redis streams with Debezium and logical replication to avoid dual writes, then consume them in Node.js.'
   keywords: []
   noindex: false
   ogTitle: >-
     Fan-out from Postgres with Change Data Capture using Debezium and Upstash
     Redis - Neon
-  ogDescription: >-
-    Learn how to implement Change Data Capture with Neon's serverless Postgres,
-    Debezium, and Upstash Redis
+  ogDescription: 'Stream Postgres changes from Neon to Upstash Redis streams with Debezium and logical replication to avoid dual writes, then consume them in Node.js.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/neon-fan-out-1-1024x576-6c53fc66.jpg)
+![Metal cooling fan with the Neon logo at its center, beside the Upstash and Debezium logos](https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/neon-fan-out-1-1024x576-6c53fc66.jpg)
 
 Neon now has beta support for Postgres Logical Replication. This enables teams to use [Change Data Capture (CDC)](https://en.wikipedia.org/wiki/Change_data_capture) to observe database changes – such as INSERT and UPDATE operations – and stream these changes to downstream systems.
 
@@ -97,7 +91,7 @@ Debezium tracks its progress through the WAL by storing its current WAL offset. 
 
 ## Get Started with Neon and Logical Replication
 
-To start using Debezium with Neon’s serverless Postgres, [sign up for Neon](https://neon.com/docs/get-started-with-neon/signing-up) and create a project.
+To start using Debezium with Neon’s serverless Postgres, [sign up for Neon](https://neon.com/docs/get-started/signing-up) and create a project.
 
 ![Neon's create project UI.](https://cdn.neonapi.io/public/images/pages/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis/createfirstproject-1024x576-e8c8eccb.jpeg)
 

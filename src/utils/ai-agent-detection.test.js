@@ -182,8 +182,16 @@ describe('getMarkdownPath', () => {
       ['/lakebase.md', '/md/lakebase.md'],
       ['/case-studies', '/md/case-studies.md'],
       ['/case-studies.md', '/md/case-studies.md'],
+      ['/examples', '/md/examples.md'],
+      ['/examples.md', '/md/examples.md'],
+      ['/examples/realtime-chat', '/md/examples/realtime-chat.md'],
+      ['/examples/realtime-chat.md', '/md/examples/realtime-chat.md'],
     ])('should resolve generated page %s to %s', (pagePath, markdownPath) => {
       expect(getMarkdownPath(pagePath)).toBe(markdownPath);
+    });
+
+    it('should not resolve example sub-routes such as the OG image', () => {
+      expect(getMarkdownPath('/examples/realtime-chat/og')).toBeNull();
     });
 
     it('should alias /feedback.md to the Send feedback docs page mirror', () => {
@@ -329,6 +337,15 @@ describe('getMarkdownPath', () => {
       const result = getMarkdownPath('/pricing');
       expect(result).toBe('/pricing.md');
     });
+  });
+
+  describe('Design system', () => {
+    it.each(['/brand', '/brand.md', '/DESIGN.md', '/.well-known/design.md'])(
+      'should resolve %s to /design.md',
+      (path) => {
+        expect(getMarkdownPath(path)).toBe('/design.md');
+      }
+    );
   });
 
   describe('Homepage', () => {

@@ -5,11 +5,11 @@ summary: >-
   Managed Better Auth email verification confirms that users own the email address
   they register with, using either a numeric OTP code (works with shared or
   custom email providers) or a click-through verification link (requires a
-  custom email provider). Both methods expire after 15 minutes and can be
-  resent; verification can be configured as required or optional in the Neon
+  custom email provider). Codes expire after 5 minutes and links after 1 hour,
+  and both can be resent; verification can be configured as required or optional in the Neon
   Console, controlling whether unverified users can sign in.
 enableTableOfContents: true
-updatedOn: '2026-11-10T14:15:46.000Z'
+updatedOn: '2026-12-15T16:54:57.981Z'
 ---
 
 Email verification ensures users own the email addresses they register with. The application name shown in these emails is configurable per branch. See [Application name](/docs/auth/production-checklist#application-name).
@@ -407,7 +407,7 @@ export default function App() {
 
 ## Resending verification emails
 
-Both verification links and verification codes expire after **15 minutes**. Allow users to request a new one:
+Verification codes expire after **5 minutes**, and verification links expire after **1 hour**. Allow users to request a new one:
 
 ```jsx {3-6} filename="src/App.jsx"
 const handleResend = async () => {

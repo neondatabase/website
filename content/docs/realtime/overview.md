@@ -4,6 +4,7 @@ subtitle: "Live queries that update your app's UI the moment your data changes."
 summary: >-
   Neon's Realtime makes any SQL query live. Subscribe in realtime to your Lakebase Postgres database. Develop apps and agents with end-to-end reactivity using type-safe live queries and optimistic mutations.
 enableTableOfContents: true
+tag: beta
 titleWidth: '530'
 redirectFrom:
   - /docs/realtime
@@ -12,7 +13,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-14T09:28:10.239Z'
 ---
 
 <div className="mb-6">
@@ -45,7 +46,7 @@ neon realtime enable
 
 <Admonition type="important" title="Before you enable Realtime">
 - Your project must be in a [supported region](#which-regions-is-it-enabled-in).
-- Your project must run Postgres 18. Realtime isn't available on other Postgres versions yet, including Postgres 19.
+- Your project must run Postgres 18 or 19.
 - Enabling Realtime turns on [logical replication](/docs/guides/logical-replication-neon) for the whole project. This permanently changes `wal_level` to `logical` and restarts all computes in the project, on all branches, so active connections drop and reconnect. Disabling Realtime later doesn't turn logical replication off.
 </Admonition>
 
@@ -310,7 +311,7 @@ No. You enable it per project and branch. Child branches created from a Realtime
 
 Enable it on a branch with [`neon realtime enable`](/docs/cli/realtime#enable). Or, if you manage your project with `neon.ts`, declare it with `neon config add realtime` and apply it with `neon deploy`. You can also enable it in the Neon Console. See the [Quickstart](/docs/realtime/quickstart) for more details.
 
-Realtime isn't available on [Claimable projects](/docs/reference/claimable-neon) until they're claimed.
+Realtime is available on unclaimed [Claimable projects](/docs/reference/claimable-neon) created in a supported region. Claiming the project rotates its Realtime secret.
 
 </FaqItem>
 

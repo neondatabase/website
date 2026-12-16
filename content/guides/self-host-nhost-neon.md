@@ -4,7 +4,7 @@ subtitle: Run Nhost's GraphQL, Auth, and Storage services on Lakebase Postgres a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-29T00:00:00.000Z'
-updatedOn: '2026-12-02T00:01:24.534Z'
+updatedOn: '2026-12-14T09:28:10.239Z'
 ---
 
 [Nhost](https://github.com/nhost/nhost) is an open source backend built from three services: Hasura GraphQL Engine, Nhost Auth, and Nhost Storage. You can self-host it on Neon. Lakebase Postgres stores the data, Neon Object Storage stores the files, and a Neon branch copies both for each preview environment.
@@ -18,11 +18,11 @@ In this guide, you'll:
 
 When you're done, Nhost stores its users and file records in Lakebase Postgres, on a Neon branch:
 
-![Nhost Dashboard SQL Console joining auth.users and storage.files, with the Neon branch id in every row](/guides/images/self-host-nhost-neon/nhost-dashboard-sql-console.png)
+![Nhost Dashboard SQL Console joining auth.users and storage.files, with the Neon branch id in every row](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-sql-console.png)
 
 Nhost Storage keeps the file contents in Neon Object Storage:
 
-![Nhost Dashboard Storage page listing contacts.csv and hello.txt in the default bucket](/guides/images/self-host-nhost-neon/nhost-dashboard-storage.png)
+![Nhost Dashboard Storage page listing contacts.csv and hello.txt in the default bucket](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-storage.png)
 
 These screenshots come from the Nhost Dashboard, which you can add with [Manage self-hosted Nhost on Neon with the Nhost Dashboard](/guides/nhost-neon-dashboard).
 
@@ -41,7 +41,7 @@ Nhost Cloud can't connect to an outside database, so this guide [self-hosts](htt
 
 ## Create a project on Neon
 
-Create a project in a region that has Neon Functions and Realtime: AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), or Asia Pacific (Singapore). Realtime needs Postgres 18. If you belong to more than one organization, add `--org-id`:
+Create a project in a region that has Neon Functions and Realtime: AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), or Asia Pacific (Singapore). Realtime needs Postgres 18 or 19. If you belong to more than one organization, add `--org-id`:
 
 ```bash shouldWrap
 export PROJECT_ID=$(neon projects create --name nhost \
