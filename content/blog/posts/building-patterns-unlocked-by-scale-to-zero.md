@@ -22,11 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Building patterns unlocked by scale to zero - Neon
-  description: When idle databases stop wasting compute
+  description: 'How scale to zero in Lakebase Postgres makes per-PR branches, free plans, agent-built backends, and idle vector search cheap, plus autoscaling for prod.'
   keywords: []
   noindex: false
   ogTitle: Building patterns unlocked by scale to zero - Neon
-  ogDescription: When idle databases stop wasting compute
+  ogDescription: 'How scale to zero in Lakebase Postgres makes per-PR branches, free plans, agent-built backends, and idle vector search cheap, plus autoscaling for prod.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-patterns-unlocked-by-scale-to-zero/cover.jpg
 ---

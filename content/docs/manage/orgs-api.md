@@ -8,7 +8,7 @@ summary: >-
   projects, require a personal admin key and reject organization API keys. A
   permission matrix maps each endpoint to its supported key type.
 enableTableOfContents: true
-updatedOn: '2026-11-26T20:53:50.317Z'
+updatedOn: '2026-12-01T21:21:27.882Z'
 ---
 
 Learn how to manage Neon Organizations using the Neon API, including managing organization API keys, working with organization members, and handling member invitations.
@@ -278,7 +278,7 @@ Example response:
 
 ## Remove member
 
-You must use your personal API key and have admin-level permissions in the organization to use this endpoint. Organization API keys are not supported.
+You must use your personal API key. Removing another member requires admin-level permissions in the organization. Any member can remove their own membership, except in an organization managed by an identity provider. The only Admin can't be removed. Organization API keys are not supported.
 
 ```bash shouldWrap
 curl --request DELETE \

@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/cover.jpg
-  alt: null
+  alt: 'Database icon with a tooltip showing Max latency: 8 ms and Min latency: 5 ms on a blue background'
 isFeatured: false
 seo:
   title: How to Minimise the Impact of Database Latency - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/neon-latency-1-1024x576-96354cac.jpg)
+![Database icon with a latency tooltip reading Max latency: 8 ms and Min latency: 5 ms](https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/neon-latency-1-1024x576-96354cac.jpg)
 
 ## Introduction
 
@@ -47,19 +47,19 @@ Various factors come into play when accounting for an API endpoint’s overall r
 
 In this article, I’ll explore the impact that database latency has on response times since that has been a key topic of discussion with developers on Discord.
 
-We built [Neon’s Regional Latency Dashboard](https://neon.tech/demos/regional-latency) to establish a baseline latency expectation between popular hosting providers and Neon. Keep reading to learn more about it and how to minimize the effects of latency on your application by optimizing your code, queries, and database connection management.
+We built [Neon’s Regional Latency Dashboard](https://neon.com/demos/regional-latency) to establish a baseline latency expectation between popular hosting providers and Neon. Keep reading to learn more about it and how to minimize the effects of latency on your application by optimizing your code, queries, and database connection management.
 
 ## Measuring Latency to Neon’s Postgres
 
 Measuring database latency is an essential step in understanding the response times you can achieve from API endpoints that interact with your database. Performing this measurement might seem trivial, but there are a few variables to bear in mind:
 
-- Does your database receive consistent queries, thereby eliminating the impact of [Neon’s cold starts](https://neon.com/blog/cold-starts-just-got-hot)? Or have you disabled Neon’s [auto-suspend](https://neon.com/docs/introduction/auto-suspend)?
+- Does your database receive consistent queries, thereby eliminating the impact of [Neon’s cold starts](https://neon.com/blog/cold-starts-just-got-hot)? Or have you disabled Neon’s [auto-suspend](https://neon.com/docs/introduction/scale-to-zero)?
 - If you’re using a serverless deployment platform, are your functions receiving consistent traffic and [are warmed up](https://vercel.com/guides/how-can-i-improve-serverless-function-lambda-cold-start-performance-on-vercel) as a result?
 - Have you applied indexes and optimized your database queries?
 
 For most production applications, the answer to these questions is yes, so it doesn’t make sense to include those overheads in measurements. We simply want to determine how long it takes for a production backend application to receive a response to a database query with a submillisecond execution time.
 
-With this in mind, we built the [Regional Latency Dashboard](https://neon.tech/demos/regional-latency). It tracks latency numbers between various hosting providers and Neon regions. The recorded latencies are presented as a set of percentiles that you can use to gauge the best and worst-case latency scenarios between your backend hosting provider and Neon.
+With this in mind, we built the [Regional Latency Dashboard](https://neon.com/demos/regional-latency). It tracks latency numbers between various hosting providers and Neon regions. The recorded latencies are presented as a set of percentiles that you can use to gauge the best and worst-case latency scenarios between your backend hosting provider and Neon.
 
 ![A screenshot showing latencies for Railway and Vercel to Neon's North Virginia region.](https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/screenshot-2024-06-06-at-211256-1024x697-79266a8f.png)
 
@@ -67,7 +67,7 @@ The code is open-source and hosted in the [regional-latency repository on GitHub
 
 ## Why It’s Critical to Minimise Latency
 
-After looking at the numbers on our [Regional Latency Dashboard](https://neon.tech/demos/regional-latency), it’s clear that the closer your application is to your database, the better. Keeping your backend close to the database should provide API response times that are sufficiently snappy for well-optimized queries.
+After looking at the numbers on our [Regional Latency Dashboard](https://neon.com/demos/regional-latency), it’s clear that the closer your application is to your database, the better. Keeping your backend close to the database should provide API response times that are sufficiently snappy for well-optimized queries.
 
 However, you might run into trouble if you need to issue multiple queries in sequential order. For example, I recently helped a developer who was having an API response time issue due to the effects of round-trip latency when issuing multiple queries. Here’s a quote (edited for clarity) that describes their issue:
 
@@ -95,7 +95,7 @@ The greater the latency between your backend and database, the worse the compoun
 
 ![An illustration showing the potential impact of various stages of a HTTP request's lifecycle. Specifically, it demonstrates how an N+1 query can dramatically increase the overall response time.](https://cdn.neonapi.io/public/images/pages/blog/how-to-minimise-the-impact-of-database-latency/latency-2-1024x458-709f9f54.jpg)
 
-Using the numbers presented on the [Regional Latency Dashboard](https://neon.tech/demos/regional-latency), you can roughly estimate the best and worst-case scenarios for N+1 queries by multiplying against the P50 and P99 numbers, respectively.
+Using the numbers presented on the [Regional Latency Dashboard](https://neon.com/demos/regional-latency), you can roughly estimate the best and worst-case scenarios for N+1 queries by multiplying against the P50 and P99 numbers, respectively.
 
 ## Reducing the Impact of Latency
 

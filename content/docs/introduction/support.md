@@ -7,7 +7,7 @@ summary: >-
   options aligned with Databricks Support. Use this page to find which
   channels your plan includes and review the general support policy.
 enableTableOfContents: true
-updatedOn: '2026-11-27T09:55:26.458Z'
+updatedOn: '2026-12-15T20:14:28.485Z'
 ---
 
 This page covers Neon's support plans, channels, and policies. To share ideas or report a docs gap without opening a support request, see [Send feedback](/docs/introduction/feedback).
@@ -19,6 +19,8 @@ The help you can get depends on your plan:
 - **Free**: Ask questions on the [Neon Discord Server](#neon-discord-server) or use [Neon AI chat assistance](#neon-ai-chat-assistance).
 - **Launch**: Open [support tickets](#support-tickets) for billing questions.
 - **Scale**: Open support tickets for any Neon issue.
+
+On any plan, if you think you've found a bug in Neon, such as an unexpected error from Postgres, report it with [send feedback](/docs/introduction/feedback). Include the error message and what you ran, and leave out passwords, connection strings, and other secrets. Feedback reaches the Neon team, but it isn't a support channel. To get help with the problem, use the option for your plan above, such as **#support** on the [Neon Discord Server](#neon-discord-server).
 
 To open a support ticket, go to the [Neon Console](https://console.neon.tech) and select **Help** > **Get help** from the organization menu in the top right corner. See [Open the support center](#open-the-support-center).
 
@@ -137,6 +139,7 @@ Some Neon limits are soft limits that protect your organization from runaway usa
 | Projects per organization                        | [Projects](/docs/introduction/plans#projects)                                                   |
 | Unarchived branches per project                  | [Unarchiving a branch](/docs/guides/branch-archiving#unarchiving-a-branch)                      |
 | AI Gateway tokens per minute and daily spend     | [AI Gateway usage limits](/docs/ai-gateway/prepaid-credits#usage-limits)                        |
+| Managed Better Auth MAU per project              | [Auth](/docs/introduction/plans#auth)                                                           |
 | Concurrently active computes                     | [Concurrently active compute limit](/docs/reference/glossary#concurrently-active-compute-limit) |
 | Private Networking configurations per AWS region | [Private networking limits](/docs/guides/neon-private-networking#private-networking-limits)     |
 

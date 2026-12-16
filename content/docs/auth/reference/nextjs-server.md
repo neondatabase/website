@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -80,7 +80,7 @@ Returns an `auth` object with:
 | <tt>cookies.secret</tt>         | string | ✓        | -                     |
 | <tt>cookies.sessionDataTtl</tt> | number |          | 300                   |
 | <tt>cookies.domain</tt>         | string |          | -                     |
-| <tt>cookies.sameSite</tt>       | string |          | `strict`              |
+| <tt>cookies.sameSite</tt>       | string |          | `lax`                 |
 | <tt>logLevel</tt>               | string |          | `warn`                |
 | <tt>logger</tt>                 | object |          | `console` (per level) |
 
@@ -234,7 +234,9 @@ Retrieves the current session in Server Components, Server Actions, and API Rout
 - Automatically refreshes expired tokens
 - Returns null if no active session
 
-Server Components that use `auth.getSession()` must export `dynamic = 'force-dynamic'` because session data depends on cookies.
+Session data depends on cookies, so a Server Component that calls `auth.getSession()` must render at request time. Read the session in a component wrapped in `<Suspense>`, as in the example. This works whether or not your app enables Next.js [Cache Components](https://nextjs.org/docs/app/getting-started/caching), which current `create-next-app` projects enable by default.
+
+Without `<Suspense>`, `next build` fails with a "Dynamic server usage" error. Don't fix it by exporting `dynamic = 'force-dynamic'`. With Cache Components enabled, that export fails the build with `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`.
 
 ### Returns (#returns-2)
 
@@ -250,10 +252,9 @@ Server Components that use `auth.getSession()` must export `dynamic = 'force-dyn
 ```typescript
 // app/dashboard/page.tsx
 import { auth } from '@/lib/auth/server';
+import { Suspense } from 'react';
 
-export const dynamic = 'force-dynamic';
-
-export default async function DashboardPage() {
+async function Welcome() {
   const { data: session } = await auth.getSession();
 
   if (!session?.user) {
@@ -261,6 +262,14 @@ export default async function DashboardPage() {
   }
 
   return <h1>Welcome, {session.user.name}</h1>;
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div>Loading…</div>}>
+      <Welcome />
+    </Suspense>
+  );
 }
 ```
 
@@ -933,7 +942,7 @@ Complete configuration options for `createNeonAuth()`:
 | `cookies.secret`         | string | Yes      | -         |
 | `cookies.sessionDataTtl` | number | No       | 300       |
 | `cookies.domain`         | string | No       | undefined |
-| `cookies.sameSite`       | string | No       | `strict`  |
+| `cookies.sameSite`       | string | No       | `lax`     |
 | `logLevel`               | string | No       | `warn`    |
 | `logger`                 | object | No       | `console` |
 
@@ -941,7 +950,7 @@ Complete configuration options for `createNeonAuth()`:
 - **cookies.secret**: Secret for HMAC-SHA256 signing (32+ characters)
 - **cookies.sessionDataTtl**: Cache TTL in seconds for the signed `session_data` cookie
 - **cookies.domain**: For cross-subdomain sessions (for example, ".example.com")
-- **cookies.sameSite**: `strict` (default), `lax`, or `none`. Use `lax` or `none` if you embed the app in a third-party iframe or need cookies on cross-site navigations
+- **cookies.sameSite**: `lax` (default), `strict`, or `none`. `lax` supports OAuth callbacks and top-level cross-site navigations; use `strict` to prevent cross-site sending; use `none` for third-party iframe embedding (requires Secure)
 - **logLevel**: `silent`, `error`, `warn`, `info`, or `debug` — see [Server logging](#server-logging)
 - **logger**: Optional custom logger; see [Server logging](#server-logging)
 

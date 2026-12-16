@@ -4,7 +4,7 @@ subtitle: Self-host Umami analytics on Fly.io, backed by Lakebase Postgres
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-06-05T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 In this guide, you'll self-host an Umami analytics instance on Fly.io and use Lakebase Postgres on Neon as Umami's data store. Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks.
@@ -26,7 +26,7 @@ To follow along and deploy the application in this guide, you will need the foll
 
 ## What is Umami?
 
-![Umami Analytics Preview](/guides/images/self-hosting-umami-neon/umami.jpeg)
+![Umami Analytics Preview](https://cdn.neonapi.io/public/guides/images/self-hosting-umami-neon/umami.jpeg)
 
 Umami is a simple, fast, privacy-focused, open-source web analytics tool. Unlike Google Analytics, it gives you full control of your data and respects your users' privacy. <sup>[[1](https://umami.is/docs)]</sup>
 
@@ -38,7 +38,7 @@ To get started, go to the [Neon Console](https://console.neon.tech/app/projects)
 
 The Console then shows a dialog with your database's connection string. Enable the **Connection pooling** toggle for a pooled connection string.
 
-![](/guides/images/self-hosting-umami-neon/1689d44f-4c5d-4b2a-8d13-32407f9c8781.png)
+![](https://cdn.neonapi.io/public/guides/images/self-hosting-umami-neon/1689d44f-4c5d-4b2a-8d13-32407f9c8781.png)
 
 All Neon connection strings have the following format:
 
@@ -140,7 +140,7 @@ Opening https://fly.io/cli/launch/641f1a1d67950614e4e92820ba484310 ...
 
 flyctl then opens a web page where you can edit the default settings. For example, you can change the app name to `self-host-umami-neon`, and change the region to say `ams`.
 
-![Fly.io Deployment Setting](/guides/images/self-hosting-umami-neon/307247099-acca8350-75c8-4007-b486-42c4102dfe40.png)
+![Fly.io Deployment Setting](https://cdn.neonapi.io/public/guides/images/self-hosting-umami-neon/307247099-acca8350-75c8-4007-b486-42c4102dfe40.png)
 
 Click on `Confirm Settings` to set this configuration, and go back to your terminal window. In your terminal window, you should now see output similar to the following:
 
@@ -173,15 +173,15 @@ Once the deployment is ready, one step is left: setting the `DATABASE_URL` envir
 
 In your Fly.io [Dashboard > Apps](https://fly.io/dashboard), click on your app name, and you will be taken to the overview of your app on Fly.io.
 
-![](/guides/images/self-hosting-umami-neon/307262264-17f870e2-379f-4d80-b37e-6dac9075174c.png)
+![](https://cdn.neonapi.io/public/guides/images/self-hosting-umami-neon/307262264-17f870e2-379f-4d80-b37e-6dac9075174c.png)
 
 Click on `Secrets` in the left sidebar, and then click on `New Secret` on the top right corner to start creating an environment variable for your app.
 
-![](/guides/images/self-hosting-umami-neon/307263442-b835f320-8ae8-4a8a-a4f0-dbeb9e07530f.png)
+![](https://cdn.neonapi.io/public/guides/images/self-hosting-umami-neon/307263442-b835f320-8ae8-4a8a-a4f0-dbeb9e07530f.png)
 
 In the modal, set the name of the secret as `DATABASE_URL`, and set the `Secret` value to be the one that we obtained in the previous section. Click **Set secret** to save the environment variable.
 
-![](/guides/images/self-hosting-umami-neon/307263972-75bef039-f4d1-4b7d-a66d-dd312290a6d1.png)
+![](https://cdn.neonapi.io/public/guides/images/self-hosting-umami-neon/307263972-75bef039-f4d1-4b7d-a66d-dd312290a6d1.png)
 
 Each deployment of your app on Fly.io now gets a database URL that points to your database on Neon. Let's trigger a deploy to see it all in action.
 

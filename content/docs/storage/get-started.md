@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/quickstart
-updatedOn: '2026-11-04T23:29:42.213Z'
+updatedOn: '2026-12-11T21:59:55.106Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -53,6 +53,10 @@ neon deploy          # provisions buckets and writes AWS_* vars to .env (or .env
 ```
 
 After deploy, your env file (`.env` if you have one, otherwise `.env.local`) contains `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Skip to [Configure your client](#configure-your-client) below.
+
+<Admonition type="note" title="Using AWS services in the same app?">
+These are the standard AWS variable names, so every AWS SDK client in the app reads them, not only your storage client. If the app also calls AWS itself (for example, Amazon SES or your own S3 buckets), those calls would sign with your Neon credential. In that case, store the Neon values under your own names and pass them to the storage client explicitly: the Files SDK `neon()` adapter accepts `endpoint`, `region`, `accessKeyId`, and `secretAccessKey`.
+</Admonition>
 
 Already deployed? Pull the vars again with:
 
@@ -163,7 +167,9 @@ export const files = new Files({ adapter: neon({ bucket: 'my-bucket' }) });
 
 ```typescript shouldWrap
 import { S3Client } from '@aws-sdk/client-s3';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+
+dotenv.config({ path: ['.env', '.env.local'] });
 
 export const client = new S3Client({
   region: process.env.AWS_REGION,
@@ -188,6 +194,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+load_dotenv('.env.local')
 
 client = boto3.client(
     's3',
@@ -209,7 +216,7 @@ client = boto3.client(
 </CodeTabs>
 
 <Admonition type="note">
-If you're using [Neon Functions](/docs/compute/functions/overview), the `AWS_*` credentials are injected automatically when a bucket is declared in `neon.ts`. No `.env` setup is needed inside a function.
+If you're using [Neon Functions](/docs/compute/functions/overview), a deployed function gets the `AWS_*` credentials automatically, whether or not you declare a bucket in `neon.ts`. No `.env` setup is needed inside a function. See [Environment variables](/docs/compute/functions/environment-variables).
 </Admonition>
 
 ## Create a bucket
@@ -306,6 +313,10 @@ aws s3 cp s3://my-bucket/hello.txt ./downloaded.txt \
 </CodeTabs>
 
 </Steps>
+
+## Deploy to Vercel
+
+`neon deploy` and `neon env pull` write storage variables to your local env file only, and the [Vercel integrations](/docs/guides/vercel-overview) don't set them. To add them to your Vercel project from a terminal, see [Add Object Storage variables](/docs/guides/vercel-manual#add-object-storage-variables).
 
 ## Next steps
 

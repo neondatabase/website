@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/guides/neon-auth-how-it-works
   - /docs/guides/neon-auth-best-practices
   - /docs/neon-auth/about
-updatedOn: '2026-11-30T20:49:30.082Z'
+updatedOn: '2026-12-02T13:37:46.861Z'
 ---
 
 Managed Better Auth is the managed authentication service in the Neon backend for apps and agents. It stores users, sessions, and auth configuration directly in your Neon database. When you branch your database, your entire auth state branches with it, so you can test real authentication workflows in preview environments.
@@ -49,7 +49,7 @@ You can also run Better Auth yourself, inside your own app, and store its tables
 | Data API            | Validates Managed Better Auth tokens with no setup                                            | Add the Better Auth JWT plugin and register it as a [custom authentication provider](/docs/data-api/custom-authentication-providers) |
 | Plugins and hooks   | A supported subset (see the [roadmap](/docs/auth/roadmap#better-auth-plugins))                | Any Better Auth plugin, hook, or option                                                                                              |
 | Email               | Built-in provider, [custom SMTP](/docs/auth/production-checklist#email-provider), or webhooks | You send every email through your own provider                                                                                       |
-| OAuth for testing   | Shared Google OAuth credentials included                                                      | You bring your own OAuth credentials                                                                                                 |
+| OAuth for testing   | Shared Google OAuth credentials for development and pre-production testing only               | You bring your own OAuth credentials                                                                                                 |
 | Where it works      | AWS regions, without IP Allow or Private Networking (see [Availability](#availability))       | Anywhere your app runs                                                                                                               |
 | Cost                | Included in every plan, up to the plan's MAU limit (see [Pricing](#pricing))                  | Your app's compute, plus database usage on your Neon plan                                                                            |
 
