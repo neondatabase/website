@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a remote MCP server on Neon Functions, serve it fr
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-26T00:00:00.000Z'
-updatedOn: '2026-10-27T09:51:09.852Z'
+updatedOn: '2026-12-04T13:00:16.174Z'
 ---
 
 An AI assistant like Cursor or Claude needs tools it can call over the internet to work with your APIs, your backend, or your data. [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is the standard for providing those tools. An MCP server advertises a set of tools, each with a description the model reads and a schema for its arguments. When the user asks for something, the model picks a tool, fills in the arguments, and the client sends the call to your server. Your server runs the code and returns a result the assistant can read.
@@ -47,7 +47,7 @@ Here's the typical flow of a request from the client to your server:
 
 Before you begin, make sure you have the following:
 
-1. **Node.js**: Version 22 or later. Download from [nodejs.org](https://nodejs.org/).
+1. **Node.js**: Version 22.20 or later. Download from [nodejs.org](https://nodejs.org/).
 2. **Neon account**: Sign up for a free account at [console.neon.tech](https://console.neon.tech/signup).
 3. **Neon CLI**: Installed globally (`npm i -g neon@latest`) and authenticated (`neon login`). Check out the [Neon CLI Quickstart](/docs/cli/quickstart) for details.
 4. **A domain (optional)**: A domain lets you serve the function from a URL you control. Without one, deploy and test on the native Neon Function URL instead, and skip [Serve it from your own domain](#serve-it-from-your-own-domain); both authentication options work on that URL. The one case that needs a domain you control is a custom MCP client whose [Client ID Metadata Document](/docs/auth/guides/plugins/oauth-provider#client-id-metadata-documents) you host yourself, because that document can't be served from a Neon domain.
@@ -151,7 +151,7 @@ You'll also need a `tsconfig.json` file to tell TypeScript how to compile the fu
 
 You'll build a simple contacts app with three tools: `create_contact`, `search_contacts`, and `delete_contact`.
 
-Every tool declares its `inputSchema` as a zod object, and the SDK validates arguments against it before your handler runs, so every value the handler receives is present and correctly typed. Each contact has a name, email, phone number, company, and free-form notes. The model can call `create_contact` to add a new row, `search_contacts` to find rows by substring, and `delete_contact` to remove a row by id.
+Every tool declares its `inputSchema` as a zod object, and the SDK validates arguments against it before your handler runs. Every value the handler receives is present and correctly typed. Each contact has a name, email, phone number, company, and free-form notes. The model can call `create_contact` to add a new row, `search_contacts` to find rows by substring, and `delete_contact` to remove a row by id.
 
 ### Define the database schema
 
@@ -187,7 +187,7 @@ attachDatabasePool(pool);
 export const db = drizzle(pool);
 ```
 
-The pool is created once at module scope, so requests on the same instance reuse its connections. Call `attachDatabasePool(pool)` once after creating the pool so an idle disconnect can't crash the isolate with an uncaught pool error. See [Connecting to Postgres](/docs/compute/functions/get-started#connect-to-postgres) for why that happens and what happens on shutdown.
+The pool is created once at module scope, so requests on the same instance reuse its connections. Call `attachDatabasePool(pool)` once after creating the pool so an idle disconnect can't crash the isolate with an uncaught pool error. See [Connecting to Postgres](/docs/compute/functions/get-started#define-your-function) for why that happens and what happens on shutdown.
 
 ### Create the Hono app with the MCP route
 
@@ -564,7 +564,7 @@ Right now, anyone who reaches `/mcp` can create, search, and delete contacts. Yo
 - **API key**: You generate one secret, and every client sends it with each request. Every caller presents the same key, so the server can't tell them apart. Use it if you're the only user or you don't need to know who made a call.
 - **OAuth**: Each client gets its own tokens, so you can tell which user made a call and revoke one client without affecting the others. It's the path the [MCP authorization spec](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) describes. Use it if you have multiple users or need per-user access control.
 
-### Option 1: API key
+### Secure with an API key
 
 Generate a random 32-byte base64 string to use as the API key. Run the following command in your terminal:
 
@@ -659,7 +659,7 @@ npx add-mcp https://mcp.example.com/mcp -a cursor \
 
 </CodeTabs>
 
-### Option 2: OAuth with Managed Better Auth
+### Secure with OAuth through Managed Better Auth
 
 With OAuth, each client signs the user in through a browser and sends an access token with every request. [Managed Better Auth](/docs/auth/overview) supports the [OAuth provider plugin](/docs/auth/guides/plugins/oauth-provider) (beta), including MCP server protection. You enable the provider on the branch, and Managed Better Auth acts as the authorization server.
 

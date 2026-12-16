@@ -81,22 +81,22 @@ export default {
             {
               title: 'Full-stack apps',
               to: `${LINKS.useCases}/full-stack-apps`,
-              description: 'Deploy backends via your agent',
+              description: 'Build apps with your coding agent',
             },
             {
               title: 'Branching workflows',
               to: `${LINKS.useCases}/branching-workflows`,
-              description: 'Simplify DB ops to ship faster & safer',
+              description: 'A copy of production per PR & preview',
             },
             {
               title: 'Bursty workloads',
               to: `${LINKS.useCases}/bursty-workloads`,
-              description: 'Avoid overprovisioning & optimize performance',
+              description: 'Autoscale with traffic & pay for what you use',
             },
             {
-              title: 'Large databases',
+              title: 'Always-on Postgres',
               to: `${LINKS.useCases}/large-databases`,
-              description: 'Restore & replicate your DB in seconds',
+              description: 'TB-size DBs that feel like GBs',
             },
           ],
         },
@@ -107,7 +107,7 @@ export default {
             {
               title: 'Agents',
               to: `${LINKS.useCases}/ai-agents`,
-              description: 'Infra for app-generation agents like Replit & v0',
+              description: 'Backends for agent platforms & app builders',
               graphic: 'agents',
             },
             {
@@ -155,6 +155,11 @@ export default {
               description: 'Connect on Discord',
             },
             {
+              title: 'Example apps',
+              to: LINKS.examples,
+              description: 'Live demos and source code',
+            },
+            {
               title: 'Startups',
               to: LINKS.startups,
               description: 'Build with Neon',
@@ -178,6 +183,11 @@ export default {
               title: 'Contact sales',
               to: LINKS.contactSales,
               description: 'Contact sales team',
+            },
+            {
+              title: 'Open source',
+              to: LINKS.programsOpenSource,
+              description: 'Sponsorships for maintainers',
             },
             {
               title: 'Security',
@@ -238,6 +248,10 @@ export default {
         {
           text: 'Community Guides',
           to: LINKS.guides,
+        },
+        {
+          text: 'Example Apps',
+          to: LINKS.examples,
         },
         {
           text: 'FAQs',

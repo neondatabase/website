@@ -87,7 +87,7 @@ New projects are created in AWS regions. Prefer pooled `DATABASE_URL` for applic
 | Files, uploads, blobs (no existing object store) | Object Storage |
 | HTTP APIs, cron, custom WebSocket or SSE push, long-running agents | Functions querying Postgres |
 | MCP server | `neon-functions`, unless the user asks to deploy it elsewhere |
-| Live queries for realtime, reactive apps and agents; optimistic mutations | `neon-realtime` (`preview.realtime` in `neon.ts`). Not available on Claimable projects until claimed |
+| Live queries for realtime, reactive apps and agents; optimistic mutations | `neon-realtime` (`preview.realtime` in `neon.ts`) |
 | LLM calls | AI Gateway |
 | Caching hot reads, rate limits | Upstash Redis |
 | Background jobs, queues, retries, delayed delivery | Upstash QStash delivering to a Function |
