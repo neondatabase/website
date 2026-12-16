@@ -11,7 +11,7 @@ summary: >-
   tree to the project root, supports multiple independent named files, and
   persists until reset with `neon set-context` or deleted manually.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:17:33.920Z'
+updatedOn: '2026-11-30T22:14:11.377Z'
 redirectFrom:
   - /docs/reference/cli-set-context
 ---
@@ -38,7 +38,7 @@ To save the context to a file other than the default `.neon` file, add the globa
 
 <CliOptions command="set-context" />
 
-Set at least one of these options.
+Run `set-context` with no options to clear the project, organization, and branch context. See [Reset or remove context](#reset-or-remove-context).
 
 ## Using the default context file
 
