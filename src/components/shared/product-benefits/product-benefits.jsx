@@ -10,6 +10,7 @@ const ProductBenefits = ({
   highlightedTitle,
   items,
   itemImages,
+  itemVisuals,
   unoptimizedImages = false,
 }) => (
   <section
@@ -43,16 +44,20 @@ const ProductBenefits = ({
                 </p>
               </div>
 
-              <Image
-                className="h-auto w-full md:mt-8"
-                src={itemImages[id]}
-                width={1216}
-                height={848}
-                sizes="(max-width: 47.9375rem) calc(100vw - 2.5rem), (max-width: 63.9375rem) 30rem, 38rem"
-                quality={100}
-                unoptimized={unoptimizedImages}
-                alt=""
-              />
+              {itemVisuals?.[id] ? (
+                <div className="min-w-0 md:mt-8">{itemVisuals[id]}</div>
+              ) : (
+                <Image
+                  className="h-auto w-full md:mt-8"
+                  src={itemImages[id]}
+                  width={1216}
+                  height={848}
+                  sizes="(max-width: 47.9375rem) calc(100vw - 2.5rem), (max-width: 63.9375rem) 30rem, 38rem"
+                  quality={100}
+                  unoptimized={unoptimizedImages}
+                  alt=""
+                />
+              )}
             </div>
           </li>
         ))}
@@ -74,13 +79,14 @@ ProductBenefits.propTypes = {
       description: PropTypes.string.isRequired,
     })
   ).isRequired,
+  itemVisuals: PropTypes.objectOf(PropTypes.node),
   itemImages: PropTypes.objectOf(
     PropTypes.shape({
       src: PropTypes.string.isRequired,
       width: PropTypes.number.isRequired,
       height: PropTypes.number.isRequired,
     })
-  ).isRequired,
+  ),
 };
 
 export default ProductBenefits;

@@ -25,7 +25,7 @@ export default {
             },
             {
               title: 'Realtime',
-              to: LINKS.realtime,
+              to: LINKS.realtimePage,
               description: 'Live SQL queries and reactive DX',
             },
             {
