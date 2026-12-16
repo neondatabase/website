@@ -790,7 +790,13 @@ const componentHandlers = {
         const linkText = a.children?.length > 0 ? childrenToMarkdown(a.children) : href;
 
         const linkChildren = [
-          { type: 'link', url: toAbsoluteUrl(href), children: [{ type: 'text', value: linkText }] },
+          href
+            ? {
+                type: 'link',
+                url: toAbsoluteUrl(href),
+                children: [{ type: 'text', value: linkText }],
+              }
+            : { type: 'strong', children: [{ type: 'text', value: linkText }] },
         ];
         if (description) {
           linkChildren.push({ type: 'text', value: `: ${description}` });
