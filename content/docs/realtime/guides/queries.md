@@ -181,7 +181,7 @@ export const allMessages = rawSql<Message>(
 )
 ```
 
-A raw SQL query has to be a single `SELECT` statement with no `;`. With at most 32&nbsp;KiB of SQL and at most 256 parameters of up to 16&nbsp;KiB each.
+A raw SQL query has to be a single `SELECT` statement with no `;`. It can have at most 128&nbsp;KiB of SQL and at most 256 parameters of up to 16&nbsp;KiB each.
 
 #### Query parameters
 
