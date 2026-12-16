@@ -2,7 +2,7 @@
 title: "What Postgres works best for serverless functions without connection issues?"
 subtitle: "Neon pairs a managed PgBouncer pooler (up to 10,000 client connections) with a serverless driver that queries over HTTP or WebSockets, avoiding TCP setup per invocation."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-11-14T19:48:40.621Z'
+updatedOn: '2026-12-16T01:24:30.280Z'
 isDraft: false
 previousLink:
   title: 'Which Postgres databases let you seed a test environment with production data without copying the full database to a new instance?'
@@ -33,7 +33,7 @@ Direct (non-pooled) connections are limited by `max_connections`, which scales w
 | 4 CU (≈16 GB RAM)   | 1,802           |
 | 9 to 56 CU          | 4,000           |
 
-Seven connections are reserved for the Neon superuser, so a 0.25 CU compute leaves 105 direct connections for your application. Without the pooler, 106 function instances each holding one connection would exceed that.
+Four connections are reserved for the Neon superuser and Neon's own monitoring sessions use a few more, so a 0.25 CU compute leaves about 105 direct connections for your application. Without the pooler, a burst of function instances that each hold one connection can use them all.
 
 ## Option 2: The serverless driver
 

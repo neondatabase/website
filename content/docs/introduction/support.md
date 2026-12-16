@@ -20,6 +20,8 @@ The help you can get depends on your plan:
 - **Launch**: Open [support tickets](#support-tickets) for billing questions.
 - **Scale**: Open support tickets for any Neon issue.
 
+On any plan, if you think you've found a bug in Neon, such as an unexpected error from Postgres, report it with [send feedback](/docs/introduction/feedback). Include the error message and what you ran, and leave out passwords, connection strings, and other secrets. Feedback reaches the Neon team, but it isn't a support channel. To get help with the problem, use the option for your plan above, such as **#support** on the [Neon Discord Server](#neon-discord-server).
+
 To open a support ticket, go to the [Neon Console](https://console.neon.tech) and select **Help** > **Get help** from the organization menu in the top right corner. See [Open the support center](#open-the-support-center).
 
 Check the [Neon status page](https://neonstatus.com/) first if you think there's a service disruption, or run [`neon incidents`](/docs/cli/incidents) to see the same report in your terminal.
