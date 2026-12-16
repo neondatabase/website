@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/postgresql/postgres-compatibility
   - /docs/introduction/compatibility
   - /docs/introduction/postgres-compatibility
-updatedOn: '2026-12-09T10:44:59.214Z'
+updatedOn: '2026-12-16T10:53:49.723Z'
 ---
 
 **Neon is Postgres**. However, as a managed Postgres service, there are some differences you should be aware of.
@@ -57,7 +57,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | ------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `client_connection_check_interval`    | 60000         |                                                                                                                                                                                                                         |
 | `dynamic_shared_memory_type`          | mmap          |                                                                                                                                                                                                                         |
-| `effective_io_concurrency`            | 20            |                                                                                                                                                                                                                         |
+| `effective_io_concurrency`            | 128           |                                                                                                                                                                                                                         |
 | `effective_cache_size`                |               | Set based on the [compute cache](/docs/reference/glossary#compute-cache) size of your maximum Neon compute size                                                                                                         |
 | `fsync`                               | off           | Neon syncs data to the Neon database storage engine to store your data safely and reliably                                                                                                                              |
 | `hot_standby`                         | off           | On for read replicas.                                                                                                                                                                                                   |
