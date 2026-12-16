@@ -486,8 +486,17 @@ module.exports = {
       description:
         'Short answers about building on Neon: Postgres, Auth, Object Storage, Functions, AI Gateway, pricing, and comparisons',
     },
-    'use-cases': null,
-    programs: null,
+    'use-cases': {
+      title: 'Use cases',
+      url: 'https://neon.com/use-cases.md',
+      description:
+        'How teams use Neon: full-stack apps built with coding agents, branching workflows, bursty workloads, large databases, and AI agent platforms',
+    },
+    programs: {
+      title: 'Programs',
+      url: 'https://neon.com/programs.md',
+      description: 'The Agent Plan for AI agent platforms, and the open source program',
+    },
   },
 
   // Extra entries appended to the Additional Resources section.
@@ -502,6 +511,12 @@ module.exports = {
       title: 'Sitemap',
       url: 'https://neon.com/docs/sitemap.md',
       description: 'Every docs page as Markdown links, grouped by the docs navigation',
+    },
+    {
+      title: 'Embedded Postgres and backends for platforms',
+      url: 'https://neon.com/platforms.md',
+      description:
+        'Give every user of your product their own Postgres database or full backend: integration paths, quotas, and usage metrics',
     },
     {
       title: 'Blog',
