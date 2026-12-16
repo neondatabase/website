@@ -48,12 +48,14 @@ Authentication  API key (profile work)
 
 With `-o json`, it prints `{"account_id": "org-…", "auth_method": "api_key_org"}`. Check `auth_method` to tell an organization key apart from a user.
 
+A [project-scoped API key](/docs/manage/api-keys#create-project-scoped-organization-api-keys) reaches one project, so `me` also names it: a `Project` row in the table, and `project_id` in JSON.
+
 When you're signed out, `me` doesn't start a browser sign-in. It prints a notice to stderr and exits with status `1`, so scripts and agents can run `neon me` as a sign-in check. The notice lists the ways to authenticate:
 
 ```text filename="Output"
 Not signed in: profile "DEFAULT" has no stored credential.
-Sign in with a browser on this machine: `neon login`
-Or create an API key in any browser at https://console.neon.tech/app/settings/api-keys and save it: `echo "$KEY" | neon profile create DEFAULT --api-key -`
+Sign in with a browser on this machine: `neon login` prints an Auth Url and waits up to 10 minutes. A coding agent runs it in the background and gives the user the URL.
+Or use an API key: the user creates one at https://console.neon.tech/app/settings/api-keys, then sets NEON_API_KEY where this command runs, or saves it in their own terminal: `echo "$KEY" | neon profile create DEFAULT --api-key -`. Never paste a key into chat.
 Or create a temporary project without an account: `neon claim create` (it expires in 72 hours unless claimed)
 ```
 

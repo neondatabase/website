@@ -20,7 +20,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/cover.jpg
-  alt: null
+  alt: 'Neon Data API panel with a REST API endpoint and Refresh schema cache button, beside a chip labeled API'
 isFeatured: true
 seo:
   title: 'A PostgREST-Compatible Data API, Now on Neon - Neon'
@@ -37,17 +37,17 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/neon-postgrest-2-1024x576-51b0e6e4.jpg)
+![Data API panel showing an auto-generated REST API endpoint, next to a metallic chip labeled API](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/neon-postgrest-2-1024x576-51b0e6e4.jpg)
 
 The [Neon Data API](https://neon.com/docs/data-api/get-started) is now live, a PostgREST-compatible way to query Neon directly over HTTPS. If you’ve used PostgREST before (or you have a platform built on it), you’ll feel right at home: the protocol for the Neon Data API is identical, and migration is as simple as pointing your client to a new endpoint and updating your auth configuration.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/image-10-1024x435-51855e36.png)
+![Screenshot of the Neon Console: Data API page with Neon Auth as the authentication provider and an Enable button](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/image-10-1024x435-51855e36.png)
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/image-11-1024x419-c6ead81b.png)
+![Screenshot of the Neon Console: enabled Data API showing the REST API endpoint URL and a Refresh schema cache button](https://cdn.neonapi.io/public/images/pages/blog/a-postgrest-compatible-data-api-now-on-neon/image-11-1024x419-c6ead81b.png)
 
 Under the hood, the Data API is a re-implementation of PostgREST in Rust built directly into Neon’s proxy fleet. We built it this way to make it an integrated part of the Neon platform so that it is seamless, reliable and performant for customers. This Data API is CPU/memory efficient, multi-tenant, and designed to scale across thousands of databases without extra moving parts.
 
-The Data API is another building block in the Neon toolbox. If what you need is to stand up a full backend quickly (say you’re building an AI agent) **Neon now gives you [auth](https://neon.com/docs/neon-auth/overview) + a REST API + a Postgres database in 1 minute.** All of it comes with autoscaling, branching, and scale-to-zero built in.
+The Data API is another building block in the Neon toolbox. If what you need is to stand up a full backend quickly (say you’re building an AI agent) **Neon now gives you [auth](https://neon.com/docs/auth/overview) + a REST API + a Postgres database in 1 minute.** All of it comes with autoscaling, branching, and scale-to-zero built in.
 
 <YoutubeIframe embedId="miTUf5NVMU8" isDocPost={false} />
 
@@ -69,7 +69,7 @@ This gives us some important benefits:
 - **Multi-tenant by design.** Traditional PostgREST deployments run one process per project. At Neon scale (tens of thousands of active databases at any given time) this becomes fragmented and very compute-heavy. Neon’s Data API now runs as a shared service, much simpler to manage. We’ve also implemented safeguards that help us deliver consistent performance for everyone without having to keep up with PostgREST limits for thousands of separate processes.
 - **Every branch is an API.** This implementation also allows us to offer dedicated Data API endpoints for each Neon branch, something that supports the most common Neon workflow – where developers and agents are [using branches](https://neon.com/branching) to build previews, [versioning / checkpoints](https://neon.com/blog/checkpoints-for-agents-with-neon-snapshots), dev environments, and so on.
 - **Scale-to-zero.** In Neon databases, compute scales down to zero when the database is not in use – something crucial to save costs at scale, not only for us but for our customers managing very large Postgres fleets. However, we keep the REST service always available so your apps can connect anytime, even if you only pay for compute when it’s active.
-- **Auth.** As we saw earlier, the Data API works out-of-the-box with [Neon Auth](https://neon.com/docs/neon-auth/overview), making it simple to build your backend around Neon. But you’re not locked in: you can also bring your own auth provider by pointing the Data API to any JWKS (Auth0, Clerk, Keycloak, etc.).
+- **Auth.** As we saw earlier, the Data API works out-of-the-box with [Neon Auth](https://neon.com/docs/auth/overview), making it simple to build your backend around Neon. But you’re not locked in: you can also bring your own auth provider by pointing the Data API to any JWKS (Auth0, Clerk, Keycloak, etc.).
 
 <Admonition type="tip" title="Migrate from Supabase">
 If you’re interested in trying out Neon and have a full backend to migrate, we’ve put together this [complete migration guide](https://neon.com/guides/complete-supabase-migration) for you to follow. Battle-tested by many customers.

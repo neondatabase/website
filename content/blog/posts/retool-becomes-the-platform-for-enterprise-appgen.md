@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/retool-becomes-the-platform-for-enterprise-appgen/cover.jpg
-  alt: null
+  alt: 'Retool Assist thread for a Dream Health App building a Refund Requests Table, with the Retool logo'
 isFeatured: false
 seo:
   title: Retool Becomes the Platform for Enterprise AppGen - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/retool-becomes-the-platform-for-enterprise-appgen/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/retool-becomes-the-platform-for-enterprise-appgen/neon-retool-1024x576-2532587c.jpg)
+![Retool logo beside an Assist thread for Dream Health App reporting a refund dashboard is ready, with a prompt box](https://cdn.neonapi.io/public/images/pages/blog/retool-becomes-the-platform-for-enterprise-appgen/neon-retool-1024x576-2532587c.jpg)
 
 [Retool](https://retool.com/) has long been the platform teams turn to for building internal software fast. [At this year’s Retool Summit, they announced a big step forward](https://retool.com/summit?utm_source=neon&utm_medium=referral&utm_campaign=copilot&rcid=701Qo000019uaKwIAI) – a new generation of AI-powered capabilities designed to take that speed to another level.
 
@@ -68,7 +68,7 @@ Retool is investing heavily in expanded AppGen capabilities, but the star of tod
 
 Assist is only the first step: features like built-in testing, shared logic libraries, and data-level permissions are on the roadmap to enhance Retool’s foundation of sound governance.
 
-[![Image](https://cdn.neonapi.io/public/images/pages/blog/retool-becomes-the-platform-for-enterprise-appgen/image-1024x613-1550f6bd.png)](https://login.retool.com/auth/signup)
+[![Retool Assist building an Echo Supply Dashboard from prompts, with step logs on the left and metrics and filters on the right](https://cdn.neonapi.io/public/images/pages/blog/retool-becomes-the-platform-for-enterprise-appgen/image-1024x613-1550f6bd.png)](https://login.retool.com/auth/signup)
 
 ## A New Era for Internal Tools
 

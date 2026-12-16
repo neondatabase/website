@@ -24,15 +24,11 @@ cover:
 isFeatured: false
 seo:
   title: Improving the developer experience for Prisma users - Neon
-  description: >-
-    Learn about the latest improvements we made to ensure a better developer
-    experience when using Neon with Prisma.
+  description: 'How Neon improved Prisma support: faster cold starts, pooled and direct connection strings for Prisma Migrate, and no manually created shadow database.'
   keywords: []
   noindex: false
   ogTitle: Improving the developer experience for Prisma users - Neon
-  ogDescription: >-
-    Learn about the latest improvements we made to ensure a better developer
-    experience when using Neon with Prisma.
+  ogDescription: 'How Neon improved Prisma support: faster cold starts, pooled and direct connection strings for Prisma Migrate, and no manually created shadow database.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/prisma-dx-improvements/social.jpg
 ---
@@ -75,7 +71,7 @@ To overcome this challenge, you can introduce a connection pooler, an infrastruc
 
 The role of a connection pooler is to maintain a pool of pre-established connections. When a client needs to perform a database operation, it reuses an existing connection from the connection pool rather than opening a new one. This results in improved performance, scalability and ensures the database server is not overwhelmed with excessive connection requests. Neon supports connection pooling using [PgBouncer](https://www.pgbouncer.org/) out of the box, enabling up to 10,000 concurrent connections.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/prisma-dx-improvements/providing-pooled-and-direct-connections-to-the-database-1024x588-2e4e31df.png)
+![Diagram: many client connections enter a connection pooler, which opens only a few connections to the database](https://cdn.neonapi.io/public/images/pages/blog/prisma-dx-improvements/providing-pooled-and-direct-connections-to-the-database-1024x588-2e4e31df.png)
 
 Previously, you had to pick which connection you wanted to use: connect through PgBouncer or directly to the database.
 
@@ -91,7 +87,7 @@ Error querying the database: db error: ERROR: prepared statement "s0" already ex
 
 That is why we added support for using both database connections simultaneously:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/prisma-dx-improvements/neon-console-1024x570-fd601cb7.png)
+![Screenshot of the Neon Console: Connection Details with the Enable pooling checkbox tooltip, which adds a pooler flag](https://cdn.neonapi.io/public/images/pages/blog/prisma-dx-improvements/neon-console-1024x570-fd601cb7.png)
 
 The pooled connection has a `-pooler` suffix appended to the compute endpoint ID. Here is an example:
 

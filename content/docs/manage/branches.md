@@ -13,7 +13,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/get-started/get-started-branching
-updatedOn: '2026-12-01T13:43:03.587Z'
+updatedOn: '2026-12-16T01:24:31.013Z'
 ---
 
 Data resides in a branch. Each Neon project is created with a [root branch](#root-branch), which is also designated as your [default branch](#default-branch). Projects created in the Neon Console have a root branch named `production`, while projects created via the API or CLI have a root branch named `main`. You can create child branches from your root branch or from previously created branches. A branch can contain multiple databases and roles. Neon's [plan allowances](/docs/introduction/plans) define the number of branches you can create.
@@ -791,7 +791,7 @@ The number of root branches allowed in a project depends on your Neon plan.
 
 Some projects use a child branch as their production branch, for example a `main` branch created from `production` and then set as the default. Snapshots and backup schedules aren't available on a child branch. Instant restore still works on it. Your existing snapshots and schedules on the root branch keep working after you change the default branch.
 
-You can't convert a child branch to a root branch yourself. To get snapshots and backup schedules on your production data, contact [Neon Support](/docs/introduction/support) to ask about converting the branch to a root branch.
+You can't convert a child branch to a root branch in place. To get snapshots and backup schedules on your production data yourself, copy the branch into a new project with the [Import Data Assistant](/docs/import/import-data-assistant). The assistant imports your database into a new root branch named `import` in the new project, which you then set as the default branch. The new project has new connection strings, so point your applications at it. The assistant supports databases under 10 GB. For a larger database, or to keep the branch in its current project, contact [Neon Support](/docs/introduction/support) to ask about converting it to a root branch.
 
 <Admonition type="warning">
 Don't use instant restore to copy your child branch's data onto the root branch. Restoring a root branch from another branch makes it a child of that branch, so it loses snapshot and backup schedule eligibility. See [How a restore affects root branches](/docs/postgres/backup-restore/branch-restore#how-a-restore-affects-root-branches).
@@ -835,7 +835,7 @@ A branch created by an [instant restore](/docs/postgres/backup-restore/branch-re
 
 ### Branch with expiration
 
-A branch with an expiration timestamp is automatically deleted when the expiration time is reached. Any branch can have an expiration timestamp added or removed at any time. Use it for temporary development and testing environments.
+A branch with an expiration timestamp is automatically deleted when the expiration time is reached. Use it for temporary development and testing environments. You can remove a branch's expiration timestamp at any time. You can't add one to a protected branch, the default branch, or a branch that has children. See [Restrictions](/docs/guides/branch-expiration#restrictions).
 
 ## Branching with the Neon CLI
 

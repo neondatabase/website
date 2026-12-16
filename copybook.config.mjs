@@ -32,6 +32,10 @@ export default defineConfig({
       description: 'The "Set up your agent" card on docs pages',
       route: '/docs/*',
     },
+    'home/hero-prompt': {
+      description: 'The "Copy prompt" pill in the homepage hero',
+      route: '/',
+    },
   },
   // jsconfig's baseUrl resolves imports such as `constants/agent-prompts.mjs`.
   tsconfig: 'jsconfig.json',
@@ -39,4 +43,7 @@ export default defineConfig({
     exclude: ['**/*.test.*', '**/__tests__/**'],
     include: ['src/**/*.{js,jsx,mjs}', 'scripts/**/*.mjs', 'content/**/*.md'],
   },
+  verify: ['copybook/**/*.verify.mjs'],
+  // Eval sets sync to the hosted Gauge org the CLI is signed in to.
+  gauge: { hosted: true },
 });

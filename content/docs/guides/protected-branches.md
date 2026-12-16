@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/branch-protection
   - /docs/manage/protected-branches
-updatedOn: '2026-11-12T18:09:59.000Z'
+updatedOn: '2026-12-16T02:12:22.162Z'
 ---
 
 Neon's protected branches feature implements a series of protections:
@@ -69,6 +69,8 @@ When you create a branch in Neon, it includes all Postgres databases and roles f
 This behavior is designed to prevent the exposure of passwords that could be used to access your protected branch. For example, if you have designated a production branch as protected, the automatic password change for child branches ensures that you can create child branches for development or testing without risking access to data on your production branch.
 
 Resetting or restoring a child branch from a protected parent branch preserves passwords for matching Postgres roles on the child branch. See the feature notes below for details.
+
+A finalized [snapshot restore](/docs/guides/backup-restore#restore-from-a-snapshot) onto a protected branch also generates new passwords. The restore creates a new branch from the snapshot and moves the protected branch's computes to it, so every Postgres role, including the owner, gets a new password. The hostname stays the same. Get the new connection string after the restore and update it wherever your app stores it.
 
 <Admonition type="important" title="Feature notes">
 - The "new password" feature for child branches was released on July 31, 2024. If you have existing CI scripts that create branches from protected branches, please be aware that passwords for matching Postgres roles on those newly created branches will now differ. If you depend on those passwords being the same, you'll need to make adjustments to get the correct connection details for those branches.
@@ -170,7 +172,7 @@ After you've selected the protected branches option, click **Save changes** to a
 
 ## Restore a protected branch
 
-You can't [reset a protected branch from its parent](/docs/manage/branches#reset-a-branch-from-parent), but you can [instantly restore](/docs/postgres/backup-restore/branch-restore) it to an earlier point in its own history or from another branch. The restore must keep a backup of the branch's current state. The Console always creates one. With the CLI or API, pass a backup name (`--preserve-under-name` or `preserve_under_name`), or the restore fails with `cannot restore protected branch without preserving under a new name`.
+You can't [reset a protected branch from its parent](/docs/manage/branches#reset-a-branch-from-parent), but you can [instantly restore](/docs/postgres/backup-restore/branch-restore) it to an earlier point in its own history or from another branch. A protected branch with no parent, such as a protected default branch, can't be restored from another branch. The restore must keep a backup of the branch's current state. The Console always creates one. With the CLI or API, pass a backup name (`--preserve-under-name` or `preserve_under_name`), or the restore fails with `cannot restore protected branch without preserving under a new name`.
 
 The backup branch is also protected. Keep in mind:
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-make-the-most-of-neons-free-plan/cover.jpg
-  alt: null
+  alt: 'Neon Free Plan card listing 20 projects and 100 CU-hours per project, beside a speedometer reading fast, no cost'
 isFeatured: true
 seo:
   title: How to Make the Most of Neon's Free Plan - Neon
@@ -46,14 +46,14 @@ Neon’s Free Plan is packed with everything you need to start building with Pos
 One of the easiest mistakes to make on the Free Plan is to think of your account limits as a whole (since this is how many free tiers work). In Neon, you can create up to 20 projects in the Free Plan, and each project has its own [resource limits](https://neon.com/pricing) (e.g. 0.5 GB database storage).
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-make-the-most-of-neons-free-plan/screenshot-2025-09-02-at-52915percente2percent80percentafpm-1024x379-8564412f.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-make-the-most-of-neons-free-plan/screenshot-2025-09-02-at-52915percente2percent80percentafpm-1024x379-8564412f.png" alt="Animated GIF: Neon Console projects list on the Free Plan showing five projects with region and storage" />
 <figcaption>You can create many projects on Neon’s Free plan (up to 20)</figcaption>
 </figure>
 
 This is great for building multiple things in parallel, but it requires a bit of monitoring on your part. You could be hitting the cap on one project while others are still running smoothly. The best way to avoid surprises is to keep an eye on the [monitoring dashboard](https://neon.com/docs/introduction/monitoring-page) for each project individually.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-make-the-most-of-neons-free-plan/screenshot-2025-09-02-at-53315percente2percent80percentafpm-1024x403-a52bcc7d.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-make-the-most-of-neons-free-plan/screenshot-2025-09-02-at-53315percente2percent80percentafpm-1024x403-a52bcc7d.png" alt="Neon Project Dashboard usage panel: 2 of 10 branches, 0.3 of 50 compute hours, 0.03 of 0.5 GB storage" />
 <figcaption>Remember to monitor the compute / storage consumption per-project<br></br></figcaption>
 </figure>
 
@@ -72,7 +72,7 @@ The Free Plan includes 50 CU-hours. This means that by reducing the size of your
 </Admonition>
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-make-the-most-of-neons-free-plan/screenshot-2025-09-02-at-54633percente2percent80percentafpm-1024x407-756602c6.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-make-the-most-of-neons-free-plan/screenshot-2025-09-02-at-54633percente2percent80percentafpm-1024x407-756602c6.png" alt="Neon Console Change default compute settings dialog with the autoscaling range set from 0.25 to 0.5 CU" />
 <figcaption>Make sure you’re not running at more capacity than needed to maximize compute run time</figcaption>
 </figure>
 
@@ -99,7 +99,7 @@ If you’re already doing all these things, and you’re nearing the limit, make
 
 ### Keep an Eye on Network Transfer
 
-The Free Plan gives you 5 GB of outbound data transfer (egress) per month. This won’t be an issue for most projects, but egress can sneak up if your queries are inefficient – since every time you select data, it counts toward this limit. Returning more data than you actually need wastes bandwidth and eats into your free allowance.
+The Free Plan gives each project its own 5 GB of outbound data transfer (egress) per month. There's no account-wide total, so going over in one project doesn't affect your others. This won’t be an issue for most projects, but egress can sneak up if your queries are inefficient – since every time you select data, it counts toward this limit. Returning more data than you actually need wastes bandwidth and eats into your free allowance.
 
 A common issue here is ORMs and libraries that automatically fetch full rows after an `UPDATE` or `DELETE`, even if you don’t use those values. Similarly, queries that return entire objects when you only need a few fields can rack up transfer quickly.
 

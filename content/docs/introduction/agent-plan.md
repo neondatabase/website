@@ -12,7 +12,7 @@ summary: >-
   through the Neon API, with autoscaling, scale-to-zero, branching, and
   point-in-time recovery included.
 enableTableOfContents: true
-updatedOn: '2026-11-14T19:49:05.289Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 <InfoBlock>
@@ -96,7 +96,7 @@ Agent and Scale are different plans. Enrollment starts from Scale, but after you
 | Root branches per project      | 5                                                                          | 25                                         |
 | Read replicas                  | Up to 3 per project                                                        | Up to 6 per branch                         |
 | Instant restore history window | Up to 7 days                                                               | Up to 30 days                              |
-| Public network transfer        | 100 GB per project included, then $0.10/GB                                 | 500 GB per project included, then $0.10/GB |
+| Public network transfer        | 100 GB per project included, then $0.09/GB                                 | 500 GB per project included, then $0.09/GB |
 | Automated snapshot schedules   | Available upon request                                                     | Available                                  |
 
 Both plans include metrics/logs export, SOC 2 reporting, private networking, and configurable scale-to-zero. For the full Scale feature list, see [Neon plans](/docs/introduction/plans).
@@ -129,7 +129,7 @@ The agent plan uses usage-based pricing with dedicated support. See [Agent vs Sc
 | Compute                         | **$0.106 per compute unit hour** <br/> _Same rate as Launch; lower than Scale_                    |
 | Storage                         | **$0.35 per GB-month** <br/> _Same as Launch and Scale_                                           |
 | Instant Restore (PITR)          | **$0.2 per GB-month** <br/> _Up to 7-day history window_                                          |
-| Public network transfer         | **100 GB per project included**, then $0.10/GB                                                    |
+| Public network transfer         | **100 GB per project included**, then $0.09/GB                                                    |
 | Management API                  | **Higher Rate Limits Available** <br/> _API for instant provisioning and management of databases_ |
 | Data API (PostgREST-compatible) | **Higher Rate Limits Available** <br/> _REST API for direct database access_                      |
 | Support                         | **Shared Slack Channel** <br/> _Direct access to the Neon team_                                   |
