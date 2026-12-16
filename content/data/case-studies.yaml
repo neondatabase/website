@@ -1918,7 +1918,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/procore-lakebase.svg'
     mediaDetails:
-      width: 112
+      width: 139
       height: 32
   quote: ''
   author:
@@ -1937,7 +1937,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/ibotta-lakebase.svg'
     mediaDetails:
-      width: 96
+      width: 89
       height: 32
   quote: ''
   author:
@@ -1956,7 +1956,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/prada-group-lakebase.svg'
     mediaDetails:
-      width: 176
+      width: 140
       height: 32
   quote: ''
   author:
@@ -1975,7 +1975,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/superhuman-lakebase.svg'
     mediaDetails:
-      width: 160
+      width: 141
       height: 32
   quote: ''
   author:
@@ -1994,7 +1994,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/afresh-lakebase.svg'
     mediaDetails:
-      width: 96
+      width: 107
       height: 32
   quote: ''
   author:
@@ -2013,8 +2013,9 @@
   logo:
     mediaItemUrl: '/images/case-studies/novo-nordisk-lakebase.svg'
     mediaDetails:
-      width: 192
-      height: 32
+      width: 70
+      height: 50
+    displayHeight: 50
   quote: ''
   author:
     name: ''
@@ -2032,7 +2033,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/zillow-lakebase.svg'
     mediaDetails:
-      width: 96
+      width: 104
       height: 32
   quote: ''
   author:
@@ -2051,7 +2052,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/easyjet-lakebase.svg'
     mediaDetails:
-      width: 112
+      width: 102
       height: 32
   quote: ''
   author:
@@ -2070,8 +2071,9 @@
   logo:
     mediaItemUrl: '/images/case-studies/dxc-lakebase.svg'
     mediaDetails:
-      width: 224
-      height: 32
+      width: 69
+      height: 38
+    displayHeight: 38
   quote: ''
   author:
     name: ''
@@ -2089,8 +2091,9 @@
   logo:
     mediaItemUrl: '/images/case-studies/seduc-lakebase.svg'
     mediaDetails:
-      width: 240
-      height: 32
+      width: 78
+      height: 51
+    displayHeight: 51
   quote: ''
   author:
     name: ''
@@ -2108,8 +2111,8 @@
   logo:
     mediaItemUrl: '/images/case-studies/cmspi-lakebase.svg'
     mediaDetails:
-      width: 100
-      height: 32
+      width: 147
+      height: 33
   quote: ''
   author:
     name: ''
@@ -2127,7 +2130,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/independer-lakebase.svg'
     mediaDetails:
-      width: 160
+      width: 129
       height: 32
   quote: ''
   author:
@@ -2146,7 +2149,7 @@
   logo:
     mediaItemUrl: '/images/case-studies/nops-lakebase.svg'
     mediaDetails:
-      width: 72
+      width: 108
       height: 32
   quote: ''
   author:
