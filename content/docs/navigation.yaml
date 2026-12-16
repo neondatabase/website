@@ -1187,36 +1187,6 @@
               slug: guides/tables
             - title: Integrations
               slug: manage/integrations
-        - section: Monitoring & observability
-          icon: report
-          items:
-            - title: Overview
-              slug: introduction/monitoring
-            - title: Metrics & logs
-              slug: reference/metrics-logs
-              icon: report
-            - title: Monitoring dashboard
-              slug: introduction/monitoring-page
-            - title: System operations
-              slug: manage/operations
-            - title: Active queries
-              slug: introduction/monitor-active-queries
-            - title: Query performance
-              slug: introduction/monitor-query-performance
-            - title: Logs
-              slug: introduction/monitor-logs
-            - title: Third-party monitoring
-              items:
-                - title: Datadog
-                  slug: guides/datadog
-                - title: Grafana Cloud
-                  slug: guides/grafana-cloud
-                - title: OpenTelemetry
-                  slug: guides/opentelemetry
-                - title: pgAdmin
-                  slug: introduction/monitor-pgadmin
-                - title: PgHero
-                  slug: introduction/monitor-pghero
         - section: Operations & maintenance
           icon: settings
           items:
@@ -1233,6 +1203,37 @@
                   slug: manage/updates
             - title: Regions
               slug: introduction/regions
+    - title: Monitoring & observability
+      slug: introduction/monitoring
+      icon: report
+      items:
+        - title: Overview
+          slug: introduction/monitoring
+        - title: Metrics & logs
+          slug: reference/metrics-logs
+          icon: report
+        - title: Monitoring dashboard
+          slug: introduction/monitoring-page
+        - title: System operations
+          slug: manage/operations
+        - title: Active queries
+          slug: introduction/monitor-active-queries
+        - title: Query performance
+          slug: introduction/monitor-query-performance
+        - title: Logs
+          slug: introduction/monitor-logs
+        - title: Third-party monitoring
+          items:
+            - title: Datadog
+              slug: guides/datadog
+            - title: Grafana Cloud
+              slug: guides/grafana-cloud
+            - title: OpenTelemetry
+              slug: guides/opentelemetry
+            - title: pgAdmin
+              slug: introduction/monitor-pgadmin
+            - title: PgHero
+              slug: introduction/monitor-pghero
     - title: Resilience & architecture
       slug: introduction/architecture-overview
       icon: architecture

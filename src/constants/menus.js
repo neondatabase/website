@@ -94,9 +94,9 @@ export default {
               description: 'Autoscale with traffic & pay for what you use',
             },
             {
-              title: 'Large databases',
+              title: 'Always-on Postgres',
               to: `${LINKS.useCases}/large-databases`,
-              description: 'Restore & replicate your DB in seconds',
+              description: 'TB-size DBs that feel like GBs',
             },
           ],
         },
@@ -155,6 +155,11 @@ export default {
               description: 'Connect on Discord',
             },
             {
+              title: 'Example apps',
+              to: LINKS.examples,
+              description: 'Live demos and source code',
+            },
+            {
               title: 'Startups',
               to: LINKS.startups,
               description: 'Build with Neon',
@@ -178,6 +183,11 @@ export default {
               title: 'Contact sales',
               to: LINKS.contactSales,
               description: 'Contact sales team',
+            },
+            {
+              title: 'Open source',
+              to: LINKS.programsOpenSource,
+              description: 'Sponsorships for maintainers',
             },
             {
               title: 'Security',
@@ -238,6 +248,10 @@ export default {
         {
           text: 'Community Guides',
           to: LINKS.guides,
+        },
+        {
+          text: 'Example Apps',
+          to: LINKS.examples,
         },
         {
           text: 'FAQs',

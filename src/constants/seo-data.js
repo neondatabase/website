@@ -87,6 +87,12 @@ export default {
       "Open-source function templates, built with tools like Vercel's Chat SDK, Mastra, and TanStack AI, that you or your agent add to a Neon project with one command and start from working code.",
     pathname: LINKS.functionsTemplates,
   },
+  examples: {
+    title: 'Neon example apps: live demos and source code',
+    description:
+      'Example apps built on Neon. Try live demos and read the code for Lakebase Postgres, Functions, Object Storage, AI Gateway, Auth and Realtime.',
+    pathname: LINKS.examples,
+  },
   auth: {
     title: 'Neon Auth — Managed Better Auth that branches with your backend',
     description:
@@ -150,14 +156,6 @@ export default {
     imagePath: '/images/social-previews/branching.jpg',
     pathname: LINKS.branching,
     type: 'article',
-  },
-  platforms: {
-    title: 'Embedded Postgres for Platforms: A Database per User via API | Neon',
-    description:
-      'Give every user, workspace, or generated app its own Postgres database. Neon projects provision in about a second, scale to zero when idle, and are managed through the API with per-project quotas. Retool manages 300,000+ databases this way.',
-    pathname: LINKS.platforms,
-    type: 'article',
-    imagePath: '/images/social-previews/platforms.jpg',
   },
   storage: {
     title: 'Lakebase Postgres Storage: Bottomless, Copy-on-Write Database Storage',
