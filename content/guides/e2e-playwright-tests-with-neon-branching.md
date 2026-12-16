@@ -4,7 +4,7 @@ subtitle: Learn how to use GitHub Actions to create isolated database branches f
 enableTableOfContents: true
 author: dhanush-reddy
 createdAt: '2025-09-03T00:00:00.000Z'
-updatedOn: '2026-09-24T18:22:11.000Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 End-to-end (E2E) testing catches problems unit tests miss, but it gets complicated when database changes are involved. Running tests that depend on a specific schema against a shared staging environment leads to flaky results and teams waiting on each other.
@@ -45,12 +45,12 @@ By the end of this guide, you'll have a CI/CD pipeline that runs database-depend
 
 This guide uses Playwright with Next.js, but you can adapt the concepts to other frameworks.
 
-Clone the [Neon Playwright example](https://github.com/neondatabase-labs/neon-playwright-example) repository. You will use this as a starting point for your tests. The repository contains a Todo app built with Next.js, TypeScript, and Drizzle ORM, with Playwright tests already set up.
+Clone the [Neon Playwright example](https://github.com/neondatabase/neon-playwright-example) repository. You will use this as a starting point for your tests. The repository contains a Todo app built with Next.js, TypeScript, and Drizzle ORM, with Playwright tests already set up.
 
 1. Run the following commands to clone the repository and install dependencies:
 
    ```bash
-   git clone https://github.com/neondatabase-labs/neon-playwright-example
+   git clone https://github.com/neondatabase/neon-playwright-example
    cd neon-playwright-example
    npm install
    cp .env.example .env
@@ -385,7 +385,7 @@ The pull request should now show a comment summarizing the schema changes:
 You can find the complete source code for this example on GitHub.
 
 <DetailIconCards>
-<a href="https://github.com/neondatabase-labs/neon-playwright-example" description="Get started with automated E2E testing using Neon, Playwright, and GitHub Actions" icon="github">Neon Branching with E2E Playwright tests example</a>
+<a href="https://github.com/neondatabase/neon-playwright-example" description="Get started with automated E2E testing using Neon, Playwright, and GitHub Actions" icon="github">Neon Branching with E2E Playwright tests example</a>
 </DetailIconCards>
 
 ## Conclusion

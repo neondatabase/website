@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-11T23:10:39.143Z'
+updatedOn: '2026-12-16T00:34:16.538Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -553,6 +553,33 @@ When you set a password in SQL, the full statement, password included, is saved 
    ALTER ROLE app_user LOGIN;
    ```
 
+### Switch to a role you created
+
+Roles with `neon_superuser` membership, such as `neondb_owner`, have `CREATEROLE` but aren't Postgres superusers. In Postgres 16 and later, a role that one of them creates with SQL gives the creator the `ADMIN` option, but not the right to switch to it. Until the creator grants the new role to itself, it can't `SET ROLE` to that role or make that role the owner of an object:
+
+```sql
+SET ROLE app_user;
+-- ERROR:  permission denied to set role "app_user"
+
+ALTER TABLE orders OWNER TO app_user;
+-- ERROR:  must be able to SET ROLE "app_user"
+```
+
+For example, an app that connects as `neondb_owner` and runs `SET ROLE app_user` on each request fails this way if `neondb_owner` created `app_user` with SQL. To fix it, grant the role to the role you're connected as:
+
+```sql
+GRANT app_user TO CURRENT_USER;
+```
+
+The grant only clears the `SET ROLE` check. `ALTER ... OWNER TO` still needs its other privileges, for example `CREATE` on the object's schema for the new owner.
+
+To get this membership automatically for the roles you create in a session, set `createrole_self_grant` before you create them:
+
+```sql
+SET createrole_self_grant = 'set, inherit';
+CREATE ROLE app_user NOLOGIN;
+```
+
 ## Creating NOLOGIN roles
 
 Neon supports creating Postgres roles with the `NOLOGIN` attribute. This allows you to define roles that cannot authenticate but can be granted privileges.
@@ -580,5 +607,6 @@ The following names are reserved and cannot be given to a role:
 - `none`
 - `web_access`
 - `token_roles`
+- `neon_extension_manager`
 
 <NeedHelp/>

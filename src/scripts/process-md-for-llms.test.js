@@ -194,6 +194,16 @@ Be careful with this setting.
       expect(result).not.toContain('<StatBlock');
     });
 
+    it('should list each sponsored project as a link', async () => {
+      const result = await processInlineMdx(`
+<SponsoredProjects />
+`);
+      expect(result).toContain(
+        'Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](https://github.com/brianc/node-postgres).'
+      );
+      expect(result).not.toContain('<SponsoredProjects');
+    });
+
     it('renders ImageWithCommand as an image, description, and shell command', async () => {
       const result = await processInlineMdx(`
 <ImageWithCommand src="/setup.jpg" alt="Editor" width={800} height={600} loading="eager" description="Set up your agent." command="npx neon@latest init" />
