@@ -7,7 +7,7 @@ summary: >-
   uv project for the runtime and deploys it next to your Postgres data.
 enableTableOfContents: true
 isDraft: true
-updatedOn: '2026-12-16T13:55:32.309Z'
+updatedOn: '2026-12-16T15:09:31.894Z'
 ---
 
 A Python function is an [ASGI](https://asgi.readthedocs.io) app in a [uv](https://docs.astral.sh/uv/) project. It runs on Python 3.14 on the same platform as Node.js functions, at the same branch-specific URLs, with `DATABASE_URL` and the other [Neon variables](/docs/compute/functions/environment-variables) injected, and you can invoke it on a schedule with [Function Triggers](/docs/compute/functions/triggers/overview).
@@ -44,13 +44,14 @@ neon deploy
 
 The CLI copies the app into `functions/python/`, locks its dependencies with its own uv, and declares it in `neon.ts` with `runtime: "python314"`. It asks before locking. Pass `--yes` to lock without asking, or `--no-install` to skip locking and run `uv lock` yourself.
 
-The app has one catch-all route that answers every path and method:
+The app has two routes:
 
-```json
-{ "message": "Hello from Neon Functions!", "method": "GET" }
-```
+| Route             | Returns                                                                                       |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| `GET /`           | `{"message": "Hello from Neon Functions!"}`                                                   |
+| `POST /greetings` | `{"message": "Hello, <name>!"}` for a body of `{"name": "<name>"}`, or `422` without a `name` |
 
-Replace that route in `functions/python/main.py` with your own. A route you add after it never matches, because the catch-all matches first.
+Add your own endpoints to `functions/python/main.py`, each as its own route.
 
 ## Add a Python function
 
