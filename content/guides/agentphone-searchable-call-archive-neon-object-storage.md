@@ -1,10 +1,10 @@
 ---
 title: Build a searchable AgentPhone call archive with Neon Object Storage and Lakebase Search
-subtitle: Copy each AgentPhone call recording and picture message into a private Neon Object Storage bucket, keep the transcripts in Lakebase Postgres on Neon, and find past calls by meaning and by keywords with Lakebase Search and Neon AI Gateway
+subtitle: Archive each AgentPhone call recording and picture message in a private Neon Object Storage bucket, keep the transcripts in Lakebase Postgres on Neon, and search past calls by meaning and by keywords with Lakebase Search and Neon AI Gateway
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-16T09:19:47.191Z'
+updatedOn: '2026-12-16T09:28:22.471Z'
 ---
 
 Under [MiFID II](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-16-organisational-requirements), the EU's Markets in Financial Instruments Directive, investment firms have to keep client call recordings for five years. In the UK, a customer usually has [six years](https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/expect/time-limits) to complain, and when the Financial Ombudsman Service investigates, it [asks for the relevant call recordings](https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/information-from-financial-businesses). So a business may have to pull one call out of years of them.
@@ -28,7 +28,7 @@ To find a recording, describe part of the calls you may remember, for example "c
 
 ## Architecture
 
-<InlineSvg src="/docs/guides/agentphone-call-recordings-neon-object-storage-architecture.svg" title="A caller phones or texts AgentPhone. When a call ends, AgentPhone sends agent.call_ended to the callarchive Neon Function, and picture messages arrive as agent.message. The Neon Function pulls each recording from AgentPhone, saves recordings and pictures in Object Storage, embeds each transcript with AI Gateway, and stores calls and messages in Postgres, where Lakebase Search indexes the embeddings and the transcript text. Your app's search page sends a question to the Neon Function and gets the closest matches by meaning and keywords back with presigned recording URLs." />
+<InlineSvg src="/docs/guides/agentphone-searchable-call-archive-neon-object-storage-architecture.svg" title="A caller phones or texts AgentPhone. When a call ends, AgentPhone sends agent.call_ended to the callarchive Neon Function, and picture messages arrive as agent.message. The Neon Function pulls each recording from AgentPhone, saves recordings and pictures in Object Storage, embeds each transcript with AI Gateway, and stores calls and messages in Postgres, where Lakebase Search indexes the embeddings and the transcript text. Your app's search page sends a question to the Neon Function and gets the closest matches by meaning and keywords back with presigned recording URLs." />
 
 AgentPhone answers your number and runs the conversation, either with an agent it hosts or with a webhook of your own, like the one in [Build an AgentPhone voice agent with Neon Functions and AI Gateway](/guides/agentphone-voice-agent-neon-functions). The archive sits beside that agent and never replies to callers, because the Neon Function only listens for two events:
 
@@ -240,7 +240,7 @@ The [call archive Neon Function](https://github.com/rishi-raj-jain/agentphone-ca
 
 ### Verify webhooks and skip retries
 
-<InlineSvg src="/docs/guides/agentphone-call-recordings-neon-object-storage-retries.svg" title="Two deliveries of agent.call_ended for the same call. On the first delivery, the Neon Function runs INSERT … ON CONFLICT DO NOTHING, Postgres inserts one row, and the Neon Function returns 200 and then archives the call. On a retry with the same callId, the same INSERT inserts no rows, so the Neon Function returns 200 and archives nothing." />
+<InlineSvg src="/docs/guides/agentphone-searchable-call-archive-neon-object-storage-retries.svg" title="Two deliveries of agent.call_ended for the same call. On the first delivery, the Neon Function runs INSERT … ON CONFLICT DO NOTHING, Postgres inserts one row, and the Neon Function returns 200 and then archives the call. On a retry with the same callId, the same INSERT inserts no rows, so the Neon Function returns 200 and archives nothing." />
 
 ```ts {9,17,21} collapse={11-16}
 async function saveCall(data: CallEndedData) {
@@ -273,7 +273,7 @@ The row includes `transcript_text`, so the BM25 index can match the call before 
 
 ### Store recordings and embeddings
 
-<InlineSvg src="/docs/guides/agentphone-call-recordings-neon-object-storage-archive-steps.svg" title="When agent.call_ended arrives, the Neon Function inserts the call and returns 200 to AgentPhone. The rest runs in waitUntil after the response. Neon AI Gateway embeds the summary and transcript, and Postgres saves the embedding. The Neon Function then downloads the recording from AgentPhone, waiting 10 seconds and trying again on a 404, up to 6 tries. It puts the WAV into Object Storage under recordings/ and saves the recording key, type, and size in Postgres." />
+<InlineSvg src="/docs/guides/agentphone-searchable-call-archive-neon-object-storage-archive-steps.svg" title="When agent.call_ended arrives, the Neon Function inserts the call and returns 200 to AgentPhone. The rest runs in waitUntil after the response. Neon AI Gateway embeds the summary and transcript, and Postgres saves the embedding. The Neon Function then downloads the recording from AgentPhone, waiting 10 seconds and trying again on a 404, up to 6 tries. It puts the WAV into Object Storage under recordings/ and saves the recording key, type, and size in Postgres." />
 
 ```ts {5,11,25,36-37} collapse={38-43}
 // The recording can take a few seconds to be ready after the call ends.
@@ -346,7 +346,7 @@ For a message with media, `saveMessage()` inserts the message, and `storeMedia()
 
 ### Search by meaning and keywords
 
-<InlineSvg src="/docs/guides/agentphone-call-recordings-neon-object-storage-hybrid-search.svg" title="The question “customer says they were billed twice” is searched two ways. Neon AI Gateway turns it into an embedding, and lakebase_ann ranks calls by meaning: the invoice call first, the sink call second, and the water heater call third. The question's words go to lakebase_bm25, which ranks the invoice call first and matches no other call. RRF gives each call 1/(60 + rank) for each list it appears in and adds them up, so the invoice call scores 1/61 + 1/61 = 0.0328, the sink call 1/62 = 0.0161, and the water heater call 1/63 = 0.0159." />
+<InlineSvg src="/docs/guides/agentphone-searchable-call-archive-neon-object-storage-hybrid-search.svg" title="The question “customer says they were billed twice” is searched two ways. Neon AI Gateway turns it into an embedding, and lakebase_ann ranks calls by meaning: the invoice call first, the sink call second, and the water heater call third. The question's words go to lakebase_bm25, which ranks the invoice call first and matches no other call. RRF gives each call 1/(60 + rank) for each list it appears in and adds them up, so the invoice call scores 1/61 + 1/61 = 0.0328, the sink call 1/62 = 0.0161, and the water heater call 1/63 = 0.0159." />
 
 ```ts {10,22-24,27,38-39} collapse={33-35, 48-53}
 // GET /search?q=... ranks calls by meaning and by keywords with Lakebase

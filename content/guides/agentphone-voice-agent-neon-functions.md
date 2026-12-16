@@ -4,7 +4,7 @@ subtitle: Answer each AgentPhone call turn with a Neon Function, stream the repl
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-16T09:19:47.191Z'
+updatedOn: '2026-12-16T09:28:22.471Z'
 ---
 
 [Universals and cultural variation in turn-taking in conversation](https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/), a 2009 study of conversations in 10 languages, found that people started answering a question 208 milliseconds after it ended, on average, and that a "yes" came faster than a "no". That's the pace a voice agent is measured against. If it waits for its whole reply before speaking, it can sound unsure even when it's right, and callers also notice when they have to explain the same problem twice.
@@ -392,6 +392,6 @@ export default defineConfig({
 - AgentPhone waits 30 seconds for a voice reply by default, and if the Neon Function calls slower tools, you can change that with `timeout` (5 to 120 seconds) on the agent webhook.
 - When you want to transfer a call to a person, give the agent a `transferNumber` and return `{"action": "transfer"}` from a turn, as described in [Voice webhook responses](https://docs.agentphone.ai/documentation/guides/webhooks#voice-webhook-responses).
 - `waitUntil` keeps the Neon Function running for up to 15 minutes after the response, giving you enough time for a summary. If the summary fails, `summary` stays empty and the agent has no notes from that call.
-- To keep each call's recording and search past calls, see [Keep AgentPhone call recordings and media in Neon Object Storage](/guides/agentphone-call-recordings-neon-object-storage).
+- To keep each call's recording and search past calls, see [Build a searchable AgentPhone call archive with Neon Object Storage and Lakebase Search](/guides/agentphone-searchable-call-archive-neon-object-storage).
 
 <NeedHelp/>
