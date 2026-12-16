@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-11T18:30:11.971Z'
+updatedOn: '2026-12-16T14:59:39.168Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -342,6 +342,15 @@ Unless you grant it more, a role's session on `postgres` or `template1` is limit
 - It can read system catalogs such as `pg_database` and `pg_roles`, as any Postgres role can. They show the names of roles and databases, but no rows from your tables.
 - In `postgres`, it can create temporary tables, which Postgres drops when the session ends. `template1` doesn't allow them.
 - In `postgres`, it can query `pg_stat_statements`, but it sees only the text of its own statements. Other roles' statements show as `<insufficient privilege>`.
+
+You can't revoke that `pg_stat_statements` access with `REVOKE`. Neon's system role `cloud_admin` owns the `pg_stat_statements` view, and `PUBLIC` has `SELECT` on it. The same applies in a database you create when you install the extension there yourself. Revoking `SELECT` from `PUBLIC` changes nothing, and revoking it from one role has no effect while `PUBLIC` holds the grant:
+
+```sql
+REVOKE SELECT ON public.pg_stat_statements FROM PUBLIC;
+
+SELECT relacl FROM pg_class WHERE oid = 'public.pg_stat_statements'::regclass;
+-- The =r/cloud_admin entry is the PUBLIC grant, and it's still there
+```
 
 ## Built-in function privileges
 
