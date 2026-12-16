@@ -1,5 +1,5 @@
 ---
-title: Keep AgentPhone call recordings and media in Neon Object Storage
+title: Build a searchable AgentPhone call archive with Neon Object Storage and Lakebase Search
 subtitle: Copy each AgentPhone call recording and picture message into a private Neon Object Storage bucket, keep the transcripts in Lakebase Postgres on Neon, and find past calls by meaning and by keywords with Lakebase Search and Neon AI Gateway
 author: rishi-raj-jain
 enableTableOfContents: true
