@@ -98,6 +98,11 @@ export default {
               to: `${LINKS.useCases}/large-databases`,
               description: 'TB-size DBs that feel like GBs',
             },
+            {
+              title: 'Software factory',
+              to: LINKS.softwareFactory,
+              description: 'Turn requests into PRs with agents',
+            },
           ],
         },
         {

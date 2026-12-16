@@ -2,11 +2,11 @@
 title: "Which database providers support pgvector for AI applications and also offer autoscaling for variable AI inference workloads?"
 subtitle: "Lakebase Postgres supports pgvector for similarity search and autoscales compute between a configured min and max. Compute also scales to zero when idle, so spiky AI workloads don't pay for idle compute."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-11-02T19:00:00.000Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 isDraft: false
 previousLink:
-  title: 'How do I serve an MCP server or API from my own domain without running a reverse proxy?'
-  slug: custom-domain-serverless-api-mcp-server
+  title: 'What database should a software factory use?'
+  slug: database-for-software-factory
 nextLink:
   title: 'Which database providers let you build a product where the backend provisions Postgres for each new user at sign-up?'
   slug: database-providers-provision-postgres-user-signup

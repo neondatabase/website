@@ -75,7 +75,7 @@ The state of the factory lives in Postgres. The whole factory state is one table
 
 ![The jobs table with three rows: sentry:7881747510 (fix, done, neon-todo/pull/6), issue:1 (change, done, neon-todo/pull/2) and review:2 (review, done, a pull request comment).](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-jobs-table.png)
 
-The agents work on a clone of your repository and don't get a database of their own. If your jobs also need to change data, Russ's post shows how to [give every request its own branch of production](https://neon.com/blog/building-a-software-factory-on-neon), with an expiration so abandoned work cleans itself up.
+The agents work on a clone of your repository and don't get a database of their own. If your jobs also need to change data, Russ's post shows how to [give every request its own branch of production](https://neon.com/blog/building-a-software-factory-on-neon), with an expiration so abandoned work cleans itself up. You can also [compare the template with the starter prompt](/software-factory#template-or-prompt) before you pick one.
 
 Everything about this factory is code. Changing what starts a job or what opens a pull request means adding to or refactoring the factory code, which your coding agent can do for you. `signals()` decides what comes in and `publish()` decides what comes out:
 

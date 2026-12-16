@@ -2,14 +2,14 @@
 title: "How do I use Clerk, Auth0, or Firebase tokens with Postgres Row-Level Security?"
 subtitle: "Register your provider's JWKS URL with the Neon Data API, make sure tokens carry a role claim of authenticated, and write RLS policies on auth.user_id(). The Data API verifies each token and runs the query as that role."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-02T00:00:00.000Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 isDraft: false
 previousLink:
-  title: 'Which tools support testing fixes against real production data?'
-  slug: tools-testing-fixes-production-data
+  title: 'How do I track model costs per request in a software factory?'
+  slug: track-model-costs-per-software-factory-request
 nextLink:
-  title: 'What is Lakebase Postgres, and why does it matter for app developers?'
-  slug: what-is-lakebase-postgres
+  title: 'What is a software factory?'
+  slug: what-is-a-software-factory
 ---
 
 Use the Neon [Data API](/docs/data-api/overview) with your existing provider. The Data API works with any authentication provider that issues JWTs: you give it the provider's JWKS URL, it verifies the signature on every request, and your Postgres Row-Level Security policies read the user ID from the token ([custom providers](/docs/data-api/custom-authentication-providers)). You keep Clerk, Auth0, or Firebase for sign-in and move authorization into your Lakebase Postgres database.
