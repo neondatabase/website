@@ -7,7 +7,7 @@ seo:
   description: >-
     Neon commits a minimum of $200,000 a year to open source maintainers
     through GitHub Sponsors. Every project in the program gets a one-time or
-    monthly payment, plus Neon and AI Gateway credits.
+    monthly payment.
 updatedOn: '2026-12-16T01:00:00.000Z'
 image: '/images/social-previews/programs/open-source.jpg'
 ---
@@ -73,7 +73,7 @@ Before you apply, make sure your project has:
 
 1. **A public open source repository:** The project is released under an OSI-approved open source license.
 2. **Active development:** You're actively working on it, with recent releases, commits, or issue triage.
-3. **A GitHub Sponsors profile:** The repository or its maintainer has an active [GitHub Sponsors](https://github.com/sponsors) profile, which is where the payment goes.
+3. **A GitHub Sponsors profile:** The project's organization or a maintainer has an active [GitHub Sponsors](https://github.com/sponsors) profile, which is where the payment goes.
 
 ### How we choose projects
 
