@@ -1,24 +1,27 @@
 ---
 title: 'Embedded Postgres and Backends for Platforms'
 subtitle: Give every user, workspace, or generated app its own Postgres database, or a full backend, through the Neon API
+hero:
+  label: Platforms
+  image: /images/pages/use-cases/platforms.svg
+  alt: Three tenants with separate Postgres databases in a larger fleet
+  buttonText: Get started
+  buttonUrl: '/docs/guides/platform-integration-overview'
 summary: >-
-  Embedded Postgres gives each user or workspace an isolated database
-  inside your product. Use the Neon API for projects you manage, a claim
-  link to hand off ownership, or OAuth for existing Neon accounts. Set
-  quotas per tenant and use consumption metrics for billing. Retool manages
-  more than 300,000 databases this way.
+  Platforms can embed a Postgres database or a full backend per user,
+  workspace, or generated app. Use the Neon API to provision projects,
+  set per-tenant quotas, and track usage for billing. Hand off ownership
+  with a claim link or connect existing Neon accounts with OAuth.
+  Retool manages more than 300,000 databases through the Neon API.
 enableTableOfContents: true
 seo:
-  title: 'Embedded Postgres for Platforms: A Database per User | Neon'
+  title: 'Embedded Postgres and Backends for Platforms | Neon'
   description: >-
-    Embed Postgres in your product with one database per user. Compare API
-    provisioning, claimable projects, and OAuth, and set per-tenant quotas
-    on Neon.
-updatedOn: '2026-12-15T14:50:59.701Z'
-image: '/images/social-previews/platforms.jpg'
+    Give each user or workspace an isolated Postgres database or a full
+    backend. Use the Neon API to set quotas and track usage per tenant.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/platforms-hero.jpg'
 ---
-
-![Databases deployed across a fleet, with active databases lit up in green and idle ones dimmed as they scale to zero](/images/pages/platforms/databases-deployed.svg 'square priority')
 
 Embedded Postgres lets you offer a database inside your product, under your brand and pricing. Create a [Neon project](/docs/manage/projects) per user or workspace through the [Neon API](/docs/reference/api). Each tenant gets an isolated [Lakebase Postgres](/lakebase) database and connection string. You set quotas and meter usage without running the database fleet.
 

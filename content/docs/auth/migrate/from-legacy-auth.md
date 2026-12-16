@@ -39,7 +39,7 @@ If you're using legacy Neon Auth with Stack Auth, you can continue using it. We'
 
 - **Simplified Configuration**
 
-  One environment variable instead of four. Easier setup, fewer moving parts.
+  Fewer environment variables: two for Next.js and one for a React SPA, instead of three for Stack Auth. Easier setup, fewer moving parts.
 
 - **Open-Source Foundation**
 
@@ -56,7 +56,7 @@ STACK_SECRET_SERVER_KEY=your-server-secret
 ```
 
 ```env filename=".env (after - Better Auth)"
-NEON_AUTH_BASE_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.build/neondb/auth
+NEON_AUTH_BASE_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.tech/neondb/auth
 NEON_AUTH_COOKIE_SECRET=your-secret-at-least-32-characters-long
 ```
 
