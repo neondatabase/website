@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-14T22:23:28.746Z'
+updatedOn: '2026-12-17T01:11:41.328Z'
 ---
 
 <InfoBlock>
@@ -155,7 +155,7 @@ You can run your app on your machine with tokens, against your production branch
 `VERCEL_OIDC_TOKEN` lasts 12 hours. When it expires, run `vercel env pull` again.
 
 <Admonition type="warning" title="Development tokens connect to production">
-A token for the Development environment is issued for your production branch, so your local app reads and writes production data. To develop against a separate branch, use a password role instead.
+A token for the Development environment is issued for your production branch, so your local app reads and writes production data. This is also how the Development environment works with password authentication: it uses your production branch's connection string. To develop against a separate branch, use a password role instead.
 </Admonition>
 
 **With a password role**
@@ -173,13 +173,18 @@ A token for the Development environment is issued for your production branch, so
 Get a token as yourself with the Vercel CLI (version 68.8.0 or later; the command is in beta), and pass it to `psql` as the password:
 
 ```bash shouldWrap
-PGPASSWORD="$(vercel integration resource token <database-name>)" psql "postgresql://neondb_owner@<host>/neondb?sslmode=verify-full&sslrootcert=system"
+PGPASSWORD="$(vercel integration resource token <database-name> --scope <team>)" psql "postgresql://neondb_owner@<host>/neondb?sslmode=verify-full&sslrootcert=system"
 ```
 
-- Replace `<host>` with the database's `PGHOST` value, which is also in the **Connect** modal in the Neon Console. If the database belongs to a Vercel team other than your current scope, add `--scope <team-slug>` to the `vercel` command.
-- `sslrootcert=system` needs `psql` 16 or later.
-- The token is issued for your production branch and lasts 15 minutes. An open session keeps working after the token expires, and reconnecting needs a new token.
-- Add `--project <project-name>` to get the token your project's Development environment receives instead. The database must be connected to that environment, and the token is still for your production branch.
+Replace the placeholders:
+
+- `<team>`: the Vercel team that owns the database. It's the slug in your Vercel dashboard URL (`vercel.com/<team>/...`), or run `vercel teams list`. You can leave out `--scope` when you run the command in a directory linked to a project on that team with `vercel link`.
+- `<database-name>`: the database's name in Vercel. Run `vercel integration list --integration neon --scope <team>` and use the **Name** column, or find it under **Storage** in the Vercel dashboard. If you see `No resource ... found`, check the name and team.
+- `<host>`: the database's `PGHOST` value, which is also in the **Connect** modal in the Neon Console.
+
+The token works only on your production branch and lasts 15 minutes. An open session keeps working after the token expires, and reconnecting needs a new token. `sslrootcert=system` needs `psql` 16 or later.
+
+To get the token your project's Development environment receives instead, add `--project <project-name>`. The database must be connected to that environment, and the token is still for your production branch.
 
 GUI tools that save a password can't keep using a token, because it expires. For them, and to connect to any branch other than production, use a role with a password, as in [Set up local development](#set-up-local-development).
 
