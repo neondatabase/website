@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-07T15:30:45.871Z'
+updatedOn: '2026-12-15T23:57:04.191Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -37,26 +37,28 @@ Note that `--env` here takes a path to a `.env` file. The `--env` flag on `neon 
 
 ## Deploy with `neon functions deploy`
 
-To deploy one function directly, without a `neon.ts` config:
+To deploy one function directly from its flags. The command never reads `neon.ts`, so it behaves the same with or without one:
 
 ```bash shouldWrap
 neon functions deploy <slug> [--src <dir-or-entry-file>] [--env KEY=VALUE] [--wait]
 ```
 
-By default, the CLI bundles your source with esbuild, zips the output, and uploads it. Pass `--no-bundle` to skip esbuild and ship a prebuilt source as-is. The first deploy creates the function; subsequent deploys update it. See the [neon functions reference](/docs/cli/functions) for the full command surface.
+By default, the CLI bundles your source with esbuild, zips the output, and uploads it. For a Python function, it packages your uv project instead. See [Python functions](/docs/compute/functions/python#deploy). Pass `--no-bundle` to skip esbuild and ship a prebuilt source as-is. The first deploy creates the function; subsequent deploys update it. See the [neon functions reference](/docs/cli/functions) for the full command surface.
 
 <Admonition type="note" title="esbuild not found">
 The `neon` CLI ships `esbuild` for most platforms. If bundling fails with an `esbuild not found` error, install it (`npm install -g esbuild`) or set `NEON_ESBUILD_PATH` to an esbuild binary. `NEON_ESBUILD_PATH` is read by the CLI's own bundler, not by `buildFunctionBundle` in [`@neon/config-runtime`](/docs/reference/config-runtime#function-bundling); when calling that package directly, pass a custom `bundleFunction` instead.
 </Admonition>
 
-| Flag              | Default                 | Description                                                                                                                                                                                                                                                                           |
-| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--src`           | `.` (current directory) | Function source: a directory containing `index.ts`, `index.js`, or `index.mjs` (the first match is the entry), or a path to the entry file. If you omit `--src`, pass at least one other option (`--env`, `--runtime`, or `--no-bundle`). A bare `neon functions deploy <slug>` fails |
-| `--env KEY=VALUE` | (none)                  | Set an environment variable. Repeatable. Stored with the deployment. Takes `KEY=VALUE` pairs, not a `.env` file path like `neon deploy --env`                                                                                                                                         |
-| `--runtime`       | `nodejs24`              | Function runtime. `nodejs24` is the only valid value                                                                                                                                                                                                                                  |
-| `--branch`        | linked branch           | Target branch. Defaults to the branch in `.neon`                                                                                                                                                                                                                                      |
-| `--wait`          | `true`                  | Poll until `completed` or `failed`, up to 10 minutes                                                                                                                                                                                                                                  |
-| `--no-bundle`     | off (bundles)           | Skip esbuild and zip a prebuilt source as-is. The directory root, or the file you point at, must be `index.mjs` or `index.js` (TypeScript can't ship unbundled). Use it when you run your own build step                                                                              |
+| Flag              | Default                 | Description                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--src`           | `.` (current directory) | Function source: a directory containing `index.ts`, `index.js`, or `index.mjs` (the first match is the entry), or a path to the entry file. For `python314`, a uv project directory with `pyproject.toml` and `uv.lock`. If you omit `--src`, pass at least one other option (`--env`, `--runtime`, `--entrypoint`, `--build`, or `--no-bundle`). A bare `neon functions deploy <slug>` fails |
+| `--env KEY=VALUE` | (none)                  | Set an environment variable. Repeatable. Stored with the deployment. Takes `KEY=VALUE` pairs, not a `.env` file path like `neon deploy --env`                                                                                                                                                                                                                                                 |
+| `--runtime`       | `nodejs24`              | Function runtime: `nodejs24` or `python314`. A function's runtime can't change after its first deployment                                                                                                                                                                                                                                                                                     |
+| `--entrypoint`    | `main:app`              | `python314` only. The ASGI app as `module:attr`, such as `mysite.asgi:application`                                                                                                                                                                                                                                                                                                            |
+| `--build`         | (none)                  | `python314` only. A shell command run in a copy of `--src` before packaging, such as `python manage.py collectstatic --noinput`                                                                                                                                                                                                                                                               |
+| `--branch`        | linked branch           | Target branch. Defaults to the branch in `.neon`                                                                                                                                                                                                                                                                                                                                              |
+| `--wait`          | `true`                  | Poll until `completed` or `failed`, up to 10 minutes                                                                                                                                                                                                                                                                                                                                          |
+| `--no-bundle`     | off (bundles)           | Skip esbuild and zip a prebuilt source as-is. The directory root, or the file you point at, must be `index.mjs` or `index.js` (TypeScript can't ship unbundled). Use it when you run your own build step                                                                                                                                                                                      |
 
 **Examples:**
 
@@ -72,9 +74,9 @@ neon functions deploy hello --src . --env RESEND_API_KEY=re_...
 neon functions deploy hello --src functions/hello.ts --branch feat/my-feature
 ```
 
-The CLI doesn't support a config-only deploy. Every `neon functions deploy` call bundles and uploads source, whether you pass `--src` or let it default to the current directory, so there's no way to change just an environment variable without also pointing at valid source, as in the example above.
+The CLI doesn't support a config-only deploy. Every `neon functions deploy` call bundles (or, for Python, packages) and uploads source, whether you pass `--src` or let it default to the current directory, so there's no way to change just an environment variable without also pointing at valid source, as in the example above.
 
-For a deploy that skips bundling and updates only the environment or runtime, use [the API](#deploy-with-the-api), which accepts config-only updates.
+For a deploy that skips bundling and updates only the environment, use [the API](#deploy-with-the-api), which accepts config-only updates.
 
 ## Deploy with the API
 
@@ -125,11 +127,11 @@ curl -X POST \
   -F 'environment={"MY_SECRET":"value"}'
 ```
 
-| Field         | Type   | Required          | Description                                                                                           |
-| ------------- | ------ | ----------------- | ----------------------------------------------------------------------------------------------------- |
-| `zip`         | binary | When code changes | ZIP of the bundled function. Omit only to update `environment` or `runtime` on an existing deployment |
-| `runtime`     | string | No                | `nodejs24` is the only valid value                                                                    |
-| `environment` | string | No                | JSON-encoded string-to-string map                                                                     |
+| Field         | Type   | Required          | Description                                                                                                                                                                                                                                                                                          |
+| ------------- | ------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zip`         | binary | When code changes | ZIP of the bundled function. Omit only to update `environment` on an existing deployment                                                                                                                                                                                                             |
+| `runtime`     | string | No                | `nodejs24` or `python314`. A new function without it runs on `nodejs24`, and an existing one keeps its runtime. Naming a different runtime than an existing function's is refused. For an account `python314` isn't enabled for, the deploy returns 403 with the code `function_runtime_unavailable` |
+| `environment` | string | No                | JSON-encoded string-to-string map                                                                                                                                                                                                                                                                    |
 
 The deploy endpoint accepts `multipart/form-data`. Use a `zip` part for code deploys and a single `environment` part containing the JSON-encoded map; don't send bracketed fields such as `environment[KEY]=value`. The first deployment for a function must include `zip`; later deployments can omit it for config-only changes.
 

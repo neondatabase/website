@@ -8,7 +8,7 @@ summary: >-
   mapping, common log entries that look like a problem but aren't, and
   wiring up application instrumentation like Sentry or OpenTelemetry.
 enableTableOfContents: true
-updatedOn: '2026-11-06T22:09:40.723Z'
+updatedOn: '2026-12-14T15:45:41.410Z'
 ---
 
 Every deployed function streams its logs to the Neon Console: everything your handler and its dependencies write with `console.log`, `console.info`, `console.warn`, `console.error`, or `console.debug`, plus a platform-emitted `invoke begin` / `invoke end` line around each request:
@@ -42,7 +42,9 @@ A function's log level comes from the `console` method used to emit it:
 
 `NOTICE` and `FATAL` also appear as filters in the log viewer but aren't currently emitted by Functions; they're part of the console's shared log-level set.
 
-Only those `console` methods reach your logs. Output written straight to `process.stdout` or `process.stderr`, including from a logger configured to write to a stream, is discarded. Point your logger at `console`, or use a [monitoring SDK](#application-instrumentation).
+In a Node.js function, only those `console` methods reach your logs. Output written straight to `process.stdout` or `process.stderr`, including from a logger configured to write to a stream, is discarded. Point your logger at `console`, or use a [monitoring SDK](#application-instrumentation).
+
+In a Python function, stdout, stderr, and the `logging` module all reach your logs. See [Python functions](/docs/compute/functions/python#logs) for how their levels map.
 
 ## Common log entries
 

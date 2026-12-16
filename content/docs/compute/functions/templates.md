@@ -8,7 +8,7 @@ summary: >-
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-12-09T10:12:48.817Z'
+updatedOn: '2026-12-16T13:55:32.309Z'
 ---
 
 Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for software factories, REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
@@ -113,6 +113,8 @@ curl -X POST http://localhost:8787/ \
   -H "content-type: application/json" \
   -d '{"prompt":"An astronaut drinking coffee in a neon-lit cafe"}'
 ```
+
+`neon dev` doesn't run [Python templates](/docs/compute/functions/python#start-from-a-template) yet. Deploy one to a branch to try it.
 
 ## Deploy
 
