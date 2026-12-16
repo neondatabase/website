@@ -1,4 +1,3 @@
-import clsx from 'clsx';
 import PropTypes from 'prop-types';
 
 import { SPONSORED_PROJECTS } from 'constants/sponsored-projects';
@@ -16,14 +15,14 @@ const logos = {
   msw: { Logo: MswLogo },
   'node-postgres': { Logo: NodePostgresLogo },
   psycopg: { Logo: PsycopgLogo },
-  tanstack: { Logo: TanStackLogo, wordmarkClassName: 'h-5' },
+  tanstack: { Logo: TanStackLogo, wordmarkClassName: 'h-5 w-auto' },
 };
 
 const ProjectLogo = ({ id, name }) => {
   const { Logo, wordmarkClassName } = logos[id] ?? {};
 
   if (wordmarkClassName) {
-    return <Logo className={clsx('w-auto', wordmarkClassName)} aria-hidden />;
+    return <Logo className={wordmarkClassName} aria-hidden />;
   }
 
   return (
@@ -48,9 +47,9 @@ const SponsoredProjects = () => (
     </p>
     <ul className="m-0! mt-5! flex flex-wrap items-center gap-x-8 gap-y-4 p-0!">
       {SPONSORED_PROJECTS.map(({ id, name, url }) => (
-        <li key={id} className="m-0! flex min-h-8 items-center before:content-none!">
+        <li key={id} className="m-0! before:content-none!">
           <a
-            className="flex items-center text-gray-new-50 transition-colors duration-200 hover:text-black-pure dark:text-gray-new-60 dark:hover:text-white"
+            className="flex min-h-8 items-center text-gray-new-50 transition-colors duration-200 hover:text-black-pure dark:text-gray-new-60 dark:hover:text-white"
             href={url}
             target="_blank"
             rel="noopener noreferrer"
