@@ -3,7 +3,7 @@ title: 'How do I export or download my Neon database as a SQL file?'
 subtitle: 'Run pg_dump in plain-text format against a direct (non-pooled) connection string.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-11-25T23:16:01.302Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 isDraft: false
 redirectFrom: []
 previousLink:
@@ -42,7 +42,7 @@ pg_dump -d "$NEON_URL" --no-owner -f dump.sql
 pg_dump -d "$NEON_URL" -t public.customers -f customers.sql
 ```
 
-Use `--no-owner` when you'll restore into Neon under different roles. Roles created through Neon are members of `neon_superuser`, which isn't a full Postgres superuser and can't run `ALTER OWNER`, so those statements would fail during the restore. See [Database object ownership considerations](/docs/import/migrate-from-postgres#database-object-ownership-considerations).
+Use `--no-owner` when you'll restore into Neon under different roles. Roles created through Neon are members of `neon_superuser`, which isn't a full Postgres superuser and by default can't run `ALTER OWNER`, so those statements would fail during the restore. See [Database object ownership considerations](/docs/import/migrate-from-postgres#database-object-ownership-considerations).
 
 ## Plain SQL vs custom format
 
