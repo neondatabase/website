@@ -7,6 +7,8 @@ import SectionLabel from 'components/shared/section-label';
 import ArrowRightIcon from 'icons/arrow-right.inline.svg';
 import { cn } from 'utils/cn';
 
+import BlogSlider from './blog-slider';
+
 const formatDate = (date) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
     month: 'short',
@@ -179,7 +181,7 @@ CompactCardItem.propTypes = itemPropTypes;
 // A post the way the blog grid shows it (BlogPostCard): cover on top, type and date in
 // mono, then the title and a three-line excerpt. No border and no dividers.
 const CoverCardItem = ({ type, title, description, url, date, image }) => (
-  <li className="flex">
+  <li className="flex min-w-0 snap-start">
     <article className="group relative flex w-full flex-col gap-5">
       {image && (
         <span className="relative block aspect-40/21 w-full overflow-hidden bg-[#181818]">
@@ -233,9 +235,21 @@ ComingSoonCard.propTypes = {
 // A collection with `theme: light` is the page's light section, in the colors of the
 // light section on /lakebase. The others stay on black.
 const Collection = ({ id, label, title, description, layout, theme, items, comingSoon }) => {
-  const isCovers = layout === 'covers';
-  const isCards = layout === 'cards' || isCovers;
   const isLight = theme === 'light';
+  const header = (
+    <>
+      <SectionLabel theme={isLight ? 'black' : 'white'}>{label}</SectionLabel>
+      <h2
+        className={cn(
+          'mt-5 max-w-272 text-5xl leading-dense font-normal tracking-tighter text-balance xl:text-4xl lg:text-[2.25rem] md:mt-4 md:text-[1.75rem]',
+          isLight ? 'text-black-pure' : 'text-white'
+        )}
+      >
+        {title}{' '}
+        <span className={isLight ? 'text-gray-new-40' : 'text-gray-new-50'}>{description}</span>
+      </h2>
+    </>
+  );
 
   return (
     <section
@@ -246,43 +260,36 @@ const Collection = ({ id, label, title, description, layout, theme, items, comin
       )}
       id={id}
     >
-      <Container className="z-10" size="1344">
-        <SectionLabel theme={isLight ? 'black' : 'white'}>{label}</SectionLabel>
-        <h2
-          className={cn(
-            'mt-5 max-w-272 text-5xl leading-dense font-normal tracking-tighter text-balance xl:text-4xl lg:text-[2.25rem] md:mt-4 md:text-[1.75rem]',
-            isLight ? 'text-black-pure' : 'text-white'
+      {layout === 'covers' ? (
+        <BlogSlider header={header} label={label}>
+          {items.map((item) => (
+            <CoverCardItem {...item} key={item.url} />
+          ))}
+        </BlogSlider>
+      ) : (
+        <Container className="z-10" size="1344">
+          {header}
+          {layout === 'cards' ? (
+            <ul className="mt-14 grid grid-cols-3 gap-4 lg:mt-12 lg:grid-cols-2 md:mt-10 md:grid-cols-1">
+              {items.map((item) => {
+                if (isLight) return <CardItem {...item} key={item.url} />;
+                return <CompactCardItem {...item} key={item.url} />;
+              })}
+              {comingSoon && <ComingSoonCard {...comingSoon} />}
+            </ul>
+          ) : (
+            <div className="mt-14 border-t border-gray-new-20 lg:mt-12 md:mt-10">
+              {items.map((item) =>
+                item.image ? (
+                  <PostItem {...item} key={item.url} />
+                ) : (
+                  <LineItem {...item} key={item.url} />
+                )
+              )}
+            </div>
           )}
-        >
-          {title}{' '}
-          <span className={isLight ? 'text-gray-new-40' : 'text-gray-new-50'}>{description}</span>
-        </h2>
-        {isCards ? (
-          <ul
-            className={cn(
-              'mt-14 grid grid-cols-3 lg:mt-12 lg:grid-cols-2 md:mt-10 md:grid-cols-1',
-              isCovers ? 'gap-x-8 gap-y-14 xl:gap-x-6 lg:gap-y-12 md:gap-y-10' : 'gap-4'
-            )}
-          >
-            {items.map((item) => {
-              if (isCovers) return <CoverCardItem {...item} key={item.url} />;
-              if (isLight) return <CardItem {...item} key={item.url} />;
-              return <CompactCardItem {...item} key={item.url} />;
-            })}
-            {comingSoon && <ComingSoonCard {...comingSoon} />}
-          </ul>
-        ) : (
-          <div className="mt-14 border-t border-gray-new-20 lg:mt-12 md:mt-10">
-            {items.map((item) =>
-              item.image ? (
-                <PostItem {...item} key={item.url} />
-              ) : (
-                <LineItem {...item} key={item.url} />
-              )
-            )}
-          </div>
-        )}
-      </Container>
+        </Container>
+      )}
     </section>
   );
 };

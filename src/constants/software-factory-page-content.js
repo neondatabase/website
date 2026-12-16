@@ -3,7 +3,7 @@ const scaffoldCommand = 'neon functions new software-factory';
 
 const softwareFactoryPageContent = {
   // Update this date when the page copy changes.
-  updatedOn: '2026-12-09',
+  updatedOn: '2026-12-16',
   slug: 'software-factory',
   hero: {
     label: 'Software factory',
@@ -71,6 +71,17 @@ const softwareFactoryPageContent = {
       description: 'How teams at Neon and Databricks build and run their own factories.',
       layout: 'covers',
       items: [
+        {
+          type: 'Blog post',
+          title: 'Build a software factory for your growth experiments',
+          description:
+            'Agents find where users drop off in the Neon Console, suggest experiments, and build the A/B tests we pick.',
+          url: '/blog/build-a-software-factory-for-your-growth-experiments',
+          date: '2026-12-14',
+          author: 'Rodney Sherwin Shibu',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/cover.jpg',
+        },
         {
           type: 'Blog post',
           title: 'We let a software factory work on database storage for a month',
