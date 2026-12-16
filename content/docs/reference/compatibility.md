@@ -16,14 +16,14 @@ redirectFrom:
   - /docs/postgresql/postgres-compatibility
   - /docs/introduction/compatibility
   - /docs/introduction/postgres-compatibility
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-09T10:44:59.214Z'
 ---
 
 **Neon is Postgres**. However, as a managed Postgres service, there are some differences you should be aware of.
 
 ## Postgres versions
 
-Neon supports Postgres 14, 15, 16, 17, 18, and 19. Postgres 18 is the default. You select the Postgres version you want to use when creating a Neon project. For information about creating a Neon project, see [Manage projects](/docs/manage/projects). Minor Postgres point releases are rolled out by Neon after extensive validation as part of regular platform maintenance.
+Neon supports Postgres 14, 15, 16, 17, 18, and 19. Postgres 18 is the default. Postgres 14 has reached community end of life, so choose a newer version for new projects. See [Postgres 14 end of life](/docs/postgresql/postgres-version-support#postgres-14-end-of-life). You select the Postgres version you want to use when creating a Neon project. For information about creating a Neon project, see [Manage projects](/docs/manage/projects). Minor Postgres point releases are rolled out by Neon after extensive validation as part of regular platform maintenance.
 
 For the current latest minor version available on Neon for each major version, and for details on how minor and major version updates work, see the [Lakebase Postgres version support policy](/docs/postgresql/postgres-version-support).
 
@@ -60,7 +60,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | `effective_io_concurrency`            | 20            |                                                                                                                                                                                                                         |
 | `effective_cache_size`                |               | Set based on the [compute cache](/docs/reference/glossary#compute-cache) size of your maximum Neon compute size                                                                                                         |
 | `fsync`                               | off           | Neon syncs data to the Neon database storage engine to store your data safely and reliably                                                                                                                              |
-| `hot_standby`                         | off           |                                                                                                                                                                                                                         |
+| `hot_standby`                         | off           | On for read replicas.                                                                                                                                                                                                   |
 | `idle_in_transaction_session_timeout` | 300000        |                                                                                                                                                                                                                         |
 | `listen_addresses`                    | '\*'          |                                                                                                                                                                                                                         |
 | `log_connections`                     | on            |                                                                                                                                                                                                                         |
@@ -69,7 +69,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | `log_temp_files`                      | 1048576       |                                                                                                                                                                                                                         |
 | `maintenance_work_mem`                | 65536         | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
 | `max_connections`                     | 112           | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
-| `max_parallel_workers`                | 8             |                                                                                                                                                                                                                         |
+| `max_parallel_workers`                | 8             | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
 | `max_replication_flush_lag`           | 10240         |                                                                                                                                                                                                                         |
 | `max_replication_slots`               | 10            |                                                                                                                                                                                                                         |
 | `max_replication_write_lag`           | 500           |                                                                                                                                                                                                                         |
@@ -88,7 +88,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 ### Parameter settings that differ by compute size
 
 Of the parameter settings listed above, the `max_connections`, `maintenance_work_mem`,
-`shared_buffers`, `max_worker_processes`, and `effective_cache_size` differ by your compute size (defined in [Compute Units (CU)](/docs/reference/glossary#compute-unit-cu)) or by your autoscaling configuration, which has a minimum and maximum compute size. To understand how values are set, see the formulas below.
+`shared_buffers`, `max_worker_processes`, `max_parallel_workers`, and `effective_cache_size` differ by your compute size (defined in [Compute Units (CU)](/docs/reference/glossary#compute-unit-cu)) or by your autoscaling configuration, which has a minimum and maximum compute size. To understand how values are set, see the formulas below.
 
 - The formula for `max_connections` is:
 
@@ -184,6 +184,14 @@ _For most applications, we recommend using connection pooling, which supports up
   ```
 
   For example, if your `max_compute_size` is 4 CU, your `max_worker_processes` setting would be 21.
+
+- The formula for `max_parallel_workers` is:
+
+  ```go
+  max_parallel_workers := max(floor(min_compute_size / 2), 8)
+  ```
+
+  The result is 8 unless your minimum compute size is 18 CU or more. For example, a fixed 32 CU compute gets 16.
 
 - The formula for `shared_buffers` is:
 

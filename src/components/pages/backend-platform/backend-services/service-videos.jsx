@@ -7,6 +7,8 @@ import { useInView } from 'react-intersection-observer';
 
 import { cn } from 'utils/cn';
 
+import ServiceLink from './service-link';
+
 const DEFAULT_VIDEO_DIRECTORY = '/videos/pages/home/hero';
 const DEFAULT_VIDEO_VERSION = '20260709';
 const SLIDER_VIEWPORT_QUERY = '(max-width: 63.9375rem)';
@@ -15,13 +17,13 @@ const VIDEO_SWITCH_DELAY_MS = 20;
 
 const variants = {
   default: {
-    list: 'grid grid-cols-5 grid-rows-[auto_auto] gap-x-16 gap-y-8 2xl:gap-x-6 xl:gap-x-6 xl:gap-y-6 lg:-mx-5 lg:gap-x-8 lg:gap-y-0 lg:px-5 md:gap-x-6',
+    list: 'grid grid-cols-5 grid-rows-[auto_auto] gap-x-16 2xl:gap-x-6 xl:gap-x-6 lg:-mx-5 lg:gap-x-8 lg:px-5 md:gap-x-6',
     item: 'max-w-64',
     description: 'max-w-sm',
   },
   lighten: {
-    list: 'grid grid-cols-[repeat(5,18.4375rem)] grid-rows-[auto_auto] gap-x-4 gap-y-8 2xl:grid-cols-5 xl:gap-y-6 lg:-mx-5 lg:gap-x-8 lg:gap-y-0 lg:px-5',
-    item: 'max-w-73.75 grid-rows-[auto_auto] content-end gap-y-8 xl:gap-y-6 lg:content-start lg:gap-y-8 md:gap-y-6',
+    list: 'grid grid-cols-[repeat(5,18.4375rem)] grid-rows-[auto_auto] gap-x-4 2xl:grid-cols-5 lg:-mx-5 lg:gap-x-8 lg:px-5',
+    item: 'max-w-73.75 grid-rows-[auto_auto] content-end lg:content-start',
     description:
       'max-w-3xs text-[1.125rem]/tight 2xl:text-base/tight xl:text-base/tight lg:text-base/tight',
   },
@@ -169,6 +171,7 @@ HeroServiceVideo.propTypes = {
 
 const HeroServices = ({
   items,
+  currentProduct,
   mediaLoading = 'eager',
   variant = 'default',
   videoDirectory = DEFAULT_VIDEO_DIRECTORY,
@@ -395,7 +398,7 @@ const HeroServices = ({
         return (
           <li
             className={cn(
-              'group row-span-2 grid w-full cursor-default grid-rows-subgrid content-start text-white transition-opacity duration-200 lg:shrink-0 lg:snap-start lg:grid-rows-[auto_auto] lg:gap-y-8 lg:self-start md:gap-y-6',
+              'group row-span-2 grid w-full cursor-default grid-rows-subgrid content-start text-white transition-opacity duration-200 focus-within:opacity-100 lg:shrink-0 lg:snap-start lg:grid-rows-[auto_auto] lg:self-start',
               styles.item,
               isActive
                 ? 'opacity-100'
@@ -416,11 +419,11 @@ const HeroServices = ({
             >
               <span className="font-semibold text-white">{title}.</span> {description}
             </p>
-            <span
-              className={cn(
-                'relative block overflow-hidden bg-[#111315] ring-1 ring-white/5',
-                aspectRatio
-              )}
+            <ServiceLink
+              currentProduct={currentProduct}
+              title={title}
+              videoBase={videoBase}
+              aspectRatio={aspectRatio}
             >
               {shouldLoadMedia && (
                 <HeroServiceVideo
@@ -435,7 +438,7 @@ const HeroServices = ({
                   width={width}
                 />
               )}
-            </span>
+            </ServiceLink>
           </li>
         );
       })}
@@ -459,6 +462,7 @@ HeroServices.propTypes = {
       height: PropTypes.number.isRequired,
     })
   ).isRequired,
+  currentProduct: PropTypes.string.isRequired,
   mediaLoading: PropTypes.oneOf(['eager', 'in-view']),
   variant: PropTypes.oneOf(Object.keys(variants)),
   videoDirectory: PropTypes.string,

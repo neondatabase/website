@@ -1,0 +1,100 @@
+<svg viewBox="0 40 880 414" width="880" height="414" xmlns="http://www.w3.org/2000/svg" data-name="instabox-grading-platform-architecture" role="img" aria-label="A student uploads solution.py to the submissions bucket with a presigned URL. The upload trigger calls the classroom Neon Function, which grades the code on a new InstaBox machine from the toolchain snapshot and writes the score to Postgres. Neon Realtime sends the new rows to the student and to the class leaderboard.">
+<defs><marker id="instabox-grading-platform-architecture-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="instabox-grading-platform-architecture-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="instabox-grading-platform-architecture"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="instabox-grading-platform-architecture"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="instabox-grading-platform-architecture"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="instabox-grading-platform-architecture"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="instabox-grading-platform-architecture"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="instabox-grading-platform-architecture"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="instabox-grading-platform-architecture"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-architecture"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-architecture"] .code, svg[data-name="instabox-grading-platform-architecture"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-architecture"] .green { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-architecture"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="instabox-grading-platform-architecture"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="instabox-grading-platform-architecture"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-architecture"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="instabox-grading-platform-architecture"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-grading-platform-architecture"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="instabox-grading-platform-architecture"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="instabox-grading-platform-architecture"] .code.ok { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-architecture"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-architecture"] .pill.ok { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-architecture"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="instabox-grading-platform-architecture"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="instabox-grading-platform-architecture"] .mark.ok { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-architecture"] .mark.no { stroke: var(--no); }
+  svg[data-name="instabox-grading-platform-architecture"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="instabox-grading-platform-architecture"] .ln.green { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-architecture"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-grading-platform-architecture"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="instabox-grading-platform-architecture"] .tick { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-architecture"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-architecture"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="instabox-grading-platform-architecture"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="instabox-grading-platform-architecture"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="200" height="74" rx="10" class="box"/>
+  <g transform="translate(40,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">Student</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">solution.py</text>
+  <rect x="330" y="60" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(346,74.5) scale(1.3750)" fill="none"><path d="M0.5 4.5V2.5H2.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0.5 9.5V6.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.5 13.5H0.5V11.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 4.5V2.5H4.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 9.5V6.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 13.5H6.5V11.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5 0.5H9.5V15.5H15.5V0.5Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="380" y="90.5" class="label" text-anchor="start">Object Storage</text>
+  <text x="380" y="110.5" class="code" text-anchor="start">submissions, tests</text>
+  <rect x="640" y="60" width="216" height="74" rx="10" class="box accent"/>
+  <g transform="translate(656,74.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="690" y="90.5" class="label" text-anchor="start">Neon Function</text>
+  <text x="690" y="110.5" class="code" text-anchor="start">classroom</text>
+  <rect x="640" y="210" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(656,224.5) scale(0.92554) translate(1.17,0)"><path d="M11.5427 0L1.47823 6.65806C1.12985 6.89032 0.66533 6.77419 0.452427 6.40645C0.239524 6.03871 0.375008 5.57419 0.762104 5.4L11.5427 0Z" fill="var(--fg)"/><path d="M21.4331 16.7227L11.6976 23.5743C11.1943 23.9227 10.4782 23.7872 10.1685 23.2259C9.85887 22.6839 10.0718 21.9872 10.6331 21.7356L21.4331 16.7227Z" fill="var(--fg)"/><path d="M21.4331 13.9162L11.6976 20.7678C11.1943 21.1162 10.4782 20.9807 10.1685 20.4194C9.85887 19.8775 10.0718 19.1807 10.6331 18.9291L21.4331 13.9162Z" fill="var(--fg)"/><path d="M21.4331 11.1098L11.6976 17.9614C11.1943 18.3098 10.4782 18.1743 10.1685 17.613C9.85887 17.071 10.0718 16.3743 10.6331 16.1227L21.4331 11.1098Z" fill="var(--fg)"/><path d="M21.4331 8.32258L11.6976 15.1742C11.1943 15.5226 10.4782 15.3871 10.1685 14.8258C9.85887 14.2839 10.0718 13.5871 10.6331 13.3355L21.4331 8.32258Z" fill="var(--fg)"/><path d="M21.2395 5.6129L11.6782 12.3484C11.175 12.7161 10.4589 12.5613 10.1492 12.0194C9.83952 11.4774 10.0524 10.7806 10.6331 10.529L21.2589 5.6129H21.2395Z" fill="var(--fg)"/><path d="M18.8202 4.21932L8.75565 10.858C8.40726 11.0903 7.94274 10.9742 7.72984 10.6064C7.51694 10.2387 7.65242 9.77416 8.03952 9.59996L18.8202 4.21932Z" fill="var(--fg)"/><path d="M16.3815 2.80645L6.31694 9.44516C5.96856 9.67742 5.50404 9.56129 5.29114 9.19355C5.07823 8.82581 5.21372 8.36129 5.60081 8.1871L16.3815 2.80645Z" fill="var(--fg)"/><path d="M13.9621 1.41287L3.89759 8.05158C3.5492 8.28383 3.08468 8.1677 2.87178 7.79996C2.65888 7.43222 2.79436 6.9677 3.18146 6.79351L13.9621 1.41287Z" fill="var(--fg)"/><path d="M10.1492 20.4194L7.65242 22.2581C7.47822 22.3742 7.24597 22.3355 7.14919 22.1419C7.05242 21.9677 7.14919 21.7355 7.30403 21.6581L10.1298 20.4194H10.1492Z" fill="var(--fg)"/><path d="M10.1492 17.6322L5.25241 20.8838C5.07822 20.9999 4.84596 20.9419 4.72983 20.7677C4.63306 20.5935 4.69112 20.3612 4.88467 20.2644C4.88467 20.2644 10.1492 17.6322 10.1492 17.6515V17.6322Z" fill="var(--fg)"/><path d="M10.1492 14.8258L2.81372 19.4903C2.63953 19.6064 2.40727 19.5484 2.29114 19.3548C2.17501 19.1806 2.25243 18.929 2.44598 18.8323C2.44598 18.8323 10.1492 14.8064 10.1492 14.8258Z" fill="var(--fg)"/><path d="M10.1492 12.0193L0.587917 17.9806C0.413724 18.0967 0.162111 18.0386 0.0653365 17.8451C-0.0507925 17.6709 0.0266268 17.4193 0.220175 17.3225L10.1686 12.0193H10.1492Z" fill="var(--fg)"/><path d="M7.72985 10.6064L0.587917 15.1742C0.413724 15.2903 0.181466 15.2322 0.0653365 15.0387C-0.0507925 14.8645 0.0266268 14.6129 0.220175 14.5161L7.72985 10.6064Z" fill="var(--fg)"/><path d="M5.29113 9.21283L0.568552 12.3677C0.394359 12.4838 0.162101 12.4257 0.0459716 12.2515C-0.0508026 12.0773 0.00726185 11.8451 0.20081 11.7483L5.29113 9.23218C5.29113 9.23218 5.29113 9.23218 5.29113 9.21283Z" fill="var(--fg)"/><path d="M2.87178 7.81943L0.568552 9.54201C0.413713 9.65814 0.162101 9.61943 0.0653264 9.44524C-0.0314477 9.27104 0.0653264 9.03879 0.220165 8.96137L2.87178 7.81943Z" fill="var(--fg)"/></g>
+  <text x="690" y="240.5" class="label" text-anchor="start">InstaBox machine</text>
+  <text x="690" y="260.5" class="code" text-anchor="start">from the snapshot</text>
+  <rect x="330" y="210" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(346,224.5) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="380" y="240.5" class="label" text-anchor="start">Postgres</text>
+  <text x="380" y="260.5" class="code" text-anchor="start">submissions</text>
+  <rect x="24" y="210" width="200" height="74" rx="10" class="box"/>
+  <g transform="translate(40,224.5) scale(0.34375) translate(0,0)"><path d="M63 0.0177909V63.5526L38.4178 42.2501V63.5526H0V0L63 0.0177909ZM7.72251 55.8389H30.6953V25.3238L55.2779 47.0476V7.72922L7.72251 7.71559V55.8389Z" fill="var(--brand)"/></g>
+  <text x="74" y="240.5" class="label" text-anchor="start">Neon Realtime</text>
+  <text x="74" y="260.5" class="code" text-anchor="start">live queries</text>
+  <rect x="24" y="360" width="200" height="74" rx="10" class="box"/>
+  <g transform="translate(40,374.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2c3.2.2 5.5 2.4 5.5 5.8"/></g>
+  <text x="74" y="390.5" class="label" text-anchor="start">Class</text>
+  <text x="74" y="410.5" class="code" text-anchor="start">leaderboard</text>
+  <path d="M224,97 L326,97" class="ln green" marker-end="url(#instabox-grading-platform-architecture-g)"/>
+  <text x="275.0" y="88" class="small green" text-anchor="middle">PUT</text>
+  <path d="M550,97 L636,97" class="ln green" marker-end="url(#instabox-grading-platform-architecture-g)"/>
+  <text x="593.0" y="88" class="small green" text-anchor="middle">trigger</text>
+  <path d="M748,134 L748,206" class="ln green" marker-end="url(#instabox-grading-platform-architecture-g)"/>
+  <text x="758" y="176" class="small" text-anchor="start">grade, then delete</text>
+  <path d="M640,128 L554,214" class="ln green" marker-end="url(#instabox-grading-platform-architecture-g)"/>
+  <text x="560" y="160" class="small green" text-anchor="start">score</text>
+  <path d="M330,247 L228,247" class="ln green" marker-end="url(#instabox-grading-platform-architecture-g)"/>
+  <text x="279.0" y="238" class="small green" text-anchor="middle">changes</text>
+  <path d="M124,210 L124,138" class="ln green" marker-end="url(#instabox-grading-platform-architecture-g)"/>
+  <path d="M124,284 L124,356" class="ln green" marker-end="url(#instabox-grading-platform-architecture-g)"/>
+  <text x="134" y="178" class="small" text-anchor="start">own status</text>
+  <text x="134" y="326" class="small" text-anchor="start">best scores</text>
+</svg>

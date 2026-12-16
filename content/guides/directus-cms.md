@@ -2,7 +2,7 @@
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-12-22T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 title: Using Directus CMS with Lakebase Postgres and Astro to build a blog
 subtitle: Build a blog in an Astro application with Directus CMS and a Postgres database on Neon
 ---
@@ -70,19 +70,19 @@ Navigate to the [Data Model](http://localhost:8055/admin/settings/data-model) vi
 
 Set the **Name** field to **authors**, press the next arrow icon, and save by clicking the tick icon.
 
-![](/guides/images/directus-cms/author-1.png)
+![](https://cdn.neonapi.io/public/guides/images/directus-cms/author-1.png)
 
 Once that's done, click on `Create Field` to add a field to the `authors` schema.
 
-![](/guides/images/directus-cms/author-2.png)
+![](https://cdn.neonapi.io/public/guides/images/directus-cms/author-2.png)
 
 Select `Input` as the field type and set the `Key` as **name** to indicate that the field represents the author's name.
 
-![](/guides/images/directus-cms/author-3.png)
+![](https://cdn.neonapi.io/public/guides/images/directus-cms/author-3.png)
 
 Finally, click `Save` to finish adding the `name` field to the `authors` schema.
 
-![](/guides/images/directus-cms/author-4.png)
+![](https://cdn.neonapi.io/public/guides/images/directus-cms/author-4.png)
 
 Now, let's move on to creating the `post` schema in Directus CMS.
 
@@ -104,7 +104,7 @@ Then, follow the same process as earlier to add the following fields to the `pos
 
 To fetch the data authored in your local Directus CMS instance, configure what is readable and writeable using APIs. Navigate to [Settings > Access Policies](http://localhost:8055/admin/settings/policies), click on **Public**, and add the permissions for the `authors`, `posts` and `directus_files` to be read publicly.
 
-![](/guides/images/directus-cms/public-api.png)
+![](https://cdn.neonapi.io/public/guides/images/directus-cms/public-api.png)
 
 Next, create an Astro application that builds blog pages from the data in your local Directus CMS instance.
 

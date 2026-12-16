@@ -13,7 +13,7 @@ summary: >-
   zero between runs. The orb is community-maintained, not officially supported by
   Neon.
 enableTableOfContents: true
-updatedOn: '2026-11-12T18:49:27.000Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 tag: community
 tagTheme: gray
 ---
@@ -37,7 +37,7 @@ To use the Neon CircleCI Orb, you need:
 
 - A [CircleCI account](https://circleci.com/) and a project repository.
 - A [Neon account](https://console.neon.tech) and a created project.
-- A Neon **API Key**. See [Create an API key](/docs/manage/api-keys#create-an-api-key).
+- A Neon **API Key**. See [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 - A Neon **Project ID**. You can find this in the **Settings** page of your Neon project.
 
 ## Getting started

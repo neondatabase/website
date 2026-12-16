@@ -20,11 +20,11 @@ cover:
 isFeatured: true
 seo:
   title: Autoscaling Lakebase Postgres - Neon
-  description: A deep dive into how we scale Postgres in real time
+  description: 'How Lakebase Postgres autoscaling works: CPU, memory, and a time-aware HyperLogLog working set estimate set the target, and NeonVM resizes the live VM.'
   keywords: []
   noindex: false
   ogTitle: Autoscaling Lakebase Postgres - Neon
-  ogDescription: A deep dive into how we scale Postgres in real time
+  ogDescription: 'How Lakebase Postgres autoscaling works: CPU, memory, and a time-aware HyperLogLog working set estimate set the target, and NeonVM resizes the live VM.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/autoscaling-lakebase-postgres/cover.jpg
 ---
