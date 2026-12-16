@@ -10,7 +10,7 @@ summary: >-
   Vercel-Managed Integration users must use an API key because web auth requires
   a Neon-registered account.
 enableTableOfContents: true
-updatedOn: '2026-12-10T00:53:24.363Z'
+updatedOn: '2026-12-15T21:27:47.531Z'
 redirectFrom:
   - /docs/reference/cli-install
 ---
@@ -23,7 +23,11 @@ Install the Neon CLI globally with [npm](https://www.npmjs.com/package/neon):
 npm i -g neon@latest
 ```
 
-Requires [Node.js 20.19.0](https://nodejs.org/en/download/) or higher. The CLI is invoked as `neon`, and `neonctl` is an alias for `neon`.
+Requires [Node.js 20.19.0](https://nodejs.org/en/download/) or higher. The CLI is invoked as `neon`. This package installs only the `neon` command. If your scripts call `neonctl`, install the separate `neonctl` package, which provides both names. Both packages provide a `neon` command, so remove `neon` first or the install fails with `EEXIST`:
+
+```bash
+npm rm -g neon && npm i -g neonctl
+```
 
 <details>
 <summary>Other install options</summary>
