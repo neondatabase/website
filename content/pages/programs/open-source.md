@@ -6,6 +6,7 @@ hero:
   alt: The Open Source Program pays $200K+ a year through GitHub Sponsors and includes a maintainer Discord
   buttonText: Apply now
   buttonUrl: '#openSource-form'
+  buttonTagName: Open Source Program Hero
 enableTableOfContents: true
 seo:
   title: 'Neon Open Source Program: $200K a Year for Maintainers'

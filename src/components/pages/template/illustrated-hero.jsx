@@ -32,6 +32,7 @@ const IllustratedHero = ({ title, subtitle, hero }) => (
           theme="white-filled"
           size="new"
           to={hero.buttonUrl}
+          tagName={hero.buttonTagName}
           withArrow
         >
           {hero.buttonText}
@@ -58,6 +59,7 @@ IllustratedHero.propTypes = {
     label: PropTypes.string,
     buttonText: PropTypes.string.isRequired,
     buttonUrl: PropTypes.string.isRequired,
+    buttonTagName: PropTypes.string,
     image: PropTypes.string.isRequired,
     alt: PropTypes.string.isRequired,
   }).isRequired,
