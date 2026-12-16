@@ -39,6 +39,13 @@ const defaultConfig = {
       './public/images/og-image/docs-background.jpg',
       './public/images/technology-logos/neon-dark.svg',
     ],
+    '/examples/[slug]/og': [
+      './src/fonts/geist-mono/GeistMono-Regular.ttf',
+      './src/fonts/inter/Inter-Regular.ttf',
+      './public/images/og-image/logo.png',
+      './public/images/og-image/docs-background.jpg',
+      './content/data/examples.yaml',
+    ],
     '/mcp-server/stats/og': [
       './src/fonts/geist-mono/GeistMono-Regular.ttf',
       './src/fonts/inter/Inter-Regular.ttf',
@@ -2408,6 +2415,23 @@ const defaultConfig = {
         destination: '/docs/ai-gateway/overview',
         permanent: true,
       },
+      // Retired AI Gateway models: send their detail pages (and .md copies) to the successor.
+      ...[
+        ['gpt-5', 'gpt-5-5'],
+        ['gpt-5-mini', 'gpt-5-4-mini'],
+        ['gpt-5-nano', 'gpt-5-4-nano'],
+      ].flatMap(([from, to]) => [
+        {
+          source: `/docs/ai-gateway/models/${from}`,
+          destination: `/docs/ai-gateway/models/${to}`,
+          permanent: true,
+        },
+        {
+          source: `/docs/ai-gateway/models/${from}.md`,
+          destination: `/docs/ai-gateway/models/${to}.md`,
+          permanent: true,
+        },
+      ]),
       {
         source: '/docs/auth',
         destination: '/docs/auth/overview',
@@ -3019,16 +3043,15 @@ const defaultConfig = {
         destination: '/platform-terms',
         permanent: true,
       },
-      // /demos index and /templates gallery removed (outdated marketing pages).
       // /demos/* sub-routes (regional-latency, ping-thing) remain as external rewrites below.
       {
         source: '/demos',
-        destination: '/use-cases',
+        destination: '/examples',
         permanent: true,
       },
       {
         source: '/templates',
-        destination: 'https://github.com/neondatabase/examples',
+        destination: '/functions/templates',
         permanent: true,
       },
       {
@@ -3054,6 +3077,26 @@ const defaultConfig = {
       {
         source: '/use-cases/fast-dev-workflows',
         destination: '/use-cases/branching-workflows',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/dev-test',
+        destination: '/use-cases/branching-workflows',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-tenant',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-user',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/postgres-for-saas',
+        destination: '/platforms',
         permanent: true,
       },
       ...docsRedirects,

@@ -86,7 +86,7 @@ Removing an authentication provider invalidates all tokens issued by that provid
 </Admonition>
 
 <Admonition type="tip" title="Auth API reference">
-If you're using Managed Better Auth, there's an interactive API reference for authentication endpoints at your Auth URL with `/reference` appended (for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`). See [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth) for details.
+If you're using Managed Better Auth, there's an interactive API reference for authentication endpoints at your Auth URL with `/reference` appended (for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`). See [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth) for details.
 </Admonition>
 
 ## Advanced settings
@@ -125,9 +125,11 @@ Enforces a hard limit on the number of rows returned in a single API response. T
 
 ### JWT role claim key
 
-**Default:** `.role`
+**Default:** `$.role`
 
-Specifies the path within the JWT token that contains the database role name. The Data API uses this role to execute queries on behalf of the authenticated user. For example, `.role` extracts the value of the top-level `role` claim from the token. Corresponds to the `jwt_role_claim_key` field in the API settings object. This field is required when updating settings via the API.
+Specifies the path within the JWT token that contains the database role name. The Data API uses this role to execute queries on behalf of the authenticated user. For example, `$.role` extracts the value of the top-level `role` claim from the token. Corresponds to the `jwt_role_claim_key` field in the API settings object. This field is required when updating settings via the API.
+
+The path uses the same JSON Path subset as PostgREST's `jwt-role-claim-key`: it starts with `$`, followed by one or more `.name`, `["key"]`, or `[n]` segments, for example `$.app_metadata.role`, `$.realm_access.roles[0]`, or `$["https://example.com/role"]`. Values that don't start with `$` are rejected, except the legacy `.role`, which is stored as `$.role`. The first match must be a string; if the path doesn't resolve to a string, the request runs as the [anonymous role](#anonymous-role).
 
 ### JWT cache max lifetime
 
@@ -239,7 +241,7 @@ Response (200 OK):
     "db_schemas": [
       "public"
     ],
-    "jwt_role_claim_key": ".role"
+    "jwt_role_claim_key": "$.role"
   },
   "available_schemas": [
     "auth",
@@ -269,7 +271,7 @@ curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{
 
 An empty body refreshes the schema cache without changing settings. To update settings, include a `settings` object in the request body. First retrieve the current settings with a [GET request](#get-data-api-details), then send all fields with your changes:
 
-`-d '{"settings": {"db_max_rows": 100, "db_schemas": ["public"], "jwt_role_claim_key": ".role", "db_anon_role": "anonymous", "db_aggregates_enabled": true}}'`
+`-d '{"settings": {"db_max_rows": 100, "db_schemas": ["public"], "jwt_role_claim_key": "$.role", "db_anon_role": "anonymous", "db_aggregates_enabled": true}}'`
 
 <Admonition type="important">
 The `settings` object replaces the existing settings entirely. It is not merged. Any field you omit is reset to its default. The `jwt_role_claim_key` field is required.

@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-12-10T14:09:17.864Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 ## Authentication errors
@@ -47,7 +47,7 @@ The credential store or branch resolver is temporarily unavailable.
 
 The `model` field in the request body does not match any entry in the AI Gateway catalog. The error message includes the model ID you sent.
 
-**Fix:** Check the model ID against the [full model catalog](/docs/ai-gateway/models). Use the short form (e.g., `gpt-5-mini`) or the `databricks-` prefixed form (`databricks-gpt-5-mini`) — both are accepted.
+**Fix:** Check the model ID against the [full model catalog](/docs/ai-gateway/models). Use the short form (e.g., `gpt-5-4-mini`) or the `databricks-` prefixed form (`databricks-gpt-5-4-mini`) — both are accepted.
 
 ### `400 model "<model-id>" is not available on the <endpoint> endpoint`
 

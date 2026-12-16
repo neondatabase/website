@@ -89,7 +89,7 @@ describe('MDX to Markdown Conversion', () => {
     });
 
     it('should unwrap QuoteBlocksWrapper and preserve all quotes', async () => {
-      const inputPath = 'content/pages/use-cases/dev-test.md';
+      const inputPath = 'content/pages/use-cases/unused/dev-test.md';
       const pageUrl = 'https://neon.com/use-cases/dev-test';
       const projectRoot = process.cwd();
 
@@ -136,8 +136,8 @@ describe('MDX to Markdown Conversion', () => {
 
       // Per-provider tables render under each tab
       expect(result).toContain('#### OpenAI');
-      expect(result).toContain('`gpt-5`');
-      expect(result).toContain('[GPT-5](https://neon.com/docs/ai-gateway/models/gpt-5.md)');
+      expect(result).toContain('`gpt-5-5`');
+      expect(result).toContain('[GPT-5.5](https://neon.com/docs/ai-gateway/models/gpt-5-5.md)');
 
       // Examples differ by model, so the index links to generated detail pages
       // instead of advertising a generic snippet that may not work.
@@ -192,6 +192,25 @@ Be careful with this setting.
 `);
       expect(result).toContain('of companies experienced a critical production failure.');
       expect(result).not.toContain('<StatBlock');
+    });
+
+    it('should list each sponsored project as a link', async () => {
+      const result = await processInlineMdx(`
+<SponsoredProjects />
+`);
+      expect(result).toContain(
+        'Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](https://github.com/brianc/node-postgres).'
+      );
+      expect(result).not.toContain('<SponsoredProjects');
+    });
+
+    it('renders ImageWithCommand as an image, description, and shell command', async () => {
+      const result = await processInlineMdx(`
+<ImageWithCommand src="/setup.jpg" alt="Editor" width={800} height={600} loading="eager" description="Set up your agent." command="npx neon@latest init" />
+`);
+      expect(result).toContain('![Editor](https://neon.com/setup.jpg)');
+      expect(result).toContain('Set up your agent.\n\n```bash\nnpx neon@latest init\n```');
+      expect(result).not.toMatch(/ImageWithCommand|width:|loading:/);
     });
 
     it('should drop image render flags from the markdown mirror', async () => {
@@ -521,7 +540,7 @@ ${mdxContent}`;
     });
 
     it('should handle QuoteBlock with object author and link in real file', async () => {
-      const inputPath = 'content/pages/use-cases/dev-test.md';
+      const inputPath = 'content/pages/use-cases/unused/dev-test.md';
       const pageUrl = 'https://neon.com/use-cases/dev-test';
       const { content: result } = await processFile(inputPath, pageUrl, process.cwd());
 
