@@ -136,7 +136,7 @@ neon triggers create --function-slug ingest --name on-upload --bucket assets --p
 
 ## neon triggers update (#update)
 
-Updates a trigger. Pass at least one of `--function-slug`, `--name`, `--function-path`, or `--enabled`, plus the field matching the trigger's type: `--cron` for a schedule trigger, or `--bucket`/`--prefix` for a `storage_object_created` trigger. With no fields to change, the command returns an error. The type is fixed at creation, so passing `--cron` to a storage trigger, or `--bucket`/`--prefix` to a schedule trigger, is rejected (`Trigger <id> is type <type>; ...`). Changing a schedule recomputes `Next Run At`.
+Updates a trigger. Pass at least one field to change: `--function-slug`, `--name`, `--function-path`, `--enabled`, or the field for the trigger's type (`--cron` for a schedule trigger, or `--bucket`/`--prefix` for a `storage_object_created` trigger). With no fields to change, the command returns an error. The type is fixed at creation, so passing `--cron` to a storage trigger, or `--bucket`/`--prefix` to a schedule trigger, is rejected (`Trigger <id> is type <type>; ...`). Changing a schedule recomputes `Next Run At`.
 
 <CliUsage command="triggers update" />
 
