@@ -115,7 +115,7 @@ Navigate to your Auth URL with `/reference` appended (for example, `https://ep-e
 3. Call `GET /get-session` and copy the JWT from the `Set-Auth-Jwt` response header.
 4. Use that JWT in your Data API requests.
 
-For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth).
+For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth).
 
 ## Permission denied for table
 
@@ -235,7 +235,7 @@ curl -X GET 'https://your-data-api-endpoint/rest/v1/openapi.json' \
   -H 'Authorization: Bearer YOUR_JWT_TOKEN'
 ```
 
-To get a JWT token for testing, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth).
+To get a JWT token for testing, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth).
 
 ## New table not found or returns empty schema
 

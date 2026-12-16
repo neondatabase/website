@@ -4,7 +4,7 @@ subtitle: 'Learn how to build AI agents that can checkpoint execution, replay fa
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-05-21T00:00:00.000Z'
-updatedOn: '2026-11-29T06:50:16.270Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 Most AI agents today are effectively black boxes.
@@ -277,7 +277,7 @@ client = AsyncOpenAI(
     api_key=os.getenv("NEON_AI_GATEWAY_TOKEN"),
     base_url=f"{os.getenv('NEON_AI_GATEWAY_BASE_URL')}/v1",
 )
-model = OpenAIChatCompletionsModel(model="gpt-5-mini", openai_client=client)
+model = OpenAIChatCompletionsModel(model="gpt-5-4-mini", openai_client=client)
 
 admin_agent = Agent(
     name="DB Admin",

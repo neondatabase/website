@@ -14,7 +14,7 @@ updatedOn: '2026-12-11T21:59:24.713Z'
 <Admonition type="important" title="Create your project in a supported region">
 Realtime is currently [available in limited regions](./overview#which-regions-is-it-enabled-in). Support is expanding toward [all regions](/docs/introduction/regions#product-availability).
 
-Realtime isn't available on [Claimable projects](/docs/reference/claimable-neon) until they're claimed.
+[Claimable projects](/docs/reference/claimable-neon) default to `aws-us-east-2`, which supports Realtime. If you pass `--region-id` to `neon claim create`, pick a supported region.
 </Admonition>
 
 ## Get started

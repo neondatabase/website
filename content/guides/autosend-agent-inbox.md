@@ -4,7 +4,7 @@ subtitle: Receive email on an AutoSend address, store each conversation in Lakeb
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-28T00:00:00.000Z'
-updatedOn: '2026-12-01T14:47:29.606Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 Email remains one of the main channels between businesses and their customers. Gartner predicts that by 2029, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290" target="_blank" rel="nofollow noopener noreferrer">agentic AI will resolve 80% of common customer service issues without human intervention</a>. To answer those requests, an AI agent needs an email address that it can receive messages on and reply from.
@@ -279,7 +279,7 @@ for (const attachment of message.attachments) {
 
 ### Response generation with AI Gateway
 
-`answer()` sends the conversation to `gpt-5-mini` through AI Gateway, with inbound emails as `user` messages, replies as `assistant` messages, and the agent's `instructions` as the system prompt:
+`answer()` sends the conversation to `gpt-5-4-mini` through AI Gateway, with inbound emails as `user` messages, replies as `assistant` messages, and the agent's `instructions` as the system prompt:
 
 ```ts
 const messages: ModelMessage[] = history.map((row) =>
@@ -292,13 +292,13 @@ const messages: ModelMessage[] = history.map((row) =>
 );
 
 const { text } = await generateText({
-  model: neon('gpt-5-mini'),
+  model: neon('gpt-5-4-mini'),
   system: `${agent.instructions}\n\nYou are answering an email. Reply in plain text, without a subject line. Sign the email as ${agent.name}.`,
   messages,
 });
 ```
 
-The `neon` provider reads the AI Gateway credentials that Neon injects, so no model API key is needed. Any model in the [AI Gateway catalog](/docs/ai-gateway/models) works in place of `gpt-5-mini`.
+The `neon` provider reads the AI Gateway credentials that Neon injects, so no model API key is needed. Any model in the [AI Gateway catalog](/docs/ai-gateway/models) works in place of `gpt-5-4-mini`.
 
 ### Reply threading
 
