@@ -40,7 +40,7 @@ To save the context to a file other than the default `.neon` file, add the globa
 
 <CliOptions command="set-context" />
 
-Set at least one of these options.
+Run `set-context` with no options to clear the project, organization, and branch context. See [Reset or remove context](#reset-or-remove-context).
 
 ## Using the default context file
 

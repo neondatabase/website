@@ -4,7 +4,7 @@ subtitle: Building a serverless Task API with Hono, Drizzle, Neon, and Cloudflar
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-14T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 The [HONC stack](https://honc.dev/) (Hono + ORM/Drizzle + Neon + Cloudflare) is a set of tools for building type-safe data APIs that run on Cloudflare's edge network.
@@ -763,7 +763,7 @@ You've adapted the `create-honc-app` boilerplate to build a serverless Task API 
 You can find the source code for the application described in this guide on GitHub.
 
 <DetailIconCards>
-    <a href="https://github.com/neondatabase-labs/honc-example" description="HONC Stack" icon="github">
+    <a href="https://github.com/neondatabase/honc-example" description="HONC Stack" icon="github">
       HONC Task API
     </a>
 </DetailIconCards>
