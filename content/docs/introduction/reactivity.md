@@ -4,7 +4,7 @@ subtitle: 'Build reactive apps with end-to-end, type-safe live queries and optim
 summary: >-
   Realtime's reactive client primitives bind live SQL queries to your app state, with type-safe useLiveQuery hooks, TanStack DB collections and optimistic mutations on standard Postgres.
 enableTableOfContents: true
-updatedOn: '2026-10-15T14:51:27.000Z'
+updatedOn: '2026-12-14T14:05:01.109Z'
 ---
 
 A reactive app updates itself when its data changes. Your components declare the data they need, and the system keeps that data in sync, so there's no fetch-and-refresh code to write.
@@ -35,7 +35,7 @@ export function Messages({ sealedQuery, initialData }: Props) {
 
   return (
     <ul>
-      {data.map((message) => (
+      {(data ?? []).map((message) => (
         <li key={message.id}>{message.body}</li>
       ))}
     </ul>

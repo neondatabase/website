@@ -110,13 +110,13 @@ async function publish(job: Job, vmId: string, outcome: Outcome): Promise<string
 
 ## Example: a factory for my todo app
 
-To test the template, I first needed an app for the factory to work on. I built [neon-todo](https://github.com/andrelandgraf/neon-todo), a small todo app with a list per user, from Neon's [realtime TanStack example](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack). Then I created [neon-todo-factory](https://github.com/andrelandgraf/neon-todo-factory) from the template and pointed it at the app's GitHub repository and Sentry project. The todo app is just a demo, so I let this factory merge its Sentry fixes without waiting for me.
+To test the template, I first needed an app for the factory to work on. I built [neon-todo](https://github.com/neon-solutions/neon-todo), a small todo app with a list per user, from Neon's [realtime TanStack example](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack). Then I created [neon-todo-factory](https://github.com/neon-solutions/neon-todo-factory) from the template and pointed it at the app's GitHub repository and Sentry project. The todo app is just a demo, so I let this factory merge its Sentry fixes without waiting for me.
 
 ![The factory working on the todo app: a Sentry error comes in, the factory claims a job in Postgres, a Freestyle VM fixes the bug with AI Gateway and pull request #6 is merged. Then issue #1 becomes pull request #2, which gets three reviews. An MCP client lists the jobs at the end.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-todo-in-action.gif)
 
-The first signal came from Sentry. A new user opened the app and the page crashed, because the "done" count called `reduce` on an empty list without a starting value. Two minutes later, the factory had merged a one-line fix in [PR #6](https://github.com/andrelandgraf/neon-todo/pull/6) and resolved the Sentry issue.
+The first signal came from Sentry. A new user opened the app and the page crashed, because the "done" count called `reduce` on an empty list without a starting value. Two minutes later, the factory had merged a one-line fix in [PR #6](https://github.com/neon-solutions/neon-todo/pull/6) and resolved the Sentry issue.
 
-Then I opened [issue #1](https://github.com/andrelandgraf/neon-todo/issues/1) and asked for a "Clear completed" button. The factory opened [PR #2](https://github.com/andrelandgraf/neon-todo/pull/2) and its user experience review pointed out that one click deletes every completed todo with no confirmation and no undo. I want to make that call myself, so the PR is still open.
+Then I opened [issue #1](https://github.com/neon-solutions/neon-todo/issues/1) and asked for a "Clear completed" button. The factory opened [PR #2](https://github.com/neon-solutions/neon-todo/pull/2) and its user experience review pointed out that one click deletes every completed todo with no confirmation and no undo. I want to make that call myself, so the PR is still open.
 
 ## Try it on your own project
 

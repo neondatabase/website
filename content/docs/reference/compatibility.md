@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/postgresql/postgres-compatibility
   - /docs/introduction/compatibility
   - /docs/introduction/postgres-compatibility
-updatedOn: '2026-12-04T00:58:04.714Z'
+updatedOn: '2026-12-09T10:44:59.214Z'
 ---
 
 **Neon is Postgres**. However, as a managed Postgres service, there are some differences you should be aware of.
@@ -60,7 +60,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | `effective_io_concurrency`            | 20            |                                                                                                                                                                                                                         |
 | `effective_cache_size`                |               | Set based on the [compute cache](/docs/reference/glossary#compute-cache) size of your maximum Neon compute size                                                                                                         |
 | `fsync`                               | off           | Neon syncs data to the Neon database storage engine to store your data safely and reliably                                                                                                                              |
-| `hot_standby`                         | off           |                                                                                                                                                                                                                         |
+| `hot_standby`                         | off           | On for read replicas.                                                                                                                                                                                                   |
 | `idle_in_transaction_session_timeout` | 300000        |                                                                                                                                                                                                                         |
 | `listen_addresses`                    | '\*'          |                                                                                                                                                                                                                         |
 | `log_connections`                     | on            |                                                                                                                                                                                                                         |
@@ -69,7 +69,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | `log_temp_files`                      | 1048576       |                                                                                                                                                                                                                         |
 | `maintenance_work_mem`                | 65536         | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
 | `max_connections`                     | 112           | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
-| `max_parallel_workers`                | 8             |                                                                                                                                                                                                                         |
+| `max_parallel_workers`                | 8             | The value differs by compute size. See [below](#parameter-settings-that-differ-by-compute-size).                                                                                                                        |
 | `max_replication_flush_lag`           | 10240         |                                                                                                                                                                                                                         |
 | `max_replication_slots`               | 10            |                                                                                                                                                                                                                         |
 | `max_replication_write_lag`           | 500           |                                                                                                                                                                                                                         |
@@ -79,7 +79,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 | `password_encryption`                 | scram-sha-256 |                                                                                                                                                                                                                         |
 | `restart_after_crash`                 | off           |                                                                                                                                                                                                                         |
 | `shared_buffers`                      | 128MB         | The `shared_buffers` value differs by compute size; the [compute cache](/docs/reference/glossary#compute-cache) provides up to 75% of your compute's RAM. See [below](#parameter-settings-that-differ-by-compute-size). |
-| `superuser_reserved_connections`      | 7             |                                                                                                                                                                                                                         |
+| `superuser_reserved_connections`      | 4             |                                                                                                                                                                                                                         |
 | `synchronous_standby_names`           | 'walproposer' |                                                                                                                                                                                                                         |
 | `wal_level`                           | replica       | Defaults to `replica`. When you [enable logical replication](/docs/guides/logical-replication-neon#enable-logical-replication), Neon changes it to `logical`.                                                           |
 | `wal_log_hints`                       | off           |                                                                                                                                                                                                                         |
@@ -88,7 +88,7 @@ If you are a Neon [Scale plan](/docs/introduction/plans) user and require a diff
 ### Parameter settings that differ by compute size
 
 Of the parameter settings listed above, the `max_connections`, `maintenance_work_mem`,
-`shared_buffers`, `max_worker_processes`, and `effective_cache_size` differ by your compute size (defined in [Compute Units (CU)](/docs/reference/glossary#compute-unit-cu)) or by your autoscaling configuration, which has a minimum and maximum compute size. To understand how values are set, see the formulas below.
+`shared_buffers`, `max_worker_processes`, `max_parallel_workers`, and `effective_cache_size` differ by your compute size (defined in [Compute Units (CU)](/docs/reference/glossary#compute-unit-cu)) or by your autoscaling configuration, which has a minimum and maximum compute size. To understand how values are set, see the formulas below.
 
 - The formula for `max_connections` is:
 
@@ -184,6 +184,14 @@ _For most applications, we recommend using connection pooling, which supports up
   ```
 
   For example, if your `max_compute_size` is 4 CU, your `max_worker_processes` setting would be 21.
+
+- The formula for `max_parallel_workers` is:
+
+  ```go
+  max_parallel_workers := max(floor(min_compute_size / 2), 8)
+  ```
+
+  The result is 8 unless your minimum compute size is 18 CU or more. For example, a fixed 32 CU compute gets 16.
 
 - The formula for `shared_buffers` is:
 

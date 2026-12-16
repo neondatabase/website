@@ -86,17 +86,17 @@ export default {
             {
               title: 'Branching workflows',
               to: `${LINKS.useCases}/branching-workflows`,
-              description: 'Simplify DB ops to ship faster & safer',
+              description: 'A copy of production per PR & preview',
             },
             {
               title: 'Bursty workloads',
               to: `${LINKS.useCases}/bursty-workloads`,
-              description: 'Avoid overprovisioning & optimize performance',
+              description: 'Autoscale with traffic & pay for what you use',
             },
             {
-              title: 'Large databases',
+              title: 'Always-on Postgres',
               to: `${LINKS.useCases}/large-databases`,
-              description: 'Restore & replicate your DB in seconds',
+              description: 'TB-size DBs that feel like GBs',
             },
           ],
         },
