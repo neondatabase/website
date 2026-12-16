@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-12-11T21:59:22.802Z'
+updatedOn: '2026-12-16T08:52:01.302Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -94,7 +94,7 @@ Any `localhost` origin is trusted while [localhost access](/docs/auth/production
 
 ## Cookies blocked in iframe or cross-site embeds
 
-Managed Better Auth cookies default to **`SameSite=Lax`**, which allows top-level cross-site navigations such as OAuth callbacks but not third-party **iframe** embeds. If your app runs inside another site's iframe, cookies are not sent and sessions may not persist.
+Cookies that the Next.js server SDK (`createNeonAuth`) sets default to **`SameSite=Lax`**, which allows top-level cross-site navigations such as OAuth callbacks but not third-party **iframe** embeds. If your app runs inside another site's iframe, cookies are not sent and sessions may not persist.
 
 Set `sameSite: 'none'` when creating the auth instance so cookies are sent in a cross-site iframe:
 
