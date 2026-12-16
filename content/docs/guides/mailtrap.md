@@ -9,7 +9,7 @@ summary: >-
   real inboxes, and store Mailtrap delivery, bounce, spam, and unsubscribe
   webhooks in Lakebase Postgres on Neon.
 enableTableOfContents: true
-updatedOn: '2026-12-16T12:43:37.289Z'
+updatedOn: '2026-12-16T16:48:37.990Z'
 ---
 
 [Mailtrap](https://mailtrap.io) is an email platform for developers. It sends transactional and bulk email through its [Email API](https://docs.mailtrap.io/email-live-sending/setup/api-integration) and [SMTP](https://docs.mailtrap.io/email-live-sending/setup/smtp-integration). Its [Email Sandbox](https://docs.mailtrap.io/getting-started/email-sandbox) catches the emails that test and staging environments send, so they never reach real inboxes.
@@ -46,11 +46,19 @@ Mailtrap lists the SMTP credentials for each domain on the [Sending Setup](https
 
 ## Configure the SMTP provider
 
-From a directory [linked](/docs/cli/link) to your Neon project, run [`neon neon-auth config email-provider update`](/docs/cli/neon-auth#config-email-provider-update):
+From a directory [linked](/docs/cli/link) to your Neon project, read your Mailtrap API token into `MAILTRAP_API_TOKEN`. `read -s` doesn't show the token as you paste it, and the token doesn't end up in your shell history:
+
+```bash
+read -rs MAILTRAP_API_TOKEN && export MAILTRAP_API_TOKEN
+```
+
+Then run [`neon neon-auth config email-provider update`](/docs/cli/neon-auth#config-email-provider-update):
 
 ```bash shouldWrap
 neon neon-auth config email-provider update --type standard --host live.smtp.mailtrap.io --port 587 --username api --password "$MAILTRAP_API_TOKEN" --sender-email auth@mail.example.com --sender-name "Acme"
 ```
+
+For an account in the EU region, use `--host live.smtp.eu.mailtrap.io`.
 
 ## Send a test email
 
@@ -97,12 +105,14 @@ curl -s https://mailtrap.io/api/sandboxes \
   -H "Authorization: Bearer $MAILTRAP_API_TOKEN" | jq '.[] | {id, name, username, password}'
 ```
 
-Then point the preview branch at the sandbox, and turn off the webhooks it copied from production, so that its emails go through SMTP:
+Export the `username` and `password` of the sandbox as `MAILTRAP_SANDBOX_USERNAME` and `MAILTRAP_SANDBOX_PASSWORD`. Then point the preview branch at the sandbox, and turn off the webhooks it copied from production, so that its emails go through SMTP:
 
 ```bash shouldWrap
 neon neon-auth config email-provider update --branch preview/pr-123 --type standard --host sandbox.smtp.mailtrap.io --port 587 --username "$MAILTRAP_SANDBOX_USERNAME" --password "$MAILTRAP_SANDBOX_PASSWORD" --sender-email auth@mail.example.com --sender-name "Acme"
 neon neon-auth config webhook update --branch preview/pr-123 --enabled false
 ```
+
+For an account in the EU region, use `https://eu.mailtrap.io` for the API and `sandbox.smtp.eu.mailtrap.io` as the host.
 
 Your Email Sandbox plan sets how many emails a sandbox accepts every 10 seconds. The sandbox rejects the emails over that limit, and Managed Better Auth still reports them as sent. Mailtrap's guide has a script that switches each new preview branch in CI, and an end-to-end test that signs in with a code from the sandbox:
 

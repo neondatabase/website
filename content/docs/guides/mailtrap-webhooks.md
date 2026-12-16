@@ -10,7 +10,7 @@ summary: >-
   email category, and shows how to test on a Neon branch with its own
   function URL and webhook.
 enableTableOfContents: true
-updatedOn: '2026-12-16T12:43:37.289Z'
+updatedOn: '2026-12-16T16:48:37.990Z'
 ---
 
 [Mailtrap](https://mailtrap.io) sends a [webhook](https://docs.mailtrap.io/general/webhooks) for each outcome of the emails you send. The outcomes include delivered, bounced, soft bounced, reported as spam, unsubscribed, opened, clicked, suspended, and rejected. To stop emailing addresses that bounce or mark your email as spam, your app needs those outcomes next to its own users.
@@ -28,6 +28,8 @@ You need:
 - Node.js 22 or later
 - A [Neon](https://console.neon.tech/signup) project in a region where [Neon Functions are available](/docs/compute/functions/overview), and the [Neon CLI](/docs/cli/install) installed
 - A Mailtrap account with a [verified sending domain](https://docs.mailtrap.io/general/sending-domain) and an [API token](https://docs.mailtrap.io/general/api-tokens) with Admin access to the account
+
+For a Mailtrap account in the EU region, use `https://eu.mailtrap.io` in place of `https://mailtrap.io` and `send.api.eu.mailtrap.io` in place of `send.api.mailtrap.io` in the API calls below. Mailtrap rejects a token sent to the other region.
 
 <Steps>
 
