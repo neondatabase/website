@@ -27,10 +27,6 @@ Every open source project is welcome to apply: projects that run on Neon, like c
 - **AI Gateway credits** to run agents through the Neon AI Gateway
 - **An invite to the program's private channel** in the Neon Discord, and Neon merch if you'd like some
 
-In return, your project shows the Neon logo in one place you choose.
-
-If your project is open source and actively developed but we can't sponsor it, we still send Neon platform credits, an extended Free plan, and AI Gateway credits as thanks for applying, with no logo required.
-
 ## How it works
 
 <Steps>
@@ -41,7 +37,7 @@ Fill out the [form at the top of this page](#openSource-form) with your project'
 
 ## We review your project
 
-We look at the repository and reply by email with the sponsorship we can offer, or with credits if we can't sponsor the project this round.
+We look at the repository and reply by email with the sponsorship we can offer.
 
 ## Add the Neon logo
 
@@ -73,7 +69,7 @@ Before you apply, make sure your project has:
 
 1. **A public open source repository:** The project is released under an OSI-approved open source license.
 2. **Active development:** You're actively working on it, with recent releases, commits, or issue triage.
-3. **A GitHub Sponsors profile for the payment:** The project's organization or a maintainer has an active [GitHub Sponsors](https://github.com/sponsors) profile, which is where the payment goes. Without one, we can still send thank-you credits.
+3. **A GitHub Sponsors profile for the payment:** The project's organization or a maintainer has an active [GitHub Sponsors](https://github.com/sponsors) profile, which is where the payment goes.
 
 ### How we choose projects
 
@@ -104,7 +100,7 @@ It depends on the project. During review, we decide on the payment and the credi
 </FaqItem>
 
 <FaqItem question="What if my project isn't selected?">
-We reply either way. If we can't sponsor your project this round, we send Neon platform credits, an extended Free plan, and AI Gateway credits as thanks for applying, with no logo required. You're welcome to apply again later.
+We reply either way. You're welcome to apply again later.
 </FaqItem>
 
 <FaqItem question="What happens after six months?">
