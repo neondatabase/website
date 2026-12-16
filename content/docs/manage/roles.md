@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-16T00:34:16.538Z'
+updatedOn: '2026-12-16T15:43:21.106Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -68,6 +68,8 @@ Roles with `neon_superuser` privileges also can't grant or revoke `EXECUTE` on b
 </Admonition>
 
 You may also see internal roles Neon uses to operate your project, such as `neon_service`. They act on your behalf (which is why they can appear with `neon_superuser` membership); their credentials are managed by Neon, and they are not intended for you to use or modify.
+
+In `pg_auth_members`, the roles listed above that get `neon_superuser` membership show `cloud_admin` as the grantor. This includes your project's role. Neon grants that membership for you, so a `cloud_admin` grantor doesn't make the role an internal Neon role. You can't revoke the membership with SQL, because your roles don't have the `ADMIN` option on `neon_superuser`. `REVOKE neon_superuser FROM <role>` fails with `permission denied to revoke role "neon_superuser"`. To retire one of these roles, [delete it](#delete-a-role) in the Console, CLI, or API.
 
 ## Manage roles
 
