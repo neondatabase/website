@@ -40,7 +40,7 @@ Every command supports `--output json` for machine-readable results, and setting
 
 ## Commands reference
 
-Browse every Neon CLI command, organized by category. The CLI is invoked as `neon`. `neonctl` is an alias for `neon`, so any command works with either name.
+Browse every Neon CLI command, organized by category. The CLI is invoked as `neon`. If you install the separate `neonctl` package, every command also works as `neonctl`.
 
 ### Setup & context [toc-only]
 

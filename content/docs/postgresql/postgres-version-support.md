@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/postgresql/postgres-version
   - /docs/postgres/postgres-versions
   - /docs/postgres/postgres-version-policy
-updatedOn: '2026-12-09T20:07:57.978Z'
+updatedOn: '2026-12-14T09:28:10.239Z'
 ---
 
 This topic outlines [PostgreSQL version support on Neon](#postgresql-version-support-on-neon).
@@ -96,7 +96,7 @@ In such cases, your action may occasionally be required. When this occurs, which
 
 Neon currently supports Postgres 14, 15, 16, 17, 18, and 19. Postgres 18 is the default version for new projects. To use Postgres 19, select it when you [create a project](/docs/manage/projects#create-a-project). Postgres 14 has reached community end of life. See [Postgres 14 end of life](#postgres-14-end-of-life).
 
-Postgres 19 doesn't support the [Data API](/docs/data-api/overview), [Realtime](/docs/realtime/overview), or [data anonymization](/docs/workflows/data-anonymization) yet, and some extensions aren't available yet, including `anon`. Check [Postgres extensions](/docs/extensions/pg-extensions) before you create a Postgres 19 project. Advice stashes created with `pg_stash_advice` aren't saved across compute restarts on Postgres 19 yet.
+Postgres 19 doesn't support the [Data API](/docs/data-api/overview) or [data anonymization](/docs/workflows/data-anonymization) yet, and some extensions aren't available yet, including `anon`. Check [Postgres extensions](/docs/extensions/pg-extensions) before you create a Postgres 19 project. Advice stashes created with `pg_stash_advice` aren't saved across compute restarts on Postgres 19 yet.
 
 ### Postgres 14 end of life
 

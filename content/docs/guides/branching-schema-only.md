@@ -11,7 +11,7 @@ summary: >-
   independent root branches with plan-specific storage limits; reset-from-parent
   is not available until the branch is restored.
 enableTableOfContents: true
-updatedOn: '2026-11-10T14:01:14.000Z'
+updatedOn: '2026-12-08T23:01:21.497Z'
 ---
 
 <FeatureBeta />
@@ -161,6 +161,13 @@ Schema-only branches are independent [root branches](/docs/reference/glossary#ro
 - **Reset from parent is not supported**: With no parent branch, [reset from parent](/docs/manage/branches#reset-a-branch-from-parent) operations are not supported. A schema-only branch gets a parent only after you [restore](/docs/postgres/backup-restore/branch-restore) it, and reset from parent works after that.
 - **Restore is supported**: A [restore](/docs/postgres/backup-restore/branch-restore) on a schema-only branch copies both schema and data from the source branch, and it sets the source branch as the parent.
 - **Branch protection is supported**: Like any other branch, you can enable [branch protection](/docs/guides/protected-branches) for schema-only branches.
+- **Every role needs a password stored by Neon**: You can't create a schema-only branch if any role on the parent branch has no password stored by Neon. The request fails with this error, which names the role:
+
+  ```text
+  project with a legacy web access role do not support schema-only branches; role:"<role_name>"
+  ```
+
+  Despite the wording, the error isn't limited to legacy web access roles. It applies to any role on the parent branch that has no password stored by Neon.
 
 ## Schema-only branch allowances
 

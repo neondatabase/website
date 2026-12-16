@@ -307,7 +307,7 @@ const neonApi = createNeonClient({
   throwOnError: true,
 });
 
-const repoOwner = 'neondatabase-labs';
+const repoOwner = 'neondatabase';
 const repoName = 'neon-database-per-tenant-drizzle';
 let secrets = [];
 
@@ -559,7 +559,7 @@ You'll need to add the following secrets to your GitHub repository:
 
 ### Scheduled pg_dump GitHub Action
 
-Before diving into the code, here's a look at this example in the Neon console dashboard. There are three databases set up for three fictional customers, all deployed to us-east-1. We will be backing up each database into its own folder within an S3 bucket, with different schedules and retention periods. All the code in this example lives [in this repository](https://github.com/neondatabase-labs/neon-multiple-db-s3-backups).
+Before diving into the code, here's a look at this example in the Neon console dashboard. There are three databases set up for three fictional customers, all deployed to us-east-1. We will be backing up each database into its own folder within an S3 bucket, with different schedules and retention periods. All the code in this example lives [in this repository](https://github.com/neondatabase/neon-multiple-db-s3-backups).
 
 ![S3 backup three databases](/docs/guides/multitenancy/s3_backup_three_databases.png)
 
