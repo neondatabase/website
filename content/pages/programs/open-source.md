@@ -3,7 +3,7 @@ title: 'Neon Open Source Program'
 subtitle: $200K+ a year to open source maintainers, paid through GitHub Sponsors.
 hero:
   image: /images/pages/programs/open-source.svg
-  alt: The Open Source Program pays $200K+ a year through GitHub Sponsors and includes a maintainer Discord
+  alt: The Open Source Program pays through GitHub Sponsors and includes Neon credits and a maintainer Discord
   buttonText: Apply now
   buttonUrl: '#openSource-form'
   buttonTagName: Open Source Program Hero
@@ -18,7 +18,7 @@ updatedOn: '2026-12-16T06:30:00.000Z'
 image: '/images/social-previews/programs/open-source.jpg'
 ---
 
-Developers build on open source that a few maintainers keep running. Neon sponsors those projects: SDKs, Postgres clients, web frameworks, programming languages, and the apps that run on Neon.
+Neon sponsors the open source developers build on: SDKs, Postgres clients, web frameworks, programming languages, and the apps that run on Neon.
 
 <SponsoredProjects />
 
@@ -38,9 +38,9 @@ Developers build on open source that a few maintainers keep running. Neon sponso
 
 ## Who should apply
 
-- **Open source**: a public repository under an OSI-approved license
+- **Open source**, in a public repository under an OSI-approved license
 - **Actively maintained**, with recent commits, releases, or issue triage
-- **A GitHub Sponsors profile** for the project's organization or a maintainer, where the payment goes
+- **On GitHub Sponsors**, through the project's organization or a maintainer, where the payment goes
 
 <ProgramForm type="openSource" />
 
@@ -53,11 +53,11 @@ No. Any open source project developers rely on can apply, whatever database it u
 </FaqItem>
 
 <FaqItem question="What do you ask in return?">
-The [Neon logo](/brand) with a link to neon.com in your README, docs, or site for the length of the term, labeled "Sponsored by Neon" ("Powered by Neon" if the project runs on Neon). We agree on the placement with you; keep it up for the term, and tell us if it moves or the project changes hands. No exclusivity, endorsements, or say in your roadmap or license.
+Show the [Neon logo](/brand) with a link to neon.com in one place we agree on: your README, docs, or site. Label it "Sponsored by Neon", or "Powered by Neon" if the project runs on Neon. Keep it up for the term, and tell us if it moves or the project changes hands. No exclusivity, endorsements, or say in your roadmap or license.
 </FaqItem>
 
 <FaqItem question="How do you choose projects and amounts?">
-We look at the project's popularity, how unique it is, and the activity on the repository. The same signals decide the payment and whether it's one-time or monthly. We reply either way, and you can apply again later.
+We look at the project's popularity, how unique it is, and the activity on the repository. The same signals decide the payment and whether it's one-time or monthly. If we can't sponsor your project, we tell you, and you can apply again later.
 </FaqItem>
 
 <FaqItem question="How do payments work?">
