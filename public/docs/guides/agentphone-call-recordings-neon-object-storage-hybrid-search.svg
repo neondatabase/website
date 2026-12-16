@@ -1,0 +1,97 @@
+<svg viewBox="0 40 880 512" width="880" height="512" xmlns="http://www.w3.org/2000/svg" data-name="agentphone-call-recordings-neon-object-storage-hybrid-search" role="img" aria-label="The question “customer says they were billed twice” is searched two ways. Neon AI Gateway turns it into an embedding, and lakebase_ann ranks calls by meaning: the invoice call first, the sink call second, and the water heater call third. The question&#x27;s words go to lakebase_bm25, which ranks the invoice call first and matches no other call. RRF gives each call 1/(60 + rank) for each list it appears in and adds them up, so the invoice call scores 1/61 + 1/61 = 0.0328, the sink call 1/62 = 0.0161, and the water heater call 1/63 = 0.0159.">
+<defs><marker id="agentphone-call-recordings-neon-object-storage-hybrid-search-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="agentphone-call-recordings-neon-object-storage-hybrid-search-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .code, svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .green { fill: var(--green); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .code.ok { fill: var(--green); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .pill.ok { stroke: var(--green); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .mark.ok { stroke: var(--green); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .mark.no { stroke: var(--no); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .ln.green { stroke: var(--green); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .tick { fill: var(--green); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .tick.off { fill: var(--line); }
+
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .label { font-size: 19px; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .code, svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .small.code { font-size: 16px; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .t, svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .small { font-size: 16px; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .lane { font-size: 16px; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .num { font-size: 16px; }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .pilltext { font-size: 17px; font-weight: 600; fill: var(--text); }
+  svg[data-name="agentphone-call-recordings-neon-object-storage-hybrid-search"] .pilltext.green { fill: var(--green); }
+</style>
+  <rect x="190" y="52" width="500" height="50" rx="25" class="box"/>
+  <text x="440" y="83" class="t" text-anchor="middle">“customer says they were billed twice”</text>
+  <rect x="40" y="134" width="380" height="64" rx="10" class="box"/>
+  <g transform="translate(58,154) scale(1.5000)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/> <path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="94" y="162" class="label" text-anchor="start">AI Gateway</text>
+  <text x="94" y="185" class="small" text-anchor="start">turns it into an embedding</text>
+  <path d="M300,102 L250,130" class="ln green" marker-end="url(#agentphone-call-recordings-neon-object-storage-hybrid-search-g)"/>
+  <path d="M580,102 L650,252" class="ln green" marker-end="url(#agentphone-call-recordings-neon-object-storage-hybrid-search-g)"/>
+  <text x="642" y="168" class="small green" text-anchor="start">its words</text>
+  <path d="M330,198 L330,258" class="ln green" marker-end="url(#agentphone-call-recordings-neon-object-storage-hybrid-search-g)"/>
+  <rect x="24" y="218" width="832" height="168" rx="12" class="box accent"/>
+  <g transform="translate(40,232) scale(1.5000)" fill="none"><path d="M0.5 1.5H15.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/> <path d="M0.5 5.5H5.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/> <path d="M0.5 9.5H5.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/> <path d="M0.5 13.5H15.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/> <path d="M11 9.5C12.3807 9.5 13.5 8.38071 13.5 7C13.5 5.61929 12.3807 4.5 11 4.5C9.61929 4.5 8.5 5.61929 8.5 7C8.5 8.38071 9.61929 9.5 11 9.5Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12.7676 8.76758L14.9996 10.9996" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="251" class="label" text-anchor="start">Lakebase Search</text>
+  <rect x="40" y="262" width="380" height="108" rx="8" class="chip"/>
+  <text x="58" y="290" class="code ok" text-anchor="start">lakebase_ann</text>
+  <text x="190" y="290" class="small" text-anchor="start">by meaning</text>
+  <text x="58" y="324" class="t" text-anchor="start">#1 invoice</text>
+  <text x="176" y="324" class="t" text-anchor="start">#2 sink</text>
+  <text x="260" y="324" class="t" text-anchor="start">#3 water heater</text>
+  <text x="58" y="352" class="small" text-anchor="start">closest embeddings first</text>
+  <rect x="460" y="262" width="380" height="108" rx="8" class="chip"/>
+  <text x="478" y="290" class="code ok" text-anchor="start">lakebase_bm25</text>
+  <text x="622" y="290" class="small" text-anchor="start">by keywords</text>
+  <text x="478" y="324" class="t" text-anchor="start">#1 invoice</text>
+  <text x="478" y="352" class="small" text-anchor="start">no other call has the words</text>
+  <path d="M230,386 L230,418" class="ln green" marker-end="url(#agentphone-call-recordings-neon-object-storage-hybrid-search-g)"/>
+  <path d="M650,386 L650,418" class="ln green" marker-end="url(#agentphone-call-recordings-neon-object-storage-hybrid-search-g)"/>
+  <rect x="24" y="422" width="832" height="120" rx="12" class="box"/>
+  <text x="40" y="452" class="label" text-anchor="start">RRF score</text>
+  <text x="150" y="452" class="small" text-anchor="start">1/(60 + rank) for each list, added up</text>
+  <rect x="40" y="468" width="258" height="60" rx="8" class="box accent"/>
+  <text x="56" y="492" class="pilltext green" text-anchor="start">#1 invoice</text>
+  <text x="56" y="515" class="code ok" text-anchor="start">1/61 + 1/61 = 0.0328</text>
+  <rect x="314" y="468" width="258" height="60" rx="8" class="chip"/>
+  <text x="330" y="492" class="pilltext" text-anchor="start">#2 sink</text>
+  <text x="330" y="515" class="code" text-anchor="start">1/62 = 0.0161</text>
+  <rect x="588" y="468" width="258" height="60" rx="8" class="chip"/>
+  <text x="604" y="492" class="pilltext" text-anchor="start">#3 water heater</text>
+  <text x="604" y="515" class="code" text-anchor="start">1/63 = 0.0159</text>
+
+</svg>
