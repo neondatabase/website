@@ -88,7 +88,7 @@ We're happy to work with maintainers on content, events, integrations, or produc
 <Faq>
 
 <FaqItem question="Do I need to use Neon or Postgres?">
-No. The program supports open source that developers rely on, whatever database it uses, if any. Every approved project gets Neon platform credits and an extended Free plan on a Neon organization, to use for the project or anything else you build.
+No. The program supports open source that developers rely on, whatever database it uses, if any. Every approved project gets Neon platform credits and an extended Free plan on your Neon organization, to use for the project or anything else you build.
 </FaqItem>
 
 <FaqItem question="Is commercial open source eligible?">
