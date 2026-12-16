@@ -11,7 +11,7 @@ summary: >-
   providers.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-12T17:15:11.214Z'
 ---
 
 ## Before you start
@@ -112,6 +112,13 @@ Postgres is already available on the branch, so `DATABASE_URL` is in `.env.local
 neon link --no-config  # select the my-backend project; skip link's neon.ts prompt
 neon checkout main     # pin the branch, pull env vars into .env.local
 neon config init       # scaffold neon.ts, install @neon/config and @neon/env
+```
+
+To skip the prompts, for example from a coding agent or CI, pass the IDs. `neon link --yes` also pins the default branch and pulls its env vars, so you don't need `neon checkout`:
+
+```bash filename="Terminal"
+neon link --yes --org-id <org-id> --project-id <project-id>
+neon config init
 ```
 
 </TwoColumnLayout.Block>

@@ -53,7 +53,7 @@ This enables both the Data API and Managed Better Auth in one step. For detailed
 ### Clone and install
 
 ```bash
-git clone https://github.com/neondatabase-labs/neon-data-api-neon-auth.git
+git clone https://github.com/neondatabase/neon-data-api-neon-auth.git
 cd neon-data-api-neon-auth
 bun install
 ```

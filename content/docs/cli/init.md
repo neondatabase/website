@@ -9,7 +9,7 @@ summary: >-
   runs interactively by default; pass -y for the recommended setup with no prompts,
   or add flags such as --skill, MCP options, or --claimable for the custom setup.
 enableTableOfContents: true
-updatedOn: '2026-12-08T05:30:18.610Z'
+updatedOn: '2026-12-10T22:22:30.654Z'
 redirectFrom:
   - /docs/reference/cli-init
 ---
@@ -36,10 +36,10 @@ Before 6.0, `init` could scaffold a starter template in an empty directory, and 
 
 `init` has two setup modes:
 
-- **Recommended setup** installs tooling for your detected coding agents, links a Neon project when the CLI is authenticated (or the session is interactive), and writes `neon.ts`. Run it with no prompts using `-y`. When no agents are detected, it writes the default skills in the current directory.
+- **Recommended setup** installs tooling for your detected coding agents, links a Neon project when the CLI is authenticated, the session is interactive, or a coding agent runs it on this machine, and writes `neon.ts`. Run it with no prompts using `-y`. When no agents are detected, it writes the default skills in the current directory.
 - **Custom setup** applies the specific answers you pass as flags and falls back to the recommended defaults for anything you don't. Passing `--skill`, an MCP flag (`--mcp-auth`, `--mcp-config-location`, or `--mcp-project-scoped`), `--no-agent-setup`, or `--claimable` selects it.
 
-`-y` alone runs the recommended setup without prompts and never opens a browser. `-y` with any of those flags runs the custom setup with your answers, still without prompts.
+`-y` alone runs the recommended setup without prompts. Without credentials, it opens a browser sign-in only when a coding agent runs it on this machine outside CI, and waits up to 90 seconds for you to finish. Anywhere else it never opens a browser. `-y` with any of those flags runs the custom setup with your answers, still without prompts.
 
 ## What it does
 
@@ -82,7 +82,7 @@ When `neon.ts` declares the [Data API](/docs/data-api/get-started), `init` check
 
 <CliOptions command="init" />
 
-Pass `-y` (alias `--yes`) to run each step with its defaults instead of prompting. On its own, `-y` runs the recommended setup: it detects agents from your global agent configuration, the project folders, and the host CLI agent you're running inside, then installs the plugin globally for each detected agent that supports it, and skills and MCP for the rest. Run `neon init --help` to see which agents fall into each family. If it detects no agent, it writes the default skills in the current directory. `-y` links your only organization and project, or prints the IDs and exits when you have several (pass `--org-id`/`--project-id` to choose), and it never opens a browser.
+Pass `-y` (alias `--yes`) to run each step with its defaults instead of prompting. On its own, `-y` runs the recommended setup: it detects agents from your global agent configuration, the project folders, and the host CLI agent you're running inside, then installs the plugin globally for each detected agent that supports it, and skills and MCP for the rest. Run `neon init --help` to see which agents fall into each family. If it detects no agent, it writes the default skills in the current directory. `-y` links your only organization and project, or prints the IDs and exits when you have several (pass `--org-id`/`--project-id` to choose), and it opens a browser only in the coding-agent case described above.
 
 Pass `--agent` (alias `-a`) to name the coding agents to set up, which skips both detection and the picker. It's repeatable (`neon init --agent cursor --agent claude-code`) and works with `-y`. Without skill or MCP flags, it installs the plugin, plus skills and MCP for any agent the plugin can't cover. Run `neon init --help` to see which agents each family supports. Passing `--agent` with no value returns an error.
 
