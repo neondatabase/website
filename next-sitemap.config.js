@@ -46,6 +46,8 @@ module.exports = {
     '/models.json',
     '/functions/registry/*',
     '/bootstrap/templates.yaml',
+    '/functions/templates/*/og',
+    '/examples/*/og',
   ],
   generateRobotsTxt: true,
   additionalPaths: async (config) => [await config.transform(config, '/')],

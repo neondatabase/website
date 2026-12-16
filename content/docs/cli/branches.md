@@ -10,7 +10,7 @@ summary: >-
   any two branches or historical states, expiration timestamps, or adding
   read replica computes.
 enableTableOfContents: true
-updatedOn: '2026-12-03T23:32:11.857Z'
+updatedOn: '2026-12-15T21:25:48.581Z'
 redirectFrom:
   - /docs/reference/cli-branches
   - /docs/cli/branch
@@ -313,10 +313,10 @@ neon branches restore main ^self@2026-09-29T10:00:00.000Z --preserve-under-name 
 ```
 
 ```text filename="Output"
-Restoring main to main at timestamp 2026-09-29T10:00:00.000Z
+Restoring main to timestamp 2026-09-29T10:00:00.000Z of main
 Restored branch
 ID             br-purple-dust-123456
-Name           main
+Name           [default] main
 Last Reset At  2026-09-30T09:45:21Z
 
 Backup branch
@@ -345,7 +345,7 @@ neon branches restore feature/user-auth ^parent@2026-09-29T10:30:00.000Z
 ```
 
 ```text filename="Output"
-Restoring feature/user-auth to main at timestamp 2026-09-29T10:30:00.000Z
+Restoring feature/user-auth to timestamp 2026-09-29T10:30:00.000Z of main
 Restored branch
 ID             br-restless-frost-123456
 Name           feature/user-auth

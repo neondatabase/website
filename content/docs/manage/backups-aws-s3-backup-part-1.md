@@ -8,7 +8,7 @@ summary: >-
   GitHub Actions workflow in part 2. Co-locating the bucket with the database
   region reduces latency and transfer costs.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-12-14T14:12:02.592Z'
 ---
 
 This guide will walk you through setting up an AWS S3 bucket to store your Postgres backups.
@@ -146,6 +146,6 @@ There are a couple of things to note before moving on to the second part of this
 
 - `AWS_ACCOUNT_ID`: This can be found by clicking on your user name in the AWS console.
 - `S3_BUCKET_NAME`: In this example, this value would be, `neon-s3-backup`
-- `IAM_ROLE`: In this example this value would be, `neon-s3-backup-github-action`
+- `IAM_ROLE`: In this example this value would be, `neon-s3-backup-github-actions`
 
 Make a note of these values before you proceed to [part two](/docs/manage/backups-aws-s3-backup-part-2).

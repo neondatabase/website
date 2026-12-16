@@ -12,6 +12,7 @@ import {
   isBrowserBackgroundRequest,
   isBrowserNavigation,
   isNamedFetcherUserAgent,
+  getExamplesMarkdownPath,
   getFunctionTemplatesMarkdownPath,
   getMarkdownPath,
 } from './utils/ai-agent-detection';
@@ -82,7 +83,8 @@ function isContentRoute(pathname) {
   const normalized = path.endsWith('.md') ? path.slice(0, -3) : path;
   const isGeneratedPage =
     Object.hasOwn(GENERATED_PAGE_MARKDOWN_PATHS, normalized) ||
-    getFunctionTemplatesMarkdownPath(normalized) !== null;
+    getFunctionTemplatesMarkdownPath(normalized) !== null ||
+    getExamplesMarkdownPath(normalized) !== null;
   const isContentPage = Object.keys(CONTENT_ROUTES).some(
     (route) => normalized === route || path.startsWith(`${route}/`)
   );
@@ -256,18 +258,27 @@ function skillAliasTarget(pathname) {
 // RFC 9728 protected-resource metadata (also in its path-suffixed form, like
 // /.well-known/oauth-protected-resource/docs/mcp), RFC 8414 authorization
 // server metadata, and OpenID configuration, at the root or under the docs MCP
-// server (/docs/mcp needs no auth). Nothing on neon.com serves these, and the
-// HTML 404 page is ~150 KB, so answer with a small, cacheable JSON 404.
+// server (/docs/mcp needs no auth). Only the Claimable Neon authorization
+// server metadata route exists under these paths; everything else would hit
+// the ~150 KB HTML 404 page, so answer with a small, cacheable JSON 404.
+const CLAIMABLE_OAUTH_DISCOVERY_PATH = '/.well-known/oauth-authorization-server/claimable';
 const OAUTH_DISCOVERY_PATH =
   /^\/(?:docs\/mcp\/)?\.well-known\/(?:oauth-protected-resource|oauth-authorization-server|openid-configuration)(?:\/.*)?$/;
 
 function oauthDiscoveryNotFoundResponse(pathname) {
+  if (
+    pathname === CLAIMABLE_OAUTH_DISCOVERY_PATH ||
+    pathname === `${CLAIMABLE_OAUTH_DISCOVERY_PATH}/`
+  ) {
+    return null;
+  }
   if (!OAUTH_DISCOVERY_PATH.test(pathname)) return null;
 
   return NextResponse.json(
     {
       error: 'not_found',
-      error_description: 'neon.com does not use OAuth. The docs MCP server at /docs/mcp is public.',
+      error_description:
+        'No OAuth metadata at this path. The docs MCP server at /docs/mcp is public.',
     },
     { status: 404, headers: { 'Cache-Control': 'public, max-age=3600' } }
   );
@@ -620,6 +631,8 @@ export const config = {
     '/auth', // Agent-friendly Auth product page
     '/lakebase', // Agent-friendly Lakebase page
     '/case-studies', // Agent-friendly case studies index
+    '/examples', // Agent-friendly example apps index
+    '/examples/:slug', // Agent-friendly example app pages
     '/docs', // Bare docs root: serve llms.txt for agents; browsers fall through to the docs front page
     '/blog', // Bare blog root: serve blog/llms.txt for agents; browsers fall through normally
     '/blog/:slug.md', // Individual blog post markdown

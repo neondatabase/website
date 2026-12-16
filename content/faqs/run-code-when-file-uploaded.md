@@ -91,7 +91,7 @@ For how upload triggers compare with Supabase Storage, read [Neon Object Storage
 
 ## Branches get their own copy
 
-A child branch gets its own view of the bucket, its own Function URL, and an inherited copy of the trigger, which starts disabled (deploying a `neon.ts` that declares it turns it on). Enable it on the branch to test the pipeline, and test uploads and Postgres writes stay on the child without touching production ([triggers and branching](/docs/compute/functions/triggers/overview#triggers-and-branching)). To iterate without uploading, replay the payload against `neon dev` locally ([test triggers locally](/docs/compute/functions/triggers/overview#test-triggers-locally)).
+A child branch gets its own view of the bucket, its own Function URL, and an inherited copy of the trigger, which starts disabled (`neon deploy` leaves it disabled unless the trigger sets `enabled: true` in `neon.ts`). Enable it on the branch to test the pipeline, and test uploads and Postgres writes stay on the child without touching production ([triggers and branching](/docs/compute/functions/triggers/overview#triggers-and-branching)). To iterate without uploading, replay the payload against `neon dev` locally ([test triggers locally](/docs/compute/functions/triggers/overview#test-triggers-locally)).
 
 Functions bill only while a request is processed, and the Free plan includes 10 active and 400 waiting Capacity-Hours and 1 million invocations per project per month ([plans](/docs/introduction/plans#functions)).
 
