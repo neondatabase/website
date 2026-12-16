@@ -72,6 +72,8 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.us-east-1.vpce-svc-02a0abd91f32f1ed7
        com.amazonaws.vpce.us-east-1.vpce-svc-040132f4a2dc43d76
        com.amazonaws.vpce.us-east-1.vpce-svc-0492424e0bf471d59
+       com.amazonaws.vpce.us-east-1.vpce-svc-054056f42663024fc
+       com.amazonaws.vpce.us-east-1.vpce-svc-06702712386b0b5ae
        com.amazonaws.vpce.us-east-1.vpce-svc-074ac4111275eaf07
        com.amazonaws.vpce.us-east-1.vpce-svc-07e0ce252b3a16acc
        com.amazonaws.vpce.us-east-1.vpce-svc-0824666dc46176a87
