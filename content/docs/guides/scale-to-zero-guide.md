@@ -7,13 +7,13 @@ summary: >-
   when the database is unused. Use this page to enable, disable, or tune the
   suspend threshold per compute or project-wide. Disabling scale to zero
   requires a paid plan, and threshold adjustment is available only on the Scale
-  plan. Computes larger than 16 CU are always active and cannot scale to zero.
+  and Agent plans. Computes larger than 16 CU are always active and cannot scale to zero.
   When Neon acts as a logical replication publisher, a connected subscriber also
   prevents suspension.
 redirectFrom:
   - /docs/guides/auto-suspend-guide
 enableTableOfContents: true
-updatedOn: '2026-12-16T00:04:34.401Z'
+updatedOn: '2026-12-16T00:05:46.027Z'
 ---
 
 Neon's [Scale to Zero](/docs/introduction/scale-to-zero) feature controls whether a Neon compute transitions to an idle state due to inactivity. For example, if scale to zero is enabled, your compute will transition to an idle state after it's been inactive for 5 minutes. Neon's paid plans allow you to disable scale to zero to keep your compute active. On the Scale and Agent plans, you can configure the scale to zero threshold.
@@ -54,7 +54,7 @@ To enable or disable scale to zero:
 
 ### Configuring the scale to zero time
 
-On the Scale plan, you can configure "Scale to zero after" time to increase or decrease the amount of time after which a compute scales to zero. For example, decreasing the time to 1 minute means that your compute will scale to zero faster (after the compute is inactive for 1 minute), or increasing the value to an hour means that your compute will only scale to zero after being inactive for an hour.
+On the Scale and Agent plans, you can configure the "Scale to zero after" time to increase or decrease the amount of time after which a compute scales to zero. For example, decreasing the time to 1 minute means that your compute will scale to zero faster (after the compute is inactive for 1 minute), or, on the Scale plan, increasing the value to an hour means that your compute will only scale to zero after being inactive for an hour.
 
 Initial configuration of the scale to zero time is only supported via an [Update compute endpoint](/docs/reference/api/endpoints/update-project-endpoint) or [Update project](/docs/reference/api/projects/update-project) API call. Use the `Update compute endpoint` API to change the setting for an existing compute. The `Update project` API sets a default for all compute endpoints created in the future; it does not change the configuration of existing computes.
 
