@@ -14,7 +14,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/billing
-updatedOn: '2026-12-16T15:27:54.234Z'
+updatedOn: '2026-12-16T15:28:15.451Z'
 ---
 
 <InfoBlock>
@@ -186,7 +186,7 @@ To downgrade from a **legacy Enterprise plan**, please open a support ticket. Ca
 
 If you're on a Neon paid plan, you need to downgrade to the Free plan to avoid further monthly charges. You can do so from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console.
 
-When you downgrade to the Free plan, Neon closes your current billing period and issues a final invoice shortly after, usually within a few hours. The invoice covers the charges you've accrued so far in the current month and is charged to your payment method when it's issued, not on the first day of the next month.
+When you downgrade to the Free plan, Neon closes your current billing period and issues a final invoice shortly after. The invoice covers the charges you've accrued so far in the current month and is charged to your payment method when it's issued, not on the first day of the next month.
 
 ## Delete your account
 
