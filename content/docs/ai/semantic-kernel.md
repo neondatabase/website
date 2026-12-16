@@ -189,6 +189,6 @@ Explore examples and sample code for using Semantic Kernel with Lakebase Postgre
 
 <DetailIconCards>
 
-<a href="https://github.com/neondatabase-labs/neon-semantic-kernel-examples" description="A .NET RAG example app built with Semantic Kernel" icon="github">RAG .NET console app (Semantic Kernel)</a>
+<a href="https://github.com/neondatabase/neon-semantic-kernel-examples" description="A .NET RAG example app built with Semantic Kernel" icon="github">RAG .NET console app (Semantic Kernel)</a>
 
 </DetailIconCards>
