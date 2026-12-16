@@ -14,7 +14,7 @@ image: '/images/social-previews/programs/open-source.jpg'
 
 <ProgramForm type="openSource" />
 
-Every open source project is welcome to apply, from projects that run on Neon, like content management systems and open source SaaS, to the SDKs, Postgres clients, web frameworks, and programming languages developers build on.
+Every open source project is welcome to apply: projects that run on Neon, like content management systems and open source SaaS, and the SDKs, Postgres clients, web frameworks, and programming languages developers build on.
 
 <StatBlock value="$200K+">a year in GitHub Sponsors payments to open source maintainers</StatBlock>
 
