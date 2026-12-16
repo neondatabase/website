@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-12-11T21:59:22.802Z'
+updatedOn: '2026-12-15T19:20:13.019Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -25,12 +25,12 @@ openssl rand -base64 32
 
 See the [Next.js Server SDK reference](/docs/auth/reference/nextjs-server) for the full list of required environment variables.
 
-## Build fails on a page that calls getSession()
+## Build errors on a page that calls getSession()
 
-`next build` fails on a page that calls `auth.getSession()` with one of these errors:
+`next build` reports one of these errors on a page that calls `auth.getSession()`:
 
-- `Dynamic server usage`
-- `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`, if the page exports `dynamic = 'force-dynamic'` and the app enables Cache Components
+- `Dynamic server usage`: logged during the build. The build still completes and the page renders at request time.
+- `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`: fails the build. This happens if the page exports `dynamic = 'force-dynamic'` and the app enables Cache Components.
 
 `getSession()` reads cookies, so the page must render at request time. Remove any `force-dynamic` export and read the session in a component wrapped in `<Suspense>`. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession) in the Next.js Server SDK reference for the full pattern.
 
