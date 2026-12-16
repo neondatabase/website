@@ -8,20 +8,20 @@ summary: >-
   in the Neon Console, or with neon logs query --source ai_gateway. Levels come
   from the HTTP status, and requests the client closes early log at ERROR.
 enableTableOfContents: true
-updatedOn: '2026-12-14T15:25:09.399Z'
+updatedOn: '2026-12-16T02:33:47.770Z'
 ---
 
 <Admonition type="note" title="Rolling out">
 AI Gateway logs are rolling out and may not be available for your project yet. Until they are, the **AI Gateway** tab doesn't appear on the Monitoring page, and `neon logs query --source ai_gateway` returns `ai_gateway logs are not enabled for this project`.
 </Admonition>
 
-AI Gateway writes one log line for each inference request it receives on a branch with a valid credential. Each line gives the HTTP method, the request path, the model, the status code, and how long the request took, so you can see which calls failed and which were slow:
+AI Gateway writes one log line for each request to one of its APIs on a branch with a valid credential. Each line gives the HTTP method, the request path, the model, the status code, and how long the request took, so you can see which calls failed and which were slow:
 
 ```text
 <method> <path> <model> <status> <latency>ms
 ```
 
-For example, a chat completions request that succeeded in 1.2 seconds reads `POST /v1/chat/completions <model> 200 1200ms`. When the gateway couldn't resolve the model, the model shows as `-`.
+The model shows with a `databricks-` prefix. For example, a chat completions request to `gpt-5-4-nano` that succeeded in 1.2 seconds reads `POST /v1/chat/completions databricks-gpt-5-4-nano 200 1200ms`. When the gateway couldn't resolve the model, the model shows as `-`.
 
 Requests the gateway rejects after the credential checks out are logged too, such as a `429` from a rate limit. A request whose credential doesn't verify, such as one with a missing or invalid token, isn't logged. Log lines don't include prompts or responses.
 
