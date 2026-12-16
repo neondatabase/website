@@ -50,7 +50,7 @@ Work that needs its own retries, delays, cancellation, or step-by-step progress,
 
 ## Branches keep test runs separate
 
-Functions and their triggers branch with your project. A preview branch runs its own copy of each function against its own data, and inherited triggers arrive disabled, so a scheduled job doesn't also run on the preview until you enable it there or deploy a `neon.ts` that declares it ([triggers and branching](/docs/compute/functions/triggers/overview#triggers-and-branching)). See [testing cron jobs without double runs](/faqs/test-scheduled-jobs-preview-branch-without-double-running).
+Functions and their triggers branch with your project. A preview branch runs its own copy of each function against its own data, and inherited triggers arrive disabled, so a scheduled job doesn't also run on the preview until you enable it there ([triggers and branching](/docs/compute/functions/triggers/overview#triggers-and-branching)). See [testing cron jobs without double runs](/faqs/test-scheduled-jobs-preview-branch-without-double-running).
 
 ## Cost
 

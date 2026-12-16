@@ -4,7 +4,7 @@ subtitle: Build a web scraper AI agent with AgentStack, Neon, and Firecrawl
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-04T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 Building and deploying AI agents that can perform tasks and work with your data infrastructure usually means writing a lot of glue code. This guide shows a faster path.
@@ -382,7 +382,7 @@ You have built and run a Web Scraper agent using AgentStack, Neon, and Firecrawl
 You can find the source code for the application described in this guide on GitHub.
 
 <DetailIconCards>
-    <a href="https://github.com/neondatabase-labs/neon-agenstack-example" description="AgentStack + Neon Example" icon="github">Building AI Agents with AgentStack and Neon</a>
+    <a href="https://github.com/neondatabase/neon-agenstack-example" description="AgentStack + Neon Example" icon="github">Building AI Agents with AgentStack and Neon</a>
 </DetailIconCards>
 
 ## Resources

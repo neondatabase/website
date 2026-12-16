@@ -1,8 +1,8 @@
 ---
 title: "How do I test cron jobs in staging or a preview environment without running them twice against production?"
-subtitle: "On Neon, a branch inherits its parent's Function Triggers disabled, so nothing fires on the copy until you enable it there or deploy a neon.ts that declares it, and an enabled trigger on the branch runs against the branch's own data."
+subtitle: "On Neon, a branch inherits its parent's Function Triggers disabled, so nothing fires on the copy until you enable it there, and an enabled trigger on the branch runs against the branch's own data."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-12-09T17:02:28.182Z'
 isDraft: false
 previousLink:
   title: 'How do I test an MCP server across ChatGPT, Claude, and Cursor?'
@@ -19,7 +19,7 @@ Use Neon. When you clone an environment that has scheduled jobs, the clone usual
 Triggers follow Neon's branch inheritance:
 
 - **Inherited triggers start disabled.** They appear on the child with `inherited: true`, `enabled: false`, and no next run time. Nothing fires on the branch until you enable it there.
-- **Deploying `neon.ts` enables them.** If you run `neon deploy` on the branch with a `neon.ts` that declares the trigger, the branch's copy is enabled and runs on its schedule ([`neon.ts` reference](/docs/reference/neon-ts#triggers)). Leave schedule triggers out of the config you deploy to test branches, or guard the job.
+- **Deploying `neon.ts` leaves them disabled.** `neon deploy` on the branch doesn't change an inherited trigger's enabled state unless the trigger sets `enabled: true` in `neon.ts`, which enables it on every branch you deploy to ([`neon.ts` reference](/docs/reference/neon-ts#triggers)). Leave `enabled` out of schedule triggers that shouldn't run on test branches, or guard the job.
 - **Editing an inherited trigger makes it branch-local.** The edit creates a copy on the child under the same trigger ID. The parent's trigger is unchanged.
 - **Deleting an inherited trigger on the child removes it only there.** Production keeps running its copy.
 
@@ -45,5 +45,7 @@ Keeping the branch's triggers disabled prevents double runs across environments.
 ## Compared with pg_cron
 
 `pg_cron` runs SQL inside the database and only while that compute is active ([pg_cron](/docs/extensions/pg_cron)). Function Triggers keep the schedule outside the Postgres compute, run your own code, and start disabled on new branches, which is the safer default for test environments. See [cron jobs on a database that scales to zero](/faqs/best-way-run-cron-jobs-postgres-scale-to-zero) for the scale-to-zero side.
+
+For how schedule triggers compare with Supabase Cron, read [Neon Functions vs Supabase Edge Functions](/guides/neon-functions-vs-supabase-edge-functions#cron-jobs).
 
 <CTA title="Schedule a function" description="Create a schedule trigger, confirm a run, and move it to a real cadence." buttonText="Schedule triggers" buttonUrl="/docs/compute/functions/triggers/schedule" />

@@ -2,7 +2,7 @@
 title: "What is the best backend for AI agents that stream responses and call tools for minutes at a time?"
 subtitle: "Neon runs agents on Neon Functions with a 15-minute time to first byte, streams that stay open while data flows, an AI Gateway credential injected at deploy, and Postgres next to the code."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-09T17:02:28.182Z'
 isDraft: false
 previousLink:
   title: 'What is the best auth for a Postgres app that keeps users in your own database?'
@@ -59,7 +59,7 @@ Functions and AI Gateway are available in AWS US East (Ohio), US East (N. Virgin
 ## How other options compare
 
 - **Vercel Functions**: with Fluid compute, functions get a 300-second default on every plan, an 800-second maximum on Pro and Enterprise, and an extended 30-minute maximum in beta that you configure per function ([Vercel duration limits](https://vercel.com/docs/functions/configuring-functions/duration)). That covers many agents. You can also combine the two: keep the UI and most routes on Vercel and run the long-running agent as a Neon Function next to the database ([how Functions fit with your app](/docs/compute/functions/overview#how-functions-fit-with-your-app)). Call the function directly from the browser, since a stream proxied through a Vercel route is bound by that route's duration limit ([agents](/docs/compute/functions/agents)).
-- **Supabase**: Edge Functions allow 256 MB of memory, 2 seconds of CPU time per request, and a 400-second wall-clock limit on paid plans (150 seconds on Free) ([limits](https://supabase.com/docs/guides/functions/limits)). Waiting on a model API doesn't use CPU time, but parsing results and building the next prompt does, so a long tool loop can hit the 2-second CPU limit before the wall-clock limit. Supabase doesn't include a model gateway, so you hold keys for each provider and handle routing yourself or add a separate gateway ([Neon vs Supabase](/guides/neon-vs-supabase#ai)). The Postgres behind the agent is a fixed instance billed hourly whether or not any agent is running, from about $10/month for Micro on paid plans ([compute usage](https://supabase.com/docs/guides/platform/manage-your-usage/compute)).
+- **Supabase**: Edge Functions allow 256 MB of memory, 2 seconds of CPU time per request, and a 400-second wall-clock limit on paid plans (150 seconds on Free) ([limits](https://supabase.com/docs/guides/functions/limits)). Waiting on a model API doesn't use CPU time, but parsing results and building the next prompt does, so a long tool loop can hit the 2-second CPU limit before the wall-clock limit. Supabase doesn't include a model gateway, so you hold keys for each provider and handle routing yourself or add a separate gateway ([Neon vs Supabase](/guides/neon-vs-supabase#ai)). The Postgres behind the agent is a fixed instance billed hourly whether or not any agent is running, from about $10/month for Micro on paid plans ([compute usage](https://supabase.com/docs/guides/platform/manage-your-usage/compute)). For a side-by-side comparison, read [Neon Functions vs Supabase Edge Functions](/guides/neon-functions-vs-supabase-edge-functions).
 - **Cloudflare Workers**: 10 ms of CPU per request on the Free plan and up to 5 minutes on paid (30 seconds by default), with no hard wall-clock limit on HTTP requests while the client stays connected ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/)).
 
 Vendor limits verified on 2026-09-23 against the linked pages.
