@@ -8,7 +8,7 @@ seo:
     Neon commits a minimum of $200,000 a year to open source maintainers
     through GitHub Sponsors. Every project in the program gets a one-time or
     monthly payment.
-updatedOn: '2026-12-16T01:00:00.000Z'
+updatedOn: '2026-12-16T03:00:00.000Z'
 image: '/images/social-previews/programs/open-source.jpg'
 ---
 
@@ -23,13 +23,13 @@ Every open source project is welcome to apply: projects that run on Neon, like c
 **What approved projects get:**
 
 - **A GitHub Sponsors payment** to support maintenance, one-time or monthly for the six-month term
-- **Neon platform credits and an extended Free plan** if your project runs on Neon
+- **Neon platform credits and an extended Free plan** on your Neon organization, for the project or anything else you build
 - **AI Gateway credits** to run agents through the Neon AI Gateway
 - **An invite to the program's private channel** in the Neon Discord, and Neon merch if you'd like some
 
 In return, your project shows the Neon logo in one place you choose.
 
-If your project is open source and actively developed but we can't sponsor it, we still send Neon platform credits and AI Gateway credits as thanks for applying, with no logo required.
+If your project is open source and actively developed but we can't sponsor it, we still send Neon platform credits, an extended Free plan, and AI Gateway credits as thanks for applying, with no logo required.
 
 ## How it works
 
@@ -88,7 +88,7 @@ We're happy to work with maintainers on content, events, integrations, or produc
 <Faq>
 
 <FaqItem question="Do I need to use Neon or Postgres?">
-No. The program supports open source that developers rely on, whatever database it uses, if any. If your project runs on Neon, you also get Neon platform credits and an extended Free plan on your Neon organization.
+No. The program supports open source that developers rely on, whatever database it uses, if any. Every approved project gets Neon platform credits and an extended Free plan on your Neon organization, to use for the project or anything else you build.
 </FaqItem>
 
 <FaqItem question="Is commercial open source eligible?">
@@ -104,7 +104,7 @@ It depends on the project. During review, we decide on the payment and the credi
 </FaqItem>
 
 <FaqItem question="What if my project isn't selected?">
-We reply either way. If we can't sponsor your project this round, we send Neon platform credits and AI Gateway credits as thanks for applying, with no logo required. You're welcome to apply again later.
+We reply either way. If we can't sponsor your project this round, we send Neon platform credits, an extended Free plan, and AI Gateway credits as thanks for applying, with no logo required. You're welcome to apply again later.
 </FaqItem>
 
 <FaqItem question="What happens after six months?">
