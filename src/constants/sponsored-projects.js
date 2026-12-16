@@ -1,9 +1,16 @@
-// Open Source Program projects Neon sponsors with GitHub Sponsors payments.
+// Open Source Program projects Neon sponsors with GitHub Sponsors payments, in alphabetical order.
 // CommonJS so src/scripts/process-md-for-llms.js can require it for the markdown mirror.
 
 const SPONSORED_PROJECTS = [
-  { id: 'tanstack', name: 'TanStack', url: 'https://github.com/TanStack' },
+  {
+    id: 'better-t-stack',
+    name: 'Better-T-Stack',
+    url: 'https://github.com/AmanVarshney01/create-better-t-stack',
+  },
+  { id: 'msw', name: 'MSW', url: 'https://github.com/mswjs/msw' },
   { id: 'node-postgres', name: 'node-postgres', url: 'https://github.com/brianc/node-postgres' },
+  { id: 'psycopg', name: 'Psycopg', url: 'https://github.com/psycopg/psycopg' },
+  { id: 'tanstack', name: 'TanStack', url: 'https://github.com/TanStack' },
 ];
 
 module.exports = { SPONSORED_PROJECTS };
