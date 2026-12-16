@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/cloud/tutorials
   - /docs/how-to-guides/import-an-existing-database
   - /docs/import/import-from-postgres
-updatedOn: '2026-12-11T18:47:41.571Z'
+updatedOn: '2026-12-16T15:25:54.059Z'
 ---
 
 This topic describes migrating data from one Postgres database to another using the `pg_dump` and `pg_restore`.
@@ -159,7 +159,7 @@ Without these steps, `pg_restore` reports `must be able to SET ROLE "app_owner"`
    GRANT CREATE ON DATABASE pagila TO app_owner;
    ```
 
-   Create the role with SQL from the role you restore with. That gives you the `ADMIN` option on it, but not `SET`, so the `GRANT` is what lets the restore switch to it. `INHERIT FALSE` keeps your role from picking up the owner's privileges outside the restore.
+   Create the role with SQL from the role you restore with. That gives you the `ADMIN` option on it, but not `SET`, so the `GRANT` is what lets the restore switch to it (see [Switch to a role you created](/docs/manage/roles#switch-to-a-role-you-created)). `INHERIT FALSE` keeps your role from picking up the owner's privileges outside the restore.
 
 2. Restore as the owner role with `--role`:
 
