@@ -8,7 +8,7 @@ summary: >-
   organization's monthly spending limit. Use it to look up an org ID before
   running org-scoped commands, or to manage an organization from the terminal.
 enableTableOfContents: true
-updatedOn: '2026-12-04T00:25:48.420Z'
+updatedOn: '2026-12-16T20:38:11.846Z'
 redirectFrom:
   - /docs/reference/cli-orgs
   - /docs/cli/org
@@ -234,9 +234,21 @@ neon orgs spending-limit set --amount 500
 neon orgs spending-limit set --amount 500 --suspend-on-limit=false
 ```
 
+### neon orgs spending-limit disable (#spending-limit-disable)
+
+Turns off service suspension and keeps the monthly amount and its email notifications. Use it to restore services after the limit is reached without removing the limit. Requires an organization admin.
+
+<CliUsage command="orgs spending-limit disable" />
+
+<CliOptions command="orgs spending-limit disable" />
+
+```bash
+neon orgs spending-limit disable
+```
+
 ### neon orgs spending-limit delete (#spending-limit-delete)
 
-Removes the monthly spending limit.
+Removes the monthly spending limit and its email notifications.
 
 <CliUsage command="orgs spending-limit delete" />
 

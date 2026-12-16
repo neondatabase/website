@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-07T23:04:03.583Z'
+updatedOn: '2026-12-16T20:38:11.846Z'
 ---
 
 <InfoBlock>
@@ -91,7 +91,7 @@ Most requests that are blocked by the spending limit fail with an error that nam
 
 | Where                                  | Error                                                                                                    |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Neon API, CLI, and MCP Server          | HTTP `403` with error code `SPENDING_LIMIT_EXCEEDED`                                                     |
+| Neon API and CLI                       | HTTP `403` with error code `SPENDING_LIMIT_EXCEEDED`                                                     |
 | Postgres connections                   | SQLSTATE `57P03` (`cannot_connect_now`), with `SPENDING_LIMIT_EXCEEDED` in the error detail              |
 | SQL over HTTP (Neon serverless driver) | HTTP `403` with `SPENDING_LIMIT_EXCEEDED`, marked as not retryable                                       |
 | Data API                               | HTTP `403` with a message about the spending limit. The `code`, `details`, and `hint` fields are `null`. |
@@ -162,8 +162,6 @@ neon orgs spending-limit delete --org-id <org_id>
 ```
 
 If you change the amount without `--suspend-on-limit`, the limit keeps its current suspension setting.
-
-The [Neon MCP Server](/docs/ai/neon-mcp-server) has matching tools: `get_organization_spending_limit`, `set_organization_spending_limit`, and `disable_organization_spending_limit`.
 
 ## Manage a spending limit with the Neon API
 
