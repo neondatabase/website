@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-11T11:30:12.761Z'
+updatedOn: '2026-12-15T20:14:00.736Z'
 ---
 
 <InfoBlock>
@@ -204,13 +204,13 @@ If you're on Neon's Scale plan, you can open support tickets for any Neon issue 
 
 ### Team member synchronization
 
-Team membership changes in Vercel automatically sync to your Neon organization:
+Team membership changes in Vercel usually sync to your Neon organization automatically:
 
 - **Initial access**: Team members must click **Open in Neon** from the Vercel integration page and complete authentication before they appear in the Neon organization. This one-time step links their Vercel identity to Neon.
 - **Role changes**: When a team member's role changes in Vercel, their Neon role updates based on Vercel's JWT token mapping (see [FAQ](#why-do-vercel-team-members-with-member-role-have-the-admin-role-in-neon) for details). Most Vercel roles (Owner, Admin, Member) map to 'Admin' in Neon, while read-only roles (Viewer, Billing) map to 'Member' in Neon.
-- **Removals**: When a user is removed from your Vercel team, they're automatically removed from the associated Neon organization.
+- **Removals**: When you remove someone from your Vercel team, Vercel notifies Neon, and Neon removes them from the associated Neon organization. If that notice doesn't reach Neon, Neon removes them the next time they log in to Neon. Until then, they remain a member and still appear in the organization's member list.
 
-This ensures both platforms stay aligned for security and access control.
+This sync helps keep both platforms aligned for security and access control.
 
 <Admonition type="note">
 Organizations managed through the Vercel-managed integration use Neon's legacy roles (Admin and Member), as described above. The newer [organization roles and per-project permissions](/docs/manage/user-permissions) don't apply to Vercel-managed organizations.

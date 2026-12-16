@@ -57,6 +57,10 @@ module.exports = {
       url: 'https://neon.com/case-studies.md',
     },
     {
+      label: 'Example apps built on Neon, with live demos and source code, grouped by service',
+      url: 'https://neon.com/examples.md',
+    },
+    {
       label: 'Declare a whole backend in one file',
       url: 'https://neon.com/docs/reference/neon-ts.md',
     },
