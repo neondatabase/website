@@ -7,7 +7,7 @@ summary: >-
   account is active and how it's authenticated. JSON output (`-o json`) exposes
   additional fields, such as the account id, plan, and linked auth accounts.
 enableTableOfContents: true
-updatedOn: '2026-12-02T04:05:10.757Z'
+updatedOn: '2026-12-16T02:25:03.722Z'
 redirectFrom:
   - /docs/reference/cli-me
 ---
