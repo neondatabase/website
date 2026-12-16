@@ -1,20 +1,20 @@
 ---
 title: 'Neon Open Source Program'
-subtitle: Neon commits a minimum of $200,000 a year to open source maintainers in GitHub Sponsors payments. On top of that, every approved project gets Neon platform credits, AI Gateway credits, and merch.
+subtitle: Neon commits a minimum of $200,000 a year to open source maintainers through GitHub Sponsors. Every project in the program gets a GitHub Sponsors payment, one-time or monthly.
 enableTableOfContents: true
 seo:
-  title: 'Neon Open Source Program: $200K a Year for Maintainers, Plus Credits'
+  title: 'Neon Open Source Program: $200K a Year for Maintainers'
   description: >-
-    Neon commits a minimum of $200,000 a year to open source maintainers in
-    GitHub Sponsors payments. On top of that, every approved project gets Neon
-    platform credits, AI Gateway credits, and merch.
-updatedOn: '2026-12-14T20:45:00.000Z'
+    Neon commits a minimum of $200,000 a year to open source maintainers
+    through GitHub Sponsors. Every project in the program gets a one-time or
+    monthly payment.
+updatedOn: '2026-12-16T01:00:00.000Z'
 image: '/images/social-previews/programs/open-source.jpg'
 ---
 
 <ProgramForm type="openSource" />
 
-Developers build on open source that a small number of maintainers keep running. Neon supports those maintainers, whether or not their project runs on Neon.
+Every open source project is welcome to apply: projects that run on Neon, like content management systems and open source SaaS, and the SDKs, Postgres clients, web frameworks, and programming languages developers build on.
 
 <StatBlock value="$200K+">a year in GitHub Sponsors payments to open source maintainers</StatBlock>
 
@@ -22,26 +22,14 @@ Developers build on open source that a small number of maintainers keep running.
 
 **What approved projects get:**
 
-- **Neon platform and AI Gateway credits** for every approved project, plus an extended Free plan if it runs on Neon
-- **A GitHub Sponsors payment** for some projects, one-time or monthly for the length of the term
-- **Neon merch** and an invite to the program's private channel in the Neon Discord
+- **A GitHub Sponsors payment** to support maintenance, one-time or monthly for the six-month term
+- **Neon platform credits and an extended Free plan** if your project runs on Neon
+- **AI Gateway credits** to run agents through the Neon AI Gateway
+- **An invite to the program's private channel** in the Neon Discord, and Neon merch if you'd like some
 
 In return, your project shows the Neon logo in one place you choose.
 
-## Sponsored by Neon or Powered by Neon
-
-Every project in the program is either sponsored by Neon or powered by Neon. The difference is whether it runs on Neon, and it decides the label next to the logo.
-
-|                         | Sponsored by Neon                         | Powered by Neon                         |
-| ----------------------- | ----------------------------------------- | --------------------------------------- |
-| For                     | Projects that don't run on Neon           | Open source projects that run on Neon   |
-| Neon platform credits   | Yes                                       | Yes                                     |
-| AI Gateway credits      | Yes                                       | Yes                                     |
-| Extended Free plan      | No                                        | Yes, on your Neon organization          |
-| GitHub Sponsors payment | Some projects, one-time or monthly        | Some projects, one-time or monthly      |
-| Merch and Discord       | Yes                                       | Yes                                     |
-| Your project shows      | The Neon logo labeled "Sponsored by Neon" | The Neon logo labeled "Powered by Neon" |
-| Term                    | Six months                                | Six months                              |
+If your project is open source and actively developed but we can't sponsor it, we still send Neon platform credits and AI Gateway credits as thanks for applying, with no logo required.
 
 ## How it works
 
@@ -53,19 +41,19 @@ Fill out the [form at the top of this page](#openSource-form) with your project'
 
 ## We review your project
 
-We look at the repository and reply by email with what we can offer.
+We look at the repository and reply by email with the sponsorship we can offer, or with credits if we can't sponsor the project this round.
 
 ## Add the Neon logo
 
-Add the [Neon logo](/brand) with a link to neon.com in your README, homepage, docs, or sponsors page. Send us the link and the ID of the Neon organization that should receive the credits. If you don't have one, [sign up](https://console.neon.tech/signup) for a free account first.
+Add the [Neon logo](/brand) with a link to neon.com in your README, homepage, docs, or sponsors page, and send us the link. If you want credits, send the ID of the Neon organization that should receive them. If you don't have one, [sign up](https://console.neon.tech/signup) for a free account first.
 
-## Get your support
+## Get your sponsorship
 
-We add the credits to your Neon organization, send the GitHub Sponsors payment if your project gets one, ship the merch, and invite you to the Discord channel.
+We set up the GitHub Sponsors payment, add the credits to your Neon organization, and invite you to the Discord channel. Ask for merch and we'll ship some.
 
-## Review after six months
+## Reapply after six months
 
-Near the end of the term, we review the support with you and decide whether to continue it for another six months.
+Each sponsorship covers six months. About a month before the term ends, we email you, and you can apply again for the next six months.
 
 </Steps>
 
@@ -74,7 +62,7 @@ Near the end of the term, we review the support with you and decide whether to c
 ### What we ask in return
 
 - Show the Neon logo with a link to neon.com in one agreed place: your README, your project homepage, your documentation site, or a sponsors page.
-- Label it "Sponsored by Neon", or "Powered by Neon" if your project runs on Neon.
+- Label it "Sponsored by Neon". If your project runs on Neon, "Powered by Neon" works too.
 - Keep the placement live for the full term, and tell us if it moves or if the project's ownership changes.
 
 Neon doesn't ask for exclusivity, product endorsements, editorial control, or a say in your roadmap or license. A shared sponsor grid next to other sponsors is fine.
@@ -85,12 +73,11 @@ Before you apply, make sure your project has:
 
 1. **A public open source repository:** The project is released under an OSI-approved open source license.
 2. **Active development:** You're actively working on it, with recent releases, commits, or issue triage.
-
-If we support your project with GitHub Sponsors payments, the repository or its maintainer needs an active [GitHub Sponsors](https://github.com/sponsors) profile.
+3. **A GitHub Sponsors profile for the payment:** The project's organization or a maintainer has an active [GitHub Sponsors](https://github.com/sponsors) profile, which is where the payment goes. Without one, we can still send thank-you credits.
 
 ### How we choose projects
 
-Meeting the eligibility requirements makes a project eligible. We then review each application and decide whether it fits the open source community we support. We look at the project's popularity, how unique it is, and the activity on the repository, along with other signals. Based on that review, we set the credit amounts and decide whether to add a GitHub Sponsors payment, and how much.
+Meeting the eligibility requirements makes a project eligible. We then review each application and decide whether it fits the open source community we support. We look at the project's popularity, how unique it is, and the activity on the repository, along with other signals. Based on that review, we decide on the payment, whether it's one-time or monthly, and how much.
 
 ### A relationship if you want one
 
@@ -101,7 +88,7 @@ We're happy to work with maintainers on content, events, integrations, or produc
 <Faq>
 
 <FaqItem question="Do I need to use Neon or Postgres?">
-No. The program supports open source that developers rely on, whatever database it uses, if any. If your project runs on Neon, it joins as Powered by Neon and also gets an extended Free plan on your Neon organization.
+No. The program supports open source that developers rely on, whatever database it uses, if any. If your project runs on Neon, you also get Neon platform credits and an extended Free plan on your Neon organization.
 </FaqItem>
 
 <FaqItem question="Is commercial open source eligible?">
@@ -109,15 +96,19 @@ Yes, as long as the open source project and its community are substantial, devel
 </FaqItem>
 
 <FaqItem question="How do payments work?">
-When we support a project with payments, Neon sends them through GitHub Sponsors: a one-time payment, or a recurring monthly sponsorship for the length of the term. You set up payouts and tax details in your GitHub Sponsors profile. If you haven't enabled GitHub Sponsors yet, you can set up a profile at [github.com/sponsors](https://github.com/sponsors).
+Neon sends every payment through GitHub Sponsors: a one-time payment, or a recurring monthly sponsorship for the length of the term. You set up payouts and tax details in your GitHub Sponsors profile. If you haven't enabled GitHub Sponsors yet, you can set up a profile at [github.com/sponsors](https://github.com/sponsors).
 </FaqItem>
 
 <FaqItem question="How much does Neon give?">
-It depends on the project. During review, we set the credit amounts and decide whether to add a GitHub Sponsors payment, based on the same signals we use to choose projects.
+It depends on the project. During review, we decide on the payment and the credits based on the same signals we use to choose projects.
+</FaqItem>
+
+<FaqItem question="What if my project isn't selected?">
+We reply either way. If we can't sponsor your project this round, we send Neon platform credits and AI Gateway credits as thanks for applying, with no logo required. You're welcome to apply again later.
 </FaqItem>
 
 <FaqItem question="What happens after six months?">
-Each term lasts six months. Near the end of the term, we review the support with you and decide whether to continue it for another six months. Nothing renews automatically.
+Each sponsorship covers six months, and nothing renews automatically. About a month before the term ends, we email you, and you can apply again for the next six months.
 </FaqItem>
 
 </Faq>
