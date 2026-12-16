@@ -10,7 +10,7 @@ summary: >-
   system-managed database. Query history resets whenever the Neon compute
   suspends or restarts, including after scaling to zero due to inactivity.
 enableTableOfContents: true
-updatedOn: '2026-12-11T19:09:33.623Z'
+updatedOn: '2026-12-16T15:25:33.072Z'
 redirectFrom:
   - /docs/introduction/monitor-query-history
 ---
@@ -50,6 +50,12 @@ In SQL, what a role sees depends on its privileges:
 
 To keep passwords out of statement text, [reset passwords](/docs/manage/roles#reset-a-password) from the Console, CLI, or API instead of with SQL.
 
+## Running your own queries
+
+To run your own queries on `pg_stat_statements` data, you can install the `pg_stat_statements` extension to your database and run your queries from the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or any SQL client, such as [psql](/docs/connect/query-with-psql-editor). For details on `pg_stat_statements`, including how to install it, what data it collects, and queries you can run, refer to our [pg_stat_statements](/docs/extensions/pg_stat_statements) extension guide.
+
+You can also get this data from the terminal with [`neon inspect db outliers`](/docs/cli/inspect#db-outliers) and [`neon inspect db calls`](/docs/cli/inspect#db-calls).
+
 ## Remove a single statement
 
 To remove one statement instead of clearing everything, connect to the `postgres` database as a role with `neon_superuser` privileges. Find the statement's `userid`, `dbid`, and `queryid`:
@@ -65,9 +71,3 @@ Then pass the values for the one you want to remove to `pg_stat_statements_reset
 ```sql
 SELECT pg_stat_statements_reset(16390, 16386, -7532410958304276215);
 ```
-
-## Running your own queries
-
-To run your own queries on `pg_stat_statements` data, you can install the `pg_stat_statements` extension to your database and run your queries from the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or any SQL client, such as [psql](/docs/connect/query-with-psql-editor). For details on `pg_stat_statements`, including how to install it, what data it collects, and queries you can run, refer to our [pg_stat_statements](/docs/extensions/pg_stat_statements) extension guide.
-
-You can also get this data from the terminal with [`neon inspect db outliers`](/docs/cli/inspect#db-outliers) and [`neon inspect db calls`](/docs/cli/inspect#db-calls).
