@@ -14,7 +14,7 @@ image: '/images/social-previews/programs/open-source.jpg'
 
 <ProgramForm type="openSource" />
 
-Every open source project is welcome to apply. We love sponsoring open source that runs on Neon, like content management systems and open source SaaS, and just as much the SDKs, Postgres clients, web frameworks, and programming languages developers build on.
+Every open source project is welcome to apply, from projects that run on Neon, like content management systems and open source SaaS, to the SDKs, Postgres clients, web frameworks, and programming languages developers build on.
 
 <StatBlock value="$200K+">a year in GitHub Sponsors payments to open source maintainers</StatBlock>
 
@@ -29,7 +29,7 @@ Every open source project is welcome to apply. We love sponsoring open source th
 
 In return, your project shows the Neon logo in one place you choose.
 
-If we can't sponsor your project, we still send Neon and AI Gateway credits as thanks for applying.
+If your project is open source and actively developed but we can't sponsor it, we still send Neon platform credits and AI Gateway credits as thanks for applying, with no logo required.
 
 ## How it works
 
@@ -53,7 +53,7 @@ We set up the GitHub Sponsors payment, add the credits to your Neon organization
 
 ## Reapply after six months
 
-Each sponsorship covers six months. Near the end of the term, you can apply again for the next six months.
+Each sponsorship covers six months. About a month before the term ends, we email you, and you can apply again for the next six months.
 
 </Steps>
 
@@ -73,7 +73,7 @@ Before you apply, make sure your project has:
 
 1. **A public open source repository:** The project is released under an OSI-approved open source license.
 2. **Active development:** You're actively working on it, with recent releases, commits, or issue triage.
-3. **A GitHub Sponsors profile:** The project's organization or a maintainer has an active [GitHub Sponsors](https://github.com/sponsors) profile, which is where the payment goes.
+3. **A GitHub Sponsors profile for the payment:** The project's organization or a maintainer has an active [GitHub Sponsors](https://github.com/sponsors) profile, which is where the payment goes. Without one, we can still send thank-you credits.
 
 ### How we choose projects
 
@@ -104,11 +104,11 @@ It depends on the project. During review, we decide on the payment and the credi
 </FaqItem>
 
 <FaqItem question="What if my project isn't selected?">
-We reply either way. If we can't sponsor your project this round, we send Neon and AI Gateway credits as thanks for applying, and you're welcome to apply again later.
+We reply either way. If we can't sponsor your project this round, we send Neon platform credits and AI Gateway credits as thanks for applying, with no logo required. You're welcome to apply again later.
 </FaqItem>
 
 <FaqItem question="What happens after six months?">
-Each sponsorship covers six months, and nothing renews automatically. Near the end of the term, you can apply again for the next six months.
+Each sponsorship covers six months, and nothing renews automatically. About a month before the term ends, we email you, and you can apply again for the next six months.
 </FaqItem>
 
 </Faq>
