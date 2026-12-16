@@ -6,23 +6,28 @@ const DESTINATIONS = {
   startupsApply: 'https://sites.google.com/databricks.com/startup-program-apply',
 };
 
-// The homepage hero's primary call to action. It replaced the hero signup (TC-ACQ-001) and
-// docs (TC-DOC-001) buttons, which are retired. Signup stays covered by TC-ACQ-003 and TC-ACQ-005.
-const HOME_AGENT_PROMPT_CONTRACT = {
-  id: 'TC-ACQ-009',
-  key: 'home-copy-prompt',
-  name: 'Homepage agent setup prompt',
-  priority: 'P0',
-  mode: 'render',
-  policy: 'monitor',
-  testId: 'home-copy-prompt',
-  expectedText: 'Set me up for Neon. Fetch https://neon.com/prompts/agent-setup.md and follow it.',
-  // Same event name and text as the docs agent-prompt controls, so all copies count together.
-  expectedEvent: {
-    name: 'Action Clicked',
-    properties: { text: 'Agent setup', tag_name: 'HomeHeroPrompt' },
+const HOME_LINK_CONTRACTS = [
+  {
+    id: 'TC-ACQ-001',
+    key: 'home-signup',
+    name: 'Homepage signup',
+    priority: 'P0',
+    mode: 'navigate',
+    policy: 'monitor',
+    testId: 'home-signup',
+    expectedHref: DESTINATIONS.signup,
   },
-};
+  {
+    id: 'TC-DOC-001',
+    key: 'home-docs',
+    name: 'Homepage docs entry',
+    priority: 'P0',
+    mode: 'navigate',
+    policy: 'monitor',
+    testId: 'home-docs',
+    expectedHref: DESTINATIONS.docs,
+  },
+];
 
 const HEADER_LINK_CONTRACTS = {
   desktop: [
@@ -267,7 +272,7 @@ module.exports = {
   DESTINATIONS,
   DOCS_ONBOARDING_CONTRACT,
   HEADER_LINK_CONTRACTS,
-  HOME_AGENT_PROMPT_CONTRACT,
+  HOME_LINK_CONTRACTS,
   LEAD_FORM_CONTRACTS,
   PRICING_LINK_CONTRACTS,
   STARTUPS_APPLY_CONTRACT,
