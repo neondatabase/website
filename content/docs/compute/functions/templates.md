@@ -75,7 +75,9 @@ Run the `npm install` lines. Dependencies are pinned to the versions Neon review
 
 ## Enable the services the template uses
 
-The `Next:` list doesn't enable other Neon services for you. If the template uses [AI Gateway](/docs/ai-gateway/overview), [Object Storage](/docs/storage/overview), or [Managed Better Auth](/docs/auth/overview), declare them in `neon.ts`. The template's README says which ones it needs. For `image-generation`, that's AI Gateway and a private bucket named `images`:
+With Neon CLI 9.14.0 or later, `neon functions new` declares the services the template uses in `neon.ts` for you, such as [AI Gateway](/docs/ai-gateway/overview), [Object Storage](/docs/storage/overview) buckets, and [Managed Better Auth](/docs/auth/overview), along with any Function Triggers. For `image-generation`, that's AI Gateway and a private bucket named `images`. It only turns services on, and it keeps any bucket or trigger your `neon.ts` already declares.
+
+On an older CLI, declare the services yourself. The template's README says which ones it needs. For `image-generation`:
 
 ```bash
 neon config add ai-gateway
@@ -88,7 +90,7 @@ If the template reads its own environment variables, such as an API key for a th
 
 ## Deploy to provision services
 
-If you added services in the previous step, deploy once so Neon provisions them on your branch:
+If services were added to `neon.ts` in the previous step, by the CLI or by you, deploy once so Neon provisions them on your branch:
 
 ```bash
 neon deploy

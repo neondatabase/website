@@ -40,7 +40,7 @@ This is the step people miss. A valid signature doesn't decide which Postgres ro
 Managed Better Auth adds this claim for you; external providers need configuring:
 
 - **Clerk**: create a JWT template with a static claim such as `"role": "authenticated"` and request tokens with `getToken()` using that template ([Clerk JWT templates](https://clerk.com/docs/guides/sessions/jwt-templates)). Neon's docs point to a dedicated Neon template under **Configure** > **JWT Templates**.
-- **Auth0**: add the claim in an Action with `api.accessToken.setCustomClaim()` ([Auth0 custom claims](https://auth0.com/docs/secure/tokens/json-web-tokens/create-custom-claims)). Auth0 limits non-namespaced custom claims on some access tokens. If your claim ends up under a different path, change the Data API's **JWT role claim key** setting (default `.role`) to match ([manage](/docs/data-api/manage#jwt-role-claim-key)).
+- **Auth0**: add the claim in an Action with `api.accessToken.setCustomClaim()` ([Auth0 custom claims](https://auth0.com/docs/secure/tokens/json-web-tokens/create-custom-claims)). Auth0 limits non-namespaced custom claims on some access tokens. If your claim ends up under a different path, change the Data API's **JWT role claim key** setting (default `$.role`) to match ([manage](/docs/data-api/manage#jwt-role-claim-key)).
 - **Firebase**: set custom claims per user with the Admin SDK's `setCustomUserClaims()`. They propagate to the user's ID token, and the payload can't exceed 1,000 bytes ([Firebase custom claims](https://firebase.google.com/docs/auth/admin/custom-claims)).
 
 ## Write policies on the user ID

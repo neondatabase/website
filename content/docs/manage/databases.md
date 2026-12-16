@@ -9,7 +9,7 @@ summary: >-
   ALTER TABLE ... OWNER TO or REASSIGN OWNED.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-29T10:25:15.333Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 ---
 
 A database is a container for SQL objects such as schemas, tables, views, functions, and indexes. In the [Neon object model](/docs/concepts/the-object-model), a database exists within a branch of a project. There is a limit of 500 databases per branch. Creating more fails with a `databases limit exceeded` error.
@@ -404,7 +404,7 @@ Deletion is permanent. All schemas, tables, indexes, and other objects in the da
 
 ## Transfer database table ownership between roles
 
-In Neon, roles created via the Console, CLI, or API are members of `neon_superuser` but are not full Postgres superusers. This means you can't directly transfer ownership of a database table from one role to another using `ALTER TABLE ... OWNER TO`.
+In Neon, roles created via the Console, CLI, or API are members of `neon_superuser` but are not full Postgres superusers. This means that, by default, you can't directly transfer ownership of a database table from one role to another using `ALTER TABLE ... OWNER TO`.
 
 The workaround is to introduce a shared group role that both roles belong to. You transfer ownership to the group, then the destination role can claim ownership for itself.
 

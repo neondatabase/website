@@ -51,6 +51,7 @@ const {
 } = require('../components/pages/doc/ai-gateway-model-index/model-markdown');
 const { agentHeaderLines } = require('../constants/agent-directives');
 const { isUnusedOrSharedContent } = require('../constants/content');
+const { SPONSORED_PROJECTS } = require('../constants/sponsored-projects');
 
 // AI Gateway model catalog: <AiGatewayModelIndex/> renders an interactive table
 // with Text/Image tabs and links to per-model copy-paste quickstarts on the web page.
@@ -789,7 +790,13 @@ const componentHandlers = {
         const linkText = a.children?.length > 0 ? childrenToMarkdown(a.children) : href;
 
         const linkChildren = [
-          { type: 'link', url: toAbsoluteUrl(href), children: [{ type: 'text', value: linkText }] },
+          href
+            ? {
+                type: 'link',
+                url: toAbsoluteUrl(href),
+                children: [{ type: 'text', value: linkText }],
+              }
+            : { type: 'strong', children: [{ type: 'text', value: linkText }] },
         ];
         if (description) {
           linkChildren.push({ type: 'text', value: `: ${description}` });
@@ -1254,6 +1261,21 @@ const componentHandlers = {
   },
 
   /**
+   * SponsoredProjects -> the label followed by a link to each sponsored project
+   * <SponsoredProjects />
+   * -> Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](...).
+   */
+  SponsoredProjects() {
+    const children = [{ type: 'text', value: 'Proudly sponsoring: ' }];
+    SPONSORED_PROJECTS.forEach(({ name, url }, index) => {
+      if (index > 0) children.push({ type: 'text', value: ', ' });
+      children.push({ type: 'link', url, children: [{ type: 'text', value: name }] });
+    });
+    children.push({ type: 'text', value: '.' });
+    return { type: 'paragraph', children };
+  },
+
+  /**
    * ProgramForm -> hardcoded text based on form type
    * <ProgramForm type="agent" />
    */
@@ -1633,6 +1655,23 @@ const componentHandlers = {
     }
 
     return { type: 'blockquote', children: paragraphs };
+  },
+
+  // Preserve the screenshot and its copyable command, not the image layout props.
+  ImageWithCommand(node) {
+    const src = getAttr(node, 'src');
+    const alt = getAttr(node, 'alt') || '';
+    const description = getAttr(node, 'description');
+    const command = getAttr(node, 'command');
+    const blocks = [];
+    if (src) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'image', url: src, alt }] });
+    }
+    if (description) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'text', value: description }] });
+    }
+    if (command) blocks.push({ type: 'code', lang: 'bash', value: command });
+    return blocks;
   },
 
   /**

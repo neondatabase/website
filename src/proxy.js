@@ -12,6 +12,7 @@ import {
   isBrowserBackgroundRequest,
   isBrowserNavigation,
   isNamedFetcherUserAgent,
+  getExamplesMarkdownPath,
   getFunctionTemplatesMarkdownPath,
   getMarkdownPath,
 } from './utils/ai-agent-detection';
@@ -82,7 +83,8 @@ function isContentRoute(pathname) {
   const normalized = path.endsWith('.md') ? path.slice(0, -3) : path;
   const isGeneratedPage =
     Object.hasOwn(GENERATED_PAGE_MARKDOWN_PATHS, normalized) ||
-    getFunctionTemplatesMarkdownPath(normalized) !== null;
+    getFunctionTemplatesMarkdownPath(normalized) !== null ||
+    getExamplesMarkdownPath(normalized) !== null;
   const isContentPage = Object.keys(CONTENT_ROUTES).some(
     (route) => normalized === route || path.startsWith(`${route}/`)
   );
@@ -630,6 +632,8 @@ export const config = {
     '/lakebase', // Agent-friendly Lakebase page
     '/software-factory', // Agent-friendly software factory hub
     '/case-studies', // Agent-friendly case studies index
+    '/examples', // Agent-friendly example apps index
+    '/examples/:slug', // Agent-friendly example app pages
     '/docs', // Bare docs root: serve llms.txt for agents; browsers fall through to the docs front page
     '/blog', // Bare blog root: serve blog/llms.txt for agents; browsers fall through normally
     '/blog/:slug.md', // Individual blog post markdown

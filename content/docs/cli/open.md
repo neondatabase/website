@@ -3,14 +3,15 @@ title: 'Neon CLI command: open'
 subtitle: 'Open the linked project in the Neon Console in your browser'
 summary: >-
   The Neon CLI `open` command opens your linked project's dashboard in the Neon
-  Console in your default browser. It resolves the project from your local `.neon`
-  context file, or from an explicit `--project-id`. Use it to jump from the
-  terminal to the Console without looking up the project URL.
+  Console in your default browser. It resolves the project from an explicit
+  `--project-id`, your local `.neon` context file, or the `NEON_PROJECT_ID`
+  environment variable. Use it to jump from the terminal to the Console without
+  looking up the project URL.
 enableTableOfContents: true
-updatedOn: '2026-11-01T14:46:44.000Z'
+updatedOn: '2026-12-10T00:54:52.853Z'
 ---
 
-The `open` command opens the linked project's dashboard in the [Neon Console](https://console.neon.tech) in your default browser. It resolves the project from your local `.neon` [context file](/docs/cli/link), so run [`neon link`](/docs/cli/link) or [`neon set-context`](/docs/cli/set-context) first, or pass `--project-id` to target a project directly. If no project is linked and you don't pass `--project-id`, the command tells you to run `neon link`.
+The `open` command opens the linked project's dashboard in the [Neon Console](https://console.neon.tech) in your default browser. It resolves the project from your local `.neon` [context file](/docs/cli/link), so run [`neon link`](/docs/cli/link) or [`neon set-context`](/docs/cli/set-context) first, or pass `--project-id` or set `NEON_PROJECT_ID` to target a project directly. `--project-id` wins over the context file, which wins over `NEON_PROJECT_ID`. If none of them names a project, the command tells you to run `neon link`.
 
 ## Usage
 

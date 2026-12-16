@@ -31,6 +31,7 @@ const GENERATED_PAGE_MARKDOWN_PATHS = {
   lakebase: '/md/lakebase.md',
   'software-factory': '/md/software-factory.md',
   'case-studies': '/md/case-studies.md',
+  examples: '/md/examples.md',
 };
 
 const EXCLUDED_ROUTES = ['guides', 'faqs', 'branching'];

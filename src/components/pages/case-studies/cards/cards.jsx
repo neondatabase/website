@@ -26,7 +26,8 @@ const Card = ({ title, logo, externalUrl = '', isInternal, post = null }) => {
         >
           {logo?.mediaItemUrl ? (
             <Image
-              className="h-8 w-fit"
+              className={cn('w-fit', !logo.displayHeight && 'h-8')}
+              style={logo.displayHeight ? { height: logo.displayHeight } : undefined}
               src={logo.mediaItemUrl}
               alt={title}
               width={logo.mediaDetails.width}
@@ -49,6 +50,7 @@ export const CardPropTypes = {
       width: PropTypes.number.isRequired,
       height: PropTypes.number.isRequired,
     }).isRequired,
+    displayHeight: PropTypes.number,
   }),
   quote: PropTypes.string,
   author: PropTypes.shape({

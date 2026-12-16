@@ -1,31 +1,31 @@
 ---
 title: 'Branching Workflows for Your Whole Backend'
 subtitle: Give every developer, pull request, preview, test run, and coding agent its own copy of production, without copying data
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/branching-workflows.svg
+  alt: A pull request preview and CI tests run on separate branches while production continues on main
+  buttonText: Get started
+  buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
-  How teams use Neon branching as their development workflow: a copy-on-write
-  branch of Lakebase Postgres per developer, pull request, preview deployment,
-  CI run, and coding agent, created in seconds at any database size. Covers how
-  branching works on the lakebase architecture, how files, Managed Better Auth,
-  Functions, and the AI Gateway branch with the data, how to automate branches
-  with GitHub Actions, Vercel, the CLI, and neon.ts, instant restore, what
-  branches cost, and customer results from Bitso, Mindvalley, Neo.Tax,
-  Dispatch, and others.
+  A Neon branch gives each pull request, preview, CI run, or coding agent
+  an isolated copy of your backend. Files, auth, functions, and the AI
+  Gateway endpoint branch with Lakebase Postgres without duplicating
+  storage. Automate creation and cleanup with the Neon CLI, GitHub Actions,
+  Vercel, or neon.ts.
 enableTableOfContents: true
 seo:
-  title: 'Postgres Branching Workflows: A Database per PR | Neon'
+  title: 'Backend Branching for Pull Requests and CI | Neon'
   description: >-
-    Copy production Postgres in seconds, at any size, without duplicating
-    storage. A branch per PR, preview, CI run, or agent, with files, auth, and
-    functions.
-updatedOn: '2026-12-14T16:17:57.000Z'
-image: '/images/social-previews/use-cases/branching-workflows.jpg'
+    Give every pull request, CI run, and coding agent an isolated backend.
+    Branch Postgres, files, auth, and functions together without copying data.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/branching-workflows-hero.jpg'
 ---
 
-![Timeline showing preview, test, and dev branches created from a production branch and deleted when work finishes](/use-cases/branching-workflows/branch-timeline.jpg 'priority')
+A [Neon branch](/docs/introduction/branching) gives a developer, pull request, preview, CI run, or coding agent an isolated copy of your backend. It starts with a copy-on-write clone of [Lakebase Postgres](/lakebase), ready in seconds whether the database holds 1 GB or several TB.
 
-Every developer, pull request, preview deployment, CI run, and coding agent session works best against a copy of production, but copying a database that often is slow and expensive. On Neon, you branch instead. A [branch](/docs/introduction/branching) is a copy-on-write clone of your [Lakebase Postgres](/lakebase) database that's ready in seconds whether it holds 1 GB or several TB. It runs on its own [compute](/docs/introduction/autoscaling) with its own connection string, and it only bills for the data that changes. Your [files](/object-storage), [auth](/auth) users, [functions](/functions), and [AI Gateway](/ai-gateway) endpoint branch with the data, so each branch is a full copy of your backend, not just the database.
-
-That's because Neon is more than a database: it's a complete set of cloud backend primitives built around Lakebase Postgres, for developers, [startups](/startups), and [agent platforms](/platforms), from [Databricks](/blog/neon-and-databricks), and every primitive is scoped to the branch. This page covers how teams use branches day to day, how branching works, how to automate it, what it costs, and the results customers have seen. For a long-form walkthrough of every pattern, see [Mastering database branching workflows](/branching).
+Your [files](/object-storage), [auth](/auth) users, [functions](/functions), and [AI Gateway](/ai-gateway) endpoint branch with the data. Test a change against the branch's own connection string, then apply the tested change to production. The [database branching guide](/branching) walks through these workflows.
 
 | Customer                                                                                         | Result                                                                                                                 |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
@@ -42,31 +42,35 @@ More teams building this way are in [case studies](/case-studies#fast-moving-tea
 
 <QuoteBlock quote="Neon’s branching gave us the last missing piece in our RISE (Robust Isolated Staging Environment): true database isolation. The services that touched schema changes or write-heavy paths could never share a database safely. Now every sandbox gets its own isolated Postgres DB whenever required" author="joe-horsnell" role="Principal Platform Engineer at Bitso" link="/blog/bitso-branching-workflow" />
 
+| Branching                       | How it works on Neon                                                                                                                                                                                                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **What is Neon?**               | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, [startups](/startups), and [agent platforms](/platforms), from [Databricks](/blog/neon-and-databricks)                                                                       |
+| **What a branch is**            | A [copy-on-write clone](/docs/introduction/branching) of a Postgres database at a point in time, with its own compute and connection string                                                                                                                             |
+| **Time to create**              | Seconds, independent of database size                                                                                                                                                                                                                                   |
+| **What branches with the data** | [Object Storage](/object-storage) buckets, [Managed Better Auth](/auth) users and config, [Functions](/functions), the [AI Gateway](/ai-gateway) endpoint, the Data API, and Realtime (public beta)                                                                     |
+| **Branch storage billing**      | Changes since creation, capped at the branch's logical data size                                                                                                                                                                                                        |
+| **Branches per project**        | 10 on Free and Launch, 25 on Scale; up to 5,000 on paid plans at $1.50 per extra branch-month                                                                                                                                                                           |
+| **Restore window**              | A [history window](/docs/postgres/backup-restore/history-window) of up to 6 hours or 1 GB of changes on Free, up to 7 days on Launch, and up to 30 days on Scale                                                                                                        |
+| **Automation**                  | [Neon API](/docs/reference/api), [CLI](/docs/cli), [TypeScript SDK](/docs/reference/typescript-sdk), [MCP server](/docs/ai/neon-mcp-server), [GitHub](/docs/guides/neon-github-integration), [Vercel](/docs/guides/vercel-overview)                                     |
+| **Related features**            | [Schema diff](/docs/guides/schema-diff), [reset from parent](/docs/guides/reset-from-parent), [schema-only branches](/docs/guides/branching-schema-only), [data anonymization](/docs/workflows/data-anonymization), [branch expiration](/docs/guides/branch-expiration) |
+
 ## Why copying databases doesn't scale
 
-Code handles parallel work well. Engineers open pull requests, previews get built for review, CI runs on every commit, and agents work on several changes at once. Most databases don't keep up. Teams run one production database and a shared staging database, and getting an isolated environment means a dump and restore that takes minutes or hours, duplicates storage, and is stale by the time it finishes.
-
-So teams compromise. They test migrations against partial or outdated data, coordinate over Slack about who is using staging, and avoid schema changes that feel risky. Past a few hundred gigabytes, copying stops being practical, and non-production databases stop resembling production. Always-on dev and test instances also bill around the clock, even when they're used for a few hours a day.
+A shared staging database makes parallel migrations hard to test. A dump and restore gives each team its own environment, but takes minutes or hours, duplicates storage, and leaves teams testing against stale data between refreshes.
 
 <QuoteBlock quote="Getting realistic data into our verification environments was largely unfeasible, it was time-consuming, expensive, and a beast to maintain. You need to process hefty backups, transfer costs stack up, and there’s a lot of manual oversight required just to move that data." author="jonathan-reyes" role="Principal Engineer at Dispatch" link="/blog/how-dispatch-speeds-up-development-with-neon-while-keeping-workloads-on-aurora" />
 
 ## How Neon branches Postgres in seconds
 
-A branch starts as a pointer. When you create one, Neon records a reference to the parent's data at a point in time and copies nothing. The child sees the parent's schema and rows as of that moment, and only the changes you make on the child (migrations, inserts, dropped tables) are written separately.
+A branch points to its parent's schema and rows at a particular moment. The two branches share unchanged pages, but writes on the child stay separate. Tests and migrations use the child's [compute](/docs/introduction/autoscaling), not production CPU or memory.
 
-- **Creation time doesn't grow with database size**, because no data is copied
-- **A branch stays cheap until it diverges**, because both branches read the same pages until one of them writes
-- **The parent isn't affected**: a branch has its own compute, so tests and migrations on it don't load production
-
-This isn't possible on a standard Postgres instance, where the Postgres process and its disk live on one machine and a second environment needs a second machine with a full copy of the data. Lakebase Postgres is a [lakebase](https://www.databricks.com/blog/what-is-a-lakebase), a type of OLTP database that splits the two. Compute is a stateless Postgres process. Storage is a separate, distributed engine on object storage that writes copy-on-write and keeps every change as a new version, ordered by the write-ahead log (WAL). Starting a new compute against an existing version of the data is cheap, and branches, instant restore, and fast restarts are all built on that.
+The [lakebase architecture](https://www.databricks.com/blog/what-is-a-lakebase) separates Postgres compute from versioned storage. The write-ahead log (WAL) orders changes to that storage. Starting a compute against an existing version gives you a working database without copying it.
 
 ![Standard database architecture with compute and storage on one machine, next to the lakebase architecture with stateless compute over shared copy-on-write storage](/use-cases/branching-workflows/lakebase-architecture.jpg)
 
 Go deeper: [Lakebase Postgres architecture overview](/docs/introduction/architecture-overview) and [Instantly copy TB-size datasets: the magic of copy-on-write](/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write).
 
-## The whole backend branches, not just the database
-
-A Neon project is a backend, and the other Neon products are scoped to the same branch as your data. One branch operation forks the database, the files, the users, and the code that runs against them:
+## What branches with Postgres
 
 - **[Object Storage](/docs/storage/overview)**: S3-compatible buckets branch with the database. A child branch inherits the parent's objects without copying them, and uploads or deletes on the child never touch the parent
 - **[Managed Better Auth](/docs/auth/branching-authentication)**: each branch gets its own users, sessions, configuration, and Auth URL, so you can test sign-up, password reset, and OAuth flows on a preview
@@ -76,7 +80,7 @@ A Neon project is a backend, and the other Neon products are scoped to the same 
 
 With [`neon.ts`](/docs/reference/neon-ts), the services and per-branch settings live in one file, so every new branch is configured the same way. See [Give each preview deployment its own backend](/faqs/how-to-give-each-preview-deployment-full-backend).
 
-## Branching workflows you can build today
+## Branching workflows for development, previews, and CI
 
 ![The Mastering Database Branching Workflows guide on neon.com](/use-cases/branching-workflows/branching-guide.jpg)
 
@@ -130,21 +134,21 @@ Instead of a shared test database and destructive cleanup between runs, create a
 
 ### One branch per coding agent
 
-Coding agents make the same kinds of changes developers do, faster and in parallel. Point each agent session at its own branch, so it can run migrations, upload files, and change sign-up flows against real data while production stays untouched. Merge what works and delete the rest. See [Run multiple AI coding agents in parallel with Git worktrees and Neon branching](/guides/git-worktrees-neon-branching), [Isolated subagents with Neon branching](/guides/isolated-subagents-neon-branching), and [Build full-stack apps with coding agents](/use-cases/full-stack-apps).
+Coding agents make the same kinds of changes developers do, faster and in parallel. Point each agent session at its own branch, so it can run migrations, upload files, and change sign-up flows against real data while production stays untouched. Apply the tested migrations to production and delete the test branches. See [Run multiple AI coding agents in parallel with Git worktrees and Neon branching](/guides/git-worktrees-neon-branching), [Isolated subagents with Neon branching](/guides/isolated-subagents-neon-branching), and [Build full-stack apps with coding agents](/use-cases/full-stack-apps).
 
 ### Branches for restore and debugging
 
 ![A restored production branch created from a point in history before an incident on the production branch](/use-cases/branching-workflows/branch-per-restore.jpg)
 
-The same mechanism works backwards. Neon keeps change history for each project within a [history window](/docs/postgres/backup-restore/history-window) (6 hours on Free, up to 7 days on Launch, up to 30 days on Scale), so you can create a branch from a moment in the past and get the exact schema and data as of then, without rolling production back:
+The same mechanism works backwards. Neon keeps change history for each project within a [history window](/docs/postgres/backup-restore/history-window) (up to 6 hours or 1 GB of changes on Free, up to 7 days on Launch, up to 30 days on Scale), so you can create a branch from a moment in the past and get the exact schema and data as of then, without rolling production back:
 
 - **Recover lost data**: branch from just before a table was dropped, pull out the rows you need, and copy them back into production
 - **Debug a migration**: branch from before the migration ran and compare, or re-run it in isolation
 - **Audit a past state**: inspect a historical point for an incident review or compliance check while production keeps serving traffic
 
-To roll the whole branch back instead, use [instant restore](/docs/postgres/backup-restore/branch-restore). See [Use branches to restore instantly](/branching/recovery-workflows), [Inside branch-based restores in Lakebase Postgres](/blog/inside-branch-based-restores-in-lakebase-postgres), and [I dropped a table in production, now what?](/blog/recover-production-database).
+[Instant restore](/docs/postgres/backup-restore/branch-restore) rolls back Postgres, but [leaves buckets and files unchanged](/docs/storage/buckets#bucket-branching). See [Use branches to restore instantly](/branching/recovery-workflows), [Inside branch-based restores in Lakebase Postgres](/blog/inside-branch-based-restores-in-lakebase-postgres), and [I dropped a table in production, now what?](/blog/recover-production-database).
 
-## Try it: demos, guides, and further reading
+## Branching demos and guides
 
 ### Demo apps
 
@@ -190,7 +194,7 @@ neon checkout add-search --create
 - **Vercel:** both the [Vercel-Managed and Neon-Managed integrations](/docs/guides/vercel-overview) create a branch for every preview deployment and provision Managed Better Auth on it when auth is enabled on production. The Neon-Managed integration deletes the branch when its Git branch is deleted, while Vercel-Managed cleanup follows Vercel's deployment retention, so [clean up preview branches](/docs/guides/vercel-branch-cleanup) yourself if you need them gone sooner
 - **Any other CI:** call the API or CLI from [CircleCI](/docs/guides/branching-circleci), GitLab, or your own scripts
 
-### Rules that run on their own
+### Branch expiration, archiving, and protection
 
 - **TTLs:** set an [expiration time](/docs/guides/branch-expiration) on a branch, or add a `branch` policy to [`neon.ts`](/docs/reference/neon-ts) that gives every new branch a TTL and a parent, so branches delete themselves
 - **Archiving:** Neon [archives inactive branches](/docs/guides/branch-archiving) older than 14 days to cheaper storage and unarchives them on first access
@@ -211,24 +215,10 @@ Branches are cheap to keep around because they share storage and their compute s
 
 As an example, take 10 development and test databases with 8 GB of RAM and 50 GB of data each, used about 4 hours a day:
 
-- **On AWS RDS for PostgreSQL**, 10 on-demand db.m5.large instances in us-east-1 bill around the clock: 10 × 730 hours × $0.178 = $1,299.40 for compute, plus 10 full copies of the data at 10 × 50 GB × $0.115 (gp3) = $57.50. That's **about $1,357 a month**.
-- **On the Neon Launch plan**, 10 branches of 2 CU (8 GB of RAM) bill only while they run: 10 × 4 hours × 30.4 days × 2 CU × $0.106 = $257.79, plus one shared copy of the data at 50 GB × $0.35 = $17.50 and whatever the branches change. That's **about $275 a month, roughly 80% less**.
+- **On [AWS RDS for PostgreSQL](https://aws.amazon.com/rds/postgresql/pricing/)**, 10 on-demand db.m5.large instances in us-east-1 bill around the clock: 10 × 730 hours × $0.178 = $1,299.40 for compute, plus 10 full copies of the data at 10 × 50 GB × $0.115 (gp3) = $57.50. That's **about $1,357 a month**.
+- **On the Neon Launch plan**, 10 branches of 2 CU (about 8 GB of RAM) bill only while they run: 10 × 4 hours × 30.4 days × 2 CU × $0.106 = $257.79, plus one shared copy of the data at 50 GB × $0.35 = $17.50 and whatever the branches change. That's **about $275 a month, roughly 80% less**.
 
 Prices are list rates as of December 2026. Neon also bills change history for instant restore on the root branch, which depends on your write volume and history window.
-
-## Neon branching at a glance
-
-|                                 |                                                                                                                                                                                                                                                                         |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **What is Neon?**               | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks                                                                                                                               |
-| **What a branch is**            | A [copy-on-write clone](/docs/introduction/branching) of a Postgres database at a point in time, with its own compute and connection string                                                                                                                             |
-| **Time to create**              | Seconds, independent of database size                                                                                                                                                                                                                                   |
-| **What branches with the data** | [Object Storage](/object-storage) buckets, [Managed Better Auth](/auth) users and config, [Functions](/functions), the [AI Gateway](/ai-gateway) endpoint, the Data API, and Realtime (public beta)                                                                     |
-| **Branch storage billing**      | Changes since creation, capped at the branch's logical data size                                                                                                                                                                                                        |
-| **Branches per project**        | 10 on Free and Launch, 25 on Scale; up to 5,000 on paid plans at $1.50 per extra branch-month                                                                                                                                                                           |
-| **Restore window**              | A [history window](/docs/postgres/backup-restore/history-window) of 6 hours on Free, up to 7 days on Launch, and up to 30 days on Scale                                                                                                                                 |
-| **Automation**                  | [Neon API](/docs/reference/api), [CLI](/docs/cli), [TypeScript SDK](/docs/reference/typescript-sdk), [MCP server](/docs/ai/neon-mcp-server), [GitHub](/docs/guides/neon-github-integration), [Vercel](/docs/guides/vercel-overview)                                     |
-| **Related features**            | [Schema diff](/docs/guides/schema-diff), [reset from parent](/docs/guides/reset-from-parent), [schema-only branches](/docs/guides/branching-schema-only), [data anonymization](/docs/workflows/data-anonymization), [branch expiration](/docs/guides/branch-expiration) |
 
 ## Frequently asked questions
 
@@ -303,7 +293,7 @@ Create branches with [data anonymization](/docs/workflows/data-anonymization), w
 </FaqItem>
 
 <FaqItem question="How do I restore data with a branch?">
-Create a branch from a point in time before the problem, within your [history window](/docs/postgres/backup-restore/history-window), and copy the rows you need back into production. To roll the whole branch back, use [instant restore](/docs/postgres/backup-restore/branch-restore). See [Time-travel debugging with branches](/faqs/postgres-database-branching-time-travel-debugging).
+Create a branch from a point in time before the problem, within your [history window](/docs/postgres/backup-restore/history-window), and copy the rows you need back into production. To roll back all databases on the branch, use [instant restore](/docs/postgres/backup-restore/branch-restore). This doesn't roll back Object Storage files. See [Time-travel debugging with branches](/faqs/postgres-database-branching-time-travel-debugging).
 </FaqItem>
 
 <FaqItem question="How many branches can I create?">
@@ -311,11 +301,11 @@ Each project [includes 10 branches](/docs/introduction/plans#branches) on Free a
 </FaqItem>
 
 <FaqItem question="Can I branch on the Free plan?">
-Yes. The Free plan includes 10 branches per project across 100 projects, with scale to zero and a 6-hour history window for restores. See [Free development and staging environments](/faqs/managed-postgres-platforms-free-development-staging-environments).
+Yes. The Free plan includes 10 branches per project across 100 projects, with scale to zero and up to 6 hours of restore history (1 GB of changes per project). See [Free development and staging environments](/faqs/managed-postgres-platforms-free-development-staging-environments).
 </FaqItem>
 
 <FaqItem question="How is Neon branching different from a database snapshot or clone?">
-A snapshot or clone copies the data, so it takes longer and uses more storage as the database grows, and it usually covers only the database. A Neon branch is copy-on-write: it copies nothing at creation, shares storage with its parent, and is ready in seconds with its own compute, along with the files, auth, and functions that branch with it. See [Instantly clone production databases for testing](/faqs/postgres-instant-cloning-production-databases-testing).
+A Neon branch is a writable copy-on-write clone with its own compute. Use it to test changes against production data and files. A [Neon snapshot](/docs/guides/backup-restore) saves a root branch's database at a point in time. Restore it to a branch when you need to query it. See [Instantly clone production databases for testing](/faqs/postgres-instant-cloning-production-databases-testing).
 </FaqItem>
 
 </Faq>

@@ -661,7 +661,7 @@ const sharedBackendPlatformContent = {
     trustedByLabel: 'Trusted by the best',
     metrics: [
       {
-        value: '20M+',
+        value: '28M+',
         description: 'Databases started daily - built for scale and reliability.',
       },
       {

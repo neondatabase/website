@@ -184,8 +184,16 @@ describe('getMarkdownPath', () => {
       ['/software-factory.md', '/md/software-factory.md'],
       ['/case-studies', '/md/case-studies.md'],
       ['/case-studies.md', '/md/case-studies.md'],
+      ['/examples', '/md/examples.md'],
+      ['/examples.md', '/md/examples.md'],
+      ['/examples/realtime-chat', '/md/examples/realtime-chat.md'],
+      ['/examples/realtime-chat.md', '/md/examples/realtime-chat.md'],
     ])('should resolve generated page %s to %s', (pagePath, markdownPath) => {
       expect(getMarkdownPath(pagePath)).toBe(markdownPath);
+    });
+
+    it('should not resolve example sub-routes such as the OG image', () => {
+      expect(getMarkdownPath('/examples/realtime-chat/og')).toBeNull();
     });
 
     it('should alias /feedback.md to the Send feedback docs page mirror', () => {
