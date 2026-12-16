@@ -79,7 +79,7 @@ Replace the URL with your actual Auth Base URL from the Neon Console.
 <TwoColumnLayout.Block>
 
 ```bash filename=".env"
-VITE_NEON_AUTH_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.build/neondb/auth
+VITE_NEON_AUTH_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.tech/neondb/auth
 ```
 
 </TwoColumnLayout.Block>

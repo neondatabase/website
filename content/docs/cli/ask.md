@@ -18,7 +18,7 @@ The answer is natural-language text, not structured data. By default it streams 
 
 <CliUsage command="ask" />
 
-Pass your question as an argument, as in `neon ask "<question>"`. The `--prompt` flag takes the same question, so scripts that already use it keep working. You must pass one or the other.
+Pass your question as an argument, as in `neon ask "<question>"`. The `--prompt` flag takes the same question, so scripts that already use it keep working. Pass one or the other, not both.
 
 ## Options
 
