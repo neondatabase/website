@@ -6,7 +6,7 @@ summary: >-
   Each credential maps to an S3 Access Key ID and Secret Access Key. Credentials
   are scoped to a branch and valid for that branch and all its descendants.
 enableTableOfContents: true
-updatedOn: '2026-12-09T09:41:59.410Z'
+updatedOn: '2026-12-16T10:42:07.099Z'
 ---
 
 Neon Object Storage uses the same scoped-credential system as [AI Gateway](/docs/ai-gateway/authentication): one credential API mints branch-scoped tokens that differ by scope (Object Storage uses `storage:read` and `storage:write`). You create a scoped credential via the Neon API, and it maps directly to the S3 Access Key ID and Secret Access Key your SDK expects. No AWS account or IAM configuration required.
@@ -153,7 +153,8 @@ For production deployments, use the [API-based workflow](#creating-a-credential)
 
 Issue separate credentials for read and write access when you want to limit exposure:
 
-- **Server-side code** that uploads files: `storage:write`, plus `storage:read` if it also downloads, lists, or resumes uploads
+- **Server-side code** that only uploads files: `storage:write`, plus `storage:read` if it also lists or resumes uploads
+- **Server-side code** that uploads files and serves them back, including presigned GET URLs: `storage:read` and `storage:write`. `storage:write` alone doesn't include reads.
 - **Client-side or CDN code** that only fetches: `storage:read`
 - **Presigned URLs**: generate these server-side from a credential with the scope the request needs: `storage:read` for downloads, `storage:write` for uploads. Neon checks the signing credential's scopes when the URL is used, and the URL itself requires no credential in the browser.
 
