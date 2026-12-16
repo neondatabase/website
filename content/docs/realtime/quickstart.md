@@ -6,7 +6,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/realtime/get-started
-updatedOn: '2026-12-11T21:59:24.713Z'
+updatedOn: '2026-12-16T02:11:47.354Z'
 ---
 
 [Enable Realtime](#enable-realtime), run your [first live SQL queries](#subscribe-to-a-live-query) and [build an app with realtime&nbsp;reactivity](#build-a-realtime-app), or [add Realtime to an existing&nbsp;app](#add-realtime-to-an-existing-app).
@@ -120,14 +120,14 @@ neon bootstrap my-app --template realtime-react
 
 Bootstrap scaffolds the app. When you run it in an interactive terminal, it also installs the dependencies and links the new `my-app` directory to a Neon project, saving the link in a `.neon` file. If it skips either step, or you belong to more than one organization, run `npm install` and [`neon link`](/docs/cli/link) in `my-app` yourself.
 
-To skip the prompts, for example from a coding agent or CI:
+From a coding agent or CI, where there's no terminal, run it without prompts:
 
 ```bash filename="Terminal"
 neon bootstrap my-app --template realtime-react --install --no-link --no-agent-setup
 (cd my-app && neon link --yes --org-id <org-id> --project-id <project-id>)
 ```
 
-If the branch doesn't have Realtime yet, the link step can't pull the env vars and prints a warning to run `neon deploy`. That's the next step.
+If the branch doesn't have Realtime yet, the link step pulls the Postgres variables but not Realtime's, and says to run `neon deploy`. That's the next step.
 
 Run [`neon deploy`](/docs/cli/deploy) to apply the generated config, enabling Realtime for your project and branch:
 
