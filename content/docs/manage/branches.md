@@ -13,7 +13,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/get-started/get-started-branching
-updatedOn: '2026-12-16T01:24:31.013Z'
+updatedOn: '2026-12-16T11:11:11.578Z'
 ---
 
 Data resides in a branch. Each Neon project is created with a [root branch](#root-branch), which is also designated as your [default branch](#default-branch). Projects created in the Neon Console have a root branch named `production`, while projects created via the API or CLI have a root branch named `main`. You can create child branches from your root branch or from previously created branches. A branch can contain multiple databases and roles. Neon's [plan allowances](/docs/introduction/plans) define the number of branches you can create.
@@ -66,7 +66,7 @@ To create a branch:
 You are presented with the connection details for your new branch and directed to the **Branch** overview page where you are shown the details for your new branch.
 
    <Admonition type="note" title="Postgres role passwords on branches">
-   When creating a new branch, the branch will have the same Postgres roles and passwords as the parent branch. If you want your branch created with new role passwords, you can enable [branch protection](/docs/guides/protected-branches).
+   When creating a new branch, the branch will have the same Postgres roles and passwords as the parent branch. If you want your branch created with new role passwords, create it from a [protected branch](/docs/guides/protected-branches#new-passwords-generated-for-postgres-roles-on-child-branches). Protecting the new branch itself doesn't change its passwords.
    </Admonition>
 
 </TabItem>
