@@ -551,5 +551,6 @@ The following names are reserved and cannot be given to a role:
 - `none`
 - `web_access`
 - `token_roles`
+- `neon_extension_manager`
 
 <NeedHelp/>
