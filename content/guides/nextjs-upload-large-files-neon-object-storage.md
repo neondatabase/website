@@ -3,8 +3,8 @@ title: 'Upload large files from Next.js to Neon Object Storage with presigned UR
 subtitle: 'Stream files up to 10 GiB from the browser to Neon Object Storage using presigned URLs and S3 multipart uploads, with Managed Better Auth for authentication and Lakebase Postgres for metadata.'
 author: dhanush-reddy
 enableTableOfContents: true
-createdAt: '2026-12-13T00:00:00.000Z'
-updatedOn: '2026-12-15T17:36:11.015Z'
+createdAt: '2026-12-16T00:00:00.000Z'
+updatedOn: '2026-12-16T07:28:47.961Z'
 ---
 
 Uploading large files through your Next.js server hits request body limits, ties up server memory and bandwidth, and times out on slow connections. With presigned URLs and [Neon Object Storage](/docs/storage/overview), your Next.js API handles only authentication and metadata while the browser streams file bytes straight to your bucket.
@@ -15,7 +15,7 @@ In this guide, you'll build **Uploaddeck**, an authenticated Next.js file upload
 
 - Gates access with Managed Better Auth so users only see and download their own files
 - Streams files up to 100 MiB with a single presigned `PUT` URL, and switches larger files to chunked S3 multipart upload with retries and cancellation
-- Verifies each uploaded object's real size with `HeadObject` before saving metadata to Lakebase Postgres
+- Verifies each uploaded object's real size before saving metadata to Lakebase Postgres
 
 <CopyPrompt
   src="/prompts/nextjs-upload-large-files-neon-object-storage-prompt.md"
@@ -49,7 +49,7 @@ npm install @aws-sdk/client-s3 @aws-sdk/s3-request-presigner pg @neon/auth@lates
 npm install -D @types/pg
 ```
 
-The `@aws-sdk/*` packages sign presigned `PUT` and `GET` URLs and verify uploaded objects with `HeadObjectCommand`. The `pg` driver queries Lakebase Postgres over a connection pool, and `@neon/auth` handles session cookies, auth route proxying, and middleware protection.
+The AWS SDK signs presigned upload and download URLs and checks uploaded objects. The `pg` driver connects to Lakebase Postgres through a connection pool, and the auth SDK handles session cookies, auth route proxying, and middleware protection.
 
 Optionally, add the Neon agent skills so coding assistants such as Claude Code and Cursor have context for Neon, Lakebase Postgres, Object Storage, and Managed Better Auth:
 
@@ -224,9 +224,8 @@ export function isS3NotFound(error: unknown): boolean {
 
 This module centralizes Object Storage configuration and helpers:
 
-- **Constants:** Share `BUCKET`, presigned URL TTLs (15 min upload / 1 hr download), and Neon Object Storage's object limits (`MAX_SINGLE_PUT_BYTES` at 5 GiB, `MAX_FILE_BYTES` at 10 GiB). Lower `MAX_FILE_BYTES` if you want a stricter app-level cap.
-- **`getS3()`:** Lazily reuses one `S3Client` with `forcePathStyle: true` (required for Object Storage path-style URLs) and `requestChecksumCalculation: 'WHEN_REQUIRED'` (prevents AWS SDK v3 from embedding an empty-body CRC32 checksum that breaks browser `PUT` signatures).
-- `safeFilename()`, `isValidObjectKey()`, and `isS3NotFound()` are utility functions that help ensure the integrity and security of uploaded files
+- **Shared settings:** The bucket name, URL lifetimes (15 minutes for uploads and 1 hour for downloads), and object size limits. Single requests can upload up to 5 GiB and multipart uploads up to 10 GiB. Lower the multipart limit if you want a stricter cap for your app.
+- **A reusable client:** Creates one S3 client on first use and configures it for Object Storage's path-style URLs. It also opts out of a default AWS SDK checksum behavior that otherwise breaks browser presigned uploads.
 
 ## Configure Managed Better Auth
 
@@ -245,7 +244,7 @@ export const auth = createNeonAuth({
 });
 ```
 
-`createNeonAuth()` points the server-side `auth` client at your branch's `NEON_AUTH_BASE_URL` and signs session cookies with `NEON_AUTH_COOKIE_SECRET`. You'll import this `auth` object across your Server Actions, middleware, and upload Route Handlers.
+`createNeonAuth()` creates the server-side auth client. It uses your branch's auth URL and signs session cookies with the secret you generated. You'll import this client across your Server Actions, middleware, and upload Route Handlers.
 
 Next, create the browser auth client in `lib/auth/client.ts`:
 
@@ -267,7 +266,7 @@ import { auth } from '@/lib/auth/server';
 export const { GET, POST, PUT, PATCH, DELETE } = auth.handler();
 ```
 
-`auth.handler()` exports the HTTP methods Managed Better Auth expects and forwards requests under `/api/auth/*` to your branch's auth service while keeping session cookies on your app's origin.
+`auth.handler()` exports the HTTP methods Managed Better Auth needs and forwards requests under `/api/auth` to your branch's auth service, keeping session cookies on your app's origin.
 
 Create `proxy.ts` in the project root to protect app pages and redirect unauthenticated visitors on `/` to `/auth/sign-in`:
 
@@ -286,7 +285,7 @@ export const config = {
 };
 ```
 
-`auth.middleware()` checks for an active session on matched routes and redirects unauthenticated visitors to `/auth/sign-in`, while leaving `/api/auth`, `/auth/sign-in`, and `/auth/sign-up` public by default. The `matcher` skips Next.js static assets and `api/uploads` so your upload Route Handlers can gate access themselves and return JSON errors instead of redirecting.
+The middleware checks for an active session on matched routes and redirects unauthenticated visitors to `/auth/sign-in`, while leaving `/api/auth`, `/auth/sign-in`, and `/auth/sign-up` public by default. The matcher also skips Next.js static assets and the upload routes, so those handlers can check access themselves and return JSON errors instead of redirecting.
 
 ## Add sign-in and sign-up pages
 
@@ -342,7 +341,7 @@ export async function signOut() {
 }
 ```
 
-`signUpWithEmail()` and `signInWithEmail()` validate form inputs, call `auth.signUp.email()` or `auth.signIn.email()`, and redirect to `/` (or return an error message for the form). `signOut()` clears the session and redirects to `/auth/sign-in`.
+The sign-up and sign-in actions validate form inputs, call the auth SDK, and redirect to `/` or return an error message for the form. The sign-out action clears the session and redirects to `/auth/sign-in`.
 
 </details>
 
@@ -492,6 +491,10 @@ export default function SignUpPage() {
 
 </details>
 
+Signed-out visitors are redirected to `/auth/sign-in`, where they can continue with Google or sign in with email and password:
+
+![Uploaddeck sign-in page with Google and email/password options](/docs/guides/uploaddeck-sign-in.png)
+
 ## Add the upload routes
 
 You'll create two upload routes: a single-request presigned `PUT` for files up to 5 GiB, and an S3 multipart upload for files up to 10 GiB. The table below summarizes the differences:
@@ -591,7 +594,7 @@ export async function POST(request: Request) {
 }
 ```
 
-`POST /api/uploads/presign` checks the session after `await connection()` (returning `401` if signed out), validates the filename, MIME type, and size (rejecting files over 5 GiB with `413`), builds a user-scoped key under `users/${session.user.id}/`, and returns a 15-minute presigned `PUT` URL that requires the exact signed `content-type` header.
+This route checks the session and returns `401` if the user is signed out, then validates the filename, MIME type, and size, rejecting files over 5 GiB with `413`. It builds an object key scoped to the current user and returns a 15-minute presigned upload URL that only accepts the exact content type that was signed.
 
 </TabItem>
 
@@ -741,7 +744,12 @@ export async function POST(request: Request) {
 }
 ```
 
-`POST /api/uploads/multipart` handles four S3 lifecycle actions behind one authenticated endpoint: `create` validates metadata (up to 10 GiB) and starts an upload with a user-scoped key, `sign-part` checks key ownership and presigns a 15-minute `UploadPartCommand` URL for a part number, `complete` sorts the uploaded `{ partNumber, etag }` pairs and assembles the final object, and `abort` cancels an upload and frees its partial chunks.
+This route handles the four steps of a multipart upload:
+
+- `create` action validates metadata (up to 10 GiB) and starts the upload.
+- `sign-part` checks that the object belongs to the caller and returns a short-lived URL for a single part.
+- `complete` assembles the uploaded parts into the final object.
+- `abort` cancels an upload and frees its partial data.
 
 </TabItem>
 
@@ -890,7 +898,7 @@ export async function POST(request: Request) {
 }
 ```
 
-`GET /api/uploads` returns up to 100 of the caller's newest uploads. `POST /api/uploads` verifies the session and that `key` starts with `users/${session.user.id}/` (`403` otherwise), uses `HeadObjectCommand` to read the object's real `ContentLength` and `ContentType` from Object Storage (since a modified client can lie about `size` when requesting an upload), deletes empty or oversized objects with `DeleteObjectCommand`, and inserts the metadata with `ON CONFLICT (object_key) DO UPDATE ... WHERE uploads.user_id = EXCLUDED.user_id` so retried confirmations don't duplicate rows or change ownership.
+The `GET` handler returns up to 100 of the caller's newest uploads. The `POST` handler confirms a finished upload: it checks the session, ensures the object belongs to the caller, and asks Object Storage for the object's real size and type. Empty or oversized objects are deleted from the bucket. The metadata is then saved so a retried confirmation updates the existing row instead of creating a duplicate or changing ownership.
 
 ## Add the download route
 
@@ -951,7 +959,7 @@ export async function GET(request: Request) {
 }
 ```
 
-`GET /api/uploads/download` verifies the session, validates the `key` query parameter, and looks up the file with `WHERE object_key = $1 AND user_id = $2`. Returning `404` when no row matches prevents users from generating download links for another account's objects. When the row exists, it signs a `GetObjectCommand` valid for `DOWNLOAD_TTL_SECONDS` (1 hour) and sets `ResponseContentDisposition` so the browser saves the file under its original filename instead of the UUID-prefixed object key.
+This route verifies the session and looks up the requested file for the current user. If no matching row exists, it returns `404`, so users can't generate download links for another account's objects. For a valid file, it signs a URL that stays valid for one hour and sets a download header, so the browser saves the file under its original name instead of the UUID-prefixed object key.
 
 ## Build the upload UI
 
@@ -1156,12 +1164,12 @@ export async function uploadFile(file: File, callbacks: UploadCallbacks, signal?
 
 `lib/upload-client.ts` handles direct browser streaming for both upload strategies:
 
-- **`uploadBlobWithProgress()`:** Streams a `File` slice with `XMLHttpRequest`, reports progress, wires `AbortSignal` to `xhr.abort()`, and returns the `ETag` header needed for multipart completion.
-- **`uploadSinglePart()`:** Requests a presigned `PUT` URL from `/api/uploads/presign` and streams the whole file in one request.
-- **`uploadMultipart()`:** Splits files over 100 MiB into 10 MiB `file.slice()` chunks, runs up to 3 concurrent workers with 3 retry attempts per part, combines progress across workers, and sends `action: 'abort'` in the `catch` block on cancel or failure.
-- **`uploadFile()`:** Picks single `PUT` for files up to `MULTIPART_THRESHOLD_BYTES` (100 MiB) and multipart above.
+- **Streaming and progress:** Uploads a file or file slice with `XMLHttpRequest`, reports progress, supports cancellation, and returns the `ETag` needed to finish a multipart upload.
+- **Single upload:** Requests a presigned URL from the server and streams the whole file in one request.
+- **Multipart upload:** Splits files over 100 MiB into 10 MiB parts, uploads up to 3 at a time with 3 retry attempts each, combines their progress into one bar, and aborts the upload if it's canceled or a part fails.
+- **Choosing a strategy:** Uses the single upload for files up to 100 MiB and multipart above that.
 
-Now create the client component that drives the drag-and-drop file picker, live progress bar with cancellation, and uploaded file list:
+Create a React component for the drag-and-drop upload UI, progress bar, and file list.
 
 <details>
 <summary>View code: components/uploader.tsx (drag-and-drop UI, progress bar, and file list)</summary>
@@ -1449,8 +1457,8 @@ export function Uploader() {
 `Uploader` coordinates file selection, upload progress, cancellation, and downloads:
 
 - **Upload mode preview:** Shows whether the file will use `Single PUT` (up to 100 MiB) or `Multipart (N parts)`.
-- **`handleSubmit()` and `AbortController`:** Calls `uploadFile()` from `lib/upload-client.ts`, then `POST /api/uploads` to verify the object and refresh the list. **Cancel** aborts the active upload and triggers `AbortMultipartUpload` for multipart uploads.
-- **`fetchUploads()` and `handleDownload()`:** Load files on mount and request a presigned `GET` URL when **Download** is clicked.
+- **Submitting an upload:** Calls the upload helper, then the confirm route to verify the object and refresh the list. **Cancel** stops the active upload and tells the server to discard incomplete multipart parts.
+- **Listing and downloading:** Loads the file list on mount and requests a presigned download URL when **Download** is clicked.
 
 </details>
 
@@ -1525,13 +1533,17 @@ export default function Home() {
 }
 ```
 
+The page reads the session at request time so session cookies are evaluated on every visit (see [`auth.getSession()`](/docs/auth/reference/nextjs-server#auth-getsession)). It renders the signed-in user's avatar initial, email, and sign-out button in the navbar above the uploader. The workspace is wrapped in `<Suspense>` so the page can stream while the session loads.
+
 </details>
 
-`UploadWorkspace` calls `await connection()` before `auth.getSession()` so Next.js evaluates session cookies at request time (see [`auth.getSession()`](/docs/auth/reference/nextjs-server#auth-getsession)). It renders the signed-in user's avatar initial, email, and `signOut` button in the navbar above `<Uploader />`, wrapped in `<Suspense>`.
+When you select a large file, the uploader previews whether it will use a single presigned `PUT` or multipart upload, streams parts directly to Object Storage with live progress, and lets you cancel an in-flight upload:
+
+![Uploaddeck uploading a 110 MiB file in 11 multipart parts with a progress bar and Cancel button](/docs/guides/uploaddeck-multipart-upload.png)
 
 ## Expose ETag in bucket CORS
 
-Buckets created with `neon.ts` or the Neon CLI allow browser requests by default, so **single-request presigned `PUT` uploads work with no CORS setup**. For **multipart uploads**, the browser must read each part's `ETag` response header to call `CompleteMultipartUpload`, which requires exposing `ETag` in the bucket's CORS rule.
+Buckets created with `neon.ts` or the Neon CLI allow browser requests by default, so **single-request presigned uploads work with no CORS setup**. Multipart uploads are different: the browser has to read the `ETag` header from each uploaded part to finish the upload, and browsers hide that header unless the bucket's CORS rule exposes it. The script below adds that rule.
 
 Create `scripts/set-cors.ts` to configure allowed origins and expose `ETag`:
 
@@ -1570,7 +1582,7 @@ main().catch((error) => {
 });
 ```
 
-`PutBucketCorsCommand` restricts browser access to `CORS_ORIGINS` (defaulting to `http://localhost:3000` for local testing), caches preflight checks for 50 minutes (`MaxAgeSeconds: 3000`), and sets `ExposeHeaders: ['ETag', 'Location']` so the browser can read each uploaded part's `ETag`.
+The script limits browser access to the origins in `CORS_ORIGINS`, which defaults to `http://localhost:3000` for local testing. It caches the browser's preflight checks for 50 minutes and exposes the `ETag` header so the browser can read each uploaded part's tag.
 
 Apply the CORS rule to your bucket using `.env.local`:
 
@@ -1586,11 +1598,11 @@ Run lint and a production build to confirm TypeScript types and the Next.js buil
 npm run lint && npm run build
 ```
 
-Generate two test files so you can test both upload paths (a 10 MiB file for single-request `PUT`, and a 110 MiB file to trigger 11-part multipart upload), then start the dev server:
+Generate two test files so you can test both upload paths (a 10 MiB file for single-request `PUT`, and a 110 MiB file to trigger multipart upload), then start the dev server:
 
 ```bash filename="Terminal"
-head -c 10485760 /dev/urandom > /tmp/test-10mb.bin
-head -c 115343360 /dev/urandom > /tmp/test-110mb.bin
+head -c 10485760 /dev/urandom > test-10mb.bin
+head -c 115343360 /dev/urandom > test-110mb.bin
 npm run dev
 ```
 
@@ -1602,29 +1614,33 @@ Verify authentication and both upload paths:
    curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/api/uploads
    ```
 
-2. **Sign in or create an account:** Open [http://localhost:3000](http://localhost:3000). `proxy.ts` redirects you to `/auth/sign-in`. Click **Continue with Google**, or click **Sign up** to create an account with email and password (for example, `alex@example.com`). Once signed in, you'll be redirected to `/`.
-3. **Test single-request presigned `PUT` (10 MiB):** Open your browser's **Network** tab, drop `/tmp/test-10mb.bin` onto the upload zone (the preview shows `Single PUT`), and click **Upload file**. The **Network** tab shows three requests:
-   - `POST /api/uploads/presign`: returns `201` with `uploadUrl`.
+2. **Sign in or create an account:** Open [http://localhost:3000](http://localhost:3000). `proxy.ts` redirects you to `/auth/sign-in`. Click **Continue with Google**, or click **Sign up** to create an account with email and password. Once signed in, you'll be redirected to `/`.
+3. **Test single-request presigned `PUT` (10 MiB):** Open your browser's **Network** tab, drop `test-10mb.bin` onto the upload zone (the preview shows `Single PUT`), and click **Upload file**. The **Network** tab shows three requests:
+   - `POST /api/uploads/presign`: returns `201` with the upload URL.
    - `PUT https://br-....storage....aws.neon.tech/uploads/users/...`: streams 10 MiB straight to Object Storage and returns `200`.
-   - `POST /api/uploads`: verifies `ContentLength: 10485760` via `HeadObject` and returns `201`.
-4. **Test S3 multipart upload (110 MiB):** Drop `/tmp/test-110mb.bin` onto the upload zone (the preview shows `Multipart (11 parts)`) and click **Upload file**. Watch the **Network** tab:
-   - `POST /api/uploads/multipart` (`action: "create"`) allocates an `uploadId`.
-   - Up to 3 concurrent workers call `action: "sign-part"`, stream 10 MiB slices directly to Object Storage (`PUT ...?partNumber=N&uploadId=...`), and collect each part's `ETag`.
-   - `POST /api/uploads/multipart` (`action: "complete"`) assembles the final object, and `POST /api/uploads` verifies `ContentLength: 115343360` via `HeadObject` before saving to Postgres.
+   - `POST /api/uploads`: verifies the uploaded size and returns `201`.
+4. **Test S3 multipart upload (110 MiB):** Drop `test-110mb.bin` onto the upload zone (the preview shows `Multipart`) and click **Upload file**. Watch the **Network** tab:
+   - `POST /api/uploads/multipart` with `action: "create"` starts the upload and returns an upload ID.
+   - Up to 3 concurrent workers request signed part URLs with `action: "sign-part"`, stream 10 MiB slices directly to Object Storage, and collect each part's `ETag`.
+   - `POST /api/uploads/multipart` with `action: "complete"` assembles the final object, and `POST /api/uploads` verifies the uploaded size before saving to Postgres.
    - To test cancellation, start the upload again and click **Cancel** mid-transfer; the client sends `action: "abort"` so incomplete parts are discarded.
-5. **Verify download and storage state:** Click **Download** on either file to confirm the presigned `GET` URL saves it with its original filename. You can also inspect both the bucket objects and Postgres rows from your terminal:
+5. **Verify download and storage state:** Click **Download** on either file to confirm the presigned `GET` URL saves it with its original filename. Both uploaded files appear in the **Uploaded files** list with their verified sizes and download buttons:
+
+   ![Uploaddeck showing the verified 110 MiB and 10 MiB uploads in the Uploaded files list](/docs/guides/uploaddeck-uploaded-files.png)
+
+   You can also inspect both the bucket objects and Postgres rows from your terminal:
 
    ```bash filename="Terminal"
    neon buckets object list uploads --recursive
    neon psql main -- -c "SELECT user_id, object_key, filename, size_bytes FROM uploads;"
    ```
 
-6. **Verify user isolation (optional):** Click **Sign out**, sign up with a second email address, and confirm the **Uploaded files** list is empty for the second account.
+6. **Verify user isolation:** Click **Sign out**, sign up with a second email address, and confirm the **Uploaded files** list is empty for the second account.
 
 Remove the temporary test files when you're done:
 
 ```bash filename="Terminal"
-rm /tmp/test-10mb.bin /tmp/test-110mb.bin
+rm test-10mb.bin test-110mb.bin
 ```
 
 </Steps>
@@ -1657,23 +1673,19 @@ Before deploying, update the bucket's CORS rule so only your production and stag
 CORS_ORIGINS="https://app.example.com" npx tsx --env-file=.env.local scripts/set-cors.ts
 ```
 
-This keeps `ExposeHeaders: ['ETag', 'Location']` enabled for multipart uploads while blocking browser requests from untrusted origins.
+This keeps the `ETag` header exposed for multipart uploads while blocking browser requests from untrusted origins.
 
 ### Enforce per-user storage quotas
 
-Because every row in `uploads` tracks `user_id` and `size_bytes`, you can enforce per-user storage limits before issuing upload URLs. In `POST /api/uploads/presign` and `POST /api/uploads/multipart` (`action: 'create'`), query `SELECT COALESCE(SUM(size_bytes), 0) AS used FROM uploads WHERE user_id = $1`, add the requested `size`, and reject requests over your quota with `413`.
+Every upload row records its owner and byte count, so you can enforce per-user storage limits before issuing an upload URL. In both upload routes, sum the bytes a user already stores, add the size of the requested upload, and reject the request with `413` when it exceeds your quota.
 
 ### Handle abandoned uploads
 
-If a user closes the browser tab after uploading an object (before `POST /api/uploads` runs) or mid-multipart transfer (before `abort` fires), unreferenced objects or incomplete multipart parts can remain in the bucket. Schedule a periodic cleanup job that reconciles bucket keys against the `uploads` table and aborts stale multipart uploads via `ListMultipartUploadsCommand` and `AbortMultipartUploadCommand`. See [Clean up orphaned S3 objects with Neon Object Storage branching](/guides/clean-up-orphaned-s3-objects-neon-branching) for the reconciliation pattern.
+If a user closes the browser tab after uploading an object (before the confirmation request runs) or mid-multipart transfer (before the abort fires), unreferenced objects or incomplete multipart parts can remain in the bucket. Schedule a periodic cleanup job that compares bucket objects against the `uploads` table and aborts stale multipart uploads that never finished. See [Clean up orphaned S3 objects with Neon Object Storage branching](/guides/clean-up-orphaned-s3-objects-neon-branching) for the reconciliation pattern.
 
 ### Add pause, resume, and reload recovery with Uppy
 
-Uploaddeck's plain AWS SDK v3 multipart uploader handles concurrent chunking, per-part retries, and cancellation up to 10 GiB with zero extra client libraries. If your app also needs user-controlled pause/resume, recovery after a browser refresh, or imports from Google Drive and Dropbox, pair your signing endpoint with [Resumable uploads with Uppy](/docs/storage/uploads/resumable-uploads) and [Golden Retriever](/docs/storage/uploads/uppy-golden-retriever).
-
-### Share one signing service across apps
-
-If multiple frontends or mobile clients upload to the same bucket, move URL signing out of Next.js into a standalone [Neon Function](/docs/compute/functions/overview) using the [`presigned-uploads`](/functions/templates/presigned-uploads) template (`neon functions new presigned-uploads`). Your Next.js backend authenticates the user and calls the function with `UPLOADS_FUNCTION_TOKEN`, keeping signing logic in one place.
+Uploaddeck's built-in multipart uploader handles concurrent chunking, per-part retries, and cancellation up to 10 GiB without any extra client libraries. If your app also needs user-controlled pause/resume, recovery after a browser refresh, or imports from Google Drive and Dropbox, pair your signing endpoint with [Resumable uploads with Uppy](/docs/storage/uploads/resumable-uploads) and [Golden Retriever](/docs/storage/uploads/uppy-golden-retriever).
 
 ## Resources
 
@@ -1682,7 +1694,5 @@ If multiple frontends or mobile clients upload to the same bucket, move URL sign
 - [Resumable uploads with Uppy](/docs/storage/uploads/resumable-uploads)
 - [Managed Better Auth overview](/docs/auth/overview)
 - [Use Managed Better Auth with Next.js (API methods)](/docs/auth/quick-start/nextjs-api-only)
-- [Managed Better Auth UI components](/docs/auth/reference/ui-components)
-- [Managed Better Auth production checklist](/docs/auth/production-checklist)
 
 <NeedHelp/>
