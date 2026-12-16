@@ -37,7 +37,7 @@ Developers build on open source that a few maintainers keep running. Neon sponso
 
 ## Who should apply
 
-- **Open source** under an OSI-approved license
+- **Open source**: a public repository under an OSI-approved license
 - **Actively maintained**, with recent commits, releases, or issue triage
 - **A GitHub Sponsors profile** for the project's organization or a maintainer, where the payment goes
 
@@ -52,7 +52,7 @@ No. Any open source project developers rely on can apply, whatever database it u
 </FaqItem>
 
 <FaqItem question="What do you ask in return?">
-The [Neon logo](/brand) with a link to neon.com in your README, docs, or site for the length of the term, labeled "Sponsored by Neon" ("Powered by Neon" if the project runs on Neon). We agree on the placement with you. No exclusivity, endorsements, or say in your roadmap or license.
+The [Neon logo](/brand) with a link to neon.com in your README, docs, or site for the length of the term, labeled "Sponsored by Neon" ("Powered by Neon" if the project runs on Neon). We agree on the placement with you; keep it up for the term, and tell us if it moves or the project changes hands. No exclusivity, endorsements, or say in your roadmap or license.
 </FaqItem>
 
 <FaqItem question="How do you choose projects and amounts?">
@@ -64,7 +64,7 @@ Through [GitHub Sponsors](https://github.com/sponsors), one-time or monthly for 
 </FaqItem>
 
 <FaqItem question="Is commercial open source eligible?">
-Yes, as long as developers can self-host it and the support goes to maintaining the open source project.
+Yes, as long as the open source project and its community are substantial, developers can self-host it, and the support goes to maintaining the open source project.
 </FaqItem>
 
 <FaqItem question="What happens after six months?">

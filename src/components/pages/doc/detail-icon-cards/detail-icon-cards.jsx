@@ -275,7 +275,6 @@ const DetailIconCards = ({
         // this flag, so cards without a lockup render exactly as before.
         const isLockup = appearance === 'home' && !withNumbers && !!lockup && !!Icon;
 
-        // A card without `href` is a static tile: no link, and no hover state.
         const isStatic = !href;
         const Card = isStatic ? 'div' : Link;
         const cardProps = isStatic
@@ -302,8 +301,8 @@ const DetailIconCards = ({
                 !isStatic && 'group/detail-card',
                 cols === 3 && appearance !== 'home' && 'p-4 md:p-5',
                 appearance === 'home' && (isLockup ? 'p-[15px]' : 'min-h-[173.75px] p-4'),
-                withNumbers &&
-                  'bg-[#479A79] text-white hover:bg-[#2F7B5D] dark:bg-[#2F7B5D] dark:hover:bg-[#479A79]',
+                withNumbers && 'bg-[#479A79] text-white dark:bg-[#2F7B5D]',
+                withNumbers && !isStatic && 'hover:bg-[#2F7B5D] dark:hover:bg-[#479A79]',
                 !withNumbers && cardThemeClassName
               )}
               {...cardProps}
