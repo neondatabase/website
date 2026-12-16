@@ -15,9 +15,9 @@ const IllustratedHero = ({ title, subtitle, hero }) => (
       size="1344"
     >
       <div>
-        <SectionLabel theme="white">{hero.label}</SectionLabel>
+        {hero.label && <SectionLabel theme="white">{hero.label}</SectionLabel>}
         <h1
-          className="mt-7 text-[clamp(2.5rem,4.35vw,3.875rem)] leading-[1.06] tracking-tighter text-balance md:mt-5 sm:text-[2.25rem] xs:text-[2rem]"
+          className="mt-7 text-[clamp(2.5rem,4.35vw,3.875rem)] leading-[1.06] tracking-tighter text-balance first:mt-0 md:mt-5 sm:text-[2.25rem] xs:text-[2rem]"
           id="page-title"
         >
           {title}
@@ -55,7 +55,7 @@ IllustratedHero.propTypes = {
   title: PropTypes.string.isRequired,
   subtitle: PropTypes.string,
   hero: PropTypes.shape({
-    label: PropTypes.string.isRequired,
+    label: PropTypes.string,
     buttonText: PropTypes.string.isRequired,
     buttonUrl: PropTypes.string.isRequired,
     image: PropTypes.string.isRequired,
