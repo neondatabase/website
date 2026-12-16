@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-10T20:55:16.989Z'
 ---
 
 <div className="mb-6">
@@ -311,7 +311,7 @@ No. You enable it per project and branch. Child branches created from a Realtime
 
 Enable it on a branch with [`neon realtime enable`](/docs/cli/realtime#enable). Or, if you manage your project with `neon.ts`, declare it with `neon config add realtime` and apply it with `neon deploy`. You can also enable it in the Neon Console. See the [Quickstart](/docs/realtime/quickstart) for more details.
 
-Realtime isn't available on [Claimable projects](/docs/reference/claimable-neon) until they're claimed.
+Realtime is available on unclaimed [Claimable projects](/docs/reference/claimable-neon) created in a supported region. Claiming the project rotates its Realtime secret.
 
 </FaqItem>
 

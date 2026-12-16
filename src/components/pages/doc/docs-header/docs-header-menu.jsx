@@ -207,7 +207,7 @@ const DocsHeaderMenu = ({ className = null, lanes = [], basePath, isNavCollapsed
           'dark:text-gray-new-80 dark:hover:bg-gray-new-10'
         )}
         type="button"
-        aria-label={isOpen ? 'Close menu' : 'More'}
+        aria-label={isOpen ? 'Close menu' : 'Menu'}
         aria-expanded={isOpen}
         aria-controls={id}
         data-test="docs-header-menu-toggle"
