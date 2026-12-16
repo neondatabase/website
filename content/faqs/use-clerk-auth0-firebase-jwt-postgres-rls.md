@@ -2,11 +2,11 @@
 title: "How do I use Clerk, Auth0, or Firebase tokens with Postgres Row-Level Security?"
 subtitle: "Register your provider's JWKS URL with the Neon Data API, make sure tokens carry a role claim of authenticated, and write RLS policies on auth.user_id(). The Data API verifies each token and runs the query as that role."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-16T21:23:33.353Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 isDraft: false
 previousLink:
-  title: 'How do I track model costs per request in a software factory?'
-  slug: track-model-costs-per-software-factory-request
+  title: 'How do I automatically turn GitHub issues into pull requests with AI coding agents?'
+  slug: turn-github-issues-into-pull-requests-ai-agents
 nextLink:
   title: 'What is a software factory?'
   slug: what-is-a-software-factory

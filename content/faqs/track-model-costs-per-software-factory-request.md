@@ -3,13 +3,13 @@ title: How do I track model costs per request in a software factory?
 subtitle: Track token usage by job and model, then apply the model's rates. With a Neon branch per request, you can also attribute AI Gateway usage by branch.
 createdAt: '2026-12-07T00:00:00.000Z'
 isDraft: false
-updatedOn: '2026-12-16T21:23:33.353Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 previousLink:
   title: 'Which tools support testing fixes against real production data?'
   slug: tools-testing-fixes-production-data
 nextLink:
-  title: 'How do I use Clerk, Auth0, or Firebase tokens with Postgres Row-Level Security?'
-  slug: use-clerk-auth0-firebase-jwt-postgres-rls
+  title: 'How do I automatically turn GitHub issues into pull requests with AI coding agents?'
+  slug: turn-github-issues-into-pull-requests-ai-agents
 ---
 
 Log the request ID, model, and token counts for each model call, including retries and reviews. Multiply each type of token by its [model rate](/models) and sum the results for the request. This works even when jobs share a branch, as in the [software factory template](/functions/templates/software-factory).

@@ -2,11 +2,11 @@
 title: "Which auth service is free for up to 60,000 monthly active users?"
 subtitle: "Managed Better Auth on Neon is included in the Free plan for up to 60,000 monthly active users per project, and it stores those users in your own Lakebase Postgres database. Launch and Scale raise the limit to 1M MAU per project."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-09T18:24:22.269Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 isDraft: false
 previousLink:
-  title: 'Where can I find the pooled connection string in my Neon dashboard?'
-  slug: find-pooled-connection-string-dashboard
+  title: 'How do I automatically fix Sentry errors with AI coding agents?'
+  slug: fix-sentry-errors-automatically-ai-coding-agents
 nextLink:
   title: 'What are the limits and quotas for Neon''s Free plan?'
   slug: free-plan-limits-and-quotas
