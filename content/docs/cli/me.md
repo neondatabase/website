@@ -7,7 +7,7 @@ summary: >-
   account is active and how it's authenticated. JSON output (`-o json`) exposes
   additional fields, such as the account id, plan, and linked auth accounts.
 enableTableOfContents: true
-updatedOn: '2026-12-16T02:25:03.722Z'
+updatedOn: '2026-12-16T19:07:54.878Z'
 redirectFrom:
   - /docs/reference/cli-me
 ---
@@ -50,14 +50,16 @@ With `-o json`, it prints `{"account_id": "org-…", "auth_method": "api_key_org
 
 A [project-scoped API key](/docs/manage/api-keys#create-project-scoped-organization-api-keys) reaches one project, so `me` also names it: a `Project` row in the table, and `project_id` in JSON.
 
-When you're signed out, `me` doesn't start a browser sign-in. It prints a notice to stderr and exits with status `1`, so scripts and agents can run `neon me` as a sign-in check. The notice lists the ways to authenticate:
+When you're signed out, `me` doesn't start a browser sign-in. It prints a notice to stderr and exits with status `1`, so scripts and agents can run `neon me` as a sign-in check. The notice lists the ways to authenticate. In a terminal, it looks like this:
 
 ```text filename="Output"
 Not signed in: profile "DEFAULT" has no stored credential.
-Sign in with a browser on this machine: `neon login` prints an Auth Url and waits up to 10 minutes. A coding agent runs it in the background and gives the user the URL.
-Or use an API key: the user creates one at https://console.neon.tech/app/settings/api-keys, then sets NEON_API_KEY where this command runs, or saves it in their own terminal: `echo "$KEY" | neon profile create DEFAULT --api-key -`. Never paste a key into chat.
+Sign in with a browser on this machine: `neon login`
+Or use an API key: create one at https://console.neon.tech/app/settings/api-keys, then set NEON_API_KEY or save it: `echo "$KEY" | neon profile create DEFAULT --api-key -`
 Or create a temporary project without an account: `neon claim create` (it expires in 72 hours unless claimed)
 ```
+
+The wording changes when a coding agent runs `me`, in CI, and in an SSH session or a Linux session without a display.
 
 In a directory linked by [`neon claim create`](/docs/cli/claim), `me` shows the Claimable project the CLI authenticates as and when it expires:
 
