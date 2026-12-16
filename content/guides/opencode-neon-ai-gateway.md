@@ -4,7 +4,7 @@ subtitle: Connect OpenCode V2 or V1 to Neon AI Gateway with its built-in Neon pr
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T09:56:55.000Z'
-updatedOn: '2026-12-15T13:55:57.700Z'
+updatedOn: '2026-12-15T17:27:29.191Z'
 ---
 
 OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line. Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). All of them use a single Neon credential, and usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. Since it's a Neon credential, you can use the Neon CLI to see when it was last used, rotate it, or revoke it.
@@ -267,7 +267,7 @@ ea0d94a3a27e  opencode                           ai_gateway:invoke            20
 
 ## Choose a model
 
-You can switch models with `/models` in a session, as in the Models tab of each [demo](#demo). You can also use the `-m` flag to `opencode run`, like `opencode run -m neon/kimi-k3 "..."`. These models wrote and ran `primes.mjs` through the gateway in testing:
+You can switch models with `/models` in a session, as in the Models tab of each [demo](#demo). You can also use the `-m` flag to `opencode run`, like `opencode run -m neon/kimi-k3 "..."`. These models work with OpenCode's tools through the gateway:
 
 <Tabs labels={["OpenCode V2", "OpenCode V1"]}>
 
@@ -437,21 +437,21 @@ In [OpenCode V1](https://opencode.ai/v1/docs/agents/), you switch between Build 
 
 ### Build
 
-Build is the default agent, and it can edit files and run commands with all tools enabled. It uses the top-level `model` unless you override it with `agents.build.model` in V2 or `agent.build.model` in V1. It ran on Claude Sonnet 5.5 in the Agents tab of both [demos](#demo).
+Build is the default agent, and it can edit files and run commands with all tools enabled. It uses the top-level `model` unless you override it with `agents.build.model` in V2 or `agent.build.model` in V1.
 
 ### Plan
 
-Plan analyzes code and plans changes without editing project files. Plan and Build share the same session, and when you switch between them, the other agent's model picks up the same conversation. In the Agents tab of the [demos](#demo), Plan ran on Claude Opus 5.5 in V2 and on GPT-6.1 Sol in V1, with Build on Claude Sonnet 5.5 in both.
+Plan analyzes code and plans changes without editing project files. Plan and Build share the same session, and when you switch between them, the other agent's model picks up the same conversation.
 
-The two versions differ when a Claude agent continues a conversation from another model. OpenCode V2 adds the reasoning from other models to the conversation. Claude models on the Chat Completions endpoint don't accept that reasoning. If Plan is set to a model that returns reasoning, switching to a Claude-based Build agent fails with `reasoning_content: Extra inputs are not permitted`. Models that return reasoning include Kimi K3, GLM-5.3, and GPT-6.1 Sol with the `high` variant. Use Claude models for both agents, such as Claude Opus 5.5 for Plan and Claude Sonnet 5.5 for Build. In OpenCode V1, switching between Claude, GPT, Kimi, GLM, and Qwen models in one session worked in testing.
+The two versions differ when a Claude agent continues a conversation from another model. OpenCode V2 adds the reasoning from other models to the conversation. Claude models on the Chat Completions endpoint don't accept that reasoning. If Plan is set to a model that returns reasoning, switching to a Claude-based Build agent fails with `reasoning_content: Extra inputs are not permitted`. Models that return reasoning include Kimi K3, GLM-5.3, and GPT-6.1 Sol with the `high` variant. Use Claude models for both agents, such as Claude Opus 5.5 for Plan and Claude Sonnet 5.5 for Build. In OpenCode V1, you can switch between Claude, GPT, Kimi, GLM, and Qwen models in one session.
 
 ### Explore
 
-Explore can search and read code without making edits, so it can run on a fast, cheap model. In the Subagent tab of both [demos](#demo), it used Claude Haiku 5.5 for its searches. The gateway catalog lists that model starting at $0.10 per million input tokens, compared to $2 for Claude Sonnet 5.5.
+Explore can search and read code without making edits, so it can run on a fast, cheap model. For example, the gateway catalog lists Claude Haiku 5.5 starting at $0.10 per million input tokens, compared to $2 for Claude Sonnet 5.5.
 
 ### General
 
-General can run multi-step tasks with full access to tools, including file changes, in its own child session. Since a subagent starts with a fresh context, it can use any model, even in OpenCode V2, without the reasoning error from the [Plan](#plan) section. In testing, General ran `npm start` on Kimi K3 in both versions, while Build stayed on Claude Sonnet 5.5.
+General can run multi-step tasks with full access to tools, including file changes, in its own child session. Since a subagent starts with a fresh context, it can use any model, even in OpenCode V2, without the reasoning error from the [Plan](#plan) section. For example, General can run on Kimi K3 while Build stays on Claude Sonnet 5.5.
 
 ### Scout (OpenCode V1)
 
@@ -489,7 +489,7 @@ In OpenCode V1, the `-f` flag accepts more than one file, so put the message bef
 
 </Tabs>
 
-OpenCode sends images inside the request, and Claude, GPT, Gemini, and Kimi K3 models read them through the gateway in both versions. PDFs worked with GPT and Gemini models, but not with Claude models. The Chat Completions endpoint doesn't accept PDFs in the format that OpenCode sends to Claude.
+OpenCode sends images inside the request, and Claude, GPT, Gemini, and Kimi K3 models read them through the gateway in both versions. PDFs work with GPT and Gemini models, but not with Claude models. The Chat Completions endpoint doesn't accept PDFs in the format that OpenCode sends to Claude.
 
 ## Run OpenCode in scripts and CI
 
@@ -536,7 +536,7 @@ Both versions print `pong`, writing the result to stdout and the agent and model
 
 ## Usage limits
 
-Each request to the gateway includes OpenCode's system prompt, tool definitions, and the conversation so far. In testing, the first request in a new session contained about 7,900 input tokens for Claude Sonnet 5.5 in OpenCode V2 and about 10,600 in V1. A long session can reach the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). If a request exceeds a limit, OpenCode retries it, and the request goes through once the minute resets. In OpenCode V2, the retry shows as `retrying (attempt 2)` with the error from the gateway.
+Each request to the gateway includes OpenCode's system prompt, tool definitions, and the conversation so far. A long session can reach the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). If a request exceeds a limit, OpenCode retries it, and the request goes through once the minute resets. In OpenCode V2, the retry shows as `retrying (attempt 2)` with the error from the gateway.
 
 ## Troubleshooting
 
@@ -585,7 +585,7 @@ OpenCode's catalog doesn't include that model ID, and V2 shows this error for it
 <details>
 <summary>reasoning_content: Extra inputs are not permitted</summary>
 
-In OpenCode V2, a Claude model was given a conversation that contains reasoning from another model. Start a new session with `Ctrl+X N`, or see the [Plan](#plan) section for combinations that worked.
+In OpenCode V2, a Claude model was given a conversation that contains reasoning from another model. Start a new session with `Ctrl+X N`, or see the [Plan](#plan) section for combinations that work.
 
 </details>
 

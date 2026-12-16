@@ -2,7 +2,7 @@
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2025-01-07T00:00:00.000Z'
-updatedOn: '2026-11-30T15:38:54.685Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 title: Building real-time comments with serverless Postgres
 subtitle: Build real-time comments in a Next.js application with Ably LiveSync and Postgres.
 ---
@@ -29,7 +29,7 @@ To follow this guide, you’ll need the following:
 Clone the Next.js project with the following command:
 
 ```shell shouldWrap
-git clone https://github.com/neondatabase-labs/ably-livesync-neon
+git clone https://github.com/neondatabase/ably-livesync-neon
 ```
 
 Once that is done, move into the project directory and install the necessary dependencies with the following command:
@@ -647,7 +647,7 @@ The repository is now ready to deploy to Vercel. Use the following steps to depl
 
 <DetailIconCards>
 
-<a target="_blank" href="https://github.com/neondatabase-labs/ably-livesync-neon" description="A real-time comments application" icon="github">Real-time comments application</a>
+<a target="_blank" href="https://github.com/neondatabase/ably-livesync-neon" description="A real-time comments application" icon="github">Real-time comments application</a>
 
 </DetailIconCards>
 

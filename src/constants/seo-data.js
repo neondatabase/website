@@ -151,14 +151,6 @@ export default {
     pathname: LINKS.branching,
     type: 'article',
   },
-  platforms: {
-    title: 'Embedded Postgres for Platforms: A Database per User | Neon',
-    description:
-      'Embed Postgres in your product with one database per user. Compare API provisioning, claimable projects, and OAuth, and set per-tenant quotas on Neon.',
-    pathname: LINKS.platforms,
-    type: 'article',
-    imagePath: '/images/social-previews/platforms.jpg',
-  },
   storage: {
     title: 'Lakebase Postgres Storage: Bottomless, Copy-on-Write Database Storage',
     description:

@@ -341,7 +341,7 @@ neon ip-allow reset
 
 <TabItem>
 
-Specify the `ips` option with an empty string. If applicable, also include `"protected_branches_only": false`.
+Specify the `ips` option as an empty array (`[]`). If applicable, also include `"protected_branches_only": false`.
 
 ```bash
 curl -X PATCH \
