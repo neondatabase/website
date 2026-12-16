@@ -429,13 +429,12 @@ const renderSoftwareFactoryMarkdown = () => {
   const sections = [
     renderPageHeading(hero.label, hero.title),
     hero.definition,
-    hero.description,
-    `- ${renderLink(hero.primaryAction.label, hero.primaryAction.url)}`,
+    htmlToMarkdown(hero.description),
     `Last updated: ${updatedOn}`,
     `## ${build.label}`,
     `${build.title} ${build.highlightedTitle}`,
-    ...build.items.flatMap(({ title, description, command, link }, index) => [
-      `### ${index + 1}. ${title}`,
+    ...build.items.flatMap(({ title, description, command, link }) => [
+      `### ${title}`,
       description,
       ...(command ? [`\`\`\`bash\n${command}\n\`\`\``] : []),
       renderLink(link.label, link.url),

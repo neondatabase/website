@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { lakebasePageContent } from '../constants/backend-platform-page-content';
 import LINKS from '../constants/links';
+import { softwareFactoryPageContent } from '../constants/software-factory-page-content';
 
 import {
   generateBackendPlatformPageMarkdown,
@@ -150,10 +151,25 @@ describe('backend platform page Markdown', () => {
 
   it('formats Software Factory commands, FAQ links, and database requirements as Markdown', () => {
     const markdown = renderSoftwareFactoryMarkdown();
+    const introduction = markdown.split('\n## ')[0];
 
+    expect(introduction).toContain('](https://neon.com/functions/templates/software-factory)');
+    expect(introduction).toContain('](https://neon.com/docs/ai/software-factory-starter-prompt)');
+    expect(markdown).not.toContain('<a href=');
+    expect(markdown).toContain('](https://neon.com/examples/github-issues-to-prs)');
     expect(markdown).toContain('```bash\nneon functions new software-factory\n```');
     expect(markdown).toContain('](https://neon.com/faqs/what-is-a-software-factory)');
     expect(markdown).toContain('| --- | --- | --- | --- |');
+  });
+
+  it('keeps the software factory FAQ linkable and mirrors every answer', () => {
+    const markdown = renderSoftwareFactoryMarkdown();
+    const { items } = softwareFactoryPageContent.faq;
+    expect(new Set(items.map(({ id }) => id)).size).toBe(items.length);
+    for (const { id, question, answer } of items) {
+      expect(id).toMatch(/^[a-z0-9-]+$/);
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    }
   });
 
   it('writes all mirrors without deleting other generated Markdown', async () => {
@@ -172,7 +188,7 @@ describe('backend platform page Markdown', () => {
       'object-storage.md': '# Files that branch with your Neon database',
       'auth-page.md': '# Better Auth that branches, managed by Neon',
       'lakebase.md': '# The Neon database: Lakebase Postgres',
-      'software-factory.md': '# How to build a software factory',
+      'software-factory.md': '# How to build a software factory with AI coding agents',
     };
 
     expect(files).toEqual(Object.keys(headings).map((filename) => path.join(outputDir, filename)));

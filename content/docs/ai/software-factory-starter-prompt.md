@@ -10,10 +10,12 @@ summary: >-
   production for each request, restore it to a checkpoint, diff its schema
   against production, and clean up. The prompt is from the blog post Building a
   software factory on Neon.
-updatedOn: '2026-12-07T17:32:41.322Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 ---
 
 A software factory is an agent pipeline that takes requests through fixed stages (plan, build, verify, ship) and turns each one into a pull request that an engineer reviews and merges. This prompt has your coding agent build the skeleton of one in your repository. It's the prompt from [Building a software factory on Neon](/blog/building-a-software-factory-on-neon), which explains the design.
+
+If you're deciding between a custom orchestrator and a working GitHub integration, [compare the starter prompt and the software factory template](/software-factory#template-or-prompt).
 
 ## Before you begin
 

@@ -1,13 +1,19 @@
 ---
 title: How do I track model costs per request in a software factory?
-subtitle: Route each request's model calls through Neon AI Gateway on a dedicated branch so you can attribute the branch's model usage to that request.
+subtitle: Track token usage by job and model, then apply the model's rates. With a Neon branch per request, you can also attribute AI Gateway usage by branch.
 createdAt: '2026-12-07T00:00:00.000Z'
 isDraft: false
-updatedOn: '2026-12-07T14:41:29.683Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
+previousLink:
+  title: 'Which tools support testing fixes against real production data?'
+  slug: tools-testing-fixes-production-data
+nextLink:
+  title: 'How do I use Clerk, Auth0, or Firebase tokens with Postgres Row-Level Security?'
+  slug: use-clerk-auth0-firebase-jwt-postgres-rls
 ---
 
-Use one Neon branch per request and issue a [branch-scoped AI Gateway credential](/docs/ai-gateway/authentication) for the agents working on it. Route their model calls through that branch's gateway endpoint. Record the branch ID alongside the request ID so you can match usage back to the request.
+Log the request ID, model, and token counts for each model call, including retries and reviews. Multiply each type of token by its [model rate](/models) and sum the results for the request. This works even when jobs share a branch, as in the [software factory template](/functions/templates/software-factory).
 
-Use the [Consumption API](/docs/reference/api/consumption) to read model usage by branch. If several agents work on the same request, their usage counts toward that request. The [AI Gateway guide](/docs/ai-gateway/get-started) shows how to create a credential and make a model call.
+If you use one Neon branch per request, route the agents' calls through that branch's [AI Gateway endpoint](/docs/ai-gateway/get-started) with a [branch-scoped credential](/docs/ai-gateway/authentication). Save the branch ID alongside the request ID. On supported paid plans, the [Consumption API](/docs/reference/api/consumption) reports token counts by branch. If your organization has model grouping enabled, you can also break those counts down by model.
 
-See [How to build a software factory](/software-factory) for how the gateway fits into the rest of the workflow.
+<CTA title="Run a software factory on Neon" description="See where AI Gateway fits and how Neon teams measured token usage across jobs." buttonText="Explore the examples" buttonUrl="/software-factory" />

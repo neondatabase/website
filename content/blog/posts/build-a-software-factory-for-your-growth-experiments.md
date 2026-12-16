@@ -41,6 +41,8 @@ On our small growth team, a lot of our time went into the same three steps every
 
 We built a growth factory to take care of most of it. The idea that shapes the whole design is that the factory has to learn the team's judgment, not just its chores. We'd been using agents for a while to pull numbers, read code and build variants. They did all of that well, but they didn't know which ideas mattered most to us at any given moment, or which design fit the product. Now the factory learns from every decision the team makes and feeds it into the next run.
 
+For other workflows, see [software factory examples from Neon teams](/software-factory#factories-we-run).
+
 ## How to build a growth factory
 
 Our growth factory has three layers:

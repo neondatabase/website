@@ -179,9 +179,14 @@ export default {
     pathname: LINKS.security,
   },
   softwareFactory: {
-    title: 'How to Build a Software Factory | Neon',
+    title: 'How to build a software factory with AI coding agents | Neon',
     description:
-      'A software factory is an agent pipeline that turns requests from Slack, GitHub issues, or alerts into pull requests. See what it needs from a database and how to build one on Neon.',
+      'Build an AI software factory on Neon. Turn GitHub issues into pull requests with a working template, or give each coding agent an isolated Postgres branch.',
+    openGraphTitle: 'Build a software factory with AI coding agents on Neon',
+    openGraphDescription:
+      'See how Neon teams run software factories. Start with a working GitHub and Sentry template or use the starter prompt to build a branch-per-request workflow.',
+    imagePath:
+      'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png',
     pathname: LINKS.softwareFactory,
     markdownPath: `${LINKS.softwareFactory}.md`,
   },

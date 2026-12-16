@@ -57,10 +57,6 @@ module.exports = {
       url: 'https://neon.com/case-studies.md',
     },
     {
-      label: 'Build a software factory: an agent pipeline that turns requests into pull requests',
-      url: 'https://neon.com/software-factory.md',
-    },
-    {
       label: 'Declare a whole backend in one file',
       url: 'https://neon.com/docs/reference/neon-ts.md',
     },
@@ -74,7 +70,12 @@ module.exports = {
     },
     {
       label:
-        'Build a software factory: coding agents that fix Sentry errors, implement GitHub issues, and review pull requests',
+        'Build an AI software factory on Neon: architecture, coding agent examples, and a starter prompt for isolated Postgres branches',
+      url: 'https://neon.com/software-factory.md',
+    },
+    {
+      label:
+        'Install the software factory template: turn GitHub issues and Sentry errors into pull requests and automate code review',
       url: 'https://neon.com/functions/templates/software-factory.md',
     },
     {

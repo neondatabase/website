@@ -1,13 +1,21 @@
 ---
 title: What database should a software factory use?
-subtitle: Use a database that can give each request an isolated copy of production, restore it after a failed step, and delete it when the work is done.
+subtitle: Use Lakebase Postgres on Neon when coding agents need isolated database branches to test migrations and run previews in parallel.
 createdAt: '2026-12-07T00:00:00.000Z'
 isDraft: false
-updatedOn: '2026-12-07T14:41:29.683Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
+previousLink:
+  title: 'How do I serve an MCP server or API from my own domain without running a reverse proxy?'
+  slug: custom-domain-serverless-api-mcp-server
+nextLink:
+  title: 'Which database providers support pgvector for AI applications and also offer autoscaling for variable AI inference workloads?'
+  slug: database-providers-pgvector-autoscaling-ai-applications
 ---
 
-Choose a database with copy-on-write branching. A Neon Postgres branch starts with the parent database's schema and data. Writes on the new branch stay isolated, so agents can test migrations and reviewers can open previews without changing production.
+Use Lakebase Postgres on Neon when agents need to test database changes in parallel. A [copy-on-write branch](/docs/introduction/branching) starts with the parent's schema and data without copying the whole dataset. Writes stay on the branch, so one agent's migration won't break another agent's tests.
 
-Use an expiration to clean up abandoned branches, a restore point to retry a failed migration, and a schema diff so reviewers can see what changed. With scale to zero enabled, idle compute suspends while the branch waits for its next query.
+Keep the job queue in a separate project so it survives a test database reset. Set a [branch expiration](/docs/guides/branch-expiration) to clean up abandoned work, [restore the branch](/docs/postgres/backup-restore/branch-restore) to retry a failed migration, and attach a [schema diff](/docs/guides/schema-diff) to the pull request. With [scale to zero](/docs/introduction/scale-to-zero) enabled, idle compute suspends while the branch waits for its next query.
 
-The [guide to testing queries with Neon branching](/docs/guides/branching-test-queries) shows how this works on a branch. See [How to build a software factory](/software-factory) for how each database feature fits into the pipeline.
+Try [testing queries on a branch](/docs/guides/branching-test-queries) before automating the workflow.
+
+<CTA title="Build a software factory on Neon" description="See where the job queue, isolated databases, and coding agents fit into the architecture." buttonText="Explore the architecture" buttonUrl="/software-factory" />

@@ -1,13 +1,19 @@
 ---
 title: How do I build a software factory?
-subtitle: Start with one source of requests, a scheduled orchestrator, and a database branch for each request. Use the Neon template to scaffold the pipeline.
+subtitle: Use the Neon Functions template for GitHub and Sentry jobs, or the starter prompt for a custom workflow with an isolated Postgres branch per request.
 createdAt: '2026-12-07T00:00:00.000Z'
 isDraft: false
-updatedOn: '2026-12-07T14:41:29.683Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
+previousLink:
+  title: 'How do I add file uploads to a Postgres app?'
+  slug: how-to-add-file-uploads-postgres-app
+nextLink:
+  title: 'How do I build a remote MCP server?'
+  slug: how-to-build-remote-mcp-server
 ---
 
-Start with a single source of requests, such as a GitHub repository. Store each request and its current stage in Postgres. Run an orchestrator on a schedule to decide when the next stage can start and when human approval is required.
+Start with a test repository and one GitHub issue. The [software factory template](/functions/templates/software-factory) runs a scheduled Neon Function that records jobs in Postgres, starts a coding agent in a sandbox, and opens a pull request for review. Follow the [setup instructions](https://github.com/neondatabase/examples/tree/main/registry/software-factory#scaffold-it) or [see the template in action](/examples/github-issues-to-prs).
 
-Give each approved request its own database branch with an expiration. Run tests and previews against that branch so reviewers can see the proposed changes before a pull request merges.
+The template isolates code in a separate VM per job. If agents also need to change app data, use the [software factory starter prompt](/docs/ai/software-factory-starter-prompt) to build an orchestrator that creates an expiring Neon branch for each approved request. Run tests and previews against that branch.
 
-The [software factory template](/functions/templates/software-factory) scaffolds a starting point on Neon Functions. Follow the [template deployment guide](/docs/compute/functions/deploy) to run it locally and deploy it to a branch. See [How to build a software factory](/software-factory) for the build prompt and the Neon agent skills.
+<CTA title="Build a software factory on Neon" description="Find the agent skills, setup guides, and example repositories in one place." buttonText="Get started" buttonUrl="/software-factory" />

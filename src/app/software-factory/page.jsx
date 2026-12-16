@@ -35,8 +35,11 @@ const jsonLd = {
     webPage,
     {
       '@type': 'FAQPage',
-      mainEntity: faq.items.map(({ question, answer }) => ({
+      '@id': `${webPage.url}#faq`,
+      name: faq.title,
+      mainEntity: faq.items.map(({ id, question, answer }) => ({
         '@type': 'Question',
+        url: `${webPage.url}#${id}`,
         name: question,
         acceptedAnswer: { '@type': 'Answer', text: htmlToText(answer) },
       })),
