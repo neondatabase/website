@@ -14,7 +14,7 @@ summary: >-
 redirectFrom:
   - /docs/import/import-from-render
 enableTableOfContents: true
-updatedOn: '2026-10-09T10:14:56.146Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide describes how to migrate a database from Render to Lakebase Postgres.
@@ -194,5 +194,7 @@ For more information on the Postgres utilities used in this guide, refer to the 
 - [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
 - [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html)
 - [Migrating data to Neon](/docs/import/migrate-from-postgres)
+
+<MigrationHelp/>
 
 <NeedHelp/>

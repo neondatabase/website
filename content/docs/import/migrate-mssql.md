@@ -12,7 +12,7 @@ summary: >-
   SQL users may need FreeTDS driver configuration to resolve pgloader
   connection errors.
 enableTableOfContents: true
-updatedOn: '2026-10-28T11:11:18.780Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide describes how to migrate your database from a Microsoft SQL Server (MSSQL) database to Lakebase Postgres using [pgloader](https://pgloader.readthedocs.io/en/latest/intro.html).
@@ -241,5 +241,7 @@ For more information on `pgloader` and database migration, refer to the followin
 
 - [pgloader documentation - MSSQL to Postgres](https://pgloader.readthedocs.io/en/latest/ref/mssql.html)
 - [Neon documentation](/docs)
+
+<MigrationHelp/>
 
 <NeedHelp/>

@@ -14,7 +14,7 @@ summary: >-
 redirectFrom:
   - /docs/import/import-from-azure-postgres
 enableTableOfContents: true
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide describes how to migrate your database from Azure Database for PostgreSQL to Neon, using logical replication.
@@ -290,5 +290,7 @@ For more information about logical replication and Postgres client utilities, re
 - [psql](https://www.postgresql.org/docs/current/app-psql.html)
 - [Postgres - Logical replication](https://www.postgresql.org/docs/current/logical-replication.html)
 - [Neon logical replication guide](/docs/guides/logical-replication-guide)
+
+<MigrationHelp/>
 
 <NeedHelp/>

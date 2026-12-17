@@ -10,7 +10,7 @@ summary: >-
   SSL workaround.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-12-03T16:44:36.171Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide describes how to migrate your SQLite database to Lakebase Postgres using [pgloader](https://pgloader.readthedocs.io/en/latest/intro.html)
@@ -287,3 +287,5 @@ docker run --rm -v /path/to/your/files:/data
 - [pgloader Documentation](https://pgloader.readthedocs.io/en/latest/)
 - [pgloader Reference: SQLite to Postgres](https://pgloader.readthedocs.io/en/latest/ref/sqlite.html)
 - [pgloader CLI Reference](https://pgloader.readthedocs.io/en/latest/pgloader.html)
+
+<MigrationHelp/>

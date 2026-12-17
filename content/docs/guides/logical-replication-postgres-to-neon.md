@@ -13,7 +13,7 @@ summary: >-
   application cutover.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-10T13:58:33.000Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from a local Postgres instance or another Postgres provider to Neon. If you're looking to replicate data from one Neon project to another, see [Replicate data from one Neon project to another](/docs/guides/logical-replication-neon-to-neon).
@@ -185,3 +185,5 @@ After the replication operation is complete, you can switch your application ove
 You can find your Neon database connection details by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal. See [Connect from any application](/docs/connect/connect-from-any-app).
 
 </Steps>
+
+<MigrationHelp/>
