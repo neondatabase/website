@@ -8,91 +8,122 @@ export default {
     description:
       'The backend for apps and agents. Build with Lakebase Postgres, Auth, Functions, Storage, and an AI Gateway: instant, branchable, serverless.',
     pathname: '',
+    markdownPath: '/index.md',
   },
   about: {
-    title: 'About Us - Neon',
+    title: 'About Neon: The Team Building the Backend for Apps and Agents',
     description:
-      'The Neon team consists of PostgreSQL contributors and technologists on a mission to build the backend for apps and agents, for every developer.',
+      'Neon builds Lakebase Postgres and the backend for apps and agents. The team includes Postgres contributors, and Neon is part of Databricks.',
     pathname: '',
   },
-  ai: {
-    title: 'Postgres and backend platform for AI — Neon',
+  aiGateway: {
+    title: 'AI Gateway: one API key for OpenAI, Anthropic, and Gemini | Neon',
     description:
-      'Build AI agents faster with Neon: serverless Postgres, Auth, Functions, Storage, and an AI Gateway, built for operation by agents.',
-    imagePath: '/images/social-previews/ai.jpg',
-    pathname: LINKS.ai,
+      'Neon AI Gateway is an AI gateway built on your Neon backend: one API key for OpenAI, Anthropic, Gemini, and open-weight models, with no markup and one bill.',
+    pathname: LINKS.aiGateway,
+    markdownPath: `${LINKS.aiGateway}.md`,
+  },
+  lakebase: {
+    title: 'Lakebase Postgres — Postgres for apps and agents | Neon',
+    description:
+      'Build apps and agents on Lakebase Postgres: standard Postgres with instant branching, point-in-time restore, autoscaling, and scale to zero.',
+    pathname: LINKS.lakebase,
+    markdownPath: `${LINKS.lakebase}.md`,
   },
   aboutUs: {
-    title: 'About Us — Neon',
+    title: 'About Neon: The Team Building the Backend for Apps and Agents',
     description:
-      'The Neon team consists of PostgreSQL contributors and technologists on a mission to build the backend for apps and agents, for every developer.',
+      'Neon builds Lakebase Postgres and the backend for apps and agents. The team includes Postgres contributors, and Neon is part of Databricks.',
     pathname: LINKS.aboutUs,
   },
   blog: {
-    title: 'Our Blog — Neon',
+    title: 'Neon Blog: Postgres, Backends for Agents, and Product Updates',
     description:
-      'Learn about Neon and how it can help you build better backends for apps and agents by reading our blog posts.',
+      'Engineering deep dives, product launches, and customer stories from the Neon team, covering Lakebase Postgres, branching, Managed Better Auth, Functions, Object Storage, and AI Gateway.',
     imagePath: '/images/social-previews/blog.jpg',
     pathname: LINKS.blog,
   },
   guides: {
-    title: 'Guides — Neon',
-    description: 'Learn how to use Neon with our guides.',
+    title: 'Neon Guides: Use Neon With Your Framework, ORM, and Tools',
+    description:
+      'Step-by-step guides for building with Neon: connect from frameworks and ORMs, add auth, run migrations, deploy functions, and integrate with third-party services.',
     pathname: LINKS.guides,
   },
   faqs: {
-    title: 'FAQs — Neon',
-    description: 'Frequently asked questions about Neon.',
+    title: 'Neon FAQs: Postgres, Auth, Storage, Functions, and AI Gateway',
+    description:
+      'Answers to common questions about building on Neon: Lakebase Postgres, Managed Better Auth, Object Storage, Functions, and AI Gateway, plus pricing, plans, and how Neon compares.',
     pathname: LINKS.faqs,
   },
   caseStudies: {
-    title: 'Case Studies — Neon',
-    description: 'Discover how other companies are using Neon.',
+    title: 'Neon Case Studies: How Retool, Replit, and Others Build on the Neon Backend',
+    description:
+      'Customer stories from teams running on Neon, from Retool managing 300,000+ Postgres databases with one engineer to Replit provisioning a database for every app its agent builds.',
     pathname: LINKS.caseStudies,
     imagePath: '/images/social-previews/case-studies.jpg',
   },
-  cli: {
-    title: 'Your Neon workflow lives in the terminal',
-    description: 'The Neon CLI brings the Neon backend platform to your terminal.',
-    pathname: LINKS.cli,
-    imagePath: '/images/social-previews/cli.jpg',
+  claimableNeon: {
+    title: 'Claimable Neon for agents — Neon',
+    description:
+      'Let agents provision a temporary Neon project (Lakebase Postgres, Data API, and Managed Better Auth) before a human creates a Neon account.',
+    pathname: LINKS.claimableNeon,
+  },
+  onboardAgentSetup: {
+    title: 'Set up your agent for Neon',
+    description: 'Paste this prompt into your coding agent to set it up to work with Neon.',
+    pathname: LINKS.onboardAgentSetup,
+    robotsNoindex: 'noindex',
+  },
+  functions: {
+    title: 'Neon Functions — Long-running serverless functions',
+    description:
+      'Run long-running Node.js functions next to Lakebase Postgres, with branch-aware data and Neon service credentials injected automatically.',
+    pathname: LINKS.functions,
+    markdownPath: `${LINKS.functions}.md`,
+  },
+  functionsTemplates: {
+    title: 'Neon Function Registry: Templates for Neon Functions',
+    description:
+      "Open-source function templates, built with tools like Vercel's Chat SDK, Mastra, and TanStack AI, that you or your agent add to a Neon project with one command and start from working code.",
+    pathname: LINKS.functionsTemplates,
+  },
+  examples: {
+    title: 'Neon example apps: live demos and source code',
+    description:
+      'Example apps built on Neon. Try live demos and read the code for Lakebase Postgres, Functions, Object Storage, AI Gateway, Auth and Realtime.',
+    pathname: LINKS.examples,
+  },
+  auth: {
+    title: 'Neon Auth — Managed Better Auth that branches with your backend',
+    description:
+      'Managed Better Auth built into Neon. Keep users, sessions, and auth configuration in Postgres, and test real login flows in isolated database branches.',
+    pathname: LINKS.authPage,
+    markdownPath: '/md/auth-page.md',
+  },
+  objectStorage: {
+    title: 'Neon Object Storage — S3-compatible storage that branches',
+    description:
+      'S3-compatible object storage built into the Neon backend. Branch files alongside Postgres, use your existing S3 tools, and authenticate with a Neon credential.',
+    pathname: LINKS.objectStorage,
+    markdownPath: `${LINKS.objectStorage}.md`,
+  },
+  mcpServerStats: {
+    title: 'Neon MCP leaderboard: which AI agents use Neon',
+    description:
+      'Which AI clients and tools active users of the Neon MCP server use each week, including Codex, Claude, ChatGPT, and Cursor.',
+    pathname: LINKS.mcpServerStats,
   },
   contactSales: {
-    title: 'Contact Sales — Neon',
-    description: 'Interested in learning more about our plans and pricing? Contact our sales team.',
+    title: 'Contact Neon Sales: Enterprise Plans, Migrations, and Agent Platforms',
+    description:
+      'Talk to the Neon team about enterprise plans, multi-TB migrations, pricing for agent platforms and database fleets, and compliance requirements such as HIPAA.',
     pathname: LINKS.contactSales,
   },
-  enterprise: {
-    title: 'Neon for Enterprise - Neon',
-    description:
-      'Switch to Neon for improved scalability, reliability, and engineering efficiency. For developers and AI Agents.',
-    pathname: LINKS.enterprise,
-    imagePath: '/images/social-previews/enterprise.jpg',
-  },
-  migration: {
-    title: 'Postgres Migration — Neon',
-    description: 'Learn how to migrate your Postgres database to Neon.',
-    pathname: LINKS.migration,
-    imagePath: '/images/social-previews/migration.jpg',
-  },
-  multiTB: {
-    title: 'Neon for Multi-TB Migrations - Neon',
-    description: 'Migrating a multi-TB workload? We can help.',
-    pathname: LINKS.multiTB,
-    imagePath: '/images/social-previews/multi-tb.jpg',
-  },
   useCases: {
-    title: 'Use Cases — Neon',
+    title: 'Neon Use Cases: Full-Stack Apps, Agents, Platforms, Branching, and More',
     description:
-      'Explore how teams use Neon to support branching databases, CI pipelines, preview environments, and production workloads.',
+      'How teams use Neon: full-stack apps deployed by coding agents, backends for app-generation agents, isolated Postgres for every platform user, a branch per pull request and preview, autoscaling for bursty workloads, and instant restores for multi-TB databases.',
     pathname: LINKS.useCases,
-  },
-  serverlessApps: {
-    title: 'Postgres and backend platform for serverless apps — Neon',
-    description:
-      'Scale your app effortlessly on Neon’s serverless backend: Postgres, Auth, Functions, Storage, and an AI Gateway, with automatic scaling and usage-based pricing.',
-    pathname: `${LINKS.useCases}/serverless-apps`,
-    imagePath: '/images/social-previews/serverless-apps.jpg',
   },
   partners: {
     title: 'Accelerate your business with Neon partnership — Neon',
@@ -101,12 +132,13 @@ export default {
     pathname: LINKS.partners,
   },
   pingThing: {
+    pathname: LINKS.pingThing,
     robotsNoindex: 'noindex',
   },
   pricing: {
-    title: 'Pricing — Neon',
+    title: 'Neon Pricing: 100 Free Projects and Monthly Backend Cost Examples',
     description:
-      'Neon brings serverless architecture to Postgres, which allows us to offer you flexible usage and volume-based plans.',
+      'Neon has no monthly minimum or per-project fee. Example backend costs: $16/month for a side project on Launch. A SaaS with 250,000 monthly active users costs about $577/month on Launch or $932/month on Scale.',
     imagePath: '/images/social-previews/pricing.jpg',
     pathname: LINKS.pricing,
   },
@@ -114,53 +146,64 @@ export default {
     title: 'Impact of Postgres restores survey',
     description:
       'We asked 50 developers managing production Postgres about recovery times and their business impact.',
-    pathname: LINKS.report,
+    pathname: LINKS.restoresSurvey,
     imagePath: '/images/social-previews/report.jpg',
   },
-  variable: {
-    title: 'Dynamically scale your Postgres database — Neon',
-    description:
-      'Discover how Neon dynamically scales Postgres compute resources for optimal performance during peak traffic without overpaying.',
-    imagePath: '/images/social-previews/variable.jpg',
-    pathname: LINKS.variable,
-  },
-  costFleets: {
-    title: 'Neon for platforms: Cost estimator',
-    description:
-      'Run thousands of Postgres databases for a fraction of the cost with Neon. Great for building your free tier.',
-    imagePath: '/images/social-previews/cost-fleets.jpg',
-    pathname: LINKS.costFleets,
-  },
   branching: {
-    title: 'Database Branching Workflows - Neon',
+    title: 'Postgres Branching Workflows: Copy a Database in a Second | Neon',
     description:
-      'A new paradigm for managing Postgres. Instantly create, test, preview, and roll back environments with Neon’s powerful database branching.',
+      'Neon branches copy a Postgres database in about a second at any size, without duplicating storage. Give every developer, pull request, preview, and test run its own branch, and restore to any point in time.',
     imagePath: '/images/social-previews/branching.jpg',
     pathname: LINKS.branching,
     type: 'article',
   },
-  platforms: {
-    title: 'Embedded Postgres for Platforms - Neon',
-    description: 'Offer Postgres to your users',
-    pathname: LINKS.platforms,
-    type: 'article',
+  storage: {
+    title: 'Lakebase Postgres Storage: Bottomless, Copy-on-Write Database Storage',
+    description:
+      'How Lakebase Postgres separates database storage from compute. Data lives in cloud object storage with copy-on-write history, so you pay for what you store, branch multi-TB databases in seconds, and restore to any point.',
+    pathname: LINKS.storage,
+  },
+  faster: {
+    title: 'Faster on Neon: Open Source Demos and Customers Shipping Fast Apps',
+    description:
+      "Fast apps built on Neon: NextFaster's 400 ms initial page load, Retool's 300,000+ databases managed by one engineer, and Magic Circle's 2M+ game sessions, plus a latency calculator for your stack.",
+    pathname: LINKS.faster,
   },
   security: {
-    title: 'Security — Neon',
+    title: 'Neon Security and Compliance: SOC 2 Type II, ISO 27001, GDPR, HIPAA',
     description:
-      "Discover Neon's security & compliance standards, including SOC 2, GDPR, and HIPAA, with encryption and access controls to protect your data.",
+      'Neon is SOC 2 Type II, ISO 27001, and ISO 27701 certified and supports GDPR, CCPA, and HIPAA. Review encryption, access controls, sub-processors, and the Trust Center.',
     imagePath: '/images/social-previews/security.jpg',
     pathname: LINKS.security,
+  },
+  softwareFactory: {
+    title: 'How to build a software factory with AI coding agents | Neon',
+    description:
+      'Build an AI software factory on Neon. Turn GitHub issues into pull requests with a working template, or give each coding agent an isolated Postgres branch.',
+    openGraphTitle: 'Build a software factory with AI coding agents on Neon',
+    openGraphDescription:
+      'See how Neon teams run software factories. Start with a working GitHub and Sentry template or use the starter prompt to build a branch-per-request workflow.',
+    imagePath:
+      'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png',
+    pathname: LINKS.softwareFactory,
+    markdownPath: `${LINKS.softwareFactory}.md`,
   },
   startups: {
     title: 'Neon Credits for Startups',
     description:
-      'Apply to the Databricks Startup Program and get up to $200K in Neon and Databricks credits. For venture-backed companies and startup accelerator programs.',
+      'Apply to the Databricks Startup Program and get up to $200K in Neon and Databricks credits. For self-funded and venture-backed startups, including startup accelerator programs.',
     pathname: LINKS.startups,
   },
+  tools: {
+    title: 'Postgres Upgrade Assessment and Migration Assistant | Neon',
+    description:
+      'Plan a Postgres major version upgrade or migration: see what changes between versions, catch compatibility issues before you upgrade, and pick the right migration method for your database.',
+    pathname: LINKS.tools,
+  },
   autoscalingReport: {
-    title: 'Compute Autoscaling Report',
-    description: 'A deep-dive into the numbers behind Neon Autoscaling.',
+    title: 'Neon Autoscaling Report: 2.4x Less Compute for Production Postgres',
+    description:
+      'What autoscaling does across production databases on Neon: 2.4x less compute and 50% lower cost than provisioning for peak, 4x less compute for read replicas, and 7.5x lower cost for small scale-to-zero workloads.',
     imagePath: '/images/social-previews/compute-autoscaling-report.jpg',
     pathname: LINKS.autoscalingReport,
   },
@@ -175,7 +218,7 @@ export default {
 export const getBlogCategoryDescription = (category) => {
   switch (category) {
     case 'company':
-      return 'Stay updated on the latest Neon company new and partnership announcements. Explore our blog posts for valuable insights and stay ahead in the world of serverless Postgres.';
+      return 'Stay updated on the latest Neon company news and partnership announcements. Explore our blog posts for valuable insights and stay ahead in the world of serverless Postgres.';
     case 'engineering':
       return 'Dive into the technical depths of Neon serverless Postgres. Optimize performance, scalability, and reliability. Explore our cutting-edge approach.';
     case 'community':

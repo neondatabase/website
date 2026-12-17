@@ -12,7 +12,7 @@ summary: >-
   function groups, and security best practices for key management and algorithm
   selection.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-12-02T14:57:34.837Z'
 ---
 
 The `pgcrypto` extension offers a range of cryptographic functions within Postgres. These functions enable encryption, decryption, and hashing operations through standard SQL queries. This can reduce reliance on external cryptographic tools for data security tasks in a Postgres environment.
@@ -139,7 +139,7 @@ For general-purpose encryption needs, `pgcrypto` implements the encryption part 
 
 - **`gen_random_uuid()`**:
 
-  The `gen_random_uuid()` function generates a version 4 universally unique identifier (UUID) based on random numbers. This is functionally equivalent to PostgreSQL's built-in [`gen_random_uuid()`](/postgresql/postgresql-tutorial/postgresql-uuid#generating-uuid-values).
+  The `gen_random_uuid()` function generates a version 4 universally unique identifier (UUID) based on random numbers. Postgres 13 and later include a built-in `gen_random_uuid()` function with the same behavior, and the built-in version takes precedence in the default `search_path`. You rarely need the `pgcrypto` version on those versions. See [generating UUID values](/postgresql/tutorial/uuid#generating-uuid-values).
 
   ```sql
   SELECT gen_random_uuid();
@@ -151,10 +151,10 @@ For general-purpose encryption needs, `pgcrypto` implements the encryption part 
 `pgcrypto` offers a wide range of practical applications for enhancing data security within your Postgres environment:
 
 - **Secure password storage**: Use `crypt()` and `gen_salt()` to securely store user passwords as hashes, protecting them from exposure in case of a data breach.
-- **Data encryption at rest (Column-Level)**: Employ `pgp_sym_encrypt()` or `pgp_pub_encrypt()` to encrypt sensitive data columns within your tables, ensuring data confidentiality even if the database is compromised.
-- **Data anonymization**: Leverage encryption functions to pseudonymize or anonymize sensitive data for non-production environments or for compliance purposes.
+- **Column-level encryption**: Employ `pgp_sym_encrypt()` or `pgp_pub_encrypt()` to encrypt sensitive data columns within your tables, ensuring data confidentiality even if the database is compromised.
+- **Data anonymization**: Use encryption functions to pseudonymize or anonymize sensitive data for non-production environments or for compliance purposes.
 
-## Example: Secure password storage
+## Secure password storage example
 
 Let's walk through a practical example of using `pgcrypto` to securely store and verify user passwords in a Postgres database.
 
@@ -164,7 +164,7 @@ Let's walk through a practical example of using `pgcrypto` to securely store and
 
    ```sql
    SELECT crypt('mypassword', gen_salt('bf', 4));
-   -- $2a$04$vVVrQ777SjxyQKuFp7z6ue (example hashed password output)
+   -- $2a$04$vVVrQ777SjxyQKuFp7z6ue2LebgWA7nvSehZ.vqDfTd4nUHdbRkn2 (example hashed password output)
    ```
 
    The output is the hashed password, which includes the salt and algorithm identifier. **You should store this entire hashed password string in your database, not the original password.**
@@ -180,7 +180,7 @@ Let's walk through a practical example of using `pgcrypto` to securely store and
    );
 
    INSERT INTO users (username, password_hash) VALUES
-   ('testuser', '$2a$04$vVVrQ777SjxyQKuFp7z6ue'); -- Replace with the hash from the previous step
+   ('testuser', '$2a$04$vVVrQ777SjxyQKuFp7z6ue2LebgWA7nvSehZ.vqDfTd4nUHdbRkn2'); -- Replace with the hash from the previous step
    ```
 
 3. Verify a password during login:
@@ -217,14 +217,14 @@ Let's walk through a practical example of using `pgcrypto` to securely store and
 
 By following these steps, you can securely store and verify user passwords using `pgcrypto` in your Postgres database.
 
-## Performance Implications
+## Performance implications
 
 While `pgcrypto` provides strong security features, consider the performance implications of cryptographic operations:
 
 - **Computational overhead**: Encryption, decryption, and hashing operations inherently require computational resources. The extent of the overhead depends on the chosen algorithms, data size, and frequency of operations.
 - **Password hashing**: Password hashing algorithms, like those used in `crypt()`, are intentionally designed to be slow to resist brute-force attacks. This can introduce a slight delay during user authentication processes.
 
-## Security Considerations
+## Security considerations
 
 When using `pgcrypto`, it's crucial to adhere to security best practices:
 

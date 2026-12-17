@@ -3,20 +3,23 @@ title: The pg_prewarm extension
 subtitle: Load data into your Postgres buffer cache with the pg_prewarm extension
 summary: >-
   The `pg_prewarm` extension loads table and index data directly into the
-  Postgres shared buffer cache before queries run, eliminating cold-read latency
-  after a restart. Use it when predictable post-restart performance matters or
-  before heavy read operations on infrequently accessed indexes. Call
+  Postgres shared buffer cache before queries run, avoiding cold-read latency.
+  Use it before heavy read operations on infrequently accessed tables or indexes. Call
   `pg_prewarm('relation_name')` to load one relation at a time; effectiveness
   depends on available shared_buffers memory.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T11:24:58.938Z'
 ---
 
-You can use the `pg_prewarm` extension to preload data into the Postgres buffer cache after a restart. Doing so improves query response times by ensuring that your data is readily available in memory. Otherwise, data must be loaded into the buffer cache from disk on-demand, which can result in slower query response times.
+You can use the `pg_prewarm` extension to preload data into the Postgres buffer cache. Doing so improves query response times by ensuring that your data is readily available in memory. Otherwise, data must be loaded into the buffer cache from storage on demand, which can result in slower query response times.
 
 <CTA />
 
 This guide covers the `pg_prewarm` extension: how to enable it and how to use it to prewarm your Postgres buffer cache.
+
+<Admonition type="note" title="Restarts on Neon">
+Neon restores the buffer cache when a compute restarts, so a restart doesn't leave the cache cold. `pg_prewarm` still helps when you need a specific table or index in memory before a query runs. By default, it loads data into `shared_buffers`, so the cache can't hold more than that. On a compute with 1 CU, `shared_buffers` is 128 MB, so tables larger than that only partly fit.
+</Admonition>
 
 <Admonition type="note">
 The `pg_prewarm` extension is open-source and can be installed on any Postgres setup. Detailed information about the extension is available in the [PostgreSQL Documentation](https://www.postgresql.org/docs/current/pgprewarm.html).
@@ -52,7 +55,7 @@ The `pg_prewarm` function does not support specifying multiple table names in a 
 
 ## Running pg_prewarm on indexes
 
-Running `pg_prewarm` on frequently-used indexes can help improve query performance after a Postgres restart. You might also run `pg_prewarm` on indexes that are not frequently used but will be involved in upcoming heavy read operations.
+Running `pg_prewarm` on frequently-used indexes can help improve query performance when the buffer cache is cold. You might also run `pg_prewarm` on indexes that are not frequently used but will be involved in upcoming heavy read operations.
 
 Running `pg_prewarm` on an index is similar to running it on a table, but you specify the index's fully qualified name (schema name plus index name) or OID (Object Identifier) instead.
 
@@ -105,7 +108,7 @@ In this example, you create a table, check its data size, run `pg_prewarm`, and 
    ```sql
     table_size_pretty | table_size_bytes
    -------------------+------------------
-   35 MB              |         36700160
+   35 MB              |         36306944
    ```
 
 3. Load the table data into the Postgres buffer cache using `pg_prewarm`:
@@ -119,7 +122,7 @@ In this example, you create a table, check its data size, run `pg_prewarm`, and 
    ```sql
    blocks_loaded
    ---------------
-           4480
+           4432
    ```
 
 4. To understand the calculation that follows, check the block size of your Postgres instance:
@@ -139,8 +142,8 @@ In this example, you create a table, check its data size, run `pg_prewarm`, and 
 5. Calculate the total size of the data loaded into the cache using the block size and the number of blocks loaded:
 
    ```sql
-   -- Assuming 4480 blocks were loaded (replace with your actual number from pg_prewarm output)
-   SELECT 4480 * 8192 AS loaded_data_bytes;
+   -- Assuming 4432 blocks were loaded (replace with your actual number from pg_prewarm output)
+   SELECT 4432 * 8192 AS loaded_data_bytes;
    ```
 
    You can now compare this value with the size of your table.
@@ -148,7 +151,7 @@ In this example, you create a table, check its data size, run `pg_prewarm`, and 
    ```sql
     loaded_data_bytes
    -------------------
-           36700160
+           36306944
    ```
 
    <Admonition type="note">
@@ -191,7 +194,7 @@ This example shows how preloading data can improve query performance. We'll crea
    FROM generate_series('2010-01-01 00:00:00'::timestamptz, '2018-02-01 00:00:00'::timestamptz, '1 minutes'::interval) a(x);
    ```
 
-2. Restart your Postgres instance to clear the cache. On Neon, you can do this by [restarting your compute](/docs/manage/computes#restart-a-compute).
+2. Create a child branch from the current branch, and run the remaining steps on the child branch. A new branch starts with an empty buffer cache. A compute restart doesn't, because Neon restores the cache. For more on branches, see [Branching](/docs/introduction/branching).
 
 3. Prewarm the first sample table:
 
@@ -204,7 +207,7 @@ This example shows how preloading data can improve query performance. We'll crea
    ```sql
    blocks_loaded
    ---------------
-           27805
+           27085
    ```
 
 4. Now, compare the execution plan of the prewarmed table vs. a non-prewarmed table to see the performance improvement.
@@ -217,29 +220,35 @@ This example shows how preloading data can improve query performance. We'll crea
    EXPLAIN ANALYZE SELECT * FROM tbl_transactions_2;
    ```
 
-   The execution time for the prewarmed table should be significantly lower than for the table that has not been prewarmed, as shown here:
+   The execution time for the prewarmed table should be significantly lower than for the table that has not been prewarmed, as shown here. Timings vary with compute size and cache state. These results are from a 1 CU compute on Postgres 18:
 
    ```sql
    EXPLAIN ANALYZE SELECT * FROM tbl_transactions_1;
-                                                         QUERY PLAN
-   -------------------------------------------------------------------------------------------------------------------------------
-   Seq Scan on tbl_transactions_1  (cost=0.00..69608.21 rows=4252321 width=18) (actual time=0.017..228.995 rows=4252321 loops=1)
-   Planning Time: 1.134 ms
-   Execution Time: 344.028 ms
-   (3 rows)
+                                                            QUERY PLAN
+   ----------------------------------------------------------------------------------------------------------------------------
+    Seq Scan on tbl_transactions_1  (cost=0.00..69608.21 rows=4252321 width=18) (actual time=0.041..247.028 rows=4252321.00 loops=1)
+      Buffers: shared hit=15590 read=11495
+    Planning:
+      Buffers: shared hit=22 read=1 dirtied=1
+    Planning Time: 1.143 ms
+    Execution Time: 422.175 ms
+   ```
 
+   ```sql
    EXPLAIN ANALYZE SELECT * FROM tbl_transactions_2;
-                                                           QUERY PLAN
-   ---------------------------------------------------------------------------------------------------------------------------------
-   Seq Scan on tbl_transactions_2  (cost=0.00..69608.21 rows=4252321 width=18) (actual time=2.251..11859.232 rows=4252321 loops=1)
-   Planning Time: 0.216 ms
-   Execution Time: 11994.066 ms
-   (3 rows)
+                                                            QUERY PLAN
+   ----------------------------------------------------------------------------------------------------------------------------
+    Seq Scan on tbl_transactions_2  (cost=0.00..69608.21 rows=4252321 width=18) (actual time=1.230..4482.894 rows=4252321.00 loops=1)
+      Buffers: shared read=27085
+    Planning:
+      Buffers: shared hit=11
+    Planning Time: 0.052 ms
+    Execution Time: 4664.855 ms
    ```
 
 ## Conclusion
 
-Prewarming your table data and indexes can help improve read performance, especially after a database restart or for indexes that are not frequently used but will be involved in upcoming heavy read operations. However, it's important to use this feature cautiously, especially on systems with limited memory, to avoid potential negative impacts on overall performance.
+Prewarming your table data and indexes can help improve read performance, especially for tables and indexes that are not frequently used but will be involved in upcoming heavy read operations. However, it's important to use this feature cautiously, especially on systems with limited memory, to avoid potential negative impacts on overall performance.
 
 ## Resources
 

@@ -13,10 +13,8 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-07-15T00:08:00.682Z'
+updatedOn: '2026-12-14T12:18:14.460Z'
 ---
-
-<FeatureBetaProps feature_name="Managed Better Auth" />
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
 
@@ -28,15 +26,15 @@ For a step-by-step Next.js walkthrough that implements signature verification, c
 
 ## Supported events
 
-| Event                              | Type         | Trigger                                                        | Use case                                                                  |
-| ---------------------------------- | ------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `send.otp`                         | Blocking     | OTP code needs delivery                                        | Custom OTP delivery via SMS or email service                              |
-| `send.magic_link`                  | Blocking     | Magic link needs delivery                                      | Custom link delivery via any channel                                      |
-| `user.before_create`               | Blocking     | User attempts to sign up (before database write)               | Signup validation, allowlists, user data enrichment                       |
-| `user.created`                     | Non-blocking | User created in the database                                   | Sync to CRM, analytics, post-signup workflows                             |
-| `phone_number.verified`            | Non-blocking | User successfully verified a phone number                      | Post-verification workflows for phone OTP sign-in or phone number linking |
-| `organization.invitation.created`  | Non-blocking | An organization invitation is created                          | Custom invitation emails, audit logging, sync with external systems       |
-| `organization.invitation.accepted` | Non-blocking | A user accepts an organization invitation and becomes a member | Provision resources, update permissions, post-acceptance workflows        |
+| Event                              | Type         | Trigger                                                                    | Use case                                                                  |
+| ---------------------------------- | ------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `send.otp`                         | Blocking     | OTP code needs delivery                                                    | Custom OTP delivery via SMS or email service                              |
+| `send.magic_link`                  | Blocking     | Magic link, email verification link, or password reset link needs delivery | Custom link delivery via any channel                                      |
+| `user.before_create`               | Blocking     | User attempts to sign up (before database write)                           | Signup validation, allowlists, user data enrichment                       |
+| `user.created`                     | Non-blocking | User created in the database                                               | Sync to CRM, analytics, post-signup workflows                             |
+| `phone_number.verified`            | Non-blocking | User successfully verified a phone number                                  | Post-verification workflows for phone OTP sign-in or phone number linking |
+| `organization.invitation.created`  | Non-blocking | An organization invitation is created                                      | Custom invitation emails, audit logging, sync with external systems       |
+| `organization.invitation.accepted` | Non-blocking | A user accepts an organization invitation and becomes a member             | Provision resources, update permissions, post-acceptance workflows        |
 
 **Blocking** events pause the auth flow until your server responds (or the timeout expires). **Non-blocking** events are fire-and-forget; failures do not affect the user.
 
@@ -44,7 +42,7 @@ When you subscribe to `send.otp` or `send.magic_link`, Managed Better Auth skips
 
 ## Configure webhooks
 
-Configure webhooks per project and branch using the Neon API. Your webhook URL must use HTTPS protocol. See the API reference for [Get webhook configuration](/docs/reference/api/auth/get-neon-auth-webhook-config) and [Update webhook configuration](/docs/reference/api/auth/update-neon-auth-webhook-config).
+Configure webhooks per project and branch using the Neon Console, CLI, or API. Your webhook URL must use HTTPS protocol. See the API reference for [Get webhook configuration](/docs/reference/api/auth/get-neon-auth-webhook-config) and [Update webhook configuration](/docs/reference/api/auth/update-neon-auth-webhook-config).
 
 ```bash
 PUT /projects/{project_id}/branches/{branch_id}/auth/webhooks
@@ -68,15 +66,34 @@ Managed Better Auth validates `webhook_url` when you configure webhooks to reduc
 - **Hostname required** — Use a domain name (for example `https://your-app.com/webhooks/neon-auth`). Raw IP addresses (for example `https://93.184.216.34/webhook`) are rejected, including public IPs.
 - **No internal targets** — Localhost, private IP addresses, link-local addresses (including cloud metadata endpoints), and encoded IP bypass formats (octal, decimal, hex) are blocked.
 - **No redirects** — Webhook delivery does not follow HTTP `3xx` redirects. Configure the final HTTPS endpoint directly.
-- **DNS pinning during delivery** — Neon Auth validates the hostname's resolved IP addresses and only connects to that validated set. If DNS later resolves the same hostname to a different IP during delivery, the delivery is blocked as a DNS rebinding attempt.
+- **No other Neon-hosted domains:** Hostnames under `neon.tech` and `neon.com` are rejected with `Webhook URL cannot target Neon infrastructure`. The one exception is a [Neon Function](/docs/compute/functions/overview) invocation URL, which has the form `https://br-<branch>-<slug>.compute.c-<N>.<region>.aws.neon.tech/<path>` and is accepted as long as it has no explicit port. See [Use a Neon Function as the receiver](#use-a-neon-function-as-the-receiver).
+- **DNS pinning during delivery** — Managed Better Auth validates the hostname's resolved IP addresses and only connects to that validated set. If DNS later resolves the same hostname to a different IP during delivery, the delivery is blocked as a DNS rebinding attempt.
 
 Digit-prefixed domains such as `1password.com` are allowed. If configuration fails validation, the API returns an error with code `INVALID_WEBHOOK_URL_FORMAT`.
 
 <Admonition type="warning" title="Internal webhook targets are not supported">
-Webhook endpoints that point at private networks, localhost, cloud metadata services, raw IP literals, or endpoints reached only after a redirect are rejected or blocked during delivery. If an existing webhook depended on an internal target, move it behind a public HTTPS hostname before enabling Neon Auth webhooks.
+Webhook endpoints that point at private networks, localhost, cloud metadata services, raw IP literals, or endpoints reached only after a redirect are rejected or blocked during delivery. If an existing webhook depended on an internal target, move it behind a public HTTPS hostname before enabling Managed Better Auth webhooks.
 </Admonition>
 
 ### Set or update configuration
+
+<Tabs labels={["Console", "CLI", "API"]}>
+
+<TabItem>
+
+In the Neon Console, go to **Settings** > **Better Auth** > **Webhooks** to enable webhook delivery, set the **Webhook URL** (an HTTPS endpoint; see [Webhook URL requirements](#webhook-url-requirements)), choose which events to send, and set the per-attempt timeout in seconds (1-10, default 5). Save to apply.
+
+</TabItem>
+
+<TabItem>
+
+```bash shouldWrap
+neon neon-auth config webhook update --enabled --url https://your-app.com/webhooks/neon-auth --enabled-events user.created --timeout 5
+```
+
+</TabItem>
+
+<TabItem>
 
 ```bash
 curl -X PUT "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/auth/webhooks" \
@@ -90,12 +107,38 @@ curl -X PUT "https://console.neon.tech/api/v2/projects/{project_id}/branches/{br
   }'
 ```
 
+</TabItem>
+
+</Tabs>
+
 ### Get current configuration
+
+<Tabs labels={["Console", "CLI", "API"]}>
+
+<TabItem>
+
+View the current webhook configuration under **Settings** > **Better Auth** > **Webhooks** in the Neon Console.
+
+</TabItem>
+
+<TabItem>
+
+```bash
+neon neon-auth config webhook get
+```
+
+</TabItem>
+
+<TabItem>
 
 ```bash
 curl "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/auth/webhooks" \
   -H "Authorization: Bearer $NEON_API_KEY"
 ```
+
+</TabItem>
+
+</Tabs>
 
 Both endpoints return the configuration in the same format:
 
@@ -152,25 +195,45 @@ All events share a common JSON envelope:
   "event_data": {
     "otp_code": "123456",
     "otp_type": "sign-in",
-    "expires_at": "2026-02-23T12:10:00.000Z",
+    "expires_at": "2026-02-23T12:05:00.000Z",
     "ip_address": "192.0.2.1",
     "user_agent": "Mozilla/5.0"
   }
 }
 ```
 
-The `user` object uses a fixed allowlist. Fields are optional and vary by event; fields that are not present are omitted. Available fields: `id`, `name`, `email`, `image`, `role`, `banned`, `email_verified`, `phone_number`, `phone_number_verified`, `created_at`, `updated_at`, `ban_reason`, `ban_expires`, `two_factor_enabled`, `is_anonymous`. Neon Auth drops any user fields outside this allowlist, including new Better Auth or plugin fields that have not been explicitly added to the webhook contract.
+The `user` object uses a fixed allowlist. Fields are optional and vary by event; fields that are not present are omitted. Available fields: `id`, `name`, `email`, `image`, `role`, `banned`, `email_verified`, `phone_number`, `phone_number_verified`, `created_at`, `updated_at`, `ban_reason`, `ban_expires`, `two_factor_enabled`, `is_anonymous`. Managed Better Auth drops any user fields outside this allowlist, including new Better Auth or plugin fields that have not been explicitly added to the webhook contract.
 
 ### `send.otp` event data
 
-| Field                 | Type              | Description                                                 |
-| --------------------- | ----------------- | ----------------------------------------------------------- |
-| `otp_code`            | string            | 6-digit OTP code                                            |
-| `otp_type`            | string            | `"sign-in"`, `"email-verification"`, or `"forget-password"` |
-| `delivery_preference` | string (optional) | `"email"` or `"sms"`                                        |
-| `expires_at`          | ISO datetime      | Expiry time                                                 |
-| `ip_address`          | string            | Requester's IP address                                      |
-| `user_agent`          | string            | Requester's user agent                                      |
+| Field                 | Type               | Description                                                                                                                                                      |
+| --------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `otp_code`            | string             | 6-digit OTP code                                                                                                                                                 |
+| `otp_type`            | string             | `"sign-in"`, `"email-verification"`, `"forget-password"`, or `"phone-number"` (SMS codes from the [Phone Number plugin](/docs/auth/guides/plugins/phone-number)) |
+| `delivery_preference` | string (optional)  | `"email"` or `"sms"`                                                                                                                                             |
+| `user_exists`         | boolean (optional) | Whether an account exists for the recipient. Omitted for SMS OTPs (`delivery_preference: "sms"`) and when the lookup fails.                                      |
+| `expires_at`          | ISO datetime       | Expiry time                                                                                                                                                      |
+| `ip_address`          | string             | Requester's IP address                                                                                                                                           |
+| `user_agent`          | string             | Requester's user agent                                                                                                                                           |
+
+`send.otp` fires for first-time sign-ins too. Email OTP sign-in creates the account when the code is verified, so when a new user requests a code there is no account yet: `user` contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing account, `user` carries the full allowlisted user and `user_exists` is `true`. Don't rely on `user.id` or `user.name` for `sign-in` codes.
+
+```json
+{
+  "event_type": "send.otp",
+  "user": { "email": "new.user@example.com" },
+  "event_data": {
+    "otp_code": "123456",
+    "otp_type": "sign-in",
+    "user_exists": false,
+    "expires_at": "2026-02-23T12:05:00.000Z",
+    "ip_address": "192.0.2.1",
+    "user_agent": "Mozilla/5.0"
+  }
+}
+```
+
+If sign-up is disabled in your project's email and password settings, a `sign-in` code request for an email with no account returns the same `200` as a request for an existing account, but no email is sent and no webhook fires. Verifying any code for that email then fails with `INVALID_OTP`. The identical response keeps the request from revealing which emails have accounts.
 
 When `delivery_preference` is `"sms"`, the event is fired by the [Phone Number plugin](/docs/auth/guides/plugins/phone-number). Your handler is responsible for delivering the OTP through your SMS provider. Because Managed Better Auth does not deliver SMS, a subscribed `send.otp` webhook is a hard requirement for the Phone Number plugin.
 
@@ -191,13 +254,13 @@ The `"sign-in"` link type is sent when a user signs in via the [Magic Link plugi
 
 These events fire only when a new user record is created in the database. They do not fire on subsequent sign-ins, including returning OAuth users.
 
-| Field           | Type   | Description                                           |
-| --------------- | ------ | ----------------------------------------------------- |
-| `auth_provider` | string | `"credential"`, `"google"`, `"github"`, or `"vercel"` |
-| `ip_address`    | string | Requester's IP address                                |
-| `user_agent`    | string | Requester's user agent                                |
+| Field           | Type   | Description                                                                                  |
+| --------------- | ------ | -------------------------------------------------------------------------------------------- |
+| `auth_provider` | string | `"credential"`, `"google"`, `"github"`, `"vercel"`, `"microsoft"`, `"apple"`, or `"discord"` |
+| `ip_address`    | string | Requester's IP address                                                                       |
+| `user_agent`    | string | Requester's user agent                                                                       |
 
-If sign-up metadata is present and passes validation, it is included as `event_data.signup_metadata`. To limit payload size and prevent oversized egress, Neon Auth only includes `signup_metadata` when it is a plain object, serializes to at most 10 KiB of UTF-8 JSON, and is nested no more than 5 levels deep. Oversized, too-deep, array, or primitive metadata is dropped from the webhook payload.
+If sign-up metadata is present and passes validation, it is included as `event_data.signup_metadata`. To limit payload size and prevent oversized egress, Managed Better Auth only includes `signup_metadata` when it is a plain object, serializes to at most 10 KiB of UTF-8 JSON, and is nested no more than 5 levels deep. Oversized, too-deep, array, or primitive metadata is dropped from the webhook payload.
 
 ### `phone_number.verified` event data
 
@@ -248,37 +311,39 @@ Managed Better Auth uses asymmetric EdDSA (Ed25519) signatures with detached JWS
 
 ### Request headers
 
-Each webhook request includes the following headers:
+Read these headers on each webhook request:
 
-| Header                    | Description                                    |
-| ------------------------- | ---------------------------------------------- |
-| `X-Neon-Signature`        | Detached JWS signature (`header..signature`)   |
-| `X-Neon-Signature-Kid`    | Key ID for looking up the public key from JWKS |
-| `X-Neon-Timestamp`        | Unix timestamp in milliseconds                 |
-| `X-Neon-Event-Type`       | Event type (for example, `user.created`)       |
-| `X-Neon-Event-Id`         | Unique event UUID                              |
-| `X-Neon-Delivery-Attempt` | Attempt number: 1, 2, or 3                     |
+| Header                              | Description                                    | Deprecated equivalent     |
+| ----------------------------------- | ---------------------------------------------- | ------------------------- |
+| `Neon-Better-Auth-Signature`        | Detached JWS signature (`header..signature`)   | `X-Neon-Signature`        |
+| `Neon-Better-Auth-Signature-Kid`    | Key ID for looking up the public key from JWKS | `X-Neon-Signature-Kid`    |
+| `Neon-Better-Auth-Timestamp`        | Unix timestamp in milliseconds                 | `X-Neon-Timestamp`        |
+| `Neon-Better-Auth-Event-Type`       | Event type (for example, `user.created`)       | `X-Neon-Event-Type`       |
+| `Neon-Better-Auth-Event-Id`         | Unique event UUID                              | `X-Neon-Event-Id`         |
+| `Neon-Better-Auth-Delivery-Attempt` | Attempt number: 1, 2, or 3                     | `X-Neon-Delivery-Attempt` |
+
+Managed Better Auth still sends the `X-Neon-*` headers with identical values, but they are deprecated. Some proxies strip `X-Neon-*` request headers, and Neon Functions is one of them, so a function never sees the `X-Neon-*` set. Read all six headers from one set. Never combine a signature from one set with a key ID or timestamp from the other.
 
 Example incoming webhook request:
 
 ```http
 POST /webhooks/neon-auth HTTP/1.1
 Content-Type: application/json
-X-Neon-Signature: eyJhbGciOiJFZERTQSIsInR5cCI6IkpXUyIsImtpZCI6IjAxZGVjNTJiIn0..MEUCIQDZ8Qs
-X-Neon-Signature-Kid: 01dec52b-4666-40f7-87ed-6423552eecaf
-X-Neon-Timestamp: 1740312000000
-X-Neon-Event-Type: send.otp
-X-Neon-Event-Id: 550e8400-e29b-41d4-a716-446655440000
-X-Neon-Delivery-Attempt: 1
+Neon-Better-Auth-Signature: eyJhbGciOiJFZERTQSIsInR5cCI6IkpXUyIsImtpZCI6IjAxZGVjNTJiIn0..MEUCIQDZ8Qs
+Neon-Better-Auth-Signature-Kid: 01dec52b-4666-40f7-87ed-6423552eecaf
+Neon-Better-Auth-Timestamp: 1740312000000
+Neon-Better-Auth-Event-Type: send.otp
+Neon-Better-Auth-Event-Id: 550e8400-e29b-41d4-a716-446655440000
+Neon-Better-Auth-Delivery-Attempt: 1
 
 {"event_id":"550e8400-e29b-41d4-a716-446655440000","event_type":"send.otp",...}
 ```
 
 ### Verification steps
 
-1. Fetch your JWKS from `<NEON_AUTH_URL>/.well-known/jwks.json`. Find the key where `kid` matches the `X-Neon-Signature-Kid` header.
-2. Parse the detached JWS from `X-Neon-Signature`. The format is `header..signature` (empty middle section).
-3. Reconstruct the signing input using standard JWS with double base64url encoding:
+1. Fetch your JWKS from `<NEON_AUTH_BASE_URL>/.well-known/jwks.json`, where `<NEON_AUTH_BASE_URL>` is your Managed Better Auth base URL. Find the key where `kid` matches the `Neon-Better-Auth-Signature-Kid` header.
+2. Parse the detached JWS from `Neon-Better-Auth-Signature`. The format is `header..signature` (empty middle section).
+3. Reconstruct the signing input using standard JWS with double base64url encoding, where `timestamp` is the `Neon-Better-Auth-Timestamp` value:
    - `payloadB64 = base64url(rawRequestBody)`
    - `signaturePayload = timestamp + "." + payloadB64`
    - `signaturePayloadB64 = base64url(signaturePayload)`
@@ -289,22 +354,25 @@ The double base64url encoding occurs because the timestamp is bound into the JWS
 
 ### Idempotency and additional checks
 
-Retries send the same `X-Neon-Event-Id`. Your endpoint should track this value and return the same response for duplicate deliveries. This is especially important for `user.before_create`, where a lost response triggers a retry with the same event.
+Retries send the same `Neon-Better-Auth-Event-Id`. Your endpoint should track this value and return the same response for duplicate deliveries. This is especially important for `user.before_create`, where a lost response triggers a retry with the same event.
 
-Consider rejecting requests where `X-Neon-Timestamp` is more than 5 minutes old to prevent replay attacks.
+Consider rejecting requests where `Neon-Better-Auth-Timestamp` is more than 5 minutes old to prevent replay attacks.
 
 ### Node.js example
 
-```javascript
+The helper reads your Managed Better Auth base URL from `NEON_AUTH_BASE_URL`. A [Neon Function](#use-a-neon-function-as-the-receiver) gets this variable injected. On any other host, set it yourself to the same value `neon env pull` writes for your branch.
+
+```javascript filename="verify-webhook.js"
 import crypto from 'node:crypto';
 
-async function verifyWebhook(rawBody, headers) {
-  const signature = headers['x-neon-signature'];
-  const kid = headers['x-neon-signature-kid'];
-  const timestamp = headers['x-neon-timestamp'];
+export async function verifyWebhook(rawBody, headers) {
+  const signature = headers['neon-better-auth-signature'];
+  const kid = headers['neon-better-auth-signature-kid'];
+  const timestamp = headers['neon-better-auth-timestamp'];
+  if (!signature || !kid || !timestamp) throw new Error('Missing Neon-Better-Auth-* headers');
 
   // 1. Fetch JWKS and find the matching key
-  const res = await fetch(`${process.env.NEON_AUTH_URL}/.well-known/jwks.json`);
+  const res = await fetch(`${process.env.NEON_AUTH_BASE_URL}/.well-known/jwks.json`);
   const jwks = await res.json();
   const jwk = jwks.keys.find((k) => k.kid === kid);
   if (!jwk) throw new Error(`Key ${kid} not found in JWKS`);
@@ -363,6 +431,45 @@ export async function POST(request) {
 In production, cache the JWKS response and refresh it when you encounter an unknown key ID. Rate-limit refresh attempts to avoid excessive requests to the JWKS endpoint.
 </Admonition>
 
+### Use a Neon Function as the receiver
+
+A [Neon Function](/docs/compute/functions/overview) on the same branch can receive webhooks. Configure the function's invocation URL (`https://br-<branch>-<slug>.compute.c-<N>.<region>.aws.neon.tech/<path>`, shown by `neon functions get <slug>`) as the webhook URL. It is the only Neon-hosted URL the [URL rules](#webhook-url-requirements) accept.
+
+Neon strips `X-Neon-*` request headers before they reach a function, so the function sees only the `Neon-Better-Auth-*` set. When Managed Better Auth is enabled on the branch, the function also gets `NEON_AUTH_BASE_URL` injected at runtime (see [Functions environment variables](/docs/compute/functions/environment-variables)), which is the variable `verifyWebhook` reads for the JWKS fetch. Nothing else needs configuring.
+
+Save the [Node.js example](#nodejs-example) as `functions/verify-webhook.js` next to the handler. `neon functions deploy` bundles the import with esbuild.
+
+```ts filename="functions/neon-auth-webhook.ts"
+import { verifyWebhook } from './verify-webhook';
+
+const handler = {
+  async fetch(request: Request) {
+    const rawBody = await request.text();
+    let event;
+    try {
+      event = await verifyWebhook(rawBody, Object.fromEntries(request.headers));
+    } catch {
+      return new Response('Invalid signature', { status: 401 });
+    }
+
+    if (event.event_type === 'send.otp') {
+      // send event.event_data.otp_code to event.user.email through your email provider
+    }
+
+    return new Response(null, { status: 200 });
+  },
+};
+
+export default handler;
+```
+
+`Object.fromEntries(request.headers)` yields lowercase header names, which is what `verifyWebhook` looks up. `request.text()` returns the raw body bytes the signature was computed over, so don't parse the body before verifying.
+
+```bash shouldWrap
+neon functions deploy authhook --src functions/neon-auth-webhook.ts
+neon neon-auth config webhook update --enabled --url "$(neon functions get authhook -o json | jq -r .invocation_url)" --enabled-events send.otp
+```
+
 ## Expected responses
 
 Webhook responses must not exceed 10KB.
@@ -371,7 +478,15 @@ Webhook responses must not exceed 10KB.
 
 Return any 2xx status code. The response body is ignored.
 
-If all 3 delivery attempts fail or the 15-second global timeout expires, the auth flow fails and the user sees an error.
+If all 3 delivery attempts fail or the 15-second global timeout expires, the code or link isn't delivered. What the user's request returns depends on the flow:
+
+| Flow                    | Request returns                           |
+| ----------------------- | ----------------------------------------- |
+| Magic link sign-in      | `502` with code `WEBHOOK_DELIVERY_FAILED` |
+| Email code (`send.otp`) | `200`                                     |
+| Password reset link     | `200`                                     |
+
+For email codes and password reset links, the request reports success even though nothing was sent. This is deliberate: a failure response would reveal which emails have accounts. Log and monitor deliveries on your receiver, since the caller gets no signal.
 
 ### `user.before_create`
 
@@ -403,6 +518,13 @@ Return a 2xx status code with a JSON body.
 
 If the webhook fails or returns an invalid response, signup is rejected. This fail-closed behavior prevents bypassing your validation logic.
 
+The status code and `code` of a rejected email and password sign-up (`POST /sign-up/email`) tell you where it stopped:
+
+| Cause                                                                                                                                                                                                                                                                                          | Response                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Email and password authentication is off (`enabled: false`) or sign-up is disabled (`disable_sign_up: true`) in the [email and password configuration](/docs/reference/api/auth/update-neon-auth-email-and-password-config). Email sign-up needs `enabled: true` and `disable_sign_up: false`. | `400` with code `EMAIL_PASSWORD_SIGN_UP_DISABLED`; the webhook isn't called |
+| The webhook failed or returned an invalid response                                                                                                                                                                                                                                             | `502` with code `WEBHOOK_DELIVERY_FAILED`                                   |
+
 <Admonition type="important">
 If your webhook endpoint is unreachable, all signups fail. Monitor your endpoint availability and keep response times well under the configured timeout to leave room for network latency and retries.
 </Admonition>
@@ -412,6 +534,34 @@ If your webhook endpoint is unreachable, all signups fail. Monitor your endpoint
 Return any 2xx status code. The response body is ignored.
 
 This event is non-blocking. Failures are logged but do not affect the user creation. Return 200 immediately and process the event asynchronously (for example, via a job queue). This prevents timeouts under load.
+
+## Sync users to your own tables
+
+To keep a `public.profiles` table in step with Managed Better Auth users, subscribe to `user.created` and insert a row when the event arrives. Managed Better Auth manages the `neon_auth` schema, so you can read and reference its tables but not add triggers to them or alter them.
+
+```javascript
+// app/webhooks/neon-auth/route.js
+import { sql } from '@/lib/db';
+
+export async function POST(request) {
+  const rawBody = await request.text();
+  const event = await verifyWebhook(rawBody, Object.fromEntries(request.headers));
+
+  if (event.event_type === 'user.created') {
+    await sql`
+      INSERT INTO public.profiles (id, display_name)
+      VALUES (${event.user.id}, ${event.user.name})
+      ON CONFLICT (id) DO NOTHING
+    `;
+  }
+
+  return new Response(null, { status: 200 });
+}
+```
+
+`verifyWebhook` is the function from the [Node.js example](#nodejs-example). The `ON CONFLICT` clause makes retries and duplicate deliveries safe.
+
+`user.created` is non-blocking, so the profile row can appear shortly after sign-up rather than in the same request. If your app needs the row immediately, insert it from the application right after sign-up instead. Webhooks have no update or delete events today, so changes to a user after creation don't reach your table. Deletes can cascade if `profiles.id` references `neon_auth.user ON DELETE CASCADE`.
 
 ## Retry behavior
 

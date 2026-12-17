@@ -22,20 +22,14 @@ cover:
   alt: 'Neon’s Instant Branches: Schema-Only or With Data, the Choice Is Yours'
 isFeatured: true
 seo:
-  title: >-
-    Neon’s Instant Branches: Schema-Only or With Data, the Choice Is Yours -
-    Neon
-  description: >-
-    Instant schema-only branches just landed at Neon, but there's more to the
-    story.
+  title: 'Neon''s Instant Branches: Schema-Only or With Data'
+  description: 'Neon adds instant schema-only branches that copy table structure without production data, so teams with strict PII policies can seed synthetic data.'
   keywords: []
   noindex: false
   ogTitle: >-
     Neon’s Instant Branches: Schema-Only or With Data, the Choice Is Yours -
     Neon
-  ogDescription: >-
-    Instant schema-only branches just landed at Neon, but there's more to the
-    story.
+  ogDescription: 'Neon adds instant schema-only branches that copy table structure without production data, so teams with strict PII policies can seed synthetic data.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/instant-branches-schema-only-or-with-data-the-choice-is-yours/social.jpg
 ---
@@ -54,7 +48,7 @@ The positive impact of branches on our customers’ workflows has been extraordi
 
 A database branch is similar to a code branch—a replica or copy of the main production database branch. However, unlike a code branch, [database branches](https://neon.com/docs/introduction/branching) can be created in two different ways: schema-only, which includes only the structure that defines the tables and their data types, and data+schema, which consists of the structure and all the data stored in the database; a complete copy.
 
-Initially, we only supported full branching, but today we’re introducing schema-only branches. Both types can now be created **instantly** through the Neon console or via our [API](https://neon.com/docs/reference/api-reference). Please note that the API is subject to change during the early development stages as we continue to refine and improve the functionality.
+Initially, we only supported full branching, but today we’re introducing schema-only branches. Both types can now be created **instantly** through the Neon console or via our [API](https://neon.com/docs/reference/api). Please note that the API is subject to change during the early development stages as we continue to refine and improve the functionality.
 
 ## A closer look at schema-only branches
 
@@ -88,10 +82,10 @@ Nonetheless, the concerns are valid, and we’ve been working hard to find a new
 Here’s a sneak peek at what we’ve been working on: branches with anonymized data. Can your database do that?
 
 <figure>
-<a href="https://discord.gg/92vNTzKDGp">
+<a href="https://neon.com/discord">
 <img src="https://cdn.neonapi.io/public/images/pages/blog/instant-branches-schema-only-or-with-data-the-choice-is-yours/wip-anonymize-data-image-4-1024x576-be34a373.png" alt="Mockup of Anonymize data feature" />
 </a>
-<figcaption><em>Only a mockup. <a href="https://discord.gg/92vNTzKDGp">Reach out on Discord</a> if you want to give feedback while we develop this feature.</em></figcaption>
+<figcaption><em>Only a mockup. <a href="https://neon.com/discord">Reach out on Discord</a> if you want to give feedback while we develop this feature.</em></figcaption>
 </figure>
 
 With the upcoming addition of [data anonymiziation](https://neon.com/docs/introduction/roadmap#what-were-working-on-now), Neon is set to transform database workflows—by making them as seamless, intuitive, and effective as other modern development tools.

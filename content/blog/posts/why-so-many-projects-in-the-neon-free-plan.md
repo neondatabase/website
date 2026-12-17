@@ -33,7 +33,11 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-so-many-projects-in-the-neon-free-plan/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/why-so-many-projects-in-the-neon-free-plan/neon-free-plan-1024x538-5a61aafc.jpg)
+![Neon cover with a dissolving file folder and the title Why so many projects in Neon Free Plan?](https://cdn.neonapi.io/public/images/pages/blog/why-so-many-projects-in-the-neon-free-plan/neon-free-plan-1024x538-5a61aafc.jpg)
+
+<Admonition type="important" title="Current Free plan limits">
+As of December 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month, 1 GB of storage (up to 20 GB across all projects), and 5 GB of egress. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
+</Admonition>
 
 Over the past few weeks, you might’ve noticed something in our [changelog](https://neon.com/docs/changelog): we’ve been steadily increasing the number of projects included in Neon’s Free Plan.
 
@@ -79,4 +83,4 @@ Put simply, the Neon platform is very good at running millions of projects with 
 
 We believe you should never run out of projects on the Free plan. If you want to spin up five ideas in a week, great. If you want to prototype something at midnight on a Saturday, go for it. If you want to use Neon as your dev environment, fantastic. We want to make Neon the place you go to every time you need Postgres, no matter what for.
 
-If you’re patiently hoping for expansions in other limits or in the paid plans, yes, those are coming too. In the meantime, we’d love to hear your suggestions – tell us on [Discord](https://discord.gg/92vNTzKDGp) or X.
+If you’re patiently hoping for expansions in other limits or in the paid plans, yes, those are coming too. In the meantime, we’d love to hear your suggestions – tell us on [Discord](https://neon.com/discord) or X.

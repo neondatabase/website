@@ -11,7 +11,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/security/security
   - /docs/security
-updatedOn: '2026-06-23T22:05:54.707Z'
+updatedOn: '2026-12-17T02:13:20.628Z'
 ---
 
 At Neon, security is our highest priority. We are committed to implementing best practices and earning the trust of our users. A key aspect of earning this trust is by ensuring that every touchpoint in our system, from connections, to data storage, to our internal processes, adheres to the highest security standards.
@@ -24,6 +24,8 @@ Neon supports a variety of protections related to database connections:
 
   Neon supports the `verify-full` SSL mode for client connections, which is the strictest SSL mode provided by PostgreSQL. When set to `verify-full`, a PostgreSQL client verifies that the server's certificate is issued by a trusted certificate authority (CA), and that the server host name matches the name stored in the certificate. This helps prevent man-in-the-middle attacks. For information about configuring `verify-full` SSL mode for your connections, see [Connect securely](/docs/connect/connect-securely).
 
+  Neon supports TLS 1.3 with hybrid post-quantum key exchange (`X25519MLKEM768`) on every endpoint, with no configuration needed. See [Post-quantum key exchange](/docs/connect/connect-securely#post-quantum-key-exchange).
+
 - **Secure password enforcement**: Neon requires a 60-bit entropy password for all Postgres roles. This degree of entropy ensures that passwords have a high level of randomness. Assuming a perfect distribution of choices for every bit of entropy, a password with 60 bits of entropy has 2^60 (or about 1.15 quintillion) possible combinations, which makes it computationally infeasible for attackers to guess the password through brute-force methods. For Postgres roles created via the Neon Console, API, and CLI, passwords are generated with 60-bit entropy. For Postgres roles created via SQL, user-defined passwords are validated at creation time to ensure 60-bit entropy.
 
 - **The Neon Proxy**: Neon places a proxy in front of your database, which helps safeguard it from unauthorized login attempts. For example, in Postgres, each login attempt spawns a new process, which can pose a security risk. The [Neon Proxy](/docs/reference/glossary#neon-proxy) mitigates this by monitoring connection attempts and preventing misuse. The Neon Proxy also allows us to authenticate connections before they ever reach your Postgres database.
@@ -34,7 +36,7 @@ Neon supports a variety of protections related to database connections:
 
 ## IP allowlist support
 
-Neon's [IP Allow](/docs/introduction/ip-allow) feature ensures that only trusted IP addresses can connect to the project where your database resides, preventing unauthorized access and helping maintain overall data security. You can limit access to individual IP addresses, IP ranges, or IP addresses and ranges defined with [CIDR notation](/docs/reference/glossary#cidr-notation). To learn more, see [Configure IP Allow](/docs/manage/projects#configure-ip-allow).
+Neon's [IP Allow](/docs/introduction/ip-allow) feature ensures that only trusted IP addresses can connect to the project where your database resides, preventing unauthorized access and helping maintain overall data security. You can limit access to individual IP addresses, IP ranges, or IP addresses and ranges defined with [CIDR notation](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing). To learn more, see [Configure IP Allow](/docs/manage/projects#configure-ip-allow).
 
 ## Protected branches
 
@@ -96,17 +98,17 @@ All systems are hosted on AWS and Azure, where we have implemented specific secu
 
 - **PII Backup, Retention, and Deletion Policies with S3 Versioning**
 
-  Customer data backups are stored in cloud object storage, such as Amazon S3 and Azure Blob Storage, with versioning enabled, allowing recovery from accidental deletions or modifications. Data is encrypted using server-side encryption (SSE) and is retained for 30 days. Data deletion is followed to ensure compliance with SOC2, ISO, GDPR and CCPA requirements, including data subject requests.
+  Customer data backups are stored in cloud object storage, such as Amazon S3 and Azure Blob Storage, with versioning enabled, allowing recovery from accidental deletions or modifications. Data is encrypted using server-side encryption (SSE) and is retained for 30 days. This 30-day retention covers previous versions of Neon's storage files, which Neon keeps for its own recovery. It isn't a restore window you can use. How far back you can restore a branch depends on your project's [history window](/docs/postgres/backup-restore/history-window). Data deletion is followed to ensure compliance with SOC2, ISO, GDPR and CCPA requirements, including data subject requests.
 
 - **Vulnerability Management with Orca and Oligo**
 
   Our vulnerability management program, integrated with Orca and Oligo, continuously scans all AWS and Azure environments for security issues, including misconfigurations, unpatched software, and exposed credentials. We use tagging to classify certain data types, enabling focused monitoring and scanning based on the sensitivity of the data. Automated alerts allow us to address vulnerabilities before they pose a risk to PII or other sensitive information. The vulnerabilities are remediated according to the defined SLAs to reduce the risk.
 
-- **Annual Audits and Continuous Penetration Testing**
+- **Annual Audits and Penetration Testing**
 
-  We undergo annual audits for SOC2 and ISO by two independent firms to verify the integrity and security of our systems. In addition, bi-annual penetration tests with Hackerone are performed, with results feeding into our vulnerability management program. The vulnerabilities are remediated according to the defined SLAs to reduce the risk.
+  Neon undergoes annual SOC 2 audits by an independent firm to verify the integrity and security of our systems, and Neon is covered by Databricks' ISO 27001 and ISO 27701 certifications. Databricks engages an independent third-party firm to penetration test the Neon web application and API, with results feeding into our vulnerability management program. The vulnerabilities are remediated according to the defined SLAs to reduce the risk.
 
-To learn more about how we protect your data and uphold the highest standards of security and privacy, please visit our [Trust Center](https://trust.neon.com/).
+To learn more about how we protect your data and uphold the highest standards of security and privacy, visit our [Trust Center](https://trust.neon.com/), where paid customers can request the SOC 2 report and the latest penetration test report. ISO certificates are in the due diligence package on the [Databricks Security & Trust Center](https://www.databricks.com/trust/compliance).
 
 ## GitHub secret scanning
 
@@ -120,25 +122,27 @@ To avoid leaking secrets, follow these security best practices:
 - Store sensitive information in secret management tools like AWS Secrets Manager or HashiCorp Vault.
 - Regularly rotate database credentials and API keys.
 
-If you have questions about this integration or need help securing your credentials, contact us at `security@neon.tech`.
+If you have questions about this integration or need help securing your credentials, reach out on our [Discord server](/discord) or [submit a support ticket](/docs/introduction/support).
 
 ## Rotate credentials
 
-Rotate your database credentials regularly, and immediately if one is exposed. A Neon connection string is built from a role and its password, so you rotate it by resetting the role's password. See [Reset a password](/docs/manage/roles#reset-a-password) for the Console, API, and SQL methods.
+Rotate your database credentials regularly, and immediately if one is exposed. A Neon connection string is built from a role and its password, so you rotate it by resetting the role's password. See [Reset a password](/docs/manage/roles#reset-a-password) for the Console, CLI, API, and SQL methods.
 
-After you reset a password, the old one stops working on the next connection. Copy the new connection string from the **Connect** modal on the Project Dashboard and roll it out everywhere it is stored, including deployment platform environment variables, CI/CD secrets, secret managers, and local `.env` files, before clients reconnect.
+After you reset a password, the old one stops working on the next connection. Existing sessions, including already-authenticated pooled connections through PgBouncer, remain open until they disconnect or the compute restarts or suspends. To disconnect existing direct and pooled connections immediately and require every client to reconnect with the new password, [restart the compute](/docs/manage/computes#restart-a-compute).
+
+Copy the new connection string from the **Connect** modal (**Connect** in the Console nav) and roll it out everywhere it is stored, including deployment platform environment variables, CI/CD secrets, secret managers, and local `.env` files, before clients reconnect.
 
 ### Rotate after a leak or breach
 
 If a credential is exposed, for example through a leaked `.env` file, a compromised deployment target, or a stolen device, rotate every affected credential rather than just one:
 
-1. Reset the password for every role that can log in, starting with the default role (often `neondb_owner`). Roles are branch-scoped, so reset the role on every branch where it can log in.
+1. Reset the password for every role that can log in, starting with the default role (often `neondb_owner`), then [restart the compute](/docs/manage/computes#restart-a-compute) to drop existing direct and pooled sessions. Roles are branch-scoped, so reset the role on every branch where it can log in.
 2. Roll the new connection strings out to every secret store, then watch your application logs for `password authentication failed` errors, which flag a location you missed.
 3. Revoke any exposed Neon API keys and create new ones. See [Manage API keys](/docs/manage/api-keys).
 4. Tighten your [IP allowlist](#ip-allowlist-support) to limit which addresses can connect.
 5. Audit your roles and remove any you do not recognize.
 
-Neon has no single command to rotate everything at once. To rotate many roles, list every project, branch, and role, then loop the [reset-password API](/docs/manage/roles#reset-a-password-with-the-api).
+Neon has no single command to rotate everything at once. To rotate many roles, list every project, branch, and role, then loop the [reset-password API](/docs/manage/roles#reset-a-password).
 
 ### Rotate without downtime
 
@@ -160,4 +164,4 @@ Neon also has a [public bug bounty program with HackerOne](/docs/security/securi
 
 ## Questions about our security measures?
 
-If you have any questions about our security protocols or would like a deeper dive into any aspect, our team is here to help. You can reach us at [security@neon.tech](mailto:security@neon.tech).
+If you have any questions about our security protocols or would like a deeper dive into any aspect, our team is here to help. Explore our documentation in the [Neon Trust Center](https://trust.neon.com/), or [submit a support ticket](/docs/introduction/support).

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/big-dx-improvements-for-neon-users-on-vercel/cover.jpg
-  alt: null
+  alt: 'Metal Neon and Vercel logo tiles side by side on a blue and black background'
 isFeatured: true
 seo:
   title: Big DX Improvements for Neon Users on Vercel - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/big-dx-improvements-for-neon-users-on-vercel/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/big-dx-improvements-for-neon-users-on-vercel/neon-vercel-1-1024x576-46519dcb.jpg)
+![Metal tiles with the Neon and Vercel logos on a blue background, representing the Neon integration on Vercel](https://cdn.neonapi.io/public/images/pages/blog/big-dx-improvements-for-neon-users-on-vercel/neon-vercel-1-1024x576-46519dcb.jpg)
 
 Good news for [Neon users on Vercel.](https://vercel.com/marketplace/neon) We’ve shipped a few highly requested updates to the integration, plus a round of behind-the-scenes reliability and observability upgrades.
 

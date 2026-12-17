@@ -3,20 +3,20 @@ title: Neon CLI quickstart
 subtitle: Get set up with the Neon CLI in just a few steps
 summary: >-
   The Neon CLI quickstart installs neon on macOS, Windows, or Linux via
-  Homebrew, npm, or bun, then authenticates using browser-based `neon auth` or
+  Homebrew, npm, or bun, then authenticates using browser-based `neon login` or
   a personal API key. Use this page when setting up terminal access to Neon for
   the first time, before working through the full CLI reference. It also covers
-  the `.neon` context file (`neon set-context`) to avoid repeating
+  the `.neon` context file (`neon link`) to avoid repeating
   `--project-id` and `--org-id` flags, shell tab completion, and first commands
   like `neon projects list`, `neon branches create`, and
   `neon connection-string`.
 enableTableOfContents: true
-updatedOn: '2026-07-01T13:41:48.668Z'
+updatedOn: '2026-12-15T21:27:47.531Z'
 redirectFrom:
   - /docs/reference/cli-quickstart
 ---
 
-The Neon CLI lets you manage Neon directly from the terminal. This guide helps you set up and start using it. The CLI is invoked as `neon`; `neonctl` is an alias for `neon`, so commands work with either name.
+The Neon CLI lets you manage Neon directly from the terminal. This guide helps you set up and start using it. The CLI is invoked as `neon`. The separate `neonctl` package also provides a `neonctl` command, so existing scripts that use that name keep working. See [Install the Neon CLI](/docs/cli/install) for how to switch to it.
 
 <Steps>
 
@@ -99,7 +99,7 @@ Authenticate with your Neon account using one of these methods:
 Run the command below to authenticate through your browser:
 
 ```bash
-neon auth
+neon login
 ```
 
 This opens a browser window where you can authorize the CLI to access your Neon account.
@@ -118,41 +118,35 @@ To avoid entering your API key with each command, set it as an environment varia
 export NEON_API_KEY=<your-api-key>
 ```
 
-For more about authenticating, see [Neon CLI commands: auth](/docs/cli/auth).
+For more about authenticating, see [Neon CLI commands: login](/docs/cli/login).
 
 ## Link your project
 
-The easiest way to set up CLI context is with [`neon link`](/docs/cli/link). It guides you through organization and project selection and writes a `.neon` context file in your project directory. Requires **neon 2.22.2** or later.
+The easiest way to set up CLI context is with [`neon link`](/docs/cli/link). It guides you through organization and project selection and writes a `.neon` context file in your project directory.
 
 ```bash
 neon link
 ```
 
-You can also link non-interactively for scripts and CI:
+You can also link non-interactively for scripts and CI. `link` writes a complete context, so pin a branch with `--branch` (or pass `-y` to pin the project's default branch):
 
 ```bash
-neon link --org-id <your-org-id> --project-id <your-project-id>
+neon link --org-id <your-org-id> --project-id <your-project-id> --branch main
 ```
 
 <Admonition type="tip">
-If you run a CLI command without an organization context, the CLI prompts you to select an organization and offers to save it as your default, creating a `.neon` context file automatically.
+If `neon projects list` or `neon projects create` needs an organization you haven't set, the CLI prompts you to select one and offers to save it as your default in a `.neon` context file. It doesn't prompt in CI. Most other commands don't prompt. If you belong to more than one organization, they stop with a `Multiple organizations found` error. Pass `--project-id` or `--org-id`, or run `neon link` first, which asks for the organization and saves it.
 </Admonition>
 
 <Admonition type="tip">
 Once linked, you can run CLI commands from any subdirectory of your project; the CLI walks up parent folders to find the `.neon` file. The file is also automatically added to `.gitignore` so it's not committed by accident.
 </Admonition>
 
-Alternatively, set context manually with [`neon set-context`](/docs/cli/set-context):
-
-```bash
-neon set-context --org-id <your-org-id> --project-id <your-project-id>
-```
-
 <Admonition type="info">
 You can find your organization ID in the Neon Console by selecting your organization and navigating to **Settings**. You can find your Neon project ID by opening your project in the Neon Console and navigating to **Settings** > **General**.
 </Admonition>
 
-The `set-context` command creates a `.neon` file in your current directory with your project context.
+Either form of `neon link` creates a `.neon` file in your current directory with your project context.
 
 ```bash
 cat .neon
@@ -161,23 +155,14 @@ cat .neon
 ```json
 {
   "projectId": "broad-surf-52155946",
-  "orgId": "org-solid-base-83603457"
+  "orgId": "org-solid-base-83603457",
+  "branch": "main"
 }
 ```
 
-You can also create named context files for different organization and project contexts:
-
-```bash
-neon set-context --org-id <your-org-id> --project-id <your-project-id> --context-file dev_project
-```
-
-To switch contexts, add the `--context-file` option to any command:
-
-```bash
-neon branches list --context-file Documents/dev_project
-```
-
-For more about the `set-context` command, see [Neon CLI commands: set-context](/docs/cli/set-context).
+<Admonition type="note" title="Deprecated">
+Earlier versions of the CLI used [`neon set-context`](/docs/cli/set-context) to write the `.neon` file directly. That command is deprecated in favor of `neon link`, prints a deprecation warning when you run it, and may be removed in a future release. Use `neon link` for new workflows.
+</Admonition>
 
 ## Enable shell completion
 

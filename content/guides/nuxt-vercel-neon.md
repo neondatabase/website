@@ -1,24 +1,24 @@
 ---
-title: 'Building a Nuxt.js app with a Vercel and Neon branching workflow'
-subtitle: 'Automate database branching for every preview deployment using the native Neon Vercel Integration'
+title: 'Building a Nuxt app with a Vercel and Neon branching workflow'
+subtitle: 'Automate database branching for every preview deployment with the Vercel-Managed Neon integration'
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-07-14T00:00:00.000Z'
-updatedOn: '2026-08-07T16:05:20.768Z'
+updatedOn: '2026-11-25T02:50:12.255Z'
 ---
 
-[Nuxt.js](https://nuxt.com) is an open-source, progressive framework built on [Vue.js](https://vuejs.org/) that simplifies web development. It enhances Vue with versatile rendering options, including default [universal rendering (SSR)](https://nuxt.com/docs/guide/concepts/rendering#universal-rendering) for fast initial loads and strong SEO, and [client-side rendering](https://nuxt.com/docs/guide/concepts/rendering#client-side-rendering) for highly interactive applications. Nuxt also supports advanced strategies like [hybrid rendering](https://nuxt.com/docs/guide/concepts/rendering#hybrid-rendering) to mix modes per-route.
+[Nuxt](https://nuxt.com) is an open-source framework built on [Vue.js](https://vuejs.org/). It adds rendering options to Vue, including default [universal rendering (SSR)](https://nuxt.com/docs/guide/concepts/rendering#universal-rendering) for fast initial loads and strong SEO, and [client-side rendering](https://nuxt.com/docs/guide/concepts/rendering#client-side-rendering) for highly interactive applications. Nuxt also supports advanced strategies like [hybrid rendering](https://nuxt.com/docs/guide/concepts/rendering#hybrid-rendering) to mix modes per-route.
 
-As your Nuxt application grows, managing database changes for new features can be challenging. How do you test a feature that requires database schema changes without disrupting your live application? This is where the integration between [Vercel](https://vercel.com) and [Neon](https://neon.com) comes in. Vercel is a deployment platform, and Neon is the AI-native backend platform for apps and agents, spanning a Postgres Database, Auth, Storage, Functions, and an AI Gateway. Together, they offer seamless [**database branching**](/branching).
+As your Nuxt application grows, you need a way to test features that change the database schema without touching your live application. The integration between [Vercel](https://vercel.com) and [Neon](https://neon.com) handles this. Vercel is a deployment platform, and Neon is a complete set of cloud backend primitives built around Lakebase Postgres. Together, they give every preview deployment its own [database branch](/branching).
 
-When you enable the integration, every time you push a new feature branch, Vercel automatically creates a preview deployment. Simultaneously, Neon creates an isolated copy of your database just for that branch. This gives you a safe, sandboxed environment to develop and test with realistic data, without any risk to your live application.
+When you enable the integration, every time you push a new feature branch, Vercel automatically creates a preview deployment. Simultaneously, Neon creates an isolated copy of your database just for that branch. You can develop and test with realistic data without touching your live application.
 
 In this guide, you will learn how to:
 
-- Set up a Nuxt.js project and connect it to a GitHub repository.
-- Install and configure the Vercel-managed Neon Integration.
+- Set up a Nuxt project and connect it to a GitHub repository.
+- Install and configure the Vercel-Managed Neon integration.
 - Define a database schema and manage migrations with Drizzle ORM.
-- Build a full-stack Todo application with Nuxt.js server routes.
+- Build a full-stack Todo application with Nuxt server routes.
 - Test the automated branching workflow: Push a new feature branch and see Vercel and Neon automatically create a sandboxed environment with its own database branch.
 - Safely merge schema changes into production.
 
@@ -26,75 +26,78 @@ In this guide, you will learn how to:
 
 Before you begin, ensure you have the following:
 
-- Node.js `v18.0` or later.
+- Node.js 22 or later
 - A Vercel account
 - A Neon account. The Vercel integration can create one for you if you don't have one.
 
 <Steps>
 
-## Initialize Nuxt.js project
+## Initialize Nuxt project
 
-First, create a new Nuxt.js application and push it to a GitHub repository, which Vercel will use for deployments.
+First, create a new Nuxt application and push it to a GitHub repository, which Vercel will use for deployments.
 
-1.  **Create a Nuxt.js app:**
+1.  **Create a Nuxt app:**
     Open your terminal and run the following command:
 
     ```bash
-    npm create nuxt nuxt-neon-vercel-todo
+    npm create nuxt@latest nuxt-neon-vercel-todo
     ```
 
     When prompted, choose the following options:
     - **Package manager:** `npm`
     - **Initialize git repository:** `Yes`
-    - **Install official modules:** `No`
+    - **Browse and install modules:** `No`
 
     You should see output similar to this:
 
     ```text
-    > npm create nuxt nuxt-neon-vercel-todo
-    Need to install the following packages:
-    create-nuxt@3.26.0
-    Ok to proceed? (y) y
+    > 'create-nuxt' nuxt-neon-vercel-todo
 
-           .d$b.
+
+            .d$b.
           i$$A$$L  .d$b
         .$$F` `$$L.$$A$$.
-       j$$'    `4$$:` `$$.
+        j$$'    `4$$:` `$$.
       j$$'     .4$:    `$$.
-     j$$`     .$$:      `4$L
+      j$$`     .$$:      `4$L
     :$$:____.d$$:  _____.:$$:
     `4$$$$$$$$P` .i$$$$$$$$P`
 
-    ℹ Welcome to Nuxt!                                                                                            nuxi 9:46:56 AM
-    ℹ Creating a new project in nuxt-neon-vercel-todo.                                                            nuxi 9:46:58 AM
-
-    ✔ Which package manager would you like to use?
-    npm
-    ◐ Installing dependencies...                                                                                   nuxi 9:47:02 AM
-    npm WARN deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
-    npm WARN deprecated @types/parse-path@7.1.0: This is a stub types definition. parse-path provides its own type definitions, so you do not need this installed.
-
-    > postinstall
-    > nuxt prepare
-
-    ✔ Types generated in .nuxt                                                                                    nuxi 9:48:15 AM
-
-    added 751 packages, and audited 753 packages in 1m
-
-    171 packages are looking for funding
-    run `npm fund` for details
-
-    found 0 vulnerabilities
-    ✔ Installation completed.                                                                                     nuxi 9:48:15 AM
-
-    ✔ Initialize git repository?
-    Yes
-    ℹ Initializing git repository...                                                                              nuxi 9:48:18 AM
-
-    Initialized empty Git repository in /nuxt-neon-vercel-todo/.git/
-
-    ✔ Would you like to install any of the official modules?
-    No
+    ┌  Welcome to Nuxt!
+    │
+    ◇  Templates loaded
+    │
+    ◇  Which template would you like to use?
+    │  minimal · Minimal starter with a single app.vue.
+    │
+    ◇  Creating project in nuxt-neon-vercel-todo
+    │
+    ◇  Downloaded minimal template
+    │
+    ◇  Which package manager would you like to use?
+    │  npm
+    │
+    ◇  Initialize git repository?
+    │  Yes
+    │
+    ◇  Dependencies installed [1s]
+    │
+    ◇  Git repository initialized
+    │
+    ◇  Would you like to browse and install modules?
+    │  No
+    │
+    ◇  Created your project from the minimal template
+    │
+    ●  to scaffold this project again without prompts:
+    │  npm create nuxt@latest nuxt-neon-vercel-todo -- --template=minimal \
+    │    --packageManager=npm --gitInit --no-modules
+    │
+    │  Next steps:
+    │  › cd nuxt-neon-vercel-todo
+    │  › npm run dev
+    │
+    └  ✨ Happy building!
     ```
 
 2.  Navigate into the project directory
@@ -114,24 +117,24 @@ First, create a new Nuxt.js application and push it to a GitHub repository, whic
     git push -u origin main
     ```
 
-To begin, you will set up the Vercel-managed Neon Integration. This is a crucial first step that provisions a Neon database and automatically injects the `DATABASE_URL` environment variable into your Nuxt.js application. This setup streamlines both local development and Vercel deployments.
+Next, you'll set up the Vercel-Managed Neon integration. This step provisions a database on Neon and automatically injects the `DATABASE_URL` environment variable into your Nuxt application. This setup covers both local development and Vercel deployments.
 
 ## Create a Vercel project
 
-1.  Login to [Vercel dashboard](https://vercel.com/dashboard).
+1.  Log in to the [Vercel dashboard](https://vercel.com/dashboard).
 2.  Click on **Add New** and select **Project**.
 3.  Select the GitHub repository you created earlier (`nuxt-neon-vercel-todo`).
-4.  Vercel will automatically detect that this is a Nuxt.js application and configure the build settings accordingly.
+4.  Vercel will automatically detect that this is a Nuxt application and configure the build settings accordingly.
 5.  Click **Deploy** to create your Vercel project.
 
-    ![Create Nuxt.js project in Vercel](/docs/guides/nuxt-vercel-create-project.png)
+    ![Create Nuxt project in Vercel](/docs/guides/nuxt-vercel-create-project.png)
 
 ## Configure the Vercel Neon integration
 
 Install the Neon integration from the Vercel Marketplace. This process will create a Neon project and link it to your Vercel account.
 
 1.  Navigate to the [Neon integration page on the Vercel Marketplace](https://vercel.com/marketplace/neon) and click **Install**.
-2.  Accept the terms, pick a region & plan, then name your database. (Remember: a "Database" in Vercel is a Project in Neon.)
+2.  Accept the terms, pick a region and plan, then name your database. (Remember: a "Database" in Vercel is a Project in Neon.)
 
 ## Connect the database to your Vercel project
 
@@ -139,7 +142,7 @@ With the integration installed, you need to connect your `nuxt-neon-vercel-todo`
 
 1.  From the **Storage** tab in your Vercel dashboard, select your Neon database.
 2.  Click the **Connect Project** tab and select your `nuxt-neon-vercel-todo` project from the dropdown.
-3.  **Enable Preview Branches:** In the **Deployments Configuration** section, ensure the **Preview** toggle is enabled. This is the key step that instructs Vercel to create a new Neon database branch for every Preview Deployment.
+3.  **Enable Preview Branches:** Under **Advanced Options**, in the **Deployments Configuration** section, make sure the **Preview** toggle is enabled. This step tells Vercel to create a new Neon database branch for every Preview Deployment.
     ![Connect Vercel Project and enable Preview deployments](/docs/guides/nuxt-vercel-neon-connect-project.png)
 4.  Click **Connect**.
 
@@ -149,7 +152,7 @@ Now that your Vercel project is connected to Neon, you can start defining your d
 
 ## Add database schema and migrations
 
-To manage your database schema and migrations, you will use [Drizzle ORM](https://orm.drizzle.team) with the Neon serverless driver. Drizzle ORM provides a type-safe way to define your database schema and run migrations.
+To manage your database schema and migrations, you will use [Drizzle ORM](https://orm.drizzle.team) with the Neon serverless driver. Drizzle ORM gives you type-safe schema definitions and migrations.
 
 1.  Install Drizzle dependencies
 
@@ -209,7 +212,7 @@ To manage your database schema and migrations, you will use [Drizzle ORM](https:
     }
     ```
 
-    > The build script is modified to run `db:migrate` after building the Nuxt application. This ensures that any pending migrations are applied to the database before the application starts.
+    > The build script runs `db:migrate` after building the Nuxt application, so pending migrations are applied to the database before the new deployment goes live.
 
 5.  **Generate the initial migration:**
 
@@ -242,9 +245,9 @@ To manage your database schema and migrations, you will use [Drizzle ORM](https:
 
 ## Build the Todo application
 
-With the database configured, let's build the Todo application. This will include creating server routes for CRUD operations and a simple frontend to interact with the database.
+With the database configured, build the Todo application: server routes for CRUD operations and a frontend that calls them.
 
-    <Admonition type="warning" title="Security Note">
+    <Admonition type="warning" title="Security note">
     The following code is a basic example and does not include authentication or input validation. In a production application, you should implement proper security measures to protect your API endpoints and database.
     </Admonition>
 
@@ -332,14 +335,14 @@ With the database configured, let's build the Todo application. This will includ
 
 3.  **Build the user interface:**
 
-    Replace the content of `app.vue` with the following code to create frontend for the todo app.
+    Replace the content of `app.vue` with the following code to create the frontend for the todo app.
 
     ```vue
     <template>
       <div class="container">
         <h1>Todo List</h1>
         <p>
-          A Nuxt.js app with a serverless Postgres database from Neon, deployed on Vercel with
+          A Nuxt app with a serverless Postgres database from Neon, deployed on Vercel with
           automated database branching.
         </p>
         <form @submit.prevent="addTodo">
@@ -457,17 +460,17 @@ With the database configured, let's build the Todo application. This will includ
     </style>
     ```
 
-    The above code creates a simple Todo application. It includes a form to add new todos, a list to display existing todos, and buttons to toggle completion status and remove todos. It uses the API endpoints you created earlier to interact with the database.
+    The code above creates the Todo application. It includes a form to add new todos, a list to display existing todos, and buttons to toggle completion status and remove todos. It uses the API endpoints you created earlier to interact with the database.
 
 4.  **Run the application locally:**
 
-    Start your Nuxt.js application locally to test the functionality.
+    Start your Nuxt application locally to test the functionality.
 
     ```bash
     npm run dev
     ```
 
-    Open your browser and navigate to [http://localhost:3000](http://localhost:3000). You should see your Todo application running. You can add, toggle, and remove todos, which will interact with your Neon database.
+    Open your browser and navigate to [http://localhost:3000](http://localhost:3000). You should see your Todo application running. You can add, toggle, and remove todos, which reads and writes your database on Neon.
 
     ![Nuxt Todo Application](/docs/guides/nuxt-todo-app.png)
 
@@ -481,11 +484,11 @@ With the database configured, let's build the Todo application. This will includ
 
 ## The branching workflow in action
 
-To demonstrate the automated branching workflow, you will add a new feature to your Todo application that requires a database schema change. This will show how Vercel and Neon work together to create a safe, isolated environment for testing new features. For this example, you will add a `priority` field to the todos.
+To demonstrate the automated branching workflow, you will add a new feature to your Todo application that requires a database schema change. For this example, you will add a `priority` field to the todos.
 
 1.  **Create a new feature branch in git:**
 
-    Run the following command to create a new branch. This will allow you to work on the new feature without affecting the main branch.
+    Create a new branch so you can work on the feature without affecting `main`:
 
     ```bash
     git checkout -b feature/add-priority
@@ -525,7 +528,7 @@ To demonstrate the automated branching workflow, you will add a new feature to y
       <div class="container">
         <h1>Todo List</h1>
         <p>
-          A Nuxt.js app with a serverless Postgres database from Neon, deployed on Vercel with
+          A Nuxt app with a serverless Postgres database from Neon, deployed on Vercel with
           automated database branching.
         </p>
         <form @submit.prevent="addTodo">
@@ -737,7 +740,7 @@ To demonstrate the automated branching workflow, you will add a new feature to y
 
 7.  **Check the Preview deployment:**
     - **Vercel:** Go to your project in Vercel. You will see a new **Preview deployment** being built for the `feature/add-priority` branch.
-    - **Neon:** Go to your project in the Neon Console and click on the **Branches** tab. You will see a new branch has been automatically created, named something like `preview/feature/add-priority`. This branch is an instant, copy-on-write clone of your main branch.
+    - **Neon:** Go to your project in the Neon Console and click **Branches**. You will see a new branch has been automatically created, named something like `preview/feature/add-priority`. This branch is an instant, copy-on-write clone of your main branch.
 
     When Vercel built the preview deployment, the `npm run build` command ran `db:migrate` against the **new preview database branch**, applying the migration to add the `priority` column. Your preview URL is now running the new feature code against a database with the updated schema, all without touching production.
 
@@ -746,21 +749,21 @@ To demonstrate the automated branching workflow, you will add a new feature to y
 8.  **Merge the pull request:**
 
     On GitHub, create and merge the pull request for your feature branch.
-    Merging to `main` will trigger a new **Production Deployment** in Vercel. The build process will run again, but this time `db:migrate` will run against your main production database, safely applying the new schema change.
+    Merging to `main` will trigger a new **Production Deployment** in Vercel. The build process runs again, and this time `db:migrate` applies the new schema change to your production database branch.
 
 </Steps>
 
 ## Summary
 
-You have successfully configured a Nuxt.js application with a fully automated and safe database branching workflow. For every pull request, Vercel and Neon now work together to create an isolated preview environment, complete with its own copy-on-write database branch.
+You configured a Nuxt application so every preview deployment on Vercel gets its own copy-on-write database branch on Neon, with migrations applied during the build.
 
-This workflow allows developers to make and test schema changes with confidence, eliminating a common bottleneck in the development lifecycle and accelerating your team's ability to ship features safely.
+Preview branches stay around after you merge. To delete them automatically, see [Vercel branch cleanup](/docs/guides/vercel-branch-cleanup).
 
 ## Resources
 
-- **Vercel-managed Neon Integration:** [Vercel Marketplace](https://vercel.com/marketplace/neon)
-- **Nuxt.js Documentation:** [nuxt.com](https://nuxt.com)
+- **Vercel-Managed Neon integration:** [Vercel Marketplace](https://vercel.com/marketplace/neon)
+- **Nuxt documentation:** [nuxt.com](https://nuxt.com)
 - **Drizzle ORM:** [orm.drizzle.team](https://orm.drizzle.team)
-- **Neon Documentation:** [neon.com/docs](/docs)
+- **Neon documentation:** [neon.com/docs](/docs)
 
 <NeedHelp/>

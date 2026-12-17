@@ -20,16 +20,12 @@ cover:
   alt: 'Provision Your Entire Stack with Neon and Stripe Projects Build'
 isFeatured: false
 seo:
-  title: 'Provision Your Entire Stack with Neon and Stripe Projects Build - Neon'
-  description: >-
-    Stripe's new `stripe projects build` command scaffolds fully wired,
-    community-contributed project templates in one step.
+  title: Provision Your Stack with Neon and Stripe Projects Build
+  description: 'The stripe projects build command scaffolds templates like a Next.js, Clerk, Stripe, and Neon SaaS app, creating a Neon database and setting DATABASE_URL.'
   keywords: []
   noindex: false
   ogTitle: 'Provision Your Entire Stack with Neon and Stripe Projects Build - Neon'
-  ogDescription: >-
-    Stripe's new `stripe projects build` command scaffolds fully wired,
-    community-contributed project templates in one step.
+  ogDescription: 'The stripe projects build command scaffolds templates like a Next.js, Clerk, Stripe, and Neon SaaS app, creating a Neon database and setting DATABASE_URL.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/provision-your-stack-neon-stripe-projects-build/cover.jpg'
 ---
 
@@ -81,4 +77,4 @@ stripe projects build
 
 Once your app is created, you can hand off instructions to your agent to build out your app. The template even comes with a markdown file that you can pass to your agent to help it get your app from template to production.
 
-We're incredibly excited to support this massive step toward zero-dashboard infrastructure setups. Spin up your first template, and let us know what you're building over on the [Neon Discord](https://neon.tech/discord) or on X [@neondatabase](https://x.com/neondatabase).
+We're incredibly excited to support this massive step toward zero-dashboard infrastructure setups. Spin up your first template, and let us know what you're building over on the [Neon Discord](https://neon.com/discord) or on X [@neondatabase](https://x.com/neondatabase).

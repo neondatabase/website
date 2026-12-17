@@ -10,7 +10,7 @@ summary: >-
   creation. The feature is in private preview and does not support
   transferring projects into Vercel-managed Neon organizations.
 enableTableOfContents: true
-updatedOn: '2026-07-15T00:58:07.525Z'
+updatedOn: '2026-12-02T15:32:05.232Z'
 ---
 
 ## Overview
@@ -89,7 +89,7 @@ Below is an abbreviated example of the response. For brevity, this documentation
   },
   "connection_uris": [
     {
-      "connection_uri": "postgresql://neondb_owner:{password}@ep-cool-shape-123456.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+      "connection_uri": "postgresql://neondb_owner:{password}@ep-cool-shape-123456.us-east-1.aws.neon.tech/neondb?sslmode=require"
     }
   ],
   "branch": {},
@@ -106,13 +106,13 @@ Your user will need the connection string from the response (`connection_uri`) t
 
 With your project created, use the Neon [project transfer request API](/docs/reference/api/projects/create-project-transfer-request) to generate a transfer request. You can create this request immediately or at a later time when you're ready to transfer the project. Each transfer request has a configurable expiration period, specified by the `ttl_seconds` parameter.
 
-### API endpoint
+### API endpoint (#api-endpoint-2)
 
 ```http
 POST https://console.neon.tech/api/v2/projects/{project_id}/transfer_requests
 ```
 
-### Example request
+### Example request (#example-request-2)
 
 ```bash
 curl -X POST 'https://console.neon.tech/api/v2/projects/{project_id}/transfer_requests' \
@@ -126,7 +126,7 @@ curl -X POST 'https://console.neon.tech/api/v2/projects/{project_id}/transfer_re
 
 This example sets a one-week expiration (604,800 seconds). The default is 86,400 seconds (24 hours).
 
-### Example response
+### Example response (#example-response-2)
 
 ```json
 {
@@ -170,7 +170,7 @@ When sharing the claim URL, inform your user that:
 - They'll need a Neon account to claim the project (they can create one during the claim process)
 - The link will expire at the time shown in the `expires_at` field
 - After claiming, they'll have full ownership of the project
-- The database connection string remains unchanged (though they should update the password for security)
+- Their app keeps working after the claim, because claiming doesn't change the database password. You received that password when you created the project, so they should [reset it](/docs/manage/roles#reset-a-password) after claiming and update `DATABASE_URL` with the new connection string
 
 ## User claims the project
 
@@ -190,7 +190,7 @@ When your user clicks the claim URL:
 
 Alternatively, users can accept the transfer request programmatically using the [accept project transfer request API](/docs/reference/api/projects/accept-project-transfer-request).
 
-#### API endpoint
+#### API endpoint (#api-endpoint-3)
 
 ```http
 PUT https://console.neon.tech/api/v2/projects/{project_id}/transfer_requests/{request_id}
@@ -219,17 +219,19 @@ Without the `org_id` parameter, the project transfers to the user's personal acc
 - **Expiration**: Requests expire after the specified `ttl_seconds` (default: 24 hours). Once expired, you must create a new transfer request
 - **One-time use**: Each transfer request can only be used once
 - **Already claimed**: If a project has already been claimed, subsequent attempts will fail with an error
+- **Plan limits**: The claim fails with a `406` if the project's settings exceed the destination organization's plan. For example, a history window longer than 6 hours doesn't fit a Free organization. See [Limits and requirements](/docs/manage/orgs-project-transfer#limits-and-requirements)
 - **Vercel orgs not supported**: Transferring a project into a Vercel-managed Neon [organization](/docs/reference/glossary#organization) via the claim flow is not supported, meaning that if you created your Neon account through the [Vercel-managed integration](/docs/guides/vercel-managed-integration), you cannot claim projects into the Neon organization created by that integration.
 
 ### Security considerations
 
 - **URL security**: Share claim URLs through secure channels as anyone with the URL can claim the project
-- **Password rotation**: Instruct users to change their database password immediately after claiming
+- **Password reset**: You have the project's database password from the create project response. Instruct users to reset it immediately after claiming, then update their app's `DATABASE_URL`
 - **Access revocation**: Once transferred, you lose all access to the project unless the new owner grants permissions
 
 ### Technical details
 
-- **Connection persistence**: Database connection strings remain valid after transfer
+- **Connection strings**: The transfer doesn't change the database password, so the existing `DATABASE_URL` keeps working until the user resets the password
+- **Project quotas**: [Quotas](/docs/guides/consumption-limits) you set on the project carry over when the user claims it through the API. Claiming in the browser removes the `logical_size_bytes` and `data_transfer_bytes` quotas, and other quotas, such as `compute_time_seconds`, carry over. The new owner can change any quota after the claim
 - **Organization transfers**: Users must be members of the target organization
 - **Organization ID format**: `org-[descriptive-term]-[numeric-id]` (for example, `org-cool-breeze-12345678`)
 - **Vercel organization limitation**: Projects cannot be claimed into Vercel organizations
@@ -242,7 +244,7 @@ Without the `org_id` parameter, the project transfers to the user's personal acc
 - **Demo environments** - Create ready-to-use demo databases that prospects can claim
 - **Team environments** - Provision project databases for team members to claim into their organization
 
-For a working implementation of claimable databases, try [Claimable Postgres by Neon](https://neon.new/). This service demonstrates the complete flow: users receive a Postgres connection string immediately without creating an account, and databases remain active for 72 hours. To retain the database beyond this period, users claim it by creating a Neon account using the provided transfer URL. See the [Claimable Postgres documentation](/docs/reference/claimable-postgres) for implementation details. This same pattern enables SaaS providers to offer instant database provisioning while allowing users to take ownership when ready.
+For a working implementation, try [Claimable Neon](/claimable-neon). Agents fetch [`auth.md`](https://neon.com/auth.md), receive project-scoped credentials, and hand a claim link to a human. The registration response provides the project expiration time. Unlike the transfer request flow on this page, starting a claim on a Claimable Neon project revokes its database password, so the app needs a new `DATABASE_URL` even if the claim isn't completed. See the [Claimable Neon reference](/docs/reference/claimable-neon) for CLI commands.
 
 ## Troubleshooting
 

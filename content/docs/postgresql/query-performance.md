@@ -14,7 +14,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/postgres/query-performance
-updatedOn: '2026-08-07T13:46:01.605Z'
+updatedOn: '2026-09-16T19:45:35.340Z'
 ---
 
 Many factors can impact query performance in Postgres, ranging from insufficient indexing and database maintenance to poorly optimized queries or inadequate system resources. With such a wide range of factors, it can be difficult to know where to start. In this topic, we'll look at several strategies you can use to optimize query performance in Postgres.
@@ -157,6 +157,7 @@ WAL
 TIMING
 SUMMARY
 FORMAT { TEXT | XML | JSON | YAML }
+PLAN_ADVICE
 ```
 
 The `ANALYZE` option executes the SQL statement first and includes actual run times and other statistics in your query plans, so it's helpful to include this option when explaining `SELECT` queries. For other types of statements such as `INSERT`, `UPDATE`, or `DELETE`, you can enclose an `EXPLAIN ANALYZE` statement in a transaction, as shown below, to prevent the `EXPLAIN ANALYZE` statement from altering your data.
@@ -166,6 +167,8 @@ BEGIN;
     EXPLAIN ANALYZE sql_statement;
 ROLLBACK;
 ```
+
+Starting in Postgres 19, the `PLAN_ADVICE` option generates plan hints that you can apply to lock in or stabilize a query plan. In Neon, `pg_plan_advice` is preloaded on Postgres 19 computes, so you don't need to run `LOAD 'pg_plan_advice'` or configure preload libraries before using `EXPLAIN (PLAN_ADVICE)` or setting `pg_plan_advice.advice`. To learn how to generate and apply plan advice, see [PostgreSQL 19 pg_plan_advice](/postgresql/postgresql-19/pg-plan-advice).
 
 For a description of the other `EXPLAIN` options listed above, refer to the [official PostgreSQL EXPLAIN documentation](https://www.postgresql.org/docs/current/sql-explain.html).
 
@@ -195,7 +198,7 @@ There are numerous other resources you can draw upon to learn more about leverag
 
 - [Using EXPLAIN: official PostgreSQL documentation](https://www.postgresql.org/docs/current/using-explain.html)
 - [Using EXPLAIN: PostgreSQL wiki](https://wiki.postgresql.org/wiki/Using_EXPLAIN).
-- [PostgreSQL EXPLAIN tutorial](/postgresql/postgresql-tutorial/postgresql-explain)
+- [PostgreSQL EXPLAIN tutorial](/postgresql/tutorial/explain)
 
 <Admonition type="tip" title="Tips">
 - The Neon SQL Editor provides a visual `EXPLAIN` and `ANALYZE` capability, providing query plans in a visual form. See [Query with Neon's SQL Editor](/docs/get-started/query-with-neon-sql-editor).
@@ -363,7 +366,11 @@ For information about right-sizing your compute in Neon, see [How to size your c
 
 A cache hit ratio tells you the percentage of queries served from memory. Queries not served from memory retrieve data from disk, which is more costly and can result in slower query performance.
 
-In a standalone Postgres instance, you can query the cache hit ratio with an SQL statement that looks for `shared buffers` block hits. In Neon, it’s a little different. Neon caches data in your compute's memory (up to 75% of your compute's RAM). To query your cache hit ratio in Neon, you need to look at compute cache hits instead of shared buffer hits.
+In a standalone Postgres instance, you can query the cache hit ratio with an SQL statement that looks for `shared buffers` block hits. In Neon, it’s a little different. Neon caches data on your compute (up to 75% of your compute's RAM). To query your cache hit ratio in Neon, you need to look at compute cache hits instead of shared buffer hits.
+
+<Admonition type="note">
+This applies to autoscaling computes and fixed-size computes below 18 CU. On fixed-size computes of 18 CU and above, Neon caches data in Postgres `shared_buffers` rather than the file cache, so the `neon_stat_file_cache` view below does not reflect the working cache there. On those computes, check the [Compute cache hit rate](/docs/introduction/monitoring-page#compute-cache-hit-rate) graph or `SHOW shared_buffers` instead. See [What is the compute cache?](/docs/extensions/neon#what-is-the-compute-cache) for details.
+</Admonition>
 
 To enable querying compute cache statistics, Neon provides a [neon_stat_file_cache](/docs/extensions/neon#the-neonstatfilecache-view) view. To access this view, you need to install the [neon](/docs/extensions/neon) extension:
 
@@ -412,7 +419,7 @@ Enabling connection pooling in Neon requires adding a `-pooler` option to your N
 postgresql://alex:AbC123dEf@ep-cool-darkness-123456-pooler.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
 ```
 
-Alternatively, you can obtain a pooled connection string for your database by clicking the **Connect** button on your **Project Dashboard**.
+Alternatively, you can obtain a pooled connection string for your database by clicking the **Connect** button in the Console nav.
 
 For more information about connection pooling in Neon, see [Connection pooling](/docs/connect/connection-pooling).
 

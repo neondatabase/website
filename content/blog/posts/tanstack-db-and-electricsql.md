@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/tanstack-db-and-electricsql/cover.jpg
-  alt: null
+  alt: 'TanStack DB table of names, emails and companies with two users editing cells at the same time'
 isFeatured: true
 seo:
   title: TanStack DB with Sync - the future of real-time UI - Neon

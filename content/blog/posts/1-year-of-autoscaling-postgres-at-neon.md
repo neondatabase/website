@@ -20,7 +20,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/1-year-of-autoscaling-postgres-at-neon/cover.png
-  alt: null
+  alt: 'Silver number 1 between two arrows pointing outward, on yellow and orange shapes over a dark background'
 isFeatured: false
 seo:
   title: '1 Year of Autoscaling Postgres: How it’s going, and what’s next'
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/1-year-of-autoscaling-postgres-at-neon/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/1-year-of-autoscaling-postgres-at-neon/image-24-1024x576-728fa3e9.png)
+![Silver number 1 with arrows pointing outward to suggest scaling, marking one year of Neon autoscaling](https://cdn.neonapi.io/public/images/pages/blog/1-year-of-autoscaling-postgres-at-neon/image-24-1024x576-728fa3e9.png)
 
 Neon introduced [autoscaling for serverless Postgres](https://github.com/neondatabase/autoscaling/) to the world [over a year ago](https://neon.com/blog/scaling-serverless-postgres), enabling your applications to handle peak demand without incurring peak infrastructure costs 24/7. Our [autoscaling feature](https://neon.com/docs/introduction/autoscaling) performs zero-downtime vertical scaling of your Postgres instance, provisioning extra CPU and memory when your workload needs it and scaling down to reduce costs when possible.
 
@@ -47,7 +47,7 @@ Implementing autoscaling for Postgres is no easy feat though, and we’ve learne
 
 As part of our thanks, we’d like to share some of the challenges we’ve overcome and give you a sneak peek into what’s next for Neon’s autoscaling.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/1-year-of-autoscaling-postgres-at-neon/autoscaling-graph-1024x227-d00d6c38.jpg)
+![Line chart: one hour of production endpoints autoscaling between 0 and 8 compute units, each line a single endpoint](https://cdn.neonapi.io/public/images/pages/blog/1-year-of-autoscaling-postgres-at-neon/autoscaling-graph-1024x227-d00d6c38.jpg)
 
 _An hour of autoscaling by a selection of your databases, captured from real production data while writing this post. Each line is a single endpoint, with a height equal to provisioned compute units._
 
@@ -69,13 +69,13 @@ The `autoscaler-agent` also communicates with the `vm-monitor`, a small program 
 
 For more background information, [read our original Scaling Serverless Postgres article](https://neon.com/blog/scaling-serverless-postgres).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/1-year-of-autoscaling-postgres-at-neon/diagram-1024x498-844cc38e.jpg)
+![Diagram: autoscaler-agent on a K8s node exchanges metrics and scaling requests with vm-informant and Postgres in a VM](https://cdn.neonapi.io/public/images/pages/blog/1-year-of-autoscaling-postgres-at-neon/diagram-1024x498-844cc38e.jpg)
 
 ## Autoscaling at Scale
 
 Here’s a quick recap of some challenges we ran into. Many of these engineering challenges warrant an article of their own — and this doesn’t even include the kernel panics or I/O throttling we worked to resolve in our quest for stability!
 
-Let us know through [Discord](https://neon.tech/discord) or [X](https://x.com/neondatabase) if you’d like to hear more about these.
+Let us know through [Discord](https://neon.com/discord) or [X](https://x.com/neondatabase) if you’d like to hear more about these.
 
 ### Cgroup Signals and Memory Scaling
 
@@ -107,7 +107,7 @@ However, determining the right LFC size on the fly is challenging. Cache hit rat
 
 To help larger workloads stay performant, we’re currently working on augmenting our scaling algorithm with metrics from the LFC — specifically, using a [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog) estimator for working set size based on the number of unique pages accessed.
 
-In the meantime, you can read more about [sizing your Postgres database on Neon](https://neon.com/docs/manage/endpoints#sizing-your-computed-based-on-the-working-set) for optimal LFC usage in our documentation.
+In the meantime, you can read more about [sizing your Postgres database on Neon](https://neon.com/docs/manage/computes#sizing-your-computed-based-on-the-working-set) for optimal LFC usage in our documentation.
 
 ### Accommodating Rapid Memory Allocation with Swap
 
@@ -127,7 +127,7 @@ We’re in the process of rolling this out over the next couple of weeks — inc
 
 Building a truly cloud-native serverless Postgres platform is challenging, but we’ve risen to the challenge at Neon. Our engineering team has been hard at work running Postgres at scale and enhancing it with cutting-edge features. Autoscaling – alongside branching, point-in-time restore, and time travel queries – are just the start of the unique features made possible by Neon’s separation of storage and compute.
 
-Are you using Neon’s autoscaling? We’d love your feedback and to hear about what you’re building with Neon. Follow us on [X](https://twitter.com/neondatabase), join us on [Discord](https://neon.tech/discord), and let us know how we can help you build the next generation of applications.
+Are you using Neon’s autoscaling? We’d love your feedback and to hear about what you’re building with Neon. Follow us on [X](https://twitter.com/neondatabase), join us on [Discord](https://neon.com/discord), and let us know how we can help you build the next generation of applications.
 
 ---
 

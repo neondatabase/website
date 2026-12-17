@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/easier-postgres-fine-tuning-with-online_advisor/cover.jpg
-  alt: null
+  alt: 'SQL query window with a Heavy filter detected card suggesting a CREATE INDEX on orders and a Create index button'
 isFeatured: true
 seo:
   title: Easier Postgres fine-tuning with online_advisor - Neon
