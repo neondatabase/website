@@ -1,6 +1,6 @@
 ---
 title: 'Migrate your production Postgres to Neon'
-subtitle: Moving a large or business-critical database? Tell us about it. We send a migration plan for your source, and for larger migrations the Neon team works through it with you.
+subtitle: Moving a large or business-critical database? Tell us about it, and we'll help you get it to Neon.
 hero:
   label: Migration assistance
   image: /images/pages/migration-assistance/hero.svg
@@ -29,7 +29,7 @@ image: '/images/social-previews/use-cases/large-databases-hero.jpg'
 
 Neon helps teams move production Postgres from Amazon RDS, Aurora, Supabase, Heroku, Google Cloud SQL, AlloyDB, Azure, and self-hosted servers to [Lakebase Postgres](/lakebase). Most production migrations use Postgres [logical replication](/docs/guides/logical-replication-guide): Neon copies your data, then streams every change until you switch over, so the source keeps serving traffic the whole time.
 
-Tell us which database you're on and how large it is. You get a migration plan for that source. For larger migrations, the Neon team works through the plan and the cutover with you.
+Tell us which database you're on and how large it is, and we'll help you plan the move.
 
 <MigrationForm />
 
