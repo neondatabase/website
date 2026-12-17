@@ -5,12 +5,17 @@ on:
     branches:
       - main
     paths:
+      # Every collection neon-agent's /webhooks/site-reindex accepts: guides,
+      # changelog, blog, postgresql and faqs. Official docs are docs-reindex.yml.
       - 'content/guides/**'
       - 'content/changelog/**'
+      - 'content/blog/posts/**'
+      - 'content/postgresql/**'
+      - 'content/faqs/**'
   workflow_dispatch:
     inputs:
       urls:
-        description: Space-separated https://neon.com/guides/**.md or https://neon.com/docs/changelog/**.md URLs to reindex (upsert)
+        description: Space-separated https://neon.com/**.md URLs under /guides/, /docs/changelog/, /blog/, /postgresql/ or /faqs/ to reindex (upsert)
         required: true
         type: string
 
@@ -19,7 +24,7 @@ permissions:
 
 jobs:
   reindex:
-    name: 'Reindex changed guides and changelog pages'
+    name: 'Reindex changed guides, changelog, blog, PostgreSQL and FAQ pages'
     runs-on:
       group: databricks-ghec-untrusted-runner-group
       labels: linux-ubuntu-latest-untrusted-2core-8gb
@@ -49,7 +54,7 @@ jobs:
           sha="${{ github.sha }}"
           zeros='0000000000000000000000000000000000000000'
           if [ "${before}" = "${zeros}" ]; then
-            echo "github.event.before is the all-zeros SHA; refusing to guess the compare range. Use workflow_dispatch with the https://neon.com/guides/**.md or https://neon.com/docs/changelog/**.md URLs to upsert. Dispatch cannot delete pages."
+            echo "github.event.before is the all-zeros SHA; refusing to guess the compare range. Use workflow_dispatch with the https://neon.com/**.md URLs to upsert. Dispatch cannot delete pages."
             exit 1
           fi
           gh api "repos/${GITHUB_REPOSITORY}/compare/${before}...${sha}" --jq '.files' \
@@ -73,11 +78,14 @@ jobs:
           set -o pipefail
           node <<'NODE'
           const fs = require('fs');
+          const SITE_PREFIXES = ['/guides/', '/docs/changelog/', '/blog/', '/postgresql/', '/faqs/'];
+          const EXPECTED =
+            'expected https://neon.com/**.md under /guides/, /docs/changelog/, /blog/, /postgresql/ or /faqs/, with no port, userinfo, query, or hash';
           (async () => {
             const urls = process.env.URLS.trim().split(/\s+/).filter(Boolean);
             if (urls.length === 0) {
               throw new Error(
-                'workflow_dispatch requires at least one https://neon.com/guides/**.md or https://neon.com/docs/changelog/**.md URL',
+                `workflow_dispatch requires at least one site markdown URL (${EXPECTED})`,
               );
             }
             for (const url of urls) {
@@ -85,9 +93,7 @@ jobs:
               try {
                 parsed = new URL(url);
               } catch {
-                throw new Error(
-                  `Not a guides or changelog markdown url: ${url} (expected https://neon.com/guides/**.md or https://neon.com/docs/changelog/**.md with no port, userinfo, query, or hash)`,
-                );
+                throw new Error(`Not a site markdown url: ${url} (${EXPECTED})`);
               }
               if (
                 parsed.protocol !== 'https:' ||
@@ -98,14 +104,9 @@ jobs:
                 parsed.search !== '' ||
                 parsed.hash !== '' ||
                 !parsed.pathname.endsWith('.md') ||
-                !(
-                  parsed.pathname.startsWith('/guides/') ||
-                  parsed.pathname.startsWith('/docs/changelog/')
-                )
+                !SITE_PREFIXES.some((prefix) => parsed.pathname.startsWith(prefix))
               ) {
-                throw new Error(
-                  `Not a guides or changelog markdown url: ${url} (expected https://neon.com/guides/**.md or https://neon.com/docs/changelog/**.md with no port, userinfo, query, or hash)`,
-                );
+                throw new Error(`Not a site markdown url: ${url} (${EXPECTED})`);
               }
             }
             const payload = JSON.stringify({
