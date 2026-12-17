@@ -10,6 +10,8 @@ const SPONSORED_PROJECTS = [
   },
   { id: 'fallow', name: 'Fallow', url: 'https://github.com/fallow-rs/fallow' },
   { id: 'fumadocs', name: 'Fumadocs', url: 'https://github.com/fuma-nama/fumadocs' },
+  { id: 'hey-api', name: 'Hey API', url: 'https://github.com/hey-api/hey-api' },
+  { id: 'hono', name: 'Hono', url: 'https://github.com/honojs/hono' },
   { id: 'msw', name: 'MSW', url: 'https://github.com/mswjs/msw' },
   { id: 'node-postgres', name: 'node-postgres', url: 'https://github.com/brianc/node-postgres' },
   { id: 'nodemailer', name: 'Nodemailer', url: 'https://github.com/nodemailer/nodemailer' },

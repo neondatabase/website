@@ -6,6 +6,8 @@ import AlchemyLogo from './images/alchemy.inline.svg';
 import BetterTStackLogo from './images/better-t-stack.inline.svg';
 import FallowLogo from './images/fallow.inline.svg';
 import FumadocsLogo from './images/fumadocs.inline.svg';
+import HeyApiLogo from './images/hey-api.inline.svg';
+import HonoLogo from './images/hono.inline.svg';
 import MswLogo from './images/msw.inline.svg';
 import NodePostgresLogo from './images/node-postgres.inline.svg';
 import NodemailerLogo from './images/nodemailer.inline.svg';
@@ -21,6 +23,8 @@ const logos = {
   'better-t-stack': { Logo: BetterTStackLogo },
   fallow: { Logo: FallowLogo },
   fumadocs: { Logo: FumadocsLogo },
+  'hey-api': { Logo: HeyApiLogo },
+  hono: { Logo: HonoLogo },
   msw: { Logo: MswLogo },
   'node-postgres': { Logo: NodePostgresLogo },
   nodemailer: { Logo: NodemailerLogo },
