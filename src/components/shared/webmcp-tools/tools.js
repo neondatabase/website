@@ -1,7 +1,7 @@
 // Loaded by WebMcpTools only in browsers with WebMCP, so other visitors never
 // download the tool definitions.
 
-import { revealHeading, sectionHeadings } from 'components/shared/inkeep-trigger/section-scroll';
+import { revealHeading, sectionHeadings } from 'components/shared/site-search/section-scroll';
 import { createNeonTools, matchSection } from 'utils/webmcp';
 
 const NAVIGATION_TIMEOUT_MS = 10000;
