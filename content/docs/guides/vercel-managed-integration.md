@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-17T01:27:19.027Z'
+updatedOn: '2026-12-17T01:34:10.525Z'
 ---
 
 <InfoBlock>
@@ -198,7 +198,7 @@ Because your database is managed by Vercel, you can only perform these actions *
 
 Everything else (querying data, branching, monitoring usage) works exactly the same in the Neon Console.
 
-If Neon grants your organization credits, Neon applies them to the usage it reports to Vercel. Your Vercel invoice shows the Neon charge after credits, and any unused credit stays on your Neon account. Credits are applied on the Neon side only, so there's nothing for Vercel to sync to your invoice.
+If Neon grants your organization credits, Neon applies them to the usage it reports to Vercel. Your Vercel invoice shows the Neon charge after credits, and any unused credit stays on your Neon account. Credits are applied on the Neon side only, so there's nothing for Vercel to sync to your invoice. Credits apply to usage that Neon hasn't invoiced yet. They don't change a Vercel invoice that's already been issued.
 
 You can rename a database from either side. Renaming the project in the Neon Console or with the Neon API also renames the database in Vercel, so the names stay in sync.
 
