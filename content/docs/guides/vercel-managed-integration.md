@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-15T20:14:00.736Z'
+updatedOn: '2026-12-17T01:27:19.027Z'
 ---
 
 <InfoBlock>
@@ -125,7 +125,7 @@ Once enabled, the flow looks like this:
 
 1.  Developer pushes to feature branch → Vercel kicks off Preview Deployment.
 2.  Vercel sends a webhook to Neon → Neon creates branch `preview/<git-branch>` from your default branch, or reuses it if it already exists.
-3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings). The connection uses the `neondb_owner` role on the preview branch. If the branch has no `neondb_owner` role, the integration uses another role on the branch, if it has one.
+3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings). The connection uses the `neondb_owner` role on the preview branch. If the branch has no `neondb_owner` role, the integration uses the first role the Neon API lists for the branch, and you can't predict which one that is. To control which role your previews use, keep the `neondb_owner` role on the branch your preview branches are created from.
 4.  (Optional) Run migrations in build step so schema matches code.
 
     ![Vercel build commands](/docs/guides/vercel_build_command.png)
