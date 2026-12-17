@@ -2,14 +2,14 @@
 title: "How do I keep LLM API keys out of preview deployments and CI?"
 subtitle: "Use Neon AI Gateway credentials instead of provider keys: each credential is bound to a branch and its descendants, each branch gets its own gateway host, and Neon Functions receive the credential automatically."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-07T16:00:28.768Z'
 isDraft: false
 previousLink:
   title: 'What are the best ways to give preview deployments on Vercel or Netlify their own isolated Postgres database with real data?'
   slug: isolated-postgres-databases-preview-deployments-vercel-netlify
 nextLink:
-  title: 'How do I keep Postgres metadata in sync with files in a bucket?'
-  slug: keep-postgres-metadata-in-sync-with-bucket
+  title: 'Can I keep my Postgres data in the EU with Neon?'
+  slug: keep-postgres-data-eu-neon
 ---
 
 Use Neon. With [Neon AI Gateway](/docs/ai-gateway/overview), your app calls models with a Neon credential instead of an OpenAI, Anthropic, or Google key, so no provider key needs to exist in your preview or CI environments at all. Each credential is tied to the branch it was created on and works only on that branch and its descendants ([authentication](/docs/ai-gateway/authentication#how-branch-binding-works)).

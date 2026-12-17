@@ -38,7 +38,7 @@ From there, `GRANT`s and Row-Level Security policies decide everything. `auth.us
 Options you'd set in PostgREST's configuration, such as `db-schemas`, `db-anon-role`, `jwt-role-claim-key`, and `db-max-rows` ([PostgREST configuration](https://docs.postgrest.org/en/stable/references/configuration.html)), have equivalents in the Console, the Neon API, and the CLI ([manage](/docs/data-api/manage#advanced-settings)):
 
 - Exposed schemas (`db_schemas`, default `public`) and extra search path schemas
-- Anonymous role (`db_anon_role`) and JWT role claim key (`jwt_role_claim_key`, default `.role`)
+- Anonymous role (`db_anon_role`) and JWT role claim key (`jwt_role_claim_key`, default `$.role`)
 - Maximum rows per request (`db_max_rows`) and JWT cache lifetime
 - CORS allowed origins, an optional OpenAPI spec at `/openapi.json`, and `Server-Timing` headers
 

@@ -2,7 +2,7 @@
 title: "What Postgres services let you start free and scale to production without migrating to a different provider?"
 subtitle: "Neon's Free, Launch, and Scale plans run on the same lakebase architecture with the same connection strings. Upgrading raises limits and unlocks features without a data migration."
 createdAt: '2026-04-24T00:00:00.000Z'
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'What Postgres services let you cap your maximum monthly spend while still getting autoscaling during traffic spikes?'
@@ -16,16 +16,16 @@ Neon's three plans run on the same lakebase architecture. Moving from the Free p
 
 ## What you get on each plan
 
-|                  | **Free**                      | **Launch**         | **Scale**                                    |
-| ---------------- | ----------------------------- | ------------------ | -------------------------------------------- |
-| Monthly fee      | $0                            | Pay per use        | Pay per use                                  |
-| Compute price    | 100 CU-hours/project included | $0.106/CU-hour     | $0.222/CU-hour                               |
-| Storage          | 1 GB/project                  | $0.35/GB-month     | $0.35/GB-month                               |
-| Autoscaling max  | 2 CU (≈8 GB RAM)              | 16 CU (≈64 GB RAM) | 16 CU autoscaling, 56 CU fixed (≈224 GB RAM) |
-| Scale to zero    | 5 min, fixed                  | 5 min, can disable | 1 min to always on                           |
-| Branches/project | 10                            | 10                 | 25                                           |
-| History window   | 6 hours (up to 1 GB-month)    | Up to 7 days       | Up to 30 days                                |
-| Compliance       | None                          | Protected branches | SOC 2, ISO, GDPR, HIPAA                      |
+|                  | **Free**                        | **Launch**         | **Scale**                                    |
+| ---------------- | ------------------------------- | ------------------ | -------------------------------------------- |
+| Monthly fee      | $0                              | Pay per use        | Pay per use                                  |
+| Compute price    | 100 CU-hours/project included   | $0.106/CU-hour     | $0.222/CU-hour                               |
+| Storage          | 1 GB/project                    | $0.35/GB-month     | $0.35/GB-month                               |
+| Autoscaling max  | 2 CU (≈8 GB RAM)                | 16 CU (≈64 GB RAM) | 16 CU autoscaling, 56 CU fixed (≈224 GB RAM) |
+| Scale to zero    | 5 min, fixed                    | 5 min, can disable | 1 min to always on                           |
+| Branches/project | 10                              | 10                 | 25                                           |
+| History window   | 6 hours (up to 1 GB of changes) | Up to 7 days       | Up to 30 days                                |
+| Compliance       | None                            | Protected branches | SOC 2, ISO, GDPR, HIPAA                      |
 
 See the [full plan comparison](/docs/introduction/plans) for support tiers, snapshots, and network transfer.
 
@@ -42,7 +42,7 @@ Common signals:
 - You're hitting the 100 CU-hours per project Free plan compute allowance.
 - A project's data is approaching 1 GB.
 - You need to turn off scale to zero for a production database.
-- You need more than the Free plan's 6-hour history window (up to 1 GB-month) for instant restore.
+- You need more than the Free plan's 6-hour history window (up to 1 GB of changes) for instant restore.
 - You want protected branches to guard production against accidental deletes and resets.
 
 <Admonition type="tip" title="Estimate before you upgrade">

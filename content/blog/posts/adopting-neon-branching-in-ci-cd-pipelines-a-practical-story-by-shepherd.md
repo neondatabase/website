@@ -21,9 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: How Shepherd adopted Neon branching in CI/CD pipelines
-  description: >-
-    Learn how adopting database branching for dev and testing workflows can save
-    you money and developer time.
+  description: 'Shepherd is a commercial insurance startup that moved its pricing engine to Neon and creates short-lived branches for every pull request.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -34,6 +32,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Shepherd is a commercial insurance startup that moved its pricing engine to Neon and creates short-lived branches for every pull request.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching, Neon API
+- **From the story:**
+  - Shepherd creates short-lived testing branches for every PR.
+  - Earlier this year Shepherd decided to migrate the database for their pricing engine (called Alchemist) from SQLite to Postgres, looking for a more robust system that could support their growth.
+</Admonition>
 
 ![Illustration of database branches for pull requests, with a tag reading New branch created for PR #1832](https://cdn.neonapi.io/public/images/pages/blog/adopting-neon-branching-in-ci-cd-pipelines-a-practical-story-by-shepherd/neon-shepherd-1024x576-ede6acc2.jpg)
 

@@ -19,9 +19,7 @@ cover:
 isFeatured: true
 seo:
   title: CommSync Runs Hybrid Search on Postgres with Lakebase Search
-  description: >-
-    How CommSync uses lakebase_text and lakebase_vector across inbox search, an
-    AI assistant, and a command palette on Neon.
+  description: 'CommSync gives business owners one inbox for SMS and email, and runs text, vector, and hybrid search on Lakebase Postgres with Lakebase Search.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -34,6 +32,17 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/commsync-runs-text-vector-and-hybrid-search-on-postgres-with-lakebase-search/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+CommSync gives business owners one inbox for SMS and email, and runs text, vector, and hybrid search on Lakebase Postgres with Lakebase Search.
+
+- **Use case:** [Full-stack apps](/use-cases/full-stack-apps)
+- **Neon features:** Lakebase Postgres
+- **From the story:**
+  - Using Lakebase Search, we clocked around 18.6ms warm, versus around 19.5 seconds on our old cold-start GIN approach.
+  - This knowledge base runs entirely on lakebase_vector: the same 1024-dimension embeddings and cosine-distance operators as the inbox's semantic search, reused wholesale.
+  - The shared inbox index (hundreds of thousands of message chunks) uses the lakebase_ann index for approximate nearest-neighbor speed.
+</Admonition>
 
 <blockquote>
 <p>"We're running lakebase_text and lakebase_vector across three different parts of our product. Query latency improved 1,000x and we don't need a separate search stack sitting next to our Postgres"</p>

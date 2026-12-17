@@ -35,6 +35,10 @@ seo:
 
 ![Neon cover with a dissolving file folder and the title Why so many projects in Neon Free Plan?](https://cdn.neonapi.io/public/images/pages/blog/why-so-many-projects-in-the-neon-free-plan/neon-free-plan-1024x538-5a61aafc.jpg)
 
+<Admonition type="important" title="Current Free plan limits">
+As of December 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month, 1 GB of storage (up to 20 GB across all projects), and 5 GB of egress. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
+</Admonition>
+
 Over the past few weeks, you might’ve noticed something in our [changelog](https://neon.com/docs/changelog): we’ve been steadily increasing the number of projects included in Neon’s Free Plan.
 
 ## Why are we doing this? Why now?

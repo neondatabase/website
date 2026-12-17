@@ -22,9 +22,7 @@ cover:
 isFeatured: false
 seo:
   title: How Magic Circle Scaled to 2M Games With Cloudflare and Neon
-  description: >-
-    The Magic Circle team ships new iterations of their games daily supported by
-    their serverless infra running on Cloudflare and Neon.
+  description: 'Magic Circle is a multiplayer game studio on the web and Discord that stores player data in Neon and uses branches to ship daily.'
   keywords: []
   noindex: false
   ogTitle: How Magic Circle Scaled Up To 2M Games With Cloudflare and Neon - Neon
@@ -34,6 +32,17 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Magic Circle is a multiplayer game studio on the web and Discord that stores player data in Neon and uses branches to ship daily.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - Scaling to millions of games with an infra bill below $500.
+  - Not only do they iterate multiple times a day, but they also frequently ship entirely new games in under a week.
+  - Each pull request in GitHub automatically triggers the creation of a dedicated Neon branch via a GitHub Action.
+</Admonition>
 
 ![Stack of Magic Circle game cards led by The Question Game, tagged Close Friends and Inside Jokes](https://cdn.neonapi.io/public/images/pages/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon/neon-magic-circle-1-1024x576-a2795d67.jpg)
 
@@ -86,7 +95,7 @@ This is how they do it:
 
 **Something unique about Magic Circle’s development approach is how they bring a rapid iteration strategy—typically seen in web development—to the world of multiplayer gaming.** Their workflow enables them to ship updates multiple times a day, with [Neon branches](https://neon.com/docs/introduction/branching) serving as a cornerstone of this process.
 
-In Neon, users can instantly create database branches, which act as fully isolated copies of the database, including both data and schema. These branches are widely used for [creating development and testing environments](https://neon.com/use-cases/dev-test) that are ephemeral and cost-effective, allowing teams to iterate quickly on features, fix bugs, or test database schema changes.
+In Neon, users can instantly create database branches, which act as fully isolated copies of the database, including both data and schema. These branches are widely used for [creating development and testing environments](https://neon.com/use-cases/branching-workflows) that are ephemeral and cost-effective, allowing teams to iterate quickly on features, fix bugs, or test database schema changes.
 
 This is exactly how Magic Circle uses branching. Not only do they iterate multiple times a day, but they also frequently ship entirely new games in under a week. This process involves updating game logic, introducing new UI elements, and modifying database structures to support new gameplay mechanics. Such speed would be nearly impossible with a traditional managed database setup tied to a monolithic server, but Neon brings them a more modern workflow where the database is no longer a bottleneck.
 

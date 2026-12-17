@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-12-05T13:57:28.399Z'
+updatedOn: '2026-12-11T00:55:51.647Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -484,6 +484,10 @@ You can restore from any snapshot in your project using one of two methods:
 
 - **One-step restore** – Instantly restore data from the snapshot into the existing branch. The branch name and connection string remain the same, but the branch ID changes.
 - **Multi-step restore** – Create a new branch from the snapshot. Use this option if you want to inspect or test the data before switching to the new branch.
+
+<Admonition type="note">
+Restoring from a snapshot creates a [root branch](/docs/manage/branches#root-branch) and counts toward your plan's per-project root branch limit (3 on Free, 5 on Launch, 25 on Scale). If your project is at its root branch limit, delete an unused root branch before restoring.
+</Admonition>
 
 ### One-step restore
 

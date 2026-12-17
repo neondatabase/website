@@ -20,9 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: How 222 uses Neon to handle their frequent spikes in demand
-  description: >-
-    Thanks to autoscaling, their compute scales up and down dynamically in
-    response to load. No manual work, no overpaying.
+  description: '222 curates in-person social experiences and relies on Neon autoscaling for evening and weekend traffic peaks, plus branches for migrations.'
   keywords: []
   noindex: false
   ogTitle: How 222 uses Neon to handle their frequent spikes in demand - Neon
@@ -32,6 +30,16 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+222 curates in-person social experiences and relies on Neon autoscaling for evening and weekend traffic peaks, plus branches for migrations.
+
+- **Use case:** [Bursty workloads](/use-cases/bursty-workloads)
+- **Neon features:** Lakebase Postgres, autoscaling, branching, Neon API
+- **From the story:**
+  - When we launched our iOS app in February, we charted on the App Store; Neon’s managed database experience made it effortless to handle this traffic.
+  - This tooling, built on Neon’s REST API and the open-source Goose library, allows the team to run schema migrations on an exact copy of their production database without touching their production data.
+</Admonition>
 
 ![Chart of 222's database load spiking on weekends, peaking at 9.7 GiB total RAM on Saturday](https://cdn.neonapi.io/public/images/pages/blog/how-222-uses-neon-to-handle-their-frequent-spikes-in-demand/neon-222place-2-1024x576-617649d9.jpg)
 

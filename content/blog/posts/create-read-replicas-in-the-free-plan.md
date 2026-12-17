@@ -35,6 +35,10 @@ seo:
 
 ![Free Plan card at $0 per month with Read replicas checked, beside two stacks of database cylinders](https://cdn.neonapi.io/public/images/pages/blog/create-read-replicas-in-the-free-plan/neon-read-replicas-1-2-1024x576-f7b3259c.jpg)
 
+<Admonition type="important" title="Pricing has changed since this post">
+This post describes the Free plan in October 2024. Read replicas are still available on the Free plan, up to 3 per project. As of December 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month and 1 GB of storage (up to 20 GB across all projects). Read replicas use the same CU-hours as your other computes. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
+</Admonition>
+
 We keep bringing you new things, following up on the [10/10 spirit](https://neon.com/blog/10x-projects-on-free-plan). Today’s news: **read replicas are now available in the Free Plan.** This is particularly great if you’ve been curious to test out how awesome they are.
 
 Why are we doing this? Read Replicas are just another way to use your [compute hours](https://neon.com/docs/introduction/plans#compute). Our Free Plan includes 190 CU-hours, enough to run the smallest compute 24/7 if that’s what you prefer. But if you don’t need your database running all the time, you can invest your compute hours in more projects ([you now get ten](https://neon.com/blog/10x-projects-on-free-plan)), higher capacity (via [autoscaling](https://neon.com/docs/introduction/plans#compute)) or, now, in read replicas.

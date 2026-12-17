@@ -20,9 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: 'From days to minutes: how Neo.Tax accelerated development'
-  description: >-
-    By adopting database branches in Neon, they could speed up their end-to-end
-    testing process and start fixing bugs quickly.
+  description: 'Neo.Tax automates tax credit calculations and uses Neon branches for deploy previews, end-to-end testing, and reproducing bugs.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -34,6 +32,17 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Neo.Tax automates tax credit calculations and uses Neon branches for deploy previews, end-to-end testing, and reproducing bugs.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - Then an engineer would have to go into the database, look at all the values, and handwrite them into fixtures for our end-to-end tests… That’s multiple days for every single change.
+  - If data becomes corrupted or needs to be reset for any reason, developers can simply reset the branch from the parent development branch. This takes one second.
+  - For their enterprise customers, who oftentimes need a dedicated tenant, Neo.Tax creates a separate project for that customer.
+</Admonition>
 
 ![Calculator whose display reads Neo.Tax and database branching, on an orange and yellow background](https://cdn.neonapi.io/public/images/pages/blog/from-days-to-minutes-how-neo-tax-accelerated-their-development-lifecycle/neon-neotax-1-1-1024x576-cee0d102.jpg)
 

@@ -1,5 +1,6 @@
 import Compatibility from 'components/pages/ai-gateway/compatibility';
 import HeroIllustration from 'components/pages/ai-gateway/hero/hero-diagram';
+import KeyFacts from 'components/pages/ai-gateway/key-facts';
 import Models from 'components/pages/ai-gateway/models';
 import BackendPlatformPage from 'components/pages/backend-platform/backend-platform-page';
 import BackendServices from 'components/pages/backend-platform/backend-services';
@@ -11,6 +12,7 @@ import {
   aiGatewayPageContent,
   sharedBackendPlatformContent,
 } from 'constants/backend-platform-page-content';
+import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import fairPricingImage from 'images/pages/ai-gateway/gateway-benefits/fair-pricing.jpg';
 import simplifiedBillingImage from 'images/pages/ai-gateway/gateway-benefits/simplified-billing.jpg';
@@ -55,13 +57,14 @@ const AiGatewayPage = () => (
       itemImages={ITEM_IMAGES}
     />
     <Compatibility />
+    <KeyFacts />
     <Faq
       updatedOn={aiGatewayPageContent.updatedOn}
       items={aiGatewayPageContent.faqItems}
       titleLines={sharedBackendPlatformContent.faqTitleLines}
       variant="light"
     />
-    <BackendServices />
+    <BackendServices currentProduct={LINKS.aiGateway} />
     <BuiltForAgents />
   </BackendPlatformPage>
 );

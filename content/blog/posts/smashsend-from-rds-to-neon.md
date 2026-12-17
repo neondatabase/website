@@ -20,9 +20,7 @@ cover:
 isFeatured: true
 seo:
   title: How SMASHSEND Cut Costs by 95% by Moving from RDS to Neon - Neon
-  description: >-
-    SMASHSEND runs on Postgres, and at first, they picked AWS RDS. But soon
-    enough, RDS started introducing some problems.
+  description: 'SMASHSEND is an AI-powered email marketing tool for small businesses that moved its bursty Postgres workload from AWS RDS to Neon.'
   keywords: []
   noindex: false
   ogTitle: How SMASHSEND Cut Costs by 95% by Moving from RDS to Neon - Neon
@@ -32,6 +30,17 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/smashsend-from-rds-to-neon/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+SMASHSEND is an AI-powered email marketing tool for small businesses that moved its bursty Postgres workload from AWS RDS to Neon.
+
+- **Use case:** [Bursty workloads](/use-cases/bursty-workloads)
+- **Neon features:** Lakebase Postgres, autoscaling, connection pooling, branching, Vercel integration
+- **From the story:**
+  - The SMASHSEND team ended up paying $1,000 to $1,500 every month, even when the database was idle most of the time.
+  - They followed a straightforward migration plan, and were fully moved over by the end of the afternoon.
+  - The moment SMASHSEND switched, their background jobs stopped failing.
+</Admonition>
 
 <blockquote>
 <p><strong>“We moved from AWS RDS to Neon in literally hours, and the benefits have already been massive. Built-in pooling fixed our background job failures, branching lets us test safely, and we cut our database bill from $1,500 to $70 a month”</strong>  (<a href="https://www.linkedin.com/in/jgferreiro/"><em>Jorge Ferreiro</em></a><em>, Founder of </em><a href="https://smashsend.com/"><em>SMASHSEND</em></a><em>)</em></p>

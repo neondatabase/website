@@ -20,9 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: How Supergood unlocked their Postgres developer productivity
-  description: >-
-    Neon allows Supergood to ship faster than ever by removing the delays caused
-    by slow-moving servers and database copies.
+  description: 'Supergood monitors third-party API usage and costs, ingesting API metrics into Neon and using a branch per developer, staging, and data science.'
   keywords: []
   noindex: false
   ogTitle: How Supergood unlocked their Postgres developer productivity - Neon
@@ -32,6 +30,17 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-supergood-unlocked-their-postgres-developer-productivity/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Supergood monitors third-party API usage and costs, ingesting API metrics into Neon and using a branch per developer, staging, and data science.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching, read replicas, scale to zero
+- **From the story:**
+  - “I just spin up a branch of Postgres for them and they can get onboard on the platform in 2 seconds.”
+  - “The Neon bill is lower than I expect it to be every time”, said Alex.
+  - Under the hood, Supergood is powered by Neon as their mission-critical database.
+</Admonition>
 
 ![Metal compass marked with the Neon and Supergood logos, illustrating the Supergood case study](https://cdn.neonapi.io/public/images/pages/blog/how-supergood-unlocked-their-postgres-developer-productivity/neon-supergood-1024x576-5214749c.jpg)
 

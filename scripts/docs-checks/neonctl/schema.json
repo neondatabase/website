@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.13.0",
+  "neonctlVersion": "9.15.4",
   "binaries": [
     "neonctl",
     "neon"
@@ -222,12 +222,17 @@
     },
     "ask": {
       "aliases": [],
-      "positionals": [],
+      "positionals": [
+        {
+          "name": "question",
+          "describe": "The question to ask",
+          "type": "string"
+        }
+      ],
       "options": {
         "prompt": {
           "type": "string",
-          "describe": "The question to ask",
-          "required": true
+          "describe": "The question to ask, as a flag instead of <question>"
         },
         "url": {
           "type": "string",
@@ -237,10 +242,10 @@
       },
       "commands": {},
       "describe": "Ask a question about Neon",
-      "usage": "$0 ask --prompt <question>",
+      "usage": "$0 ask <question>",
       "examples": [
         {
-          "command": "$0 ask --prompt \"How do schema-only branches work?\"",
+          "command": "$0 ask \"How do schema-only branches work?\"",
           "description": "Ask a question about Neon"
         }
       ]
@@ -1923,7 +1928,7 @@
       "aliases": [],
       "positionals": [
         {
-          "name": "query",
+          "name": "terms",
           "describe": "What to search for",
           "type": "string"
         }
@@ -1947,6 +1952,10 @@
           "describe": "Maximum number of results (1-40)",
           "default": 10
         },
+        "query": {
+          "type": "string",
+          "describe": "What to search for, as a flag instead of <terms>"
+        },
         "url": {
           "type": "string",
           "describe": "Override the site search URL",
@@ -1959,8 +1968,7 @@
           "aliases": [],
           "positionals": [
             {
-              "name": "query",
-              "required": true,
+              "name": "terms",
               "describe": "What to search for",
               "type": "string"
             }
@@ -1977,11 +1985,12 @@
               "command": "$0 docs search \"create branch\" --category api --category docs",
               "description": "Search only the API reference and the docs"
             }
-          ]
+          ],
+          "usage": "$0 docs search <terms> [options]\n\nSearch neon.com: docs, API reference, PostgreSQL tutorial, guides, FAQs, changelog, and blog"
         }
       },
       "describe": "Search neon.com docs, guides, and more",
-      "usage": "$0 docs <query> [options]",
+      "usage": "$0 docs <terms> [options]",
       "examples": [
         {
           "command": "$0 docs \"reset a branch\"",

@@ -98,7 +98,7 @@ All systems are hosted on AWS and Azure, where we have implemented specific secu
 
 - **PII Backup, Retention, and Deletion Policies with S3 Versioning**
 
-  Customer data backups are stored in cloud object storage, such as Amazon S3 and Azure Blob Storage, with versioning enabled, allowing recovery from accidental deletions or modifications. Data is encrypted using server-side encryption (SSE) and is retained for 30 days. Data deletion follows policies that meet SOC 2, ISO, GDPR, and CCPA requirements, including data subject requests.
+  Customer data backups are stored in cloud object storage, such as Amazon S3 and Azure Blob Storage, with versioning enabled, allowing recovery from accidental deletions or modifications. Data is encrypted using server-side encryption (SSE) and is retained for 30 days. This 30-day retention covers previous versions of Neon's storage files, which Neon keeps for its own recovery. It isn't a restore window you can use. How far back you can restore a branch depends on your project's [history window](/docs/postgres/backup-restore/history-window). Data deletion follows policies that meet SOC 2, ISO, GDPR, and CCPA requirements, including data subject requests.
 
 - **Vulnerability Management with Orca and Oligo**
 
@@ -113,3 +113,5 @@ All systems are hosted on AWS and Azure, where we have implemented specific secu
 To learn more about how we protect your data and uphold the highest standards of security and privacy, visit our [Trust Center](https://trust.neon.com/), where paid customers can request the SOC 2 report and the latest penetration test report. ISO certificates are in the due diligence package on the [Databricks Security & Trust Center](https://www.databricks.com/trust/compliance).
 
 For privacy-related questions, reach out to [privacy@databricks.com](mailto:privacy@databricks.com).
+
+Neon's [Data Processing Addendum (DPA)](https://neon.com/pdf/DPA.pdf) and [list of subprocessors](https://neon.com/subprocessors) are public. To get notified when the subprocessor list changes, [subscribe to subprocessor updates](https://neon.com/subscribe-to-subprocessors).

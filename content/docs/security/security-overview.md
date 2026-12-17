@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/security/security
   - /docs/security
-updatedOn: '2026-12-07T17:26:43.988Z'
+updatedOn: '2026-12-17T02:13:20.628Z'
 ---
 
 Neon secures the infrastructure your data runs on. You decide who can reach your account, your projects, and your data. This page walks through the controls you have at each layer and links to the page that sets each one up.
@@ -24,7 +24,7 @@ To work through these controls one at a time for a production project, use the [
 
 These protections are always on. You don't configure them.
 
-- **Encrypted Postgres connections.** Neon rejects Postgres connections that don't use SSL/TLS. To also verify that you're talking to Neon, see [Verify the server when you connect](#verify-the-server-when-you-connect).
+- **Encrypted Postgres connections.** Neon rejects Postgres connections that don't use SSL/TLS. Every endpoint also supports TLS 1.3 with hybrid post-quantum key exchange (`X25519MLKEM768`), with no configuration needed. See [Post-quantum key exchange](/docs/connect/connect-securely#post-quantum-key-exchange). To also verify that you're talking to Neon, see [Verify the server when you connect](#verify-the-server-when-you-connect).
 - **Strong role passwords.** Every Postgres role password needs at least 60 bits of entropy. Neon generates passwords like that for roles you create in the Console, CLI, or API, and rejects weaker passwords set with `CREATE ROLE` or `ALTER ROLE`. Neon accepts passwords only in plaintext, so a pre-hashed password can't skip the check.
 - **Secret scanning on GitHub.** Neon is a GitHub secret scanning partner. See [GitHub secret scanning](#github-secret-scanning).
 
@@ -114,7 +114,9 @@ Don't rely on that to catch a leak. GitHub doesn't scan private repositories or 
 
 Rotate your database credentials regularly, and immediately if one is exposed. A Neon connection string is built from a role and its password, so you rotate it by resetting the role's password. See [Reset a password](/docs/manage/roles#reset-a-password) for the Console, CLI, API, and SQL methods.
 
-After you reset a password, new connections with the old password fail. Sessions that are already open stay connected until they disconnect. Copy the new connection string from the **Connect** modal (**Connect** in the Console nav) and roll it out everywhere it is stored, including deployment platform environment variables, CI/CD secrets, secret managers, and local `.env` files, before clients reconnect.
+After you reset a password, the old one stops working on the next connection. Existing sessions, including already-authenticated pooled connections through PgBouncer, remain open until they disconnect or the compute restarts or suspends. To disconnect existing direct and pooled connections immediately and require every client to reconnect with the new password, [restart the compute](/docs/manage/computes#restart-a-compute).
+
+Copy the new connection string from the **Connect** modal (**Connect** in the Console nav) and roll it out everywhere it is stored, including deployment platform environment variables, CI/CD secrets, secret managers, and local `.env` files, before clients reconnect.
 
 ### Rotate after a leak or breach
 

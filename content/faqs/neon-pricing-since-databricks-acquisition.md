@@ -2,14 +2,14 @@
 title: 'Has Neon pricing gone up since the Databricks acquisition?'
 subtitle: 'No. Neon has cut its per-unit compute and egress prices since Databricks announced it would acquire Neon in May 2025, and raised the Free plan to 100 projects with 100 CU-hours each.'
 createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-03T15:14:56.207Z'
+updatedOn: '2026-12-07T16:00:28.768Z'
 isDraft: false
 previousLink:
-  title: 'How do I move a supabase-js app to another backend without rewriting my queries?'
-  slug: move-supabase-js-app-without-rewriting-queries
+  title: 'Does Neon offer a DPA, and is it GDPR compliant?'
+  slug: neon-dpa-gdpr-compliance
 nextLink:
-  title: 'Is there an OpenRouter alternative without a markup or credit fee?'
-  slug: openrouter-alternative-no-markup-credit-fee
+  title: 'How do I get Neon''s SOC 2 report or penetration test results?'
+  slug: neon-soc-2-report-penetration-test
 ---
 
 No. Neon's list prices have gone down, and the Free plan has grown. Databricks [announced it would acquire Neon](/blog/neon-and-databricks) in May 2025. Since then, Neon has moved to usage-based pricing with no monthly minimum, cut compute prices on both paid plans, lowered egress to $0.09/GB, and multiplied the Free plan's allowances ([We're lowering egress prices](/blog/were-lowering-egress-prices)). Neon still has its own plans, pricing page, and a permanent Free plan that doesn't require a credit card ([pricing](https://neon.com/pricing)).
