@@ -4,10 +4,10 @@ subtitle: 'Run your AI SDK app on local Ollama models in development, then switc
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-13T00:00:00.000Z'
-updatedOn: '2026-12-14T17:25:14.750Z'
+updatedOn: '2026-12-17T05:43:24.279Z'
 ---
 
-Developing AI features against hosted APIs burns tokens on every prompt tweak, slows down iteration, and ties development to an internet connection. Running local models with [Ollama](https://ollama.com) lets you experiment for free without API costs, while [Neon AI Gateway](/docs/ai-gateway) gives you hosted open-weight and frontier models in production.
+Developing AI features against hosted APIs burns tokens on every prompt tweak, slows down iteration, and ties development to an internet connection. Running local models with [Ollama](https://ollama.com) lets you experiment for free without API costs, while [Neon AI Gateway](/docs/ai-gateway/overview) gives you hosted open-weight and frontier models in production.
 
 With the [AI SDK](https://ai-sdk.dev), [`ai-sdk-ollama`](https://www.npmjs.com/package/ai-sdk-ollama), and [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider), you can keep one codebase for both environments and switch providers with a single environment variable.
 
@@ -339,6 +339,7 @@ The `draftReply()` function streams the model's response directly to the termina
 Create `src/index.ts` to run the triage and reply steps in sequence:
 
 ```ts filename="src/index.ts" showLineNumbers
+import { existsSync } from 'node:fs';
 import { getModelInfo } from './model';
 import { draftReply } from './reply';
 import { triageMessage } from './triage';
@@ -346,7 +347,11 @@ import { triageMessage } from './triage';
 const DEFAULT_MESSAGE =
   "Hi, I'm Alex Lopez. Order ORD-1042 was supposed to arrive yesterday and I still have not received it. Can you check where it is?";
 
-process.loadEnvFile('.env.local');
+if (existsSync('.env.local')) {
+  process.loadEnvFile('.env.local');
+} else if (existsSync('.env')) {
+  process.loadEnvFile('.env');
+}
 
 async function main() {
   const message = process.argv.slice(2).join(' ').trim() || DEFAULT_MESSAGE;
@@ -449,7 +454,7 @@ You can also swap the chat or decision model on AI Gateway by overriding `NEON_M
 AI_PROVIDER=neon NEON_MODEL=gpt-6-1-terra NEON_DECISION_MODEL=openjev-qwen35-4b npm run triage
 ```
 
-`@neon/ai-sdk-provider` automatically routes each model ID to the right gateway API (decision models, OpenAI, Anthropic, Gemini, and open-weight models). You can browse all available models and pricing in the [model catalog](/docs/ai-gateway/models).
+`neon()` routes each chat model ID to the right gateway API (OpenAI, Anthropic, Gemini, and open-weight models), and `neon.decisionModel()` calls the decision models. You can browse all available models and pricing in the [model catalog](/docs/ai-gateway/models).
 
 </Steps>
 
