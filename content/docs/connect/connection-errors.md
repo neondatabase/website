@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-04T17:32:02.335Z'
+updatedOn: '2026-12-17T16:29:27.754Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -22,6 +22,7 @@ This topic describes how to resolve connection errors you may encounter when usi
 - [Password authentication failed for user](#password-authentication-failed-for-user)
 - [Couldn't connect to compute node](#couldnt-connect-to-compute-node)
 - [Can't reach database server](#cant-reach-database-server)
+- [Port 5432 is blocked](#port-5432-is-blocked)
 - [Error undefined: Database error](#error-undefined-database-error)
 - [Terminating connection due to administrator command](#terminating-connection-due-to-administrator-command)
 - [Unsupported startup parameter](#unsupported-startup-parameter)
@@ -179,6 +180,17 @@ Please make sure your database server is running at `ep-white-thunder-826300.us-
 A compute in Neon has two main states: **Active** and **Idle**. Active means that Postgres is currently running. If there are no active queries for 5 minutes, the activity monitor gracefully places the compute into an idle state to reduce compute usage.
 
 When you connect to an idle compute, Neon automatically activates it. Activation typically happens within a few seconds. If the error above is reported, it most likely means that the Prisma query engine timed out before your Neon compute was activated. For dealing with this connection timeout scenario, refer to the [Troubleshooting section](/docs/guides/prisma#troubleshooting) of our Prisma guide. Our [connection latency and timeout](/docs/connect/connection-latency) documentation may also be useful in addressing this issue.
+
+## Port 5432 is blocked
+
+Some networks, such as office, school, or ISP networks, block outbound traffic on port 5432. That's the port Neon uses for standard Postgres connections. On these networks, those connections time out or fail with errors like Prisma's `P1001: Can't reach database server`.
+
+You can still reach Neon on port 443:
+
+- **Application queries:** use the [Neon serverless driver](/docs/serverless/serverless-driver) from JavaScript or TypeScript. It sends queries over HTTPS, or over secure WebSockets when you use `Pool` or `Client`. Both use port 443.
+- **One-off SQL and schema changes:** run them in the [SQL Editor](/docs/get-started/query-with-neon-sql-editor) in the Neon Console.
+
+Tools that open a standard Postgres connection, such as `psql`, `pg_dump`, and most migration tools, still need port 5432. Run them from a network that allows it, such as a CI runner or a cloud VM.
 
 ## Error undefined: Database error
 
