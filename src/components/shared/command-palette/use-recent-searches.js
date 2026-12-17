@@ -12,10 +12,11 @@ export const RECENT_SEARCHES_MAX = 5;
 const MAX_TEXT_LENGTH = 200;
 
 // Same-site paths or https URLs only, so a tampered entry can't become a javascript: link.
+// Browsers read "/\host" like "//host", so a backslash after the slash is rejected too.
 const isSafeHref = (href) =>
   typeof href === 'string' &&
   href.length <= 2048 &&
-  ((href.startsWith('/') && !href.startsWith('//')) || href.startsWith('https://'));
+  ((href.startsWith('/') && !/^\/[/\\]/.test(href)) || href.startsWith('https://'));
 
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 

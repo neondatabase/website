@@ -1,3 +1,4 @@
+import { isCommandPaletteEnabled } from 'components/shared/command-palette/is-command-palette-enabled';
 import SEO_DATA from 'constants/seo-data';
 
 // Queries with one obvious destination, answered without calling site search.
@@ -95,6 +96,7 @@ const SAMPLE_DATABASE = [
 // Product landing pages aren't in the neon-agent index yet (it has no `page`
 // collection), so a product name pins the landing page and its docs entry point.
 // They sit above search results: "functions" or "search" also match Postgres topics.
+// Only with NEXT_PUBLIC_SITE_COMMAND_PALETTE on, so production search is unchanged until then.
 // Retire an entry once neon-agent indexes that page.
 function productPage({ url, title, excerpt }) {
   const slug = new URL(url).pathname.slice(1);
@@ -277,7 +279,7 @@ const PRODUCTS = [
       }),
     ],
   },
-].map((entry) => ({ ...entry, aboveResults: true }));
+].map((entry) => ({ ...entry, aboveResults: true, commandPaletteOnly: true }));
 
 const PINNED = [
   ...PRODUCTS,
@@ -340,8 +342,14 @@ export function normalizePinnedQuery(query) {
     .trim();
 }
 
-export function pinnedSiteSearchHits(query, categories) {
+function pinnedEntry(query) {
   const entry = PINNED_BY_QUERY.get(normalizePinnedQuery(query));
+  if (!entry || (entry.commandPaletteOnly && !isCommandPaletteEnabled())) return undefined;
+  return entry;
+}
+
+export function pinnedSiteSearchHits(query, categories) {
+  const entry = pinnedEntry(query);
   if (!entry) return null;
   const hits =
     entry.anyCategory || !categories
@@ -351,7 +359,7 @@ export function pinnedSiteSearchHits(query, categories) {
 }
 
 export function pinsAboveResults(query) {
-  return PINNED_BY_QUERY.get(normalizePinnedQuery(query))?.aboveResults === true;
+  return pinnedEntry(query)?.aboveResults === true;
 }
 
 // Pins first, then search hits for pages the pins don't already show.
