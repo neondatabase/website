@@ -15,8 +15,8 @@ summary: >-
   so the source keeps serving traffic until cutover. Request help with your
   source database and size to get a migration plan. For larger migrations, the
   Neon team reviews the plan and cutover with you and can offer credits toward
-  migration costs. DEV moved a 1.2 TB database from Heroku, and Invenco moved
-  from Aurora Serverless v2 with logical replication.
+  migration costs. Ibotta and Afresh run production workloads on Lakebase on
+  Databricks, and DEV moved a 1.2 TB database from Heroku to Neon.
 enableTableOfContents: true
 seo:
   title: 'Migration Assistance: Move Production Postgres to Neon'
@@ -35,14 +35,17 @@ Tell us which database you're on and how large it is, and we'll help you plan th
 
 <MigrationForm />
 
-| Team                                                                   | Migration                                                                                                                                 |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| [DEV](/blog/dev-from-heroku-to-neon)                                   | Moved its 1.2 TB production database from Heroku to Neon                                                                                  |
-| [traconiq](/blog/why-traconiq-migrated-from-aws-rds-to-neon)           | Moved a multi-TB telemetry dataset from four Amazon RDS instances, replacing duplicated environments with branches                        |
-| [Invenco](/blog/why-invenco-migrated-from-aurora-serverless-v2-to-neon) | Moved services from Aurora Serverless v2 one at a time with logical replication and minimal downtime, cutting database costs by 80%       |
-| [SMASHSEND](/blog/smashsend-from-rds-to-neon)                          | Moved from Amazon RDS in about 3 hours and cut its database bill from $1,500 to $70 a month                                               |
+| Customer | Result |
+| --- | --- |
+| [Ibotta](https://www.databricks.com/customers/ibotta/lakebase) | Serves ML recommendations and a client analytics API across a network that reaches 200M+ consumers; outages that happened about every other week dropped to zero after migrating to Lakebase |
+| [Afresh](https://www.databricks.com/customers/afresh/lakebase) | Replaced Azure-hosted Postgres with Lakebase behind its store-level product suite, which serves 12,500+ grocery departments from one instance |
+| [Retool](https://www.databricks.com/customers/retool/lakebase) | Runs more than 1 million Lakebase databases at 80% lower annual operating cost, with zero engineers working full-time on database upkeep |
+| [PRADA Group](https://www.databricks.com/customers/pradagroup/lakebase) | Serves thousands of KPIs from Lakebase to stores, e-commerce, and dashboards about 130x faster, from about 2 seconds to 15 ms |
+| [Novo Nordisk](https://www.databricks.com/customers/novo-nordisk/lakebase) | Replaced self-hosted Postgres silos with Lakebase and ingests clinical trial data 30x faster |
+| [DEV](/blog/dev-from-heroku-to-neon) | Moved its 1.2 TB production database from Heroku to Neon |
+| [Invenco](/blog/why-invenco-migrated-from-aurora-serverless-v2-to-neon) | Moved services from Aurora Serverless v2 one at a time with logical replication and minimal downtime, cutting database costs by 80% |
 
-<QuoteBlock quote="Our Heroku bill was thousands of dollars a month, and we knew this bill was inflated. We either had too many or too few resources allocated to our database, and adjustments typically were a big project with downtime" author="ben-halpern" role="Co-Founder at DEV" link="/blog/dev-from-heroku-to-neon" />
+<QuoteBlock quote="We used to have an outage every other week where we had to restart everything. We haven't had any incidents for a few months now." author={{ name: 'Dennis Johnson', company: 'Staff Software Engineer at Ibotta' }} link="https://www.databricks.com/customers/ibotta/lakebase" />
 
 ## What you get
 
