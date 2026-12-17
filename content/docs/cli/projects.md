@@ -28,7 +28,7 @@ Lists projects that belong to your Neon account, as well as any projects that we
 
 <CliOptions command="projects list" />
 
-- List projects in your [default organization](/docs/reference/glossary#default-organization). If no organization context is set, the CLI prompts you to select one.
+- List projects in your [default organization](/docs/reference/glossary#default-organization). If no organization context is set, the CLI prompts you to select one. Without a terminal, it uses your only organization, or fails and lists the IDs to pass with `--org-id`.
 
   ```bash
   neon projects list

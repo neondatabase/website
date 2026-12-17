@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.19.2",
+  "neonctlVersion": "9.19.3",
   "binaries": [
     "neonctl",
     "neon"
@@ -1013,13 +1013,13 @@
               "describe": "Region ID for the new project (e.g. aws-eu-central-1). Defaults to aws-us-east-2"
             },
             "service": {
-              "_comment": "Built by the servicesOption() factory in neon_services.ts (see config init services override). Passed as `.option(\"service\", servicesOption(...))`, which the parser drops entirely, so this override supplies the whole option. Verified against claim.ts at neonctl 8.3.4.",
+              "_comment": "Built by the servicesOption() factory in neon_services.ts (see config init services override). Passed as `.option(\"service\", servicesOption(...))`, which the parser drops entirely, so this override supplies the whole option. Verified against claim.ts at neonctl 8.3.4; 9.19.0 (#1477) allowed all NEON_SERVICES, adding realtime; reverified at 9.19.3.",
               "type": "array",
               "alias": [
                 "s",
                 "services"
               ],
-              "describe": "Services to request for the claimable project: postgres, auth, data-api, functions, object-storage, ai-gateway. Repeat the flag or comma-separate. Postgres is always included. Services unavailable before claim are recorded and reported."
+              "describe": "Services to request for the claimable project: postgres, auth, data-api, functions, object-storage, ai-gateway, realtime. Repeat the flag or comma-separate. Postgres is always included. Services unavailable before claim are recorded and reported."
             }
           },
           "commands": {},
@@ -3140,7 +3140,7 @@
             },
             "logql": {
               "type": "string",
-              "describe": "Raw LogQL expression (stream selectors and line filters only). Replaces the structured filters; the window, --limit, --sort-order and --cursor still apply."
+              "describe": "Raw LogQL expression: a stream selector with line filters and string metadata filters, e.g. {entity_type=\"pg_endpoint\"} | log_source=\"postgres\". Replaces the structured filters; the window, --limit, --sort-order and --cursor still apply."
             },
             "minimum-severity": {
               "type": "string",
