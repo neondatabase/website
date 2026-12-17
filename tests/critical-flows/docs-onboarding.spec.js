@@ -49,9 +49,10 @@ test.describe('critical documentation onboarding', () => {
     // Phone widths collapse the category chips into a single menu.
     if (isMobile) {
       const categoryMenu = searchDialog.locator('[data-test="search-category-menu"]');
-      await expect(categoryMenu).toHaveText('Search in: Docs');
+      // Docs pages search Docs and API Docs by default.
+      await expect(categoryMenu).toHaveText('Search in: Docs, API Docs');
       await categoryMenu.click();
-      const options = page.getByRole('listbox', { name: 'Search in: Docs' });
+      const options = page.getByRole('listbox', { name: 'Search in: Docs, API Docs' });
       await expect(options.getByRole('option', { name: 'Docs', exact: true })).toHaveAttribute(
         'aria-selected',
         'true'

@@ -130,6 +130,7 @@ describe('/api/search CORS', () => {
   });
 
   it('puts product pins above search results without repeating a pinned page', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_COMMAND_PALETTE', 'true');
     const docsOverview = {
       ...SEARCH_HIT,
       url: 'https://neon.com/docs/ai-gateway/overview',

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   PINNED_QUERIES,
@@ -24,6 +24,15 @@ const PRODUCT_PINS = {
   search: ['https://neon.com/docs/ai/lakebase-search'],
 };
 const PRODUCT_QUERIES = Object.keys(PRODUCT_PINS);
+
+// Product pins ship with the site-wide command palette.
+beforeEach(() => {
+  vi.stubEnv('NEXT_PUBLIC_SITE_COMMAND_PALETTE', 'true');
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe('normalizePinnedQuery', () => {
   it('lowercases, drops apostrophes, and turns punctuation into single spaces', () => {
@@ -129,6 +138,15 @@ describe('pinnedSiteSearchHits', () => {
     expect(pinnedSiteSearchHits('auth', ['docs'])?.map((hit) => hit.url)).toEqual(
       PRODUCT_PINS.auth
     );
+  });
+
+  it('leaves product names to search while the command palette flag is off', () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_COMMAND_PALETTE', 'false');
+    for (const query of PRODUCT_QUERIES) {
+      expect(pinnedSiteSearchHits(query), query).toBeNull();
+      expect(pinsAboveResults(query), query).toBe(false);
+    }
+    expect(pinnedSiteSearchHits('pricing')?.[0]?.url).toBe('https://neon.com/pricing');
   });
 
   it('lists each pinned query once, already normalized', () => {

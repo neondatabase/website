@@ -18,6 +18,8 @@ const SearchInput = ({ className, value, onChange, asPlaceholder }) => {
    * Handle keyboard shortcuts for search box
    */
   const handleKeyDown = (event) => {
+    // The command palette's document listener runs first and claims the shortcut when it opens.
+    if (event.defaultPrevented) return;
     if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
       event.preventDefault();
       inputRef.current?.focus();

@@ -77,6 +77,7 @@ describe('useRecentSearches', () => {
       { title: 'No href' },
       { title: 'Script', href: 'javascript:alert(1)' },
       { title: 'Protocol relative', href: '//evil.example' },
+      { title: 'Backslash relative', href: '/\\evil.example' },
       { title: 'Plain http', href: 'http://neon.com/docs' },
     ]) {
       act(() => result.current.addRecent(bad));

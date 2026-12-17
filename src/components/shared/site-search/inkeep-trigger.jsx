@@ -32,12 +32,13 @@ const InkeepTrigger = ({
   const categoryOptions = categoryIdsFor(pathname);
   const source = isNotFoundPage ? '404' : 'docs';
 
-  // The shortcut opens the same scope as this button.
+  // The shortcut opens the same scope as this button. hideAskAi is always set, so a docs
+  // 404's registered defaults can't hide Ask AI from the header search on the same page.
   useCommandPaletteDefaults({
     source,
     defaultCategories,
     categoryOptions,
-    ...(isNotFoundPage && { hideAskAi: true }),
+    hideAskAi: isNotFoundPage,
   });
 
   const openSearch = () =>
@@ -45,7 +46,7 @@ const InkeepTrigger = ({
       source,
       defaultCategories,
       categoryOptions,
-      ...(isNotFoundPage && { hideAskAi: true }),
+      hideAskAi: isNotFoundPage,
     });
 
   return (

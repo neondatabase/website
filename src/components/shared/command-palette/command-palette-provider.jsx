@@ -170,10 +170,13 @@ const CommandPaletteProvider = ({ children }) => {
     };
   }, []);
 
-  // A shared chat link (?chatId=...) opens the chat it points to.
+  // A shared chat link (?chatId=...) opens the chat it points to. With the flag off, only on
+  // pages with a docs search, as before. Runs after the triggers' effects have registered.
   useEffect(() => {
     const chatId = new URLSearchParams(window.location.search).get('chatId');
-    if (chatId) setChat({ isOpen: true, chatId });
+    if (chatId && (isCommandPaletteEnabled() || defaultsRef.current.length > 0)) {
+      setChat({ isOpen: true, chatId });
+    }
   }, []);
 
   // The one Cmd/Ctrl+K listener on the site.

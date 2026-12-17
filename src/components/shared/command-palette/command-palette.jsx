@@ -537,7 +537,12 @@ const CommandPalette = ({
         setActiveIndex(0);
         setStatus('ok');
       } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') {
+        // A newer query aborted this one, possibly while its body was read (which the
+        // .catch above turns into null), so it must not show an error.
+        if (
+          controller.signal.aborted ||
+          (err instanceof DOMException && err.name === 'AbortError')
+        ) {
           return;
         }
         setHits([]);
@@ -824,6 +829,8 @@ const CommandPalette = ({
             prefetch={false}
             tabIndex={-1}
             aria-hidden
+            // Like the options, keeps focus in the input (a modified click leaves the palette open).
+            onMouseDown={(event) => event.preventDefault()}
             onClick={(event) => onOptionClick(event, docsOption)}
           >
             Docs
