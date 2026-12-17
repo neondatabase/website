@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/branch-protection
   - /docs/manage/protected-branches
-updatedOn: '2026-12-05T13:57:28.399Z'
+updatedOn: '2026-12-16T02:12:22.162Z'
 ---
 
 Neon's protected branches feature implements a series of protections:
@@ -172,7 +172,7 @@ After you've selected the protected branches option, click **Save changes** to a
 
 ## Restore a protected branch
 
-You can't [reset a protected branch from its parent](/docs/manage/branches#reset-a-branch-from-parent), but you can [instantly restore](/docs/postgres/backup-restore/branch-restore) it to an earlier point in its own history or from another branch. The restore must keep a backup of the branch's current state. The Console always creates one. With the CLI or API, pass a backup name (`--preserve-under-name` or `preserve_under_name`), or the restore fails with `cannot restore protected branch without preserving under a new name`.
+You can't [reset a protected branch from its parent](/docs/manage/branches#reset-a-branch-from-parent), but you can [instantly restore](/docs/postgres/backup-restore/branch-restore) it to an earlier point in its own history or from another branch. A protected branch with no parent, such as a protected default branch, can't be restored from another branch. The restore must keep a backup of the branch's current state. The Console always creates one. With the CLI or API, pass a backup name (`--preserve-under-name` or `preserve_under_name`), or the restore fails with `cannot restore protected branch without preserving under a new name`.
 
 The backup branch is also protected. Keep in mind:
 

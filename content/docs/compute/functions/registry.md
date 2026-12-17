@@ -235,7 +235,7 @@ The last command prints a `neon dev --source …` line for each function it crea
 - Every `process.env` read is declared in `environment`, and no secret or default key is hard-coded.
 - There are no network calls at import time and no telemetry the user didn't ask for.
 - The recommended operations are the ones most users want on day one.
-- `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. The `Next:` list from `neon functions new` doesn't cover services, so users rely on the README for them.
+- `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. With Neon CLI 9.14.0 or later, `neon functions new` also declares the services listed in a `neon.ts` that the template ships next to a function module (`<module>.neon.ts`). Users on an older CLI rely on the README for those services.
 
 ## Where the catalog is served
 

@@ -39,6 +39,13 @@ const defaultConfig = {
       './public/images/og-image/docs-background.jpg',
       './public/images/technology-logos/neon-dark.svg',
     ],
+    '/examples/[slug]/og': [
+      './src/fonts/geist-mono/GeistMono-Regular.ttf',
+      './src/fonts/inter/Inter-Regular.ttf',
+      './public/images/og-image/logo.png',
+      './public/images/og-image/docs-background.jpg',
+      './content/data/examples.yaml',
+    ],
     '/mcp-server/stats/og': [
       './src/fonts/geist-mono/GeistMono-Regular.ttf',
       './src/fonts/inter/Inter-Regular.ttf',
@@ -3036,16 +3043,15 @@ const defaultConfig = {
         destination: '/platform-terms',
         permanent: true,
       },
-      // /demos index and /templates gallery removed (outdated marketing pages).
       // /demos/* sub-routes (regional-latency, ping-thing) remain as external rewrites below.
       {
         source: '/demos',
-        destination: '/use-cases',
+        destination: '/examples',
         permanent: true,
       },
       {
         source: '/templates',
-        destination: 'https://github.com/neondatabase/examples',
+        destination: '/functions/templates',
         permanent: true,
       },
       {

@@ -31,6 +31,10 @@ seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/build-a-software-factory-for-your-growth-experiments/social.jpg
 ---
 
+<Admonition type="tip" title="Build your own software factory">
+This growth factory is one of several we run at Neon. To build your own, see [How to build a software factory](/software-factory). It has a Functions template that turns GitHub issues and Sentry errors into pull requests, a starter prompt for your coding agent, and answers to common questions.
+</Admonition>
+
 With agents and factories speeding up how fast new features ship, growth work has to keep up. We mean the kind of product tasks that look at your funnels and refine them: finding where users drop off, trying a change and measuring whether it helped. More changes mean more paths to track and more experiments to run to keep user journeys lean and optimized.
 
 On our small growth team, a lot of our time went into the same three steps every week:
@@ -40,6 +44,8 @@ On our small growth team, a lot of our time went into the same three steps every
 - Turning an idea into a flag-gated change with a test, screenshots and an experiment definition
 
 We built a growth factory to take care of most of it. The idea that shapes the whole design is that the factory has to learn the team's judgment, not just its chores. We'd been using agents for a while to pull numbers, read code and build variants. They did all of that well, but they didn't know which ideas mattered most to us at any given moment, or which design fit the product. Now the factory learns from every decision the team makes and feeds it into the next run.
+
+For other workflows, see [software factory examples from Neon teams](/software-factory#factories-we-run).
 
 ## How to build a growth factory
 

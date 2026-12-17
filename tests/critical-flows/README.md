@@ -19,10 +19,10 @@ and PR description together when a critical destination or outcome changes.
 
 | Test ID           | Priority | Journey                                 | Expected outcome                                                            |
 | ----------------- | -------- | --------------------------------------- | --------------------------------------------------------------------------- |
+| `TC-ACQ-001`      | P0       | Homepage signup                         | CTA targets Neon Console signup                                             |
 | `TC-ACQ-002..005` | P0       | Desktop and mobile authentication entry | Login and signup destinations remain correct                                |
 | `TC-ACQ-006..008` | P0       | Pricing plan selection                  | Free targets signup; Launch and Scale target billing                        |
-| `TC-ACQ-009`      | P0       | Homepage agent setup prompt             | Hero "Copy prompt" copies the agent setup prompt verbatim                   |
-| `TC-DOC-002`      | P0       | Documentation onboarding                | Docs load, quickstart is reachable, search opens, init command copies       |
+| `TC-DOC-001..002` | P0       | Documentation onboarding                | Docs load, quickstart is reachable, search opens, init command copies       |
 | `TC-LEAD-001*`    | P0       | Contact sales                           | Required fields, email, analytics payload, success, and failure states work |
 | `TC-LEAD-002`     | P1       | Startup application                     | Apply Now CTA targets the external Google Sites application form            |
 | `TC-LEAD-003*`    | P1       | AI agent application                    | Required email, analytics payload, success, and failure states work         |

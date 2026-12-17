@@ -9,10 +9,10 @@ summary: >-
   ephemeral branches with PARENT_BRANCH_ID that are deleted when the container
   stops. Both the standard postgres driver and the Neon serverless driver are
   supported through the same Docker configuration.
-updatedOn: '2026-11-09T22:07:35.000Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
-[Neon Local](https://github.com/neondatabase-labs/neon_local) is a proxy service that creates a local interface to your Neon cloud database. It supports two main use cases:
+[Neon Local](https://github.com/neondatabase/neon_local) is a proxy service that creates a local interface to your Neon cloud database. It supports two main use cases:
 
 1. **Connecting to existing Neon branches** - Connect your app to any existing branch in your Neon project
 2. **Connecting to ephemeral Neon branches** - Connect your app to a new ephemeral database branch that is instantly created when the Neon Local container starts and deleted when the container stops
