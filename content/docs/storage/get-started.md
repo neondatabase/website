@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/quickstart
-updatedOn: '2026-12-11T21:59:55.106Z'
+updatedOn: '2026-12-16T01:46:41.831Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -55,6 +55,8 @@ neon deploy          # provisions buckets and writes AWS_* vars to .env (or .env
 After deploy, your env file (`.env` if you have one, otherwise `.env.local`) contains `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Skip to [Configure your client](#configure-your-client) below.
 
 <Admonition type="note" title="Using AWS services in the same app?">
+If your env file already has AWS keys, for example for AWS itself or another storage provider, `neon deploy` replaces them with the Neon values. To leave the file unchanged, run `neon deploy --no-env-pull`.
+
 These are the standard AWS variable names, so every AWS SDK client in the app reads them, not only your storage client. If the app also calls AWS itself (for example, Amazon SES or your own S3 buckets), those calls would sign with your Neon credential. In that case, store the Neon values under your own names and pass them to the storage client explicitly: the Files SDK `neon()` adapter accepts `endpoint`, `region`, `accessKeyId`, and `secretAccessKey`.
 </Admonition>
 
@@ -216,7 +218,7 @@ client = boto3.client(
 </CodeTabs>
 
 <Admonition type="note">
-If you're using [Neon Functions](/docs/compute/functions/overview), the `AWS_*` credentials are injected automatically when a bucket is declared in `neon.ts`. No `.env` setup is needed inside a function.
+If you're using [Neon Functions](/docs/compute/functions/overview), a deployed function gets the `AWS_*` credentials automatically, whether or not you declare a bucket in `neon.ts`. No `.env` setup is needed inside a function. See [Environment variables](/docs/compute/functions/environment-variables).
 </Admonition>
 
 ## Create a bucket

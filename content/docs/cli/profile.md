@@ -89,7 +89,7 @@ neon profile create work --api-key "$KEY"
 
 `create` ignores `NEON_API_KEY`, so exporting that variable doesn't supply the key here. Pass it explicitly with `--api-key`.
 
-By default the credential is saved to a `credentials.json` file. Pass `--keyring` to store it in your operating system's keyring instead. The choice is saved per profile. `neon profile list` shows `keyring` in the `Credentials` column for a keyring profile, and `-o json` includes a `storage` field.
+For a new named profile, the credential is saved to a `credentials.<name>.json` file in the config directory. The `DEFAULT` profile uses `credentials.json`, and recreating an existing profile keeps its current file. Pass `--keyring` to store it in your operating system's keyring instead. The choice is saved per profile. `neon profile list` shows `keyring` in the `Credentials` column for a keyring profile, and `-o json` includes a `storage` field.
 
 ## neon profile list (#list)
 
@@ -126,7 +126,7 @@ Pass `-o json` to also get two more fields: `file`, which reports whether the cr
 
 ## neon profile rotate-key (#rotate-key)
 
-Mints a fresh API key for a profile, at the same scope, and revokes the one it replaces. Anything using the old key stops working immediately.
+Mints a fresh API key for a profile, at the same scope, and revokes the one it replaces. Anything using the old key stops working immediately. If you supplied the old key with `--api-key` rather than letting the CLI mint it, the CLI can't identify it, so it stays live and the command warns you. Find it with [`neon api-keys list`](/docs/cli/api-keys#list) and revoke it with [`neon api-keys revoke`](/docs/cli/api-keys#revoke).
 
 <CliUsage command="profile rotate-key" />
 
@@ -146,7 +146,7 @@ The `rotate-key` error names the exact command to run for the profile's scope.
 
 ## neon profile remove (#remove)
 
-Revokes the profile's token, then removes the profile. Anything using that token stops working immediately.
+Revokes the profile's token, then removes the profile. Anything using that token stops working immediately. An API key you supplied with `--api-key` isn't revoked: the command warns that it stays live, and you revoke it with [`neon api-keys revoke`](/docs/cli/api-keys#revoke).
 
 A key you stored with `--api-key` isn't revoked, because the CLI only revokes keys it minted. The command warns that the key stays live. Revoke it with `neon api-keys revoke` or in the [Neon Console](https://console.neon.tech).
 

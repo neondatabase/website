@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/concepts/branching
   - /docs/guides/branching
   - /docs/introduction/point-in-time-restore
-updatedOn: '2026-12-02T13:42:41.858Z'
+updatedOn: '2026-12-09T11:12:02.150Z'
 ---
 
 With Neon, you can quickly branch your data for development, testing, and various other purposes, enabling you to improve developer productivity and optimize continuous integration and delivery (CI/CD) pipelines.
@@ -39,7 +39,7 @@ A branch also copies the current state of sequences and identity columns. A bran
 
 Creating a branch does not increase load on the parent branch or affect it in any way, which means you can create a branch without impacting the performance of your production database.
 
-Each Neon project is created with a [root branch](/docs/reference/glossary#root-branch) called `main`. The first branch that you create is branched from the project's root branch. Subsequent branches can be branched from the root branch or from a previously created branch.
+Each Neon project is created with a [root branch](/docs/reference/glossary#root-branch), named `production` if you create the project in the Neon Console or `main` if you use the API or CLI. The first branch that you create is branched from the project's root branch. Subsequent branches can be branched from the root branch or from a previously created branch.
 
 <Admonition type="tip" title="Using Managed Better Auth?">
 Users, sessions, and auth configuration in the `neon_auth` schema branch with your data, so preview and test environments get isolated authentication state. See [Managed Better Auth](/docs/auth/overview) and [Branching authentication](/docs/auth/branching-authentication).

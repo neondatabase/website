@@ -109,7 +109,7 @@ Unlike `--env`, a declared variable that's unset when you deploy is removed from
 
 ## Pull variables locally
 
-`neon link` and `neon checkout` pull the branch's Neon-injected variables into a local `.env` file automatically (pass `--no-env-pull` to skip). To re-pull at any time:
+`neon link` and `neon checkout` pull the branch's Neon-injected variables into your env file (`.env` if one exists in your project directory, otherwise `.env.local`) automatically (pass `--no-env-pull` to skip). To re-pull at any time:
 
 ```bash
 neon env pull

@@ -422,6 +422,15 @@ export function getFunctionTemplatesMarkdownPath(normalizedPath) {
   return match[1] ? `/md/functions/templates/${match[1]}` : '/md/functions/templates';
 }
 
+// /examples and /examples/<slug> render content/data/examples.yaml; their markdown
+// is generated into public/md/examples/ at build time.
+const EXAMPLES_PATH = /^examples\/([a-z0-9][a-z0-9-]*)$/;
+
+export function getExamplesMarkdownPath(normalizedPath) {
+  const match = normalizedPath.match(EXAMPLES_PATH);
+  return match ? `/md/examples/${match[1]}.md` : null;
+}
+
 // Convert URL path to markdown file path
 // Example: /docs/get-started -> /md/docs/get-started.md (maps to public/md/)
 export function getMarkdownPath(pathname) {
@@ -450,6 +459,9 @@ export function getMarkdownPath(pathname) {
 
   const functionTemplatesPath = getFunctionTemplatesMarkdownPath(normalized);
   if (functionTemplatesPath) return functionTemplatesPath;
+
+  const examplesPath = getExamplesMarkdownPath(normalized);
+  if (examplesPath) return examplesPath;
 
   const matchedRoute = Object.keys(CONTENT_ROUTES).find(
     (route) => normalized === route || path.startsWith(`${route}/`)
