@@ -122,8 +122,7 @@ const MigrationForm = ({ id = 'migration-form' }) => {
         Tell us about your migration
       </h2>
       <p className="mt-2 mb-0 text-lg leading-normal tracking-tight text-gray-new-40 dark:text-gray-new-70">
-        You get a migration plan for your current database by email. For larger databases, someone
-        from the Neon team follows up personally.
+        Share a few details about your database and we&apos;ll be in touch to help with the move.
       </p>
       {formState !== FORM_STATES.SUCCESS ? (
         <form
