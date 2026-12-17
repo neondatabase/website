@@ -10,7 +10,7 @@ summary: >-
   monorepo, or any setup requiring direct control over branch naming, seeding, and
   migrations.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-17T22:53:59.170Z'
 ---
 
 <InfoBlock>
@@ -127,7 +127,7 @@ Every preview deployment shares this one branch. To give each preview deployment
 
 ### Add Object Storage variables
 
-The integrations don't set [Object Storage](/docs/storage/get-started) variables. Give your Vercel project its own credential, so you can revoke it without affecting your local setup. These commands use [jq](https://jqlang.org) to read the credential:
+The [Vercel-Managed Integration](/docs/guides/vercel-managed-integration#environment-variables-set-by-the-integration) sets [Object Storage](/docs/storage/get-started) variables for you. If you use the Neon-Managed Integration or connect manually, add them yourself. Give your Vercel project its own credential, so you can revoke it without affecting your local setup. These commands use [jq](https://jqlang.org) to read the credential:
 
 ```bash
 CREDENTIAL="$(neon credentials create --branch main --name vercel-production \
@@ -149,13 +149,13 @@ printf '%s' "$REGION" | vercel env add AWS_REGION --environment production --yes
 
 Replace `main` with the branch your production data lives on, then redeploy. Run each block once: every `neon credentials create` issues a new credential.
 
-Buckets are branch-scoped, so preview deployments that should use a different branch need their own values. Repeat the commands with that branch and `--environment preview`. Preview deployments don't get their own branch's storage automatically.
+Buckets are branch-scoped, so preview deployments that should use a different branch need their own values. Repeat the commands with that branch and `--environment preview`. Only the Vercel-Managed Integration gives preview deployments their own branch's storage automatically.
 
 These are the standard AWS variable names, so if your app also calls AWS itself, read [Using AWS services in the same app?](/docs/storage/get-started#recommended-enable-storage-with-neonts) before you add them.
 
 ### Add AI Gateway variables
 
-The integrations don't set [AI Gateway](/docs/ai-gateway/get-started) variables. Give your Vercel project its own credential, so you can revoke it without affecting your local setup. These commands use [jq](https://jqlang.org) to read the credential:
+The [Vercel-Managed Integration](/docs/guides/vercel-managed-integration#environment-variables-set-by-the-integration) sets [AI Gateway](/docs/ai-gateway/get-started) variables for you. If you use the Neon-Managed Integration or connect manually, add them yourself. Give your Vercel project its own credential, so you can revoke it without affecting your local setup. These commands use [jq](https://jqlang.org) to read the credential:
 
 ```bash
 TOKEN="$(neon credentials create --branch main --name vercel-production \
