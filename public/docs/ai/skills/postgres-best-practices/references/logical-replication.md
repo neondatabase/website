@@ -407,18 +407,11 @@ ALTER TABLE orders ADD COLUMN priority int;
 
 **Add on subscriber first** to avoid errors when the publisher starts sending the new column before the subscriber schema is updated.
 
-### Safe Pattern for Dropping a Column
+### Dropping a Column
 
-```sql
--- 1. Remove column from PUBLICATION (PG15+, if using column lists)
-ALTER PUBLICATION my_pub SET TABLE orders (id, customer_id, total, created_at);
-
--- 2. Drop column on PUBLISHER
-ALTER TABLE orders DROP COLUMN old_column;
-
--- 3. Drop column on SUBSCRIBER
-ALTER TABLE orders DROP COLUMN old_column;
-```
+1. Remove column from PUBLICATION (PG15+, if using column lists)
+2. Drop column on PUBLISHER
+3. Drop column on SUBSCRIBER
 
 ### Adding a New Table to Replication
 

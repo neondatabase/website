@@ -10,7 +10,8 @@ description: >-
   Auth, or another IdP. User asked to migrate from Supabase Auth: Managed
   Better Auth. A required plugin outside Managed support: self-managed Better
   Auth on a Neon Function or the existing app host. Also use for auth APIs in
-  @neon/neon-js.
+  @neon/neon-js. Don't use for setting up or debugging
+  non-Neon auth providers.
 metadata:
   parent: neon
   source: https://github.com/neondatabase/agent-skills/tree/main/skills/neon-auth
