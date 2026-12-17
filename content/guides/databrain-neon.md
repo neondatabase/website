@@ -4,7 +4,7 @@ subtitle: Check which tables a reporting role can read before you build an embed
 author: koushik-venkatesan
 enableTableOfContents: true
 createdAt: '2026-12-17T19:26:00.000Z'
-updatedOn: '2026-12-17T19:27:02.549Z'
+updatedOn: '2026-12-17T20:24:41.000Z'
 ---
 
 Databrain builds charts and dashboards that you can embed in an application. Its Neon connection uses Postgres credentials. You can try a report on a development branch without pointing the report at your production database.
