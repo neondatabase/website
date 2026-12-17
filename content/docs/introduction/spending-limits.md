@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-17T11:18:21.849Z'
+updatedOn: '2026-12-17T20:54:36.571Z'
 ---
 
 <InfoBlock>
@@ -168,7 +168,7 @@ If you change the amount without `--suspend-on-limit`, the limit keeps its curre
 
 ## Manage a spending limit with the Neon API
 
-Manage the limit at `https://console.neon.tech/api/v2/organizations/{org_id}/billing/spending_limit`. Replace `{org_id}` with your organization ID (see [Finding your org_id](/docs/manage/orgs-api#finding-your-org_id)), and authenticate with a [personal API key](/docs/manage/api-keys#create-a-personal-api-key) or another credential allowed for the Management API.
+Manage the limit at `https://console.neon.tech/api/v2/organizations/{org_id}/billing/spending_limit`. Replace `{org_id}` with your organization ID (see [Finding your org_id](/docs/manage/orgs-api#finding-your-orgid)), and authenticate with a [personal API key](/docs/manage/api-keys#create-a-personal-api-key) or another credential allowed for the Management API.
 
 | Action                                  | Method                                                                                                     | Who can use it                        |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------- |
