@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-05-06T00:00:00.000Z'
-updatedOn: '2026-12-12T14:19:44.251Z'
+updatedOn: '2026-12-17T15:00:16.401Z'
 ---
 
 For a full backend, pick **Neon** if you want services you can compose and a backend that branches. Every Neon service uses a standard interface (Postgres, the S3 protocol, Better Auth, and OpenAI-compatible model APIs), so you use only the services you need, point standard tools at any of them, and leave whenever you want. Coding agents already know these interfaces, so they get Neon right the first time. The whole backend also branches: every pull request, preview, or AI agent gets its own copy of the database, auth users, files, and functions, usually in under a second. Pick **Supabase** if you're looking for a backend-as-a-service (BaaS), where the database, auth, storage, and realtime are built to be used together through Supabase's client libraries and row-level security policies.
@@ -352,10 +352,12 @@ Yes. Both run standard Postgres, so you can keep an existing app on Supabase and
 
 <FaqItem question="How do I migrate from Supabase to Neon?">
 
-Start with [Migrate from Supabase to Lakebase Postgres](/docs/import/migrate-from-supabase) for the database, then [Migrate from Supabase Auth](/docs/auth/migrate/from-supabase) for your users.
+Start with [Migrate from Supabase to Lakebase Postgres](/docs/import/migrate-from-supabase) for the database, then [Migrate from Supabase Auth](/docs/auth/migrate/from-supabase) for your users. For a large or production database, [request migration help](/migration-assistance) to get a migration plan and help with the cutover.
 
 </FaqItem>
 
 </Faq>
+
+<MigrationHelpSupabase/>
 
 <NeedHelp/>

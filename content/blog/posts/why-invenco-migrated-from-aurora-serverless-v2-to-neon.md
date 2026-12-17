@@ -97,7 +97,7 @@ Invenco also uses logical replication for their BI workflows, streaming data fro
 If you’re also suffering with Aurora Serverless v2 and got curious about Neon, create [a Free account](https://console.neon.tech/signup) and get a first feel for the platform.
 
 <Admonition type="tip" title="Migration assistance">
-Once you’re interested in exploring Neon further, [reach out to us](https://neon.com/docs/import/migrate-intro). We’ll be happy to help you with your PoC and potential migration, waiving all migration-related fees.
+Once you’re interested in exploring Neon further, [request migration help](https://neon.com/migration-assistance). We’ll send a migration plan for your database, and for larger migrations the Neon team helps you plan the cutover.
 </Admonition>
 
 ---

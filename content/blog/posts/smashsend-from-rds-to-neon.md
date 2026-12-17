@@ -105,7 +105,7 @@ After the migration from RDS to Neon, here’s what changed:
 
 ## A better way to run Postgres
 
-If you’re running into similar issues with RDS, [give Neon a try](https://console.neon.tech/signup). Our [free plan](https://neon.com/pricing) makes it easy to explore the platform, and if you need assistance for your migration, [we’re here to help](https://neon.com/contact-sales). We’ve supported many teams in moving with near-zero downtime.
+If you’re running into similar issues with RDS, [give Neon a try](https://console.neon.tech/signup). Our [free plan](https://neon.com/pricing) makes it easy to explore the platform, and if you need assistance for your migration, [we’re here to help](https://neon.com/migration-assistance). We’ve supported many teams in moving with near-zero downtime.
 
 ---
 

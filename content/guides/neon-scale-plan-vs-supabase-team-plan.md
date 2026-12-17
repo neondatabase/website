@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-07-15T00:00:00.000Z'
-updatedOn: '2026-12-09T15:32:12.269Z'
+updatedOn: '2026-12-17T15:00:16.401Z'
 ---
 
 <Admonition type="note">
@@ -414,5 +414,7 @@ Yes, on both. Neon Scale sends metrics and Postgres logs to Datadog or any OpenT
 <a href="/guides/neon-launch-plan-vs-supabase-pro-plan" title="MVP and startup" description="Compare the Neon Launch and Supabase Pro plans" icon="wallet">Stage 2: MVP and startup</a>
 <a href="/guides/neon-functions-vs-supabase-edge-functions" title="Functions comparison" description="Compare run time, cron jobs, database latency, and pricing" icon="stopwatch">Neon Functions vs Supabase Edge Functions</a>
 </DetailIconCards>
+
+<MigrationHelpSupabase/>
 
 <NeedHelp/>
