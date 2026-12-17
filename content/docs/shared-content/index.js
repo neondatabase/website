@@ -7,6 +7,8 @@ const sharedMdxComponents = {
   FeatureBeta: 'shared-content/feature-beta',
   FeatureBetaProps: 'shared-content/feature-beta-props',
   MigrationAssistant: 'shared-content/migration-assistant',
+  MigrationHelp: 'shared-content/migration-help',
+  MigrationHelpSupabase: 'shared-content/migration-help-supabase',
   NeonRLSDeprecation: 'shared-content/neon-rls-deprecation',
   LinkAPIKey: 'shared-content/manage-api-keys',
   NextSteps: 'shared-content/next-steps',

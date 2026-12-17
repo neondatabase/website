@@ -65,6 +65,7 @@ import InlineSvg from 'components/shared/inline-svg';
 import LatencyCalculator from 'components/shared/latency-calculator';
 import MegaLink from 'components/shared/mega-link';
 import Mermaid from 'components/shared/mermaid';
+import MigrationForm from 'components/shared/migration-form';
 import ProgramForm from 'components/shared/program-form';
 import RequestForm from 'components/shared/request-form';
 import SponsoredProjects from 'components/shared/sponsored-projects';
@@ -228,6 +229,7 @@ const getComponents = (withoutAnchorHeading, isReleaseNote, isPostgres, isTempla
   RequestForm,
   SubprocessorsForm,
   ProgramForm,
+  MigrationForm,
   LatencyCalculator,
   // TODO: revert to CTA: isTemplate ? CtaBlock : DocCta when design is ready
   CTA: (props) => <DocCta isTemplate={isTemplate} {...props} />,

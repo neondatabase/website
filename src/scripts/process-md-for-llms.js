@@ -116,6 +116,8 @@ const SHARED_CONTENT_COMPONENTS = {
   PrivatePreviewEnquire: 'private-preview-enquire',
   PublicPreview: 'public-preview',
   MigrationAssistant: 'migration-assistant',
+  MigrationHelp: 'migration-help',
+  MigrationHelpSupabase: 'migration-help-supabase',
   NextSteps: 'next-steps',
   NewPricing: 'new-pricing',
   AzureRegionsDeprecation: 'azure-regions-deprecation',
@@ -1296,6 +1298,28 @@ const componentHandlers = {
     }
 
     return null; // Remove for other form types
+  },
+
+  /**
+   * MigrationForm -> describe the form fields so markdown stays in parity with HTML
+   * <MigrationForm />
+   */
+  MigrationForm() {
+    return {
+      type: 'paragraph',
+      children: [
+        {
+          type: 'text',
+          value:
+            'Request migration help with the form on this page: your name, work email, company website, current database, database size, and anything else the Neon team should know. ',
+        },
+        {
+          type: 'link',
+          url: `${BASE_URL}/migration-assistance`,
+          children: [{ type: 'text', value: 'Open the migration assistance form' }],
+        },
+      ],
+    };
   },
 
   /**

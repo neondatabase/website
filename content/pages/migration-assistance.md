@@ -1,0 +1,151 @@
+---
+title: 'Migrate your production Postgres to Neon'
+subtitle: Moving a large or business-critical database? Tell us about it. We send a migration plan for your source, and for larger migrations the Neon team works through it with you.
+hero:
+  label: Migration assistance
+  image: /images/pages/migration-assistance/hero.svg
+  alt: A source Postgres database replicating into Neon, with copy, replicate, and cut over steps on a timeline
+  buttonText: Get migration help
+  buttonUrl: '#migration-form'
+  buttonTagName: Migration Assistance Hero
+summary: >-
+  Neon helps teams move production Postgres databases to Lakebase Postgres
+  from Amazon RDS, Aurora, Supabase, Heroku, Google Cloud SQL, AlloyDB, Azure,
+  and self-hosted Postgres. Most migrations use Postgres logical replication,
+  so the source keeps serving traffic until cutover. Request help with your
+  source database and size to get a migration plan. For larger migrations, the
+  Neon team reviews the plan and cutover with you and can offer credits toward
+  migration costs. DEV moved a 1.2 TB database from Heroku, and Invenco moved
+  from Aurora Serverless v2 with logical replication.
+enableTableOfContents: true
+seo:
+  title: 'Migration Assistance: Move Production Postgres to Neon'
+  description: >-
+    Migrate a large or business-critical Postgres database from RDS, Aurora,
+    Supabase, Heroku, or Cloud SQL to Neon. Get a migration plan and help with
+    a near-zero downtime cutover.
+image: '/images/social-previews/use-cases/large-databases-hero.jpg'
+---
+
+Neon helps teams move production Postgres from Amazon RDS, Aurora, Supabase, Heroku, Google Cloud SQL, AlloyDB, Azure, and self-hosted servers to [Lakebase Postgres](/lakebase). Most production migrations use Postgres [logical replication](/docs/guides/logical-replication-guide): Neon copies your data, then streams every change until you switch over, so the source keeps serving traffic the whole time.
+
+Tell us which database you're on and how large it is. You get a migration plan for that source. For larger migrations, the Neon team works through the plan and the cutover with you.
+
+<MigrationForm />
+
+| Team                                                                   | Migration                                                                                                                                 |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [DEV](/blog/dev-from-heroku-to-neon)                                   | Moved its 1.2 TB production database from Heroku to Neon                                                                                  |
+| [traconiq](/blog/why-traconiq-migrated-from-aws-rds-to-neon)           | Moved a multi-TB telemetry dataset from four Amazon RDS instances, replacing duplicated environments with branches                        |
+| [Invenco](/blog/why-invenco-migrated-from-aurora-serverless-v2-to-neon) | Moved services from Aurora Serverless v2 one at a time with logical replication and minimal downtime, cutting database costs by 80%       |
+| [SMASHSEND](/blog/smashsend-from-rds-to-neon)                          | Moved from Amazon RDS in about 3 hours and cut its database bill from $1,500 to $70 a month                                               |
+
+<QuoteBlock quote="Our Heroku bill was thousands of dollars a month, and we knew this bill was inflated. We either had too many or too few resources allocated to our database, and adjustments typically were a big project with downtime" author="ben-halpern" role="Co-Founder at DEV" link="/blog/dev-from-heroku-to-neon" />
+
+## What you get
+
+- **A migration plan for your source.** Which method fits your database size and downtime window, and the step-by-step guide for your provider
+- **A review with the Neon team for larger migrations.** Replication setup, extensions, compute sizing, and the cutover plan, before you touch production
+- **Credits toward migration costs.** You run two databases while data copies and replicates. For qualifying migrations, Neon can offer credits to cover part of that overlap
+
+Requesting help doesn't commit you to anything, and you can start a migration on your own at any time with the [migration guides](/docs/import/migrate-intro).
+
+## Who migration assistance is for
+
+Migration assistance is for teams moving a database they can't afford to get wrong:
+
+- Production databases of hundreds of GB to multiple TB
+- Workloads with a short or no downtime window
+- Migrations with extensions, several databases, or many schemas
+- Teams moving from Supabase, RDS, or Aurora that want a second pair of eyes on the cutover
+
+For Postgres databases under 10 GB, the [Import Data Assistant](/docs/import/import-data-assistant) imports your data from a connection string, with no manual `pg_dump` steps.
+
+## How a migration to Neon works
+
+A low-downtime migration has four steps. The source stays live until the last one.
+
+1. **Create the Neon project.** Pick the [AWS region](/docs/introduction/regions) closest to your application and the [plan](/docs/introduction/plans) your workload needs
+2. **Load the schema and copy the data.** Create the tables on Neon, for example with [`pg_dump --schema-only`](/docs/import/migrate-schema-only). Neon then subscribes to a publication on the source database and copies the existing rows
+3. **Replicate changes.** Logical replication streams every write from the source until the two databases match, while your application keeps using the source
+4. **Cut over.** Stop writes on the source, let replication catch up, reset sequence values (logical replication doesn't copy them), and point your application at the Neon connection string
+
+[Replicate from AWS RDS to Neon](/docs/guides/logical-replication-rds-to-neon) walks through every step for RDS. The same pattern applies to the other Postgres sources below.
+
+## Migration methods by database size and downtime
+
+| Method                                                        | Database size | Downtime                | Best for                                    |
+| ------------------------------------------------------------- | ------------- | ----------------------- | ------------------------------------------- |
+| [Logical replication](/docs/guides/logical-replication-guide) | Any size      | Near-zero               | Production Postgres workloads               |
+| [pgcopydb](/docs/import/pgcopydb)                             | 10 GB and up  | Required                | Large Postgres databases, copied in parallel |
+| [pg_dump and pg_restore](/docs/import/migrate-from-postgres)  | Any size      | Required                | Standard Postgres migrations                |
+| [AWS DMS](/docs/import/migrate-aws-dms)                       | Any size      | Minimal                 | Multiple sources or custom transformations  |
+| [Import Data Assistant](/docs/import/import-data-assistant)   | Under 10 GB   | Minimal                 | Quick Postgres imports                      |
+
+[Neon data migration guides](/docs/import/migrate-intro) compares the methods in more detail.
+
+## Migration guides by source database
+
+| Source                                     | Guide                                                                                                                                                         |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Amazon RDS and Aurora PostgreSQL           | [Logical replication from RDS](/docs/guides/logical-replication-rds-to-neon), [AWS DMS](/docs/import/migrate-aws-dms)                                         |
+| Supabase                                   | [Migrate from Supabase](/docs/import/migrate-from-supabase), [logical replication from Supabase](/docs/guides/logical-replication-supabase-to-neon)          |
+| Heroku Postgres                            | [Migrate from Heroku](/docs/import/migrate-from-heroku)                                                                                                       |
+| Google Cloud SQL and AlloyDB               | [Logical replication from Cloud SQL](/docs/guides/logical-replication-cloud-sql), [logical replication from AlloyDB](/docs/guides/logical-replication-alloydb) |
+| Azure Database for PostgreSQL              | [Migrate from Azure](/docs/import/migrate-from-azure-postgres)                                                                                                |
+| Self-hosted Postgres                       | [Logical replication from Postgres](/docs/guides/logical-replication-postgres-to-neon), [pg_dump and pg_restore](/docs/import/migrate-from-postgres)         |
+| Render, Railway, DigitalOcean              | [Render](/docs/import/migrate-from-render), [Railway](/docs/import/migrate-from-railway), [DigitalOcean](/docs/import/migrate-from-digital-ocean)            |
+| MySQL, SQL Server, SQLite                  | [MySQL](/docs/import/migrate-mysql), [SQL Server](/docs/import/migrate-mssql), [SQLite](/docs/import/migrate-sqlite)                                         |
+| PlanetScale, Turso, Firebase               | [PlanetScale](/docs/import/migrate-from-planetscale), [Turso](/docs/import/migrate-from-turso), [Firebase](/docs/import/migrate-from-firebase)               |
+
+## What changes after you move
+
+Lakebase Postgres separates compute from versioned storage, so the operations that slow down as a database grows don't on Neon:
+
+- **Restores take seconds at any size.** [Instant restore](/docs/postgres/backup-restore/branch-restore) creates a branch from a point in history instead of replaying WAL
+- **Staging doesn't copy production.** A [branch](/docs/introduction/branching) of a multi-TB database starts in seconds and stores only its changes
+- **Read replicas share storage.** A [read replica](/docs/introduction/read-replicas) is another compute on the same data, so it adds no storage cost
+- **Compute resizes without a maintenance window.** [Autoscaling](/docs/introduction/autoscaling) goes up to 16 CU (about 64 GB of RAM), and the Scale plan offers fixed sizes up to 56 CU
+- **Production commitments are in the plan.** The [Scale plan](/docs/introduction/plans) includes a [99.95% monthly uptime SLA](/docs/legal/sla), SOC 2, ISO, GDPR, IP Allow, Private Networking, and [HIPAA](/docs/security/hipaa) for an additional charge
+
+[Postgres for large databases](/use-cases/large-databases) covers recovery, replicas, and costs for multi-TB workloads in more detail.
+
+## Frequently asked questions
+
+<Faq>
+
+<FaqItem question="Does Neon help with database migrations?">
+Yes. Submit the form on this page with your current database and its size, and Neon sends a migration plan for that source. For larger migrations, the Neon team reviews the plan and cutover with you, and qualifying migrations can get credits toward the cost of running both databases during the move.
+</FaqItem>
+
+<FaqItem question="Can I migrate to Neon with near-zero downtime?">
+Yes, from any Postgres source that supports logical replication, including Amazon RDS, Aurora, Supabase, Google Cloud SQL, AlloyDB, Azure, and self-hosted Postgres. Neon subscribes to a publication on the source, copies the existing data, and streams changes until you switch over. Downtime is the few moments it takes to stop writes, let replication catch up, and change the connection string. See the [logical replication guide](/docs/guides/logical-replication-guide).
+</FaqItem>
+
+<FaqItem question="How long does a migration to Neon take?">
+It depends on the database size, the method, and how much testing you do before cutover. With logical replication, the copy runs in the background while your application keeps using the source, so the time that matters is the cutover itself. SMASHSEND [moved from Amazon RDS in about 3 hours](/blog/smashsend-from-rds-to-neon) by importing a snapshot and shifting traffic gradually.
+</FaqItem>
+
+<FaqItem question="How large a database can I migrate to Neon?">
+Storage on the [Launch and Scale plans](/docs/introduction/plans#storage) grows with your data at $0.35 per GB-month, with no volume to provision. DEV moved a 1.2 TB production database to Neon, and traconiq moved a multi-TB dataset. For databases over a few TB, tell us about the migration first so we can plan it with you.
+</FaqItem>
+
+<FaqItem question="Which plan do I need to migrate a production database?">
+The Free plan includes 1 GB of storage per project, so production migrations run on the [Launch or Scale plan](/docs/introduction/plans). Choose Scale if you need the 99.95% uptime SLA, compliance such as SOC 2 and HIPAA, IP Allow, or Private Networking.
+</FaqItem>
+
+<FaqItem question="Do my Postgres extensions work on Neon?">
+Neon supports every Postgres major version from 14 to 19 and a long list of [extensions](/docs/extensions/pg-extensions), including PostGIS and pgvector. Check the list for every extension your source uses before you migrate, and mention any missing ones in the form.
+</FaqItem>
+
+<FaqItem question="Can I migrate from Google Cloud or Azure to Neon?">
+Yes. Neon runs on [AWS regions](/docs/introduction/regions), and you can replicate into it from Cloud SQL, AlloyDB, or Azure Database for PostgreSQL. If your company needs Lakebase Postgres inside Google Cloud or Azure, [Lakebase on Databricks](/docs/introduction/neon-and-lakebase) is the same database on the Databricks Platform.
+</FaqItem>
+
+<FaqItem question="Can I migrate from MySQL, SQL Server, or SQLite?">
+Yes. [pgloader](/docs/import/migrate-mysql) converts the schema and copies data from MySQL, [SQL Server](/docs/import/migrate-mssql), and [SQLite](/docs/import/migrate-sqlite) into Postgres. Plan for application changes where SQL dialects differ, and tell us about the source in the form.
+</FaqItem>
+
+</Faq>
+
+<CTA title="Prefer to start on your own?" description="The migration guides cover every source and method, from a quick import to a near-zero downtime cutover." buttonText="Read the migration guides" buttonUrl="/docs/import/migrate-intro" secondaryButtonText="Large databases on Neon" secondaryButtonUrl="/use-cases/large-databases" />
