@@ -4,7 +4,7 @@ subtitle: 'Follow a repeatable prompting workflow from a rough brief to a deploy
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-08T00:00:00.000Z'
-updatedOn: '2026-12-10T13:50:06.077Z'
+updatedOn: '2026-12-17T07:57:27.351Z'
 ---
 
 [Neon Functions](/docs/compute/functions/overview) and [Function Triggers](/docs/compute/functions/triggers/overview) let you deploy long-running Node.js handlers and scheduled cron jobs right next to Postgres. Today, you build and deploy them in code with the Neon CLI. That sparked a practical idea: build a visual workflow studio on top of Functions. You describe an automation in plain English, edit the node graph, test runs against live branch data, and deploy a working function without writing boilerplate.
@@ -60,7 +60,7 @@ Because every backend primitive lives inside your Neon project, you don't have t
 
 Before you start, make sure you have:
 
-- An AI coding agent CLI or editor ([Antigravity](https://antigravity.google), [Claude Code](https://claude.ai/code), [Cursor](https://cursor.com), [OpenCode](https://opencode.ai), or [Codex](https://developers.openai.com/codex/))
+- An AI coding agent CLI or editor ([Antigravity](https://antigravity.google), [Claude Code](https://claude.ai/code), [Cursor](https://cursor.com), [OpenCode](https://opencode.ai), or [Codex](https://chatgpt.com/codex/))
 - Node.js 22 or later (or the runtime for your stack)
 - A Neon account with a project in a [region that supports Functions and AI Gateway](/docs/introduction/regions#product-availability) (`aws-us-east-1`, `aws-us-east-2`, `aws-eu-central-1`, or `aws-ap-southeast-1`)
 - [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits) (available on any Neon plan, including Free)
@@ -200,7 +200,7 @@ Brand the product as NodeRunner across app metadata, page titles, documentation,
 
 Your agent should apply your branding and tighten the layout without adding new features. After this pass, the NodeRunner studio looked like this:
 
-![Node Runner studio with the production branch selected and the Weekday Standup Reminder graph on the canvas](/guides/images/build-apps-with-ai-coding-agents-neon/03-brand.png)
+![NodeRunner studio with the production branch selected and the Weekday Standup Reminder graph on the canvas](/guides/images/build-apps-with-ai-coding-agents-neon/03-brand.png)
 
 Review the diff to confirm the agent didn't add unrequested routes or features, and read its gap report alongside your own testing notes. Use those findings to write your next prompt.
 
@@ -250,7 +250,7 @@ Take complete creative ownership of redesigning the NodeRunner landing page and 
 
 Your agent should redesign the landing page, inspect desktop and mobile layouts in `agent-browser`, and wire up any features you requested. In my build, the updated landing page looked like this:
 
-![Node Runner landing page with the hourly Hacker News to Slack trace](/guides/images/build-apps-with-ai-coding-agents-neon/landing.png)
+![NodeRunner landing page with the hourly Hacker News to Slack trace](/guides/images/build-apps-with-ai-coding-agents-neon/landing.png)
 
 Check the page at desktop and mobile widths and test any public demo paths. In NodeRunner, I clicked **Open demo** and selected nodes to confirm read-only inspection worked while writes prompted for an API key. If a section needs spacing or copy changes, name that section and have your agent re-verify in `agent-browser`.
 
@@ -347,7 +347,7 @@ Run a final editorial, visual, and functional pass over the landing page and sta
 
 Your agent should apply your final copy, layout, and functional fixes and re-check the rendered views in `agent-browser`. In NodeRunner, the finished landing page looked like this:
 
-![Node Runner landing page with the trust note, starter workflow chips, and a link to the Neon console](/guides/images/build-apps-with-ai-coding-agents-neon/09-final.png)
+![NodeRunner landing page with the trust note, starter workflow chips, and a link to the Neon console](/guides/images/build-apps-with-ai-coding-agents-neon/09-final.png)
 
 Open your deployed app in an incognito browser tab to verify every link, onboarding step, and example flow from a clean state. In my case, I checked that links pointed to `https://console.neon.tech/`, starter workflows matched across views, and search returned current results. If anything still looks off, send one more targeted fix before sharing the app.
 
@@ -355,7 +355,7 @@ Open your deployed app in an incognito browser tab to verify every link, onboard
 
 ## Next steps and extending your app
 
-Once your first version is running, you can keep extending it with the same prompt-and-verify loop. Because Neon exposes its backend primitives around Lakebase Postgres through the [Neon API](/docs/reference/api) and `neondatabase/agent-skills`, adding new capabilities or custom tooling takes a few focused prompts rather than wiring up separate services.
+Once your first version is running, you can keep extending it with the same prompt-and-verify loop. Because every Neon service is reachable through the [Neon API](/docs/reference/api), and the `neondatabase/agent-skills` teach your agent to use it, adding new capabilities or custom tooling takes a few focused prompts rather than wiring up separate services.
 
 For example, you can link the docs and prompt your agent to add:
 
@@ -364,7 +364,7 @@ For example, you can link the docs and prompt your agent to add:
 - **[Realtime](/docs/realtime/overview):** Subscribe to live SQL queries so run logs, status badges, or shared views update in the browser without polling.
 - **[Data API](/docs/data-api/overview):** Query Postgres tables over a managed REST endpoint with row-level security instead of writing boilerplate CRUD routes.
 
-For any feature you add next, follow the same habit from the steps above: link the primary docs URL in your prompt, ask your agent to check the API flow before writing code, and verify the result live on a branch before promoting to `main` using `agent-browser`.
+For any feature you add next, follow the same habit from the steps above: link the primary docs URL in your prompt, ask your agent to check the API flow before writing code, and verify the result live on a branch with `agent-browser` before promoting to `main`.
 
 ## Resources
 
