@@ -54,7 +54,7 @@ export NEON_AI_GATEWAY_TOKEN=nt_live_...
 
 ## Find your branch host
 
-Your branch's AI Gateway host is available in the Neon Console from the **Connect** dialog's **AI Gateway** tab, or via the Neon API. It follows this format:
+Your branch's AI Gateway host is available in the Neon Console from the **Connect** dialog's **AI Gateway** tab (not shown on the Free plan), or via the Neon API. It follows this format:
 
 ```
 br-<name>-api.ai.<cell>.<region>.aws.neon.tech
