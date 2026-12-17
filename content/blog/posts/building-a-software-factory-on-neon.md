@@ -25,14 +25,16 @@ seo:
   image: null
 ---
 
+<Admonition type="tip" title="Build your own software factory">
+This post explains how our factories work. To build one, start with [How to build a software factory](/software-factory): it has a Functions template that turns GitHub issues and Sentry errors into pull requests, a starter prompt for your coding agent, more factories Neon teams run, and answers to common questions.
+</Admonition>
+
 <video autoPlay muted loop playsInline width="708" height="398" aria-label="A software factory turns Slack requests into pull requests that engineers review and approve">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/software-factory.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/software-factory.mp4" type="video/mp4" />
 </video>
 
 A software factory is an agent pipeline that takes requests from Slack, GitHub issues or alerts through fixed stages (plan, build, verify, ship) and turns each one into a PR that an engineer reviews and merges. We run several at Neon, for our docs, our CLI, SDKs and MCP server, and UI changes. Each one keeps its state in Postgres and gives every request its own branch of the production database.
-
-For the template, guides, and FAQs, see [How to build a software factory](/software-factory).
 
 Here's what the workflow looks like on a regular day:
 

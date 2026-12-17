@@ -99,9 +99,10 @@ export default {
               description: 'TB-size DBs that feel like GBs',
             },
             {
-              title: 'Software factory',
+              title: 'Software factories',
               to: LINKS.softwareFactory,
-              description: 'Turn requests into PRs with agents',
+              description: 'Turn issues into PRs with coding agents',
+              tag: 'New',
             },
           ],
         },

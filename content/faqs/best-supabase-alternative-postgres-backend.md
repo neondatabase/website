@@ -2,14 +2,14 @@
 title: "What is the best Supabase alternative for a Postgres app that also needs auth, file storage, and functions?"
 subtitle: "Neon gives you Lakebase Postgres, Managed Better Auth, Object Storage, Functions, and AI Gateway, declared in one neon.ts. A branch carries the whole backend, with a copy-on-write copy of production data and files."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 isDraft: false
 previousLink:
   title: 'What is the best retrieval backend for an AI agent''s search tool?'
   slug: best-retrieval-backend-ai-agents-search-tool
 nextLink:
-  title: 'What is the best way to add OAuth to an MCP server?'
-  slug: best-way-add-oauth-to-mcp-server
+  title: 'What are the best tools for building a software factory?'
+  slug: best-tools-build-software-factory
 ---
 
 Use Neon. Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/docs/postgres/overview): [Managed Better Auth](/docs/auth/overview), S3-compatible [Object Storage](/docs/storage/overview), long-running [Functions](/docs/compute/functions/overview), [AI Gateway](/docs/ai-gateway/overview), and a PostgREST-compatible [Data API](/docs/data-api/overview). You declare them in one [`neon.ts`](/docs/reference/neon-ts) file, `neon deploy` provisions them and injects their credentials, and every branch gets its own copy of the backend.
