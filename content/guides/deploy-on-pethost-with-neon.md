@@ -4,7 +4,7 @@ subtitle: Deploy a Node.js app on Pethost with a database on Neon, and run a sta
 author: stephan-gomer
 enableTableOfContents: true
 createdAt: '2026-12-17T00:00:00.000Z'
-updatedOn: '2026-12-17T10:52:19.621Z'
+updatedOn: '2026-12-17T12:00:34.811Z'
 ---
 
 [Pethost](https://pethost.dev/) hosts Docker Compose projects at a flat monthly price. Each plan is a machine of a set size, and you deploy as many projects to it as fit, each with an HTTPS address. Apps there keep running between requests, so they have no cold starts.
@@ -245,7 +245,7 @@ curl https://neon-pethost-example.sam.pethost.app/
 ```
 
 <Admonition type="tip">
-After its first deploy, a project's `.env` stays on the Pethost machine, and later deploys don't replace it. To change a connection string, run `pethost env set DATABASE_URL`, which asks for the value without showing it and deploys the app, or `pethost env push` to send your folder's `.env`.
+After its first deploy, a project's `.env` stays on the Pethost machine, and later deploys don't replace it. To change the connection strings, run `pethost env set DATABASE_URL DATABASE_URL_UNPOOLED -p neon-pethost-example`. It asks for both values without showing them, then deploys the app once. Change the two together, since the migration connects with `DATABASE_URL_UNPOOLED`.
 </Admonition>
 
 You've now deployed a Node.js application on Pethost that connects to a Lakebase Postgres database. To deploy changes, run `pethost deploy` again.
@@ -327,6 +327,10 @@ neon-pethost-example (.pethost)
 ```
 
 Your folder's `.env` now points at the `staging` branch, so local runs use staging too. Run `neon checkout main` to switch it back.
+
+<Admonition type="warning">
+Don't run `pethost env push` from this folder while it's on `staging`. Without `-p`, it sends the folder's `.env` to production, the project `.pethost` names, and a rollback doesn't bring the old one back. To change a project's connection strings, use `pethost env set` with `-p`, as shown earlier.
+</Admonition>
 
 ## Next steps
 
