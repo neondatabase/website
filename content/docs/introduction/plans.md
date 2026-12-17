@@ -674,7 +674,7 @@ For more detailed strategies, see our [Cost optimization](/docs/introduction/cos
 </FaqItem>
 
 <FaqItem question="Do you offer credits for startups?">
-Yes, venture-backed startups may apply for the Neon Startup Program. Learn more: [Startup Program](/startups)
+Yes. Self-funded and venture-backed startups can apply for the Databricks Startup Program, which gives credits for Neon and Databricks. Startup Program credits cover paid-plan usage, so upgrade to a paid plan, with a payment method on file, for them to take effect. Learn more: [Startup Program](/startups)
 </FaqItem>
 
 <FaqItem question="How is storage charged for snapshots?">

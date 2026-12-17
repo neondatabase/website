@@ -239,6 +239,16 @@ Be careful with this setting.
       );
     });
 
+    it('should convert DetailIconCards without href to bold titles', async () => {
+      const result = await processInlineMdx(`
+<DetailIconCards>
+<a description="One-time or monthly" icon="github">GitHub Sponsors payment</a>
+</DetailIconCards>
+`);
+      expect(result).toContain('- **GitHub Sponsors payment**: One-time or monthly');
+      expect(result).not.toContain('undefined');
+    });
+
     it('should remove CopyPrompt and NeedHelp', async () => {
       const result = await processInlineMdx(`
 Some content here.

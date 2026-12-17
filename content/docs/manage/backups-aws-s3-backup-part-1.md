@@ -129,7 +129,7 @@ You can now add the following policy which grants the **Role** you created earli
     {
       "Effect": "Allow",
       "Principal": {
-        "AWS": "arn:aws:iam::627917386332:role/neon-s3-backup-github-actions"
+        "AWS": "arn:aws:iam::123456789012:role/neon-s3-backup-github-actions"
       },
       "Action": ["s3:ListBucket", "s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
       "Resource": ["arn:aws:s3:::neon-s3-backup", "arn:aws:s3:::neon-s3-backup/*"]
@@ -138,7 +138,7 @@ You can now add the following policy which grants the **Role** you created earli
 }
 ```
 
-From the snippet above replace the Role name `neon-s3-backup-github-actions` with your **Role** name and replace the S3 bucket name `neon-s3-backup` with your S3 bucket name. When you’re ready click **Save changes**.
+From the snippet above replace the AWS account ID `123456789012` with your AWS account ID, replace the Role name `neon-s3-backup-github-actions` with your **Role** name, and replace the S3 bucket name `neon-s3-backup` with your S3 bucket name. When you’re ready click **Save changes**.
 
 ## Next steps
 
