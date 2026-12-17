@@ -18,11 +18,11 @@ describe('Product navigation', () => {
 });
 
 describe('Solutions navigation', () => {
-  it('lists software factories first in use cases with a New tag', () => {
+  it('lists software factories last in use cases with a New tag', () => {
     const solutions = MENUS.header.find(({ text }) => text === 'Solutions');
-    const [first] = solutions.sections.find(({ title }) => title === 'Use cases').items;
+    const { items } = solutions.sections.find(({ title }) => title === 'Use cases');
 
-    expect(first).toMatchObject({
+    expect(items.at(-1)).toMatchObject({
       title: 'Software factories',
       to: '/software-factory',
       tag: 'New',

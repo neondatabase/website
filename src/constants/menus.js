@@ -79,12 +79,6 @@ export default {
           title: 'Use cases',
           items: [
             {
-              title: 'Software factories',
-              to: LINKS.softwareFactory,
-              description: 'Turn issues into PRs with coding agents',
-              tag: 'New',
-            },
-            {
               title: 'Full-stack apps',
               to: `${LINKS.useCases}/full-stack-apps`,
               description: 'Build apps with your coding agent',
@@ -103,6 +97,12 @@ export default {
               title: 'Always-on Postgres',
               to: `${LINKS.useCases}/large-databases`,
               description: 'TB-size DBs that feel like GBs',
+            },
+            {
+              title: 'Software factories',
+              to: LINKS.softwareFactory,
+              description: 'Turn issues into PRs with coding agents',
+              tag: 'New',
             },
           ],
         },
