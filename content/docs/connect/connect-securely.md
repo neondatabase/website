@@ -17,7 +17,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/security/secure-connections
-updatedOn: '2026-12-10T20:27:24.428Z'
+updatedOn: '2026-12-15T23:36:18.029Z'
 ---
 
 Neon requires that all connections use SSL/TLS encryption to ensure that data sent over the Internet cannot be viewed or manipulated by third parties. Neon rejects connections that do not use SSL/TLS, behaving in the same way as standalone Postgres with only `hostssl` records in a `pg_hba.conf` configuration file.
@@ -116,7 +116,7 @@ However, if your client application uses a non-standard Postgres client, SSL/TLS
 
 Every Neon endpoint supports TLS 1.3 with the hybrid post-quantum key exchange `X25519MLKEM768`, which combines classical X25519 with ML-KEM-768 ([NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)). Hybrid key exchange protects your traffic against "harvest now, decrypt later" attacks, where someone records encrypted traffic today and decrypts it once quantum computers can break classical key exchange. For background, see [Post-quantum TLS for Postgres](/blog/post-quantum-tls-for-postgres).
 
-You don't need to configure anything on the Neon side. Neon's proxy handles TLS, as described in [Check that a connection is encrypted](#check-that-a-connection-is-encrypted), so hybrid key exchange works on every Postgres version Neon supports. This includes connections from the [Neon serverless driver](/docs/serverless/serverless-driver).
+You don't need to configure anything on the Neon side. Neon's proxy handles TLS, as described in [Check that a connection is encrypted](#check-that-a-connection-is-encrypted), so hybrid key exchange works on every Postgres version Neon supports. This includes connections from the [Neon serverless driver](/docs/serverless/serverless-driver) and connections over [Private Networking](/docs/guides/neon-private-networking) (AWS PrivateLink), which Neon's proxy also handles.
 
 Your client decides whether the connection uses hybrid key exchange. If your client doesn't offer `X25519MLKEM768`, the connection falls back to classical X25519. Neon also still accepts TLS 1.2 for older clients, and TLS 1.2 connections use classical key exchange only.
 
