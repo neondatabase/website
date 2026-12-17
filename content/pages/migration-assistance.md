@@ -47,37 +47,40 @@ Tell us which database you're on and how large it is, and we'll help you plan th
 
 <QuoteBlock quote="We used to have an outage every other week where we had to restart everything. We haven't had any incidents for a few months now." author={{ name: 'Dennis Johnson', company: 'Staff Software Engineer at Ibotta' }} link="https://www.databricks.com/customers/ibotta/lakebase" />
 
+## When to request migration assistance
+
+Anyone can move a database to Neon on their own, at any time, with the [migration guides](/docs/import/migrate-intro). For Postgres databases under 10 GB, the [Import Data Assistant](/docs/import/import-data-assistant) imports your data from a connection string.
+
+For more critical workloads, we're here to help. Request migration assistance when you're moving:
+
+- A production database of hundreds of GB to multiple TB
+- A workload with a short downtime window, or none at all
+- A database with extensions, several databases, or many schemas
+- Off Supabase, RDS, or Aurora, and you want a second pair of eyes on the cutover
+
+Requesting help doesn't commit you to anything.
+
 ## What you get
 
-- **A migration plan for your source.** Which method fits your database size and downtime window, and the step-by-step guide for your provider
-- **A review with the Neon team for larger migrations.** Replication setup, extensions, compute sizing, and the cutover plan, before you touch production
+- **A path that fits your database.** The migration method that matches your size and downtime window, with the guide for your provider
+- **The Neon team alongside you for larger migrations.** Help with replication setup, extensions, compute sizing, and the cutover, before you touch production
 - **Credits toward migration costs.** You run two databases while data copies and replicates. For qualifying migrations, Neon can offer credits to cover part of that overlap
 
-Requesting help doesn't commit you to anything, and you can start a migration on your own at any time with the [migration guides](/docs/import/migrate-intro).
+## Your migration plan
 
-## Who migration assistance is for
+Every plan starts from your workload. The Neon team builds Lakebase Postgres and has moved multi-terabyte production databases onto Neon and Databricks, so we've likely seen a setup like yours. A migration usually goes like this:
 
-Migration assistance is for teams moving a database they can't afford to get wrong:
-
-- Production databases of hundreds of GB to multiple TB
-- Workloads with a short or no downtime window
-- Migrations with extensions, several databases, or many schemas
-- Teams moving from Supabase, RDS, or Aurora that want a second pair of eyes on the cutover
-
-For Postgres databases under 10 GB, the [Import Data Assistant](/docs/import/import-data-assistant) imports your data from a connection string, with no manual `pg_dump` steps.
-
-## How a migration to Neon works
-
-A low-downtime migration has four steps. The source stays live until the last one.
-
-1. **Create the Neon project.** Pick the [AWS region](/docs/introduction/regions) closest to your application and the [plan](/docs/introduction/plans) your workload needs
-2. **Load the schema and copy the data.** Create the tables on Neon, for example with [`pg_dump --schema-only`](/docs/import/migrate-schema-only). Neon then subscribes to a publication on the source database and copies the existing rows
-3. **Replicate changes.** Logical replication streams every write from the source until the two databases match, while your application keeps using the source
-4. **Cut over.** Stop writes on the source, let replication catch up, reset sequence values (logical replication doesn't copy them), and point your application at the Neon connection string
+1. **We evaluate your workload.** Your source, database size, write volume, extensions, and how much downtime you can accept
+2. **We pick the path with you.** If you need to stay online, we walk you through [logical replication](/docs/guides/logical-replication-guide), which copies your data and streams every change until cutover. If you have a maintenance window, [pgcopydb](/docs/import/pgcopydb) or [`pg_dump` and `pg_restore`](/docs/import/migrate-from-postgres) is simpler. For non-Postgres sources or transformations, [AWS DMS](/docs/import/migrate-aws-dms) is an option
+3. **You set up Neon for production.** Pick the [AWS region](/docs/introduction/regions) closest to your application, the compute size, and the [plan](/docs/introduction/plans) your workload needs
+4. **You copy and validate.** Load the schema, for example with [`pg_dump --schema-only`](/docs/import/migrate-schema-only), copy the data, and keep replicating while you test your application against Neon. The source stays live the whole time
+5. **You cut over.** Stop writes on the source, let replication catch up, reset sequence values (logical replication doesn't copy them), and point your application at the Neon connection string
 
 [Replicate from AWS RDS to Neon](/docs/guides/logical-replication-rds-to-neon) walks through every step for RDS. The same pattern applies to the other Postgres sources below.
 
-## Migration methods by database size and downtime
+### Recommended methods by database size and downtime
+
+The path we recommend depends mostly on how large your database is and how much downtime you can take.
 
 | Method                                                        | Database size | Downtime                | Best for                                    |
 | ------------------------------------------------------------- | ------------- | ----------------------- | ------------------------------------------- |
