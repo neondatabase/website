@@ -8,10 +8,10 @@ summary: >-
   published after a check, team-shared files, public assets, trigger processing, deletes,
   and a security checklist, with Neon Auth and Next.js examples.
 enableTableOfContents: true
-updatedOn: '2026-12-17T13:35:15.884Z'
+updatedOn: '2026-12-17T14:08:42.150Z'
 ---
 
-A Neon Object Storage [credential](/docs/storage/authentication) can read or write every object in every bucket on its branch. There are no per-user storage policies, and a credential can't be limited to one bucket or key prefix. So the browser never gets a credential. Your server checks who's signed in, checks a Postgres row that records who owns each file, and returns a presigned URL that works for one key, for a few minutes.
+A Neon Object Storage [credential](/docs/storage/authentication) can read or write every object in every bucket on its branch. There are no per-user storage policies, and a credential can't be limited to one bucket or key prefix. Anyone who copied one from a browser could read or delete every user's files, so the browser never gets a credential. Your server checks who's signed in, checks a Postgres row that records who owns each file, and returns a presigned URL that works for one key, for a few minutes.
 
 This page shows that pattern and five common variations. The examples use [Neon Auth](/docs/auth/overview) with Next.js route handlers, but the pattern works with any auth provider and framework: anywhere you can read the user ID on the server.
 
@@ -302,7 +302,7 @@ When a user replaces a public asset, upload it under a new key and update the ro
 
 An [object-created trigger](/docs/compute/functions/triggers/object-storage) calls a Neon Function after each upload. Use it to make thumbnails, check content, or mark a file `ready` without trusting a call from the browser.
 
-The function checks the upload, copies it to a key the browser can't write (`checked/<id>`), points the row at the copy, and deletes the upload. Your app only ever serves the checked copy. This matters because a presigned POST can be used again until it expires: without the copy, a user could pass the check and then replace the file under the same key.
+A presigned POST can be used again until it expires. So a user could upload a file that passes your check, then use the same POST to replace it with one that wouldn't. To prevent that, the function checks the upload, copies it to a key the browser can't write (`checked/<id>`), points the row at the copy, and deletes the upload. Your app only ever serves the checked copy.
 
 ```typescript filename="functions/process.ts" shouldWrap
 import { CopyObjectCommand, S3Client } from '@aws-sdk/client-s3';
