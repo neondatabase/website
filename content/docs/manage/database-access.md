@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-11T18:30:11.971Z'
+updatedOn: '2026-12-17T19:09:03.379Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -356,6 +356,20 @@ SELECT has_function_privilege('readwrite_user1', 'pg_catalog.lo_create(oid)', 'E
 ```
 
 For large objects, you control access per object. A role can read a large object only if it owns it or has `SELECT` on it, and write to it only with both `SELECT` and `UPDATE` (`GRANT SELECT, UPDATE ON LARGE OBJECT <oid> TO <role>`). Only the owner can delete a large object. Any role can create large objects, and you can't prevent it. `lo_compat_privileges` is off, the Postgres default, and you can't change it.
+
+### Delete large objects owned by a disabled role
+
+If you disable a role with `ALTER ROLE <role> NOLOGIN PASSWORD NULL`, the large objects it created stay behind. `neondb_owner` can't remove them directly. `lo_unlink`, `ALTER LARGE OBJECT ... OWNER TO`, `REASSIGN OWNED`, `DROP OWNED`, and `SET ROLE` all fail with a permission error, because `neondb_owner` isn't the owner and doesn't have the role's privileges.
+
+If you created the role with SQL as `neondb_owner`, `neondb_owner` holds the `ADMIN` option on it. It can grant itself membership in the disabled role, delete the large objects, and revoke the membership again:
+
+```sql
+GRANT <role> TO neondb_owner;
+SELECT lo_unlink(<oid>);
+REVOKE <role> FROM neondb_owner;
+```
+
+The disabled role stays `NOLOGIN` with no password the whole time. You don't need to turn login back on. `REVOKE` removes only the membership you granted, so the `ADMIN` option you had before stays in place. For a role created in the Console, CLI, or API, `neondb_owner` doesn't hold the `ADMIN` option, so the `GRANT` fails.
 
 ## Privileges on functions you create
 
