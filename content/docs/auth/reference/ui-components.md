@@ -8,7 +8,7 @@ summary: >-
   `<UserButton>` in the header. Use this page for the provider props, redirect
   validation, and route protection.
 enableTableOfContents: true
-updatedOn: '2026-10-30T15:07:38.000Z'
+updatedOn: '2026-12-17T20:56:29.573Z'
 ---
 
 Managed Better Auth works with [Better Auth UI](https://better-auth-ui.com): sign-in, sign-up, password reset, and user menu components for Better Auth. The shadcn CLI copies the components into your app, so you can edit them. `@better-auth-ui/react` provides the hooks and data layer they use.
@@ -39,7 +39,7 @@ The CLI writes the components to `components/auth/` and their shadcn/ui primitiv
 The components list `better-auth` without a version, so the CLI installs the npm `latest` tag, which can be a newer pre-release than the version `@neon/auth` uses. After your last `shadcn add`, align it with `@neon/auth` so the app has one copy of Better Auth:
 
 ```bash
-npm i better-auth@~1.7.12
+npm i better-auth@~1.7.16
 ```
 
 ## Provider setup
@@ -92,7 +92,7 @@ Render `<Toaster />` once: the components report errors as toasts. In a single-p
 | `navigate`         | **Required.** Called with `{ to, replace }` for every navigation the components make.                                       |
 | `Link`             | **Required.** The router's link component, for example `next/link` or a TanStack Router `Link` adapter.                     |
 | `redirectTo`       | Where to go after sign-in when the URL has no `?redirectTo=`.                                                               |
-| `emailAndPassword` | Email and password options. Set `requireEmailVerification` to match your branch's **Verify email at signup** setting.       |
+| `emailAndPassword` | Email and password options. Set `requireEmailVerification` to match your branch's **Verify at Sign-up** setting.            |
 | `socialProviders`  | OAuth provider buttons to show, for example `['google', 'github']`. Configure the providers for your branch first.          |
 | `plugins`          | Better Auth UI plugins, for example `emailOtpPlugin()`. A UI plugin doesn't enable the matching Managed Better Auth plugin. |
 
