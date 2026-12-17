@@ -199,7 +199,7 @@ Be careful with this setting.
 <SponsoredProjects />
 `);
       expect(result).toContain(
-        'Proudly sponsoring: [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), [MSW](https://github.com/mswjs/msw), [node-postgres](https://github.com/brianc/node-postgres), [Psycopg](https://github.com/psycopg/psycopg), [TanStack](https://github.com/TanStack).'
+        'Proudly sponsoring: [Alchemy](https://github.com/alchemy-run/alchemy), [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), [MSW](https://github.com/mswjs/msw), [node-postgres](https://github.com/brianc/node-postgres), [Psycopg](https://github.com/psycopg/psycopg), [TanStack](https://github.com/TanStack).'
       );
       expect(result).not.toContain('<SponsoredProjects');
     });

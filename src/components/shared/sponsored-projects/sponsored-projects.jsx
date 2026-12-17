@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 
 import { SPONSORED_PROJECTS } from 'constants/sponsored-projects';
 
+import AlchemyLogo from './images/alchemy.inline.svg';
 import BetterTStackLogo from './images/better-t-stack.inline.svg';
 import MswLogo from './images/msw.inline.svg';
 import NodePostgresLogo from './images/node-postgres.inline.svg';
@@ -11,6 +12,7 @@ import TanStackLogo from './images/tanstack.inline.svg';
 // A wordmark already spells the name. Other logos are icons, so the name sits next to them, the way
 // the projects show it on their own sites. Projects without a logo show the name alone.
 const logos = {
+  alchemy: { Logo: AlchemyLogo },
   'better-t-stack': { Logo: BetterTStackLogo },
   msw: { Logo: MswLogo },
   'node-postgres': { Logo: NodePostgresLogo },

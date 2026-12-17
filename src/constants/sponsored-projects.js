@@ -2,6 +2,7 @@
 // CommonJS so src/scripts/process-md-for-llms.js can require it for the markdown mirror.
 
 const SPONSORED_PROJECTS = [
+  { id: 'alchemy', name: 'Alchemy', url: 'https://github.com/alchemy-run/alchemy' },
   {
     id: 'better-t-stack',
     name: 'Better-T-Stack',
