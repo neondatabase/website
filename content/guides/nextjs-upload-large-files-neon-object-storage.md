@@ -4,7 +4,7 @@ subtitle: 'Stream files up to 10 GiB from the browser to Neon Object Storage usi
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-16T09:52:17.576Z'
+updatedOn: '2026-12-17T05:15:43.174Z'
 ---
 
 Uploading large files through your Next.js server hits request body limits, ties up server memory and bandwidth, and times out on slow connections. With presigned URLs and [Neon Object Storage](/docs/storage/overview), your Next.js API handles only authentication and metadata while the browser streams file bytes straight to your bucket.
@@ -975,7 +975,7 @@ export const metadata: Metadata = {
 
 Next, create the browser upload helper in `lib/upload-client.ts`. It streams files up to 100 MiB with a single presigned `PUT`. Larger files (up to 10 GiB) use concurrent 10 MiB multipart chunks with per-part retries and cancellation:
 
-```ts filename="lib/upload-client.ts" showLineNumbers collapse={11-61}
+```ts filename="lib/upload-client.ts" showLineNumbers collapse={11-67}
 export const MULTIPART_THRESHOLD_BYTES = 100 * 1024 * 1024; // 100 MiB
 export const PART_SIZE_BYTES = 10 * 1024 * 1024; // 10 MiB per part
 const CONCURRENCY = 3;
@@ -987,15 +987,20 @@ type UploadCallbacks = {
 };
 
 async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-    signal,
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? `Request to ${url} failed`);
-  return data as T;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+      signal,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error ?? `Request to ${url} failed`);
+    return data as T;
+  } catch (err) {
+    if (signal?.aborted) throw new Error('Upload canceled');
+    throw err;
+  }
 }
 
 function uploadBlobWithProgress(
@@ -1112,7 +1117,7 @@ async function uploadMultipart(
           signal,
         );
         if (!etag) {
-          throw new Error('Missing ETag header. Run scripts/set-cors.ts to expose ETag in bucket CORS.');
+          throw new Error('Missing ETag header. Ensure the bucket CORS rule exposes ETag.');
         }
         loadedByPart[partNumber - 1] = chunk.size;
         reportProgress();
@@ -1536,58 +1541,11 @@ When you select a large file, the uploader previews whether it will use a single
 
 ![Uploaddeck uploading a 110 MiB file in 11 multipart parts with a progress bar and Cancel button](/docs/guides/uploaddeck-multipart-upload.png)
 
-## Expose ETag in bucket CORS
-
-Buckets created with `neon.ts` or the Neon CLI allow browser requests from any origin by default, so **single-request presigned uploads work with no CORS setup** ([CORS](/docs/storage/s3-compatibility#cors)). Multipart uploads are different: the browser has to read the `ETag` header from each uploaded part to finish the upload, and it can read a response header only if the bucket's CORS rule exposes it. The script below adds that rule.
-
-Create `scripts/set-cors.ts` to configure allowed origins and expose `ETag`:
-
-```ts filename="scripts/set-cors.ts" showLineNumbers
-import { PutBucketCorsCommand } from '@aws-sdk/client-s3';
-import { BUCKET, getS3 } from '../lib/s3';
-
-const origins = (process.env.CORS_ORIGINS ?? 'http://localhost:3000')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
-
-async function main() {
-  await getS3().send(
-    new PutBucketCorsCommand({
-      Bucket: BUCKET,
-      CORSConfiguration: {
-        CORSRules: [
-          {
-            AllowedOrigins: origins,
-            AllowedMethods: ['GET', 'PUT', 'POST', 'HEAD', 'DELETE'],
-            AllowedHeaders: ['*'],
-            ExposeHeaders: ['ETag', 'Location'],
-            MaxAgeSeconds: 3000,
-          },
-        ],
-      },
-    }),
-  );
-  console.log(`Updated CORS for "${BUCKET}" (${origins.join(', ')}).`);
-}
-
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
-```
-
-The script limits browser access to the origins in `CORS_ORIGINS`, which defaults to `http://localhost:3000` for local testing. It caches the browser's preflight checks for 50 minutes and exposes the `ETag` header so the browser can read each uploaded part's tag.
-
-Apply the CORS rule to your bucket using `.env.local`:
-
-```bash filename="Terminal"
-npx tsx --env-file=.env.local scripts/set-cors.ts
-```
-
 ## Test locally
 
-Run lint and a production build to confirm TypeScript types and the Next.js build pass cleanly:
+Buckets created with `neon.ts` or the Neon CLI come with a default CORS rule that allows every origin (`*`), any header, and the `GET`, `PUT`, `POST`, `HEAD`, and `DELETE` methods, and exposes the `ETag` response header ([CORS](/docs/storage/s3-compatibility#cors)). That means **both single-request and multipart presigned uploads work with no CORS setup**: the browser can read each part's `ETag` from the default rule.
+
+Run lint and a production build to confirm TypeScript types and the Next.js build pass:
 
 ```bash filename="Terminal"
 npm run lint && npm run build
@@ -1662,7 +1620,49 @@ Before shipping to real users, add the safeguards below.
 
 ### Restrict CORS to your app's origin
 
-Before deploying, update the bucket's CORS rule so only your production and staging origins (not `http://localhost:3000` or `*`) can access it. Pass a comma-separated list to the `scripts/set-cors.ts` script you created earlier:
+Before deploying, replace the bucket's default wildcard CORS configuration with an explicit allowlist of your production and staging origins. Do not allow `http://localhost:3000` or `*`. Create `scripts/set-cors.ts` to restrict allowed origins while keeping `ETag` exposed:
+
+<details>
+<summary>View code: scripts/set-cors.ts</summary>
+
+```ts filename="scripts/set-cors.ts" showLineNumbers
+import { PutBucketCorsCommand } from '@aws-sdk/client-s3';
+import { BUCKET, getS3 } from '../lib/s3';
+
+const origins = (process.env.CORS_ORIGINS ?? 'http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+async function main() {
+  await getS3().send(
+    new PutBucketCorsCommand({
+      Bucket: BUCKET,
+      CORSConfiguration: {
+        CORSRules: [
+          {
+            AllowedOrigins: origins,
+            AllowedMethods: ['GET', 'PUT', 'POST', 'HEAD', 'DELETE'],
+            AllowedHeaders: ['*'],
+            ExposeHeaders: ['ETag', 'Location'],
+            MaxAgeSeconds: 3000,
+          },
+        ],
+      },
+    }),
+  );
+  console.log(`Updated CORS for "${BUCKET}" (${origins.join(', ')}).`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
+```
+
+</details>
+
+The script replaces the bucket's default wildcard rule with one limited to the origins in `CORS_ORIGINS`, which defaults to `http://localhost:3000` for local testing. It caches the browser's preflight checks for 50 minutes and keeps `ETag` exposed so the browser can read each uploaded part's tag. Pass a comma-separated list of production and staging origins:
 
 ```bash filename="Terminal"
 CORS_ORIGINS="https://app.example.com" npx tsx --env-file=.env.local scripts/set-cors.ts

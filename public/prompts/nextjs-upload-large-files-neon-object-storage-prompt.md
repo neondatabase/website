@@ -45,7 +45,6 @@ Constraints:
 After implementation, prove it works and report back:
 
 - `npm run lint && npm run build` pass cleanly.
-- If multipart is enabled, run `scripts/set-cors.ts` so the bucket exposes `ETag` locally.
 - Exercise the flow yourself instead of asking me to click through it. If you have browser access, use it to sign up, run both upload paths, download a file, and check the second account. Otherwise drive the API with `curl` and cookie jars. Either way, confirm: an unauthenticated `GET /api/uploads` returns `401`; each enabled path (presign, `PUT`, confirm; or multipart create, sign-part, `PUT`, complete, confirm) leaves a verified row; list and download work; a second account sees none of the first account's files and gets `404` for that key; confirming a key never uploaded returns `404`; `abort` discards an in-progress upload.
 - Check the stored objects and rows with `neon buckets object list <bucket> --recursive` and `neon psql <branch>`.
 - Report what changed, the output proving each check, anything that failed, and the production steps that remain (`neon neon-auth domain add` for the production origin, then `scripts/set-cors.ts` with `CORS_ORIGINS` set to it).
