@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 
 import DocsHeader from 'components/pages/doc/docs-header';
+import CommandPaletteTrigger from 'components/shared/command-palette/command-palette-trigger';
+import { isCommandPaletteEnabled } from 'components/shared/command-palette/is-command-palette-enabled';
 import Container from 'components/shared/container';
 import Logo from 'components/shared/logo';
 
@@ -45,7 +47,14 @@ const Header = ({
             <Logo width={102} height={28} priority isHeader />
             <Navigation />
           </div>
-          <Sidebar isClient={isClient} />
+          {isCommandPaletteEnabled() ? (
+            <div className="flex items-center gap-x-6 xl:gap-x-5 lt:gap-x-4">
+              <CommandPaletteTrigger className="lg:hidden" variant="marketing" />
+              <Sidebar isClient={isClient} isCompact />
+            </div>
+          ) : (
+            <Sidebar isClient={isClient} />
+          )}
         </Container>
       )}
     </HeaderWrapper>
