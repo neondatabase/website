@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-16T20:38:11.846Z'
+updatedOn: '2026-12-17T11:18:21.849Z'
 ---
 
 <InfoBlock>
@@ -132,6 +132,9 @@ To set a limit:
 1. On the **Spending limit** card, select **Set spending limit**.
 1. In the **Enable spending limit** dialog, enter a **Monthly limit** in US dollars.
 1. Under **When limit is reached**, select **Suspend projects** or **Only send email alerts**.
+
+   ![Enable spending limit dialog with a monthly limit and the choice between Suspend projects and Only send email alerts](/docs/introduction/spending-limit-enable-dialog.png)
+
 1. Select **Enable**.
 
 The card shows the configured limit, your current-invoice usage with markers at 80% and 100%, and the limit's status. While Neon applies a change, the card shows that suspension or recovery is pending. When services are suspended, the card and a banner across the Console say your projects are suspended.
