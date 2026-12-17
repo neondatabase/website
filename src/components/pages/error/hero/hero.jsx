@@ -9,8 +9,8 @@ import Button from 'components/shared/button';
 import CommandPaletteTrigger from 'components/shared/command-palette/command-palette-trigger';
 import { isCommandPaletteEnabled } from 'components/shared/command-palette/is-command-palette-enabled';
 import Container from 'components/shared/container';
-import InkeepTrigger from 'components/shared/inkeep-trigger';
 import Link from 'components/shared/link';
+import InkeepTrigger from 'components/shared/site-search';
 
 import illustration from './images/illustration.png';
 

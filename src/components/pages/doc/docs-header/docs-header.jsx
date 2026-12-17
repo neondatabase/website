@@ -3,8 +3,8 @@
 import PropTypes from 'prop-types';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import InkeepTrigger from 'components/shared/inkeep-trigger';
 import Link from 'components/shared/link';
+import InkeepTrigger from 'components/shared/site-search';
 import LINKS from 'constants/links';
 import { cn } from 'utils/cn';
 import { getDocsHeaderLanes } from 'utils/get-docs-nav-href';
