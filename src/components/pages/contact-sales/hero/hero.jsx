@@ -2,7 +2,9 @@ import Image from 'next/image';
 
 import Container from 'components/shared/container/container';
 import Heading from 'components/shared/heading';
+import Link from 'components/shared/link';
 import SectionLabel from 'components/shared/section-label';
+import LINKS from 'constants/links';
 import certGDPRIcon from 'images/pages/contact-sales/cert-gdpr.svg';
 import certISOIcon from 'images/pages/contact-sales/cert-iso.svg';
 import certSOC2Icon from 'images/pages/contact-sales/cert-soc2.svg';
@@ -45,8 +47,15 @@ const Hero = () => (
           </Heading>
           <div className="mt-auto flex flex-col gap-7 xl:gap-5 lg:gap-7">
             <p className="max-w-[544px] text-lg leading-normal tracking-tight text-pretty text-gray-new-70 xl:text-base lg:mt-[18px] lg:max-w-xl">
-              We&apos;re happy to assist you with any questions about our tech, pricing plans,
-              custom contract options, and migrations assistance.
+              We&apos;re happy to assist you with any questions about our tech, pricing plans, and
+              custom contract options. Moving a production database?{' '}
+              <Link
+                className="text-gray-new-90 underline decoration-gray-new-40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                to={LINKS.migrationAssistance}
+              >
+                Get migration help
+              </Link>
+              .
             </p>
             <ul className="flex flex-col gap-y-5 border-t border-gray-new-20 pt-7 xl:gap-y-3 xl:pt-5 lg:flex-row lg:flex-wrap lg:gap-x-5 lg:gap-y-3 lg:border-t-0 lg:pt-0 md:gap-x-4 md:gap-y-3.5">
               {CERTIFICATES.map(({ title, description, icon }) => (

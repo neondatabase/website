@@ -25,6 +25,12 @@ const PROGRAMS = [
     description: 'Sponsorship for the open source you maintain.',
     url: '/programs/open-source',
   },
+  {
+    type: 'Migration Assistance',
+    title: 'Large production databases',
+    description: 'A migration plan and help with the cutover.',
+    url: '/migration-assistance',
+  },
 ];
 
 const Programs = () => (
@@ -45,7 +51,7 @@ const Programs = () => (
       />
     </div>
 
-    <div className="relative -mt-px grid grid-cols-3 gap-x-[18px] border-t border-gray-new-30 lg:grid-cols-2 md:grid-cols-1">
+    <div className="relative -mt-px grid grid-cols-4 gap-x-[18px] border-t border-gray-new-30 lg:grid-cols-2 lg:gap-x-0 md:grid-cols-1">
       {PROGRAMS.map(({ type, title, description, url }, index) => (
         <div
           key={index}
@@ -53,9 +59,9 @@ const Programs = () => (
             'relative flex flex-col px-[18px] py-5',
             'border-r border-l border-gray-new-20',
             'first:border-l-0 first:pl-6 last:border-r-0 last:pr-6',
-            'lg:border-r-0 lg:first:border-r lg:first:border-l-0',
-            'lg:last:col-span-2 lg:last:border-t lg:last:border-l-0',
-            'md:border-t md:border-r-0 md:border-l-0 md:first:border-t-0 md:last:col-span-1'
+            'lg:border-r-0 lg:border-l-0 lg:odd:border-r lg:odd:pl-6 lg:even:pr-6',
+            'lg:[&:nth-child(n+3)]:border-t',
+            'md:border-t md:border-r-0 md:first:border-t-0 md:odd:border-r-0'
           )}
         >
           <span className="font-mono text-sm leading-none font-medium text-gray-new-60 uppercase">
