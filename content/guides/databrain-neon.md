@@ -1,6 +1,7 @@
 ---
 title: Connect a Neon branch to Databrain
 subtitle: Check which tables a reporting role can read before you build an embedded dashboard
+author: koushik-venkatesan
 enableTableOfContents: true
 createdAt: '2026-12-17T19:26:00.000Z'
 updatedOn: '2026-12-17T19:27:02.549Z'
