@@ -17,8 +17,8 @@ categories:
 authors:
   - carlota-soto
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/neon-spending-limits/cover.jpg
+  alt: You can now set spending limits on Neon
 isFeatured: false
 seo:
   title: Neon spending limits - cap your monthly bill and suspend at the limit - Neon
@@ -32,12 +32,12 @@ seo:
   ogDescription: >-
     Cap your monthly Neon bill from the Console, CLI, API, or your coding agent.
     Five example apps with monthly costs and a suggested limit.
-  image: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/neon-spending-limits/social.jpg
 ---
 
 As of today, you can set a monthly [spending limit](/docs/introduction/spending-limits) for your Neon organization. Neon could already [email you](/docs/introduction/spending-limits#notifications) when spending approached an amount you chose; now, it can also suspend your projects when you reach the limit, and keep them suspended until you raise it or the next month begins.
 
-**[ADD SCREENSHOT]**
+![Neon spending limit settings with a $100 monthly limit and Suspend projects selected](https://cdn.neonapi.io/public/images/pages/blog/neon-spending-limits/spending-limit-setup.png)
 
 ## How it works
 
