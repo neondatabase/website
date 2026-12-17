@@ -1021,6 +1021,8 @@
                   slug: storage/uploads/uppy-tus
                 - title: Recover after a reload
                   slug: storage/uploads/uppy-golden-retriever
+            - title: rclone
+              slug: storage/rclone
         - section: Reference
           items:
             - title: S3 compatibility
