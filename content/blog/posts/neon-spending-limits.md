@@ -37,6 +37,8 @@ seo:
 
 As of today, you can set a monthly [spending limit](/docs/introduction/spending-limits) for your Neon organization. Neon could already [email you](/docs/introduction/spending-limits#notifications) when spending approached an amount you chose; now, it can also suspend your projects when you reach the limit, and keep them suspended until you raise it or the next month begins.
 
+**[ADD SCREENSHOT]**
+
 ## How it works
 
 A spending limit is a monthly dollar amount for your whole organization. It covers total usage across all its projects for the calendar month. Each limit runs in one of two modes: notifications only (only email alerts), or suspend services when the limit is reached.
