@@ -40,6 +40,9 @@ jobs:
       NEXT_PUBLIC_GITHUB_PATH: https://github.com/neondatabase/website/tree/main/
       PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
       PLAYWRIGHT_WEB_SERVER_COMMAND: npm run start -- --hostname 127.0.0.1
+      # Build with the site-wide Cmd-K palette on, so command-palette.spec.js runs
+      # instead of skipping itself.
+      NEXT_PUBLIC_SITE_COMMAND_PALETTE: 'true'
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
