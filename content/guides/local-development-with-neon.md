@@ -4,7 +4,7 @@ subtitle: Learn how to develop applications locally with Neon
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2024-11-05T00:00:00.000Z'
-updatedOn: '2026-06-11T23:50:21.258Z'
+updatedOn: '2026-12-17T18:17:38.001Z'
 ---
 
 Setting up your development environment should be simple and fast. With Neon's modern approach to PostgreSQL, you get exactly that. Here's how to create the perfect setup for your applications.
@@ -95,8 +95,8 @@ Imagine creating a complete copy of your database as easily as creating a Git br
    ```javascript
    import { Pool, neon, neonConfig } from '@neondatabase/serverless';
 
-   // For Node.js environments: import and configure the 'ws' package
-   // For browsers/Edge: WebSocket is available natively - no import needed
+   // Node.js 21 and earlier: import and configure the 'ws' package
+   // Node.js 22 and later, browsers, and edge runtimes have a built-in WebSocket
    // import ws from 'ws';
    // neonConfig.webSocketConstructor = ws;
 
@@ -192,7 +192,7 @@ However, this solution requires an internet connection. To work offline, you'll 
 
 For instructions on editing your hosts file on different operating systems, see [this guide](https://www.hostinger.in/tutorials/how-to-edit-hosts-file).
 
-[dnsmasq](https://help.ubuntu.com/community/Dnsmasq) is another option [suggested by a Neon user](https://github.com/neondatabase/website/issues/2690) for resolving domain names when there is no internet connection.
+[dnsmasq](https://wiki.ubuntu.com/Dnsmasq) is another option [suggested by a Neon user](https://github.com/neondatabase/website/issues/2690) for resolving domain names when there is no internet connection.
 </Admonition>
 
 ### Connect your app
@@ -227,7 +227,7 @@ For instructions on editing your hosts file on different operating systems, see 
 
    ```typescript
    import { neon, neonConfig, Pool } from '@neondatabase/serverless';
-   // Node.js environment: the 'ws' package is required for WebSocket support
+   // Node.js 21 and earlier: use the 'ws' package for WebSocket support
    import ws from 'ws';
 
    let connectionString = process.env.DATABASE_URL;
@@ -293,7 +293,7 @@ For instructions on editing your hosts file on different operating systems, see 
    import { neon, neonConfig, Pool } from '@neondatabase/serverless';
    import { drizzle as drizzleWs } from 'drizzle-orm/neon-serverless';
    import { drizzle as drizzleHttp } from 'drizzle-orm/neon-http';
-   // Node.js environment: the 'ws' package is required for WebSocket support
+   // Node.js 21 and earlier: use the 'ws' package for WebSocket support
    import ws from 'ws';
 
    let connectionString = process.env.DATABASE_URL;
@@ -355,7 +355,7 @@ For instructions on editing your hosts file on different operating systems, see 
 
 <TabItem>
 
-Note that Driver Adapters are still in preview for Prisma. Please refer to the [Prisma documentation](https://www.prisma.io/docs/orm/overview/databases/neon) for the latest information.
+Note that Driver Adapters are still in preview for Prisma. Please refer to the [Prisma documentation](https://www.prisma.io/docs/orm/v6/overview/databases/neon) for the latest information.
 
 1. **Set your environment**
 
@@ -396,7 +396,7 @@ Note that Driver Adapters are still in preview for Prisma. Please refer to the [
    import { neonConfig } from '@neondatabase/serverless';
    import { PrismaNeon, PrismaNeonHTTP } from '@prisma/adapter-neon';
    import { PrismaClient } from '@prisma/client';
-   // Node.js environment: the 'ws' package is required for WebSocket support
+   // Node.js 21 and earlier: use the 'ws' package for WebSocket support
    import ws from 'ws';
 
    let connectionString =
