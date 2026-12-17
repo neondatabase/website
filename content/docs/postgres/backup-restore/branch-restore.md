@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-07T18:32:39.968Z'
+updatedOn: '2026-12-17T20:33:23.149Z'
 ---
 
 <InfoBlock>
@@ -150,7 +150,7 @@ First, select the **Branch to restore**. This is the target branch for the resto
 
 1.  Switch to the **From another branch** tab.
 1.  Select the branch that you want to restore data from. If the branch you're restoring is a root branch, it becomes a child of this source branch. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
-1.  By default, the operation pulls the latest data from the source branch. If you want to pull from an earlier point in time, disable **Restore from latest data (head)**.
+1.  By default, the operation pulls the latest data from the source branch. If you want to pull from an earlier point in time, disable **Restore from the latest data (head)**.
 
     The timestamp selector will appear.
 
