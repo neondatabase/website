@@ -4,7 +4,7 @@ subtitle: Connect the Cline VS Code extension and CLI to Neon AI Gateway's Chat 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T15:40:00.000Z'
-updatedOn: '2026-12-15T17:27:29.191Z'
+updatedOn: '2026-12-15T17:58:45.541Z'
 ---
 
 [Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). The VS Code extension has a Neon provider that loads the gateway's model list. For models it knows, Cline fills in the context window and prices. One Neon credential gives Cline access to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3. Cline usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. Since it's a Neon credential, the Neon CLI can show when it was last used, rotate it, or revoke it.
@@ -380,7 +380,7 @@ The gateway didn't accept the token, and the CLI shows `invalid or missing crede
 <details>
 <summary>Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions</summary>
 
-The GPT model got tools without a reasoning effort of `none`. Change the reasoning setting as described in [Choose a model](#choose-a-model). GPT-6.1 Sol and GPT-6 Astra return this error with every setting, so switch to another GPT model.
+The GPT model got tools without a reasoning effort of `none`. Change the reasoning setting as described in [Choose a model](#choose-a-model). GPT-6.1 Sol and GPT-6 Astra return this error with every setting except **None**. With **None**, they return `'reasoning_effort' does not support 'none' with this model` instead. Either way, switch to another GPT model.
 
 </details>
 
