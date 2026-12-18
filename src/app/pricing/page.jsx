@@ -371,7 +371,16 @@ const faqItems = [
         <li><strong>Startups:</strong> early startups that have received venture funding can apply for up to $100k in credits through the <a href="${LINKS.startups}">Startup Program</a>.</li>
         <li><strong>Agent platforms:</strong> platforms that provision databases for their users can apply to the <a href="${LINKS.programsAgents}">Agent Plan</a>, with sponsored free-tier infrastructure and up to $25,000 in paid-tier credits.</li>
         <li><strong>Open source:</strong> the <a href="${LINKS.programs}/open-source">Open Source Program</a> offers monthly sponsorships for maintainers.</li>
+        <li><strong>Migrations:</strong> teams moving a production database to Neon can <a href="${LINKS.migrationAssistance}">request migration assistance</a>. Qualifying migrations can get credits toward migration costs.</li>
       </ul>
+    `,
+  },
+  {
+    question: 'Can Neon help me migrate a large production database?',
+    id: 'migration-assistance',
+    answer: `
+      <p>Yes. <a href="${LINKS.migrationAssistance}">Request migration assistance</a> with your current database and its size, and Neon sends a migration plan for that source. For larger migrations, the Neon team helps you plan the cutover and can offer credits toward the cost of running both databases while you move.</p>
+      <p>Most production migrations use <a href="${LINKS.docs}/guides/logical-replication-guide">logical replication</a>, which keeps the source serving traffic until you switch over. Storage on paid plans grows with your data at $0.35 per GB-month, with no volume to provision.</p>
     `,
   },
 ];

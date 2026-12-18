@@ -11,7 +11,7 @@ summary: >-
   use unpooled connection strings.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-07-31T15:27:48.506Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 <InfoBlock>
@@ -156,5 +156,7 @@ For more detail, see [Same-table Concurrency](https://pgcopydb.readthedocs.io/en
 ### Filtering and selective migration
 
 `--filters <filename>`: Sometimes you only need to migrate a subset of your database. `--filters` allows you to precisely control which tables, indexes, or schemas are included in the migration. This is useful for selective migrations or excluding unnecessary data. For filter configuration and examples, see the [pgcopydb filtering documentation](https://pgcopydb.readthedocs.io/en/latest/ref/pgcopydb_config.html#filtering).
+
+<MigrationHelp/>
 
 <NeedHelp/>

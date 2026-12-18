@@ -10,7 +10,7 @@ redirectFrom:
   - /docs/how-to-guides/hasura-heroku-migration
   - /docs/how-to-guides/import-from-heroku
   - /docs/import/import-from-heroku
-updatedOn: '2026-12-04T17:32:02.335Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide describes how to import your data from Heroku Postgres to Neon.
@@ -159,3 +159,5 @@ heroku-cli: Pulling complete.
 4. Verify that your database tables appear under your database's schema in the **Tables** page sidebar.
 
 </Steps>
+
+<MigrationHelp/>

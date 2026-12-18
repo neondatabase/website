@@ -208,6 +208,14 @@ For example, 5,000 GB of Postgres data on Launch or Scale costs **$1,750 per mon
 
 <QuoteBlock quote="Our workload ingests hundreds of data points per second and our RDS costs were increasing, especially since we had multiple regions and environments. With Neon, we found a way to scale our setup more efficiently, using branching instead of duplicating instances and autoscaling to match our actual load." author="thorsten-riess" role="Software Architect at traconiq" link="/blog/why-traconiq-migrated-from-aws-rds-to-neon" />
 
+## Migrating a multi-TB database to Neon
+
+Most large migrations use Postgres [logical replication](/docs/guides/logical-replication-guide). Neon copies the existing data, then streams changes from the source until you cut over, so production keeps running during the copy. DEV moved its 1.2 TB database from Heroku this way, and traconiq moved a multi-TB dataset from Amazon RDS.
+
+With [migration assistance](/migration-assistance), you tell us your current database and its size and get a migration plan for it. For larger migrations, the Neon team helps you plan the cutover and can offer credits toward migration costs.
+
+<MigrationHelp/>
+
 ## Run Lakebase Postgres on Neon or on Databricks
 
 [Neon and Databricks](/docs/introduction/neon-and-lakebase) offer the same Lakebase Postgres storage engine, copy-on-write branches, instant restore, and autoscaling.
@@ -242,7 +250,7 @@ Hot data stays close to the query. Each compute keeps a [compute cache](/docs/re
 </FaqItem>
 
 <FaqItem question="How do I migrate from RDS or Aurora with minimal downtime?">
-Use Postgres logical replication. Neon subscribes to a publication on your source database, copies the existing data, and keeps up with changes until you switch traffic over. [Replicate from AWS RDS to Neon](/docs/guides/logical-replication-rds-to-neon) walks through it for RDS, and [Migrate to Neon](/docs/import/migrate-intro) compares every option by database size and downtime tolerance. DEV moved a 1.2 TB production database to Neon from Heroku.
+Use Postgres logical replication. Neon subscribes to a publication on your source database, copies the existing data, and keeps up with changes until you switch traffic over. [Replicate from AWS RDS to Neon](/docs/guides/logical-replication-rds-to-neon) walks through it for RDS, and [Migrate to Neon](/docs/import/migrate-intro) compares every option by database size and downtime tolerance. DEV moved a 1.2 TB production database to Neon from Heroku. For a large production database, [request migration help](/migration-assistance) to get a migration plan and help with the cutover.
 </FaqItem>
 
 <FaqItem question="Which clouds and regions does Neon run in?">
@@ -318,7 +326,7 @@ Not when they're created. A branch shares the parent's data and stores only the 
 </FaqItem>
 
 <FaqItem question="How large can a Neon database be?">
-[Launch and Scale](/docs/introduction/plans#storage) charge $0.35 per GB-month as storage grows. Before a multi-TB migration, check the [branch size limit for your project](/docs/guides/consumption-limits#neon-default-limits) and [contact sales](/contact-sales) about capacity. Free includes 1 GB per project and 20 GB across all projects.
+[Launch and Scale](/docs/introduction/plans#storage) charge $0.35 per GB-month as storage grows. Before a multi-TB migration, check the [branch size limit for your project](/docs/guides/consumption-limits#neon-default-limits) and [tell us about the migration](/migration-assistance) so we can plan capacity with you. Free includes 1 GB per project and 20 GB across all projects.
 </FaqItem>
 
 <FaqItem question="How big can compute get?">
@@ -338,4 +346,4 @@ The Scale plan includes SOC 2, ISO, GDPR, and [HIPAA](/docs/security/hipaa) comp
 </FaqItem>
 </Faq>
 
-<CTA title="Try instant restore on Neon" description="Create a project, load a database, and restore to a point in history in seconds. No credit card required." buttonText="Get started" buttonUrl="https://console.neon.tech/signup" secondaryButtonText="Read the restores survey" secondaryButtonUrl="/restores-survey" />
+<CTA title="Try instant restore on Neon" description="Create a project, load a database, and restore to a point in history in seconds. No credit card required." buttonText="Get started" buttonUrl="https://console.neon.tech/signup" secondaryButtonText="Get migration help" secondaryButtonUrl="/migration-assistance" />

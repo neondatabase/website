@@ -111,7 +111,7 @@ On top of this main workload, traconiq also migrated a geo lookup service based 
 
 traconiq’s story isn’t unusual. Serverfull Postgres services can get expensive (and inflexible) as real-world production deployments, with multiple instances and TB-size datasets, keep scaling.
 
-If your team is running into the same walls with RDS, we’d love to help. [Book a meeting with our team](https://neon.com/contact-sales) **to see how Neon can simplify your Postgres infra.**
+If your team is running into the same walls with RDS, we’d love to help. [Tell us about your migration](https://neon.com/migration-assistance) **to see how Neon can simplify your Postgres infra.**
 
 ---
 

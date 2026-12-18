@@ -9,7 +9,7 @@ summary: >-
   psql before starting the subscription.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-13T18:56:48.000Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide describes how to replicate data from AlloyDB Postgres to Neon using native Postgres logical replication. The publisher steps follow the native Postgres logical replication setup in the [Postgres documentation](https://www.postgresql.org/docs/current/logical-replication-quick-setup.html). For the AlloyDB-specific flags, see the [AlloyDB flags reference](https://docs.cloud.google.com/alloydb/docs/reference/alloydb-flags), in the _Google AlloyDB documentation_.
@@ -262,3 +262,5 @@ After the replication operation is complete, you can switch your application ove
 You can find your Neon database connection details by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal. For details, see [Connect from any application](/docs/connect/connect-from-any-app).
 
 </Steps>
+
+<MigrationHelp/>

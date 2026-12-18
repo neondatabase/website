@@ -175,3 +175,5 @@ Neon eliminates the need for full-size replicas by ensuring high availability at
 ## Using AWS RDS? Explore Neon
 
 [Sign up for Neon today and get $100 in credits](https://fyi.neon.tech/credits). Take advantage of this offer to upgrade to the Scale plan, load dummy data, and test restores. Once you’re ready to set up a proper PoC, [contact us](https://neon.com/contact-sales)—our team of Postgres experts will help you get started and assist with your evaluation.
+
+<CTA title="Migrating a large production database?" description="Tell us your current database and its size, and we'll send a migration plan." buttonText="Get migration help" buttonUrl="/migration-assistance" />

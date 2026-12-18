@@ -15,10 +15,12 @@ summary: >-
 redirectFrom:
   - /docs/import/import-intro
 enableTableOfContents: true
-updatedOn: '2026-10-21T11:04:20.383Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide helps you choose the best migration method based on your database size, downtime tolerance, source database type, and technical requirements.
+
+<MigrationHelp/>
 
 ## Migration methods
 

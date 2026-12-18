@@ -126,4 +126,4 @@ If you’re exploring Neon for the first time, [sign up with this link](https://
 
 Like many others, DEV grew frustrated with the waste and rigidity of serverful architectures. When they found Neon, they didn’t just switch database providers – they entered a partnership built on a shared belief: that developers deserve Postgres infrastructure that’s efficient, modern, and built for how software gets made today.
 
-Whether you’re scaling a production app or hacking on a side project, Neon makes it easy to get started with Postgres. [Sign up to Free plan](https://console.neon.tech/signup) and start building right away, or [reach out to our team](https://neon.com/contact-sales) if you (like DEV) are exploring leaner Postgres solutions for your business.
+Whether you’re scaling a production app or hacking on a side project, Neon makes it easy to get started with Postgres. [Sign up to Free plan](https://console.neon.tech/signup) and start building right away, or [reach out to our team](https://neon.com/migration-assistance) if you (like DEV) are exploring leaner Postgres solutions for your business.
