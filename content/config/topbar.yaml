@@ -1,4 +1,4 @@
-text: 'Our software factory now runs our growth experiments: funnel checks, A/B tests, flag-gated PRs'
+text: 'Our software factory now runs our product experiments: funnel checks, A/B tests, flag-gated PRs'
 link:
-  url: 'https://neon.com/blog/build-a-software-factory-for-your-growth-experiments'
+  url: 'https://neon.com/blog/build-a-software-factory-for-your-product-experiments'
   target: '_blank'

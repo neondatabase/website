@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.15.4",
+  "neonctlVersion": "9.19.2",
   "binaries": [
     "neonctl",
     "neon"
@@ -1277,7 +1277,7 @@
             },
             "env-pull": {
               "type": "boolean",
-              "describe": "Pull the branch's Neon env vars (DATABASE_URL, …) into a local .env after a successful apply. On by default; use --no-env-pull to skip (e.g. when injecting env at runtime with `neon-env run` / `neon dev`).",
+              "describe": "Pull the branch's Neon env vars (DATABASE_URL, …) into a local .env (or each envFiles entry in neon.ts) after a successful apply. On by default; use --no-env-pull to skip (e.g. when injecting env at runtime with `neon-env run` / `neon dev`).",
               "default": true
             },
             "update-existing": {
@@ -1814,7 +1814,7 @@
         },
         "env-pull": {
           "type": "boolean",
-          "describe": "Pull the branch's Neon env vars (DATABASE_URL, …) into a local .env after a successful apply. On by default; use --no-env-pull to skip (e.g. when injecting env at runtime with `neon-env run` / `neon dev`).",
+          "describe": "Pull the branch's Neon env vars (DATABASE_URL, …) into a local .env (or each envFiles entry in neon.ts) after a successful apply. On by default; use --no-env-pull to skip (e.g. when injecting env at runtime with `neon-env run` / `neon dev`).",
           "default": true
         },
         "project-id": {
@@ -2027,7 +2027,7 @@
             },
             "file": {
               "type": "string",
-              "describe": "Target .env file to write, relative to cwd. Defaults to an existing .env, else an existing .env.local, in the project directory (next to .neon, or cwd without one); with neither, .env in a Nuxt app and .env.local otherwise. Only Neon variables are updated; other lines are preserved."
+              "describe": "Target .env file to write, relative to cwd. Defaults to every envFiles entry in neon.ts, else an existing .env, else an existing .env.local, in the project directory (next to .neon, or cwd without one); with neither, .env in a Nuxt app and .env.local otherwise. Only Neon variables are updated; other lines are preserved."
             },
             "role-name": {
               "type": "string",
@@ -2153,13 +2153,18 @@
               "describe": "Bundle --src with esbuild. Use --no-bundle to zip a prebuilt directory (root must contain index.mjs or index.js) or a file of that name.",
               "default": true
             },
+            "config": {
+              "type": "array",
+              "describe": "Config variable as KEY=VALUE (repeatable). The value is readable through the API. To turn a secret into config, remove it with --env NAME= first, then set it with --config in a later deploy. Passing a config name to --env moves it to secrets",
+              "hidden": true
+            },
             "entry": {
               "type": "string",
               "hidden": true
             },
             "env": {
               "type": "array",
-              "describe": "Environment variable as KEY=VALUE (repeatable)"
+              "describe": "Secret variable as KEY=VALUE (repeatable). Write-only: the value is never returned by the API"
             },
             "path": {
               "type": "string",
@@ -2254,7 +2259,7 @@
           "options": {
             "list-env-variables": {
               "type": "boolean",
-              "describe": "List the environment variable names of the active deployment",
+              "describe": "List the environment variables of the active deployment with their type (secret or config) and, for config, their value",
               "default": false,
               "alias": "E"
             }
@@ -2414,7 +2419,7 @@
           "options": {
             "env-pull": {
               "type": "boolean",
-              "describe": "Pull the branch's Neon env vars into a local .env after sync. On by default.",
+              "describe": "Pull the branch's Neon env vars into a local .env (or each envFiles entry in neon.ts) after sync. On by default.",
               "default": true
             },
             "pull": {
@@ -4438,7 +4443,15 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Remove the spending notification threshold, which stops the emails. Admin only"
+              "describe": "Remove the monthly spending limit. Admin only"
+            },
+            "disable": {
+              "name": "disable",
+              "aliases": [],
+              "positionals": [],
+              "options": {},
+              "commands": {},
+              "describe": "Disable suspension while retaining the amount and email notifications. Admin only"
             },
             "get": {
               "name": "get",
@@ -4446,7 +4459,7 @@
               "positionals": [],
               "options": {},
               "commands": {},
-              "describe": "Show the monthly spending notification threshold"
+              "describe": "Show the monthly spending limit"
             },
             "set": {
               "name": "set",
@@ -4454,15 +4467,25 @@
               "positionals": [
                 {
                   "name": "usd",
-                  "required": true
+                  "type": "string",
+                  "describe": "Monthly limit in US dollars, e.g. 500 or 250.50"
                 }
               ],
-              "options": {},
+              "options": {
+                "amount": {
+                  "type": "string",
+                  "describe": "Positive USD amount with at most two decimal places; use instead of <usd>"
+                },
+                "suspend-on-limit": {
+                  "type": "boolean",
+                  "describe": "true enables service suspension; --suspend-on-limit=false selects email notifications only. Omit to use the new-limit default or preserve an existing setting"
+                }
+              },
               "commands": {},
-              "describe": "Set the monthly spending notification threshold. Neon emails organization admins at 80% and 100% and keeps computes running. Admin only"
+              "describe": "Set the monthly spending limit. New limits default to suspension when available; existing limits keep their setting. Admin only"
             }
           },
-          "describe": "Manage the organization's monthly spending notification threshold (Launch and Scale plans)",
+          "describe": "Manage organization spending limits and optional service suspension (non-free plans)",
           "usage": "$0 orgs spending-limit <sub-command> [options]"
         }
       },

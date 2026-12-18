@@ -2272,6 +2272,11 @@ const defaultConfig = {
         permanent: true,
       },
       {
+        source: '/blog/build-a-software-factory-for-your-growth-experiments',
+        destination: '/blog/build-a-software-factory-for-your-product-experiments',
+        permanent: true,
+      },
+      {
         source: '/blog/the-non-obviousness-of-postgres-roles',
         destination: '/blog/postgres-roles',
         permanent: true,
