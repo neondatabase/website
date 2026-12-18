@@ -7,7 +7,7 @@ summary: >-
   reset, third-party login recovery, updating your email while you can still
   sign in, contacting Neon Support, and steps that prevent lockouts.
 enableTableOfContents: true
-updatedOn: '2026-12-11T22:50:45.289Z'
+updatedOn: '2026-12-15T15:26:33.633Z'
 ---
 
 How you recover a Neon account depends on how the account signs in and whether you can still reach that login method. Start with the section that matches your situation:
@@ -28,6 +28,8 @@ How you recover a Neon account depends on how the account signs in and whether y
 ### If you signed in with a third-party provider
 
 If you signed up with Google, GitHub, Microsoft, or another identity provider, recover access to that provider account first. Neon can't bypass third-party authentication.
+
+If you can't recover the provider account but still have the connection string for your database, you can copy your data into a new account. Create a new Neon account, then use the [Import Data Assistant](/docs/import/import-data-assistant) to import the database into a new project. The assistant supports databases smaller than 10 GB. For larger databases, use [`pg_dump` and `pg_restore`](/docs/import/migrate-from-neon). Use a direct connection string, without the `-pooler` suffix, for a role with the [privileges the assistant needs](/docs/import/import-data-assistant). This copies your data only. It doesn't give you access to the original project.
 
 ### If you're losing access to your email
 
