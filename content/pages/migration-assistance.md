@@ -29,8 +29,6 @@ image: '/images/social-previews/use-cases/large-databases-hero.jpg'
 
 The Neon team has helped hundreds of companies move production Postgres to Neon and to [Lakebase Postgres](/lakebase) on Databricks, including multi-terabyte databases, with near-zero downtime. Whether you're on Amazon RDS, Aurora, Supabase, Heroku, Google Cloud SQL, AlloyDB, Azure, or self-hosted Postgres, we've run that migration before, and we're happy to help with yours.
 
-Tell us which database you're on and how large it is, and we'll help you plan the move.
-
 <MigrationForm />
 
 | Customer | Result |
