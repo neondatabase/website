@@ -9,7 +9,7 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-12-18T16:22:51.310Z'
+updatedOn: '2026-12-18T18:40:44.503Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
@@ -20,15 +20,17 @@ To open it, select **Postgres database** > **Tables** in the sidebar. The page o
 
 ## Browse database objects
 
-The sidebar lists the databases on your branch. Each database expands into its schemas, and each schema lists its tables, views, and enums. Partitioned tables list their partitions underneath. Drag the sidebar's edge to resize it.
+The sidebar lists the databases on your branch. Each database expands into its schemas, and each schema lists its tables, views, and enums. Partitioned tables list their partitions underneath. Drag the sidebar's edge to resize it. A database or schema that's the only one in its parent doesn't have a chevron and is always expanded.
 
 - **Find object…** filters the tree by name.
-- The filter icon sets which object types the tree shows: **Tables**, **Views**, **Partitions**, and **Enums**.
+- The filter icon opens a menu that hides databases, schemas, and object types from the tree. Each database has a switch, and when it has more than one schema, a schema list appears under it. The object types **Tables**, **Views**, **Partitions**, and **Enums** each have a switch and an **Only** action. The menu always keeps at least one database visible, and at least one schema in each database that's shown. **Reset all filters** clears the filter.
+- While anything is hidden, the filter icon turns green and shows a dot. Its tooltip says what's hidden, such as "Filter: 2 schemas and 1 object type hidden". The filter is saved for each project and branch in your browser. Search isn't saved.
 - The **+** (**Create**) button adds a database, schema, table, view, or enum. See [Create database objects](#create-database-objects).
-- Each database, schema, table, view, and enum has its own actions menu. For example, a database's menu has **Query**, which opens it in the SQL Editor, and a schema's menu has **Rename**, **Schema diff**, and **Delete**.
+- Each database, schema, table, view, and enum has its own actions menu. For example, a database's menu has **Query**, which opens it in the SQL Editor, **Create schema**, and **Show only this database**. A schema's menu has **Create table**, **Show only this schema**, **Rename**, **Schema diff**, and **Delete**.
+- **Show only this database** and **Show only this schema** hide every other database or schema. The narrowed row shows an **Only** badge. Select the badge's ✕ to show all databases and schemas again.
 - A table's menu starts with **Copy create statements**. It copies the SQL that recreates the table, including its columns, constraints, indexes, triggers, policies, and comments, plus the enums, sequences, and functions it uses in the same schema. Views that use the table aren't included.
 
-Tables with row-level security policies show an **RLS** badge. Materialized views are listed with the views in their schema and marked **MAT**. You can select and export them, but you can't edit them or change their definition from the page.
+Tables with row-level security policies show an **RLS** badge. Unlogged tables show an **Unlogged** badge, in the tree and in search results. Partitions are marked the same way when you expand a partitioned table. Materialized views are listed with the views in their schema and marked **MAT**. You can select and export them, but you can't edit them or change their definition from the page.
 
 The page URL includes the schema and table you're viewing. Reloading the page or sharing the link opens the same table.
 
@@ -185,6 +187,14 @@ Click the **Export** icon in the toolbar, choose **JSON**, **CSV**, or **SQL**, 
 An export includes the rows you've loaded and the columns that are visible, in the current filter and sort order. Rows you haven't scrolled to and unsaved edits aren't included, so an export isn't a full-table backup. Exports are limited to 10,000 rows, 1,000 columns, and 16 MiB per file.
 
 To back up a whole table or database, use `pg_dump`. See [Migrate data from Postgres with pg_dump and pg_restore](/docs/import/migrate-from-postgres).
+
+### Masked data on anonymized branches
+
+On an [anonymized branch](/docs/workflows/data-anonymization), the Tables page shows which data is masked. Tables with masking rules get a **masked** badge in the sidebar and next to the table name. Masked columns show a mask icon in the column header. Hover over the icon to see the masking function and when masking last ran.
+
+Export, and copying rows or cells, stay off until masking has succeeded. While anonymization is running, a warning says some tables may still contain real data. If masking fails, an error banner shows the server message. Users who can edit the project can select **Re-run masking** in the banner.
+
+If a masking rule refers to a table, column, or database that no longer exists, the open table shows a notice with **Open masking rules** and **Remove N broken rules**, where N is the number of broken rules. The masking state appears on the live Tables page, not in point-in-time restore previews.
 
 ## Manage your schema
 
