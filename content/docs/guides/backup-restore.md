@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-12-18T01:05:22.014Z'
+updatedOn: '2026-12-18T16:21:47.223Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -52,7 +52,7 @@ You can also manage snapshots from the terminal with the Neon CLI. For every sub
 
 Instantly restore your branch to a specific time in its history.
 
-> Instant restore works on root branches and child branches. Snapshots and backup schedules are only available on root branches, typically your project's `production` branch. If your production branch is a child branch, see [If your production branch is a child branch](/docs/manage/branches#if-your-production-branch-is-a-child-branch).
+> Instant restore works on root branches and child branches. Backup schedules are only available on root branches, typically your project's `production` branch. Manual snapshots on child branches depend on your account supporting them. If your production branch is a child branch, see [If your production branch is a child branch](/docs/manage/branches#if-your-production-branch-is-a-child-branch).
 
 Restoring a root branch from another branch makes it a child of that branch. After the restore:
 

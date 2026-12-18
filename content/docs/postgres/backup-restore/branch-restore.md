@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-18T01:04:35.942Z'
+updatedOn: '2026-12-18T16:21:47.223Z'
 ---
 
 <InfoBlock>
@@ -70,7 +70,7 @@ Backup branches follow the standard branch deletion rules. See [Deleting backup 
 
 #### How a restore affects root branches
 
-A restore can change whether your branch is a [root branch](/docs/manage/branches#root-branch), which matters because [snapshots and backup schedules](/docs/guides/backup-restore) are only available on root branches.
+A restore can change whether your branch is a [root branch](/docs/manage/branches#root-branch), which matters because [backup schedules](/docs/guides/backup-restore) are only available on root branches, and manual snapshots depend on your account supporting snapshots on child branches.
 
 - **Restore a root branch from its own history:** The branch stays a root branch. The backup branch is also a root branch.
 - **Restore a root branch from another branch:** The branch becomes a child of the source branch. Scheduled backups on it may stop running, and you may not be able to set or edit its backup schedule. You can create manual snapshots on it only if your account supports snapshots on child branches. The backup branch holds the original data and becomes a root branch.
