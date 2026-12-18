@@ -4,10 +4,10 @@ subtitle: Connect OpenCode V2 or V1 to Neon AI Gateway with its built-in Neon pr
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T09:56:55.000Z'
-updatedOn: '2026-12-15T17:58:42.408Z'
+updatedOn: '2026-12-18T13:49:01.760Z'
 ---
 
-OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line. Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). All of them use a single Neon credential, and usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. Since it's a Neon credential, you can use the Neon CLI to see when it was last used, rotate it, or revoke it.
+OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line. Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). All of them use a single Neon credential, and usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. Since it's a Neon credential, you can use the Neon CLI to rotate or revoke it.
 
 This guide shows how to set up a Neon credential for OpenCode. You'll save it to a token file and configure OpenCode to use the gateway. Then you'll test tool calls, select models, use a different model for each OpenCode agent, and rotate and revoke the credential. V2 and V1 use different config formats, so the steps that differ are in tabs labeled **OpenCode V2** and **OpenCode V1**.
 
@@ -255,14 +255,11 @@ Create primes.mjs that prints the first 10 prime numbers, run it with node, and 
 
 OpenCode creates the file, runs `node primes.mjs`, and replies with `2, 3, 5, 7, 11, 13, 17, 19, 23, 29`, as shown in the Session tab of each [demo](#demo).
 
-To confirm on the Neon side, run `neon status` and check the credential's **Last Used At** column. It can take a few minutes to update:
+To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Credentials
-ID            Name                               Scopes                       Last Used At
-71ff203af1e7  Default AI gateway credential      ai_gateway:invoke
-0183fb1b09e0  Default object storage credential  storage:read, storage:write
-ea0d94a3a27e  opencode                           ai_gateway:invoke            2026-12-14T21:42:45Z
+Token ID                                   Name      Principal Type  Scopes             Created At
+nak_live_3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f  opencode  user            ai_gateway:invoke  2026-12-14T21:30:12Z
 ```
 
 ## Choose a model

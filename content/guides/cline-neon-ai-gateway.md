@@ -4,10 +4,10 @@ subtitle: Connect the Cline VS Code extension and CLI to Neon AI Gateway's Chat 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T15:40:00.000Z'
-updatedOn: '2026-12-15T17:58:45.541Z'
+updatedOn: '2026-12-18T13:49:01.760Z'
 ---
 
-[Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). The VS Code extension has a Neon provider that loads the gateway's model list. For models it knows, Cline fills in the context window and prices. One Neon credential gives Cline access to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3. Cline usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. Since it's a Neon credential, the Neon CLI can show when it was last used, rotate it, or revoke it.
+[Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). The VS Code extension has a Neon provider that loads the gateway's model list. For models it knows, Cline fills in the context window and prices. One Neon credential gives Cline access to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3. Cline usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. Since it's a Neon credential, you can rotate or revoke it with the Neon CLI.
 
 This guide shows how to create a Neon credential for Cline and set the extension and the CLI to use the gateway. Then you'll test tool calls, select models, use separate models for Plan and Act, and rotate and revoke the credential. Steps that differ between the two are in tabs labeled **VS Code** and **Cline CLI**.
 
@@ -201,14 +201,11 @@ A one-shot prompt runs without any approval prompts. Cline prints each tool call
 
 </Tabs>
 
-To confirm on the Neon side, run `neon status` and check the credential's **Last Used At** column. It can take a few minutes to update:
+To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Credentials
-ID            Name                               Scopes                       Last Used At
-5e8fd970e641  Default AI gateway credential      ai_gateway:invoke
-c37d3ec0b439  Default object storage credential  storage:read, storage:write
-32485e144ef3  cline                              ai_gateway:invoke            2026-12-15T15:51:20Z
+Token ID                                   Name   Principal Type  Scopes             Created At
+nak_live_1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d  cline  user            ai_gateway:invoke  2026-12-15T15:40:00Z
 ```
 
 ## Choose a model
