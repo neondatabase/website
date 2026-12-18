@@ -70,7 +70,7 @@ Requesting help doesn't commit you to anything.
 
 ## What you get
 
-- **A path that fits your database.** The migration method that matches your size and downtime window, with the guide for your provider
+- **A path that fits your database.** We'll email you the migration method that matches your database size and downtime window, with the guide for your provider
 - **The Neon team alongside you for larger migrations.** Help with replication setup, extensions, compute sizing, and the cutover, before you touch production
 - **Credits toward migration costs.** You run two databases while data copies and replicates. For qualifying migrations, Neon can offer credits to cover part of that overlap
 
