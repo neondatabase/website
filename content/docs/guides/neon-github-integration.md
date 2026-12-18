@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-github-app
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-17T11:12:15.731Z'
 ---
 
 The Neon GitHub integration connects your Neon project to a GitHub repository, so you can manage database changes alongside your application code. For instance, you can configure GitHub Actions to create a database branch for each pull request and automatically apply schema changes to that database branch. To help you get started, we provide a [sample GitHub Actions workflow](#add-the-github-actions-workflow-to-your-repository).
@@ -33,6 +33,8 @@ This guide walks you through the following steps:
 - Installing the GitHub App
 - Connecting a Neon project to a GitHub repository
 - Adding the sample GitHub Actions workflow to your repository
+
+If you're setting this up from a terminal or with an AI coding agent, you can skip the GitHub App. See [Set up without the GitHub App](#set-up-without-the-github-app).
 
 ## Prerequisites
 
@@ -54,6 +56,57 @@ To get started:
 6. If you authorized the app on **All repositories** or multiple repositories, select a GitHub repository to connect to the current Neon project, and click **Connect**. If you authorized the GitHub app on a single GitHub repository, you have already completed this step.
 
    The final step of the setup opens a new workflow file in your repository, prefilled with a sample GitHub Actions workflow in GitHub's file editor. You can commit this file to establish a basic database branching process. For instructions, see [Add the GitHub Actions workflow to your repository](#add-the-github-actions-workflow-to-your-repository).
+
+## Set up without the GitHub App
+
+You install the GitHub App from the Neon Console, and it has no API, so a script or an AI coding agent can't install it for you. The sample workflow doesn't need the app, though. It only reads a `NEON_API_KEY` secret and a `NEON_PROJECT_ID` variable, and you can set both yourself with the [Neon CLI](/docs/cli) and the [GitHub CLI](https://cli.github.com/).
+
+This path also lets you use a [project-scoped API key](/docs/manage/api-keys#create-project-scoped-organization-api-keys), which can only access the connected project. The key the GitHub App creates belongs to your account or organization.
+
+Before you start:
+
+- Sign in to the Neon CLI with `neon auth`.
+- Sign in to the GitHub CLI with `gh auth login`. You need admin access to the repository to set its secrets and variables.
+- Run the commands from a local clone of the repository, so `gh` knows which repository to update.
+
+<Steps>
+
+## Create a project-scoped API key
+
+Replace `<project-id>` with your Neon project ID, which you can find in your project's settings in the Neon Console or with `neon projects list`.
+
+```bash shouldWrap
+NEON_PROJECT_ID=<project-id>
+NEON_API_KEY=$(neon api-keys create --name "github-actions" --project-id "$NEON_PROJECT_ID" -o json | jq -r .key)
+```
+
+Only organization admins can create project-scoped keys. If you aren't an admin, create a personal API key with `neon api-keys create --name "github-actions" -o json` instead. A personal key has the same access you do.
+
+## Store the key and project ID in the repository
+
+```bash
+printf '%s' "$NEON_API_KEY" | gh secret set NEON_API_KEY
+gh variable set NEON_PROJECT_ID --body "$NEON_PROJECT_ID"
+```
+
+Piping the key to `gh secret set` keeps it out of your shell history. To check the result, run `gh secret list` and `gh variable list`.
+
+## Add the workflow
+
+Add the [sample workflow](#add-the-github-actions-workflow-to-your-repository) to `.github/workflows/neon-workflow.yml`, commit it, and push. The workflow runs the next time you open a pull request.
+
+</Steps>
+
+To undo this setup, delete the secret and variable and revoke the key. For a project-scoped key, pass the ID of the organization that owns the project:
+
+```bash shouldWrap
+gh secret delete NEON_API_KEY
+gh variable delete NEON_PROJECT_ID
+neon api-keys list --org-id <org-id>
+neon api-keys revoke <key-id> --org-id <org-id>
+```
+
+The Console steps in [Disconnect a Neon project from a GitHub repository](#disconnect-a-neon-project-from-a-github-repository) only apply to connections made with the GitHub App.
 
 ## Add the GitHub Actions workflow to your repository
 
