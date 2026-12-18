@@ -41,8 +41,6 @@ The Neon team has helped hundreds of companies move production Postgres to Neon 
 | [DEV](/blog/dev-from-heroku-to-neon) | Moved its 1.2 TB production database from Heroku to Neon |
 | [Invenco](/blog/why-invenco-migrated-from-aurora-serverless-v2-to-neon) | Moved services from Aurora Serverless v2 one at a time with logical replication and minimal downtime, cutting database costs by 80% |
 
-<QuoteBlock quote="We used to have an outage every other week where we had to restart everything. We haven't had any incidents for a few months now." author={{ name: 'Dennis Johnson', company: 'Staff Software Engineer at Ibotta' }} link="https://www.databricks.com/customers/ibotta/lakebase" />
-
 ## When to request migration assistance
 
 Anyone can move a database to Neon on their own, at any time, with the [migration guides](/docs/import/migrate-intro) for your source:
