@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-07T15:30:45.871Z'
+updatedOn: '2026-12-18T09:02:32.652Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -122,18 +122,20 @@ curl -X POST \
   "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/functions/{slug}/deployments" \
   -H "Authorization: Bearer $NEON_API_KEY" \
   -F "zip=@function.zip" \
-  -F 'environment={"MY_SECRET":"value"}'
+  -F 'environment={"MY_SECRET":"value"}' \
+  -F 'config={"LOG_LEVEL":"info"}'
 ```
 
-| Field         | Type   | Required          | Description                                                                                           |
-| ------------- | ------ | ----------------- | ----------------------------------------------------------------------------------------------------- |
-| `zip`         | binary | When code changes | ZIP of the bundled function. Omit only to update `environment` or `runtime` on an existing deployment |
-| `runtime`     | string | No                | `nodejs24` is the only valid value                                                                    |
-| `environment` | string | No                | JSON-encoded string-to-string map                                                                     |
+| Field         | Type   | Required          | Description                                                                                                      |
+| ------------- | ------ | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `zip`         | binary | When code changes | ZIP of the bundled function. Omit only to update `environment`, `config`, or `runtime` on an existing deployment |
+| `runtime`     | string | No                | `nodejs24` is the only valid value                                                                               |
+| `environment` | string | No                | JSON-encoded string-to-string map of secrets. Their values are never returned                                    |
+| `config`      | string | No                | JSON-encoded string-to-string map of config variables. Their values are returned                                 |
 
-The deploy endpoint accepts `multipart/form-data`. Use a `zip` part for code deploys and a single `environment` part containing the JSON-encoded map; don't send bracketed fields such as `environment[KEY]=value`. The first deployment for a function must include `zip`; later deployments can omit it for config-only changes.
+The deploy endpoint accepts `multipart/form-data`. Use a `zip` part for code deploys, and a single `environment` part and a single `config` part, each containing a JSON-encoded map; don't send bracketed fields such as `environment[KEY]=value`. Both maps patch the function's existing variables: an empty value deletes a variable, and names you leave out carry over. A name can't be in both maps, and `config` can't name a variable that's currently a secret (`409 secret_reclassified`); see [Secrets and config variables](/docs/compute/functions/environment-variables#secrets-and-config-variables). The response lists every variable name in `environment`, the secret names in `secrets`, and each config variable and its value in `config`. The first deployment for a function must include `zip`; later deployments can omit it when only variables or the runtime change.
 
-The API returns immediately for code deploys. Poll the get endpoint (see [Check status](#check-status)) until the deployment completes. Config-only deployments can complete synchronously because they reuse the latest bundle. Builds have an absolute 5-minute budget from the time the deploy is accepted; if the build can't complete within that window, the deployment fails.
+The API returns immediately for code deploys. Poll the get endpoint (see [Check status](#check-status)) until the deployment completes. Deployments without `zip` can complete synchronously because they reuse the latest bundle. Builds have an absolute 5-minute budget from the time the deploy is accepted; if the build can't complete within that window, the deployment fails.
 
 ### Deploy with `@neon/sdk`
 
@@ -155,6 +157,7 @@ const { data: deployment } = await neon.functions.deploy({
   zip: new File([zipBytes], 'function.zip', { type: 'application/zip' }),
   runtime: 'nodejs24',
   environment: JSON.stringify({ MY_SECRET: 'value' }),
+  config: JSON.stringify({ LOG_LEVEL: 'info' }),
 });
 ```
 
