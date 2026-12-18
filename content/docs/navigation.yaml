@@ -1666,6 +1666,13 @@
                       slug: guides/loops-webhooks
                 - title: AutoSend
                   slug: guides/autosend
+                - title: Mailtrap
+                  slug: guides/mailtrap
+                  items:
+                    - title: Send email with Mailtrap
+                      slug: guides/mailtrap
+                    - title: Store Mailtrap webhook events
+                      slug: guides/mailtrap-webhooks
             - title: File & media storage
               items:
                 - title: File storage

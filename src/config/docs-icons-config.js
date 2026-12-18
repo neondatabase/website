@@ -381,6 +381,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/loops.svg',
     darkIconPath: null,
   },
+  mailtrap: {
+    name: 'mailtrap',
+    lightIconPath: '/images/technology-logos/mailtrap.svg',
+    darkIconPath: '/images/technology-logos/mailtrap-dark.svg',
+  },
   mastra: {
     name: 'mastra',
     lightIconPath: '/images/technology-logos/mastra.svg',
