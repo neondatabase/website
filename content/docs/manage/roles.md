@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-17T18:08:03.405Z'
+updatedOn: '2026-12-17T19:09:03.379Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -74,6 +74,8 @@ In `pg_auth_members`, the roles listed above that get `neon_superuser` membershi
 ## Manage roles
 
 You can create, list, delete, and reset passwords for roles using the Neon Console, CLI, or API. Roles created in the Console or API are granted membership in the [neon_superuser](#the-neonsuperuser-role) role, and so are roles from `neon roles create` unless you pass `--access`. To create roles with limited privileges, pass `--access read_only` or `--access read_write` to the CLI, or use [SQL](#manage-roles-with-sql).
+
+Creating a role, deleting a role, and resetting a password need a read-write compute on the branch. A branch created with `neon branches create --no-compute` has no compute. On that branch, these requests fail with an error such as `create read-write endpoint to manage roles on this branch`, and Neon doesn't add a compute for you. [Create a compute](/docs/manage/computes#create-a-compute) on the branch, then retry. Listing roles and the [Reveal role password](/docs/reference/api/branches/get-project-branch-role-password) API endpoint work without a compute.
 
 ### Create a role
 
