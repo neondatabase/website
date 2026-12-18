@@ -70,7 +70,7 @@ Requesting help doesn't commit you to anything.
 
 ## Your migration plan
 
-Every plan starts from your workload. The Neon team builds Lakebase Postgres and has moved multi-terabyte production databases onto Neon and Databricks, so we've likely seen a setup like yours. A migration usually goes like this:
+Every plan starts from your workload. A migration usually goes like this:
 
 1. **We evaluate your workload.** Your source, database size, write volume, extensions, and how much downtime you can accept
 2. **We pick the path with you.** If you need to stay online, we walk you through [logical replication](/docs/guides/logical-replication-guide), which copies your data and streams every change until cutover. If you have a maintenance window, [pgcopydb](/docs/import/pgcopydb) or [`pg_dump` and `pg_restore`](/docs/import/migrate-from-postgres) is simpler. For non-Postgres sources or transformations, [AWS DMS](/docs/import/migrate-aws-dms) is an option
