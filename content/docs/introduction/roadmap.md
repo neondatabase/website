@@ -55,7 +55,6 @@ For plugin-level status, see the [Managed Better Auth roadmap](/docs/auth/roadma
 
 ### Billing & cost controls
 
-- **Spend limits**: Set a monthly cap on your organization's spend. Today, [spending notifications](/docs/introduction/spending-notifications) email you at a threshold but don't stop usage.
 - **Usage and cost dashboards for your whole backend**: See usage and cost for Functions, Object Storage, AI Gateway, Managed Better Auth, and Realtime in the Console, next to Postgres. Today, the Console shows Postgres usage, and the [consumption API](/docs/guides/consumption-metrics) reports backend usage.
 
 ### Postgres compute
@@ -113,6 +112,7 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 
 ## What we've shipped recently
 
+- **Spending limits that suspend services**: Set a monthly spending limit for your organization, and Neon suspends Postgres compute, Functions, and Object Storage access when usage reaches it. Limits can still be notifications only. [Learn more](/docs/introduction/spending-limits).
 - **Durable Streams on Neon**: The `@neon/durable-streams` library runs a Durable Streams server in your own Neon Function, so agent output streams survive a page refresh or dropped connection and can be replayed from another tab or device. [Learn more](/docs/compute/functions/durable-streams).
 - **Sign in with ChatGPT**: Sign up for Neon or log in with your ChatGPT account, alongside Google, GitHub, and Microsoft.
 - **Lower egress pricing**: Egress on every paid plan now costs $0.09/GB, down from $0.10/GB, for usage above the 500 GB included per project each month. [Read the blog post](/blog/were-lowering-egress-prices).
@@ -193,7 +193,7 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 - **Require 2FA for your organization**: Org admins can now enforce two-factor authentication for all members from Organization Settings. [Learn more](/docs/manage/orgs-manage#require-2fa-for-organization-members).
 - **One-click Neon MCP setup for Kiro**: The Neon MCP Server now supports an Add to Kiro badge for one-click MCP setup in the Kiro IDE. [Learn more](/docs/ai/connect-mcp-clients-to-neon).
 - **Postgres 18 general availability**: Postgres 18 is now generally available on Neon. [Read the announcement](/blog/postgres-18).
-- **Organization spending notifications**: Set a monthly spending threshold for your organization from the Billing page and receive email alerts when you reach 80% and 100% of that threshold. [Learn more](/docs/introduction/spending-notifications).
+- **Organization spending notifications**: Set a monthly spending threshold for your organization from the Billing page and receive email alerts when you reach 80% and 100% of that threshold. [Learn more](/docs/introduction/spending-limits).
 - **Neon plugin for OpenAI Codex**: The Neon plugin is now available in the OpenAI Codex plugin directory, adding the Neon MCP Server and Agent Skills to Codex so you can manage projects, branches, and databases from chat. [Learn more](/docs/ai/agent-setup/codex)
 - **Lakebase Postgres in Stripe Projects**: Neon is now part of Stripe Projects, so you can provision a Neon database as part of a Stripe CLI app setup alongside other services. [Read the announcement](/blog/neon-works-with-stripe-projects-for-agentic-provisioning)
 - **Automatic cache prewarming**: Neon now prewarms your compute's in-memory cache during scheduled compute updates, protecting query performance immediately after the update restarts Postgres. [Read the blog post](/blog/prewarming)
