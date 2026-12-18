@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-18T15:48:44.129Z'
+updatedOn: '2026-12-18T15:54:07.240Z'
 ---
 
 <InfoBlock>
@@ -83,7 +83,7 @@ With suspension on, Neon starts suspending services once it detects that usage o
 | AI Gateway          | Not affected. AI Gateway uses your [prepaid credit balance](/docs/ai-gateway/prepaid-credits) as its own limit.                                                                                           |
 | Metrics/logs export | Not affected. Exports continue for any telemetry that's still produced.                                                                                                                                   |
 
-You can still create branches while services are suspended, but you can't add computes to them, so you can't connect to a new branch until services are restored.
+You can still create a branch without a compute while services are suspended. A request that also creates a compute is blocked, so you can't connect to a new branch until services are restored.
 
 Suspension doesn't delete anything. Your databases, branches, snapshots, and stored objects stay in place, and storage charges continue to accrue while they're stored. You can't delete data while services are suspended, so to delete data and reduce storage charges, raise or disable the limit first.
 
