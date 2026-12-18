@@ -10,7 +10,7 @@ summary: >-
   email category, and shows how to test on a Neon branch with its own
   function URL and webhook.
 enableTableOfContents: true
-updatedOn: '2026-12-16T16:48:37.990Z'
+updatedOn: '2026-12-18T20:38:47.300Z'
 ---
 
 [Mailtrap](https://mailtrap.io) sends a [webhook](https://docs.mailtrap.io/general/webhooks) for each outcome of the emails you send. The outcomes include delivered, bounced, soft bounced, reported as spam, unsubscribed, opened, clicked, suspended, and rejected. To stop emailing addresses that bounce or mark your email as spam, your app needs those outcomes next to its own users.
@@ -52,10 +52,10 @@ neon link
 
 The CLI pulls the branch's `DATABASE_URL` into `.env.local`.
 
-Export your Mailtrap API token for the setup commands. The function doesn't use it:
+Read your Mailtrap API token into `MAILTRAP_API_TOKEN` for the setup commands. The function doesn't use it. `read -s` doesn't show the token as you paste it, and the token doesn't end up in your shell history:
 
 ```bash
-export MAILTRAP_API_TOKEN=your_api_token
+read -rs MAILTRAP_API_TOKEN && export MAILTRAP_API_TOKEN
 ```
 
 ## Create the table
@@ -102,8 +102,10 @@ attachDatabasePool(pool);
 // Mailtrap signs the raw body with HMAC-SHA256 and sends the hex digest in Mailtrap-Signature.
 function isValidSignature(rawBody: string, signature: string | null, secret: string): boolean {
   if (!signature) return false;
-  const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
-  return signature.length === expected.length && crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+  const expected = Buffer.from(crypto.createHmac('sha256', secret).update(rawBody).digest('hex'));
+  const received = Buffer.from(signature);
+  // Compare byte lengths: timingSafeEqual throws when the buffers differ in length.
+  return received.length === expected.length && crypto.timingSafeEqual(received, expected);
 }
 
 export default {
@@ -202,7 +204,7 @@ curl -s https://mailtrap.io/api/webhooks \
 
 The webhook receives the events of emails you send on the transactional stream from that domain. Leave out `domain_id` to receive the events of every domain. For emails you send on the bulk stream, create a second webhook with `"sending_stream": "bulk"`.
 
-The response has the webhook's ID in `data.id` and its secret in `data.signing_secret`. Mailtrap returns the secret only in this response, so add it to `.env.local` right away, and keep the ID for the later steps:
+The response has the webhook's ID in `data.id` and its secret in `data.signing_secret`. The API returns the secret only in this response, so add it to `.env.local` right away, and keep the ID for the later steps. You can also copy the secret later from the webhook's details in the Mailtrap app:
 
 ```bash filename=".env.local"
 MAILTRAP_WEBHOOK_SECRET=your_signing_secret
@@ -307,7 +309,7 @@ Each Neon branch has its own database and its own function URL, so you can test 
 
 <Steps>
 
-Mailtrap returns each webhook secret only once, so save a copy of your production `.env.local` first, and keep the copy out of Git. Then create a branch and switch to it:
+The branch's webhook gets a new secret that replaces the production one in `.env.local`, so save a copy of your production `.env.local` first, and keep the copy out of Git. Then create a branch and switch to it:
 
 ```bash
 cp .env.local .env.local.backup

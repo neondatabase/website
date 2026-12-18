@@ -9,7 +9,7 @@ summary: >-
   real inboxes, and store Mailtrap delivery, bounce, spam, and unsubscribe
   webhooks in Lakebase Postgres on Neon.
 enableTableOfContents: true
-updatedOn: '2026-12-16T16:48:37.990Z'
+updatedOn: '2026-12-18T20:38:47.300Z'
 ---
 
 [Mailtrap](https://mailtrap.io) is an email platform for developers. It sends transactional and bulk email through its [Email API](https://docs.mailtrap.io/email-live-sending/setup/api-integration) and [SMTP](https://docs.mailtrap.io/email-live-sending/setup/smtp-integration). Its [Email Sandbox](https://docs.mailtrap.io/getting-started/email-sandbox) catches the emails that test and staging environments send, so they never reach real inboxes.
@@ -110,6 +110,12 @@ Export the `username` and `password` of the sandbox as `MAILTRAP_SANDBOX_USERNAM
 ```bash shouldWrap
 neon neon-auth config email-provider update --branch preview/pr-123 --type standard --host sandbox.smtp.mailtrap.io --port 587 --username "$MAILTRAP_SANDBOX_USERNAME" --password "$MAILTRAP_SANDBOX_PASSWORD" --sender-email auth@mail.example.com --sender-name "Acme"
 neon neon-auth config webhook update --branch preview/pr-123 --enabled false
+```
+
+The second command turns off every webhook on the branch. If the branch needs webhooks for other events, such as `user.created`, keep them on and leave out `send.otp` and `send.magic_link` instead:
+
+```bash shouldWrap
+neon neon-auth config webhook update --branch preview/pr-123 --enabled true --url https://your-app.example.com/api/auth-webhook --enabled-events user.created
 ```
 
 For an account in the EU region, use `https://eu.mailtrap.io` for the API and `sandbox.smtp.eu.mailtrap.io` as the host.
