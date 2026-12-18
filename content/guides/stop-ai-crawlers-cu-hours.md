@@ -4,7 +4,7 @@ subtitle: Cache your pages, block unwanted bots, and keep health checks off the 
 author: carlota-soto
 enableTableOfContents: true
 createdAt: '2026-11-16T00:00:00.000Z'
-updatedOn: '2026-11-30T15:38:54.685Z'
+updatedOn: '2026-12-02T21:05:19.232Z'
 ---
 
 AI companies, search engines, and SEO tools fetch pages around the clock. If every page they fetch runs a database query, your compute never gets a chance to sleep. This guide explains how that happens, how to check whether it's happening to you, and what to change so crawlers stop spending your compute.
@@ -77,6 +77,6 @@ Point uptime checks at a static route, or at a health endpoint that doesn't touc
 
 ### Set up notifications
 
-On paid plans, [spending notifications](/docs/introduction/spending-notifications) email you at 80% and 100% of a threshold you set. Set them up to keep an eye out for this issue.
+On paid plans, [spending notifications](/docs/introduction/spending-limits) email you at 80% and 100% of a threshold you set. Set them up to keep an eye out for this issue.
 
 <NeedHelp/>
