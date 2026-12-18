@@ -1,6 +1,6 @@
 ---
 title: 'Migrate your production Postgres to Neon'
-subtitle: Moving a large or business-critical database? Tell us about it, and we'll help you get it to Neon.
+subtitle: Moving a large or business-critical database? Tell us about it, and we'll help you get it to Neon with minimal downtime.
 hero:
   label: Migration assistance
   image: /images/pages/migration-assistance/hero.svg
