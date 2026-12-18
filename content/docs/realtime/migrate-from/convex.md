@@ -4,7 +4,7 @@ subtitle: "Migrate a reactive app from Convex to Neon Realtime."
 summary: >-
   Migrate a reactive app's schema, queries and mutations from Convex to use Neon Realtime instead.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-02T14:20:03.499Z'
 ---
 
 <a className="group inline text-pretty" href="https://convex.dev" target="_blank" rel="nofollow noopener noreferrer">Convex<span className="whitespace-nowrap no-underline"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14" className="ml-1 inline-block size-3.5! shrink-0 align-[-0.125em]"><path fill="currentColor" d="M0 0h14v14H0z" opacity="0.2"></path><path stroke="currentColor" strokeLinecap="square" d="M9.915 8.885V4.08H5.11M9.625 4.375 4.083 9.917"></path></svg></span></a> and [Neon Realtime](../overview) share a similar [reactive development model](/docs/realtime/overview#integrated-reactive-dx). This page shows how to migrate your Convex app to use Neon Realtime.
@@ -763,6 +763,8 @@ By default, Managed Better Auth email and password sign-up doesn't require email
 
 ## TanStack DB
 
+Use `@neon/realtime-tanstack` 0.4.0 or later for the [TanStack client factory](../sdks/typescript/tanstack-db#create-the-client).
+
 [TanStack&nbsp;DB](https://tanstack.com/db/latest/docs/overview) is a reactive client store that you query and write locally. It supports fine-grained reactivity, optimistic mutations and automatic management of optimistic state.
 
 The Neon Realtime team develops and maintains TanStack&nbsp;DB. DB has first-class support for Neon&nbsp;Realtime, through [`@neon/realtime-tanstack`](../sdks/typescript/tanstack-db), and integrations for other systems, including Convex.
@@ -787,9 +789,8 @@ A collection replaces everything from `<ConvexProvider />` to `.withOptimisticUp
 Create the collection with [`realtimeCollectionOptions()`](../sdks/typescript/tanstack-db#tanstack-db-realtimecollectionoptions). It takes the Realtime client directly, so there's no provider:
 
 ```ts filename="frontend/collections.ts"
-import { createRealtimeClient } from "@neon/realtime/client"
 import { drizzleParsers } from "@neon/realtime-drizzle/client"
-import { realtimeCollectionOptions } from "@neon/realtime-tanstack"
+import { createRealtimeClient, realtimeCollectionOptions } from "@neon/realtime-tanstack"
 import { createCollection } from "@tanstack/react-db"
 
 import { fetchSealed, sendMessage } from "./api"
@@ -897,6 +898,8 @@ export function Channel({ channelId, userId }: { channelId: string; userId: stri
 If you already use Convex with TanStack&nbsp;DB, migration is simple. Swap out your collections defined with [`convexCollectionOptions`](https://tanstack.com/db/latest/docs/collections/convex-collection), for collections defined with [`realtimeCollectionOptions`](../sdks/typescript/tanstack-db#tanstack-db-realtimecollectionoptions):
 
 ```ts filename="frontend/collections.ts"
+import { createRealtimeClient, realtimeCollectionOptions } from "@neon/realtime-tanstack" // [!code ++]
+
 const client = new ConvexClient(CONVEX_URL) // [!code --]
 const client = createRealtimeClient({ url: NEON_REALTIME_URL, parsers: { ...drizzleParsers } }) // [!code ++]
 

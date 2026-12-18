@@ -4,7 +4,7 @@ subtitle: "Migrate a reactive app from Electric to Neon Realtime."
 summary: >-
   Migrate a reactive app's shapes, proxy auth and writes from Electric to use Neon Realtime instead.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-02T14:20:03.499Z'
 ---
 
 [Neon Realtime](../overview) is the successor to <a className="group inline text-pretty" href="https://electric.ax" target="_blank" rel="nofollow noopener noreferrer">Electric<span className="whitespace-nowrap no-underline"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14" className="ml-1 inline-block size-3.5! shrink-0 align-[-0.125em]"><path fill="currentColor" d="M0 0h14v14H0z" opacity="0.2"></path><path stroke="currentColor" strokeLinecap="square" d="M9.915 8.885V4.08H5.11M9.625 4.375 4.083 9.917"></path></svg></span></a>, built by the Electric team [inside Neon](/blog/electric-joins-neon). Live SQL queries are a drop-in replacement for shapes, and this page shows how to migrate your Electric app.
@@ -555,9 +555,13 @@ See [How optimistic mutations work](../guides/mutations#how-optimistic-mutations
 
 ## TanStack DB
 
+Use `@neon/realtime-tanstack` 0.4.0 or later for the [TanStack client factory](../sdks/typescript/tanstack-db#create-the-client).
+
 If your app uses TanStack&nbsp;DB, swap [`electricCollectionOptions`](https://tanstack.com/db/latest/docs/collections/electric-collection) for [`realtimeCollectionOptions`](../sdks/typescript/tanstack-db#tanstack-db-realtimecollectionoptions):
 
 ```ts filename="frontend/collections.ts"
+import { createRealtimeClient, realtimeCollectionOptions } from "@neon/realtime-tanstack" // [!code ++]
+
 const MESSAGES_SHAPE_URL = new URL('/api/messages/shape', window.location.origin).href // [!code --]
 const client = createRealtimeClient({ url: NEON_REALTIME_URL, parsers: { ...drizzleParsers } }) // [!code ++]
 
