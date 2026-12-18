@@ -71,6 +71,17 @@ const AI_CATALOG_DOCS_MCP_ENTRY = {
 
 const AI_CATALOG_SKILL_BASE_URL = 'https://neon.com/.well-known/agent-skills/';
 
+// Every file path in a skill directory, POSIX-style and relative to the skill root.
+async function listSkillFiles(dir, prefix = '') {
+  const files = [];
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) files.push(...(await listSkillFiles(path.join(dir, entry.name), rel)));
+    else if (entry.isFile()) files.push(rel);
+  }
+  return files.sort();
+}
+
 async function loadConfig() {
   try {
     return JSON.parse(await fs.readFile(CONFIG_PATH, 'utf-8'));
@@ -131,7 +142,9 @@ async function discoverSkills(configSkillNames) {
 
     const digest = 'sha256:' + crypto.createHash('sha256').update(content).digest('hex');
 
-    skills.push({ name: frontmatter.name, title, description, digest });
+    const files = await listSkillFiles(path.join(SKILLS_DIR, name));
+
+    skills.push({ name: frontmatter.name, title, description, digest, files });
   }
 
   return skills;
@@ -152,10 +165,10 @@ function buildAgentSkillsIndex(skills, urlPrefix) {
 
 function buildLegacySkillsIndex(skills) {
   return {
-    skills: skills.map(({ name, description }) => ({
+    skills: skills.map(({ name, description, files }) => ({
       name,
       description,
-      files: ['SKILL.md'],
+      files,
     })),
   };
 }
