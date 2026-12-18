@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-17T16:50:48.136Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -163,7 +163,7 @@ For a few Claude and Gemini models, `message.content` comes back as an array of 
 
 Gemini models don't support `parallel_tool_calls: false`, and a request that sets it returns `400` with `Unknown name "parallel_tool_calls"`. Leave the field out instead. Gemini makes parallel tool calls by default, so your code needs to handle more than one tool call per turn.
 
-`gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-nano-banana-2-1` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work. `gemini-4-hydrogen` also rejects both, and since this is its only endpoint, it has no way to set them.
+`gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-nano-banana-2-1` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work. `gemini-4-hydrogen` also rejects both, and since this is its only endpoint, it has no way to set them. `gemini-3-6-flash`, `gemini-3-7-flash`, and `gemini-3-8-flash` reject `temperature` with a `400` too, but they accept `reasoning_effort`.
 
 See [Models](/docs/ai-gateway/models) for the full list.
 
