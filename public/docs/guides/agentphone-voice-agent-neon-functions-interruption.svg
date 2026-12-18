@@ -1,0 +1,76 @@
+<svg viewBox="0 40 880 232" width="880" height="232" xmlns="http://www.w3.org/2000/svg" data-name="agentphone-voice-agent-neon-functions-interruption" role="img" aria-label="The caller says &#x27;Yes. Nine AM.&#x27; and the Neon Function starts reply 1. The caller keeps talking, so AgentPhone closes the stream, and the turn record marks reply 1 as interrupted. AgentPhone sends a new turn with the longer transcript, the Neon Function streams reply 2, and the caller hears it in full.">
+<defs><marker id="agentphone-voice-agent-neon-functions-interruption-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="agentphone-voice-agent-neon-functions-interruption-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="agentphone-voice-agent-neon-functions-interruption"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="agentphone-voice-agent-neon-functions-interruption"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .code, svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .green { fill: var(--green); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .code.ok { fill: var(--green); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .pill.ok { stroke: var(--green); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .mark.ok { stroke: var(--green); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .mark.no { stroke: var(--no); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .ln.green { stroke: var(--green); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .tick { fill: var(--green); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .tick.off { fill: var(--line); }
+
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .label { font-size: 19px; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .code, svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .small.code { font-size: 16px; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .t, svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .small { font-size: 16px; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .lane { font-size: 16px; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .num { font-size: 16px; }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .pilltext { font-size: 17px; font-weight: 600; fill: var(--text); }
+  svg[data-name="agentphone-voice-agent-neon-functions-interruption"] .pilltext.green { fill: var(--green); }
+</style>
+  <text x="24" y="96" class="label" text-anchor="start">Caller</text>
+  <text x="24" y="196" class="label" text-anchor="start">Neon Function</text>
+  <rect x="190" y="68" width="170" height="44" rx="22" class="box"/>
+  <text x="275" y="96" class="t" text-anchor="middle">“Yes. Nine AM.”</text>
+  <rect x="500" y="68" width="240" height="44" rx="22" class="box"/>
+  <text x="620" y="96" class="t" text-anchor="middle">“…works. Thank you.”</text>
+  <rect x="370" y="168" width="130" height="44" rx="22" class="box dashed"/>
+  <text x="435" y="196" class="t" text-anchor="middle">reply 1</text>
+  <path d="M512,182 L528,198 M528,182 L512,198" style="stroke: var(--muted); stroke-width: 2"/>
+  <text x="540" y="196" class="small" text-anchor="start">interrupted</text>
+  <rect x="700" y="168" width="156" height="44" rx="22" class="box accent"/>
+  <text x="778" y="196" class="small green" text-anchor="middle">reply 2, in full</text>
+  <path d="M330,112 L390,164" class="ln" marker-end="url(#agentphone-voice-agent-neon-functions-interruption-a)"/>
+  <text x="372" y="140" class="small" text-anchor="start">turn</text>
+  <path d="M720,112 L750,164" class="ln green" marker-end="url(#agentphone-voice-agent-neon-functions-interruption-g)"/>
+  <text x="722" y="142" class="small green" text-anchor="end">longer transcript</text>
+  <path d="M190,244 L856,244" class="ln" marker-end="url(#agentphone-voice-agent-neon-functions-interruption-a)"/>
+  <text x="856" y="266" class="small" text-anchor="end">time</text>
+
+</svg>
