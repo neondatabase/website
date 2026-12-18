@@ -177,12 +177,44 @@
       "commands": {
         "query": {
           "options": {
-            "source": { "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"] }
+            "source": {
+              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"]
+            }
           }
         },
         "field-values": {
           "options": {
-            "source": { "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"] }
+            "source": {
+              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"]
+            }
+          }
+        }
+      }
+    },
+    "orgs": {
+      "commands": {
+        "spending-limit": {
+          "commands": {
+            "set": {
+              "_comment": "In neonctl 9.19.2 these are added through a shared options builder the static parser can't evaluate. Values copied from `neon orgs spending-limit set --help` at 9.19.2.",
+              "positionals": [
+                {
+                  "name": "usd",
+                  "type": "string",
+                  "describe": "Monthly limit in US dollars, e.g. 500 or 250.50"
+                }
+              ],
+              "options": {
+                "amount": {
+                  "type": "string",
+                  "describe": "Positive USD amount with at most two decimal places; use instead of <usd>"
+                },
+                "suspend-on-limit": {
+                  "type": "boolean",
+                  "describe": "true enables service suspension; --suspend-on-limit=false selects email notifications only. Omit to use the new-limit default or preserve an existing setting"
+                }
+              }
+            }
           }
         }
       }

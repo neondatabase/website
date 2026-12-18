@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-12-16T12:00:00.000Z'
-updatedOn: '2026-12-18T07:54:03.577Z'
+updatedOn: '2026-12-18T10:06:20.055Z'
 ---
 
 ## TL;DR
@@ -314,7 +314,7 @@ D1 counts every row a query scans as a row read, even rows it doesn't return. In
 
 <FaqItem question="What happens when I go past D1's included rows on Workers Paid?">
 
-Your queries keep running, and D1 bills the extra rows at $0.001 per 1M read and $1.00 per 1M written. The included 25B rows read and 50M rows written <a href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="nofollow noopener noreferrer">reset on your subscription renewal date</a>. Neon Launch has no included amounts to run out of, since it bills compute and storage from the first unit, and [spending notifications](/docs/introduction/spending-notifications) email you when your monthly charges reach 80% and 100% of a threshold you set.
+Your queries keep running, and D1 bills the extra rows at $0.001 per 1M read and $1.00 per 1M written. The included 25B rows read and 50M rows written <a href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="nofollow noopener noreferrer">reset on your subscription renewal date</a>. Neon Launch has no included amounts to run out of, since it bills compute and storage from the first unit, and [spending notifications](/docs/introduction/spending-limits) email you when your monthly charges reach 80% and 100% of a threshold you set.
 
 </FaqItem>
 
