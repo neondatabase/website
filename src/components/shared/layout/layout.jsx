@@ -20,6 +20,7 @@ const Layout = ({
   docsBasePath = null,
   customType = null,
   isClient = false,
+  logoVariant = 'neon',
 }) => (
   <>
     <a
@@ -54,6 +55,7 @@ const Layout = ({
         docsBasePath={docsBasePath}
         customType={customType}
         isClient={isClient}
+        logoVariant={logoVariant}
       />
       <main
         className={cn(withOverflowHidden && 'overflow-hidden', 'flex flex-1 flex-col', className)}
@@ -85,6 +87,7 @@ Layout.propTypes = {
     link: PropTypes.string,
   }),
   isClient: PropTypes.bool,
+  logoVariant: PropTypes.oneOf(['neon', 'databricks']),
 };
 
 export default Layout;
