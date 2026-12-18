@@ -40,7 +40,7 @@ As of today, you can set a monthly [spending limit](/docs/introduction/spending-
 
 ## How it works
 
-A spending limit is a monthly dollar amount for your whole organization. It covers total usage across all its projects for the calendar month. Each limit runs in one of two modes: notifications only (only email alerts), or suspend services when the limit is reached.
+A spending limit is a monthly dollar amount for your whole organization. It covers total usage across all its projects for the [calendar month](/docs/introduction/spending-limits#how-neon-counts-spending). Each limit runs in one of two modes: notifications only (only email alerts), or suspend services when the limit is reached.
 
 You can set a limit from the [Console](/docs/introduction/spending-limits#manage-a-spending-limit-in-the-console), the [Neon CLI](/docs/introduction/spending-limits#manage-a-spending-limit-with-the-neon-cli), the [API](/docs/introduction/spending-limits#manage-a-spending-limit-with-the-neon-api), or the [Neon MCP Server](/docs/ai/neon-mcp-server). E.g. with the Neon MCP Server connected, a prompt like this is enough:
 
@@ -102,7 +102,7 @@ To show how this works in practice, here are five example apps. For each one, we
 
 The rule we follow for the limit:
 
-- **Set it about 1.5x your expected bill, so a normal month doesn't trigger it.** Neon emails you at 80% of the limit, so at 1.5x the first email arrives when you're about 20% over a normal month. With suspension on, the same headroom keeps a busy week from taking your app offline.
+- **Set it about 1.5x your expected bill, so a normal month doesn't trigger it.** Neon [emails you at 80%](/docs/introduction/spending-limits#notifications) of the limit, so at 1.5x the first email arrives when you're about 20% over a normal month. With suspension on, the same headroom keeps a busy week from taking your app offline.
 - **Set your limit below the most you'd be willing to pay.** Neon can take a while to detect that you've reached it, and you can go over the limit during that time. Database storage and object storage also keep billing for the rest of the month, even while services are suspended.
 
 Side note: AI Gateway model usage isn't included in the examples below, because it draws from [prepaid credits](/docs/ai-gateway/prepaid-credits).
@@ -223,7 +223,7 @@ No. AI Gateway uses your prepaid credit balance as its own limit, and it keeps w
 
 ### What's the difference between spending limits and consumption limits?
 
-A spending limit is a dollar amount for a whole organization. [Consumption limits](/docs/guides/consumption-limits) are set per project with the API, on compute, storage, or data transfer, and are built for platforms that need a quota per customer. You can use both.
+[A spending limit](/docs/introduction/spending-limits#spending-limits-and-consumption-limits) is a dollar amount for a whole organization. [Consumption limits](/docs/guides/consumption-limits) are set per project with the API, on compute, storage, or data transfer, and are built for platforms that need a quota per customer. You can use both.
 
 ### How much should I set my spending limit to?
 
@@ -247,6 +247,6 @@ Nothing is deleted. Your databases, branches, and objects stay in place, and blo
 
 ### When does the limit reset?
 
-At midnight UTC on the first day of each calendar month. Suspended services recover automatically, which can take up to about 15 minutes.
+At [midnight UTC on the first day of each calendar month](/docs/introduction/spending-limits#how-neon-counts-spending). Suspended services [recover automatically](/docs/introduction/spending-limits#restore-services), which can take up to about 15 minutes.
 
 Read the [spending limits docs](/docs/introduction/spending-limits) for the full details, or [set a limit now](https://console.neon.tech).
