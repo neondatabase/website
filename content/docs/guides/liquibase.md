@@ -9,7 +9,7 @@ summary: >-
   JDBC URL format for Neon and demonstrates the update and rollbackCount
   commands.
 enableTableOfContents: true
-updatedOn: '2026-11-15T11:01:13.000Z'
+updatedOn: '2026-12-02T15:34:03.646Z'
 ---
 
 Liquibase is an open-source library for tracking, managing, and applying database schema changes. To learn more about Liquibase, refer to the [Liquibase documentation](https://docs.liquibase.com/home.html).
@@ -20,11 +20,11 @@ This guide steps you through installing the Liquibase CLI, configuring Liquibase
 
 - A Neon account. See [Sign up](/docs/get-started/signing-up).
 - A Neon project. See [Create your first project](/docs/get-started/signing-up).
-- Liquibase requires Java. For Liquibase Java requirements, see [Requirements](https://docs.liquibase.com/start/install/liquibase-requirements.html). To check if you have Java installed, run `java --version`, or `java -version` on macOS.
+- Liquibase requires Java. For Liquibase Java requirements, see [Requirements](https://docs.liquibase.com/secure/get-started-5-1/system-requirements). To check if you have Java installed, run `java --version`, or `java -version` on macOS.
 
 ## Download and extract Liquibase
 
-1. Download the Liquibase CLI from [https://www.liquibase.com/download](https://www.liquibase.com/download).
+1. Download the Liquibase Open Source CLI from the [Liquibase releases page on GitHub](https://github.com/liquibase/liquibase/releases).
 
 2. Extract the Liquibase files. For example:
 
