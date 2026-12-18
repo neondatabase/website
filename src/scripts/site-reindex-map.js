@@ -1,15 +1,34 @@
 const path = require('path');
 
-const { EXCLUDED_DIRS } = require('../constants/content');
+const { EXCLUDED_DIRS, GENERATED_PAGE_MARKDOWN_PATHS } = require('../constants/content');
 
 const BASE_URL = 'https://neon.com';
 const EXCLUDED_FILES = ['README.md', 'index.md', '_index.md', 'GUIDE_TEMPLATE.md'];
 const SITE_REINDEX_MAX_PAGES = 200;
+const MARKETING_PRODUCT_ROUTES = ['ai-gateway', 'auth', 'functions', 'object-storage', 'lakebase'];
 
+// Every collection neon-agent's /webhooks/site-reindex accepts (its
+// SITE_REINDEX_COLLECTIONS). Official docs go to docs-reindex-map.js.
 const SITE_ROUTES = [
   { srcPath: 'content/guides', urlPrefix: 'guides' },
   { srcPath: 'content/changelog', urlPrefix: 'docs/changelog' },
+  // A post's slug is its file name (src/utils/blog-content-source.mjs).
+  { srcPath: 'content/blog/posts', urlPrefix: 'blog', flat: true },
+  { srcPath: 'content/postgresql', urlPrefix: 'postgresql' },
+  { srcPath: 'content/faqs', urlPrefix: 'faqs', flat: true },
 ].sort((a, b) => b.srcPath.length - a.srcPath.length);
+
+// Marketing product pages with a generated markdown mirror. neon-agent has no
+// collection for them yet: it files these URLs under `docs`, which
+// /webhooks/site-reindex rejects and the docs catalog sync deletes, because
+// they aren't in llms.txt. Until neon-agent adds a `page` collection, this list
+// only feeds `--marketing-pages`, and site-search-pinned.js pins the pages.
+const MARKETING_PAGES = Object.entries(GENERATED_PAGE_MARKDOWN_PATHS)
+  .filter(([route]) => MARKETING_PRODUCT_ROUTES.includes(route))
+  .map(([route, markdownPath]) => ({
+    url: `${BASE_URL}/${route}`,
+    markdownUrl: `${BASE_URL}${markdownPath}`,
+  }));
 
 function posix(file) {
   return file.split(path.sep).join('/');
@@ -30,9 +49,14 @@ function matchSiteRoute(file) {
   for (const route of SITE_ROUTES) {
     const prefix = `${route.srcPath}/`;
     if (normalized === route.srcPath || normalized.startsWith(prefix)) {
+      const relPath = path.posix.relative(route.srcPath, normalized);
+      // Blog posts and FAQs are one level deep; nested files aren't pages.
+      if (route.flat && relPath.includes('/')) {
+        return undefined;
+      }
       return {
         ...route,
-        relPath: path.posix.relative(route.srcPath, normalized),
+        relPath,
       };
     }
   }
@@ -152,6 +176,10 @@ function skippedSummary(skipped) {
 }
 
 async function main() {
+  if (process.argv.includes('--marketing-pages')) {
+    process.stdout.write(`${JSON.stringify({ pages: MARKETING_PAGES }, null, 2)}\n`);
+    return;
+  }
   const chunks = [];
   for await (const chunk of process.stdin) {
     chunks.push(chunk);
@@ -187,6 +215,7 @@ module.exports = {
   skippedSummary,
   chunkReindexPages,
   SITE_REINDEX_MAX_PAGES,
+  MARKETING_PAGES,
 };
 
 if (require.main === module) {

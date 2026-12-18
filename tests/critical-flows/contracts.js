@@ -267,8 +267,53 @@ const SUBSCRIPTION_CONTRACTS = [
   },
 ];
 
+// Site-wide Cmd-K palette. Behind NEXT_PUBLIC_SITE_COMMAND_PALETTE, so the spec
+// skips unless the server was built or started with it set to "true".
+// /api/search is mocked, so no run depends on neon-agent.
+const COMMAND_PALETTE_CONTRACT = {
+  id: 'TC-SEARCH-001',
+  key: 'command-palette',
+  name: 'Site-wide command palette',
+  priority: 'P1',
+  mode: 'render',
+  policy: 'monitor',
+  flag: 'NEXT_PUBLIC_SITE_COMMAND_PALETTE',
+  homePath: '/',
+  docsPath: '/docs/introduction/branching',
+  dialogName: 'Search Neon',
+  emptyStateGroup: 'products',
+  emptyStateProduct: 'AI Gateway',
+  query: 'gateway',
+  expectedHref: '/ai-gateway',
+  mockHits: [
+    {
+      url: 'https://neon.com/docs/ai-gateway/get-started',
+      title: 'Get started with AI Gateway',
+      slug: 'docs/ai-gateway/get-started',
+      collection: 'docs',
+      category: 'docs',
+      breadcrumb: ['Docs', 'AI Gateway'],
+      heading: '',
+      excerpt: 'Call a model through the Neon AI Gateway.',
+      score: 2,
+    },
+    {
+      url: 'https://neon.com/guides/ai-gateway-vercel-ai-sdk',
+      title: 'Use the AI Gateway with the Vercel AI SDK',
+      slug: 'guides/ai-gateway-vercel-ai-sdk',
+      collection: 'guides',
+      category: 'guides',
+      breadcrumb: ['Guides'],
+      heading: '',
+      excerpt: 'Stream responses from the gateway in a Next.js app.',
+      score: 1,
+    },
+  ],
+};
+
 module.exports = {
   AGENT_FORM_CONTRACT,
+  COMMAND_PALETTE_CONTRACT,
   DESTINATIONS,
   DOCS_ONBOARDING_CONTRACT,
   HEADER_LINK_CONTRACTS,

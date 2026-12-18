@@ -103,7 +103,7 @@ const ChangelogPost = async ({ currentSlug }) => {
         </SectionLabel>
 
         <article className="relative flex w-full max-w-full flex-col items-start">
-          {/* Special title for Algolia */}
+          {/* Visually hidden h1 so the entry has a page heading with its date and title */}
           <h1 className="post-title">
             <time className="sr-only" dateTime={currentSlug}>
               {date}

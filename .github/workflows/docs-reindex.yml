@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      # Official docs catalog. Guides and changelog are site-reindex.yml.
+      # Official docs catalog. Guides, changelog, blog, PostgreSQL and FAQs are site-reindex.yml.
       - 'content/docs/**'
       - 'content/branching/**'
       # Catalog membership can change without a markdown edit.
@@ -141,11 +141,12 @@ jobs:
                 );
               }
               if (
-                parsed.pathname.startsWith('/guides/') ||
-                parsed.pathname.startsWith('/docs/changelog/')
+                ['/guides/', '/docs/changelog/', '/blog/', '/postgresql/', '/faqs/'].some(
+                  (prefix) => parsed.pathname.startsWith(prefix),
+                )
               ) {
                 throw new Error(
-                  `Guide and changelog URLs go to the Site reindex workflow: ${url}`,
+                  `Guide, changelog, blog, PostgreSQL and FAQ URLs go to the Site reindex workflow: ${url}`,
                 );
               }
             }

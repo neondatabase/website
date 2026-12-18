@@ -16,7 +16,7 @@ This is the Neon database company's marketing website and documentation hub. It'
 - **Framework:** Next.js 16 (React 19, App Router)
 - **Styling:** Tailwind CSS with custom components
 - **Content:** MDX for documentation (in `content/` directory)
-- **Search:** Inkeep for site and docs search
+- **Search:** Custom site search modal backed by neon-agent site search (`/api/search`); Inkeep for the Ask Neon AI chat
 - **Animations:** Framer Motion, Rive
 - **Code Highlighting:** Shiki
 - **Testing:** Playwright for E2E tests, Vitest for unit tests

@@ -129,6 +129,29 @@ describe('/api/search CORS', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it('puts product pins above search results without repeating a pinned page', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_COMMAND_PALETTE', 'true');
+    const docsOverview = {
+      ...SEARCH_HIT,
+      url: 'https://neon.com/docs/ai-gateway/overview',
+      title: 'Neon AI Gateway',
+      slug: 'docs/ai-gateway/overview',
+    };
+    fetch.mockResolvedValueOnce(
+      new Response(JSON.stringify({ hits: [docsOverview, SEARCH_HIT] }), { status: 200 })
+    );
+
+    const response = await POST(searchRequest(undefined, JSON.stringify({ query: 'AI Gateway' })));
+
+    expect(response.status).toBe(200);
+    expect((await response.json()).hits.map((hit) => hit.url)).toEqual([
+      'https://neon.com/ai-gateway',
+      'https://neon.com/docs/ai-gateway/overview',
+      SEARCH_HIT.url,
+    ]);
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
   it.each([
     ['invalid JSON', '{', 400, 'Invalid JSON body'],
     ['invalid query', '{"query":""}', 400, 'query is required'],
