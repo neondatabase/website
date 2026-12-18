@@ -90,7 +90,7 @@ With suspension on, once Neon detects that your usage for the month has reached 
 A spending limit isn't a guaranteed maximum. Neon can take 1 to 2 hours to detect that you've reached it, and storage keeps billing while services are suspended. Set the limit below the most you're willing to spend. The pricing examples below show where we'd set it for five types of app.
 </Admonition>
 
-Blocked requests will fail with a [`SPENDING_LIMIT_EXCEEDED` error](/docs/introduction/spending-limits#errors-while-services-are-suspended), so you can always tell a suspension apart from an outage. To stop the suspension, raise the limit or remove it, and services [start coming back immediately](/docs/introduction/spending-limits#restore-services).
+Most blocked requests will fail with a [`SPENDING_LIMIT_EXCEEDED` error](/docs/introduction/spending-limits#errors-while-services-are-suspended), so you can tell a suspension apart from an outage. To stop the suspension, raise the limit or remove it, and services [start coming back immediately](/docs/introduction/spending-limits#restore-services).
 
 <Admonition type="tip" title="Our recommendation">
 Suspension can take your app offline. We recommend it only for organizations that hold side projects, or that you use only for development and testing. For production apps, use notifications only.
@@ -135,7 +135,7 @@ A small B2B SaaS with steady traffic during the day and background jobs at night
 | **Service**                             | **Usage**                                                                                                                 | **Monthly cost (Launch plan)** |
 | :-------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ | ------------------------------ |
 | Lakebase Postgres (compute and storage) | 5 GB database, always on, mostly at 0.25 CU (≈1 GB RAM) with short bursts to 0.5 CU (≈2 GB RAM), for 190 CU-hours a month | $21.89                         |
-| Object Storage                          | 25 GB of files                                                                                                            | $0.57                          |
+| Object Storage                          | 25 GB of files                                                                                                            | $0.58                          |
 | Functions                               | 1 million API calls and background jobs of about 0.25 s                                                                   | $3.90                          |
 | Managed Better Auth, egress             | 10,000 MAU, 50 GB of egress                                                                                               | $0                             |
 | **Total**                               |                                                                                                                           | **about $26/month**            |
@@ -149,7 +149,7 @@ A small B2B SaaS with steady traffic during the day and background jobs at night
 ### AI agent app, a backend per user
 
 <Admonition type="note" title="The setup">
-An AI agent app where each user's agent deploys its own isolated backend for memory, tool results, and files. The architecture is [one project per user](/docs/guides/ai-agent-integration) with 100 projects, each with a Neon backend that scales to zero when the agent is idle. Functions run the agent loop. Each project also keeps a dev branch all month for versioning.
+An AI agent app where each user's agent deploys its own isolated backend for memory, tool results, and files. The architecture is [one project per creator](/docs/guides/ai-agent-integration) with 100 projects, each with a Neon backend that scales to zero when the agent is idle. Functions run the agent loop. Each project also keeps a dev branch all month for versioning.
 </Admonition>
 
 | **Service**                       | **Usage**                                                                                                                                                  | **Monthly cost (Launch plan)** |
@@ -157,7 +157,7 @@ An AI agent app where each user's agent deploys its own isolated backend for mem
 | Lakebase Postgres (100 databases) | 100 separate Postgres databases of 100 MB each (10 GB in total), each active about an hour a day at 0.25 CU (≈1 GB RAM), for 720 CU-hours a month in total | $79.82                         |
 | Object Storage                    | 50 GB of files                                                                                                                                             | $1.15                          |
 | Functions                         | 50,000 agent runs of about 20 s (mostly waiting on model APIs) plus 1 million API calls of about 0.25 s                                                    | $12.96                         |
-| Managed Better Auth, egress       | 5,000 MAU, 200 GB of egress                                                                                                                                | $0                             |
+| Managed Better Auth, egress       | 100 creators, 5,000 MAU, 200 GB of egress                                                                                                                  | $0                             |
 | **Total**                         |                                                                                                                                                            | **about $94/month**            |
 
 **The limit we'd set: $150 on Launch, email notifications only**
@@ -197,7 +197,7 @@ A consumer platform with a 1 TB database, heavy file traffic, and a busy API, wi
 | Lakebase Postgres (compute and storage) | 1 TB database, always on, autoscaling from 6 to 14 CU (≈24 to 56 GB RAM) and averaging about 8 CU (≈32 GB RAM), for 6,000 CU-hours a month | $1,682                        |
 | Object Storage                          | 3 TB of files                                                                                                                              | $69                           |
 | Functions                               | 50 million API calls of about 0.25 s                                                                                                       | $227.92                       |
-| Managed Better Auth, egress             | 750,000 MAU, 1 TB of egress                                                                                                                | $0                            |
+| Managed Better Auth, egress             | 750,000 MAU, 1 TB of egress                                                                                                                | $45                           |
 | **Total**                               |                                                                                                                                            | **about $2,024/month**        |
 
 **The limit we'd set: $3,000 on Scale, email notifications only**
@@ -211,15 +211,15 @@ A consumer platform with a 1 TB database, heavy file traffic, and a busy API, wi
 
 ### Does Neon have a spending cap?
 
-Yes. Organization admins on paid plans can set a monthly spending limit in the Console, with the Neon CLI, with the Management API, or through the Neon MCP Server. With suspension on, Neon suspends Postgres compute, Functions, and Object Storage when the organization's usage for the month reaches the limit. It isn't a guaranteed maximum: detection takes 1 to 2 hours, and storage continues to bill while services are suspended.
+Yes. Organization admins on [paid plans](/docs/introduction/plans) can set a monthly [spending limit](/docs/introduction/spending-limits) in the [Console](/docs/introduction/spending-limits#manage-a-spending-limit-in-the-console), with the [Neon CLI](/docs/introduction/spending-limits#manage-a-spending-limit-with-the-neon-cli), with the [Management API](/docs/introduction/spending-limits#manage-a-spending-limit-with-the-neon-api), or through the [Neon MCP Server](/docs/ai/neon-mcp-server). With suspension on, Neon suspends Postgres compute, Functions, and Object Storage when the organization's usage for the month reaches the limit. It isn't a guaranteed maximum: detection takes 1 to 2 hours, and [storage](/docs/introduction/plans#storage) continues to bill while services are suspended.
 
 ### Will a spending limit take my production app offline?
 
-Only if suspension is on. New limits suspend services by default, so for production, turn suspension off when you set the limit and you'll get emails at 80% and 100% instead. Limits created before suspension was available stay notification-only.
+Only if suspension is on. New limits suspend services by default, so for production, [turn suspension off](/docs/get-started/production-checklist#use-spending-limits-for-notifications-only-in-production) when you set the limit and you'll get [emails at 80% and 100%](/docs/introduction/spending-limits#notifications) instead. Limits created before suspension was available [stay notification-only](/docs/introduction/spending-limits#about-spending-limits).
 
 ### Does the spending limit include AI Gateway?
 
-No. AI Gateway uses your prepaid credit balance as its own limit, and it keeps working while other services are suspended.
+No. [AI Gateway](/docs/ai-gateway/overview) uses your [prepaid credit balance](/docs/ai-gateway/prepaid-credits) as its own limit, and it keeps working while other services are suspended.
 
 ### What's the difference between spending limits and consumption limits?
 
@@ -227,23 +227,23 @@ No. AI Gateway uses your prepaid credit balance as its own limit, and it keeps w
 
 ### How much should I set my spending limit to?
 
-Start from your normal monthly bill and set the limit at about 1.5x that amount. Neon emails you at 80% of the limit, so the first email arrives when you're about 20% over a normal month, and a busy week won't trigger suspension. Then check that the limit is below the most you'd be willing to pay. The five example apps above show where we'd set it for bills from $16 to about $2,000 a month.
+Start from your [normal monthly bill](/docs/introduction/monitor-usage) and set the limit at about 1.5x that amount. Neon [emails you at 80%](/docs/introduction/spending-limits#notifications) of the limit, so the first email arrives when you're about 20% over a normal month, and a busy week won't trigger suspension. Then check that the limit is below the most you'd be willing to pay. The [five example apps](/pricing#backend-cost-examples) above show where we'd set it for bills from $16 to about $2,000 a month.
 
 ### Should I turn on suspension?
 
-Turn it on for side projects and for organizations you use only for development and testing, where a few hours offline costs less than a surprise bill. Leave it off for production apps: customers depend on them, and the emails at 80% and 100% give you time to react. In our five examples, only the side project uses suspension.
+Turn it on for side projects and for organizations you use only for development and testing, where a few hours offline costs less than a surprise bill. [Leave it off for production apps](/docs/get-started/production-checklist#use-spending-limits-for-notifications-only-in-production): customers depend on them, and the emails at 80% and 100% give you time to react. In our five examples, only the side project uses suspension.
 
 ### Can I set different limits for production and development?
 
-No. Each organization has one limit and one mode, and it covers every project in the organization. If an organization runs anything in production, use notifications only. To cap a single project, use per-project [consumption limits](/docs/guides/consumption-limits).
+No. Each [organization](/docs/manage/organizations) has [one limit and one mode](/docs/introduction/spending-limits#about-spending-limits), and it covers every project in the organization. If an organization runs anything in production, use notifications only. To cap a single project, use per-project [consumption limits](/docs/guides/consumption-limits).
 
 ### How far over the limit can I go?
 
-Neon takes 1 to 2 hours to detect that you've reached the limit, and you keep paying for whatever runs in that time. For a small app, that's very little: the side project example peaks at 2 CU, which costs about $0.21 an hour. Storage also keeps billing after services are suspended, so the larger your database and files, the more room you should leave below the most you'd pay.
+Neon takes 1 to 2 hours to detect that you've reached the limit, and you keep paying for whatever runs in that time. For a small app, that's very little: the side project example peaks at 2 CU, which costs about [$0.21 an hour](/docs/introduction/plans#compute). [Storage](/docs/introduction/plans#storage) also keeps billing after services are suspended, so the larger your database and files, the more room you should leave below the most you'd pay.
 
 ### What happens to my data when services are suspended?
 
-Nothing is deleted. Your databases, branches, and objects stay in place, and blocked requests fail with a `SPENDING_LIMIT_EXCEEDED` error, so you can tell a suspension apart from an outage. Raise the limit, switch to notifications only, or remove the limit, and services start coming back as soon as you save.
+[Nothing is deleted](/docs/introduction/spending-limits#what-happens-when-you-reach-the-limit). Your databases, branches, and objects stay in place, and most blocked requests fail with a [`SPENDING_LIMIT_EXCEEDED` error](/docs/introduction/spending-limits#errors-while-services-are-suspended), so you can tell a suspension apart from an outage. Raise the limit, switch to notifications only, or remove the limit, and services [start coming back](/docs/introduction/spending-limits#restore-services) as soon as you save.
 
 ### When does the limit reset?
 
