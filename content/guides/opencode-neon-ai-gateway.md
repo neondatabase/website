@@ -4,7 +4,7 @@ subtitle: Connect OpenCode V2 or V1 to Neon AI Gateway with its built-in Neon pr
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T09:56:55.000Z'
-updatedOn: '2026-12-18T13:49:01.760Z'
+updatedOn: '2026-12-18T16:23:33.688Z'
 ---
 
 OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line. Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). All of them use a single Neon credential, and usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. Since it's a Neon credential, you can use the Neon CLI to rotate or revoke it.
@@ -258,8 +258,10 @@ OpenCode creates the file, runs `node primes.mjs`, and replies with `2, 3, 5, 7,
 To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Token ID                                   Name      Principal Type  Scopes             Created At
-nak_live_3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f  opencode  user            ai_gateway:invoke  2026-12-14T21:30:12Z
+Token ID                                   Name                               Principal Type  Scopes                       Created At
+nak_live_6f1e2d3c4b5a69788796a5b4c3d2e1f0  Default AI gateway credential      user            ai_gateway:invoke            2026-12-01T10:14:52Z
+nak_live_a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2  Default object storage credential  user            storage:read, storage:write  2026-12-01T10:14:52Z
+nak_live_3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f  opencode                           user            ai_gateway:invoke            2026-12-14T21:30:12Z
 ```
 
 ## Choose a model

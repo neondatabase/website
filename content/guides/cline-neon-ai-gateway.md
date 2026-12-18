@@ -4,7 +4,7 @@ subtitle: Connect the Cline VS Code extension and CLI to Neon AI Gateway's Chat 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T15:40:00.000Z'
-updatedOn: '2026-12-18T13:49:01.760Z'
+updatedOn: '2026-12-18T16:23:33.688Z'
 ---
 
 [Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). The VS Code extension has a Neon provider that loads the gateway's model list. For models it knows, Cline fills in the context window and prices. One Neon credential gives Cline access to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3. Cline usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. Since it's a Neon credential, you can rotate or revoke it with the Neon CLI.
@@ -204,8 +204,10 @@ A one-shot prompt runs without any approval prompts. Cline prints each tool call
 To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Token ID                                   Name   Principal Type  Scopes             Created At
-nak_live_1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d  cline  user            ai_gateway:invoke  2026-12-15T15:40:00Z
+Token ID                                   Name                               Principal Type  Scopes                       Created At
+nak_live_6f1e2d3c4b5a69788796a5b4c3d2e1f0  Default AI gateway credential      user            ai_gateway:invoke            2026-12-01T10:14:52Z
+nak_live_a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2  Default object storage credential  user            storage:read, storage:write  2026-12-01T10:14:52Z
+nak_live_1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d  cline                              user            ai_gateway:invoke            2026-12-15T15:40:00Z
 ```
 
 ## Choose a model
