@@ -9,7 +9,7 @@ summary: >-
   and Object Storage for sealed history. Covers the durable-streams function template,
   database initialization, scheduled maintenance, and connecting an AI SDK chat UI.
 enableTableOfContents: true
-updatedOn: '2026-12-04T18:22:30.000Z'
+updatedOn: '2026-12-14T09:28:10.239Z'
 ---
 
 Most AI apps stream output over a single HTTP response. If the page refreshes or the connection drops, that response is gone, and so is everything it carried. The agent may still be running, but the browser has no way to reconnect and nothing to replay.
@@ -48,7 +48,7 @@ The protocol also covers idempotent producers (retried appends never duplicate),
 
 ## Before you start
 
-- A Neon project on **Postgres 18** in a region that supports Functions: AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), or AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`).
+- A Neon project on **Postgres 18 or 19** in a region that supports Functions: AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), or AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`).
 - Node.js 24 and the latest [Neon CLI](/docs/cli/install). Upgrade with `npm install -g neon@latest`.
 - A local directory [linked](/docs/cli/link) to the project.
 
@@ -245,9 +245,9 @@ Add resumable agent output to this app using Durable Streams on Neon.
    https://github.com/neondatabase/neon-pkgs/tree/main/packages/durable-streams
    and use the function template as the deployment reference:
    https://github.com/neondatabase/examples/tree/main/registry/durable-streams
-2. Use Node.js 24 and check that my Neon project uses Postgres 18 in a region
-   that supports Neon Functions. Ask me before enabling Realtime, because it
-   turns on logical replication and restarts computes.
+2. Use Node.js 24 and check that my Neon project uses Postgres 18 or 19 in a
+   region that supports Neon Functions. Ask me before enabling Realtime, because
+   it turns on logical replication and restarts computes.
 3. Create a private Object Storage bucket for sealed chunks.
 4. Deploy the Durable Streams handler as a Neon Function. Wire its authenticate
    and authorize hooks to this app's existing auth, and configure allowedOrigins

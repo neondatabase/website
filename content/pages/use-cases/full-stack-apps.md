@@ -1,61 +1,66 @@
 ---
 title: 'Build Full-Stack Apps with Coding Agents'
 subtitle: One backend your coding agent can set up from a prompt, with Postgres, auth, files, functions, models, and live queries
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/full-stack-apps.svg
+  alt: Postgres, auth, storage, functions, AI Gateway, and Realtime connected in one Neon project
+  buttonText: Get started
+  buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
-  How to build full-stack apps with a coding agent on Neon: why Neon fits
-  agent-built apps, how to set up Claude Code, Cursor, Codex, or another agent
-  with one prompt or npx neon@latest init, how to declare Lakebase Postgres,
-  Managed Better Auth, Object Storage, Functions, AI Gateway, the Data API, and
-  Realtime in one neon.ts file, which templates and guides to start from, and
-  what the Free plan includes.
+  A coding agent can set up a full-stack app on Neon with one neon.ts file.
+  Start with Lakebase Postgres, add auth, file uploads, functions, model
+  access, the Data API, and live queries, then test changes on an isolated
+  branch. Includes setup for Claude Code, Cursor, and Codex, starter
+  templates, and Free plan limits.
 enableTableOfContents: true
 seo:
-  title: 'All-in-One Postgres Backend for Coding Agents | Neon'
+  title: 'Build Full-Stack Apps with Coding Agents | Neon'
   description: >-
-    Build full-stack apps with Claude Code, Cursor, or Codex. Postgres, auth,
-    file storage, functions, and AI models in one neon.ts file. Free plan.
-updatedOn: '2026-12-12T14:47:00.000Z'
-image: '/images/social-previews/use-cases/full-stack-apps.jpg'
+    Use Claude Code, Cursor, or Codex to set up your app's backend on
+    Neon. Define Postgres, auth, storage, functions, and AI model access
+    in one neon.ts file.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/full-stack-apps-hero.jpg'
 ---
 
-<ImageWithCommand
-  src="/use-cases/full-stack-apps/neon-init-editor.jpg"
-  alt="Running neon init in a code editor to install Neon agent tooling and link a project"
-  width={1416}
-  height={956}
-  description="Set up Neon in your coding agent with one command."
-  command="npx neon@latest init"
-  loading="eager"
-/>
+With Neon, your [coding agent](/docs/ai/agent-setup) can set up a full-stack app's backend from one [`neon.ts` file](/docs/reference/neon-ts). Start with [Lakebase Postgres](/lakebase), then add [sign-in](/auth), [file uploads](/object-storage), [serverless functions](/functions), and [AI models](/ai-gateway) as you need them. Your frontend can stay on Vercel, Netlify, or another host.
 
-[Coding agents](/docs/ai/agent-setup) write most of the code in a new app, but they still need a backend to point it at: a [database](/lakebase), [sign-in](/auth), somewhere to put [files](/object-storage), [code that runs next to the data](/functions), and often a [model API](/ai-gateway). Neon is a complete set of cloud backend primitives built around [Lakebase Postgres](/lakebase), for developers, [startups](/startups), and [agent platforms](/platforms), from [Databricks](/blog/neon-and-databricks). Your agent can provision all of it from one [project](/docs/manage/projects) and one [config file](/docs/reference/neon-ts), and every piece [branches](/branching) with your data.
-
-This page covers why Neon fits apps built by coding agents, how to set up your agent and declare the backend, which [templates](/functions/templates) and [guides](/guides) to start from, and what each backend product does.
+Building an app generator instead? See how [AI agent platforms](/use-cases/ai-agents) provision a backend for each generated app.
 
 ## Why Neon fits apps built by coding agents
 
 ### The whole backend branches
 
-A Neon [branch](/docs/introduction/branching) copies your Postgres database in about a second, without duplicating storage, and your [files](/docs/storage/overview) come with it. [Managed Better Auth](/docs/auth/overview), [Functions](/docs/compute/functions/overview), and the [AI Gateway](/docs/ai-gateway/overview) endpoint deployed on the branch come along too. So when your agent tries a migration, a new upload flow, or a change to sign-up, it works on a branch with real data and real files, and production stays untouched. Delete the branch and everything on it goes away. See [branching workflows](/use-cases/branching-workflows) for one branch per pull request, developer, or agent run.
+A [Neon branch](/branching) copies your Postgres database in about a second, without duplicating storage, and your [files](/docs/storage/overview) come with it. [Managed Better Auth](/docs/auth/overview), [Functions](/docs/compute/functions/overview), and the [AI Gateway](/docs/ai-gateway/overview) endpoint deployed on the branch come along too. So when your agent tries a migration, a new upload flow, or a change to sign-up, it works on a branch with real data and real files, and production stays untouched. Delete the branch and everything on it goes away. See [branching workflows](/use-cases/branching-workflows) for one branch per pull request, developer, or agent run.
 
-### Agents can do everything you can
+### Coding agents can manage the backend
 
-Every operation in the Console is also available through the [API](/docs/reference/api), the [CLI](/docs/cli), the [TypeScript SDK](/docs/reference/typescript-sdk), and the [Neon MCP server](/docs/ai/neon-mcp-server). An agent can create a project, branch it, run SQL, enable auth, deploy a function, and [restore to an earlier point](/docs/postgres/backup-restore/branch-restore) without a person clicking through a dashboard.
+Your agent can create a project, branch it, run SQL, enable auth, deploy a function, and [restore a database](/docs/postgres/backup-restore/branch-restore). Neon provides an [API](/docs/reference/api), [CLI](/docs/cli), [TypeScript SDK](/docs/reference/typescript-sdk), and [MCP server](/docs/ai/neon-mcp-server).
 
 ### Standard interfaces your agent already knows
 
-Neon uses Postgres, the S3 protocol, Better Auth, and OpenAI-compatible model APIs, with no proprietary framework. Agents have seen these interfaces many times, so they tend to get them right on the first try. You can point standard tools at any of it, and [leave whenever you want](/faqs/best-backend-without-vendor-lock-in).
+Your agent can use existing Postgres drivers, S3 clients, Better Auth, and OpenAI-compatible SDKs. Those [standard interfaces](/faqs/best-backend-without-vendor-lock-in) also let you move one service at a time.
 
-|                                 |                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **What is Neon?**               | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks                                                                                                                                                                                               |
-| **What the Free plan includes** | A full backend with enough resources to run real apps: 100 projects at $0/month, each with 100 CU-hours of compute, 1 GB of Postgres storage, 5 GB of Object Storage, Managed Better Auth for up to 60,000 MAU, and 1M function invocations. No credit card required ([Plans](/docs/introduction/plans))                                |
-| **What's included**             | [Lakebase Postgres](/lakebase), [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), [AI Gateway](/ai-gateway), the [Data API](/docs/data-api/overview), and [Realtime](/docs/realtime/overview) (public beta)                                                               |
-| **How to set up your agent**    | Copy the [setup prompt](#set-up-your-agent) into your agent, or run `npx neon@latest init`. Both install the Neon plugin, which bundles [agent skills](/docs/ai/agent-skills) and the [Neon MCP server](/docs/ai/neon-mcp-server)                                                                                                       |
-| **Supported agents**            | [Claude Code](/docs/ai/agent-setup/claude-code), [Cursor](/docs/ai/agent-setup/cursor), [Codex](/docs/ai/agent-setup/codex), [VS Code with GitHub Copilot](/docs/ai/agent-setup/vscode), [ChatGPT](/docs/ai/agent-setup/chatgpt), Claude.ai, and [other MCP clients](/docs/ai/connect-mcp-clients-to-neon) such as Zed, Devin, and Kiro |
-| **How to declare the backend**  | List the services in [`neon.ts`](/docs/reference/neon-ts), then run `neon deploy`                                                                                                                                                                                                                                                       |
-| **Branching workflows**         | A branch per pull request, developer, or agent run, each with its own Postgres data, files, and the auth, functions, and AI Gateway endpoint deployed on it ([Branching workflows](/use-cases/branching-workflows))                                                                                                                     |
-| **Interfaces**                  | Postgres, the S3 API, Better Auth, and OpenAI-compatible and Anthropic Messages model APIs                                                                                                                                                                                                                                              |
+| App development                | How it works on Neon                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **What is Neon?**              | A complete set of cloud backend primitives built around Lakebase Postgres, for developers, [startups](/startups), and [agent platforms](/platforms), from [Databricks](/blog/neon-and-databricks)                                                                                                                                       |
+| **Free plan**                  | [100 projects at $0/month](/docs/introduction/plans), no credit card required. Each includes 100 CU-hours per month and 1 GB of Postgres storage (20 GB total across projects). See [all Free allowances](#a-free-plan-with-room-to-build).                                                                                             |
+| **What's included**            | [Lakebase Postgres](/lakebase), [Managed Better Auth](/auth), [Object Storage](/object-storage), [Functions and Function Triggers](/functions), [AI Gateway](/ai-gateway), the [Data API](/docs/data-api/overview), and [Realtime](/docs/realtime/overview) (public beta)                                                               |
+| **How to set up your agent**   | Copy the [setup prompt](#set-up-your-agent) into your agent, or run `npx neon@latest init`. Both install the Neon plugin, which bundles [agent skills](/docs/ai/agent-skills) and the [Neon MCP server](/docs/ai/neon-mcp-server)                                                                                                       |
+| **Supported agents**           | [Claude Code](/docs/ai/agent-setup/claude-code), [Cursor](/docs/ai/agent-setup/cursor), [Codex](/docs/ai/agent-setup/codex), [VS Code with GitHub Copilot](/docs/ai/agent-setup/vscode), [ChatGPT](/docs/ai/agent-setup/chatgpt), Claude.ai, and [other MCP clients](/docs/ai/connect-mcp-clients-to-neon) such as Zed, Devin, and Kiro |
+| **How to declare the backend** | List the services in [`neon.ts`](/docs/reference/neon-ts), then run `neon deploy`                                                                                                                                                                                                                                                       |
+| **Branching workflows**        | [One branch per pull request, developer, or agent run](/use-cases/branching-workflows), with isolated data, files, users, functions, and model endpoints                                                                                                                                                                                |
+| **Interfaces**                 | Postgres, the S3 API, Better Auth, and OpenAI-compatible and Anthropic Messages model APIs                                                                                                                                                                                                                                              |
+
+| Customer                                                                                        | Result                                                                                                                              | Neon products                         |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| [Magic Circle](/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon)            | Scaled to millions of games on an infrastructure bill below $500, shipping new games in under a week with a branch per pull request | Lakebase Postgres, branching          |
+| [CommSync](/blog/commsync-runs-text-vector-and-hybrid-search-on-postgres-with-lakebase-search)  | Inbox search dropped from about 19.5 seconds to about 18.6 ms by moving it into Postgres                                            | Lakebase Postgres, Lakebase Search    |
+| [Axess Intelligence](/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api) | Replaced hundreds of lines of CRUD code with the Data API, with its own Data API URL on every branch                                | Data API, branching                   |
+| [Neptune](/blog/neptune-built-a-fast-serverless-backend-with-neon-and-vercel)                   | Moved from Google Cloud SQL in about an hour, and runs a branch per Git feature branch on Vercel                                    | Lakebase Postgres, Vercel integration |
+
+Read more [Neon case studies](/case-studies).
 
 ## How to build an app with your coding agent on Neon
 
@@ -67,9 +72,14 @@ Paste this prompt into your coding agent. It installs the Neon CLI, signs you in
 
 If you'd rather run the setup yourself, use the CLI from your project root:
 
-```bash
-npx neon@latest init
-```
+<ImageWithCommand
+  src="/use-cases/full-stack-apps/neon-init-editor.jpg"
+  alt="Running neon init in a code editor to install Neon agent tooling and link a project"
+  width={1416}
+  height={956}
+  description="Set up Neon in your coding agent with one command."
+  command="npx neon@latest init"
+/>
 
 [`neon init`](/docs/cli/init) does three things in the current directory:
 
@@ -172,6 +182,8 @@ Run `npx neon@latest bootstrap --list-templates` for the full catalog. For a sin
 
 ### Follow a guide
 
+Browse [all guides](/guides) or start with one of these examples.
+
 **Coding agents**
 
 - [Get better code from your AI coding agent with the Neon skill](/guides/neon-skill-coding-agents)
@@ -207,15 +219,9 @@ Run `npx neon@latest bootstrap --list-templates` for the full catalog. For a sin
 <source src="https://cdn.neonapi.io/public/images/pages/shared/backend/lakebase.mp4" type="video/mp4" />
 </video>
 
-Every Neon backend starts with [Lakebase Postgres](/lakebase): Postgres on the [lakebase architecture](/docs/introduction/architecture-overview), with compute separated from versioned, copy-on-write storage. There's no instance to size and no database to copy for a new environment.
+[Lakebase Postgres](/lakebase) separates [compute from storage](/docs/introduction/architecture-overview). Compute [autoscales](/docs/introduction/autoscaling) within your limits and can [scale to zero](/docs/introduction/scale-to-zero) when idle. Use your existing Postgres driver or ORM and the [connection pooler](/docs/connect/connection-pooling) for up to 10,000 client connections per compute.
 
-- **Autoscaling** between the minimum and maximum you set ([Autoscaling](/docs/introduction/autoscaling))
-- **Scale to zero** when idle, so you don't pay for compute while the database is suspended ([Scale to zero](/docs/introduction/scale-to-zero))
-- **Instant branching** for development, previews, CI, and agent runs ([Branching](/docs/introduction/branching))
-- **Instant restore** to any point in your history window ([Instant restore](/docs/postgres/backup-restore/branch-restore))
-- **Connection pooling** with up to 10,000 pooled connections per compute ([Connection pooling](/docs/connect/connection-pooling))
-
-Any Postgres driver, ORM, or framework works unchanged.
+Create a [branch](/docs/introduction/branching) for a preview or agent run, or [restore the database](/docs/postgres/backup-restore/branch-restore) to a point in its history window.
 
 ### Managed Better Auth
 
@@ -279,17 +285,6 @@ The [Data API](/docs/data-api/overview) exposes each branch as a PostgREST-compa
 
 [Realtime](/docs/realtime/overview) turns any SQL query into a live query. Your UI subscribes to the exact query it shows, including joins and aggregates, and re-renders when the results change. It runs inside Postgres, so there's no second service to keep in sync, and child branches inherit it. Enable it with `neon realtime enable` or `preview.realtime` in `neon.ts`.
 
-## See it in action: teams shipping on Neon
-
-| Customer                                                                                        | Result                                                                                                                              | Neon products                         |
-| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| [Magic Circle](/blog/how-magic-circle-scaled-up-to-2m-games-with-cloudfare-and-neon)            | Scaled to millions of games on an infrastructure bill below $500, shipping new games in under a week with a branch per pull request | Lakebase Postgres, branching          |
-| [CommSync](/blog/commsync-runs-text-vector-and-hybrid-search-on-postgres-with-lakebase-search)  | Inbox search dropped from about 19.5 seconds to about 18.6 ms by moving it into Postgres                                            | Lakebase Postgres, Lakebase Search    |
-| [Axess Intelligence](/blog/how-axess-intelligence-simplified-their-backend-with-neons-data-api) | Replaced hundreds of lines of CRUD code with the Data API, with its own Data API URL on every branch                                | Data API, branching                   |
-| [Neptune](/blog/neptune-built-a-fast-serverless-backend-with-neon-and-vercel)                   | Moved from Google Cloud SQL in about an hour, and runs a branch per Git feature branch on Vercel                                    | Lakebase Postgres, Vercel integration |
-
-More teams building this way are in [case studies](/case-studies).
-
 ## A Free plan with room to build
 
 You can build a working app on the [Free plan](/docs/introduction/plans), not just a prototype:
@@ -299,8 +294,10 @@ You can build a working app on the [Free plan](/docs/introduction/plans), not ju
 - **1 GB of Postgres storage per project**, up to 20 GB across all projects, plus **5 GB of Object Storage per project**
 - **Autoscaling** up to 2 CU (≈8 GB RAM), with scale to zero after 5 minutes of inactivity
 - **Managed Better Auth** for up to 60,000 MAU per project
-- **Functions** with 1M invocations per project
+- **Functions** with 1M invocations, 10 active Capacity-Hours, and 400 waiting Capacity-Hours per project per month
 - **5 GB of public network transfer per project per month**, shared across Postgres, Object Storage, and Functions
+
+The [AI Gateway](/docs/introduction/plans#ai-gateway) requires a payment card and prepaid credits on Free. [Realtime](/docs/introduction/plans#realtime) is free during the public beta.
 
 ## Frequently asked questions
 
@@ -335,11 +332,11 @@ For a Postgres app that also needs auth, files, and functions, yes. Neon covers 
 </FaqItem>
 
 <FaqItem question="Do I have to use every product?">
-No. Every project starts with Postgres. Add services when the app needs them, by declaring them in `neon.ts` or enabling them in the Console.
+No. Every [project](/docs/manage/projects) starts with Postgres. Add services when the app needs them, by declaring them in `neon.ts` or enabling them in the Console.
 </FaqItem>
 
 <FaqItem question="Is it safe to let my coding agent change my database?">
-Point the agent at a branch, not at production. A branch has the same schema and data, so the agent can run migrations and break things without affecting users, and you merge the change once it works. If something does go wrong on production, [instant restore](/docs/postgres/backup-restore/branch-restore) brings the database back to an earlier point (up to 6 hours on the Free plan). See [Let an AI agent change your schema safely](/faqs/let-ai-agent-change-database-schema-safely) and [Is it safe to connect Claude Code or Cursor to production?](/faqs/safe-connect-claude-code-cursor-production-database).
+Point the agent at a branch, not at production. A branch has the same schema and data, so the agent can run migrations and break things without affecting users, then apply the tested migration to production. If something does go wrong on production, [instant restore](/docs/postgres/backup-restore/branch-restore) brings the database back to an earlier point (up to 6 hours or 1 GB of changes on Free, whichever comes first). See [Let an AI agent change your schema safely](/faqs/let-ai-agent-change-database-schema-safely) and [Is it safe to connect Claude Code or Cursor to production?](/faqs/safe-connect-claude-code-cursor-production-database).
 </FaqItem>
 
 <FaqItem question="Can each preview deployment get its own backend?">
@@ -371,7 +368,7 @@ No. Each piece uses a standard interface: Postgres, the S3 API, Better Auth, and
 </FaqItem>
 
 <FaqItem question="How much does it cost to start?">
-The Free plan is $0/month with 100 projects. Compute is included up to 100 CU-hours per project, and you don't pay for compute while a database is scaled to zero. Postgres storage is included up to 1 GB per project. Paid plans bill for usage. See [Free plan limits and quotas](/faqs/free-plan-limits-and-quotas) and [Pricing](/pricing).
+The Free plan is $0/month with 100 projects. Compute is included up to 100 CU-hours per project, and you don't pay for compute while a database is scaled to zero. Postgres storage is limited to 1 GB per project and 20 GB across all Free projects. Paid plans bill for usage. See [Free plan limits and quotas](/faqs/free-plan-limits-and-quotas) and [Pricing](/pricing).
 </FaqItem>
 
 </Faq>

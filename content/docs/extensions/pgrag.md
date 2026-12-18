@@ -7,7 +7,7 @@ summary: >-
   embedding and reranking models and is not recommended for new projects. For
   search and RAG on Neon, use Lakebase Search with AI Gateway embeddings instead.
 tag: deprecated
-updatedOn: '2026-09-27T23:19:01.102Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 <Admonition type="warning" title="The pgrag extension is deprecated">
@@ -37,6 +37,6 @@ The models are separate extensions, `rag_bge_small_en_v15` for embeddings and `r
 
 ## Source code
 
-The `pgrag` source remains available in the [pgrag GitHub repository](https://github.com/neondatabase-labs/pgrag).
+The `pgrag` source remains available in the [pgrag GitHub repository](https://github.com/neondatabase/pgrag).
 
 <NeedHelp/>

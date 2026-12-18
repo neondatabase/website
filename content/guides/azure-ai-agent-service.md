@@ -4,7 +4,7 @@ subtitle: 'Learn how to build an AI agent for Postgres using Azure AI Agent Serv
 author: boburmirzo
 enableTableOfContents: true
 createdAt: '2025-04-07T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 AI agents are getting a lot of attention lately, but getting started can be confusing. You may have heard about tools like [LangChain/LangGraph](https://python.langchain.com/v0.1/docs/modules/agents/), [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/), [AutoGen](https://microsoft.github.io/autogen/), or [LlamaIndex](https://docs.llamaindex.ai/en/stable/use_cases/agents/). They do a lot, but sometimes you only need something simple.
@@ -60,7 +60,7 @@ You only need the **Project connection string** and **Model Deployment Name** fr
 
 Once you have all three values on hand: **Neon connection string**, **Project connection string,** and **Model Deployment Name,** you're ready to set up the Python project to create an agent.
 
-All the code and sample data are available in this [GitHub repository](https://github.com/neondatabase-labs/neon-azure-ai-agent-service-get-started). You can clone or download the project.
+All the code and sample data are available in this [GitHub repository](https://github.com/neondatabase/neon-azure-ai-agent-service-get-started). You can clone or download the project.
 
 ## Project environment setup
 
@@ -109,7 +109,7 @@ tenant_456	2025-03-31	950	         24.8
 tenant_456	2025-03-30	2200	     26.0
 ```
 
-Run `python load_usage_data.py` [Python script](https://github.com/neondatabase-labs/neon-azure-ai-agent-service-get-started/blob/main/load_usage_data.py) to create and populate the `usage_data` table in your Neon database:
+Run `python load_usage_data.py` [Python script](https://github.com/neondatabase/neon-azure-ai-agent-service-get-started/blob/main/load_usage_data.py) to create and populate the `usage_data` table in your Neon database:
 
 ```python
 # load_usage_data.py file
@@ -198,7 +198,7 @@ print("✅ usage_data table created and mock data inserted.")
 
 ## Create a Postgres tool for the agent
 
-Next, we configure an AI agent tool to retrieve data from Postgres. The Python script [`billing_agent_tools.py`](https://github.com/neondatabase-labs/neon-azure-ai-agent-service-get-started/blob/main/billing_agent_tools.py) contains:
+Next, we configure an AI agent tool to retrieve data from Postgres. The Python script [`billing_agent_tools.py`](https://github.com/neondatabase/neon-azure-ai-agent-service-get-started/blob/main/billing_agent_tools.py) contains:
 
 - The function `billing_anomaly_summary()` that:
   - Pulls usage data from Neon.
@@ -270,7 +270,7 @@ user_functions = [billing_anomaly_summary]
 
 ## Create and configure the AI agent
 
-Now we'll set up the AI agent and integrate it with our Postgres tool using the **Azure AI Agent Service SDK.** The [Python script](https://github.com/neondatabase-labs/neon-azure-ai-agent-service-get-started/blob/main/billing_anomaly_agent.py) does the following:
+Now we'll set up the AI agent and integrate it with our Postgres tool using the **Azure AI Agent Service SDK.** The [Python script](https://github.com/neondatabase/neon-azure-ai-agent-service-get-started/blob/main/billing_anomaly_agent.py) does the following:
 
 - **Creates the agent**
   Instantiates an AI agent using the selected model (`gpt-4o`, for example), adds tool access, and sets instructions that tell the agent how to behave (e.g., “You are a helpful SaaS assistant…”).
@@ -410,7 +410,7 @@ To go further, you can:
 
 ## Resources
 
-- [Sample code on GitHub](https://github.com/neondatabase-labs/neon-azure-ai-agent-service-get-started)
+- [Sample code on GitHub](https://github.com/neondatabase/neon-azure-ai-agent-service-get-started)
 - [Azure AI Agent Service overview](https://learn.microsoft.com/en-us/azure/ai-services/agents/overview)
 - [Neon regions](/docs/introduction/regions)
 
