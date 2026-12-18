@@ -7,7 +7,7 @@ summary: >-
   readable config variables, with --env and --config-var at deploy time or in
   neon.ts, and pull branch variables locally with neon env pull.
 enableTableOfContents: true
-updatedOn: '2026-12-18T09:02:32.652Z'
+updatedOn: '2026-12-18T09:18:53.285Z'
 ---
 
 ## Neon-injected variables
@@ -91,7 +91,7 @@ This needs Neon CLI 9.19.0 or later. With `-o json`, the deployment's `secrets` 
 A name is one type at a time:
 
 - **Config to secret:** set a config variable as a secret, and it becomes a secret. Its value can't be read back after that.
-- **Secret to config:** a secret can't become a config variable in one deploy. A deploy that sets an existing secret as config fails with `409 secret_reclassified`. Delete the secret in one deploy, then set it as config in the next.
+- **Secret to config:** a secret can't become a config variable in one deploy. A deploy that sets an existing secret as config fails with `409 secret_reclassified`. Delete the secret in one deploy, then set it as config in the next. Between the two deploys, the function runs without the variable, so make sure it can start without it, for example by giving it a default. Each branch has its own variables, so a branch that still has the secret, such as one created before the change, needs the same two deploys.
 - The same name can't be given both types in one deploy.
 
 ### At deploy time
@@ -109,7 +109,7 @@ Neon injects variables like `DATABASE_URL`, `NEON_AI_GATEWAY_*`, `AWS_ACCESS_KEY
 A deploy doesn't wipe variables set by earlier deploys. The `--env` and `--config-var` flags you pass are merged into the existing set:
 
 - `--env KEY=value` adds or updates the secret `KEY`, and `--config-var KEY=value` the config variable `KEY`
-- `--env KEY=` or `--config-var KEY=` (empty value) deletes `KEY`
+- `--env KEY=` (empty value) deletes the secret `KEY`, and `--config-var KEY=` the config variable `KEY`. Deleting a variable with the other type's flag fails with `400`
 - Variables you don't mention carry over unchanged
 
 To turn the secret `LOG_LEVEL` into a config variable, deploy twice:

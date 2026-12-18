@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
-updatedOn: '2026-12-18T09:02:32.652Z'
+updatedOn: '2026-12-18T09:18:53.285Z'
 ---
 
 The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
@@ -134,7 +134,7 @@ Deploy with environment variables and wait for the build. `--env` sets a write-o
 neon functions deploy hello --src functions/hello.ts --env RESEND_API_KEY=re_... --config-var LOG_LEVEL=info --wait
 ```
 
-An empty value, as in `--env KEY=` or `--config-var KEY=`, deletes the variable. A secret can't become a config variable in one deploy: delete it with `--env KEY=` first. See [Secrets and config variables](/docs/compute/functions/environment-variables#secrets-and-config-variables).
+An empty value deletes a variable: `--env KEY=` deletes a secret, and `--config-var KEY=` a config variable. A secret can't become a config variable in one deploy: delete it with `--env KEY=` first. See [Secrets and config variables](/docs/compute/functions/environment-variables#secrets-and-config-variables).
 
 ## neon functions list (#list)
 
