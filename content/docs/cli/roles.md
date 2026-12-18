@@ -10,7 +10,7 @@ summary: >-
   names are capped at 63 bytes; commands require the Neon CLI and either
   browser-based auth or an API key.
 enableTableOfContents: true
-updatedOn: '2026-12-03T23:32:11.857Z'
+updatedOn: '2026-12-17T19:09:03.379Z'
 redirectFrom:
   - /docs/reference/cli-roles
   - /docs/cli/role
@@ -121,7 +121,7 @@ Updated At             2026-11-05T14:24:30Z
 
 ## neon roles reset-password (#reset-password)
 
-Generates a new password for a role and prints it. The old password stops working. By default the command waits until the compute applies the new password, so you can connect with it right away. With `--no-wait`, it returns as soon as the API accepts the reset.
+Generates a new password for a role and prints it. The old password stops working. By default the command waits until the compute applies the new password, so you can connect with it right away. With `--no-wait`, it returns as soon as the API accepts the reset. The branch needs a read-write compute, so the reset fails on a branch with no compute. See [Manage roles](/docs/manage/roles#manage-roles).
 
 <CliUsage command="roles reset-password" />
 

@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-17T20:33:23.149Z'
+updatedOn: '2026-12-18T16:21:47.223Z'
 ---
 
 <InfoBlock>
@@ -70,10 +70,10 @@ Backup branches follow the standard branch deletion rules. See [Deleting backup 
 
 #### How a restore affects root branches
 
-A restore can change whether your branch is a [root branch](/docs/manage/branches#root-branch), which matters because [snapshots and backup schedules](/docs/guides/backup-restore) are only available on root branches.
+A restore can change whether your branch is a [root branch](/docs/manage/branches#root-branch), which matters because [backup schedules](/docs/guides/backup-restore) are only available on root branches, and manual snapshots depend on your account supporting snapshots on child branches.
 
 - **Restore a root branch from its own history:** The branch stays a root branch. The backup branch is also a root branch.
-- **Restore a root branch from another branch:** The branch becomes a child of the source branch, so you can no longer create snapshots or backup schedules for it. The backup branch holds the original data and becomes a root branch.
+- **Restore a root branch from another branch:** The branch becomes a child of the source branch. Scheduled backups on it may stop running, and you may not be able to set or edit its backup schedule. You can create manual snapshots on it only if your account supports snapshots on child branches. The backup branch holds the original data and becomes a root branch.
 - **Restore a child branch:** The branch stays a child branch.
 
 <Admonition type="warning">
@@ -312,6 +312,6 @@ There are minimal impacts to billing from the instant restore and Time Travel As
 
 ## Limitations
 
-- **Restoring a root branch from another branch makes it a child branch.** The restored branch can no longer use snapshots or backup schedules. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
+- **Restoring a root branch from another branch makes it a child branch.** Scheduled backups on the restored branch may stop running, and you may not be able to set or edit its backup schedule. Manual snapshots depend on your account's support for snapshots on child branches. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
 - Deleting backup branches is only supported in certain cases. See [Deleting backup branches](#deleting-backup-branches) for details.
 - Instant restore (PITR) is currently not supported on branches created from a snapshot restore. If you restore a snapshot to create a new branch, you cannot perform point-in-time restore on that branch at this time. Attempting to do so will return an error: `restore from snapshot on target branch is still ongoing`.

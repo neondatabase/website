@@ -331,12 +331,8 @@ Neon gives you two connection strings for the same database: a **pooled** one (h
 
 Running migrations, dumps, or replication over the pooled connection can fail, and never in a way that names pooling: `prepared statement "s0" already exists` from Prisma Migrate, a `SET search_path` that doesn't persist past its own transaction so the next query reports `relation "mytable" does not exist`, or a write intermittently hitting a read-only transaction (`SQLSTATE 25006`) that a pooled backend inherited from an earlier client. Migration tools generally take both strings at once — Prisma's `directUrl` alongside `url` — so point that at the direct one rather than swapping `DATABASE_URL` and losing pooling for the application. See https://neon.com/docs/connect/connection-pooling.md.
 
-### Least-privilege Postgres roles
+### Roles and privileges on Neon
 
-For a role without `neon_superuser`, run `neon roles create --name app_user --access read_write` (or `read_only`); requires neon CLI 8.18+ (older versions ignore `--access` and create a `neon_superuser` role).
-
-For custom grants: `CREATE ROLE app_user NOLOGIN PASSWORD '<random alphanumeric>';`, your `GRANT`s, `neon roles reset-password app_user`, then `ALTER ROLE app_user LOGIN;`.
-
-`neondb_owner` can't revoke grants owned by Neon's `cloud_admin`: `PUBLIC` keeps `CONNECT` on `postgres` and `template1` (the `REVOKE` only warns) and `EXECUTE` on `pg_catalog.lo_*`, and on PG 16+ your role's `ADMIN` option on roles it creates is granted by `cloud_admin`, so you can't revoke it. Use a separate Neon project for hard isolation.
+Use CLI 8.18+ for `neon roles create --name app_user --access read_write` or `read_only`. Older versions silently ignore `--access` and grant `neon_superuser`, as do the Console and API. Before writing custom grants, revoking privileges, deleting another role's Large Objects, managing roles on a branch without a compute, or touching `neon_auth`, read [Roles and privileges](references/roles.md).
 
 See https://neon.com/docs/manage/roles.md and https://neon.com/docs/manage/database-access.md.

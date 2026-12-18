@@ -72,6 +72,8 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.us-east-1.vpce-svc-02a0abd91f32f1ed7
        com.amazonaws.vpce.us-east-1.vpce-svc-040132f4a2dc43d76
        com.amazonaws.vpce.us-east-1.vpce-svc-0492424e0bf471d59
+       com.amazonaws.vpce.us-east-1.vpce-svc-054056f42663024fc
+       com.amazonaws.vpce.us-east-1.vpce-svc-06702712386b0b5ae
        com.amazonaws.vpce.us-east-1.vpce-svc-074ac4111275eaf07
        com.amazonaws.vpce.us-east-1.vpce-svc-07e0ce252b3a16acc
        com.amazonaws.vpce.us-east-1.vpce-svc-0824666dc46176a87
@@ -90,8 +92,10 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.us-east-2.vpce-svc-010736480bcef5824
        com.amazonaws.vpce.us-east-2.vpce-svc-0125f603817b3d7f7
        com.amazonaws.vpce.us-east-2.vpce-svc-0234a2d750f731a18
+       com.amazonaws.vpce.us-east-2.vpce-svc-035c2f9e652903f11
        com.amazonaws.vpce.us-east-2.vpce-svc-0465c21ce8ba95fb2
        com.amazonaws.vpce.us-east-2.vpce-svc-0a59493ecf790eccf
+       com.amazonaws.vpce.us-east-2.vpce-svc-0bca4f6085332c378
        com.amazonaws.vpce.us-east-2.vpce-svc-0ce57d490de78526a
        com.amazonaws.vpce.us-east-2.vpce-svc-0d421498ff01becac
        com.amazonaws.vpce.us-east-2.vpce-svc-0fcb5fccfc8573aa3
