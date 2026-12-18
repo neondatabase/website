@@ -9,7 +9,7 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-12-11T11:23:59.127Z'
+updatedOn: '2026-12-18T11:40:09.406Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
@@ -163,6 +163,20 @@ With rows selected, `Cmd/Ctrl + C` copies them as tab-separated text, which past
 ![Row menu on the Tables page](/docs/guides/tables-row-menu.png)
 
 You can only delete rows from tables that have a primary key. If some rows can't be deleted, for example because a trigger or a row-level security policy protects them, a message reports how many rows were deleted, and the rest stay selected.
+
+### Test changes on a protected branch
+
+On a [protected branch](/docs/guides/protected-branches), the Tables editor shows a banner warning that the branch often contains production data. You can try a change on a copy of the branch before it touches that data:
+
+- Buttons that write a change, such as **Submit**, **Create table**, and **Save changes**, open a menu with **Apply changes to this branch** and **Test changes in a disposable branch**.
+- Confirmation dialogs, such as deleting rows or a table, add a **Create a test branch for this change** checkbox. It's unchecked by default.
+- Renaming a table inline or moving it to another schema asks which you want.
+
+![Tables editor on a protected branch, with the Submit menu showing Apply changes to this branch and Test changes in a disposable branch](/docs/guides/tables-test-changes.png)
+
+When you test a change, Neon creates a branch named `testing-changes-<timestamp>` from the protected branch, runs your change there, and opens the same table on the new branch. The protected branch stays as it was. If the change fails or writes nothing, you stay on the protected branch, and a message names the branch that was created. Delete the test branch when you're done with it.
+
+Pasting values, double-click single-cell commits, and deleting a database from the sidebar still write directly to the protected branch.
 
 ## Export data
 
