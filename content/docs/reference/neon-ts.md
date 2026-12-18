@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-18T19:50:56.868Z'
+updatedOn: '2026-12-18T19:51:54.736Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -115,7 +115,7 @@ dataApi: {
 
 ### search (#search)
 
-Set `search: true` to install [Lakebase Search](/docs/ai/lakebase-search-get-started) on Postgres 16 or later. [`neon config apply`](/docs/cli/config#apply) installs `lakebase_vector` and `lakebase_text` in the branch's only database, or in `neondb` if the branch has multiple databases. `CASCADE` installs `vector` as a dependency of `lakebase_vector`.
+Set `search: true` to install [Lakebase Search](/docs/ai/lakebase-search-get-started) on Postgres 16 or later. [`neon config apply`](/docs/cli/config#apply) installs `lakebase_vector` and `lakebase_text` in the branch's only database, or in `neondb` if the branch has multiple databases. A branch with multiple databases and none named `neondb` is refused. `CASCADE` installs `vector` as a dependency of `lakebase_vector`.
 
 To drop `lakebase_vector` and `lakebase_text`, set `search: false` and run `neon config apply --update-existing`.
 

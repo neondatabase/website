@@ -7,7 +7,7 @@ summary: >-
   BM25 full-text index, and running vector and keyword searches from a
   TypeScript application using @neondatabase/serverless and the Vercel AI SDK.
 enableTableOfContents: true
-updatedOn: '2026-12-18T19:50:56.868Z'
+updatedOn: '2026-12-18T19:51:54.736Z'
 ---
 
 This guide sets up Lakebase Search on a Neon project: enabling both extensions, creating a schema that supports vector and full-text search, inserting documents with embeddings, and querying from TypeScript.
@@ -42,7 +42,7 @@ neon config add search
 neon config apply
 ```
 
-The CLI uses the branch's only database. If the branch has multiple databases, it uses `neondb`.
+The CLI uses the branch's only database. If the branch has multiple databases, it uses `neondb`, and refuses when none is named `neondb`.
 
 ## Create a table
 
