@@ -448,7 +448,7 @@ const CommandPalette = ({
 }) => {
   const router = useRouter();
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme, forcedTheme } = useTheme();
   const { recent, addRecent, clearRecent } = useRecentSearches();
   const isEnabled = isCommandPaletteEnabled();
   const inputId = useId();
@@ -471,9 +471,16 @@ const CommandPalette = ({
     return SITE_SEARCH_CATEGORIES.filter(({ id }) => ids.has(id));
   }, [categoryOptions, categories]);
 
+  // Pages that force dark (marketing) can't switch theme, so the action would only flip the
+  // saved theme for docs.
   const actions = useMemo(
-    () => PALETTE_ACTIONS.filter((action) => hasAskAi || action.action !== 'ask_ai'),
-    [hasAskAi]
+    () =>
+      PALETTE_ACTIONS.filter(
+        (action) =>
+          (hasAskAi || action.action !== 'ask_ai') &&
+          !(forcedTheme && action.action === 'toggle_theme')
+      ),
+    [hasAskAi, forcedTheme]
   );
 
   useEffect(() => {
@@ -773,11 +780,6 @@ const CommandPalette = ({
       setActiveIndex((safeIndex - 1 + count) % count);
       return;
     }
-    if ((event.key === 'Home' || event.key === 'End') && !event.shiftKey && count > 0) {
-      event.preventDefault();
-      setActiveIndex(event.key === 'Home' ? 0 : count - 1);
-      return;
-    }
     if (event.key === 'Enter' && activeOption) {
       event.preventDefault();
       selectOption(activeOption, { newTab: event.metaKey || event.ctrlKey });
@@ -824,7 +826,7 @@ const CommandPalette = ({
           {element}
           {/* Pointer shortcut to the product's docs; keyboard users reach them by searching. */}
           <Link
-            className="absolute top-1/2 right-4 -translate-y-1/2 border border-gray-new-85 px-1.5 py-0.5 text-[11px] leading-none tracking-extra-tight text-gray-new-40 no-underline hover:border-gray-new-60 hover:text-black-new dark:border-gray-new-20 dark:text-gray-new-60 dark:hover:border-gray-new-40 dark:hover:text-white"
+            className="absolute top-1/2 right-4 flex h-6 min-w-6 -translate-y-1/2 items-center justify-center border border-gray-new-85 px-1.5 text-[11px] leading-none tracking-extra-tight text-gray-new-40 no-underline hover:border-gray-new-60 hover:text-black-new dark:border-gray-new-20 dark:text-gray-new-60 dark:hover:border-gray-new-40 dark:hover:text-white"
             to={option.docsHref}
             prefetch={false}
             tabIndex={-1}
@@ -941,7 +943,7 @@ const CommandPalette = ({
                     data-group={section.id}
                     className="pb-1"
                   >
-                    <div className="flex items-center justify-between px-4 pt-2 pb-1">
+                    <div className="px-4 pt-2 pb-1">
                       <span
                         id={`${listId}-group-${section.id}`}
                         className="text-[11px] leading-none font-medium tracking-wide text-gray-new-40 uppercase dark:text-gray-new-60"
@@ -949,16 +951,6 @@ const CommandPalette = ({
                       >
                         {section.label}
                       </span>
-                      {section.canClear && (
-                        <button
-                          className="text-[11px] leading-none tracking-extra-tight text-gray-new-40 hover:text-black-new dark:text-gray-new-60 dark:hover:text-white"
-                          type="button"
-                          data-test="command-palette-clear-recent"
-                          onClick={clearRecent}
-                        >
-                          Clear
-                        </button>
-                      )}
                     </div>
                     {section.items.map(renderOption)}
                   </div>
@@ -967,6 +959,19 @@ const CommandPalette = ({
                 )
               )}
             </div>
+            {/* Outside the listbox: a listbox may only hold options, and Tab reaches this. */}
+            {sections.some((section) => section.canClear) && (
+              <div className="px-4 pb-2">
+                <button
+                  className="flex h-6 items-center text-[12px] leading-none tracking-extra-tight text-gray-new-40 hover:text-black-new dark:text-gray-new-60 dark:hover:text-white"
+                  type="button"
+                  data-test="command-palette-clear-recent"
+                  onClick={clearRecent}
+                >
+                  Clear recent
+                </button>
+              </div>
+            )}
           </div>
           {showAskAi && (
             <button

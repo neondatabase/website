@@ -1,8 +1,10 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useSearchParams } from 'next/navigation';
 import PropTypes from 'prop-types';
 import {
+  Suspense,
   createContext,
   useCallback,
   useContext,
@@ -70,6 +72,21 @@ export function useCommandPaletteDefaults(options) {
 }
 
 const FOCUSABLE = 'button, a[href], input, select, textarea, [tabindex]';
+
+// Reports ?chatId= on the first load and on every client navigation that changes it. It sits
+// in its own Suspense boundary, so reading search params doesn't opt the layout out of
+// static rendering.
+const SharedChatListener = ({ onChatId }) => {
+  const chatId = useSearchParams().get('chatId');
+  useEffect(() => {
+    if (chatId) onChatId(chatId);
+  }, [chatId, onChatId]);
+  return null;
+};
+
+SharedChatListener.propTypes = {
+  onChatId: PropTypes.func.isRequired,
+};
 
 const CommandPaletteProvider = ({ children }) => {
   const [palette, setPalette] = useState({ isOpen: false, options: {} });
@@ -171,10 +188,10 @@ const CommandPaletteProvider = ({ children }) => {
   }, []);
 
   // A shared chat link (?chatId=...) opens the chat it points to. With the flag off, only on
-  // pages with a docs search, as before. Runs after the triggers' effects have registered.
-  useEffect(() => {
-    const chatId = new URLSearchParams(window.location.search).get('chatId');
-    if (chatId && (isCommandPaletteEnabled() || defaultsRef.current.length > 0)) {
+  // pages with a docs search, as before. The listener renders after the page, so the
+  // triggers' effects have registered by the time it reports.
+  const openSharedChat = useCallback((chatId) => {
+    if (isCommandPaletteEnabled() || defaultsRef.current.length > 0) {
       setChat({ isOpen: true, chatId });
     }
   }, []);
@@ -254,6 +271,9 @@ const CommandPaletteProvider = ({ children }) => {
   return (
     <CommandPaletteContext.Provider value={value}>
       {children}
+      <Suspense fallback={null}>
+        <SharedChatListener onChatId={openSharedChat} />
+      </Suspense>
       {hasRequested && (
         <CommandPalette
           isOpen={palette.isOpen}
