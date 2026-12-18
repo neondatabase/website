@@ -7,7 +7,7 @@ summary: >-
   readable config variables, with --env and --config-var at deploy time or in
   neon.ts, and pull branch variables locally with neon env pull.
 enableTableOfContents: true
-updatedOn: '2026-12-18T09:18:53.285Z'
+updatedOn: '2026-12-18T11:06:49.573Z'
 ---
 
 ## Neon-injected variables
@@ -102,7 +102,7 @@ Pass `--env KEY=VALUE` to `neon functions deploy` to set a secret, and `--config
 neon functions deploy hello --src functions/hello.ts --env RESEND_API_KEY=re_... --config-var LOG_LEVEL=info
 ```
 
-`--config-var` needs Neon CLI X.Y.Z or later.
+`--config-var` needs Neon CLI 9.20.0 or later.
 
 Neon injects variables like `DATABASE_URL`, `NEON_AI_GATEWAY_*`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION` when the matching service is enabled on the branch. These are defaults, not reserved names: if you define a variable with the same name, your value overrides the injected one.
 
