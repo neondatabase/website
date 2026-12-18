@@ -70,9 +70,9 @@ import SqlToRestConverter from 'components/shared/sql-to-rest-converter';
 import StatBlock from 'components/shared/stat-block';
 import SubprocessorsForm from 'components/shared/subprocessors-form';
 import getCodeProps from 'lib/rehype-code-props';
-import remarkUniqueTabHeadingIds from 'lib/remark-unique-tab-heading-ids';
 import openDetails from 'lib/rehype-open-details';
 import rehypeTaskListLabels from 'lib/rehype-task-list-labels';
+import remarkUniqueTabHeadingIds from 'lib/remark-unique-tab-heading-ids';
 import { cn } from 'utils/cn';
 
 import sharedMdxComponents from '../../../../content/docs/shared-content';

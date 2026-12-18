@@ -3,22 +3,29 @@
 import PropTypes from 'prop-types';
 import { Children, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import { TABS_REVEAL_HASH_TARGET_EVENT } from 'constants/docs';
 import { TabsContext } from 'contexts/tabs-context';
 import { cn } from 'utils/cn';
 import sendGtagEvent from 'utils/send-gtag-event';
 
 const Tabs = ({ labels = [], children }) => {
-  const { activeTab, setActiveTab } = useContext(TabsContext);
+  const { activeTab, setActiveTab, selectionCount } = useContext(TabsContext);
   const containerRef = useRef(null);
   const lastSelectedIndexRef = useRef(0);
   const tabTopBeforeClickRef = useRef(null);
   const panelRefs = useRef([]);
   const hashTargetRef = useRef(null);
   const currentIndexRef = useRef(0);
+  const selectionCountRef = useRef(selectionCount);
   // Panel that holds the URL hash target. It takes priority over the synced tab
-  // until the reader clicks a tab, so following a link to a heading inside an
-  // inactive panel shows that panel without changing the saved tab preference.
-  const [hashPanelIndex, setHashPanelIndex] = useState(null);
+  // until the reader clicks a tab in any <Tabs> on the page, so following a link to
+  // a heading inside an inactive panel shows that panel without changing the saved
+  // tab, and the next tab click syncs every block again. Comparing click counts
+  // during render (instead of clearing in an effect) switches this block in the
+  // same commit as the others, so the clicked block's scroll correction sees the
+  // final layout.
+  const [hashPin, setHashPin] = useState(null);
+  const hashPanelIndex = hashPin?.selectionCount === selectionCount ? hashPin.panelIndex : null;
 
   const syncedIndex = labels.indexOf(activeTab);
   const currentIndex =
@@ -52,13 +59,17 @@ const Tabs = ({ labels = [], children }) => {
       if (panelIndex !== currentIndexRef.current) {
         hashTargetRef.current = target;
       }
-      setHashPanelIndex(panelIndex);
+      setHashPin({ panelIndex, selectionCount: selectionCountRef.current });
     };
 
     revealHashTarget();
     window.addEventListener('hashchange', revealHashTarget);
+    window.addEventListener(TABS_REVEAL_HASH_TARGET_EVENT, revealHashTarget);
 
-    return () => window.removeEventListener('hashchange', revealHashTarget);
+    return () => {
+      window.removeEventListener('hashchange', revealHashTarget);
+      window.removeEventListener(TABS_REVEAL_HASH_TARGET_EVENT, revealHashTarget);
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -69,9 +80,16 @@ const Tabs = ({ labels = [], children }) => {
       hashTargetRef.current.scrollIntoView();
       hashTargetRef.current = null;
     }
+  }, [currentIndex]);
+
+  // Runs after every tab click on the page. In the clicked block, keep the tab bar
+  // where the reader clicked it: panels change height in this block and in synced
+  // blocks above it, even when this block's own panel doesn't change.
+  useLayoutEffect(() => {
+    selectionCountRef.current = selectionCount;
 
     if (tabTopBeforeClickRef.current === null) {
-      return undefined;
+      return;
     }
 
     const tabTopAfterClick = containerRef.current?.getBoundingClientRect().top;
@@ -85,8 +103,7 @@ const Tabs = ({ labels = [], children }) => {
     }
 
     tabTopBeforeClickRef.current = null;
-    return undefined;
-  }, [currentIndex]);
+  }, [selectionCount]);
 
   const handleTabClick = (index) => {
     const label = labels[index];
@@ -96,10 +113,7 @@ const Tabs = ({ labels = [], children }) => {
       return;
     }
 
-    if (index !== currentIndex) {
-      tabTopBeforeClickRef.current = containerRef.current?.getBoundingClientRect().top ?? null;
-    }
-    setHashPanelIndex(null);
+    tabTopBeforeClickRef.current = containerRef.current?.getBoundingClientRect().top ?? null;
     setActiveTab(label);
     sendGtagEvent('Tab Clicked', { tab_label: label, tag_name: 'ContentTab' });
   };

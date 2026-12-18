@@ -41,6 +41,7 @@ const AnchorHeading = (Tag) => {
       return null;
     }
 
+    const cleanText = stripCustomId(text);
     const id = idProp || getHeadingId(text);
 
     // Remove the custom ID from children if it exists

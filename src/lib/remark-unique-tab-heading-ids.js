@@ -1,11 +1,13 @@
-import getHeadingId, { slugifyHeading } from 'utils/get-heading-id';
+import getHeadingId, { createHeadingIdClaimer } from 'utils/get-heading-id';
 
 // <Tabs> renders every panel into the page and hides the inactive ones with CSS.
 // When two panels share a heading ("Update a snapshot's expiration" under both
-// "CLI" and "API"), both copies would get the same `id`. This plugin keeps the
-// first copy's id and gives later copies inside a tab panel a suffix built from
-// the tab label (`update-a-snapshots-expiration-api`), falling back to a counter.
-// The id is passed to AnchorHeading through `data.hProperties`.
+// "CLI" and "API"), both copies would get the same `id`. This plugin gives a
+// heading inside a tab panel a suffix built from the tab label
+// (`update-a-snapshots-expiration-api`) when its id is already taken, falling back
+// to a counter. Headings outside tabs always keep their ids, and the first tab
+// heading to use a free id keeps it. The id is passed to AnchorHeading through
+// `data.hProperties`. get-table-of-contents.js computes the same ids for its links.
 
 const HEADING_TAG = /^h[1-6]$/;
 const TOC_ONLY_PATTERN = /\s*\[toc-only\]\s*$/i;
@@ -46,72 +48,60 @@ const getTabLabels = (tabsNode) => {
 const isHeading = (node) =>
   node.type === 'heading' || (node.type === 'mdxJsxFlowElement' && HEADING_TAG.test(node.name));
 
-const remarkUniqueTabHeadingIds = () => (tree) => {
-  const usedIds = new Set();
+// Calls `onHeading(node, id, tabLabel)` for each markdown heading in document order.
+// `tabLabel` is the label of the tab panel holding the heading, or null outside tabs.
+const walkHeadings = (node, tabLabel, onHeading) => {
+  if (!node) return;
 
-  const claim = (id, tabLabel) => {
-    if (!usedIds.has(id)) {
-      usedIds.add(id);
-      return id;
-    }
+  if (isHeading(node)) {
+    if (node.type !== 'heading') return; // JSX headings have explicit markup; leave them alone
 
-    const labelSlug = tabLabel ? slugifyHeading(tabLabel) : '';
-    let candidate = labelSlug ? `${id}-${labelSlug}` : `${id}-2`;
-    let counter = 2;
+    const text = nodeToString(node);
+    // `[toc-only]` headings render nothing, so they never claim an id in the DOM
+    if (TOC_ONLY_PATTERN.test(text)) return;
 
-    while (usedIds.has(candidate)) {
-      counter += 1;
-      candidate = labelSlug ? `${id}-${labelSlug}-${counter}` : `${id}-${counter}`;
-    }
+    const id = getHeadingId(text);
+    if (id) onHeading(node, id, tabLabel);
+    return;
+  }
 
-    usedIds.add(candidate);
-    return candidate;
-  };
+  if (!Array.isArray(node.children)) return;
 
-  // Walk in document order so the first copy of a heading keeps the original id.
-  const walk = (node, tabLabel) => {
-    if (!node) return;
+  if (isJsxElement(node, 'Tabs')) {
+    const labels = getTabLabels(node);
+    let panelIndex = 0;
 
-    if (isHeading(node)) {
-      if (node.type !== 'heading') return; // JSX headings have explicit markup; leave them alone
-
-      const text = nodeToString(node);
-      // `[toc-only]` headings render nothing, so they never claim an id in the DOM
-      if (TOC_ONLY_PATTERN.test(text)) return;
-
-      const id = getHeadingId(text);
-      if (!id) return;
-
-      const uniqueId = claim(id, tabLabel);
-
-      if (tabLabel !== null && uniqueId !== id) {
-        node.data = node.data || {};
-        node.data.hProperties = { ...node.data.hProperties, id: uniqueId };
+    node.children.forEach((child) => {
+      if (isJsxElement(child, 'TabItem')) {
+        walkHeadings(child, labels[panelIndex] ?? '', onHeading);
+        panelIndex += 1;
+      } else {
+        walkHeadings(child, tabLabel, onHeading);
       }
-      return;
+    });
+    return;
+  }
+
+  node.children.forEach((child) => walkHeadings(child, tabLabel, onHeading));
+};
+
+const remarkUniqueTabHeadingIds = () => (tree) => {
+  // Headings outside tabs keep their ids, wherever they are on the page
+  const reservedIds = [];
+  walkHeadings(tree, null, (node, id, tabLabel) => {
+    if (tabLabel === null) reservedIds.push(id);
+  });
+
+  const claim = createHeadingIdClaimer(reservedIds);
+  walkHeadings(tree, null, (node, id, tabLabel) => {
+    if (tabLabel === null) return;
+
+    const uniqueId = claim(id, tabLabel);
+    if (uniqueId !== id) {
+      node.data = node.data || {};
+      node.data.hProperties = { ...node.data.hProperties, id: uniqueId };
     }
-
-    if (!Array.isArray(node.children)) return;
-
-    if (isJsxElement(node, 'Tabs')) {
-      const labels = getTabLabels(node);
-      let panelIndex = 0;
-
-      node.children.forEach((child) => {
-        if (isJsxElement(child, 'TabItem')) {
-          walk(child, labels[panelIndex] ?? '');
-          panelIndex += 1;
-        } else {
-          walk(child, tabLabel);
-        }
-      });
-      return;
-    }
-
-    node.children.forEach((child) => walk(child, tabLabel));
-  };
-
-  walk(tree, null);
+  });
 };
 
 export default remarkUniqueTabHeadingIds;

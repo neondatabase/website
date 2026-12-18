@@ -90,6 +90,30 @@ describe('remarkUniqueTabHeadingIds', () => {
     ]);
   });
 
+  it('keeps the id of a heading outside tabs that comes after a matching tab heading', () => {
+    const source = `
+<Tabs labels={["CLI", "API"]}>
+
+<TabItem>
+
+### Deploy
+
+</TabItem>
+
+<TabItem>
+
+### Deploy
+
+</TabItem>
+
+</Tabs>
+
+## Deploy
+`;
+
+    expect(getHeadingIds(source)).toEqual(['deploy-cli', 'deploy-api', null]);
+  });
+
   it('falls back to a counter when labels are missing or collide', () => {
     const source = `
 <Tabs labels={["A", "A"]}>
