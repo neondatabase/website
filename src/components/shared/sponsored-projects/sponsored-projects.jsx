@@ -12,7 +12,9 @@ import MswLogo from './images/msw.inline.svg';
 import NodePostgresLogo from './images/node-postgres.inline.svg';
 import NodemailerLogo from './images/nodemailer.inline.svg';
 import PsycopgLogo from './images/psycopg.inline.svg';
+import RustLogo from './images/rust.inline.svg';
 import TanStackLogo from './images/tanstack.inline.svg';
+import TokioLogo from './images/tokio.inline.svg';
 import ValibotLogo from './images/valibot.inline.svg';
 import ZustandLogo from './images/zustand.inline.svg';
 
@@ -29,7 +31,9 @@ const logos = {
   'node-postgres': { Logo: NodePostgresLogo },
   nodemailer: { Logo: NodemailerLogo },
   psycopg: { Logo: PsycopgLogo },
+  rust: { Logo: RustLogo },
   tanstack: { Logo: TanStackLogo, wordmarkClassName: 'h-5 w-auto' },
+  tokio: { Logo: TokioLogo },
   valibot: { Logo: ValibotLogo },
   zustand: { Logo: ZustandLogo },
 };

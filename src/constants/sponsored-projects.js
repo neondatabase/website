@@ -16,7 +16,9 @@ const SPONSORED_PROJECTS = [
   { id: 'node-postgres', name: 'node-postgres', url: 'https://github.com/brianc/node-postgres' },
   { id: 'nodemailer', name: 'Nodemailer', url: 'https://github.com/nodemailer/nodemailer' },
   { id: 'psycopg', name: 'Psycopg', url: 'https://github.com/psycopg/psycopg' },
+  { id: 'rust', name: 'Rust', url: 'https://github.com/rust-lang' },
   { id: 'tanstack', name: 'TanStack', url: 'https://github.com/TanStack' },
+  { id: 'tokio', name: 'Tokio', url: 'https://github.com/tokio-rs/tokio' },
   { id: 'valibot', name: 'Valibot', url: 'https://github.com/open-circle/valibot' },
   { id: 'zustand', name: 'Zustand', url: 'https://github.com/pmndrs/zustand' },
 ];
