@@ -2,8 +2,7 @@
 title: You can now set spending limits on Neon
 description: >-
   Set a monthly dollar limit for your Neon organization and suspend services
-  when you reach it, plus five example apps with their monthly cost and a
-  suggested limit
+  when you reach it
 excerpt: >-
   Neon organizations can now set a monthly spending limit that suspends Postgres
   compute, Functions, and Object Storage when it's reached. Set it from the
@@ -23,9 +22,9 @@ isFeatured: false
 seo:
   title: Neon spending limits - cap your monthly bill and suspend at the limit - Neon
   description: >-
-    Neon now supports monthly spending limits that suspend services at the
-    limit. Five example apps show what Neon costs per month and where to set
-    your limit.
+    Neon spending limits cap your monthly bill. See what Neon costs for five
+    example apps, from a $16 side project to a $2,000 platform, and where to set
+    the limit.
   keywords: []
   noindex: false
   ogTitle: You can now set spending limits on Neon
