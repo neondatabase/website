@@ -206,6 +206,8 @@ export const renderTemplateMarkdown = ({
   const readmeHas = (block) => Boolean(renderedReadme?.used.has(block));
 
   const related = [
+    template.id === 'software-factory' &&
+      `- [How to build a software factory](${absoluteUrl(LINKS.softwareFactory)}.md)`,
     previous &&
       `- Previous: [${escapeText(previous.title)}](${absoluteUrl(registryTemplatePageHref(previous.id))}.md)`,
     next &&

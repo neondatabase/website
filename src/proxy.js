@@ -630,6 +630,7 @@ export const config = {
     '/object-storage', // Agent-friendly Object Storage page
     '/auth', // Agent-friendly Auth product page
     '/lakebase', // Agent-friendly Lakebase page
+    '/software-factory', // Agent-friendly software factory hub
     '/case-studies', // Agent-friendly case studies index
     '/examples', // Agent-friendly example apps index
     '/examples/:slug', // Agent-friendly example app pages

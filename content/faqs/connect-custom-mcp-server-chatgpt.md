@@ -3,13 +3,13 @@ title: 'How do I connect a custom MCP server to ChatGPT?'
 subtitle: "On ChatGPT's website, open Plugins, select the plus button, then Add custom MCP server. Enter the server's public HTTPS URL ending in /mcp, choose OAuth if it signs users in, accept the risk warning, and select Create as a plugin. Full support, including write tools, requires a Business or Enterprise/Edu workspace."
 createdAt: '2026-11-21T00:00:00.000Z'
 isDraft: false
+updatedOn: '2026-12-16T21:23:33.353Z'
 previousLink:
   title: 'How do I connect my application to my Neon database using the connection string?'
   slug: connect-application-using-connection-string
 nextLink:
-  title: 'How do I create a new database in my Neon project?'
-  slug: create-new-database-neon-project
-updatedOn: '2026-11-30T14:57:29.105Z'
+  title: 'How do I give each coding agent its own copy of the production database?'
+  slug: copy-production-database-for-coding-agents
 ---
 
 Add it from **Plugins** on ChatGPT's website. You no longer need to turn on Developer Mode first ([OpenAI Help Center](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)):

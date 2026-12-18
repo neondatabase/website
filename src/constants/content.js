@@ -29,6 +29,7 @@ const GENERATED_PAGE_MARKDOWN_PATHS = {
   'object-storage': '/md/object-storage.md',
   auth: '/md/auth-page.md',
   lakebase: '/md/lakebase.md',
+  'software-factory': '/md/software-factory.md',
   'case-studies': '/md/case-studies.md',
   examples: '/md/examples.md',
 };

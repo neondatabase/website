@@ -31,6 +31,10 @@ seo:
   image: null
 ---
 
+<Admonition type="tip" title="Build your own software factory">
+To run your own, see [How to build a software factory](/software-factory). It has a Functions template that turns GitHub issues and Sentry errors into pull requests, a starter prompt for your coding agent, and answers to common questions.
+</Admonition>
+
 A [software factory](https://neon.com/blog/building-a-software-factory-on-neon) is a system where a swarm of coding agents does most of the work of shipping software. The agents break projects into tasks, write the changes, review each other, and tend pull requests until they merge. People write the designs, make the decisions agents shouldn't make alone, and do the final review.
 
 For the past month, I've been running a software factory focused on [the storage layer behind Lakebase Postgres](https://neon.com/blog/wal-s3-lakebase-storage-for-the-era-of-agents): the pageserver, safekeepers, and storage controller. The agents were opening real PRs against the same repository the rest of the team works in, and the same engineers were reviewing them as if they were coming from another team member.
@@ -176,3 +180,5 @@ The fix is to set the flags and prompts you depend on explicitly when you launch
 The factory has been worth it. Its impact shows up not only in the work it finished, but also in how we spend our time: less writing code, more writing designs and making decisions.
 
 The design is far from finished, though. Review still takes most of the tokens, the human review queue is still the critical path once we saturate the system with concurrent project work, and some fixes only showed up after an agent did something we didn't expect. But we're growing our factory across the team now, and each day teaches us something new. We'll keep sharing what works as we go.
+
+If you're building your own, see [Neon's software factory template, starter prompt, and setup guides](/software-factory).

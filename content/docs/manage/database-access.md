@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/manage-database-access
-updatedOn: '2026-12-16T14:59:39.168Z'
+updatedOn: '2026-12-18T15:30:48.235Z'
 ---
 
 Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`.
@@ -365,6 +365,26 @@ SELECT has_function_privilege('readwrite_user1', 'pg_catalog.lo_create(oid)', 'E
 ```
 
 For large objects, you control access per object. A role can read a large object only if it owns it or has `SELECT` on it, and write to it only with both `SELECT` and `UPDATE` (`GRANT SELECT, UPDATE ON LARGE OBJECT <oid> TO <role>`). Only the owner can delete a large object. Any role can create large objects, and you can't prevent it. `lo_compat_privileges` is off, the Postgres default, and you can't change it.
+
+### Delete large objects owned by a disabled role
+
+If you disable a role with `ALTER ROLE <role> NOLOGIN PASSWORD NULL`, the large objects it created stay behind. Unless `neondb_owner` is a member of the role, it can't remove them directly. `lo_unlink`, `ALTER LARGE OBJECT ... OWNER TO`, `REASSIGN OWNED`, `DROP OWNED`, and `SET ROLE` all fail with a permission error, because `neondb_owner` isn't the owner and doesn't have the role's privileges.
+
+If you created the role with SQL as `neondb_owner`, `neondb_owner` holds the `ADMIN` option on it. What to run depends on your Postgres version.
+
+On Postgres 16 and later, `neondb_owner` isn't a member of the role. It can grant itself membership, delete every large object the role owns, and revoke the membership again:
+
+```sql
+GRANT <role> TO neondb_owner;
+SELECT lo_unlink(oid) FROM pg_largeobject_metadata WHERE lomowner = '<role>'::regrole;
+REVOKE <role> FROM neondb_owner;
+```
+
+Delete all of the role's large objects before you run `REVOKE`. After it, `neondb_owner` can't delete the rest. The disabled role stays `NOLOGIN` with no password the whole time, so you don't need to turn login back on. `REVOKE` removes only the membership you granted, so the `ADMIN` option you had before stays in place.
+
+On Postgres 14 and 15, `neondb_owner` is already a member of a role it created with SQL, so run the `lo_unlink` query directly. Don't run `REVOKE`: it removes that membership.
+
+For a role created in the Console, CLI, or API, `neondb_owner` doesn't hold the `ADMIN` option on any Postgres version, so the `GRANT` fails.
 
 ## Privileges on functions you create
 
