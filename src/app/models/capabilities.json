@@ -821,50 +821,6 @@
       "responses": true,
       "webSearch": true,
       "imageGeneration": true
-    },
-    {
-      "id": "kimi-k3-1-pro-fast",
-      "owner": "moonshot",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "anthropic",
-      "responses": false,
-      "webSearch": false,
-      "imageGeneration": false
-    },
-    {
-      "id": "glm-5-4",
-      "owner": "zhipu",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "none",
-      "responses": false,
-      "webSearch": false,
-      "imageGeneration": false
-    },
-    {
-      "id": "deepseek-v4-1-flash-1017",
-      "owner": "deepseek",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "none",
-      "responses": false,
-      "webSearch": false,
-      "imageGeneration": false
-    },
-    {
-      "id": "deepseek-v4-1-flash-1017-fast",
-      "owner": "deepseek",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "none",
-      "responses": false,
-      "webSearch": false,
-      "imageGeneration": false
     }
   ]
 }
