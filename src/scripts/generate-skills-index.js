@@ -71,7 +71,6 @@ const AI_CATALOG_DOCS_MCP_ENTRY = {
 
 const AI_CATALOG_SKILL_BASE_URL = 'https://neon.com/.well-known/agent-skills/';
 
-// Every file path in a skill directory, POSIX-style and relative to the skill root.
 async function listSkillFiles(dir, prefix = '') {
   const files = [];
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
