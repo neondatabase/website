@@ -4,7 +4,7 @@ subtitle: Check which tables a reporting role can read before you build an embed
 author: koushik-venkatesan
 enableTableOfContents: true
 createdAt: '2026-12-17T19:26:00.000Z'
-updatedOn: '2026-12-18T21:40:00.000Z'
+updatedOn: '2026-12-18T22:30:00.000Z'
 ---
 
 Databrain builds charts and dashboards that you can embed in an application. Its Neon connection uses Postgres credentials. You can try a report on a development branch without pointing the report at your production database.
@@ -51,12 +51,13 @@ Pick a table from the results and note its schema. If a table is missing, check 
 2. Copy the connection string. Both direct and pooled connections work. A pooled hostname includes `-pooler`.
 3. In Databrain, open **Data Studio > Datasources**. You need the **Connect** permission.
 4. Click **Connect data source** and select **Neon**.
-5. Paste the string into **Connection string**. Check the database and username, and keep **SSL mode** set to `require`.
-6. Enter a **Datasource name** that identifies the branch, such as `Neon reporting dev`. Click **Connect datasource**.
+5. Paste the string into **Connection string**. Databrain fills **Host**, **Port**, **Database Name**, **Username**, and **Password** from it. Check the database and username, and keep **SSL mode** set to `require`.
+6. In **Schemas**, list each schema the role can read, separated by commas, such as `public,Sales Data`. Schema names are case sensitive. The field defaults to `public`, so tables in other schemas do not show unless you add them.
+7. Enter a **Datasource name** that identifies the branch, such as `Neon reporting dev`. Click **Connect datasource**.
 
 ## Verify the table
 
-Databrain reads the schema and saves the connection as a PostgreSQL datasource. When you [create a datamart](https://docs.usedatabrain.com/guides/datasources/create-a-datamart), select that datasource and look for the schema and table you noted earlier.
+Databrain checks the credentials and saves the connection as a PostgreSQL datasource marked **Connected**. When you [create a datamart](https://docs.usedatabrain.com/guides/datasources/create-a-datamart), select that datasource and look for the schema and table you noted earlier.
 
 If the connection succeeds but you see a different set of tables, compare the host with the endpoint for the selected branch. Two branches can have the same database and role names. If the first connection times out after a period of inactivity, retry once the compute is active.
 
