@@ -208,50 +208,46 @@ A consumer platform with a 1 TB database, heavy file traffic, and a busy API, wi
 - Traffic is the other big variable: twice as many API calls adds about $230 in Functions, and twice the egress adds about $90
 - The 80% email arrives at $2,400, so a lasting increase shows up before the bill does, while a normal month stays below it
 
-## Frequently asked questions
+## FAQ
 
-<Faq>
+### Does Neon have a spending cap?
 
-<FaqItem question="Does Neon have a spending cap?">
 Yes. Organization admins on paid plans can set a monthly spending limit in the Console, with the Neon CLI, with the Management API, or through the Neon MCP Server. With suspension on, Neon suspends Postgres compute, Functions, and Object Storage when the organization's usage for the month reaches the limit. It isn't a guaranteed maximum: detection takes 1 to 2 hours, and storage continues to bill while services are suspended.
-</FaqItem>
 
-<FaqItem question="Will a spending limit take my production app offline?">
+### Will a spending limit take my production app offline?
+
 Only if suspension is on. New limits suspend services by default, so for production, turn suspension off when you set the limit and you'll get emails at 80% and 100% instead. Limits created before suspension was available stay notification-only.
-</FaqItem>
 
-<FaqItem question="Does the spending limit include AI Gateway?">
+### Does the spending limit include AI Gateway?
+
 No. AI Gateway uses your prepaid credit balance as its own limit, and it keeps working while other services are suspended.
-</FaqItem>
 
-<FaqItem question="What's the difference between spending limits and consumption limits?">
+### What's the difference between spending limits and consumption limits?
+
 A spending limit is a dollar amount for a whole organization. [Consumption limits](/docs/guides/consumption-limits) are set per project with the API, on compute, storage, or data transfer, and are built for platforms that need a quota per customer. You can use both.
-</FaqItem>
 
-<FaqItem question="How much should I set my spending limit to?">
+### How much should I set my spending limit to?
+
 Start from your normal monthly bill and set the limit at about 1.5x that amount. Neon emails you at 80% of the limit, so the first email arrives when you're about 20% over a normal month, and a busy week won't trigger suspension. Then check that the limit is below the most you'd be willing to pay. The five example apps above show where we'd set it for bills from $16 to about $2,000 a month.
-</FaqItem>
 
-<FaqItem question="Should I turn on suspension?">
+### Should I turn on suspension?
+
 Turn it on for side projects and for organizations you use only for development and testing, where a few hours offline costs less than a surprise bill. Leave it off for production apps: customers depend on them, and the emails at 80% and 100% give you time to react. In our five examples, only the side project uses suspension.
-</FaqItem>
 
-<FaqItem question="Can I set different limits for production and development?">
+### Can I set different limits for production and development?
+
 No. Each organization has one limit and one mode, and it covers every project in the organization. If an organization runs anything in production, use notifications only. To cap a single project, use per-project [consumption limits](/docs/guides/consumption-limits).
-</FaqItem>
 
-<FaqItem question="How far over the limit can I go?">
+### How far over the limit can I go?
+
 Neon takes 1 to 2 hours to detect that you've reached the limit, and you keep paying for whatever runs in that time. For a small app, that's very little: the side project example peaks at 2 CU, which costs about $0.21 an hour. Storage also keeps billing after services are suspended, so the larger your database and files, the more room you should leave below the most you'd pay.
-</FaqItem>
 
-<FaqItem question="What happens to my data when services are suspended?">
+### What happens to my data when services are suspended?
+
 Nothing is deleted. Your databases, branches, and objects stay in place, and blocked requests fail with a `SPENDING_LIMIT_EXCEEDED` error, so you can tell a suspension apart from an outage. Raise the limit, switch to notifications only, or remove the limit, and services start coming back as soon as you save.
-</FaqItem>
 
-<FaqItem question="When does the limit reset?">
+### When does the limit reset?
+
 At midnight UTC on the first day of each calendar month. Suspended services recover automatically, which can take up to about 15 minutes.
-</FaqItem>
-
-</Faq>
 
 Read the [spending limits docs](/docs/introduction/spending-limits) for the full details, or [set a limit now](https://console.neon.tech).
