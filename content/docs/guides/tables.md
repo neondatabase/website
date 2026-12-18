@@ -9,7 +9,7 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-12-18T11:40:09.406Z'
+updatedOn: '2026-12-18T16:22:51.310Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
@@ -176,7 +176,7 @@ On a [protected branch](/docs/guides/protected-branches), the Tables editor show
 
 When you test a change, Neon creates a branch named `testing-changes-<timestamp>` from the protected branch, runs your change there, and opens the same table on the new branch. The protected branch stays as it was. If the change fails or writes nothing, you stay on the protected branch, and a message names the branch that was created. Delete the test branch when you're done with it.
 
-Pasting values, double-click single-cell commits, and deleting a database from the sidebar still write directly to the protected branch.
+Submitting pasted values, committing a single edited cell by double-clicking it, and deleting a database from the sidebar still write directly to the protected branch, with no menu.
 
 ## Export data
 
