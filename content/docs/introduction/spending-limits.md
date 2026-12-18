@@ -6,13 +6,13 @@ summary: >-
   emails organization admins at 80% and 100% of the limit. With suspension on,
   Neon also suspends Postgres compute, Neon Functions, and Object Storage access
   when current-invoice usage reaches the limit, and restores them when you raise
-  or disable the limit. Available on paid plans. Manage limits in the Neon
+  or disable the limit. Available on the Launch and Scale plans. Manage limits in the Neon
   Console, with the Neon CLI, or with the Management API.
 redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-17T20:54:36.571Z'
+updatedOn: '2026-12-18T10:05:45.760Z'
 ---
 
 <InfoBlock>
@@ -46,7 +46,7 @@ When you create a new limit, suspension is on by default. To get emails without 
 When services are suspended, your databases, Functions, and Object Storage stop serving requests until you raise the limit or the month resets. Suspension is recommended for development and test organizations. For production, turn suspension off and use notifications only. See [Getting ready for production](/docs/get-started/production-checklist#use-spending-limits-for-notifications-only-in-production).
 </Admonition>
 
-Spending limits are available on all paid plans. Only organization admins can set, change, or remove a limit. Other members can view it. If you belong to more than one organization, set a limit for each one.
+Spending limits are available on the Launch and Scale plans. Only organization admins can set, change, or remove a limit. Other members can view it. If you belong to more than one organization, set a limit for each one.
 
 <Admonition type="important" title="A spending limit doesn't guarantee a maximum bill">
 Neon checks usage periodically, and it can take 1 to 2 hours to detect that you've reached the limit. Emails and suspension can arrive after your spending has already passed the limit. Storage charges also continue while services are suspended. To allow for both, set your limit below the most you're willing to spend.
@@ -91,7 +91,7 @@ Most requests that are blocked by the spending limit fail with an error that nam
 
 | Where                                  | Error                                                                                                    |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Neon API and CLI                       | HTTP `403` with error code `SPENDING_LIMIT_EXCEEDED`                                                     |
+| Neon API, CLI, and MCP Server          | HTTP `403` with error code `SPENDING_LIMIT_EXCEEDED`                                                     |
 | Postgres connections                   | SQLSTATE `57P03` (`cannot_connect_now`), with `SPENDING_LIMIT_EXCEEDED` in the error detail              |
 | SQL over HTTP (Neon serverless driver) | HTTP `403` with `SPENDING_LIMIT_EXCEEDED`, marked as not retryable                                       |
 | Data API                               | HTTP `403` with a message about the spending limit. The `code`, `details`, and `hint` fields are `null`. |
@@ -165,6 +165,8 @@ neon orgs spending-limit delete --org-id <org_id>
 ```
 
 If you change the amount without `--suspend-on-limit`, the limit keeps its current suspension setting.
+
+The [Neon MCP Server](/docs/ai/neon-mcp-server) has matching tools: `get_organization_spending_limit`, `set_organization_spending_limit`, `disable_organization_spending_limit`, and `delete_organization_spending_limit`.
 
 ## Manage a spending limit with the Neon API
 

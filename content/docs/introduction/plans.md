@@ -26,7 +26,7 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-12-16T15:29:56.319Z'
+updatedOn: '2026-12-18T10:05:45.760Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -286,7 +286,7 @@ Available only on the **Scale** plan.
 
 ### Spending notifications
 
-Set a monthly spending limit for your organization. Neon emails organization admins at 80% and 100% of the limit and can suspend services when you reach it. Available on paid plans.
+Set a monthly spending limit for your organization. Neon emails organization admins at 80% and 100% of the limit and can suspend services when you reach it. Available on the **Launch** and **Scale** plans.
 
 See [Spending limits](/docs/introduction/spending-limits) to set one up.
 

@@ -8,7 +8,7 @@ summary: >-
   organization's monthly spending limit. Use it to look up an org ID before
   running org-scoped commands, or to manage an organization from the terminal.
 enableTableOfContents: true
-updatedOn: '2026-12-16T20:38:11.846Z'
+updatedOn: '2026-12-18T10:05:45.760Z'
 redirectFrom:
   - /docs/reference/cli-orgs
   - /docs/cli/org
@@ -196,7 +196,7 @@ neon orgs invitations create --email dana@example.com --email zhang@example.com 
 
 ## neon orgs spending-limit (#spending-limit)
 
-Gets, sets, disables, and removes the organization's monthly [spending limit](/docs/introduction/spending-limits). Available on paid plans. Setting, disabling, or removing the limit requires an organization admin.
+Gets, sets, disables, and removes the organization's monthly [spending limit](/docs/introduction/spending-limits). Available on the Launch and Scale plans. Setting, disabling, or removing the limit requires an organization admin.
 
 <CliUsage command="orgs spending-limit" />
 
@@ -206,7 +206,7 @@ Gets, sets, disables, and removes the organization's monthly [spending limit](/d
 
 ### neon orgs spending-limit get (#spending-limit-get)
 
-Shows the monthly spending limit, or `Not set`, along with current-invoice usage, the suspension setting, and the limit and enforcement status. JSON and YAML output keep the API response fields.
+Shows the monthly spending limit, or `Not configured`, along with current-invoice usage, the suspension setting, and the limit and enforcement status. JSON and YAML output keep the API response fields.
 
 <CliUsage command="orgs spending-limit get" />
 
@@ -217,9 +217,20 @@ neon orgs spending-limit get
 ```
 
 ```text filename="Output"
-Spending limit for org-xxxxxxxx-xxxxxxxx
-Monthly Limit  $500.00
+Organization spending limit
+Spending Limit              $500.00
+Service Suspension Enabled  true
+Current Invoice Usage       $127.40
+Usage Observed At           2026-12-18T09:33:42Z
+Invoice Period ID           00000000-0000-0000-0000-000000000000
+Status                      active
+Enforcement Status          applied
+Generation                  Unavailable
+Period Ends At              2027-01-01T00:00:00Z
+Monitoring Delay            1-2 hours
 ```
+
+The table is followed by a notice about how status, monitoring delay, and billing periods work. If no limit is set, `Spending Limit` shows `Not configured`.
 
 ### neon orgs spending-limit set (#spending-limit-set)
 

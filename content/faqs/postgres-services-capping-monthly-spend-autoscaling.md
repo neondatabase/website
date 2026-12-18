@@ -2,7 +2,7 @@
 title: "What Postgres services let you cap your maximum monthly spend while still getting autoscaling during traffic spikes?"
 subtitle: "Neon combines autoscaling between configurable min and max CU, scale-to-zero on idle, per-project consumption quotas, and organization-level spending limits."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-12-07T23:04:03.583Z'
+updatedOn: '2026-12-18T10:05:45.760Z'
 isDraft: false
 previousLink:
   title: 'Which Postgres services include built-in connection pooling so each serverless function invocation does not open a new connection?'
@@ -56,7 +56,7 @@ Quotas limit usage metrics, not dollars, so you translate a budget into CU-secon
 
 ## Set a spending limit
 
-On paid plans, organization admins set a monthly dollar limit on the **Billing** page, with [`neon orgs spending-limit set`](/docs/cli/orgs#spending-limit-set), or through the [Management API](/docs/introduction/spending-limits#manage-a-spending-limit-with-the-neon-api). Neon emails admins at 80% and 100% of the limit. Each limit runs in one of two modes:
+On the Launch and Scale plans, organization admins set a monthly dollar limit on the **Billing** page, with [`neon orgs spending-limit set`](/docs/cli/orgs#spending-limit-set), or through the [Management API](/docs/introduction/spending-limits#manage-a-spending-limit-with-the-neon-api). Neon emails admins at 80% and 100% of the limit. Each limit runs in one of two modes:
 
 - **Suspend services:** when usage reaches the limit, Neon suspends Postgres compute, Functions, and Object Storage access across the organization until you raise the limit or the month resets. Stored data isn't deleted, and storage charges continue. New limits use this mode by default.
 - **Notifications only:** admins get the emails, and projects keep running.
