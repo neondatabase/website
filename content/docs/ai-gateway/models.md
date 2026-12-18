@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-17T16:55:32.549Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -33,7 +33,21 @@ const models = Object.values(catalog.neon.models).filter((model) => model.releas
 
 ## Model access
 
-Neon AI Gateway gives you one credential for both open-weight and foundation models. Any account with prepaid credits can use every model in the catalog, on any plan. The [model catalog](/docs/ai-gateway/overview#available-models) is always the source of truth for what you can call today.
+Neon AI Gateway gives you one credential for both open-weight and foundation models. Any account with prepaid credits can use every model in the catalog, on any plan, except models restricted in your organization's billing country. The [model catalog](/docs/ai-gateway/overview#available-models) is always the source of truth for what you can call today.
+
+### Models restricted by billing country
+
+AI Gateway checks your organization's billing country before it serves a Claude, GPT, or Gemini model. Every other model, including Llama, Qwen, Kimi, Grok, GLM, Gemma, and the open-weight `gpt-oss` models, isn't restricted.
+
+| Billing country                           | Models you can't use                                              |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| China (CN), Macao (MO)                    | All Claude, GPT, and Gemini models                                |
+| Hong Kong (HK)                            | All Claude and GPT models, plus Gemini 4 Carbon and Gemini 4 Neon |
+| India (IN), Malaysia (MY), Singapore (SG) | Gemini 4 Carbon and Gemini 4 Neon                                 |
+
+If your organization has no billing country on file, all Claude, GPT, and Gemini models stay locked until you add a billing address.
+
+A restricted model is left out of `GET /v1/models` and the other model listings, so SDKs and coding agents don't see it. A request for it returns `403`. In the Console, the model shows as locked. See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-model-restricted-by-billing-country) for the error and how to add a billing address.
 
 To ask for a model that isn't in the catalog, [send feedback](/docs/introduction/feedback) with the model's name, or ask on the [Neon Discord Server](https://neon.com/discord). New models show up in the catalog and in `neon.com/models.json` when they're available.
 
@@ -58,7 +72,7 @@ A separate account-level daily spend limit also applies and can block AI Gateway
 
 AI Gateway usage draws down a prepaid credit balance. Here's how pricing works:
 
-- **Any plan.** AI Gateway is available on every Neon plan, including Free, with no difference in pricing or model access between plans. On the Free plan, you add a payment card to buy credits and your organization stays on Free. Any account with prepaid credits can use every model in the catalog. See [Model access](#model-access) for details.
+- **Any plan.** AI Gateway is available on every Neon plan, including Free, with no difference in pricing or model access between plans. On the Free plan, you add a payment card to buy credits and your organization stays on Free. Any account with prepaid credits can use every model in the catalog, except models restricted in its billing country. See [Model access](#model-access) for details.
 - **No markup.** Neon charges the same per-token rate as the model provider. Published provider prices are passed on to users with no additional markup.
 - **Prepaid credits.** Inference draws down a prepaid credit balance. 1 credit equals $1 USD, with a $5 minimum purchase, and credits are valid for 12 months from purchase. You buy credits from the **Billing** page in the [Neon Console](https://console.neon.tech/app/billing).
 
@@ -221,7 +235,7 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
 
 The response returns one object per model. Key fields:
 
-- `enabled` is whether the model is currently callable. Any account with prepaid credits can call every model in the catalog. See [Model access](#model-access) for details.
+- `enabled` is whether the model is currently callable. Any account with prepaid credits can call every model in the catalog, except models restricted in its billing country, which aren't listed at all. See [Model access](#model-access) for details.
 - `id`, `name`, and `owned_by` identify the model. Use `id` (or its `databricks-` prefixed form) in the `model` field of a request.
 - `canonical_slug`, `architecture`, and `top_provider` are OpenRouter-compatible descriptive fields.
 - `pricing` holds each rate in USD per token, as a string: `prompt` (input), `completion` (output), the cache rates where the model has them, `image_output` for the Gemini image models, and `overrides` for long-context tiers. Multiply by 1,000,000 for the per-million price in the [model catalog](/docs/ai-gateway/overview#available-models). See [Image output pricing](#image-output-pricing).

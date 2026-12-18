@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-17T16:55:32.549Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -131,7 +131,7 @@ When you exceed a limit, the API returns **HTTP 429**:
 
 ## Model access
 
-Any account with prepaid credits can use every AI Gateway model.
+Any account with prepaid credits can use every AI Gateway model, except models restricted in its billing country.
 See [Model access](/docs/ai-gateway/models#model-access) for details.
 
 After you buy credits, locked models unlock once Neon confirms access. If a
@@ -204,7 +204,7 @@ downgrade.
 <Faq>
 
 <FaqItem question="Who can use AI Gateway?">
-Any Neon organization with prepaid credits, on any plan, including Free. On the Free plan, add a payment card to buy credits. You don't need to upgrade. Credits give you every model in the catalog.
+Any Neon organization with prepaid credits, on any plan, including Free. On the Free plan, add a payment card to buy credits. You don't need to upgrade. Credits give you every model in the catalog, except models restricted in your organization's billing country.
 </FaqItem>
 
 <FaqItem question="How much do AI Gateway credits cost?">
