@@ -2,6 +2,8 @@
 // src/app/models.json/data.json. Fields the listing can't supply (`released`,
 // `last_updated`, `cost.input_audio`) are carried over from the committed entry.
 
+import { validateCatalog } from './models-catalog.mjs';
+
 export const DEFAULT_TIMEOUT_MS = 15000;
 
 const MODALITY = { file: 'pdf' };
@@ -147,4 +149,35 @@ export function buildCatalog(items, committedCatalog, keepIds = []) {
       : committedModels[id];
   }
   return { ...committedCatalog, neon: { ...committedCatalog.neon, models } };
+}
+
+const isUnpriced = (entry) => !entry.cost || (!entry.cost.input && !entry.cost.output);
+
+// One bad listing entry must not freeze the whole catalog. Checks each model on
+// its own: an invalid entry falls back to its committed version if that one is
+// valid, and is dropped otherwise. A model new to the catalog with $0 input and
+// output pricing is held back too, so it isn't published as free.
+// Returns the repaired catalog and what was skipped, for the build log.
+export function skipInvalidModels(catalog, committedCatalog) {
+  const committedModels = committedCatalog.neon.models;
+  const models = { ...catalog.neon.models };
+  const errorsFor = (id, entry) =>
+    validateCatalog({ ...catalog, neon: { ...catalog.neon, models: { [id]: entry } } });
+  const skipped = [];
+  for (const [id, entry] of Object.entries(models)) {
+    let reason = errorsFor(id, entry)[0];
+    if (!reason && !(id in committedModels) && isUnpriced(entry)) {
+      reason = `${id} lists $0 input and output pricing`;
+    }
+    if (!reason) continue;
+    const committed = committedModels[id];
+    if (committed && errorsFor(id, committed).length === 0) {
+      models[id] = committed;
+      skipped.push({ id, reason, kept: true });
+    } else {
+      delete models[id];
+      skipped.push({ id, reason, kept: false });
+    }
+  }
+  return { catalog: { ...catalog, neon: { ...catalog.neon, models } }, skipped };
 }
