@@ -68,12 +68,6 @@ For more critical workloads, we're here to help. Request migration assistance wh
 
 Requesting help doesn't commit you to anything.
 
-## What you get
-
-- **A path that fits your database.** We'll email you the migration method that matches your database size and downtime window, with the guide for your provider
-- **The Neon team alongside you for larger migrations.** Help with replication setup, extensions, compute sizing, and the cutover, before you touch production
-- **Credits toward migration costs.** You run two databases while data copies and replicates. For qualifying migrations, Neon can offer credits to cover part of that overlap
-
 ## Your migration plan
 
 Every plan starts from your workload. The Neon team builds Lakebase Postgres and has moved multi-terabyte production databases onto Neon and Databricks, so we've likely seen a setup like yours. A migration usually goes like this:
