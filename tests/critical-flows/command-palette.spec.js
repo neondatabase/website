@@ -187,6 +187,43 @@ test.describe('site-wide command palette', () => {
     await expectHealthyPage(applicationErrors);
   });
 
+  test(`[${CONTRACT.id}-THEME] Switch theme only shows where the page can switch`, async ({
+    page,
+    hasTouch,
+    isMobile,
+  }) => {
+    await mockSiteSearch(page);
+    const applicationErrors = await openCriticalPage(page, CONTRACT.homePath);
+    const themeItem = paletteDialog(page).locator('[data-test="command-palette-item"]', {
+      hasText: 'Switch theme',
+    });
+
+    // Marketing pages force dark, so the action would only flip the theme saved for docs.
+    await openFromTrigger(page);
+    await focusInput(page, hasTouch);
+    await expect(
+      paletteDialog(page).locator('[data-test="command-palette-group"][data-group="actions"]')
+    ).toBeVisible();
+    await expect(themeItem).toHaveCount(0);
+
+    await page.keyboard.press('Escape');
+    await expect(paletteDialog(page)).toBeHidden();
+    await page.goto(CONTRACT.docsPath);
+    if (isMobile) {
+      await openFromTrigger(page);
+    } else {
+      await expectReactHandlerReady(
+        page.locator('[data-test="docs-search-trigger"]:visible').first(),
+        'onClick'
+      );
+      await page.keyboard.press('ControlOrMeta+k');
+      await expect(paletteDialog(page)).toBeVisible({ timeout: FIRST_OPEN_TIMEOUT });
+    }
+    await focusInput(page, hasTouch);
+    await expect(themeItem).toHaveCount(1);
+    await expectHealthyPage(applicationErrors);
+  });
+
   test(`[${CONTRACT.id}-MOBILE] phones get a full-screen sheet with a 16px input`, async ({
     page,
     isMobile,
