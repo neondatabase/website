@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-17T19:09:03.379Z'
+updatedOn: '2026-12-18T17:37:37.559Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -459,10 +459,12 @@ Set a first password with SQL, then reset it from the Console, CLI, or API:
 ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
 ```
 
-If the role's `VALID UNTIL` timestamp is in the past, any SQL `ALTER ROLE ... PASSWORD` statement fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`) because Neon reads the role's password with Postgres's `get_role_password()` before forwarding the change. The transaction rolls back on the compute and never reaches the control plane. Move `VALID UNTIL` forward in the same statement from a client such as [psql](/docs/connect/query-with-psql-editor) (avoid the SQL Editor so the temporary value is not saved in query history), then reset the password from the Console, CLI, or API:
+If the role's `VALID UNTIL` timestamp is in the past, any SQL `ALTER ROLE ... PASSWORD` statement fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`), because Neon reads the role's current password before it forwards the change. The statement rolls back, and the password Neon stores doesn't change. Resetting the password from the Console, CLI, or API alone doesn't help either: the reset succeeds, but the role stays expired, so sign-in still fails.
+
+Move `VALID UNTIL` forward first, without a password in the statement, then reset the password from the Console, CLI, or API:
 
 ```sql
-ALTER ROLE app_user PASSWORD '<temporary_password>' VALID UNTIL 'infinity';
+ALTER ROLE app_user VALID UNTIL 'infinity';
 ```
 
 ```bash
