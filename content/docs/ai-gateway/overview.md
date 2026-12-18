@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-gateway
-updatedOn: '2026-12-18T12:58:18.906Z'
+updatedOn: '2026-12-18T16:21:51.254Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -85,7 +85,7 @@ neon bootstrap --template mastra
 
 You can also run your coding agent through Neon AI Gateway. Claude Code, Codex, Cline, and OpenCode can send their model requests to the gateway with a Neon credential, so you don't need separate provider API keys for them. The [prepaid balance](/docs/ai-gateway/prepaid-credits) belongs to your Neon organization, so your agent's usage and your app's AI usage draw on the same balance when their projects are in the same organization.
 
-Each agent reaches only the models its endpoint serves. Claude Code, for example, runs Claude models only. Each agent gets its own credential, which you can rotate or revoke with the Neon CLI without affecting your app's credentials. These guides set up each agent:
+Each agent reaches only the models its endpoint serves. Claude Code runs Claude models only, and Codex runs GPT models only. Cline and OpenCode can use models from several providers. Each agent gets its own credential, which you can rotate or revoke with the Neon CLI without affecting your app's credentials. These guides set up each agent:
 
 - [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway)
 - [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway)
