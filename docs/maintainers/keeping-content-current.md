@@ -84,7 +84,7 @@ The skills under `public/docs/ai/skills/` are copies of skills that live in thei
 GITHUB_TOKEN=$(gh auth token) npm run update:skills
 ```
 
-This syncs the skills, regenerates the discovery indexes under `public/.well-known/` and `public/docs/.well-known/`, and regenerates the static markdown manifest. Commit all of them together. A PR check and a daily job compare the copies with upstream.
+This syncs the skills, regenerates the discovery indexes under `public/.well-known/` and `public/docs/.well-known/`, rebuilds the `public/.well-known/agent-skills/<skill>.tar.gz` archive for each skill with files beyond `SKILL.md`, and regenerates the static markdown manifest. Commit all of them together. A PR check and a daily job compare the copies with upstream.
 
 ## AI Gateway model catalog
 

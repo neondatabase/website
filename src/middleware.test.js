@@ -698,6 +698,10 @@ describe('Middleware - AI Agent Integration Tests', () => {
         'docs .well-known reference',
         '/docs/.well-known/agent-skills/neon/references/getting-started.md',
       ],
+      [
+        'nested .well-known reference',
+        '/.well-known/agent-skills/neon-postgres-agent-platforms/references/application-rest-api/CURL_REFERENCE.md',
+      ],
       // Route-handler sitemap and its rewrite-backed aliases: no file in public/.
       ['Markdown sitemap', '/docs/sitemap.md'],
       ['root Markdown sitemap alias', '/sitemap.md'],

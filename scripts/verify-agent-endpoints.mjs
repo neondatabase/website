@@ -28,6 +28,7 @@ import { spawnSync } from 'child_process';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
+import zlib from 'zlib';
 
 import Ajv from 'ajv';
 import { load as loadYaml } from 'js-yaml';
@@ -35,6 +36,7 @@ import { load as loadYaml } from 'js-yaml';
 import { validateCatalog } from './lib/models-catalog.mjs';
 
 const require = createRequire(import.meta.url);
+const { buildSkillTar, readSkillFiles } = require('../src/scripts/generate-skills-index.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const args = process.argv.slice(2);
@@ -556,20 +558,35 @@ const VALIDATORS = {
     return checks;
   },
 
-  'agent-skills-index'(payload, entry) {
+  async 'agent-skills-index'(payload, entry) {
     const checks = [schemaCheck(entry.spec.name, SCHEMAS.agentSkillsIndex, payload)];
     checks.push(equalsCheck('$schema is agentskills 0.2.0', payload.$schema, AGENT_SKILLS_SCHEMA));
-    // Up-to-date: every listed digest must match the current SKILL.md bytes.
+    // Up-to-date: every listed digest must match the served artifact, and an
+    // archive must unpack to exactly the files in the skill directory.
     for (const skill of payload.skills || []) {
-      const skillPath = path.join(SKILLS_DIR, skill.name, 'SKILL.md');
+      const skillPath =
+        skill.type === 'archive'
+          ? path.join(ROOT, 'public/.well-known/agent-skills', `${skill.name}.tar.gz`)
+          : path.join(SKILLS_DIR, skill.name, 'SKILL.md');
       if (!fs.existsSync(skillPath)) {
         checks.push(
           fail(
             `digest up to date: ${skill.name}`,
-            `missing SKILL.md at ${path.relative(ROOT, skillPath)}`
+            `missing ${path.relative(ROOT, skillPath)} — run \`npm run generate:skills\``
           )
         );
         continue;
+      }
+      if (skill.type === 'archive') {
+        const expected = buildSkillTar(await readSkillFiles(path.join(SKILLS_DIR, skill.name)));
+        checks.push(
+          zlib.gunzipSync(fs.readFileSync(skillPath)).equals(expected)
+            ? ok(`archive matches skill files: ${skill.name}`)
+            : fail(
+                `archive matches skill files: ${skill.name}`,
+                'archive is stale — run `npm run generate:skills`'
+              )
+        );
       }
       const digest =
         'sha256:' + crypto.createHash('sha256').update(fs.readFileSync(skillPath)).digest('hex');
