@@ -3,15 +3,16 @@ title: Neon Functions runtime limits
 subtitle: Hard constraints for Neon Functions.
 summary: >-
   Hard limits for Neon Functions: lifecycle and eviction behavior, 15-minute
-  timeouts, slug constraints, and the Node.js 24 runtime. Functions are
-  long-running but still serverless.
+  timeouts, slug constraints, the Node.js 24 runtime, and deploy limits (256 MiB
+  ZIPs, 1 GiB extracted, 262,144 files). Functions are long-running but still
+  serverless.
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/runtime-limits
   - /docs/compute/functions/limits
   - /docs/functions/runtime-limits
   - /docs/functions/limits
-updatedOn: '2026-11-11T12:31:00.000Z'
+updatedOn: '2026-12-18T06:57:52.166Z'
 ---
 
 Neon Functions run on Node.js 24.
@@ -71,6 +72,30 @@ Slugs must match `^[a-z0-9]{1,20}$` and are immutable after the first deployment
 | Concurrency       | Multiple requests in flight per isolate (interleaved on the event loop), scaling out with additional isolates. See [Concurrency](#concurrency). |
 | Concurrency limit | 100 concurrent invocations per account (default). See [Concurrency](#concurrency).                                                              |
 | Memory            | 2048 MiB (fixed, not configurable)                                                                                                              |
+
+## Deploy limits
+
+| Limit                 | Value                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Compressed ZIP        | 256 MiB                                                                                      |
+| Extracted size        | 1 GiB. A single file can be as large as the whole 1 GiB.                                     |
+| Files and directories | 262,144 entries in the ZIP, and 262,144 directories, counting the ones that file paths imply |
+| Upload time           | 5 minutes                                                                                    |
+| Build time            | 5 minutes from the time the deploy is accepted                                               |
+| Large deploys         | 2 deploys of 32 MiB or more at once per account                                              |
+
+What happens past each limit:
+
+- **ZIP size:** a ZIP over 256 MiB is refused with `413 Payload Too Large` before a deployment is created.
+- **Extracted size, entries and directories:** these are checked during the build, after the upload is accepted. A deployment that exceeds them fails its build. A ZIP with more than 65,535 entries must use ZIP64, which standard zip tools write automatically.
+- **Image size:** the build repackages the files into a compressed image that must fit in 256 MiB of scratch space. The image is usually no larger than the ZIP, but large, highly compressible files (such as big source maps or generated JavaScript) can make it a few percent larger. A ZIP close to 256 MiB made mostly of such files can fail its build with an `image_too_large` error. Remove files the function doesn't need, or split the code across several functions.
+- **Upload time:** an upload that takes longer than 5 minutes fails, whatever its size. A 256 MiB archive needs about 7 Mbit/s of upload bandwidth.
+- **Build time:** a build that doesn't complete within 5 minutes fails the deployment.
+- **Large deploys:** a third deploy of 32 MiB or more from the same account, while 2 are still in progress, gets a `429 Too Many Requests` with a `Retry-After: 30` header before its body is read. A large deploy can also get this `429` when the service is handling many large deploys at once. Retry after the number of seconds in `Retry-After`.
+
+The CLI bundles your source with esbuild by default, which keeps most functions far below these limits. Cold starts read the whole bundle, so a large bundle starts more slowly than a small one.
+
+The Neon CLI checks an archive's compressed size, extracted size, and file count against these limits before it uploads it. Requires the Neon CLI 9.20.0 or later. Earlier versions refuse some archives over 10 MiB compressed, 64 MiB extracted, or 4,096 files, and cut off an upload after 60 seconds.
 
 ## Network controls
 

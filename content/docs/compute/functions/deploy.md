@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-07T15:30:45.871Z'
+updatedOn: '2026-12-18T06:57:52.166Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -125,11 +125,11 @@ curl -X POST \
   -F 'environment={"MY_SECRET":"value"}'
 ```
 
-| Field         | Type   | Required          | Description                                                                                           |
-| ------------- | ------ | ----------------- | ----------------------------------------------------------------------------------------------------- |
-| `zip`         | binary | When code changes | ZIP of the bundled function. Omit only to update `environment` or `runtime` on an existing deployment |
-| `runtime`     | string | No                | `nodejs24` is the only valid value                                                                    |
-| `environment` | string | No                | JSON-encoded string-to-string map                                                                     |
+| Field         | Type   | Required          | Description                                                                                                                                                                                                |
+| ------------- | ------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zip`         | binary | When code changes | ZIP of the bundled function, up to 256 MiB (see [Deploy limits](/docs/compute/functions/reference/runtime-limits#deploy-limits)). Omit only to update `environment` or `runtime` on an existing deployment |
+| `runtime`     | string | No                | `nodejs24` is the only valid value                                                                                                                                                                         |
+| `environment` | string | No                | JSON-encoded string-to-string map                                                                                                                                                                          |
 
 The deploy endpoint accepts `multipart/form-data`. Use a `zip` part for code deploys and a single `environment` part containing the JSON-encoded map; don't send bracketed fields such as `environment[KEY]=value`. The first deployment for a function must include `zip`; later deployments can omit it for config-only changes.
 
