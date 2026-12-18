@@ -2536,11 +2536,6 @@
           "context": 1048576,
           "input": 983040,
           "output": 65536
-        },
-        "cost": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
         }
       },
       "gemini-4-neon": {

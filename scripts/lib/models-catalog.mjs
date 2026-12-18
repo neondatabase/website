@@ -408,6 +408,13 @@ function costErrors(cost, at, { requireRates = true } = {}) {
     }
   }
 
+  // The gateway lists a model it has not priced yet with every rate "0", and the console shows
+  // that as a free model. No model on the gateway is free.
+  const rates = rateKeys.filter((k) => COST_RATE_KEYS.has(k)).map((k) => cost[k]);
+  if (errors.length === 0 && rates.every((value) => value === 0)) {
+    errors.push(`${at} has every rate at 0; omit cost entirely if the price is not known`);
+  }
+
   if (cost.tiers !== undefined) {
     if (!Array.isArray(cost.tiers)) {
       errors.push(`${at}.tiers must be an array`);

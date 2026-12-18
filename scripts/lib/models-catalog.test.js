@@ -290,6 +290,15 @@ describe('validateCatalog', () => {
     expect(errors).toEqual([expect.stringContaining('a.cost.per_wish is not a known rate')]);
   });
 
+  it('rejects a price of zero on every rate, which would publish the model as free', () => {
+    const priced = (cost) => validateCatalog(catalog({ a: model({ cost }) }));
+
+    expect(priced({ input: 0, output: 0, cache_read: 0 })).toEqual([
+      'a.cost has every rate at 0; omit cost entirely if the price is not known',
+    ]);
+    expect(priced({ input: 1.5, output: 7.5, cache_read: 0 })).toEqual([]);
+  });
+
   it('accepts an image output rate and holds it to the same rules as other rates', () => {
     const priced = (outputImage) =>
       validateCatalog(
