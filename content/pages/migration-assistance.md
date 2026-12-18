@@ -49,7 +49,21 @@ Tell us which database you're on and how large it is, and we'll help you plan th
 
 ## When to request migration assistance
 
-Anyone can move a database to Neon on their own, at any time, with the [migration guides](/docs/import/migrate-intro). For Postgres databases under 10 GB, the [Import Data Assistant](/docs/import/import-data-assistant) imports your data from a connection string.
+Anyone can move a database to Neon on their own, at any time, with the [migration guides](/docs/import/migrate-intro) for your source:
+
+| Source                                     | Guide                                                                                                                                                         |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Amazon RDS and Aurora PostgreSQL           | [Logical replication from RDS](/docs/guides/logical-replication-rds-to-neon), [AWS DMS](/docs/import/migrate-aws-dms)                                         |
+| Supabase                                   | [Migrate from Supabase](/docs/import/migrate-from-supabase), [logical replication from Supabase](/docs/guides/logical-replication-supabase-to-neon)          |
+| Heroku Postgres                            | [Migrate from Heroku](/docs/import/migrate-from-heroku)                                                                                                       |
+| Google Cloud SQL and AlloyDB               | [Logical replication from Cloud SQL](/docs/guides/logical-replication-cloud-sql), [logical replication from AlloyDB](/docs/guides/logical-replication-alloydb) |
+| Azure Database for PostgreSQL              | [Migrate from Azure](/docs/import/migrate-from-azure-postgres)                                                                                                |
+| Self-hosted Postgres                       | [Logical replication from Postgres](/docs/guides/logical-replication-postgres-to-neon), [pg_dump and pg_restore](/docs/import/migrate-from-postgres)         |
+| Render, Railway, DigitalOcean              | [Render](/docs/import/migrate-from-render), [Railway](/docs/import/migrate-from-railway), [DigitalOcean](/docs/import/migrate-from-digital-ocean)            |
+| MySQL, SQL Server, SQLite                  | [MySQL](/docs/import/migrate-mysql), [SQL Server](/docs/import/migrate-mssql), [SQLite](/docs/import/migrate-sqlite)                                         |
+| PlanetScale, Turso, Firebase               | [PlanetScale](/docs/import/migrate-from-planetscale), [Turso](/docs/import/migrate-from-turso), [Firebase](/docs/import/migrate-from-firebase)               |
+
+For Postgres databases under 10 GB, the [Import Data Assistant](/docs/import/import-data-assistant) imports your data from a connection string.
 
 For more critical workloads, we're here to help. Request migration assistance when you're moving:
 
@@ -76,7 +90,7 @@ Every plan starts from your workload. The Neon team builds Lakebase Postgres and
 4. **You copy and validate.** Load the schema, for example with [`pg_dump --schema-only`](/docs/import/migrate-schema-only), copy the data, and keep replicating while you test your application against Neon. The source stays live the whole time
 5. **You cut over.** Stop writes on the source, let replication catch up, reset sequence values (logical replication doesn't copy them), and point your application at the Neon connection string
 
-[Replicate from AWS RDS to Neon](/docs/guides/logical-replication-rds-to-neon) walks through every step for RDS. The same pattern applies to the other Postgres sources below.
+[Replicate from AWS RDS to Neon](/docs/guides/logical-replication-rds-to-neon) walks through every step for RDS. The same pattern applies to the other Postgres sources.
 
 ### Recommended methods by database size and downtime
 
@@ -91,20 +105,6 @@ The path we recommend depends mostly on how large your database is and how much 
 | [Import Data Assistant](/docs/import/import-data-assistant)   | Under 10 GB   | Minimal                 | Quick Postgres imports                      |
 
 [Neon data migration guides](/docs/import/migrate-intro) compares the methods in more detail.
-
-## Migration guides by source database
-
-| Source                                     | Guide                                                                                                                                                         |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Amazon RDS and Aurora PostgreSQL           | [Logical replication from RDS](/docs/guides/logical-replication-rds-to-neon), [AWS DMS](/docs/import/migrate-aws-dms)                                         |
-| Supabase                                   | [Migrate from Supabase](/docs/import/migrate-from-supabase), [logical replication from Supabase](/docs/guides/logical-replication-supabase-to-neon)          |
-| Heroku Postgres                            | [Migrate from Heroku](/docs/import/migrate-from-heroku)                                                                                                       |
-| Google Cloud SQL and AlloyDB               | [Logical replication from Cloud SQL](/docs/guides/logical-replication-cloud-sql), [logical replication from AlloyDB](/docs/guides/logical-replication-alloydb) |
-| Azure Database for PostgreSQL              | [Migrate from Azure](/docs/import/migrate-from-azure-postgres)                                                                                                |
-| Self-hosted Postgres                       | [Logical replication from Postgres](/docs/guides/logical-replication-postgres-to-neon), [pg_dump and pg_restore](/docs/import/migrate-from-postgres)         |
-| Render, Railway, DigitalOcean              | [Render](/docs/import/migrate-from-render), [Railway](/docs/import/migrate-from-railway), [DigitalOcean](/docs/import/migrate-from-digital-ocean)            |
-| MySQL, SQL Server, SQLite                  | [MySQL](/docs/import/migrate-mysql), [SQL Server](/docs/import/migrate-mssql), [SQLite](/docs/import/migrate-sqlite)                                         |
-| PlanetScale, Turso, Firebase               | [PlanetScale](/docs/import/migrate-from-planetscale), [Turso](/docs/import/migrate-from-turso), [Firebase](/docs/import/migrate-from-firebase)               |
 
 ## What changes after you move
 
