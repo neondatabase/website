@@ -37,6 +37,10 @@ seo:
 <img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1024x576-3d49c950.jpg" alt="Databuddy dashboard showing 3.6K unique visitors, 7.7K sessions and 9.4K page views behind a Neon shield" srcset="https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1024x576-3d49c950.jpg 1024w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-300x169-817f2505.jpg 300w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-768x432-5e032c0b.jpg 768w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1536x864-0be1fef4.jpg 1536w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-2048x1152-8a3b899a.jpg 2048w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-288x162-617aec8f.jpg 288w" sizes="auto, (max-width: 1024px) 100vw, 1024px" />
 </figure>
 
+<Admonition type="important" title="Update (December 2026)">
+Databuddy is no longer open source. Its repository is private, and Databuddy is available as a hosted service at [databuddy.cc](https://www.databuddy.cc/).
+</Admonition>
+
 <blockquote>
 <p><strong>“I was surprised by how fast Neon was. It was faster than my self-hosted setup and Prisma Postgres. This plus the convenience of the Free Plan makes it a no-brainer for building your projects.” </strong>(Issa Nassar, founder of <a href="https://www.databuddy.cc/">Databuddy</a>)</p>
 </blockquote>
@@ -85,4 +89,4 @@ Let’s take a closer look at Databuddy’s composable stack:
 
 ## Start Building
 
-[Databuddy](https://www.databuddy.cc/) is open source and growing fast. Give the project a ⭐️ on [GitHub](https://github.com/databuddy-analytics/Databuddy), follow [@izadoesdev](https://x.com/izadoesdev) for updates, and [spin up a Neon database](https://console.neon.tech/signup) to start building your own stack.
+[Databuddy](https://www.databuddy.cc/) is open source and growing fast. Follow [@izadoesdev](https://x.com/izadoesdev) for updates, and [spin up a Neon database](https://console.neon.tech/signup) to start building your own stack.
