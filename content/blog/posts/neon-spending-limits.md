@@ -17,14 +17,13 @@ authors:
   - carlota-soto
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-spending-limits/cover.jpg
-  alt: You can now set spending limits on Neon
+  alt: Neon billing card with a $100 monthly limit, $42.13 spent so far, and Suspend projects selected
 isFeatured: false
 seo:
-  title: Neon spending limits - cap your monthly bill and suspend at the limit - Neon
+  title: Neon spending limits and monthly cost examples - Neon
   description: >-
-    Neon spending limits cap your monthly bill. See what Neon costs for five
-    example apps, from a $16 side project to a $2,000 platform, and where to set
-    the limit.
+    Neon spending limits cap your monthly bill and can suspend services at the
+    limit. See what Neon costs for five example apps, from $16 to $2,000 a month.
   keywords: []
   noindex: false
   ogTitle: You can now set spending limits on Neon
