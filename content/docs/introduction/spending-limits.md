@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-18T10:05:45.760Z'
+updatedOn: '2026-12-18T14:49:33.170Z'
 ---
 
 <InfoBlock>
@@ -62,7 +62,9 @@ Neon compares the limit with the latest observed usage on your organization's cu
 
 ## Notifications
 
-In both modes, Neon emails organization admins when usage reaches 80% and 100% of the limit. When suspension is on, the emails also say which services will be suspended. Each email links to the spending limit settings on the **Billing** page.
+In both modes, Neon emails organization admins when usage reaches 80% and 100% of the limit. When suspension is on, the emails also say which services will be suspended. Each email links to the spending limit settings on the **Billing** page. The emails come from Neon Alerts (`alerts@email.neon.tech`).
+
+Neon checks usage about every 15 minutes and sends the email for the level your usage has reached. If usage goes past the limit between checks, you get the 100% email without the 80% one. With suspension on, the 100% email is also your suspension notice: Neon doesn't send a separate email when services are suspended.
 
 While usage stays above a threshold, you can get a repeat email about once a day until you raise the limit or the month resets. The Neon Console also shows a banner when usage is approaching or has reached the limit.
 
@@ -80,6 +82,8 @@ With suspension on, Neon starts suspending services once it detects that usage o
 | Object Storage      | Reads, writes, and deletes are blocked.                                                                                                                                                                   |
 | AI Gateway          | Not affected. AI Gateway uses your [prepaid credit balance](/docs/ai-gateway/prepaid-credits) as its own limit.                                                                                           |
 | Metrics/logs export | Not affected. Exports continue for any telemetry that's still produced.                                                                                                                                   |
+
+You can still create branches while services are suspended, but you can't add computes to them, so you can't connect to a new branch until services are restored.
 
 Suspension doesn't delete anything. Your databases, branches, snapshots, and stored objects stay in place, and storage charges continue to accrue while they're stored. You can't delete data while services are suspended, so to delete data and reduce storage charges, raise or disable the limit first.
 
