@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-12-18T01:03:27.458Z'
+updatedOn: '2026-12-18T01:05:22.014Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -80,7 +80,7 @@ You can restore from any time that falls within your project's [history window](
 
    At this point, you can either click **Restore** to proceed or select **Preview data** to inspect the data first.
 
-   If you restore a root branch from another branch, the confirmation modal also warns that the branch will no longer be a root branch. See the note above.
+   If the restore will turn a root branch into a child, the confirmation modal warns you first.
 
 2. **Preview the data**
 
