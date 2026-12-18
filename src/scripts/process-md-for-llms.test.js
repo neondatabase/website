@@ -199,7 +199,7 @@ Be careful with this setting.
 <SponsoredProjects />
 `);
       expect(result).toContain(
-        'Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](https://github.com/brianc/node-postgres).'
+        'Proudly sponsoring: [Alchemy](https://github.com/alchemy-run/alchemy), [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), [Fallow](https://github.com/fallow-rs/fallow), [Fumadocs](https://github.com/fuma-nama/fumadocs), [Hey API](https://github.com/hey-api/hey-api), [Hono](https://github.com/honojs/hono), [MSW](https://github.com/mswjs/msw), [node-postgres](https://github.com/brianc/node-postgres), [Nodemailer](https://github.com/nodemailer/nodemailer), [Psycopg](https://github.com/psycopg/psycopg), [TanStack](https://github.com/TanStack), [Valibot](https://github.com/open-circle/valibot), [Zustand](https://github.com/pmndrs/zustand).'
       );
       expect(result).not.toContain('<SponsoredProjects');
     });

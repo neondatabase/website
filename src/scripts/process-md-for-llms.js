@@ -1265,7 +1265,7 @@ const componentHandlers = {
   /**
    * SponsoredProjects -> the label followed by a link to each sponsored project
    * <SponsoredProjects />
-   * -> Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](...).
+   * -> Proudly sponsoring: [Alchemy](https://github.com/alchemy-run/alchemy), [Better-T-Stack](...), ...
    */
   SponsoredProjects() {
     const children = [{ type: 'text', value: 'Proudly sponsoring: ' }];
