@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-18T14:49:33.170Z'
+updatedOn: '2026-12-18T15:48:44.129Z'
 ---
 
 <InfoBlock>
@@ -66,7 +66,7 @@ In both modes, Neon emails organization admins when usage reaches 80% and 100% o
 
 Neon checks usage about every 15 minutes and sends the email for the level your usage has reached. If usage goes past the limit between checks, you get the 100% email without the 80% one. With suspension on, the 100% email is also your suspension notice: Neon doesn't send a separate email when services are suspended.
 
-While usage stays above a threshold, you can get a repeat email about once a day until you raise the limit or the month resets. The Neon Console also shows a banner when usage is approaching or has reached the limit.
+While usage stays above a threshold, Neon sends a repeat email about every 5 days until you raise the limit or the month resets. The Neon Console also shows a banner when usage is approaching or has reached the limit.
 
 ## What happens when you reach the limit
 
