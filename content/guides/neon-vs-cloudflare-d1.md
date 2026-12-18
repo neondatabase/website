@@ -5,7 +5,7 @@ authors: [carlota-soto, rishi-raj-jain]
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-11-15T00:00:00.000Z'
-updatedOn: '2026-12-17T10:30:57.478Z'
+updatedOn: '2026-12-18T07:54:03.577Z'
 ---
 
 ## TL;DR
@@ -103,16 +103,16 @@ Neon's Scale plan includes SOC 2, ISO 27001, GDPR, and self-serve HIPAA, plus [I
 
 ### Database
 
-| Feature                                       | Neon                                                                       | Cloudflare D1                                                                       |
-| :-------------------------------------------- | :------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
-| **Engine**                                    | Postgres 14 to 19                                                          | SQLite's SQL semantics                                                              |
-| **Largest database**                          | No hard limit on paid plans, 1 GB per project on Free                      | 10 GB on Workers Paid, 500 MB on Free. **The 10 GB limit can't be increased**       |
-| **Concurrency**                               | Many concurrent reads and writes                                           | **Single-threaded, one query at a time per database**, with read replicas for reads |
-| **Compute**                                   | Autoscales up to 16 CU (≈64 GB RAM), fixed up to 56 CU on Scale            | No compute to size or scale up                                                      |
-| **Scale to zero**<br/>Compute stops when idle | Yes, after 5 minutes, and it wakes in a few hundred milliseconds           | Yes, you're not billed for compute when there are no queries                        |
-| **Access control**                            | Postgres roles and row-level security                                      | No users, roles, or row-level security                                              |
-| **Extensions**                                | `pgvector`, PostGIS, `pg_cron`, and [more](/docs/extensions/pg-extensions) | Not available                                                                       |
-| **Where you query it from**                   | Any Postgres driver, the serverless driver, Hyperdrive, or the Data API    | A Workers binding, or the REST API                                                  |
+| Feature                                       | Neon                                                                                               | Cloudflare D1                                                                       |
+| :-------------------------------------------- | :------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| **Engine**                                    | Postgres 14 to 19                                                                                  | SQLite's SQL semantics                                                              |
+| **Largest database**                          | No hard limit on paid plans, 1 GB per project on Free                                              | 10 GB on Workers Paid, 500 MB on Free. **The 10 GB limit can't be increased**       |
+| **Concurrency**                               | Many concurrent reads and writes                                                                   | **Single-threaded, one query at a time per database**, with read replicas for reads |
+| **Compute**                                   | Autoscales up to 16 CU (≈64 GB RAM), fixed up to 56 CU on Scale                                    | No compute to size or scale up                                                      |
+| **Scale to zero**<br/>Compute stops when idle | Yes, after 5 minutes, and it wakes in a few hundred milliseconds                                   | Yes, you're not billed for compute when there are no queries                        |
+| **Access control**                            | Postgres roles and row-level security                                                              | No users, roles, or row-level security                                              |
+| **Extensions**                                | `pgvector`, PostGIS, `pg_cron`, and [more](/docs/extensions/pg-extensions)                         | Not available                                                                       |
+| **Where you query it from**                   | Any Postgres driver, the serverless driver, Hyperdrive, or the Data API on Postgres 18 and earlier | A Workers binding, or the REST API                                                  |
 
 ### Branching and recovery
 
@@ -136,7 +136,7 @@ D1 is a database. On Cloudflare, file storage, compute, and other services are s
 | **File storage**               | S3-compatible [Object Storage](/docs/storage/overview) that branches with the database                                                                | Separate product (R2)               |
 | **Functions**                  | [Functions](/docs/compute/functions/overview) next to the data, which start responding within 15 minutes and can keep streaming as long as data flows | Separate product (Workers)          |
 | **Realtime**                   | [Realtime](/docs/realtime/overview) subscriptions that push query results to clients as the data changes (beta)                                       | Separate product (Durable Objects)  |
-| **HTTP API with access rules** | PostgREST-compatible [Data API](/docs/data-api/overview) that enforces row-level security                                                             | REST API without row-level security |
+| **HTTP API with access rules** | PostgREST-compatible [Data API](/docs/data-api/overview) that enforces row-level security, on Postgres 18 and earlier                                 | REST API without row-level security |
 | **AI models**                  | [AI Gateway](/docs/ai-gateway/overview) with one credential for several providers                                                                     | Separate product                    |
 
 On Neon, these services are part of the same project as the database, so a branch carries all of them. Object Storage, Functions, and Realtime are available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions) ([backend overview](/docs/get-started/backend-overview)). A preview branch gets its own auth users and files. An AI agent working on a branch can't change production users or uploads.
@@ -281,7 +281,7 @@ It can't grow further, since Cloudflare says the 10 GB limit per database can't 
 
 <FaqItem question="Which is cheaper, Neon or D1?">
 
-It depends on what your queries do. On the free plans, Neon gives you 100 projects at $0. D1 needs the $5 Workers Paid plan once a database passes 500 MB or your app goes over the daily limits on rows read and written. On paid plans, D1 can cost less for an app whose queries read a few rows each and that writes fewer than 50M rows a month, since that usage fits inside the $5 Workers Paid fee. Neon's paid plans have no monthly minimum, but once a 0.25 CU compute runs about 6 hours a day, it costs more than $5. D1 bills for every row a query scans or writes, so write-heavy apps, dashboards, search, and reports get expensive quickly. Neon bills only for compute time and storage, as the [cost examples](#cost-examples) show. The gap is widest for platforms with a database per user or app, where D1 charges $0.10 a month for every database past the first 100K, used or not.
+It depends on what your queries do. On the free plans, Neon gives you 100 projects at $0. D1 needs the $5 Workers Paid plan once a database passes 500 MB or your app goes over the daily limits on rows read and written. On paid plans, D1 can cost less for an app whose queries read a few rows each and that writes fewer than 50M rows a month, since that usage fits inside the $5 Workers Paid fee. Neon's paid plans have no monthly minimum, but once a 0.25 CU compute runs a little over 6 hours a day, it costs more than $5. D1 bills for every row a query scans or writes, so write-heavy apps, dashboards, search, and reports get expensive quickly. Neon bills only for compute time and storage, as the [cost examples](#cost-examples) show. The gap is widest for platforms with a database per user or app, where D1 charges $0.10 a month for every database past the first 100K, used or not.
 
 </FaqItem>
 

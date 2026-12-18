@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-17T10:30:57.478Z'
+updatedOn: '2026-12-18T07:54:03.577Z'
 ---
 
 ## TL;DR
@@ -116,15 +116,15 @@ A D1 database runs one query at a time, so its throughput depends on how long ea
 
 ### 4. SQL and access control
 
-|                         | Neon Free                                                                                          | D1 on Workers Free                                              |
-| :---------------------- | :------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
-| Engine                  | Postgres 14 to 19                                                                                  | SQLite's SQL dialect                                            |
-| Transactions            | `BEGIN`, `COMMIT`, and savepoints                                                                  | Only through `batch()`, since `BEGIN` and `COMMIT` are rejected |
-| Access control          | Postgres roles and row-level security                                                              | No users, roles, or row-level security                          |
-| Extensions              | `pgvector`, PostGIS, `pg_cron`, and [more](/docs/extensions/pg-extensions)                         | FTS5 full-text search, JSON, and math functions                 |
-| Where you query it from | Any Postgres driver, the serverless driver, Hyperdrive, or the [Data API](/docs/data-api/overview) | A Workers binding, or the REST API                              |
+|                         | Neon Free                                                                                                                        | D1 on Workers Free                                              |
+| :---------------------- | :------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| Engine                  | Postgres 14 to 19                                                                                                                | SQLite's SQL dialect                                            |
+| Transactions            | `BEGIN`, `COMMIT`, and savepoints                                                                                                | Only through `batch()`, since `BEGIN` and `COMMIT` are rejected |
+| Access control          | Postgres roles and row-level security                                                                                            | No users, roles, or row-level security                          |
+| Extensions              | `pgvector`, PostGIS, `pg_cron`, and [more](/docs/extensions/pg-extensions)                                                       | FTS5 full-text search, JSON, and math functions                 |
+| Where you query it from | Any Postgres driver, the serverless driver, Hyperdrive, or the [Data API](/docs/data-api/get-started) on Postgres 18 and earlier | A Workers binding, or the REST API                              |
 
-With Neon, the same connection string works from a Worker with the serverless driver, a Vercel function, a Python script, or `psql`, and the PostgREST-compatible Data API serves tables over HTTP with row-level security, so a browser or mobile app can query them directly. D1 covers the SQLite features most apps use, including FTS5 full-text search and JSON functions. A D1 table can have <a href="https://developers.cloudflare.com/d1/platform/limits/" target="_blank" rel="nofollow noopener noreferrer">up to 100 columns</a>, a row can be up to 2 MB, and a query can bind up to 100 parameters.
+With Neon, the same connection string works from a Worker with the serverless driver, a Vercel function, a Python script, or `psql`. On Postgres 18 and earlier, the PostgREST-compatible Data API also serves tables over HTTP with row-level security, so a browser or mobile app can query them directly. D1 covers the SQLite features most apps use, including FTS5 full-text search and JSON functions. A D1 table can have <a href="https://developers.cloudflare.com/d1/platform/limits/" target="_blank" rel="nofollow noopener noreferrer">up to 100 columns</a>, a row can be up to 2 MB, and a query can bind up to 100 parameters.
 
 ### 5. Branches
 

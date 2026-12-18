@@ -5,14 +5,14 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-12-16T12:00:00.000Z'
-updatedOn: '2026-12-17T10:30:57.478Z'
+updatedOn: '2026-12-18T07:54:03.577Z'
 ---
 
 ## TL;DR
 
 - Neon Launch bills compute time instead of rows, so write-heavy apps and reports cost less on Neon, and one Neon database can grow past 10 GB, as the [cost examples](#cost-scenarios) show. D1 costs little when queries read a few rows through indexes and your app writes under 50M rows a month.
 - Every Neon project brings its own auth, file storage, functions, realtime, usage caps, and branches, so each tenant, user, or agent can get a whole backend. A D1 database holds only the data.
-- D1 keeps 30 days of restore history at no extra cost and doesn't charge egress. Cloudflare's SOC 2 certification cover D1 on Workers Paid.
+- D1 keeps 30 days of restore history at no extra cost and doesn't charge egress. Cloudflare's SOC 2 certification covers D1 on Workers Paid.
 - Pick Neon Launch for write-heavy apps, reports, data past 10 GB, branches, or a backend per tenant. Pick D1 on Workers Paid if your app already runs on Workers and its queries read and write a few rows at a time.
 
 <Admonition type="note">
@@ -138,13 +138,13 @@ A [Neon snapshot](/docs/guides/backup-restore) saves the state of your productio
 
 ### 7. SQL and access
 
-|                         | Neon Launch                                                                                        | D1 on Workers Paid                                              |
-| :---------------------- | :------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
-| Engine                  | Postgres 14 to 19                                                                                  | SQLite's SQL dialect                                            |
-| Transactions            | `BEGIN`, `COMMIT`, and savepoints                                                                  | Only through `batch()`, since `BEGIN` and `COMMIT` are rejected |
-| Access control          | Postgres roles and row-level security                                                              | No users, roles, or row-level security                          |
-| Extensions              | `pgvector`, PostGIS, `pg_cron`, and [more](/docs/extensions/pg-extensions)                         | FTS5 full-text search, JSON, and math functions                 |
-| Where you query it from | Any Postgres driver, the serverless driver, Hyperdrive, or the [Data API](/docs/data-api/overview) | A Workers binding, or the REST API                              |
+|                         | Neon Launch                                                                                                                      | D1 on Workers Paid                                              |
+| :---------------------- | :------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| Engine                  | Postgres 14 to 19                                                                                                                | SQLite's SQL dialect                                            |
+| Transactions            | `BEGIN`, `COMMIT`, and savepoints                                                                                                | Only through `batch()`, since `BEGIN` and `COMMIT` are rejected |
+| Access control          | Postgres roles and row-level security                                                                                            | No users, roles, or row-level security                          |
+| Extensions              | `pgvector`, PostGIS, `pg_cron`, and [more](/docs/extensions/pg-extensions)                                                       | FTS5 full-text search, JSON, and math functions                 |
+| Where you query it from | Any Postgres driver, the serverless driver, Hyperdrive, or the [Data API](/docs/data-api/get-started) on Postgres 18 and earlier | A Workers binding, or the REST API                              |
 
 Neon runs [Postgres 14 to 19](/docs/reference/compatibility), so your ORM, migration tool, admin GUI, and extensions work unchanged, and your coding agent already knows how to use them. You can query it from a Worker through [Hyperdrive](/docs/guides/cloudflare-hyperdrive), and from Vercel, a Python service, or a mobile backend with the same connection string. D1 is built to be queried from a Worker through a binding, and Cloudflare describes its REST API as <a href="https://developers.cloudflare.com/d1/best-practices/query-d1/" target="_blank" rel="nofollow noopener noreferrer">a way to create and manage databases</a>.
 
