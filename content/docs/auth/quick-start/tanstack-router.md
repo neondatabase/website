@@ -8,7 +8,7 @@ summary: >-
   account settings, and route protection without writing custom auth UI. User profiles are stored automatically in the `neon_auth.user` table
   in your database.
 enableTableOfContents: true
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-12-17T20:56:29.573Z'
 layout: wide
 ---
 
@@ -53,7 +53,7 @@ npx create-tsrouter-app@latest my-app --template file-router --tailwind
 
 Install the Managed Better Auth SDK, initialize [shadcn/ui](https://ui.shadcn.com), and add [Better Auth UI](https://better-auth-ui.com)'s auth views, user menu, and settings pages. The shadcn CLI copies the components into `src/components/`.
 
-The shadcn CLI installs the npm `latest` tag of `better-auth`, so run `npm i better-auth@~1.7.12` after the last `shadcn add` to match the version `@neon/auth` uses and keep one copy.
+The shadcn CLI installs the npm `latest` tag of `better-auth`, so run `npm i better-auth@~1.7.16` after the last `shadcn add` to match the version `@neon/auth` uses and keep one copy.
 
 To use the examples below, choose TypeScript, `src/styles.css` as the global CSS file, `@/components` as the component alias, and no React Server Components. You can use the defaults for the other prompts.
 
@@ -65,7 +65,7 @@ cd my-app
 npm install @neon/auth@latest
 npx shadcn@latest init
 npx shadcn@latest add @better-auth-ui/auth @better-auth-ui/user-button @better-auth-ui/settings
-npm i better-auth@~1.7.12
+npm i better-auth@~1.7.16
 ```
 
 </TwoColumnLayout.Block>

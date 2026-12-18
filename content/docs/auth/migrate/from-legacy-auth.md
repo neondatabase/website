@@ -9,7 +9,7 @@ summary: >-
   SPA project off Stack Auth, or when ejecting to a self-managed Stack Auth
   project.
 enableTableOfContents: true
-updatedOn: '2026-12-02T09:37:00.309Z'
+updatedOn: '2026-12-17T20:56:29.573Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/neon-auth/quick-start/react
@@ -80,7 +80,7 @@ npm uninstall @stackframe/stack
 npm install @neon/auth@latest
 npx shadcn@latest init
 npx shadcn@latest add @better-auth-ui/auth @better-auth-ui/user-button
-npm i better-auth@~1.7.12
+npm i better-auth@~1.7.16
 ```
 
 The last command realigns `better-auth` with the version `@neon/auth` uses, because `shadcn add` installs the npm `latest` tag.
@@ -437,7 +437,7 @@ npm uninstall @stackframe/stack
 npm install @neon/auth@latest
 npx shadcn@latest init
 npx shadcn@latest add @better-auth-ui/auth @better-auth-ui/user-button
-npm i better-auth@~1.7.12
+npm i better-auth@~1.7.16
 ```
 
 The last command realigns `better-auth` with the version `@neon/auth` uses, because `shadcn add` installs the npm `latest` tag.
