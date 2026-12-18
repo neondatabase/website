@@ -11,6 +11,12 @@ This is the Neon database company's marketing website and documentation hub. It'
 
 **Live site:** <https://neon.tech> (also neon.com)
 
+## Website design
+
+Before designing or implementing a new marketing page or changing its visual
+design, read the root [DESIGN.md](./DESIGN.md) and follow its guidance on
+typography, color, layout, components, and responsive behavior.
+
 ## Tech Stack
 
 - **Framework:** Next.js 16 (React 19, App Router)
