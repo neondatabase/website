@@ -7,7 +7,7 @@ summary: >-
   BM25 full-text index, and running vector and keyword searches from a
   TypeScript application using @neondatabase/serverless and the Vercel AI SDK.
 enableTableOfContents: true
-updatedOn: '2026-11-05T23:41:12.000Z'
+updatedOn: '2026-12-18T19:50:56.868Z'
 ---
 
 This guide sets up Lakebase Search on a Neon project: enabling both extensions, creating a schema that supports vector and full-text search, inserting documents with embeddings, and querying from TypeScript.
@@ -26,14 +26,23 @@ This guide sets up Lakebase Search on a Neon project: enabling both extensions, 
 
 ## Enable the extensions
 
-Install the extensions in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or any connected Postgres client:
+You can install both extensions with SQL or the Neon CLI. To use SQL, run these statements in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or any connected Postgres client:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;
 CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;
 ```
 
-`CASCADE` automatically installs `pgvector` if it is not already present, since `lakebase_vector` depends on it.
+`lakebase_vector` depends on `vector` (pgvector), so `CASCADE` installs `vector` if it's missing.
+
+To use the Neon CLI instead, add `search: true` to [`neon.ts`](/docs/reference/neon-ts#search) and apply it:
+
+```bash
+neon config add search
+neon config apply
+```
+
+The CLI uses the branch's only database. If the branch has multiple databases, it uses `neondb`.
 
 ## Create a table
 

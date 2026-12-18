@@ -1253,6 +1253,34 @@
               },
               "commands": {},
               "describe": "Enable Realtime (preview.realtime: true)"
+            },
+            "search": {
+              "name": "search",
+              "aliases": [],
+              "positionals": [],
+              "options": {
+                "branch": {
+                  "type": "string",
+                  "hidden": true,
+                  "describe": "Branch ID or name"
+                },
+                "config": {
+                  "type": "string",
+                  "describe": "Path to the neon.ts to edit (defaults to the neon.ts next to .neon, or in cwd without one; created there when missing)"
+                },
+                "install": {
+                  "type": "boolean",
+                  "describe": "Install @neon/config and @neon/env when creating neon.ts (a Python function needs neither). On by default; use --no-install to just print the command.",
+                  "default": true
+                },
+                "project-id": {
+                  "type": "string",
+                  "hidden": true,
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
+                }
+              },
+              "commands": {},
+              "describe": "Enable Lakebase Search (search: true). `config apply` installs the lakebase_vector and lakebase_text extensions on Postgres 16 or later"
             }
           },
           "describe": "Add a service, function, or bucket to neon.ts (creates it if missing)"
@@ -1316,7 +1344,7 @@
             },
             "services": {
               "type": "array",
-              "describe": "Services the scaffolded neon.ts declares: postgres, auth, data-api, functions, object-storage, ai-gateway, realtime. Repeat the flag or comma-separate. postgres alone writes the starter policy; every branch has Postgres. Omitted: pick interactively on a terminal, starter policy in CI or without a TTY.",
+              "describe": "Services the scaffolded neon.ts declares: postgres, auth, data-api, functions, object-storage, ai-gateway, realtime, search. Repeat the flag or comma-separate. postgres alone writes the starter policy; every branch has Postgres. Omitted: pick interactively on a terminal, starter policy in CI or without a TTY.",
               "alias": [
                 "s",
                 "service"
@@ -1356,6 +1384,11 @@
             "current-branch": {
               "type": "boolean",
               "describe": "Print only the linked branch name from the local .neon file (no network). Exits non-zero when no branch is pinned.",
+              "default": false
+            },
+            "search": {
+              "type": "boolean",
+              "describe": "Also report whether Lakebase Search is installed. Runs SQL on the branch's compute, which wakes it if suspended.",
               "default": false
             }
           },
@@ -2567,7 +2600,7 @@
             "s",
             "service"
           ],
-          "describe": "Services to declare in neon.ts: postgres, auth, data-api, functions, object-storage, ai-gateway, realtime. Repeat the flag or comma-separate. postgres alone writes the starter policy; every branch has Postgres. Implies creating neon.ts. Cannot be combined with --no-config."
+          "describe": "Services to declare in neon.ts: postgres, auth, data-api, functions, object-storage, ai-gateway, realtime, search. Repeat the flag or comma-separate. postgres alone writes the starter policy; every branch has Postgres. Implies creating neon.ts. Cannot be combined with --no-config."
         },
         "skill": {
           "type": "array",
@@ -6027,6 +6060,11 @@
         "project-id": {
           "type": "string",
           "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
+        },
+        "search": {
+          "type": "boolean",
+          "describe": "Also report whether Lakebase Search is installed. Runs SQL on the branch's compute, which wakes it if suspended.",
+          "default": false
         }
       },
       "commands": {},

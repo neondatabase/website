@@ -9,14 +9,14 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-16T10:37:12.258Z'
+updatedOn: '2026-12-18T19:50:56.868Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
 
 Specifically:
 
-- **Declares services**: which Neon services (`auth`, `dataApi`, `aiGateway`, `functions`, `buckets`, and `preview.realtime`) exist on the project and are available on every branch.
+- **Declares services**: which Neon services (`auth`, `dataApi`, `search`, `aiGateway`, `functions`, `buckets`, and `preview.realtime`) exist on the project and are available on every branch.
 - **Configures branches**: optional per-branch tuning (TTLs, compute sizing, protected status) via a `branch` closure.
 
 Services and branch policy are independent. Use one, the other, or both.
@@ -69,7 +69,7 @@ export default defineConfig({
 
 `defineConfig` takes two optional parts:
 
-- **Static fields** (`auth`, `dataApi`, `aiGateway`, `functions`, `buckets`, `preview.realtime`): declare which services exist. Same set on every branch.
+- **Static fields** (`auth`, `dataApi`, `search`, `aiGateway`, `functions`, `buckets`, `preview.realtime`): declare which services exist. Same set on every branch.
 - **`branch` closure**: receives a read-only `BranchTarget` and returns per-branch tuning. It can adjust settings, but can't add or remove services.
 
 ## Services
@@ -82,6 +82,7 @@ To add any of these to an existing `neon.ts` without editing the file by hand, u
 | ------------------ | -------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `auth`             | `true`, `false`, `{ enabled: bool }`               | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                 |
 | `dataApi`          | `true`, `false`, [`DataApiConfig`](#dataapi)       | `false` | [Neon Data API](/docs/data-api/overview). Injects `NEON_DATA_API_URL`                                                                                                                                                                          |
+| `search`           | `true`, `false`                                    | (none)  | [Lakebase Search](#search) on Postgres 16 or later                                                                                                                                                                                             |
 | `aiGateway`        | `true`, `false`, `{ enabled: bool }`               | `false` | [Neon AI Gateway](/docs/ai-gateway/overview). Injects `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                                                                                                                                      |
 | `functions`        | Record of slug → [function def](#functions)        | (none)  | [Neon Functions](/docs/compute/functions/overview). Long-running Node.js compute. The branch's service variables (`DATABASE_URL` and more) are injected at runtime; see [Environment variables](/docs/compute/functions/environment-variables) |
 | `buckets`          | Record of name → [bucket def](#buckets)            | (none)  | [Neon Object Storage](/docs/storage/overview). S3-compatible object storage, branched with your database. Injects `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`                                            |
@@ -111,6 +112,12 @@ dataApi: {
   jwksUrl: "https://your-idp/.well-known/jwks.json",
 }
 ```
+
+### search (#search)
+
+Set `search: true` to install [Lakebase Search](/docs/ai/lakebase-search-get-started) on Postgres 16 or later. [`neon config apply`](/docs/cli/config#apply) installs `lakebase_vector` and `lakebase_text` in the branch's only database, or in `neondb` if the branch has multiple databases. `CASCADE` installs `vector` as a dependency of `lakebase_vector`.
+
+To drop `lakebase_vector` and `lakebase_text`, set `search: false` and run `neon config apply --update-existing`.
 
 ### functions (#functions)
 
@@ -460,7 +467,7 @@ env.postgres.databaseUrl;
 
 ## Full stack example
 
-All services combined. `neon deploy` provisions everything and writes credentials to your env file (`.env` if one exists in your project directory, otherwise `.env.local`).
+`neon deploy` provisions the services in this example and writes credentials to your env file (`.env` if one exists in your project directory, otherwise `.env.local`).
 
 ```ts filename="neon.ts"
 import { defineConfig } from "@neon/config/v1";
