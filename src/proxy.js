@@ -233,11 +233,10 @@ const SITEMAP_MD_PATHS = new Set([SITEMAP_MD.path, ...SITEMAP_MD.aliases]);
 // isContentRoute branch would otherwise apply (this short-circuit runs before it)
 // plus the LLM read beacon. Without this, static skill files would lose the
 // X-Robots-Tag: noindex they get on the isContentRoute path and become indexable.
-function servedStaticMarkdown(analytics) {
+function servedStaticMarkdown(analytics, response = NextResponse.next()) {
   analytics.track({ branch: 'static-markdown' });
-  const response = applyDocHeaders(NextResponse.next());
   response.headers.set('X-Robots-Tag', 'noindex');
-  return response;
+  return applyDocHeaders(response);
 }
 
 // Maps a skill-discovery alias to the real file a next.config rewrite sends it
@@ -311,7 +310,8 @@ function trailingPunctuationRedirectResponse(req, pathname) {
   return NextResponse.redirect(url, 308);
 }
 
-function staticMarkdownResponse(pathname, analytics) {
+function staticMarkdownResponse(req, analytics) {
+  const { pathname } = req.nextUrl;
   if (!pathname.endsWith('.md') || pathname.startsWith('/md/')) return null;
 
   // /docs/sitemap.md is a route handler, not a file in public/, and its aliases
@@ -334,6 +334,14 @@ function staticMarkdownResponse(pathname, analytics) {
   // Checked before getMarkdownPath because some static files also have a
   // CUSTOM_MARKDOWN_PATHS mapping (e.g. /pricing.md) — the file is right here.
   if (STATIC_MD.has(pathname)) return servedStaticMarkdown(analytics);
+
+  // Relative links in /skill.md and /docs/skill.md resolve beside the shortcut.
+  const reference = pathname.match(/^\/(?:docs\/)?references\/([^/]+\.md)$/);
+  if (reference && STATIC_MD.has(SKILL_REFERENCE_BASE + reference[1])) {
+    const url = req.nextUrl.clone();
+    url.pathname = SKILL_REFERENCE_BASE + reference[1];
+    return servedStaticMarkdown(analytics, NextResponse.rewrite(url));
+  }
 
   // Has a generated /md sibling → let the existing fetch-based branch serve it
   // (or return its own markdown 404); both outcomes are tracked there.
@@ -481,7 +489,7 @@ async function handleProxy(req, analytics) {
 
     // Missing `.md` with no generated /md sibling → markdown 404 (real static
     // files pass through). Covers skills, .well-known, and arbitrary paths.
-    const staticMd = staticMarkdownResponse(pathname, analytics);
+    const staticMd = staticMarkdownResponse(req, analytics);
     if (staticMd) return staticMd;
 
     const isAgent = wantsNegotiatedMarkdown(req);

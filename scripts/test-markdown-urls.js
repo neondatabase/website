@@ -1517,6 +1517,19 @@ function buildTests() {
     );
   }
 
+  for (const path of [
+    '/.well-known/agent-skills/neon-postgres/references/roles.md',
+    '/references/roles.md',
+    '/docs/references/roles.md',
+  ]) {
+    add('Skill-discovery alias (Postgres roles reference)', path, 'browser', [
+      (r) => expectStatus(r.status, 200),
+      (r) => expectHeader(r.headers, 'x-robots-tag', 'noindex'),
+      (r) => expectMarkdownBody(r.body),
+      (r) => expectBodyContains(r.body, '# Roles and privileges on Neon'),
+    ]);
+  }
+
   return tests;
 }
 
