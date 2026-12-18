@@ -4,7 +4,7 @@ subtitle: Check which tables a reporting role can read before you build an embed
 author: koushik-venkatesan
 enableTableOfContents: true
 createdAt: '2026-12-17T19:26:00.000Z'
-updatedOn: '2026-12-17T20:24:41.000Z'
+updatedOn: '2026-12-18T21:40:00.000Z'
 ---
 
 Databrain builds charts and dashboards that you can embed in an application. Its Neon connection uses Postgres credentials. You can try a report on a development branch without pointing the report at your production database.
@@ -13,7 +13,23 @@ In this guide, you'll check table access on a Neon branch, connect that branch t
 
 ## Check access on the branch
 
-Choose a branch and database in the Neon Console. Use a dedicated reporting role with schema access and permission to read the tables you want to report on. If the project restricts connections by IP address, allow the outbound IP address of your Databrain deployment.
+Choose a branch and database in the Neon Console. If the project restricts connections by IP address, allow the outbound IP address of your Databrain deployment.
+
+### Create a reporting role with SQL
+
+Create the reporting role with SQL, not in the Console, the CLI, or the API. A role created there is a member of `neon_superuser` and can read every table, so the dashboard could read data you meant to keep out of it. A role created with SQL gets only the grants you give it. See [Manage roles](/docs/manage/roles).
+
+Connect to the branch and database as an admin role and run, changing the schema and table names to yours:
+
+```sql
+CREATE ROLE databrain_reporting LOGIN PASSWORD 'use-a-long-random-password';
+GRANT USAGE ON SCHEMA public TO databrain_reporting;
+GRANT SELECT ON public.orders TO databrain_reporting;
+```
+
+Repeat the `GRANT USAGE` for each schema and the `GRANT SELECT` for each table the dashboard needs. Grant nothing else.
+
+### Check what the role can read
 
 In your SQL client, connect to that branch and database as the reporting role. Run this query to find tables outside the system schemas that the role can read:
 
@@ -31,7 +47,7 @@ Pick a table from the results and note its schema. If a table is missing, check 
 
 ## Connect Databrain
 
-1. In the Neon Console, click **Connect**. Select the branch, database, and role you just checked.
+1. In the Neon Console, click **Connect**. Select the branch, database, and the reporting role you created with SQL.
 2. Copy the connection string. Both direct and pooled connections work. A pooled hostname includes `-pooler`.
 3. In Databrain, open **Data Studio > Datasources**. You need the **Connect** permission.
 4. Click **Connect data source** and select **Neon**.
