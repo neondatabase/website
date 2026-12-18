@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-18T15:56:26.236Z'
+updatedOn: '2026-12-18T17:07:55.038Z'
 ---
 
 <InfoBlock>
@@ -101,6 +101,8 @@ Most requests that are blocked by the spending limit fail with an error that nam
 | Data API                               | HTTP `403` with a message about the spending limit. The `code`, `details`, and `hint` fields are `null`. |
 | Neon Functions                         | HTTP `403` with `SPENDING_LIMIT_EXCEEDED` when you invoke or deploy a function                           |
 | Object Storage (S3 API)                | HTTP `403` with the S3 error code `SPENDING_LIMIT_EXCEEDED`                                              |
+
+Object Storage `HEAD` requests, such as the `HeadObject` call `aws s3 cp` makes before a download, return a plain `403 Forbidden`, because a `HEAD` response has no body to carry the code.
 
 Some computes return their usual connection error instead of the spending limit code. If connections fail and your organization has a spending limit with suspension on, check the limit's status on the **Billing** page.
 
