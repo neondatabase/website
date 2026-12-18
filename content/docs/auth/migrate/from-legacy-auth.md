@@ -56,7 +56,7 @@ STACK_SECRET_SERVER_KEY=your-server-secret
 ```
 
 ```env filename=".env (after - Better Auth)"
-NEON_AUTH_BASE_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.build/neondb/auth
+NEON_AUTH_BASE_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.tech/neondb/auth
 NEON_AUTH_COOKIE_SECRET=your-secret-at-least-32-characters-long
 ```
 

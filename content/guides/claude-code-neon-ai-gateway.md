@@ -4,10 +4,10 @@ subtitle: Connect Claude Code to Neon AI Gateway's Anthropic Messages endpoint a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-10T18:06:49.154Z'
+updatedOn: '2026-12-18T13:49:01.760Z'
 ---
 
-Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. The same credential works for every Claude model in the gateway catalog. Since it's a Neon credential, the Neon CLI can show when it was last used, rotate it, or revoke it.
+Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. The same credential works for every Claude model in the gateway catalog. Since it's a Neon credential, you can rotate or revoke it with the Neon CLI.
 
 This guide walks through setting up a Neon credential for Claude Code. You'll save it in your keychain or a token file, configure Claude Code to use the gateway, test the connection, select models, and rotate and revoke the credential.
 
@@ -184,12 +184,11 @@ Then give it a task:
 Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output.
 ```
 
-Claude Code writes the file, runs it, and replies with `2, 3, 5, 7, 11, 13, 17, 19, 23, 29`, as in the [Session](#demo) tab. To confirm on the Neon side, run `neon status` and check the credential's **Last Used At** column. It can take a few minutes to update:
+Claude Code writes the file, runs it, and replies with `2, 3, 5, 7, 11, 13, 17, 19, 23, 29`, as in the [Session](#demo) tab. To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Credentials
-ID            Name         Scopes             Last Used At
-476b4d8a4dbe  claude-code  ai_gateway:invoke  2026-12-09T19:16:46Z
+Token ID                                   Name         Principal Type  Scopes             Created At
+nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  claude-code  user            ai_gateway:invoke  2026-12-09T19:02:11Z
 ```
 
 ## Choose a model

@@ -9,7 +9,7 @@ summary: >-
 redirectFrom:
   - /docs/cli/profiles
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-12-15T22:23:31.139Z'
 ---
 
 A profile is a pointer to a credentials file, so one machine can hold logins for several Neon accounts and pick between them per command.
@@ -40,7 +40,7 @@ Credentials resolve from `--profile`, then `NEON_PROFILE`, then a profile named 
 Profiles live in `profiles.json` in the config directory, which is `~/.config/neon` by default (`XDG_CONFIG_HOME` moves it) and `--config-dir` overrides per command. That file maps each profile name to the credentials file that holds its token. The CLI manages it for you, so create and remove profiles with the commands below rather than editing it by hand.
 
 <Admonition type="note" title="Profiles carry credentials, not context">
-A profile sets which account you act as, not which organization or project. Commands that need one still resolve it from `--org-id`, the `.neon` context file, or a prompt:
+A profile sets which account you act as, not which organization or project. Commands that need one still resolve it from `--org-id` or the `.neon` context file. `neon projects list`, `neon projects create`, and `neon link` can also prompt for it. To pass it explicitly:
 
 ```bash
 neon projects list --profile work --org-id org-example-12345678
@@ -89,7 +89,7 @@ neon profile create work --api-key "$KEY"
 
 `create` ignores `NEON_API_KEY`, so exporting that variable doesn't supply the key here. Pass it explicitly with `--api-key`.
 
-By default the credential is saved to a `credentials.json` file. Pass `--keyring` to store it in your operating system's keyring instead. The choice is saved per profile. `neon profile list` shows `keyring` in the `Credentials` column for a keyring profile, and `-o json` includes a `storage` field.
+For a new named profile, the credential is saved to a `credentials.<name>.json` file in the config directory. The `DEFAULT` profile uses `credentials.json`, and recreating an existing profile keeps its current file. Pass `--keyring` to store it in your operating system's keyring instead. The choice is saved per profile. `neon profile list` shows `keyring` in the `Credentials` column for a keyring profile, and `-o json` includes a `storage` field.
 
 ## neon profile list (#list)
 
@@ -126,7 +126,7 @@ Pass `-o json` to also get two more fields: `file`, which reports whether the cr
 
 ## neon profile rotate-key (#rotate-key)
 
-Mints a fresh API key for a profile, at the same scope, and revokes the one it replaces. Anything using the old key stops working immediately.
+Mints a fresh API key for a profile, at the same scope, and revokes the one it replaces. Anything using the old key stops working immediately. If you supplied the old key with `--api-key` rather than letting the CLI mint it, the CLI can't identify it, so it stays live and the command warns you. Find it with [`neon api-keys list`](/docs/cli/api-keys#list) and revoke it with [`neon api-keys revoke`](/docs/cli/api-keys#revoke).
 
 <CliUsage command="profile rotate-key" />
 
@@ -146,13 +146,15 @@ The `rotate-key` error names the exact command to run for the profile's scope.
 
 ## neon profile remove (#remove)
 
-Revokes the profile's token, then removes the profile. Anything using that token stops working immediately.
+Revokes the profile's token, then removes the profile. Anything using that token stops working immediately. An API key you supplied with `--api-key` isn't revoked: the command warns that it stays live, and you revoke it with [`neon api-keys revoke`](/docs/cli/api-keys#revoke).
+
+A key you stored with `--api-key` isn't revoked, because the CLI only revokes keys it minted. The command warns that the key stays live. Revoke it with `neon api-keys revoke` or in the [Neon Console](https://console.neon.tech).
 
 Pass `--yes` to skip the confirmation prompt. In CI, a removal without `--yes` is refused rather than assumed.
 
 The credentials file is deleted only if the CLI created it. A profile pointing outside the config directory is left on disk, and the command says so, so the secret is still there.
 
-If the token can't be revoked, the profile is still removed locally, and the command tells you the token may remain valid. Revoke it yourself from the [Neon Console](https://console.neon.tech) if it was an API key.
+If the token can't be revoked, the profile is still removed locally, and the command tells you the token may remain valid. Revoke it yourself from the [Neon Console](https://console.neon.tech) if it was an API key. If the current API host already rejects the key, the command says the key was already invalid there and there's nothing to revoke on that host.
 
 Removing the last profile deletes `profiles.json` too, leaving the config directory as it was before you created any profiles.
 

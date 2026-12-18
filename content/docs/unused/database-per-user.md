@@ -2,7 +2,7 @@
 title: Neon for Database-per-user
 subtitle: How to configure Neon for multi-tenancy - plus a few design tips
 enableTableOfContents: true
-updatedOn: '2026-07-15T00:58:07.525Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 With its serverless and API-first nature, Neon is an excellent choice for building database-per-user applications (or apps where each user/customer has their own Postgres database). Neon is particularly well-suited for architectures that prioritize maximum database isolation, achieving the equivalent of instance-level isolation.
@@ -295,7 +295,7 @@ import { githubWorkflow } from '../templates/github-workflow.js';
 const octokit = new Octokit({ auth: process.env.PERSONAL_ACCESS_TOKEN });
 const neonApi = createApiClient({ apiKey: process.env.NEON_API_KEY });
 
-const repoOwner = 'neondatabase-labs';
+const repoOwner = 'neondatabase';
 const repoName = 'neon-database-per-tenant-drizzle';
 let secrets = [];
 
@@ -577,7 +577,7 @@ Create the following GitHub Secrets to hold various values that you likely won�
 
 ### Scheduled pg_dump/restore GitHub Action
 
-Before diving into the code, here’s a look at this example in the Neon console dashboard. There are three databases set up for three fictional customers, all running Postgres 16 and all are deployed to us-east-1. We will be backing up each database into its own folder within an S3 bucket, with different schedules and retention periods. All the code in this example lives [in this repository](https://github.com/neondatabase-labs/neon-multiple-db-s3-backups).
+Before diving into the code, here’s a look at this example in the Neon console dashboard. There are three databases set up for three fictional customers, all running Postgres 16 and all are deployed to us-east-1. We will be backing up each database into its own folder within an S3 bucket, with different schedules and retention periods. All the code in this example lives [in this repository](https://github.com/neondatabase/neon-multiple-db-s3-backups).
 
 ![S3 backup three databases](/docs/guides/multitenancy/s3_backup_three_databases.png)
 

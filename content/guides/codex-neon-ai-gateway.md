@@ -4,10 +4,10 @@ subtitle: Connect the Codex CLI to Neon AI Gateway's OpenAI Responses endpoint a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T11:46:13.000Z'
-updatedOn: '2026-12-10T18:06:49.154Z'
+updatedOn: '2026-12-18T13:49:01.760Z'
 ---
 
-The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) can log in with a ChatGPT plan or an OpenAI API key. [Neon AI Gateway](/docs/ai-gateway/overview) provides an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses) for each branch of your project, the API that Codex talks to, so you can use it as a model provider for Codex with a Neon credential instead. You pay for usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the providers' list prices, without any markup from Neon. The credential works with all GPT models in the gateway catalog. It's a Neon credential, so the Neon CLI can show its last used time, or rotate or revoke it.
+The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) can log in with a ChatGPT plan or an OpenAI API key. [Neon AI Gateway](/docs/ai-gateway/overview) provides an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses) for each branch of your project, the API that Codex talks to, so you can use it as a model provider for Codex with a Neon credential instead. You pay for usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the providers' list prices, without any markup from Neon. The credential works with all GPT models in the gateway catalog. It's a Neon credential, so you can rotate or revoke it with the Neon CLI.
 
 This guide shows how to set up a Neon credential for Codex. You'll store it in your keychain or a token file, provide Codex with metadata for the gateway's models, configure the provider, test streaming and tool calls, select models, and rotate and revoke the credential.
 
@@ -240,12 +240,11 @@ Create primes.mjs that prints the first 10 prime numbers, run it with node, and 
 
 Codex uses `apply_patch` to write the file and runs `node primes.mjs`. It responds with `2 3 5 7 11 13 17 19 23 29`, as shown in the [Session](#demo) tab. You can press `Ctrl+T` to see the tool calls. Each response streams in as the model generates it.
 
-To confirm on the Neon side, run `neon status` and check the credential's **Last Used At** column. It can take a few minutes to update:
+To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Credentials
-ID            Name   Scopes             Last Used At
-d293a1e9acba  codex  ai_gateway:invoke  2026-12-10T11:11:00Z
+Token ID                                   Name   Principal Type  Scopes             Created At
+nak_live_2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e  codex  user            ai_gateway:invoke  2026-12-10T10:58:27Z
 ```
 
 ## Choose a model

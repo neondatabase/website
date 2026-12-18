@@ -3,12 +3,12 @@ title: 'How do I rename a database in my Neon project?'
 subtitle: 'Connect to a different database on the same branch, then run ALTER DATABASE ... RENAME TO.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-09-23T21:00:25.204Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 isDraft: false
 redirectFrom: []
 previousLink:
-  title: 'What Postgres tools support creating a database for every preview deployment?'
-  slug: postgres-tools-preview-deployments
+  title: 'How do I protect production data from coding agents?'
+  slug: protect-production-data-from-coding-agents
 nextLink:
   title: 'How do I reset or change my database password in Neon?'
   slug: reset-database-password
