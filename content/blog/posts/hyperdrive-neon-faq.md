@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/hyperdrive-neon-faq/cover.jpg
-  alt: null
+  alt: 'Silver rocket on a blue and purple background with Cloudflare and Neon logos in circles beside it'
 isFeatured: false
 seo:
   title: 'Using Hyperdrive with Neon and Cloudflare Workers: FAQ - Neon'
@@ -34,12 +34,12 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/hyperdrive-neon-faq/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/hyperdrive-neon-faq/neon-hiperdrive-1-1024x576-8152acb4.jpg)
+![Silver rocket on a blue and purple background with Cloudflare and Neon logos, illustrating Hyperdrive with Neon](https://cdn.neonapi.io/public/images/pages/blog/hyperdrive-neon-faq/neon-hiperdrive-1-1024x576-8152acb4.jpg)
 
 We often recommend [Hyperdrive](https://developers.cloudflare.com/hyperdrive/) to Neon users building on Cloudflare Workers, particularly for global applications looking to reduce latency. But we frequently receive questions about this tool and how it works with Neon—so let’s cover the most common ones in this blog post.
 
 <Admonition type="info" title="About Neon">
-[Neon](https://neon.tech/home) is a serverless Postgres database that works great for building serverless apps on Cloudflare. Our [Free plan](https://console.neon.tech/signup) lets you get started without a credit card.
+[Neon](https://neon.com/) is a serverless Postgres database that works great for building serverless apps on Cloudflare. Our [Free plan](https://console.neon.tech/signup) lets you get started without a credit card.
 </Admonition>
 
 ## What is Hyperdrive?
@@ -82,7 +82,7 @@ Traditional connection poolers like PgBouncer reduce the overhead of establishin
 
 <figure>
 <a href="https://blog.cloudflare.com/hyperdrive-making-regional-databases-feel-distributed/">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/hyperdrive-neon-faq/screenshot-2024-12-26-at-92313percente2percent80percentafam-1024x586-33a398b3.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/hyperdrive-neon-faq/screenshot-2024-12-26-at-92313percente2percent80percentafam-1024x586-33a398b3.png" alt="Diagram: with Hyperdrive, the Worker sets up a connection nearby and reuses a warm connection; direct connections pay full setup up to 300 ms away" />
 </a>
 <figcaption>Source:  <a href="https://blog.cloudflare.com/hyperdrive-making-regional-databases-feel-distributed/">Cloudflare</a></figcaption>
 </figure>
@@ -104,7 +104,7 @@ Yes! **You should certainly consider combining Hyperdrive and Neon when building
 
 When testing the performance of a global SELECT query in our testing suite with and without Hyperdrive, we saw ~**9x faster queries** with Hyperdrive.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/hyperdrive-neon-faq/screenshot-2024-12-26-at-91141percente2percent80percentafam-1024x380-2c2f4eab.png)
+![Table of query latency by region with and without Hyperdrive, for example 41 vs 686 in sfo1 and 165 vs 1270 in arn1](https://cdn.neonapi.io/public/images/pages/blog/hyperdrive-neon-faq/screenshot-2024-12-26-at-91141percente2percent80percentafam-1024x380-2c2f4eab.png)
 
 To demonstrate how to integrate Neon with Cloudflare’s Hyperdrive in a Cloudflare Workers environment, we put together this repo example:
 

@@ -5,15 +5,15 @@ summary: >-
   recently. Coming soon: Realtime general availability, more regions for backend
   services, spend limits, SSO with identity providers, major version upgrades,
   larger computes, high availability, and customer-managed encryption keys.
-  Recently shipped: Postgres 19, the official Terraform provider, Managed Better
-  Auth GA, and project permissions for backend services.
+  Recently shipped: Durable Streams, sign in with ChatGPT, lower egress pricing,
+  Postgres 19, the official Terraform provider, and Managed Better Auth GA.
 enableTableOfContents: true
 redirectFrom:
   - /docs/cloud/roadmap
   - /docs/conceptual-guides/roadmap
   - /docs/reference/roadmap
   - /docs/community/public-preview
-updatedOn: '2026-11-28T11:46:33.410Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 ---
 
 This page has two lists: [what's coming](#whats-coming) and [what we've shipped recently](#what-weve-shipped-recently). Items in **What's coming** are planned or in progress. They're grouped by product area, not listed in priority order, and don't have committed dates, so plans can change. For release-by-release detail, see the [Changelog](/docs/changelog).
@@ -22,7 +22,7 @@ This page has two lists: [what's coming](#whats-coming) and [what we've shipped 
 
 ### Backend services
 
-- **Realtime general availability**: Realtime is in public beta and moving to general availability with usage-based billing. [Learn more](/docs/realtime/overview).
+- **Realtime general availability**: Realtime is in beta and moving to general availability with usage-based billing. [Learn more](/docs/realtime/overview).
 - **More regions for backend services**: Functions, Object Storage, AI Gateway, and Realtime are expanding beyond their current AWS regions, starting with US West (Oregon), Europe (London), Asia Pacific (Sydney), and South America (São Paulo). [Learn more](/docs/introduction/regions).
 - **Observability for backend services**: Logs and metrics for every backend service in one place in the Console.
 - **Backend services in the Vercel Marketplace**: Add Functions, Object Storage, AI Gateway, and Managed Better Auth to a Vercel project through the Neon integration, with billing through Vercel.
@@ -113,6 +113,12 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 
 ## What we've shipped recently
 
+- **Durable Streams on Neon**: The `@neon/durable-streams` library runs a Durable Streams server in your own Neon Function, so agent output streams survive a page refresh or dropped connection and can be replayed from another tab or device. [Learn more](/docs/compute/functions/durable-streams).
+- **Sign in with ChatGPT**: Sign up for Neon or log in with your ChatGPT account, alongside Google, GitHub, and Microsoft.
+- **Lower egress pricing**: Egress on every paid plan now costs $0.09/GB, down from $0.10/GB, for usage above the 500 GB included per project each month. [Read the blog post](/blog/were-lowering-egress-prices).
+- **New Tables editor in the Console**: The **Tables** page puts rows, table structure, and filters in one place, and loads table data about 3x faster. [Learn more](/docs/guides/tables).
+- **Object Storage in Vercel deployments**: The Vercel-Managed Integration now sets Object Storage variables on each deployment, and preview deployments get their own branch's credentials. [Learn more](/docs/guides/vercel-managed-integration#environment-variables-set-by-the-integration).
+- **Gemini 4 Neon and Gemini 4 Hydrogen on the AI Gateway**: Two new Google models with 1M-token context windows joined the catalog. Gemini 4 Neon accepts text, image, video, audio, and file input. [Learn more](/docs/ai-gateway/overview#available-models).
 - **Logs for Managed Better Auth (beta)**: Export your branch's sign-up and sign-in events, failed attempts included, to your branch logs, then view them on the **Monitoring** page or query them with `neon logs query --source neon_auth`. [Learn more](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
 - **Call any Neon API route from the Neon MCP Server**: Your agent can find and run any [Neon API](/docs/reference/api) route with the `search_api` and `call_api` tools, including routes the built-in tools don't cover. [Learn more](/docs/ai/neon-mcp-server).
 - **Postgres 19 support**: Postgres 19 is now available on Neon. Select it when you create a project. Postgres 18 remains the default. [Learn more](/docs/postgresql/postgres-version-support).
@@ -140,7 +146,7 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 - **OAuth provider for Managed Better Auth (beta)**: Managed Better Auth can act as an OAuth 2.1 authorization server, so your users can sign in to your MCP server, API, or other apps with their existing accounts. [Learn more](/docs/auth/guides/plugins/oauth-provider).
 - **Scaffold functions and search the docs from the Neon CLI**: `neon functions new` scaffolds a Neon Function from a template, and `neon docs search` searches neon.com from your terminal. [Learn more](/docs/cli/functions#new).
 - **Support center in the Console**: Ask the AI assistant, open a support ticket, or reach the community from one place under **Help** > **Get help** in your organization menu. [Learn more](/docs/introduction/support#open-the-support-center).
-- **Neon Realtime (public beta)**: Turn any SQL query into a live query that stays up to date as your data changes, running directly from Lakebase Postgres with support for scale to zero and branching. [Learn more](/docs/realtime/overview).
+- **Neon Realtime (beta)**: Turn any SQL query into a live query that stays up to date as your data changes, running directly from Lakebase Postgres with support for scale to zero and branching. [Learn more](/docs/realtime/overview).
 - **Sync Stripe data to Neon in real time**: Stripe Data Pipeline can now stream your Stripe data into a Neon database and keep it in sync, so you can join payments and subscriptions with your app data without webhook handlers. [Read the blog post](/blog/stripe-data-pipeline-realtime-sync-to-postgres).
 - **CJK full-text search in Lakebase Search**: The `lakebase_tokenizer` extension now splits Chinese, Japanese, and Korean text into search terms, so you can run keyword and BM25 search over CJK content. [Learn more](/docs/extensions/lakebase-tokenizer#cjk-text).
 - **New AI Gateway models**: Eleven new models from Anthropic, OpenAI, Google, xAI, and open-weight providers joined the AI Gateway catalog, including `claude-sonnet-5-5` and `gpt-6-sol`. [Learn more](/docs/ai-gateway/overview#available-models).

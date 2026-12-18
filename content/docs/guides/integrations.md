@@ -19,7 +19,7 @@ redirectFrom:
   - /docs/integrations/draxlr
   - /docs/guides/logical-replication-decodable
   - /docs/guides/logical-replication-stacksync
-updatedOn: '2026-12-03T10:02:02.226Z'
+updatedOn: '2026-12-04T09:46:54.558Z'
 ---
 
 ## Authentication
@@ -83,6 +83,8 @@ updatedOn: '2026-12-03T10:02:02.226Z'
 ## Email
 
 <TechCards>
+
+<a href="/docs/guides/resend" title="Resend" description="Send Managed Better Auth and app emails, store email events, and receive email with Resend" icon="resend"></a>
 
 <a href="/docs/guides/loops" title="Loops" description="Send Managed Better Auth emails and sync users with Loops" icon="loops"></a>
 

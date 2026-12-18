@@ -11,7 +11,7 @@ summary: >-
   require manual intervention on the subscriber.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-29T22:57:09.240Z'
+updatedOn: '2026-12-05T08:23:04.819Z'
 ---
 
 This topic provides commands for managing publications, subscriptions, and replication slots.
@@ -159,6 +159,16 @@ This command drops an existing subscription:
 ```sql
 DROP SUBSCRIPTION my_subscription;
 ```
+
+### Logical replication workers
+
+On a Neon subscriber, logical replication workers apply changes for each enabled subscription and copy tables during a subscription's initial sync. `max_logical_replication_workers` caps them and defaults to 4. When every worker is busy, a new or re-enabled subscription doesn't start, and Postgres logs a warning like this one:
+
+```txt
+WARNING:  out of logical replication worker slots
+```
+
+You can't change `max_logical_replication_workers` yourself. `ALTER SYSTEM` is denied, `SET` fails because the setting only changes on restart, and the endpoint `pg_settings` in the Neon API rejects it. To run more subscriptions on one compute, ask [Neon Support](/docs/introduction/support) to raise the limit, and include the project IDs and the number of workers you need.
 
 ## Replication slots
 

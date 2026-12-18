@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/is-your-aws-rds-bill-bloated/cover.jpg
-  alt: null
+  alt: 'Tall stack of coins with the AWS logo next to a shorter stack with the Neon logo'
 isFeatured: false
 seo:
   title: Is your AWS RDS bill bloated? - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/is-your-aws-rds-bill-bloated/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/is-your-aws-rds-bill-bloated/neon-aws-bill-2-1024x576-2234b16c.jpg)
+![A tall coin stack marked AWS beside a short coin stack marked Neon, comparing database costs](https://cdn.neonapi.io/public/images/pages/blog/is-your-aws-rds-bill-bloated/neon-aws-bill-2-1024x576-2234b16c.jpg)
 
 <blockquote>
 <p>“We definitely were wasting money in unused compute. We could have used burstable instances, we could have shut down servers at night—but the pressures of the daily tasks never gave us the time to get to it” (Director of Sofware Engineering)</p>
@@ -116,13 +116,9 @@ Considering the effect of both production and non-prod, in this example use case
 
 I’m sure you agree with us—**this is such an inefficient way to do cloud**. Managed databases are supposed to help us consume resources more efficiently rather than waste most of our budget on machines that are _computing nothing_.
 
-[Neon](https://neon.tech/home) is a managed Postgres provider that offers solutions for this problem. We’ve built a serverless platform for Postgres that allows you to pay only for the compute you’re using:
+[Neon](https://neon.com/) is a managed Postgres provider that offers solutions for this problem. We’ve built a serverless platform for Postgres that allows you to pay only for the compute you’re using:
 
 - [Neon’s autoscaling](https://neon.com/docs/introduction/autoscaling) eliminates the need to overprovision your production database. Your production database dynamically autoscales according to load between minimum and maximum limits defined by you—you get full capacity when traffic peaks and save money when things are slower.
-- To lower the costs of your non-prod databases, Neon comes with [scale-to-zero functionality](https://neon.com/docs/introduction/auto-suspend). When your non-prod databases are not being accessed, they are automatically paused by the platform—you only pay for compute when you’re using them, period.
+- To lower the costs of your non-prod databases, Neon comes with [scale-to-zero functionality](https://neon.com/docs/introduction/scale-to-zero). When your non-prod databases are not being accessed, they are automatically paused by the platform—you only pay for compute when you’re using them, period.
 
-Neon has [a Free plan](https://neon.tech/pricing) with more than enough resources to get started and get a feel for the experience. Create an account in seconds [here](https://console.neon.tech/signup).
-
-<Admonition type="tip" title="Neon vs RDS: FAQ">
-If you're interested in a detailed comparison of Neon vs RDS, check out [neon.tech/rds](https://neon.tech/rds).
-</Admonition>
+Neon has [a Free plan](https://neon.com/pricing) with more than enough resources to get started and get a feel for the experience. Create an account in seconds [here](https://console.neon.tech/signup).

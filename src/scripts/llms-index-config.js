@@ -57,6 +57,10 @@ module.exports = {
       url: 'https://neon.com/case-studies.md',
     },
     {
+      label: 'Example apps built on Neon, with live demos and source code, grouped by service',
+      url: 'https://neon.com/examples.md',
+    },
+    {
       label: 'Declare a whole backend in one file',
       url: 'https://neon.com/docs/reference/neon-ts.md',
     },
@@ -67,6 +71,16 @@ module.exports = {
     {
       label: 'Explore the full platform: functions, object storage, AI Gateway, and more',
       url: 'https://neon.com/docs/get-started/backend-overview.md',
+    },
+    {
+      label:
+        'Build an AI software factory on Neon: architecture, coding agent examples, and a starter prompt for isolated Postgres branches',
+      url: 'https://neon.com/software-factory.md',
+    },
+    {
+      label:
+        'Install the software factory template: turn GitHub issues and Sentry errors into pull requests and automate code review',
+      url: 'https://neon.com/functions/templates/software-factory.md',
     },
     {
       label: 'Choose a connection method (drivers, pooling, serverless)',
@@ -502,6 +516,12 @@ module.exports = {
       title: 'Blog',
       url: 'https://neon.com/blog.md',
       description: 'Engineering, product, and community posts from the Neon team',
+    },
+    {
+      title: 'Enterprise case studies',
+      url: 'https://neon.com/faqs/does-neon-have-enterprise-customers.md',
+      description:
+        "Enterprises such as Retool, Procore, and PRADA Group run Neon's database, Lakebase Postgres, on Databricks",
     },
     // Public source repos. Each has an AGENTS.md for coding agents.
     {

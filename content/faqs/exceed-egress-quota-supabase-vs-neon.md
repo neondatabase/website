@@ -9,10 +9,10 @@ previousLink:
 nextLink:
   title: 'How do I export or download my Neon database as a SQL file?'
   slug: export-database-sql-file
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-09T17:11:36.340Z'
 ---
 
-On Supabase, egress is one quota for the whole organization: 5 GB uncached and 5 GB cached on Free, and 250 GB of each on Pro ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). On Neon, egress is counted per project: 5 GB on Free and 500 GB on Launch and Scale, then $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). That changes both how quickly you hit the limit and what happens when you do.
+On Supabase, egress is one quota for the whole organization: 5 GB uncached and 5 GB cached on Free, and 250 GB of each on Pro ([Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)). On Neon, egress is counted per project: 5 GB on Free and 500 GB on Launch and Scale, then $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). In October 2026, over 95% of Neon customers stayed within the included 500 GB in every project ([We're lowering egress prices](/blog/were-lowering-egress-prices)). That changes both how quickly you hit the limit and what happens when you do.
 
 ## On Supabase
 
@@ -41,6 +41,8 @@ A few details matter if you're in this situation:
 | **When Free runs out** | That project's compute is suspended until the next period | Grace period, then restrictions that generally apply to every project in the org |
 | **Paid quota**         | 500 GB per project, then $0.09/GB                         | 250 GB uncached and 250 GB cached per organization, then $0.09/GB and $0.03/GB   |
 | **When paid runs out** | Keeps running and bills overage                           | Restricted if the spend cap is on (the default); bills overage if it's off       |
+
+For how egress affects file storage on each, read [Neon Object Storage vs Supabase Storage](/guides/neon-object-storage-vs-supabase-storage).
 
 ## If you're restricted on Supabase today
 

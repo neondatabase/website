@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/build-with-confidence-with-schema-diff-protected-branches/cover.png
-  alt: null
+  alt: 'Metallic hard hat with the Neon logo over a pink and purple swirl on a dark background'
 isFeatured: false
 seo:
-  title: Build with confidence with Schema Diff & Protected Branches - Neon
-  description: Easily identify schema changes and safeguard sensitive data
+  title: Build with confidence with Schema Diff & Protected Branches
+  description: 'Neon schema diff compares a branch''s schema with a past state using ephemeral branches. Protected branches on the Scale plan restrict access with IP Allow.'
   keywords: []
   noindex: false
   ogTitle: Build with confidence with Schema Diff & Protected Branches - Neon
@@ -117,7 +117,7 @@ We can observe that lines 60 and 61 were modified as a result of the schema chan
 
 ## Protected branches
 
-Protected branches prevent unauthorized applications, users, and roles from accessing personally identifiable information (PII) or other sensitive data within your branch. This feature is available for users who are on [the Scale plan](https://neon.tech/pricing)
+Protected branches prevent unauthorized applications, users, and roles from accessing personally identifiable information (PII) or other sensitive data within your branch. This feature is available for users who are on [the Scale plan](https://neon.com/pricing)
 
 The first feature that’s available in this release is “IP Allow”, which restricts database access exclusively to trusted IP addresses. We plan on introducing more rules in the future.
 

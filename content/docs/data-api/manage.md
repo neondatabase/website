@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-11-24T22:51:03.746Z'
+updatedOn: '2026-12-10T21:25:23.000Z'
 ---
 
 <InfoBlock>
@@ -61,14 +61,14 @@ curl -X POST 'https://console.neon.tech/api/v2/projects/{project_id}/jwks' \
 
 You can also include an optional `jwt_audience` field if your provider requires it.
 
-To remove a provider, first list the configured JWKS URLs to find the `jwks_id`:
+To remove a provider, first list the configured JWKS URLs and copy the `id` of the one to remove:
 
 ```bash
 curl -X GET 'https://console.neon.tech/api/v2/projects/{project_id}/jwks' \
   -H "Authorization: Bearer $NEON_API_KEY"
 ```
 
-Then delete it:
+Then pass that `id` as `{jwks_id}` to delete it:
 
 ```bash
 curl -X DELETE 'https://console.neon.tech/api/v2/projects/{project_id}/jwks/{jwks_id}' \
@@ -86,7 +86,7 @@ Removing an authentication provider invalidates all tokens issued by that provid
 </Admonition>
 
 <Admonition type="tip" title="Auth API reference">
-If you're using Managed Better Auth, there's an interactive API reference for authentication endpoints at your Auth URL with `/reference` appended (for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`). See [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth) for details.
+If you're using Managed Better Auth, there's an interactive API reference for authentication endpoints at your Auth URL with `/reference` appended (for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`). See [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth) for details.
 </Admonition>
 
 ## Advanced settings
@@ -113,7 +113,9 @@ Adds extra PostgreSQL schemas to the search path used for every Data API request
 
 **Default:** `anonymous`
 
-Specifies the database role used for **unauthenticated requests** (requests sent without an Authorization header). To allow public access to specific data, configure this role in your database using SQL `GRANT` statements.
+Specifies the database role used for requests whose JWT has no `role` claim. Requests without an `Authorization` header are rejected with `401`. To allow public access to specific data, configure this role in your database using SQL `GRANT` statements.
+
+Neon Auth [anonymous tokens](/docs/data-api/access-control#2-the-anonymous-role) include `"role": "anonymous"`, so requests that use them run as the `anonymous` role. This setting doesn't apply to them.
 
 ### Maximum rows per request
 
@@ -123,9 +125,11 @@ Enforces a hard limit on the number of rows returned in a single API response. T
 
 ### JWT role claim key
 
-**Default:** `.role`
+**Default:** `$.role`
 
-Specifies the path within the JWT token that contains the database role name. The Data API uses this role to execute queries on behalf of the authenticated user. For example, `.role` extracts the value of the top-level `role` claim from the token. Corresponds to the `jwt_role_claim_key` field in the API settings object. This field is required when updating settings via the API.
+Specifies the path within the JWT token that contains the database role name. The Data API uses this role to execute queries on behalf of the authenticated user. For example, `$.role` extracts the value of the top-level `role` claim from the token. Corresponds to the `jwt_role_claim_key` field in the API settings object. This field is required when updating settings via the API.
+
+The path uses the same JSON Path subset as PostgREST's `jwt-role-claim-key`: it starts with `$`, followed by one or more `.name`, `["key"]`, or `[n]` segments, for example `$.app_metadata.role`, `$.realm_access.roles[0]`, or `$["https://example.com/role"]`. Values that don't start with `$` are rejected, except the legacy `.role`, which is stored as `$.role`. The first match must be a string; if the path doesn't resolve to a string, the request runs as the [anonymous role](#anonymous-role).
 
 ### JWT cache max lifetime
 
@@ -141,6 +145,10 @@ Controls which web domains are permitted to fetch data from your API via the bro
 
 - **Empty:** Allows `*` (any domain). Useful for development.
 - **Production:** List your specific domains (for example, `https://myapp.com`) to prevent unauthorized websites from querying your API.
+
+<Admonition type="warning" title="API updates can reset this setting">
+If you [update settings with the Neon API](#update-configuration), include `server_cors_allowed_origins` in every request. Its value is a string, for example `"https://example.com"`. The `settings` object replaces all settings, so a request without it resets CORS to allow all origins. This applies to scripts and tools that call the API for you. The [Neon CLI](#update-configuration-2) merges settings by default and only resets omitted settings when you pass `--replace`.
+</Admonition>
 
 ### OpenAPI specification
 
@@ -233,7 +241,7 @@ Response (200 OK):
     "db_schemas": [
       "public"
     ],
-    "jwt_role_claim_key": ".role"
+    "jwt_role_claim_key": "$.role"
   },
   "available_schemas": [
     "auth",
@@ -263,7 +271,7 @@ curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{
 
 An empty body refreshes the schema cache without changing settings. To update settings, include a `settings` object in the request body. First retrieve the current settings with a [GET request](#get-data-api-details), then send all fields with your changes:
 
-`-d '{"settings": {"db_max_rows": 100, "db_schemas": ["public"], "jwt_role_claim_key": ".role", "db_anon_role": "anonymous", "db_aggregates_enabled": true}}'`
+`-d '{"settings": {"db_max_rows": 100, "db_schemas": ["public"], "jwt_role_claim_key": "$.role", "db_anon_role": "anonymous", "db_aggregates_enabled": true}}'`
 
 <Admonition type="important">
 The `settings` object replaces the existing settings entirely. It is not merged. Any field you omit is reset to its default. The `jwt_role_claim_key` field is required.

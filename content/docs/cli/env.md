@@ -4,12 +4,13 @@ subtitle: "Manage a branch's Neon environment variables locally"
 summary: >-
   The Neon CLI `neon env pull` command writes a branch's Neon environment
   variables to a local .env file. By default it targets an existing .env file,
-  otherwise .env.local, and only Neon-managed variables are rewritten; other
-  lines in the file are preserved. Use --file to target a specific file,
+  else an existing .env.local, and creates .env in a Nuxt app or .env.local
+  otherwise. Only Neon-managed variables are rewritten; other lines in the file
+  are preserved. Use --file to target a specific file,
   --branch to pull from a specific branch, and --service to pull only selected
   services.
 enableTableOfContents: true
-updatedOn: '2026-11-27T01:32:36.472Z'
+updatedOn: '2026-12-03T22:50:52.171Z'
 ---
 
 The `env` command manages a branch's Neon environment variables locally. [`neon link`](/docs/cli/link) and [`neon checkout`](/docs/cli/checkout) pull env variables automatically by default.
@@ -38,7 +39,7 @@ Unset function env vars don't block a pull. If a declared function reads a `proc
 
 <CliOptions command="env pull" />
 
-Write the linked branch's Neon variables into `.env.local` (or `.env` if present):
+Write the linked branch's Neon variables into the project's `.env` or `.env.local`:
 
 ```bash
 neon env pull

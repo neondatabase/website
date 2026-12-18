@@ -19,7 +19,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-true-cost-of-slow-postgres-restores/cover.jpg
-  alt: null
+  alt: 'Road sign with a snail, a Postgres elephant badge and a dollar sign sticker, on an orange background'
 isFeatured: false
 seo:
   title: The True Cost of Slow Postgres Restores - Neon
@@ -36,9 +36,9 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-true-cost-of-slow-postgres-restores/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-true-cost-of-slow-postgres-restores/neon-slow-675-1024x576-7e9a1a2c.jpg)
+![Road sign with a snail, a Postgres elephant badge and a dollar sign sticker, on an orange background](https://cdn.neonapi.io/public/images/pages/blog/the-true-cost-of-slow-postgres-restores/neon-slow-675-1024x576-7e9a1a2c.jpg)
 
-When a Postgres failure happens, the time it takes to recover can mean the difference between a relatively minor hiccup and a major business crisis. We regularly hear anecdotes from our customers on this topic, but we also wanted to gather some data—so [we surveyed 50 developers managing 1TB+ Postgres databases in production](https://neon.tech/restores-survey) to **find out how long their recovery processes take, what the biggest challenges are, and how downtime affects their business.**
+When a Postgres failure happens, the time it takes to recover can mean the difference between a relatively minor hiccup and a major business crisis. We regularly hear anecdotes from our customers on this topic, but we also wanted to gather some data—so [we surveyed 50 developers managing 1TB+ Postgres databases in production](https://neon.com/restores-survey) to **find out how long their recovery processes take, what the biggest challenges are, and how downtime affects their business.**
 
 <video autoPlay muted loop width="3014" height="1424">
 <source src="https://cdn.neonapi.io/public/videos/pages/blog/the-true-cost-of-slow-postgres-restores/report-recovery-0e22b22a.mov" />
@@ -54,7 +54,7 @@ What we learned:
 - **68% of teams had faster point-in-time recovery solutions, [like Neon’s,](https://neon.com/blog/recover-large-postgres-databases#neons-instant-point-in-time-recovery) on their wishlist.**
 
 <Admonition type="important" title="read the report">
-See the highlights of the survey (recovery horror stories included) [in this report](https://neon.tech/restores-survey). You can also download the raw results.
+See the highlights of the survey (recovery horror stories included) [in this report](https://neon.com/restores-survey). You can also download the raw results.
 </Admonition>
 
 ## Stories From Developers: The Impact of Slow Database Restores
@@ -97,7 +97,7 @@ This is another side of the “revenue loss” coin. **For B2B SaaS businesses, 
 
 ## Experience a Faster Recovery Path With Neon’s Instant Restores
 
-If slow Postgres restores are this harmful to companies and teams, what’s the solution? **Instant restores**—and [this is what you get with Neon](https://neon.com/docs/introduction/branch-restore). We take a fundamentally different approach to Postgres recovery [vs traditional managed Postgres like RDS](https://neon.com/blog/recover-large-postgres-databases#neons-instant-point-in-time-recovery):
+If slow Postgres restores are this harmful to companies and teams, what’s the solution? **Instant restores**—and [this is what you get with Neon](https://neon.com/docs/postgres/backup-restore/branch-restore). We take a fundamentally different approach to Postgres recovery [vs traditional managed Postgres like RDS](https://neon.com/blog/recover-large-postgres-databases#neons-instant-point-in-time-recovery):
 
 - **Neon offers instant PITR based on branching** – You can instantly create a branch snapshot from any past state and instantly revert to it. No need to replay WAL or wait for a full database restore.
 - **Instant even at 100 TB scale** – Whether your database is 10GB or 100TB, [Neon’s restore time stays the same](https://neon.com/blog/outage-simulator): seconds, not hours.
@@ -107,6 +107,6 @@ If you’re ready to see it in action, try it. [It takes 1 minute to sign up to 
 
 ---
 
-_Neon’s Free Plan is enough to give you a taste of the platform, but [if you’d like credits to test out a PoC, tell us.](https://neon.tech/contact-sales)_ _Our team of Postgres experts will be happy to assist you during your evaluation._
+_Neon’s Free Plan is enough to give you a taste of the platform, but [if you’d like credits to test out a PoC, tell us.](https://neon.com/contact-sales)_ _Our team of Postgres experts will be happy to assist you during your evaluation._
 
 _18k+ databases per day are being created per day in Neon, with thousands of new costumers joining. Find out why._
