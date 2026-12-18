@@ -4,7 +4,7 @@ subtitle: Copy Stripe, QuickBooks, Xero, or Paddle billing data into Neon tables
 author: ilshaad
 enableTableOfContents: true
 createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-03T10:02:02.226Z'
+updatedOn: '2026-12-18T10:33:51.691Z'
 ---
 
 [Codeless Sync](https://codelesssync.com) copies data from Stripe, QuickBooks, Xero, and Paddle into tables in your own Postgres database, and can keep those tables up to date on a schedule. With the data in Neon, you can join it with your app's tables and query it with any Postgres client.
