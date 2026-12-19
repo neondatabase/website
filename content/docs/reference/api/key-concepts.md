@@ -5,7 +5,7 @@ summary: >-
   Understand asynchronous operations, rate limits, pagination, and important
   constraints before building automation with the Neon API.
 enableTableOfContents: true
-updatedOn: '2026-09-04T22:12:54.000Z'
+updatedOn: '2026-12-16T15:09:41.954Z'
 ---
 
 Review these API behavior notes before you build scripts, CI/CD workflows, or control-plane integrations on top of Neon.
@@ -58,6 +58,8 @@ curl 'https://console.neon.tech/api/v2/projects?limit=10' \
 curl 'https://console.neon.tech/api/v2/projects?limit=10&cursor=...' \
   -H "Authorization: Bearer $NEON_API_KEY"
 ```
+
+For `GET /projects`, every response includes `pagination.cursor`, even after the last page, so a cursor in the response doesn't mean there are more projects. Once you've read every project, the next request returns an empty `projects` array and the same cursor you sent. Stop paging when `projects` is empty or has fewer items than `limit`.
 
 ## API constraints and limits
 
