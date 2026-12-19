@@ -312,11 +312,30 @@ const defaultConfig = {
         destination: '/about-us',
         permanent: true,
       },
-      ...['/plans', '/pricing/plans', '/pro', '/upgrade', '/premium'].map((source) => ({
-        source,
-        destination: '/pricing',
+      ...['/plans', '/pricing/plans', '/pro', '/upgrade', '/premium', '/docs/pricing'].map(
+        (source) => ({
+          source,
+          destination: '/pricing',
+          permanent: true,
+        })
+      ),
+      // Docs URLs that agents guess and that 404 (Vercel request logs). Redirects that
+      // land on a heading or outside /docs live here; the rest are redirectFrom entries.
+      {
+        source: '/docs/storage/limits',
+        destination: '/docs/storage/overview#limits',
         permanent: true,
-      })),
+      },
+      {
+        source: '/docs/introduction/change-plan',
+        destination: '/docs/introduction/manage-billing#change-your-plan',
+        permanent: true,
+      },
+      {
+        source: '/docs/introduction/what-is-neon',
+        destination: '/docs',
+        permanent: true,
+      },
       ...['/developer', '/developers'].map((source) => ({
         source,
         destination: '/docs',
