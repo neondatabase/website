@@ -197,7 +197,7 @@ const CoverCardItem = ({ type, title, description, url, date, image }) => (
       <div className="flex flex-col">
         <PostMeta className="mb-4 md:mb-3" type={type} date={date} typeClassName="text-green-45" />
         <h3 className="text-[28px] leading-snug font-normal tracking-tighter text-white transition-colors duration-200 group-hover:text-gray-new-80 xl:text-2xl md:text-[20px] sm:text-lg">
-          <Link className={cardLinkClassName} to={url}>
+          <Link className={cardLinkClassName} to={url} isExternal={!url.startsWith('/')}>
             {title}
           </Link>
         </h3>
