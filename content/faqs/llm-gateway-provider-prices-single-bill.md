@@ -2,7 +2,7 @@
 title: "Is there an LLM gateway that charges provider prices and puts all model usage on one bill?"
 subtitle: "Neon AI Gateway charges each model provider's published per-token rate with no markup, and usage for every model draws down one prepaid credit balance on your Neon account, next to your Postgres, Object Storage, and Functions usage."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-19T00:40:02.739Z'
 isDraft: false
 previousLink:
   title: 'How do I build a live dashboard on Postgres without polling the database?'
@@ -23,7 +23,7 @@ Calling labs directly means an account, a key, a payment method, and an invoice 
 - **Provider rates**: each request is billed on its token usage at the provider's published rate. Embedding and decision models are billed on input tokens only ([embeddings](/docs/ai-gateway/embeddings#models), [decisions](/docs/ai-gateway/decisions#models)).
 - **Prepaid credits**: 1 credit equals $1 USD. The minimum purchase is $5, and credits are valid for 12 months from purchase ([prepaid credits](/docs/ai-gateway/prepaid-credits#how-credits-and-pricing-work)).
 - **Same rates on every plan**: AI Gateway is available on every Neon plan, including Free, with no difference in pricing or model access. On the Free plan, you add a payment card and buy credits, and your organization stays on Free ([pricing](/docs/ai-gateway/models#pricing)).
-- **Per-model rates**: the catalog at [`neon.com/models.json`](https://neon.com/models.json) is the machine-readable source of truth. Each entry lists rates per million tokens: input rates for every model, output rates for chat models, and cache and long-context rates where they apply.
+- **Per-model rates**: the catalog at [`neon.com/models.json`](https://neon.com/models.json) is the machine-readable source of truth. Each priced entry lists rates per million tokens: an input rate, an output rate for chat models, and cache and long-context rates where they apply. A model whose price isn't published yet has no `cost`.
 
 ## Managing the balance
 
