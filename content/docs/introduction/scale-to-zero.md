@@ -12,7 +12,8 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/auto-suspend
   - /docs/introduction/autosuspend
-updatedOn: '2026-11-04T20:10:08.844Z'
+  - /docs/guides/scale-to-zero
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 Neon's _Scale to Zero_ feature suspends the Neon compute that runs your Postgres database after a period of inactivity, which minimizes costs for databases that aren’t always active, such as development or test environment databases, and even production databases that aren't used 24/7.
