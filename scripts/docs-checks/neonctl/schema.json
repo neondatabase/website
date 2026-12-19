@@ -2153,10 +2153,9 @@
               "describe": "Bundle --src with esbuild. Use --no-bundle to zip a prebuilt directory (root must contain index.mjs or index.js) or a file of that name.",
               "default": true
             },
-            "config": {
+            "config-var": {
               "type": "array",
-              "describe": "Config variable as KEY=VALUE (repeatable). The value is readable through the API. To turn a secret into config, remove it with --env NAME= first, then set it with --config in a later deploy. Passing a config name to --env moves it to secrets",
-              "hidden": true
+              "describe": "Config variable as KEY=VALUE (repeatable); KEY= deletes it. The value is readable through the API. To turn a secret into config, remove it with --env NAME= first, then set it with --config-var in a later deploy. Passing a config name to --env moves it to secrets"
             },
             "entry": {
               "type": "string",

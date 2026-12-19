@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-16T10:37:12.258Z'
+updatedOn: '2026-12-18T09:02:32.652Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -162,7 +162,8 @@ env: {
   SENTRY_DSN: { value: process.env.SENTRY_DSN, required: "default-branch" },
   ADMIN_TOKEN: { value: process.env.ADMIN_TOKEN, required: false, onUndefined: "skip" },
   SAMPLE_RATE: { value: process.env.SAMPLE_RATE ?? "1", required: true },
-  LOG_LEVEL: "info",
+  LOG_LEVEL: { value: process.env.LOG_LEVEL ?? "info", required: true, type: "config" },
+  REGION: "us",
 }
 ```
 
@@ -177,6 +178,8 @@ A declaration's value is checked only when `neon deploy`, [`neon dev`](/docs/cli
 `"default-branch"` means the branch Neon marks as the project's default. It doesn't look at branch names or protection. For a fallback, put it in `value`, as `SAMPLE_RATE` does above.
 
 `onUndefined` sets what "left out" means for `required: false` or `"default-branch"`. The default, `"unset"`, removes the variable from the deployed function (or from the function's environment in `neon dev`), so the deployment matches `neon.ts`. That also removes a value a new branch inherited from its parent. `"skip"` leaves the deployed value as it is. Use it for a value you set outside `neon.ts`, for example with `neon functions deploy <slug> --env KEY=VALUE`. Keys `neon.ts` doesn't declare are left as they are.
+
+`type` sets whether the deployed variable can be read back. `"secret"`, the default and the type of every literal string, is write-only: the Neon API returns only its name. `"config"` is readable: the API returns its value, and `neon functions get <slug> --list-env-variables` prints it. Use `"config"` only for values that aren't sensitive. `type` needs Neon CLI 9.19.0 or later and `@neon/config` 1.16.0 or later. A deployed secret can't become config in one deploy; see [Secrets and config variables](/docs/compute/functions/environment-variables#secrets-and-config-variables).
 
 A literal `process.env.X!` still works, but it's validated wherever `neon.ts` is evaluated, including app code and each deployed function that calls `parseEnv(config, ...)`. Each of those then needs every function's secrets. A declaration with `required: true` avoids that.
 
