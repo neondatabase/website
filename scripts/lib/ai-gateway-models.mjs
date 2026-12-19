@@ -47,10 +47,13 @@ function rates(pricing) {
 // billed on input only. The gateway lists it with `completion: "0"`.
 const isDecision = (item) => item.dialects?.includes('systemone') === true;
 
-function toCost(item, committedCost = {}) {
+// The gateway lists a model it has not priced yet with every rate "0". Such an entry gets no
+// `cost`, so the rest of the refresh still lands and the model doesn't publish as free.
+function costField(item, committedCost = {}) {
   const cost = rates(item.pricing);
   if (item.pricing.image_output != null) cost.output_image = perMillion(item.pricing.image_output);
   if (item.model_type === 'embedding' || isDecision(item)) delete cost.output;
+  if (Object.values(cost).every((value) => value === 0)) return {};
   if (committedCost.input_audio != null) cost.input_audio = committedCost.input_audio;
   const overrides = item.pricing.overrides ?? [];
   if (overrides.length) {
@@ -60,7 +63,7 @@ function toCost(item, committedCost = {}) {
     }));
     cost.context_over_200k = rates(overrides[0]);
   }
-  return cost;
+  return { cost };
 }
 
 // models.dev terms: the lab made the model, the provider serves it. Databricks
@@ -90,7 +93,7 @@ export function toCatalogEntry(item, committedEntry = {}) {
       open_weights: f.open_weights,
       release_date: item.release_date,
       last_updated: lastUpdated,
-      cost: toCost(item, committedEntry.cost),
+      ...costField(item, committedEntry.cost),
     };
   }
 
@@ -102,7 +105,7 @@ export function toCatalogEntry(item, committedEntry = {}) {
       release_date: item.release_date,
       last_updated: lastUpdated,
       ...(item.context_length && { limit: { context: item.context_length } }),
-      cost: toCost(item, committedEntry.cost),
+      ...costField(item, committedEntry.cost),
     };
   }
 
@@ -125,8 +128,7 @@ export function toCatalogEntry(item, committedEntry = {}) {
     entry.limit.input = item.max_input_tokens;
   }
   entry.limit.output = item.max_tokens;
-  entry.cost = toCost(item, committedEntry.cost);
-  return entry;
+  return { ...entry, ...costField(item, committedEntry.cost) };
 }
 
 // Committed ids keep their position; ids new to the listing are appended in

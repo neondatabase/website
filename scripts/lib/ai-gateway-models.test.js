@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildCatalog, fetchAiGatewayModels, toCatalogEntry } from './ai-gateway-models.mjs';
+import { validateCatalog } from './models-catalog.mjs';
 
 // Trimmed from a real /v1/models listing item.
 const GPT = {
@@ -169,6 +170,13 @@ describe('toCatalogEntry', () => {
     };
     expect(toCatalogEntry(item).cost).toEqual({ input: 2, output: 12, output_image: 120 });
   });
+
+  it('omits cost for a model the gateway lists unpriced, even with a committed audio rate', () => {
+    const unpriced = { ...GPT, pricing: { prompt: '0', completion: '0', input_cache_read: '0' } };
+    expect(
+      toCatalogEntry(unpriced, { cost: { input: 1, output: 2, input_audio: 1 } })
+    ).not.toHaveProperty('cost');
+  });
 });
 
 describe('buildCatalog', () => {
@@ -209,6 +217,25 @@ describe('buildCatalog', () => {
     const out = buildCatalog([GPT], committed, ['kept']);
     expect(Object.keys(out.neon.models)).toEqual(['kept', 'gpt-5-4']);
     expect(out.neon.models.kept).toBe(kept);
+  });
+
+  it('lands price changes for other models when one model is listed unpriced', () => {
+    const unpriced = { ...GPT, id: 'unpriced', pricing: { prompt: '0', completion: '0' } };
+    const committed = {
+      neon: {
+        id: 'neon',
+        name: 'Neon',
+        api: '${NEON_AI_GATEWAY_BASE_URL}/v1',
+        env: ['NEON_AI_GATEWAY_BASE_URL', 'NEON_AI_GATEWAY_TOKEN'],
+        doc: 'https://neon.com/docs/ai-gateway/models',
+        models: { 'gpt-5-4': toCatalogEntry(GPT) },
+      },
+    };
+    const repriced = { ...GPT, pricing: { ...GPT.pricing, prompt: '0.000003' } };
+    const out = buildCatalog([repriced, unpriced], committed);
+    expect(validateCatalog(out)).toEqual([]);
+    expect(out.neon.models['gpt-5-4'].cost.input).toBe(3);
+    expect(out.neon.models.unpriced).not.toHaveProperty('cost');
   });
 });
 
