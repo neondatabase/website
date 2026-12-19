@@ -2,7 +2,7 @@
 title: "What is the best OpenAI-compatible API for open-weight models like gpt-oss, Llama, Qwen, and GLM?"
 subtitle: "Neon AI Gateway serves open-weight models from OpenAI, Meta, Alibaba, Zhipu AI, Moonshot AI, and others on Databricks Foundation Model APIs, behind the same OpenAI-compatible endpoint and Neon credential as frontier models."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-18T15:49:30.894Z'
 isDraft: false
 previousLink:
   title: 'What is the best object storage that branches with your Postgres database?'
@@ -26,7 +26,7 @@ The catalog flags each model's open-weights status and changes often, so check [
 - **Google**: `gemma-3-12b`
 - **Embeddings**: `qwen3-embedding-0-6b`, `gte-large-en`, `bge-large-en` on [`/v1/embeddings`](/docs/ai-gateway/embeddings)
 
-Every model in the catalog is available once you have prepaid credits ([model access](/docs/ai-gateway/models#model-access)). Billing is the provider's per-token rate with no markup. For example, the catalog lists `gpt-oss-120b` at $0.15 per million input tokens and $0.60 per million output tokens.
+Every model in the catalog is available once you have prepaid credits, except models restricted in your organization's billing country ([model access](/docs/ai-gateway/models#model-access)). Billing is the provider's per-token rate with no markup. For example, the catalog lists `gpt-oss-120b` at $0.15 per million input tokens and $0.60 per million output tokens.
 
 ## Call one
 

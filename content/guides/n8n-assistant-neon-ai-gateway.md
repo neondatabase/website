@@ -4,7 +4,7 @@ subtitle: 'Power your n8n Assistant with models served through the Neon AI Gatew
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-01T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-18T15:49:30.894Z'
 ---
 
 Neon is a complete set of cloud backend primitives built around Lakebase Postgres. [Neon Object Storage](/docs/storage/overview) gives you S3-compatible file storage that branches with your database. The [Neon AI Gateway](/docs/ai-gateway/overview) serves embedding and chat models through one credential and an OpenAI-compatible endpoint, and [Lakebase Postgres](/docs/postgres/overview) with [`pgvector`](/docs/extensions/pgvector) handles vector storage and similarity search. They all run alongside your database in the same project.
@@ -34,7 +34,7 @@ The AI Gateway and Object Storage are currently available in AWS US East (Ohio) 
 </Admonition>
 
 <Admonition type="important" title="AI Gateway model access">
-The AI Gateway is available on any plan with prepaid credits, and any project with credits can use every model in the catalog. This guide uses `glm-5-3-flash`. See [Model access](/docs/ai-gateway/overview#model-access).
+The AI Gateway is available on any plan with prepaid credits, and any project with credits can use every model in the catalog, except models restricted in your organization's billing country. This guide uses `glm-5-3-flash`. See [Model access](/docs/ai-gateway/overview#model-access).
 </Admonition>
 
 <Steps>

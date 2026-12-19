@@ -4,7 +4,7 @@ subtitle: 'Give your Mastra AI agents long-term memory by storing it in Lakebase
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-30T00:00:00.000Z'
-updatedOn: '2026-12-01T23:07:08.667Z'
+updatedOn: '2026-12-18T15:49:30.894Z'
 ---
 
 AI agents are increasingly used to create conversational assistants, customer support bots, and productivity tools. A common limitation, however, is their lack of memory. Most agents are stateless, meaning each interaction begins without awareness of past conversations or user preferences. Without the ability to recall prior exchanges, agents struggle to manage multi-turn dialogues or maintain continuity across sessions.
@@ -282,7 +282,7 @@ If you log in to the [Neon Console](https://console.neon.tech) and inspect your 
 
 ## Conclusion
 
-You built a Mastra agent that stores its memory in Lakebase Postgres and sends model requests through the Neon AI Gateway. The agent keeps context across turns and sessions, and one Neon credential reaches every model in the catalog.
+You built a Mastra agent that stores its memory in Lakebase Postgres and sends model requests through the Neon AI Gateway. The agent keeps context across turns and sessions, and one Neon credential reaches every model in the catalog, except models restricted in your organization's billing country.
 
 To go further, look at Mastra’s other memory features:
 
