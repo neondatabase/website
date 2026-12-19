@@ -66,6 +66,8 @@ updatedOn: '2026-12-04T09:46:54.558Z'
 
 <TechCards>
 
+<a href="/guides/codeless-sync" title="Codeless Sync" description="Sync Stripe, QuickBooks, Xero, and Paddle data to Neon with Codeless Sync" icon="codeless-sync"></a>
+
 <a href="/guides/convex-neon" title="Convex" description="Integrate Convex with Neon" icon="convex"></a>
 
 <a href="/docs/guides/neon-github-integration" title="GitHub integration" description="Use the Neon GitHub integration" icon="github"></a>
