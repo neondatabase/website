@@ -171,6 +171,11 @@ describe('toCatalogEntry', () => {
     expect(toCatalogEntry(item).cost).toEqual({ input: 2, output: 12, output_image: 120 });
   });
 
+  it('keeps incomplete pricing in cost so validation rejects it instead of dropping the price', () => {
+    expect(toCatalogEntry({ ...GPT, pricing: {} }).cost).toEqual({});
+    expect(toCatalogEntry({ ...GPT, pricing: { completion: '0' } }).cost).toEqual({ output: 0 });
+  });
+
   it('omits cost for a model the gateway lists unpriced, even with a committed audio rate', () => {
     const unpriced = { ...GPT, pricing: { prompt: '0', completion: '0', input_cache_read: '0' } };
     expect(

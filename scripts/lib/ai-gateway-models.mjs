@@ -52,8 +52,10 @@ const isDecision = (item) => item.dialects?.includes('systemone') === true;
 function costField(item, committedCost = {}) {
   const cost = rates(item.pricing);
   if (item.pricing.image_output != null) cost.output_image = perMillion(item.pricing.image_output);
-  if (item.model_type === 'embedding' || isDecision(item)) delete cost.output;
-  if (Object.values(cost).every((value) => value === 0)) return {};
+  const inputOnly = item.model_type === 'embedding' || isDecision(item);
+  if (inputOnly) delete cost.output;
+  const required = inputOnly ? ['input'] : ['input', 'output'];
+  if (required.every((k) => cost[k] === 0) && Object.values(cost).every((v) => v === 0)) return {};
   if (committedCost.input_audio != null) cost.input_audio = committedCost.input_audio;
   const overrides = item.pricing.overrides ?? [];
   if (overrides.length) {
