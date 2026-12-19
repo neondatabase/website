@@ -123,6 +123,10 @@ export default {
               graphic: 'platforms',
             },
           ],
+          footerLink: {
+            text: 'Moving a large database? Get migration help',
+            to: LINKS.migrationAssistance,
+          },
         },
       ],
     },

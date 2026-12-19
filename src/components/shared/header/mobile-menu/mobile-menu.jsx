@@ -63,7 +63,7 @@ const MobileMenuItem = ({ text, to, sections, ...otherProps }) => {
                 className="flex gap-x-3.5 md:flex-col md:gap-y-9"
               >
                 <ul className="grid w-full grid-cols-2 gap-x-8 gap-y-9 pt-3 md:grid-cols-1 sm:grid-cols-2 xs:grid-cols-1">
-                  {sections.map(({ title, items, variant }, index) => (
+                  {sections.map(({ title, items, variant, footerLink }, index) => (
                     <li
                       key={index}
                       className={cn(variant === 'cards' && 'flex flex-col md:col-span-full')}
@@ -74,11 +74,23 @@ const MobileMenuItem = ({ text, to, sections, ...otherProps }) => {
                         </h3>
                       )}
                       {variant === 'cards' ? (
-                        <MenuFeatureCards
-                          items={items}
-                          className="w-full flex-col gap-y-4 md:flex-row md:gap-x-4 sm:max-w-[480px] sm:flex-col sm:gap-y-6"
-                          linkProps={{ tagName: 'MobileMenu' }}
-                        />
+                        <>
+                          <MenuFeatureCards
+                            items={items}
+                            className="w-full flex-col gap-y-4 md:flex-row md:gap-x-4 sm:max-w-[480px] sm:flex-col sm:gap-y-6"
+                            linkProps={{ tagName: 'MobileMenu' }}
+                          />
+                          {footerLink && (
+                            <Link
+                              className="mt-4 w-fit text-[13px] leading-tight tracking-snug text-gray-new-40 dark:text-gray-new-60"
+                              to={footerLink.to}
+                              tagName="MobileMenu"
+                              tagText={footerLink.text}
+                            >
+                              {footerLink.text} &rarr;
+                            </Link>
+                          )}
+                        </>
                       ) : (
                         <ul className="flex flex-col gap-5">
                           {items.map(({ title, description, to, isExternal, tag }) => (
