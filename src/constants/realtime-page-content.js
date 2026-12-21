@@ -178,7 +178,8 @@ const realtimePageContent = {
       id: 'realtime-docs',
       label: 'Learn',
       title: 'Learn Realtime.',
-      description: 'Docs from the quickstart to the SDK, and posts from the Neon blog.',
+      description:
+        'Docs, example apps, migration guides, a short video, and posts from the Neon blog.',
       items: [
         {
           type: 'Docs',
@@ -218,6 +219,38 @@ const realtimePageContent = {
           description: 'Seal queries, subscribe from clients, and sync with your framework.',
           url: '/docs/realtime/sdks/typescript',
         },
+        {
+          type: 'Examples',
+          title: 'Realtime examples',
+          description: 'Code examples and demo apps for Next.js, TanStack Start, Mastra, and more.',
+          url: '/docs/realtime/examples/overview',
+        },
+        {
+          type: 'Guide',
+          title: 'Migrate from Convex',
+          description: 'Move a reactive app from Convex to standard Postgres with Neon Realtime.',
+          url: '/docs/realtime/migrate-from/convex',
+        },
+        {
+          type: 'Guide',
+          title: 'Migrate from Electric',
+          description: 'Shapes become live SQL queries, with the team behind Electric.',
+          url: '/docs/realtime/migrate-from/electric',
+        },
+        {
+          type: 'Guide',
+          title: 'Push database changes to Nhost users',
+          description: 'Use Nhost Auth tokens to authorize Neon Realtime queries.',
+          url: '/guides/nhost-neon-realtime',
+        },
+        {
+          type: 'Video',
+          title: 'Neon Realtime: live SQL queries in Postgres',
+          description:
+            'The Electric team shows how a subscribed SQL query stays live for every connected user.',
+          url: 'https://www.youtube.com/watch?v=DgdKM5SHG8M',
+          linkLabel: 'Watch',
+        },
       ],
     },
     {
@@ -255,46 +288,6 @@ const realtimePageContent = {
           date: '2026-11-10',
           image:
             'https://cdn.neonapi.io/public/images/pages/blog/whats-new-with-the-neon-backend/cover.jpg',
-        },
-      ],
-    },
-    {
-      id: 'realtime-guides',
-      label: 'Examples and guides',
-      title: 'Build with your stack.',
-      description: 'Example apps, migration guides, and a short video.',
-      items: [
-        {
-          type: 'Examples',
-          title: 'Realtime examples',
-          description: 'Code examples and demo apps for Next.js, TanStack Start, Mastra, and more.',
-          url: '/docs/realtime/examples/overview',
-        },
-        {
-          type: 'Guide',
-          title: 'Migrate from Convex',
-          description: 'Move a reactive app from Convex to standard Postgres with Neon Realtime.',
-          url: '/docs/realtime/migrate-from/convex',
-        },
-        {
-          type: 'Guide',
-          title: 'Migrate from Electric',
-          description: 'Shapes become live SQL queries, with the team behind Electric.',
-          url: '/docs/realtime/migrate-from/electric',
-        },
-        {
-          type: 'Guide',
-          title: 'Push database changes to Nhost users',
-          description: 'Use Nhost Auth tokens to authorize Neon Realtime queries.',
-          url: '/guides/nhost-neon-realtime',
-        },
-        {
-          type: 'Video',
-          title: 'Neon Realtime: live SQL queries in Postgres',
-          description:
-            'The Electric team shows how a subscribed SQL query stays live for every connected user.',
-          url: 'https://www.youtube.com/watch?v=DgdKM5SHG8M',
-          linkLabel: 'Watch',
         },
       ],
     },
