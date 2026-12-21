@@ -26,6 +26,7 @@ const crypto = require('crypto');
 const fs = require('fs').promises;
 const path = require('path');
 
+const { glob } = require('glob');
 const matter = require('gray-matter');
 
 const ROOT_DIR = path.resolve(__dirname, '../../');
@@ -80,7 +81,7 @@ async function loadConfig() {
   }
 }
 
-async function discoverSkills(configSkillNames) {
+async function discoverSkills(configSkillNames, primary) {
   let entries;
   try {
     entries = await fs.readdir(SKILLS_DIR, { withFileTypes: true });
@@ -131,7 +132,23 @@ async function discoverSkills(configSkillNames) {
 
     const digest = 'sha256:' + crypto.createHash('sha256').update(content).digest('hex');
 
-    skills.push({ name: frontmatter.name, title, description, digest });
+    // Legacy installers only download listed files. The primary skill keeps
+    // its role and privilege instructions in a separate reference.
+    const references =
+      name === primary
+        ? await glob('references/*.md', {
+            cwd: path.join(SKILLS_DIR, name),
+            nodir: true,
+            posix: true,
+          })
+        : [];
+    skills.push({
+      name: frontmatter.name,
+      title,
+      description,
+      digest,
+      references: references.sort(),
+    });
   }
 
   return skills;
@@ -152,10 +169,10 @@ function buildAgentSkillsIndex(skills, urlPrefix) {
 
 function buildLegacySkillsIndex(skills) {
   return {
-    skills: skills.map(({ name, description }) => ({
+    skills: skills.map(({ name, description, references = [] }) => ({
       name,
       description,
-      files: ['SKILL.md'],
+      files: ['SKILL.md', ...references],
     })),
   };
 }
@@ -191,7 +208,7 @@ async function main() {
 
   console.log('Generating skill discovery index files...\n');
 
-  const skills = await discoverSkills(configSkillNames);
+  const skills = await discoverSkills(configSkillNames, config.primary);
 
   if (skills.length === 0) {
     console.error('No valid skills found. Run "npm run sync:skills" first.');
