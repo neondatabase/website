@@ -10,7 +10,8 @@ description: >-
   Auth, or another IdP. User asked to migrate from Supabase Auth: Managed
   Better Auth. A required plugin outside Managed support: self-managed Better
   Auth on a Neon Function or the existing app host. Also use for auth APIs in
-  @neon/neon-js.
+  @neon/neon-js. Don't use for setting up or debugging
+  non-Neon auth providers.
 metadata:
   parent: neon
   source: https://github.com/neondatabase/agent-skills/tree/main/skills/neon-auth
@@ -58,7 +59,7 @@ Configure supported Managed plugins through Neon (Console, API, or `neon neon-au
 
 ## Availability
 
-Managed Better Auth is generally available. AWS regions only. It cannot be enabled on a project with IP Allow or Private Networking.
+Managed Better Auth is generally available. AWS regions only. Auth requests fail on branches IP Allow applies to and when public access is blocked for Private Networking.
 
 Organization is separately Partial / Beta. Hosting self-managed Better Auth in a Neon Function follows Functions availability and claim rules; use the `neon-functions` skill for that host. An unclaimed project that can enable Auth still cannot use Functions until claim.
 
