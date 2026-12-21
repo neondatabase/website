@@ -6,7 +6,9 @@ summary: >-
   and HTTP 403 Cloudflare challenges before building automation with the Neon
   API.
 enableTableOfContents: true
-updatedOn: '2026-12-14T18:32:15.057Z'
+updatedOn: '2026-12-19T12:53:16.885Z'
+redirectFrom:
+  - /docs/reference/api-rate-limiting
 ---
 
 Review these API behavior notes before you build scripts, CI/CD workflows, or control-plane integrations on top of Neon.
@@ -59,6 +61,8 @@ curl 'https://console.neon.tech/api/v2/projects?limit=10' \
 curl 'https://console.neon.tech/api/v2/projects?limit=10&cursor=...' \
   -H "Authorization: Bearer $NEON_API_KEY"
 ```
+
+For `GET /projects`, every response includes `pagination.cursor`, even after the last page, so a cursor in the response doesn't mean there are more projects. Once you've read every project, the next request returns an empty `projects` array and the same cursor you sent. Stop paging when `projects` is empty or has fewer items than `limit`.
 
 ## API constraints and limits
 

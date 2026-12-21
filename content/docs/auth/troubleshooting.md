@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-11-30T20:49:30.082Z'
+updatedOn: '2026-12-16T08:52:01.302Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -69,7 +69,7 @@ See [Upstream fetch errors](/docs/auth/reference/nextjs-server#upstream-fetch-er
 
 ## Origin errors from scripts and server-side calls (#origin-errors)
 
-Managed Better Auth checks the `Origin` header on `POST` requests such as sign-up, sign-in, and sign-out. Browsers send it for you, and so does the `@neon/auth` Next.js handler. Seed scripts, tests, and server code that call `NEON_AUTH_BASE_URL` directly have to send it themselves. Without a trusted `Origin`, the request fails:
+Managed Better Auth checks the `Origin` header on `POST` requests such as sign-up, sign-in, and sign-out. Browsers send it for you, and so does the `@neon/auth` Next.js handler. Seed scripts, tests, and server code that call `NEON_AUTH_BASE_URL` directly have to send it themselves. Without a trusted `Origin`, the request fails. A failed sign-up also makes the next sign-in return `INVALID_EMAIL_OR_PASSWORD`, because the user was never created:
 
 | Response                       | Cause                                                         |
 | ------------------------------ | ------------------------------------------------------------- |
@@ -94,7 +94,7 @@ Any `localhost` origin is trusted while [localhost access](/docs/auth/production
 
 ## Cookies blocked in iframe or cross-site embeds
 
-Managed Better Auth cookies default to **`SameSite=Lax`**, which allows top-level cross-site navigations such as OAuth callbacks but not third-party **iframe** embeds. If your app runs inside another site's iframe, cookies are not sent and sessions may not persist.
+Cookies that the Next.js server SDK (`createNeonAuth`) sets default to **`SameSite=Lax`**, which allows top-level cross-site navigations such as OAuth callbacks but not third-party **iframe** embeds. If your app runs inside another site's iframe, cookies are not sent and sessions may not persist.
 
 Set `sameSite: 'none'` when creating the auth instance so cookies are sent in a cross-site iframe:
 

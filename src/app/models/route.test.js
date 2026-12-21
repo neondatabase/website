@@ -244,7 +244,7 @@ describe('GET /models', () => {
     });
 
     it('returns image examples for a model that supports the tool', async () => {
-      const res = await GET(request('?model=gpt-5-nano&use_case=image-generation'));
+      const res = await GET(request('?model=gpt-5-4-nano&use_case=image-generation'));
       const { model } = await body(res);
 
       expect(model.unsupported).toBeUndefined();
@@ -272,7 +272,7 @@ describe('GET /models', () => {
     );
 
     it('does not mark tool-only image models as returning images themselves', async () => {
-      const res = await GET(request('?model=gpt-5-nano&use_case=image-generation'));
+      const res = await GET(request('?model=gpt-5-4-nano&use_case=image-generation'));
       const { model } = await body(res);
 
       expect(model.capabilities.image_output).toBe(false);
@@ -280,13 +280,13 @@ describe('GET /models', () => {
 
     it('carries the provider-executed tool in the Mastra tool examples', async () => {
       for (const useCase of ['image-generation', 'web-search']) {
-        const res = await GET(request(`?model=gpt-5-nano&use_case=${useCase}`));
+        const res = await GET(request(`?model=gpt-5-4-nano&use_case=${useCase}`));
         const { model } = await body(res);
         const mastra = model.examples.find((e) => e.id === 'mastra');
 
         // The tool factory lives in the provider package even though the model is a router string.
         expect(mastra.dependencies).toContain('@neon/ai-sdk-provider');
-        expect(mastra.files[0].content).toContain('model: "neon/gpt-5-nano"');
+        expect(mastra.files[0].content).toContain('model: "neon/gpt-5-4-nano"');
         expect(mastra.files[0].content).toContain('neon.tools.');
       }
     });

@@ -14,7 +14,9 @@ redirectFrom:
   - /docs/reference/cli-create-app
   - /docs/neonctl
   - /docs/get-started/neonctl
-updatedOn: '2026-12-14T18:26:40.867Z'
+  - /docs/reference/cli
+  - /docs/reference/cli-reference
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 One CLI for every Neon surface: manage Postgres, Functions, Storage, the Data API, and Managed Better Auth from the terminal, with branch-scoped workflows built in.
@@ -40,7 +42,7 @@ Every command supports `--output json` for machine-readable results, and setting
 
 ## Commands reference
 
-Browse every Neon CLI command, organized by category. The CLI is invoked as `neon`. `neonctl` is an alias for `neon`, so any command works with either name.
+Browse every Neon CLI command, organized by category. The CLI is invoked as `neon`. If you install the separate `neonctl` package, every command also works as `neonctl`.
 
 ### Setup & context [toc-only]
 

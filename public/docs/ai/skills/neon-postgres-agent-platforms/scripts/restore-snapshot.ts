@@ -23,7 +23,7 @@ const neon = neonClient(apiKey);
 // Restore onto an existing branch and finalize immediately (swap computes onto
 // the restored data). Pass a `preview` callback instead of `finalize` to inspect
 // the restored branch before committing.
-await neon.snapshots.restore({
+const restored = await neon.snapshots.restore({
   projectId,
   snapshotId,
   targetBranchId,
@@ -38,6 +38,7 @@ console.log(
       projectId,
       snapshotId,
       targetBranchId,
+      restoredBranchId: restored.id,
     },
     null,
     2,

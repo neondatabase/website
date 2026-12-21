@@ -2,7 +2,7 @@
 title: "Is there an OpenRouter alternative without a markup or credit fee?"
 subtitle: "Neon AI Gateway charges each provider's published per-token rate with no markup, and credits cost their face value: 1 credit is $1. OpenRouter also passes through provider prices, but adds a 5.5% fee (Standard) or 8% (Business) when you buy credits."
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-21T15:04:57.098Z'
 isDraft: false
 previousLink:
   title: 'Where can I find Neon''s list of subprocessors?'
@@ -41,7 +41,7 @@ AI Gateway is available on every Neon plan, including Free: you add a payment ca
 
 ## Switch an OpenAI SDK client
 
-Both gateways speak the OpenAI chat completions format, so moving is a change to the key, the base URL, and the model ID. Neon uses short model IDs such as `gpt-5-mini` ([models](/docs/ai-gateway/models)):
+Both gateways speak the OpenAI chat completions format, so moving is a change to the key, the base URL, and the model ID. Neon uses short model IDs such as `gpt-5-4-mini` ([models](/docs/ai-gateway/models)):
 
 ```ts
 import OpenAI from 'openai';
@@ -52,12 +52,14 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'What is Neon?' }],
 });
 ```
 
 Clients that ask for an OpenRouter-style base URL work with `https://<branch-host>/v1` ([chat completions](/docs/ai-gateway/chat-completions)). `neon env pull` writes both variables for the current branch ([authentication](/docs/ai-gateway/authentication)).
+
+If you use OpenRouter as the model provider for a coding agent, AI Gateway can replace it there too. OpenCode and Kilo Code have a built-in `neon` provider, and Claude Code, the Codex CLI, Pi, and other agents connect with a base URL and a Neon credential ([coding agents with AI Gateway](/docs/ai-gateway/coding-agents)).
 
 ## When OpenRouter fits better
 

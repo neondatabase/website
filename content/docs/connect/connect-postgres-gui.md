@@ -10,7 +10,7 @@ summary: >-
   BI tools such as Metabase, Tableau, and Power BI, Neon recommends connecting
   to a read replica to avoid performance impact on the primary branch.
 enableTableOfContents: true
-updatedOn: '2026-11-08T10:44:59.000Z'
+updatedOn: '2026-12-14T13:44:23.341Z'
 ---
 
 This topic describes how to connect to a Neon database from a GUI application or IDE. Most GUI applications and IDEs that support connecting to a Postgres database also support connecting to Neon.
@@ -111,7 +111,7 @@ When connecting from BI tools like Metabase, Tableau, or Power BI, we recommend 
 Applications that use older client libraries or drivers that do not support Server Name Indication (SNI) may not permit connecting to Neon. If you encounter the following error, refer to [Connection errors](/docs/connect/connection-errors) for possible workarounds.
 
 ```txt shouldWrap
-ERROR: The endpoint ID is not specified. Either upgrade the Postgres client library (libpq) for SNI support or pass the endpoint ID (the first part of the domain name) as a parameter: '&options=endpoint%3D'. See [https://neon.com/sni](/sni) for more information.
+ERROR: Endpoint ID is not specified. Either please upgrade the postgres client library (libpq) for SNI support or pass the endpoint ID (first part of the domain name) as a parameter: '?options=endpoint%3D<endpoint-id>'. See more at https://neon.com/sni
 ```
 
 <NeedHelp/>
