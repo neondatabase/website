@@ -6,7 +6,7 @@ summary: >-
   model request it, execute the function, and send the result back for a final
   answer using the AI SDK, the OpenAI SDK, Mastra, or a provider-native SDK.
 enableTableOfContents: true
-updatedOn: '2026-12-06T06:04:24.839Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 Tool calling lets a model ask your code to run a function. The model returns a tool call with a name and JSON arguments, your code runs the function, and you send the result back so the model can answer.
@@ -329,7 +329,7 @@ console.log(result.text);
 
 </CodeTabs>
 
-On `/v1/chat/completions`, `gpt-5-6-*` and `gpt-6-*` models require `reasoning_effort: 'none'` for function tools. Use [`/openai/v1/responses`](/docs/ai-gateway/openai-responses) for reasoning with tools or models like `gpt-6-astra` and `gpt-6-1-sol` that always reason (`@neon/ai-sdk-provider` routes there automatically). Omit `reasoning_effort` for models that don't accept `'none'`, such as `gpt-5-mini` or Gemini.
+On `/v1/chat/completions`, `gpt-5-6-*` and `gpt-6-*` models require `reasoning_effort: 'none'` for function tools. Use [`/openai/v1/responses`](/docs/ai-gateway/openai-responses) for reasoning with tools or models like `gpt-6-astra` and `gpt-6-1-sol` that always reason (`@neon/ai-sdk-provider` routes there automatically). Omit `reasoning_effort` for models that don't accept `'none'`, such as Gemini.
 
 ## Provider-native SDKs
 

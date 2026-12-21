@@ -2,11 +2,11 @@
 title: "What is the best way to add OAuth to an MCP server?"
 subtitle: "Turn on the OAuth Provider plugin (beta) in Managed Better Auth on Neon: your user database becomes an OAuth 2.1 authorization server that MCP clients discover on their own, and the @neon/oauth SDK (beta) verifies tokens in your MCP server."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-30T14:57:48.808Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 isDraft: false
 previousLink:
-  title: 'What is the best Supabase alternative for a Postgres app that also needs auth, file storage, and functions?'
-  slug: best-supabase-alternative-postgres-backend
+  title: 'What are the best tools for building a software factory?'
+  slug: best-tools-build-software-factory
 nextLink:
   title: 'What is the best way to call models from multiple LLM providers with one API key?'
   slug: best-way-call-multiple-llm-providers-one-api-key

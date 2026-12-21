@@ -1,0 +1,75 @@
+<svg viewBox="0 0 688 460" width="688" height="460" xmlns="http://www.w3.org/2000/svg" data-name="deep-agents-cli-neon-ai-gateway-flow" role="img" aria-label="Deep Agents Code on your machine starts with a shell function that reads a Neon AI Gateway token from your keychain or a token file and sets it as NEON_AI_GATEWAY_TOKEN. Each model request, with its tools, goes to your branch's gateway host through the endpoint for its model family: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, GLM, and other open-weight models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Deep Agents Code runs it on your machine and sends the output in the next request.">
+<defs><marker id="deep-agents-cli-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000;
+  }
+  :where(.dark) svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="deep-agents-cli-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF;
+    }
+  }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .label { font-size: 17px; font-weight: 600; fill: var(--text); }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 14px; fill: var(--muted); }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .code.ok { fill: var(--green); font-size: 13.5px; }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .small { font-size: 15.5px; fill: var(--green); }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .lane { font-size: 13.5px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--green); stroke-width: 1; }
+  svg[data-name="deep-agents-cli-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--green); stroke-width: 1.5; }
+</style>
+  <text x="16" y="26" class="lane">YOUR MACHINE</text>
+  <rect x="16" y="40" width="192.0" height="76" rx="10" class="box"/>
+  <g transform="translate(30,66.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></g>
+  <text x="66" y="74.0" class="label">Key command</text>
+  <text x="66" y="95.0" class="code">Keychain, file</text>
+  <rect x="248.0" y="40" width="192.0" height="76" rx="10" class="box accent"/>
+  <g transform="translate(262.0,66.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="298.0" y="74.0" class="label">dcode</text>
+  <text x="298.0" y="95.0" class="code">config.toml</text>
+  <rect x="480.0" y="40" width="192.0" height="76" rx="10" class="box"/>
+  <g transform="translate(494.0,66.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 14l-2 2 2 2M15 14l2 2-2 2"/></g>
+  <text x="530.0" y="74.0" class="label">Tools</text>
+  <text x="530.0" y="95.0" class="code">shell, files</text>
+  <path d="M208.0,78.0 L244.0,78.0" class="ln" marker-end="url(#deep-agents-cli-neon-ai-gateway-flow-g)"/>
+  <path d="M440.0,66 L476.0,66" class="ln" marker-end="url(#deep-agents-cli-neon-ai-gateway-flow-g)"/>
+  <path d="M480.0,94 L444.0,94" class="ln" marker-end="url(#deep-agents-cli-neon-ai-gateway-flow-g)"/>
+  <rect x="16" y="196" width="656" height="112" rx="10" class="box accent"/>
+  <g transform="translate(32,210) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="66" y="229" class="label">Neon AI Gateway</text>
+  <text x="216" y="229" class="code">your branch host</text>
+  <rect x="22" y="250" width="196.0" height="40" rx="7" class="chip"/>
+  <text x="120.0" y="275" class="code ok" text-anchor="middle">/anthropic/v1/messages</text>
+  <rect x="246.0" y="250" width="196.0" height="40" rx="7" class="chip"/>
+  <text x="344.0" y="275" class="code ok" text-anchor="middle">/openai/v1/responses</text>
+  <rect x="470.0" y="250" width="196.0" height="40" rx="7" class="chip"/>
+  <text x="568.0" y="275" class="code ok" text-anchor="middle">/v1/chat/completions</text>
+  <path d="M314.0,116 L314.0,192" class="ln" marker-end="url(#deep-agents-cli-neon-ai-gateway-flow-g)"/>
+  <text x="304.0" y="161.0" class="small" text-anchor="end">request, tools</text>
+  <path d="M374.0,196 L374.0,120" class="ln" marker-end="url(#deep-agents-cli-neon-ai-gateway-flow-g)"/>
+  <text x="384.0" y="161.0" class="small">streamed reply</text>
+  <text x="16" y="352" class="lane">MODELS</text>
+  <rect x="16" y="364" width="208.0" height="76" rx="10" class="box"/>
+  <g transform="translate(30,390.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="66" y="398.0" class="label">Claude</text>
+  <text x="66" y="419.0" class="code">ChatAnthropic</text>
+  <path d="M120.0,290 L120.0,360" class="ln" marker-end="url(#deep-agents-cli-neon-ai-gateway-flow-g)"/>
+  <rect x="240.0" y="364" width="208.0" height="76" rx="10" class="box"/>
+  <g transform="translate(254.0,390.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="290.0" y="398.0" class="label">GPT</text>
+  <text x="290.0" y="419.0" class="code">Responses</text>
+  <path d="M344.0,290 L344.0,360" class="ln" marker-end="url(#deep-agents-cli-neon-ai-gateway-flow-g)"/>
+  <rect x="464.0" y="364" width="208.0" height="76" rx="10" class="box"/>
+  <g transform="translate(478.0,390.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="514.0" y="398.0" class="label">Open models</text>
+  <text x="514.0" y="419.0" class="code">Chat Completions</text>
+  <path d="M568.0,290 L568.0,360" class="ln" marker-end="url(#deep-agents-cli-neon-ai-gateway-flow-g)"/>
+</svg>
