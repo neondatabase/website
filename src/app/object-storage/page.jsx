@@ -3,6 +3,8 @@ import BackendServices from 'components/pages/backend-platform/backend-services'
 import BuiltForAgents from 'components/pages/backend-platform/built-for-agents';
 import BackendHero from 'components/pages/backend-platform/hero';
 import HeroAnimation from 'components/pages/object-storage/hero/hero-animation';
+import AgentSetup from 'components/shared/agent-setup';
+import Collections from 'components/shared/collections';
 import Configuration from 'components/shared/configuration';
 import Faq from 'components/shared/faq';
 import JsonLd from 'components/shared/json-ld';
@@ -16,8 +18,6 @@ import oneCredentialImage from 'images/pages/object-storage/one-credential.jpg';
 import s3CompatibleImage from 'images/pages/object-storage/s3-compatible.jpg';
 import getMetadata from 'utils/get-metadata';
 import getProductPageJsonLd from 'utils/get-product-page-json-ld';
-
-const LOGOS = ['replit', 'outfront', 'doordash', 'bcg', 'pepsi', 'retool', 'meta'];
 
 const ITEM_IMAGES = {
   's3-compatible': s3CompatibleImage,
@@ -44,8 +44,7 @@ const ObjectStoragePage = () => (
       headingId="object-storage-hero-heading"
       illustration={<HeroAnimation />}
       illustrationClassName="overflow-hidden"
-      logos={LOGOS}
-      logosDataFigmaNodeId="2070:4889"
+      logos={[]}
       testIdPrefix="object-storage"
     />
     <ProductBenefits
@@ -60,15 +59,18 @@ const ObjectStoragePage = () => (
       figmaNodeId="2070:6669"
       {...objectStoragePageContent.isolatedEnvironments}
     />
+    <AgentSetup id="object-storage-agent-setup" {...objectStoragePageContent.setup} />
     <Configuration
       content={objectStoragePageContent.configuration}
       id="object-storage-configuration"
       figmaNodeId="2070:6690"
     />
+    <Collections items={objectStoragePageContent.collections} />
     <Faq
+      className="mt-40 xl:mt-32 lg:mt-24 md:mt-20 [&_p_a]:underline [&_p_a]:underline-offset-2"
       updatedOn={objectStoragePageContent.updatedOn}
       items={objectStoragePageContent.faqItems}
-      titleLines={['Your questions,', 'answered.']}
+      titleLines={objectStoragePageContent.faqTitleLines}
       variant="light"
     />
     <BackendServices

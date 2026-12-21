@@ -1,6 +1,6 @@
-Help me get set up with Neon Object Storage, based on my project:
+Help me get set up with Neon Object Storage, based on my project, and test it with a real file:
 
-1. Install the Neon CLI with `npm install -g neon@latest`.
-2. Read Neon's skill at https://neon.com/.well-known/agent-skills/neon/SKILL.md and use it to guide this setup.
-3. Run `neon init` to link a project in a region that supports Object Storage and install Neon's agent tooling.
-4. Add a simple private bucket and upload a small text file to it with the Files SDK, then prove it works: list the bucket, read the file back, and show me its contents. Don't print secrets.
+1. Install the Neon CLI with `npm install -g neon@latest`. If that fails, use `npx neon@latest` in place of `neon`. If a neon command opens a browser sign-in, tell me to finish it there. If that times out or fails, ask me to run `neon login`, then retry.
+2. Ask me whether to use an existing project or create a new one, then run `neon init -y --services postgres,object-storage` with `--project-id <id>`, or with `--org-id <org-id> --project-name <name> --region-id <region>` for a new one. This links the project and installs Neon's agent tooling. Object Storage is available in `aws-us-east-1`, `aws-us-east-2`, `aws-eu-central-1`, and `aws-ap-southeast-1`. A Claimable project has to be claimed before it can use Object Storage, so don't create one.
+3. Add a private bucket with `neon config add bucket uploads`, then run `neon deploy` to provision it. This writes `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION` to `.env` if the project has one, otherwise `.env.local`. If that file already has AWS keys the app uses for AWS itself, ask me before deploying: `neon deploy` replaces them, and `neon deploy --no-env-pull` leaves the file unchanged.
+4. Using the neon-object-storage skill (https://neon.com/docs/ai/skills/neon-object-storage/SKILL.md), upload a small text file to the bucket with the Files SDK, then prove it works: list the bucket, read the file back, and show me its contents. Don't print secrets.

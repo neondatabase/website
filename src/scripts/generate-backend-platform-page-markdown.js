@@ -296,8 +296,16 @@ const renderAiGatewayMarkdown = (links) => {
 };
 
 const renderObjectStorageMarkdown = (links) => {
-  const { hero, storageBenefits, isolatedEnvironments, configuration, faqItems } =
-    objectStoragePageContent;
+  const {
+    hero,
+    storageBenefits,
+    isolatedEnvironments,
+    setup,
+    configuration,
+    collections,
+    faqTitleLines,
+    faqItems,
+  } = objectStoragePageContent;
 
   const sections = [
     renderPageHeader(objectStoragePageContent),
@@ -315,6 +323,7 @@ const renderObjectStorageMarkdown = (links) => {
       `### ${title}`,
       description,
     ]),
+    renderAgentSetup(setup),
     `## ${configuration.title}`,
     `### ${configuration.filename}`,
     `\`\`\`typescript\n${configuration.code}\n\`\`\``,
@@ -322,7 +331,8 @@ const renderObjectStorageMarkdown = (links) => {
       `### ${title}`,
       htmlToMarkdown(description),
     ]),
-    renderFaq(faqItems),
+    renderCollections(collections),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
     renderSharedSections(links, objectStoragePageContent.backendServicesTitle),
     renderFeedbackFooter(objectStoragePageContent.slug),
   ];
@@ -435,6 +445,28 @@ const renderLakebaseMarkdown = (links) => {
 const renderCollectionItem = ({ type, title, description, url, date, author }) => {
   const details = [type, date, author].filter(Boolean).join(', ');
   return `- ${renderLink(title, url)} (${details}): ${description}`;
+};
+
+const renderCollections = (collections) =>
+  collections
+    .filter(({ items }) => items?.length > 0)
+    .flatMap(({ title, description, hideHeader, items }) => [
+      ...(hideHeader ? [] : [`## ${title.replace(/\.$/, '')}`, description]),
+      items.map(renderCollectionItem).join('\n'),
+    ])
+    .join('\n\n');
+
+const renderAgentSetup = ({ title, description, prompt, quickstart }) => {
+  const promptText = readFileSync(path.resolve(__dirname, '../..', prompt.src), 'utf8').trim();
+
+  return [
+    `## ${title.replace(/\.$/, '')}`,
+    description,
+    `### ${prompt.title}`,
+    prompt.description,
+    `\`\`\`text\n${promptText}\n\`\`\``,
+    renderLink(quickstart.label, quickstart.url),
+  ].join('\n\n');
 };
 
 const renderSoftwareFactoryMarkdown = () => {

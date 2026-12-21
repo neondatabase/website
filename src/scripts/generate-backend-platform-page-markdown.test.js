@@ -103,19 +103,27 @@ describe('backend platform page Markdown', () => {
     expect(markdown).toContain('## Trusted at scale.');
   });
 
-  it('renders Object Storage config, FAQ, and matching shared content', () => {
+  it('renders Object Storage config, agent setup, Learn hub, FAQ, and shared content', () => {
     const markdown = renderObjectStorageMarkdown(LINKS);
 
     expect(markdown).toContain('# Files that branch with your Neon database');
+    expect(markdown).toContain('Neon Object Storage is S3-compatible file storage');
     expect(markdown).toContain('[Read the docs](https://neon.com/docs/storage/overview)');
     expect(markdown).toContain('```typescript\nimport { defineConfig }');
     expect(markdown).toContain('uploads: {}');
+    expect(markdown).not.toContain('preview:');
     expect(markdown).toContain('`neon deploy`');
     expect(markdown).toContain('`.env.local`');
+    expect(markdown).toContain('## Set up Object Storage with your agent');
+    expect(markdown).toContain('```text\nHelp me get set up with Neon Object Storage');
+    expect(markdown).toContain('## Learn Object Storage');
+    expect(markdown).toContain('(Blog post, 2026-08-06)');
+    expect(markdown).toContain('## Deep dives');
+    expect(markdown).toContain('## Frequently asked questions');
+    expect(markdown).toContain('### How much does Neon Object Storage cost?');
     expect(markdown).toContain('Your files branch with everything else.');
     expect(markdown).not.toContain('Your LLM branches');
-    expect(markdown).toContain('### Is this the same credential I use for Postgres?');
-    expect(markdown).not.toMatch(/<\/?(?:p|strong|code)>/);
+    expect(markdown).not.toMatch(/<\/?(?:p|strong|code|a)(?:\s|>)/);
   });
 
   it('renders Auth content without confusing it with Claimable Neon', () => {

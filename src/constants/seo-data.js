@@ -101,9 +101,9 @@ export default {
     markdownPath: '/md/auth-page.md',
   },
   objectStorage: {
-    title: 'Neon Object Storage — S3-compatible storage that branches',
+    title: 'Neon Object Storage: S3-compatible storage that branches | Neon',
     description:
-      'S3-compatible object storage built into the Neon backend. Branch files alongside Postgres, use your existing S3 tools, and authenticate with a Neon credential.',
+      'Neon Object Storage is S3-compatible file storage built into the Neon backend. Buckets branch copy-on-write with Lakebase Postgres, with no AWS account needed.',
     pathname: LINKS.objectStorage,
     markdownPath: `${LINKS.objectStorage}.md`,
   },
