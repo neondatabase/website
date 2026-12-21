@@ -178,8 +178,7 @@ const realtimePageContent = {
       id: 'realtime-docs',
       label: 'Learn',
       title: 'Learn Realtime.',
-      description:
-        'Start with the quickstart, then go deeper on live queries, reactivity, and writes.',
+      description: 'Docs from the quickstart to the SDK, and posts from the Neon blog.',
       items: [
         {
           type: 'Docs',
