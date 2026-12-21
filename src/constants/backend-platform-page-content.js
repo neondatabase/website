@@ -156,7 +156,7 @@ const functionsPageContent = {
 
 const aiGatewayPageContent = {
   // Bump when this page's copy changes; shown on the page and in its Markdown version.
-  updatedOn: '2026-12-10',
+  updatedOn: '2026-12-21',
   slug: 'ai-gateway',
   pageLabel: 'AI Gateway',
   hero: {
@@ -231,6 +231,15 @@ const aiGatewayPageContent = {
       },
     ],
   },
+  codingAgents: {
+    label: 'Coding agents',
+    title: 'Use it as the model provider for your coding agent.',
+    description:
+      'Claude Code, Codex, OpenCode, and other agents call models through AI Gateway with their own Neon credential instead of a provider API key or subscription. Their usage draws on the same prepaid balance as your apps, at provider prices.',
+    link: { label: 'Set up a coding agent', href: '/docs/ai-gateway/coding-agents' },
+    agentsTitle: 'Agent guides',
+    platformsTitle: 'Hosted agent platforms',
+  },
   keyFacts: {
     label: 'Key facts',
     title: 'Limits, regions, and retries.',
@@ -296,6 +305,11 @@ const aiGatewayPageContent = {
       question: 'Do I have to change my code to use AI Gateway?',
       answer:
         '<p>For an OpenAI-compatible client, change the base URL and credential. The request and streaming formats stay the same. AI Gateway also provides provider-specific endpoints when you need features from the OpenAI Responses API, Anthropic Messages API, or Gemini API.</p>',
+    },
+    {
+      question: 'Can I use AI Gateway with Claude Code, Codex, or other coding agents?',
+      answer:
+        '<p>Yes. AI Gateway can be the model provider for coding agents such as Claude Code, the Codex CLI, OpenCode, Cline, and GitHub Copilot CLI, so they don&apos;t need an Anthropic or OpenAI API key or subscription. Give each agent its own Neon credential, and its usage draws on your organization&apos;s prepaid balance at provider prices. An agent that speaks one API uses the models on that endpoint, so Claude Code runs Claude models and the Codex CLI runs GPT models. See <a href="/docs/ai-gateway/coding-agents">Use coding agents with Neon AI Gateway</a> for a setup guide for each supported agent.</p>',
     },
     {
       question: 'Which plans can use AI Gateway?',
