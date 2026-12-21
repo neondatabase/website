@@ -14,7 +14,7 @@ summary: >-
   evaluating it, and --allow-protected, --update-existing, or -y to answer
   the apply confirmation prompts in non-interactive use.
 enableTableOfContents: true
-updatedOn: '2026-12-07T17:38:41.154Z'
+updatedOn: '2026-12-21T15:48:19.237Z'
 ---
 
 The `config` command manages a branch declaratively with a `neon.ts` policy file: scaffold a starter config, inspect the branch's live state, preview what an apply would change, and apply the policy. For the `neon.ts` file format, see the [neon.ts reference](/docs/reference/neon-ts).
@@ -115,6 +115,18 @@ Enables the Data API by setting `dataApi: true`, and enables Managed Better Auth
 
 ```bash
 neon config add data-api
+```
+
+### neon config add search (#add-search)
+
+Enables [Lakebase Search](/docs/ai/lakebase-search) by setting `search: true`. `neon config apply` then installs the `lakebase_vector` and `lakebase_text` extensions on Postgres 16 or later.
+
+<CliUsage command="config add search" />
+
+<CliOptions command="config add search" />
+
+```bash
+neon config add search
 ```
 
 ### neon config add ai-gateway (#add-ai-gateway)
