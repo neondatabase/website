@@ -1131,6 +1131,8 @@
               slug: ai-gateway/authentication
             - title: Data retention
               slug: ai-gateway/data-retention
+            - title: Metrics
+              slug: ai-gateway/metrics
             - title: Troubleshooting
               slug: ai-gateway/troubleshooting
     - title: Lakebase Search
