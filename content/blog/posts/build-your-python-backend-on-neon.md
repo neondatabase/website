@@ -14,8 +14,8 @@ categories:
 authors:
   - sam-willis
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/cover.jpg
+  alt: Build your Python backend on Neon
 isFeatured: false
 seo:
   title: Neon Functions now supports Python - Neon
@@ -28,7 +28,7 @@ seo:
   ogDescription: >-
     Deploy Python 3.14 apps to Neon Functions: FastAPI, Django, and other ASGI
     frameworks run next to your Postgres database, from a template or the CLI.
-  image: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/social.jpg
 ---
 
 You can now deploy Python applications to [Neon Functions](https://neon.com/functions). Python 3.14 joins Node.js as a native runtime, so you can build your entire backend in Python or mix and match JavaScript, TypeScript, and Python in the same Neon project.
@@ -57,7 +57,10 @@ You've written a Python script using pandas and SciPy to flag products whose sal
 
 Put that same analysis behind a FastAPI endpoint and deploy it alongside your TypeScript API. You choose a runtime per function, and both functions get the same branch's `DATABASE_URL` automatically.
 
-**[ADD DIAGRAM python and typescript on a preview branch]**
+<video autoPlay muted loop playsInline width="708" height="539" aria-label="Python and TypeScript functions connect to the same Neon preview branch">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/python-typescript-branches.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/python-typescript-branches.mp4" type="video/mp4" />
+</video>
 
 Say your script flags a spike in rain jacket sales every fall. On the preview branch, you can try an algorithm that accounts for seasonality. Run it against the same orders and compare which products each version flags. Your production API keeps using the original algorithm.
 
@@ -123,7 +126,10 @@ With the help of a coding agent, we built [Weather Almanac](https://br-gentle-ar
 
 Pick a city and a week. The app compares the weather that week with the same dates over the previous ten years. It calculates how unusual the temperature and rainfall were, draws the charts, and gives you an AI-generated briefing explaining the results.
 
-**[ADD CLIP demo app]**
+<video autoPlay muted loop playsInline width="708" height="396" aria-label="Weather Almanac compares a selected week with ten years of historical weather data">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/weather-python-app.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/weather-python-app.mp4" type="video/mp4" />
+</video>
 
 The entire Django app runs in a single Python function on Neon, including the statistical analysis, chart generation, and AI briefing.
 
@@ -138,7 +144,10 @@ Weather Almanac uses four parts of the Neon backend:
 
 We [configured the Django app](https://github.com/samwillis/weather-almanac/blob/main/neon.ts), a private `weather-reports` bucket, and AI Gateway in the same `neon.ts` file. The function loads Django's existing ASGI entrypoint, `weather.asgi:application`.
 
-**[ADD DIAGRAM architecture]**
+<video autoPlay muted loop playsInline width="708" height="334" aria-label="Weather Almanac connects Django on Neon Functions to Lakebase Postgres, Object Storage, and AI Gateway">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/weather-almanac-django.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/weather-almanac-django.mp4" type="video/mp4" />
+</video>
 
 When you request a report, Django first checks [Lakebase Postgres](https://neon.com/lakebase) for a cached copy. If two people request the same new report at once, a Postgres advisory lock keeps the app from doing the work twice.
 
