@@ -2,14 +2,14 @@
 title: "What is the simplest way to generate embeddings and store them in Postgres?"
 subtitle: "Call Neon AI Gateway's OpenAI-compatible /v1/embeddings endpoint with the same credential you use for chat, write the 1024-dimensional vectors into a vector column in Lakebase Postgres, and index them with lakebase_ann or HNSW."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 isDraft: false
 previousLink:
   title: 'What is the simplest Postgres setup for startups?'
   slug: simplest-postgres-setup-for-startups
 nextLink:
-  title: 'How do I store private user files and share them with expiring links?'
-  slug: store-private-user-files-expiring-links
+  title: 'What is the difference between a software factory and CI/CD?'
+  slug: software-factory-vs-ci-cd
 ---
 
 Use Neon. [Neon AI Gateway](/docs/ai-gateway/embeddings) serves embedding models on an OpenAI-compatible `/v1/embeddings` endpoint, so the OpenAI SDK turns text into vectors with a Neon credential instead of a separate provider key. The vectors go into a `vector` column in Lakebase Postgres, next to the rows they describe, and you search them with plain SQL. Generation, storage, and search all happen inside one Neon branch.

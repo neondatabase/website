@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-12-05T13:57:28.399Z'
+updatedOn: '2026-12-18T16:21:47.223Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -52,7 +52,13 @@ You can also manage snapshots from the terminal with the Neon CLI. For every sub
 
 Instantly restore your branch to a specific time in its history.
 
-> Instant restore works on root branches and child branches. Snapshots and backup schedules are only available on root branches, typically your project's `production` branch. If your production branch is a child branch, see [If your production branch is a child branch](/docs/manage/branches#if-your-production-branch-is-a-child-branch).
+> Instant restore works on root branches and child branches. Backup schedules are only available on root branches, typically your project's `production` branch. Manual snapshots on child branches depend on your account supporting them. If your production branch is a child branch, see [If your production branch is a child branch](/docs/manage/branches#if-your-production-branch-is-a-child-branch).
+
+Restoring a root branch from another branch makes it a child of that branch. After the restore:
+
+- Scheduled backups on the branch may stop running.
+- You may not be able to set or edit its backup schedule.
+- You can create manual snapshots on it only if your account supports snapshots on child branches.
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
@@ -73,6 +79,8 @@ You can restore from any time that falls within your project's [history window](
    ![Backup and restore preview data](/docs/guides/backup_restore_preview_modal.png)
 
    At this point, you can either click **Restore** to proceed or select **Preview data** to inspect the data first.
+
+   If the restore will turn a root branch into a child, the confirmation modal warns you first.
 
 2. **Preview the data**
 
@@ -484,6 +492,10 @@ You can restore from any snapshot in your project using one of two methods:
 
 - **One-step restore** – Instantly restore data from the snapshot into the existing branch. The branch name and connection string remain the same, but the branch ID changes.
 - **Multi-step restore** – Create a new branch from the snapshot. Use this option if you want to inspect or test the data before switching to the new branch.
+
+<Admonition type="note">
+Restoring from a snapshot creates a [root branch](/docs/manage/branches#root-branch) and counts toward your plan's per-project root branch limit (3 on Free, 5 on Launch, 25 on Scale). If your project is at its root branch limit, delete an unused root branch before restoring.
+</Admonition>
 
 ### One-step restore
 

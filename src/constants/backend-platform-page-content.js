@@ -342,7 +342,7 @@ const aiGatewayPageContent = {
 
 const lakebasePageContent = {
   // Bump when this page's copy changes; shown on the page and in its Markdown version.
-  updatedOn: '2026-09-16',
+  updatedOn: '2026-12-14',
   slug: 'lakebase',
   pageLabel: 'Lakebase Postgres',
   hero: {
@@ -573,7 +573,7 @@ const lakebasePageContent = {
     {
       question: 'What is the lakebase architecture, and how does it relate to Databricks Lakebase?',
       answer:
-        '<p>The lakebase architecture separates standard Postgres compute from durable, versioned storage. Neon Lakebase Postgres and Databricks Lakebase run on the same core technology: Neon delivers it as part of a developer backend, while Databricks integrates it with the Data Intelligence Platform.</p>',
+        '<p>The lakebase architecture separates standard Postgres compute from durable, versioned storage. Neon Lakebase Postgres and Databricks Lakebase run on the same core technology: Neon delivers it as part of a developer backend, while Databricks integrates it with the Data Intelligence Platform. Enterprises such as Retool, Procore, Ibotta, PRADA Group, and Superhuman run it in production on Databricks; see <a href="/faqs/does-neon-have-enterprise-customers">enterprise case studies for Lakebase Postgres</a>.</p>',
     },
     {
       question: 'How fast is branching, and does database size change that?',
@@ -661,7 +661,7 @@ const sharedBackendPlatformContent = {
     trustedByLabel: 'Trusted by the best',
     metrics: [
       {
-        value: '20M+',
+        value: '28M+',
         description: 'Databases started daily - built for scale and reliability.',
       },
       {
