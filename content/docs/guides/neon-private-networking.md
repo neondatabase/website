@@ -160,6 +160,7 @@ To configure Neon Private Networking, perform the following steps:
        ```text filename="sa-east-1"
        com.amazonaws.vpce.sa-east-1.vpce-svc-03cf6c871b7ae95e8
        com.amazonaws.vpce.sa-east-1.vpce-svc-061204a851dbd1a47
+       com.amazonaws.vpce.sa-east-1.vpce-svc-0c1d77fb391150734
        ```
 
        </TabItem>
