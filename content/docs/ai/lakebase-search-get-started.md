@@ -35,7 +35,7 @@ CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;
 
 `lakebase_vector` depends on `vector` (pgvector), so `CASCADE` installs `vector` if it's missing.
 
-To use the Neon CLI instead, add `search: true` to [`neon.ts`](/docs/reference/neon-ts#search) and apply it:
+To use the Neon CLI (9.21.0 or later) instead, add `search: true` to [`neon.ts`](/docs/reference/neon-ts#search) and apply it:
 
 ```bash
 neon config add search

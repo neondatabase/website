@@ -121,7 +121,7 @@ neon config add data-api
 
 ### neon config add search (#add-search)
 
-Sets [`search: true`](/docs/reference/neon-ts#search) in `neon.ts`. Run [`neon config apply`](#apply) to install [Lakebase Search](/docs/ai/lakebase-search-get-started) on Postgres 16 or later.
+Sets [`search: true`](/docs/reference/neon-ts#search) in `neon.ts`. Run [`neon config apply`](#apply) to install [Lakebase Search](/docs/ai/lakebase-search-get-started) on Postgres 16 or later. Requires the Neon CLI 9.21.0 or later.
 
 <CliUsage command="config add search" />
 
