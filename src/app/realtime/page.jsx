@@ -68,7 +68,7 @@ const RealtimePage = () => (
     <Faq
       className="py-20 xl:py-16 lg:py-12 md:py-10 [&_p_a]:underline [&_p_a]:underline-offset-2 [&_p_code]:my-0 [&_p_code]:inline [&_p_code]:p-0 [&_p_code]:wrap-anywhere"
       items={content.faqItems}
-      titleLines={['Your questions,', 'answered']}
+      titleLines={content.faqTitleLines}
       updatedOn={content.updatedOn}
       variant="lakebase"
     />

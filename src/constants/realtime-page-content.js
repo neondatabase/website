@@ -361,6 +361,7 @@ const realtimePageContent = {
     buttonText: 'Read the docs',
     buttonUrl: '/docs/realtime/quickstart',
   },
+  faqTitleLines: ['Quick answers', 'about Realtime'],
   faqItems: [
     {
       question: 'What is Neon Realtime?',

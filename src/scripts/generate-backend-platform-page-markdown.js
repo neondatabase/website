@@ -504,6 +504,7 @@ const renderRealtimeMarkdown = (links) => {
     postgres,
     backendServices,
     collections,
+    faqTitleLines,
     faqItems,
     cta,
   } = realtimePageContent;
@@ -549,7 +550,7 @@ const renderRealtimeMarkdown = (links) => {
         ...(hideHeader ? [] : [`## ${title.replace(/\.$/, '')}`, description]),
         items.map(renderCollectionItem).join('\n'),
       ]),
-    renderFaq(faqItems),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
     renderBackendServices({ ...sharedBackendPlatformContent.backendServices, ...backendServices }),
     `## ${cta.title}`,
     cta.description,
