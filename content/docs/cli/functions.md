@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
-updatedOn: '2026-12-18T11:06:49.573Z'
+updatedOn: '2026-12-21T15:48:19.237Z'
 ---
 
 The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
@@ -74,6 +74,20 @@ Next:
 ```
 
 Templates live in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. Set `NEON_FUNCTION_REGISTRY_DIR` to a local copy of that directory to install templates you're developing. See [Test a template locally](/docs/compute/functions/registry#test-your-template-locally).
+
+## neon functions add (#add)
+
+Declares a function in `neon.ts` from a handler file or an existing Node or Python project, creating `neon.ts` if needed. It's the same command as [`neon config add function`](/docs/cli/config#add-function), and it makes no API calls. For how the CLI reads a Python project, see [Add a Python function](/docs/compute/functions/python#add-a-python-function).
+
+<CliUsage command="functions add" />
+
+<CliOptions command="functions add" />
+
+Declare the Python project in `./api` as the `api` function:
+
+```bash
+neon functions add api --source ./api
+```
 
 ## neon functions templates (#templates)
 

@@ -3,17 +3,20 @@ title: Use Claude Code with Neon AI Gateway
 subtitle: Connect Claude Code to Neon AI Gateway's Anthropic Messages endpoint and run Fable, Opus, Sonnet, and Haiku with one Neon credential, without an Anthropic API key or a Claude subscription.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-18T13:49:01.760Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
-Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. The same credential works for every Claude model in the gateway catalog. Since it's a Neon credential, you can rotate or revoke it with the Neon CLI.
+Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
 
-This guide walks through setting up a Neon credential for Claude Code. You'll save it in your keychain or a token file, configure Claude Code to use the gateway, test the connection, select models, and rotate and revoke the credential.
+The same credential works for every Claude model in the model catalog. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to save the credential in your keychain or a token file and configure Claude Code to use the gateway. You'll also test the connection and select models.
 
 ## Demo
 
-The tabs below show Claude Code running through the gateway. The steps were tested with Claude Code 2.1.340 on Linux and 2.1.337 on macOS:
+The tabs below show Claude Code 2.1.340 running through the gateway:
 
 <Tabs labels={["Session", "Status", "Models", "More models"]}>
 
@@ -193,20 +196,13 @@ nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  claude-code  user            ai_gatew
 
 ## Choose a model
 
-Claude Code's model roles map to models in the gateway catalog without any model settings:
+Claude Code's model roles, `opus` (the default), `sonnet`, `haiku`, and `fable`, map to the matching Claude models in the [model catalog](/docs/ai-gateway/overview#available-models) without any model settings.
 
-| Role             | Model ID            |
-| ---------------- | ------------------- |
-| `opus` (default) | `claude-opus-5-5`   |
-| `sonnet`         | `claude-sonnet-5-5` |
-| `haiku`          | `claude-haiku-5-5`  |
-| `fable`          | `claude-fable-5-2`  |
+You can switch models with `/model` during a session, or start with `claude --model sonnet`. Input and output prices per token in the `/model` picker match the prices in the catalog.
 
-You can switch models with `/model` during a session, or start with `claude --model sonnet`. Input and output prices per token in the `/model` picker match the prices for these four models in the [gateway catalog](/docs/ai-gateway/models).
+For the gateway's other Claude models, such as older versions, you have three options:
 
-For the gateway's other Claude models, such as `claude-opus-4-8` or `claude-sonnet-4-6`, you have three options:
-
-- Pass the model ID directly: `claude --model claude-opus-4-8`.
+- Pass the model ID directly, for example `claude --model claude-opus-4-8`.
 - Turn on gateway model discovery, so `/model` lists them, as in the [More models](#demo) tab. Claude Code reads the list from the gateway's `/v1/models` endpoint:
 
   ```json filename="~/.claude/settings.json"
@@ -221,7 +217,7 @@ For the gateway's other Claude models, such as `claude-opus-4-8` or `claude-sonn
 
 The endpoint only supports Anthropic models. Running `claude --model gpt-5-5` returns `API Error: 400 model "gpt-5-5" is not available on the anthropic_messages endpoint`.
 
-File edits and shell commands, subagents, the WebSearch and WebFetch tools, image reading, and prompt caching also worked through the gateway in testing. Prompt caching is on by default, so later requests read the repeated part of each prompt from the cache. For Opus 5.5, the gateway catalog shows the price of cache reads at $0.20 per million tokens, compared to $4 for input without caching.
+File edits and shell commands, subagents, the WebSearch and WebFetch tools, image reading, and prompt caching also work through the gateway. Prompt caching is on by default, so later requests read the repeated part of each prompt from the cache. Cache reads cost less than input without caching.
 
 ## Rotate and revoke the credential
 
@@ -263,7 +259,7 @@ To stop Claude Code from calling models, revoke the credential:
 neon credentials revoke <token-id>
 ```
 
-Subsequent requests cause Claude Code to retry 10 times over a few minutes before erroring with `Not logged in · Please run /login`. Press `Esc` to exit the retries sooner. To connect to the gateway again, create a new credential as described in [Create a credential for Claude Code](#create-a-credential-for-claude-code).
+Later requests make Claude Code retry, then fail with `Not logged in · Please run /login`. Press `Esc` to stop the retries. To connect to the gateway again, create a new credential as described in [Create a credential for Claude Code](#create-a-credential-for-claude-code).
 
 </Steps>
 
@@ -285,7 +281,7 @@ Since Claude Code doesn't prompt for permissions in `-p` mode, you should pass `
 
 ## Usage limits
 
-Each request from Claude Code includes the system prompt, tool definitions, and the conversation so far. The first request in a new session sent about 17,000 tokens in testing, so a long session with Fable or Opus may hit the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). If a request exceeds a limit, Claude Code will show `API error · retrying in 35s · attempt 1/10` and retry. The retry goes through once the minute resets.
+Each request from Claude Code includes the system prompt, tool definitions, and the conversation so far, so a long session with Fable or Opus can reach the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). If a request exceeds a limit, Claude Code shows an `API error · retrying` message and retries. The retry goes through once the minute resets.
 
 ## Troubleshooting
 
@@ -299,7 +295,7 @@ The base URL is incorrect. It should end with `/anthropic` and not include `/v1`
 <details>
 <summary>API Error: 400 unknown model "claude-opus-9-9"</summary>
 
-The gateway doesn't serve that model ID. Use an ID from the [gateway catalog](/docs/ai-gateway/models), or [map the role](#choose-a-model) to one.
+The gateway doesn't serve that model ID. Use an ID from the [model catalog](/docs/ai-gateway/overview#available-models), or [map the role](#choose-a-model) to one.
 
 </details>
 
@@ -327,12 +323,12 @@ You have an `ANTHROPIC_AUTH_TOKEN` exported in your shell. Claude Code will use 
 <details>
 <summary>Both apiKeyHelper and ANTHROPIC_API_KEY set · auth may not work as expected</summary>
 
-You selected **Yes** when Claude Code prompted about an `ANTHROPIC_API_KEY` that was exported. Requests still worked in testing, because the gateway gets the token from the `Authorization` header. To get rid of the message, unset `ANTHROPIC_API_KEY` or disable **Use custom API key** in `/config`.
+You selected **Yes** when Claude Code prompted about an `ANTHROPIC_API_KEY` that was exported. Requests still work, because the gateway gets the token from the `Authorization` header. To get rid of the message, unset `ANTHROPIC_API_KEY` or disable **Use custom API key** in `/config`.
 
 </details>
 
 <details>
-<summary>API error · retrying in 35s · attempt 1/10</summary>
+<summary>API error · retrying</summary>
 
 If there's no other error message, this might be a [usage limit](#usage-limits) error.
 
@@ -351,7 +347,7 @@ Yes. Use a separate Claude Code configuration directory for your gateway setup. 
 </FaqItem>
 
 <FaqItem question="Which Claude models can Claude Code use through the gateway?">
-All Claude models in the [AI Gateway catalog](/docs/ai-gateway/models), including Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and older models like Opus 4.8. GPT, Gemini, and open-weight models are not available on the Anthropic Messages endpoint, so Claude Code can't use them.
+All Claude models in the [model catalog](/docs/ai-gateway/overview#available-models). GPT, Gemini, and open-weight models are not available on the Anthropic Messages endpoint, so Claude Code can't use them.
 </FaqItem>
 
 <FaqItem question="Does this work in the Claude Code extension for VS Code?">
@@ -369,5 +365,6 @@ Claude Code sends your prompts and the contents of any files it reads as part of
 - To learn about headers, prompt caching, and extended thinking, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
 - To give Claude Code access to your Neon projects, set up the [Neon MCP Server](/guides/claude-code-mcp-neon).
 - To run several Claude Code subagents at once, each on its own Neon branch, see [Claude Code subagents in parallel](/guides/isolated-subagents-neon-branching).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>
