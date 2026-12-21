@@ -887,6 +887,8 @@
               slug: realtime/guides/subscribing
             - title: 'Client-side reactivity'
               slug: realtime/guides/reactivity
+            - title: 'Paginating live queries'
+              slug: realtime/guides/pagination
             - title: 'Optimistic mutations'
               slug: realtime/guides/mutations
             - title: 'Server-side rendering'
