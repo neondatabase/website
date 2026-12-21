@@ -17,7 +17,7 @@ authors:
   - carlota-soto
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.jpg
-  alt: Encore todo.ts file declaring a SQLDatabase, next to a Neon branches panel with one branch per pull request
+  alt: Encore todo.ts file declaring a Postgres database, next to a Neon branches panel with one branch per pull request
 isFeatured: false
 seo:
   title: Encore just shipped its Cloud SDK for agents - Neon
@@ -33,7 +33,7 @@ seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/social.jpg
 ---
 
-![An Encore todo.ts file declaring a SQLDatabase, next to a Neon branches panel with a staging branch and one branch per pull request, pr-128 to pr-131, provisioned by Encore](https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.jpg)
+![An Encore todo.ts file declaring a Postgres database, next to a Neon branches panel with a staging branch and one branch per pull request, pr-128 to pr-131, provisioned by Encore](https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.jpg)
 
 Today Encore launched [a new open-source Cloud SDK](https://encore.dev/blog/introducing-cloud-sdk) and a new direction for the Encore Platform. The goal is to give AI agents the infrastructure, feedback loops, and engineering guardrails they need to take code to production on their own.
 

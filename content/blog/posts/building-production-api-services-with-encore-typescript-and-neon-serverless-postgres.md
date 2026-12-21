@@ -38,6 +38,8 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/cover.jpg
 ---
 
+> **Update, December 2026.** This 2024 walkthrough uses an earlier version of Encore. To build a new service, follow the [current Neon integration guide](/docs/guides/encore) or [build a URL shortener with the Encore Cloud SDK](https://encore.dev/docs/tutorials/url-shortener).
+
 ![Deploy backends faster with Neon and Encore](https://cdn.neonapi.io/public/images/pages/blog/building-production-api-services-with-encore-typescript-and-neon-serverless-postgres/neon-deploy-faster-1-1024x576-2f2a5213.jpg)
 
 Starting today, [Encore](https://encore.dev/) now supports using Neon Postgres for all Encore environments, including those in the cloud on Amazon Web Services (AWS) and Google Cloud Platform (GCP).

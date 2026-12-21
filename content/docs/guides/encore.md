@@ -1,60 +1,69 @@
 ---
 title: Connect an Encore application to Neon
-subtitle: Install Encore, declare a database in code, and connect it to Lakebase Postgres on Neon in Encore Cloud or in a self-hosted Docker image
+subtitle: Run a TypeScript API with local Postgres and deploy it with Lakebase Postgres on Neon
 summary: >-
-  To connect an Encore app to Lakebase Postgres on Neon, declare the database in
-  code with SQLDatabase, then add a Neon API key to Encore Cloud or pass the
-  database's connection details to a Docker image built with encore build docker.
-  Covers Encore.ts, local Postgres in Docker, deploying to Encore Cloud,
-  self-hosting, and troubleshooting.
+  Use the Encore Cloud SDK v2 with Express. Create a database and migration,
+  test locally, then connect a new or existing Neon project through the
+  Encore Platform or configure a self-hosted application.
 enableTableOfContents: true
 updatedOn: '2026-11-20T23:55:45.722Z'
 ---
 
 <PromptBlock src="/prompts/encore-prompt.md" labels={["Set up your agent and follow this guide", "Look up Encore's docs", "Connect your Encore app"]} />
 
+Build a messages API from an empty directory, then run it against Lakebase Postgres on Neon. The [Encore Cloud SDK](https://encore.dev/docs/quick-start) lets you declare the database in TypeScript. Express handles the HTTP requests. You can try the API locally before you create any cloud resources.
+
+If you already have an application, [keep your framework](https://encore.dev/docs/frameworks) and existing infrastructure. Install `@encore.dev/sdk`, run `encore app init` once if needed, and adapt the service and gateway definitions to your routes. You can keep an existing Neon client and its connection settings. The managed database and migration steps here apply to the database declared in this example. Avoid pointing two migration tools at the same schema.
+
 <Steps>
 
-## Install the Encore CLI
+## Create a TypeScript project
 
-Install the Encore CLI, which runs your app locally and deploys it to Encore Cloud, Encore's hosted platform. Encore is a development platform for backends. It provisions the databases that your code declares. This guide uses TypeScript.
-
-<CodeTabs labels={["macOS", "Linux", "Windows"]}>
-
-```bash
-brew install encoredev/tap/encore
-```
-
-```bash
-curl -L https://encore.dev/install.sh | bash
-```
-
-```bash
-iwr https://encore.dev/install.ps1 | iex
-```
-
-</CodeTabs>
-
-## Sign in and create an app
-
-Sign in with `encore auth login`, which opens a browser, then create the app with `encore app create`. Signing in first makes the CLI create the app on Encore Cloud, which the deploy step needs.
+Install Node.js 22.18 or later, Git, curl, OpenSSL and the [Encore CLI v2](https://encore.dev/docs/installation). These commands use npm.
 
 ```bash filename="Terminal"
-encore auth login
-encore app create my-neon-app --example=ts/empty
-cd my-neon-app
+mkdir neon-encore && cd neon-encore
+git init
+npm init -y
+npm pkg set type=module
+npm install @encore.dev/sdk@2 express@5
+npm install -D typescript@5 @types/node@22 @types/express@5
+encore app init
+printf 'node_modules/\n' >> .gitignore
+mkdir -p hello/migrations
 ```
 
-`--example=ts/empty` creates a TypeScript app from Encore's empty template. Always pass `--example`: without a terminal, the CLI can't ask for a language, and it creates a Go app. If you aren't signed in, the CLI asks you to sign in when it runs in a terminal. Without a terminal, it creates the app locally and reports that it isn't linked to Encore Cloud. To link it later, run `encore app link <app-id>`, using the app ID shown in the Encore Cloud dashboard.
+## Route requests to Express
 
-## Declare a database in a service
+Create the gateway at the project root next to `encore.app.json`. The service in `hello` exposes two paths through this gateway.
 
-Create a service named `hello`. Encore creates a database named `hello` for it, and applies the migration in `hello/migrations` to that database. The service also has three endpoints: one that writes a message, one that lists messages, and one that returns the Postgres version.
+```json filename="encore.gateway.json"
+{ "name": "api" }
+```
 
-```typescript filename="hello/encore.service.ts"
-import { Service } from 'encore.dev/service';
+```json filename="hello/encore.service.json"
+{
+  "name": "hello",
+  "lang": "typescript",
+  "entry": "hello.ts",
+  "api": {
+    "specs": [{ "name": "hello", "type": "http", "prefix": "/" }],
+    "expose": [
+      { "gateway": "api", "path": "/messages" },
+      { "gateway": "api", "path": "/version" }
+    ]
+  }
+}
+```
 
-export default new Service('hello');
+## Declare a database and migration
+
+The database name is `hello`. The migration directory is relative to the file where you declare the database.
+
+```typescript filename="hello/db.ts"
+import { Database } from '@encore.dev/sdk/storage/postgres';
+
+export const db = new Database('hello', { migrations: './migrations' });
 ```
 
 ```sql filename="hello/migrations/1_create_table.up.sql"
@@ -65,170 +74,169 @@ CREATE TABLE messages (
 );
 ```
 
-```typescript filename="hello/hello.ts"
-import { api } from 'encore.dev/api';
-import { SQLDatabase } from 'encore.dev/storage/sqldb';
+## Add the routes
 
-// Encore creates this database, runs the migrations, and connects the app to it.
-export const db = new SQLDatabase('hello', {
-  migrations: './migrations',
-});
+Create an Express server with a shared token for testing. If you have an Express server, keep its router and replace `app.listen(...)` with `await run(app)`. Adapt the authentication to your application before sharing it with users.
+
+```typescript filename="hello/hello.ts"
+import { run } from '@encore.dev/sdk';
+import { secret } from '@encore.dev/sdk/config';
+import express from 'express';
+import { db } from './db.ts';
 
 interface Message {
-  id: number;
+  id: string;
   text: string;
   created_at: Date;
 }
 
-export const create = api(
-  { expose: true, method: 'POST', path: '/messages' },
-  async (req: { text: string }): Promise<Message> => {
-    const row = await db.queryRow<Message>`
-      INSERT INTO messages (text)
-      VALUES (${req.text})
-      RETURNING id, text, created_at
-    `;
-    if (!row) throw new Error('Failed to create message');
-    return row;
-  }
-);
+const app = express();
+const token = secret('ApiToken');
 
-export const list = api(
-  { expose: true, method: 'GET', path: '/messages' },
-  async (): Promise<{ messages: Message[] }> => {
-    const messages = await db.queryAll<Message>`
-      SELECT id, text, created_at FROM messages ORDER BY created_at DESC
-    `;
-    return { messages };
+app.use((req, res, next) => {
+  if (!token() || req.get('authorization') !== `Bearer ${token()}`) {
+    res.sendStatus(401);
+    return;
   }
-);
+  next();
+});
 
-export const version = api(
-  { expose: true, method: 'GET', path: '/version' },
-  async (): Promise<{ version: string | undefined }> => {
-    const row = await db.queryRow<{ version: string }>`SELECT version()`;
-    return { version: row?.version };
+app.use(express.json({ limit: '16kb' }));
+
+app.post('/messages', async (req, res) => {
+  const text = req.body?.text;
+  if (typeof text !== 'string' || !text.trim()) {
+    res.status(400).json({ error: 'Provide a nonempty text field' });
+    return;
   }
-);
+  const row = await db.queryRow<Message>`
+    INSERT INTO messages (text) VALUES (${text})
+    RETURNING id::text AS id, text, created_at
+  `;
+  if (!row) throw new Error('Failed to create message');
+  res.status(201).json(row);
+});
+
+app.get('/messages', async (_req, res) => {
+  const messages = await db.queryAll<Message>`
+    SELECT id::text AS id, text, created_at FROM messages
+    ORDER BY created_at DESC, messages.id DESC LIMIT 50
+  `;
+  res.json({ messages });
+});
+
+app.get('/version', async (_req, res) => {
+  const row = await db.queryRow<{ version: string }>`SELECT version()`;
+  res.json(row);
+});
+
+await run(app);
 ```
 
 ## Run the app locally
 
-Start Docker, then run the app. Keep it running in its own terminal:
+Generate a token in your first terminal. The `hello.` prefix scopes the secret to the service. Encore stores the value in the local, Git-ignored `secrets.user.toml` file.
+
+```bash filename="Terminal"
+TOKEN=$(openssl rand -hex 32)
+printf %s "$TOKEN" | encore secret set hello.ApiToken
+```
+
+In a second terminal, open the same project directory and run the app.
 
 ```bash filename="Terminal"
 encore run
 ```
 
-Encore starts Postgres in Docker for local development, creates the `hello` database, and applies the migration. This local database isn't your Neon project. The API runs at `http://localhost:4000`, and the local development dashboard runs at `http://localhost:9400`.
+Encore downloads and runs Postgres locally and applies the migration. You don't need Docker for this step.
 
-From another terminal, create a message and read the Postgres version.
+In the first terminal, use the local gateway. If Encore prints a different port, use it here.
 
-```bash filename="Terminal"
-curl -X POST http://localhost:4000/messages \
-  -H "Content-Type: application/json" \
-  -d '{"text": "Hello from Encore!"}'
-
-curl http://localhost:4000/version
+```bash
+BASE=http://localhost:4000/api
+curl -i "$BASE/messages"
+curl -i "$BASE/messages" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Hello from Encore!"}'
+curl -fsS "$BASE/messages" -H "Authorization: Bearer $TOKEN"
+curl -fsS "$BASE/version" -H "Authorization: Bearer $TOKEN"
 ```
 
-The `/version` route returns the version of Encore's local Postgres.
-
-## Connect a Neon database to Encore
-
-Encore doesn't read `DATABASE_URL` or other env files, so `neon link` isn't used here. `encore run` uses the local Postgres. A Neon environment in Encore Cloud uses the Neon branch you pick when you create it.
-
-To let Encore Cloud use your Neon account, add a Neon API key to your app. The person who owns the Neon account does both steps:
-
-1. Create an API key in the [Neon Console](https://console.neon.tech/app/settings/api-keys). See [Manage API keys](/docs/manage/api-keys).
-2. In the [Encore Cloud dashboard](https://app.encore.dev), open your app and go to **App Settings** > **Integrations** > **Neon**. Click **Connect Account**, give it a name, and paste the key.
+The first request returns `401`. The next one returns `201` with the new message. Find the same ID in the list and check the Postgres version.
 
 </Steps>
 
-## Deploy
+## Use Lakebase Postgres on Neon
 
-### Deploy to Encore Cloud
+1. Put the app in its own Git repository. Keep `secrets.user.toml` out of Git. Run `encore auth login` and `encore platform link`, then follow the prompts to link your repository. Commit the app, including the migration and manifests.
+2. Create a [Neon API key](https://console.neon.tech/app/settings/api-keys). In the [Encore dashboard](https://app.encore.dev), open your app, go to **App Settings > Integrations > Neon**, and connect your account. Paste the key only in the dashboard.
+3. In **Environments > Create Environment**, select your compute provider and region. To run in your own [AWS account](https://encore.dev/docs/platform/deploy/aws) or [Google Cloud project](https://encore.dev/docs/platform/deploy/gcp), connect it first. Select **Neon database** for the database. Pick **New Neon project** or **Branch from Neon project** for an isolated test. Importing an existing branch runs migrations against its data.
+4. Choose manual deployment and create an environment named `neon-test`. Generate a separate token for this environment in the first terminal.
 
-Every Encore Cloud app starts with an environment named `staging`, a development environment on Encore Cloud's free hosting. Its database is managed by Encore Cloud, not in your Neon account. Each push to your app's `main` branch deploys to it. Commit your code, then push to the `encore` remote:
-
-```bash filename="Terminal"
-git add -A
-git commit -m "Add hello service"
-git push encore
+```bash
+TOKEN=$(openssl rand -hex 32)
+printf %s "$TOKEN" | encore secret set --env neon-test hello.ApiToken
 ```
 
-To run production on Neon, create a production environment. Encore Cloud deploys production environments to your own AWS or Google Cloud account, which you connect in the dashboard first; its free hosting is for development environments (see Encore's [environments docs](https://encore.dev/docs/platform/deploy/environments)).
+Push the commit to the linked remote and deploy it to `neon-test`. Set `BASE` to the deployed gateway URL without the local `/api` prefix. Repeat the three authenticated requests with the new token and verify the inserted row on the selected Neon branch. Your local rows stay on your machine.
 
-1. In the Encore Cloud dashboard, open your app's **Environments** page and click **Create Environment**. Choose the **Production** type and name the environment `production`.
-2. In the Database section, select **Neon database**. To have Encore create a new Neon project, select **New Neon project**, then choose a Neon account and region. Encore creates the project and branch. To use an existing Neon project instead, choose **Branch from Neon project** or **Import Neon branch**.
-3. In **Deployments** > **New Deploy**, choose the `production` environment and your branch.
+This sample uses one shared token. Add per-user authentication and authorization before serving real user data.
 
-Encore runs your migrations as part of each deploy.
+In the [Neon Console](https://console.neon.tech), open the SQL Editor for the branch and database used by the deployed service. Check the message ID against the deployed API response.
+
+```sql
+SELECT id, text, created_at
+FROM messages
+ORDER BY id DESC
+LIMIT 5;
+```
 
 To create a development branch of your database, create another environment and choose **Branch from Encore environment**.
 
 With Neon as the database, Encore's [preview environments](https://encore.dev/docs/platform/deploy/preview-environments) for pull requests each get their own copy of the database of an environment you choose, such as `staging`, as a Neon branch. Set the source environment in **App Settings** > **Preview Environments**.
 
-### Self-host with Docker
+## Self-host with Docker
 
-To run the app on your own infrastructure, build a Docker image with `encore build docker`. The build needs an infra config file, a JSON file that tells the image where its database is. Without `--config`, the build fails with the error "Your infra configuration is incomplete".
-
-Create a project in the Neon Console. Then copy the host, database name, and role name from the **Connect** dialog for your default branch. Use the pooled host (with `-pooler`), the dialog's default, which suits an app that serves requests. Leave the password out of the file, and set it in the environment that runs the image:
-
-```json filename="infra-config.json"
-{
-  "$schema": "https://encore.dev/schemas/infra.schema.json",
-  "metadata": {
-    "app_id": "your-app-id",
-    "env_name": "production",
-    "env_type": "production"
-  },
-  "sql_servers": [
-    {
-      "host": "your-neon-host",
-      "databases": {
-        "hello": {
-          "name": "your-database-name",
-          "username": "your-role-name",
-          "password": { "$env": "NEON_PASSWORD" }
-        }
-      }
-    }
-  ]
-}
-```
-
-Set `app_id` to the `id` in your `encore.app` file. Encore sets it when the app is created while you're signed in, or when you run `encore app link`. The `hello` key matches the name in `new SQLDatabase('hello')`. Then build the image and run it:
+If you manage deployment yourself, you can supply your own Neon connection details at runtime. Start Docker and build the images and [infrastructure configuration](https://encore.dev/docs/self-host/configure-infra) from the project root.
 
 ```bash filename="Terminal"
-encore build docker --config infra-config.json my-neon-app:latest
-docker run -e NEON_PASSWORD -p 8080:8080 my-neon-app:latest
+encore build docker --tag 'neon-encore-{name}:latest' --metadata-out ./build-meta
+encore build infracfg ./build-meta --output 'infra.{image}.json'
 ```
 
-`-e NEON_PASSWORD` passes the value from your shell, so it doesn't appear on the command line.
+The build produces a gateway and service. Keep the generated routing and service settings. Review each configuration file before starting the containers.
 
-The image doesn't run migrations. Before you start it, apply each database's SQL migration files to that database. For the `hello` database, those are the files in `hello/migrations`. Run them over the direct connection (the host without `-pooler`), as Neon recommends for [schema migrations](/docs/connect/connection-pooling#when-to-use-pooled-vs-direct-connections). Any migration tool that does this works. Encore's self-hosting docs name golang-migrate as an example.
+1. In the Neon Console, choose an isolated branch and open **Connect**. Apply the migration in `build-meta/migrations/hello` once using the [direct connection](/docs/connect/connection-pooling#when-to-use-pooled-vs-direct-connections). The images don't apply migrations for you.
+2. In the configuration for `hello`, set the SQL server host to the Neon endpoint including port `5432`. For the logical database `hello`, supply the Neon database name and role. Keep TLS certificate and hostname verification enabled. Use an environment reference such as `{"$env":"NEON_PASSWORD"}` for the password. Set the generated `ApiToken` secret entry to a separate environment reference for the bearer token. Supply both values through your deployment's secret store.
+3. Deploy the containers on a private network where the generated service URLs resolve. Mount each image's configuration read-only, set `ENCORE_INFRA_CONFIG_PATH` to its path inside the container and supply the shared `ENCORE_SERVICE_AUTH_KEY` for signed calls. Publish only the gateway port. See [running the images](https://encore.dev/docs/self-host/build) for the Docker options.
+4. Repeat the authenticated requests against the gateway URL with the self-hosted token. Verify the inserted row on the selected Neon branch.
+
+Delete test environments and branches you no longer need to avoid ongoing charges. Check for shared data before deleting a branch.
 
 ## Troubleshooting
 
 <DefinitionList>
 
-`encore run` can't create the local database
-: Docker isn't running, or it can't be reached. Start Docker, then run `encore run` again.
+Requests return `401`
+: Check the token in the request and its scope. The local value of `hello.ApiToken` stays on your machine. Set the deployed value for the correct environment.
 
-"Your infra configuration is incomplete" from `encore build docker`
-: The app has a database, but the build has no infra config. Pass one with `--config infra-config.json`, as shown in [Self-host with Docker](#self-host-with-docker).
+The app returns data locally but the Neon branch is empty
+: Check that the request went to the deployed gateway URL and that you opened the branch configured for that environment. The local Postgres data stays local.
+
+The container cannot connect to Neon
+: Check the runtime configuration path, Neon host, role and password reference. Make sure the migration ran against the same branch and database.
 
 Migrations fail on an imported Neon branch
-: Encore creates roles for each database, and migrations need the database owner to be the `db_<name>_admin` role. Change the owner of the database on the imported branch to that role. See [Use Neon Postgres](https://encore.dev/docs/platform/infrastructure/neon) in Encore's docs.
+: Check database ownership and the roles required by [Encore's Neon integration](https://encore.dev/docs/platform/infrastructure/neon). Test changes on a separate branch first.
 
 </DefinitionList>
 
 ## Next steps
 
-- [Encore's SQL databases](https://encore.dev/docs/ts/primitives/databases): migrations, transactions, and `encore db shell` for querying local and cloud databases.
-- [Branching](/docs/introduction/branching): how Neon branches work with your data.
-- [Encore with Neon example](https://github.com/neondatabase/examples/tree/main/with-encore): a complete Encore.ts app that uses a Neon database.
+- [The complete example](https://github.com/neondatabase/examples/tree/main/with-encore) includes the routes, migration and a TypeScript check.
+- [Encore's PostgreSQL guide](https://encore.dev/docs/ts/primitives/databases) covers migrations, transactions and using an ORM.
+- [Neon branching](/docs/introduction/branching) explains how to work with isolated data.
 
 Add more Neon services to your app with the guides for each:
 
