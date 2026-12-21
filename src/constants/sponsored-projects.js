@@ -8,6 +8,7 @@ const SPONSORED_PROJECTS = [
     name: 'Better-T-Stack',
     url: 'https://github.com/AmanVarshney01/create-better-t-stack',
   },
+  { id: 'elysia', name: 'Elysia', url: 'https://github.com/elysiajs/elysia' },
   { id: 'fallow', name: 'Fallow', url: 'https://github.com/fallow-rs/fallow' },
   { id: 'fumadocs', name: 'Fumadocs', url: 'https://github.com/fuma-nama/fumadocs' },
   { id: 'hey-api', name: 'Hey API', url: 'https://github.com/hey-api/hey-api' },
