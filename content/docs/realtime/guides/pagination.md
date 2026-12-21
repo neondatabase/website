@@ -4,7 +4,7 @@ subtitle: 'Load a live, ordered list one page at a time, and keep every loaded r
 summary: >-
   Use subscribePaginated() and loadNextPage() to load a live query page by page. Covers sealing pages on your backend, declarative and custom ordering, the snapshot, live updates, the end of the list, error recovery, and resets.
 enableTableOfContents: true
-updatedOn: '2026-12-21T15:32:21.460Z'
+updatedOn: '2026-12-21T15:38:51.602Z'
 ---
 
 A feed, an inbox, or an activity log can have far more rows than one screen shows. `client.subscribePaginated()` loads a live query one page at a time, in a fixed order, and keeps every loaded row in sync as the data changes. You call `loadNextPage()` when the user scrolls or asks for more rows.
@@ -100,8 +100,9 @@ const stopRenewing = tasks.autoRenew();
 
 await tasks.loadNextPage(); // loads the first page
 
-// When the user wants more:
-await tasks.loadNextPage();
+// When the user wants more. A failed page rejects, and the
+// onChange listener above also shows it through nextPageError.
+await tasks.loadNextPage().catch(() => {});
 
 // When you're done:
 stopObserving();
@@ -111,7 +112,7 @@ tasks.unsubscribe();
 
 `renderTasks` and `renderLoading` are your own UI code.
 
-`subscribePaginated()` returns right away, in the `connecting` state, and seals the parent through `sealer.seal`. No rows load until you call `loadNextPage()`. Each call loads the page after the last one, and two calls at the same time share one load. `loadNextPage()` resolves once the page is in the snapshot and your `onChange` listeners have run. It doesn't wait for asynchronous work your listeners start.
+`subscribePaginated()` returns right away, in the `connecting` state, and seals the parent through `sealer.seal`. No rows load until you call `loadNextPage()`. Each call loads the page after the last one, and two calls at the same time share one load. `loadNextPage()` resolves once the page is in the snapshot and your `onChange` listeners have run. It doesn't wait for asynchronous work your listeners start. If the page fails, the promise rejects with the error.
 
 `autoRenew()` keeps the parent's sealed query fresh, the same way it does for other subscriptions. You can call it right away. See [Renew the sealed query](./subscribing#renew-the-sealed-query).
 
@@ -138,7 +139,7 @@ The next page always continues after the last row of the previous page as it was
 
 ## Recover from errors and resets
 
-- **A failed page** keeps the rows you already loaded, and they stay live. `nextPageError` holds the error. Call `loadNextPage()` again to retry from the same place.
+- **A failed page** rejects that `loadNextPage()` call and keeps the rows you already loaded, which stay live. `nextPageError` holds the same error. Call `loadNextPage()` again to retry from the same place.
 - **A reset** clears the loaded rows and the saved position, cancels any page in progress, and sets `hasNextPage` back to `undefined`. Call `loadNextPage()` to load the list again from the start.
 
 ## Choose an ordering
