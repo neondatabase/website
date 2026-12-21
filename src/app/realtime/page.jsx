@@ -17,11 +17,7 @@ import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
 import getWebPageJsonLd from 'utils/get-web-page-json-ld';
 
-export const metadata = {
-  ...getMetadata(SEO_DATA.realtime),
-  // Keep the prototype out of search indexes while it is in review.
-  robots: { index: false, follow: false },
-};
+export const metadata = getMetadata(SEO_DATA.realtime);
 
 const htmlToText = (html) =>
   html
