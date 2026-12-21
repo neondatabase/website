@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-21T13:26:54.819Z'
+updatedOn: '2026-12-21T13:32:33.325Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -96,7 +96,7 @@ or
 endpoint=<endpoint_id>$<password>
 ```
 
-Example:
+Example, for a client that doesn't send SNI:
 
 ```txt
 postgresql://alex:endpoint=ep-cool-darkness-123456;AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
@@ -112,7 +112,7 @@ This approach causes the authentication method to be downgraded from `scram-sha-
 
 If a connection names a compute in more than one way, Neon applies these rules:
 
-- If the hostname your client sends through SNI and the `endpoint` option name different computes, Neon rejects the connection with this error. The deprecated `project` option gets the same check.
+- If the hostname your client sends through SNI and the `endpoint` option point to different computes, Neon rejects the connection with this error. The deprecated `project` option gets the same check.
 
   ```txt shouldWrap
   ERROR: Inconsistent project name inferred from SNI ('ep-cool-darkness-123456') and project option ('ep-other-name-654321').
