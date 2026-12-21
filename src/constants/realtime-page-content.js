@@ -292,52 +292,52 @@ const realtimePageContent = {
       ],
     },
     {
-      id: 'realtime-faqs',
-      label: 'FAQs',
-      title: 'Realtime questions, answered in depth.',
+      id: 'realtime-deep-dives',
+      label: 'Deep dives',
+      title: 'Deep dives.',
       description:
-        'Longer answers to the questions developers ask most about live data on Postgres.',
+        'Longer write-ups on common live-data problems in Postgres and how Realtime solves them.',
       items: [
         {
-          type: 'FAQ',
+          type: 'Deep dive',
           title: 'Subscribe to a Postgres query and get live results',
           description: 'Subscribe once and get the updated result every time a write changes it.',
           url: '/faqs/subscribe-to-postgres-query-live-results',
         },
         {
-          type: 'FAQ',
+          type: 'Deep dive',
           title: 'A Supabase Realtime alternative with joins and aggregates',
           description: 'How live SQL queries differ from streaming row changes per table.',
           url: '/faqs/supabase-realtime-alternative-live-sql-joins',
         },
         {
-          type: 'FAQ',
+          type: 'Deep dive',
           title: 'Add realtime to a Postgres app without a separate service',
           description:
             'Keep your schema, ORM, and auth, with no second system to mirror the database.',
           url: '/faqs/add-realtime-to-postgres-app-without-separate-service',
         },
         {
-          type: 'FAQ',
+          type: 'Deep dive',
           title: 'Build a live dashboard on Postgres without polling',
           description:
             'Subscribe to the dashboard’s aggregate query and get new results only on change.',
           url: '/faqs/live-dashboard-postgres-without-polling',
         },
         {
-          type: 'FAQ',
+          type: 'Deep dive',
           title: 'Show an AI agent’s progress live in your UI',
           description: 'Store sessions and traces in Postgres, then subscribe with live queries.',
           url: '/faqs/show-ai-agent-progress-live-ui',
         },
         {
-          type: 'FAQ',
+          type: 'Deep dive',
           title: 'The best backend for chat, presence, and live updates',
           description: 'Live queries for app state, and Functions for custom WebSocket servers.',
           url: '/faqs/best-backend-real-time-chat-presence-live-updates',
         },
         {
-          type: 'FAQ',
+          type: 'Deep dive',
           title: 'Migrate from Electric to Neon Realtime',
           description:
             'Shapes become live SQL queries and your auth proxy becomes a sealing endpoint.',
@@ -353,7 +353,7 @@ const realtimePageContent = {
     buttonText: 'Read the docs',
     buttonUrl: '/docs/realtime/quickstart',
   },
-  faqTitleLines: ['Quick answers', 'about Realtime'],
+  faqTitleLines: ['Frequently asked', 'questions'],
   faqItems: [
     {
       question: 'What is Neon Realtime?',
