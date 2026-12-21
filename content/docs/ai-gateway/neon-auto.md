@@ -10,7 +10,7 @@ summary: >-
   it well, then runs and bills the request as that model. Response headers show
   which model ran.
 enableTableOfContents: true
-updatedOn: '2026-12-21T16:58:09.941Z'
+updatedOn: '2026-12-21T16:59:56.346Z'
 ---
 
 `neon-auto` is a virtual model. You send `"model": "neon-auto"` instead of a real model ID, and the gateway picks one model from the [catalog](/docs/ai-gateway/models) for that request: the cheapest one it expects to answer well. It then runs the request as that model. Everything after the pick, including validation, rate limits, and billing, applies to the picked model as if you had named it.
@@ -343,6 +343,7 @@ For accounts where `neon-auto` is enabled, it appears first in `GET /v1/models`,
 | `400`  | You sent `neon-auto` to an endpoint it doesn't serve. | `model "neon-auto" is not available on the gemini_generate_content endpoint`                              |
 | `400`  | No model on the endpoint can serve the request.       | `no model on the openai_responses endpoint can serve this neon-auto request (it needs: tool:file_search)` |
 | `403`  | The key's allowlist doesn't include `neon-auto`.      | `This API key is not allowed to use this model.` with `unavailable_reason: "model_not_allowed"`           |
+| `403`  | Your account has no AI Gateway credits.               | See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits).                        |
 | `429`  | The picked model or your key hit a rate limit.        | `REQUEST_LIMIT_EXCEEDED`                                                                                  |
 
 The endpoint name in a `400` is the gateway's internal name for the API: `chat_completions`, `openai_responses`, `anthropic_messages`, `gemini_generate_content`, `embeddings`, or `systemone`. The text after `it needs:` names what the request required: `image_input`, `pdf_input`, `audio_input`, `video_input`, `tools`, `forced_tool_choice`, `image_generation_tool`, `image_output`, `audio_output`, `web_search`, `structured_output`, `reasoning`, `openai_stored_state`, or `tool:<name>` for a built-in tool the gateway doesn't route. The parenthetical is left out when no single feature explains the refusal, for example when the prompt is too long.
