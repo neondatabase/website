@@ -6,14 +6,14 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-08T21:55:38.137Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
 
 <CTA title="See every model on Neon AI Gateway" description="Compare every available model by lab, inputs, context window, and pricing." buttonText="Browse all models" buttonUrl="https://neon.com/ai-gateway#models" />
 
-Neon AI Gateway serves models from many providers behind one credential. Use short model IDs in the `model` field, for example `gpt-5-mini` or `gemini-3-flash`. The `databricks-` prefixed form is also accepted. The Neon Console and most examples use the short form.
+Neon AI Gateway serves models from many providers behind one credential. Use short model IDs in the `model` field, for example `gpt-5-4-mini` or `gemini-3-flash`. The `databricks-` prefixed form is also accepted. The Neon Console and most examples use the short form.
 
 <Admonition type="important">
 Most models are served through Databricks. Jev is the exception: TypeSafe AI, which made it, also hosts it. [Provider terms](#provider-terms) links each provider's terms and notes where hosting differs. Wherever a model is hosted, you're responsible for complying with its provider's terms of use.
@@ -188,12 +188,12 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
   "object": "list",
   "data": [
     {
-      "id": "gpt-5-mini",
-      "canonical_slug": "gpt-5-mini",
-      "name": "GPT-5 Mini",
+      "id": "gpt-5-4-mini",
+      "canonical_slug": "gpt-5-4-mini",
+      "name": "GPT-5.4 Mini",
       "object": "model",
       "owned_by": "openai",
-      "created": 1754524800,
+      "created": 1773705600,
       "enabled": true,
       "context_length": 400000,
       "architecture": {
@@ -209,9 +209,9 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
         "max_completion_tokens": 128000
       },
       "pricing": {
-        "prompt": "0.00000025",
-        "completion": "0.000002",
-        "input_cache_read": "0.000000025"
+        "prompt": "0.00000075",
+        "completion": "0.0000045",
+        "input_cache_read": "0.000000075"
       },
       "per_request_limits": null
     }

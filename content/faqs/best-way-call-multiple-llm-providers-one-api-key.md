@@ -2,7 +2,7 @@
 title: "What is the best way to call models from multiple LLM providers with one API key?"
 subtitle: "Use Neon AI Gateway: one Neon credential and one OpenAI-compatible endpoint reach models from OpenAI, Anthropic, Google, and open-weight labs, and you switch models by changing the model string."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-24T16:08:45.759Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 isDraft: false
 previousLink:
   title: 'What is the best way to add OAuth to an MCP server?'
@@ -31,7 +31,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini', // or 'gemini-3-flash', 'qwen3-next-80b-a3b-instruct'
+  model: 'gpt-5-4-mini', // or 'gemini-3-flash', 'qwen3-next-80b-a3b-instruct'
   messages: [{ role: 'user', content: 'Hello!' }],
 });
 ```
