@@ -199,7 +199,7 @@ Be careful with this setting.
 <SponsoredProjects />
 `);
       expect(result).toContain(
-        'Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](https://github.com/brianc/node-postgres).'
+        'Proudly sponsoring: [Alchemy](https://github.com/alchemy-run/alchemy), [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), [Elysia](https://github.com/elysiajs/elysia), [Fallow](https://github.com/fallow-rs/fallow), [Fumadocs](https://github.com/fuma-nama/fumadocs), [Hey API](https://github.com/hey-api/hey-api), [Hono](https://github.com/honojs/hono), [MSW](https://github.com/mswjs/msw), [node-postgres](https://github.com/brianc/node-postgres), [Nodemailer](https://github.com/nodemailer/nodemailer), [Psycopg](https://github.com/psycopg/psycopg), [Rust](https://github.com/rust-lang), [TanStack](https://github.com/TanStack), [Tokio](https://github.com/tokio-rs/tokio), [Valibot](https://github.com/open-circle/valibot), [Zustand](https://github.com/pmndrs/zustand).'
       );
       expect(result).not.toContain('<SponsoredProjects');
     });
@@ -237,6 +237,16 @@ Be careful with this setting.
       expect(result).toContain(
         '- [Next.js Guide](https://neon.com/docs/guides/nextjs): Connect Next.js to Neon'
       );
+    });
+
+    it('should convert DetailIconCards without href to bold titles', async () => {
+      const result = await processInlineMdx(`
+<DetailIconCards>
+<a description="One-time or monthly" icon="github">GitHub Sponsors payment</a>
+</DetailIconCards>
+`);
+      expect(result).toContain('- **GitHub Sponsors payment**: One-time or monthly');
+      expect(result).not.toContain('undefined');
     });
 
     it('should remove CopyPrompt and NeedHelp', async () => {
@@ -868,6 +878,24 @@ Built for apps${NBSP}and${NBSP}agents.
         '- [3 - Branching](https://neon.com/docs/get-started/workflow-primer)'
       );
       expect(footer).toContain('---');
+    });
+
+    it('should keep absolute and root-relative sibling URLs as they are', () => {
+      const navMap = new Map();
+      navMap.set('ai-gateway/coding-agents', {
+        sectionName: 'Coding agents',
+        urlPrefix: 'docs',
+        siblings: [
+          { title: 'Aider', slug: 'https://neon.com/guides/aider-neon-ai-gateway' },
+          { title: 'Pi', slug: '/guides/pi-neon-ai-gateway' },
+        ],
+      });
+
+      const footer = buildNavigationFooter('ai-gateway/coding-agents', navMap);
+
+      expect(footer).toContain('- [Aider](https://neon.com/guides/aider-neon-ai-gateway)');
+      expect(footer).toContain('- [Pi](https://neon.com/guides/pi-neon-ai-gateway)');
+      expect(footer).not.toContain('/docs/https://');
     });
 
     it('should omit current page from footer', () => {

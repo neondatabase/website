@@ -216,6 +216,9 @@ function validateCaseStudies(caseStudies, categorySlugs, useCaseSlugs = new Set(
         expectNumber(errors, `${base}.logo.mediaDetails.width`, item.logo.mediaDetails.width);
         expectNumber(errors, `${base}.logo.mediaDetails.height`, item.logo.mediaDetails.height);
       }
+      if (item.logo.displayHeight !== undefined) {
+        expectNumber(errors, `${base}.logo.displayHeight`, item.logo.displayHeight);
+      }
     }
 
     if (item.caseStudiesPage !== undefined) {

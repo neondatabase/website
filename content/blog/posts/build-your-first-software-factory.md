@@ -28,6 +28,10 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
 ---
 
+<Admonition type="tip" title="More on software factories">
+This post walks through the template. For the starter prompt, more factories Neon teams run, and answers to common questions, see [How to build a software factory](/software-factory).
+</Admonition>
+
 Until recently, I worked on the Neon MCP server, CLI and SDKs by chatting with a coding agent. Now I chat with agents to build the Neon Developer Experience (DX) factory and the factory takes care of the boring stuff for me, like triaging errors and categorizing GitHub issues.
 
 Factories are apps themselves and need their own runtime, so we released a [software factory template](https://neon.com/functions/templates/software-factory) for [Neon Functions](https://neon.com/docs/compute/functions/overview). `neon functions new software-factory` scaffolds one Neon Function that fixes Sentry errors, implements GitHub issues and reviews pull requests on your repository.
@@ -75,7 +79,7 @@ The state of the factory lives in Postgres. The whole factory state is one table
 
 ![The jobs table with three rows: sentry:7881747510 (fix, done, neon-todo/pull/6), issue:1 (change, done, neon-todo/pull/2) and review:2 (review, done, a pull request comment).](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-jobs-table.png)
 
-The agents work on a clone of your repository and don't get a database of their own. If your jobs also need to change data, Russ's post shows how to [give every request its own branch of production](https://neon.com/blog/building-a-software-factory-on-neon), with an expiration so abandoned work cleans itself up.
+The agents work on a clone of your repository and don't get a database of their own. If your jobs also need to change data, Russ's post shows how to [give every request its own branch of production](https://neon.com/blog/building-a-software-factory-on-neon), with an expiration so abandoned work cleans itself up. You can also [compare the template with the starter prompt](/software-factory#template-or-prompt) before you pick one.
 
 Everything about this factory is code. Changing what starts a job or what opens a pull request means adding to or refactoring the factory code, which your coding agent can do for you. `signals()` decides what comes in and `publish()` decides what comes out:
 

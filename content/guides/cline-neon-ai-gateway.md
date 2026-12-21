@@ -3,17 +3,22 @@ title: Use Cline with Neon AI Gateway
 subtitle: Connect the Cline VS Code extension and CLI to Neon AI Gateway's Chat Completions endpoint, run Claude, GPT, Gemini, Kimi, GLM, and Qwen models with one Neon credential, and give Plan and Act modes their own models.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-15T15:40:00.000Z'
-updatedOn: '2026-12-15T17:27:29.191Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
-[Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). The VS Code extension has a Neon provider that loads the gateway's model list. For models it knows, Cline fills in the context window and prices. One Neon credential gives Cline access to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3. Cline usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. Since it's a Neon credential, the Neon CLI can show when it was last used, rotate it, or revoke it.
+[Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview).
 
-This guide shows how to create a Neon credential for Cline and set the extension and the CLI to use the gateway. Then you'll test tool calls, select models, use separate models for Plan and Act, and rotate and revoke the credential. Steps that differ between the two are in tabs labeled **VS Code** and **Cline CLI**.
+The VS Code extension has a Neon provider that loads the gateway's model list. For models it knows, Cline fills in the context window and prices.
+
+One Neon credential gives Cline access to Claude, GPT, Gemini, and open-weight models like Kimi and GLM. Neon bills Cline usage against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to set the extension and the CLI to use the gateway. You'll also test tool calls, select models, and use separate models for Plan and Act. Steps that differ between the two are in tabs labeled **VS Code** and **Cline CLI**.
 
 ## Demo
 
-The following tabs show Cline using the gateway. The steps were tested with Cline 4.1.28 for VS Code and Cline CLI 3.0.76 on Linux:
+The following tabs show Cline 4.1.28 for VS Code and Cline CLI 3.0.76 using the gateway on Linux:
 
 <Tabs labels={["Session", "Provider", "Models", "Plan and Act", "CLI"]}>
 
@@ -201,35 +206,28 @@ A one-shot prompt runs without any approval prompts. Cline prints each tool call
 
 </Tabs>
 
-To confirm on the Neon side, run `neon status` and check the credential's **Last Used At** column. It can take a few minutes to update:
+To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Credentials
-ID            Name                               Scopes                       Last Used At
-5e8fd970e641  Default AI gateway credential      ai_gateway:invoke
-c37d3ec0b439  Default object storage credential  storage:read, storage:write
-32485e144ef3  cline                              ai_gateway:invoke            2026-12-15T15:51:20Z
+Token ID                                   Name                               Principal Type  Scopes                       Created At
+nak_live_6f1e2d3c4b5a69788796a5b4c3d2e1f0  Default AI gateway credential      user            ai_gateway:invoke            2026-12-01T10:14:52Z
+nak_live_a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2  Default object storage credential  user            storage:read, storage:write  2026-12-01T10:14:52Z
+nak_live_1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d  cline                              user            ai_gateway:invoke            2026-12-15T15:40:00Z
 ```
 
 ## Choose a model
 
-In VS Code, pick a model from **Model ID** in Settings. In the CLI, pass `-m`, like `cline -m kimi-k3 "..."`, which also saves it as the default. In an interactive session, you can run `/model` instead. These models work with Cline's tools through the gateway:
+In VS Code, pick a model from **Model ID** in Settings. In the CLI, pass `-m`, like `cline -m kimi-k3 "..."`, which also saves it as the default. In an interactive session, you can run `/model` instead.
 
-| Lab         | Models                                                                                                        |
-| ----------- | ------------------------------------------------------------------------------------------------------------- |
-| Anthropic   | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable 5.2                                                         |
-| OpenAI      | GPT-6 Sol, GPT-6 Luna, GPT-6.1 Terra, GPT-5.6 Sol, GPT-5.5, GPT-5.4, and GPT-5.4 mini                         |
-| Google      | Gemini 3.1 Pro, Gemini 3.8 Flash, and Gemini 4 Argon                                                          |
-| xAI         | Grok 4.7                                                                                                      |
-| Open-weight | Kimi K3, Kimi K3.1 Pro, GLM-5.3, GLM-5.4, Qwen3.5 122B, Qwen3 Next 80B, gpt-oss-120b, and DeepSeek V4.1 Flash |
+These model families work with Cline's tools through the gateway's Chat Completions endpoint: Claude, GPT, Gemini, Grok, Kimi, GLM, Qwen, gpt-oss, and DeepSeek. Copy each model ID from the [model catalog](/docs/ai-gateway/overview#available-models).
 
-GPT-6 and GPT-5 models on the Chat Completions endpoint only accept tool calls with reasoning turned off. Set **Reasoning Effort** to **None** in VS Code, or pass `--thinking none` in the CLI. With **Default**, Cline doesn't send a reasoning effort, and the gateway returns `Function tools with reasoning_effort are not supported`. GPT-6.1 Sol and GPT-6 Astra don't accept `none`, so Cline can't use them on this endpoint. GPT-5.3 Codex only works on the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). Gemini 4 models reject any reasoning effort, including `none`. Keep **Reasoning Effort** on **Default** in VS Code and leave out `--thinking` in the CLI.
+GPT models on the Chat Completions endpoint only accept tool calls with reasoning turned off. Set **Reasoning Effort** to **None** in VS Code, or pass `--thinking none` in the CLI. With **Default**, Cline doesn't send a reasoning effort, and the gateway returns `Function tools with reasoning_effort are not supported`. GPT-6.1 Sol and GPT-6 Astra don't accept `none`, so Cline can't use them on this endpoint. GPT models that require the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), listed in the [model reference](/docs/ai-gateway/models), don't work on this endpoint. Gemini 4 models reject any reasoning effort, including `none`. Keep **Reasoning Effort** on **Default** in VS Code and leave out `--thinking` in the CLI.
 
-Some models aren't in Cline's catalog, like Claude Fable 5.2 and Kimi K3.1 Pro. VS Code shows a context window of 128K and prices of `Free` for them. Enter the values from the [gateway catalog](/docs/ai-gateway/models) under **Model Configuration** so that the task cost is right.
+For models that aren't in Cline's catalog, VS Code shows a context window of 128K and prices of `Free`. Enter the values from the model catalog under **Model Configuration** so that the task cost is right.
 
-Cline doesn't add prompt caching markers to Claude requests on the Chat Completions endpoint, so they're billed at the full input price. GPT, Kimi, GLM, Qwen3.5, Grok, and DeepSeek requests read part of their input from the cache after the first request of a task. To cache Claude requests in VS Code, see [Cache Claude requests with the Anthropic provider](#cache-claude-requests-with-the-anthropic-provider).
+Cline doesn't add prompt caching markers to Claude requests on the Chat Completions endpoint, so they're billed at the full input price. GPT, Kimi, GLM, Qwen, Grok, and DeepSeek requests read part of their input from the cache after the first request of a task. To cache Claude requests in VS Code, see [Cache Claude requests with the Anthropic provider](#cache-claude-requests-with-the-anthropic-provider).
 
-Cline's `read_files` tool can also open images, and Claude, GPT, Gemini, and Kimi K3 models can read them through the gateway.
+Cline's `read_files` tool can also open images, and models with image input in the catalog, like Claude, GPT, and Gemini, can read them through the gateway.
 
 ## Rotate and revoke the credential
 
@@ -321,7 +319,7 @@ In VS Code, Cline's Anthropic provider adds prompt caching markers to its reques
 - **Use custom base URL**: checked, with your `base_url` and `/anthropic/v1`, like `https://br-mute-shape-bem7mvsk-api.ai.c-9.us-east-2.aws.neon.tech/anthropic/v1`
 - **Model**: `claude-sonnet-5-5`
 
-Starting with the second request of a task, Claude reads the repeated part of each request from the cache. The gateway catalog lists cache reads for Claude Sonnet 5.5 at $0.20 per million tokens, compared to $2 for uncached input. With separate Plan and Act models, you can keep Neon for Plan and use the Anthropic provider for Act. The CLI doesn't accept a base URL for the Anthropic provider.
+Starting with the second request of a task, Claude reads the repeated part of each request from the cache. Cache reads cost less than uncached input. With separate Plan and Act models, you can keep Neon for Plan and use the Anthropic provider for Act. The CLI doesn't accept a base URL for the Anthropic provider.
 
 ## Run Cline in scripts and CI
 
@@ -380,7 +378,7 @@ The gateway didn't accept the token, and the CLI shows `invalid or missing crede
 <details>
 <summary>Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions</summary>
 
-The GPT model got tools without a reasoning effort of `none`. Change the reasoning setting as described in [Choose a model](#choose-a-model). GPT-6.1 Sol and GPT-6 Astra return this error with every setting, so switch to another GPT model.
+The GPT model got tools without a reasoning effort of `none`. Change the reasoning setting as described in [Choose a model](#choose-a-model). GPT-6.1 Sol and GPT-6 Astra return this error with every setting except **None**. With **None**, they return `'reasoning_effort' does not support 'none' with this model` instead. Either way, switch to another GPT model.
 
 </details>
 
@@ -401,7 +399,7 @@ The Neon and OpenAI Compatible providers in Cline send requests to Chat Completi
 <details>
 <summary>unknown model "claude-opus-9-9"</summary>
 
-The gateway doesn't serve that model ID. Pick one from **Model ID** in VS Code, or from the [gateway catalog](/docs/ai-gateway/models).
+The gateway doesn't serve that model ID. Pick one from **Model ID** in VS Code, or from the [model catalog](/docs/ai-gateway/overview#available-models).
 
 </details>
 
@@ -434,6 +432,6 @@ Cline sends your prompts and the contents of any files it reads as part of each 
 
 - To learn about request options, streaming, and error codes, see the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) reference.
 - To let Cline manage your Neon projects, see [Get started with Cline and Neon MCP Server](/guides/cline-mcp-neon).
-- To use other coding agents with the gateway, see [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway), [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway), and [Use OpenCode V2 and V1 with Neon AI Gateway](/guides/opencode-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

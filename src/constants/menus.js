@@ -25,7 +25,7 @@ export default {
             },
             {
               title: 'Realtime',
-              to: LINKS.realtime,
+              to: LINKS.realtimePage,
               description: 'Live SQL queries and reactive DX',
             },
             {
@@ -97,6 +97,12 @@ export default {
               title: 'Always-on Postgres',
               to: `${LINKS.useCases}/large-databases`,
               description: 'TB-size DBs that feel like GBs',
+            },
+            {
+              title: 'Software factories',
+              to: LINKS.softwareFactory,
+              description: 'Turn issues into PRs with coding agents',
+              tag: 'New',
             },
           ],
         },

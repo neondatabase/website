@@ -107,6 +107,14 @@ export default {
     pathname: LINKS.objectStorage,
     markdownPath: `${LINKS.objectStorage}.md`,
   },
+  realtime: {
+    title: 'Neon Realtime: live SQL queries inside Postgres | Neon',
+    description:
+      'Neon Realtime turns any SQL query into a live query in Lakebase Postgres. Results update as data changes, joins included, with no separate realtime service.',
+    pathname: LINKS.realtimePage,
+    markdownPath: `${LINKS.realtimePage}.md`,
+    imagePath: '/images/social-previews/realtime.jpg',
+  },
   mcpServerStats: {
     title: 'Neon MCP leaderboard: which AI agents use Neon',
     description:
@@ -175,6 +183,18 @@ export default {
       'Neon is SOC 2 Type II, ISO 27001, and ISO 27701 certified and supports GDPR, CCPA, and HIPAA. Review encryption, access controls, sub-processors, and the Trust Center.',
     imagePath: '/images/social-previews/security.jpg',
     pathname: LINKS.security,
+  },
+  softwareFactory: {
+    title: 'How to build a software factory with AI coding agents | Neon',
+    description:
+      'Build an AI software factory on Neon. Turn GitHub issues into pull requests with a working template, or give each coding agent an isolated Postgres branch.',
+    openGraphTitle: 'Build a software factory with AI coding agents on Neon',
+    openGraphDescription:
+      'See how Neon teams run software factories. Start with a working GitHub and Sentry template or use the starter prompt to build a branch-per-request workflow.',
+    imagePath:
+      'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png',
+    pathname: LINKS.softwareFactory,
+    markdownPath: `${LINKS.softwareFactory}.md`,
   },
   startups: {
     title: 'Neon Credits for Startups',
