@@ -373,7 +373,7 @@ export default defineConfig({
 });
 ```
 
-`neon env pull` without `--file`, `--service`, or `--env`, and the pull that [`neon link`](/docs/cli/link), [`neon checkout`](/docs/cli/checkout), and [`neon deploy`](/docs/cli/config) run, then writes the same Neon variables to every listed file, from any directory under `neon.ts`. Each file keeps its other lines, and stale Neon variables are removed from each file separately. The output lists every file:
+`neon env pull` without `--file`, `--service`, or `--env`, and the pull that [`neon link`](/docs/cli/link), [`neon checkout`](/docs/cli/checkout), and [`neon deploy`](/docs/cli/config) run, then writes the same Neon variables to every listed file, from any directory under the linked project directory (the one with `.neon`). Each file keeps its other lines, and stale Neon variables are removed from each file separately. The output lists every file:
 
 ```text
 Pulled 5 Neon variables into 2 files
@@ -404,7 +404,7 @@ Rules for the list, whether static or returned by the function:
 - Two entries can't name the same file.
 - Each file's directory must already exist. A pull checks every entry before it issues a credential or writes a file, and fails if one is missing, not writable, or a symlink that leads outside the `neon.ts` directory. In `neon link`, `neon checkout`, and `neon deploy`, that failure is a warning and the command still succeeds.
 
-`--file` writes only the file it names and doesn't call an `envFiles` function. `--service`, `--env`, and `neon claim create` also write a single file. `envFiles` affects only the local files a pull writes. It requires Neon CLI 9.16.0 or later and `@neon/config` 1.15.0 or later; older versions reject it as an unknown key.
+`--file` writes only the file it names and doesn't call an `envFiles` function. `--service`, `--env`, and `neon claim create` also write a single file. `envFiles` affects only the local files a pull writes. It requires Neon CLI 9.17.0 or later and `@neon/config` 1.15.0 or later; older versions reject it as an unknown key.
 
 ## Type-safe environment variables
 
@@ -577,6 +577,6 @@ ConfigValidationError: Invalid Neon config:
 
 Your `@neon/config` is older than 1.6.0, which introduced top-level `aiGateway`, `functions`, and `buckets`. Upgrade with `npm install @neon/config@latest` (and `npm install -g neon@latest`), or keep the services under `preview`.
 
-`unknown keys: "envFiles"` means your Neon CLI is older than 9.16.0 or your `@neon/config` is older than 1.15.0. Upgrade both the same way.
+`unknown key: "envFiles"` means your Neon CLI is older than 9.17.0 or your `@neon/config` is older than 1.15.0. Upgrade both the same way.
 
 <NeedHelp/>

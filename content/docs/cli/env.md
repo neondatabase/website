@@ -44,7 +44,7 @@ export default defineConfig({
 });
 ```
 
-A file the list leaves out keeps what an earlier pull wrote, so a framework that loads it after a listed file (Next.js loads `.env.local` over `.env`) keeps its old values in effect. `envFiles` requires Neon CLI 9.16.0 or later and `@neon/config` 1.15.0 or later.
+A file the list leaves out keeps what an earlier pull wrote, so a framework that loads it after a listed file (Next.js loads `.env.local` over `.env`) keeps its old values in effect. `envFiles` requires Neon CLI 9.17.0 or later and `@neon/config` 1.15.0 or later.
 
 Unset function env vars don't block a pull. If a declared function reads a `process.env.*` value that isn't set, `neon env pull` (and the pull that [`neon link`](/docs/cli/link) and [`neon checkout`](/docs/cli/checkout) run) skips that value and writes everything else instead of failing. The commands that actually build or run your functions still require every declared value: `neon deploy`, `neon dev`, and `neon-env run`.
 

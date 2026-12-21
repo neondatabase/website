@@ -25,7 +25,7 @@ The branch argument is optional. Run `neon checkout` with no branch in an intera
 
 <CliOptions command="checkout" />
 
-By default, `checkout` pulls environment variables into a `.env` file after checking out the branch, or into each file that [`envFiles`](/docs/reference/neon-ts#envfiles) in `neon.ts` lists for that branch; use `--no-env-pull` to skip this. If an `envFiles` entry can't be written, the checkout still succeeds and warns that the pull failed.
+By default, `checkout` pulls environment variables into your env file (`.env`, or `.env.local`) after checking out the branch, or into each file that [`envFiles`](/docs/reference/neon-ts#envfiles) in `neon.ts` lists for that branch; use `--no-env-pull` to skip this. If an `envFiles` entry can't be written, the checkout still succeeds and warns that the pull failed.
 
 Creating a branch from a [`neon.ts`](/docs/reference/neon-ts) policy evaluates that policy, resolving any `process.env` values it references (such as a function's secrets) from your environment. Pass `--env <file>` to load those values from `<file>` first, so they resolve during the checkout. Checking out an existing branch doesn't re-evaluate the policy, so `--env` is ignored there.
 
