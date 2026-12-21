@@ -70,16 +70,13 @@ import { defineConfig } from "@neon/config/v1";
 export default defineConfig({
   auth: true,
   branch: (branch) => {
-    if (branch.exists) {
-      // leave existing branches untouched
-      return {};
-    }
-    if (branch.name.startsWith("dev")) {
+    if (branch.exists) return {};
+    if (branch.name.startsWith("dev-")) {
       return {
         ttl: "7d", // clean up the branch after 7 days
         postgres: {
           computeSettings: {
-            autoscalingLimitMinCu: 0.25, // scale to zero
+            autoscalingLimitMinCu: 0.25,
             autoscalingLimitMaxCu: 1, // keep it cheap
             suspendTimeout: "5m",
           },
@@ -91,7 +88,7 @@ export default defineConfig({
 });
 ```
 
-The `branch` function receives the target branch (its `name`, whether it `exists` yet, whether it's the default, and more) and returns the tuning you want. Here new `dev-*` branches get a 7-day TTL so they clean themselves up, plus a cheap scale-to-zero compute profile, while existing branches and everything else fall through to the defaults. Because `neon checkout` applies this policy on create, a fresh `dev-*` branch comes up with these settings already in place.
+`neon checkout` applies this policy at creation. `autoscalingLimitMinCu` sets the active minimum and `suspendTimeout` controls idle suspension.
 
 ### Type-safe config: invalid setups don't compile
 

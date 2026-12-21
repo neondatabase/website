@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/prompt-engineering-developer-discipline/cover.jpg
-  alt: null
+  alt: 'Prompt card asking a senior backend developer for a weather data function, tagged Output Structure, Persona and Task'
 isFeatured: false
 seo:
   title: Prompt Engineering as a Developer Discipline - Neon
@@ -33,11 +33,11 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/prompt-engineering-developer-discipline/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/prompt-engineering-developer-discipline/neon-prompt-engineering-1-1-1024x576-f0a53379.jpg)
+![Prompt card with persona, task and JSON output structure checked, and Examples and Context left to add](https://cdn.neonapi.io/public/images/pages/blog/prompt-engineering-developer-discipline/neon-prompt-engineering-1-1-1024x576-f0a53379.jpg)
 
 <br />AI is here. That might seem like a trite comment, but almost a quarter of developers still see AI as something they don’t [plan to use](https://survey.stackoverflow.co/2024/ai):
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/prompt-engineering-developer-discipline/ad4nxc5hjjdsbkfedl0ytkmcs5npm0vlnwttagols7ltqhcjdknahwhv-r7mfx6rtpge53of35lxirfzyhg3gqq3wn948kj9lneb9tke6modpgt43det8ejwawvxe1xhmyeotocrjg-62b8d404.png)
+![Chart: 2024 Stack Overflow survey, 61.8% use AI tools in development, 13.8% plan to soon, 24.4% don't plan to](https://cdn.neonapi.io/public/images/pages/blog/prompt-engineering-developer-discipline/ad4nxc5hjjdsbkfedl0ytkmcs5npm0vlnwttagols7ltqhcjdknahwhv-r7mfx6rtpge53of35lxirfzyhg3gqq3wn948kj9lneb9tke6modpgt43det8ejwawvxe1xhmyeotocrjg-62b8d404.png)
 
 But ‘using AI’ doesn’t necessarily mean [vibe coding](https://neon.com/blog/tab-coding-cursor) your application into oblivion. Using AI as a developer means two things:
 
@@ -746,7 +746,7 @@ Stop treating your prompts like throwaway strings. Build them like software, tes
 
 ---
 
-_Neon is the serverless Postgres database [used by Replit Agent and Create.xyz](https://neon.com/blog/provision-postgres-neon-api) to provision databases when building apps. It also works like a charm with Cursor and Windsurf [via its MCP Server](https://neon.tech/guides/cursor-mcp-neon)._
+_Neon is the serverless Postgres database [used by Replit Agent and Create.xyz](https://neon.com/blog/provision-postgres-neon-api) to provision databases when building apps. It also works like a charm with Cursor and Windsurf [via its MCP Server](https://neon.com/guides/cursor-mcp-neon)._
 
 <Admonition type="note" title="Try Neon - $100 on us">
 If you haven't tried Neon yet, [sign up via this link](https://fyi.neon.tech/credits) and get $100 in credits.

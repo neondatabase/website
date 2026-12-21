@@ -11,7 +11,7 @@ summary: >-
   Covers JDK 25, Quarkus dev mode, deployment, native builds, troubleshooting,
   and Neon's other backend services from Quarkus.
 enableTableOfContents: true
-updatedOn: '2026-11-19T01:52:28.310Z'
+updatedOn: '2026-12-16T01:24:30.280Z'
 ---
 
 <PromptBlock src="/prompts/quarkus-reactive-prompt.md" labels={["Set up your agent and follow this guide", "Look up Quarkus's docs", "Connect your Quarkus app"]} />
@@ -216,7 +216,7 @@ The trade-off is speed: with caching off, the client sends each statement in ful
 Test your queries through the pooler before you rely on these settings.
 </Admonition>
 
-For the direct connection, use `neon connection-string` without `--pooled`. Direct connections count against Postgres's `max_connections`, which depends on the compute size. The [connection pooling](/docs/connect/connection-pooling) guide lists the limits. For a 0.25 CU compute, 112 connections are allowed, 7 of them reserved for the Neon superuser account, so 105 are left for your app.
+For the direct connection, use `neon connection-string` without `--pooled`. Direct connections count against Postgres's `max_connections`, which depends on the compute size. The [connection pooling](/docs/connect/connection-pooling) guide lists the limits. For a 0.25 CU compute, 112 connections are allowed. Four are reserved for the Neon superuser account and Neon's own monitoring sessions use a few more, so about 105 are left for your app.
 
 Run migrations on the direct connection, not through the app. Neon's [connection pooling](/docs/connect/connection-pooling) guide recommends it for schema migrations. Quarkus's Flyway and Liquibase extensions use JDBC, so they need a JDBC datasource, and this guide runs SQL files with `neon psql` instead. A sample migration creates a table for your own code. The route in this guide only runs `SELECT version()`:
 

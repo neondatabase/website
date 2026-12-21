@@ -25,7 +25,7 @@ export default defineConfig({
 
 ## 2. The handler: stream a tool-calling agent
 
-The function's default export is a web-standard `{ fetch }` handler. The `@neon/ai-sdk-provider` reads the injected gateway credentials automatically, so `neon("<model>")` is all the model config you need — it routes each model to the right dialect (Anthropic → Messages, OpenAI/Codex → Responses, everything else → MLflow). Return `result.toUIMessageStreamResponse()` so the AI SDK's `useChat` hooks can consume the stream:
+The function's default export is a web-standard request handler. The `@neon/ai-sdk-provider` reads the injected gateway credentials automatically, so `neon("<model>")` is all the model config you need — it routes each model to the right dialect (Anthropic → Messages, OpenAI/Codex → Responses, everything else → MLflow). Return `result.toUIMessageStreamResponse()` so the AI SDK's `useChat` hooks can consume the stream:
 
 ```typescript
 // src/index.ts
@@ -41,38 +41,36 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
 attachDatabasePool(pool);
 const db = drizzle(pool);
 
-export default {
-  async fetch(request: Request) {
-    if (request.method !== "POST") {
-      return new Response("POST chat messages here", { status: 405 });
-    }
-    const { messages } = (await request.json()) as { messages: ModelMessage[] };
+export default async function handler(request: Request) {
+  if (request.method !== "POST") {
+    return new Response("POST chat messages here", { status: 405 });
+  }
+  const { messages } = (await request.json()) as { messages: ModelMessage[] };
 
-    const result = streamText({
-      model: neon("claude-sonnet-4-6"), // swap to gpt-5-mini, gemini-3-flash, …
-      system: "You are a concise assistant with access to the user's todos.",
-      messages,
-      tools: {
-        countOpenTodos: tool({
-          description: "Count the user's open todos.",
-          inputSchema: z.object({}),
-          execute: async () => ({ open: await db.$count(todos) }),
-        }),
-      },
-      // Let the model call tools and then summarize, instead of stopping after
-      // the first tool call. The loop runs in-process — no host timeout.
-      stopWhen: stepCountIs(5),
-      onError({ error }) {
-        console.error("[streamText] error:", error);
-      },
-    });
+  const result = streamText({
+    model: neon("claude-sonnet-4-6"), // swap to gpt-5-mini, gemini-3-flash, …
+    system: "You are a concise assistant with access to the user's todos.",
+    messages,
+    tools: {
+      countOpenTodos: tool({
+        description: "Count the user's open todos.",
+        inputSchema: z.object({}),
+        execute: async () => ({ open: await db.$count(todos) }),
+      }),
+    },
+    // Let the model call tools and then summarize, instead of stopping after
+    // the first tool call. The loop runs in-process — no host timeout.
+    stopWhen: stepCountIs(5),
+    onError({ error }) {
+      console.error("[streamText] error:", error);
+    },
+  });
 
-    return result.toUIMessageStreamResponse({
-      onError: (error) =>
-        error instanceof Error ? error.message : String(error),
-    });
-  },
-};
+  return result.toUIMessageStreamResponse({
+    onError: (error) =>
+      error instanceof Error ? error.message : String(error),
+  });
+}
 ```
 
 `tool({ inputSchema, execute })` is the AI SDK v5+ shape (the parameter is `inputSchema`, not the old `parameters`). The tool's `execute` runs **inside the function**, right next to Postgres — no extra network hop.

@@ -9,6 +9,7 @@ import BackendHero from 'components/pages/backend-platform/hero';
 import Faq from 'components/shared/faq';
 import NumberedSteps from 'components/shared/numbered-steps';
 import { authPageContent } from 'constants/auth-page-content';
+import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
 import getWebPageJsonLd from 'utils/get-web-page-json-ld';
@@ -50,7 +51,7 @@ const AuthPage = () => (
       titleLines={['Your questions,', 'answered.']}
       variant="light"
     />
-    <BackendServices title={authPageContent.backendServicesTitle} />
+    <BackendServices currentProduct={LINKS.authPage} title={authPageContent.backendServicesTitle} />
     <BuiltForAgents />
   </BackendPlatformPage>
 );

@@ -10,7 +10,7 @@ summary: >-
   its 7-day recovery window. Projects created via the CLI default to Postgres
   18; use `--pg-version` to select a different major version.
 enableTableOfContents: true
-updatedOn: '2026-12-03T23:32:11.857Z'
+updatedOn: '2026-12-18T16:20:53.686Z'
 redirectFrom:
   - /docs/reference/cli-projects
   - /docs/cli/project
@@ -28,7 +28,7 @@ Lists projects that belong to your Neon account, as well as any projects that we
 
 <CliOptions command="projects list" />
 
-- List projects in your [default organization](/docs/reference/glossary#default-organization). If no organization context is set, the CLI prompts you to select one.
+- List projects in your [default organization](/docs/reference/glossary#default-organization). If no organization context is set, the CLI prompts you to select one. Without an interactive terminal, with `--output json` or `--output yaml`, or when the `CI` environment variable is set, it uses your only organization, or fails and lists the IDs to pass with `--org-id`.
 
   ```bash
   neon projects list
@@ -73,7 +73,7 @@ Creates a Neon project.
 
 <CliOptions command="projects create" />
 
-The `--region-id` value defaults to `aws-us-east-2` if not specified. `--block-public-connections` and `--block-vpc-connections` are part of [Private Networking](/docs/guides/neon-private-networking); `--hipaa` enables [HIPAA compliance](/docs/security/hipaa) for the project.
+If you don't pass `--region-id`, Neon uses its current default region (`aws-us-east-1` as of December 2026). Pass `--region-id` when the region matters. `--block-public-connections` and `--block-vpc-connections` are part of [Private Networking](/docs/guides/neon-private-networking); `--hipaa` enables [HIPAA compliance](/docs/security/hipaa) for the project.
 
 <Admonition type="note">
 Neon projects created using the CLI use the default Postgres version, which is Postgres 18. To create a project with a different Postgres version, pass `--pg-version`:
