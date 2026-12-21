@@ -77,6 +77,8 @@ Slugs must match `^[a-z0-9]{1,20}$` and are immutable after the first deployment
 
 Neon rejects a ZIP over 256 MiB with HTTP 413 and the message `compressed ZIP exceeds the 256 MiB limit`, before it creates a deployment. An archive that passes that check but breaks the extracted-size, entry, or directory limits fails the build with an error code such as `too_many_entries` or `zip_bomb`. A build also fails with `image_too_large` when the compressed image doesn't fit the build's 256 MiB of scratch space. That's most likely for an archive near 256 MiB made mostly of large, highly compressible files. Remove files the function doesn't need, or split the code across functions.
 
+An archive close to the entry limit can also make the build time out before it finishes. Neon CLI 9.19.3 and earlier stop a `--no-bundle` deploy before upload at 10 MiB compressed, 64 MiB extracted, or 4,096 files. Use Neon CLI 9.20.0 or later to deploy up to the limits above.
+
 ## Network controls
 
 On a project with [IP Allow](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) or [Private Networking](/docs/guides/neon-private-networking#private-networking-and-other-neon-services) enabled, a function can't connect to Postgres through `DATABASE_URL`. Functions don't have a fixed outbound IP range to add to an allowlist. These controls don't protect function URLs.
