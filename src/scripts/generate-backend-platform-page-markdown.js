@@ -545,9 +545,8 @@ const renderRealtimeMarkdown = (links) => {
     ...postgres.items.flatMap(({ title, description }) => [`### ${title}`, description]),
     ...collections
       .filter(({ items }) => items?.length > 0)
-      .flatMap(({ title, description, items }) => [
-        `## ${title.replace(/\.$/, '')}`,
-        description,
+      .flatMap(({ title, description, hideHeader, items }) => [
+        ...(hideHeader ? [] : [`## ${title.replace(/\.$/, '')}`, description]),
         items.map(renderCollectionItem).join('\n'),
       ]),
     renderFaq(faqItems),

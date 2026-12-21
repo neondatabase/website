@@ -175,47 +175,8 @@ const realtimePageContent = {
   },
   collections: [
     {
-      id: 'realtime-blog',
-      label: 'From the blog',
-      title: 'Realtime on the Neon blog.',
-      description: 'The launch, and patterns for streaming live data to apps and agents.',
-      layout: 'covers',
-      items: [
-        {
-          type: 'Blog post',
-          title: 'Neon now has realtime',
-          description:
-            'Any SQL query can now be a live query. Subscribe to it and the result stays up to date as your data changes, with no polling or refetch logic.',
-          url: '/blog/neon-now-has-realtime',
-          date: '2026-10-15',
-          image:
-            'https://cdn.neonapi.io/public/images/pages/blog/neon-now-has-realtime/neon-realtime.jpg',
-        },
-        {
-          type: 'Blog post',
-          title: 'Rethinking streaming for agents',
-          description:
-            'Durable Streams store agent output at a URL so readers can resume after a refresh. Run them on Neon with Postgres, Object Storage, and Realtime.',
-          url: '/blog/rethinking-streaming-for-agents',
-          date: '2026-12-04',
-          image:
-            'https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/cover.jpg',
-        },
-        {
-          type: 'Blog post',
-          title: 'What’s new with the Neon backend',
-          description:
-            'A roundup of recent updates across Lakebase Postgres, Managed Better Auth, Functions, Object Storage, AI Gateway, and Realtime.',
-          url: '/blog/whats-new-with-the-neon-backend',
-          date: '2026-11-10',
-          image:
-            'https://cdn.neonapi.io/public/images/pages/blog/whats-new-with-the-neon-backend/cover.jpg',
-        },
-      ],
-    },
-    {
       id: 'realtime-docs',
-      label: 'Docs',
+      label: 'Learn',
       title: 'Learn Realtime.',
       description:
         'Start with the quickstart, then go deeper on live queries, reactivity, and writes.',
@@ -257,6 +218,44 @@ const realtimePageContent = {
           title: 'TypeScript SDK',
           description: 'Seal queries, subscribe from clients, and sync with your framework.',
           url: '/docs/realtime/sdks/typescript',
+        },
+      ],
+    },
+    {
+      id: 'realtime-blog',
+      label: 'From the blog',
+      layout: 'covers',
+      hideHeader: true,
+      items: [
+        {
+          type: 'Blog post',
+          title: 'Neon now has realtime',
+          description:
+            'Any SQL query can now be a live query. Subscribe to it and the result stays up to date as your data changes, with no polling or refetch logic.',
+          url: '/blog/neon-now-has-realtime',
+          date: '2026-10-15',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/neon-now-has-realtime/neon-realtime.jpg',
+        },
+        {
+          type: 'Blog post',
+          title: 'Rethinking streaming for agents',
+          description:
+            'Durable Streams store agent output at a URL so readers can resume after a refresh. Run them on Neon with Postgres, Object Storage, and Realtime.',
+          url: '/blog/rethinking-streaming-for-agents',
+          date: '2026-12-04',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/cover.jpg',
+        },
+        {
+          type: 'Blog post',
+          title: 'What’s new with the Neon backend',
+          description:
+            'A roundup of recent updates across Lakebase Postgres, Managed Better Auth, Functions, Object Storage, AI Gateway, and Realtime.',
+          url: '/blog/whats-new-with-the-neon-backend',
+          date: '2026-11-10',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/whats-new-with-the-neon-backend/cover.jpg',
         },
       ],
     },
