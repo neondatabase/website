@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { lakebasePageContent } from '../constants/backend-platform-page-content';
 import LINKS from '../constants/links';
+import { realtimePageContent } from '../constants/realtime-page-content';
 import { softwareFactoryPageContent } from '../constants/software-factory-page-content';
 
 import {
@@ -16,6 +17,7 @@ import {
   renderFunctionsMarkdown,
   renderObjectStorageMarkdown,
   renderLakebaseMarkdown,
+  renderRealtimeMarkdown,
   renderSoftwareFactoryMarkdown,
 } from './generate-backend-platform-page-markdown';
 
@@ -180,6 +182,27 @@ describe('backend platform page Markdown', () => {
     }
   });
 
+  it('mirrors the Realtime agent prompt, stack links, resources, and every FAQ answer', async () => {
+    const markdown = renderRealtimeMarkdown(LINKS);
+    const prompt = await fs.readFile(
+      path.resolve(__dirname, '../..', realtimePageContent.setup.prompt.src),
+      'utf8'
+    );
+
+    expect(markdown).toContain(`\`\`\`text\n${prompt.trim()}\n\`\`\``);
+    expect(markdown).toContain('](https://neon.com/docs/realtime/quickstart)');
+    expect(markdown).toContain('- [Next.js](https://neon.com/docs/realtime/examples/nextjs)');
+    expect(markdown).toContain('](https://neon.com/blog/neon-now-has-realtime)');
+    expect(markdown).toContain(
+      '](https://neon.com/faqs/supabase-realtime-alternative-live-sql-joins)'
+    );
+    expect(markdown).not.toContain('<a href=');
+    expect(markdown).not.toMatch(/(^|[^`])``([^`]|$)/m);
+    for (const { question, answer } of realtimePageContent.faqItems) {
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    }
+  });
+
   it('writes all mirrors without deleting other generated Markdown', async () => {
     const rootDir = await fs.mkdtemp(path.join(os.tmpdir(), 'neon-platform-markdown-'));
     tempDirs.push(rootDir);
@@ -197,6 +220,7 @@ describe('backend platform page Markdown', () => {
       'auth-page.md': '# Better Auth that branches, managed by Neon',
       'lakebase.md': '# The Neon database: Lakebase Postgres',
       'software-factory.md': '# How to build a software factory with AI coding agents',
+      'realtime.md': '# Live SQL queries, inside Postgres',
     };
 
     expect(files).toEqual(Object.keys(headings).map((filename) => path.join(outputDir, filename)));

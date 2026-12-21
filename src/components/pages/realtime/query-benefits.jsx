@@ -1,6 +1,3 @@
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-
 import parse from 'html-react-parser';
 import Image from 'next/image';
 import PropTypes from 'prop-types';
@@ -135,25 +132,13 @@ const BackendVisual = () => (
   </div>
 );
 
-// Use the same unmodified prompt as the Realtime docs, keeping its source in one place.
-const AgentVisual = async () => {
-  const prompt = await readFile(
-    path.join(process.cwd(), 'public/prompts/realtime-landing.md'),
-    'utf8'
-  );
+const agentCommands = content.queryBenefitsV2.items.find(({ id }) => id === 'agent-ready').commands;
 
-  return (
-    <div className={VISUAL_CLASSES} data-query-visual="agent">
-      <Terminal
-        title="Agent prompt"
-        code={prompt}
-        language="text"
-        className="[&_pre]:max-h-56 [&_pre]:overflow-y-auto"
-        copyable
-      />
-    </div>
-  );
-};
+const AgentVisual = () => (
+  <div className={VISUAL_CLASSES} data-query-visual="agent">
+    <Terminal title="Terminal" code={agentCommands} language="bash" copyable />
+  </div>
+);
 
 const QueryBenefits = () => (
   <div
@@ -173,4 +158,5 @@ const QueryBenefits = () => (
   </div>
 );
 
+export { Terminal };
 export default QueryBenefits;

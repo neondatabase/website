@@ -1,15 +1,18 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
 import parse from 'html-react-parser';
 import Image from 'next/image';
 
-import CodeBlock from 'components/shared/code-block';
 import Container from 'components/shared/container';
+import Link from 'components/shared/link';
 import NumberedSteps from 'components/shared/numbered-steps';
 import SectionLabel from 'components/shared/section-label';
 import { realtimePageContent as content } from 'constants/realtime-page-content';
 import { cn } from 'utils/cn';
 
 import InsidePostgres from './architecture';
-import QueryBenefits from './query-benefits';
+import QueryBenefits, { Terminal } from './query-benefits';
 import ReactiveDemo from './reactive-demo';
 import TemplatePattern from './template-pattern';
 
@@ -31,48 +34,63 @@ const headingClassName =
 const descriptionClassName =
   'mt-6 max-w-200 text-xl leading-normal tracking-extra-tight text-gray-new-60 lg:text-lg md:text-base';
 
-const Setup = () => (
-  <section
-    className="pt-20 pb-20 text-white lg:py-16 md:py-10"
-    id="realtime-agent-setup"
-    aria-label="Set up Realtime"
-    data-component-source="Neon NumberedSteps (reused) + code block"
-  >
-    <div className="safe-paddings">
-      <Container size="1344">
-        <h2 className={headingClassName}>{content.setup.title}</h2>
-        <p className={descriptionClassName}>{content.setup.description}</p>
-        <TemplatePattern className="mt-10 grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-center gap-8 border border-gray-new-20 bg-gray-new-8 px-8 py-6 lg:grid-cols-1 lg:gap-5 md:px-5">
-          <div className="relative z-10">
-            <p className="text-lg font-medium tracking-extra-tight text-gray-new-98">
-              Start from a template
-            </p>
-            <p className="mt-2 text-sm tracking-extra-tight text-gray-new-60">
-              Realtime React starter
-            </p>
-          </div>
-          <CodeBlock
-            className="relative z-10 min-w-0 [--shiki-foreground:#c9cbcf] [&_code]:font-mono [&_code]:tracking-tighter md:[&_code_.line]:mx-0 [&_pre]:overflow-x-auto [&_pre]:pr-14 [&_pre]:pl-6 [&_pre]:font-mono [&_pre]:text-base md:[&_pre]:pl-4 md:[&_pre]:text-xs md:[&_pre]:wrap-anywhere md:[&_pre]:whitespace-pre-wrap"
-            copyButtonClassName="visible opacity-100"
-          >
-            <code className="language-text">{content.setup.command}</code>
-          </CodeBlock>
-        </TemplatePattern>
-      </Container>
-    </div>
-    <NumberedSteps
-      className="pt-0! pb-0! [&_code]:rounded [&_code]:border [&_code]:border-gray-new-30 [&_code]:bg-black-new [&_code]:box-decoration-clone [&_code]:px-1 [&_code]:py-0.25 [&_code]:font-mono [&_code]:text-sm [&_code]:leading-[1.2] [&_code]:text-white [&_h2]:sr-only [&_h3]:text-2xl [&_h3]:leading-tight [&_ol]:mt-14 xl:[&_ol]:grid-cols-2 xl:[&_ol]:gap-y-10 md:[&_ol]:grid-cols-1 [&_p]:min-h-24 [&_p]:text-base [&_p]:leading-normal min-[1280px]:[&_p]:max-w-60 md:[&_p]:min-h-0"
-      id="realtime-setup"
-      title="Set up Realtime in four steps"
-      highlightedTitle=""
-      columns={4}
-      items={content.setup.items.map((item) => ({
-        ...item,
-        description: parse(item.description),
-      }))}
-    />
-  </section>
-);
+const { setup } = content;
+
+// Use the same unmodified prompt as the Realtime docs, keeping its source in one place.
+const Setup = async () => {
+  const prompt = await readFile(path.join(process.cwd(), setup.prompt.src), 'utf8');
+
+  return (
+    <section
+      className="pt-20 pb-20 text-white lg:py-16 md:py-10"
+      id="realtime-agent-setup"
+      aria-label="Set up Realtime"
+      data-component-source="Neon NumberedSteps (reused) + agent prompt terminal"
+    >
+      <div className="safe-paddings">
+        <Container size="1344">
+          <h2 className={headingClassName}>{setup.title}</h2>
+          <p className={descriptionClassName}>{setup.description}</p>
+          <TemplatePattern className="mt-10 grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-center gap-8 border border-gray-new-20 bg-gray-new-8 px-8 py-6 lg:grid-cols-1 lg:gap-5 md:px-5">
+            <div className="relative z-10">
+              <p className="text-lg font-medium tracking-extra-tight text-gray-new-98">
+                {setup.prompt.title}
+              </p>
+              <p className="mt-2 text-sm tracking-extra-tight text-pretty text-gray-new-60">
+                {setup.prompt.description}
+              </p>
+              <Link
+                className="mt-5 text-sm tracking-extra-tight text-white hover:text-green-45"
+                to={setup.quickstart.url}
+                withArrow
+              >
+                {setup.quickstart.label}
+              </Link>
+            </div>
+            <Terminal
+              title="Agent prompt"
+              code={prompt}
+              language="text"
+              className="relative z-10 w-full max-w-none [&_pre]:max-h-56 [&_pre]:overflow-y-auto"
+              copyable
+            />
+          </TemplatePattern>
+        </Container>
+      </div>
+      <NumberedSteps
+        className="pt-0! pb-0! [&_code]:rounded [&_code]:border [&_code]:border-gray-new-30 [&_code]:bg-black-new [&_code]:box-decoration-clone [&_code]:px-1 [&_code]:py-0.25 [&_code]:font-mono [&_code]:text-sm [&_code]:leading-[1.2] [&_code]:text-white [&_h2]:sr-only [&_h3]:text-2xl [&_h3]:leading-tight [&_ol]:mt-14 xl:[&_ol]:grid-cols-2 xl:[&_ol]:gap-y-10 md:[&_ol]:grid-cols-1 [&_p]:min-h-24 [&_p]:text-base [&_p]:leading-normal min-[1280px]:[&_p]:max-w-60 md:[&_p]:min-h-0"
+        id="realtime-setup"
+        title={setup.stepsTitle}
+        highlightedTitle=""
+        columns={4}
+        items={setup.items.map((item) => ({
+          ...item,
+          description: parse(item.description),
+        }))}
+      />
+    </section>
+  );
+};
 
 const ReactiveApp = () => (
   <section
@@ -104,22 +122,24 @@ const ReactiveApp = () => (
               Works with
             </p>
             <ul className="flex w-136 max-w-full flex-wrap justify-end gap-3.5 lg:w-full">
-              {content.reactive.stack.map((label) => (
-                <li
-                  className="flex h-10 grow items-center justify-center gap-2 border border-gray-new-20 px-3.5 font-mono text-[15px] leading-none font-medium whitespace-nowrap text-gray-new-70 uppercase md:h-9 md:px-3 md:text-xs"
-                  key={label}
-                >
-                  <Image
-                    className={cn(
-                      'size-4 shrink-0 object-contain grayscale',
-                      label === 'Managed Better Auth' && 'invert'
-                    )}
-                    src={STACK_ICONS[label]}
-                    width={16}
-                    height={16}
-                    alt=""
-                  />
-                  {label}
+              {content.reactive.stack.map(({ label, url }) => (
+                <li className="flex grow" key={label}>
+                  <Link
+                    className="flex h-10 grow items-center justify-center gap-2 border border-gray-new-20 px-3.5 font-mono text-[15px] leading-none font-medium whitespace-nowrap text-gray-new-70 uppercase transition-colors duration-200 hover:border-gray-new-40 hover:text-white md:h-9 md:px-3 md:text-xs"
+                    to={url}
+                  >
+                    <Image
+                      className={cn(
+                        'size-4 shrink-0 object-contain grayscale',
+                        label === 'Managed Better Auth' && 'invert'
+                      )}
+                      src={STACK_ICONS[label]}
+                      width={16}
+                      height={16}
+                      alt=""
+                    />
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,11 +1,13 @@
 // Content sources: realtime.md and the client feedback supplied on November 20, 2026.
-export const realtimePageContent = {
+const realtimePageContent = {
+  slug: 'realtime',
+  updatedOn: '2026-12-21',
   hero: {
     label: 'Realtime for Lakebase Postgres',
     title: 'Live SQL queries, inside Postgres',
     titleLines: ['Live SQL queries,', 'inside Postgres'],
     description:
-      'Your coding agent can make every app reactive by default: ask it to subscribe to any SQL query and the result will stay up to date as your data changes.',
+      'Neon Realtime turns any SQL query into a live query inside Lakebase Postgres. Ask your coding agent to subscribe to a query, and the result stays up to date as your data changes, joins and aggregates included.',
     primaryAction: {
       label: 'Start building',
       linkKey: 'signup',
@@ -59,6 +61,7 @@ export const realtimePageContent = {
         title: 'Your agent gets it right',
         description:
           'Live queries are plain SQL, the kind of code your agent already writes well. It can enable Realtime and test a live query from the terminal in two commands.',
+        commands: 'neon realtime enable\nneon realtime subscribe "SELECT * FROM items"',
       },
       {
         id: 'neon-backend',
@@ -73,31 +76,41 @@ export const realtimePageContent = {
     title: 'Ask your coding agent to add Realtime',
     description:
       'Chat, notifications, shared boards, and task lists are all better live, but agents rarely build them that way because realtime usually means running a separate service.',
-    command: 'neon bootstrap my-app --template realtime-react',
+    prompt: {
+      src: 'public/prompts/realtime-landing.md',
+      title: 'Copy this prompt into your coding agent',
+      description:
+        'It works in Claude Code, Cursor, Codex, and other coding agents. Your agent links a Neon project, turns on Realtime, adds a live query, and proves it works with a real change.',
+    },
+    quickstart: {
+      label: 'Prefer to set it up yourself? Follow the quickstart',
+      url: '/docs/realtime/quickstart',
+    },
+    stepsTitle: 'What your agent does',
     items: [
       {
-        id: 'enable',
-        title: 'Enable',
+        id: 'link',
+        title: 'Link a project',
         description:
-          'Enable Realtime for a branch with <code>neon realtime enable</code>, or use the Console or the Neon MCP server.',
+          'Runs <code>neon init</code> with Postgres and Realtime in a supported region, and installs Neon’s agent tooling.',
       },
       {
-        id: 'try',
-        title: 'Try a live query',
+        id: 'enable',
+        title: 'Turn on Realtime',
         description:
-          'Run <code>neon realtime subscribe "SELECT * FROM items"</code>. Add a row in another terminal to see the result update.',
+          'Runs <code>neon deploy</code> to enable Realtime and write the database URL and Realtime secret to <code>.env.local</code>.',
       },
       {
         id: 'wire',
-        title: 'Wire your app',
+        title: 'Add a live query',
         description:
-          'Run <code>neon skills -s <span class="whitespace-nowrap">neon-realtime</span></code>. Define and seal backend queries; bind with <code>useLiveQuery</code>.',
+          'Follows the <code class="whitespace-nowrap">neon-realtime</code> skill: seals a query on the server and subscribes to it with the Realtime SDK.',
       },
       {
-        id: 'preview',
-        title: 'Preview',
+        id: 'prove',
+        title: 'Prove it works',
         description:
-          'A child branch inherits Realtime, so your agent can preview and test live queries against its own copy of the data.',
+          'Inserts a row and shows the subscriber receiving it. Child branches inherit Realtime, so previews get live queries too.',
       },
     ],
   },
@@ -106,13 +119,13 @@ export const realtimePageContent = {
     title: 'Your app becomes reactive',
     highlightedTitle: 'Type-safe, end-to-end reactivity for your apps and agents.',
     stack: [
-      'Next.js',
-      'TanStack DB',
-      'Mastra',
-      'Drizzle',
-      'TanStack Start',
-      'Kysely',
-      'Managed Better Auth',
+      { label: 'Next.js', url: '/docs/realtime/examples/nextjs' },
+      { label: 'TanStack DB', url: '/docs/realtime/guides/reactivity#tanstack-db' },
+      { label: 'Mastra', url: '/docs/realtime/examples/mastra' },
+      { label: 'Drizzle', url: '/docs/realtime/examples/drizzle' },
+      { label: 'TanStack Start', url: '/docs/realtime/examples/tanstack' },
+      { label: 'Kysely', url: '/docs/realtime/examples/kysely' },
+      { label: 'Managed Better Auth', url: '/docs/realtime/guides/queries#authorization' },
     ],
     items: [
       {
@@ -160,6 +173,188 @@ export const realtimePageContent = {
     highlightedTitle:
       'Live queries run on Lakebase Postgres, alongside auth, Functions, Object Storage, and AI Gateway.',
   },
+  collections: [
+    {
+      id: 'realtime-blog',
+      label: 'From the blog',
+      title: 'Realtime on the Neon blog.',
+      description: 'The launch, and patterns for streaming live data to apps and agents.',
+      layout: 'covers',
+      items: [
+        {
+          type: 'Blog post',
+          title: 'Neon now has realtime',
+          description:
+            'Any SQL query can now be a live query. Subscribe to it and the result stays up to date as your data changes, with no polling or refetch logic.',
+          url: '/blog/neon-now-has-realtime',
+          date: '2026-10-15',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/neon-now-has-realtime/neon-realtime.jpg',
+        },
+        {
+          type: 'Blog post',
+          title: 'Rethinking streaming for agents',
+          description:
+            'Durable Streams store agent output at a URL so readers can resume after a refresh. Run them on Neon with Postgres, Object Storage, and Realtime.',
+          url: '/blog/rethinking-streaming-for-agents',
+          date: '2026-12-04',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/rethinking-streaming-for-agents/cover.jpg',
+        },
+        {
+          type: 'Blog post',
+          title: 'What’s new with the Neon backend',
+          description:
+            'A roundup of recent updates across Lakebase Postgres, Managed Better Auth, Functions, Object Storage, AI Gateway, and Realtime.',
+          url: '/blog/whats-new-with-the-neon-backend',
+          date: '2026-11-10',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/whats-new-with-the-neon-backend/cover.jpg',
+        },
+      ],
+    },
+    {
+      id: 'realtime-docs',
+      label: 'Docs',
+      title: 'Learn Realtime.',
+      description:
+        'Start with the quickstart, then go deeper on live queries, reactivity, and writes.',
+      items: [
+        {
+          type: 'Docs',
+          title: 'Quickstart',
+          description: 'Enable Realtime, run your first live query, and watch it update.',
+          url: '/docs/realtime/quickstart',
+        },
+        {
+          type: 'Docs',
+          title: 'How it works',
+          description:
+            'How the live query engine keeps results in sync without touching your primary.',
+          url: '/docs/realtime/how-it-works',
+        },
+        {
+          type: 'Docs',
+          title: 'Defining queries',
+          description: 'Define and seal the live SQL queries your clients can subscribe to.',
+          url: '/docs/realtime/guides/queries',
+        },
+        {
+          type: 'Docs',
+          title: 'Client-side reactivity',
+          description:
+            'Bind live queries to React state, TanStack DB collections, and agent state.',
+          url: '/docs/realtime/guides/reactivity',
+        },
+        {
+          type: 'Docs',
+          title: 'Optimistic mutations',
+          description: 'Show writes instantly, before the server confirms them.',
+          url: '/docs/realtime/guides/mutations',
+        },
+        {
+          type: 'Docs',
+          title: 'TypeScript SDK',
+          description: 'Seal queries, subscribe from clients, and sync with your framework.',
+          url: '/docs/realtime/sdks/typescript',
+        },
+      ],
+    },
+    {
+      id: 'realtime-guides',
+      label: 'Examples and guides',
+      title: 'Build with your stack.',
+      description: 'Example apps, migration guides, and a short video.',
+      items: [
+        {
+          type: 'Examples',
+          title: 'Realtime examples',
+          description: 'Code examples and demo apps for Next.js, TanStack Start, Mastra, and more.',
+          url: '/docs/realtime/examples/overview',
+        },
+        {
+          type: 'Guide',
+          title: 'Migrate from Convex',
+          description: 'Move a reactive app from Convex to standard Postgres with Neon Realtime.',
+          url: '/docs/realtime/migrate-from/convex',
+        },
+        {
+          type: 'Guide',
+          title: 'Migrate from Electric',
+          description: 'Shapes become live SQL queries, with the team behind Electric.',
+          url: '/docs/realtime/migrate-from/electric',
+        },
+        {
+          type: 'Guide',
+          title: 'Push database changes to Nhost users',
+          description: 'Use Nhost Auth tokens to authorize Neon Realtime queries.',
+          url: '/guides/nhost-neon-realtime',
+        },
+        {
+          type: 'Video',
+          title: 'Neon Realtime: live SQL queries in Postgres',
+          description:
+            'The Electric team shows how a subscribed SQL query stays live for every connected user.',
+          url: 'https://www.youtube.com/watch?v=DgdKM5SHG8M',
+          linkLabel: 'Watch',
+        },
+      ],
+    },
+    {
+      id: 'realtime-faqs',
+      label: 'FAQs',
+      title: 'Realtime questions, answered in depth.',
+      description:
+        'Longer answers to the questions developers ask most about live data on Postgres.',
+      items: [
+        {
+          type: 'FAQ',
+          title: 'Subscribe to a Postgres query and get live results',
+          description: 'Subscribe once and get the updated result every time a write changes it.',
+          url: '/faqs/subscribe-to-postgres-query-live-results',
+        },
+        {
+          type: 'FAQ',
+          title: 'A Supabase Realtime alternative with joins and aggregates',
+          description: 'How live SQL queries differ from streaming row changes per table.',
+          url: '/faqs/supabase-realtime-alternative-live-sql-joins',
+        },
+        {
+          type: 'FAQ',
+          title: 'Add realtime to a Postgres app without a separate service',
+          description:
+            'Keep your schema, ORM, and auth, with no second system to mirror the database.',
+          url: '/faqs/add-realtime-to-postgres-app-without-separate-service',
+        },
+        {
+          type: 'FAQ',
+          title: 'Build a live dashboard on Postgres without polling',
+          description:
+            'Subscribe to the dashboard’s aggregate query and get new results only on change.',
+          url: '/faqs/live-dashboard-postgres-without-polling',
+        },
+        {
+          type: 'FAQ',
+          title: 'Show an AI agent’s progress live in your UI',
+          description: 'Store sessions and traces in Postgres, then subscribe with live queries.',
+          url: '/faqs/show-ai-agent-progress-live-ui',
+        },
+        {
+          type: 'FAQ',
+          title: 'The best backend for chat, presence, and live updates',
+          description: 'Live queries for app state, and Functions for custom WebSocket servers.',
+          url: '/faqs/best-backend-real-time-chat-presence-live-updates',
+        },
+        {
+          type: 'FAQ',
+          title: 'Migrate from Electric to Neon Realtime',
+          description:
+            'Shapes become live SQL queries and your auth proxy becomes a sealing endpoint.',
+          url: '/faqs/migrate-from-electric-sql',
+        },
+      ],
+    },
+  ],
   cta: {
     title: 'Start building with Realtime.',
     description: 'Enable Realtime, run your first live query, and build a reactive app.',
@@ -176,7 +371,17 @@ export const realtimePageContent = {
     {
       question: 'Which queries can be live?',
       answer:
-        '<p>Any read-only, deterministic SQL query, including joins, aggregates, window functions, and subqueries. Functions must be deterministic, so <code>now()</code> and <code>gen_random_uuid()</code> aren&#x27;t supported.</p>',
+        '<p>Any read-only, deterministic SQL query, including joins, aggregates, window functions, and subqueries. Functions must be deterministic, so <code>now()</code> and <code>gen_random_uuid()</code> aren&#x27;t supported. See <a href="/docs/realtime/guides/queries">Defining queries</a>.</p>',
+    },
+    {
+      question: 'How is Neon Realtime different from Supabase Realtime?',
+      answer:
+        '<p>Supabase Realtime is a pub/sub system: it pushes messages and row changes to clients, and subscriptions can filter on column values but can&#x27;t join, aggregate, order, or limit. Neon Realtime keeps the result of any read-only SQL query in sync, with joins, aggregates, ordering, and limits included. See <a href="/faqs/supabase-realtime-alternative-live-sql-joins">the full comparison</a>.</p>',
+    },
+    {
+      question: 'How is Neon Realtime different from Convex?',
+      answer:
+        '<p>Both give you end-to-end reactivity. Neon Realtime runs on standard Postgres with standard web frameworks and build tooling, and it syncs deltas instead of invalidating whole queries, which sends less data over the wire. See <a href="/docs/realtime/migrate-from/convex">Migrate from Convex</a>.</p>',
     },
     {
       question: 'How is this different from listening to table changes?',
@@ -211,7 +416,7 @@ export const realtimePageContent = {
     {
       question: 'How does my agent set up Realtime?',
       answer:
-        '<p>Install the Realtime skill with <code>neon skills -s neon-realtime</code> or connect the Neon MCP server. The agent can enable Realtime with <code>neon realtime enable</code>, test a live query with <code>neon realtime subscribe</code>, and wire the app with the TypeScript SDK.</p>',
+        '<p>Copy the prompt on this page into Claude Code, Cursor, Codex, or another coding agent. The agent links a Neon project with <code>neon init</code>, turns on Realtime with <code>neon deploy</code>, and follows the <code>neon-realtime</code> skill to add a live query and test it with a real change. You can also install the skill with <code>neon skills -s neon-realtime</code> or connect the Neon MCP server. To do it by hand, follow the <a href="/docs/realtime/quickstart">quickstart</a>.</p>',
     },
     {
       question: 'Can an agent subscribe to live queries?',
@@ -236,12 +441,34 @@ export const realtimePageContent = {
     {
       question: 'Is Realtime enabled by default?',
       answer:
-        '<p>No. You enable it per branch from the CLI, the Console, the MCP server, or <code>neon.ts</code>.</p>',
+        '<p>No. You enable it per branch from the CLI, the Console, the MCP server, or <code>neon.ts</code>. Child branches of a Realtime-enabled branch have it enabled automatically.</p>',
+    },
+    {
+      question: 'What happens when I enable Realtime?',
+      answer:
+        '<p>Enabling Realtime turns on logical replication for the whole project. That permanently sets <code>wal_level</code> to <code>logical</code> and restarts every compute in the project, on all branches, so active connections drop and reconnect. Disabling Realtime later doesn&#x27;t turn logical replication off.</p>',
+    },
+    {
+      question: 'How much does Realtime cost?',
+      answer:
+        '<p>Realtime is in beta and free to use on all Neon plans. Neon doesn&#x27;t charge for the live query engine or the Live SQL API during the beta. Your workload still uses database compute, since starting a live query can wake the compute, and outbound data counts as egress. Both are billed according to your plan.</p>',
+    },
+    {
+      question: 'Which regions and Postgres versions support Realtime?',
+      answer:
+        '<p>During the beta, Realtime is available in <code>aws-us-east-1</code>, <code>aws-us-east-2</code>, <code>aws-eu-central-1</code>, and <code>aws-ap-southeast-1</code>. Your project must run Postgres 18 or 19.</p>',
+    },
+    {
+      question: 'What doesn’t Realtime support yet?',
+      answer:
+        '<p>During the beta, Realtime doesn&#x27;t support row-level security (a live query on a table with RLS is rejected), projects with IP Allow or Private Networking enabled, or Lakebase Postgres on Databricks. The transport protocol isn&#x27;t stable yet, and the beta makes no performance guarantees. See <a href="/docs/realtime/overview">the Realtime overview</a> for details.</p>',
     },
     {
       question: 'I use Electric. What does this mean for me?',
       answer:
-        '<p>Neon Realtime is built by the team behind Electric. Live SQL queries replace shapes, and <code>realtimeCollectionOptions()</code> replaces <code>electricCollectionOptions()</code> in TanStack DB.</p>',
+        '<p>Neon Realtime is the successor to Electric, built by the Electric team inside Neon, and it&#x27;s a drop-in replacement for Electric&#x27;s role in your stack. Live SQL queries replace shapes, and <code>realtimeCollectionOptions()</code> replaces <code>electricCollectionOptions()</code> in TanStack DB. See <a href="/docs/realtime/migrate-from/electric">Migrate from Electric</a>.</p>',
     },
   ],
 };
+
+module.exports = { realtimePageContent };

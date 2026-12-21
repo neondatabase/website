@@ -108,10 +108,11 @@ export default {
     markdownPath: `${LINKS.objectStorage}.md`,
   },
   realtime: {
-    title: 'Neon Realtime — Live SQL queries in Lakebase Postgres',
+    title: 'Neon Realtime: live SQL queries inside Postgres | Neon',
     description:
-      'Build reactive apps with live SQL queries in Lakebase Postgres. Query results stay up to date as your data changes, without a separate service to run.',
+      'Neon Realtime turns any SQL query into a live query in Lakebase Postgres. Results update as data changes, joins included, with no separate realtime service.',
     pathname: LINKS.realtimePage,
+    markdownPath: `${LINKS.realtimePage}.md`,
     imagePath: '/images/social-previews/realtime.jpg',
   },
   mcpServerStats: {
