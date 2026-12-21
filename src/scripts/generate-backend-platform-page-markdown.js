@@ -5,6 +5,7 @@
  * That keeps negotiated Markdown responses in sync with the visible pages.
  */
 
+const { readFileSync } = require('fs');
 const fs = require('fs/promises');
 const path = require('path');
 
@@ -22,6 +23,7 @@ const {
   sharedBackendPlatformContent,
 } = require('../constants/backend-platform-page-content');
 const { objectStoragePageContent } = require('../constants/object-storage-page-content');
+const { realtimePageContent } = require('../constants/realtime-page-content');
 const { softwareFactoryPageContent } = require('../constants/software-factory-page-content');
 const { getCodingAgentGuides } = require('../utils/coding-agent-guides');
 
@@ -491,6 +493,74 @@ const renderSoftwareFactoryMarkdown = () => {
   return `${sections.join('\n\n')}\n`;
 };
 
+const renderRealtimeMarkdown = (links) => {
+  const {
+    slug,
+    updatedOn,
+    hero,
+    queryBenefitsV2,
+    setup,
+    reactive,
+    postgres,
+    backendServices,
+    collections,
+    faqTitleLines,
+    faqItems,
+    cta,
+  } = realtimePageContent;
+  const prompt = readFileSync(path.resolve(__dirname, '../..', setup.prompt.src), 'utf8').trim();
+
+  const sections = [
+    renderPageHeading(hero.label, hero.title),
+    hero.description,
+    `Last updated: ${updatedOn}`,
+    '## Get started',
+    renderActionLinks(hero, links),
+    `## ${queryBenefitsV2.title}`,
+    queryBenefitsV2.highlightedTitle,
+    ...queryBenefitsV2.items.flatMap(({ title, description, commands }) => [
+      `### ${title}`,
+      description,
+      ...(commands ? [`\`\`\`bash\n${commands}\n\`\`\``] : []),
+    ]),
+    `## ${setup.title}`,
+    setup.description,
+    `### ${setup.prompt.title}`,
+    setup.prompt.description,
+    `\`\`\`text\n${prompt}\n\`\`\``,
+    renderLink(setup.quickstart.label, setup.quickstart.url),
+    `### ${setup.stepsTitle}`,
+    setup.items
+      .map(
+        ({ title, description }, index) =>
+          `${index + 1}. **${title}**: ${htmlToMarkdown(description)}`
+      )
+      .join('\n'),
+    `## ${reactive.title}`,
+    reactive.highlightedTitle,
+    ...reactive.items.flatMap(({ title, description }) => [`### ${title}`, description]),
+    '### Works with',
+    reactive.stack.map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
+    `## ${postgres.title} ${postgres.highlightedTitle}`,
+    `${postgres.titleAfterHighlight} ${postgres.titleEnding}`,
+    ...postgres.items.flatMap(({ title, description }) => [`### ${title}`, description]),
+    ...collections
+      .filter(({ items }) => items?.length > 0)
+      .flatMap(({ title, description, hideHeader, items }) => [
+        ...(hideHeader ? [] : [`## ${title.replace(/\.$/, '')}`, description]),
+        items.map(renderCollectionItem).join('\n'),
+      ]),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderBackendServices({ ...sharedBackendPlatformContent.backendServices, ...backendServices }),
+    `## ${cta.title}`,
+    cta.description,
+    renderLink(cta.buttonText, cta.buttonUrl),
+    renderFeedbackFooter(slug),
+  ];
+
+  return `${sections.join('\n\n')}\n`;
+};
+
 async function generateBackendPlatformPageMarkdown(rootDir = path.resolve(__dirname, '../..')) {
   const { default: links } = await import('../constants/links.js');
   const outputDir = path.join(rootDir, 'public/md');
@@ -502,6 +572,7 @@ async function generateBackendPlatformPageMarkdown(rootDir = path.resolve(__dirn
     { filename: 'auth-page.md', content: renderAuthMarkdown(links) },
     { filename: 'lakebase.md', content: renderLakebaseMarkdown(links) },
     { filename: 'software-factory.md', content: renderSoftwareFactoryMarkdown() },
+    { filename: 'realtime.md', content: renderRealtimeMarkdown(links) },
   ];
 
   await fs.mkdir(outputDir, { recursive: true });
@@ -523,6 +594,7 @@ module.exports = {
   renderAuthMarkdown,
   renderLakebaseMarkdown,
   renderSoftwareFactoryMarkdown,
+  renderRealtimeMarkdown,
   generateBackendPlatformPageMarkdown,
 };
 
