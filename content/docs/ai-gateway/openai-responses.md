@@ -6,7 +6,7 @@ summary: >-
   AI Gateway. Required for codex model variants, which do not work with the
   chat completions endpoint.
 enableTableOfContents: true
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T16:58:09.941Z'
 ---
 
 The OpenAI Responses endpoint exposes the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses) through Neon AI Gateway. Use it with the OpenAI SDK's `responses.create()` method by changing only the `baseURL`.
@@ -54,6 +54,8 @@ This endpoint accepts OpenAI models only:
 | `gpt-5-1`       |                        |
 
 Sending a non-OpenAI model ID returns `400 model "<model-id>" is not available on the openai_responses endpoint`.
+
+This endpoint also accepts [`neon-auto`](/docs/ai-gateway/neon-auto), a preview feature enabled per account, which picks one of these models for each request.
 
 ## Basic request
 

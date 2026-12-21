@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T16:58:09.941Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -158,6 +158,8 @@ model: 'gemini-3-flash'
 // Alibaba
 model: 'qwen3-next-80b-a3b-instruct'
 ```
+
+Or set `model` to [`neon-auto`](/docs/ai-gateway/neon-auto) and let the gateway pick a model for each request. It's a preview feature, enabled per account, and the response headers report which model ran.
 
 For a few Claude and Gemini models, `message.content` comes back as an array of content blocks instead of a plain string. [Content shape varies by model](/docs/ai-gateway/models#which-endpoint-to-use) lists those models and how to get plain text from them.
 

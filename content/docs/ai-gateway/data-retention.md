@@ -8,7 +8,7 @@ summary: >-
   for safety purposes for certain models. Jev is hosted by TypeSafe AI, and
   TypeSafe AI's terms apply.
 enableTableOfContents: true
-updatedOn: '2026-10-29T17:40:20.000Z'
+updatedOn: '2026-12-21T16:58:09.941Z'
 ---
 
 Neon AI Gateway gives you one credential for many models. Most models are served through [Databricks Model Serving](https://docs.databricks.com/aws/en/machine-learning/model-serving), and data retention for those requests follows Databricks' policy, which covers what Databricks retains and what partner model providers may retain.
@@ -53,5 +53,7 @@ Jev is hosted by TypeSafe AI, Inc. Its [data processing addendum](https://typesa
 - Hosts its services in the United States
 
 Neither document gives a fixed retention period for inputs or outputs.
+
+[`neon-auto`](/docs/ai-gateway/neon-auto) uses Jev as its decision model. For each request that needs a decision, a clipped copy of the conversation goes to TypeSafe AI, and TypeSafe AI's terms apply to it. See [Data handling](/docs/ai-gateway/neon-auto#data-handling) for what's sent. The model that `neon-auto` picks then handles the request under its own provider's terms.
 
 <NeedHelp/>

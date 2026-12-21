@@ -1083,6 +1083,10 @@
               slug: ai-gateway/decisions
               tag: new
               tagTheme: green
+            - title: neon-auto
+              slug: ai-gateway/neon-auto
+              tag: new
+              tagTheme: green
             - title: OpenAI Responses API
               slug: ai-gateway/openai-responses
             - title: Anthropic Messages API

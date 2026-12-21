@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-gateway
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T16:58:09.941Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -37,7 +37,7 @@ The per-token prices in the catalog are each provider's published list prices. N
 
 <AiGatewayModelIndex/>
 
-For full request paths and when to prefer each endpoint, see [Which endpoint to use](/docs/ai-gateway/models#which-endpoint-to-use). For embedding models (dimensions, normalization, and choosing a distance operator), see [Embeddings](/docs/ai-gateway/embeddings). For decision models (question types and answer shapes), see [Decisions](/docs/ai-gateway/decisions).
+To let the gateway pick the model for each request, see [neon-auto](/docs/ai-gateway/neon-auto), a preview feature enabled per account. For full request paths and when to prefer each endpoint, see [Which endpoint to use](/docs/ai-gateway/models#which-endpoint-to-use). For embedding models (dimensions, normalization, and choosing a distance operator), see [Embeddings](/docs/ai-gateway/embeddings). For decision models (question types and answer shapes), see [Decisions](/docs/ai-gateway/decisions).
 
 ## Get started
 

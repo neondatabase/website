@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-21T16:58:09.941Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -20,6 +20,8 @@ Most models are served through Databricks. Jev is the exception: TypeSafe AI, wh
 </Admonition>
 
 Model availability may vary by region, and the catalog expands over time, so check back for new additions.
+
+To have the gateway pick a model for each request instead of naming one, use [`neon-auto`](/docs/ai-gateway/neon-auto). It's a preview feature, enabled per account.
 
 > AI Gateway is currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`). Create your project in one of these regions to use it. Support is expanding toward [all regions](/docs/introduction/regions). It's available on any Neon plan with prepaid credits. See [Pricing](#pricing) for details.
 
