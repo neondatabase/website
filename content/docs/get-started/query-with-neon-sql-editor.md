@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started/tutorials
-updatedOn: '2026-11-29T23:19:20.702Z'
+updatedOn: '2026-12-15T15:18:57.473Z'
 ---
 
 The Neon SQL Editor allows you to run queries on your Neon databases directly from the Neon Console. In addition, the editor keeps a query history, permits saving queries, and provides [**Explain**](https://www.postgresql.org/docs/current/sql-explain.html) and [**Analyze**](https://www.postgresql.org/docs/current/using-explain.html#USING-EXPLAIN-ANALYZE) features.
@@ -25,6 +25,10 @@ To use the SQL Editor:
 3. Select **Postgres database** > **SQL Editor**.
 4. Select a branch and database.
 5. Enter a query into the editor and click **Run** to view the results.
+
+<Admonition type="note">
+The database selector lists only user databases, such as `neondb`. It does not list the `postgres` system database. To query `postgres`, connect with [psql](/docs/connect/query-with-psql-editor) or another SQL client and replace the database name in your connection string with `postgres`.
+</Admonition>
 
 ![Neon SQL Editor](/docs/get-started/sql_editor.png)
 

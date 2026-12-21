@@ -14,7 +14,9 @@ redirectFrom:
   - /docs/reference/cli-create-app
   - /docs/neonctl
   - /docs/get-started/neonctl
-updatedOn: '2026-12-03T22:50:52.171Z'
+  - /docs/reference/cli
+  - /docs/reference/cli-reference
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 One CLI for every Neon surface: manage Postgres, Functions, Storage, the Data API, and Managed Better Auth from the terminal, with branch-scoped workflows built in.

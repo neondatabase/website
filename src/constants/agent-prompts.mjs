@@ -13,17 +13,12 @@ export const installSkills = defineCommand({
   template: (t) => t`npx neon@latest skills -y`,
 });
 
-// Copied by the docs "Set up agent" button, the docs home composer, the setup card, and
-// the homepage hero pill. The agent fetches the full setup prompt from the URL.
+// Copied by the docs "Set up agent" button, the docs home composer, and the setup card.
+// The agent fetches the full setup prompt from the URL.
 export const agentSetup = definePrompt({
   id: 'website.docs.agent-setup',
   title: 'Set me up for Neon',
-  placements: [
-    'docs/agent-setup-button',
-    'docs/home-composer',
-    'docs/setup-card',
-    'home/hero-prompt',
-  ],
+  placements: ['docs/agent-setup-button', 'docs/home-composer', 'docs/setup-card'],
   params: {
     // A param so the docs home composer can highlight the URL it shows.
     url: p.url().default(AGENT_SETUP_URL),
