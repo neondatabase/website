@@ -12,7 +12,7 @@ This guide shows how to integrate AutoGen with Neon. [AutoGen](https://microsoft
 <Admonition type="warning" title="AutoGen is archived">
 Microsoft has archived [AutoGen](https://github.com/microsoft/autogen) and no longer maintains it: it receives no bug fixes or security updates and is not recommended for production use. This guide is kept for reference only.
 
-For new projects, use [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?pivots=programming-language-python), which replaces AutoGen and supports the same OpenAI-compatible clients. The concepts in this guide, including tools, teams, and group chats, carry over closely, and Microsoft provides an [AutoGen to Agent Framework migration guide](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/).
+For new projects, use [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?pivots=programming-language-python), which replaces AutoGen and has equivalent OpenAI clients. The concepts in this guide, including tools, teams, and group chats, carry over closely, and Microsoft provides an [AutoGen to Agent Framework migration guide](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/).
 </Admonition>
 
 In this guide, we'll walk through building an AI agent with a practical example: creating a system that retrieves recent machine learning papers from arXiv and stores them in a Neon database. Following this example, you will learn how to:
