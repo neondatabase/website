@@ -59,10 +59,13 @@ You've written a Python script using pandas and SciPy to flag products whose sal
 
 Put that same analysis behind a FastAPI endpoint and deploy it alongside your TypeScript API. You [choose a runtime per function](https://neon.com/docs/compute/functions/python#function-fields), and both functions get the same branch's `DATABASE_URL` automatically.
 
+<figure>
 <video autoPlay muted loop playsInline width="708" height="539" aria-label="Python and TypeScript functions connect to the same Neon preview branch">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/python-typescript-branches.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/python-typescript-branches.mp4" type="video/mp4" />
 </video>
+<figcaption className="wp-element-caption"><em><a href="https://neon.com/docs/compute/functions/overview">Functions branch with your database</a>. Create a preview branch to try a different anomaly detection algorithm and see which products it flags against a copy of your production data.</em></figcaption>
+</figure>
 
 Say your script flags a spike in rain jacket sales every fall. On the [preview branch](https://neon.com/docs/introduction/branching), you can try an algorithm that accounts for seasonality. Run it against the same orders and compare which products each version flags. Your production API keeps using the original algorithm.
 
@@ -128,10 +131,13 @@ With the help of a coding agent, we built [Weather Almanac](https://br-gentle-ar
 
 Pick a city and a week. The app compares the weather that week with the same dates over the previous ten years. It calculates how unusual the temperature and rainfall were, draws the charts, and gives you an AI-generated briefing explaining the results.
 
+<figure>
 <video autoPlay muted loop playsInline width="708" height="396" aria-label="Weather Almanac compares a selected week with ten years of historical weather data">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/weather-python-app.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/weather-python-app.mp4" type="video/mp4" />
 </video>
+<figcaption className="wp-element-caption"><em>A Weather Almanac report: temperature and rainfall for one week, ranked against ten years of history, with an AI-generated briefing that explains the numbers.</em></figcaption>
+</figure>
 
 The entire Django app runs in a single Python function on Neon, including the statistical analysis, chart generation, and AI briefing.
 
@@ -146,10 +152,13 @@ Weather Almanac uses four parts of the Neon backend:
 
 We [configured the Django app](https://github.com/samwillis/weather-almanac/blob/main/neon.ts), a private `weather-reports` bucket, and AI Gateway in the same `neon.ts` file. The function loads Django's existing ASGI entrypoint, `weather.asgi:application`.
 
+<figure>
 <video autoPlay muted loop playsInline width="708" height="334" aria-label="Weather Almanac connects Django on Neon Functions to Lakebase Postgres, Object Storage, and AI Gateway">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/weather-almanac-django.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/weather-almanac-django.mp4" type="video/mp4" />
 </video>
+<figcaption className="wp-element-caption"><em>Weather Almanac runs Django in a single Python function, with Lakebase Postgres for reports and cached results, Object Storage for datasets and charts, and AI Gateway for briefings.</em></figcaption>
+</figure>
 
 When you request a report, Django first checks [Lakebase Postgres](https://neon.com/lakebase) for a cached copy. If two people request the same new report at once, a Postgres [advisory lock](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS) keeps the app from doing the work twice.
 
