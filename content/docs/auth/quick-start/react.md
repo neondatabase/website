@@ -8,7 +8,7 @@ summary: >-
   own auth UI rather than dropping in ready-made components. Registered users are
   automatically synced to the `neon_auth.user` table in your database.
 enableTableOfContents: true
-updatedOn: '2026-12-21T14:46:26.938Z'
+updatedOn: '2026-12-21T14:54:41.395Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/react-router-components
@@ -30,7 +30,7 @@ You can then find your **Auth URL** under **Settings** > **Better Auth** > **Pro
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block label="Console">
 
-![Managed Better Auth Base URL](/docs/auth/neon-auth-base-url.png)
+![Managed Better Auth Project Info panel showing the Auth URL](/docs/auth/neon-auth-base-url.png)
 
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Step>
