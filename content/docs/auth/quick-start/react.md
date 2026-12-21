@@ -8,7 +8,7 @@ summary: >-
   own auth UI rather than dropping in ready-made components. Registered users are
   automatically synced to the `neon_auth.user` table in your database.
 enableTableOfContents: true
-updatedOn: '2026-12-06T11:28:25.732Z'
+updatedOn: '2026-12-21T14:46:26.938Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/react-router-components
@@ -25,7 +25,7 @@ If you don't have a Neon project yet, create one at [console.neon.tech](https://
 
 In the Neon Console, open the **Better Auth** page and click **Enable Auth**.
 
-You can then find your Auth **Base URL** under **Settings** > **Better Auth** > **Project Info**. Copy this URL - you'll need it in the next step.
+You can then find your **Auth URL** under **Settings** > **Better Auth** > **Project Info**. Copy this URL. You'll need it in the next step.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block label="Console">
@@ -69,10 +69,10 @@ npm install @neon/neon-js@latest
 <TwoColumnLayout.Step title="Set up environment variables">
 <TwoColumnLayout.Block>
 
-Create a `.env` file in your project root and add your Auth Base URL:
+Create a `.env` file in your project root and add your Auth URL:
 
 <Admonition type="note">
-Replace the URL with your actual Auth Base URL from the Neon Console.
+Replace the URL with your actual Auth URL from the Neon Console.
 </Admonition>
 
 </TwoColumnLayout.Block>
