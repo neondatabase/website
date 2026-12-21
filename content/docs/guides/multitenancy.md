@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/database-per-user
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 Neon's serverless, API-first design suits database-per-user applications, where each user or customer has their own Postgres database. Neon fits architectures that need strong database isolation, with the equivalent of instance-level isolation.
@@ -107,7 +107,7 @@ As you scale, following a project-per-user design means eventually managing thou
 
 In Neon, [database branching](/docs/introduction/branching) lets you create fast, isolated copies of your data for development and testing. You can use child branches as ephemeral environments that mirror your main testing database but operate independently. Child branches share storage with their parent until data diverges, which keeps non-prod costs down. This reduces the work of managing multiple test databases.
 
-To handle [dev/test](/use-cases/dev-test) in a project-per-user design, consider creating a dedicated Neon project as your non-prod environment. This Neon project can serve as a substitute for the numerous non-prod instances you might maintain in RDS.
+To handle [dev/test](/use-cases/branching-workflows) in a project-per-user design, consider creating a dedicated Neon project as your non-prod environment. This Neon project can serve as a substitute for the numerous non-prod instances you might maintain in RDS.
 
 The methodology:
 
@@ -307,7 +307,7 @@ const neonApi = createNeonClient({
   throwOnError: true,
 });
 
-const repoOwner = 'neondatabase-labs';
+const repoOwner = 'neondatabase';
 const repoName = 'neon-database-per-tenant-drizzle';
 let secrets = [];
 
@@ -559,7 +559,7 @@ You'll need to add the following secrets to your GitHub repository:
 
 ### Scheduled pg_dump GitHub Action
 
-Before diving into the code, here's a look at this example in the Neon console dashboard. There are three databases set up for three fictional customers, all deployed to us-east-1. We will be backing up each database into its own folder within an S3 bucket, with different schedules and retention periods. All the code in this example lives [in this repository](https://github.com/neondatabase-labs/neon-multiple-db-s3-backups).
+Before diving into the code, here's a look at this example in the Neon console dashboard. There are three databases set up for three fictional customers, all deployed to us-east-1. We will be backing up each database into its own folder within an S3 bucket, with different schedules and retention periods. All the code in this example lives [in this repository](https://github.com/neondatabase/neon-multiple-db-s3-backups).
 
 ![S3 backup three databases](/docs/guides/multitenancy/s3_backup_three_databases.png)
 

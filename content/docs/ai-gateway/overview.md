@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-gateway
-updatedOn: '2026-12-03T18:42:43.126Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -47,7 +47,7 @@ For full request paths and when to prefer each endpoint, see [Which endpoint to 
 
 <a href="/docs/ai-gateway/models" description="Endpoints, model IDs, rate limits, pricing, and provider terms." icon="database">Model reference</a>
 
-<a href="/docs/ai-gateway/chat-completions" description="Use the OpenAI-compatible endpoint with any model in the catalog." icon="code">Chat completions</a>
+<a href="/docs/ai-gateway/chat-completions" description="Use the OpenAI-compatible endpoint with most models in the catalog." icon="code">Chat completions</a>
 
 <a href="/docs/ai-gateway/embeddings" description="Turn text into vectors for search with the OpenAI-compatible embeddings endpoint." icon="database">Embeddings</a>
 
@@ -58,6 +58,8 @@ For full request paths and when to prefer each endpoint, see [Which endpoint to 
 <a href="/docs/ai-gateway/recipes/image-generation" description="Generate images with OpenAI Responses and Google Gemini image models." icon="sparkle">Image generation</a>
 
 <a href="/docs/ai-gateway/recipes" description="Browse multi-SDK recipes for tool calling, structured output, fallback, multimodal input, and more." icon="wrench">Recipes</a>
+
+<a href="/docs/ai-gateway/coding-agents" description="Run Claude Code, Codex CLI, OpenCode, and other coding agents with a Neon credential." icon="cli">Coding agents</a>
 
 <a href="/docs/ai-gateway/authentication" description="Understand how Neon credentials work with AI Gateway." icon="lock-landscape">Authentication</a>
 
@@ -80,5 +82,33 @@ neon bootstrap --template ai-sdk
 ```bash
 neon bootstrap --template mastra
 ```
+
+## Use AI Gateway with your coding agent
+
+You can also run your coding agent through Neon AI Gateway. Claude Code, Codex CLI, GitHub Copilot CLI, OpenCode, and other coding agents can send their model requests to the gateway with a Neon credential, so you don't need separate provider API keys for them. The [prepaid balance](/docs/ai-gateway/prepaid-credits) belongs to your Neon organization, so your agent's usage and your app's AI usage draw on the same balance when their projects are in the same organization.
+
+Each agent reaches only the models its endpoints serve. Claude Code runs Claude models only, and Codex CLI runs GPT models only. Most other agents can use models from several providers. Each agent gets its own credential, which you can rotate or revoke with the Neon CLI without affecting your app's credentials.
+
+<CompactCards cols="4">
+
+<a href="/guides/claude-code-neon-ai-gateway" title="Claude Code" icon="claude-code"></a>
+
+<a href="/guides/codex-neon-ai-gateway" title="Codex CLI" icon="codex"></a>
+
+<a href="/guides/github-copilot-cli-neon-ai-gateway" title="GitHub Copilot CLI" icon="copilot"></a>
+
+<a href="/guides/opencode-neon-ai-gateway" title="OpenCode" icon="opencode"></a>
+
+<a href="/guides/cline-neon-ai-gateway" title="Cline" icon="cline"></a>
+
+<a href="/guides/kilo-code-neon-ai-gateway" title="Kilo Code" icon="kilo-code"></a>
+
+<a href="/guides/kimi-code-neon-ai-gateway" title="Kimi Code CLI" icon="kimi"></a>
+
+<a href="/guides/pi-neon-ai-gateway" title="Pi" icon="pi"></a>
+
+</CompactCards>
+
+Other agents connect the same way, and the [coding agents page](/docs/ai-gateway/coding-agents) explains which endpoint each kind of agent needs.
 
 <NeedHelp/>

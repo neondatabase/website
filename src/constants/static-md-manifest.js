@@ -5,6 +5,7 @@
 export const STATIC_MD_PATHS = [
   '/agentic-provisioning-llm-context.md',
   '/auth.md',
+  '/design.md',
   '/docs/ai/skills/neon-ai-gateway/SKILL.md',
   '/docs/ai/skills/neon-auth/SKILL.md',
   '/docs/ai/skills/neon-auth/references/managed-auth.md',
@@ -39,6 +40,7 @@ export const STATIC_MD_PATHS = [
   '/docs/ai/skills/neon-postgres/references/full-text-search.md',
   '/docs/ai/skills/neon-postgres/references/hybrid-search.md',
   '/docs/ai/skills/neon-postgres/references/lakebase-search-drizzle.md',
+  '/docs/ai/skills/neon-postgres/references/roles.md',
   '/docs/ai/skills/neon-postgres/references/vector-search.md',
   '/docs/ai/skills/neon-realtime/SKILL.md',
   '/docs/ai/skills/neon-realtime/references/mutations.md',

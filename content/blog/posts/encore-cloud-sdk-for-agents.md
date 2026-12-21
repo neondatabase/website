@@ -17,21 +17,19 @@ authors:
   - carlota-soto
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.jpg
-  alt: Encore just shipped its Cloud SDK for agents
+  alt: Encore todo.ts file declaring a SQLDatabase, next to a Neon branches panel with one branch per pull request
 isFeatured: false
 seo:
   title: Encore just shipped its Cloud SDK for agents - Neon
   description: >-
-    Encore's new open-source Cloud SDK takes infrastructure work off coding
-    agents. With Neon as the database, each preview environment gets its own
-    branch of your data.
+    Encore's open-source Cloud SDK lets coding agents declare infrastructure in
+    code, and Encore preview environments get a Neon branch with real data per PR.
   keywords: []
   noindex: false
   ogTitle: Encore just shipped its Cloud SDK for agents - Neon
   ogDescription: >-
-    Encore's new open-source Cloud SDK takes infrastructure work off coding
-    agents. With Neon as the database, each preview environment gets its own
-    branch of your data.
+    Encore's open-source Cloud SDK lets coding agents declare infrastructure in
+    code, and Encore preview environments get a Neon branch with real data per PR.
   image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/social.jpg
 ---
 

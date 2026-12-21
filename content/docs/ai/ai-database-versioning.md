@@ -11,7 +11,7 @@ summary: >-
   connection string stable, or when you need temporary preview branches from any
   saved version. Snapshot limits and storage pricing vary by plan.
 enableTableOfContents: true
-updatedOn: '2026-12-05T13:57:28.399Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 <Admonition type="note">
@@ -22,7 +22,7 @@ Please give us [Feedback](https://console.neon.tech/app/projects?modal=feedback)
 
 ## Overview
 
-This guide describes how you can implement database versioning for AI agent and code generation platforms using Neon's snapshot APIs. With snapshots, you can create point-in-time database versions, perform instant rollbacks, and maintain stable database connection strings for your applications. See a working implementation in the [demonstration repository](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo).
+This guide describes how you can implement database versioning for AI agent and code generation platforms using Neon's snapshot APIs. With snapshots, you can create point-in-time database versions, perform instant rollbacks, and maintain stable database connection strings for your applications. See a working implementation in the [demonstration repository](https://github.com/neondatabase/snapshots-as-checkpoints-demo).
 
 > **Terminology note:** This guide uses "versions" to describe saved database states from the user's perspective, and "snapshots" when referring to Neon's technical implementation. You may also see these called "checkpoints" or "edits" in some AI agent contexts.
 
@@ -41,12 +41,12 @@ By restoring a Neon snapshot to your active branch with `finalize_restore: true`
 The best way to understand this pattern is to see it in action:
 
 1. **Clone the snapshots demo app**:
-   - https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo
+   - https://github.com/neondatabase/snapshots-as-checkpoints-demo
 2. **Key files to examine**:
-   - [lib/neon/create-snapshot.ts](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo/blob/main/lib/neon/create-snapshot.ts) - Snapshot creation implementation
-   - [lib/neon/apply-snapshot.ts](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo/blob/main/lib/neon/apply-snapshot.ts) - Complete restore workflow with operations polling
-   - [lib/neon/operations.ts](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo/blob/main/lib/neon/operations.ts) - Operation status polling logic
-   - [app/[checkpointId]/page.tsx](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo/blob/main/app/[checkpointId]/page.tsx) - UI integration showing versions and rollbacks
+   - [lib/neon/create-snapshot.ts](https://github.com/neondatabase/snapshots-as-checkpoints-demo/blob/main/lib/neon/create-snapshot.ts) - Snapshot creation implementation
+   - [lib/neon/apply-snapshot.ts](https://github.com/neondatabase/snapshots-as-checkpoints-demo/blob/main/lib/neon/apply-snapshot.ts) - Complete restore workflow with operations polling
+   - [lib/neon/operations.ts](https://github.com/neondatabase/snapshots-as-checkpoints-demo/blob/main/lib/neon/operations.ts) - Operation status polling logic
+   - [app/[checkpointId]/page.tsx](https://github.com/neondatabase/snapshots-as-checkpoints-demo/blob/main/app/%5BcheckpointId%5D/page.tsx) - UI integration showing versions and rollbacks
 3. Run locally or use the [public demo](https://snapshots-as-checkpoints-demo.vercel.app/) to see version creation, rollbacks, and previews in action
 
 > **Note:** The demo repository uses "checkpoint" terminology which maps to "version" in this guide.
@@ -84,7 +84,7 @@ Create a snapshot to capture the current database version using the [snapshot en
 POST /api/v2/projects/{project_id}/branches/{branch_id}/snapshot
 ```
 
-> **Demo implementation:** See [lib/neon/create-snapshot.ts](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo/blob/main/lib/neon/create-snapshot.ts) for an example with error handling and operation polling.
+> **Demo implementation:** See [lib/neon/create-snapshot.ts](https://github.com/neondatabase/snapshots-as-checkpoints-demo/blob/main/lib/neon/create-snapshot.ts) for an example with error handling and operation polling.
 > **Path parameters:**
 
 - `project_id` (string, required): The Neon project ID
@@ -126,7 +126,7 @@ Restore any snapshot to recover a previous version using the [restore endpoint](
 POST /api/v2/projects/{project_id}/snapshots/{snapshot_id}/restore
 ```
 
-> **Demo implementation:** See [lib/neon/apply-snapshot.ts](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo/blob/main/lib/neon/apply-snapshot.ts) for the complete restore workflow including operation polling and error handling.
+> **Demo implementation:** See [lib/neon/apply-snapshot.ts](https://github.com/neondatabase/snapshots-as-checkpoints-demo/blob/main/lib/neon/apply-snapshot.ts) for the complete restore workflow including operation polling and error handling.
 > **Path parameters:**
 
 - `project_id` (string, required): The Neon project ID
@@ -407,6 +407,6 @@ Restore different snapshots to new branches using `finalize_restore: false`. Eac
 
 ## Summary
 
-The active branch pattern with Neon snapshots provides a simple, reliable versioning solution for AI agent and codegen platforms. By keeping database connection strings stable through the restore mechanism and using snapshots to implement version control, you get stable connection strings for your main database, instant rollbacks to previous versions, and the flexibility to create preview branches when needed. The implementation is straightforward: create snapshots to save versions, restore with `finalize_restore: true` to the active branch for rollbacks, or with `finalize_restore: false` for preview branches. Always poll operations to completion before connecting. See the [demo repository](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo) for a complete example.
+The active branch pattern with Neon snapshots provides a simple, reliable versioning solution for AI agent and codegen platforms. By keeping database connection strings stable through the restore mechanism and using snapshots to implement version control, you get stable connection strings for your main database, instant rollbacks to previous versions, and the flexibility to create preview branches when needed. The implementation is straightforward: create snapshots to save versions, restore with `finalize_restore: true` to the active branch for rollbacks, or with `finalize_restore: false` for preview branches. Always poll operations to completion before connecting. See the [demo repository](https://github.com/neondatabase/snapshots-as-checkpoints-demo) for a complete example.
 
 <NeedHelp />

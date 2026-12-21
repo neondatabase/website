@@ -1,6 +1,67 @@
+import remarkMdx from 'remark-mdx';
+import remarkParse from 'remark-parse';
+import { unified } from 'unified';
+import { visit } from 'unist-util-visit';
 import { describe, expect, it } from 'vitest';
 
+import remarkUniqueTabHeadingIds from 'lib/remark-unique-tab-heading-ids';
+
+import getHeadingId from './get-heading-id';
 import getTableOfContents from './get-table-of-contents';
+
+const flattenIds = (items) =>
+  items.flatMap(({ id, items: subItems }) => [id, ...(subItems ? flattenIds(subItems) : [])]);
+
+const nodeToString = (node) =>
+  typeof node.value === 'string' ? node.value : (node.children ?? []).map(nodeToString).join('');
+
+// The ids the page renders: set by remark-unique-tab-heading-ids, or AnchorHeading's default
+const getRenderedHeadingIds = (source) => {
+  const processor = unified().use(remarkParse).use(remarkMdx).use(remarkUniqueTabHeadingIds);
+  const tree = processor.runSync(processor.parse(source));
+  const ids = [];
+
+  visit(tree, 'heading', (node) => {
+    ids.push(node.data?.hProperties?.id ?? getHeadingId(nodeToString(node)));
+  });
+
+  return ids;
+};
+
+const TABS_CONTENT = `## Set up the Worker
+
+<Tabs labels={["Hyperdrive (recommended)", 'Neon serverless driver']}>
+
+<TabItem>
+
+### Create a Worker (#create-a-worker-2)
+
+### Deploy
+
+</TabItem>
+
+<TabItem>
+
+### Create a Worker (#create-a-worker-2)
+
+### Deploy
+
+</TabItem>
+
+</Tabs>
+
+<Tabs labels={tabLabels}>
+
+<TabItem>
+
+### Deploy
+
+</TabItem>
+
+</Tabs>
+
+## Deploy
+`;
 
 describe('getTableOfContents', () => {
   it('builds nested toc with slugified ids', () => {
@@ -61,5 +122,50 @@ describe('getTableOfContents', () => {
     const toc = getTableOfContents(content);
     expect(toc).toHaveLength(1);
     expect(toc[0].title).toBe('Real heading');
+  });
+
+  it('links headings repeated across tab panels to the ids they render with', () => {
+    const toc = getTableOfContents(TABS_CONTENT);
+
+    expect(flattenIds(toc)).toEqual([
+      'set-up-the-worker',
+      'create-a-worker-2',
+      'deploy-hyperdrive-recommended',
+      'create-a-worker-2-neon-serverless-driver',
+      'deploy-neon-serverless-driver',
+      'deploy-2',
+      'deploy',
+    ]);
+    expect(flattenIds(toc)).toEqual(getRenderedHeadingIds(TABS_CONTENT));
+  });
+
+  it("doesn't let toc-only or shared content headings take ids from tab headings", () => {
+    const content = [
+      '## Overview',
+      '',
+      '### Need help? [toc-only]',
+      '',
+      '<NeedHelp/>',
+      '',
+      '<Tabs labels={["CLI", "API"]}>',
+      '',
+      '<TabItem>',
+      '',
+      '### Need help?',
+      '',
+      '</TabItem>',
+      '',
+      '</Tabs>',
+      '',
+    ].join('\n');
+
+    // NeedHelp renders its own "Need help?" heading through IncludeBlock, outside this
+    // page's MDX, so the tab heading renders with the plain id
+    expect(flattenIds(getTableOfContents(content))).toEqual([
+      'overview',
+      'need-help',
+      'need-help',
+      'need-help',
+    ]);
   });
 });

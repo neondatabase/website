@@ -59,7 +59,19 @@ SubItem.propTypes = {
   onClick: PropTypes.func.isRequired,
 };
 
-const Item = ({ nav: title, slug, icon, subnav, items, basePath, activeItems, setActiveItems }) => {
+const Item = ({
+  nav: title,
+  slug,
+  icon,
+  subnav,
+  items,
+  basePath,
+  activeItems,
+  setActiveItems,
+  isMore = false,
+  isOverflowed = false,
+  panelClassName = null,
+}) => {
   const LinkTag = slug ? Link : 'button';
   const isTutorials = slug === 'https://neon.com/postgresql/tutorial';
   const isExternalSlug = slug?.startsWith('http');
@@ -85,26 +97,35 @@ const Item = ({ nav: title, slug, icon, subnav, items, basePath, activeItems, se
     }
   }, [pathname]);
 
+  // Lanes without a slug (the More lane) are tracked by their label.
+  const activeKey = slug ?? `nav:${title}`;
+
   useEffect(() => {
-    const isActiveState = isActiveItem(slug, items, subnav, currentSlug);
+    // An overflowed lane is represented by the More lane, which highlights instead.
+    const isActiveState = !isOverflowed && isActiveItem(slug, items, subnav, currentSlug);
     setIsActive(isActiveState);
 
     if (isActiveState) {
-      setActiveItems((prev) => [...prev, slug]);
+      setActiveItems((prev) => [...prev, activeKey]);
     }
-  }, [slug, items, currentSlug, subnav, setActiveItems]);
+  }, [slug, items, currentSlug, subnav, setActiveItems, isOverflowed, activeKey]);
 
   const href = getDocsNavHref(slug, basePath);
 
   // Highlight only the last found active item
-  const isLastActive = isActive && activeItems.at(-1) === slug;
+  const isLastActive = isActive && activeItems.at(-1) === activeKey;
 
   return (
     <li
       ref={subnav ? laneRef : null}
       onMouseLeave={subnav ? () => setIsPanelSuppressed(false) : undefined}
+      // The header measures lanes by these markers. An overflowed lane leaves the
+      // flow but stays mounted, so its width can still be read when the bar widens.
+      {...(isMore ? { 'data-docs-lane-more': '' } : { 'data-docs-lane': '' })}
+      {...(isOverflowed && { inert: true, 'aria-hidden': true })}
       className={cn(
         'relative hover:z-10',
+        isOverflowed && 'pointer-events-none invisible absolute top-0 left-0 h-full',
         subnav && 'group',
         isTutorials &&
           "flex items-center pl-6 before:absolute before:top-1/2 before:left-0 before:h-[18px] before:w-px before:-translate-y-1/2 before:bg-gray-new-90 before:content-[''] dark:before:bg-gray-new-15"
@@ -157,7 +178,8 @@ const Item = ({ nav: title, slug, icon, subnav, items, basePath, activeItems, se
             className={cn(
               'relative flex w-max min-w-40 flex-col gap-4 border p-4',
               'border-gray-new-94 bg-white shadow-[0px_14px_20px_0px_rgba(0,0,0,.1)]',
-              'dark:border-gray-new-15 dark:bg-black-new dark:shadow-[0px_14px_20px_0px_rgba(0,0,0,.5)]'
+              'dark:border-gray-new-15 dark:bg-black-new dark:shadow-[0px_14px_20px_0px_rgba(0,0,0,.5)]',
+              panelClassName
             )}
           >
             {subnav.map((item, index) => (
@@ -206,6 +228,9 @@ Item.propTypes = {
   basePath: PropTypes.string.isRequired,
   activeItems: PropTypes.arrayOf(PropTypes.string),
   setActiveItems: PropTypes.func.isRequired,
+  isMore: PropTypes.bool,
+  isOverflowed: PropTypes.bool,
+  panelClassName: PropTypes.string,
 };
 
 export default Item;

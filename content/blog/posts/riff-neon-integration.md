@@ -85,7 +85,7 @@ Every time someone creates a new Riff app, Neon silently spins up a dedicated Po
 
 ### Postgres databases that spin up in a second, and scale to zero
 
-Neon separates storage and compute, which means databases can be provisioned in under a second, [suspended automatically when idle](https://neon.com/docs/introduction/scale-to-zero), and resumed in milliseconds. For Riff, this enables a [one-database-per-app model](https://neon.com/use-cases/database-per-tenant) without incurring the typical overhead of managing thousands of long-lived instances.
+Neon separates storage and compute, which means databases can be provisioned in under a second, [suspended automatically when idle](https://neon.com/docs/introduction/scale-to-zero), and resumed in milliseconds. For Riff, this enables a [one-database-per-app model](https://neon.com/platforms) without incurring the typical overhead of managing thousands of long-lived instances.
 
 Most platforms can’t afford to give every user a dedicated cloud instance. With Neon, that’s not only possible but highly efficient. Apps that sit idle don’t burn compute, and active apps scale on demand. It’s a perfect match for agent-native workflows, where infrastructure needs to appear instantly, do its job, and get out of the way.
 
