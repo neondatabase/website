@@ -4,12 +4,16 @@ subtitle: Connect Aider to Neon AI Gateway's Chat Completions endpoint, run Clau
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-20T08:00:00.000Z'
-updatedOn: '2026-12-20T20:33:15.320Z'
+updatedOn: '2026-12-21T08:08:45.649Z'
 ---
 
-[Aider](https://aider.chat) is an open-source AI pair programmer for your terminal. It edits the files in your git repository and commits each change. Aider calls models through [LiteLLM](https://docs.litellm.ai), so it works with OpenAI-compatible APIs like the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). With one Neon credential, Aider can use Claude, GPT, Gemini, Grok, and open-weight models like Kimi K3 and GLM-5.3. Neon bills usage against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. Since it's a Neon credential, you can rotate or revoke it with the Neon CLI.
+[Aider](https://aider.chat) is an open-source AI pair programmer for your terminal. It edits the files in your git repository and commits each change.
 
-This guide shows how to create a Neon credential for Aider, add the gateway's models to Aider, and set Aider to use the gateway. Then you'll check the connection, choose models, plan changes with one model and edit with another, cache Claude prompts, check token usage, and rotate and revoke the credential.
+Aider calls models through [LiteLLM](https://docs.litellm.ai), so it works with OpenAI-compatible APIs like the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). Through the gateway, Aider can use Claude, GPT, Gemini, Grok, and open-weight models like Kimi K3 and GLM-5.3.
+
+One Neon credential covers all of them. Neon bills usage against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to add the gateway's models to Aider and set Aider to use the gateway. You'll also plan changes with one model and edit with another, cache Claude prompts, and check token usage.
 
 ## Demo
 

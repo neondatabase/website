@@ -4,12 +4,16 @@ subtitle: Add Neon AI Gateway to Command Code as a BYOK provider and run Claude,
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-20T06:00:00.000Z'
-updatedOn: '2026-12-20T20:33:15.320Z'
+updatedOn: '2026-12-21T08:08:45.649Z'
 ---
 
-[Command Code](https://commandcode.ai) is a coding agent for your terminal that you start with `cmd`. Besides the models in its own plans, it can send requests to any provider you add to `~/.commandcode/providers.json`, which it calls BYOK (bring your own key) providers. [Neon AI Gateway](/docs/ai-gateway/overview) gives each branch of your project the three APIs that Command Code supports: [Anthropic Messages](/docs/ai-gateway/anthropic-messages), [OpenAI Responses](/docs/ai-gateway/openai-responses), and [Chat Completions](/docs/ai-gateway/chat-completions). With one provider entry and one Neon credential, you can send Claude models to Anthropic Messages, GPT models to Responses, and Gemini, Kimi, and GLM models to Chat Completions. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. Interactive sessions work without a Command Code account. Because the key is a Neon credential, you can also rotate or revoke it with the Neon CLI.
+[Command Code](https://commandcode.ai) is a coding agent for your terminal that you start with `cmd`. Besides the models in its own plans, it can send requests to any provider you add to `~/.commandcode/providers.json`, which it calls BYOK (bring your own key) providers.
 
-This guide shows how to create a Neon credential for Command Code and save it in your keychain or a token file. You'll add the gateway as a provider, check the connection, choose models and reasoning efforts, turn on prompt caching for Claude, and rotate and revoke the credential.
+[Neon AI Gateway](/docs/ai-gateway/overview) gives each branch of your project the three APIs that Command Code supports: [Anthropic Messages](/docs/ai-gateway/anthropic-messages), [OpenAI Responses](/docs/ai-gateway/openai-responses), and [Chat Completions](/docs/ai-gateway/chat-completions). With one provider entry, you can send Claude models to Anthropic Messages, GPT models to Responses, and Gemini, Kimi, and GLM models to Chat Completions.
+
+One Neon credential covers all of them, and interactive sessions work without a Command Code account. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to save the credential in your keychain or a token file and add the gateway as a provider. You'll also choose models and reasoning efforts and turn on prompt caching for Claude.
 
 ## Demo
 
