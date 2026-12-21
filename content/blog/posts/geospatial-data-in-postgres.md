@@ -40,6 +40,8 @@ You can see this in the origin story of PostGIS. In 2001, rather than pay roughl
 
 In this blog post, I cover how geographic features are modeled, stored, and indexed in Postgres, then look at what Postgres 19 and PostGIS 3.7.0 change for anyone working with spatial data. Postgres 19 fixes long-standing operational and performance pain points for spatial tables, and PostGIS 3.7.0 speeds up proximity queries while moving more spatial analysis directly into SQL.
 
+<YoutubeIframe embedId="B3RWqWvH6ec" isDocPost={false} />
+
 ## Modeling geographic features in Postgres
 
 Geographic features represent anything in the real world with a location, modeled as either discrete entities or continuous space.
@@ -122,10 +124,13 @@ COPY (
 
 Add `FORCE_ARRAY` if your consumer expects a single JSON array of features instead of one feature per line.
 
+<figure>
 <video autoPlay muted loop playsInline width="708" height="355" aria-label="COPY TO with FORMAT json writes one JSON row per line, and FORCE_ARRAY wraps the rows in a single array that a web map loads without a wrapper script">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-copy-to-format-json.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-copy-to-format-json.mp4" type="video/mp4" />
 </video>
+<figcaption>Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+</figure>
 
 ### Maintenance, I/O profiling, and aggregate groundwork
 
@@ -151,10 +156,13 @@ JOIN neighborhoods n
   ON ST_DWithin(s.geom, n.geom, 1609);
 ```
 
+<figure>
 <video autoPlay muted loop playsInline width="708" height="355" aria-label="ST_DWithin prepares a large 2D neighborhood polygon once and caches it while checking nearby coffee shops">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-st-dwithin-prepared-geometry.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-st-dwithin-prepared-geometry.mp4" type="video/mp4" />
 </video>
+<figcaption>Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+</figure>
 
 ### Minimum spanning trees in SQL with ST_MinimumSpanningTree
 
@@ -183,10 +191,13 @@ SELECT ST_ChaikinSmoothing(geom, 3) FROM seattle_waterfront_route;
 SELECT ST_CatmullRomSmoothing(geom, 16) FROM seattle_waterfront_route;
 ```
 
+<figure>
 <video autoPlay muted loop playsInline width="708" height="355" aria-label="ST_ChaikinSmoothing shifts 6 of 8 waterfront vertices by up to 461 m, while ST_CatmullRomSmoothing keeps all 8 with 0 m drift">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-catmullrom-vs-chaikin.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-catmullrom-vs-chaikin.mp4" type="video/mp4" />
 </video>
+<figcaption>Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+</figure>
 
 ### Unique coverage boundaries with ST_CoverageEdges
 
@@ -220,10 +231,13 @@ SELECT CG_GenerateRoof(
 FROM seattle_buildings;
 ```
 
+<figure>
 <video autoPlay muted loop playsInline width="708" height="355" aria-label="CG_GenerateRoof turns five Ballard footprints into hipped, gable, skillion, and flat 3D roofs returned as PolyhedralSurface Z">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-cg-generateroof-ballard.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/geospatial-data-in-postgres/diagram-cg-generateroof-ballard.mp4?v=1" type="video/mp4" />
 </video>
+<figcaption>Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+</figure>
 
 ## Next steps
 
