@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/compute/functions/limits
   - /docs/functions/runtime-limits
   - /docs/functions/limits
-updatedOn: '2026-12-14T15:45:41.410Z'
+updatedOn: '2026-12-21T23:50:00.708Z'
 ---
 
 Neon Functions run on Node.js 24 (`nodejs24`) or Python 3.14 (`python314`). Python functions run an ASGI app; see [Python functions](/docs/compute/functions/python).
@@ -64,13 +64,20 @@ Slugs must match `^[a-z0-9]{1,20}$` and are immutable after the first deployment
 
 ## Runtime
 
-| Property          | Value                                                                                                                                           |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Runtime           | Node.js 24 or Python 3.14                                                                                                                       |
-| Isolation         | microVM per isolate                                                                                                                             |
-| Concurrency       | Multiple requests in flight per isolate (interleaved on the event loop), scaling out with additional isolates. See [Concurrency](#concurrency). |
-| Concurrency limit | 100 concurrent invocations per account (default). See [Concurrency](#concurrency).                                                              |
-| Memory            | 2048 MiB (fixed, not configurable)                                                                                                              |
+| Property                | Value                                                                                                                                                                               |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime                 | Node.js 24 or Python 3.14                                                                                                                                                           |
+| Isolation               | microVM per isolate                                                                                                                                                                 |
+| Concurrency             | Multiple requests in flight per isolate (interleaved on the event loop), scaling out with additional isolates. See [Concurrency](#concurrency).                                     |
+| Concurrency limit       | 100 concurrent invocations per account (default). See [Concurrency](#concurrency).                                                                                                  |
+| Memory                  | 2048 MiB (fixed, not configurable)                                                                                                                                                  |
+| Bundle size (ZIP)       | 256 MiB compressed                                                                                                                                                                  |
+| Bundle size (extracted) | 1 GiB total. A single file can use all of it.                                                                                                                                       |
+| Bundle entries          | 262,144 ZIP entries and 262,144 directories, counting those implied by file paths. Archives with more than 65,535 entries need ZIP64, which standard zip tools write automatically. |
+
+Neon rejects a ZIP over 256 MiB with HTTP 413 and the message `compressed ZIP exceeds the 256 MiB limit`, before it creates a deployment. With Neon CLI 9.20.0 or later, `neon functions deploy` checks the size before it uploads, so you see a CLI error such as `Function "my-function" archive is 260.1 MiB compressed; the limit is 256.0 MiB` instead of the HTTP 413. An archive that passes that check but breaks the extracted-size, entry, or directory limits fails the build with an error code such as `too_many_entries` or `zip_bomb`. A build also fails with `image_too_large` when the compressed image doesn't fit the build's 256 MiB of scratch space. That's most likely for an archive near 256 MiB made mostly of large, highly compressible files. Remove files the function doesn't need, or split the code across functions.
+
+An archive close to the entry limit can also make the build time out before it finishes. Neon CLI 9.19.3 and earlier stop a `--no-bundle` deploy before upload at 10 MiB compressed, 64 MiB extracted, or 4,096 files. Use Neon CLI 9.20.0 or later to deploy up to the limits above.
 
 ## Network controls
 
