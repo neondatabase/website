@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/ai/ai-gateway
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T13:58:16.034Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -46,6 +46,8 @@ For full request paths and when to prefer each endpoint, see [Which endpoint to 
 <a href="/docs/ai-gateway/get-started" description="Get a credential and make your first inference request in minutes." icon="todo">Quickstart</a>
 
 <a href="/docs/ai-gateway/models" description="Endpoints, model IDs, rate limits, pricing, and provider terms." icon="database">Model reference</a>
+
+<a href="/docs/ai-gateway/neon-auto" description="Set the model to neon-auto and the gateway picks the cheapest model that can answer each request." icon="sparkle">Automatic model routing</a>
 
 <a href="/docs/ai-gateway/chat-completions" description="Use the OpenAI-compatible endpoint with most models in the catalog." icon="code">Chat completions</a>
 

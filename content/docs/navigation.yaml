@@ -1047,6 +1047,10 @@
               slug: ai-gateway/get-started
             - title: Model reference
               slug: ai-gateway/models
+            - title: Automatic model routing
+              slug: ai-gateway/neon-auto
+              tag: new
+              tagTheme: green
             - title: Prepaid credits
               slug: ai-gateway/prepaid-credits
         - section: Coding agents
