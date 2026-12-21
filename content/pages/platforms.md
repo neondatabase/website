@@ -4,7 +4,13 @@ subtitle: Give every user, workspace, or generated app its own Postgres database
 hero:
   label: Platforms
   image: /images/pages/use-cases/platforms.svg
-  alt: Three tenants with separate Postgres databases in a larger fleet
+  animation: platforms
+  imageWidth: 576
+  imageHeight: 225
+  panel: true
+  panelPaddingY: 97.5
+  minHeight: 736
+  alt: Users, workspaces, and generated apps on your platform each get a Neon project with Postgres or a full backend through the Neon API
   buttonText: Get started
   buttonUrl: '/docs/guides/platform-integration-overview'
 summary: >-
