@@ -152,6 +152,8 @@ neon logs loki 'sum by (severity_text) (count_over_time({entity_type="function"}
 
 The result is a `matrix` with one series per severity: `metric` holds the labels and each value is a `[unix_seconds, "count"]` pair. Each point counts the `<duration>` before it, here one minute. Setting `--step` to the same duration gives counts that don't overlap, so you can add them up. Without `--step`, the server picks the spacing, so points can overlap or leave time uncounted. A missing point means no matching lines in that minute.
 
+`--step` requires Neon CLI 9.22.0 or later. A small step over a long window can fail with `volume work limit exceeded`. The error names the smallest step that works; use that, shorten the window, or omit `--step`.
+
 ## Loki-compatible read API (#loki-read-api)
 
 The same branch logs are also readable over HTTP through a Loki-compatible endpoint, for tools that speak the [Loki](https://grafana.com/docs/loki/latest/reference/loki-http-api/) query API directly rather than through the CLI. [`neon logs loki`](#loki) calls the same endpoints from the terminal. Authenticate with a Neon API key as a bearer token, against this branch-scoped base URL:

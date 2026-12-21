@@ -3087,6 +3087,10 @@
             "start": {
               "type": "string",
               "describe": "Window start as RFC 3339 or Unix nanoseconds (kept as a string)"
+            },
+            "step": {
+              "type": "string",
+              "describe": "Spacing between histogram points (query_range only), as seconds (60) or a Prometheus duration (1m); omit for automatic spacing"
             }
           },
           "commands": {},
