@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-12T01:17:11.006Z'
+updatedOn: '2026-12-21T23:49:40.008Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -314,9 +314,9 @@ HINT: This limit is defined externally by the project size limit, and internally
 
 Older computes print `cluster size limit` instead of `project size limit`. Both mean the same thing.
 
-On the Free plan, writes that add data, such as inserts and updates, fail once a project reaches its storage limit. Your compute stays available, so you can still run read queries and export your data. To write again, free up space or [upgrade to a paid plan](/docs/introduction/manage-billing#change-your-plan). For the Free plan storage limits, see [Plans](/docs/introduction/plans).
+On the Free plan, writes that add data, such as inserts and updates, fail once a project reaches its storage limit. Your compute stays available, so you can still run read queries and export your data. To write again, delete data and run `VACUUM`, drop tables you don't need, or [upgrade to a paid plan](/docs/introduction/manage-billing#change-your-plan). For the Free plan storage limits, see [Plans](/docs/introduction/plans).
 
-If you recently upgraded and still see this error, restart your compute. A compute picks up the new plan's limits the next time it restarts. See [Restart a compute](/docs/manage/computes#restart-a-compute).
+If the error persists after an upgrade, restart your compute. See [Restart a compute](/docs/manage/computes#restart-a-compute).
 
 ## Tables page can't reach the database
 
