@@ -106,6 +106,7 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.us-west-2.vpce-svc-060e0d5f582365b8e
        com.amazonaws.vpce.us-west-2.vpce-svc-07b750990c172f22f
        com.amazonaws.vpce.us-west-2.vpce-svc-0a7b662960507808f
+       com.amazonaws.vpce.us-west-2.vpce-svc-0adbd21634fb5316f
        com.amazonaws.vpce.us-west-2.vpce-svc-0ed672a4d41b5e687
        ```
 
@@ -114,6 +115,7 @@ To configure Neon Private Networking, perform the following steps:
        <TabItem>
 
        ```text filename="eu-central-1"
+       com.amazonaws.vpce.eu-central-1.vpce-svc-00ae20149559c2087
        com.amazonaws.vpce.eu-central-1.vpce-svc-0165f3a480927c9a0
        com.amazonaws.vpce.eu-central-1.vpce-svc-0260f9dcc9bf59e3e
        com.amazonaws.vpce.eu-central-1.vpce-svc-04bac3120b20929cd
@@ -122,6 +124,7 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.eu-central-1.vpce-svc-05a252e6836f01cfd
        com.amazonaws.vpce.eu-central-1.vpce-svc-05a5b03b56954593a
        com.amazonaws.vpce.eu-central-1.vpce-svc-07617c7fc17794cc7
+       com.amazonaws.vpce.eu-central-1.vpce-svc-08bdb60643f415035
        com.amazonaws.vpce.eu-central-1.vpce-svc-0efb85c929a6ee91f
        com.amazonaws.vpce.eu-central-1.vpce-svc-0fef417ecf84ed325
        ```
@@ -140,6 +143,8 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-00eb29496a51d8bee
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-01c64edf7fe936ac7
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-028cc7060eb23ff43
+       com.amazonaws.vpce.ap-southeast-1.vpce-svc-0304a72ba129a982b
+       com.amazonaws.vpce.ap-southeast-1.vpce-svc-052e94f52a058c05f
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-07c68d307f9f05687
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-0d858726de58b2185
        ```
@@ -156,6 +161,7 @@ To configure Neon Private Networking, perform the following steps:
        ```text filename="sa-east-1"
        com.amazonaws.vpce.sa-east-1.vpce-svc-03cf6c871b7ae95e8
        com.amazonaws.vpce.sa-east-1.vpce-svc-061204a851dbd1a47
+       com.amazonaws.vpce.sa-east-1.vpce-svc-0c1d77fb391150734
        ```
 
        </TabItem>
