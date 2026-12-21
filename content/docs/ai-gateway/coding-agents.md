@@ -8,7 +8,7 @@ summary: >-
   AI Gateway balance. Learn which gateway endpoint an agent needs and how to
   connect it.
 enableTableOfContents: true
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T10:36:10.830Z'
 ---
 
 Coding agents usually need a provider API key or a subscription. [Claude Code](/guides/claude-code-neon-ai-gateway) expects an Anthropic API key or a Claude plan, and the [Codex CLI](/guides/codex-neon-ai-gateway) expects an OpenAI API key or a ChatGPT plan. [Neon AI Gateway](/docs/ai-gateway/overview) can be their model provider instead. Each agent sends its model requests to your branch's gateway endpoint with a Neon credential, and the gateway routes them to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3.
@@ -19,7 +19,37 @@ With the gateway as the model provider:
 - Usage is billed to your organization's [prepaid AI Gateway balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. Agents and apps in the same organization draw on the same balance.
 - Agents that accept several providers can switch between Claude, GPT, Gemini, and open-weight models without another API key.
 
-Each supported agent has a setup guide in the **Coding agents** section of the AI Gateway navigation. The guides share the same prerequisites: the agent installed, a Neon account with prepaid credits, and the [Neon CLI](/docs/cli/install). You can buy credits on any plan, including Free. Your project must be in a [supported region](/docs/ai-gateway/get-started#get-access).
+## Supported agents
+
+Each guide creates a credential for the agent, points the agent at your branch's gateway, and checks the connection. The guides share the same prerequisites: the agent installed, a Neon account with prepaid credits, and the [Neon CLI](/docs/cli/install). You can buy credits on any plan, including Free. Your project must be in a [supported region](/docs/ai-gateway/get-started#get-access).
+
+<DetailIconCards cols={3}>
+
+<a href="/guides/aider-neon-ai-gateway" description="Open-source pair programmer that edits and commits files in your git repository." icon="aider">Aider</a>
+
+<a href="/guides/claude-code-neon-ai-gateway" description="Anthropic's coding agent, without an Anthropic API key or a Claude plan." icon="claude-code">Claude Code</a>
+
+<a href="/guides/cline-neon-ai-gateway" description="Open-source coding agent for VS Code and the terminal, with a Neon provider in VS Code." icon="cline">Cline</a>
+
+<a href="/guides/codex-neon-ai-gateway" description="OpenAI's terminal coding agent, without an OpenAI API key or a ChatGPT plan." icon="codex">Codex CLI</a>
+
+<a href="/guides/command-code-neon-ai-gateway" description="Terminal coding agent that adds the gateway as a bring your own key provider." icon="command-code">Command Code</a>
+
+<a href="/guides/continue-neon-ai-gateway" description="Continue's open-source coding agent for the terminal, started with cn." icon="continue">Continue CLI</a>
+
+<a href="/guides/deep-agents-cli-neon-ai-gateway" description="LangChain's terminal coding agent, built on the Deep Agents SDK and started with dcode." icon="langchain">Deep Agents Code</a>
+
+<a href="/guides/github-copilot-cli-neon-ai-gateway" description="GitHub's terminal coding agent in bring your own key mode, without a GitHub sign-in." icon="copilot">GitHub Copilot CLI</a>
+
+<a href="/guides/kilo-code-neon-ai-gateway" description="Open-source coding agent for the terminal and VS Code, with a built-in neon provider." icon="kilo-code">Kilo Code</a>
+
+<a href="/guides/kimi-code-neon-ai-gateway" description="Moonshot AI's terminal coding agent, started with kimi." icon="kimi">Kimi Code CLI</a>
+
+<a href="/guides/opencode-neon-ai-gateway" description="Open-source terminal coding agent with a built-in neon provider, for V2 and V1." icon="opencode">OpenCode</a>
+
+<a href="/guides/pi-neon-ai-gateway" description="Open-source terminal coding agent, with the gateway added as a custom provider." icon="pi">Pi</a>
+
+</DetailIconCards>
 
 ## Endpoints and base URLs
 
