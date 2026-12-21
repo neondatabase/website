@@ -55,13 +55,13 @@ const AiGatewayPage = () => (
       testIdPrefix="ai-gateway"
     />
     <Models />
+    <CodingAgents {...codingAgentGuides} />
     <ProductBenefits
       className="gateway-benefits"
       {...aiGatewayPageContent.gatewayBenefits}
       itemImages={ITEM_IMAGES}
     />
     <Compatibility />
-    <CodingAgents {...codingAgentGuides} />
     <KeyFacts />
     <Faq
       updatedOn={aiGatewayPageContent.updatedOn}

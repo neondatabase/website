@@ -164,7 +164,7 @@ const aiGatewayPageContent = {
     title: aiGatewayHeroTitleLines.join(' '),
     titleLines: aiGatewayHeroTitleLines,
     description:
-      "Neon AI Gateway is an AI gateway built into your Neon backend. One API key calls models from OpenAI, Anthropic, Google Gemini, and open-weight labs through an OpenAI-compatible endpoint. You pay each provider's published per-token price with no markup, and the usage lands on one bill with the rest of Neon.",
+      'Neon AI Gateway is the AI gateway built into your Neon backend. One API key reaches OpenAI, Anthropic, Google Gemini, and open-weight models through an OpenAI-compatible endpoint, at provider prices with no markup, on your Neon bill.',
     illustrationDescription:
       'A Neon backend routing AI Gateway requests to models from multiple providers',
     primaryAction: { label: 'Start building', linkKey: 'signup' },
@@ -178,8 +178,7 @@ const aiGatewayPageContent = {
   },
   gatewayBenefits: {
     title: 'LLMs belong in your backend.',
-    highlightedTitle:
-      'Call them with the same credential and the same bill as the rest of your Neon backend.',
+    highlightedTitle: 'Call them with the same credential and the same bill as the rest of Neon.',
     items: [
       {
         id: 'unified-access',
@@ -235,7 +234,7 @@ const aiGatewayPageContent = {
     label: 'Coding agents',
     title: 'Use it as the model provider for your coding agent.',
     description:
-      'Claude Code, Codex, OpenCode, and other agents call models through AI Gateway with their own Neon credential instead of a provider API key or subscription. Their usage draws on the same prepaid balance as your apps, at provider prices.',
+      'Claude Code, Codex, OpenCode, and other agents call models through AI Gateway with their own Neon credential instead of a provider API key or subscription.',
     link: { label: 'Set up a coding agent', href: '/docs/ai-gateway/coding-agents' },
     agentsTitle: 'Agent guides',
     platformsTitle: 'Hosted agent platforms',

@@ -66,7 +66,7 @@ ListTitle.propTypes = {
 
 const CodingAgents = ({ agents, platforms }) => (
   <section
-    className="coding-agents bg-black-pure safe-paddings pb-40 xl:pb-32 lg:pb-24 md:pb-20"
+    className="coding-agents bg-black-pure pt-40 safe-paddings xl:pt-32 lg:pt-24 md:pt-20"
     aria-labelledby="ai-gateway-coding-agents-heading"
   >
     <Container
