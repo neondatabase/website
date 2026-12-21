@@ -6,7 +6,7 @@ summary: >-
   test locally, then connect a new or existing Neon project through the
   Encore Platform or configure a self-hosted application.
 enableTableOfContents: true
-updatedOn: '2026-11-20T23:55:45.722Z'
+updatedOn: '2026-12-21T12:51:19.351Z'
 ---
 
 <PromptBlock src="/prompts/encore-prompt.md" labels={["Set up your agent and follow this guide", "Look up Encore's docs", "Connect your Encore app"]} />
