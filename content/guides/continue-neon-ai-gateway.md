@@ -4,12 +4,16 @@ subtitle: Connect the Continue CLI to Neon AI Gateway's Anthropic Messages, Open
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-20T04:00:00.000Z'
-updatedOn: '2026-12-20T20:33:15.320Z'
+updatedOn: '2026-12-21T08:08:45.649Z'
 ---
 
-[Continue](https://continue.dev) is an open-source coding agent, and the Continue CLI (`cn`) runs it in your terminal. `cn` reads its models from `~/.continue/config.yaml`, where each model has its own provider and base URL. [Neon AI Gateway](/docs/ai-gateway/overview) gives each branch of your project an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages), an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), and a [Chat Completions endpoint](/docs/ai-gateway/chat-completions). With all three in the config, one Neon credential gives `cn` access to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3. Usage is billed to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. Since it's a Neon credential, you can rotate or revoke it with the Neon CLI.
+[Continue](https://continue.dev) is an open-source coding agent, and the Continue CLI (`cn`) runs it in your terminal. `cn` reads its models from `~/.continue/config.yaml`, where each model has its own provider and base URL.
 
-This guide shows how to create a Neon credential for Continue and save it as a Continue secret. You'll then point each model in `config.yaml` at its gateway endpoint, test tool calls, choose and switch models, run `cn` in CI, and rotate and revoke the credential.
+[Neon AI Gateway](/docs/ai-gateway/overview) gives each branch of your project an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages), an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), and a [Chat Completions endpoint](/docs/ai-gateway/chat-completions). With all three in the config, `cn` can use Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3.
+
+One Neon credential covers all of them. Neon bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to save the credential as a Continue secret and point each model in `config.yaml` at its gateway endpoint. You'll also test tool calls, switch models, and run `cn` in CI.
 
 ## Demo
 

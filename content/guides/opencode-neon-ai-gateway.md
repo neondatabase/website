@@ -4,12 +4,16 @@ subtitle: Connect OpenCode V2 or V1 to Neon AI Gateway with its built-in Neon pr
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T09:56:55.000Z'
-updatedOn: '2026-12-18T16:23:33.688Z'
+updatedOn: '2026-12-21T08:08:45.649Z'
 ---
 
-OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line. Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). All of them use a single Neon credential, and usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. Since it's a Neon credential, you can use the Neon CLI to rotate or revoke it.
+OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line.
 
-This guide shows how to set up a Neon credential for OpenCode. You'll save it to a token file and configure OpenCode to use the gateway. Then you'll test tool calls, select models, use a different model for each OpenCode agent, and rotate and revoke the credential. V2 and V1 use different config formats, so the steps that differ are in tabs labeled **OpenCode V2** and **OpenCode V1**.
+Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses).
+
+All of them use a single Neon credential. Neon bills usage against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to save the credential to a token file and configure OpenCode to use the gateway. You'll also test tool calls, select models, and use a different model for each OpenCode agent. V2 and V1 use different config formats, so the steps that differ are in tabs labeled **OpenCode V2** and **OpenCode V1**.
 
 ## Demo
 

@@ -4,12 +4,14 @@ subtitle: Connect Claude Code to Neon AI Gateway's Anthropic Messages endpoint a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-18T13:49:01.760Z'
+updatedOn: '2026-12-21T08:08:45.649Z'
 ---
 
-Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. The same credential works for every Claude model in the gateway catalog. Since it's a Neon credential, you can rotate or revoke it with the Neon CLI.
+Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
 
-This guide walks through setting up a Neon credential for Claude Code. You'll save it in your keychain or a token file, configure Claude Code to use the gateway, test the connection, select models, and rotate and revoke the credential.
+The same credential works for every Claude model in the gateway catalog. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to save the credential in your keychain or a token file and configure Claude Code to use the gateway. You'll also test the connection and select models.
 
 ## Demo
 
