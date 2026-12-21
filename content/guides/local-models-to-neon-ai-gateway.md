@@ -103,8 +103,8 @@ Follow the prompts:
 
 1. **Organization:** Select your organization.
 2. **Project:** Choose **Create new project** and name it (for example, `ai-gateway-demo`).
-3. **Region**: Choose **AWS US East (Ohio)** (`aws-us-east-2`), **AWS US East (N. Virginia)** (`aws-us-east-1`), **AWS Europe (Frankfurt)** (`aws-eu-central-1`), or **AWS Asia Pacific (Singapore)** (`aws-ap-southeast-1`). The AI Gateway is currently available only in these regions.
-4. **Setup as code**: Accept **Manage this project's Neon setup as code**, then select **AI Gateway**. Postgres is always included.
+3. **Region:** Choose **AWS US East (Ohio)** (`aws-us-east-2`), **AWS US East (N. Virginia)** (`aws-us-east-1`), **AWS Europe (Frankfurt)** (`aws-eu-central-1`), or **AWS Asia Pacific (Singapore)** (`aws-ap-southeast-1`). The AI Gateway is currently available only in these regions.
+4. **Setup as code:** Accept **Manage this project's Neon setup as code**, then select **AI Gateway**. Postgres is always included.
 
 The `neon link` command writes the `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN` variables for you. It writes them to `.env.local`, or to `.env` when that file already exists. You'll use these variables to connect to your AI Gateway from your app.
 
