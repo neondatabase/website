@@ -11,7 +11,10 @@ summary: >-
   providers.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-12-12T17:15:11.214Z'
+updatedOn: '2026-12-19T12:53:16.885Z'
+redirectFrom:
+  - /docs/get-started/quickstart
+  - /docs/getting-started
 ---
 
 ## Before you start

@@ -31,6 +31,7 @@ export default {
   programsOpenSource: '/programs/open-source',
   scaleTrial: '/scale-trial',
   security: '/security',
+  softwareFactory: '/software-factory',
   startups: '/startups',
   storage: '/storage',
   subprocessorsSubscribe: '/subscribe-to-subprocessors',
