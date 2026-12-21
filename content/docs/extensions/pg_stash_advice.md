@@ -12,7 +12,7 @@ summary: >-
   database. Advice stashes aren't saved across compute restarts yet.
 enableTableOfContents: true
 tag: new
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-21T11:34:35.460Z'
 ---
 
 Postgres usually picks a good query plan, but not always. When the planner chooses a slow plan for an important query, the usual fixes are better statistics, a new index, or a rewritten query. Postgres 19 adds a more direct option with two modules that work together:
@@ -402,5 +402,6 @@ From 1:51, the video shows when plan advice helps, using a skewed customers-and-
 - [pg_stash_advice](https://www.postgresql.org/docs/19/pgstashadvice.html) in the PostgreSQL documentation
 - [pg_plan_advice: Plan Stability and User Planner Control for PostgreSQL?](https://rhaas.blogspot.com/2026/03/pgplanadvice-plan-stability-and-user.html), by Robert Haas, the modules' author
 - [PostgreSQL 19 pg_plan_advice](/postgresql/postgresql-19/pg-plan-advice) tutorial
+- [Try Postgres 19's REPACK and plan advice on a Neon branch](/guides/try-postgres-19-repack-plan-advice-neon-branch): a hands-on walkthrough that pairs plan advice with `REPACK` on a Neon branch
 
 <NeedHelp/>

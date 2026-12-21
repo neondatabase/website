@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/introduction/point-in-time-restore
   - /docs/introduction/branches
   - /docs/branching
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-21T11:34:35.460Z'
 ---
 
 With Neon, you can quickly branch your data for development, testing, and various other purposes, enabling you to improve developer productivity and optimize continuous integration and delivery (CI/CD) pipelines.
@@ -35,7 +35,7 @@ A branch is a copy-on-write clone of your data. You can create a branch from a c
 Neon also supports schema-only branching. [Learn more](/docs/guides/branching-schema-only).
 </Admonition>
 
-A branch is isolated from its originating data, so you are free to play around with it, modify it, or delete it when it's no longer needed. Changes to a branch are independent. A branch and its parent can share the same data but diverge at the point of branch creation. Writes to a branch are saved as a delta.
+A branch is isolated from its originating data, so you are free to play around with it, modify it, or delete it when it's no longer needed. Changes to a branch are independent. A branch and its parent can share the same data but diverge at the point of branch creation. Writes to a branch are saved as a delta. A new branch starts with its parent's tables, indexes, and planner statistics.
 
 A branch also copies the current state of sequences and identity columns. A branch and its parent can therefore generate the same IDs, so don't rely on generated IDs alone to tell rows apart when you compare or combine data across branches.
 
