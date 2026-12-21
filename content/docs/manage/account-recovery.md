@@ -7,7 +7,7 @@ summary: >-
   reset, third-party login recovery, updating your email while you can still
   sign in, contacting Neon Support, and steps that prevent lockouts.
 enableTableOfContents: true
-updatedOn: '2026-12-15T22:30:29.965Z'
+updatedOn: '2026-12-21T23:38:08.054Z'
 ---
 
 How you recover a Neon account depends on how the account signs in and whether you can still reach that login method. Start with the section that matches your situation:
@@ -20,7 +20,7 @@ How you recover a Neon account depends on how the account signs in and whether y
 ### If you forgot your password
 
 1. Go to the [Neon login page](https://console.neon.tech/login).
-2. Click **Forgot Password**.
+2. Click **Forgot Password?**.
 3. Enter your account email address.
 4. Open the password reset link in your inbox.
 5. Set a new password and sign in.
@@ -29,7 +29,7 @@ How you recover a Neon account depends on how the account signs in and whether y
 
 If you signed up with Google, GitHub, Microsoft, or another identity provider and sign-in fails (for example, after an email migration or with an error such as `Your account is already linked to the identity provider Google`):
 
-1. Go to the [Neon login page](https://console.neon.tech/login) and click **Forgot Password**.
+1. Go to the [Neon login page](https://console.neon.tech/login) and click **Forgot Password?**.
 2. Enter the email address associated with your Neon account. If you changed or migrated emails, try both your old and new addresses.
 3. Open the password reset link from your inbox and set a password.
 4. Sign in with your email address and new password. Once signed in, you can [update your email address](/docs/manage/accounts#update-personal-information) in **Account settings** if needed.
@@ -45,7 +45,7 @@ If you can still sign in to Neon but are about to lose access to your email addr
 If a former employee owned a Neon account and didn't transfer access before leaving, regain access through the account's original login method.
 
 - **Third-party login:** If the former employee signed up with a third-party identity provider, such as Google, GitHub, or Microsoft, recover access to that account through your organization's identity provider.
-- **Email and password:** If you have access to the former employee's company email account, reset the password with **Forgot Password** on the [Neon login page](https://console.neon.tech/login) and open the reset link from their inbox.
+- **Email and password:** If you have access to the former employee's company email account, reset the password with **Forgot Password?** on the [Neon login page](https://console.neon.tech/login) and open the reset link from their inbox.
 
 Once signed in, you can:
 
