@@ -4,7 +4,7 @@ subtitle: Add three Neon AI Gateway providers to Deep Agents Code so Claude, GPT
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-21T00:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [Deep Agents Code](https://docs.langchain.com/oss/deepagents/code/overview) is LangChain's terminal coding agent, built on the Deep Agents SDK. You start it with `dcode`, and LangChain first called it Deep Agents CLI.
@@ -524,6 +524,6 @@ The models in the table in [Choose a model](#choose-a-model) work through the ga
 
 - To learn about request options and errors for each endpoint, see the [Anthropic Messages](/docs/ai-gateway/anthropic-messages), [OpenAI Responses](/docs/ai-gateway/openai-responses), and [Chat Completions](/docs/ai-gateway/chat-completions) references.
 - For the full list of provider and config options, see the [Deep Agents Code provider docs](https://docs.langchain.com/oss/deepagents/code/providers) and [config file reference](https://docs.langchain.com/oss/deepagents/code/config-file).
-- To use other coding agents with the gateway, see the guides for [Claude Code](/guides/claude-code-neon-ai-gateway), [Codex CLI](/guides/codex-neon-ai-gateway), [Cline](/guides/cline-neon-ai-gateway), [OpenCode](/guides/opencode-neon-ai-gateway), [Aider](/guides/aider-neon-ai-gateway), [Continue CLI](/guides/continue-neon-ai-gateway), [Command Code](/guides/command-code-neon-ai-gateway), [Pi](/guides/pi-neon-ai-gateway), [Kimi Code CLI](/guides/kimi-code-neon-ai-gateway), [GitHub Copilot CLI](/guides/github-copilot-cli-neon-ai-gateway), and [Kilo Code](/guides/kilo-code-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

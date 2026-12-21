@@ -4,7 +4,7 @@ subtitle: Connect the Kilo CLI and the Kilo Code VS Code extension to Neon AI Ga
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-21T06:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [Kilo Code](https://kilo.ai) is an open-source coding agent with a terminal CLI and a VS Code extension. The Kilo CLI is a fork of [OpenCode](https://opencode.ai), and both surfaces read the same `kilo.jsonc` or `kilo.json` file.
@@ -430,6 +430,6 @@ Kilo sends your prompts and the contents of the files it reads as part of each r
 - To learn about prompt caching and the Anthropic endpoint, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
 - To learn about reasoning and the models that need Responses, see the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses) reference.
 - For more settings, like agents, permissions, and providers, see Kilo's [documentation](https://kilo.ai/docs).
-- To use other coding agents with the gateway, see the guides for [Claude Code](/guides/claude-code-neon-ai-gateway), [Codex CLI](/guides/codex-neon-ai-gateway), [Cline](/guides/cline-neon-ai-gateway), [OpenCode](/guides/opencode-neon-ai-gateway), [Aider](/guides/aider-neon-ai-gateway), [Continue CLI](/guides/continue-neon-ai-gateway), [Command Code](/guides/command-code-neon-ai-gateway), [Pi](/guides/pi-neon-ai-gateway), [Kimi Code CLI](/guides/kimi-code-neon-ai-gateway), [Deep Agents Code](/guides/deep-agents-cli-neon-ai-gateway), and [GitHub Copilot CLI](/guides/github-copilot-cli-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

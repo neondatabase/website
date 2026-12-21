@@ -4,7 +4,7 @@ subtitle: Connect the Cline VS Code extension and CLI to Neon AI Gateway's Chat 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T15:40:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview).
@@ -437,6 +437,6 @@ Cline sends your prompts and the contents of any files it reads as part of each 
 
 - To learn about request options, streaming, and error codes, see the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) reference.
 - To let Cline manage your Neon projects, see [Get started with Cline and Neon MCP Server](/guides/cline-mcp-neon).
-- To use other coding agents with the gateway, see [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway), [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway), and [Use OpenCode V2 and V1 with Neon AI Gateway](/guides/opencode-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

@@ -4,7 +4,7 @@ subtitle: Add Neon AI Gateway to GitHub Copilot CLI as bring-your-own-key provid
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-21T03:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) is GitHub's coding agent for your terminal. Along with the models in a Copilot subscription, it can send requests to your own model providers, which GitHub calls bring your own key (BYOK).
@@ -516,6 +516,6 @@ Copilot CLI sends prompts, tool definitions, and tool results to the provider en
 - To learn about prompt caching and extended thinking for Claude, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
 - To learn about reasoning and the models that need Responses, see the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses) reference.
 - For the full list of BYOK settings, see GitHub's [Adding LLM models to GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-llm-models) page and the [configuration directory reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference).
-- To use other coding agents with the gateway, see the guides for [Claude Code](/guides/claude-code-neon-ai-gateway), [Codex CLI](/guides/codex-neon-ai-gateway), [Cline](/guides/cline-neon-ai-gateway), [OpenCode](/guides/opencode-neon-ai-gateway), [Aider](/guides/aider-neon-ai-gateway), [Continue CLI](/guides/continue-neon-ai-gateway), [Command Code](/guides/command-code-neon-ai-gateway), [Pi](/guides/pi-neon-ai-gateway), [Kimi Code CLI](/guides/kimi-code-neon-ai-gateway), [Deep Agents Code](/guides/deep-agents-cli-neon-ai-gateway), and [Kilo Code](/guides/kilo-code-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

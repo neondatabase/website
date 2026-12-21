@@ -265,6 +265,7 @@ module.exports = {
           'ai-gateway/get-started.md',
           'ai-gateway/models.md',
           'ai-gateway/chat-completions.md',
+          'ai-gateway/coding-agents.md',
         ],
       },
     },

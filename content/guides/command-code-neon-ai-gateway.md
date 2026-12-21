@@ -4,7 +4,7 @@ subtitle: Add Neon AI Gateway to Command Code as a BYOK provider and run Claude,
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-20T06:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [Command Code](https://commandcode.ai) is a coding agent for your terminal that you start with `cmd`. Besides the models in its own plans, it can send requests to any provider you add to `~/.commandcode/providers.json`, which it calls BYOK (bring your own key) providers.
@@ -436,6 +436,6 @@ Command Code sends your prompts and the contents of the files it reads as part o
 - To learn about prompt caching and extended thinking for Claude, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
 - To learn about reasoning and the models that need Responses, see the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses) reference.
 - For more provider settings, like request headers, see Command Code's [BYOK docs](https://commandcode.ai/docs/byok).
-- To use other coding agents with the gateway, see [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway), [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway), [Use Cline with Neon AI Gateway](/guides/cline-neon-ai-gateway), and [Use OpenCode V2 and V1 with Neon AI Gateway](/guides/opencode-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

@@ -4,7 +4,7 @@ subtitle: Connect OpenCode V2 or V1 to Neon AI Gateway with its built-in Neon pr
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T09:56:55.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line.
@@ -632,6 +632,6 @@ OpenCode sends your prompts and the contents of any files it reads as part of th
 
 - To learn about request options, streaming, and error codes, see the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) reference.
 - To run OpenCode in GitHub Actions with its own Neon branch, see [Triaging pull requests with OpenCode and Neon branching](/guides/opencode-neon-github-actions).
-- To use other coding agents with the gateway, see [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway) and [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

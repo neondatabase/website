@@ -4,7 +4,7 @@ subtitle: Connect Kimi Code CLI to Neon AI Gateway's Anthropic Messages, OpenAI 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-20T21:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code) is a terminal coding agent from Moonshot AI that you start with the `kimi` command. According to its README, it replaces the archived Python Kimi CLI.
@@ -406,6 +406,6 @@ Kimi Code sends your prompts and the contents of the files it reads as part of e
 
 - To learn about the endpoints this guide uses, see the [Anthropic Messages](/docs/ai-gateway/anthropic-messages), [OpenAI Responses](/docs/ai-gateway/openai-responses), and [Chat Completions](/docs/ai-gateway/chat-completions) references.
 - For the provider types, environment variables, and ACP setup, see the [Kimi Code providers reference](https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/configuration/providers.md) and the [ACP reference](https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/reference/kimi-acp.md).
-- To use other coding agents with the gateway, see the guides for [Claude Code](/guides/claude-code-neon-ai-gateway), [Codex CLI](/guides/codex-neon-ai-gateway), [Cline](/guides/cline-neon-ai-gateway), [OpenCode](/guides/opencode-neon-ai-gateway), [Aider](/guides/aider-neon-ai-gateway), [Continue CLI](/guides/continue-neon-ai-gateway), [Command Code](/guides/command-code-neon-ai-gateway), [Pi](/guides/pi-neon-ai-gateway), [Deep Agents Code](/guides/deep-agents-cli-neon-ai-gateway), [GitHub Copilot CLI](/guides/github-copilot-cli-neon-ai-gateway), and [Kilo Code](/guides/kilo-code-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

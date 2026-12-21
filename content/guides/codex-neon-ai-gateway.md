@@ -4,7 +4,7 @@ subtitle: Connect the Codex CLI to Neon AI Gateway's OpenAI Responses endpoint a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T11:46:13.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) can log in with a ChatGPT plan or an OpenAI API key. [Neon AI Gateway](/docs/ai-gateway/overview) provides an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), the API that Codex talks to, for each branch of your project. You can use it as a model provider for Codex with a Neon credential instead.
@@ -437,5 +437,6 @@ Codex sends your prompts, and any file contents it reads, as part of the request
 
 - To learn about streaming, web search, and which models need the endpoint, see the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses) reference.
 - To let Codex refactor a schema on its own Neon branch, see [Safe AI-powered schema refactoring with OpenAI Codex and Neon](/guides/openai-codex-neon-mcp).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

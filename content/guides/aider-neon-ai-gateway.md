@@ -4,7 +4,7 @@ subtitle: Connect Aider to Neon AI Gateway's Chat Completions endpoint, run Clau
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-20T08:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [Aider](https://aider.chat) is an open-source AI pair programmer for your terminal. It edits the files in your git repository and commits each change.
@@ -505,6 +505,6 @@ Aider sends your prompts, a map of your repository, and the contents of the file
 - To learn about Aider's chat modes, git integration, and options, see the [Aider documentation](https://aider.chat/docs/).
 - To learn about request options, streaming, and error codes, see the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) reference.
 - To learn about prompt caching and extended thinking for Claude, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
-- To use other coding agents with the gateway, see [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway), [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway), [Use Cline with Neon AI Gateway](/guides/cline-neon-ai-gateway), and [Use OpenCode V2 and V1 with Neon AI Gateway](/guides/opencode-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>
