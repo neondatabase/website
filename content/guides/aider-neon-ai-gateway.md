@@ -3,13 +3,14 @@ title: Use Aider with Neon AI Gateway
 subtitle: Connect Aider to Neon AI Gateway's Chat Completions endpoint, run Claude, GPT, Gemini, Grok, Kimi, GLM, Qwen, and Llama models with one Neon credential, and cache Claude prompts through the Anthropic Messages endpoint.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-20T08:00:00.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
 [Aider](https://aider.chat) is an open-source AI pair programmer for your terminal. It edits the files in your git repository and commits each change.
 
-Aider calls models through [LiteLLM](https://docs.litellm.ai), so it works with OpenAI-compatible APIs like the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). Through the gateway, Aider can use Claude, GPT, Gemini, Grok, and open-weight models like Kimi K3 and GLM-5.3.
+Aider calls models through [LiteLLM](https://docs.litellm.ai), so it works with OpenAI-compatible APIs like the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). Through the gateway, Aider can use Claude, GPT, Gemini, Grok, and open-weight models like Kimi and GLM.
 
 One Neon credential covers all of them. Neon bills usage against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
@@ -280,19 +281,20 @@ To check on the Neon side that Aider used the credential, run `neon credentials 
 
 ## Choose a model
 
-Start Aider with `--model`, like `aider --model openai/gpt-6-1-sol`, or switch in a session with `/model openai/kimi-k3`. `/models openai/claude` lists the gateway's Claude models from the metadata file, as in the Models tab of the [demo](#demo). Other searches, like `openai/gpt`, also match models from LiteLLM's own list that the gateway doesn't serve, so check IDs in the [gateway catalog](/docs/ai-gateway/models). The models in this table work with Aider through the gateway:
+Start Aider with `--model`, like `aider --model openai/gpt-6-1-sol`, or switch in a session with `/model openai/kimi-k3`. `/models openai/claude` lists the gateway's Claude models from the metadata file, as in the Models tab of the [demo](#demo). Other searches, like `openai/gpt`, also match models from LiteLLM's own list that the gateway doesn't serve.
 
-| Lab         | Models                                                             |
-| ----------- | ------------------------------------------------------------------ |
-| Anthropic   | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and Opus 4.8    |
-| OpenAI      | GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, GPT-5.5, and GPT-5.4 mini      |
-| Google      | Gemini 3.1 Pro, Gemini 3.8 Flash, and Gemini 4 Argon               |
-| xAI         | Grok 4.7                                                           |
-| Open-weight | Kimi K3, GLM-5.3, Qwen3.5 122B, Llama 4 Maverick, and gpt-oss-120b |
+These model families work with Aider through the gateway. Copy each model ID from the [model catalog](/docs/ai-gateway/overview#available-models):
 
-For models with reasoning effort levels, like Claude Sonnet 5.5, GPT-6.1 Sol, and Kimi K3, pass `--reasoning-effort high` or run `/reasoning-effort high` in a session, and Aider sends it to the gateway as `reasoning_effort`. Aider ignores `--thinking-tokens` for the gateway's models and prints a warning instead.
+| Models                                                         | Model name             | Endpoint           |
+| -------------------------------------------------------------- | ---------------------- | ------------------ |
+| Claude, GPT, Gemini, Grok, Kimi, GLM, Qwen, Llama, and gpt-oss | `openai/<model-id>`    | Chat Completions   |
+| Claude, with prompt caching                                    | `anthropic/<model-id>` | Anthropic Messages |
 
-Claude, GPT, Gemini, and Kimi K3 models also accept images, like a screenshot, that you add to the chat with `/add` or on the command line. Aider leaves images out for models without image input in the metadata, like GLM-5.3.
+GPT models that require the Responses API, listed in the [model reference](/docs/ai-gateway/models), don't work with Aider, because Aider sends GPT requests to Chat Completions.
+
+For models with reasoning effort levels, like Claude Sonnet 5.5, pass `--reasoning-effort high` or run `/reasoning-effort high` in a session, and Aider sends it to the gateway as `reasoning_effort`. Aider ignores `--thinking-tokens` for the gateway's models and prints a warning instead.
+
+Models with image input in the catalog, like Claude, GPT, and Gemini, also accept images, like a screenshot, that you add to the chat with `/add` or on the command line. Aider leaves images out for models without image input in the metadata.
 
 The `Tokens` line after each reply is Aider's own estimate, and [Check usage and spend](#check-usage-and-spend) shows how to get the gateway's counts.
 
@@ -365,7 +367,7 @@ cache-prompts: true
 
 `ANTHROPIC_API_BASE` is the base URL that LiteLLM uses for `anthropic/` models. It's `base_url` with `/anthropic` but without `/v1`, because LiteLLM adds `/v1/messages`. The shell function already passes the token for these models as `AIDER_ANTHROPIC_API_KEY`. Keep the `openai-api-base` line, so that `/model openai/gpt-6-1-sol` still works in the same session.
 
-Once caching is on, the banner shows `prompt cache` after the edit format. From the second request of a session, Claude reads the repeated part of each request from the cache, and the gateway bills cache reads at a tenth of the input price or less. Aider shows cache hits only when you start it with `--no-stream`, as in the Caching tab of the [demo](#demo), and its cost estimate doesn't apply the lower cache price.
+Once caching is on, the banner shows `prompt cache` after the edit format. From the second request of a session, Claude reads the repeated part of each request from the cache, and the gateway bills cache reads at a lower price than input. Aider shows cache hits only when you start it with `--no-stream`, as in the Caching tab of the [demo](#demo), and its cost estimate doesn't apply the lower cache price.
 
 Aider ignores `--reasoning-effort` for `anthropic/` names and prints `does not support 'reasoning_effort', ignoring`, so use a Claude model's `openai/` name when you want to set a reasoning effort. The Anthropic Messages endpoint only serves Claude, so a name like `anthropic/gpt-6-1-sol` returns `model "gpt-6-1-sol" is not available on the anthropic_messages endpoint`.
 
@@ -408,7 +410,7 @@ When a request exceeds a limit, the gateway returns `429`, and Aider waits and r
 <details>
 <summary>Unknown context window size and costs, using sane defaults</summary>
 
-Aider has no metadata for that model name, so run the script from [Add the gateway's models to Aider](#add-the-gateways-models-to-aider), and check that the name starts with `openai/` and matches an ID in the [gateway catalog](/docs/ai-gateway/models).
+Aider has no metadata for that model name, so run the script from [Add the gateway's models to Aider](#add-the-gateways-models-to-aider), and check that the name starts with `openai/` and matches an ID in the [model catalog](/docs/ai-gateway/overview#available-models).
 
 </details>
 
@@ -457,7 +459,7 @@ The model name has no prefix, like `claude-sonnet-5-5`, so LiteLLM sent it to An
 <details>
 <summary>unknown model "claude-opus-9-9"</summary>
 
-The gateway doesn't serve that model ID, so pick one from the [gateway catalog](/docs/ai-gateway/models).
+The gateway doesn't serve that model ID, so pick one from the [model catalog](/docs/ai-gateway/overview#available-models).
 
 </details>
 
@@ -491,7 +493,7 @@ No, Aider connects to the gateway with a Neon credential that has the `ai_gatewa
 </FaqItem>
 
 <FaqItem question="Which models can Aider use through the gateway?">
-The chat models in the [AI Gateway catalog](/docs/ai-gateway/models) that work on the Chat Completions endpoint, like Claude Sonnet 5.5, GPT-6.1 Sol, Gemini 3.1 Pro, Grok 4.7, Kimi K3, and GLM-5.3. It doesn't include models that only work on the OpenAI Responses endpoint, like GPT-5.3 Codex.
+The chat models in the [model catalog](/docs/ai-gateway/overview#available-models) that work on the Chat Completions endpoint, from Claude, GPT, Gemini, Grok, Kimi, GLM, Qwen, Llama, and gpt-oss. It doesn't include models that only work on the OpenAI Responses endpoint.
 </FaqItem>
 
 <FaqItem question="What happens to the code Aider sends to the gateway?">

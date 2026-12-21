@@ -29,6 +29,7 @@ export default {
   programs: '/programs',
   programsAgents: '/programs/agents',
   programsOpenSource: '/programs/open-source',
+  realtimePage: '/realtime',
   scaleTrial: '/scale-trial',
   security: '/security',
   softwareFactory: '/software-factory',
