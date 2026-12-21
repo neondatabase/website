@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-04T17:32:02.335Z'
+updatedOn: '2026-12-21T13:26:54.819Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -107,6 +107,19 @@ Using a dollar sign (`$`) character as a separator may be required if a semicolo
 </Admonition>
 
 This approach causes the authentication method to be downgraded from `scram-sha-256` (never transfers a plain text password) to `password` (transfers a plain text password). However, the connection is still TLS-encrypted, so the level of security is equivalent to the security provided by `https` websites as long as `sslmode=verify-full` or channel binding is used. We intend to deprecate this option when most libraries and applications provide SNI support.
+
+### Which endpoint ID Neon uses
+
+If a connection names a compute in more than one way, Neon applies these rules:
+
+- If the hostname your client sends through SNI and the `endpoint` option name different computes, Neon rejects the connection with this error. The deprecated `project` option gets the same check.
+
+  ```txt shouldWrap
+  ERROR: Inconsistent project name inferred from SNI ('ep-cool-darkness-123456') and project option ('ep-other-name-654321').
+  ```
+
+- If you set both the `endpoint` and `project` options, Neon ignores both. Set only one.
+- Neon reads an endpoint ID from the password field only when neither the hostname nor a connection option identifies your compute. If your client sends your Neon hostname through SNI, Neon checks the whole field as your password, `endpoint=<endpoint_id>;` prefix included. Because the prefix isn't part of your password, the connection fails with `password authentication failed`. Use the password field workaround only with clients that don't support SNI.
 
 ### Libraries
 
