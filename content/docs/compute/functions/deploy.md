@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-07T15:30:45.871Z'
+updatedOn: '2026-12-15T19:18:21.566Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -30,6 +30,12 @@ neon deploy
 | `--yes`, `-y`       | `false`                   | Answer yes to both confirmations: `--update-existing` and `--allow-protected`                        |
 
 In a terminal, `neon deploy` asks before it overrides branch settings or applies to a protected branch. In CI, or anywhere without a terminal, it stops and names the flag to pass instead. `neon deploy` waits for each function's build to finish before it returns; pass `--no-wait` to return once each deployment is accepted. `neon deploy` is an alias for `neon config apply`. To preview what a deploy would change without applying it, run `neon config plan`.
+
+After a deploy, `neon config plan` and `neon deploy` compare each function's bundle, runtime, and environment changes with the last upload recorded in your CLI config directory. If that deployment is still active and the name matches, the CLI skips the upload. Editing an imported file can change the bundle even when `neon.ts` stays the same.
+
+Expect another upload on a fresh CI runner, after a deployment from another machine, or when retargeting a custom domain. Functions with inline bundlers or packages to stage deploy each time so planning doesn't run your bundler or install packages.
+
+Removing a function from `neon.ts` leaves it running. Both commands show how to delete undeclared functions on the target branch. If you remove the last function, keep `functions: {}` to check the branch even without a local deployment record.
 
 You can declare scheduled [Function Triggers](/docs/compute/functions/triggers/schedule) and [custom domains](/docs/compute/functions/custom-domains) in the same `neon.ts` config, so they deploy alongside the function.
 
