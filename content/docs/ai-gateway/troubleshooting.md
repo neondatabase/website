@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-21T19:37:02.953Z'
 ---
 
 ## Authentication errors
@@ -163,7 +163,7 @@ A credit balance below the minimum. The response includes a link to add credits:
 
 This block has no `Retry-After` header and doesn't clear on its own. [Buy credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits), or turn on [automatic top-up](/docs/ai-gateway/prepaid-credits#automatic-top-up) so it doesn't happen again.
 
-**Fix:** Check the `Retry-After` header. If present, the block is temporary and lifts at that time; retry with exponential backoff. If absent, the block lasts until it's resolved: for a low credit balance, add credits; for a limit, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. See [Rate limits](/docs/ai-gateway/models#rate-limits) for current values.
+**Fix:** Check the `Retry-After` header. If present, the block is temporary and lifts at that time; retry with exponential backoff. If absent, the block lasts until it's resolved: for a low credit balance, add credits; for a limit, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. You can also [raise your limits with LinkedIn verification](/docs/ai-gateway/prepaid-credits#raise-your-limits-with-linkedin-verification). See [Rate limits](/docs/ai-gateway/models#rate-limits) for current values.
 
 ---
 
