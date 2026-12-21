@@ -22,16 +22,12 @@ const {
   sharedBackendPlatformContent,
 } = require('../constants/backend-platform-page-content');
 const { objectStoragePageContent } = require('../constants/object-storage-page-content');
+const { softwareFactoryPageContent } = require('../constants/software-factory-page-content');
 
 const BASE_URL = 'https://neon.com';
 const FEEDBACK_URL = 'https://feedback.neon.tech/';
 
 const absoluteUrl = (url) => (url.startsWith('/') ? `${BASE_URL}${url}` : url);
-
-const renderActionLinks = (hero, links) =>
-  [hero.primaryAction, hero.secondaryAction]
-    .map(({ label, linkKey }) => `- [${label}](${absoluteUrl(links[linkKey])})`)
-    .join('\n');
 
 const escapeMarkdownText = (value) =>
   String(value)
@@ -44,6 +40,14 @@ const escapeMarkdownUrl = (value) =>
     if (character === ')') return '%29';
     return encodeURIComponent(character);
   });
+
+const renderLink = (label, url) =>
+  `[${escapeMarkdownText(label)}](${escapeMarkdownUrl(absoluteUrl(url))})`;
+
+const renderActionLinks = (hero, links) =>
+  [hero.primaryAction, hero.secondaryAction]
+    .map(({ label, linkKey }) => `- ${renderLink(label, links[linkKey])}`)
+    .join('\n');
 
 const wrapInline = (value, delimiter) => {
   const leadingWhitespace = value.match(/^\s*/)?.[0] || '';
@@ -158,8 +162,20 @@ const renderBackedBy = ({ label, title, highlightedTitle, trustedByLabel, metric
     ...quotes.map(({ text, author, post }) => `#### ${author}\n\n> ${text.join('')}\n> — ${post}`),
   ].join('\n\n');
 
+const renderPlatformFooter = (links) => {
+  const { backedBy, cta } = sharedBackendPlatformContent;
+
+  return [
+    renderBackedBy(backedBy),
+    `**${cta.label}**`,
+    `## ${cta.title}`,
+    cta.description,
+    renderLink(cta.buttonText, links[cta.linkKey]),
+  ].join('\n\n');
+};
+
 const renderSharedSections = (links, backendServicesTitle) => {
-  const { backendServices, builtForAgents, backedBy, cta } = sharedBackendPlatformContent;
+  const { backendServices, builtForAgents } = sharedBackendPlatformContent;
 
   return [
     renderBackendServices({
@@ -167,35 +183,16 @@ const renderSharedSections = (links, backendServicesTitle) => {
       title: backendServicesTitle ?? backendServices.title,
     }),
     renderBuiltForAgents(builtForAgents),
-    renderBackedBy(backedBy),
-    [
-      `**${cta.label}**`,
-      `## ${cta.title}`,
-      cta.description,
-      `[${cta.buttonText}](${absoluteUrl(links[cta.linkKey])})`,
-    ].join('\n\n'),
+    renderPlatformFooter(links),
   ].join('\n\n');
 };
 
-const renderCta = (cta, links) =>
-  [
-    `**${cta.label}**`,
-    `## ${cta.title}`,
-    cta.description,
-    `[${cta.buttonText}](${absoluteUrl(links[cta.linkKey])})`,
-  ].join('\n\n');
+const renderPageHeading = (pageLabel, title) =>
+  [`> This page location: ${pageLabel}`, ...agentHeaderLines(), '', `# ${title}`].join('\n');
 
-const renderPlatformFooter = (links) => {
-  const { backedBy, cta } = sharedBackendPlatformContent;
-
-  return [renderBackedBy(backedBy), renderCta(cta, links)].join('\n\n');
-};
 const renderPageHeader = ({ pageLabel, hero, updatedOn }) =>
   [
-    `> This page location: ${pageLabel}`,
-    ...agentHeaderLines(),
-    '',
-    `# ${hero.title}`,
+    renderPageHeading(pageLabel, hero.title),
     '',
     hero.label,
     ...(hero.description ? ['', hero.description] : []),
@@ -270,7 +267,7 @@ const renderAiGatewayMarkdown = (links) => {
     ...compatibility.items.flatMap(({ title, description }) => [`### ${title}`, description]),
     `## ${keyFacts.label}`,
     keyFacts.title,
-    `${keyFacts.description} [${keyFacts.link.label}](${absoluteUrl(keyFacts.link.href)}).`,
+    `${keyFacts.description} ${renderLink(keyFacts.link.label, keyFacts.link.href)}.`,
     keyFacts.items.map(({ title, description }) => `- **${title}** ${description}`).join('\n'),
     renderFaq(faqItems),
     renderBackendServices(backendServices),
@@ -408,7 +405,7 @@ const renderLakebaseMarkdown = (links) => {
       description,
       tags.map(({ label }) => `- ${label}`).join('\n'),
       `> ${testimonial.quote}\n> — ${testimonial.author}, ${testimonial.company}`,
-      `[${testimonial.caseStudyLabel}](${absoluteUrl(testimonial.caseStudyUrl)})`,
+      renderLink(testimonial.caseStudyLabel, testimonial.caseStudyUrl),
     ]),
     renderFaq(faqItems, `${sharedBackendPlatformContent.faqTitle}.`),
     renderBackendServices(backendServices),
@@ -418,6 +415,68 @@ const renderLakebaseMarkdown = (links) => {
 
   return `${sections.join('\n\n')}\n`;
 };
+
+const renderCollectionItem = ({ type, title, description, url, date, author }) => {
+  const details = [type, date, author].filter(Boolean).join(', ');
+  return `- ${renderLink(title, url)} (${details}): ${description}`;
+};
+
+const renderSoftwareFactoryMarkdown = () => {
+  const { slug, updatedOn, hero, build, collections, faq, keyFacts, needs, cta } =
+    softwareFactoryPageContent;
+  const heading = (title) => `## ${title.replace(/\.$/, '')}`;
+
+  const sections = [
+    renderPageHeading(hero.label, hero.title),
+    hero.definition,
+    htmlToMarkdown(hero.description),
+    `Last updated: ${updatedOn}`,
+    `## ${build.label}`,
+    `${build.title} ${build.highlightedTitle}`,
+    ...build.items.flatMap(({ title, description, command, link }) => [
+      `### ${title}`,
+      description,
+      ...(command ? [`\`\`\`bash\n${command}\n\`\`\``] : []),
+      renderLink(link.label, link.url),
+    ]),
+    ...collections
+      .filter(({ items }) => items?.length > 0)
+      .flatMap(({ title, description, items }) => [
+        heading(title),
+        description,
+        items.map(renderCollectionItem).join('\n'),
+      ]),
+    renderFaq(faq.items, faq.title),
+    heading(keyFacts.title),
+    keyFacts.highlightedTitle,
+    keyFacts.items
+      .map(
+        ({ product, role, description, url }) =>
+          `- **${renderLink(product, url)}** (${role.toLowerCase()}): ${description}`
+      )
+      .join('\n'),
+    heading(needs.title),
+    needs.highlightedTitle,
+    needs.description,
+    [
+      '| Area | What the factory needs | Neon feature | How it works |',
+      '| --- | --- | --- | --- |',
+      ...needs.groups.flatMap(({ title, items }) =>
+        items.map(
+          ({ need, feature, description, url }) =>
+            `| ${title} | ${need} | ${renderLink(feature, url)} | ${description} |`
+        )
+      ),
+    ].join('\n'),
+    `## ${cta.title}`,
+    cta.description,
+    renderLink(cta.buttonText, cta.buttonUrl),
+    renderFeedbackFooter(slug),
+  ];
+
+  return `${sections.join('\n\n')}\n`;
+};
+
 async function generateBackendPlatformPageMarkdown(rootDir = path.resolve(__dirname, '../..')) {
   const { default: links } = await import('../constants/links.js');
   const outputDir = path.join(rootDir, 'public/md');
@@ -428,6 +487,7 @@ async function generateBackendPlatformPageMarkdown(rootDir = path.resolve(__dirn
     // Keep public/auth.md dedicated to the existing Claimable Neon protocol.
     { filename: 'auth-page.md', content: renderAuthMarkdown(links) },
     { filename: 'lakebase.md', content: renderLakebaseMarkdown(links) },
+    { filename: 'software-factory.md', content: renderSoftwareFactoryMarkdown() },
   ];
 
   await fs.mkdir(outputDir, { recursive: true });
@@ -448,6 +508,7 @@ module.exports = {
   renderObjectStorageMarkdown,
   renderAuthMarkdown,
   renderLakebaseMarkdown,
+  renderSoftwareFactoryMarkdown,
   generateBackendPlatformPageMarkdown,
 };
 

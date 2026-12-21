@@ -239,6 +239,16 @@ Be careful with this setting.
       );
     });
 
+    it('should convert DetailIconCards without href to bold titles', async () => {
+      const result = await processInlineMdx(`
+<DetailIconCards>
+<a description="One-time or monthly" icon="github">GitHub Sponsors payment</a>
+</DetailIconCards>
+`);
+      expect(result).toContain('- **GitHub Sponsors payment**: One-time or monthly');
+      expect(result).not.toContain('undefined');
+    });
+
     it('should remove CopyPrompt and NeedHelp', async () => {
       const result = await processInlineMdx(`
 Some content here.
@@ -868,6 +878,24 @@ Built for apps${NBSP}and${NBSP}agents.
         '- [3 - Branching](https://neon.com/docs/get-started/workflow-primer)'
       );
       expect(footer).toContain('---');
+    });
+
+    it('should keep absolute and root-relative sibling URLs as they are', () => {
+      const navMap = new Map();
+      navMap.set('ai-gateway/coding-agents', {
+        sectionName: 'Coding agents',
+        urlPrefix: 'docs',
+        siblings: [
+          { title: 'Aider', slug: 'https://neon.com/guides/aider-neon-ai-gateway' },
+          { title: 'Pi', slug: '/guides/pi-neon-ai-gateway' },
+        ],
+      });
+
+      const footer = buildNavigationFooter('ai-gateway/coding-agents', navMap);
+
+      expect(footer).toContain('- [Aider](https://neon.com/guides/aider-neon-ai-gateway)');
+      expect(footer).toContain('- [Pi](https://neon.com/guides/pi-neon-ai-gateway)');
+      expect(footer).not.toContain('/docs/https://');
     });
 
     it('should omit current page from footer', () => {

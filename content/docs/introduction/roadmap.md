@@ -3,17 +3,18 @@ title: Roadmap
 summary: >-
   Neon's product roadmap in two lists: what's coming and what we've shipped
   recently. Coming soon: Realtime general availability, more regions for backend
-  services, spend limits, SSO with identity providers, major version upgrades,
-  larger computes, high availability, and customer-managed encryption keys.
-  Recently shipped: Durable Streams, sign in with ChatGPT, lower egress pricing,
-  Postgres 19, the official Terraform provider, and Managed Better Auth GA.
+  services, SSO with identity providers, major version upgrades, larger
+  computes, high availability, and customer-managed encryption keys. Recently
+  shipped: spending limits that suspend services, post-quantum TLS, Durable
+  Streams, sign in with ChatGPT, lower egress pricing, Postgres 19, and the
+  official Terraform provider.
 enableTableOfContents: true
 redirectFrom:
   - /docs/cloud/roadmap
   - /docs/conceptual-guides/roadmap
   - /docs/reference/roadmap
   - /docs/community/public-preview
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-19T12:15:27.603Z'
 ---
 
 This page has two lists: [what's coming](#whats-coming) and [what we've shipped recently](#what-weve-shipped-recently). Items in **What's coming** are planned or in progress. They're grouped by product area, not listed in priority order, and don't have committed dates, so plans can change. For release-by-release detail, see the [Changelog](/docs/changelog).
@@ -55,7 +56,6 @@ For plugin-level status, see the [Managed Better Auth roadmap](/docs/auth/roadma
 
 ### Billing & cost controls
 
-- **Spend limits**: Set a monthly cap on your organization's spend. Today, [spending notifications](/docs/introduction/spending-notifications) email you at a threshold but don't stop usage.
 - **Usage and cost dashboards for your whole backend**: See usage and cost for Functions, Object Storage, AI Gateway, Managed Better Auth, and Realtime in the Console, next to Postgres. Today, the Console shows Postgres usage, and the [consumption API](/docs/guides/consumption-metrics) reports backend usage.
 
 ### Postgres compute
@@ -113,6 +113,13 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 
 ## What we've shipped recently
 
+- **Realtime on Claimable Neon**: Claimable projects now support Neon Realtime, so an agent can build a live app you can try before you sign up. [Learn more](/docs/cli/claim#create).
+- **Test Tables editor changes on protected branches**: On a protected branch, run a Tables editor change in a disposable branch first and check the result before you apply it. [Learn more](/docs/guides/tables#test-changes-on-a-protected-branch).
+- **Spending limits that suspend services**: Set a monthly spending limit for your organization, and Neon suspends Postgres compute, Functions, and Object Storage access when usage reaches it. Limits can still be notifications only. [Learn more](/docs/introduction/spending-limits).
+- **Post-quantum TLS on every endpoint**: Connections to Neon support post-quantum encryption, which protects recorded traffic from being decrypted by a future quantum computer. [Read the blog post](/blog/post-quantum-tls-for-postgres).
+- **Live updates in the Tables editor**: Turn on Neon Realtime to see rows change as they happen, along with multi-column sort, OR filters, foreign key columns, and pasting from a spreadsheet. [Learn more](/docs/guides/tables#live-updates).
+- **Bring your Convex app to Neon**: `@neon/convex-to-postgres` turns a Convex schema into Postgres tables and indexes and loads a `convex export` snapshot. [Learn more](/docs/realtime/migrate-from/convex).
+- **Software factory template**: The `software-factory` Function template turns Sentry errors, GitHub issues, and pull requests into coding-agent jobs, and gives you an MCP server to list and start them. [Read the blog post](/blog/build-your-first-software-factory).
 - **Durable Streams on Neon**: The `@neon/durable-streams` library runs a Durable Streams server in your own Neon Function, so agent output streams survive a page refresh or dropped connection and can be replayed from another tab or device. [Learn more](/docs/compute/functions/durable-streams).
 - **Sign in with ChatGPT**: Sign up for Neon or log in with your ChatGPT account, alongside Google, GitHub, and Microsoft.
 - **Lower egress pricing**: Egress on every paid plan now costs $0.09/GB, down from $0.10/GB, for usage above the 500 GB included per project each month. [Read the blog post](/blog/were-lowering-egress-prices).
@@ -193,7 +200,7 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 - **Require 2FA for your organization**: Org admins can now enforce two-factor authentication for all members from Organization Settings. [Learn more](/docs/manage/orgs-manage#require-2fa-for-organization-members).
 - **One-click Neon MCP setup for Kiro**: The Neon MCP Server now supports an Add to Kiro badge for one-click MCP setup in the Kiro IDE. [Learn more](/docs/ai/connect-mcp-clients-to-neon).
 - **Postgres 18 general availability**: Postgres 18 is now generally available on Neon. [Read the announcement](/blog/postgres-18).
-- **Organization spending notifications**: Set a monthly spending threshold for your organization from the Billing page and receive email alerts when you reach 80% and 100% of that threshold. [Learn more](/docs/introduction/spending-notifications).
+- **Organization spending notifications**: Set a monthly spending threshold for your organization from the Billing page and receive email alerts when you reach 80% and 100% of that threshold. [Learn more](/docs/introduction/spending-limits).
 - **Neon plugin for OpenAI Codex**: The Neon plugin is now available in the OpenAI Codex plugin directory, adding the Neon MCP Server and Agent Skills to Codex so you can manage projects, branches, and databases from chat. [Learn more](/docs/ai/agent-setup/codex)
 - **Lakebase Postgres in Stripe Projects**: Neon is now part of Stripe Projects, so you can provision a Neon database as part of a Stripe CLI app setup alongside other services. [Read the announcement](/blog/neon-works-with-stripe-projects-for-agentic-provisioning)
 - **Automatic cache prewarming**: Neon now prewarms your compute's in-memory cache during scheduled compute updates, protecting query performance immediately after the update restarts Postgres. [Read the blog post](/blog/prewarming)

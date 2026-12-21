@@ -12,7 +12,7 @@ const TEXT_FADE_STYLE = {
   WebkitMaskImage: 'linear-gradient(to right, #000 calc(100% - 48px), transparent)',
 };
 
-// Looks like the prompt pill in the homepage hero (home/hero/copy-prompt-pill.jsx)
+// A pill with the badge code and a copy button.
 const BadgeCode = ({ title, code }) => {
   const { isCopied, copy } = useCopyPrompt(2000);
 

@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/branch-protection
   - /docs/manage/protected-branches
-updatedOn: '2026-12-16T02:12:22.162Z'
+updatedOn: '2026-12-18T11:40:09.406Z'
 ---
 
 Neon's protected branches feature implements a series of protections:
@@ -26,6 +26,7 @@ Neon's protected branches feature implements a series of protections:
 - New passwords are automatically generated for Postgres roles on branches created from protected branches. [See below](#new-passwords-generated-for-postgres-roles-on-child-branches).
 - With additional configuration steps, you can apply IP Allow restrictions to protected branches only. The [IP Allow](/docs/introduction/ip-allow) feature is available on the Neon [Scale](/docs/introduction/plans) plan. See [below](#how-to-apply-ip-restrictions-to-protected-branches).
 - Protected branches are not [archived](/docs/guides/branch-archiving) due to inactivity.
+- The [Tables editor](/docs/guides/tables#test-changes-on-a-protected-branch) warns you when you're on a protected branch and lets you test a change in a disposable branch first.
 
 The protected branches feature is available on Neon [paid plans](/docs/introduction/plans).
 

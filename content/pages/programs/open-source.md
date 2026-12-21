@@ -1,6 +1,12 @@
 ---
 title: 'Neon Open Source Program'
 subtitle: $200K+ a year to open source maintainers, paid through GitHub Sponsors.
+hero:
+  image: /images/pages/programs/open-source.svg
+  alt: The Open Source Program pays through GitHub Sponsors and includes Neon credits and a maintainer Discord
+  buttonText: Apply now
+  buttonUrl: '#openSource-form'
+  buttonTagName: Open Source Program Hero
 enableTableOfContents: true
 seo:
   title: 'Neon Open Source Program: $200K a Year for Maintainers'
@@ -8,7 +14,7 @@ seo:
     Neon commits a minimum of $200,000 a year to open source maintainers
     through GitHub Sponsors. Every project in the program gets a one-time or
     monthly payment.
-updatedOn: '2026-12-16T03:00:00.000Z'
+updatedOn: '2026-12-16T06:30:00.000Z'
 image: '/images/social-previews/programs/open-source.jpg'
 ---
 
@@ -18,10 +24,17 @@ Neon is committed to giving back by sponsoring open source projects that we, our
 
 ## What you get
 
-- **GitHub Sponsors payment**: One-time or monthly, for a six-month term.
-- **Neon credits**: Platform credits and an extended Free plan, for the project or anything else you build.
-- **AI Gateway credits**: Run agents on frontier and open models through one API.
-- **Maintainer Discord**: A private channel with other maintainers and the Neon team, plus merch.
+<DetailIconCards>
+
+<a description="One-time or monthly, for a six-month term." icon="github">GitHub Sponsors payment</a>
+
+<a description="Platform credits and an extended Free plan, for the project or anything else you build." icon="neon">Neon credits</a>
+
+<a description="Run agents on frontier and open models through one API." icon="sparkle">AI Gateway credits</a>
+
+<a description="A private channel with other maintainers and the Neon team, plus merch." icon="discord">Maintainer Discord</a>
+
+</DetailIconCards>
 
 ## Who should apply
 

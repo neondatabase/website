@@ -32,10 +32,6 @@ export default defineConfig({
       description: 'The "Set up your agent" card on docs pages',
       route: '/docs/*',
     },
-    'home/hero-prompt': {
-      description: 'The "Copy prompt" pill in the homepage hero',
-      route: '/',
-    },
     'programs/open-source-badges': {
       description: 'The README badges on the Open Source Program page',
       route: '/programs/open-source',
