@@ -9,7 +9,7 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-12-18T18:40:44.503Z'
+updatedOn: '2026-12-21T23:19:27.844Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
@@ -26,7 +26,7 @@ The sidebar lists the databases on your branch. Each database expands into its s
 - The filter icon opens a menu that hides databases, schemas, and object types from the tree. Each database has a switch, and when it has more than one schema, a schema list appears under it. The object types **Tables**, **Views**, **Partitions**, and **Enums** each have a switch and an **Only** action. The menu always keeps at least one database visible, and at least one schema in each database that's shown. **Reset all filters** clears the filter.
 - While anything is hidden, the filter icon turns green and shows a dot. Its tooltip says what's hidden, such as "Filter: 2 schemas and 1 object type hidden". The filter is saved for each project and branch in your browser. Search isn't saved.
 - The **+** (**Create**) button adds a database, schema, table, view, or enum. See [Create database objects](#create-database-objects).
-- Each database, schema, table, view, and enum has its own actions menu. For example, a database's menu has **Query**, which opens it in the SQL Editor, **Create schema**, and **Show only this database**. A schema's menu has **Create table**, **Show only this schema**, **Rename**, **Schema diff**, and **Delete**.
+- Each database, schema, table, view, and enum has its own actions menu. For example, a database's menu has **Query**, which opens it in the SQL Editor, **Create schema**, and **Show only this database**. A schema's menu has **Show only this schema**, **Create table**, **View DDL log**, **Schema diff**, **Rename**, and **Delete**.
 - **Show only this database** and **Show only this schema** hide every other database or schema. The narrowed row shows an **Only** badge. Select the badge's ✕ to show all databases and schemas again.
 - A table's menu starts with **Copy create statements**. It copies the SQL that recreates the table, including its columns, constraints, indexes, triggers, policies, and comments, plus the enums, sequences, and functions it uses in the same schema. Views that use the table aren't included.
 
@@ -192,7 +192,7 @@ To back up a whole table or database, use `pg_dump`. See [Migrate data from Post
 
 On an [anonymized branch](/docs/workflows/data-anonymization), the Tables page shows which data is masked. Tables with masking rules get a **masked** badge in the sidebar and next to the table name. Masked columns show a mask icon in the column header. Hover over the icon to see the masking function and when masking last ran.
 
-Export, and copying rows or cells, stay off until masking has succeeded. While anonymization is running, a warning says some tables may still contain real data. If masking fails, an error banner shows the server message. Users who can edit the project can select **Re-run masking** in the banner.
+Exporting and copying rows or cells stay off until masking has succeeded. While anonymization is running, a warning says some tables may still contain real data. If masking fails, an error banner shows the server message. Users who can edit the project can select **Re-run masking** in the banner.
 
 If a masking rule refers to a table, column, or database that no longer exists, the open table shows a notice with **Open masking rules** and **Remove N broken rules**, where N is the number of broken rules. The masking state appears on the live Tables page, not in point-in-time restore previews.
 

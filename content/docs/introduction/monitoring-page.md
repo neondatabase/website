@@ -7,7 +7,7 @@ summary: >-
   connection saturation, cache misses, or replication lag, and decide whether
   to scale up or enable pooling. Historical data retention depends on your plan.
 enableTableOfContents: true
-updatedOn: '2026-12-18T18:40:44.503Z'
+updatedOn: '2026-12-21T23:19:27.844Z'
 ---
 
 The **Monitoring** dashboard in the Neon console provides several graphs for monitoring system and database metrics. You can access the **Monitoring** dashboard from the sidebar in the Neon Console.
@@ -42,15 +42,15 @@ The values and plotted lines in your graphs will drop to `0` when your compute i
 
 This graph shows the RAM allocated to the selected compute and the RAM it uses over time. Values are a percentage of the max autoscaling size, so 100% is the RAM at the largest size the compute can scale to. The chart legend reads **% of max CU RAM**.
 
-**RAM allocated**: The share of the max RAM that's allocated.
+**Allocated**: The share of the max RAM that's allocated.
 
 RAM is allocated according to the size of your compute or your [autoscaling](/docs/guides/autoscaling-guide) configuration, if applicable. For example, if your autoscaling range is 0.5 to 2 CU and your compute is at 1 CU, allocated RAM is 50%. With autoscaling, allocated RAM increases and decreases as your compute scales up and down in response to load. If [scale to zero](/docs/guides/scale-to-zero-guide) is enabled and your compute transitions to an idle state after a period of inactivity, allocated RAM drops to 0%.
 
-**RAM used**: The share of the max RAM that's used.
+**Used**: The share of the max RAM that's used.
 
 If the used line regularly reaches the allocated line, consider increasing your compute size or your autoscaling maximum. To see the compute sizes available with Neon, see [Compute size and autoscaling configuration](/docs/manage/computes#compute-size-and-autoscaling-configuration).
 
-**RAM cached**: The share of the max RAM that holds cached data.
+**Cached**: The share of the max RAM that holds cached data.
 
 ## CPU
 
