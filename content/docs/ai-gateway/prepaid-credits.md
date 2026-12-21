@@ -150,7 +150,13 @@ When verification succeeds, the Console shows "You're verified on LinkedIn", and
 
 If you can't or don't want to use LinkedIn, [request a limit increase](/docs/introduction/support#request-a-limit-increase) instead.
 
-Before you continue, LinkedIn asks for permission to share your profile information and verification details. If your verification succeeds, we keep your LinkedIn member ID, profile URL, email domain (not your full email address), current job title and company, most recent education, and language and country settings. If verification doesn't succeed, we don't keep any of it. This gives us signal that you are a real person, which may allow us to offer enhanced features, such as increased AI Gateway limits. We won't post on your behalf or access your connections. Your information is handled in accordance with our [Privacy Notice](https://www.databricks.com/legal/privacynotice).
+> **What we keep:** LinkedIn will ask for permission to share your profile information and verification details. If your verification succeeds, we keep your LinkedIn member ID, profile URL, email domain (not your full email address), current job title and company, most recent education, and language and country settings. If verification doesn't succeed, we don't keep any of it.
+>
+> **How we use it:** This gives us signal that you are a real person, which may allow us to offer enhanced features, such as increased AI Gateway limits.
+>
+> **What we won't do:** Post on your behalf or access your connections.
+>
+> Your information is handled in accordance with our [Privacy Notice](https://www.databricks.com/legal/privacynotice).
 
 ## Model access
 
