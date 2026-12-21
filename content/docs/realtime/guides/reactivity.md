@@ -4,7 +4,7 @@ subtitle: 'Bind live queries to component and agent state.'
 summary: >-
   Bind live queries to React component state with useLiveQuery, change their parameters and handle errors, or sync a broader live query into a TanStack DB collection and derive instant, local queries from it.
 enableTableOfContents: true
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-21T16:23:27.448Z'
 ---
 
 Build reactive apps and agents using higher-level reactivity primitives that manage live query [subscriptions](./subscribing) for you.
@@ -381,6 +381,8 @@ export function Inbox({ messagesCollection, channelId }: Props) {
 ```
 
 Pass a different `channelId` and the query re-runs in the browser, against the rows the collection already holds. Local queries only see what the collection holds, so a channel whose messages fall outside the newest 500 shows fewer rows, or none. There's no new sealed query and no round trip to your server, unlike [changing the parameters](#changing-query-parameters) of a `useLiveQuery()` hook. Every view you add, like an unread count or a search across channels, is another local query over the same synced rows.
+
+If the rows a user needs don't fit in one broad query, an on-demand collection loads rows as your local queries need them. See [Query-driven sync with TanStack&nbsp;DB](./tanstack-on-demand).
 
 For server rendering, the [server-side rendering guide](./ssr#with-tanstack-db) seeds a collection on the server and hydrates it in the browser, and the [TanStack example](../examples/tanstack) builds a full app with TanStack&nbsp;Start.
 

@@ -891,6 +891,8 @@
               slug: realtime/guides/mutations
             - title: 'Server-side rendering'
               slug: realtime/guides/ssr
+            - title: 'Query-driven sync with TanStack DB'
+              slug: realtime/guides/tanstack-on-demand
         - section: Migrate from
           items:
             - title: 'Convex'
