@@ -880,6 +880,24 @@ Built for apps${NBSP}and${NBSP}agents.
       expect(footer).toContain('---');
     });
 
+    it('should keep absolute and root-relative sibling URLs as they are', () => {
+      const navMap = new Map();
+      navMap.set('ai-gateway/coding-agents', {
+        sectionName: 'Coding agents',
+        urlPrefix: 'docs',
+        siblings: [
+          { title: 'Aider', slug: 'https://neon.com/guides/aider-neon-ai-gateway' },
+          { title: 'Pi', slug: '/guides/pi-neon-ai-gateway' },
+        ],
+      });
+
+      const footer = buildNavigationFooter('ai-gateway/coding-agents', navMap);
+
+      expect(footer).toContain('- [Aider](https://neon.com/guides/aider-neon-ai-gateway)');
+      expect(footer).toContain('- [Pi](https://neon.com/guides/pi-neon-ai-gateway)');
+      expect(footer).not.toContain('/docs/https://');
+    });
+
     it('should omit current page from footer', () => {
       const navMap = new Map();
       navMap.set('get-started/connect-neon', {

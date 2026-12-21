@@ -4,12 +4,16 @@ subtitle: Connect the Cline VS Code extension and CLI to Neon AI Gateway's Chat 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-15T15:40:00.000Z'
-updatedOn: '2026-12-18T16:23:33.688Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
-[Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview). The VS Code extension has a Neon provider that loads the gateway's model list. For models it knows, Cline fills in the context window and prices. One Neon credential gives Cline access to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3. Cline usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. Since it's a Neon credential, you can rotate or revoke it with the Neon CLI.
+[Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview).
 
-This guide shows how to create a Neon credential for Cline and set the extension and the CLI to use the gateway. Then you'll test tool calls, select models, use separate models for Plan and Act, and rotate and revoke the credential. Steps that differ between the two are in tabs labeled **VS Code** and **Cline CLI**.
+The VS Code extension has a Neon provider that loads the gateway's model list. For models it knows, Cline fills in the context window and prices.
+
+One Neon credential gives Cline access to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3. Neon bills Cline usage against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to set the extension and the CLI to use the gateway. You'll also test tool calls, select models, and use separate models for Plan and Act. Steps that differ between the two are in tabs labeled **VS Code** and **Cline CLI**.
 
 ## Demo
 
@@ -433,6 +437,6 @@ Cline sends your prompts and the contents of any files it reads as part of each 
 
 - To learn about request options, streaming, and error codes, see the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) reference.
 - To let Cline manage your Neon projects, see [Get started with Cline and Neon MCP Server](/guides/cline-mcp-neon).
-- To use other coding agents with the gateway, see [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway), [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway), and [Use OpenCode V2 and V1 with Neon AI Gateway](/guides/opencode-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

@@ -1043,6 +1043,34 @@
               slug: ai-gateway/models
             - title: Prepaid credits
               slug: ai-gateway/prepaid-credits
+        - section: Coding agents
+          items:
+            - title: Overview
+              slug: ai-gateway/coding-agents
+            - title: Aider
+              slug: /guides/aider-neon-ai-gateway
+            - title: Claude Code
+              slug: /guides/claude-code-neon-ai-gateway
+            - title: Cline
+              slug: /guides/cline-neon-ai-gateway
+            - title: Codex CLI
+              slug: /guides/codex-neon-ai-gateway
+            - title: Command Code
+              slug: /guides/command-code-neon-ai-gateway
+            - title: Continue CLI
+              slug: /guides/continue-neon-ai-gateway
+            - title: Deep Agents Code
+              slug: /guides/deep-agents-cli-neon-ai-gateway
+            - title: GitHub Copilot CLI
+              slug: /guides/github-copilot-cli-neon-ai-gateway
+            - title: Kilo Code
+              slug: /guides/kilo-code-neon-ai-gateway
+            - title: Kimi Code CLI
+              slug: /guides/kimi-code-neon-ai-gateway
+            - title: OpenCode
+              slug: /guides/opencode-neon-ai-gateway
+            - title: Pi
+              slug: /guides/pi-neon-ai-gateway
         - section: APIs
           items:
             - title: Chat completions
@@ -1668,6 +1696,13 @@
                       slug: guides/loops-webhooks
                 - title: AutoSend
                   slug: guides/autosend
+                - title: Mailtrap
+                  slug: guides/mailtrap
+                  items:
+                    - title: Send email with Mailtrap
+                      slug: guides/mailtrap
+                    - title: Store Mailtrap webhook events
+                      slug: guides/mailtrap-webhooks
             - title: File & media storage
               items:
                 - title: File storage

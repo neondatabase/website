@@ -4,12 +4,14 @@ subtitle: Connect the Codex CLI to Neon AI Gateway's OpenAI Responses endpoint a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T11:46:13.000Z'
-updatedOn: '2026-12-18T13:49:01.760Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
-The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) can log in with a ChatGPT plan or an OpenAI API key. [Neon AI Gateway](/docs/ai-gateway/overview) provides an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses) for each branch of your project, the API that Codex talks to, so you can use it as a model provider for Codex with a Neon credential instead. You pay for usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the providers' list prices, without any markup from Neon. The credential works with all GPT models in the gateway catalog. It's a Neon credential, so you can rotate or revoke it with the Neon CLI.
+The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) can log in with a ChatGPT plan or an OpenAI API key. [Neon AI Gateway](/docs/ai-gateway/overview) provides an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), the API that Codex talks to, for each branch of your project. You can use it as a model provider for Codex with a Neon credential instead.
 
-This guide shows how to set up a Neon credential for Codex. You'll store it in your keychain or a token file, provide Codex with metadata for the gateway's models, configure the provider, test streaming and tool calls, select models, and rotate and revoke the credential.
+The credential works with all GPT models in the gateway catalog. You pay for usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the providers' list prices, without any markup from Neon. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to give Codex metadata for the gateway's models and configure the provider. You'll also test streaming and tool calls and select models.
 
 ## Demo
 
@@ -435,5 +437,6 @@ Codex sends your prompts, and any file contents it reads, as part of the request
 
 - To learn about streaming, web search, and which models need the endpoint, see the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses) reference.
 - To let Codex refactor a schema on its own Neon branch, see [Safe AI-powered schema refactoring with OpenAI Codex and Neon](/guides/openai-codex-neon-mcp).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>
