@@ -6,6 +6,7 @@ import matter from 'gray-matter';
 import { describe, it, expect, vi } from 'vitest';
 
 import { AGENT_PLATFORM_NOTE, AGENT_SKILLS_NOTE } from '../constants/agent-directives.js';
+import { SPONSORED_PROJECTS } from '../constants/sponsored-projects.js';
 
 import {
   processFile,
@@ -198,9 +199,8 @@ Be careful with this setting.
       const result = await processInlineMdx(`
 <SponsoredProjects />
 `);
-      expect(result).toContain(
-        'Proudly sponsoring: [TanStack](https://github.com/TanStack), [node-postgres](https://github.com/brianc/node-postgres).'
-      );
+      const links = SPONSORED_PROJECTS.map(({ name, url }) => `[${name}](${url})`);
+      expect(result).toContain(`Proudly sponsoring: ${links.join(', ')}.`);
       expect(result).not.toContain('<SponsoredProjects');
     });
 

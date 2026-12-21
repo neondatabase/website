@@ -3,8 +3,8 @@
 import { defineConfig } from '@copybook/cli';
 
 export default defineConfig({
-  // Prompts defined in code.
-  content: ['src/constants/agent-prompts.mjs'],
+  // Prompts and snippets defined in code.
+  content: ['src/constants/agent-prompts.mjs', 'src/constants/open-source-badges.mjs'],
   // Every file in public/prompts is a prompt, served at /prompts/<file>. Each file
   // is its own snapshot, and pages that mention its URL count as usages.
   markdown: [
@@ -35,6 +35,10 @@ export default defineConfig({
     'home/hero-prompt': {
       description: 'The "Copy prompt" pill in the homepage hero',
       route: '/',
+    },
+    'programs/open-source-badges': {
+      description: 'The README badges on the Open Source Program page',
+      route: '/programs/open-source',
     },
   },
   // jsconfig's baseUrl resolves imports such as `constants/agent-prompts.mjs`.
