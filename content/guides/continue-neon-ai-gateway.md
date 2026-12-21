@@ -4,7 +4,7 @@ subtitle: Connect the Continue CLI to Neon AI Gateway's Anthropic Messages, Open
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-20T04:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [Continue](https://continue.dev) is an open-source coding agent, and the Continue CLI (`cn`) runs it in your terminal. `cn` reads its models from `~/.continue/config.yaml`, where each model has its own provider and base URL.
@@ -338,6 +338,6 @@ Claude through the Anthropic Messages endpoint, GPT-5.x through the OpenAI Respo
 ## Next steps
 
 - To learn about request options and errors for each endpoint, see the [Anthropic Messages](/docs/ai-gateway/anthropic-messages), [OpenAI Responses](/docs/ai-gateway/openai-responses), and [Chat Completions](/docs/ai-gateway/chat-completions) references.
-- To use other coding agents with the gateway, see [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway), [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway), [Use Cline with Neon AI Gateway](/guides/cline-neon-ai-gateway), and [Use OpenCode V2 and V1 with Neon AI Gateway](/guides/opencode-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

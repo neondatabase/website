@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -16,6 +16,8 @@ neon skills -s neon -s neon-ai-gateway
 ```
 
 Without the Neon CLI, run `npx skills add neondatabase/agent-skills -s neon -s neon-ai-gateway` instead.
+
+To run a coding agent such as Claude Code, Codex CLI, or OpenCode on the gateway's models, set it up with the [coding agent guides](/docs/ai-gateway/coding-agents) instead of this quickstart.
 
 <Steps>
 
@@ -242,5 +244,6 @@ Pass every model through the provider, as in `model: neon('gpt-5-4-mini')`. The 
 - [Models](/docs/ai-gateway/models): full model catalog and which endpoint to use per provider
 - [Chat completions](/docs/ai-gateway/chat-completions): detailed reference for the unified endpoint
 - [Authentication](/docs/ai-gateway/authentication): credential scopes, branch binding, and rotation
+- [Coding agents](/docs/ai-gateway/coding-agents): run Claude Code, Codex CLI, and other coding agents on the gateway
 
 <NeedHelp/>

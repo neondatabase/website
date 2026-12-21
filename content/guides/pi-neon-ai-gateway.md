@@ -4,7 +4,7 @@ subtitle: Add Neon AI Gateway to Pi as a custom provider and run Claude, GPT, Ge
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-20T18:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 [Pi](https://pi.dev) is an open-source coding agent that runs in your terminal. Its source and docs are in the [Pi repository](https://github.com/earendil-works/pi).
@@ -540,6 +540,6 @@ No. Pi calculates the footer cost from the per-token prices that the script copi
 - To learn about Pi's providers, models, and settings, see the [Pi docs](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/docs).
 - To learn about request options, streaming, and error codes, see the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) reference.
 - To learn about prompt caching and extended thinking for Claude, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
-- To use other coding agents with the gateway, see the guides for [Claude Code](/guides/claude-code-neon-ai-gateway), [Codex CLI](/guides/codex-neon-ai-gateway), [Cline](/guides/cline-neon-ai-gateway), [OpenCode](/guides/opencode-neon-ai-gateway), [Aider](/guides/aider-neon-ai-gateway), [Continue CLI](/guides/continue-neon-ai-gateway), [Command Code](/guides/command-code-neon-ai-gateway), [Kimi Code CLI](/guides/kimi-code-neon-ai-gateway), [Deep Agents Code](/guides/deep-agents-cli-neon-ai-gateway), [GitHub Copilot CLI](/guides/github-copilot-cli-neon-ai-gateway), and [Kilo Code](/guides/kilo-code-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

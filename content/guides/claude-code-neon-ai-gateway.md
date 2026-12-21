@@ -4,7 +4,7 @@ subtitle: Connect Claude Code to Neon AI Gateway's Anthropic Messages endpoint a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-21T08:08:45.649Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
@@ -371,5 +371,6 @@ Claude Code sends your prompts and the contents of any files it reads as part of
 - To learn about headers, prompt caching, and extended thinking, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
 - To give Claude Code access to your Neon projects, set up the [Neon MCP Server](/guides/claude-code-mcp-neon).
 - To run several Claude Code subagents at once, each on its own Neon branch, see [Claude Code subagents in parallel](/guides/isolated-subagents-neon-branching).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

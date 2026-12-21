@@ -2591,7 +2591,11 @@ function buildNavigationFooter(slug, navMap) {
   const lines = ['\n---\n', `## Related docs (${entry.sectionName})\n`];
 
   for (const sibling of entry.siblings) {
-    const url = `${BASE_URL}/${entry.urlPrefix}/${sibling.slug}`;
+    // Nav entries can link outside the section's prefix with an absolute URL
+    // (https://neon.com/guides/...) or a root-relative path (/guides/...).
+    let url = `${BASE_URL}/${entry.urlPrefix}/${sibling.slug}`;
+    if (/^https?:\/\//.test(sibling.slug)) url = sibling.slug;
+    else if (sibling.slug.startsWith('/')) url = `${BASE_URL}${sibling.slug}`;
     lines.push(`- [${sibling.title}](${url})`);
   }
 
