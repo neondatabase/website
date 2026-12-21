@@ -57,7 +57,7 @@ You've written a Python script using pandas and SciPy to flag products whose sal
 
 Put that same analysis behind a FastAPI endpoint and deploy it alongside your TypeScript API. You choose a runtime per function, and both functions get the same branch's `DATABASE_URL` automatically.
 
-_[Functions branch with your database](https://neon.com/docs/compute/functions/overview). Create a preview branch to try a different anomaly detection algorithm and see which products it flags against a copy of your production data._
+**[ADD DIAGRAM python and typescript on a preview branch]**
 
 Say your script flags a spike in rain jacket sales every fall. On the preview branch, you can try an algorithm that accounts for seasonality. Run it against the same orders and compare which products each version flags. Your production API keeps using the original algorithm.
 
@@ -123,6 +123,8 @@ With the help of a coding agent, we built [Weather Almanac](https://br-gentle-ar
 
 Pick a city and a week. The app compares the weather that week with the same dates over the previous ten years. It calculates how unusual the temperature and rainfall were, draws the charts, and gives you an AI-generated briefing explaining the results.
 
+**[ADD CLIP demo app]**
+
 The entire Django app runs in a single Python function on Neon, including the statistical analysis, chart generation, and AI briefing.
 
 ### How it works
@@ -135,6 +137,8 @@ Weather Almanac uses four parts of the Neon backend:
 - [AI Gateway](https://neon.com/ai-gateway) provides access to the models that generate weather briefings.
 
 We [configured the Django app](https://github.com/samwillis/weather-almanac/blob/main/neon.ts), a private `weather-reports` bucket, and AI Gateway in the same `neon.ts` file. The function loads Django's existing ASGI entrypoint, `weather.asgi:application`.
+
+**[ADD DIAGRAM architecture]**
 
 When you request a report, Django first checks [Lakebase Postgres](https://neon.com/lakebase) for a cached copy. If two people request the same new report at once, a Postgres advisory lock keeps the app from doing the work twice.
 
