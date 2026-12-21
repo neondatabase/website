@@ -89,7 +89,7 @@ describe('MDX to Markdown Conversion', () => {
     });
 
     it('should unwrap QuoteBlocksWrapper and preserve all quotes', async () => {
-      const inputPath = 'content/pages/use-cases/dev-test.md';
+      const inputPath = 'content/pages/use-cases/unused/dev-test.md';
       const pageUrl = 'https://neon.com/use-cases/dev-test';
       const projectRoot = process.cwd();
 
@@ -136,8 +136,8 @@ describe('MDX to Markdown Conversion', () => {
 
       // Per-provider tables render under each tab
       expect(result).toContain('#### OpenAI');
-      expect(result).toContain('`gpt-5`');
-      expect(result).toContain('[GPT-5](https://neon.com/docs/ai-gateway/models/gpt-5.md)');
+      expect(result).toContain('`gpt-5-5`');
+      expect(result).toContain('[GPT-5.5](https://neon.com/docs/ai-gateway/models/gpt-5-5.md)');
 
       // Examples differ by model, so the index links to generated detail pages
       // instead of advertising a generic snippet that may not work.
@@ -194,6 +194,25 @@ Be careful with this setting.
       expect(result).not.toContain('<StatBlock');
     });
 
+    it('should list each sponsored project as a link', async () => {
+      const result = await processInlineMdx(`
+<SponsoredProjects />
+`);
+      expect(result).toContain(
+        'Proudly sponsoring: [Alchemy](https://github.com/alchemy-run/alchemy), [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), [Fallow](https://github.com/fallow-rs/fallow), [Fumadocs](https://github.com/fuma-nama/fumadocs), [Hey API](https://github.com/hey-api/hey-api), [Hono](https://github.com/honojs/hono), [MSW](https://github.com/mswjs/msw), [node-postgres](https://github.com/brianc/node-postgres), [Nodemailer](https://github.com/nodemailer/nodemailer), [Psycopg](https://github.com/psycopg/psycopg), [Rust](https://github.com/rust-lang), [TanStack](https://github.com/TanStack), [Tokio](https://github.com/tokio-rs/tokio), [Valibot](https://github.com/open-circle/valibot), [Zustand](https://github.com/pmndrs/zustand).'
+      );
+      expect(result).not.toContain('<SponsoredProjects');
+    });
+
+    it('renders ImageWithCommand as an image, description, and shell command', async () => {
+      const result = await processInlineMdx(`
+<ImageWithCommand src="/setup.jpg" alt="Editor" width={800} height={600} loading="eager" description="Set up your agent." command="npx neon@latest init" />
+`);
+      expect(result).toContain('![Editor](https://neon.com/setup.jpg)');
+      expect(result).toContain('Set up your agent.\n\n```bash\nnpx neon@latest init\n```');
+      expect(result).not.toMatch(/ImageWithCommand|width:|loading:/);
+    });
+
     it('should drop image render flags from the markdown mirror', async () => {
       const result = await processInlineMdx(`
 ![A restored branch](/use-cases/large-databases/restore-branch-diagram.svg 'square priority')
@@ -218,6 +237,16 @@ Be careful with this setting.
       expect(result).toContain(
         '- [Next.js Guide](https://neon.com/docs/guides/nextjs): Connect Next.js to Neon'
       );
+    });
+
+    it('should convert DetailIconCards without href to bold titles', async () => {
+      const result = await processInlineMdx(`
+<DetailIconCards>
+<a description="One-time or monthly" icon="github">GitHub Sponsors payment</a>
+</DetailIconCards>
+`);
+      expect(result).toContain('- **GitHub Sponsors payment**: One-time or monthly');
+      expect(result).not.toContain('undefined');
     });
 
     it('should remove CopyPrompt and NeedHelp', async () => {
@@ -521,7 +550,7 @@ ${mdxContent}`;
     });
 
     it('should handle QuoteBlock with object author and link in real file', async () => {
-      const inputPath = 'content/pages/use-cases/dev-test.md';
+      const inputPath = 'content/pages/use-cases/unused/dev-test.md';
       const pageUrl = 'https://neon.com/use-cases/dev-test';
       const { content: result } = await processFile(inputPath, pageUrl, process.cwd());
 
@@ -849,6 +878,24 @@ Built for apps${NBSP}and${NBSP}agents.
         '- [3 - Branching](https://neon.com/docs/get-started/workflow-primer)'
       );
       expect(footer).toContain('---');
+    });
+
+    it('should keep absolute and root-relative sibling URLs as they are', () => {
+      const navMap = new Map();
+      navMap.set('ai-gateway/coding-agents', {
+        sectionName: 'Coding agents',
+        urlPrefix: 'docs',
+        siblings: [
+          { title: 'Aider', slug: 'https://neon.com/guides/aider-neon-ai-gateway' },
+          { title: 'Pi', slug: '/guides/pi-neon-ai-gateway' },
+        ],
+      });
+
+      const footer = buildNavigationFooter('ai-gateway/coding-agents', navMap);
+
+      expect(footer).toContain('- [Aider](https://neon.com/guides/aider-neon-ai-gateway)');
+      expect(footer).toContain('- [Pi](https://neon.com/guides/pi-neon-ai-gateway)');
+      expect(footer).not.toContain('/docs/https://');
     });
 
     it('should omit current page from footer', () => {

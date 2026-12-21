@@ -250,17 +250,6 @@
       "imageGeneration": false
     },
     {
-      "id": "gpt-5",
-      "owner": "openai",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "openai-responses",
-      "responses": true,
-      "webSearch": true,
-      "imageGeneration": true
-    },
-    {
       "id": "gpt-5-1",
       "owner": "openai",
       "entitled": true,
@@ -372,28 +361,6 @@
     },
     {
       "id": "gpt-5-6-terra",
-      "owner": "openai",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "openai-responses",
-      "responses": true,
-      "webSearch": true,
-      "imageGeneration": true
-    },
-    {
-      "id": "gpt-5-mini",
-      "owner": "openai",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "openai-responses",
-      "responses": true,
-      "webSearch": true,
-      "imageGeneration": true
-    },
-    {
-      "id": "gpt-5-nano",
       "owner": "openai",
       "entitled": true,
       "chat": "conforms",

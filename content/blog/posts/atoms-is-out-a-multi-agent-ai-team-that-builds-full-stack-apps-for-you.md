@@ -83,7 +83,7 @@ To make this possible at scale, Atoms needed infrastructure that could provision
 
 ### Dedicated backend per app
 
-Every new app created with Atoms receives its own [dedicated Neon instance](https://neon.com/use-cases/database-per-tenant). This architecture relies on Neon’s API-driven [instant provisioning:](https://neon.new/) databases are ready in seconds without any manual setup or credentials. For Atoms’ users, the backend simply exists when the front end is ready, making full-stack generation feel effortless.
+Every new app created with Atoms receives its own [dedicated Neon instance](https://neon.com/platforms). This architecture relies on Neon’s API-driven [instant provisioning:](https://neon.new/) databases are ready in seconds without any manual setup or credentials. For Atoms’ users, the backend simply exists when the front end is ready, making full-stack generation feel effortless.
 
 ### Full-stack automation support
 

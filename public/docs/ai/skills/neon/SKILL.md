@@ -21,7 +21,7 @@ metadata:
 
 # Neon
 
-Neon is a complete set of cloud backend primitives around Lakebase Postgres, from Databricks — Lakebase Postgres, Auth (managed Better Auth), long-running Functions, Object Storage, an AI Gateway, and Realtime live queries, all instant, branchable, and serverless.
+Neon is a complete set of cloud backend primitives around Lakebase Postgres, from Databricks — Lakebase Postgres, Auth (managed Better Auth), Functions, Object Storage, an AI Gateway, and Realtime live queries, all instant, branchable, and serverless.
 
 **Lakebase Postgres** is the database itself. It is one product, reached two ways: through Neon, with a free plan and the full set of backend primitives above, or through Databricks, alongside the rest of the Databricks suite. Same infrastructure, same features, same engineering team. Call the database Lakebase Postgres, and use "Neon" for the brand and for this access path — not as a name for the database.
 
@@ -36,7 +36,7 @@ Neon bundles several backend primitives for building apps and agents that all br
 - **Lakebase Postgres** — Postgres that scales and branches with your app, built on the lakebase architecture: OLTP directly on cloud object storage, with storage decoupled from compute.
 - **Auth** — Managed Better Auth with users and sessions stored in Postgres.
 - **Object Storage** — S3-compatible object storage that branches with your projects.
-- **Functions** — Neon's compute offering: long-running serverless functions that run close to your database, for WebSocket servers, long agent HTTP streams, APIs, and server-sent event servers. A Function Trigger POSTs to a function on a cron.
+- **Functions** — Run Node.js APIs, webhooks, streaming agents, and WebSocket servers on your branch. Function Triggers invoke a handler on a schedule or when an object is created.
 - **AI Gateway** — One API for frontier and open-source models, supporting the chat completions API and the responses API, powered by Databricks Unity AI Gateway.
 - **Realtime** (beta) — Makes any SQL query live. Subscribe in realtime to Lakebase Postgres and build reactive apps and agents with type-safe live queries and optimistic mutations.
 - **Data API** — Optional PostgREST-compatible HTTP interface. Use it only when the app already uses PostgREST or a Supabase database client, or is migrating that client. New apps query Postgres from Functions or existing handlers. There is no `neon-data-api` skill; configuration is `dataApi` in `neon.ts` (see [Type-safe config](references/neon-ts.md#type-safe-config-invalid-setups-dont-compile) when you have chosen it).
@@ -47,15 +47,15 @@ Object Storage, Functions, AI Gateway, and Realtime are currently available on p
 
 ## Architecture: How to Use Neon
 
-**Recommended: full-stack app with Neon as the backend.** Default to Next.js on Vercel (or Netlify, Cloudflare, or other app platforms). Prefer Next.js + Vercel first; TanStack Start, Nuxt, and SvelteKit are full-stack alternatives. The app owns its UI and server. Query Lakebase Postgres from route handlers, server functions, or Neon Functions.
+**New backend on Neon.** For a JavaScript or TypeScript API, start with [Neon Functions](https://neon.com/docs/compute/functions/overview.md). A single Hono app can serve CRUD routes for a browser, mobile app, and other clients. Query Lakebase Postgres in the handler and keep third-party API keys there.
 
-Add [Neon Functions](https://neon.com/docs/compute/functions/overview.md) as a backend layer between the web app and Lakebase Postgres, Object Storage, Auth, and AI Gateway. A Hono API on Functions can expose endpoints with an OpenAPI specification for the web app and other clients (mobile, desktop). You can also add a Function for one job next to the data: Object Storage uploads, AI agents, Discord bots, WebSocket or SSE servers.
+**Full-stack app.** Keep the app's framework and hosting. Reuse its server routes for database access. Add a Function for a shared API or a separate job such as processing uploads. For a new full-stack web app with no framework or host chosen, prefer Next.js on Vercel.
 
 Functions support long-running requests that complement the web app. A Function must start returning a response within 15 minutes. WebSocket connections and HTTP streams stay open while data flows; send at least one byte every 15 minutes to keep a quiet stream alive. See [runtime limits](https://neon.com/docs/compute/functions/reference/runtime-limits.md).
 
 For long agent or image streams, mint a JWT on the app server and have the client call the Function directly. See the `neon-functions` skill for authentication and runtime limits.
 
-**Second best: client-only app with a Functions backend.** Host the SPA on Vercel (or Netlify, Cloudflare, or other app platforms) and call Functions from the browser. For an app using PostgREST or a `supabase-js` database client, prefer migrating database calls to REST endpoints in a Hono Function that queries Lakebase Postgres. Enforce authorization in the Function instead of relying on browser-facing RLS.
+**Client-only app.** Call the Function directly from the browser. When replacing PostgREST or `supabase-js` database calls, move them into authenticated API routes and enforce authorization there.
 
 **Small static pages: a `public_read` bucket.** Use a frontend host such as Vercel for any app frontend. For prototypes and small pages that ship with a Neon backend (Swagger UI, sign-in pages, personal software), a `public_read` Object Storage bucket is enough, with a CDN in front. **Before you serve pages from a bucket, read [references/static-pages.md](references/static-pages.md)** for what buckets can't do (no website mode, SPA fallbacks, or custom domains).
 
@@ -75,7 +75,7 @@ Inspect the repo before provisioning.
 
 Do not replace working Better Auth, Clerk, Supabase Auth, S3, or a supplied `DATABASE_URL` with a Neon primitive unless the user asks. Do not rewrite an existing `neon.ts`. If Neon credentials fail for an existing account, stop and ask the user to sign in; do not create a Claimable project as a substitute.
 
-A supplied `DATABASE_URL` with no Neon credentials is schema work: complete it without provisioning. Managed Better Auth cannot be enabled on a project that uses IP Allow or Private Networking. Leave those protections in place.
+A supplied `DATABASE_URL` with no Neon credentials is schema work: complete it without provisioning. Managed Better Auth requests fail on branches IP Allow applies to and when public access is blocked for Private Networking, even though enabling Auth succeeds. Leave those protections in place.
 
 New projects are created in AWS regions. Prefer pooled `DATABASE_URL` for application traffic.
 
@@ -85,9 +85,9 @@ New projects are created in AWS regions. Prefer pooled `DATABASE_URL` for applic
 | Existing Better Auth, Clerk, Supabase Auth, or another working IdP | Keep it. `neon-auth` only if they ask to migrate |
 | User asked to migrate from Supabase Auth | `neon-auth` (Managed Better Auth; keep `SupabaseAuthAdapter()` call shapes) |
 | Files, uploads, blobs (no existing object store) | Object Storage |
-| HTTP APIs, cron, custom WebSocket or SSE push, long-running agents | Functions querying Postgres |
+| New Node.js backend, webhooks, cron, upload processing, custom WebSocket or SSE push, long-running agents | `neon-functions` |
 | MCP server | `neon-functions`, unless the user asks to deploy it elsewhere |
-| Live queries for realtime, reactive apps and agents; optimistic mutations | `neon-realtime` (`preview.realtime` in `neon.ts`). Not available on Claimable projects until claimed |
+| Live queries for realtime, reactive apps and agents; optimistic mutations | `neon-realtime` (`preview.realtime` in `neon.ts`) |
 | LLM calls | AI Gateway |
 | Caching hot reads, rate limits | Upstash Redis |
 | Background jobs, queues, retries, delayed delivery | Upstash QStash delivering to a Function |
@@ -95,7 +95,7 @@ New projects are created in AWS regions. Prefer pooled `DATABASE_URL` for applic
 | Existing PostgREST / Supabase database client | Data API (`dataApi` in `neon.ts`) |
 | Generic REST endpoints | Function or existing handler, not Data API |
 
-Use `neon-auth` to choose identity and to implement Managed Better Auth; the [Auth guide](references/auth.md) points there. Keep existing Better Auth, Clerk, and Supabase Auth unless the user asked to migrate login. Auth cannot be enabled on a project with IP Allow or Private Networking.
+Use `neon-auth` to choose identity and to implement Managed Better Auth; the [Auth guide](references/auth.md) points there. Keep existing Better Auth, Clerk, and Supabase Auth unless the user asked to migrate login. Auth requests fail on branches IP Allow applies to and when public access is blocked for Private Networking.
 
 Neon has no built-in key-value store or message queue. For a cache, rate limiting, or background jobs, pair it with Upstash Redis and QStash, and keep any Redis or queue the app already uses.
 
@@ -131,7 +131,7 @@ The skills below live in the [`neondatabase/agent-skills`](https://github.com/ne
 | `neon-postgres`                  | Working with databases, including connections, schemas, queries, search, branching workflows, egress optimization, Free plan limits, autoscaling, performance, and scaling decisions. |
 | `neon-auth`                      | Identity routing and Managed Better Auth setup (login, users, sessions, trusted domains).                                                                                            |
 | `neon-object-storage`            | Storing and serving files (uploads, images, blobs), including branching them with the database.                                                                                      |
-| `neon-functions`                 | Deploying long-running or streaming serverless functions — APIs, agents, MCP servers, SSE/WebSocket servers, and Function Triggers (cron and object-storage).                        |
+| `neon-functions`                 | Building HTTP backends, APIs, webhooks, agents, MCP servers, SSE/WebSocket servers, and Function Triggers (cron and object storage). |
 | `neon-ai-gateway`                | Calling an LLM or routing across model providers with one credential, including discovering the branch's servable models at runtime via the OpenAI-compatible `/v1/models` endpoint. |
 | `neon-realtime`                  | Realtime makes any SQL query live, for realtime, reactive apps and agents: enabling Realtime, sealing queries, React and TanStack DB bindings, SSR, and optimistic mutations.      |
 
@@ -141,11 +141,13 @@ For guidance on agent platforms that provision and operate Lakebase Postgres on 
 
 ### Installing and Updating Skills
 
-Install a missing skill with `neon skills -s <skill-name>`. For every new session, run `neon skills status` and update outdated skills with `neon skills update -y`. **Before you install or update skills, read [Installing the Right Skill](references/getting-started.md#installing-the-right-skill).**
+Install a missing skill with `neon skills -s <skill-name>`. For every new session, run `neon skills status` and update outdated skills with `neon skills update -y`. Skip this for skills that came from a plugin. If the plugin is outdated, suggest that the user update it. **Before you install or update skills, read [Installing the Right Skill](references/getting-started.md#installing-the-right-skill).**
 
 ## Getting Started with Neon
 
 **Prefer the CLI over the MCP server** unless the user instructs otherwise, the CLI is unavailable or blocked in your environment, or it is not authenticated, since it provides more capabilities, including deploying Neon Functions.
+
+Before installing the Neon CLI globally, modifying agent MCP/skills configs, or deleting a project, show the user the exact command (and target project ID) and wait for explicit confirmation. Do not pass `-y` or `--yes` until they confirm, unless the user already told you to run without asking, such as an unattended or CI run.
 
 ### Check the CLI, then credentials
 
@@ -181,7 +183,7 @@ If the Getting Started account check found credentials, use them. If those crede
 
 If the check found no credentials and nobody can finish a browser sign-in (an unattended run, or a command waits on `Awaiting authentication in web browser`), stop waiting and create the database with `npx neon@latest claim create`. It needs no Neon account, and the user claims the project later from the claim link; the next paragraph and its reference cover the flow. Use a Neon API key instead only when the user says they already have one; they set it as `NEON_API_KEY` in the session environment rather than pasting it into chat.
 
-If there is no Neon account yet, **read and follow [references/claimable-neon.md](https://neon.com/docs/ai/skills/neon/references/claimable-neon.md)** before creating anything. It has the create flow, the REST fallback when `neon claim` is missing, expiry times, which services need a claim first (`requires_claim`), and how to add Auth or the Data API. Do not run `neon init --agent` or `neon auth` on this path; those need a human Neon account. Report `project_expires_at` and any denied capabilities instead of retrying.
+If there is no Neon account yet, **read and follow [references/claimable-neon.md](references/claimable-neon.md)** before creating anything. It has the create flow, the REST fallback when `neon claim` is missing, expiry times, which services need a claim first (`requires_claim`), and how to add Auth or the Data API. Do not run `neon init --agent` or `neon auth` on this path; those need a human Neon account. Report `project_expires_at` and any denied capabilities instead of retrying.
 
 Requests for neon.new, Claimable Postgres, claimable.neon.tech, instant Postgres, or a no-signup database are the same path.
 
@@ -201,11 +203,11 @@ Pass `--env <file>` every time Function env reads `process.env`. `<file>` is the
 
 ### Function Triggers
 
-A Function Trigger POSTs to a Neon Function on a cron (`type: "schedule"`) or when an object is created in a bucket (`type: "storage_object_created"`). Same regions as Functions. Prefer a `triggers` map in `neon.ts` (the record key is the trigger name) and `neon deploy`. CLI, MCP, REST, inherited-trigger behavior, and parsers: [references/function-triggers.md](https://neon.com/docs/ai/skills/neon/references/function-triggers.md). Handler payload and Hono example: the `neon-functions` skill, `references/function-triggers.md`.
+A Function Trigger POSTs to a Neon Function on a cron (`type: "schedule"`) or when an object is created in a bucket (`type: "storage_object_created"`). Same regions as Functions. Prefer a `triggers` map in `neon.ts` (the record key is the trigger name) and `neon deploy`. CLI, MCP, REST, inherited-trigger behavior, and parsers: [references/function-triggers.md](references/function-triggers.md). Handler payload and Hono example: the `neon-functions` skill, `references/function-triggers.md`.
 
 ### Type-safe env vars with parseEnv
 
-`@neon/env`'s `parseEnv` returns a typed env object from your `neon.ts` config. Require a subset of keys when an app does not need every implied variable: [references/parse-env.md](https://neon.com/docs/ai/skills/neon/references/parse-env.md).
+`@neon/env`'s `parseEnv` returns a typed env object from your `neon.ts` config. Require a subset of keys when an app does not need every implied variable: [references/parse-env.md](references/parse-env.md).
 
 ## Branch-First Dev Flow
 
@@ -230,18 +232,18 @@ Checking out an _existing_ branch never reconciles it with `neon.ts`. Apply chan
 
 ## Observability
 
-Neon exposes branch-scoped logs for Functions and Object Storage today (`aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`). Query the branch that hosts the deployed function or bucket, not the checkout used for development.
+Query logs on the branch that hosts the deployed function, bucket, or compute, not the checkout used for development. Postgres and PgBouncer logs need Postgres telemetry, covered in the `neon-postgres` skill.
 
 ```bash
 neon logs query --since 1h
 neon logs query --branch production --source function --minimum-severity error --since 6h
 ```
 
-CLI flags, LogQL, MCP fallback, Loki HTTP, Grafana URLs, and `@neon/sdk` pagination: [references/logs-loki.md](https://neon.com/docs/ai/skills/neon/references/logs-loki.md).
+CLI flags, LogQL, MCP fallback, Loki HTTP, Grafana URLs, and `@neon/sdk` pagination: [references/logs-loki.md](references/logs-loki.md).
 
 ## Manage Neon Resources
 
-Use [`@neon/sdk`](https://neon.com/docs/ai/skills/neon/references/sdk.md) to manage projects, branches, and snapshots from TypeScript. New code should prefer it over `@neondatabase/api-client`.
+Use [`@neon/sdk`](references/sdk.md) to manage projects, branches, and snapshots from TypeScript. New code should prefer it over `@neondatabase/api-client`.
 
 ### Neon for (Agentic) Platforms
 

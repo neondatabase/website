@@ -143,7 +143,7 @@ const { data } = await raw.getProjectBranchSchema({
 
 ## Why we built a new client
 
-An expansive open APIs matters more than ever. We aim to expose every platform capability through our open API and follow the OpenAPI spec. If you can do it in the Neon console, you should be able to do it through the API too. I made that case recently when I [slop forked the Neon console](https://neon.com/blog/slop-fork-neon) and rebuilt most of the dashboard on top of the public API alone. In fact, I've already moved that [Neon Slop Fork](https://github.com/andrelandgraf/neon-slop-fork) over to `@neon/sdk` under the hood.
+An expansive open APIs matters more than ever. We aim to expose every platform capability through our open API and follow the OpenAPI spec. If you can do it in the Neon console, you should be able to do it through the API too. I made that case recently when I [slop forked the Neon console](https://neon.com/blog/slop-fork-neon) and rebuilt most of the dashboard on top of the public API alone. In fact, I've already moved that [Neon Slop Fork](https://github.com/neon-solutions/neon-slop-fork) over to `@neon/sdk` under the hood.
 
 We'd shipped a TypeScript client before this one: `@neondatabase/api-client`, generated with [openapi-typescript](https://openapi-ts.dev/). It did the job, but it was auto-generated and published straight from our private cloud platform repo, so there was no open source repo where we could add to it directly. That's why it stayed a thin generated wrapper and started to show its age (axios-based, no errors as values, etc.)
 

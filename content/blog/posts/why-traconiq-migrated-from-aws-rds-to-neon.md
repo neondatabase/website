@@ -75,7 +75,7 @@ It [separates storage and compute](https://neon.com/docs/introduction/serverless
 
 This design lets you:
 
-- [Replace heavyweight environments with lightweight branches](https://neon.com/use-cases/dev-test)
+- [Replace heavyweight environments with lightweight branches](https://neon.com/use-cases/branching-workflows)
 - [Autoscale compute instead of provisioning for peak usage](https://neon.com/use-cases/bursty-workloads)
 - Pay for actual usage, not for pre-allocated capacity
 - [Restore instantly from any point](https://neon.com/docs/postgres/backup-restore/branch-restore#how-instant-restore-works) using branches as the underlying primitive

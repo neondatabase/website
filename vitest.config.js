@@ -11,7 +11,13 @@ export default defineConfig({
   },
   test: {
     environment: 'happy-dom',
-    exclude: [...configDefaults.exclude, 'tests/critical-flows/**', '**/.claude/**'],
+    // Vendored skill copies run their tests upstream.
+    exclude: [
+      ...configDefaults.exclude,
+      'tests/critical-flows/**',
+      '**/.claude/**',
+      'public/docs/ai/skills/**',
+    ],
     globals: true,
     setupFiles: ['./vitest.setup.js'],
   },

@@ -203,7 +203,7 @@ After applying fixes:
 
 ## Neon Infrastructure as Code (`neon.ts`)
 
-The fixes above cut **egress** (data transferred out of Postgres). The other big non-prod cost lever is **compute**, and you can codify it durably in `neon.ts` — Neon's infrastructure-as-code file (see the `neon` skill for the full reference) — so dev, preview, and CI branches stay cheap by default instead of relying on per-branch flags:
+To limit compute costs separately from egress, set a compute range and idle timeout in `neon.ts` for new throwaway branches:
 
 ```bash
 npm i @neon/config
@@ -215,12 +215,12 @@ import { defineConfig } from "@neon/config/v1";
 
 export default defineConfig({
   branch: (branch) => {
-    if (branch.exists || branch.isDefault) return {}; // don't touch prod
+    if (branch.exists || !/^(dev-|preview\/|ci-)/.test(branch.name)) return {};
     return {
       ttl: "7d", // ephemeral branches auto-expire instead of accruing storage
       postgres: {
         computeSettings: {
-          autoscalingLimitMinCu: 0.25, // scale to zero when idle
+          autoscalingLimitMinCu: 0.25,
           autoscalingLimitMaxCu: 1, // cap autoscaling on throwaway branches
           suspendTimeout: "5m",
         },
@@ -230,11 +230,7 @@ export default defineConfig({
 });
 ```
 
-```bash
-neon config apply   # apply to the current branch (neon deploy is an alias)
-```
-
-This is complementary, not a substitute: query-pattern fixes are what actually reduce egress charges, while these settings keep non-production compute and storage from quietly inflating the same bill. Because `neon checkout` applies the policy when it creates a branch, new dev/preview branches inherit the cheap profile automatically.
+`neon checkout` applies this policy only when creating a matching branch. Choose prefixes reserved for branches that can expire.
 
 ## Further Reading
 

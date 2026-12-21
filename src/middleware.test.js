@@ -727,6 +727,8 @@ describe('Middleware - AI Agent Integration Tests', () => {
       '/.well-known/oauth-protected-resource',
       '/.well-known/oauth-protected-resource/docs/mcp',
       '/.well-known/oauth-authorization-server',
+      '/.well-known/oauth-authorization-server/docs/mcp',
+      '/.well-known/oauth-authorization-server/claimable/extra',
       '/.well-known/openid-configuration',
       '/docs/mcp/.well-known/oauth-protected-resource',
       '/docs/mcp/.well-known/openid-configuration',
@@ -738,6 +740,18 @@ describe('Middleware - AI Agent Integration Tests', () => {
       expect(response.status).toBe(404);
       expect(response.headers.get('content-type')).toContain('application/json');
       expect(await response.json()).toEqual(expect.objectContaining({ error: 'not_found' }));
+    });
+
+    it.each([
+      '/.well-known/oauth-authorization-server/claimable',
+      '/.well-known/oauth-authorization-server/claimable/',
+    ])('lets %s pass through to its route handler', async (path) => {
+      const response = await middleware(
+        createMockRequest(path, 'codex-mcp-client/0.174.0', 'application/json')
+      );
+
+      expect(response.type).toBe('next');
+      expect(response.status).not.toBe(404);
     });
 
     it('leaves other .well-known files alone', async () => {
@@ -1264,6 +1278,7 @@ describe('Middleware - AI Agent Integration Tests', () => {
     it.each([
       ['/.well-known/mcp', 'curl/8.7.1', 'unknown'],
       ['/.well-known/mcp/server-card.json', 'Claude-User/1.0', 'ai-assistant'],
+      ['/.well-known/oauth-authorization-server/claimable', 'codex-mcp-client/0.174.0', 'unknown'],
       ['/models.json', 'python-requests/2.32.3', 'unknown'],
       ['/llms.txt', 'Mozilla/5.0 (compatible; Googlebot/2.1)', 'search-crawler'],
     ])('counts %s fetched by %s once as llm_reader=%s', async (pathname, userAgent, reader) => {

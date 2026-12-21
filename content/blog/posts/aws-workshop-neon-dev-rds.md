@@ -53,7 +53,7 @@ _Tip: Make sure to login to your AWS account to be able to see the content!_
 <p><strong>“Neon’s branching paradigm has been great for us. It lets us create isolated environments without having to move huge amounts of data around. This has lightened the load on our ops team, now it’s effortless to spin up entire environments.”</strong> <em>(Jonathan Reyes, Principal Engineer at <a href="https://www.dispatchit.com">Dispatch</a>)</em></p>
 </blockquote>
 
-Teams love using [Neon](https://neon.com/use-cases/dev-test) as a development environment because it reduces operational overhead, boosting productivity. Since it’s 100% Postgres, it integrates perfectly with AWS RDS, giving teams a superior development experience for their development and testing pipelines without forcing them into hairy production migrations. On top of it, using Neon can also help you reduce your monthly bill.
+Teams love using [Neon](https://neon.com/use-cases/branching-workflows) as a development environment because it reduces operational overhead, boosting productivity. Since it’s 100% Postgres, it integrates perfectly with AWS RDS, giving teams a superior development experience for their development and testing pipelines without forcing them into hairy production migrations. On top of it, using Neon can also help you reduce your monthly bill.
 
 If you’re an AWS RDS user but have never heard of Neon, here’s how it can help you:
 

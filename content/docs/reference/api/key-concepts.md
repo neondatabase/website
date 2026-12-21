@@ -5,7 +5,9 @@ summary: >-
   Understand asynchronous operations, rate limits, pagination, and important
   constraints before building automation with the Neon API.
 enableTableOfContents: true
-updatedOn: '2026-09-04T22:12:54.000Z'
+updatedOn: '2026-12-19T12:53:16.885Z'
+redirectFrom:
+  - /docs/reference/api-rate-limiting
 ---
 
 Review these API behavior notes before you build scripts, CI/CD workflows, or control-plane integrations on top of Neon.

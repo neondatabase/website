@@ -186,7 +186,7 @@ After branch creation, ask whether the user wants to update local environment cr
 
 ## Neon Infrastructure as Code (`neon.ts`)
 
-Beyond creating branches imperatively (CLI / MCP / API above), you can **program what configuration new branches receive** declaratively in `neon.ts` — Neon's infrastructure-as-code file (see the `neon` skill for the full reference). The `branch` property is a function of the branch being evaluated that returns its settings, so every branch born from your project gets a consistent lifecycle and compute profile without per-branch flags.
+Use `neon.ts` to set expiry and compute limits when `neon checkout` creates a branch. Match ephemeral branches by name. `branch.isDefault` is unset during creation.
 
 ```bash
 npm i @neon/config
@@ -198,15 +198,14 @@ import { defineConfig } from "@neon/config/v1";
 
 export default defineConfig({
   branch: (branch) => {
-    if (branch.exists) return {}; // never reconcile existing branches
-    if (branch.isDefault) return { protected: true };
-    if (branch.name.startsWith("preview/") || branch.name.startsWith("dev")) {
+    if (branch.exists) return {};
+    if (branch.name.startsWith("preview/") || branch.name.startsWith("dev-")) {
       return {
         parent: "main",
         ttl: "7d", // ephemeral: auto-expire 7 days after creation (max 30d)
         postgres: {
           computeSettings: {
-            autoscalingLimitMinCu: 0.25, // scale to zero
+            autoscalingLimitMinCu: 0.25,
             autoscalingLimitMaxCu: 1, // keep throwaway branches cheap
             suspendTimeout: "5m",
           },
@@ -218,9 +217,7 @@ export default defineConfig({
 });
 ```
 
-The closure receives a read-only descriptor of the target branch — `name`, `exists`, `isDefault`, `parentId`, and more — and returns the tuning to apply: `parent`, `ttl` (auto-expiry), `protected`, and `postgres.computeSettings`. This is the declarative complement to the **Ephemeral lifecycle hygiene** and per-PR / per-test patterns above: instead of remembering `--expires-at` on every `neon branches create`, the TTL and compute profile live in version control and apply to every matching branch.
-
-Because `neon checkout` applies this policy when it **creates** a branch, a fresh `preview/*` or `dev-*` branch comes up already expiring and scaled-to-zero. Checking out an _existing_ branch doesn't reconcile it — run `neon deploy` (alias for `neon config apply`) to apply changes to a branch that already exists.
+The `branch.exists` guard skips these settings even on `neon deploy`.
 
 ## Branching in CI/CD
 
