@@ -3,8 +3,9 @@ title: Use Kimi Code CLI with Neon AI Gateway
 subtitle: Connect Kimi Code CLI to Neon AI Gateway's Anthropic Messages, OpenAI Responses, and Chat Completions endpoints and run Kimi K3, Claude, GPT, GLM, Qwen, and Grok models with one Neon credential.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-20T21:00:00.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
 [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code) is a terminal coding agent from Moonshot AI that you start with the `kimi` command. According to its README, it replaces the archived Python Kimi CLI.
@@ -198,7 +199,7 @@ In the config above:
 
 - `type` sets the protocol. `kimi` sends Kimi's Chat Completions requests, `anthropic` sends Anthropic Messages requests, `openai_responses` sends OpenAI Responses requests, and `openai` sends Chat Completions requests for any other model.
 - `api_key_env` names the environment variable that holds the token. Kimi Code reads it from its own process environment, not from your shell profile. Set the variable with the shell function in the next step.
-- `max_context_size` is the context length from the [gateway catalog](/docs/ai-gateway/models). Kimi Code uses it to decide when to compact the conversation.
+- `max_context_size` is the context length from the [model catalog](/docs/ai-gateway/overview#available-models). Kimi Code uses it to decide when to compact the conversation.
 - `capabilities` declares thinking and image input for a model. The GLM model leaves out `image_in`, because GLM-5.3 rejects images.
 - Models under `[models]` appear in `/model` under the `display_name`, and `default_model` must name one of them.
 
@@ -259,16 +260,16 @@ nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  kimi-code                          us
 
 Run `/model` in a session to pick another provider's model. Kimi Code saves your choice and starts with it the next time. The picker warns that switching models invalidates the prompt cache, and it suggests `/new` to avoid the extra token cost. To start on a model, pass its key from `config.toml` with `-m`, as in `kimi -m claude-sonnet-5-5`.
 
-These models work with tool calls through the provider type in the Type column:
+These model families work with tool calls through the gateway with the provider type in the Type column. Copy each model ID from the [model catalog](/docs/ai-gateway/overview#available-models):
 
-| Models                                            | Type               | Notes                                                    |
-| ------------------------------------------------- | ------------------ | -------------------------------------------------------- |
-| Kimi K3                                           | `kimi`             | Thinking is on by default. The `openai` type also works. |
-| Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 | `anthropic`        | Caching works without extra settings.                    |
-| GPT-5.5, GPT-6 Sol, GPT-6.1 Sol, GPT-5.3 Codex    | `openai_responses` | Use this type for GPT-5 and GPT-6 models.                |
-| GLM 5.3, Qwen3.5 122B, Grok 4.7, gpt-oss-120b     | `openai`           | Chat Completions. GLM 5.3 doesn't accept images.         |
+| Models                       | Type               | Notes                                                                              |
+| ---------------------------- | ------------------ | ---------------------------------------------------------------------------------- |
+| Kimi                         | `kimi`             | Thinking is on by default. The `openai` type also works.                           |
+| Claude                       | `anthropic`        | Caching works without extra settings.                                              |
+| GPT                          | `openai_responses` | OpenAI Responses.                                                                  |
+| GLM, Qwen, Grok, and gpt-oss | `openai`           | Chat Completions. Check the catalog's **Inputs** column before you add `image_in`. |
 
-To add a model that isn't in this table, copy its ID from the [gateway catalog](/docs/ai-gateway/models). Add a `[models.<name>]` entry under a provider with the matching type.
+To add another model, add a `[models.<name>]` entry under the provider with the matching type, and set `max_context_size` to the model's context window from the catalog.
 
 Thinking is on by default for new sessions. Turn it off or change its level from the **Thinking** switch in `/model`, or set `[thinking]` in `config.toml`. The `[thinking]` table applies to every model in the file.
 

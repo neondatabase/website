@@ -8,10 +8,10 @@ summary: >-
   AI Gateway balance. Learn which gateway endpoint an agent needs and how to
   connect it.
 enableTableOfContents: true
-updatedOn: '2026-12-21T10:36:10.830Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
-Coding agents usually need a provider API key or a subscription. [Claude Code](/guides/claude-code-neon-ai-gateway) expects an Anthropic API key or a Claude plan, and the [Codex CLI](/guides/codex-neon-ai-gateway) expects an OpenAI API key or a ChatGPT plan. [Neon AI Gateway](/docs/ai-gateway/overview) can be their model provider instead. Each agent sends its model requests to your branch's gateway endpoint with a Neon credential, and the gateway routes them to Claude, GPT, Gemini, and open-weight models like Kimi K3 and GLM-5.3.
+Coding agents usually need a provider API key or a subscription. [Claude Code](/guides/claude-code-neon-ai-gateway) expects an Anthropic API key or a Claude plan, and the [Codex CLI](/guides/codex-neon-ai-gateway) expects an OpenAI API key or a ChatGPT plan. [Neon AI Gateway](/docs/ai-gateway/overview) can be their model provider instead. Each agent sends its model requests to your branch's gateway endpoint with a Neon credential, and the gateway routes them to Claude, GPT, Gemini, and open-weight models like Kimi and GLM.
 
 With the gateway as the model provider:
 
@@ -39,13 +39,23 @@ Each guide creates a credential for the agent, points the agent at your branch's
 
 <a href="/guides/deep-agents-cli-neon-ai-gateway" description="LangChain's terminal coding agent, built on the Deep Agents SDK and started with dcode." icon="langchain">Deep Agents Code</a>
 
+<a href="/guides/deepseek-harness-neon-ai-gateway" description="DeepSeek's open-source agent harness, with a Web UI and a headless mode started with dsh." icon="deepseek">DeepSeek Harness</a>
+
+<a href="/guides/forgecode-neon-ai-gateway" description="Open-source terminal coding agent, started with forge." icon="forgecode">ForgeCode</a>
+
 <a href="/guides/github-copilot-cli-neon-ai-gateway" description="GitHub's terminal coding agent in bring your own key mode, without a GitHub sign-in." icon="copilot">GitHub Copilot CLI</a>
+
+<a href="/guides/junie-neon-ai-gateway" description="JetBrains' terminal coding agent, with the gateway in custom model profiles." icon="junie">Junie CLI</a>
 
 <a href="/guides/kilo-code-neon-ai-gateway" description="Open-source coding agent for the terminal and VS Code, with a built-in neon provider." icon="kilo-code">Kilo Code</a>
 
 <a href="/guides/kimi-code-neon-ai-gateway" description="Moonshot AI's terminal coding agent, started with kimi." icon="kimi">Kimi Code CLI</a>
 
+<a href="/guides/mistral-vibe-neon-ai-gateway" description="Mistral AI's open-source terminal coding agent, started with vibe." icon="mistral">Mistral Vibe</a>
+
 <a href="/guides/opencode-neon-ai-gateway" description="Open-source terminal coding agent with a built-in neon provider, for V2 and V1." icon="opencode">OpenCode</a>
+
+<a href="/guides/openhands-neon-ai-gateway" description="Open-source coding agent with a local GUI, a CLI, and a headless mode." icon="openhands">OpenHands</a>
 
 <a href="/guides/pi-neon-ai-gateway" description="Open-source terminal coding agent, with the gateway added as a custom provider." icon="pi">Pi</a>
 
