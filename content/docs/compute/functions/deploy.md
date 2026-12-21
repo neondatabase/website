@@ -37,7 +37,7 @@ Note that `--env` here takes a path to a `.env` file. The `--env` flag on `neon 
 
 ## Deploy with `neon functions deploy`
 
-To deploy one function directly from its flags. The command never reads `neon.ts`, so it behaves the same with or without one:
+To deploy one function directly from its flags, use `neon functions deploy`. It never reads `neon.ts`, so it behaves the same with or without one:
 
 ```bash shouldWrap
 neon functions deploy <slug> [--src <dir-or-entry-file>] [--env KEY=VALUE] [--wait]
