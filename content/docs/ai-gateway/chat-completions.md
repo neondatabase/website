@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -210,6 +210,10 @@ Errors the gateway generates itself, such as an unknown model, use an OpenAI-sty
 ```
 
 Quota blocks and upstream errors use a flat object with `error_code` and `message` fields instead. See [Error response formats](/docs/ai-gateway/troubleshooting#error-response-formats).
+
+## Use with coding agents
+
+[Aider](/guides/aider-neon-ai-gateway) and [Cline](/guides/cline-neon-ai-gateway) send every model to this endpoint by default. [OpenCode](/guides/opencode-neon-ai-gateway) and [Kilo Code](/guides/kilo-code-neon-ai-gateway) send it every model except GPT and Grok. Most other [coding agents](/docs/ai-gateway/coding-agents) use it for models like Gemini, Kimi, and GLM.
 
 ## Next steps
 

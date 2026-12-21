@@ -10,7 +10,7 @@ summary: >-
   with useFetch. Covers Nuxt 4, with a note for Nuxt 3, plus deployment,
   troubleshooting, and Neon's other backend services from Nuxt.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-16T10:32:53.553Z'
 ---
 
 <PromptBlock src="/prompts/nuxt-neon-prompt.md" labels={["Set up your agent and follow this guide", "Use Nuxt's docs server (optional)", "Connect your Nuxt app"]} />
@@ -306,7 +306,7 @@ export default defineConfig({
   },
   aiGateway: true, // NEON_AI_GATEWAY_TOKEN, NEON_AI_GATEWAY_BASE_URL
   functions: {
-    jobs: { name: 'Jobs', source: './functions/jobs.ts' }, // NEON_FUNCTION_JOBS_BASE_URL
+    jobs: { name: 'Jobs', source: './functions/jobs.ts' }, // NEON_FUNCTION_HOST_SUFFIX
   },
   preview: {
     realtime: true, // NEON_REALTIME_URL, NEON_REALTIME_SECRET

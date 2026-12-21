@@ -2,11 +2,11 @@
 title: "How do I store private user files and share them with expiring links?"
 subtitle: "On Neon, keep files in a private Object Storage bucket, record each file's owner in Postgres, and hand out presigned GET URLs that expire after minutes or hours."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-09T17:11:36.340Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 isDraft: false
 previousLink:
-  title: 'What is the simplest way to generate embeddings and store them in Postgres?'
-  slug: simplest-way-generate-embeddings-store-postgres
+  title: 'What is the difference between a software factory and CI/CD?'
+  slug: software-factory-vs-ci-cd
 nextLink:
   title: 'How do I subscribe to a Postgres query and get its results live as the data changes?'
   slug: subscribe-to-postgres-query-live-results
