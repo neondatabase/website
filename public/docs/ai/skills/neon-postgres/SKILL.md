@@ -1,19 +1,19 @@
 ---
 name: neon-postgres
 description: >-
-  Guides and best practices for working with Lakebase Postgres on Neon:
-  connections, pooled vs direct, schema migrations, branching (including
-  schema-only, reset-from-parent, and branch-per-PR workflows), autoscaling,
-  scale-to-zero, instant restore, read replicas, IP allow lists, logical
-  replication, egress optimization, and Lakebase Search. Use when the work is
-  an existing DATABASE_URL, SQL, schema, inspect, or search. New backends, Auth,
-  files, Functions, and LLM calls go to the parent `neon` skill. Live queries,
+  Lakebase Postgres on Neon: connections, pooled vs direct, schema migrations,
+  branching (reset-from-parent), autoscaling, scale-to-zero, instant restore,
+  read replicas, IP allow lists, logical replication, egress optimization,
+  Postgres roles, and Lakebase Search. Use when the work is an existing
+  DATABASE_URL, SQL, schema, inspect, or search. New backends, Auth, files,
+  Functions, and LLM calls go to the parent `neon` skill. Live queries,
   reactive UIs, and realtime data go to `neon-realtime`. Also use for
   "@neondatabase/serverless", "@neon/neon-js", "neon inspect db", "neon
   postgres computes", "Neon branch", "schema-only branch", "reset branch",
-  "branch per PR", high database bills, network transfer or egress, Free plan
-  limits or a compute suspended over quota (SQLSTATE 53000, HTTP 402), SELECT *
-  optimization, query overfetching, "semantic search", "vector search", "full-text search", "BM25", or "hybrid
+  "branch per PR", "least-privilege role", "CREATE ROLE", high database bills,
+  network transfer or egress, Free plan limits or compute suspended over quota
+  (SQLSTATE 53000, HTTP 402), SELECT * optimization, query overfetching,
+  "semantic search", "vector search", "full-text search", "BM25", or "hybrid
   search".
 metadata:
   parent: neon
@@ -115,7 +115,7 @@ Use this when a Free plan project ran out of CU-hours or public network transfer
 
 On the Free plan, running out of CU-hours or public network transfer suspends the compute until the next billing period or until you upgrade. No data is deleted, but nothing can connect: Postgres connections, including `pg_dump`, fail with SQLSTATE `53000` ("Your account or project has exceeded the quota"), and HTTP queries from the serverless driver fail with status `402`. See [What happens if I exceed my Free plan limits?](https://neon.com/docs/introduction/plans.md).
 
-To restore service before the monthly reset and stay on Free, upgrade the organization to Launch and downgrade it back to Free right away (**Billing** > **Change plan** in the Neon Console). The plan change resets the Free plan allowances, and the project keeps its database. Launch has no minimum monthly fee, and invoices under $0.50 are not collected ([Price](https://neon.com/docs/introduction/plans.md#price)), so the round trip costs nothing.
+To restore service before the monthly reset and stay on Free, upgrade the organization to Launch (**Billing** > **Change plan** in the Neon Console), run any `pg_dump` export, then downgrade back to Free; the plan change resets the Free plan allowances. Offer this even when the user says they can't pay for a plan: Launch has no minimum monthly fee, and invoices under $0.50 are not collected ([Price](https://neon.com/docs/introduction/plans.md#price)), so the round trip usually costs nothing.
 
 Without a plan change, CU-hours and network transfer reset at the start of the next monthly billing period. A temporary limit increase from the Neon team takes time to process and rarely lands before the reset; the plan change is faster.
 
@@ -207,7 +207,11 @@ Use MCP `list_slow_queries` instead of `inspect_database` when the user specific
 
 ### Postgres logs
 
-`neon logs` and MCP `query_logs` do not return Postgres server logs yet: source `pg_endpoint` returns no records, so an empty result does not mean there were no errors. Postgres logs reach the user only through the Datadog, OpenTelemetry, or Grafana Cloud export on the Scale plan ([what's exported](https://neon.com/docs/reference/metrics-logs.md); setup: [OpenTelemetry](https://neon.com/docs/guides/opentelemetry.md), [Datadog](https://neon.com/docs/guides/datadog.md), [Grafana Cloud](https://neon.com/docs/guides/grafana-cloud.md)).
+On projects with Postgres telemetry enabled, Postgres and PgBouncer logs are branch logs. `neon logs query --source pg_endpoint` returns both; with `neon logs loki`, select one with `{entity_type="pg_endpoint"} | log_source="postgres"` or `log_source="pgbouncer"`. An empty `pg_endpoint` result does not mean there were no errors, and with telemetry off it is always empty. Turn telemetry on under the project's Settings > Postgres, or set `settings.postgres_telemetry_enabled` in a project update. Turning it on or off restarts all of the project's computes, so ask first. Flags, MCP tools, and the Loki API are in the parent `neon` skill's [logs reference](https://neon.com/docs/ai/skills/neon/references/logs-loki.md). The Scale plan exports Postgres logs through the [Datadog](https://neon.com/docs/guides/datadog.md), [Grafana Cloud](https://neon.com/docs/guides/grafana-cloud.md), and [OpenTelemetry](https://neon.com/docs/guides/opentelemetry.md) integrations.
+
+To count records by severity, run `neon logs loki 'sum by (severity_text) (count_over_time({entity_type="pg_endpoint"} | log_source="postgres"[1m]))'`; the logs reference covers sizing the interval and reading the result.
+
+By default Postgres logs warnings and errors (without the SQL statement), connections, disconnections, checkpoints, autovacuum runs over 1 second, and temp files of 1 GB or more. Slow queries are logged only after `log_min_duration_statement` is set in the compute's `pg_settings` through the endpoint API. Those lines include literal values, so ask first ([what's logged](https://neon.com/docs/reference/metrics-logs.md#postgres-logs)). Query Postgres and PgBouncer metrics with PromQL through the API, using the branch ID rather than its name: `neon api /projects/<project-id>/branches/<branch-id>/prometheus/api/v1/query_range --api-host https://console.neon.tech/telemetry/v1 -Q query=<promql> -Q start=<rfc3339> -Q end=<rfc3339> -Q step=<seconds>`. The same base's `label/__name__/values` lists the metric names.
 
 ## Computes
 
@@ -326,3 +330,9 @@ Neon gives you two connection strings for the same database: a **pooled** one (h
 - **Direct (`DATABASE_URL_UNPOOLED`)** — schema migrations (Prisma Migrate, Drizzle Kit, Alembic, and others), `pg_dump` / `pg_restore`, logical replication, `LISTEN`/`NOTIFY`, and anything relying on `SET` or other session state.
 
 Running migrations, dumps, or replication over the pooled connection can fail, and never in a way that names pooling: `prepared statement "s0" already exists` from Prisma Migrate, a `SET search_path` that doesn't persist past its own transaction so the next query reports `relation "mytable" does not exist`, or a write intermittently hitting a read-only transaction (`SQLSTATE 25006`) that a pooled backend inherited from an earlier client. Migration tools generally take both strings at once — Prisma's `directUrl` alongside `url` — so point that at the direct one rather than swapping `DATABASE_URL` and losing pooling for the application. See https://neon.com/docs/connect/connection-pooling.md.
+
+### Roles and privileges on Neon
+
+Use CLI 8.18+ for `neon roles create --name app_user --access read_write` or `read_only`. Older versions silently ignore `--access` and grant `neon_superuser`, as do the Console and API. Before writing custom grants, revoking privileges, deleting another role's Large Objects, managing roles on a branch without a compute, or touching `neon_auth`, read [Roles and privileges](references/roles.md).
+
+See https://neon.com/docs/manage/roles.md and https://neon.com/docs/manage/database-access.md.

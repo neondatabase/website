@@ -9,7 +9,7 @@ summary: >-
   through the Neon console. The `add` subcommand accepts a `--protected-only`
   flag to scope the allowlist to protected branches only.
 enableTableOfContents: true
-updatedOn: '2026-11-29T15:01:13.613Z'
+updatedOn: '2026-12-10T00:54:52.853Z'
 redirectFrom:
   - /docs/reference/cli-ip-allow
 ---
@@ -18,7 +18,7 @@ The `ip-allow` command lists, adds, removes, and resets the IP allowlist for you
 
 <CliSubcommands command="ip-allow" />
 
-The `--project-id` option is required only if your Neon account has more than one project and no project is set in your [context file](/docs/cli/link). If you belong to more than one organization, pass `--project-id`, or pass `--org-id` to use that organization's only project.
+The `--project-id` option is required only if your Neon account has more than one project and no project is set in your [context file](/docs/cli/link) or the `NEON_PROJECT_ID` environment variable. If you belong to more than one organization, pass `--project-id`, or pass `--org-id` to use that organization's only project.
 
 ## neon ip-allow list (#list)
 
@@ -68,7 +68,7 @@ neon ip-allow remove 192.0.2.3 --project-id cold-grass-40154007
 
 ## neon ip-allow reset (#reset)
 
-Resets the allowlist to the IP addresses you specify. If you specify no addresses, the currently defined IP addresses are removed.
+Resets the allowlist to the IP addresses you specify. If you specify no addresses, the currently defined IP addresses are removed, and the CLI warns that every database in the project is now open to the internet. Reset also turns off the `--protected-only` setting, so the new allowlist applies to all branches. To limit it to protected branches again, run `neon ip-allow add <address> --protected-only` afterward with one of the addresses already on the list.
 
 <CliUsage command="ip-allow reset" />
 

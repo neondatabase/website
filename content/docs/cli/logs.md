@@ -11,14 +11,14 @@ summary: >-
   available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt),
   and Asia Pacific (Singapore).
 enableTableOfContents: true
-updatedOn: '2026-12-04T14:07:47.815Z'
+updatedOn: '2026-12-18T01:05:25.661Z'
 ---
 
 The `logs` command reads the logs a branch's services emit. Today that covers Neon Functions, Object Storage, and Realtime; Postgres compute logs are coming. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
 
 Logs are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), so your project must be in one of these regions to use them. Support is expanding toward [all regions](/docs/introduction/regions).
 
-Every subcommand resolves the project and branch from your [context](/docs/cli/link). Pass `--project-id` and `--branch` to target a specific branch instead.
+Every subcommand resolves the project and branch from your [context](/docs/cli/link). Pass `--project-id` and `--branch` to target a specific branch instead. For the project, the CLI falls back to the `NEON_PROJECT_ID` environment variable when the context file names none.
 
 <CliSubcommands command="logs" />
 
@@ -62,6 +62,8 @@ neon logs query --since 1h --logql '{entity_type="function"} |= "timeout"'
 
 When more records match than fit in one page, the command reports a pagination cursor on stderr. Re-run with the same window and filters plus `--cursor=<value>` to fetch the next page.
 
+`--limit` sets the page size, up to 1,000 records. A page can hold up to 2,000 records when that keeps records with the same timestamp together. If a page is too large to read within the response budget (10 MiB of response data, or 1 MiB of original attributes), the query fails with a `response_too_large` error. Retry with a smaller `--limit` or with more selective filters. The compiled query, including `--logql` and the structured filters, can be up to 16,384 bytes. Longer queries fail with an `invalid_logql` error. If more records match but no cursor is returned, that sequence can't continue, so narrow the window or filters to read the rest.
+
 ## neon logs fields (#fields)
 
 List the log fields a branch reports. Pass any of these field names to `neon logs field-values` to see the values it carries.
@@ -92,9 +94,9 @@ Call the branch's [Loki-compatible read API](#loki-read-api) and print its JSON 
 
 <CliOptions command="logs loki" />
 
-The default endpoint, `query_range`, needs a LogQL query. `--endpoint labels` and `--endpoint label/<name>/values` list labels and their values; for these, the query is optional and can only be a stream selector. Neon supports stream selectors and line filters, and rejects metric queries and parser stages. The window can be at most 168 hours. Output is JSON or YAML only.
+The default endpoint, `query_range`, needs a LogQL query. `--endpoint labels` and `--endpoint label/<name>/values` list labels and their values; for these, the query is optional and can only be a stream selector. Neon supports stream selectors, line filters, and string metadata filters such as `{entity_type="pg_endpoint"} | log_source="postgres"`. The one metric form is `sum by (<stream labels>) (count_over_time(<log query>[<interval>]))`. Other metric queries, parser stages, and live tailing are unsupported. The window can be at most 168 hours. Output is JSON or YAML only.
 
-Each value in a range result is a `[timestamp, line]` pair, with the timestamp as a nanosecond string. There's no cursor: a result that reaches `--limit`, or the server's cap of 10,000 lines, may be incomplete. Narrow the window or the selector to get everything.
+Each value in a log result is a `[timestamp, line]` pair, with the timestamp as a nanosecond string. There's no cursor: a result that reaches `--limit`, or the server's cap of 10,000 lines, may be incomplete. Narrow the window or the selector to get everything.
 
 List the services that logged on the branch in the last six hours:
 
@@ -142,6 +144,14 @@ neon logs loki '{entity_type="function"} |= "invoke end"' --since 6h --limit 2
 
 </details>
 
+Count function log lines by severity over the last week, counting each 3-hour interval:
+
+```bash
+neon logs loki 'sum by (severity_text) (count_over_time({entity_type="function"}[3h]))' --since 168h
+```
+
+The result is a `matrix` of `[unix_seconds, "count"]` pairs for each severity. Each count covers the interval before its point, so read the trend instead of adding the points up.
+
 ## Loki-compatible read API (#loki-read-api)
 
 The same branch logs are also readable over HTTP through a Loki-compatible endpoint, for tools that speak the [Loki](https://grafana.com/docs/loki/latest/reference/loki-http-api/) query API directly rather than through the CLI. [`neon logs loki`](#loki) calls the same endpoints from the terminal. Authenticate with a Neon API key as a bearer token, against this branch-scoped base URL:
@@ -152,7 +162,7 @@ https://console.neon.tech/telemetry/v1/projects/{project_id}/branches/{branch_id
 
 It exposes a read-only subset of the Loki HTTP API:
 
-- `GET /api/v1/query_range`: query log lines over a window. Supports LogQL stream selectors and line filters, `since` or `start`/`end`, `limit`, and `direction`. It does not support aggregations, parsers, or formatting stages.
+- `GET /api/v1/query_range`: query log lines over a window. Supports LogQL stream selectors, line filters, and string metadata filters, with `since` or `start`/`end`, `limit`, and `direction`. It also accepts the `sum by (<stream labels>) (count_over_time(...))` count form. It does not support other aggregations, parsers, or formatting stages.
 - `GET /api/v1/labels`: list the available stream labels (for example `entity_type`, `service_name`, `severity_text`).
 - `GET /api/v1/label/{name}/values`: list the values a label carries (for example `entity_type` returns `function` and `storage`).
 

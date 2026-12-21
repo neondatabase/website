@@ -545,7 +545,7 @@ Use `/simple-content` for new pages, edits to existing pages, and shorter additi
 
 ## Build Process
 
-`package.json` is the source of truth for the build chain. In summary:
+`package.json` is the source of truth for the build chain. `docs/maintainers/` documents every step, the generated files, the commands that refresh generated content (CLI, API, and Realtime SDK references, agent skills, model catalog), the CI checks, and the scheduled jobs. In summary:
 
 1. `predev` and `prebuild` generate the API reference, the docs icons config, and the static markdown manifest, fetch GitHub star counts, run the content data and pricing checks, and check whether the neonctl docs are behind the latest CLI. Some of these steps use the network. `predev` also generates the AI Gateway model, backend platform, and case study markdown. `prebuild` updates the AI Gateway model data instead.
 2. `build` runs the Next.js build.

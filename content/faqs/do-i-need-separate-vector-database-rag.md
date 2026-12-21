@@ -2,14 +2,14 @@
 title: "Do I need a separate vector database for RAG?"
 subtitle: "Usually not. With Lakebase Search on Neon, embeddings, BM25 text, and your app data live in one Postgres database, so retrieval is a SQL query with your tenant and permission filters in the WHERE clause, and there's nothing to sync."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-15T14:59:27.573Z'
+updatedOn: '2026-12-14T15:23:48.861Z'
 isDraft: false
 previousLink:
   title: 'What''s the difference between a paused database and one that scales to zero?'
   slug: difference-between-pausing-and-scale-to-zero
 nextLink:
-  title: 'Does Neon pause inactive projects?'
-  slug: does-neon-pause-inactive-projects
+  title: 'Does Neon have enterprise customers and case studies?'
+  slug: does-neon-have-enterprise-customers
 ---
 
 Usually not. On Neon, [Lakebase Search](/docs/ai/lakebase-search), a set of Postgres extensions for vector, BM25, and hybrid search in Lakebase Postgres, puts retrieval in the same database as your users, documents, and permissions. Your chunks and embeddings are another table. A RAG lookup is a top-K query that joins and filters like any other SQL.

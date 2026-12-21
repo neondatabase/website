@@ -4,12 +4,14 @@ subtitle: Connect Claude Code to Neon AI Gateway's Anthropic Messages endpoint a
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-10T18:06:49.154Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
-Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. The same credential works for every Claude model in the gateway catalog. Since it's a Neon credential, the Neon CLI can show when it was last used, rotate it, or revoke it.
+Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
 
-This guide walks through setting up a Neon credential for Claude Code. You'll save it in your keychain or a token file, configure Claude Code to use the gateway, test the connection, select models, and rotate and revoke the credential.
+The same credential works for every Claude model in the gateway catalog. You pay for that usage out of your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, without any Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to save the credential in your keychain or a token file and configure Claude Code to use the gateway. You'll also test the connection and select models.
 
 ## Demo
 
@@ -184,12 +186,11 @@ Then give it a task:
 Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output.
 ```
 
-Claude Code writes the file, runs it, and replies with `2, 3, 5, 7, 11, 13, 17, 19, 23, 29`, as in the [Session](#demo) tab. To confirm on the Neon side, run `neon status` and check the credential's **Last Used At** column. It can take a few minutes to update:
+Claude Code writes the file, runs it, and replies with `2, 3, 5, 7, 11, 13, 17, 19, 23, 29`, as in the [Session](#demo) tab. To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Credentials
-ID            Name         Scopes             Last Used At
-476b4d8a4dbe  claude-code  ai_gateway:invoke  2026-12-09T19:16:46Z
+Token ID                                   Name         Principal Type  Scopes             Created At
+nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  claude-code  user            ai_gateway:invoke  2026-12-09T19:02:11Z
 ```
 
 ## Choose a model
@@ -370,5 +371,6 @@ Claude Code sends your prompts and the contents of any files it reads as part of
 - To learn about headers, prompt caching, and extended thinking, see the [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) reference.
 - To give Claude Code access to your Neon projects, set up the [Neon MCP Server](/guides/claude-code-mcp-neon).
 - To run several Claude Code subagents at once, each on its own Neon branch, see [Claude Code subagents in parallel](/guides/isolated-subagents-neon-branching).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

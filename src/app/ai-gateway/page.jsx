@@ -1,5 +1,6 @@
 import Compatibility from 'components/pages/ai-gateway/compatibility';
 import HeroIllustration from 'components/pages/ai-gateway/hero/hero-diagram';
+import KeyFacts from 'components/pages/ai-gateway/key-facts';
 import Models from 'components/pages/ai-gateway/models';
 import BackendPlatformPage from 'components/pages/backend-platform/backend-platform-page';
 import BackendServices from 'components/pages/backend-platform/backend-services';
@@ -56,6 +57,7 @@ const AiGatewayPage = () => (
       itemImages={ITEM_IMAGES}
     />
     <Compatibility />
+    <KeyFacts />
     <Faq
       updatedOn={aiGatewayPageContent.updatedOn}
       items={aiGatewayPageContent.faqItems}

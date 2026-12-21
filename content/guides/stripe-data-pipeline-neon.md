@@ -4,7 +4,7 @@ subtitle: 'Query your live Stripe data in Postgres on Neon, with no webhooks or 
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-10T00:00:00.000Z'
-updatedOn: '2026-10-19T06:43:09.621Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 A common way to keep Stripe data in your own database is with webhooks. When something happens in Stripe, like a successful payment, Stripe sends a notification to your server, and your app writes a row to a table. That takes setup: an endpoint to receive the notifications, tables to store them, and code to retry failures. You also need a one-time import for the data that already existed. And each notification only describes what changed. To know a customer's current state, your app has to apply every event for that customer in order.
@@ -227,7 +227,7 @@ Everything else syncs in real time.
 
 Put that data to work in your application. Query `stripe.subscriptions`, `stripe.invoices`, and `stripe.customers` next to your own tables to gate features on a customer's plan, show invoice history in your UI, or follow up when a charge fails. The synced tables stay up to date in the background, so your billing code reads a table instead of consuming events.
 
-If you're shipping a SaaS product, [Postgres for SaaS](/use-cases/postgres-for-saas) covers branching, autoscaling, and database-per-tenant setups for the rest of your stack.
+If you're shipping a SaaS product, see [branching workflows](/use-cases/branching-workflows) for previews and testing, and [Embedded Postgres for Platforms](/platforms) for giving each customer their own database.
 
 ## Resources
 

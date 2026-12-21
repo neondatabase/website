@@ -1,0 +1,68 @@
+<svg viewBox="0 44 880 170" width="880" height="170" xmlns="http://www.w3.org/2000/svg" data-name="resend-ai-support-inbox-verify" role="img" aria-label="Resend sends the webhook with svix headers. The Neon Function verifies the signature over the raw body: a valid request is handled, any other request gets 401.">
+<defs><marker id="resend-ai-support-inbox-verify-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-ai-support-inbox-verify-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="resend-ai-support-inbox-verify"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="resend-ai-support-inbox-verify"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="resend-ai-support-inbox-verify"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="resend-ai-support-inbox-verify"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="resend-ai-support-inbox-verify"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="resend-ai-support-inbox-verify"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="resend-ai-support-inbox-verify"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-verify"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-verify"] .code, svg[data-name="resend-ai-support-inbox-verify"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-verify"] .green { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-verify"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="resend-ai-support-inbox-verify"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="resend-ai-support-inbox-verify"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-verify"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="resend-ai-support-inbox-verify"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="resend-ai-support-inbox-verify"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="resend-ai-support-inbox-verify"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="resend-ai-support-inbox-verify"] .code.ok { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-verify"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-verify"] .pill.ok { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-verify"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="resend-ai-support-inbox-verify"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="resend-ai-support-inbox-verify"] .mark.ok { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-verify"] .mark.no { stroke: var(--no); }
+  svg[data-name="resend-ai-support-inbox-verify"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="resend-ai-support-inbox-verify"] .ln.green { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-verify"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="resend-ai-support-inbox-verify"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="resend-ai-support-inbox-verify"] .tick { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-verify"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-verify"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-verify"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="resend-ai-support-inbox-verify"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="82" width="210" height="74" rx="10" class="box"/>
+  <g transform="translate(40,96.5) scale(0.02444) translate(-450,-450)"><path d="M1000.46 450C1174.77 450 1278.43 553.669 1278.43 691.282C1278.43 828.896 1174.77 932.563 1000.46 932.563H912.382L1350 1350H1040.82L707.794 1033.48C683.944 1011.47 672.936 985.781 672.935 963.765C672.935 932.572 694.959 905.049 737.161 893.122L908.712 847.244C973.85 829.812 1018.81 779.353 1018.81 713.298C1018.8 632.567 952.745 585.78 871.095 585.78H450V450H1000.46Z" fill="var(--fg)"/></g>
+  <text x="74" y="112.5" class="label" text-anchor="start">Resend</text>
+  <text x="74" y="132.5" class="code" text-anchor="start">email.received</text>
+  <path d="M234,119 L318,119" class="ln" marker-end="url(#resend-ai-support-inbox-verify-a)"/>
+  <text x="24" y="190" class="small" text-anchor="start">Resend signs each webhook with svix-id, svix-timestamp, and svix-signature headers.</text>
+  <rect x="322" y="82" width="250" height="74" rx="10" class="box accent"/>
+  <g transform="translate(338,96.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="372" y="112.5" class="label" text-anchor="start">Neon Function</text>
+  <text x="372" y="132.5" class="code" text-anchor="start">webhooks.verify()</text>
+  <path d="M572,106 L622,82" class="ln green" marker-end="url(#resend-ai-support-inbox-verify-g)"/>
+  <path d="M572,132 L622,160" class="ln dash" marker-end="url(#resend-ai-support-inbox-verify-a)"/>
+  <rect x="626" y="64" width="230" height="34" rx="17" class="pill ok"/>
+  <path d="M642 81 l4 4 l8 -8" class="mark ok"/>
+  <text x="662" y="86" class="small ok" text-anchor="start">signed: handle the email</text>
+  <rect x="626" y="144" width="230" height="34" rx="17" class="pill no"/>
+  <path d="M642 156 l9 10 M651 156 l-9 10" class="mark no"/>
+  <text x="662" y="166" class="small no" text-anchor="start">not signed: 401</text>
+</svg>

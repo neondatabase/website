@@ -6,7 +6,7 @@ summary: >-
   Gateway by changing only the base URL. Supports streaming, prompt caching,
   and extended thinking on Claude models.
 enableTableOfContents: true
-updatedOn: '2026-12-10T13:47:52.672Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 The Anthropic Messages endpoint exposes the [Anthropic Messages API](https://docs.anthropic.com/en/api/messages) through Neon AI Gateway. Use it when you need extended thinking or prompt caching, which require the native Anthropic SDK. For standard completions, the [chat completions](/docs/ai-gateway/chat-completions) endpoint works with all Anthropic models and doesn't require the Anthropic SDK.
@@ -220,6 +220,10 @@ All other headers are stripped. The `Authorization` header is replaced with the 
 | `400 Bad Request` | `model "<model-id>" is not available on the anthropic_messages endpoint` | Non-Anthropic model sent to this endpoint |
 
 For authentication, quota, and upstream errors, see [Troubleshooting](/docs/ai-gateway/troubleshooting).
+
+## Use with coding agents
+
+[Claude Code](/guides/claude-code-neon-ai-gateway) sends all of its model requests to this endpoint. Most [coding agents](/docs/ai-gateway/coding-agents) that accept several providers, such as GitHub Copilot CLI and Pi, send Claude models here too.
 
 ## Next steps
 

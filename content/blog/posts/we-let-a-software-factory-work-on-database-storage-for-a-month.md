@@ -15,21 +15,25 @@ authors:
   - john-spray
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/we-let-a-software-factory-work-on-database-storage-for-a-month/cover.jpg
-  alt: We let a software factory work on database storage for a month
+  alt: Database cylinder with two agent cursors labeled coordinating agent and pageserver, next to the post title
 isFeatured: true
 seo:
-  title: We let a software factory work on database storage for a month - Neon
+  title: A month of a software factory on database storage - Neon
   description: >-
-    Here's a breakdown of token costs and common bottlenecks, plus lessons to
-    help you run your own factory
+    A month of coding agents on Lakebase Postgres storage: 187 merged PRs, 69%
+    of token spend on review, and how the factory protects engineers' review time.
   keywords: []
   noindex: false
   ogTitle: We let a software factory work on database storage for a month - Neon
   ogDescription: >-
-    Here's a breakdown of token costs and common bottlenecks, plus lessons to
-    help you run your own factory
+    A month of coding agents on Lakebase Postgres storage: 187 merged PRs, 69%
+    of token spend on review, and how the factory protects engineers' review time.
   image: null
 ---
+
+<Admonition type="tip" title="Build your own software factory">
+To run your own, see [How to build a software factory](/software-factory). It has a Functions template that turns GitHub issues and Sentry errors into pull requests, a starter prompt for your coding agent, and answers to common questions.
+</Admonition>
 
 A [software factory](https://neon.com/blog/building-a-software-factory-on-neon) is a system where a swarm of coding agents does most of the work of shipping software. The agents break projects into tasks, write the changes, review each other, and tend pull requests until they merge. People write the designs, make the decisions agents shouldn't make alone, and do the final review.
 
@@ -176,3 +180,5 @@ The fix is to set the flags and prompts you depend on explicitly when you launch
 The factory has been worth it. Its impact shows up not only in the work it finished, but also in how we spend our time: less writing code, more writing designs and making decisions.
 
 The design is far from finished, though. Review still takes most of the tokens, the human review queue is still the critical path once we saturate the system with concurrent project work, and some fixes only showed up after an agent did something we didn't expect. But we're growing our factory across the team now, and each day teaches us something new. We'll keep sharing what works as we go.
+
+If you're building your own, see [Neon's software factory template, starter prompt, and setup guides](/software-factory).
