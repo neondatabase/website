@@ -3,11 +3,11 @@ title: TypeScript SDK
 subtitle: Seal queries, subscribe from clients, and sync with frameworks
 summary: Overview of the Realtime TypeScript SDK modules (backend query sealing, browser client subscriptions, React, TanStack DB, Drizzle and Kysely), with a link to each module's API reference page.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-21T16:09:13.970Z'
 ---
 
 <Admonition type="important" title="Upgrading from 0.1">
-Realtime SDK 0.2 and later use version 2 of the Realtime protocol. Upgrade `@neon/realtime` and every Realtime adapter you use (`@neon/realtime-react`, `@neon/realtime-tanstack`, `@neon/realtime-drizzle`, `@neon/realtime-kysely`) to their latest versions together, since current adapters require `@neon/realtime` 0.2 or later.
+Realtime SDK 0.2 and later use version 2 of the Realtime protocol. Upgrade `@neon/realtime` and every Realtime adapter you use (`@neon/realtime-react`, `@neon/realtime-tanstack`, `@neon/realtime-drizzle`, `@neon/realtime-kysely`) to their latest versions together, since current adapters require `@neon/realtime` 0.3 or later.
 </Admonition>
 
 <Admonition type="warning" title="Beta: APIs may change">
