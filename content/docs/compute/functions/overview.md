@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/functions
   - /docs/functions/overview
   - /docs/compute/functions
-updatedOn: '2026-11-27T02:52:35.356Z'
+updatedOn: '2026-12-21T15:22:41.973Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -101,7 +101,7 @@ A function is where the rest of your Neon backend comes together. Each service y
 | [Managed Better Auth](/docs/auth/overview)   | Verifies the signed-in user's JWT before doing any work                                                                                | `NEON_AUTH_JWKS_URL`, injected                                                                                                |
 | [Realtime](/docs/realtime/overview)          | Seals live queries for your frontend; rows the function writes show up live in subscribed clients                                      | Add `NEON_REALTIME_SECRET` as an [environment variable](/docs/compute/functions/environment-variables#user-defined-variables) |
 
-For example, one function can verify the user, save an uploaded image to Object Storage, ask a vision model on AI Gateway to describe it, and store the description in Postgres. The [image analysis template](/functions/templates/image-analysis) shows the AI Gateway step. Declare the services in [`neon.ts`](/docs/reference/config-runtime), run `neon deploy`, and the function picks up the credentials on every branch. See [Environment variables](/docs/compute/functions/environment-variables) for the full list.
+For example, one function can verify the user, save an uploaded image to Object Storage, ask a vision model on AI Gateway to describe it, and store the description in Postgres. The [image analysis template](/functions/templates/image-analysis) shows the AI Gateway step. Declare the services in [`neon.ts`](/docs/reference/neon-ts), run `neon deploy`, and the function picks up the credentials on every branch. See [Environment variables](/docs/compute/functions/environment-variables) for the full list.
 
 ## How Functions fit with your app
 
