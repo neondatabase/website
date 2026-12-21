@@ -156,13 +156,15 @@ const functionsPageContent = {
 
 const aiGatewayPageContent = {
   // Bump when this page's copy changes; shown on the page and in its Markdown version.
-  updatedOn: '2026-11-17',
+  updatedOn: '2026-12-21',
   slug: 'ai-gateway',
   pageLabel: 'AI Gateway',
   hero: {
     label: 'AI Gateway, powered by Databricks',
     title: aiGatewayHeroTitleLines.join(' '),
     titleLines: aiGatewayHeroTitleLines,
+    description:
+      'Neon AI Gateway is the AI gateway built into your Neon backend. One API key reaches OpenAI, Anthropic, Google Gemini, and open-weight models through an OpenAI-compatible endpoint, at provider prices with no markup, on your Neon bill.',
     illustrationDescription:
       'A Neon backend routing AI Gateway requests to models from multiple providers',
     primaryAction: { label: 'Start building', linkKey: 'signup' },
@@ -176,15 +178,14 @@ const aiGatewayPageContent = {
   },
   gatewayBenefits: {
     title: 'LLMs belong in your backend.',
-    highlightedTitle:
-      'Call them with the same credential and the same bill as the rest of the Neon platform.',
+    highlightedTitle: 'Call them with the same credential and the same bill as the rest of Neon.',
     items: [
       {
         id: 'unified-access',
         label: 'Unified access',
         title: 'One credential for every provider.',
         description:
-          'Authenticate just once with Neon and call AI agents through the same endpoint — no separate provider accounts to wire up.',
+          'Authenticate once with Neon and call every model through the same endpoint, with no separate provider accounts to wire up.',
       },
       {
         id: 'simplified-billing',
@@ -229,6 +230,44 @@ const aiGatewayPageContent = {
       },
     ],
   },
+  codingAgents: {
+    label: 'Coding agents',
+    title: 'Use it as the model provider for your coding agent.',
+    description:
+      'Claude Code, Codex, OpenCode, and other agents call models through AI Gateway with their own Neon credential instead of a provider API key or subscription.',
+    link: { label: 'Set up a coding agent', href: '/docs/ai-gateway/coding-agents' },
+    agentsTitle: 'Agent guides',
+    platformsTitle: 'Hosted agent platforms',
+  },
+  keyFacts: {
+    label: 'Key facts',
+    title: 'Limits, regions, and retries.',
+    description:
+      'Default values per account. Limits can vary by account, and you can ask to raise them.',
+    link: { label: 'See current limits in the docs', href: '/docs/ai-gateway/models#rate-limits' },
+    items: [
+      {
+        title: 'Rate limits.',
+        description:
+          '200,000 input tokens and 200,000 output tokens per minute, counted separately. Going over returns HTTP 429.',
+      },
+      {
+        title: 'Daily spend cap.',
+        description:
+          '$20 per day across all models. Going over returns HTTP 429 with REQUEST_LIMIT_EXCEEDED until the cap resets.',
+      },
+      {
+        title: 'Regions.',
+        description:
+          'AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with more to follow.',
+      },
+      {
+        title: 'Retries.',
+        description:
+          "Retry a 429 or a temporary upstream error with exponential backoff, and wait for the Retry-After header. A 429 without Retry-After won't clear on its own, so add credits or ask for a higher limit. Don't retry a timeout as is: lower max_tokens or stream instead.",
+      },
+    ],
+  },
   faqItems: [
     {
       question: 'What is AI Gateway?',
@@ -265,6 +304,11 @@ const aiGatewayPageContent = {
       question: 'Do I have to change my code to use AI Gateway?',
       answer:
         '<p>For an OpenAI-compatible client, change the base URL and credential. The request and streaming formats stay the same. AI Gateway also provides provider-specific endpoints when you need features from the OpenAI Responses API, Anthropic Messages API, or Gemini API.</p>',
+    },
+    {
+      question: 'Can I use AI Gateway with Claude Code, Codex, or other coding agents?',
+      answer:
+        '<p>Yes. AI Gateway can be the model provider for coding agents such as Claude Code, the Codex CLI, OpenCode, Cline, and GitHub Copilot CLI, so they don&apos;t need an Anthropic or OpenAI API key or subscription. Give each agent its own Neon credential, and its usage draws on your organization&apos;s prepaid balance at provider prices. An agent that speaks one API uses the models on that endpoint, so Claude Code runs Claude models and the Codex CLI runs GPT models. See <a href="/docs/ai-gateway/coding-agents">Use coding agents with Neon AI Gateway</a> for a setup guide for each supported agent.</p>',
     },
     {
       question: 'Which plans can use AI Gateway?',
@@ -311,7 +355,7 @@ const aiGatewayPageContent = {
 
 const lakebasePageContent = {
   // Bump when this page's copy changes; shown on the page and in its Markdown version.
-  updatedOn: '2026-09-16',
+  updatedOn: '2026-12-14',
   slug: 'lakebase',
   pageLabel: 'Lakebase Postgres',
   hero: {
@@ -542,7 +586,7 @@ const lakebasePageContent = {
     {
       question: 'What is the lakebase architecture, and how does it relate to Databricks Lakebase?',
       answer:
-        '<p>The lakebase architecture separates standard Postgres compute from durable, versioned storage. Neon Lakebase Postgres and Databricks Lakebase run on the same core technology: Neon delivers it as part of a developer backend, while Databricks integrates it with the Data Intelligence Platform.</p>',
+        '<p>The lakebase architecture separates standard Postgres compute from durable, versioned storage. Neon Lakebase Postgres and Databricks Lakebase run on the same core technology: Neon delivers it as part of a developer backend, while Databricks integrates it with the Data Intelligence Platform. Enterprises such as Retool, Procore, Ibotta, PRADA Group, and Superhuman run it in production on Databricks; see <a href="/faqs/does-neon-have-enterprise-customers">enterprise case studies for Lakebase Postgres</a>.</p>',
     },
     {
       question: 'How fast is branching, and does database size change that?',
@@ -630,7 +674,7 @@ const sharedBackendPlatformContent = {
     trustedByLabel: 'Trusted by the best',
     metrics: [
       {
-        value: '20M+',
+        value: '28M+',
         description: 'Databases started daily - built for scale and reliability.',
       },
       {

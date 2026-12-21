@@ -15,7 +15,7 @@ authors:
   - mahmoud-abdelwahab
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/cover.jpg'
-  alt: null
+  alt: 'Black and white woolly mammoth on a dark background with orange and purple curves'
 isFeatured: false
 seo:
   title: How to self-host Mastodon - Neon
@@ -188,7 +188,7 @@ Choose 15 as the Postgres version, and pick a region near where you will deploy 
 
 You will be presented with a dialog that provides a password for your database. Save this password somewhere safe because you will need it later.
 
-![Password](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/password-1024x640-7afd78c0.png)
+![Neon Console dialog confirming project creation, showing the connection string with the password and a Download .env button](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/password-1024x640-7afd78c0.png)
 
 All Neon connection strings have the following format:
 
@@ -215,11 +215,11 @@ DB_PASS='project=<project_id>;<password>'
 DB_PORT='5432' 
 ```
 
-The `DB_PASS` variable has the `DB_PASS='project=<project_id>;password'` string format because the underlying database client library in the Docker image does not support the SNI (Server Name Indication) mechanism in TLS. Check out the documentation to learn more about [how Neon routes connections](https://neon.com/docs/connect/connectivity-issues#how-neon-routes-connections).
+The `DB_PASS` variable has the `DB_PASS='project=<project_id>;password'` string format because the underlying database client library in the Docker image does not support the SNI (Server Name Indication) mechanism in TLS. Check out the documentation to learn more about [how Neon routes connections](https://neon.com/docs/connect/connection-errors#how-neon-routes-connections).
 
 You can find the Project ID in your project’s settings.
 
-![ Project ID ](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/project-id-1024x576-b430997c.png)
+![Neon Console General settings page with the Project ID field, calm-pond-580349, highlighted](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/project-id-1024x576-b430997c.png)
 
 ## Running the setup script
 
@@ -279,7 +279,7 @@ Mastodon relies on emails to send confirmation links and notifications. You can 
 
 After creating an account, you will need to verify your email to be able to send emails. Next, in the “Servers” tab, choose the default server. (You can think of a server as a project)
 
-![Servers](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/servers-1024x576-423f329d.png)
+![Postmark Servers tab listing the default server, which has never been used](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/servers-1024x576-423f329d.png)
 
 Next, pick the “ default transactional stream” and go to the “Settings” tab.
 
@@ -287,7 +287,7 @@ Next, pick the “ default transactional stream” and go to the “Settings” 
 
 Scroll down to the SMTP section, and grab the values for the port, server name, username, and password.
 
-![SMTP](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/smtp-1024x576-157b680b.png)
+![Postmark SMTP settings with the server smtp.postmarkapp.com, ports, username and password highlighted](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/smtp-1024x576-157b680b.png)
 
 Finally, run the following command to upload these secrets to Fly:
 
@@ -315,7 +315,7 @@ flyctl ips allocate-v4
 
 If you go to your [Fly.io](https://fly.io/) dashboard, you will see a newly added IP address. You will be able to visit your app in a few minutes.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/image-8-1024x576-3d398a64.png)
+![Fly.io dashboard overview for mastodon-neon with the hostname and the new IPv6 address highlighted](https://cdn.neonapi.io/public/images/pages/blog/self-host-mastodon/image-8-1024x576-3d398a64.png)
 
 ## Deploying your app
 

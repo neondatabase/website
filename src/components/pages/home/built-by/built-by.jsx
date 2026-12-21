@@ -14,7 +14,7 @@ const STATS = [
     hasIcon: true,
   },
   {
-    title: '20M+',
+    title: '28M+',
     description: 'Databases started daily - built for scale and reliability.',
     className: 'col-span-1',
     descriptionClassName: 'max-w-54',

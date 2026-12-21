@@ -22,15 +22,11 @@ cover:
 isFeatured: true
 seo:
   title: Your Neon Functions can now run on a schedule - Neon
-  description: >-
-    Function Triggers let Neon invoke a function for you, starting with cron jobs
-    compatible with scale to zero
+  description: 'Neon Function Triggers run your functions on a cron schedule from outside the Postgres compute, so jobs still fire with scale to zero on, unlike pg_cron.'
   keywords: []
   noindex: false
   ogTitle: Your Neon Functions can now run on a schedule - Neon
-  ogDescription: >-
-    Function Triggers let Neon invoke a function for you, starting with cron jobs
-    compatible with scale to zero
+  ogDescription: 'Neon Function Triggers run your functions on a cron schedule from outside the Postgres compute, so jobs still fire with scale to zero on, unlike pg_cron.'
   image: https://cdn.neonapi.io/public/images/pages/blog/function-triggers-schedules/social.jpg
 ---
 

@@ -21,9 +21,7 @@ cover:
 isFeatured: false
 seo:
   title: 'Agents grew up, so did our docs - Neon'
-  description: >-
-    Lessons from making Neon's docs agent-readable: MDX-to-Markdown pipelines,
-    content negotiation, llms.txt structure, and a scan of 250+ doc sites.
+  description: 'How Neon made its docs agent-readable: an MDX-to-Markdown build step, Accept: text/markdown support, a structured llms.txt, and a scan of 250+ doc sites.'
   keywords: []
   noindex: false
   ogTitle: 'Agents grew up, so did our docs - Neon'
@@ -50,7 +48,7 @@ You might think: just serve your source MDX from GitHub. We once did, and it wor
 
 You will correctly say: convert them. We do now, after plenty of yak shaving.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/agents-grew-up-so-did-our-docs/before-after-1024x467-2c74d041.jpg)
+![Before and after: MDX source with an unrendered component tag versus Markdown output with the deprecation notice inlined](https://cdn.neonapi.io/public/images/pages/blog/agents-grew-up-so-did-our-docs/before-after-1024x467-2c74d041.jpg)
 
 ## Phase 1: hand-maintained text files
 

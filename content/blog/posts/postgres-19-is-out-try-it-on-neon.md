@@ -19,11 +19,11 @@ cover:
 isFeatured: true
 seo:
   title: 'Postgres 19 is out: try it on Neon - Neon'
-  description: 'REPACK, query plan advice, WAIT FOR LSN, and more'
+  description: 'What''s new in Postgres 19 and how to try it on Neon: REPACK CONCURRENTLY, pg_plan_advice, WAIT FOR LSN, logical replication of sequences, and more.'
   keywords: []
   noindex: false
   ogTitle: 'Postgres 19 is out: try it on Neon - Neon'
-  ogDescription: 'REPACK, query plan advice, WAIT FOR LSN, and more'
+  ogDescription: 'What''s new in Postgres 19 and how to try it on Neon: REPACK CONCURRENTLY, pg_plan_advice, WAIT FOR LSN, logical replication of sequences, and more.'
   image: https://cdn.neonapi.io/public/images/pages/blog/postgres-19-is-out-try-it-on-neon/social.jpg
 ---
 
