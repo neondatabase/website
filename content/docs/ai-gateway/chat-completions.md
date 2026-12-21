@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T23:57:44.229Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -175,7 +175,7 @@ See [Models](/docs/ai-gateway/models) for the full list.
 
 ## Reasoning tokens
 
-With `reasoning_effort` set, reasoning tokens count against `max_tokens`, so a small budget can run out before the model answers: the response ends with `finish_reason: "length"` and empty `content`. For example, `gpt-5-mini` at `reasoning_effort: "medium"` can spend a 256-token budget entirely on reasoning, so allow 2000 or more. `usage.completion_tokens_details.reasoning_tokens` shows how much reasoning used.
+With `reasoning_effort` set, reasoning tokens count against `max_tokens`, so a small budget can run out before the model answers: the response ends with `finish_reason: "length"` and empty `content`. For example, `gpt-5-4-mini` at `reasoning_effort: "medium"` can spend a 256-token budget entirely on reasoning, so allow 2000 or more. The right budget depends on the task, so watch for `finish_reason: "length"`. `usage.completion_tokens_details.reasoning_tokens` shows how many tokens reasoning used.
 
 ## Rate limiting
 
