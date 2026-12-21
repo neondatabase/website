@@ -85,8 +85,16 @@ describe('backend platform page Markdown', () => {
     expect(markdown).toContain('`gemini-3-5-flash`');
     expect(markdown).toContain('| Released |');
     expect(markdown).toContain('Inference draws down your prepaid AI Gateway credits.');
+    expect(markdown).toContain('## Coding agents');
+    expect(markdown).toContain(
+      '- [Claude Code](https://neon.com/guides/claude-code-neon-ai-gateway): '
+    );
+    expect(markdown).toContain('### Hosted agent platforms');
+    expect(markdown.indexOf('## Coding agents')).toBeLessThan(
+      markdown.indexOf('## LLMs belong in your backend.')
+    );
     expect(markdown).toContain('## Compatibility');
-    expect(markdown).toContain('One API key calls models from OpenAI, Anthropic, Google Gemini');
+    expect(markdown).toContain('One API key reaches OpenAI, Anthropic, Google Gemini');
     expect(markdown).toContain('## Key facts');
     expect(markdown).toContain('- **Daily spend cap.** $20 per day');
     expect(markdown).toContain('## Built for agents and the developers behind them.');

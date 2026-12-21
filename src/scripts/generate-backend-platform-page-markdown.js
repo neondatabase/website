@@ -23,6 +23,7 @@ const {
 } = require('../constants/backend-platform-page-content');
 const { objectStoragePageContent } = require('../constants/object-storage-page-content');
 const { softwareFactoryPageContent } = require('../constants/software-factory-page-content');
+const { getCodingAgentGuides } = require('../utils/coding-agent-guides');
 
 const BASE_URL = 'https://neon.com';
 const FEEDBACK_URL = 'https://feedback.neon.tech/';
@@ -245,8 +246,14 @@ const renderFunctionsMarkdown = (links) => {
 };
 
 const renderAiGatewayMarkdown = (links) => {
-  const { hero, models, gatewayBenefits, compatibility, keyFacts, faqItems } = aiGatewayPageContent;
+  const { hero, models, gatewayBenefits, compatibility, codingAgents, keyFacts, faqItems } =
+    aiGatewayPageContent;
   const { backendServices, builtForAgents } = sharedBackendPlatformContent;
+  const { agents, platforms } = getCodingAgentGuides();
+  const renderGuides = (guides) =>
+    guides
+      .map(({ title, href, description }) => `- ${renderLink(title, href)}: ${description}`)
+      .join('\n');
 
   const sections = [
     renderPageHeader(aiGatewayPageContent),
@@ -255,6 +262,13 @@ const renderAiGatewayMarkdown = (links) => {
     '## Models',
     `${models.title} ${models.highlightedTitle}`,
     renderAiGatewayModelIndex(),
+    `## ${codingAgents.label}`,
+    codingAgents.title,
+    `${codingAgents.description} ${renderLink(codingAgents.link.label, codingAgents.link.href)}.`,
+    `### ${codingAgents.agentsTitle}`,
+    renderGuides(agents),
+    `### ${codingAgents.platformsTitle}`,
+    renderGuides(platforms),
     `## ${gatewayBenefits.title}`,
     gatewayBenefits.highlightedTitle,
     ...gatewayBenefits.items.flatMap(({ label, title, description }) => [
