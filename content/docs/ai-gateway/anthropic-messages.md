@@ -6,7 +6,7 @@ summary: >-
   Gateway by changing only the base URL. Supports streaming, prompt caching,
   and extended thinking on Claude models.
 enableTableOfContents: true
-updatedOn: '2026-12-11T21:59:57.200Z'
+updatedOn: '2026-12-21T23:50:32.336Z'
 ---
 
 The Anthropic Messages endpoint exposes the [Anthropic Messages API](https://docs.anthropic.com/en/api/messages) through Neon AI Gateway. Use it when you need extended thinking or prompt caching, which require the native Anthropic SDK. For standard completions, the [chat completions](/docs/ai-gateway/chat-completions) endpoint works with all Anthropic models and doesn't require the Anthropic SDK.
@@ -207,12 +207,13 @@ for block in message.content:
 
 ## Use with Claude Code
 
-To run [Claude Code](https://code.claude.com/docs/en/llm-gateway-connect) on the gateway, set these environment variables. Use `ANTHROPIC_AUTH_TOKEN`, not `ANTHROPIC_API_KEY`, and any [catalog](/docs/ai-gateway/models) model ID:
+To run [Claude Code](https://code.claude.com/docs/en/llm-gateway-connect) on the gateway, set these environment variables. Set the token in `ANTHROPIC_AUTH_TOKEN`, which sends it as a bearer token, and use a model from [Supported models](#supported-models). Claude Code also uses a small model for background tasks, so set `ANTHROPIC_DEFAULT_HAIKU_MODEL` too. The gateway rejects dated model IDs such as `claude-haiku-4-5-20251001`.
 
 ```bash shouldWrap
 export ANTHROPIC_BASE_URL="$NEON_AI_GATEWAY_BASE_URL/anthropic"
 export ANTHROPIC_AUTH_TOKEN="$NEON_AI_GATEWAY_TOKEN"
 export ANTHROPIC_MODEL=claude-haiku-4-5
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=claude-haiku-4-5
 claude -p "Write a function that slugifies a string"
 ```
 
