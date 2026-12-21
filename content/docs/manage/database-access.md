@@ -343,6 +343,15 @@ Unless you grant it more, a role's session on `postgres` or `template1` is limit
 - In `postgres`, it can create temporary tables, which Postgres drops when the session ends. `template1` doesn't allow them.
 - In `postgres`, it can query `pg_stat_statements`, but it sees only the text of its own statements. Other roles' statements show as `<insufficient privilege>`.
 
+You can't revoke that `pg_stat_statements` access with `REVOKE`. Neon's system role `cloud_admin` owns the `pg_stat_statements` view, and `PUBLIC` has `SELECT` on it. The same applies in a database you create when you install the extension there yourself. Revoking `SELECT` from `PUBLIC` changes nothing, and revoking it from one role has no effect while `PUBLIC` holds the grant:
+
+```sql
+REVOKE SELECT ON public.pg_stat_statements FROM PUBLIC;
+
+SELECT relacl FROM pg_class WHERE oid = 'public.pg_stat_statements'::regclass;
+-- The =r/cloud_admin entry is the PUBLIC grant, and it's still there
+```
+
 ## Built-in function privileges
 
 You can't revoke or grant `EXECUTE` on built-in functions in `pg_catalog`, such as the large object functions (`lo_create`, `lo_open`, `loread`, `lowrite`, `lo_get`, `lo_put`, `lo_unlink`). Neon's system role `cloud_admin` owns every function in `pg_catalog`, and `PUBLIC` has `EXECUTE` on the large object functions, so every role can call them. Revoking from one role has no effect while `PUBLIC` holds the grant, and only the owner can revoke from `PUBLIC`. Roles with `neon_superuser` privileges don't own these functions, so `REVOKE` and `GRANT` complete with a warning and change nothing:
