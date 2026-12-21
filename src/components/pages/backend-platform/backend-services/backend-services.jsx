@@ -45,6 +45,7 @@ const serviceItems = Object.entries(VIDEO_META).map(([videoBase, metadata]) => (
 const BackendServices = ({
   currentProduct,
   title = backendServices.title,
+  highlightedTitle = backendServices.highlightedTitle,
   className = null,
   contentClassName = null,
 }) => (
@@ -61,7 +62,7 @@ const BackendServices = ({
         id="backend-services-heading"
         className="max-w-275 text-[2.75rem] leading-dense tracking-tighter xl:max-w-240 xl:text-[2.25rem] lg:max-w-190 lg:text-[2rem] md:text-[1.75rem]"
       >
-        {title} <span className="text-gray-new-50">{backendServices.highlightedTitle}</span>
+        {title} <span className="text-gray-new-50">{highlightedTitle}</span>
       </h2>
       <div className={cn('mt-18 md:mt-14', contentClassName)}>
         <HeroServices
@@ -80,6 +81,7 @@ const BackendServices = ({
 BackendServices.propTypes = {
   currentProduct: PropTypes.string.isRequired,
   title: PropTypes.string,
+  highlightedTitle: PropTypes.string,
   className: PropTypes.string,
   contentClassName: PropTypes.string,
 };

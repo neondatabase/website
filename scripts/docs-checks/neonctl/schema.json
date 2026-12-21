@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.19.3",
+  "neonctlVersion": "9.22.3",
   "binaries": [
     "neonctl",
     "neon"
@@ -1108,7 +1108,7 @@
                 },
                 "install": {
                   "type": "boolean",
-                  "describe": "Install @neon/config and @neon/env when creating neon.ts. On by default; use --no-install to just print the command.",
+                  "describe": "Install @neon/config and @neon/env when creating neon.ts (a Python function needs neither). On by default; use --no-install to just print the command.",
                   "default": true
                 },
                 "project-id": {
@@ -1136,7 +1136,7 @@
                 },
                 "install": {
                   "type": "boolean",
-                  "describe": "Install @neon/config and @neon/env when creating neon.ts. On by default; use --no-install to just print the command.",
+                  "describe": "Install @neon/config and @neon/env when creating neon.ts (a Python function needs neither). On by default; use --no-install to just print the command.",
                   "default": true
                 },
                 "project-id": {
@@ -1195,7 +1195,7 @@
                 },
                 "install": {
                   "type": "boolean",
-                  "describe": "Install @neon/config and @neon/env when creating neon.ts. On by default; use --no-install to just print the command.",
+                  "describe": "Install @neon/config and @neon/env when creating neon.ts (a Python function needs neither). On by default; use --no-install to just print the command.",
                   "default": true
                 },
                 "project-id": {
@@ -1219,17 +1219,45 @@
                 }
               ],
               "options": {
+                "build": {
+                  "type": "string",
+                  "describe": "Python: a shell command run before each deploy, written to neon.ts. --no-build writes none"
+                },
+                "entrypoint": {
+                  "type": "string",
+                  "describe": "Python: the ASGI app as module:attr. Without it the CLI looks for the app and a terminal asks to confirm"
+                },
+                "framework": {
+                  "type": "string",
+                  "describe": "Python: the app's framework, which proposes the build command (django: collectstatic). Without it the CLI recognises it and a terminal asks to confirm"
+                },
                 "name": {
                   "type": "string",
                   "describe": "Display name. Defaults to the slug"
                 },
+                "runtime": {
+                  "type": "string",
+                  "describe": "Runtime of a directory source. Without it a terminal asks, proposing what the directory looks like",
+                  "choices": [
+                    "nodejs24",
+                    "python314"
+                  ]
+                },
                 "source": {
                   "type": "string",
-                  "describe": "Handler file, relative to neon.ts. Defaults to functions/<slug>.ts. Created when missing, left alone when it exists"
+                  "describe": "Handler file or source directory, relative to neon.ts. A file defaults to functions/<slug>.ts and is created when missing. A directory is a Node project (with index.ts, index.js or index.mjs) or a Python uv project (with pyproject.toml)"
+                },
+                "yes": {
+                  "type": "boolean",
+                  "describe": "Don't ask: take what the CLI finds, or fail naming the flag to pass",
+                  "alias": [
+                    "y",
+                    "default"
+                  ]
                 }
               },
               "commands": {},
-              "describe": "Declare a Neon Function and create its handler file",
+              "describe": "Declare a Neon Function: a new handler file, or an existing Node or Python project",
               "examples": [
                 {
                   "command": "$0 config add function sendemail",
@@ -1238,6 +1266,14 @@
                 {
                   "command": "$0 config add function sendemail --source src/send.ts",
                   "description": "Declares an existing handler"
+                },
+                {
+                  "command": "$0 functions add api --source ./api",
+                  "description": "Declares the Python project in ./api, asking to confirm its app and build"
+                },
+                {
+                  "command": "$0 functions add site --source ./site -y",
+                  "description": "Takes what the CLI finds (for Django: mysite.asgi:application and collectstatic)"
                 }
               ]
             },
@@ -1253,6 +1289,34 @@
               },
               "commands": {},
               "describe": "Enable Realtime (preview.realtime: true)"
+            },
+            "search": {
+              "name": "search",
+              "aliases": [],
+              "positionals": [],
+              "options": {
+                "branch": {
+                  "type": "string",
+                  "hidden": true,
+                  "describe": "Branch ID or name"
+                },
+                "config": {
+                  "type": "string",
+                  "describe": "Path to the neon.ts to edit (defaults to the neon.ts next to .neon, or in cwd without one; created there when missing)"
+                },
+                "install": {
+                  "type": "boolean",
+                  "describe": "Install @neon/config and @neon/env when creating neon.ts (a Python function needs neither). On by default; use --no-install to just print the command.",
+                  "default": true
+                },
+                "project-id": {
+                  "type": "string",
+                  "hidden": true,
+                  "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
+                }
+              },
+              "commands": {},
+              "describe": "Enable Lakebase Search (search: true). `config apply` installs the lakebase_vector and lakebase_text extensions on Postgres 16 or later"
             }
           },
           "describe": "Add a service, function, or bucket to neon.ts (creates it if missing)"
@@ -1356,6 +1420,11 @@
             "current-branch": {
               "type": "boolean",
               "describe": "Print only the linked branch name from the local .neon file (no network). Exits non-zero when no branch is pinned.",
+              "default": false
+            },
+            "search": {
+              "type": "boolean",
+              "describe": "Also report whether Lakebase Search is installed. Runs SQL on the branch's compute, which wakes it if suspended.",
               "default": false
             }
           },
@@ -2121,6 +2190,66 @@
         }
       },
       "commands": {
+        "add": {
+          "name": "add",
+          "aliases": [],
+          "positionals": [
+            {
+              "name": "slug",
+              "required": true
+            }
+          ],
+          "options": {
+            "branch": {
+              "type": "string",
+              "hidden": true,
+              "describe": "Branch ID or name"
+            },
+            "build": {
+              "type": "string",
+              "describe": "Python: a shell command run before each deploy, written to neon.ts. --no-build writes none"
+            },
+            "entrypoint": {
+              "type": "string",
+              "describe": "Python: the ASGI app as module:attr. Without it the CLI looks for the app and a terminal asks to confirm"
+            },
+            "framework": {
+              "type": "string",
+              "describe": "Python: the app's framework, which proposes the build command (django: collectstatic). Without it the CLI recognises it and a terminal asks to confirm"
+            },
+            "name": {
+              "type": "string",
+              "describe": "Display name. Defaults to the slug"
+            },
+            "project-id": {
+              "type": "string",
+              "hidden": true,
+              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
+            },
+            "runtime": {
+              "type": "string",
+              "describe": "Runtime of a directory source. Without it a terminal asks, proposing what the directory looks like",
+              "choices": [
+                "nodejs24",
+                "python314"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "describe": "Handler file or source directory, relative to neon.ts. A file defaults to functions/<slug>.ts and is created when missing. A directory is a Node project (with index.ts, index.js or index.mjs) or a Python uv project (with pyproject.toml)"
+            },
+            "yes": {
+              "type": "boolean",
+              "describe": "Don't ask: take what the CLI finds, or fail naming the flag to pass",
+              "alias": [
+                "y",
+                "default"
+              ]
+            }
+          },
+          "commands": {},
+          "describe": "Add a function to neon.ts from a handler file or an existing Node or Python project (the same as `config add function`)"
+        },
         "delete": {
           "name": "delete",
           "aliases": [],
@@ -2148,19 +2277,26 @@
             }
           ],
           "options": {
+            "build": {
+              "type": "string",
+              "describe": "python314: a shell command run in a copy of --src before packaging, such as Django's collectstatic. Without it there is no build"
+            },
             "bundle": {
               "type": "boolean",
               "describe": "Bundle --src with esbuild. Use --no-bundle to zip a prebuilt directory (root must contain index.mjs or index.js) or a file of that name.",
               "default": true
             },
-            "config": {
+            "config-var": {
               "type": "array",
-              "describe": "Config variable as KEY=VALUE (repeatable). The value is readable through the API. To turn a secret into config, remove it with --env NAME= first, then set it with --config in a later deploy. Passing a config name to --env moves it to secrets",
-              "hidden": true
+              "describe": "Config variable as KEY=VALUE (repeatable); KEY= deletes it. The value is readable through the API. To turn a secret into config, remove it with --env NAME= first, then set it with --config-var in a later deploy. Passing a config name to --env moves it to secrets"
             },
             "entry": {
               "type": "string",
               "hidden": true
+            },
+            "entrypoint": {
+              "type": "string",
+              "describe": "python314: the ASGI app as module:attr, such as mysite.asgi:application. Defaults to main:app"
             },
             "env": {
               "type": "array",
@@ -2172,14 +2308,15 @@
             },
             "runtime": {
               "type": "string",
-              "describe": "Function runtime",
+              "describe": "Function runtime. Defaults to nodejs24; pass python314 for a Python function",
               "choices": [
-                "nodejs24"
+                "nodejs24",
+                "python314"
               ]
             },
             "src": {
               "type": "string",
-              "describe": "Function source: a directory containing index.ts, index.js, or index.mjs (first file match is the entry), or a path to the entry file"
+              "describe": "Function source: a directory containing index.ts, index.js, or index.mjs (first file match is the entry), or a path to the entry file. For python314, a uv project directory (pyproject.toml and uv.lock). Defaults to the current directory"
             },
             "wait": {
               "type": "boolean",
@@ -2188,7 +2325,17 @@
             }
           },
           "commands": {},
-          "describe": "Deploy a function from a local directory"
+          "describe": "Deploy a function from a local directory",
+          "examples": [
+            {
+              "command": "$0 functions deploy api --src ./api",
+              "description": "Deploy a Node function from its directory"
+            },
+            {
+              "command": "$0 functions deploy api --runtime python314 --src ./api --entrypoint main:app",
+              "description": "Deploy a Python function (a uv project) from its directory"
+            }
+          ]
         },
         "domains": {
           "name": "domains",
@@ -3074,7 +3221,7 @@
             },
             "limit": {
               "type": "number",
-              "describe": "Maximum number of log lines (query_range only); the server enforces its cap"
+              "describe": "Maximum log lines for log queries (query_range only); the server enforces its cap"
             },
             "project-id": {
               "type": "string",
@@ -3087,6 +3234,10 @@
             "start": {
               "type": "string",
               "describe": "Window start as RFC 3339 or Unix nanoseconds (kept as a string)"
+            },
+            "step": {
+              "type": "string",
+              "describe": "Spacing between histogram points (query_range only), as seconds (60) or a Prometheus duration (1m); omit for automatic spacing"
             }
           },
           "commands": {},
@@ -3095,6 +3246,10 @@
             {
               "command": "$0 logs loki '{entity_type=\"function\"} |= \"error\"' --since 30m --limit 100",
               "description": "Query function logs with a bounded time window and line count"
+            },
+            {
+              "command": "$0 logs loki 'sum by (severity_text) (count_over_time({entity_type=\"function\"}[1m]))' --since 30m --step 1m",
+              "description": "Count function logs by severity at one-minute intervals"
             },
             {
               "command": "$0 logs loki --endpoint labels",
@@ -3140,7 +3295,7 @@
             },
             "logql": {
               "type": "string",
-              "describe": "Raw LogQL expression: a stream selector with line filters and string metadata filters, e.g. {entity_type=\"pg_endpoint\"} | log_source=\"postgres\". Replaces the structured filters; the window, --limit, --sort-order and --cursor still apply."
+              "describe": "Raw LogQL expression: a stream selector with line filters and string metadata filters, e.g. {entity_type=\"pg_endpoint\"} | log_source=\"postgres\". Parser stages and aggregations are unsupported. Replaces the structured filters; the window, --limit, --sort-order and --cursor still apply."
             },
             "minimum-severity": {
               "type": "string",
@@ -6027,6 +6182,11 @@
         "project-id": {
           "type": "string",
           "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
+        },
+        "search": {
+          "type": "boolean",
+          "describe": "Also report whether Lakebase Search is installed. Runs SQL on the branch's compute, which wakes it if suspended.",
+          "default": false
         }
       },
       "commands": {},
