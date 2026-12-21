@@ -140,6 +140,8 @@ updatedOn: '2026-12-16T12:43:37.289Z'
 
 <a href="/docs/guides/hasura" title="Hasura" description="Connect from Hasura Cloud to Neon" icon="hasura"></a>
 
+<a href="/guides/hoop" title="Hoop" description="Guardrails, data masking and audit for Neon" icon="hoop"></a>
+
 <a href="/docs/guides/postgrest" title="PostgREST" description="Create a REST API from your Neon database" icon="postgresql"></a>
 
 </TechCards>
