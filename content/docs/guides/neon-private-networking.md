@@ -114,6 +114,7 @@ To configure Neon Private Networking, perform the following steps:
        <TabItem>
 
        ```text filename="eu-central-1"
+       com.amazonaws.vpce.eu-central-1.vpce-svc-00ae20149559c2087
        com.amazonaws.vpce.eu-central-1.vpce-svc-0165f3a480927c9a0
        com.amazonaws.vpce.eu-central-1.vpce-svc-0260f9dcc9bf59e3e
        com.amazonaws.vpce.eu-central-1.vpce-svc-04bac3120b20929cd
@@ -122,6 +123,7 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.eu-central-1.vpce-svc-05a252e6836f01cfd
        com.amazonaws.vpce.eu-central-1.vpce-svc-05a5b03b56954593a
        com.amazonaws.vpce.eu-central-1.vpce-svc-07617c7fc17794cc7
+       com.amazonaws.vpce.eu-central-1.vpce-svc-08bdb60643f415035
        com.amazonaws.vpce.eu-central-1.vpce-svc-0efb85c929a6ee91f
        com.amazonaws.vpce.eu-central-1.vpce-svc-0fef417ecf84ed325
        ```
