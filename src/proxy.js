@@ -242,14 +242,14 @@ function servedStaticMarkdown(analytics) {
 
 // Maps a skill-discovery alias to the real file a next.config rewrite sends it
 // to, or null if pathname isn't such an alias. These have no physical file at
-// the request path. Covers SKILL.md and its `references/` files: SKILL.md links
-// references relatively, so an agent that loaded it from a .well-known URL
+// the request path. Covers every .md in the skill, at any depth: SKILL.md links
+// its references relatively, so an agent that loaded it from a .well-known URL
 // requests the references there too. Keep in sync with the skill-discovery
 // rewrites in next.config.js.
 function skillAliasTarget(pathname) {
   if (pathname === '/skill.md') return '/docs/ai/skills/neon-postgres/SKILL.md';
   const match = pathname.match(
-    /^\/(?:docs\/)?\.well-known\/(?:agent-skills|skills)\/([^/]+)\/(SKILL\.md|references\/[^/]+\.md)$/
+    /^\/(?:docs\/)?\.well-known\/(?:agent-skills|skills)\/([^/]+)\/(.+\.md)$/
   );
   return match ? `/docs/ai/skills/${match[1]}/${match[2]}` : null;
 }
