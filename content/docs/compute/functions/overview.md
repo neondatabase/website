@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/functions
   - /docs/functions/overview
   - /docs/compute/functions
-updatedOn: '2026-12-14T15:45:41.410Z'
+updatedOn: '2026-12-22T19:21:21.067Z'
 layout: wide
 hideCopyPage: true
 ---
