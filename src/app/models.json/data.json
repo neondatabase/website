@@ -1356,43 +1356,6 @@
           "cache_read": 0.03
         }
       },
-      "gemini-3-6-flash": {
-        "id": "gemini-3-6-flash",
-        "name": "Gemini 3.6 Flash",
-        "lab": "google",
-        "provider": "databricks",
-        "family": "gemini-flash",
-        "released": true,
-        "attachment": true,
-        "reasoning": true,
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": ["minimal", "low", "medium", "high"]
-          }
-        ],
-        "tool_call": true,
-        "temperature": false,
-        "structured_output": true,
-        "open_weights": false,
-        "knowledge": "2026-03",
-        "release_date": "2026-07-21",
-        "last_updated": "2026-07-21",
-        "modalities": {
-          "input": ["text", "image", "video", "audio", "pdf"],
-          "output": ["text"]
-        },
-        "limit": {
-          "context": 1048576,
-          "output": 65536
-        },
-        "cost": {
-          "input": 1.5,
-          "output": 7.5,
-          "cache_read": 0.15,
-          "input_audio": 1.5
-        }
-      },
       "gemma-3-12b": {
         "id": "gemma-3-12b",
         "name": "Gemma 3 12B",
