@@ -7,7 +7,8 @@ summary: >-
   cache hit in the response usage, and how cache-read and cache-write tokens
   are priced.
 enableTableOfContents: true
-updatedOn: '2026-11-20T17:03:32.892Z'
+tag: new
+updatedOn: '2026-12-22T13:41:22.627Z'
 ---
 
 Prompt caching lets a model reuse work it already did for the start of a prompt. When a request begins with the same tokens as a recent request, such as a long system prompt, a reference document, tool definitions, or the earlier turns of a conversation, the provider reads that prefix from its cache instead of processing it again. Cached input tokens are billed at a lower cache-read rate and the response comes back faster.
@@ -18,7 +19,7 @@ Prompt caching never caches responses. Every request still generates a new answe
 
 ## How caching works
 
-A cache hit needs a shared prefix, not an identical prompt. The provider matches your prompt from the first token and reuses the longest part it already has. Everything after the first token that differs is processed at the normal input rate.
+A cache hit needs a shared prefix, not an identical prompt. The provider matches your prompt from the first token and reuses the longest part it already has (for Claude, only up to a `cache_control` breakpoint). Everything after the first token that differs is processed at the normal input rate.
 
 That's why caching suits:
 
