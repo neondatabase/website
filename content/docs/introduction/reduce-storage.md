@@ -9,6 +9,7 @@ summary: >-
   DROP TABLE, DROP INDEX, and VACUUM FULL free space immediately. DELETE alone
   doesn't.
 enableTableOfContents: true
+updatedOn: '2026-12-22T14:49:06.470Z'
 ---
 
 Your data size is the logical size of all the databases on a branch: tables, indexes, TOAST data, and the dead rows that updates and deletes leave behind. On the Free plan, writes fail once a branch reaches 1 GB. On paid plans there's no limit, but you pay for the storage you use, so the same techniques lower your bill.
@@ -114,7 +115,7 @@ WHERE idx_scan = 0
 ORDER BY pg_relation_size(indexrelid) DESC;
 ```
 
-Neon resets these statistics when your compute [scales to zero](/docs/introduction/scale-to-zero), so an index can show zero scans even if your app uses it. Check your queries before you drop an index, and don't drop indexes that back a primary key or unique constraint unless you mean to remove the constraint.
+Check your queries before you drop an index, and don't drop indexes that back a primary key or unique constraint unless you mean to remove the constraint.
 
 ## Clean up branches
 
@@ -140,7 +141,7 @@ To keep some rows, `DELETE` the ones you don't need. `DELETE` works at the limit
 DELETE FROM events WHERE created_at < now() - interval '90 days';
 ```
 
-Then reclaim the space. Run each statement separately, because `VACUUM` can't run inside a transaction block:
+Then reclaim the space. `VACUUM` can't run inside a transaction block, so run it on its own:
 
 ```sql
 VACUUM FULL events;
