@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-night-we-moved-our-ci/cover.jpg
-  alt: null
+  alt: 'Ghost behind an alert card reading Spooky things happen: Costs skyrocketing overnight, on an orange background'
 isFeatured: false
 seo:
   title: The Night We Moved Our CI - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-night-we-moved-our-ci/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-night-we-moved-our-ci/neon-halloween-1024x576-e8df98b2.jpg)
+![Ghost behind an alert card reading Spooky things happen: Costs skyrocketing overnight, on an orange background](https://cdn.neonapi.io/public/images/pages/blog/the-night-we-moved-our-ci/neon-halloween-1024x576-e8df98b2.jpg)
 
 **Once upon a pipeline…**
 
@@ -99,7 +99,7 @@ Once we’d cleared the compliance gates and shut the doors of the old Hetzner c
 The month after that terrifying bill, things started looking much better: costs dropped 50%, while CI times held steady or even got faster on several paths.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/the-night-we-moved-our-ci/740-1024x539-a1320a93.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/the-night-we-moved-our-ci/740-1024x539-a1320a93.png" alt="Bar chart of monthly CI cost: under 25k on Hetzner, about 400k in month 2 on AWS, then down to under 100k after optimizations" />
 <figcaption>The evolution of our CI bill, pre and post exorcism</figcaption>
 </figure>
 

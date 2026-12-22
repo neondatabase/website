@@ -11,6 +11,7 @@ summary: >-
 redirectFrom:
   - /docs/ai/ai-agents-tools
   - /docs/get-started/with-an-agent
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 <AgentPrompt title="Set up with your agent" src="/prompts/agent-setup-landing.md" buttonText="Copy prompt" />
@@ -44,6 +45,10 @@ Use these pages to connect a chat app like ChatGPT or Claude.ai, to run the inst
 ## What gets installed
 
 <NeonPluginContents/>
+
+## Run your agent on Neon AI Gateway
+
+The Neon plugin lets your agent work with your Neon projects. Neon AI Gateway can also be [your agent's model provider](/docs/ai-gateway/coding-agents), so Claude Code, Codex CLI, GitHub Copilot CLI, and other agents run Claude, GPT, and open-weight models with a Neon credential instead of a provider API key.
 
 ## Building agents on Neon?
 

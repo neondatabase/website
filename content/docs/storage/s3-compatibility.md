@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/s3-api
-updatedOn: '2026-09-16T15:38:57.808Z'
+updatedOn: '2026-11-30T12:59:23.642Z'
 ---
 
 Neon Object Storage is compatible with the S3 API for core operations. It works with the AWS SDK for JavaScript (`@aws-sdk/client-s3`), boto3, the AWS CLI, and other S3-compatible tools. Not all S3 API operations are available.
@@ -79,6 +79,8 @@ Configure your S3 client with `forcePathStyle: true` (JavaScript) or `endpoint_u
 | `OPTIONS` preflight                                    | Handled automatically     |
 | `GetBucketCors` / `PutBucketCors` / `DeleteBucketCors` | Full CORS rule management |
 
+A bucket that Neon creates (with `neon.ts` or the Neon CLI) comes with a default CORS rule. It allows every origin (`*`), any header, and the `GET`, `PUT`, `POST`, `HEAD`, and `DELETE` methods. Browser uploads and downloads with presigned URLs work without setup. `GetBucketCors` returns that rule. A bucket created with the S3 `CreateBucket` operation has no CORS rule, so add one with `PutBucketCors` before browsers use it. To allow only your app's origins, replace it with `PutBucketCors`. Preflight requests from other origins then get `403`. `DeleteBucketCors` removes CORS from the bucket entirely rather than restoring the default, so browser requests to the bucket stop working.
+
 ## Not supported
 
 The following operations return `501 Not Implemented`:
@@ -108,6 +110,6 @@ To set a bucket's access level (`private` or `public_read`), use the [Neon Conso
 - **Lifecycle rules stored but not enforced.** `PutBucketLifecycle` accepts and stores configuration, but expiration and transition rules do not run.
 - **Versioning stored but not enforced.** Versioning configuration is stored and echoed. Objects always return `x-amz-version-id: null`.
 - **No bucket notifications.** SNS/SQS integration is not available.
-- **Branches, not regions.** Buckets are scoped to a branch, not an AWS region. `GetBucketLocation` returns the configured region string but bucket selection is always branch-based.
+- **Branches, not regions.** Buckets are scoped to a branch and stored in your project's region only. `GetBucketLocation` returns the configured region string, but bucket selection is always branch-based.
 
 <NeedHelp/>

@@ -11,14 +11,14 @@ summary: >-
   enabling logical replication in Neon, REPLICA IDENTITY settings for tables
   without primary keys, and replication slot management.
 enableTableOfContents: true
-updatedOn: '2026-10-09T09:48:21.765Z'
+updatedOn: '2026-11-29T11:05:16.806Z'
 ---
 
 The `wal2json` plugin is a logical replication decoding output plugin for Postgres. It lets you convert the Write-Ahead Log (WAL) changes into JSON format, making it easier to consume and process database changes in various applications, such as data replication, auditing, event-driven services, and real-time analytics.
 
 <CTA />
 
-This guide describes the `wal2json` plugin &#8212; how to enable it in Neon, configure its output, and use it to capture and process database changes in JSON format. WAL decoding is crucial for building robust data pipelines, implementing Change Data Capture (CDC) systems, and maintaining data consistency across distributed systems.
+This guide describes how to enable the `wal2json` plugin in Neon, configure its output, and use it to capture and process database changes in JSON format. WAL decoding is crucial for building robust data pipelines, implementing Change Data Capture (CDC) systems, and maintaining data consistency across distributed systems.
 
 <Admonition type="note">
     The `wal2json` plugin is included in your Neon project and doesn't require a separate installation.
@@ -26,7 +26,7 @@ This guide describes the `wal2json` plugin &#8212; how to enable it in Neon, con
 
 **Version availability:**
 
-The `wal2json` plugin is available in all Postgres versions supported by Neon. For the most up-to-date information on supported versions, please refer to the [list of all extensions](/docs/extensions/pg-extensions) available in Neon.
+The `wal2json` plugin is available on Postgres 14 through 19. For the most up-to-date information on supported versions, see the [list of all extensions](/docs/extensions/pg-extensions) available in Neon.
 
 ## Enable logical replication
 
@@ -125,7 +125,7 @@ This query returns the changes in JSON format. Each change will be represented a
 (2 rows)
 ```
 
-There are two rows in the query output above. The first row corresponds to the `CREATE TABLE` statement that we ran earlier. Logical decoding only captures information about DML (data manipulation) events &#8212; `INSERT`, `UPDATE`, and `DELETE` statements, hence this row is empty. The second row corresponds to the `INSERT` statement that added rows to the `inventory` table.
+There are two rows in the query output above. The first row corresponds to the `CREATE TABLE` statement that we ran earlier. Logical decoding only captures information about DML (data manipulation) events, meaning `INSERT`, `UPDATE`, and `DELETE` statements, so this row is empty. The second row corresponds to the `INSERT` statement that added rows to the `inventory` table.
 
 Next, we update an existing row in the `inventory` table:
 
@@ -299,6 +299,6 @@ The `wal2json` plugin is a powerful tool for capturing and processing database c
 
 - [wal2json GitHub Repository](https://github.com/eulerto/wal2json)
 - [PostgreSQL Logical Decoding](https://www.postgresql.org/docs/current/logicaldecoding.html)
-- [Manage logical replication in Neon - Decoder plugins](/docs/guides/logical-replication-manage#decoder-plugins)
+- [Manage logical replication in Neon - Replication slots](/docs/guides/logical-replication-manage#replication-slots)
 
 <NeedHelp/>

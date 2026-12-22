@@ -16,12 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/cover.jpg
-  alt: null
+  alt: 'Diagram: Windsurf MCP connects through the Neon MCP Server to Neon Postgres'
 isFeatured: false
 seo:
-  title: >-
-    Using Windsurf Cascade and Neon MCP for Agent-Driven Database Interaction
-    - Neon
+  title: Windsurf Cascade and Neon MCP for Agent-Driven Databases
   description: >-
     You can integrate Windsurf with the Neon MCP server to allow agents to
     interact directly with your database.
@@ -37,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/neon-mcp-1-1024x576-3c0aa326.jpg)
+![Windsurf MCP linked to the Neon MCP Server, which connects to Neon Postgres](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/neon-mcp-1-1024x576-3c0aa326.jpg)
 
 Imagine an IDE that not only writes your code but also provisions, migrates, and queries your Postgres database. Stop imagining—this is possible today with [Windsurf](https://codeium.com/windsurf).
 
@@ -47,7 +45,7 @@ In this blog post, we will explore how Windsurf can be integrated with the [Neon
 
 If you’ve been anywhere near the internet lately, you probably know this by now. MCP, or the Model Context Protocol, is [an open standard developed by Anthropic](https://www.anthropic.com/news/model-context-protocol) designed to help AI models integrate with and receive context from external data sources. Similar to how a USB port is a standardised way to connect with other devices, MCP is a standardised way for LLMs to connect with other services.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxdkxgr7wnjuuqymthmu5e5x5qqcaescnjeuxmvovebp1dpfdjqknwel1omjynswlajod9jwuucjnlc5lofpd6eyuisbfotsyxnv2fzrif9orgzyxeo-elbz6cp2f7so1v1emrz-9b2cb87a.png)
+![Diagram: Windsurf as MCP client uses the MCP protocol to reach MCP servers, including the Neon MCP Server for Neon Postgres](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxdkxgr7wnjuuqymthmu5e5x5qqcaescnjeuxmvovebp1dpfdjqknwel1omjynswlajod9jwuucjnlc5lofpd6eyuisbfotsyxnv2fzrif9orgzyxeo-elbz6cp2f7so1v1emrz-9b2cb87a.png)
 
 In our case today, Windsurf is set up as an _MCP client_, meaning it can send commands and interpret feedback from Neon, which acts as an _MCP server,_ allowing Windsurf to securely interact with your Postgres database.
 
@@ -75,7 +73,7 @@ Next, boot up Windsurf and open up [Cascade](https://codeium.com/cascade) by hit
 
 If you’re more of a visual learner, follow this quick video to see how to set everything up in just 30 seconds!
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxfmguspwqnw7xlqjkpupwxj1fwlnfkzb2osumzlek-bsjnb84ihtdxtjjf6qeqauv55k-kmpveutg34lzvfx5zbagm4h9ycikdiyqnp5hakbnfq8w4tv7c4gk7mnmpjabu4ucaq-0a5547c0.gif)
+![Animated GIF: setting up the Neon MCP server in Windsurf, starting from the Neon Console projects page](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxfmguspwqnw7xlqjkpupwxj1fwlnfkzb2osumzlek-bsjnb84ihtdxtjjf6qeqauv55k-kmpveutg34lzvfx5zbagm4h9ycikdiyqnp5hakbnfq8w4tv7c4gk7mnmpjabu4ucaq-0a5547c0.gif)
 
 Once you’ve done this, your Neon MCP server is up and running in Windsurf.
 
@@ -89,7 +87,7 @@ Open the Cascade AI Agent in Windsurf, then prompt it to:
 <p>Create a todo application using Next.js, Typescript, Drizzle ORM, Tailwind, and Neon Postgres.</p>
 </blockquote>
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxeyhtw3qcjpkxjxfoxymosbw4b8fso4ro0d0zzgtwnlwtl1gmz1fedqdfaw96zk7avdhwidh-i4lxcmlibpz66c5yxxgefkxuoofuy4uzbbeee-jsf-euqjqz4bjpuc0w2mu-ad3db9cd.gif)
+![Animated GIF: prompting Windsurf Cascade to create a todo app with Next.js, TypeScript, Drizzle ORM, Tailwind and Neon Postgres](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxeyhtw3qcjpkxjxfoxymosbw4b8fso4ro0d0zzgtwnlwtl1gmz1fedqdfaw96zk7avdhwidh-i4lxcmlibpz66c5yxxgefkxuoofuy4uzbbeee-jsf-euqjqz4bjpuc0w2mu-ad3db9cd.gif)
 
 As soon as the request is sent, Windsurf’s MCP Client kicks into gear.
 
@@ -102,7 +100,7 @@ Just as a developer would iteratively create an application, Cascade breaks the 
 
 In just moments, your application has been taken from a single prompt into a working Next.js application connected to a Postgres database:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxd25uzyxdxw7to7hlx6nxq3aqdb6gchqtm7lv8w87tdigbduwpv4yea2oj2oj4i3ejjn5fs0dsny8hi9tkdxexcwnzxs6ttqrhrx550ynqgb5hollsivwwgvdrjh8241sgkua-c6d3049b.gif)
+![Animated GIF: the generated Todo App with an Add a new todo input and an Add button](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxd25uzyxdxw7to7hlx6nxq3aqdb6gchqtm7lv8w87tdigbduwpv4yea2oj2oj4i3ejjn5fs0dsny8hi9tkdxexcwnzxs6ttqrhrx550ynqgb5hollsivwwgvdrjh8241sgkua-c6d3049b.gif)
 
 ## Adding features
 
@@ -112,7 +110,7 @@ We’ll instruct Cascade to integrate a priority label to the todos, and watch h
 
 No more than 1 minute later, Cascade developed a plan and executed on it start to finish:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxdrgjb4dmtyrsf4kll-sotkdanuitmiczxoxnbybmqwjyz9xlq8oqai7apn0dms6w5bd3tkuzmfbhdd0aud93rxsewkcs1yplpnakt6dpvherdxteme901buxjh7nywbqdvg-394bd7ca.gif)
+![Animated GIF: the Todo App after Cascade adds a priority dropdown, set to Medium Priority](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxdrgjb4dmtyrsf4kll-sotkdanuitmiczxoxnbybmqwjyz9xlq8oqai7apn0dms6w5bd3tkuzmfbhdd0aud93rxsewkcs1yplpnakt6dpvherdxteme901buxjh7nywbqdvg-394bd7ca.gif)
 
 What’s more, if we look at the generated migration files, we can see Cascade created a custom enum type for priorities instead of just using plain text. This small detail shows the agent’s ability to generate clean and thoughtful schemas.
 
@@ -123,7 +121,7 @@ ALTER TABLE "todos" ADD COLUMN "priority" "priority" DEFAULT 'medium' NOT NULL;
 
 And looking over in the Neon console, the database changes were successfully applied with the new priority column.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxctx8qp6gng2t0rs5dbyayhblfdmbyl7yzqotksahmvijpedgv2kpvwrz6lt5x80idldxxll2llopdacdq689a54p7kekoyxxbqdlyomjt2hfqyhnult8wwhmj-likyzowvrk3q-45e7bd75.png)
+![Screenshot of the Neon Console: todos table in todo-app-db with the new priority column showing high, medium and low](https://cdn.neonapi.io/public/images/pages/blog/cascade-and-neon-mcp/ad4nxctx8qp6gng2t0rs5dbyayhblfdmbyl7yzqotksahmvijpedgv2kpvwrz6lt5x80idldxxll2llopdacdq689a54p7kekoyxxbqdlyomjt2hfqyhnult8wwhmj-likyzowvrk3q-45e7bd75.png)
 
 ## Wrap up
 

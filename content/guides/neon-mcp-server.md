@@ -4,7 +4,7 @@ subtitle: 'Connect Claude Desktop to Neon to manage projects, run queries, and m
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-06T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 This guide shows how to connect Claude Desktop to the [Neon MCP Server](https://github.com/neondatabase/mcp-server-neon) so you can manage your Neon databases.
@@ -48,9 +48,9 @@ The Neon MCP Server is an official Claude connector, so you don't need to enter 
 <TabItem label="By modifying config file">
 
 1. Open Claude Desktop and navigate to **Settings**.
-   ![Claude settings](/guides/images/claude_mcp/claude_settings.png)
+   ![Claude settings](https://cdn.neonapi.io/public/guides/images/claude_mcp/claude_settings.png)
 2. Under the **Developer** tab, click **Edit Config** (On Windows, it's under File -> Settings -> Developer -> Edit Config) to open the location of the configuration file (`claude_desktop_config.json`).
-   ![Claude config](/guides/images/claude_mcp/claude_developer_config.png)
+   ![Claude config](https://cdn.neonapi.io/public/guides/images/claude_mcp/claude_developer_config.png)
 3. Open the `claude_desktop_config.json` file in a text editor of your choice.
 4. Add the "Neon" server entry within the `mcpServers` object:
 
@@ -105,12 +105,12 @@ This method uses the hosted Neon MCP Server with a Neon API key.
 ### Verify the connection
 
 1. In Claude, click the search and tools icon to see the available tools.
-   ![Claude available tools](/guides/images/claude_mcp/claude_available_tools.png)
+   ![Claude available tools](https://cdn.neonapi.io/public/guides/images/claude_mcp/claude_available_tools.png)
 2. The Neon MCP Server's tools are listed. Click the **neon** entry to see the tools in detail.
-   ![Claude list available tools](/guides/images/claude_mcp/claude_list_available_tools.png)
+   ![Claude list available tools](https://cdn.neonapi.io/public/guides/images/claude_mcp/claude_list_available_tools.png)
    Ask Claude `"List my Neon projects"` to verify the connection. For example, you might see output similar to this:
 
-![Claude output](/guides/images/claude_mcp/claude_list_project.png)
+![Claude output](https://cdn.neonapi.io/public/guides/images/claude_mcp/claude_list_project.png)
 
 ## Resources
 

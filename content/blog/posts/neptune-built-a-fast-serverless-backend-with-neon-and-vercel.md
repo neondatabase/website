@@ -19,23 +19,26 @@ cover:
   alt: meetneptune.com
 isFeatured: false
 seo:
-  title: 'How Neptune Built a Fast, Serverless Backend with Neon and Vercel - Neon'
-  description: >-
-    Discover how Neptune, an AI-powered prenup concierge, cut operational
-    complexity by migrating from Google Cloud SQL to Neon’s serverless Postgres.
-    With instant branching, Vercel integration, and zero downtime, they built a
-    faster, safer development workflow for their lean team.
+  title: How Neptune Built a Serverless Backend with Neon and Vercel
+  description: 'Neptune, an AI prenup concierge, runs its Next.js app on Vercel with Neon as the primary database and a branch per feature branch.'
   keywords: []
   noindex: false
   ogTitle: 'How Neptune Built a Fast, Serverless Backend with Neon and Vercel - Neon'
-  ogDescription: >-
-    Discover how Neptune, an AI-powered prenup concierge, cut operational
-    complexity by migrating from Google Cloud SQL to Neon’s serverless Postgres.
-    With instant branching, Vercel integration, and zero downtime, they built a
-    faster, safer development workflow for their lean team.
+  ogDescription: 'Neptune, an AI prenup concierge, moved from Google Cloud SQL to Neon in about an hour with zero downtime and pairs a Neon branch with each Vercel preview.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neptune-built-a-fast-serverless-backend-with-neon-and-vercel/cover.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+Neptune, an AI prenup concierge, runs its Next.js app on Vercel with Neon as the primary database and a branch per feature branch.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching, Vercel integration
+- **From the story:**
+  - The migration from Google Cloud SQL to Neon took maybe an hour total.
+  - Developers at Neptune spin up a dedicated Neon branch for each Git feature branch.
+  - Currently, Neptune uses a Next.js application written in TypeScript, hosted on Vercel, with Neon as the primary database to enable fast development through a branching model for isolated environments.
+</Admonition>
 
 ![meetneptune.com](https://cdn.neonapi.io/public/images/pages/blog/neptune-built-a-fast-serverless-backend-with-neon-and-vercel/neon-neptune-1-1024x576-f349ca89.jpg)
 

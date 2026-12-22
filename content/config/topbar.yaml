@@ -1,4 +1,4 @@
-text: "See what's recently landed on the Neon backend: Object Storage, Functions, AI Gateway, and more"
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/whats-new-with-the-neon-backend'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

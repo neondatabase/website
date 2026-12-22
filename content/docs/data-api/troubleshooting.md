@@ -9,7 +9,7 @@ summary: >-
   rows, stale schema cache hiding new tables, and OpenAPI spec "Entry not
   found" errors.
 enableTableOfContents: true
-updatedOn: '2026-10-29T21:02:34.200Z'
+updatedOn: '2026-12-09T09:36:13.069Z'
 ---
 
 <InfoBlock>
@@ -23,6 +23,20 @@ updatedOn: '2026-10-29T21:02:34.200Z'
 <Admonition type="important" title="Secure your data before exposing it">
 The Data API has no permission layer of its own. Every request is authorized entirely by your PostgreSQL `GRANT` statements and [Row-Level Security (RLS)](/docs/guides/row-level-security) policies, so a missing or misconfigured policy can expose a table to anyone with the endpoint URL. Before exposing data, follow [Access control & security](/docs/data-api/access-control) and [Secure your app with RLS](/docs/guides/rls-tutorial), and run the [Data API advisors](/docs/data-api/database-advisor) to catch misconfigurations.
 </Admonition>
+
+## Enabling the Data API fails on Postgres 19
+
+```bash
+unknown internal server error
+```
+
+### Why this happens
+
+The Data API depends on the `pg_session_jwt` extension, which isn't available on Postgres 19 yet.
+
+### Fix
+
+Use a project on Postgres 18 or earlier. See [Postgres version support](/docs/postgresql/postgres-version-support#supported-major-versions).
 
 ## Permission denied to create extension "pg_session_jwt"
 
@@ -101,12 +115,12 @@ Navigate to your Auth URL with `/reference` appended (for example, `https://ep-e
 3. Call `GET /get-session` and copy the JWT from the `Set-Auth-Jwt` response header.
 4. Use that JWT in your Data API requests.
 
-For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth).
+For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth).
 
 ## Permission denied for table
 
 ```bash
-{"code":"42501","detail":null,"hint":null,"message":"permission denied for table your_table_name"}
+{"code":"42501","details":null,"hint":null,"message":"permission denied for table your_table_name"}
 ```
 
 ### Why this happens (#why-this-happens-2)
@@ -221,7 +235,7 @@ curl -X GET 'https://your-data-api-endpoint/rest/v1/openapi.json' \
   -H 'Authorization: Bearer YOUR_JWT_TOKEN'
 ```
 
-To get a JWT token for testing, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth).
+To get a JWT token for testing, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth).
 
 ## New table not found or returns empty schema
 

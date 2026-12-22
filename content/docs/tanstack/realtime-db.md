@@ -9,7 +9,7 @@ summary: >-
   common mistakes.
 enableTableOfContents: true
 noindex: true
-updatedOn: '2026-11-13T07:16:27.663Z'
+updatedOn: '2026-12-02T14:20:03.499Z'
 ---
 
 <FeatureBetaProps feature_name="Realtime" />
@@ -19,11 +19,13 @@ updatedOn: '2026-11-13T07:16:27.663Z'
 ## Before you begin
 
 - Your Neon project must be in a [supported region](/docs/realtime/overview#which-regions-is-it-enabled-in).
-- Enabling Realtime permanently turns on [logical replication](/docs/guides/logical-replication-neon) for the project and suspends every compute on every branch, which drops active connections. Each compute starts again on its next connection.
+- Enabling Realtime permanently turns on [logical replication](/docs/guides/logical-replication-neon) for the project and restarts all computes on every branch, so active connections drop and reconnect.
 - Tables in live queries need a stable replica identity. A primary key is enough.
 - For SSR in TanStack Start, `@tanstack/react-router-with-db` requires `@tanstack/react-db` 1.0.0-rc.1 or later.
 
 ## Install
+
+The client factory used below requires `@neon/realtime-tanstack` 0.4.0 or later. See [client setup](/docs/realtime/sdks/typescript/tanstack-db#create-the-client) for its parser defaults.
 
 ```bash filename="Terminal"
 npm install @neon/realtime @neon/realtime-tanstack @tanstack/react-db pg zod
@@ -178,7 +180,7 @@ export function todosCollection(userId: string, query: SealedLiveQuery<Todo>) {
 }
 ```
 
-The adapter syncs eagerly. It has no `syncMode` option. See the [`realtimeCollectionOptions()` reference](/docs/realtime/sdks/typescript#tanstack-db-realtimecollectionoptions) for every option.
+The adapter syncs eagerly. It has no `syncMode` option. See the [`realtimeCollectionOptions()` reference](/docs/realtime/sdks/typescript/tanstack-db#tanstack-db-realtimecollectionoptions) for every option.
 
 ## Return the transaction ID from writes
 
@@ -218,7 +220,7 @@ export const createTodos = createServerFn({ method: 'POST' })
 Create the `DbClient` in `getRouter()`, which TanStack Start calls once per server request and once per page load in the browser:
 
 ```tsx filename="src/router.tsx"
-import { createRealtimeClient } from '@neon/realtime/client';
+import { createRealtimeClient } from '@neon/realtime-tanstack';
 import { DbClient } from '@tanstack/react-db';
 import { createRouter } from '@tanstack/react-router';
 import { routerWithDbClient } from '@tanstack/react-router-with-db';

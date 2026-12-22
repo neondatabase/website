@@ -117,7 +117,7 @@ override deletes a stale key.
 | `overrides.json`                  | Hand-maintained patches for parser-unresolvable values.       |
 | `dynamic-commands.json`           | Declares loop-registered subcommands to enumerate from source (e.g. `inspect db`). |
 | `verify-dynamic.js`               | `verify-dynamic`: cross-checks dynamic subcommands vs a matching-version local `neon --help`. |
-| `generate-docs.js`                | Markdown renderers shared by components + llms mirror; `--fragments` preview. |
+| `generate-docs.js`                | Markdown renderers shared by components + llms mirror; run directly, it writes `fragments/`. |
 | `cli.js`                          | The `npm run cli-docs` dispatcher; routes to the scripts below. |
 | `fragments/`                      | Local-only preview dump from `npm run cli-docs -- preview` (gitignored). |
 | `refresh.js`                      | `npm run cli-docs -- refresh` implementation.                 |
@@ -125,10 +125,12 @@ override deletes a stale key.
 | `check-staleness.js`              | predev/prebuild version nudge.                                |
 | `schema.js`                       | Loads schema; resolves argv to command node + valid options.  |
 | `extract-examples.js`             | Scans Markdown for fenced bash blocks and inline backticks.   |
-| `validate.js`                     | Extractor + schema → Markdown report. CLI entry point.        |
+| `validate.js`                     | Extractor + schema → Markdown report (default `~/docs-reviews/neonctl-doc-validation.md`, change with `--out`). CLI entry point. |
 | `__tests__/neonctl-docs.test.js`  | Integration test: runs `validate()`, asserts 0 errors.        |
 | `__tests__/generate-docs.test.js` | Renderer output contract tests.                               |
 | `__tests__/units.test.js`         | Unit tests for parsing helpers.                               |
+| `__tests__/coverage.test.js`      | Every schema command has a nav group, and the sidebar grouping matches the overview index. |
+| `__tests__/get-started-prompt.test.js` | The get-started prompt uses real `neon` commands and options. |
 
 ## Why parse source instead of `neonctl --help`?
 
@@ -152,8 +154,15 @@ The TypeScript source is canonical. CI only reads `schema.json`.
   by keeping output out of bash fences entirely.)
 - **Enum-reference defaults render as source text** unless patched via
   `overrides.json`. Arrays of enum members (`[Enum.A, Enum.B]`) do resolve
-  in `choices` and `.join()` describes, but only for enums the parser can
-  see: command files and `utils/api_enums.ts`. An enum anywhere else leaves
+  in `choices` and `.join()` describes (also through `.slice(a, b)` and
+  `.at(n)` with integer literals), but only for enums the parser can
+  see: command files and `utils/api_enums.ts`. `Object.keys({ a: true, … })`
+  with literal keys also resolves (logs.ts `LOG_SOURCES`), as does
+  `Object.keys(CONST_OBJECT)` and an array that spreads resolvable arrays
+  (logs.ts `LOG_SOURCE_CHOICES`). A spread that can't be resolved drops the
+  whole list, so the option loses choice checking rather than getting a
+  partial list. Other array methods
+  (`.filter()`, `.map()`, `.concat()`) don't resolve. An enum anywhere else leaves
   the describe unresolved, and the parser drops it without failing. The
   "every command and visible option has a describe" coverage test catches
   that. Nothing checks `choices` the same way: a list that stops resolving

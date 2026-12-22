@@ -10,7 +10,7 @@ summary: >-
   before wiring them into workflow YAML files. The schema diff action posts a
   branch comparison as a pull request comment.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
 Neon provides a set of GitHub Actions to automate the creation, deletion, and management of database branches in your Neon projects.
@@ -28,7 +28,7 @@ The easiest way to get started is with the [Neon GitHub integration](/docs/guide
 
 ### Manually set up your repository
 
-1.  **Create a Neon API key.** For instructions, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+1.  **Create a Neon API key.** For instructions, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 2.  **Add the key to GitHub.** In your GitHub repository, navigate to **Settings** > **Secrets and variables** > **Actions**.
 3.  Click **New repository secret**.
 4.  Name the secret `NEON_API_KEY` and paste your API key into the value field.
@@ -78,6 +78,10 @@ jobs:
           branch: preview/pr-${{ github.event.number }}
           api_key: ${{ secrets.NEON_API_KEY }}
 ```
+
+<Admonition type="note" title="Preview branches count toward your active compute limit">
+Each branch this workflow creates gets its own compute, and active computes on non-default branches count toward your project's [concurrently active compute limit](/docs/manage/computes#concurrently-active-compute-limit). If many pull requests run CI at the same time, computes beyond the limit stay suspended and connections to them fail with `You have exceeded the limit of concurrently active endpoints`. To stay under the limit, delete branches when pull requests close, as this workflow does, and let idle computes [scale to zero](/docs/introduction/scale-to-zero). To catch branches that a failed or skipped workflow run leaves behind, set a [branch expiration](/docs/guides/branch-expiration).
+</Admonition>
 
 ## Available actions
 

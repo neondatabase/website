@@ -7,7 +7,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/custom-domains
-updatedOn: '2026-11-02T11:41:12.000Z'
+updatedOn: '2026-11-10T21:39:54.000Z'
 ---
 
 Each Neon Function has a native invocation URL. You can also serve it from a
@@ -172,6 +172,8 @@ Standard DNS doesn't allow a CNAME record at the zone apex. Use a subdomain such
 Configure the record as DNS-only. If your provider proxies the record, Neon
 can't validate the domain. On Cloudflare, set the record to "DNS only" (grey
 cloud), not "Proxied" (orange cloud).
+
+![Cloudflare CNAME record example](/docs/guides/neon-functions-custom-domain-cloudflare.png)
 
 Remove conflicting `A`, `AAAA`, or CNAME records for the same hostname. DNS
 changes can take time to propagate according to the record's TTL.

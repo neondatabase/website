@@ -11,10 +11,10 @@ summary: >-
   with normalize_address. Each extension section includes a CREATE EXTENSION
   statement and working SQL examples.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-11-28T16:26:43.646Z'
 ---
 
-PostGIS adds support for geospatial data in PostgreSQL, providing both data types and functions to store and analyze it effectively. The Postgres ecosystem includes multiple extensions built on top of PostGIS, to further enhance its capabilities. This guide introduces you to some of these extensions supported by Neon:
+PostGIS adds support for geospatial data in Postgres, providing both data types and functions to store and analyze it effectively. The Postgres ecosystem includes multiple extensions built on top of PostGIS, to further enhance its capabilities. This guide introduces you to some of these extensions supported by Neon:
 
 - [pgrouting](#pgrouting)
 - [H3_PostGIS](#h3-and-h3-postgis)
@@ -26,7 +26,7 @@ PostGIS adds support for geospatial data in PostgreSQL, providing both data type
 These extensions offer specialized functionality for routing, hierarchical geospatial indexing, advanced geometric operations, and geocoding. We'll explore how to enable these extensions and provide examples of common use cases.
 
 <Admonition type="note">
-    These extensions are open-source and can be installed on any Neon Project using the instructions below. For detailed installation instructions, please refer to the documentation for each extension. 
+These extensions are open-source and can be installed on any Neon project using the instructions below. For detailed installation instructions, see the documentation for each extension.
 </Admonition>
 
 **Version availability:**
@@ -143,7 +143,7 @@ LEFT JOIN road_network rn ON route.edge = rn.id
 ORDER BY route.path_id, route.path_seq;
 ```
 
-This query returns two sequence of edges, that can be used to go from node 1 to node 4.
+This query returns two sequences of edges that can be used to go from node 1 to node 4.
 
 ```text
  path_id | path_seq | node | edge | cost | agg_cost |   road_name
@@ -170,7 +170,7 @@ CREATE EXTENSION IF NOT EXISTS h3 CASCADE;
 CREATE EXTENSION IF NOT EXISTS h3_postgis CASCADE;
 ```
 
-### Example usage (#example-usage-2)
+### Example usage
 
 We will show how to use H3 to analyze ride-sharing data in a large city, focusing on the distribution of pickup locations.
 
@@ -212,22 +212,24 @@ ORDER BY RANDOM()
 LIMIT 5;
 ```
 
-This query converts each pickup location to an H3 index at resolution 9.
+This query converts each pickup location to an H3 index at resolution 9. The pickup rows are stored in no particular order, so the output for your data can differ.
 
 ```text
     h3_index
 -----------------
+ 892a100d653ffff
+ 892a100d653ffff
+ 892a100d653ffff
  892a100d2cbffff
- 892a1072893ffff
- 892a100d693ffff
  892a100d2cbffff
- 892a100d66bffff
 (5 rows)
 ```
 
+On h3 4.2 and later, which Neon ships on Postgres 18, `h3_lat_lng_to_cell` and `h3_cell_to_lat_lng` are deprecated in favor of `h3_latlng_to_cell` and `h3_cell_to_latlng`. The older names still work but return a deprecation warning. On Postgres 14 to 17, only the older names are available, so the examples in this guide use them.
+
 **Aggregate data by H3 cells**
 
-Let's aggregate the pickup data into H3 cells at resolution 8 (average hexagon edge length of ~461 meters) to identify hotspots:
+Let's aggregate the pickup data into H3 cells at resolution 8 (average hexagon edge length of about 531 meters) to identify hotspots:
 
 ```sql
 SELECT
@@ -254,7 +256,7 @@ This query groups the dataset by the H3 index, and then provides a count of pick
 (6 rows)
 ```
 
-**Compute neighbour H3 cells**
+**Compute neighbor H3 cells**
 
 For cells with high demand, you might want to identify neighboring cells to recommend the areas to cover. The `h3_grid_disk` function can be used to fetch neighboring cells within `k` distance from the given cell:
 
@@ -279,12 +281,12 @@ This query identifies the hexagon cell for the top pickup location and then fetc
 ```text
             neighbor_centroid
 -----------------------------------------
- (-73.98431385752089,40.76847107223484)
- (-73.98634907959108,40.76577167962788)
- (-73.984106944923,40.7631879413235)
- (-73.9798298121748,40.76330338643407)
- (-73.97779433265362,40.766002576302085)
- (-73.98003624329262,40.7685865237991)
+ (-73.98431385752089,40.76847107223483)
+ (-73.98634907959108,40.76577167962786)
+ (-73.984106944923,40.76318794132349)
+ (-73.97982981217478,40.76330338643407)
+ (-73.9777943326536,40.766002576302085)
+ (-73.9800362432926,40.768586523799094)
 (6 rows)
 ```
 
@@ -300,7 +302,7 @@ Enable the extension by running the following SQL statement:
 CREATE EXTENSION IF NOT EXISTS postgis_sfcgal CASCADE;
 ```
 
-### Example usage (#example-usage-3)
+### Example usage
 
 We will illustrate the use of SFCGAL to perform some urban planning tasks.
 
@@ -336,7 +338,7 @@ SELECT
 FROM buildings;
 ```
 
-This query calculates the volume of each building by extruding its 2D footprint to its height, and then calculating the volume of the resulting 3D object.
+This query calculates the volume of each building by extruding its 2D footprint to its height, and then calculating the volume of the resulting 3D object. On PostGIS 3.5 and later, which Neon ships on Postgres 17 and later, `ST_Extrude` and `ST_Volume` are deprecated in favor of `CG_Extrude` and `CG_Volume`. The examples still work with a deprecation warning. The `CG_` functions aren't available on Postgres 14 to 16.
 
 ```text
        name        | height | base_area | volume
@@ -425,11 +427,11 @@ Enable the extension by running the following SQL statement:
 CREATE EXTENSION IF NOT EXISTS postgis_tiger_geocoder CASCADE;
 ```
 
-### Example usage (#example-usage-4)
+### Example usage
 
 **Use Tiger Geocoder to normalize an address**
 
-Address normalization is crucial for ensuring consistency in address data. We can use the `normalize_address` function to standardize address formats.
+Address normalization makes address data consistent. We can use the `normalize_address` function to standardize address formats.
 
 ```sql
 WITH addresses AS (
@@ -463,7 +465,7 @@ For further information, refer to the official documentation for each extension.
 
 ## Resources
 
-- [pgrouting Documentation](https://docs.pgrouting.org/)
+- [pgrouting documentation](https://docs.pgrouting.org/)
 - [H3 Postgres Reference](https://github.com/zachasme/h3-pg/blob/main/docs/api.md)
 - [PostGIS SFCGAL Reference](https://postgis.net/docs/manual-dev/reference_sfcgal.html)
 - [PostGIS Tiger Geocoder Documentation](https://postgis.net/docs/Extras.html#Tiger_Geocoder)
