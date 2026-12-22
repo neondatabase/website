@@ -129,7 +129,7 @@ const BlogPostPage = ({
     image: seo?.twitterImage?.mediaItemUrl || pageBlogPost?.largeCover?.mediaItemUrl,
     datePublished: dateGmt,
     dateModified: modifiedGmt,
-    description: pageBlogPost?.description,
+    description: seo?.metaDesc || pageBlogPost?.description,
     authors: pageBlogPost?.authors?.map(({ author }) => ({
       '@type': 'Person',
       name: author.title,
@@ -212,6 +212,7 @@ BlogPostPage.propTypes = {
       nodes: PropTypes.arrayOf(PropTypes.object).isRequired,
     }).isRequired,
     seo: PropTypes.shape({
+      metaDesc: PropTypes.string,
       twitterImage: PropTypes.shape({
         mediaItemUrl: PropTypes.string,
       }),

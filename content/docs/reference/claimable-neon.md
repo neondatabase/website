@@ -10,10 +10,10 @@ redirectFrom:
   - /docs/reference/neon-launchpad
   - /docs/reference/instagres
   - /docs/reference/claimable-postgres
-updatedOn: '2026-11-03T00:21:23.000Z'
+updatedOn: '2026-12-10T20:55:17.571Z'
 ---
 
-If an agent needs a Neon account and the user is not around, it provisions a project now. A human claims it later if they want to keep it. The agent receives credentials scoped to one project, builds with standard Postgres tools, and hands over a claim link. Unclaimed projects expire in 72 hours (`project.expires_at`) and are capped at 100 MB storage and 1 GB transfer. Claim codes expire in 15 minutes (`expires_in`). Those are two clocks.
+If an agent needs a Neon account and the user is not around, it provisions a project now. A human claims it later if they want to keep it. The agent receives credentials scoped to one project, builds with standard Postgres tools, and hands over a claim link. Projects run Postgres 18. Unclaimed projects expire in 72 hours (`project.expires_at`) and are capped at 100 MB storage and 1 GB transfer. Claim codes expire in 15 minutes (`expires_in`). Those are two clocks.
 
 Start in the browser at [neon.com/claimable-neon](/claimable-neon), or give an agent [`auth.md`](https://neon.com/auth.md).
 
@@ -31,7 +31,7 @@ Create a project and write its credentials to `.env`:
 neon claim create --env-pull
 ```
 
-Request Data API or Managed Better Auth when the app needs them:
+Request Data API, Managed Better Auth, or Realtime when the app needs them:
 
 ```bash
 neon claim create \
@@ -115,9 +115,20 @@ Content-Type: application/json
 }
 ```
 
-`postgres` is always requested. Add `data_api` or `auth` only when the app needs them.
+`postgres` is always requested. Add `data_api`, `auth`, or `realtime` only when the app needs them.
 
-`region_id` is optional. Without it, the project is created in `aws-us-east-2`. Pass any AWS [region](/docs/introduction/regions) that accepts new projects, for example `"region_id": "aws-eu-central-1"`. `project_name` is optional too and stays the project's name after the claim.
+`region_id` is optional. Without it, the project is created in `aws-us-east-2`. Pass any AWS [region](/docs/introduction/regions) that accepts new projects, for example `"region_id": "aws-eu-central-1"`. `realtime` requires `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, or `aws-ap-southeast-1`; any other region returns `400 invalid_request` and creates no project. `project_name` is optional too and stays the project's name after the claim.
+
+To set the browser origins allowed to connect to Realtime, add `realtime.allowed_origins` (up to 16 entries, each `*` or an `http(s)` origin). It requires the `realtime` capability:
+
+```json
+{
+  "type": "anonymous",
+  "capabilities": ["postgres", "realtime"],
+  "source": "example-agent",
+  "realtime": { "allowed_origins": ["http://localhost:3000"] }
+}
+```
 
 The response has this shape:
 
@@ -189,6 +200,11 @@ curl https://claimable.neon.tech/v1/projects/quiet-fog-12345678/credentials \
     "auth": {
       "base_url": "https://ep-....neonauth.c-2.us-east-2.aws.neon.tech/api/auth",
       "jwks_url": "https://ep-....neonauth.c-2.us-east-2.aws.neon.tech/.well-known/jwks.json"
+    },
+    "realtime": {
+      "url": "wss://ep-....rt.c-2.us-east-2.aws.neon.tech/",
+      "secret": "...",
+      "allowed_origins": ["http://localhost:3000"]
     }
   }
 }
@@ -198,18 +214,19 @@ Only requested and granted services appear under `services`.
 
 ## Capabilities
 
-| Capability          | Available before claim                      | Environment variable          |
-| ------------------- | ------------------------------------------- | ----------------------------- |
-| Postgres            | Yes                                         | `DATABASE_URL`                |
-| Data API            | When requested, or later with `neon deploy` | `NEON_DATA_API_URL`           |
-| Managed Better Auth | When requested, or later with `neon deploy` | `NEON_AUTH_BASE_URL`          |
-| Functions           | No                                          | Requires claiming the project |
-| Object Storage      | No                                          | Requires claiming the project |
-| AI Gateway          | No                                          | Requires claiming the project |
+| Capability          | Available before claim                      | Environment variable                        |
+| ------------------- | ------------------------------------------- | ------------------------------------------- |
+| Postgres            | Yes                                         | `DATABASE_URL`                              |
+| Data API            | When requested, or later with `neon deploy` | `NEON_DATA_API_URL`                         |
+| Managed Better Auth | When requested, or later with `neon deploy` | `NEON_AUTH_BASE_URL`                        |
+| Realtime            | When requested, or later with `neon deploy` | `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET` |
+| Functions           | No                                          | Requires claiming the project               |
+| Object Storage      | No                                          | Requires claiming the project               |
+| AI Gateway          | No                                          | Requires claiming the project               |
 
 Registration records those as `{ granted: false, reason: "requires_claim" }`. A later protected operation returns `capability_requires_claim`. Preserve the denied capability and give the human a claim link; do not retry or drop it.
 
-After create, add Auth or the Data API with `neon.ts` and `neon deploy` on the unclaimed project. After claim, the same config talks to Neon directly.
+After create, add Auth, the Data API, or Realtime with `neon.ts` and `neon deploy` on the unclaimed project. After claim, the same config talks to Neon directly.
 
 ## Use the Neon CLI
 
@@ -219,6 +236,8 @@ After create, add Auth or the Data API with `neon.ts` and `neon deploy` on the u
 neon claim create --env-pull
 
 neon claim create --service data-api --service auth --env-pull
+
+neon claim create --service realtime --env-pull
 
 neon claim status
 
@@ -241,6 +260,9 @@ import { defineConfig } from '@neon/config/v1';
 export default defineConfig({
   auth: true,
   dataApi: true,
+  preview: {
+    realtime: { allowedOrigins: ['http://localhost:3000'] },
+  },
 });
 ```
 
@@ -268,7 +290,7 @@ curl --request POST \
 
 `expires_in` is 900 seconds (15 minutes) today. If the unused code expires, POST `/claim` again. Each POST cancels the previous unused code and returns a new one. Re-issue only while `project.expires_at` is still in the future.
 
-Open `verification_uri_complete` and sign in to Neon. Opening the URL does not freeze access. Continuing to Neon starts a transfer with a new 15-minute window: it revokes the project key, access tokens, and database password before the console transfer URL is shown. Auth and the Data API stay enabled and transfer with the project if they were enabled. If that transfer window expires before you accept, POST `/claim` again. The project key and database password stay revoked.
+Open `verification_uri_complete` and sign in to Neon. Opening the URL does not freeze access. Continuing to Neon starts a transfer with a new 15-minute window: it revokes the project key, access tokens, and database password, and rotates the Realtime secret, before the console transfer URL is shown. Auth, the Data API, and Realtime stay enabled and transfer with the project if they were enabled. If that transfer window expires before you accept, POST `/claim` again. The project key and database password stay revoked.
 
 Choose the destination organization. The project then moves through these states:
 
@@ -289,7 +311,7 @@ curl https://claimable.neon.tech/v1/projects/quiet-fog-12345678/claim \
   --header "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
-Only `reconciled` means the assertion is dead. Use credentials from the destination Neon organization after that. Fetch a new `DATABASE_URL` there; Auth and the Data API keep working if they were enabled.
+Only `reconciled` means the assertion is dead. Use credentials from the destination Neon organization after that. Fetch a new `DATABASE_URL` and run `neon env pull` for the new `NEON_REALTIME_SECRET` there; Auth, the Data API, and Realtime keep working if they were enabled.
 
 Add Auth or the Data API with `neon.ts` and `neon deploy` before or after claim. Data API with the default auth provider requires Auth. An external JWKS is only accepted after claim:
 

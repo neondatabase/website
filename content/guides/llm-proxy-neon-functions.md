@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a secure LLM proxy backend that authenticates requ
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-07-22T00:00:00.000Z'
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 If you’re building a web application that uses large language models (LLMs), you need a secure way to handle requests from the frontend to the model endpoints. Exposing LLM API keys directly to the browser is a serious security risk. Secret keys can leak through browser DevTools or network logs. Without server-side controls, there’s also nothing stopping a user from sending unlimited requests, driving up costs, or bypassing access restrictions entirely.
@@ -799,7 +799,7 @@ The proxy you built counts requests per user, which is a good starting point. Bu
 
   Update the `MAX_REQUESTS` and `WINDOW_MS` constants to reflect token limits instead of request counts. For example, you might allow 10,000 tokens per minute for free users and 50,000 for paid users.
 
-- **Model tiering**: Inspect user subscription tiers in Postgres (for example, free vs. paid). Direct free users to smaller, cost-effective models (`gpt-oss-120b`) and allow paid users access to advanced models (`gpt-5`). This lets you control costs while offering premium features to paying users.
+- **Model tiering**: Inspect user subscription tiers in Postgres (for example, free vs. paid). Direct free users to smaller, cost-effective models (`gpt-oss-120b`) and allow paid users access to advanced models (`gpt-5-5`). This lets you control costs while offering premium features to paying users.
 - **Audit logging & analytics**: Store all prompts, completion metadata, latency metrics, and user IDs in a Postgres table for compliance and usage tracking.
 
 ## Resources

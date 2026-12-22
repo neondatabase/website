@@ -20,11 +20,11 @@ cover:
 isFeatured: false
 seo:
   title: Custom domains for Neon Functions - Neon
-  description: Use branded URLs for MCP servers, APIs, and webhooks
+  description: 'Neon Functions now support custom domains, so MCP servers, APIs, and webhooks can run at api.example.com with TLS certificates from Let''s Encrypt.'
   keywords: []
   noindex: false
   ogTitle: Custom domains for Neon Functions - Neon
-  ogDescription: Use branded URLs for MCP servers, APIs, and webhooks
+  ogDescription: 'Neon Functions now support custom domains, so MCP servers, APIs, and webhooks can run at api.example.com with TLS certificates from Let''s Encrypt.'
   image: https://cdn.neonapi.io/public/images/pages/blog/custom-domains-for-neon-functions/social.jpg
 ---
 

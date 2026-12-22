@@ -11,7 +11,7 @@ summary: >-
   OAuth-only apps. Managed Better Auth does not support phone authentication (SMS/WhatsApp),
   SAML SSO, or Web3 wallet sign-in.
 enableTableOfContents: true
-updatedOn: '2026-10-30T18:52:42.000Z'
+updatedOn: '2026-11-30T21:07:20.152Z'
 ---
 
 Managed Better Auth provides a Supabase-compatible API, and Neon Data API provides PostgreSQL database access. This guide shows how to migrate from Supabase to Neon.
@@ -49,7 +49,7 @@ Replace your Supabase credentials with a single Neon base URL. `createClient()` 
 # VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 # Add this:
-VITE_NEON_URL=https://ep-xxx.c-2.us-east-2.aws.neon.build/dbname
+VITE_NEON_URL=https://ep-xxx.c-2.us-east-2.aws.neon.tech/dbname
 ```
 
 **Get your URL:**

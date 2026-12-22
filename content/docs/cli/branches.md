@@ -10,13 +10,13 @@ summary: >-
   any two branches or historical states, expiration timestamps, or adding
   read replica computes.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:17:33.920Z'
+updatedOn: '2026-12-15T21:25:48.581Z'
 redirectFrom:
   - /docs/reference/cli-branches
   - /docs/cli/branch
 ---
 
-The `branches` command lists, creates, renames, deletes, and retrieves details about branches in your Neon project. It also sets the default branch, adds a compute or [read replica](/docs/introduction/read-replicas) to a branch, restores a branch to an earlier point in time, and runs a [schema diff](/docs/guides/schema-diff) between branches. For information about branches in Neon, see [Manage branches](/docs/manage/branches). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
+The `branches` command lists, creates, renames, deletes, and retrieves details about branches in your Neon project. It also sets the default branch, adds a compute or [read replica](/docs/introduction/read-replicas) to a branch, restores a branch to an earlier point in time, and runs a [schema diff](/docs/guides/schema-diff) between branches. For information about branches in Neon, see [Manage branches](/docs/manage/branches). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
 
 <Admonition type="tip" title="Switch the active branch">
 To pin a branch in your local `.neon` context file so subsequent commands target it, use [`neon checkout`](/docs/cli/checkout).
@@ -313,10 +313,10 @@ neon branches restore main ^self@2026-09-29T10:00:00.000Z --preserve-under-name 
 ```
 
 ```text filename="Output"
-Restoring main to main at timestamp 2026-09-29T10:00:00.000Z
+Restoring main to timestamp 2026-09-29T10:00:00.000Z of main
 Restored branch
 ID             br-purple-dust-123456
-Name           main
+Name           [default] main
 Last Reset At  2026-09-30T09:45:21Z
 
 Backup branch
@@ -345,7 +345,7 @@ neon branches restore feature/user-auth ^parent@2026-09-29T10:30:00.000Z
 ```
 
 ```text filename="Output"
-Restoring feature/user-auth to main at timestamp 2026-09-29T10:30:00.000Z
+Restoring feature/user-auth to timestamp 2026-09-29T10:30:00.000Z of main
 Restored branch
 ID             br-restless-frost-123456
 Name           feature/user-auth

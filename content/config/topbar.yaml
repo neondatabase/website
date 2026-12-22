@@ -1,4 +1,4 @@
-text: 'Egress is now 10% cheaper, and every paid project still includes 500 GB a month'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/were-lowering-egress-prices'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

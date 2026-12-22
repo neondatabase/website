@@ -10,7 +10,7 @@ summary: >-
   uses an existing auth provider and you need provider-specific configuration
   details rather than the default Managed Better Auth setup.
 enableTableOfContents: true
-updatedOn: '2026-10-30T20:07:37.000Z'
+updatedOn: '2026-12-22T19:39:45.507Z'
 redirectFrom:
   - /docs/guides/neon-authorize
 ---
@@ -74,6 +74,8 @@ The key steps:
 3. Neon validates the tokens using your provider's [JWKS (JSON Web Key Set)](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-key-sets) URL.
 4. The Data API enforces [Row-Level Security policies](/docs/guides/row-level-security) based on the user identity in the JWT.
 
+Validation uses only the token and your JWKS, so the Data API doesn't see sessions ending in your provider. A JWT issued before the user signs out, or before you revoke their session, keeps working until it expires. Keep token lifetimes short in your provider, and check session state in your application for operations that must stop as soon as a session is revoked.
+
 ## Required JWT claims
 
 Neon checks the token's signature against your JWKS URL, but a valid signature is only half the story. The database role the query runs as comes from the token's `role` claim, not from the fact that the token passed validation. This trips up custom providers most often, because they don't add a `role` claim unless you configure them to.
@@ -85,7 +87,7 @@ If a token has no `role` claim, the request runs as the fallback `anonymous` rol
 
 ## Add your authentication provider
 
-You can configure your authentication provider when you first enable the Data API, or add it later from the **Settings** tab. Select **Other Provider** from the dropdown and enter:
+You can configure your authentication provider when you first enable the Data API, or add it later: on the **Data API** page, click **Configure Data API**, then **Add provider**. Select **Other** from the provider options and enter:
 
 - Your provider's **JWKS URL** (see provider-specific instructions below).
 - Your **JWT Audience** value, if required by your provider (see [What is JWT Audience?](#what-is-jwt-audience) below).

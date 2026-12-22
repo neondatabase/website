@@ -19,10 +19,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/azure-native-integration-ga/cover.jpg
-  alt: null
+  alt: 'Glowing launch button with the Azure logo on a blue and black background'
 isFeatured: true
 seo:
-  title: Neon’s Microsoft Azure Native Integration is Generally Available - Neon
+  title: Neon's Microsoft Azure Native Integration is GA
   description: >-
     Neon's May 2025 Azure Native Integration GA. Neon Azure regions are now deprecated; see neon.com/docs/import/azure-regions-deprecation.
   keywords: []
@@ -38,7 +38,7 @@ seo:
 Neon's Azure regions (`azure-eastus2`, `azure-westus3`, `azure-gwc`) were deprecated on April 7, 2026, and you can no longer create new projects in them. Active and paid projects in those regions keep running. See [Azure regions deprecation](/docs/import/azure-regions-deprecation) for your options and [regions](/docs/introduction/regions) for where you can create projects today.
 </Admonition>
 
-**Neon’s Microsoft Azure Native Integration has reached General Availability,** providing developers with a powerful, serverless Postgres solution on Azure. Neon integrates with your existing Azure workflows, including unified billing, [Microsoft single-sign on (SSO)](https://learn.microsoft.com/en-us/azure/partner-solutions/neon/manage), and full [MACC eligibility](https://neon.com/docs/introduction/billing-azure-marketplace#microsoft-azure-consumption-commitment-macc). Whether you’re building new apps or scaling global workloads, Neon brings the power of serverless Postgres to your Azure environment with zero friction.
+**Neon’s Microsoft Azure Native Integration has reached General Availability,** providing developers with a powerful, serverless Postgres solution on Azure. Neon integrates with your existing Azure workflows, including unified billing, [Microsoft single-sign on (SSO)](https://learn.microsoft.com/en-us/azure/partner-solutions/neon/manage), and full [MACC eligibility](https://neon.com/docs#microsoft-azure-consumption-commitment-macc). Whether you’re building new apps or scaling global workloads, Neon brings the power of serverless Postgres to your Azure environment with zero friction.
 
 <video autoPlay muted loop width="1476" height="1080">
 <source src="https://cdn.neonapi.io/public/videos/pages/blog/azure-native-integration-ga/lifr-ga-video-2f8b16f6.mp4" />
@@ -81,16 +81,16 @@ If your organization has a [Microsoft Azure Consumption Commitment (MACC)](https
 
 #### **Why Neon** for Enterprise
 
-[Enterprises choose Neon](https://neon.tech/enterprise) due to its efficient scalability, strong recovery guarantees, and developer workflows that align with modern software development practices:
+[Enterprises choose Neon](https://neon.com/product/lakebase) due to its efficient scalability, strong recovery guarantees, and developer workflows that align with modern software development practices:
 
 - **Efficient scalability**: [Neon’s compute layer scales automatically based on workload](https://neon.com/docs/introduction/autoscaling), including CPU, memory, and active connections. There’s no need to overprovision resources or worry about connection limits. The benefits are smoother performance during peak traffic, lower infrastructure costs, and reduced operational overhead for engineering teams.
-- **Reliable recovery options**: Neon also enables [instant restores](https://neon.com/docs/introduction/branch-restore), even for multi-terabyte databases. This significantly reduces downtime in the event of failures, providing a [strong safety net for production environments](https://neon.com/blog/the-true-cost-of-slow-postgres-restores). Every database on Neon also includes [high availability by default,](https://neon.com/docs/introduction/high-availability) with no need to manage replicas or monitor replication lag.
+- **Reliable recovery options**: Neon also enables [instant restores](https://neon.com/docs/postgres/backup-restore/branch-restore), even for multi-terabyte databases. This significantly reduces downtime in the event of failures, providing a [strong safety net for production environments](https://neon.com/blog/the-true-cost-of-slow-postgres-restores). Every database on Neon also includes [high availability by default,](https://neon.com/docs/introduction/high-availability) with no need to manage replicas or monitor replication lag.
 - **Smoother development workflows**: Neon’s [database branching](https://neon.com/docs/introduction/branching) makes it easy to create isolated, production-like environments for testing, CI/CD, and feature development. Teams can spin up branches in seconds, iterate quickly, and [launch with confidence](https://neon.com/blog/how-mindvalley-minimizes-time-to-launch-with-neon-branches). And with scale-to-zero, idle dev and staging environments incur no cost, keeping budgets lean across the SDLC.
 
-All of this is backed by Neon’s commitment to [enterprise-grade security and compliance.](https://neon.tech/security) We follow industry best practices for encryption, access control, and data protection.
+All of this is backed by Neon’s commitment to [enterprise-grade security and compliance.](https://neon.com/security) We follow industry best practices for encryption, access control, and data protection.
 
 <Admonition type="important" title="talk to us">
-If you’re just discovering Neon, [schedule a meeting with our team](https://neon.tech/contact-sales). Our Solutions Engineers are ready to review your requirements and help you evaluate whether Neon is the right fit.
+If you’re just discovering Neon, [schedule a meeting with our team](https://neon.com/contact-sales). Our Solutions Engineers are ready to review your requirements and help you evaluate whether Neon is the right fit.
 </Admonition>
 
 ### AI Startups scaling on Azure

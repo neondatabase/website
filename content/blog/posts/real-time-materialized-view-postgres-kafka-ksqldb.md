@@ -21,15 +21,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/real-time-materialized-view-postgres-kafka-ksqldb/cover.jpeg
-  alt: null
+  alt: 'Silver coin with a sync arrows icon between Apache Kafka and Neon logos on yellow, orange and pink shapes'
 isFeatured: false
 seo:
-  title: >-
-    Build a Real-time Materialized View from Postgres Changes using Confluent's
-    ksqlDB - Neon
-  description: >-
-    Learn how to stream Postgres database changes to Apache Kafka and build a
-    materialized view that updates in real-time using ksqlDB.
+  title: 'Confluent ksqlDB: Real-time Materialized View from Postgres'
+  description: 'Stream Neon Postgres changes to Apache Kafka on Confluent Cloud with the Debezium CDC connector, then build a real-time materialized view in ksqlDB.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -45,7 +41,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/real-time-materialized-view-postgres-kafka-ksqldb/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/real-time-materialized-view-postgres-kafka-ksqldb/neon-ksqldb-materialized-views-1024x576-45232e8f.jpeg)
+![Sync icon coin between Apache Kafka and Neon logos, illustrating streaming Postgres changes to Kafka](https://cdn.neonapi.io/public/images/pages/blog/real-time-materialized-view-postgres-kafka-ksqldb/neon-ksqldb-materialized-views-1024x576-45232e8f.jpeg)
 
 Neon’s support for Postgres’ logical replication features opens up a variety of interesting use cases, including for real-time streaming architectures based on [change data capture](https://neon.com/blog/change-data-capture-with-serverless-postgres#why-cdc-matters). We previously demonstrated how to use [Debezium to fan-out changes](https://neon.com/blog/fan-out-postgres-changes-using-debezium-and-upstash-redis) from Postgres by using Redis as a message broker.
 
@@ -98,7 +94,7 @@ Keeping the view current requires issuing a `REFRESH MATERIALIZED VIEW` query af
 
 A more scalable and flexible approach involves a microservices architecture that uses change data capture with logical replication to stream player data and score events to an Apache Kafka cluster for processing, as outlined in the following architecture diagram.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/real-time-materialized-view-postgres-kafka-ksqldb/table-d0760e22.jpg)
+![Diagram: Postgres logical replication feeds a Debezium connector, Apache Kafka and ksqlDB in Confluent Cloud for a live leaderboard](https://cdn.neonapi.io/public/images/pages/blog/real-time-materialized-view-postgres-kafka-ksqldb/table-d0760e22.jpg)
 
 An Apache Kafka cluster is a collection of brokers (or nodes) that enable parallel processing of records by downstream subscribers such as ksqlDB. Data is organized into topics in Apache Kafka, and topics are split into partitions that are replicated across the brokers in the cluster to enable high availability. The beauty of using Apache Kafka and Kafka Connect is that connectors can source events from one system and sink them to other systems, including back to Postgres, if you want! You could even place Kafka in front of Postgres to insert score events into the database in a controlled manner.
 
