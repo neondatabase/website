@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/security/security
   - /docs/security
   - /docs/introduction/security
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-22T18:52:54.846Z'
 ---
 
 Neon secures the infrastructure your data runs on. You decide who can reach your account, your projects, and your data. This page walks through the controls you have at each layer and links to the page that sets each one up.
