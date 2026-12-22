@@ -178,14 +178,14 @@
         "query": {
           "options": {
             "source": {
-              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"]
+              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "ai_gateway", "functions"]
             }
           }
         },
         "field-values": {
           "options": {
             "source": {
-              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"]
+              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "ai_gateway", "functions"]
             }
           }
         }
