@@ -176,5 +176,13 @@
     "tailwindcss": "^4.2.1",
     "vitest": "^4.1.11",
     "ws": "^7.5.15"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    },
+    "micromark-extension-math": {
+      "katex": "0.18.10"
+    }
   }
 }
