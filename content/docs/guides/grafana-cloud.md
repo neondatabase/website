@@ -48,7 +48,7 @@ The integration exports [a set of metrics](#available-metrics) including:
 
 <FeatureBetaProps feature_name="Postgres logs export" />
 
-With the Grafana Cloud integration, you can forward Postgres logs to your Grafana Cloud stack. These logs provide visibility into database activity, errors, and performance. See [Export Postgres logs to Grafana Cloud](#export-postgres-logs-to-grafana-cloud) for details.
+With the Grafana Cloud integration, you can forward Postgres logs to your Grafana Cloud stack. These logs provide visibility into database activity, errors, and performance. See [Export Postgres logs to Grafana Cloud](#export-postgres-logs) for details.
 
 ## Prerequisites
 

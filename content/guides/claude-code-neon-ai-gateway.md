@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-22T16:58:35.768Z'
 ---
 
 Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
@@ -53,6 +53,12 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 </TabItem>
 
 </Tabs>
+
+## How Claude Code uses the gateway
+
+Claude Code gets the token by running the `apiKeyHelper` command in its settings file, which reads the token from your keychain or a token file. It sends each model request with its tool definitions to the gateway's Anthropic Messages endpoint, and the gateway streams the reply back from the Claude model. When the model asks for a tool, like a shell command or a file edit, Claude Code runs it on your machine and sends the output in the next request:
+
+<InlineSvg src="/docs/guides/claude-code-neon-ai-gateway-flow.svg" title="Claude Code on your machine reads the gateway base URL and an apiKeyHelper command from settings.json. The command prints the Neon AI Gateway token from your keychain or a token file. Claude Code sends each model request with its tools to /anthropic/v1/messages on your branch's gateway host, which routes Fable, Opus, Sonnet, and Haiku requests to the model and streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Claude Code runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -215,7 +221,7 @@ For the gateway's other Claude models, such as older versions, you have three op
 
 - Map a role to another model, for example `"ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-8"` in the `env` block, so the `opus` role uses Opus 4.8. `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_DEFAULT_HAIKU_MODEL`, and `ANTHROPIC_DEFAULT_FABLE_MODEL` work the same way. If a later Claude Code version defaults to a model the gateway doesn't serve yet, requests fail with `API Error: 400 unknown model`, and you can use this to pin a model that it does.
 
-The endpoint only supports Anthropic models. Running `claude --model gpt-5-5` returns `API Error: 400 model "gpt-5-5" is not available on the anthropic_messages endpoint`.
+The endpoint supports the models listed in [Anthropic Messages API](/docs/ai-gateway/anthropic-messages#supported-models). Running `claude --model gpt-5-5` returns `API Error: 400 model "gpt-5-5" is not available on the anthropic_messages endpoint`.
 
 File edits and shell commands, subagents, the WebSearch and WebFetch tools, image reading, and prompt caching also work through the gateway. Prompt caching is on by default, so later requests read the repeated part of each prompt from the cache. Cache reads cost less than input without caching.
 

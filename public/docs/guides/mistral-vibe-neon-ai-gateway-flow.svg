@@ -1,67 +1,86 @@
-<svg viewBox="0 0 688 452" width="688" height="452" xmlns="http://www.w3.org/2000/svg" data-name="mistral-vibe-neon-ai-gateway-flow" role="img" aria-label="Mistral Vibe on your machine reads its providers from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Vibe sends each model request with its tools to your branch's gateway host: Claude, Gemini, Kimi, GLM, and other models to /v1/chat/completions, and GPT models to /openai/v1/responses. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Vibe runs it on your machine and sends the output in the next request.">
+<svg viewBox="0 40 928 304" width="928" height="304" xmlns="http://www.w3.org/2000/svg" data-name="mistral-vibe-neon-ai-gateway-flow" role="img" aria-label="Mistral Vibe on your machine reads its providers from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Vibe sends each model request with its tools to your branch's gateway host: Claude, Kimi, GLM, and other chat models to /v1/chat/completions, and GPT models to /openai/v1/responses. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Vibe runs it on your machine and sends the output in the next request.">
 <defs><marker id="mistral-vibe-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
 <style>
   svg[data-name="mistral-vibe-neon-ai-gateway-flow"] {
     --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
-    --green: #12865F; --brand: #16A06D; --fg: #000000;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
   }
   :where(.dark) svg[data-name="mistral-vibe-neon-ai-gateway-flow"] {
     --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
-    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
   }
   @media (prefers-color-scheme: dark) {
     svg:root[data-name="mistral-vibe-neon-ai-gateway-flow"] {
       --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
-      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
     }
   }
   svg[data-name="mistral-vibe-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
-  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .label { font-size: 17px; font-weight: 600; fill: var(--text); }
-  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 14px; fill: var(--muted); }
-  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
-  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .small { font-size: 15.5px; fill: var(--green); }
-  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .lane { font-size: 13.5px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .code, svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
   svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
   svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
-  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--green); stroke-width: 1; }
-  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="mistral-vibe-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
 </style>
-  <text x="16" y="26" class="lane">YOUR MACHINE</text>
-  <rect x="16" y="40" width="208.0" height="76" rx="10" class="box"/>
-  <g transform="translate(30,66.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></g>
-  <text x="66" y="74.0" class="label">Shell function</text>
-  <text x="66" y="95.0" class="code">keychain or file</text>
-  <rect x="240.0" y="40" width="208.0" height="76" rx="10" class="box accent"/>
-  <g transform="translate(254.0,66.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
-  <text x="290.0" y="74.0" class="label">Mistral Vibe</text>
-  <text x="290.0" y="95.0" class="code">config.toml</text>
-  <rect x="464.0" y="40" width="208.0" height="76" rx="10" class="box"/>
-  <g transform="translate(478.0,66.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 14l-2 2 2 2M15 14l2 2-2 2"/></g>
-  <text x="514.0" y="74.0" class="label">Tools</text>
-  <text x="514.0" y="95.0" class="code">shell, file edits</text>
-  <path d="M224.0,78.0 L236.0,78.0" class="ln" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
-  <path d="M448.0,66 L460.0,66" class="ln" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
-  <path d="M464.0,94 L452.0,94" class="ln" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
-  <rect x="16" y="196" width="656" height="112" rx="10" class="box accent"/>
-  <g transform="translate(32,210) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="66" y="229" class="label">Neon AI Gateway</text>
-  <text x="216" y="229" class="code">your branch host</text>
-  <rect x="26" y="250" width="300.0" height="40" rx="7" class="chip"/>
-  <text x="176.0" y="275" class="code ok" text-anchor="middle">/v1/chat/completions</text>
-  <rect x="362.0" y="250" width="300.0" height="40" rx="7" class="chip"/>
-  <text x="512.0" y="275" class="code ok" text-anchor="middle">/openai/v1/responses</text>
-  <path d="M314.0,116 L314.0,192" class="ln" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
-  <text x="304.0" y="161.0" class="small" text-anchor="end">request, tools</text>
-  <path d="M374.0,196 L374.0,120" class="ln" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
-  <text x="384.0" y="161.0" class="small">streamed reply</text>
-  <rect x="16" y="356" width="320.0" height="76" rx="10" class="box"/>
-  <g transform="translate(30,382.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
-  <text x="66" y="390.0" class="label">Claude, Kimi, GLM</text>
-  <text x="66" y="411.0" class="code">chat completions</text>
-  <path d="M176.0,290 L176.0,352" class="ln" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
-  <rect x="352.0" y="356" width="320.0" height="76" rx="10" class="box"/>
-  <g transform="translate(366.0,382.0) scale(1.0000)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
-  <text x="402.0" y="390.0" class="label">GPT</text>
-  <text x="402.0" y="411.0" class="code">responses</text>
-  <path d="M512.0,290 L512.0,352" class="ln" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,73.5) scale(1)" style="fill: var(--fg)" fill-rule="evenodd"><path clip-rule="evenodd" d="M3.428 3.4h3.429v3.428h3.429v3.429h-.002 3.431V6.828h3.427V3.4h3.43v13.714H24v3.429H13.714v-3.428h-3.428v-3.429h-3.43v3.428h3.43v3.429H0v-3.429h3.428V3.4zm10.286 13.715h3.428v-3.429h-3.427v3.429z"></path></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">Mistral Vibe</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">vibe command</text>
+  <rect x="366" y="60" width="250" height="94" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/openai/v1/responses</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">GPT</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">openai responses</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">Claude, Kimi, GLM</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">Tools</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">shell, file edits</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">config.toml</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">token from env var</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">request, tools</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
+  <path d="M616,130 L684,223" class="ln green" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">tool call</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">output</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#mistral-vibe-neon-ai-gateway-flow-g)"/>
+  <text x="322" y="206" class="small green" text-anchor="start">settings</text>
 </svg>

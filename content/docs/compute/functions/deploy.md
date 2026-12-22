@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-15T23:57:04.191Z'
+updatedOn: '2026-12-22T14:20:05.953Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -255,5 +255,11 @@ DELETE /projects/{project_id}/branches/{branch_id}/functions/{slug}
 
 </TabItem>
 </Tabs>
+
+#### Functions and branches
+
+A child branch inherits its parent's functions as they are when the branch is created. They appear in the child's function list and serve from the child's own branch-specific URLs, against the child's data. Later deploys on the parent don't update existing child branches.
+
+Deletion is branch-local. Deleting an inherited function on a child branch removes it from that branch only; the parent and any sibling branches keep their copies. Deleting a function on the parent doesn't remove copies already inherited by existing child branches.
 
 <NeedHelp/>
