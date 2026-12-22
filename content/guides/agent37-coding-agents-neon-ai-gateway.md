@@ -200,7 +200,7 @@ env: (token, baseUrl) => ({
 }),
 ```
 
-Claude Code picks a model per role, so the role variables set each role to a gateway model id. A turn sent with `"model": "opus"` then runs `claude-opus-5-5`. The Anthropic endpoint accepts Anthropic models only. See [Anthropic Messages API](/docs/ai-gateway/anthropic-messages) for the list.
+Claude Code picks a model per role, so the role variables set each role to a gateway model id. A turn sent with `"model": "opus"` then runs `claude-opus-5-5`. See [Anthropic Messages API](/docs/ai-gateway/anthropic-messages#supported-models) for the models the endpoint accepts.
 
 ## Point Codex at the gateway
 

@@ -932,6 +932,8 @@
           items:
             - title: 'API'
               slug: realtime/reference/api
+            - title: 'Extensions'
+              slug: realtime/reference/extensions
     - title: Functions
       icon: features
       slug: compute/functions/overview
@@ -1195,6 +1197,10 @@
                   slug: ai-gateway/recipes/evals
         - section: Reference
           items:
+            - title: Prompt caching
+              slug: ai-gateway/prompt-caching
+              tag: new
+              tagTheme: green
             - title: Authentication
               slug: ai-gateway/authentication
             - title: Data retention
@@ -1377,6 +1383,8 @@
       items:
         - title: Overview
           slug: security/security-overview
+        - title: Security checklist
+          slug: security/security-checklist
         - title: Security reporting
           slug: security/security-reporting
         - title: Compliance
@@ -1411,6 +1419,8 @@
           slug: introduction/usage-calculations
         - title: Cost optimization
           slug: introduction/cost-optimization
+        - title: Reduce storage
+          slug: introduction/reduce-storage
         - title: Network transfer costs
           slug: introduction/network-transfer
         - title: AWS Marketplace

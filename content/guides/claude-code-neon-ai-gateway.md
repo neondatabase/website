@@ -221,7 +221,7 @@ For the gateway's other Claude models, such as older versions, you have three op
 
 - Map a role to another model, for example `"ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-8"` in the `env` block, so the `opus` role uses Opus 4.8. `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_DEFAULT_HAIKU_MODEL`, and `ANTHROPIC_DEFAULT_FABLE_MODEL` work the same way. If a later Claude Code version defaults to a model the gateway doesn't serve yet, requests fail with `API Error: 400 unknown model`, and you can use this to pin a model that it does.
 
-The endpoint only supports Anthropic models. Running `claude --model gpt-5-5` returns `API Error: 400 model "gpt-5-5" is not available on the anthropic_messages endpoint`.
+The endpoint supports the models listed in [Anthropic Messages API](/docs/ai-gateway/anthropic-messages#supported-models). Running `claude --model gpt-5-5` returns `API Error: 400 model "gpt-5-5" is not available on the anthropic_messages endpoint`.
 
 File edits and shell commands, subagents, the WebSearch and WebFetch tools, image reading, and prompt caching also work through the gateway. Prompt caching is on by default, so later requests read the repeated part of each prompt from the cache. Cache reads cost less than input without caching.
 
