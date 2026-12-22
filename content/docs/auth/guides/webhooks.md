@@ -13,7 +13,7 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-11-27T09:46:59.429Z'
+updatedOn: '2026-12-22T13:41:07.426Z'
 ---
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
@@ -244,7 +244,7 @@ If sign-up metadata is present and passes validation, it is included as `event_d
 
 ### Populating signup_metadata from the client
 
-Client-supplied `signup_metadata` is not currently supported for email/password signup. The `signUp.email()` method accepts only `email`, `password`, `name`, `image`, and `rememberMe`. Any extra fields are ignored and will not appear in the webhook payload.
+Client-supplied `signup_metadata` is not currently supported for email/password signup. The `signUp.email()` method accepts only `email`, `password`, `name`, `image`, `callbackURL`, and `rememberMe`. Any extra fields are ignored and will not appear in the webhook payload.
 
 For invitation-code validation at the `user.before_create` stage, validate the code on your server before calling `signUp.email()`.
 
