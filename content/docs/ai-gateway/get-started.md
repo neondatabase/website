@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-22T20:04:17.588Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -33,7 +33,7 @@ With the [Neon CLI](/docs/cli/credentials), run:
 neon credentials create --scope ai_gateway:invoke
 ```
 
-Or, in the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. Click **Reveal credential** to show `NEON_AI_GATEWAY_TOKEN`, or **Copy snippet** to copy it together with `NEON_AI_GATEWAY_BASE_URL`. Use **Rotate credential** to issue a new token. On the Free plan, the Connect dialog has no **AI Gateway** tab. Open your project's **Settings** > **Credentials** and select **Create credential** instead.
+Or, in the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. Click **Reveal credential** to show `NEON_AI_GATEWAY_TOKEN`, or **Copy snippet** to copy it together with `NEON_AI_GATEWAY_BASE_URL`. Use **Rotate credential** to issue a new token. On the Free plan, the Connect dialog has no **AI Gateway** tab. Open your project's **Settings** > **Credentials**, select **Create credential**, and choose the `ai_gateway:invoke` scope instead.
 
 Or use the API:
 

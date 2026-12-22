@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-22T20:04:17.588Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -32,7 +32,7 @@ The `api_token` is printed when you create the credential; set it as `NEON_AI_GA
 </TabItem>
 <TabItem>
 
-In the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. The snippet includes both gateway env vars (see [Environment variables](#environment-variables) below). Click **Reveal credential** to show the token, or **Copy snippet** to copy the full `.env`. Use **Rotate credential** to replace the token in place. On the Free plan, the Connect dialog has no **AI Gateway** tab, so create the credential from **Settings** > **Credentials** as described below.
+In the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. The snippet includes both gateway env vars (see [Environment variables](#environment-variables) below). Click **Reveal credential** to show the token, or **Copy snippet** to copy the full `.env`. Use **Rotate credential** to replace the token in place. On the Free plan, the Connect dialog has no **AI Gateway** tab, so create one with the `ai_gateway:invoke` scope from **Settings** > **Credentials**, as described below.
 
 The Connect dialog reveals and rotates the current credential. If the branch has none, the **AI Gateway** tab offers **Create & copy credential**, which creates one with the `ai_gateway:invoke` scope. To create a credential with other scopes, open your project's **Settings** > **Credentials** and select **Create credential**. To list all credentials for the branch or revoke one, use the [Neon CLI](/docs/cli/credentials) or the API (below).
 
