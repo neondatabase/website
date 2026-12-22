@@ -4,10 +4,10 @@ subtitle: How HaulerPro runs a production transportation management system on se
 author: william-suthoff
 enableTableOfContents: true
 createdAt: '2026-12-22T00:00:00.000Z'
-updatedOn: '2026-12-22T21:23:06.050Z'
+updatedOn: '2026-12-22T21:40:08.722Z'
 ---
 
-HaulerPro is a transportation management system for independent truckers and small fleets, the owner-operators and small carriers that most freight software overlooks. HaulerPro is a small family company, and I build and run the product myself. That shaped one early decision more than any other: I couldn't afford to babysit a database server. There's no ops person, no time to tune a Postgres instance at midnight, and no budget for capacity that sits unused.
+HaulerPro is a transportation management system for independent truckers and small fleets, the owner-operators and small carriers that most freight software overlooks. We're a small family company, and I build and run the product myself, which shaped one early decision more than any other: I couldn't afford to babysit a database server. There's no ops person, no time to tune a Postgres instance at midnight, and no budget for capacity that sits unused.
 
 This guide covers how HaulerPro runs a multi-tenant production workload on Neon serverless Postgres with Netlify Functions, what that pairing does well for a small team, and what we use Neon branches for today.
 
