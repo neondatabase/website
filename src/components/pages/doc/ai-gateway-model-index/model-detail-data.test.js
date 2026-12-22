@@ -60,6 +60,26 @@ describe('getModelDetailPageData', () => {
     ]);
   });
 
+  it('says a free model still needs credits', () => {
+    const { content } = getModelDetailPageData({
+      id: 'example-free-model',
+      name: 'Example Free Model',
+      labName: 'Example Lab',
+      providerName: 'Example Provider',
+      endpoints: [],
+      inputsLabel: 'text',
+      contextLabel: '1M',
+      releaseLabel: 'Dec 2026',
+      costInputLabel: 'Free',
+      costOutputLabel: 'Free',
+    });
+
+    expect(content).toContain(
+      '## Input /M\n\nFree. Your organization still needs AI Gateway credits to call this model;'
+    );
+    expect(content).toContain('## Output /M\n\nFree');
+  });
+
   // No Inputs, Context, or Output /M — those describe chat completion behavior, not a fixed
   // vector length, and there is no completion to charge for.
   it('reports Dimensions instead of the chat-shaped sections for an embedding model', () => {

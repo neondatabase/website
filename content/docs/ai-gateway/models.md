@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-22T16:52:26.615Z'
+updatedOn: '2026-12-22T17:05:18.254Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -59,7 +59,7 @@ A separate account-level daily spend limit also applies and can block AI Gateway
 AI Gateway usage draws down a prepaid credit balance. Here's how pricing works:
 
 - **Any plan.** AI Gateway is available on every Neon plan, including Free, with no difference in pricing or model access between plans. On the Free plan, you add a payment card to buy credits and your organization stays on Free. Any account with prepaid credits can use every model in the catalog. See [Model access](#model-access) for details.
-- **Free models.** A model listed as **Free** in the model catalog (`0` in [`/models.json`](https://neon.com/models.json)) currently costs nothing to use. The [model access](#model-access) requirements still apply, and the model can get a price later.
+- **Free models.** A model shown as **Free** in the model catalog (`cost.input` and `cost.output` are `0` in [`/models.json`](https://neon.com/models.json)) doesn't use up credits right now. Your organization still needs AI Gateway credits to call it, as with any other model, so [buy credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits) first and keep your balance above the $2 minimum. A free model can get a price later, and usage from then on draws down credits.
 - **No markup.** Neon charges the same per-token rate as the model provider. Published provider prices are passed on to users with no additional markup.
 - **Prepaid credits.** Inference draws down a prepaid credit balance. 1 credit equals $1 USD, with a $5 minimum purchase, and credits are valid for 12 months from purchase. You buy credits from the **Billing** page in the [Neon Console](https://console.neon.tech/app/billing).
 
