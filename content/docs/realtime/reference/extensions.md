@@ -6,6 +6,7 @@ summary: >-
   queries, including requirements for hstore, PostGIS, unaccent dictionaries,
   trigram matching, and Lakebase Text BM25 search.
 enableTableOfContents: true
+updatedOn: '2026-12-22T13:44:43.282Z'
 ---
 
 Neon Realtime can use supported Postgres extension functions in live queries.
@@ -36,7 +37,7 @@ additional requirements. These contracts describe the PostgreSQL 18 runtime.
 | :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Indexes and types                | `bloom`, `btree_gin`, `btree_gist`, `cube`, `intarray`, `ip4r`, `prefix`, `roaringbitmap`, `seg`, `vector`                                                          |
 | Text, matching, and validation   | `citext`, `dict_int`, `dict_xsyn`, `earthdistance`, `fuzzystrmatch`, `isn`, `lakebase_tokenizer`, `ltree`, `pg_jsonschema`, `pg_trgm`, `semver`, `unaccent`, `xml2` |
-| Identifiers and scalar utilities | `hstore`, `lo`, `neon_procstat`, `pg_graphql`, `pg_uuidv7`, `pgcrypto`, `pgx_ulid`, `uuid-ossp`                                                                     |
+| Identifiers and scalar utilities | `hstore`, `lo`, `pg_graphql`, `pg_uuidv7`, `pgcrypto`, `pgx_ulid`, `uuid-ossp`                                                                                      |
 | Spatial and language support     | `postgis`, `plpgsql`                                                                                                                                                |
 
 `lakebase_vector` and `lakebase_text` are also available as managed preloaded
@@ -246,8 +247,6 @@ stateful APIs available. In particular:
 - `pgcrypto` supports immutable crypto helpers such as digest, encryption,
   decryption, armor, and verification. Randomness and key-generation functions
   are not supported.
-- `neon_procstat` supports only the `neon_procstat_clock_tick()` and
-  `neon_procstat_page_size()` constants, not live process-statistics functions.
 - `pg_graphql` supports only `graphql.comment_directive(text)`, not the GraphQL
   resolver.
 - `lo` supports the `lo_oid(lo)` cast. It does not make large-object content
