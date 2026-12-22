@@ -295,6 +295,24 @@ CREATE ROLE dev_user1 WITH LOGIN PASSWORD '<password>';
 GRANT dev_users TO dev_user1;
 ```
 
+## Grant membership in a role
+
+In Postgres 16 and later, granting membership in a role, such as `GRANT readonly TO readonly_user1`, requires the `ADMIN` option on that role. Membership in [neon_superuser](/docs/manage/roles#the-neonsuperuser-role) doesn't bypass this. A role that creates another role with SQL gets the `ADMIN` option on it automatically, so your Neon role can grant the group roles it created, as in the steps above.
+
+Your Neon role can't grant a role created in the Neon Console, with the Neon CLI or API, or by another role:
+
+```sql
+GRANT api_role TO readonly_user1;
+-- ERROR:  permission denied to grant role "api_role"
+-- DETAIL:  Only roles with the ADMIN option on role "api_role" may grant this role.
+```
+
+Create the group roles you plan to grant with SQL, as the role that will manage their membership. To let another role manage a role that a different role created, have the creating role grant it with the `ADMIN` option:
+
+```sql
+GRANT group_role TO neondb_owner WITH ADMIN OPTION;
+```
+
 ## Revoke privileges
 
 If you set up privilege-holding roles as described above, you can revoke privileges by removing assigned roles. For example, to remove the `readwrite` role from `readwrite_user1`, run the following SQL statement:
