@@ -80,7 +80,7 @@ To verify:
 1. Sign in to LinkedIn and allow access.
 1. You return to the Console.
 
-When verification succeeds, the Console shows "You're verified on LinkedIn", and higher limits apply within a few minutes. Otherwise, you see one of these messages:
+When verification succeeds, the Console shows "You're verified on LinkedIn", and your higher limits apply. Otherwise, you see one of these messages:
 
 - **One more step on LinkedIn**: your LinkedIn account needs additional verification. Complete it on LinkedIn, then verify again.
 - **LinkedIn verification unavailable**: LinkedIn isn't currently offered in your region or for your account type.
