@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-22T19:45:47.994Z'
+updatedOn: '2026-12-22T21:05:40.940Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -32,6 +32,7 @@ This topic describes how to resolve connection errors you may encounter when usi
 - [cannot execute ... in a read-only transaction (SQLSTATE 25006)](#error-read-only-transaction)
 - [Postgrex: DBConnection ConnectionError ssl send: closed](#postgrex-dbconnection-connectionerror-ssl-send-closed)
 - [query_wait_timeout SSL connection has been closed unexpectedly](#querywaittimeout-ssl-connection-has-been-closed-unexpectedly)
+- [Connection pool exhaustion](#connection-pool-exhaustion)
 - [The request could not be authorized due to an internal error](#the-request-could-not-be-authorized-due-to-an-internal-error)
 - [Terminating connection due to idle-in-transaction timeout](#terminating-connection-due-to-idle-in-transaction-timeout)
 - [Could not extend file because project size limit has been exceeded](#could-not-extend-file-because-project-size-limit-has-been-exceeded)
@@ -312,6 +313,52 @@ The `query_wait_timeout` setting is a PgBouncer configuration option that determ
 To avoid this error, we recommend reviewing your workload. If it includes batch processing with `UPDATE` or `INSERT` statements, review their performance. Slow queries may be the root cause. Try optimizing these queries to reduce execution time, which can help prevent them from exceeding the timeout.
 
 Alternatively, Neon can increase the `query_wait_timeout` value for you, but this is not typically recommended, as increasing the timeout can lead to higher latency or blocked queries under heavy workloads.
+
+## Connection pool exhaustion
+
+When an application runs out of database connections, requests fail or hang, often on several endpoints at once. The error your client gets tells you which limit you hit:
+
+| Error                                                                                               | Connection string | Cause                                                                               | What to do                                                                                                                                |
+| --------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `remaining connection slots are reserved for roles with the SUPERUSER attribute` (SQLSTATE `53300`) | Direct or pooled  | The compute's `max_connections` is full                                             | See [Remaining connection slots are reserved](#remaining-connection-slots-are-reserved-for-roles-with-the-superuser-attribute)            |
+| `query_wait_timeout` (SQLSTATE `08P01`)                                                             | Pooled            | Every connection in the pool for that user and database stayed busy for 120 seconds | Keep transactions short, or use a larger compute. See [query_wait_timeout](#querywaittimeout-ssl-connection-has-been-closed-unexpectedly) |
+| `no more connections allowed (max_client_conn)`                                                     | Pooled            | 10,000 client connections to the pooler                                             | Close leaked connections, use a client-side pool, or run fewer application instances                                                      |
+| `too many connections for role "<role>"` (SQLSTATE `53300`)                                         | Direct            | The role's own `CONNECTION LIMIT`, not the compute's limit                          | Raise the limit with `ALTER ROLE <role> CONNECTION LIMIT <n>;`, or remove it with `-1`                                                    |
+
+On the pooled connection string, a role at its `CONNECTION LIMIT` doesn't fail right away. Its queries wait in the pooler's queue and then fail with `query_wait_timeout`.
+
+The pooler limits, and the compute size that sets each one, are in [Connection limits](/docs/connect/connection-pooling#connection-limits).
+
+### Find what's holding connections
+
+Count sessions by user, database, and state, and compare the total with `SHOW max_connections;`:
+
+```sql
+SELECT usename, datname, state, count(*)
+FROM pg_stat_activity
+GROUP BY usename, datname, state
+ORDER BY count(*) DESC;
+```
+
+The pooler keeps a separate pool for each user and database pair, so one busy pair can fill its pool while others still have room. Many sessions in the `idle in transaction` state usually mean the application opens transactions and doesn't finish them. The [Monitoring page](/docs/introduction/monitoring-page#postgres-connections-count) graphs connections over time, and its [pooler graphs](/docs/introduction/monitoring-page#pooler-client-connections) show clients waiting for a pool connection.
+
+### Common causes
+
+- **Connections that are never released.** Return each client to its pool, even when a query throws:
+
+  ```javascript
+  const client = await pool.connect();
+  try {
+    await client.query('SELECT * FROM users');
+  } finally {
+    client.release();
+  }
+  ```
+
+- **A large client-side pool in every serverless instance.** Each instance multiplies its pool size, so keep it at 1 or 2 per instance and let the pooler share connections. See [Serverless connection pooling](/docs/guides/serverless-connection-pooling).
+- **A direct connection string in the application.** Use the pooled connection string, with `-pooler` in the hostname. See [Choose a connection](/docs/connect/connection-pooling#choose-a-connection).
+- **Long or abandoned transactions.** They hold a pool connection until they end. Set `idle_in_transaction_session_timeout` so Postgres closes abandoned ones. See [Terminating connection due to idle-in-transaction timeout](#terminating-connection-due-to-idle-in-transaction-timeout).
+- **A compute that's too small for the workload.** A larger compute raises both `max_connections` and the pool size. See [Connection limits without connection pooling](/docs/connect/connection-pooling#connection-limits-without-connection-pooling).
 
 ## The request could not be authorized due to an internal error
 
