@@ -11,7 +11,7 @@ summary: >-
   rotating credentials after a leak, then paid-plan controls: protected
   branches (Launch plan and Scale plan) and IP Allow and Private Networking (Scale plan).
 enableTableOfContents: true
-updatedOn: '2026-12-07T17:26:43.988Z'
+updatedOn: '2026-12-22T13:47:00.206Z'
 ---
 
 Use this checklist to secure a Neon project before it holds production data. Start with the controls available on every plan, then add the ones your paid plan includes. Each item links to a section below, and each section links to the page that sets it up. For an explanation of how these controls fit together, see the [Security overview](/docs/security/security-overview). For what each plan includes, see [Security features by plan](/docs/security/security-overview#security-features-by-plan).
@@ -126,6 +126,6 @@ Available on the Launch and Scale plans. Mark your production branch as [protect
 
 ### Restrict network access to Postgres
 
-Available on the Scale plan. Use [IP Allow](/docs/introduction/ip-allow) to block Postgres connections from addresses outside your allowlist, or [Private Networking](/docs/guides/neon-private-networking) to connect from your AWS VPC over AWS PrivateLink. Both restrict Postgres only, and some Neon services stop working while they're on. Check [IP Allow and other Neon services](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) first. On another plan, you can request a Private Networking trial from the **Network Security** page in your project settings.
+Available on the Scale plan. Use [IP Allow](/docs/introduction/ip-allow) to block Postgres connections from addresses outside your allowlist, or [Private Networking](/docs/guides/neon-private-networking) to connect from your AWS VPC over AWS PrivateLink. Both restrict Postgres only, and some Neon services stop working while they're on. Check [IP Allow and other Neon services](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) first. On another plan, you can upgrade from the **Networking** page in your project's settings.
 
 <NeedHelp/>
