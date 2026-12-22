@@ -8,7 +8,7 @@ summary: >-
   gets its own isolated auth environment, so you can test sign-up, login, and
   OAuth flows in preview or CI branches without touching production.
 enableTableOfContents: true
-updatedOn: '2026-12-03T18:27:30.713Z'
+updatedOn: '2026-12-19T12:53:16.885Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/auth/migrate/from-stack-auth
@@ -16,6 +16,7 @@ redirectFrom:
   - /docs/neon-auth/claim-project
   - /docs/neon-auth/create-users
   - /docs/guides/neon-auth-claim-project
+  - /docs/guides/neon-auth-tutorial
 layout: wide
 hideCopyPage: true
 ---
@@ -34,6 +35,8 @@ hideCopyPage: true
 />
 
 </div>
+
+Managed Better Auth and its managed schema upgrades operate exclusively within the `neon_auth` schema and do not modify tables in `public` or other application schemas.
 
 <Admonition type="note">
 Google sign-in uses Neon's shared Google client by default. It's for development only, so don't use it in production. [Learn more](/docs/auth/guides/setup-oauth#development-mode)

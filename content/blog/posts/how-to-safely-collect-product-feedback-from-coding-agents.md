@@ -21,15 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: How to safely collect product feedback from coding agents - Neon
-  description: >-
-    We added feedback channels to our CLI, MCP server, docs, and agent skills to
-    find where agents get stuck, while keeping users in control of what gets sent
+  description: 'How Neon collects feedback from coding agents via its CLI, MCP server, docs, and agent skills, keeping reports optional and treated as untrusted input.'
   keywords: []
   noindex: false
   ogTitle: How to safely collect product feedback from coding agents - Neon
-  ogDescription: >-
-    We added feedback channels to our CLI, MCP server, docs, and agent skills to
-    find where agents get stuck, while keeping users in control of what gets sent
+  ogDescription: 'How Neon collects feedback from coding agents via its CLI, MCP server, docs, and agent skills, keeping reports optional and treated as untrusted input.'
   image: null
 ---
 
@@ -64,7 +60,7 @@ At Neon, agents reach us mainly through these:
 
 ## Adding feedback channels to the Neon CLI, MCP server, docs, and agent skills
 
-We then built each feedback channel to match how agents already use that surface. Every channel sends a short text report and nothing else, and [all of them are documented on this page](https://neon.com/feedback).
+We then built each feedback channel to match how agents already use that surface. Every channel sends a short text report and nothing else, and [all of them are documented on this page](https://neon.com/docs/introduction/feedback).
 
 ### Neon CLI
 
@@ -155,7 +151,7 @@ Once we have feedback coming in and we've sanitized, anonymized, and aggregated 
 
 Reading every report by hand doesn't scale, so we feed them into a [software factory](https://neon.com/blog/building-a-software-factory-on-neon).
 
-Software factories are a big topic, so we won't go into details in this post. But in short, at Neon, we have agents sort the feedback we receive and propose fixes, with guardrails in place to check every change before we ship it.
+At Neon, we have agents sort the feedback we receive and propose fixes, with guardrails in place to check every change before we ship it. For the template and more examples, see [how to build a software factory](/software-factory).
 
 The result is a loop. Agents use our product, tell us what's broken, and we have other agents fix it.
 

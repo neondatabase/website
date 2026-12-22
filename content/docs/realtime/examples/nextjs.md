@@ -4,7 +4,7 @@ subtitle: 'Full-stack example app using Realtime with Next.js.'
 summary: >-
   Build a per-user todo app with Next.js, Drizzle and Managed Better Auth on Neon Realtime: read and seal live queries in a Server Component, renew them through a Route Handler, and settle optimistic server action writes by txid.
 enableTableOfContents: true
-updatedOn: '2026-11-23T20:49:21.830Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 This example shows how to use Neon Realtime with [Next.js](https://nextjs.org), [Drizzle ORM](https://orm.drizzle.team) and Neon's [Managed Better Auth](/docs/auth/overview), with support for [auth](#authorize-with-the-session), [SSR](#server-side-rendering), [client-side reactivity](#client-side-reactivity) and [optimistic mutations](#optimistic-mutations).
@@ -236,7 +236,7 @@ The browser calls it to [renew the sealed query](../guides/queries#renewing-seal
 ```ts filename="src/lib/todos.ts"
 import { getRealtime } from "./realtime"
 
-export const sealTodos = (userId: string) => getRealtime().seal({ query: todosQuery(userId) })
+export const sealTodos = (userId: string) => getRealtime().query(todosQuery(userId)).seal()
 ```
 
 Then call it from the Route Handler, for the user in the session:
@@ -279,13 +279,13 @@ export async function loadTodos(userId: string) {
   const query = todosQuery(userId)
   const [rows, sealedQuery] = await Promise.all([
     query, // awaiting the builder runs it
-    getRealtime().seal({ query }) // compiles the builder to SQL; never runs it
+    getRealtime().query(query).seal() // compiles the builder to SQL; never runs it
   ])
   return { rows, sealedQuery }
 }
 ```
 
-[`seal()`](../sdks/typescript/backend#backend-realtimeserverseal) returns a typed [`SealedLiveQuery<TodoRow>`](../sdks/typescript/backend#backend-sealedlivequery), so the row type flows through to the Client Component.
+`seal()` returns a typed [`SealedLiveQuery<TodoRow>`](../sdks/typescript/backend#backend-sealedlivequery), so the row type flows through to the Client Component.
 
 ### Render in a Server Component
 
@@ -673,7 +673,7 @@ function todosQuery(userId: string) {
   )
 }
 
-export const sealTodos = (userId: string) => getRealtime().seal({ query: todosQuery(userId) })
+export const sealTodos = (userId: string) => getRealtime().query(todosQuery(userId)).seal()
 ```
 
 The rest of the page changes in three places:

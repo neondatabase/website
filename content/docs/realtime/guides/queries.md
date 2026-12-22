@@ -4,7 +4,7 @@ subtitle: 'Define live SQL queries that you can subscribe to.'
 summary: >-
   Define live queries in your backend with raw SQL or Drizzle, fill in their parameters from the authenticated request, and seal them so clients can subscribe without being able to read or change them.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 Realtime works by defining and [subscribing](./subscribing) to live SQL queries. Queries are designed to be [defined&nbsp;securely](#defining-live-queries) in your backend code and [subscribed&#8209;to&nbsp;safely](#exposing-queries) in your frontend.
@@ -58,7 +58,7 @@ neon link
 neon deploy
 ```
 
-`neon deploy` enables Managed Better Auth and Realtime, waits until they're ready, and writes the four server variables below to `.env.local`. If Realtime isn't ready before the deploy stops waiting, run `neon env pull` once it is.
+`neon deploy` enables Managed Better Auth and Realtime, waits until they're ready, and writes the four server variables below to your env file (`.env` if one exists in your project directory, otherwise `.env.local`). If Realtime isn't ready before the deploy stops waiting, run `neon env pull` once it is.
 
 These are the environment variables on the server:
 
@@ -128,16 +128,22 @@ That's the setup you need to follow along with the guides. For the full boilerpl
 
 ## Defining live queries
 
-Neon Realtime supports any **deterministic SQL query** that is [supported by Postgres](/postgresql/tutorial/select).
+Neon Realtime supports **read-only, deterministic SQL queries** using [Postgres SQL](/postgresql/tutorial/select), with specific [extension contracts](../reference/extensions) for fixed-environment functions and BM25 search.
 
-This includes [where clauses](/postgresql/tutorial/where), [order by](/postgresql/tutorial/order-by) and [limit](/postgresql/tutorial/limit), [joins](/postgresql/tutorial/joins), aggregates, [group by](/postgresql/tutorial/group-by) and distinct, functions (built-in and user-defined), extensions, window functions, [sub-queries](/postgresql/tutorial/subquery), etc.
+This includes [where clauses](/postgresql/tutorial/where), [order by](/postgresql/tutorial/order-by) and [limit](/postgresql/tutorial/limit), [joins](/postgresql/tutorial/joins), aggregates, [group by](/postgresql/tutorial/group-by) and distinct, functions (built-in and user-defined), supported extension functions, window functions, [sub-queries](/postgresql/tutorial/subquery), etc.
 
-The only limitations are that:
+Live queries follow these rules:
 
 1. queries must be **read-only**, i.e.: must not have side effects
-2. any functions used in your queries must be **deterministic**
+2. functions must be **deterministic** under Realtime's fixed execution environment, except for the reviewed BM25 scorer's [stale-score search contract](../reference/extensions#bm25-search)
 
 So, for example, you can't `SELECT` over updated rows and you can't use functions like `now()` or `gen_random_uuid()`.
+
+Installing an extension does not make every function from that extension
+available in a live query. See [Realtime extension support](../reference/extensions)
+for the supported extensions and the requirements for functions such as PostGIS
+transforms, `unaccent()`, trigram similarity, and BM25 search. SQL support is
+checked when a client subscribes; sealing a query alone does not validate it.
 
 ### Table requirements
 
@@ -181,7 +187,7 @@ export const allMessages = rawSql<Message>(
 )
 ```
 
-A raw SQL query has to be a single `SELECT` statement with no `;`. With at most 32&nbsp;KiB of SQL and at most 256 parameters of up to 16&nbsp;KiB each.
+A raw SQL query has to be a single `SELECT` statement with no `;`. It can have at most 128&nbsp;KiB of SQL and at most 256 parameters of up to 16&nbsp;KiB each.
 
 #### Query parameters
 
@@ -293,23 +299,26 @@ This is where **sealing** comes in. Sealing signs and encrypts the exact query, 
 Anyone with `NEON_REALTIME_SECRET` can seal any query. Treat it like your `DATABASE_URL`, and never ship it in a browser bundle. In a Vite app, that means never giving it a `VITE_` prefix. To replace it, run [`neon realtime rotate-secret`](/docs/cli/realtime#rotate-secret).
 </Admonition>
 
-To seal a query you pass your query instance, e.g.:
+To seal a query, pass your query instance to the `query()` method of the `RealtimeServer` instance you created above. It returns a query handle for that exact query:
 
 ```ts filename="backend/server.ts"
-const query = messagesQuery(userId, channelId)
+const query = realtime.query(messagesQuery(userId, channelId))
 ```
 
-To the [`seal`](../sdks/typescript/backend#backend-realtimeserverseal) method of the `RealtimeServer` instance you created above:
+Then call the handle's `seal()` method:
 
 ```ts filename="backend/server.ts"
-const sealedQuery = await realtime.seal({ query })
+const sealedQuery = await query.seal()
 ```
 
-It's local [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) work with no network call, so it's cheap to run on every request. It returns a [`SealedLiveQuery<Row>`](../sdks/typescript/backend#backend-sealedlivequery), which has three fields:
+`realtime.query()` needs `@neon/realtime` 0.3 or later. The older [`realtime.seal({ query })`](../sdks/typescript/backend#backend-realtimeserverseal) form does the same thing and still works. Keep the handle on your backend. Each `seal()` call issues a fresh sealed query with a new expiry.
+
+Sealing is local [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) work with no network call, so it's cheap to run on every request. `seal()` returns a [`SealedLiveQuery<Row>`](../sdks/typescript/backend#backend-sealedlivequery), which has these fields:
 
 - `capability`: the encrypted query
 - `expiresAt`: when it expires, in Unix milliseconds
 - `queryFingerprint`: a stable identity for the exact query
+- `issuedAt`: when it was issued, in Unix milliseconds. It's optional, because sealed queries from SDK versions before 0.3 don't have it.
 
 The client can subscribe to a sealed query, but it can't read or change it. Your secret, your SQL and the parameter values bound to it are not readable anywhere in it. The [Live SQL API](../how-it-works#live-sql-api) verifies the capability itself, so subscribing doesn't need a call back to your server.
 
@@ -446,8 +455,8 @@ const app = new Hono().post(
     const user = await requireUser(c)
     const { channelId } = c.req.valid("json")
 
-    const query = messagesQuery(user.id, channelId)
-    const sealedQuery = await realtime.seal({ query })
+    const query = realtime.query(messagesQuery(user.id, channelId))
+    const sealedQuery = await query.seal()
 
     return c.json(sealedQuery)
   }
@@ -485,7 +494,7 @@ export const sealMessages = createServerFn({ method: "POST" })
     return data
   })
   .handler(({ data, context }) =>
-    realtime.seal({ query: messagesQuery(context.user.id, data.channelId) })
+    realtime.query(messagesQuery(context.user.id, data.channelId)).seal()
   )
 ```
 

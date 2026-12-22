@@ -28,7 +28,7 @@ const absoluteUrl = (path) => (path.startsWith('/') ? `${BASE_URL}${path}` : pat
 const escapeText = (value) =>
   String(value)
     .replace(/\r?\n|\r/g, ' ')
-    .replace(/([\\`*_[\]<>])/g, '\\$1');
+    .replace(/([\\`*_[\]<>{}])/g, '\\$1');
 
 const escapeTableCell = (value) => escapeText(value).replace(/\|/g, '\\|');
 
@@ -206,6 +206,8 @@ export const renderTemplateMarkdown = ({
   const readmeHas = (block) => Boolean(renderedReadme?.used.has(block));
 
   const related = [
+    template.id === 'software-factory' &&
+      `- [How to build a software factory](${absoluteUrl(LINKS.softwareFactory)}.md)`,
     previous &&
       `- Previous: [${escapeText(previous.title)}](${absoluteUrl(registryTemplatePageHref(previous.id))}.md)`,
     next &&

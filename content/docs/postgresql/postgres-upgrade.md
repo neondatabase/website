@@ -10,10 +10,14 @@ summary: >-
   pg_upgrade is not supported, minor version upgrades are automatic, and
   pg_dump must use an unpooled connection string.
 enableTableOfContents: true
-updatedOn: '2026-11-20T14:06:24.575Z'
+updatedOn: '2026-12-04T00:58:04.714Z'
 ---
 
 Each Neon project runs one major Postgres version, the one you chose when you created it. Neon applies minor version updates for you (see [Postgres version support](/docs/postgresql/postgres-version-support)). To move to a newer major version, such as from Postgres 17 to Postgres 19, create a new project on that version and migrate your data to it.
+
+<Admonition type="important" title="Postgres 14 has reached end of life">
+The PostgreSQL community released the final version of Postgres 14 on November 12, 2026, and no longer releases security or bug fixes for it. If your project runs Postgres 14, plan to move it to a newer version. See [Postgres 14 end of life](/docs/postgresql/postgres-version-support#postgres-14-end-of-life).
+</Admonition>
 
 To check your current version, run this in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or any SQL client:
 

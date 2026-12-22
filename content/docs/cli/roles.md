@@ -10,7 +10,7 @@ summary: >-
   names are capped at 63 bytes; commands require the Neon CLI and either
   browser-based auth or an API key.
 enableTableOfContents: true
-updatedOn: '2026-12-03T23:32:11.857Z'
+updatedOn: '2026-12-22T13:43:02.860Z'
 redirectFrom:
   - /docs/reference/cli-roles
   - /docs/cli/role
@@ -69,12 +69,16 @@ neon roles list --output json
 
 Creates a role. The role name cannot exceed 63 bytes.
 
+<Admonition type="tip" title="Pass --project-id">
+Without `--project-id`, the CLI uses the project in `NEON_PROJECT_ID` or the `.neon` file. If neither is set and the org has several projects, the command stops with an error. Pass `--project-id` in scripts and automation.
+</Admonition>
+
 <CliUsage command="roles create" />
 
 <CliOptions command="roles create" />
 
 ```bash
-neon roles create --name sally
+neon roles create --name sally --project-id <project-id>
 ```
 
 ```text filename="Output"
@@ -89,11 +93,11 @@ The create output includes the password Neon generated for the new role. Neon re
 By default, a new role joins `neon_superuser`, which makes it an admin on every database. Pass `--access read_only` for a role that can only read, or `--access read_write` for one that can also insert, update, and delete rows. A scoped role applies to one database. Name it with `--database`, or leave it out when the branch has only one. Its access is limited to the `public` schema unless you pass `--schema`, and to tables owned by that database's owner, including tables the owner creates later.
 
 ```bash
-neon roles create --name reporting --access read_only
+neon roles create --name reporting --access read_only --project-id <project-id>
 ```
 
 ```bash
-neon roles create --name app_writer --access read_write --database neondb --schema public
+neon roles create --name app_writer --access read_write --database neondb --schema public --project-id <project-id>
 ```
 
 `--database` and `--schema` work only with `--access read_only` or `--access read_write`.
@@ -121,7 +125,7 @@ Updated At             2026-11-05T14:24:30Z
 
 ## neon roles reset-password (#reset-password)
 
-Generates a new password for a role and prints it. The old password stops working. By default the command waits until the compute applies the new password, so you can connect with it right away. With `--no-wait`, it returns as soon as the API accepts the reset.
+Generates a new password for a role and prints it. The old password stops working. By default the command waits until the compute applies the new password, so you can connect with it right away. With `--no-wait`, it returns as soon as the API accepts the reset. The branch needs a read-write compute, so the reset fails on a branch with no compute. See [Manage roles](/docs/manage/roles#manage-roles).
 
 <CliUsage command="roles reset-password" />
 

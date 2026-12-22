@@ -4,7 +4,7 @@ subtitle: Run Claude Code, Codex, and OpenCode on boxd machines with one Neon AI
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-16T00:00:00.000Z'
-updatedOn: '2026-11-16T11:35:26.292Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [boxd](https://boxd.sh) runs cloud VMs for AI agents, and every machine comes with coding agents like Claude Code, Codex, and OpenCode installed. Each agent normally needs its own provider key, such as an Anthropic key for Claude Code and an OpenAI key for Codex, each with its own account and bill, but with [Neon AI Gateway](/docs/ai-gateway/overview), all three agents share one credential for Claude, GPT, Gemini, and open-weight models. You pay for every model from one [prepaid balance](/docs/ai-gateway/prepaid-credits), and switching models doesn't need a new key. Any code on the machine could read that credential, so boxd [host-bound secrets](https://boxd.sh/blog/a-secret-the-machine-never-has/) keep it out of the machine. The machine gets a `bxds_...` placeholder, and boxd swaps in the token only on HTTPS requests to your branch's gateway host.
@@ -131,7 +131,7 @@ Error: invalid or missing credential. Use an active AI Gateway credential in the
 
 Clone the example project and install its dependencies:
 
-```bash
+```bash filename="Terminal"
 git clone https://github.com/rishi-raj-jain/boxd-coding-agents-neon-ai-gateway
 cd boxd-coding-agents-neon-ai-gateway
 npm install
@@ -139,7 +139,7 @@ npm install
 
 It installs the [Neon](/docs/reference/typescript-sdk) and [boxd](https://docs.boxd.sh/reference/typescript-sdk) TypeScript SDKs, and `tsx` to run the scripts. Then, copy the environment variable file:
 
-```bash
+```bash filename="Terminal"
 cp .env.example .env
 ```
 
@@ -162,7 +162,7 @@ export const projectId = process.env.NEON_PROJECT_ID!;
 
 This step uses the Neon CLI. If you don't have it yet, see [Install and connect](/docs/cli/install). Log in, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview):
 
-```bash
+```bash filename="Terminal"
 neon login
 neon projects create --name boxd-coding-agents --region-id aws-us-east-2
 ```
@@ -173,7 +173,7 @@ Next, create a [project-scoped API key](/docs/manage/api-keys#create-project-sco
 
 Finally, create a boxd API key with the [boxd CLI](https://docs.boxd.sh/quickstart) and paste it into `BOXD_API_KEY`:
 
-```bash
+```bash filename="Terminal"
 boxd auth keys create boxd-coding-agents
 ```
 
@@ -247,7 +247,7 @@ console.log(JSON.stringify({ tokenId, secret: SECRET_NAME, boundTo: host }, null
 
 Run it:
 
-```bash
+```bash filename="Terminal"
 npm run connect
 ```
 
@@ -373,7 +373,7 @@ An `isolated: true` machine doesn't get the certificate boxd uses for host-bound
 
 Create a machine named `agents-1`:
 
-```bash
+```bash filename="Terminal"
 npm run create-machine -- agents-1
 ```
 
@@ -386,7 +386,7 @@ npm run create-machine -- agents-1
 
 Check what the machine sees:
 
-```bash
+```bash filename="Terminal"
 boxd machine exec agents-1 -- printenv NEON_AI_GATEWAY_TOKEN
 ```
 
@@ -440,7 +440,7 @@ process.exit(result.exitCode ?? 1);
 
 Give all three agents the same task:
 
-```bash
+```bash filename="Terminal"
 TASK='Create primes.mjs that prints the first 10 prime numbers as a comma-separated list, run it with node, and reply with only its output.'
 npm run agent -- agents-1 claude "$TASK"
 npm run agent -- agents-1 codex "$TASK"
@@ -455,7 +455,7 @@ Each one writes the script, runs it, and replies with the same output:
 
 Claude Code ran on `claude-sonnet-5-5`, Codex on `gpt-5-3-codex`, and OpenCode on the open-weight `kimi-k3`. To pick another model, pass it as the last argument: a Claude Code role, a gateway model id for Codex, or `provider/model` for OpenCode. The [models page](/docs/ai-gateway/models) lists every model id.
 
-```bash
+```bash filename="Terminal"
 npm run agent -- agents-1 claude 'Reply with only the name of the model you are.' haiku
 npm run agent -- agents-1 codex "$TASK" gpt-6-1-sol
 npm run agent -- agents-1 opencode "$TASK" neon-gemini/gemini-3-5-flash
@@ -465,7 +465,7 @@ npm run agent -- agents-1 opencode "$TASK" neon-gemini/gemini-3-5-flash
 
 To see what a host other than the gateway receives, send the variable to httpbin, which echoes requests back:
 
-```bash
+```bash filename="Terminal"
 boxd machine exec agents-1 -- 'curl -s https://httpbin.org/anything -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" | jq -r .headers.Authorization'
 ```
 
@@ -498,7 +498,7 @@ console.log(JSON.stringify({ tokenId, revoked: old.map((c) => c.token_id) }, nul
 
 Run it, then run an agent on the same machine:
 
-```bash
+```bash filename="Terminal"
 npm run rotate
 npm run agent -- agents-1 claude 'Reply with only: still working' haiku
 ```
@@ -520,7 +520,7 @@ The machine still has the same `bxds_...` placeholder. boxd adds whichever token
 
 To cut off every agent at once, `scripts/revoke.ts` revokes the live credential:
 
-```bash
+```bash filename="Terminal"
 npm run revoke
 npm run agent -- agents-1 opencode 'Reply with only: ok'
 ```
@@ -535,7 +535,7 @@ The machine keeps running. To give the agents model access again, run `npm run c
 
 When you're done, delete the machine:
 
-```bash
+```bash filename="Terminal"
 boxd machine remove agents-1 -y
 ```
 
