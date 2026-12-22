@@ -374,7 +374,7 @@
     - section: Headline Features
       items:
         - slug: postgresql-19/sql-pgq-graph-queries
-          title: 'SQL/PGQ: Property Graph Queries'
+          title: 'SQL/PGQ: Property Graph Queries (reverted)'
         - slug: postgresql-19/on-conflict-do-select
           title: 'ON CONFLICT DO SELECT: Atomic Get-or-Create'
         - slug: postgresql-19/temporal-data-operations
