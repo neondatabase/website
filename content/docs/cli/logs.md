@@ -11,7 +11,7 @@ summary: >-
   available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt),
   and Asia Pacific (Singapore).
 enableTableOfContents: true
-updatedOn: '2026-12-21T23:38:10.426Z'
+updatedOn: '2026-12-22T14:54:32.210Z'
 ---
 
 The `logs` command reads the logs a branch's services emit. Sources include Neon Functions, Object Storage, Realtime, and Postgres compute where log collection is enabled. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
@@ -30,7 +30,7 @@ Query log records over a time window. By default it returns the last hour of log
 
 <CliOptions command="logs query" />
 
-Bound the window with `--since` (a duration like `30m` or `1h`, ending at `--end-time` or now) or with an explicit `--start-time`/`--end-time` pair. `--since` and `--start-time` are mutually exclusive, and the maximum window is 7 days. Neon keeps logs for about 30 days after it receives them, so logs older than that may no longer be available.
+Bound the window with `--since` (a duration like `30m` or `1h`, ending at `--end-time` or now) or with an explicit `--start-time`/`--end-time` pair. `--since` and `--start-time` are mutually exclusive, and the maximum window is 7 days. Neon keeps the last 30 days of logs, so older logs are no longer available.
 
 The structured content filters (`--source`, `--service-name`, `--scope-name`, `--severity-text`, `--body-contains`, and `--trace-id`) combine with each other. You can't combine `--logql` with those filters: the CLI exits with an error such as `Arguments logql and source are mutually exclusive`. Use `--logql` on its own for a raw [LogQL](https://grafana.com/docs/loki/latest/query/) expression (stream selectors, line filters, and string metadata filters); the window, `--limit`, `--sort-order`, and `--cursor` still apply.
 

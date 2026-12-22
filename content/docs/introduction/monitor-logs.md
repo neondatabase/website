@@ -8,7 +8,7 @@ summary: >-
   name, search log bodies, poll for new lines with Go live, and download the
   current view as a .log file.
 enableTableOfContents: true
-updatedOn: '2026-12-22T00:00:24.714Z'
+updatedOn: '2026-12-22T14:54:32.210Z'
 ---
 
 The Monitoring page shows service logs in tabs: **Functions**, **Storage**, **Realtime**, **Auth**, and **AI Gateway**. Each tab is a log viewer for that service on the current branch; there is no combined, all-services view. The tabs share the same controls, described below, except that the **AI Gateway** tab has no service name field. The **Realtime** tab appears only on branches where [Realtime](/docs/realtime/overview) is available. The **Auth** tab shows [Managed Better Auth](/docs/auth/overview) events, such as sign-ups and sign-ins. The **AI Gateway** tab shows one line per [AI Gateway](/docs/ai-gateway/overview) request with a valid credential.
@@ -62,7 +62,7 @@ If no logs match the current filters, the empty state offers a **Widen time rang
 
 ## Log retention
 
-Neon keeps logs for about 30 days after it receives them. Retention counts from when Neon receives a log, not from the timestamp the log carries. Each query covers at most 7 days, which is the widest time range the chips offer. Logs older than 30 days may no longer be available.
+Neon keeps the last 30 days of logs. Each query covers at most 7 days, which is the widest time range the chips offer. Logs older than 30 days are no longer available.
 
 ## Query logs from the CLI
 
