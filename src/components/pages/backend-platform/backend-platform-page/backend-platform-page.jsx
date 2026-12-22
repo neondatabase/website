@@ -8,7 +8,7 @@ import LINKS from 'constants/links';
 
 const { cta } = sharedBackendPlatformContent;
 
-const BackendPlatformPage = ({ children }) => (
+const BackendPlatformPage = ({ children, ctaContent }) => (
   <Layout
     className="bg-black-pure"
     headerClassName="h-15! lg:h-14!"
@@ -24,12 +24,20 @@ const BackendPlatformPage = ({ children }) => (
       label={cta.label}
       buttonText={cta.buttonText}
       buttonUrl={LINKS[cta.linkKey]}
+      {...ctaContent}
     />
   </Layout>
 );
 
 BackendPlatformPage.propTypes = {
   children: PropTypes.node.isRequired,
+  ctaContent: PropTypes.shape({
+    title: PropTypes.string,
+    description: PropTypes.string,
+    label: PropTypes.string,
+    buttonText: PropTypes.string,
+    buttonUrl: PropTypes.string,
+  }),
 };
 
 export default BackendPlatformPage;
