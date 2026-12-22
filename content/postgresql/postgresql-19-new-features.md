@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 New Features'
 page_title: "PostgreSQL 19 New Features: What's New and Why It Matters"
 page_description: 'Explore PostgreSQL 19 new features including REPACK, pg_plan_advice, ON CONFLICT DO SELECT, WAIT FOR LSN for read-your-writes on standbys, parallel autovacuum, logical replication improvements, and more.'
 ogImage: ''
-updatedOn: '2026-12-22T14:03:19.512Z'
+updatedOn: '2026-12-22T14:22:51.202Z'
 enableTableOfContents: true
 nextLink:
   title: 'PostgreSQL 19 SQL/PGQ Graph Queries'
@@ -352,15 +352,7 @@ Two new prompt escapes: `%i` shows primary/standby status, `%S` shows the curren
 
 ## Getting Started
 
-PostgreSQL 19 is currently in development. To try these features, you can build from the PostgreSQL `master` branch or use the PGDG snapshot packages:
-
-```bash
-# Docker approach using PGDG snapshots
-# See our PostgreSQL 19 guide for Dockerfile details
-docker build -t pg19-dev .
-docker run -d --name pg19 -p 5433:5432 pg19-dev
-psql -h localhost -p 5433 -U postgres
-```
+To try these features, [create a Neon project](/docs/manage/projects#create-a-project) and select **19** as the Postgres version. To run PostgreSQL 19 locally, install it from the [PostgreSQL downloads page](https://www.postgresql.org/download/).
 
 ## Breaking changes and upgrade notes
 
