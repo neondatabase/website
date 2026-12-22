@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.22.3",
+  "neonctlVersion": "9.22.5",
   "binaries": [
     "neonctl",
     "neon"
@@ -3162,6 +3162,7 @@
                 "storage",
                 "pg_endpoint",
                 "neon_auth",
+                "ai_gateway",
                 "functions"
               ]
             },
@@ -3341,6 +3342,7 @@
                 "storage",
                 "pg_endpoint",
                 "neon_auth",
+                "ai_gateway",
                 "functions"
               ]
             },

@@ -4,7 +4,7 @@ enableTableOfContents: true
 createdAt: '2026-11-06T00:00:00.000Z'
 title: Use Neon AI Gateway as the model provider for coding agents on Agent37
 subtitle: Run Claude Code, Codex, and OpenCode on Agent37 with one revocable Neon AI Gateway credential per instance, and reach Claude, GPT, Gemini, and open-weight models with no provider keys.
-updatedOn: '2026-11-09T07:17:22.000Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [Agent37](https://www.agent37.com) runs each coding agent on its own always-on computer, and its chat API carries your messages to that agent. The agent still needs a model provider: Claude Code expects an Anthropic key and Codex an OpenAI key, and the agent can read any key you place on its instance. [Neon AI Gateway](/docs/ai-gateway/overview) replaces those keys with one token per instance, a branch-scoped credential with the `ai_gateway:invoke` scope that reaches Claude, GPT, Gemini, and open-weight models.
@@ -86,7 +86,7 @@ There's a lot to cover in this application, so the easiest path is to clone the 
 
 Run the following commands to clone and install the project:
 
-```bash
+```bash filename="Terminal"
 git clone https://github.com/rishi-raj-jain/coding-agents-neon-ai-gateway
 cd coding-agents-neon-ai-gateway
 npm install
@@ -100,7 +100,7 @@ It installs the following important dependencies:
 
 Then, copy the environment variable file with the following command:
 
-```bash
+```bash filename="Terminal"
 cp .env.example .env
 ```
 
@@ -112,13 +112,13 @@ This flow uses the Neon CLI. If you don't have it yet, refer to [Install and con
 
 First, authenticate with the Neon CLI. This opens a browser window to log in to (or sign up for) your Neon account:
 
-```bash
+```bash filename="Terminal"
 neon login
 ```
 
 Then create the project in a [region that supports AI Gateway](/docs/ai-gateway/overview):
 
-```bash
+```bash filename="Terminal"
 neon projects create --name coding-agents --region-id aws-us-east-2
 ```
 
@@ -350,7 +350,7 @@ An instance reads its environment when its container starts, so the new token ta
 
 Start the development server:
 
-```bash
+```bash filename="Terminal"
 npm run dev
 ```
 

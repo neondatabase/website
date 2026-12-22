@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T12:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [Goose](https://github.com/aaif-goose/goose) is an open-source AI agent from the Agentic AI Foundation that runs in the terminal as `goose` and reads files, edits code, and runs commands on your machine.
@@ -66,7 +66,7 @@ Goose runs the auth command from the provider's file to get the token. It sends 
 
 - [Goose](https://github.com/aaif-goose/goose), installed with the CLI install script from the [installation guide](https://goose-docs.ai/docs/getting-started/installation):
 
-  ```bash
+  ```bash filename="Terminal"
   curl -fsSL https://raw.githubusercontent.com/aaif-goose/goose/main/download_cli.sh | CONFIGURE=false bash
   ```
 
@@ -81,7 +81,7 @@ Goose runs the auth command from the provider's file to get the token. It sends 
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir goose-neon && cd goose-neon
 neon link --project-name goose --region-id aws-us-east-2
@@ -97,7 +97,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name goose -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -108,7 +108,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name goose -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -125,7 +125,7 @@ A separate credential for Goose lets you rotate or revoke it without affecting t
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -136,7 +136,7 @@ Branch            main (br-noisy-silence-boharxdy)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -161,7 +161,7 @@ Claude goes to Anthropic Messages, because Claude requests can cache their promp
 
 Goose runs the `auth.command` without a shell, so `~` doesn't expand in its arguments. Write the full path to the token file, as the Linux tab shows. The macOS tab reads the keychain item instead, and it needs your macOS user name in `-a`, which you can get by running `whoami`.
 
-```bash
+```bash filename="Terminal"
 mkdir -p ~/.config/goose/custom_providers
 ```
 
@@ -366,7 +366,7 @@ If you enter a **Static API key** in the wizard with `GOOSE_DISABLE_KEYRING` set
 
 Start a session in a project folder:
 
-```bash
+```bash filename="Terminal"
 goose
 ```
 
@@ -425,7 +425,7 @@ Rotating replaces the token and keeps the same token ID. Find the `goose` creden
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -434,7 +434,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -451,7 +451,7 @@ Error: Ran into this error: Authentication error: Authentication failed for <bas
 
 To stop Goose from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -469,7 +469,7 @@ To pick a model, select the model name in the chat box and choose **Change Model
 
 `goose run` runs one task and exits. Pass the task with `-t`, and use `--output-format json` to get the result as JSON:
 
-```bash
+```bash filename="Terminal"
 GOOSE_MODE=auto goose run -t "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output." --max-turns 10 --output-format json
 ```
 
@@ -488,14 +488,14 @@ parameters:
     description: How many primes to print
 ```
 
-```bash
+```bash filename="Terminal"
 goose recipe validate recipe.yaml
 GOOSE_MODE=auto goose run --recipe recipe.yaml --params count=10 --output-format json --no-session
 ```
 
 Goose saves each run as a named session unless you pass `--no-session`. Add `-n <name>` to name the run, and add `-r` to continue it later with the same history:
 
-```bash
+```bash filename="Terminal"
 goose run -n primes -t "Create primes.mjs that prints the first 10 prime numbers, run it with node." --max-turns 10
 goose run -r -n primes -t "Which file did you create, and what is its path?" --max-turns 5
 ```

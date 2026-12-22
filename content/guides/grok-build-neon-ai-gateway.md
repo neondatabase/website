@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T15:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [Grok Build TUI](https://docs.x.ai/build/overview) is xAI's terminal coding agent. You start it with the `grok` command, and it reads your code, edits files, and runs commands.
@@ -66,7 +66,7 @@ Grok reads the token from the environment variable that each model names in `env
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir grok-build-neon && cd grok-build-neon
 neon link --project-name grok-build --region-id aws-us-east-2
@@ -82,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name grok-build -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -93,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name grok-build -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -110,7 +110,7 @@ A separate credential for Grok Build TUI lets you rotate or revoke it without af
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -121,7 +121,7 @@ Branch            main (br-bitter-tree-bnritaq8)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -259,7 +259,7 @@ To add a model, add a `[model.<id>]` table with its ID from the catalog as `mode
 
 Rotating replaces the token and keeps the same token ID. Find the `grok-build` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -269,7 +269,7 @@ The list also shows revoked credentials, so if more than one has the name `grok-
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -278,7 +278,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -291,7 +291,7 @@ A `grok` session that's already open keeps the old token. Its next request fails
 
 To stop Grok from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -332,7 +332,7 @@ To set the starting mode, add a `[ui]` table to `~/.grok/config.toml`, where the
 
 `grok -p` runs one prompt, prints the result, and exits. Pass the model with `-m`, and set the permission rules with `--permission-mode` and `--allow`. This example allows file writes and `node` commands, and denies everything else without a prompt:
 
-```bash
+```bash filename="Terminal"
 grok --no-auto-update -m claude-sonnet-5-5 --permission-mode dontAsk \
   --allow 'Write' --allow 'Bash(node *)' --max-turns 10 \
   -p "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output." \
