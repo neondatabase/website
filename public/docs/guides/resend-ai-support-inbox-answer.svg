@@ -1,4 +1,4 @@
-<svg viewBox="0 40 880 222" width="880" height="222" xmlns="http://www.w3.org/2000/svg" data-name="resend-ai-support-inbox-answer" role="img" aria-label="The thread from Postgres, with received emails as user messages and replies as assistant messages, plus the INSTRUCTIONS with your product facts, goes to gpt-5-mini through Neon AI Gateway, which returns a plain-text answer. No model API key is needed.">
+<svg viewBox="0 40 880 222" width="880" height="222" xmlns="http://www.w3.org/2000/svg" data-name="resend-ai-support-inbox-answer" role="img" aria-label="The thread from Postgres, with received emails as user messages and replies as assistant messages, plus the INSTRUCTIONS with your product facts, goes to gpt-5-4-mini through Neon AI Gateway, which returns a plain-text answer. No model API key is needed.">
 <defs><marker id="resend-ai-support-inbox-answer-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-ai-support-inbox-answer-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
 <style>
   svg[data-name="resend-ai-support-inbox-answer"] {
@@ -63,7 +63,7 @@
   <g transform="translate(416,118.0) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/>
 <path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="450" y="134.0" class="label" text-anchor="start">Neon AI Gateway</text>
-  <text x="450" y="154.0" class="code" text-anchor="start">gpt-5-mini</text>
+  <text x="450" y="154.0" class="code" text-anchor="start">gpt-5-4-mini</text>
   <text x="450" y="173.0" class="code" text-anchor="start">no model API key</text>
   <path d="M630,150 L712,150" class="ln green" marker-end="url(#resend-ai-support-inbox-answer-g)"/>
   <rect x="716" y="104" width="140" height="92" rx="10" class="box"/>

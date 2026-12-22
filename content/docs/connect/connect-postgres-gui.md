@@ -30,7 +30,7 @@ You can gather these details by clicking the **Connect** button in the Console n
 ![Connection details modal](/docs/connect/connect_to_branch_modal.png)
 
 <Admonition type="note">
-Neon supports pooled and direct connections to the database. Use a pooled connection string if your application uses a high number of concurrent connections. For more information, see [Connection pooling](/docs/connect/connection-pooling#connection-pooling).
+Neon supports pooled and direct connections to the database. Use a pooled connection string if your application uses a high number of concurrent connections. For more information, see [Connection pooling](/docs/connect/connection-pooling).
 </Admonition>
 
 The connection string includes the role, password, hostname, and database name.
