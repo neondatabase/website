@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:00:41.773Z'
+updatedOn: '2026-12-22T17:34:29.810Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -56,7 +56,7 @@ Each TPM limit applies to input tokens and output tokens separately. Each direct
 
 These are soft limits, and they can vary by account. To raise them, see [Raise your limits](#raise-your-limits).
 
-A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day by default and can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
+A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day for unverified accounts and $500 per day for verified accounts, and it can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
 ### Unverified and verified accounts
 
@@ -138,7 +138,7 @@ The number of image tokens depends on the image size. Set it with `imageConfig.i
 
 Cost per image is image tokens times the image output rate, rounded to a tenth of a cent, and leaves out prompt and thinking tokens. Every response reports the tokens it used: `usage.image_output_tokens` on chat completions, and the `IMAGE` entry of `usageMetadata.candidatesTokensDetails` on the Gemini endpoint. `gemini-3-pro-image` and `gemini-nano-banana-2-1` also return draft images while they think, marked `thought: true` on the Gemini endpoint. Usage counts only the final image.
 
-Independent of billing, Neon enforces an account-level daily spend limit on AI Gateway usage, separate from the per-minute rate limits above. If your account exceeds it, every AI Gateway endpoint returns `429 Too Many Requests` with error code `REQUEST_LIMIT_EXCEEDED` until the cap resets or the block is lifted. The cap is $20 per day by default, but it may vary by account. See [Raise your limits](#raise-your-limits) to increase it, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
+Independent of billing, Neon enforces an account-level daily spend limit on AI Gateway usage, separate from the per-minute rate limits above. If your account exceeds it, every AI Gateway endpoint returns `429 Too Many Requests` with error code `REQUEST_LIMIT_EXCEEDED` until the limit resets or the block is lifted. The limit is $20 per day for unverified accounts and $500 per day for verified accounts, but it may vary by account. See [Raise your limits](#raise-your-limits) to increase it, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
 ## Which endpoint to use
 
