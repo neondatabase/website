@@ -3,18 +3,18 @@ title: 'Neon CLI command: logs'
 subtitle: Query the logs a branch's services emit
 summary: >-
   The Neon CLI `neon logs` command reads the logs a branch's services emit.
-  Today that covers Neon Functions, Object Storage, and Realtime; Postgres
-  compute logs are coming. Query records over a time
+  Sources include Neon Functions, Object Storage, Realtime, and Postgres
+  compute where log collection is enabled. Query records over a time
   window, filter by source, severity, or OpenTelemetry attributes, run raw
   LogQL, list which fields and values a branch reports, and call the branch's
   Loki-compatible read API. Logs are
   available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt),
   and Asia Pacific (Singapore).
 enableTableOfContents: true
-updatedOn: '2026-12-11T11:13:32.401Z'
+updatedOn: '2026-12-22T18:44:51.767Z'
 ---
 
-The `logs` command reads the logs a branch's services emit. Today that covers Neon Functions, Object Storage, and Realtime; Postgres compute logs are coming. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
+The `logs` command reads the logs a branch's services emit. Sources include Neon Functions, Object Storage, Realtime, and Postgres compute where log collection is enabled. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
 
 Logs are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), so your project must be in one of these regions to use them. Support is expanding toward [all regions](/docs/introduction/regions).
 
@@ -30,11 +30,11 @@ Query log records over a time window. By default it returns the last hour of log
 
 <CliOptions command="logs query" />
 
-Bound the window with `--since` (a duration like `30m` or `1h`, ending at `--end-time` or now) or with an explicit `--start-time`/`--end-time` pair. `--since` and `--start-time` are mutually exclusive, and the maximum window is 7 days.
+Bound the window with `--since` (a duration like `30m` or `1h`, ending at `--end-time` or now) or with an explicit `--start-time`/`--end-time` pair. `--since` and `--start-time` are mutually exclusive, and the maximum window is 7 days. Neon keeps the last 30 days of logs, so older logs are no longer available.
 
-The structured content filters (`--source`, `--service-name`, `--scope-name`, `--severity-text`, `--body-contains`, and `--trace-id`) combine with each other. Passing `--logql` replaces all of them with a raw [LogQL](https://grafana.com/docs/loki/latest/query/) expression (stream selectors and line filters only); the window, `--limit`, `--sort-order`, and `--cursor` still apply.
+The structured content filters (`--source`, `--service-name`, `--scope-name`, `--severity-text`, `--body-contains`, and `--trace-id`) combine with each other. You can't combine `--logql` with those filters: the CLI exits with an error such as `Arguments logql and source are mutually exclusive`. Use `--logql` on its own for a raw [LogQL](https://grafana.com/docs/loki/latest/query/) expression (stream selectors, line filters, and string metadata filters); the window, `--limit`, `--sort-order`, and `--cursor` still apply.
 
-`--source` accepts `function` (or `functions`), `storage`, `pg_endpoint`, `neon_auth`, and `ai_gateway`. AI Gateway logs aren't enabled yet, so `--source ai_gateway` returns `ai_gateway logs are not enabled for this project` for now. Realtime records come back under `--source function`, with the service name `neon-function/neonrealtimesocket`. `pg_endpoint` (Postgres compute) is accepted but comes back empty until Postgres logs ship. `--source neon_auth` returns [Managed Better Auth events](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs), such as sign-ups and sign-ins, for branches that export them. If Managed Better Auth logs aren't available for your project yet, it fails with `neon_auth logs are not enabled for this project`, even when the other sources return logs.
+`--source` accepts `function` (or `functions`), `storage`, `pg_endpoint`, `neon_auth`, and `ai_gateway`. `--source ai_gateway` returns [AI Gateway request logs](/docs/ai-gateway/logs), one line per request with a valid credential. Realtime records come back under `--source function`, with the service name `neon-function/neonrealtimesocket`. `--source pg_endpoint` returns Postgres compute logs for projects with Postgres log collection enabled. Available records depend on what the source emits and exports; an empty result doesn't prove there were no Postgres errors. `--source neon_auth` returns [Managed Better Auth events](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs), such as sign-ups and sign-ins, for branches that export them. If Managed Better Auth logs aren't available for your project yet, it fails with `neon_auth logs are not enabled for this project`, even when the other sources return logs.
 
 Filter by severity with `--severity-text`, which matches the exact, case-sensitive value a record carries (for example `ERROR` or `INFO`, uppercase). Severities vary by source, so a filter can legitimately return nothing. Storage logs take their level from the HTTP status (`WARN` for 4xx, `ERROR` for 5xx, `INFO` otherwise), so `--source storage --severity-text ERROR` returns only server errors. Run `neon logs field-values severity_text` to see the values a branch actually reports before filtering. `--minimum-severity` (match a level and everything above it) is not supported by the branch log backend; use `--severity-text` for an exact match instead.
 
@@ -59,6 +59,14 @@ Use a raw LogQL selection instead of the structured filters:
 ```bash
 neon logs query --since 1h --logql '{entity_type="function"} |= "timeout"'
 ```
+
+Filter an existing log attribute without a parser stage:
+
+```bash
+neon logs query --since 1h --logql '{entity_type="pg_endpoint"} | log_source="postgres"'
+```
+
+`entity_type` selects the service category and corresponds to `--source`. `log_source` is a separate metadata field, normalized from an existing scalar `log.source` attribute. String metadata filters support `=`, `!=`, `=~`, and `!~`. They filter stored attributes; they don't parse fields from the log body. For body text, use line filters such as `|= "timeout"`.
 
 When more records match than fit in one page, the command reports a pagination cursor on stderr. Re-run with the same window and filters plus `--cursor=<value>` to fetch the next page.
 
@@ -94,9 +102,11 @@ Call the branch's [Loki-compatible read API](#loki-read-api) and print its JSON 
 
 <CliOptions command="logs loki" />
 
-The default endpoint, `query_range`, needs a LogQL query. `--endpoint labels` and `--endpoint label/<name>/values` list labels and their values; for these, the query is optional and can only be a stream selector. Neon supports stream selectors and line filters, and rejects metric queries and parser stages. The window can be at most 168 hours. Output is JSON or YAML only.
+The default endpoint, `query_range`, needs a LogQL query. `--endpoint labels` and `--endpoint label/<name>/values` list labels and their values; for these, the query is optional and can only be a stream selector. Neon supports stream selectors, line filters, and string metadata filters such as `{entity_type="pg_endpoint"} | log_source="postgres"`. The one metric form is `sum by (<stream labels>) (count_over_time(<log query>[<duration>]))`. For this form, `--step` sets the spacing between points, as seconds (`60`) or a Prometheus duration (`1m`); omit it for automatic spacing. `--step` applies to `query_range` only. Other metric queries, parser stages, and live tailing are unsupported. The window can be at most 168 hours. Output is JSON or YAML only.
 
-Each value in a range result is a `[timestamp, line]` pair, with the timestamp as a nanosecond string. There's no cursor: a result that reaches `--limit`, or the server's cap of 10,000 lines, may be incomplete. Narrow the window or the selector to get everything.
+Log-line queries return `resultType: "streams"`. Each value starts with `[timestamp, line]`, with the timestamp as a nanosecond string; structured metadata can follow as a third element. There's no cursor: a result that reaches `--limit`, or the server's cap of 10,000 lines, may be incomplete. Narrow the window or the selector to get everything.
+
+Count queries can group by any combination of `service_name`, `severity_text`, `scope_name`, `entity_type`, `level`, and `detected_level`, without repeating a label. `level` and `detected_level` are aliases for severity. Use `sum by ()` to combine all matching records into one series. `rate(...)`, a bare `count_over_time(...)`, and instant queries at `/api/v1/query` aren't supported.
 
 List the services that logged on the branch in the last six hours:
 
@@ -144,6 +154,16 @@ neon logs loki '{entity_type="function"} |= "invoke end"' --since 6h --limit 2
 
 </details>
 
+Count function log lines by severity over the last 30 minutes, one point per minute:
+
+```bash
+neon logs loki 'sum by (severity_text) (count_over_time({entity_type="function"}[1m]))' --since 30m --step 1m
+```
+
+The result is a `matrix` with one series per severity: `metric` holds the labels and each value is a `[unix_seconds, "count"]` pair. Each point counts the `<duration>` before it, here one minute. Setting `--step` to the same duration gives counts that don't overlap, so you can add them up. Without `--step`, the server picks the spacing, so points can overlap or leave time uncounted. A missing point means no matching lines in that minute.
+
+`--step` requires Neon CLI 9.22.0 or later. A small step over a long window can fail with `volume work limit exceeded`. The error names the smallest step that works; use that, shorten the window, or omit `--step`.
+
 ## Loki-compatible read API (#loki-read-api)
 
 The same branch logs are also readable over HTTP through a Loki-compatible endpoint, for tools that speak the [Loki](https://grafana.com/docs/loki/latest/reference/loki-http-api/) query API directly rather than through the CLI. [`neon logs loki`](#loki) calls the same endpoints from the terminal. Authenticate with a Neon API key as a bearer token, against this branch-scoped base URL:
@@ -154,7 +174,7 @@ https://console.neon.tech/telemetry/v1/projects/{project_id}/branches/{branch_id
 
 It exposes a read-only subset of the Loki HTTP API:
 
-- `GET /api/v1/query_range`: query log lines over a window. Supports LogQL stream selectors and line filters, `since` or `start`/`end`, `limit`, and `direction`. It does not support aggregations, parsers, or formatting stages.
+- `GET /api/v1/query_range`: query log lines over a window. Supports LogQL stream selectors, line filters, and string metadata filters, with `since` or `start`/`end`, `limit`, and `direction`. It also accepts the `sum by (<stream labels>) (count_over_time(...))` count form, with `step` setting the spacing between points as seconds (`60`) or a Prometheus duration (`1m`). Set `step` to the count's range duration for counts that don't overlap. It does not support other aggregations, parsers, or formatting stages.
 - `GET /api/v1/labels`: list the available stream labels (for example `entity_type`, `service_name`, `severity_text`).
 - `GET /api/v1/label/{name}/values`: list the values a label carries (for example `entity_type` returns `function` and `storage`).
 

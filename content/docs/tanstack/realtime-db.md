@@ -9,7 +9,7 @@ summary: >-
   common mistakes.
 enableTableOfContents: true
 noindex: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 <FeatureBetaProps feature_name="Realtime" />
@@ -24,6 +24,8 @@ updatedOn: '2026-11-18T00:59:49.148Z'
 - For SSR in TanStack Start, `@tanstack/react-router-with-db` requires `@tanstack/react-db` 1.0.0-rc.1 or later.
 
 ## Install
+
+The client factory used below requires `@neon/realtime-tanstack` 0.4.0 or later. See [client setup](/docs/realtime/sdks/typescript/tanstack-db#create-the-client) for its parser defaults.
 
 ```bash filename="Terminal"
 npm install @neon/realtime @neon/realtime-tanstack @tanstack/react-db pg zod
@@ -119,7 +121,7 @@ export const loadTodos = createServerFn({ method: 'POST' })
   .handler(async ({ context }) => {
     const [{ rows }, query] = await Promise.all([
       pool.query<Todo>(TODOS_SQL, [context.user.id]),
-      realtime.seal({ query: todosQuery(context.user.id) }),
+      realtime.query(todosQuery(context.user.id)).seal(),
     ]);
     return { rows, query };
   });
@@ -127,7 +129,7 @@ export const loadTodos = createServerFn({ method: 'POST' })
 // Re-seals the same query before the current one expires.
 export const refreshTodosQuery = createServerFn({ method: 'POST' })
   .middleware([requirePageUser])
-  .handler(({ context }) => realtime.seal({ query: todosQuery(context.user.id) }));
+  .handler(({ context }) => realtime.query(todosQuery(context.user.id)).seal());
 ```
 
 - The user ID comes from the session, never from the browser. The `WHERE` clause is the authorization boundary.
@@ -218,7 +220,7 @@ export const createTodos = createServerFn({ method: 'POST' })
 Create the `DbClient` in `getRouter()`, which TanStack Start calls once per server request and once per page load in the browser:
 
 ```tsx filename="src/router.tsx"
-import { createRealtimeClient } from '@neon/realtime/client';
+import { createRealtimeClient } from '@neon/realtime-tanstack';
 import { DbClient } from '@tanstack/react-db';
 import { createRouter } from '@tanstack/react-router';
 import { routerWithDbClient } from '@tanstack/react-router-with-db';
