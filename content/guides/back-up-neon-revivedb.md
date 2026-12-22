@@ -41,7 +41,7 @@ Roles you add in the Neon Console join [`neon_superuser`](/docs/manage/roles#the
    ALTER ROLE revivedb_reader LOGIN;
    ```
 
-[`pg_read_all_data`](https://www.postgresql.org/docs/current/predefined-roles.html) covers every schema, including tables you create later. `BYPASSRLS` is only needed if you use row-level security. Without it, the backup stops at the first table that uses it.
+[`pg_read_all_data`](https://www.postgresql.org/docs/current/predefined-roles.html) covers every schema, including tables you create later. `BYPASSRLS` is only needed if you use row-level security. Without `BYPASSRLS`, the backup stops at the first table with row-level security.
 
 ## Copy the direct connection string
 
@@ -61,7 +61,7 @@ If your project uses [IP Allow](/docs/introduction/ip-allow), add ReviveDB's add
 4. Click **Finish setup** to start the first backup.
 
 <Admonition type="note" title="Scale to zero">
-A scheduled backup wakes a suspended compute, which [scales to zero](/docs/introduction/scale-to-zero) again once it's inactive. In our test, a backup of a suspended database finished in 13 seconds, including the time to start the compute.
+A scheduled backup wakes a suspended compute, which [scales to zero](/docs/introduction/scale-to-zero) again once it's inactive.
 </Admonition>
 
 ## Check the restore test
@@ -86,7 +86,7 @@ Use an empty database on a new branch. Your production branch stays unchanged wh
 3. Click **Connect** and select the `restored` database and the `neondb_owner` role. Turn off **Connection pooling** and copy the connection string.
 4. In ReviveDB, open the menu next to the backup and choose **Restore**. Select **Another database**, paste the connection string, and start the restore. The string is used for this restore only and isn't saved.
 
-The test database was restored in 22 seconds. To check yours, select the `restored` database in the SQL Editor and count the rows in a table you know:
+To check the restored data, select the `restored` database in the SQL Editor and count the rows in a table you know:
 
 ```sql
 SELECT count(*) FROM orders;
