@@ -6,10 +6,10 @@ summary: >-
   test locally, then connect a new or existing Neon project through the
   Encore Platform or configure a self-hosted application.
 enableTableOfContents: true
-updatedOn: '2026-12-22T15:42:08.198Z'
+updatedOn: '2026-12-22T23:46:15.060Z'
 ---
 
-<PromptBlock src="/prompts/encore-prompt.md" labels={["Connect your Encore app to Neon with your agent"]} />
+<PromptBlock src="/prompts/encore-prompt.md" labels={["Set up your agent and follow this guide", "Look up Encore's docs", "Connect your Encore app"]} />
 
 Build a messages API from an empty directory, then run it against Lakebase Postgres on Neon. The [Encore Cloud SDK](https://encore.dev/docs/quick-start) lets you declare the database in TypeScript. Express handles the HTTP requests. You can try the API locally before you create any cloud resources.
 
