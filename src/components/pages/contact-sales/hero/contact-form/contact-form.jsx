@@ -3,7 +3,7 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import Image from 'next/image';
 import PropTypes from 'prop-types';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import * as yup from 'yup';
 
@@ -13,6 +13,7 @@ import Link from 'components/shared/link';
 import SelectField from 'components/shared/select-field';
 import { FORM_STATES } from 'constants/forms';
 import LINKS from 'constants/links';
+import CheckIcon from 'icons/check.inline.svg';
 import CloseIcon from 'icons/close.inline.svg';
 import formPattern from 'images/pages/contact-sales/form-pattern.png';
 import { checkBlacklistEmails } from 'utils/check-blacklist-emails';
@@ -46,6 +47,41 @@ const ErrorMessage = ({ onClose }) => (
 
 ErrorMessage.propTypes = {
   onClose: PropTypes.func.isRequired,
+};
+
+const SuccessMessage = () => {
+  const ref = useRef(null);
+
+  // Move focus to the confirmation and scroll it into view. On small screens the form is taller
+  // than the viewport, so the message could otherwise appear above the submit button, off screen.
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+    ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, []);
+
+  return (
+    <div
+      className="absolute inset-0 z-20 flex items-center justify-center p-5"
+      data-test="success-message"
+    >
+      <div
+        className="relative z-10 flex max-w-sm scroll-my-24 flex-col items-center text-center outline-none"
+        role="status"
+        tabIndex={-1}
+        ref={ref}
+      >
+        <CheckIcon className="size-12 text-green-45 sm:size-10" aria-hidden />
+        <h3 className="mt-6 font-title text-[32px] leading-none font-medium tracking-extra-tight sm:mt-5 sm:text-[28px]">
+          Message sent
+        </h3>
+        <p className="mt-3.5 max-w-[300px] leading-tight tracking-extra-tight text-gray-new-70">
+          We&apos;ve received your message and will be in touch soon. You don&apos;t need to submit
+          the form again.
+        </p>
+      </div>
+      <span className="absolute inset-0 bg-black-pure/90 backdrop-blur-md" />
+    </div>
+  );
 };
 
 const schema = yup
@@ -312,6 +348,7 @@ const ContactForm = () => {
         height={228}
         priority
       />
+      {formState === FORM_STATES.SUCCESS && <SuccessMessage />}
       {isBroken && <ErrorMessage onClose={() => setIsBroken(false)} />}
     </form>
   );
