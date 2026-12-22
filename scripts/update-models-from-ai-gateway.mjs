@@ -2,7 +2,7 @@
 // Refreshes src/app/models.json/data.json from the Neon AI Gateway models listing.
 // Never fails the build: on a missing env, a fetch error or an invalid result it
 // warns and keeps the committed file, exiting 0 (same policy as update-github-stars.js).
-// An invalid or unpriced entry for one model is skipped on its own (see
+// An invalid entry for one model is skipped on its own (see
 // skipInvalidModels), so it doesn't hold back updates to the rest.
 
 import dotenv from 'dotenv';

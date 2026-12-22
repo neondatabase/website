@@ -151,12 +151,9 @@ export function buildCatalog(items, committedCatalog, keepIds = []) {
   return { ...committedCatalog, neon: { ...committedCatalog.neon, models } };
 }
 
-const isUnpriced = (entry) => !entry.cost || (!entry.cost.input && !entry.cost.output);
-
 // One bad listing entry must not freeze the whole catalog. Checks each model on
 // its own: an invalid entry falls back to its committed version if that one is
-// valid, and is dropped otherwise. A model new to the catalog with $0 input and
-// output pricing is held back too, so it isn't published as free.
+// valid, and is dropped otherwise. $0 pricing is valid: the model is free for now.
 // Returns the repaired catalog and what was skipped, for the build log.
 export function skipInvalidModels(catalog, committedCatalog) {
   const committedModels = committedCatalog.neon.models;
@@ -165,10 +162,7 @@ export function skipInvalidModels(catalog, committedCatalog) {
     validateCatalog({ ...catalog, neon: { ...catalog.neon, models: { [id]: entry } } });
   const skipped = [];
   for (const [id, entry] of Object.entries(models)) {
-    let reason = errorsFor(id, entry)[0];
-    if (!reason && !(id in committedModels) && isUnpriced(entry)) {
-      reason = `${id} lists $0 input and output pricing`;
-    }
+    const reason = errorsFor(id, entry)[0];
     if (!reason) continue;
     const committed = committedModels[id];
     if (committed && errorsFor(id, committed).length === 0) {

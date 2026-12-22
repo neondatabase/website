@@ -266,7 +266,7 @@ describe('skipInvalidModels', () => {
     expect(skipped).toMatchObject([{ id, kept: true }]);
   });
 
-  it('drops an invalid new model and a new model with $0 pricing, keeps a valid new one', () => {
+  it('drops an invalid new model and publishes a new $0 model as free', () => {
     const fresh = (newId, over = {}) => ({ ...good, id: newId, ...over });
     const { catalog, skipped } = skipInvalidModels(
       withModels({
@@ -277,10 +277,8 @@ describe('skipInvalidModels', () => {
       }),
       committed
     );
-    expect(Object.keys(catalog.neon.models)).toEqual([id, 'new-ok']);
-    expect(skipped.map((s) => [s.id, s.kept])).toEqual([
-      ['new-bad', false],
-      ['new-free', false],
-    ]);
+    expect(Object.keys(catalog.neon.models)).toEqual([id, 'new-free', 'new-ok']);
+    expect(catalog.neon.models['new-free'].cost).toEqual({ input: 0, output: 0 });
+    expect(skipped.map((s) => [s.id, s.kept])).toEqual([['new-bad', false]]);
   });
 });
