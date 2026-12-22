@@ -6,7 +6,7 @@ summary: >-
   Function. Declare it in neon.ts with runtime python314, and the Neon CLI packages your
   uv project for the runtime and deploys it next to your Postgres data.
 enableTableOfContents: true
-updatedOn: '2026-12-21T19:05:11.681Z'
+updatedOn: '2026-12-22T09:25:41.072Z'
 ---
 
 A Python function is an [ASGI](https://asgi.readthedocs.io) app in a [uv](https://docs.astral.sh/uv/) project. It runs on Python 3.14 on the same platform as Node.js functions, at the same branch-specific URLs, with `DATABASE_URL` and the other [Neon variables](/docs/compute/functions/environment-variables) injected, and you can invoke it on a schedule with [Function Triggers](/docs/compute/functions/triggers/overview).
@@ -141,13 +141,9 @@ If a dependency links a system library the runtime doesn't provide, the deploy a
 
 ### Bundle limits
 
-| Limit             | Value   |
-| ----------------- | ------- |
-| Compressed size   | 256 MiB |
-| Uncompressed size | 1 GiB   |
-| Files             | 65,534  |
+A Python function bundle can contain up to 262,144 ZIP entries. Neon CLI 9.22.4 and later use ZIP64 automatically for bundles with 65,535 or more files. If an earlier version rejects your bundle for having too many files, [upgrade the CLI](/docs/cli/install#upgrade).
 
-The CLI refuses a bundle over a limit before uploading it and names its largest packages.
+The CLI checks the entry count and size limits (256 MiB compressed, 1 GiB extracted) before uploading. If your bundle exceeds a limit, the CLI lists the largest parts of the bundle. See [Runtime limits](/docs/compute/functions/reference/runtime-limits#runtime) for how Neon counts directories and why a build can still fail after upload.
 
 ## Write your app
 

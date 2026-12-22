@@ -62,6 +62,8 @@ AI Gateway usage draws down a prepaid credit balance. Here's how pricing works:
 - **No markup.** Neon charges the same per-token rate as the model provider. Published provider prices are passed on to users with no additional markup.
 - **Prepaid credits.** Inference draws down a prepaid credit balance. 1 credit equals $1 USD, with a $5 minimum purchase, and credits are valid for 12 months from purchase. You buy credits from the **Billing** page in the [Neon Console](https://console.neon.tech/app/billing).
 
+Many models also have lower rates for cached input. See [Prompt caching](/docs/ai-gateway/prompt-caching#cache-pricing).
+
 See the [model catalog](/docs/ai-gateway/overview#available-models) for per-model rates, and [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits) for how to buy credits and manage your balance.
 
 ### Image output pricing
@@ -97,7 +99,7 @@ All paths below are appended to your branch's bare AI Gateway host (`NEON_AI_GAT
 | --------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | OpenAI (most models)                    | `/v1/chat/completions`   | Use `/openai/v1/responses` for Responses API features                                                          |
 | OpenAI (`gpt-5-3-codex`, `gpt-5-5-pro`) | `/openai/v1/responses`   | These models require the Responses API and don't work with chat/completions                                    |
-| Anthropic Claude                        | `/v1/chat/completions`   | Use `/anthropic/v1/messages` with the Anthropic SDK for extended thinking and prompt caching                   |
+| Anthropic Claude                        | `/v1/chat/completions`   | Use `/anthropic/v1/messages` with the Anthropic SDK for extended thinking                                      |
 | Google Gemini                           | `/v1/chat/completions`   | Use `/gemini/v1beta/models/{model}:generateContent` with the google-genai SDK and set `apiVersion` to `v1beta` |
 | Google Gemini 4 Hydrogen                | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
 | Google Gemma 3 12B                      | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
