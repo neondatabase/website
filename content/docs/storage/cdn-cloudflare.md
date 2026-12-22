@@ -5,6 +5,7 @@ summary: >-
   Put Cloudflare in front of a public_read Neon Object Storage bucket with a small
   Worker that proxies GET and HEAD requests and caches responses at the edge.
 enableTableOfContents: true
+updatedOn: '2026-12-22T20:55:26.154Z'
 ---
 
 Neon Object Storage serves objects from your branch's storage endpoint. To serve them from Cloudflare's edge instead, deploy a small Cloudflare Worker that fetches objects from your bucket and caches them. Repeat requests are answered from the edge without reaching Neon.
@@ -30,10 +31,10 @@ This guide covers `public_read` buckets only. Presigned URLs for private buckets
 Objects are fetched without credentials, so the bucket must have the `public_read` [access level](/docs/storage/buckets#access-levels):
 
 ```bash
-neon buckets create my-public-bucket --access-level public_read
+neon buckets create my-public-bucket --access-level public_read --project-id <project_id>
 ```
 
-You can also change the access level of an existing bucket from the **Object storage** tab in the Console.
+In the Console, choose **Public** under **Visibility** when you create the bucket. A bucket's access level can't be changed after it's created, so to make existing objects public, copy them to a new `public_read` bucket.
 
 ## Create the Worker
 
@@ -76,11 +77,11 @@ export default {
       cf: { cacheEverything: true },
     });
 
-    // Remove the origin's x-amz-* headers (request and version IDs). The body is passed
-    // through as a stream.
+    // Remove the origin's request and version IDs (x-request-id and x-amz-* headers).
+    // The body is passed through as a stream.
     const responseHeaders = new Headers(response.headers);
     for (const name of [...responseHeaders.keys()]) {
-      if (name.startsWith('x-amz-')) responseHeaders.delete(name);
+      if (name === 'x-request-id' || name.startsWith('x-amz-')) responseHeaders.delete(name);
     }
     return new Response(response.body, {
       status: response.status,
@@ -91,7 +92,7 @@ export default {
 };
 ```
 
-`cacheEverything` makes Cloudflare cache the response regardless of file extension, and it respects the `Cache-Control` header that the origin returns. The Worker forwards `If-None-Match` and `If-Modified-Since`, so revalidation requests get a `304` from the origin. See [Set Cache-Control when you upload](#set-cache-control-when-you-upload).
+`cacheEverything` makes Cloudflare cache the response regardless of file extension, and it respects the `Cache-Control` header that the origin returns. The Worker forwards `If-None-Match`, so a revalidation request that sends the object's `ETag` gets a `304` from the origin. See [Set Cache-Control when you upload](#set-cache-control-when-you-upload).
 
 ## Deploy to workers.dev
 
@@ -187,7 +188,7 @@ Object Storage returns `206 Partial Content` for a single-range `Range` header, 
 - **Branch reset.** A reset keeps the branch ID and the hostname, so you don't need to update `NEON_STORAGE_ORIGIN`. A reset can change object contents, so cached copies may be stale until the TTL expires or you purge them.
 - **Missing objects.** Cloudflare caches a `404` response for 3 minutes by default. Upload an object before you publish its URL.
 - **The Worker serves every bucket on the branch.** Anonymous requests to private buckets are rejected by the origin with `403`, including for keys that don't exist, so the Worker never caches a `404` for a private bucket. You can restrict the Worker to one bucket by checking the first path segment.
-- **CORS.** The Worker doesn't forward `Origin`, so responses carry no CORS headers. If browsers load these objects from another origin, add `Access-Control-Allow-Origin` to the Worker's response.
+- **CORS.** The Worker doesn't forward `Origin`, so responses carry no CORS headers. If browsers load these objects from another origin, add `Access-Control-Allow-Origin` to the Worker's response. Forwarding `Origin` also works, because Object Storage returns `Access-Control-Allow-Origin: *` when a request includes it, but then the cached response depends on which origin requested it first.
 
 ## Next steps
 
