@@ -7,18 +7,18 @@ summary: >-
   calls getIntegrationToken('neon') from @vercel/integrations and passes the
   short-lived token as the Postgres password. Covers opting in, connecting with
   node-postgres, the Neon serverless driver, Drizzle, and Prisma, local
-  development with tokens or a password role, psql access with a Vercel CLI token, switching back to a
+  development, psql, and CI with a password role, switching back to a
   password, preview branches, environment variables, beta limitations, and
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-21T15:43:50.591Z'
+updatedOn: '2026-12-22T12:30:11.053Z'
 ---
 
 <InfoBlock>
 <DocsList title="What you will learn:">
 <a href="#connect-your-app">How to connect your Vercel app with a token instead of a password</a>
-<a href="#set-up-local-development">How to use tokens in local development</a>
+<a href="#set-up-local-development">How to develop locally with a password role</a>
 <a href="#common-tasks">How to connect from psql, scripts, and CI, and how to switch back to a password</a>
 <a href="#limitations">What doesn't work with token authentication yet</a>
 </DocsList>
@@ -33,7 +33,7 @@ updatedOn: '2026-12-21T15:43:50.591Z'
 A database you create from the Vercel Marketplace can authenticate with short-lived tokens that Vercel issues, instead of a stored database password. Your app asks Vercel for a token when it connects and passes it to Postgres as the password. No password is stored in your Vercel environment variables, so there's no long-lived credential to leak or rotate.
 
 <Admonition type="note" title="Beta">
-OIDC token authentication is in beta. You opt in through Vercel when you create a database, and it applies to new databases only: [existing databases](#existing-databases) keep using a password. Some Neon features and workflows don't work with it yet.
+OIDC token authentication is in beta. Vercel is making it available to teams gradually, so you might not see the option yet. You opt in through Vercel when you create a database, and it applies to new databases only: [existing databases](#existing-databases) keep using a password. Some Neon features and workflows don't work with it yet.
 </Admonition>
 
 ## Before you start
@@ -55,8 +55,7 @@ You also need a Vercel project that runs on [Fluid compute](https://vercel.com/d
 ## Create a database with token authentication
 
 Create a Neon database from the Vercel Marketplace, as described in the [installation walkthrough](/docs/guides/vercel-managed-integration#installation-walkthrough). On the **Confirmation** step, under **Credential Types**, select **OIDC tokens**. The default, **Long-lived secrets**, creates a database with password authentication.
-
-Then [connect the database to your Vercel project](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project). To use tokens in [local development](#set-up-local-development), include the **Development** environment.
+Then [connect the database to your Vercel project](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project).
 
 The integration sets the usual environment variables, but without a password. Your app gets one from Vercel at runtime instead.
 
