@@ -6,7 +6,7 @@ summary: >-
   the CLI, the Neon API, or neon.ts: a Hono handler for the upload event, the bucket
   and prefix filter, what your function receives, and how to confirm a run in the logs.
 enableTableOfContents: true
-updatedOn: '2026-11-05T01:12:32.486Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 A `storage_object_created` trigger tells Neon to invoke a deployed [Neon Function](/docs/compute/functions/overview) when an object is created in an [Object Storage](/docs/storage/overview) bucket. Optionally scope it to a key `prefix`, so only uploads under that path fire the function. There's no external event wiring and no compute kept running to watch the bucket.
@@ -183,7 +183,7 @@ Unlike a scheduled trigger, an object-created trigger has no `schedule` or `next
 
 <TabItem>
 
-Declare the trigger in the top-level `triggers` record in [`neon.ts`](/docs/reference/neon-ts#triggers), with `function` pointing at your function's slug, then apply it with `neon deploy`. `bucket` selects the bucket and `prefix` optionally scopes it to keys under that path.
+Declare the trigger in the top-level `triggers` record in [`neon.ts`](/docs/reference/neon-ts#triggers), with `function` pointing at your function's slug, then apply it with `neon deploy`. `bucket` selects the bucket, which must also be declared under `buckets` in the same file, and `prefix` optionally scopes it to keys under that path.
 
 ```ts filename="neon.ts"
 functions: {
@@ -191,6 +191,9 @@ functions: {
     name: "On upload",
     source: "./functions/onupload.ts",
   },
+},
+buckets: {
+  "my-bucket": {},
 },
 triggers: {
   "record-uploads": {
@@ -330,6 +333,12 @@ The API rejects a bad request with an HTTP status and message:
 | No function with that slug on the branch                | `404`  | target function not visible on branch          |
 
 The request body is strict: any field not in the schema is rejected rather than ignored, so a typo fails loudly. The function is identified by `function_slug`; there's no `function_id` field.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="MUZrvlObbYQ" start={311} title="Event-Driven Architecture is Simpler Than You Think" />
+
+From 5:11, the video creates an object upload trigger in the Neon Console, so a function generates a description and tags for each photo after it's uploaded.
 
 ## Related
 

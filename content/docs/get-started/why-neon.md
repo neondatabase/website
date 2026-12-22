@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/cloud/about
   - /docs/introduction/about
   - /docs/get-started-with-neon/why-neon
-updatedOn: '2026-10-08T19:31:47.306Z'
+updatedOn: '2026-11-18T21:57:37.000Z'
 ---
 
 ## Our mission
@@ -39,7 +39,7 @@ At the center of Neon is Lakebase Postgres. It isn’t “Postgres-like”: it i
 - **Scale-to-zero.** Inactive databases shut down automatically to save costs. Ideal for side projects, development environments, and agent-generated apps.
 - **Autoscaling.** For production, Lakebase Postgres resizes compute up and down automatically based on traffic, so performance stays steady without capacity planning.
 - **Branching.** Clone your entire database (data and schema) instantly to create dev environments, run migrations safely, automate previews, and build versioning and checkpoints for agents.
-- **Realtime.** Subscribe to live SQL queries and build fast, modern apps with end-to-end reactivity and type safety.
+- **[Realtime](/docs/realtime/overview).** Subscribe to live SQL queries and build fast, modern apps with end-to-end reactivity and type safety.
 - **Instant restores.** Go back to any point in time in seconds, no matter how large your database, or instantly revert to a saved snapshot.
 - **Usage-based pricing.** Pay only for what you use, without provisioning storage or compute in advance and without expensive add-ons.
 - **A Free plan developers can actually use.** The lakebase architecture makes it efficient for Neon to run a large Free plan with many projects per account and enough resources to build real apps.
@@ -122,4 +122,11 @@ The rest of Neon's primitives are designed to carry these same properties. Objec
   Lakebase Postgres is available via Neon and via Databricks. For what's the same in both places and when to choose each, see [Neon and Lakebase](/docs/introduction/neon-and-lakebase).
 </Admonition>
 
-<CTA title="Contact us" description="Lakebase Postgres via Neon and via Databricks are two access paths to the same database product. Explore your options and get help deciding which fits your workload." buttonText="Reach out" buttonUrl="https://www.databricks.com/company/contact" />
+## Get started
+
+- **Set up with your AI agent:** [Agent setup](/docs/ai/agent-setup) gives Claude Code, Cursor, Codex, and other agents the Neon tools and skills, so your agent can provision and manage the backend for you.
+- **Build a full backend:** the [full backend quickstart](/docs/get-started/full-backend-quickstart) wires Lakebase Postgres, Object Storage, and Functions into a Next.js app, all declared in one `neon.ts`.
+- **Connect an existing app:** pick your [framework](/docs/get-started/frameworks), [language](/docs/get-started/languages), or [ORM](/docs/get-started/orms), or start from [Connect your app](/docs/connect/connect-hub).
+- **Compare plans:** [Plans](/docs/introduction/plans) covers what the Free plan includes and when a paid plan makes sense.
+
+<CTA title="Choosing between Neon and Databricks?" description="Lakebase Postgres is available via Neon and via Databricks. If your team is deciding which access path fits your workload, talk to sales." buttonText="Contact sales" buttonUrl="https://www.databricks.com/company/contact" />

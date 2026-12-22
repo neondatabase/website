@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-07-15T00:08:00.682Z'
+updatedOn: '2026-12-15T17:50:34.649Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -70,6 +70,7 @@ Returns an `auth` object with:
 - `handler()` - Creates API route handlers
 - `middleware()` - Creates Next.js middleware for route protection
 - `getSession()` - Retrieves current session
+- [`token()`](#auth-token) - Retrieves a JWT for the signed-in user
 - All Better Auth server methods (signIn, signUp, signOut, etc.)
 
 ### Parameters
@@ -80,7 +81,7 @@ Returns an `auth` object with:
 | <tt>cookies.secret</tt>         | string | ✓        | -                     |
 | <tt>cookies.sessionDataTtl</tt> | number |          | 300                   |
 | <tt>cookies.domain</tt>         | string |          | -                     |
-| <tt>cookies.sameSite</tt>       | string |          | `strict`              |
+| <tt>cookies.sameSite</tt>       | string |          | `lax`                 |
 | <tt>logLevel</tt>               | string |          | `warn`                |
 | <tt>logger</tt>                 | object |          | `console` (per level) |
 
@@ -187,7 +188,7 @@ The middleware automatically:
 - Redirects unauthenticated users to the login page
 - Refreshes session tokens when needed
 
-### Parameters
+### Parameters (#parameters-2)
 
 <details>
 <summary>View parameters</summary>
@@ -234,9 +235,11 @@ Retrieves the current session in Server Components, Server Actions, and API Rout
 - Automatically refreshes expired tokens
 - Returns null if no active session
 
-Server Components that use `auth.getSession()` must export `dynamic = 'force-dynamic'` because session data depends on cookies.
+Session data depends on cookies, so a Server Component that calls `auth.getSession()` must render at request time. Read the session in a component wrapped in `<Suspense>`, as in the example. This works whether or not your app enables Next.js [Cache Components](https://nextjs.org/docs/app/getting-started/caching), which current `create-next-app` projects enable by default.
 
-### Returns
+Without `<Suspense>`, `next build` fails with a "Dynamic server usage" error. Don't fix it by exporting `dynamic = 'force-dynamic'`. With Cache Components enabled, that export fails the build with `Route segment config "dynamic" is not compatible with nextConfig.cacheComponents`.
+
+### Returns (#returns-2)
 
 | Field   | Type            | Description                                          |
 | ------- | --------------- | ---------------------------------------------------- |
@@ -250,10 +253,9 @@ Server Components that use `auth.getSession()` must export `dynamic = 'force-dyn
 ```typescript
 // app/dashboard/page.tsx
 import { auth } from '@/lib/auth/server';
+import { Suspense } from 'react';
 
-export const dynamic = 'force-dynamic';
-
-export default async function DashboardPage() {
+async function Welcome() {
   const { data: session } = await auth.getSession();
 
   if (!session?.user) {
@@ -261,6 +263,14 @@ export default async function DashboardPage() {
   }
 
   return <h1>Welcome, {session.user.name}</h1>;
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div>Loading…</div>}>
+      <Welcome />
+    </Suspense>
+  );
 }
 ```
 
@@ -300,12 +310,36 @@ export async function GET() {
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Item>
 
+<TwoColumnLayout.Item title="auth.token()" method="auth.token()" id="auth-token">
+<TwoColumnLayout.Block>
+
+Call `auth.token()` when your Next.js server needs to call another service on behalf of the signed-in user. The method reads the session cookie from the current request and returns `{ data, error }`. On success, `data.token` is a JWT string.
+
+If TypeScript reports `auth.token` as `unknown` with `@neon/auth` 0.8.2, [upgrade to 0.9.0 or later](#installation).
+
+</TwoColumnLayout.Block>
+<TwoColumnLayout.Block>
+
+```typescript filename="lib/auth/get-jwt.ts"
+import 'server-only';
+import { auth } from '@/lib/auth/server';
+
+export async function getJwt(): Promise<string> {
+  const { data, error } = await auth.token();
+  if (error) throw new Error(error.message);
+  return data.token;
+}
+```
+
+</TwoColumnLayout.Block>
+</TwoColumnLayout.Item>
+
 <TwoColumnLayout.Item title="auth.signIn.email()" method="auth.signIn.email(credentials)" id="auth-signin-email">
 <TwoColumnLayout.Block>
 
 Sign in with email and password. Use in Server Actions for form-based authentication.
 
-### Parameters
+### Parameters (#parameters-3)
 
 <details>
 <summary>View parameters</summary>
@@ -344,7 +378,7 @@ export async function signIn(formData: FormData) {
 
 Sign in with OAuth provider like Google, GitHub, etc.
 
-### Parameters
+### Parameters (#parameters-4)
 
 <details>
 <summary>View parameters</summary>
@@ -374,7 +408,7 @@ const { data, error } = await auth.signIn.social({
 
 Sign in with email OTP (one-time password). First call `emailOtp.sendVerificationOtp()` to send the code.
 
-### Parameters
+### Parameters (#parameters-5)
 
 <details>
 <summary>View parameters</summary>
@@ -404,7 +438,7 @@ const { data, error } = await auth.signIn.emailOtp({
 
 Create a new user account with email and password.
 
-### Parameters
+### Parameters (#parameters-6)
 
 <details>
 <summary>View parameters</summary>
@@ -458,7 +492,7 @@ export async function signOut() {
 
 Update the current user's profile. Password updates require the password reset flow for security.
 
-### Parameters
+### Parameters (#parameters-7)
 
 <details>
 <summary>View parameters</summary>
@@ -488,7 +522,7 @@ const { data, error } = await auth.updateUser({
 
 Change the current user's password.
 
-### Parameters
+### Parameters (#parameters-8)
 
 <details>
 <summary>View parameters</summary>
@@ -520,7 +554,7 @@ const { data, error } = await auth.changePassword({
 
 Send email verification to the current user.
 
-### Parameters
+### Parameters (#parameters-9)
 
 <details>
 <summary>View parameters</summary>
@@ -563,7 +597,7 @@ const { data, error } = await auth.deleteUser();
 
 Send a one-time password via email. Available when Email OTP authentication is enabled.
 
-### Parameters
+### Parameters (#parameters-10)
 
 <details>
 <summary>View parameters</summary>
@@ -591,7 +625,7 @@ const { data, error } = await auth.emailOtp.sendVerificationOtp({
 
 Verify email with OTP code.
 
-### Parameters
+### Parameters (#parameters-11)
 
 <details>
 <summary>View parameters</summary>
@@ -636,7 +670,7 @@ const { data, error } = await auth.listSessions();
 
 Revoke a specific session by ID.
 
-### Parameters
+### Parameters (#parameters-12)
 
 <details>
 <summary>View parameters</summary>
@@ -679,7 +713,7 @@ const { data, error } = await auth.revokeOtherSessions();
 
 Create a new organization. Available when the organizations plugin is enabled.
 
-### Parameters
+### Parameters (#parameters-13)
 
 <details>
 <summary>View parameters</summary>
@@ -724,7 +758,7 @@ const { data, error } = await auth.organization.list();
 
 Invite a member to an organization.
 
-### Parameters
+### Parameters (#parameters-14)
 
 <details>
 <summary>View parameters</summary>
@@ -756,7 +790,7 @@ const { data, error } = await auth.organization.inviteMember({
 
 List all users. Available for users with admin role.
 
-### Parameters
+### Parameters (#parameters-15)
 
 <details>
 <summary>View parameters</summary>
@@ -786,7 +820,7 @@ const { data, error } = await auth.admin.listUsers({
 
 Ban a user. Available for users with admin role.
 
-### Parameters
+### Parameters (#parameters-16)
 
 <details>
 <summary>View parameters</summary>
@@ -816,7 +850,7 @@ const { data, error } = await auth.admin.banUser({
 
 Set a user's role. Available for users with admin role.
 
-### Parameters
+### Parameters (#parameters-17)
 
 <details>
 <summary>View parameters</summary>
@@ -933,7 +967,7 @@ Complete configuration options for `createNeonAuth()`:
 | `cookies.secret`         | string | Yes      | -         |
 | `cookies.sessionDataTtl` | number | No       | 300       |
 | `cookies.domain`         | string | No       | undefined |
-| `cookies.sameSite`       | string | No       | `strict`  |
+| `cookies.sameSite`       | string | No       | `lax`     |
 | `logLevel`               | string | No       | `warn`    |
 | `logger`                 | object | No       | `console` |
 
@@ -941,7 +975,7 @@ Complete configuration options for `createNeonAuth()`:
 - **cookies.secret**: Secret for HMAC-SHA256 signing (32+ characters)
 - **cookies.sessionDataTtl**: Cache TTL in seconds for the signed `session_data` cookie
 - **cookies.domain**: For cross-subdomain sessions (for example, ".example.com")
-- **cookies.sameSite**: `strict` (default), `lax`, or `none`. Use `lax` or `none` if you embed the app in a third-party iframe or need cookies on cross-site navigations
+- **cookies.sameSite**: `lax` (default), `strict`, or `none`. `lax` supports OAuth callbacks and top-level cross-site navigations; use `strict` to prevent cross-site sending; use `none` for third-party iframe embedding (requires Secure)
 - **logLevel**: `silent`, `error`, `warn`, `info`, or `debug` — see [Server logging](#server-logging)
 - **logger**: Optional custom logger; see [Server logging](#server-logging)
 

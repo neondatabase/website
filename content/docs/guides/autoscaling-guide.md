@@ -9,7 +9,7 @@ summary: >-
   neon_utils extension exposes a num_cpus() function for observing live CPU
   allocation.
 enableTableOfContents: true
-updatedOn: '2026-10-09T10:14:56.146Z'
+updatedOn: '2026-11-10T19:07:12.000Z'
 ---
 
 <InfoBlock>
@@ -77,9 +77,9 @@ The following table outlines the initial default autoscaling settings for newly 
 
 | **Neon plan** | **Minimum compute size** | **Maximum compute size** |
 | ------------- | ------------------------ | ------------------------ |
-| Free          | 0.25                     | 2                        |
-| Launch        | 0.25                     | 8                        |
-| Scale         | 0.25                     | 8                        |
+| Free plan     | 0.25                     | 2                        |
+| Launch plan   | 0.25                     | 8                        |
+| Scale plan    | 0.25                     | 8                        |
 
 ## Monitor autoscaling
 

@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Schema Management and Backup'
 page_title: 'pg_get_*_ddl() and pg_dumpall Formats: Removed From PostgreSQL 19'
 page_description: "PostgreSQL 19 won't ship pg_get_database_ddl(), pg_get_role_ddl(), pg_get_tablespace_ddl(), or the pg_dumpall custom, directory, and tar formats. Both were removed during the beta. See the beta behavior and the workflow to use instead."
 ogImage: ''
-updatedOn: '2026-11-07T21:32:00.000Z'
+updatedOn: '2026-12-22T09:42:05.015Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 Query Improvements'

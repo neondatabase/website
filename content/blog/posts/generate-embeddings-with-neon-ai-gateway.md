@@ -19,11 +19,11 @@ cover:
 isFeatured: true
 seo:
   title: Generate embeddings with Neon AI Gateway - Neon
-  description: The embedding step of your retrieval pipeline now runs on your branch
+  description: 'Neon AI Gateway now serves embedding models like qwen3-embedding-0-6b on an OpenAI-compatible endpoint. Embed, store, and search vectors on one branch.'
   keywords: []
   noindex: false
   ogTitle: Generate embeddings with Neon AI Gateway - Neon
-  ogDescription: The embedding step of your retrieval pipeline now runs on your branch
+  ogDescription: 'Neon AI Gateway now serves embedding models like qwen3-embedding-0-6b on an OpenAI-compatible endpoint. Embed, store, and search vectors on one branch.'
   image: https://cdn.neonapi.io/public/images/pages/blog/generate-embeddings-with-neon-ai-gateway/social.jpg
 ---
 
@@ -106,7 +106,7 @@ AI Gateway now exposes `POST /v1/embeddings`. It accepts a single string or a ba
 | `gte-large-en`         | 1024                | No, use cosine distance | $0.13 per 1M input tokens |
 
 <Admonition type="note" title="Availability">
-AI Gateway is available on the Launch and Scale plans, paid with [prepaid credits](/docs/ai-gateway/prepaid-credits). If you'd like to try it for free, [tell us on Discord](https://discord.gg/92vNTzKDGp): we have credits to give.
+AI Gateway is available on every Neon plan, including Free, paid with [prepaid credits](/docs/ai-gateway/prepaid-credits). If you'd like to try it for free, [tell us on Discord](https://discord.gg/92vNTzKDGp): we have credits to give.
 </Admonition>
 
 <Admonition type="tip" title="Choosing a model">
@@ -153,7 +153,7 @@ For a retrieval pipeline, this makes it safe and easy to switch embedding models
 
 ## Try it
 
-Generate, store, and search embeddings in one Neon backend. If you're building with a coding agent, start by [setting it up with Neon](/docs/get-started/with-an-agent): one command installs the Neon CLI, agent skills, and MCP server.
+Generate, store, and search embeddings in one Neon backend. If you're building with a coding agent, start by [setting it up with Neon](/docs/ai/agent-setup): one command installs the Neon CLI, agent skills, and MCP server.
 
 ```bash
 npx neon@latest init

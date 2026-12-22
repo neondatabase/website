@@ -11,7 +11,7 @@ isDraft: false
 redirectFrom:
   - /docs/introduction/compute-size
   - /docs/introduction/compute
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-12-15T17:39:18.625Z'
 ---
 
 A compute is a virtualized service that runs applications. In Neon, a compute runs Postgres.
@@ -156,7 +156,7 @@ For attribute definitions, find the [List computes](/docs/reference/api/endpoint
 
 ## Create a compute
 
-You can only create a single primary read-write compute for a branch that does not have a compute, but a branch can have multiple read replica computes.
+You can only create a single primary read-write compute for a branch that does not have a compute, but a branch can have multiple read replica computes. Projects also have a limit on how many computes can be active at once on non-default branches. Most projects never reach it. See [Concurrently active compute limit](#concurrently-active-compute-limit).
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
@@ -165,7 +165,7 @@ You can only create a single primary read-write compute for a branch that does n
 1. In the Neon Console, select your branch from the project/branch menu at the top of the sidebar.
 1. Under **Postgres database**, select **Computes**.
 1. Click **Add a compute** or **Add Read Replica** if you already have a primary read-write compute.
-1. On the **Add new compute** drawer or **Add read replica** drawer, specify your compute settings, and click **Add**. Selecting the **Read replica** compute type creates a [read replica](/docs/introduction/read-replicas).
+1. On the **Add primary compute** or **Add read replica** drawer, specify your compute settings, and click **Add**. Selecting the **Read replica** compute type creates a [read replica](/docs/introduction/read-replicas).
 
 </TabItem>
 
@@ -353,7 +353,7 @@ Some key points to understand about how your endpoint responds when you make cha
 - Editing minimum or maximum autoscaling sizes also requires a restart; existing connections are temporarily disconnected.
 - If you disable scale to zero, you may need to restart your compute manually to get the latest compute-related release updates from Neon if updates are not applied automatically by a [scheduled update](/docs/manage/updates). Scheduled updates are applied according to certain criteria, so not all computes receive these updates automatically. See [Restart a compute](#restart-a-compute).
 
-To avoid prolonged interruptions resulting from compute restarts, we recommend configuring your clients and applications to reconnect automatically in case of a dropped connection. See [Handling connection disruptions](/docs/manage/updates#handling-connection-disruptions).
+To avoid prolonged interruptions resulting from compute restarts, we recommend configuring your clients and applications to reconnect automatically in case of a dropped connection. See [Handling connection disruptions](/docs/manage/updates#handling-connection-disruptions-during-compute-updates).
 
 ### Compute size and autoscaling configuration
 
@@ -404,7 +404,7 @@ _Compute size_ is the number of Compute Units (CUs) assigned to a Neon compute. 
 
 Neon supports fixed-size and autoscaling compute configurations.
 
-- **Fixed size:** Select a fixed compute size ranging from .25 CUs to 56 CUs. A fixed-size compute does not scale to meet workload demand. Fixed sizes larger than 16 CU are in beta.
+- **Fixed size:** Select a fixed compute size ranging from .25 CUs to 56 CUs. A fixed-size compute does not scale to meet workload demand.
 - **Autoscaling:** Specify a minimum and maximum compute size. Neon scales the compute size up and down within the selected compute size boundaries in response to the current load. Currently, the _Autoscaling_ feature supports a range of .25 CU to 16 CU. The maximum permitted autoscaling range is 8 CU, meaning the difference between your maximum and minimum cannot exceed 8 CU. The .25 CU and .5 CU settings are _shared compute_. For information about how Neon implements the _Autoscaling_ feature, see [Autoscaling](/docs/introduction/autoscaling).
 
 <Admonition type="info" title="monitoring autoscaling">
@@ -422,7 +422,7 @@ The Postgres `max_connections` setting defines your compute's maximum simultaneo
 The following table outlines the RAM, compute cache size (75% of RAM), and the `max_connections` limit for each compute size that Neon supports. To understand how `max_connections` is determined for an autoscaling configuration, see [Parameter settings that differ by compute size](/docs/reference/compatibility#parameter-settings-that-differ-by-compute-size).
 
 <Admonition type="note">
-Compute size support differs by [Neon plan](/docs/introduction/plans). Autoscaling is supported up to 16 CU. Neon supports fixed compute sizes (no autoscaling) for compute sizes larger than 16 CU. These larger fixed sizes are in beta.
+Compute size support differs by [Neon plan](/docs/introduction/plans). Autoscaling is supported up to 16 CU. Neon supports fixed compute sizes (no autoscaling) for compute sizes larger than 16 CU.
 </Admonition>
 
 <Admonition type="note" title="Caching on large fixed-size computes">
@@ -431,16 +431,16 @@ On fixed-size computes of 18 CU and above, Neon delivers this cache as Postgres 
 
 | Compute Size (CU) | RAM (GB) | Compute cache size (GB) | max_connections |
 | :---------------- | :------- | :---------------------- | :-------------- |
-| 0.25              | 1        | 0.75                    | 104             |
-| 0.50              | 2        | 1.5                     | 209             |
-| 1                 | 4        | 3                       | 419             |
-| 2                 | 8        | 6                       | 839             |
-| 3                 | 12       | 9                       | 1258            |
-| 4                 | 16       | 12                      | 1678            |
-| 5                 | 20       | 15                      | 2098            |
-| 6                 | 24       | 18                      | 2517            |
-| 7                 | 28       | 21                      | 2937            |
-| 8                 | 32       | 24                      | 3357            |
+| 0.25              | 1        | 0.75                    | 112             |
+| 0.50              | 2        | 1.5                     | 225             |
+| 1                 | 4        | 3                       | 450             |
+| 2                 | 8        | 6                       | 901             |
+| 3                 | 12       | 9                       | 1351            |
+| 4                 | 16       | 12                      | 1802            |
+| 5                 | 20       | 15                      | 2253            |
+| 6                 | 24       | 18                      | 2703            |
+| 7                 | 28       | 21                      | 3154            |
+| 8                 | 32       | 24                      | 3604            |
 | 9                 | 36       | 27                      | 4000            |
 | 10                | 40       | 30                      | 4000            |
 | 11                | 44       | 33                      | 4000            |
@@ -467,7 +467,7 @@ Regarding connection limits, you'll want a compute size that can support your an
 
 #### Sizing your compute based on the working set
 
-If it's not possible to hold your entire dataset in memory, the next best option is to ensure that your working set is in memory. A working set is your frequently accessed or recently used data and indexes. To determine whether your working set is fully in memory, you can query the cache hit ratio for your Neon compute. The cache hit ratio tells you how many queries are served from memory. Queries not served from memory bypass the cache to retrieve data from database storage (the [Pageserver](#docs/reference/glossary#pageserver)), which can affect query performance.
+If it's not possible to hold your entire dataset in memory, the next best option is to ensure that your working set is in memory. A working set is your frequently accessed or recently used data and indexes. To determine whether your working set is fully in memory, you can query the cache hit ratio for your Neon compute. The cache hit ratio tells you how many queries are served from memory. Queries not served from memory bypass the cache to retrieve data from database storage (the [Pageserver](/docs/reference/glossary#pageserver)), which can affect query performance.
 
 You can monitor your compute cache hit rate and your working set size from Neon's **Monitoring** page, where you'll find the following charts:
 
@@ -486,10 +486,10 @@ As mentioned above, your `max_connections` setting is based on both your minimum
 
 ### Scale to zero configuration
 
-Neon's _Scale to Zero_ feature automatically transitions a compute into an idle state after 5 minutes of inactivity. You can disable scale to zero to maintain an "always-active" compute. An "always-active" configuration eliminates the few hundred milliseconds seconds of latency required to reactivate a compute but is likely to increase your compute time usage on systems where the database is not always active.
+Neon's _Scale to Zero_ feature automatically transitions a compute into an idle state after 5 minutes of inactivity. You can disable scale to zero to maintain an "always-active" compute. An "always-active" configuration eliminates the few hundred milliseconds of latency required to reactivate a compute but is likely to increase your compute time usage on systems where the database is not always active.
 
 <Admonition type="note">
-Scale to zero is only available for computes up to 16 CU in size. Computes larger than 16 CU remain always active to ensure best performance.
+Scale to zero is only available for computes up to 16 CU in size. To run a larger compute, turn off scale to zero first. Neon rejects a compute larger than 16 CU if scale to zero is still on.
 </Admonition>
 
 For more information, refer to [Configuring scale to zero for Neon computes](/docs/guides/scale-to-zero-guide).
@@ -537,13 +537,13 @@ neon postgres computes restart ep-misty-morning-a1pfa4ez
 
 <TabItem>
 
-Issue a [Restart compute endpoint](/docs/reference/api/endpoints/restart-project-endpoint) call. You'll need your [project ID](/docs/reference/glossary#project-id), compute [endpoint ID](/docs/reference/glossary#endpoint-id), and an [API key](/docs/manage/api-keys#create-an-api-key):
+Issue a [Restart compute endpoint](/docs/reference/api/endpoints/restart-project-endpoint) call. You'll need your [project ID](/docs/reference/glossary#project-id), compute [endpoint ID](/docs/reference/glossary#endpoint-id), and an [API key](/docs/manage/api-keys#creating-api-keys):
 
 ```bash
 curl --request POST \
    --url https://console.neon.tech/api/v2/projects/autumn-lake-30024670/endpoints/ep-misty-morning-a1pfa4ez/restart \
    --header 'accept: application/json' \
-   --header 'authorization: Bearer $NEON_API_KEY'
+   --header "authorization: Bearer $NEON_API_KEY"
 ```
 
 <Admonition type="note">
@@ -565,7 +565,7 @@ A branch can have a single read-write compute and multiple read replica computes
 1. In the Neon Console, select your branch from the project/branch menu at the top of the sidebar.
 1. Under **Postgres database**, select **Computes**.
 1. Click **Edit** for the compute you want to delete.
-1. At the bottom of the **Edit compute** drawer, click **Delete compute**.
+1. In the drawer, click **Delete**, then confirm in the dialog.
 
 </TabItem>
 
@@ -634,6 +634,31 @@ For attribute definitions, find the [Delete compute](/docs/reference/api/endpoin
 ## Compute-related issues
 
 This section outlines compute-related issues you may encounter and possible resolutions.
+
+### Concurrently active compute limit
+
+Each project has a limit on how many computes can be active at the same time. The limit protects against accidental surges, such as a script that starts many computes at once.
+
+The limit counts computes that are active or starting, including read replicas, on every branch except the project's [default branch](/docs/reference/glossary#default-branch). Computes on the default branch don't count, and neither do suspended computes or computes that are suspending. The limit never blocks a compute on the default branch from starting.
+
+When a project reaches the limit, Neon doesn't start additional computes on non-default branches:
+
+- Creating a compute or branch still succeeds, but the new compute stays suspended.
+- Connecting to a suspended compute returns this error:
+
+```text shouldWrap
+You have exceeded the limit of concurrently active endpoints. Please suspend some endpoints and try again.
+```
+
+The API returns `active endpoints limit exceeded`.
+
+To work within the limit:
+
+- Let idle computes [scale to zero](/docs/introduction/scale-to-zero) so they stop counting toward the limit.
+- [Delete computes](#delete-a-compute) or branches you no longer use.
+- If you run a database per tenant or per agent, see [Multitenancy with Neon](/docs/guides/multitenancy). A project per tenant spreads computes across projects, and each project has its own limit.
+
+If your workload needs more active computes in one project, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. For details about the error, see [Connection errors](/docs/connect/connection-errors#you-have-exceeded-the-limit-of-concurrently-active-endpoints).
 
 ### No space left on device
 

@@ -8,7 +8,7 @@ summary: >-
   choosing a branch, getting your connection details, storing credentials, and
   using each service.
 enableTableOfContents: true
-updatedOn: '2026-10-30T18:52:42.000Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 For all backend services, you connect your app to a particular branch. Each branch can serve whichever services you have enabled: Lakebase Postgres, Object Storage, Managed Better Auth, and AI Gateway.
@@ -149,7 +149,7 @@ const client = new OpenAI({
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Hello!' }],
 });
 console.log(response.choices[0].message.content);
@@ -183,7 +183,7 @@ When you create a child branch from your default branch, the child branch gets i
 
 Credentials are branch-scoped: a credential created on a branch is valid for that branch and any branches descended from it. It's not valid for branches outside that lineage. See [How branch binding works](/docs/storage/authentication#how-branch-binding-works) for details.
 
-To automate preview branches, use [GitHub Actions](/docs/guides/branching-github-actions) or the [Vercel integration](/docs/guides/neon-managed-vercel-integration). For how branches work, see [Get started with branching](/docs/guides/branching-intro).
+To automate preview branches, use [GitHub Actions](/docs/guides/branching-github-actions) or the [Vercel integration](/docs/guides/neon-managed-vercel-integration). For how branches work, see [Get started with branching](/docs/concepts/branch-your-backend).
 
 </Steps>
 

@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-09-11T12:15:20.212Z'
+updatedOn: '2026-12-18T16:21:47.223Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -40,11 +40,11 @@ You can also manage snapshots from the terminal with the Neon CLI. For every sub
 
 ## What you can do
 
-- ✅ Instantly restore a branch
-- ✅ Preview data before restoring
-- ✅ Create snapshots manually
-- ✅ Schedule automated snapshots
-- ✅ Restore from a snapshot
+- Instantly restore a branch
+- Preview data before restoring
+- Create snapshots manually
+- Schedule automated snapshots
+- Restore from a snapshot
 
 ---
 
@@ -52,7 +52,13 @@ You can also manage snapshots from the terminal with the Neon CLI. For every sub
 
 Instantly restore your branch to a specific time in its history.
 
-> Instant restore is only supported for root branches. Typically, this is your project's `production` branch. [Learn more](/docs/manage/branches#root-branch).
+> Instant restore works on root branches and child branches. Backup schedules are only available on root branches, typically your project's `production` branch. Manual snapshots on child branches depend on your account supporting them. If your production branch is a child branch, see [If your production branch is a child branch](/docs/manage/branches#if-your-production-branch-is-a-child-branch).
+
+Restoring a root branch from another branch makes it a child of that branch. After the restore:
+
+- Scheduled backups on the branch may stop running.
+- You may not be able to set or edit its backup schedule.
+- You can create manual snapshots on it only if your account supports snapshots on child branches.
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
@@ -74,9 +80,11 @@ You can restore from any time that falls within your project's [history window](
 
    At this point, you can either click **Restore** to proceed or select **Preview data** to inspect the data first.
 
+   If the restore will turn a root branch into a child, the confirmation modal warns you first.
+
 2. **Preview the data**
 
-   To preview the data to make sure you’ve selected the right restore point, you can:
+   To preview the data to make sure you've selected the right restore point, you can:
    - **Browse data** in the **Tables** view to explore a read-only view of the data at the selected point in time
    - **Query data** directly from the restore page to run read-only SQL against the selected restore point
    - **Compare schemas** with the schema diff tool to see how your current schema differs from the one at the selected restore point
@@ -103,7 +111,7 @@ To restore a branch to an earlier point in time, use the syntax `^self` in the `
 neon branches restore development ^self@2025-01-01T00:00:00Z --preserve-under-name development_old
 ```
 
-This command resets the target branch `development` to its state at the start of 2025. The command also preserves the original state of the branch in a backup file called `development_old` using the `preserve-under-name` parameter (mandatory when resetting to self).
+This command resets the target branch `development` to its state at the start of 2025. The timestamp must fall within the branch's [history window](/docs/postgres/backup-restore/history-window), so use a more recent time if your project's history is shorter. The command also preserves the original state of the branch in a backup file called `development_old` using the `preserve-under-name` parameter (mandatory when resetting to self).
 
 For full CLI documentation for `branches restore`, see [branches restore](/docs/cli/branches#restore).
 
@@ -219,7 +227,7 @@ This endpoint takes its parameters in the query string. It has no request body, 
 
 ```bash shouldWrap
 curl -X POST "https://console.neon.tech/api/v2/projects/project_id/branches/branch_id/snapshot?name=my_snapshot&timestamp=2025-07-29T21:00:00Z&expires_at=2027-08-05T22:00:00Z" \
-  -H 'authorization: Bearer $NEON_API_KEY' |jq
+  -H "authorization: Bearer $NEON_API_KEY" |jq
 ```
 
 The parameters used in the example above:
@@ -228,14 +236,14 @@ The parameters used in the example above:
 - `name`: A user-defined name for the snapshot.
 - `expires_at`: The timestamp when the snapshot will be automatically deleted (RFC 3339 format). Omit it to keep the snapshot until you delete it. Manual snapshots have no maximum expiration.
 
-#### Update a snapshot's expiration
+#### Update a snapshot's expiration (#update-a-snapshots-expiration-2)
 
 You can change a snapshot's expiration after it is created using the [Update snapshot](/docs/reference/api/snapshots/update-snapshot) endpoint. Set `expires_at` to a future timestamp to extend or change the retention deadline, or send `null` to clear it so the snapshot never expires. Omit the field to leave the expiration unchanged.
 
 ```bash
 curl -X PATCH "https://console.neon.tech/api/v2/projects/project_id/snapshots/snapshot_id" \
   -H "Content-Type: application/json" \
-  -H 'authorization: Bearer $NEON_API_KEY' \
+  -H "authorization: Bearer $NEON_API_KEY" \
   -d '{
     "snapshot": {
       "expires_at": "2026-12-31T00:00:00Z"
@@ -275,7 +283,7 @@ Depending on billing mode and whether sizes have finished calculating, either fi
 
 ## Create backup schedules
 
-Schedule automated snapshots to run at regular intervals (daily, weekly, or monthly) to ensure consistent backups without manual intervention. Backup schedules are configured per branch and only apply to root branches.
+Schedule automated snapshots to run at regular intervals (daily, weekly, or monthly) so you get consistent backups without manual steps. Backup schedules are configured per branch and only apply to root branches.
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
@@ -359,7 +367,7 @@ GET /projects/{project_id}/branches/{branch_id}/backup_schedule
 
 ```bash shouldWrap
 curl 'https://console.neon.tech/api/v2/projects/<project_id>/branches/<branch_id>/backup_schedule' \
-  -H 'Authorization: Bearer $NEON_API_KEY' | jq
+  -H "Authorization: Bearer $NEON_API_KEY" | jq
 ```
 
 **Example response:**
@@ -397,7 +405,7 @@ Although the schema marks `hour` and `day` optional, the server rejects a schedu
 
 ```bash shouldWrap
 curl -X PUT "https://console.neon.tech/api/v2/projects/<project_id>/branches/<branch_id>/backup_schedule" \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
     "schedule": [
@@ -467,7 +475,7 @@ To update a backup schedule via API, use the same PUT endpoint and request forma
 
 ```bash shouldWrap
 curl -X PUT "https://console.neon.tech/api/v2/projects/<project_id>/branches/<branch_id>/backup_schedule" \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
     "schedule": []
@@ -484,6 +492,10 @@ You can restore from any snapshot in your project using one of two methods:
 
 - **One-step restore** – Instantly restore data from the snapshot into the existing branch. The branch name and connection string remain the same, but the branch ID changes.
 - **Multi-step restore** – Create a new branch from the snapshot. Use this option if you want to inspect or test the data before switching to the new branch.
+
+<Admonition type="note">
+Restoring from a snapshot creates a [root branch](/docs/manage/branches#root-branch) and counts toward your plan's per-project root branch limit (3 on Free, 5 on Launch, 25 on Scale). If your project is at its root branch limit, delete an unused root branch before restoring.
+</Admonition>
 
 ### One-step restore
 
@@ -526,7 +538,7 @@ Options:
 - `--target-branch`: The branch to restore onto. Defaults to the snapshot's source branch. Recommended whenever you finalize, and especially if you apply several snapshots in succession, so the restore doesn't target a branch renamed by an earlier restore.
 - `--name`: Name for the newly restored branch. Auto-generated when omitted.
 
-Find the snapshot ID with `neon snapshots list`. The replaced branch is kept as a backup, renamed to `<branch_name> (old)`. If the branch being replaced was **protected**, that protection is **moved** to the branch with the restored data, not left on both branches.
+Find the snapshot ID with `neon snapshots list`. The replaced branch is kept as a backup, renamed to `<branch_name> (old)`. If the branch being replaced was **protected**, that protection is **moved** to the branch with the restored data, not left on both branches. Because the restored branch is created from a protected branch, every Postgres role on it gets a new password, so get the new connection string after the restore and update your application.
 
 </TabItem>
 
@@ -537,7 +549,7 @@ A one-step restore operation is performed using the [Restore snapshot](/docs/ref
 ```bash
 curl -X POST "https://console.neon.tech/api/v2/projects/project_id/snapshots/snapshot_id/restore" \
   -H "Content-Type: application/json" \
-  -H 'authorization: Bearer $NEON_API_KEY' \
+  -H "authorization: Bearer $NEON_API_KEY" \
   -d '{
     "name": "restored_branch",
     "target_branch_id": "br-twilight-river-31791249",
@@ -547,12 +559,14 @@ curl -X POST "https://console.neon.tech/api/v2/projects/project_id/snapshots/sna
 
 Parameters:
 
-- `name`: (Optional) Name of the new branch with the restored snapshot data. If not provided, a default branch name will be generated. Pass this in the request body; the `name` query parameter is deprecated.
-- `finalize_restore`: Set to `true` to finalize the restore immediately, which is what makes this a one-step restore. Finalizing the restore moves computes from your current branch to the new branch with the restored snapshot data for a seamless restore operation; no need to change the connection details in your application. If the branch being replaced was **protected**, that protection is **moved** to the branch with the restored data (it is not left on both branches). Set it to `false` for a [multi-step restore](#multi-step-restore) instead.
+- `name`: (Optional) Name of the new branch with the restored snapshot data. If not provided, a default branch name will be generated. Pass this in the request body; the `name` query parameter is deprecated. When you set `name`, the branch it replaces takes that name with a numeric suffix, such as `<name> (1)`, instead of `<branch_name> (old)`.
+- `finalize_restore`: Set to `true` to finalize the restore immediately, which is what makes this a one-step restore. Finalizing the restore moves computes from your current branch to the new branch with the restored snapshot data. The hostname stays the same, so you don't need to change the connection details in your application, unless the branch is protected. If the branch being replaced was **protected**, that protection is **moved** to the branch with the restored data (it is not left on both branches), and every Postgres role gets a new password, so update the password in your connection string. Set it to `false` for a [multi-step restore](#multi-step-restore) instead.
 - `target_branch_id`: (Optional but recommended) The ID of the branch you want to replace when finalizing the restore. If omitted, subsequent snapshot restores may target the branch renamed to `<branch_name> (old)` from a previous restore, not your intended production branch.
 
 <Admonition type="note">
-If you plan to apply multiple snapshots in succession, always supply `target_branch_id` to ensure the restore is finalized against the correct branch (typically your current production branch). Without it, a second snapshot may be applied to the previously renamed "(old)" branch.
+If you plan to apply multiple snapshots in succession, always supply `target_branch_id` so the restore finalizes against the correct branch (typically your current production branch). Without it, a second snapshot may be applied to the previously renamed "(old)" branch.
+
+A snapshot can only be finalized once. If you finalize a restore from a snapshot, then restore that same snapshot again and try to finalize the new branch, the request fails with `old branch was already finalized, can't finalize it again`. To finalize another restore, restore a different snapshot.
 </Admonition>
 
 **Related API references:**
@@ -634,9 +648,10 @@ Use this option if you need to inspect the restored data before you switch over 
     ```bash
     curl -X POST "https://console.neon.tech/api/v2/projects/project_id/snapshots/snapshot_id/restore" \
     -H "Content-Type: application/json" \
-    -H 'authorization: Bearer $NEON_API_KEY' \
+    -H "authorization: Bearer $NEON_API_KEY" \
     -d '{
        "name": "my_restored_branch",
+       "target_branch_id": "br-twilight-river-31791249",
        "finalize_restore": false
     }' |jq
     ```
@@ -669,7 +684,7 @@ Use this option if you need to inspect the restored data before you switch over 
     curl --request GET \
       --url 'https://console.neon.tech/api/v2/projects/project_id/connection_uri?branch_id=branch_id&database_name=db_name&role_name=role_name&pooled=true' \
       --header 'accept: application/json' \
-      --header 'authorization: Bearer $NEON_API_KEY' |jq
+      --header "authorization: Bearer $NEON_API_KEY" |jq
     ```
 
 3.  **Finalize the restore**
@@ -679,12 +694,12 @@ Use this option if you need to inspect the restored data before you switch over 
     - Renames the new branch to original branch's name.
     - Renames the original branch to `<branch_name> (old)`. Other snapshots you may have taken remain attached to this branch.
     - Moves any backup schedule from the original branch to the branch that now has the restored data, so scheduled snapshots continue on the active branch after finalize.
-    - If the original branch was **protected**, that protection is **moved** to the branch that ends up with your restored data (the renamed branch that keeps your connection string). The previous branch is no longer protected, so your [protected branch](/docs/guides/protected-branches) count stays correct.
+    - If the original branch was **protected**, that protection is **moved** to the branch that ends up with your restored data (the renamed branch that keeps your hostname). Every Postgres role on that branch gets a new password, so update the password in your connection string. The previous branch is no longer protected, so your [protected branch](/docs/guides/protected-branches) count stays correct.
 
     ```bash
     curl -X POST "https://console.neon.tech/api/v2/projects/project_id/branches/branch_id/finalize_restore" \
     -H "Content-Type: application/json" \
-    -H 'authorization: Bearer $NEON_API_KEY' |jq
+    -H "authorization: Bearer $NEON_API_KEY" |jq
     ```
 
     Parameters:

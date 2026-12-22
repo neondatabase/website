@@ -1,7 +1,9 @@
 /* eslint-disable react/prop-types */
 import { notFound } from 'next/navigation';
 
+import { CHANGELOG_INITIAL_COUNT } from 'components/pages/changelog/changelog-list/constants';
 import Post from 'components/pages/doc/post';
+import JsonLd from 'components/shared/json-ld';
 import VERCEL_URL from 'constants/base';
 import { DOCS_DIR_PATH, CHANGELOG_DIR_PATH, isUnusedOrSharedContent } from 'constants/content';
 import LINKS from 'constants/links';
@@ -92,7 +94,8 @@ const DocPost = async (props) => {
         breadcrumbs={breadcrumbs}
         currentSlug={currentSlug}
         gitHubPath={gitHubPath}
-        changelogPosts={allChangelogPosts}
+        changelogPosts={allChangelogPosts.slice(0, CHANGELOG_INITIAL_COUNT)}
+        changelogHasMore={allChangelogPosts.length > CHANGELOG_INITIAL_COUNT}
         navigationLinks={navigationLinks}
         changelogActiveLabel="all"
         isChangelog
@@ -118,10 +121,7 @@ const DocPost = async (props) => {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <Post
         content={content}
         data={data}

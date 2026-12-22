@@ -1,10 +1,10 @@
 ---
 title: Set up OAuth
-subtitle: Add Google, GitHub, Vercel, Microsoft, or Apple sign-in to your application
+subtitle: Add Google, GitHub, Vercel, Microsoft, Apple, or Discord sign-in to your application
 summary: >-
-  Managed Better Auth OAuth setup adds Google, GitHub, Vercel, Microsoft, and Apple
-  social sign-in to an application using `signIn.social()`, with Google enabled in
-  development via shared credentials and the other providers requiring custom OAuth
+  Managed Better Auth OAuth setup adds Google, GitHub, Vercel, Microsoft, Apple, and
+  Discord social sign-in to an application using `signIn.social()`, with Google enabled in
+  development via shared keys and the other providers requiring custom OAuth
   app credentials.
   For production, register the provider's authorized redirect URI as
   `{NEON_AUTH_BASE_URL}/callback/{provider}` in each provider's console (not the
@@ -15,34 +15,45 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-09-17T22:48:53.595Z'
+updatedOn: '2026-12-21T17:54:29.100Z'
 ---
 
-OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, or Apple account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
+OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
+
+These six are the only providers Managed Better Auth supports. Generic OAuth and OpenID Connect (OIDC) providers, such as Kakao or Naver, aren't supported. Neon prioritizes new providers based on demand, so if you need one, let us know on [Discord](https://neon.com/discord).
 
 ## Development mode
 
-Google OAuth is enabled by default with shared credentials for development and testing. You can start using Google sign-in immediately without any configuration.
+<Admonition type="important" title="Shared Google keys are for development only">
+Don't use the Neon Google client for your production apps. Google sign-in with shared keys is for development and pre-production testing only. Use it only for your own team to build and test your application, not for sign-in by your application's end users. Shared keys use a Google OAuth app that Neon owns, so Google's consent screen shows Neon's name and logo. Before you go live, replace them with your own Google OAuth credentials. See [Production setup](/docs/auth/guides/setup-oauth#production-setup).
+</Admonition>
 
-### About shared credentials
+Google OAuth is enabled by default with shared keys (also called shared credentials), so you can test Google sign-in while you build without creating your own OAuth app. In the Neon Console, a provider that uses them shows a **Shared keys** badge. In the Neon CLI, `neon neon-auth oauth-provider list` shows its type as `shared`.
 
-Shared credentials let you add Google sign-in with no setup, using a Google OAuth app that Neon owns. That one app is shared by every project that uses shared credentials, including projects belonging to other Neon users. It isn't unique to you.
+### About shared keys
 
-When someone signs in, Google shows them Neon's name and logo, not your app's, because the sign-in runs through Neon's app rather than one you own. Your users are effectively trusting Neon, and you don't control the app's branding, its permission scopes, or the credentials.
+Shared keys let you add Google sign-in with no setup, using a Google OAuth app that Neon owns. That one app is shared by every project that uses shared keys, including projects belonging to other Neon users. It isn't unique to you.
 
-This is safe for development and testing. An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. The reason not to use it in production is trust and control. Real users should see your app on the consent screen, and you should own the credentials.
+Because the app belongs to Neon:
 
-For production, add your own Google Client ID and secret. See [Production setup](#production-setup).
+- Google's consent screen shows Neon's name and logo, not your app's. Your users are effectively trusting Neon.
+- You can't change the app's branding, permission scopes, or Google verification status.
+- Other Neon projects use the same keys.
+- Neon can rotate or revoke the keys at any time.
+
+An outside website can't use the shared app to capture your users, because Google only ever redirects sign-ins back to Neon, and Neon keeps each project's sign-ins separate. The reason to replace it before launch is trust and control. Real users should see your app on the consent screen, and you should own the credentials.
+
+For production, add your own Google Client ID and secret. See [Replace shared Google keys](#replace-shared-google-keys).
 
 <Admonition type="note">
-GitHub, Vercel, Microsoft, and Apple OAuth require custom credentials and are not available with shared credentials. See [Production setup](#production-setup) to configure your own OAuth apps.
+GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials and are not available with shared keys. See [Production setup](#production-setup) to configure your own OAuth apps.
 </Admonition>
 
 ## Sign in with OAuth
 
-Call `signIn.social()` with your provider (`"google"`, `"github"`, `"vercel"`, `"microsoft"`, or `"apple"`). The SDK sends the user to the provider's sign-in page. After the user authorizes, the provider redirects to Managed Better Auth's OAuth callback route (see [Production setup](#production-setup)), then Managed Better Auth redirects the browser to your **`callbackURL`** (must use a [trusted domain](/docs/auth/guides/configure-domains) in production).
+Call `signIn.social()` with your provider (`"google"`, `"github"`, `"vercel"`, `"microsoft"`, `"apple"`, or `"discord"`). The SDK sends the user to the provider's sign-in page. After the user authorizes, the provider redirects to Managed Better Auth's OAuth callback route (see [Production setup](#production-setup)), then Managed Better Auth redirects the browser to your **`callbackURL`** (must use a [trusted domain](/docs/auth/guides/configure-domains) in production).
 
-<CodeTabs labels={["Google","GitHub","Vercel","Microsoft","Apple"]}>
+<CodeTabs labels={["Google","GitHub","Vercel","Microsoft","Apple","Discord"]}>
 
 ```jsx {6} filename="src/App.jsx"
 import { authClient } from './auth';
@@ -119,7 +130,24 @@ const handleAppleSignIn = async () => {
 };
 ```
 
+```jsx {6} filename="src/App.jsx"
+import { authClient } from './auth';
+
+const handleDiscordSignIn = async () => {
+  try {
+    await authClient.signIn.social({
+      provider: "discord",
+      callbackURL: window.location.origin,
+    });
+  } catch (error) {
+    console.error("Discord sign-in error:", error);
+  }
+};
+```
+
 </CodeTabs>
+
+You can't set Google's `prompt` parameter, so you can't force Google's account chooser with `prompt=select_account`. Managed Better Auth doesn't send `prompt` to Google, and it ignores a `prompt` value in the `signIn.social()` request. Google sign-in uses Google's default behavior. This applies with shared keys and with your own Google credentials.
 
 ## Handle the callback
 
@@ -144,7 +172,7 @@ Specify different URLs for new users or errors:
 
 ```jsx {3-5} filename="src/App.jsx"
 await authClient.signIn.social({
-  provider: "google", // or "github", "vercel", "microsoft", "apple"
+  provider: "google", // or "github", "vercel", "microsoft", "apple", "discord"
   callbackURL: "/dashboard",
   newUserCallbackURL: "/welcome",
   errorCallbackURL: "/error",
@@ -153,7 +181,7 @@ await authClient.signIn.social({
 
 ## Production setup
 
-For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, and Apple OAuth require custom credentials, while Google OAuth works with shared credentials for development but should use custom credentials in production.
+For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials. Replace Google's shared keys with your own too, because the Neon Google client isn't for production apps.
 
 ### 1. Register redirect URIs with each provider
 
@@ -165,7 +193,7 @@ Managed Better Auth uses [Better Auth](https://www.better-auth.com/) callback ro
 
 Use the **Auth base URL** from the Neon Console for that branch. In your app it is usually the `NEON_AUTH_BASE_URL` or `VITE_NEON_AUTH_URL` value, or the URL you pass to `createAuthClient`. Do not add a trailing slash before `/callback`.
 
-Replace `{provider}` with `google`, `github`, `vercel`, `microsoft`, or `apple`.
+Replace `{provider}` with `google`, `github`, `vercel`, `microsoft`, `apple`, or `discord`.
 
 Example authorized redirect URI for Google:
 
@@ -203,6 +231,10 @@ See [Microsoft setup](#microsoft-setup) for the redirect URI, tenant, and email 
 
 See [Apple setup](#apple-setup). Apple requires an HTTPS redirect URI, so it can't be used with `localhost`.
 
+**Discord**
+
+See [Discord setup](#discord-setup) for the redirect URI and how Discord email verification affects account linking.
+
 ### 2. Add trusted domains for your app
 
 Before testing production OAuth, add every origin you pass as **`callbackURL`** (and related URLs) to Managed Better Auth's allowlist. See [Configure trusted domains](/docs/auth/guides/configure-domains).
@@ -216,6 +248,7 @@ Create OAuth apps with your providers:
 - [Vercel OAuth setup](https://vercel.com/docs/sign-in-with-vercel/manage-from-dashboard#create-an-app)
 - [Microsoft setup](#microsoft-setup)
 - [Apple setup](#apple-setup)
+- [Discord setup](#discord-setup)
 
 Then give the **Client ID** and **Client Secret** to Managed Better Auth for that branch. Apple and Microsoft take a few extra fields, described in their sections below.
 
@@ -227,7 +260,7 @@ In the Neon Console, open your **project** and select the **branch**, then go to
 
 The dialog shows the exact **authorization callback URL** to register with the provider (for example, `{NEON_AUTH_BASE_URL}/callback/github`). Copy it from the dialog rather than assembling it by hand, then enter your **Client ID** and **Client Secret**.
 
-Click **Add** (or **Update** when editing an existing provider) to save. Neon applies the change to the branch and confirms with a success message. Your app uses the new credentials on the next sign-in. A provider using Neon's shared credentials shows a **Shared credentials** badge until you add your own.
+Click **Add** (or **Update** when editing an existing provider) to save. Neon applies the change to the branch and confirms with a success message. Your app uses the new credentials on the next sign-in. A provider using Neon's shared keys shows a **Shared keys** badge until you add your own.
 
 To disable a provider, open its **⋮** menu and choose **Remove**. Its sign-in button no longer appears in your app.
 
@@ -249,6 +282,8 @@ neon neon-auth oauth-provider add --provider-id apple --oauth-client-id <service
 neon neon-auth oauth-provider add --provider-id microsoft --oauth-client-id <client-id> --oauth-client-secret <client-secret> --microsoft-tenant-id <tenant>
 ```
 
+For Discord, use the same command as Google with `--provider-id discord`.
+
 </TabItem>
 
 <TabItem>
@@ -257,10 +292,12 @@ Send a `POST` request to the [add OAuth provider](/docs/reference/api/auth/add-b
 
 ```bash shouldWrap
 curl -X POST 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/auth/oauth_providers' \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"id": "google", "client_id": "<client-id>", "client_secret": "<client-secret>"}'
 ```
+
+For Discord, use the same request with `"id": "discord"`.
 
 Apple and Microsoft accept additional fields. For Apple, `client_secret` is the full contents of the `.p8` file, including the `BEGIN` and `END` lines, with newlines encoded as `\n` in JSON:
 
@@ -289,11 +326,25 @@ Apple and Microsoft accept additional fields. For Apple, `client_secret` is the 
 
 Managed Better Auth will use your configured credentials for that branch.
 
+### Replace shared Google keys
+
+Google is enabled with shared keys by default, so switching to your own Google OAuth app replaces an existing provider rather than adding a new one.
+
+- **CLI or API:** Update the provider in place with [`neon neon-auth oauth-provider update`](/docs/cli/neon-auth#oauth-provider-update) or the [update OAuth provider](/docs/reference/api/auth/update-branch-neon-auth-oauth-provider) endpoint. You don't need to remove the provider first.
+
+  ```bash shouldWrap
+  neon neon-auth oauth-provider update --provider-id google --oauth-client-id <client-id> --oauth-client-secret <client-secret>
+  ```
+
+- **Neon Console:** The Console can't switch a provider from shared keys to your own credentials. Open the Google provider's **⋮** menu, choose **Remove Google**, and confirm. Then click **Add OAuth provider**, choose Google, and enter your Client ID and secret. Google sign-in is unavailable between removing and adding the provider, so do it before launch or use the CLI. The Console can't add Google back with shared keys. To return to them, run `neon neon-auth oauth-provider add --provider-id google` without a Client ID and secret.
+
+Run `neon neon-auth oauth-provider list` to confirm the change. The provider type changes from `shared` to `standard` and shows your Client ID.
+
 ### Branches and preview deployments
 
 Each branch has its own **`NEON_AUTH_BASE_URL`**. Register **`{NEON_AUTH_BASE_URL}/callback/google`** (and other providers you use) for every branch you test against (for example preview databases).
 
-For preview deployments, trusted domains support **wildcard patterns** (for example `https://*.my-app-preview.vercel.app`), so you can cover many preview hosts without listing each one. See [Configure trusted domains](/docs/auth/guides/configure-domains), [Branching authentication](/docs/auth/branching-authentication), and the API for [trusted domains](/docs/reference/api/auth/add-branch-neon-auth-trusted-domain).
+For preview deployments, trusted domains support **wildcard patterns** on the leftmost label (for example `https://*.preview.example.com`), so you can cover many preview hosts without listing each one. Vercel's generated `*.vercel.app` preview URLs can't be matched safely by a wildcard. See [Wildcard domains for previews](/docs/auth/guides/configure-domains#wildcard-domains-for-previews). See [Configure trusted domains](/docs/auth/guides/configure-domains), [Branching authentication](/docs/auth/branching-authentication), and the API for [trusted domains](/docs/reference/api/auth/add-branch-neon-auth-trusted-domain).
 
 ## Microsoft setup
 
@@ -387,6 +438,31 @@ Apple requires an HTTPS return URL, so `localhost` URLs aren't accepted.
 Managed Better Auth signs the client secret JWT that Apple expects, using your private key, so you don't generate or rotate a client secret yourself. API responses show a masked fingerprint of the key and never return the key itself.
 
 To rotate the key, create a new key in Apple Developer and update the provider with the new `.p8` contents. The request must include the new key's `apple_key_id` (`--apple-key-id`) in the same request.
+
+## Discord setup
+
+Create an application in the [Discord Developer Portal](https://discord.com/developers/applications) and give its credentials to Managed Better Auth. Neon has no shared Discord credentials, so you always use your own application.
+
+1. Select **New Application**, give it a name, and create it.
+2. Go to **OAuth2**. Copy the **Client ID**, then select **Reset Secret** and copy the **Client Secret**. Discord shows the secret only once.
+3. Under **Redirects**, add **`{NEON_AUTH_BASE_URL}/callback/discord`** and save your changes. For example:
+
+   ```text
+   https://ep-example.neonauth.us-east-2.aws.neon.tech/neondb/auth/callback/discord
+   ```
+
+4. Add the Client ID and Client Secret to the branch, as described in [Create OAuth apps and paste credentials into Neon](#3-create-oauth-apps-and-paste-credentials-into-neon).
+
+Managed Better Auth requests the `identify` and `email` scopes, so you don't need to configure scopes in Discord.
+
+### Email verification
+
+Managed Better Auth treats a Discord email as verified only when Discord reports it as verified. If the user hasn't verified their email with Discord:
+
+- If a user with the same email already exists (for example, from Google, GitHub, or email and password), Discord sign-in can't link to that user.
+- A new user who signs in with Discord is created with an unverified email.
+
+A Discord account with no email can't sign in. The callback fails with `email_not_found`.
 
 ## Google OAuth branding
 

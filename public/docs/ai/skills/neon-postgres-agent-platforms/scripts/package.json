@@ -15,6 +15,7 @@
     "fmt:check": "prettier --check \"**/*.ts\"",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
+    "test": "npm run build && node --test samples.test.mjs",
     "neon:list-projects": "npm run build && node dist/scripts/list-projects.js",
     "create-project": "npm run build && node dist/scripts/create-project.js",
     "create-project-with-auth": "npm run build && node dist/scripts/create-project-with-auth.js",
@@ -33,7 +34,7 @@
     "auth-users": "npm run build && node dist/scripts/auth-users.js"
   },
   "dependencies": {
-    "@neon/sdk": "^0.2.0",
+    "@neon/sdk": "^7.10.0",
     "dotenv": "^16.5.0"
   },
   "devDependencies": {

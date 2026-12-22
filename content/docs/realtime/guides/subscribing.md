@@ -4,10 +4,10 @@ subtitle: 'Subscribe to live queries using the Realtime client.'
 summary: >-
   Subscribe to live queries from trusted backend code or the browser. Fetch sealed queries from your API, handle every callback and renew sealed queries before they expire.
 enableTableOfContents: true
-updatedOn: '2026-10-30T15:07:38.000Z'
+updatedOn: '2026-12-22T13:38:12.039Z'
 ---
 
-Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript#client-createrealtimeclient).
+Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript/client#client-createrealtimeclient).
 
 <Admonition type="important" title="Client-side reactivity">
 Manual subscriptions are a relatively low-level API. Most apps and agents can use the [higher&#8209;level reactivity&nbsp;primitives](./reactivity) that manage the subscription for you.
@@ -25,7 +25,7 @@ The guide continues the [running example](https://github.com/neondatabase/exampl
 
 ### Subscribe in trusted backend code
 
-Add a `url` to [`createRealtime()`](../sdks/typescript#backend-createrealtime) and it returns a direct server, which seals queries with your secret and subscribes to them itself.
+Add a `url` to [`createRealtime()`](../sdks/typescript/backend#backend-createrealtime) and it returns a direct server, which seals queries with your secret and subscribes to them itself.
 
 ```ts filename="backend/worker.ts" {11,19,20,22}
 import { createRealtime } from "@neon/realtime/server"
@@ -106,7 +106,7 @@ export async function fetchSealedMessages(channelId: number): Promise<SealedLive
 
 Hono's client types the response body as JSON, so the `Date` in `created_at` shows up as a `string`. The `as` restores the row type that the Realtime client decodes at runtime.
 
-`getSession()` returns the cached session until its JWT is about to expire, then fetches a new one, so each request carries a valid token. Managed Better Auth tokens only last about 15 minutes. Without a session there's no token, so the API answers 401.
+`getSession()` returns the cached session until its JWT is about to expire, then fetches a new one, so each request carries a valid token. Managed Better Auth [tokens expire after 15 minutes](/docs/auth/guides/plugins/jwt). Without a session there's no token, so the API answers 401.
 
 `window.location.origin` assumes your dev server proxies `/api` to the API, as the [example's Vite config](https://github.com/neondatabase/examples/tree/main/realtime/guides-chat-app/vite.config.ts) does.
 
@@ -216,11 +216,11 @@ When you're done with a subscription, call `unsubscribe()`. It moves the subscri
 
 A subscription has three callbacks. Each one takes a listener and returns a function that removes it:
 
-| Callback        | Listener arguments                 | Fires                                                                                                                                                                                                                                                                                                                            |
-| --------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `onChange`      | `snapshot: LiveQuerySnapshot<Row>` | After each state change, after each `changes` update while `live`, and when a new result is complete. Materialized subscriptions only.                                                                                                                                                                                           |
-| `onStateChange` | `state: LiveQueryState`            | When the status changes.                                                                                                                                                                                                                                                                                                         |
-| `onUpdate`      | `update: RawLiveQueryUpdate<Row>`  | With `type: "rows"` and `rows`, each `{ rowId, row }`, when a complete, authoritative result replaces the previous one. With `type: "changes"`, `changes` and `batch: LiveQueryBatchInfo` when committed transactions change the result. Each change is an `upsert` with a `rowId` and `row`, or a `remove` with only a `rowId`. |
+| Callback        | Listener arguments                 | Fires                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onChange`      | `snapshot: LiveQuerySnapshot<Row>` | After each state change, after each `changes` update while `live`, and when a new result is complete. Materialized subscriptions only.                                                                                                                                                                                                                                                                                                   |
+| `onStateChange` | `state: LiveQueryState`            | When the status changes.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `onUpdate`      | `update: RawLiveQueryUpdate<Row>`  | With `type: "rows"` and `rows`, each `{ rowId, row }`, when a complete, authoritative result replaces the previous one. With `type: "changes"`, `changes` and `batch: LiveQueryBatchInfo` when committed transactions change the result. Each change is an `upsert` with a `rowId` and `row`, a `remove` with only a `rowId`, or a `move` with a `rowId` and an `afterRowId` (the row it now follows, or `null` for the first position). |
 
 Listeners run in the order you add them, and one that throws doesn't stop the others. Each initial result and each committed transaction becomes visible atomically. Outside a listener, `getSnapshot()` and `getState()` return the current values.
 
@@ -262,7 +262,7 @@ subscription.onUpdate((update: RawLiveQueryUpdate<Message>) => {
   for (const change of update.changes) {
     if (change.type === "upsert") {
       rows.set(change.rowId, change.row)
-    } else {
+    } else if (change.type === "remove") {
       rows.delete(change.rowId)
     }
   }
@@ -277,75 +277,18 @@ subscription.onStateChange((state: LiveQueryState) => {
 
 A `rowId` is opaque and scoped to its subscription, and each `rows` update invalidates every earlier one. It isn't a primary key, so don't store it or match it against your own ids. A `rows` update can arrive at any time, for example after a reconnect, and it always replaces the whole result.
 
-Each `changes` update also carries the ids of the Postgres transactions it covers, in `update.batch.txids`. The [mutations guide](./mutations) uses them to confirm optimistic&nbsp;mutations.
+Each `changes` update also carries the ids of the Postgres transactions it covers, in `update.batch.txids`. The [mutations guide](./mutations) uses them to confirm optimistic&nbsp;mutations. With `ORDER BY`, `changes` can also include `move` changes, which carry a `rowId` and the `afterRowId` it now follows (`null` for the first row), and no row.
 
 ## Renew the sealed query
 
-Sealed queries are [short-lived](./queries#renewing-sealed-queries), so a subscription that outlives its sealed query needs a fresh one. Fetch a replacement before `expiresAt` and pass it to `renew()`. This scheduler renews 10 seconds before expiry, retries a failed fetch after 1 second, reschedules from each new `expiresAt` and stops if `renew()` fails:
+Sealed queries are [short-lived](./queries#renewing-sealed-queries). With `@neon/realtime` 0.3.0 or later, pass a `sealer.seal` callback and call `autoRenew()` to keep a subscription authorized. Your callback makes the authenticated request to your backend; the SDK renews before expiry, when a third of the capability's lifetime or 10 seconds remain, whichever comes first, and retries temporary failures every second.
 
-```ts filename="frontend/renewal.ts"
-import type { RawLiveQuerySubscription, SealedLiveQuery } from "@neon/realtime/client"
-
-// The same timing the React and TanStack DB bindings use
-const RENEW_EARLY_MS = 10_000
-const RETRY_MS = 1_000
-
-export function renewBeforeExpiry<Row>(
-  subscription: RawLiveQuerySubscription<Row>,
-  sealedQuery: SealedLiveQuery<Row>,
-  fetchSealedQuery: () => Promise<SealedLiveQuery<Row>>
-): () => void {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let stopped = false
-
-  function schedule(delay: number) {
-    clearTimeout(timer)
-
-    if (!stopped) {
-      timer = setTimeout(renew, delay)
-    }
-  }
-
-  function scheduleBeforeExpiry(expiresAt: number) {
-    schedule(Math.max(0, expiresAt - Date.now() - RENEW_EARLY_MS))
-  }
-
-  async function renew() {
-    let next: SealedLiveQuery<Row>
-
-    try {
-      next = await fetchSealedQuery()
-    } catch {
-      schedule(RETRY_MS)
-      return
-    }
-
-    scheduleBeforeExpiry(next.expiresAt)
-
-    // A rejected renewal means the subscription is in `error` or the query changed
-    subscription.renew(next).catch(stop)
-  }
-
-  function stop() {
-    stopped = true
-    clearTimeout(timer)
-  }
-
-  scheduleBeforeExpiry(sealedQuery.expiresAt)
-
-  return stop
-}
-```
-
-Start it after subscribing, with a function that fetches the same query again, and stop it when you unsubscribe:
-
-```ts filename="frontend/app.ts" {6,16,21}
+```ts filename="frontend/app.ts" {14-17}
 import type { LiveQuerySnapshot, LiveQueryState } from "@neon/realtime/client"
 
 import type { Message } from "../backend/schema"
 import { fetchSealedMessages } from "./api"
 import { client } from "./client"
-import { renewBeforeExpiry } from "./renewal"
 
 const list = document.querySelector<HTMLUListElement>("#messages")!
 const statusLine = document.querySelector<HTMLParagraphElement>("#status")!
@@ -354,13 +297,14 @@ const statusLine = document.querySelector<HTMLParagraphElement>("#status")!
 const channelId = 2
 
 const sealedQuery = await fetchSealedMessages(channelId)
-const subscription = client.subscribe(sealedQuery)
-const stopRenewing = renewBeforeExpiry(subscription, sealedQuery, () => fetchSealedMessages(channelId))
+const subscription = client.subscribe(sealedQuery, {
+  sealer: { seal: () => fetchSealedMessages(channelId) },
+})
+subscription.autoRenew()
 
 subscription.onChange(render)
 
 window.addEventListener("beforeunload", () => {
-  stopRenewing()
   subscription.unsubscribe()
   client.close()
 })
@@ -394,18 +338,22 @@ function renderMessage(message: Message): HTMLLIElement {
 }
 ```
 
-`renew()` replaces the sealed query for the same exact query, and it keeps the subscription object, its listeners and its rows:
+`autoRenew()` returns a stop function if you need to pause renewal without closing the subscription. Unsubscribing or closing the client stops renewal automatically. The SDK aborts pending sealing requests and ignores late results. A callback can accept `({ signal } = {})` and forward that signal to `fetch`.
 
-- Before expiry, the subscription stays `live`, with no new `rows` update.
+Without automatic renewal, call `subscription.renew(replacement)` yourself. An expired subscription stays `stale` until you provide a replacement. Both renewal paths keep the subscription object, its listeners and its rows:
+
+- With enough time before expiry, renewal stays on the existing server subscription. Close to expiry, the SDK may subscribe again behind the same object to avoid renewing an authorization the server has already ended. A replacement subscription fetches fresh rows.
 - After expiry, for example when a laptop wakes from sleep, the subscription is `stale`. `renew()` moves it to `connecting` while the client subscribes again behind the same object, and to `live` when the new result arrives.
 
 If the replacement's `queryFingerprint` doesn't match, the promise that `renew()` returns rejects. A changed parameter, like a different channel, makes a different query, so subscribe to the new one and unsubscribe from the old.
 
-You don't write this yourself when you use the bindings. The [React and TanStack&nbsp;DB bindings](./reactivity) take a `refreshQuery` function and renew with the same timing, 10 seconds before expiry with a 1-second retry. They're built on [`QueryRefreshController`](../sdks/typescript#client-queryrefreshcontroller), which you can use if you're writing a binding for another framework.
+The [React and TanStack&nbsp;DB bindings](./reactivity) keep their `refreshQuery` option and manage automatic renewal through the underlying subscription. They start and stop it with their subscription or collection lifecycle. Other framework integrations can delegate to `autoRenew()` too.
+
+A callback that returns a malformed sealed query or a different query fingerprint stops automatic renewal with a `QUERY_REFRESH_FAILED` error. To recover, fix the callback and call `subscription.renew(replacement)` with a valid sealed query for the same query. After successful renewal, automatic renewal resumes unless you explicitly stopped it. Temporary request failures keep retrying, including through capability expiry and transport outages.
 
 ## Handle errors
 
-When automatic recovery stops, the subscription moves to `error`, and its `error` is a [`LiveQueryError`](../sdks/typescript#client-livequeryerror) with:
+When automatic recovery stops, the subscription moves to `error`, and its `error` is a [`LiveQueryError`](../sdks/typescript/client#client-livequeryerror) with:
 
 - `code`: a stable, machine-readable error code
 - `message`: a description of the failure
@@ -413,7 +361,7 @@ When automatic recovery stops, the subscription moves to `error`, and its `error
 - `sqlState`: the Postgres SQLSTATE code, when [debug mode](#debug-subscriptions) is on and the database supplied one
 - `cause`: the underlying error, when there is one
 
-A subscription never leaves `error` by itself, and `renew()` can't bring it back. Unsubscribe, show the error, and subscribe again with a fresh sealed query, for example when the user retries.
+A subscription never leaves `error` by itself. For `QUERY_REFRESH_FAILED`, use the manual renewal recovery described above. For other errors, `renew()` can't bring it back: unsubscribe, show the error, and subscribe again with a fresh sealed query, for example when the user retries.
 
 Errors stay with their own subscription. A row that fails to decode, for example, puts only its own subscription into `error`, and the others on the client carry on.
 
@@ -423,7 +371,7 @@ If the connection itself fails, for example because of a fatal protocol error, e
 
 ### Log client diagnostics
 
-The client is silent by default. To see what it's doing, pass a `logLevel` to [`createRealtimeClient()`](../sdks/typescript#client-createrealtimeclient): `"error"`, `"warn"`, `"info"` or `"debug"`. Each level includes the ones before it.
+The client is silent by default. To see what it's doing, pass a `logLevel` to [`createRealtimeClient()`](../sdks/typescript/client#client-createrealtimeclient): `"error"`, `"warn"`, `"info"` or `"debug"`. Each level includes the ones before it.
 
 ```ts filename="frontend/client.ts" {7}
 import { createRealtimeClient } from "@neon/realtime/client"
@@ -436,7 +384,7 @@ export const client = createRealtimeClient({
 })
 ```
 
-Entries go to the console unless you pass a [`logger`](../sdks/typescript#client-realtimelogger), which receives each [entry](../sdks/typescript#client-realtimelogentry) instead. An entry has a `level`, a `message`, a `timestamp` and a stable `event` name, like `connection_lost` or `subscription_failed`. Match on `event`, not on `message`:
+Entries go to the console unless you pass a [`logger`](../sdks/typescript/client#client-realtimelogger), which receives each [entry](../sdks/typescript/client#client-realtimelogentry) instead. An entry has a `level`, a `message`, a `timestamp` and a stable `event` name, like `connection_lost` or `subscription_failed`. Match on `event`, not on `message`:
 
 ```ts
 logger: (entry) => {
@@ -465,6 +413,8 @@ export const realtime = createRealtime({
 ```
 
 Every query it seals then reports errors with the database's full message, plus its SQLSTATE code in `sqlState` when there is one. It's a backend option because it travels inside each sealed query.
+
+To check a query's full error from the terminal without writing code, run [`neon realtime subscribe --debug`](/docs/cli/realtime#subscribe).
 
 <Admonition type="warning" title="Development only">
 Full error details can expose schema, table and column names to anyone who subscribes, including through any error message your UI shows. Never turn on `debugMode` in production.

@@ -2,7 +2,7 @@
 title: "What is the best backend for internal tools and admin dashboards?"
 subtitle: "Neon gives internal tools a Postgres database whose compute suspends when nobody is using it, read replicas that serve dashboards without touching production writes, built-in Auth for team logins, and a REST API with row-level access control."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a healthcare or regulated startup that needs HIPAA and SOC 2?'
@@ -32,7 +32,7 @@ Many internal tools are forms over tables. The [Data API](/docs/data-api/overvie
 
 A scheduled [Function Trigger](/docs/compute/functions/triggers/schedule) runs a [Neon Function](/docs/compute/functions/overview) on a five-field UTC cron schedule, such as `0 6 * * 1-5` for 06:00 on weekdays. The function can query the replica (Functions get the primary's connection strings, so pass the replica's as an environment variable), write a summary table, or post a digest to Slack, and it fires even when the compute has scaled to zero, so nobody has to keep the database awake overnight for it. Delivery is at least once, so make the job idempotent ([delivery and retries](/docs/compute/functions/triggers/overview#delivery-and-retries)).
 
-For an ops queue or order board that should update without a refresh, [Realtime](/docs/realtime/overview) (public beta) turns a SQL query, including joins and aggregates, into a live query the UI subscribes to. Holding a subscription open doesn't keep the compute awake. Realtime doesn't support Row-Level Security yet, so authorize which queries each user can subscribe to in your backend ([authorization](/docs/realtime/guides/queries#authorization)).
+For an ops queue or order board that should update without a refresh, [Realtime](/docs/realtime/overview) (beta) turns a SQL query, including joins and aggregates, into a live query the UI subscribes to. Holding a subscription open doesn't keep the compute awake. Realtime doesn't support Row-Level Security yet, so authorize which queries each user can subscribe to in your backend ([authorization](/docs/realtime/guides/queries#authorization)).
 
 <Admonition type="tip" title="Try risky changes on a branch">
 Before a backfill or a schema change, `neon checkout fix-billing-flags --create` gives you a copy-on-write branch with production data ([checkout](/docs/cli/checkout)). Run the script and check the numbers. If it works, run the same script against production. If it doesn't, delete the branch ([branching](/docs/introduction/branching)).

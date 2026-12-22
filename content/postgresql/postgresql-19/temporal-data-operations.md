@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Temporal Data Operations'
 page_title: 'UPDATE/DELETE FOR PORTION OF: Reverted From PostgreSQL 19'
 page_description: "UPDATE and DELETE FOR PORTION OF was reverted from PostgreSQL 19 and won't ship in the final release. See how the beta implementation split rows to preserve history outside the targeted time range."
 ogImage: ''
-updatedOn: '2026-11-07T21:32:00.000Z'
+updatedOn: '2026-12-22T09:42:05.015Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 ON CONFLICT DO SELECT'
