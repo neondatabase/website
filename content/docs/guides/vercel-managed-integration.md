@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-17T01:34:10.525Z'
+updatedOn: '2026-12-22T13:43:17.485Z'
 ---
 
 <InfoBlock>
@@ -24,7 +24,7 @@ updatedOn: '2026-12-17T01:34:10.525Z'
 <a href="#installation-walkthrough">How to install it from the Vercel Marketplace</a>
 <a href="#enable-automated-preview-branching-recommended">How (and why) to enable automated Preview Branching</a>
 <a href="#choose-a-production-branch">How to choose which branch feeds Vercel Production</a>
-<a href="#managing--billing">Where to manage billing and configuration</a>
+<a href="#managing-and-billing">Where to manage billing and configuration</a>
 </DocsList>
 
 <DocsList title="Related topics" theme="docs">
@@ -357,6 +357,14 @@ Set a **Custom Prefix** for the second database. For example, the prefix `RT` gi
 ### Realtime shows as off in Vercel
 
 The database's **Settings** page in Vercel can show **Realtime** as **False** for a database you created with Realtime on, and turning it on there has no effect. You can only turn on Realtime when you create a database. To check whether it's on, look for the `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` variables in your Vercel project.
+
+### Emails from Neon don't arrive at an Apple Private Relay address
+
+If your Vercel account uses an Apple Hide My Email address (one that ends in `@privaterelay.appleid.com` or `@private.icloud.com`), emails Neon sends to it, such as verification emails, may never reach your inbox. Neon can't change the address Vercel shares with it. To work around it:
+
+1. Create a Vercel account with a regular email address.
+2. Add that account to your Vercel team. On the Vercel Hobby plan, you have to upgrade the team before you can add a member.
+3. Open the Neon Console from the integration page with that account.
 
 ### Preview deployments can't connect to the database
 

@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-22T17:37:43.931Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -98,16 +98,13 @@ visibly change it even though their metered usage still draws down the balance.
 ## Usage limits
 
 AI Gateway usage is subject to **soft limits** that guard against runaway cost
-and abuse:
+and abuse: per-minute token limits and a daily spend limit. Verified accounts
+get higher limits than unverified accounts. For the values, see
+[Rate limits](/docs/ai-gateway/models#rate-limits).
 
-- **Per-minute token limit.** A soft limit of **200,000 tokens per minute
-  (TPM)** applies to input and output tokens separately, but this may vary by
-  account.
-- **Daily spend limit.** A **$20 per day** limit applies to total usage, but this
-  may vary by account.
-
-You can't see your account's current limits in the Console or API yet. A `429`
-response with `REQUEST_LIMIT_EXCEEDED` means you've reached one of them.
+The **AI Gateway credits** bar at the top of your project's **AI Gateway** page
+shows your current limits. The Billing page doesn't show them. A `429` response with `REQUEST_LIMIT_EXCEEDED` means you've
+reached one of them.
 
 Short-window rate limits, the daily spend limit, and balance depletion are distinct:
 
@@ -117,8 +114,8 @@ Short-window rate limits, the daily spend limit, and balance depletion are disti
 - The **daily spend limit** limits how much you can spend in a single day.
 - **Balance depletion** happens when your prepaid credits run out.
 
-If you're blocked and need a limit raised, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console.
-See [Rate limits](/docs/ai-gateway/models#rate-limits) for details.
+If you're blocked and [need a limit raised](/docs/ai-gateway/models#raise-your-limits), see
+[Rate limits](/docs/ai-gateway/models#rate-limits) for how verified and unverified accounts differ.
 
 When you exceed a limit, the API returns **HTTP 429**:
 
@@ -228,7 +225,7 @@ Your credits stay on your account, and you can keep using AI Gateway on the Free
 </FaqItem>
 
 <FaqItem question="What are the default usage limits?">
-By default, each account has a soft limit of 200,000 tokens per minute (TPM), applied to input and output tokens separately, and a $20 per day spend limit, though both may vary by account. Both guard against runaway costs. If you're blocked, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console. See [Usage limits](#usage-limits) for details.
+Unverified accounts have soft limits of 200,000 tokens per minute (TPM) per model and 400,000 TPM across all models, applied to input and output tokens separately, and a $20 per day spend limit. Verified accounts get higher limits, and limits can vary by account. See [Rate limits](/docs/ai-gateway/models#rate-limits) for both tiers, or [Raise your limits](/docs/ai-gateway/models#raise-your-limits) if you're blocked.
 </FaqItem>
 
 <FaqItem question="What happens if I hit a usage limit?">

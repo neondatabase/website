@@ -4,7 +4,7 @@ subtitle: Receive support email with Resend, store each thread in Lakebase Postg
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-14T18:47:33.627Z'
+updatedOn: '2026-12-22T18:39:21.597Z'
 ---
 
 In Freshworks' [Customer Service Benchmark Report 2025](https://www.freshworks.com/assets/resources/Customer-Service-Benchmark-Report-2025.pdf), AI agents handled about half of incoming questions without a human. An agent that is able to answer from your product facts and the thread's history can reply in seconds and leave the rest to your team.
@@ -265,17 +265,17 @@ if (!upload.ok) throw new Error(`Object Storage PUT ${key} returned ${upload.sta
 
 ### Response generation with Neon AI Gateway
 
-<InlineSvg src="/docs/guides/resend-ai-support-inbox-answer.svg" title="The thread from Postgres, with received emails as user messages and replies as assistant messages, plus the INSTRUCTIONS with your product facts, goes to gpt-5-mini through Neon AI Gateway, which returns a plain-text answer. No model API key is needed." />
+<InlineSvg src="/docs/guides/resend-ai-support-inbox-answer.svg" title="The thread from Postgres, with received emails as user messages and replies as assistant messages, plus the INSTRUCTIONS with your product facts, goes to gpt-5-4-mini through Neon AI Gateway, which returns a plain-text answer. No model API key is needed." />
 
 ```ts filename="functions/support-inbox.ts"
 const { text } = await generateText({
-  model: neon('gpt-5-mini'),
+  model: neon('gpt-5-4-mini'),
   system: `${INSTRUCTIONS}\n\nYou are answering an email. Reply in plain text, without a subject line. Sign the email as Acme Support.`,
   messages,
 });
 ```
 
-`answer()` sends the thread to `gpt-5-mini` through Neon AI Gateway, with received emails as `user` messages and replies as `assistant` messages. The `neon` provider reads the Neon AI Gateway credentials that Neon injects, so you don't need a model API key. Any model in the [Neon AI Gateway catalog](/docs/ai-gateway/models) works in place of `gpt-5-mini`.
+`answer()` sends the thread to `gpt-5-4-mini` through Neon AI Gateway, with received emails as `user` messages and replies as `assistant` messages. The `neon` provider reads the Neon AI Gateway credentials that Neon injects, so you don't need a model API key. Any model in the [Neon AI Gateway catalog](/docs/ai-gateway/models) works in place of `gpt-5-4-mini`.
 
 `INSTRUCTIONS`, at the top of the file, describes the product and tells the model to answer only from those facts. Change it to describe your product.
 
