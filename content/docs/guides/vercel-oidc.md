@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:28:47.883Z'
+updatedOn: '2026-12-22T18:41:47.508Z'
 ---
 
 <InfoBlock>
@@ -55,6 +55,9 @@ You also need a Vercel project that runs on [Fluid compute](https://vercel.com/d
 ## Create a database with token authentication
 
 Create a Neon database from the Vercel Marketplace, as described in the [installation walkthrough](/docs/guides/vercel-managed-integration#installation-walkthrough). On the **Confirmation** step, under **Credential Types**, select **OIDC tokens**. The default, **Long-lived secrets**, creates a database with password authentication.
+
+![The Confirmation step of the Neon integration in Vercel, with OIDC tokens selected under Credential Types](/docs/guides/vercel-oidc-credential-types.png)
+
 Then [connect the database to your Vercel project](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project).
 
 The integration sets the usual environment variables, but without a password. Your app gets one from Vercel at runtime instead.
