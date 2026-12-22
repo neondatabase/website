@@ -1,0 +1,70 @@
+<svg viewBox="0 34 880 264" width="880" height="264" xmlns="http://www.w3.org/2000/svg" data-name="resend-scheduled-digests-automation" role="img" aria-label="npm run setup:onboarding creates the user.created event, a published welcome template, and an Automation. The Automation starts on each user.created event and sends the welcome template with NAME set to the event&#x27;s firstName.">
+<defs><marker id="resend-scheduled-digests-automation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-scheduled-digests-automation-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="resend-scheduled-digests-automation"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="resend-scheduled-digests-automation"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="resend-scheduled-digests-automation"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="resend-scheduled-digests-automation"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="resend-scheduled-digests-automation"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="resend-scheduled-digests-automation"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="resend-scheduled-digests-automation"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-automation"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-automation"] .code, svg[data-name="resend-scheduled-digests-automation"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-automation"] .green { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-automation"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="resend-scheduled-digests-automation"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="resend-scheduled-digests-automation"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-automation"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="resend-scheduled-digests-automation"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="resend-scheduled-digests-automation"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="resend-scheduled-digests-automation"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="resend-scheduled-digests-automation"] .code.ok { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-automation"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-automation"] .pill.ok { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-automation"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="resend-scheduled-digests-automation"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="resend-scheduled-digests-automation"] .mark.ok { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-automation"] .mark.no { stroke: var(--no); }
+  svg[data-name="resend-scheduled-digests-automation"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="resend-scheduled-digests-automation"] .ln.green { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-automation"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="resend-scheduled-digests-automation"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="resend-scheduled-digests-automation"] .tick { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-automation"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-automation"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-automation"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="resend-scheduled-digests-automation"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="70" width="236" height="120" rx="10" class="box"/>
+  <g transform="translate(40,98.0) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></g>
+  <text x="74" y="114.0" class="label" text-anchor="start">setup:onboarding</text>
+  <text x="74" y="134.0" class="code" text-anchor="start">creates the event,</text>
+  <text x="74" y="153.0" class="code" text-anchor="start">template, Automation</text>
+  <path d="M260,130 L318,130" class="ln green" marker-end="url(#resend-scheduled-digests-automation-g)"/>
+  <rect x="322" y="54" width="300" height="212" rx="10" class="box dashed"/>
+  <g transform="translate(338,68) scale(0.02000) translate(-450,-450)"><path d="M1000.46 450C1174.77 450 1278.43 553.669 1278.43 691.282C1278.43 828.896 1174.77 932.563 1000.46 932.563H912.382L1350 1350H1040.82L707.794 1033.48C683.944 1011.47 672.936 985.781 672.935 963.765C672.935 932.572 694.959 905.049 737.161 893.122L908.712 847.244C973.85 829.812 1018.81 779.353 1018.81 713.298C1018.8 632.567 952.745 585.78 871.095 585.78H450V450H1000.46Z" fill="var(--fg)"/></g>
+  <text x="364" y="82" class="label" text-anchor="start">Onboarding Automation</text>
+  <rect x="338" y="98" width="268" height="56" rx="10" class="box"/>
+  <text x="354" y="129.5" class="label" text-anchor="start">trigger: user.created</text>
+  <path d="M472,154 L472,176" class="ln green" marker-end="url(#resend-scheduled-digests-automation-g)"/>
+  <rect x="338" y="178" width="268" height="72" rx="10" class="box accent"/>
+  <text x="354" y="207.5" class="label" text-anchor="start">send_email: welcome</text>
+  <text x="354" y="227.5" class="code" text-anchor="start">NAME = event.firstName</text>
+  <path d="M606,214 L676,214" class="ln green" marker-end="url(#resend-scheduled-digests-automation-g)"/>
+  <rect x="680" y="150" width="176" height="128" rx="10" class="box"/>
+  <g transform="translate(696,168) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g>
+  <text x="730" y="184" class="label" text-anchor="start">Welcome</text>
+  <text x="696" y="214" class="small green" text-anchor="start">Hi Ada,</text>
+  <text x="696" y="238" class="small" text-anchor="start">Welcome to Acme.</text>
+</svg>

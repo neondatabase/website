@@ -170,7 +170,7 @@ Edit `scripts/data/console-breadcrumbs.json` by hand. Keys are operationIds; val
 
 ```bash
 npm run test:unit:run -- scripts/generate-api-ref.test.js src/components/pages/doc/api-operation/__tests__/doc-body.test.jsx src/components/pages/doc/api-operation/__tests__/doc-quick-start.test.jsx src/components/pages/doc/api-operation/__tests__/operation-doc.test.jsx src/components/pages/doc/api-operation/__tests__/toc.test.js
-npm run check:docs:neonctl
+npm run cli-docs -- check
 npm run audit:field-groups
 npm run generate:api-ref
 npm run check:api-ref-generated

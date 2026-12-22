@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-an-ai-powered-chatbot-using-vercel-openai-and-postgres/cover.jpg
-  alt: null
+  alt: 'Robotic hands reaching toward Vercel, OpenAI and Postgres logos on a blue and black background'
 isFeatured: false
 seo:
-  title: 'Building an AI-powered ChatBot using Vercel, OpenAI, and Postgres - Neon'
-  description: A step-by-step guide with optimization techniques.
+  title: AI-powered ChatBot using Vercel, OpenAI, and Postgres - Neon
+  description: 'Build Ask Neon, a ChatGPT-style chatbot that stores OpenAI embeddings in Postgres with pgvector and queries them from Vercel Edge Functions.'
   keywords: []
   noindex: false
   ogTitle: 'Building an AI-powered ChatBot using Vercel, OpenAI, and Postgres - Neon'
@@ -58,7 +58,7 @@ You can test the [app](https://ask-neon.vercel.app/) and follow the instructions
 
 We built the app using Neon, NextJS, Vercel Edge Functions, and OpenAI API. Below is the overall architecture:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-an-ai-powered-chatbot-using-vercel-openai-and-postgres/architecture-11093b1b.png)
+![Sequence diagram: the API gets a question embedding from OpenAI, finds context in Neon by cosine distance, then gets a completion](https://cdn.neonapi.io/public/images/pages/blog/building-an-ai-powered-chatbot-using-vercel-openai-and-postgres/architecture-11093b1b.png)
 
 The app does the following:
 
@@ -73,13 +73,13 @@ This article describes the above steps and fundamentals of word embeddings using
 
 At a high level, word embedding is a way to represent words as vectors (arrays of numbers). Each word is assigned a vector of floating-point numbers representing its meaning in some abstract sense. The idea behind word embeddings is that words with similar meanings will have smaller distance between corresponding vectors. For example, “dog” and “cat” are both animals; thus, their word embeddings should be closer to one-another in the vector space than to the word “apple”.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-an-ai-powered-chatbot-using-vercel-openai-and-postgres/what-are-embeddings-d8a53634.png)
+![Chart: word embeddings in 2D space, with apple and orange close together and dog and cat close together](https://cdn.neonapi.io/public/images/pages/blog/building-an-ai-powered-chatbot-using-vercel-openai-and-postgres/what-are-embeddings-d8a53634.png)
 
 ### Why is this useful?
 
 One advantage of word embeddings is that they can make our models more efficient and easier to train by using relatively low-dimensional feature vectors to represent words. Instead of one-hot vector that is the same length as the number of words in our vocabulary (171,146 words in the English language, for example), you can use a dense vector of a fixed size (usually a few hundred dimensions).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-an-ai-powered-chatbot-using-vercel-openai-and-postgres/why-is-this-useful-60272c3e.png)
+![Diagram: sparse one-hot vectors for dog and cat turn into dense embeddings with high animal scores (0.91 and 0.93)](https://cdn.neonapi.io/public/images/pages/blog/building-an-ai-powered-chatbot-using-vercel-openai-and-postgres/why-is-this-useful-60272c3e.png)
 
 Another advantage of word embeddings is that we can improve the performance of our models on smaller data sets by transferring the knowledge from Large Language Models such as OpenAI’s GPT-3.
 

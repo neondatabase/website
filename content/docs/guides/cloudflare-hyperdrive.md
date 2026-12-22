@@ -14,7 +14,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/hyperdrive
-updatedOn: '2026-11-16T20:40:47.000Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 ---
 
 [Cloudflare Hyperdrive](https://developers.cloudflare.com/hyperdrive/) is a serverless application that proxies queries to your database and accelerates them. It works by maintaining a globally distributed pool of database connections, and routing queries to the closest available connection.
@@ -330,6 +330,7 @@ For local development, keep `sslmode=require` in the local connection string, as
 - [Cloudflare Workers](https://workers.cloudflare.com/)
 - [Cloudflare Hyperdrive](https://developers.cloudflare.com/hyperdrive/)
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/)
+- [Neon vs Cloudflare D1](/guides/neon-vs-cloudflare-d1)
 - [Neon](https://neon.tech)
 
 <NeedHelp/>

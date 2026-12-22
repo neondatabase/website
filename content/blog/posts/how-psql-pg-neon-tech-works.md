@@ -18,13 +18,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/cover.jpg
-  alt: null
+  alt: 'Terminal window running psql -h pg.neon.tech with a Welcome to Neon notice and an authentication URL'
 isFeatured: false
 seo:
   title: How Does psql -h pg.neon.tech Work? - Neon
-  description: >-
-    Many of us here at Neon are big fans of our “passwordless auth” feature.
-    Let’s find out how it works!
+  description: 'How psql -h pg.neon.tech works: a Postgres-protocol Link Proxy sends a login URL via NoticeResponse, then routes you to the Neon endpoint you pick.'
   keywords: []
   noindex: false
   ogTitle: How Does psql -h pg.neon.tech Work? - Neon
@@ -38,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/neon-psql-550eec13.jpg)
+![Terminal showing psql -h pg.neon.tech, then Neon asking you to authenticate in the browser before connecting](https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/neon-psql-550eec13.jpg)
 
 One of the things that got me really excited and curious about Neon, long before I joined the company, was the `psql -h pg.neon.tech` command. I’ve recently come to find out that other employees here went through the same “wow” experience even before they joined the company. So, I’ve decided to write a little bit about [how to use it](https://neon.com/docs/connect/passwordless-connect), how it works and why it’s so useful.
 
@@ -97,12 +95,12 @@ That’s it!
 
 Confusing? That’s okay, we’ve got a diagram that should help clear things up:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/psql-h-pg-neon-tech-diagram-14f15216.png)
+![Diagram: psql connects to Neon's link proxy, the user authenticates via the control plane, and the proxy forwards traffic to Postgres](https://cdn.neonapi.io/public/images/pages/blog/how-psql-pg-neon-tech-works/psql-h-pg-neon-tech-diagram-14f15216.png)
 
 ## Why is this command so interesting?
 
-This command is extremely useful for developers playing around with more than one Neon project, or multiple [compute endpoints](https://neon.com/docs/manage/endpoints) inside the same Neon project. Most of us are not keeping track of the URLs or credentials for all the endpoint/databases that we’re connecting to in our development workflow. So, it’s simply much easier to just type `psql -h pg.neon.tech` (or even better, to have a `pgneon` alias in your CLI for this!).
+This command is extremely useful for developers playing around with more than one Neon project, or multiple [compute endpoints](https://neon.com/docs/manage/computes) inside the same Neon project. Most of us are not keeping track of the URLs or credentials for all the endpoint/databases that we’re connecting to in our development workflow. So, it’s simply much easier to just type `psql -h pg.neon.tech` (or even better, to have a `pgneon` alias in your CLI for this!).
 
 Finally, both the regular Neon Proxy as well as the “Link Proxy” described in this article are [open source](https://github.com/neondatabase/neon/tree/507f1a5bdd4a168e589550e7c1bb5ac6de41643f/proxy). So, feel free to poke around in the codebase and to ask us any questions you might have on its architecture [on our Discord server](https://neon.com/discord).
 
-We’re also hiring—take a look at our [open engineering positions](https://neon.tech/careers) and help us shape the future of AI and Postgres.
+We’re also hiring—take a look at our [open engineering positions](https://neon.com/company/careers) and help us shape the future of AI and Postgres.
