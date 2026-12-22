@@ -115,7 +115,7 @@ auth/reference/nextjs-server:
           id: auth-changepassword
         - title: auth.sendVerificationEmail()
           id: auth-sendverificationemail
-        - title: auth.deleteUser()
+        - title: Account deletion
           id: auth-deleteuser
     - section: Email OTP
       items:
