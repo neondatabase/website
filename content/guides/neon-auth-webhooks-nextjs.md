@@ -4,7 +4,7 @@ subtitle: Learn how to use Managed Better Auth webhooks to build custom authenti
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-24T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-18T20:38:47.300Z'
 ---
 
 Managed Better Auth is a managed authentication and user management service that stores its data in your Neon database. By default, it handles common authentication flows and delivers OTPs for email verification and passwordless login.
@@ -12,14 +12,14 @@ Managed Better Auth is a managed authentication and user management service that
 You may need to customize how these messages are delivered or add extra logic to your authentication flow. Common scenarios include:
 
 - **Multi-channel delivery:** Sending OTPs via SMS (e.g., with Twilio) or delivering notifications through WhatsApp or Slack instead of email.
-- **Custom branding:** Using dedicated providers like Resend, SendGrid, or Postmark to design branded HTML email templates.
+- **Custom branding:** Using dedicated providers like [Resend](/docs/guides/resend), [AutoSend](/docs/guides/autosend), SendGrid, Postmark, or [Mailtrap](/docs/guides/mailtrap) to design branded email templates.
 - **Localization:** Translating OTP or Magic Link messages dynamically based on the user’s language or region.
 - **Analytics & integrations:** Logging user creation events to a CRM, triggering marketing automations, or syncing with third-party identity providers.
 - **Signup validation:** Blocking disposable email domains, IP addresses, or implementing custom fraud detection logic before allowing user sign-ups.
 
 For these cases, Managed Better Auth provides [**webhooks**](/docs/auth/guides/webhooks). Webhooks let you intercept authentication events (such as `send.otp`, `send.magic_link`, and `user.before_create`) and handle them with your own backend logic. For example, when you subscribe to `send.otp`, Managed Better Auth skips its default delivery, leaving your webhook handler in charge of sending the OTP. You control the content, the delivery method, and any side effects.
 
-This guide walks through building a custom webhook handler in a Next.js application. You’ll learn how to send OTPs via email using Resend, implement a blocking handler to prevent sign-ups from disposable email providers, and optionally modify the handler to send SMS or WhatsApp messages using Twilio.
+This guide shows you how to set up your own webhook handler in a Next.js app. You'll send OTPs with Resend, with email templates from [React Email](https://react.email) or [Resend Templates](https://resend.com/docs/dashboard/templates/introduction). You'll also set up a blocking webhook handler that rejects sign-ups with disposable email addresses. You can modify it to send SMS or WhatsApp messages with Twilio, if you like.
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ Before you begin, ensure you have the following:
 
 - **Node.js:** Version `18` or later installed on your machine.
 - **Neon account:** A free Neon project. If you don't have one, sign up at [Neon](https://console.neon.tech/signup).
-- **Resend account:** To send custom emails. You'll need an [API key](https://resend.com/docs/dashboard/api-keys/introduction). You can use the default `resend.dev` testing domain, or [verify a custom domain](https://resend.com/docs/dashboard/domains/introduction).
+- **Email provider account:** A [Resend](https://resend.com) account to send custom emails.
 - **ngrok** (or a similar tunneling tool): To test webhooks locally, you will need `ngrok` installed and configured on your machine. See the [ngrok Quickstart](https://ngrok.com/docs/getting-started/) to sign up, install the CLI, and authenticate with your auth token.
 
 See the [Managed Better Auth webhooks reference](/docs/auth/guides/webhooks) for complete event payload fields, required response formats, retry behavior, and signature verification details.
@@ -40,10 +40,10 @@ You'll need a Neon project with Auth enabled to generate webhook events.
 
 1. **Create a Neon project:** Navigate to the [Neon Console](https://console.neon.tech) to create a new Neon project. Give your project a name, such as `neon-webhooks-demo`.
 2. **Enable Auth:**
-   - In your project's dashboard, go to the **Auth** tab.
+   - In the Neon Console, open the **Better Auth** page.
    - Click **Enable Auth** to set up authentication for your project.
 3. **Copy your credentials:**
-   - **Managed Better Auth URL:** Found on the **Configuration** tab of the **Auth** page.
+   - **Managed Better Auth URL:** Found under **Settings** > **Better Auth** > **Project Info** as **Auth URL**.
      ![Managed Better Auth URL](/docs/auth/neon-auth-base-url.png)
    - **Neon API key:** Create an API key in the Neon Console (see [Creating API keys](/docs/manage/api-keys#creating-api-keys)). You'll need it to register your webhook.
      ![Neon API Key](/docs/manage/org_api_keys.png)
@@ -52,7 +52,7 @@ You'll need a Neon project with Auth enabled to generate webhook events.
 
 ## Set up the Next.js application
 
-Create a new Next.js project and install the dependencies for Managed Better Auth and Resend.
+Create a new Next.js project and install the dependencies for Managed Better Auth and your email provider.
 
 ```bash
 npx create-next-app@latest neon-webhooks-demo --yes
@@ -62,12 +62,16 @@ cd neon-webhooks-demo
 Install the required packages:
 
 ```bash
-npm install @neondatabase/auth@latest @neondatabase/auth-ui @neondatabase/neon-js@latest resend
+npm install @neondatabase/auth@latest @neondatabase/auth-ui @neondatabase/neon-js@latest resend react-email
 ```
+
+## Set up your email provider
+
+Create a Resend [API key](https://resend.com/docs/dashboard/api-keys/introduction) and [verify a domain](https://resend.com/docs/dashboard/domains/introduction). For a quick test, you can send from `onboarding@resend.dev`, but Resend only delivers mail from that address to your own Resend account's email. The handler builds each email from a [React Email](https://react.email) component, so there's nothing else to set up in Resend. To edit the emails in the Resend dashboard instead, see [Send with Resend Templates](#optional-send-with-resend-templates).
 
 ## Configure environment variables
 
-Create a `.env.local` file in the root of your project. Add your API keys and Managed Better Auth details.
+Create a `.env.local` file in the root of your project. Add your API keys, Managed Better Auth details, and email provider settings.
 Generate a random string of at least 32 characters for `NEON_AUTH_COOKIE_SECRET`. For example, run `openssl rand -base64 32`.
 
 ```bash
@@ -80,8 +84,8 @@ NEON_BRANCH_ID="your-branch-id"
 
 # Resend configuration
 RESEND_API_KEY="re_123456789"
-# Use the default resend.dev domain for testing, or verify your own domain
-EMAIL_FROM="onboarding@yourdomain.com"
+# An address on your verified domain
+EMAIL_FROM="My App <auth@yourdomain.com>"
 ```
 
 ## Configure Managed Better Auth in Next.js
@@ -168,7 +172,7 @@ Set up the Managed Better Auth SDK to handle user sessions, API routing, and the
 
 7.  **Create the main page:** Overwrite `app/page.tsx` with a simple app that shows a "Logged In" state or a link to sign up.
 
-    ```tsx shouldWrap
+    ```tsx collapse={3-5, 13-30} shouldWrap
     'use client';
 
     import { UserButton } from '@neondatabase/auth-ui';
@@ -215,9 +219,9 @@ Create `lib/neon-webhook.ts`:
 import crypto from 'node:crypto';
 
 export async function verifyNeonWebhook(rawBody: string, headers: Headers) {
-  const signature = headers.get('x-neon-signature');
-  const kid = headers.get('x-neon-signature-kid');
-  const timestamp = headers.get('x-neon-timestamp');
+  const signature = headers.get('neon-better-auth-signature');
+  const kid = headers.get('neon-better-auth-signature-kid');
+  const timestamp = headers.get('neon-better-auth-timestamp');
 
   if (!signature || !kid || !timestamp) {
     throw new Error('Missing required Neon webhook headers');
@@ -260,19 +264,219 @@ export async function verifyNeonWebhook(rawBody: string, headers: Headers) {
 }
 ```
 
+### Design emails with React Email
+
+Each email is a React component. Managed Better Auth sends six kinds of email: a code or a link for sign-in, email verification, and password reset. Four components cover them, because the verification and password reset emails can show either a code or a link.
+
+Create `emails/auth-emails.tsx`:
+
+```tsx filename="emails/auth-emails.tsx" collapse={14-48}
+import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from 'react-email';
+
+type AuthEmailProps = {
+  appName: string;
+  preview: string;
+  heading: string;
+  intro: string;
+  code?: string;
+  url?: string;
+  buttonText?: string;
+};
+
+function AuthEmail({ appName, preview, heading, intro, code, url, buttonText }: AuthEmailProps) {
+  return (
+    <Html lang="en">
+      <Head />
+      <Preview>{preview}</Preview>
+      <Body style={{ backgroundColor: '#f4f4f5', fontFamily: 'Helvetica, Arial, sans-serif' }}>
+        <Container style={{ backgroundColor: '#ffffff', borderRadius: 8, margin: '40px auto', maxWidth: 480, padding: 32 }}>
+          <Text style={{ color: '#71717a', fontSize: 14, margin: 0 }}>{appName}</Text>
+          <Heading as="h1" style={{ fontSize: 22, margin: '16px 0' }}>
+            {heading}
+          </Heading>
+          <Text style={{ fontSize: 16, lineHeight: '24px' }}>{intro}</Text>
+          {code && (
+            <Section style={{ backgroundColor: '#f4f4f5', borderRadius: 8, padding: 16, textAlign: 'center' }}>
+              <Text style={{ fontSize: 32, fontWeight: 700, letterSpacing: 6, margin: 0 }}>{code}</Text>
+            </Section>
+          )}
+          {url && (
+            <Button
+              href={url}
+              style={{ backgroundColor: '#111827', borderRadius: 8, color: '#ffffff', padding: '12px 20px' }}
+            >
+              {buttonText}
+            </Button>
+          )}
+          <Text style={{ color: '#71717a', fontSize: 14, marginTop: 24 }}>
+            If you didn&apos;t request this email, you can ignore it.
+          </Text>
+        </Container>
+      </Body>
+    </Html>
+  );
+}
+
+type EmailProps = { appName: string; code?: string; url?: string };
+
+export function SignInCodeEmail({ appName, code }: EmailProps) {
+  return (
+    <AuthEmail
+      appName={appName}
+      preview={`Your ${appName} sign-in code`}
+      heading="Your sign-in code"
+      intro="Enter this code to sign in."
+      code={code}
+    />
+  );
+}
+
+export function MagicLinkEmail({ appName, url }: EmailProps) {
+  return (
+    <AuthEmail
+      appName={appName}
+      preview={`Sign in to ${appName}`}
+      heading={`Sign in to ${appName}`}
+      intro="Click the button to sign in."
+      url={url}
+      buttonText="Sign in"
+    />
+  );
+}
+
+export function VerifyEmail({ appName, code, url }: EmailProps) {
+  return (
+    <AuthEmail
+      appName={appName}
+      preview={`Verify your ${appName} email`}
+      heading="Verify your email"
+      intro={code ? 'Enter this code to verify your email address.' : 'Click the button to verify your email address.'}
+      code={code}
+      url={url}
+      buttonText="Verify email"
+    />
+  );
+}
+
+export function ResetPasswordEmail({ appName, code, url }: EmailProps) {
+  return (
+    <AuthEmail
+      appName={appName}
+      preview={`Reset your ${appName} password`}
+      heading="Reset your password"
+      intro={code ? 'Enter this code to reset your password.' : 'Click the button to choose a new password.'}
+      code={code}
+      url={url}
+      buttonText="Reset password"
+    />
+  );
+}
+```
+
+Each component wraps the shared `AuthEmail` layout, so you change the branding in one place. A sign-in code and a password reset link render like this:
+
+![The SignInCodeEmail component rendered with the code 482913](/docs/guides/neon-auth-webhooks-nextjs-react-email-code.png)
+
+![The ResetPasswordEmail component rendered with a Reset password button](/docs/guides/neon-auth-webhooks-nextjs-react-email-link.png)
+
+To preview the emails in your browser while you design them, see React Email's [manual setup](https://react.email/docs/getting-started/manual-setup).
+
+### Send the emails
+
+Create `lib/email.ts`. It exports `sendOtp` and `sendLink`, which send the code or link through your email provider:
+
+```typescript filename="lib/email.ts"
+import type { ReactElement } from 'react';
+import { Resend } from 'resend';
+import { User } from '@neondatabase/auth/types';
+import { MagicLinkEmail, ResetPasswordEmail, SignInCodeEmail, VerifyEmail } from '@/emails/auth-emails';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+const appName = 'My App';
+
+// One email per email type: its subject, its React Email component, and its Resend Template.
+export const RESEND_EMAILS: Record<
+    string,
+    { subject: string; render: (value: string) => ReactElement; template: string; variable: 'CODE' | 'URL' }
+> = {
+    'send.otp:sign-in': {
+        subject: `Your ${appName} sign-in code`,
+        render: (code) => SignInCodeEmail({ appName, code }),
+        template: 'auth-sign-in-code',
+        variable: 'CODE',
+    },
+    'send.otp:email-verification': {
+        subject: `Verify your ${appName} email`,
+        render: (code) => VerifyEmail({ appName, code }),
+        template: 'auth-verify-email-code',
+        variable: 'CODE',
+    },
+    'send.otp:forget-password': {
+        subject: `Reset your ${appName} password`,
+        render: (code) => ResetPasswordEmail({ appName, code }),
+        template: 'auth-reset-password-code',
+        variable: 'CODE',
+    },
+    'send.magic_link:sign-in': {
+        subject: `Sign in to ${appName}`,
+        render: (url) => MagicLinkEmail({ appName, url }),
+        template: 'auth-magic-link',
+        variable: 'URL',
+    },
+    'send.magic_link:email-verification': {
+        subject: `Verify your ${appName} email`,
+        render: (url) => VerifyEmail({ appName, url }),
+        template: 'auth-verify-email-link',
+        variable: 'URL',
+    },
+    'send.magic_link:forget-password': {
+        subject: `Reset your ${appName} password`,
+        render: (url) => ResetPasswordEmail({ appName, url }),
+        template: 'auth-reset-password-link',
+        variable: 'URL',
+    },
+};
+
+async function send(type: string, user: User, value: string) {
+    const email = RESEND_EMAILS[type];
+    // Neon skips its default email for this event, so fail instead of dropping it.
+    if (!email) throw new Error(`No Resend email for ${type}`);
+
+    console.log(`Sending Resend email ${type} to ${user.email}`);
+    const { error } = await resend.emails.send({
+        from: process.env.EMAIL_FROM!,
+        to: user.email,
+        subject: email.subject,
+        react: email.render(value),
+    });
+    // Resend returns errors instead of throwing them.
+    if (error) throw new Error(`Resend: ${error.message}`);
+}
+
+export async function sendOtp(eventData: any, user: User) {
+    await send(`send.otp:${eventData.otp_type}`, user, eventData.otp_code);
+}
+
+export async function sendLink(eventData: any, user: User) {
+    await send(`send.magic_link:${eventData.link_type}`, user, eventData.link_url);
+}
+```
+
+If an email can't be sent, `send` throws, so the route returns `500` instead of dropping the email. Once you subscribe to an event, Neon skips its default email for it. The Resend SDK returns a rejected send, such as one from an unverified domain, as `error` instead of throwing it, so `send` checks it.
+
+The `template` and `variable` fields are for [Resend Templates](#optional-send-with-resend-templates). The React Email setup doesn't use them.
+
 ### Create the webhook route
 
-Create the endpoint that receives the events from Managed Better Auth. This route reads the raw text, verifies the signature using your helper, and routes the payload to the appropriate handler (Resend or the blocking logic).
+Create the endpoint that receives the events from Managed Better Auth. This route reads the raw text, verifies the signature using your helper, and routes the payload to the email functions or the blocking logic.
 
 Create `app/api/webhooks/neon/route.ts`:
 
-```typescript
+```typescript collapse={1-4}
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyNeonWebhook } from '@/lib/neon-webhook';
-import { Resend } from 'resend';
+import { sendLink, sendOtp } from '@/lib/email';
 import { User } from '@neondatabase/auth/types';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: NextRequest) {
     try {
@@ -283,11 +487,11 @@ export async function POST(request: NextRequest) {
         // Route the event
         switch (event_type) {
             case 'send.otp':
-                await handleSendOtp(event_data, user);
+                await sendOtp(event_data, user);
                 return NextResponse.json({ success: true });
 
             case 'send.magic_link':
-                await handleSendMagicLink(event_data, user);
+                await sendLink(event_data, user);
                 return NextResponse.json({ success: true });
 
             case 'user.before_create':
@@ -312,48 +516,6 @@ export async function POST(request: NextRequest) {
     }
 }
 
-async function handleSendOtp(eventData: any, user: User) {
-    const { otp_code } = eventData;
-
-    console.log(`Sending custom Resend OTP to ${user.email}`);
-    await resend.emails.send({
-        from: process.env.EMAIL_FROM!,
-        to: user.email,
-        subject: 'Your Verification Code',
-        html: `
-      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h2>Welcome to Our App!</h2>
-        <p>Your secure verification code is:</p>
-        <h1 style="background: #f4f4f5; padding: 16px; letter-spacing: 6px; text-align: center; border-radius: 8px;">
-          ${otp_code}
-        </h1>
-        <p>This code will expire in 15 minutes.</p>
-      </div>
-    `,
-    });
-}
-
-async function handleSendMagicLink(eventData: any, user: User) {
-    const { link_url, link_type } = eventData;
-
-    console.log(`Sending custom ${link_type} magic link to ${user.email}`);
-    await resend.emails.send({
-        from: process.env.EMAIL_FROM!,
-        to: user.email,
-        subject: 'Your Secure Sign-in Link',
-        html: `
-      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h2>Sign in to your account</h2>
-        <p>Use the button below to continue:</p>
-        <p style="text-align: center; margin: 24px 0;">
-          <a href="${link_url}" style="display: inline-block; background: #111827; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 8px;">Open secure link</a>
-        </p>
-        <p>If you didn't request this, you can safely ignore this email.</p>
-      </div>
-    `,
-    });
-}
-
 // Example: Block signups from disposable domains
 async function handleUserBeforeCreate(user: User) {
     const blockedDomains = ['spam.com', 'tempmail.org'];
@@ -375,8 +537,8 @@ async function handleUserBeforeCreate(user: User) {
 The above code does the following:
 
 - Verifies the webhook signature and parses the payload.
-- For `send.otp` events, it sends a custom OTP email using Resend.
-- For `send.magic_link` events, it sends a custom sign-in or password reset link email using Resend.
+- For `send.otp` events, it calls `sendOtp`, which sends the code through your email provider.
+- For `send.magic_link` events, it calls `sendLink`, which sends the sign-in or password reset link through your email provider.
 - For `user.before_create` events, it checks if the email domain is in a blocked list and returns a response to allow or deny the signup accordingly.
 - For `user.created` events, logs the new user, which you can extend for analytics or other side effects.
 
@@ -394,7 +556,7 @@ Managed Better Auth requires a public HTTPS URL to deliver webhooks. Use **ngrok
    ```
    _Note the forwarding URL provided by ngrok (e.g., `https://a1b2c3d4.ngrok.app`)._
 
-Next, register this webhook URL with Managed Better Auth using the Neon API. You can also do this in the Neon Console under **Auth** > **Configuration** > **Webhooks**. Run the following `curl` command, replacing the placeholders with your API Key, Project ID, Branch ID, and your ngrok URL:
+Next, register this webhook URL with Managed Better Auth using the Neon API. You can also do this in the Neon Console under **Settings** > **Better Auth** > **Webhooks**. Run the following `curl` command, replacing the placeholders with your API Key, Project ID, Branch ID, and your ngrok URL:
 
 ```bash shouldWrap
 curl -X PUT "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID/branches/$NEON_BRANCH_ID/auth/webhooks" \
@@ -431,7 +593,67 @@ With the webhook active and your Next.js app running, test the full authenticati
 2. **Test custom OTP and magic link delivery:**
    - Sign up using a valid email.
    - Sign out and either click on "Sign In with Email Code" or click "Forgot your password?".
-   - **Result:** Instead of receiving a default email from Neon, you receive your custom Resend email. OTP flows trigger `send.otp`, and if you choose "Send reset link" in password reset, Neon triggers `send.magic_link` and your webhook delivers the custom link email.
+   - **Result:** Instead of receiving a default email from Neon, you receive the React Email template you designed. OTP flows trigger `send.otp`, and if you choose "Send reset link" in password reset, Neon triggers `send.magic_link` and your webhook delivers the custom link email. Resend sends appear on the Resend [Emails](https://resend.com/emails) page.
+
+</Steps>
+
+## Optional: Send with Resend Templates
+
+[Resend Templates](https://resend.com/docs/dashboard/templates/introduction) store your emails in Resend, so anyone on your team can edit them in the Resend visual editor without a deploy. You can upload the React Email components from this guide as templates, then send each email by its template alias.
+
+<Steps>
+
+## Upload the templates
+
+Create `scripts/upload-resend-templates.ts`. It renders each component with a `{{{CODE}}}` or `{{{URL}}}` placeholder, creates a template with the alias and subject from `RESEND_EMAILS`, and publishes it:
+
+```typescript filename="scripts/upload-resend-templates.ts"
+import { Resend } from 'resend';
+import { RESEND_EMAILS } from '../lib/email';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+async function main() {
+    for (const email of Object.values(RESEND_EMAILS)) {
+        const { data, error } = await resend.templates
+            .create({
+                name: email.template,
+                alias: email.template,
+                subject: email.subject,
+                react: email.render(`{{{${email.variable}}}}`),
+                variables: [{ key: email.variable, type: 'string' }],
+            })
+            .publish();
+        if (error) throw new Error(`${email.template}: ${error.message}`);
+        console.log(`Published ${email.template} (${data.id})`);
+    }
+}
+
+main();
+```
+
+Run it once with `tsx`, which loads your Resend key from `.env.local`:
+
+```bash
+npm install -D tsx
+npx tsx --env-file=.env.local scripts/upload-resend-templates.ts
+```
+
+The templates appear on the Resend [Templates](https://resend.com/templates) page, where you can edit and publish new versions. An alias can belong to only one template, so if you run the script again, delete the old templates first.
+
+## Send by template alias
+
+In `lib/email.ts`, replace the `resend.emails.send` call in `send` with one that names the template and fills its variable:
+
+```typescript filename="lib/email.ts"
+const { error } = await resend.emails.send({
+    from: process.env.EMAIL_FROM!,
+    to: user.email,
+    template: { id: email.template, variables: { [email.variable]: value } },
+});
+```
+
+When you send with a template, you can't also pass `react`, `html`, or `text`, and the subject comes from the template. If you pass `subject`, it replaces the template's subject.
 
 </Steps>
 
@@ -445,14 +667,14 @@ First, install the Twilio SDK in your project:
 npm install twilio
 ```
 
-Then, you can adjust your `handleSendOtp` function to send an SMS instead of an email. Here's an example of how to do this with Twilio:
+Then, replace `sendOtp` in `lib/email.ts` to send an SMS instead of an email. Here's an example of how to do this with Twilio:
 
 ```typescript shouldWrap
 import twilio from 'twilio';
 
 const twilioClient = twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
 
-async function handleSendOtp(eventData: any, user: any) {
+export async function sendOtp(eventData: any, user: any) {
     const { otp_code } = eventData;
     await twilioClient.messages.create({
         body: `Your App verification code is: ${otp_code}. Do not share this with anyone.`,
@@ -469,7 +691,7 @@ You can integrate WhatsApp or other channels supported by Twilio or your chosen 
 When you're ready to go live:
 
 1. Deploy your app to a hosting platform like Vercel, Netlify, or AWS.
-2. Ensure you configure your environment variables (`RESEND_API_KEY`, `NEON_AUTH_COOKIE_SECRET`, etc.) in your hosting provider's dashboard.
+2. Ensure you configure your environment variables (`RESEND_API_KEY`, `EMAIL_FROM`, `NEON_AUTH_COOKIE_SECRET`, etc.) in your hosting provider's dashboard.
 3. Update your webhook URL in Managed Better Auth. Run the `curl` command from [Expose and register the webhook](#expose-and-register-the-webhook) again, replacing the ngrok URL with your new production URL (e.g., `https://yourdomain.com/api/webhooks/neon`).
 
 <Admonition type="important">
@@ -488,4 +710,5 @@ The complete source code for a Next.js application implementing these webhooks i
 
 - [Managed Better Auth webhooks reference](/docs/auth/guides/webhooks)
 - [Managed Better Auth UI components](/docs/auth/reference/ui-components)
-- [Resend documentation](https://resend.com/docs)
+- [Send email with Resend](/docs/guides/resend)
+- [React Email documentation](https://react.email/docs/introduction)

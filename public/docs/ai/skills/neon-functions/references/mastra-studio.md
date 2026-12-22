@@ -16,7 +16,7 @@ export const pricingAgent = new Agent({
   id: "pricing-analyst",
   name: "pricing-analyst",
   instructions: "You are a meticulous pricing analyst. …",
-  model: "neon/gpt-5-mini",
+  model: "neon/<model-id>", // look it up: "Choose a Model" in the neon-ai-gateway skill
 });
 ```
 
@@ -65,7 +65,7 @@ const result = await agent.generate(prompt, {
 const data = result.object; // validated against myZodSchema
 ```
 
-For resilience, register a second agent on a different model (e.g. `neon/claude-haiku-4-5`) and fall back to it if the primary attempt throws — both models are reachable on the gateway via the same env vars.
+For resilience, register a second agent on a model from a different provider and fall back to it if the primary attempt throws — both models are reachable on the gateway via the same env vars.
 
 ## 4. Create the Mastra project + token with the CLI
 
@@ -93,7 +93,7 @@ Two gotchas:
 
 ## 5. Pass the creds via `neon.ts` (third-party env)
 
-Neon-injected vars (`DATABASE_URL`, AI Gateway `NEON_AI_GATEWAY_*`) are automatic. Declare only third-party vars under the function's `env`, resolved from `process.env` at deploy time:
+Neon-injected vars (`DATABASE_URL`, AI Gateway `NEON_AI_GATEWAY_*`) are automatic. Declare only third-party vars under the function's `env`, each with `value` and `required`:
 
 ```typescript
 // neon.ts
@@ -102,8 +102,11 @@ functions: {
     name: "my app",
     source: "src/index.ts",
     env: {
-      MASTRA_PROJECT_ID: process.env.MASTRA_PROJECT_ID!,
-      MASTRA_PLATFORM_ACCESS_TOKEN: process.env.MASTRA_PLATFORM_ACCESS_TOKEN!,
+      MASTRA_PROJECT_ID: { value: process.env.MASTRA_PROJECT_ID, required: true },
+      MASTRA_PLATFORM_ACCESS_TOKEN: {
+        value: process.env.MASTRA_PLATFORM_ACCESS_TOKEN,
+        required: true,
+      },
     },
   },
 }

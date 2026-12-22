@@ -3,13 +3,13 @@ title: Chat completions
 subtitle: The OpenAI-compatible unified endpoint
 summary: >-
   The chat completions endpoint is the recommended starting point for Neon AI
-  Gateway. It is OpenAI Chat Completions-compatible, works with any model in
+  Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-09-16T15:38:57.808Z'
+updatedOn: '2026-12-22T17:05:18.254Z'
 ---
 
-The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with every model in the [AI Gateway catalog](/docs/ai-gateway/models). Switch models by changing a single field.
+The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
 
 **Base URL:** `https://<branch-host>/v1`
 
@@ -39,7 +39,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [
     { role: 'system', content: 'You are a helpful assistant.' },
     { role: 'user', content: 'What is Neon?' },
@@ -60,7 +60,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is Neon?"},
@@ -76,7 +76,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "What is Neon?"}
@@ -102,7 +102,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Explain branching in Postgres.' }],
   stream: true,
 });
@@ -122,12 +122,13 @@ client = OpenAI(
 )
 
 with client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[{"role": "user", "content": "Explain branching in Postgres."}],
     stream=True,
 ) as stream:
     for chunk in stream:
-        print(chunk.choices[0].delta.content or "", end="", flush=True)
+        if chunk.choices:
+            print(chunk.choices[0].delta.content or "", end="", flush=True)
 ```
 
 ```bash shouldWrap
@@ -135,7 +136,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [{"role": "user", "content": "Explain branching in Postgres."}],
     "stream": true
   }'
@@ -158,7 +159,11 @@ model: 'gemini-3-flash'
 model: 'qwen3-next-80b-a3b-instruct'
 ```
 
-For a few models, `message.content` comes back as an array of content blocks instead of a plain string. See [Content shape varies by model](/docs/ai-gateway/models#which-endpoint-to-use) before swapping in a model you haven't used yet.
+For a few Claude and Gemini models, `message.content` comes back as an array of content blocks instead of a plain string. [Content shape varies by model](/docs/ai-gateway/models#which-endpoint-to-use) lists those models and how to get plain text from them.
+
+Gemini models don't support `parallel_tool_calls: false`, and a request that sets it returns `400` with `Unknown name "parallel_tool_calls"`. Leave the field out instead. Gemini makes parallel tool calls by default, so your code needs to handle more than one tool call per turn.
+
+`gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-nano-banana-2-1` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work. `gemini-4-hydrogen` and `gemini-helium` also reject both, and since this is their only endpoint, they have no way to set them. `gemini-nano-banana-3` rejects both on this endpoint too. On the Gemini endpoint it accepts `thinkingConfig.thinkingLevel` but not `temperature`.
 
 See [Models](/docs/ai-gateway/models) for the full list.
 
@@ -171,29 +176,30 @@ There are two separate rate limit tiers:
 
 When the upstream provider rate-limits a request, AI Gateway forwards the relevant headers so your client can back off correctly:
 
-| Header                           | Description                                |
-| -------------------------------- | ------------------------------------------ |
-| `Retry-After`                    | Seconds to wait before retrying (RFC 9110) |
-| `X-Ratelimit-Limit-Requests`     | Request limit                              |
-| `X-Ratelimit-Remaining-Requests` | Remaining requests                         |
-| `X-Ratelimit-Reset-Requests`     | Time until request limit resets            |
-| `X-Ratelimit-Limit-Tokens`       | Token limit                                |
-| `X-Ratelimit-Remaining-Tokens`   | Remaining tokens                           |
-| `X-Ratelimit-Reset-Tokens`       | Time until token limit resets              |
+| Header                           | Description                                  |
+| -------------------------------- | -------------------------------------------- |
+| `Retry-After`                    | Seconds to wait before retrying (RFC 9110)   |
+| `X-Ratelimit-Limit-Requests`     | Upstream provider's request limit            |
+| `X-Ratelimit-Remaining-Requests` | Remaining requests at the upstream provider  |
+| `X-Ratelimit-Reset-Requests`     | Time until the upstream request limit resets |
+| `X-Ratelimit-Limit-Tokens`       | Upstream provider's token limit              |
+| `X-Ratelimit-Remaining-Tokens`   | Remaining tokens at the upstream provider    |
+| `X-Ratelimit-Reset-Tokens`       | Time until the upstream token limit resets   |
 
 ## Error handling
 
-| Status                         | Meaning                | Common cause                                                                                                                                 |
-| ------------------------------ | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `400 Bad Request`              | Invalid request        | Unknown model ID, or model used on the wrong endpoint                                                                                        |
-| `413 Request Entity Too Large` | Body too large         | Request body exceeds 32 MiB. Reduce the size of your request.                                                                                |
-| `401 Unauthorized`             | Authentication failed  | Missing or invalid `NEON_AI_GATEWAY_TOKEN`                                                                                                   |
-| `403 Forbidden`                | Access denied          | Credential lacks `ai_gateway:invoke` scope, or branch not in credential lineage                                                              |
-| `429 Too Many Requests`        | Account quota exceeded | Your account's AI Gateway quota is blocked. Error code: `REQUEST_LIMIT_EXCEEDED`. Check `Retry-After` for when to retry, or contact support. |
-| `429 Too Many Requests`        | Upstream rate limited  | Upstream provider rate limit. Check the `Retry-After` and `X-Ratelimit-*` headers.                                                           |
-| `502 Bad Gateway`              | Upstream error         | Temporary issue with the upstream workspace. Retry the request.                                                                              |
+| Status                                  | Meaning                        | Common cause                                                                                                                                                             |
+| --------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `400 Bad Request`                       | Invalid request                | Unknown model ID, or model used on the wrong endpoint                                                                                                                    |
+| `413 Request Entity Too Large`          | Body too large                 | Request body exceeds 32 MiB. Reduce the size of your request.                                                                                                            |
+| `401 Unauthorized`                      | Authentication failed          | Missing or invalid `NEON_AI_GATEWAY_TOKEN`                                                                                                                               |
+| `403 Forbidden`                         | Access denied                  | Credential lacks `ai_gateway:invoke` scope, branch not in credential lineage, or [no AI Gateway credits yet](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits) |
+| `429 Too Many Requests`                 | Account quota exceeded         | Your account's AI Gateway quota is blocked. Error code: `REQUEST_LIMIT_EXCEEDED`. Check `Retry-After` for when to retry, or contact support.                             |
+| `429 Too Many Requests`                 | Upstream rate limited          | Upstream provider rate limit. Check the `Retry-After` and `X-Ratelimit-*` headers.                                                                                       |
+| `502 Bad Gateway`                       | Upstream unreachable or failed | The gateway couldn't reach the upstream workspace, or the upstream itself returned `502`. Retry the request.                                                             |
+| Upstream status, such as `500` or `503` | Upstream error                 | The upstream provider returned an error, and the gateway keeps its status code. See [Upstream errors](/docs/ai-gateway/troubleshooting#upstream-errors).                 |
 
-Error responses are a JSON object with an `error.message` field:
+Errors the gateway generates itself, such as an unknown model, use an OpenAI-style `error.message` object:
 
 ```json
 {
@@ -202,6 +208,12 @@ Error responses are a JSON object with an `error.message` field:
   }
 }
 ```
+
+Quota blocks and upstream errors use a flat object with `error_code` and `message` fields instead. See [Error response formats](/docs/ai-gateway/troubleshooting#error-response-formats).
+
+## Use with coding agents
+
+[Aider](/guides/aider-neon-ai-gateway) and [Cline](/guides/cline-neon-ai-gateway) send every model to this endpoint by default. [OpenCode](/guides/opencode-neon-ai-gateway) and [Kilo Code](/guides/kilo-code-neon-ai-gateway) send it every model except GPT and Grok. Most other [coding agents](/docs/ai-gateway/coding-agents) use it for models like Gemini, Kimi, and GLM.
 
 ## Next steps
 

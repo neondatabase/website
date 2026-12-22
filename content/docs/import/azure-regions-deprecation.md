@@ -10,19 +10,23 @@ summary: >-
   region, migrate to Databricks Lakebase, delete, or export), and how to confirm
   which region a project is in.
 enableTableOfContents: true
+redirectFrom:
+  - /docs/introduction/azure-deprecation
+  - /docs/introduction/azure-regions-deprecation
+updatedOn: '2026-10-17T02:32:04.000Z'
 ---
 
 <Admonition type="warning">
-Neon Azure regions were deprecated on April 7, 2026.
+Neon Azure regions were deprecated on April 7, 2026, and stopped receiving platform updates on October 5, 2026.
 
-We recommend [migrating projects in Azure regions to another region](#what-to-do-next) by **October 5, 2026**.
+[Migrate or delete any projects in Azure regions](#what-to-do-next) immediately.
 </Admonition>
 
-As of April 7, 2026, Neon's Azure regions are deprecated, and you can no longer create new projects in those regions.
+Neon's Azure regions were deprecated on April 7, 2026. New projects can no longer be created in those regions, and as of October 5, 2026, these regions no longer receive Neon platform updates.
 
-After **October 5, 2026**, these regions will not receive Neon feature updates. Also on October 5, projects on Free plans that have been inactive for 90 days or more are subject to deletion.
+Projects still running in Azure regions should be [migrated to another region or deleted](#what-to-do-next) immediately. Projects on Free plans that have been inactive for 90 days or more are subject to deletion.
 
-Users with projects in Neon Azure regions will receive a personalized email about specific projects and next steps. This guide explains what's changing and what to do.
+Users with projects in Neon Azure regions have already received email about specific projects and next steps. This guide explains what's changing and what to do.
 
 ## Affected regions
 
@@ -98,7 +102,7 @@ A region migration creates a **new** Neon project in the target region. The new 
 
 <FaqItem question="Should I take a backup before migrating?">
 
-If your migration method uses `pg_dump` and `pg_restore`, the dump itself is a backup. If you're using Postgres logical replication, it's good practice to take a `pg_dump` snapshot of your source database first. See [Backups](/docs/manage/backups).
+If your migration method uses `pg_dump` and `pg_restore`, the dump itself is a backup. If you're using Postgres logical replication, it's good practice to take a `pg_dump` snapshot of your source database first. See [Backups](/docs/postgres/backup-restore/backups).
 
 </FaqItem>
 

@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/see-you-at-fosdem-and-fosdem-pgday-2024/cover.png
-  alt: null
+  alt: 'Metal gear with the FOSDEM logo on a pink and purple background'
 isFeatured: false
 seo:
   title: See you at FOSDEM and FOSDEM PGDay 2024 - Neon
-  description: Europe's largest open source event
+  description: 'Neon''s picks for FOSDEM and FOSDEM PGDay 2024 in Brussels: the Postgres devroom and stand, plus talks on clustering, MVCC, observability, and open LLMs.'
   keywords: []
   noindex: false
   ogTitle: See you at FOSDEM and FOSDEM PGDay 2024 - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/see-you-at-fosdem-and-fosdem-pgday-2024/cover.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/see-you-at-fosdem-and-fosdem-pgday-2024/image-19-1024x576-5698c74c.png)
+![Silver gear shaped like the FOSDEM logo against pink and purple curves on a dark background](https://cdn.neonapi.io/public/images/pages/blog/see-you-at-fosdem-and-fosdem-pgday-2024/image-19-1024x576-5698c74c.png)
 
 The [Free and Open source Software Developers’ European Meeting](https://fosdem.org/2024/) (FOSDEM) is the largest event in Europe for open source developers to gather, present their current and future projects and also meet old friends and new acquaintances. Best of all, the event is free. It takes place at the Université Libre de Bruxelles, on the Solbosch campus. Expect around 800 talks and presentations over the weekend, and meet over 8000 fellow developers. All talks are also streamed live and recorded. This is useful both for people who can’t attend in person and also if a Devroom is too crowded and one can’t get in. There’s always the chance to watch the stream, or watch the recording later. But of course, that is a one-way street, and the recording doesn’t allow you to ask questions right there and then, or join a hallway discussion about what one just learned in a talk.
 

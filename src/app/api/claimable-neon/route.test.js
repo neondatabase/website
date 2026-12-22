@@ -121,6 +121,54 @@ describe('/api/claimable-neon', () => {
     );
   });
 
+  it('requests the realtime capability and returns Realtime credentials', async () => {
+    const realtimeCredentials = {
+      ...credentials,
+      services: {
+        realtime: {
+          url: 'wss://realtime.example/',
+          secret: 'realtime-secret',
+          allowed_origins: [],
+        },
+      },
+    };
+    global.fetch
+      .mockResolvedValueOnce(
+        jsonResponse({
+          ...registration,
+          capabilities: [
+            { capability: 'postgres', granted: true },
+            { capability: 'realtime', granted: true },
+          ],
+        })
+      )
+      .mockResolvedValueOnce(jsonResponse(token))
+      .mockResolvedValueOnce(jsonResponse(realtimeCredentials))
+      .mockResolvedValueOnce(jsonResponse(claim));
+
+    const response = await POST(
+      new Request('https://neon.com/api/claimable-neon', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ services: ['realtime'] }),
+      })
+    );
+
+    expect(response.status).toBe(201);
+    expect((await response.json()).credentials).toEqual(realtimeCredentials);
+    expect(global.fetch).toHaveBeenNthCalledWith(
+      1,
+      `${ORIGIN}/v1/agent/identity`,
+      expect.objectContaining({
+        body: JSON.stringify({
+          type: 'anonymous',
+          capabilities: ['postgres', 'realtime'],
+          source: 'neon_website',
+        }),
+      })
+    );
+  });
+
   it('rejects unknown services before provisioning', async () => {
     const response = await POST(
       new Request('https://neon.com/api/claimable-neon', {
@@ -134,7 +182,7 @@ describe('/api/claimable-neon', () => {
     expect(await response.json()).toEqual({
       error: {
         code: 'invalid_request',
-        message: 'services may contain only auth and data-api.',
+        message: 'services may contain only auth, data-api, and realtime.',
       },
     });
     expect(global.fetch).not.toHaveBeenCalled();

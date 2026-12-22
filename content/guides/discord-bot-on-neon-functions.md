@@ -4,7 +4,7 @@ subtitle: 'Build a Discord bot with AI chat and image generation using Neon Func
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-06-28T00:00:00.000Z'
-updatedOn: '2026-10-09T15:17:33.920Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 If you've spent any time on Discord, you've run into bots: moderation bots, music players, AI image generators like Midjourney, which started out as a Discord bot before becoming a standalone product. They all do the same basic thing under the hood: listen for a command and respond, whether that's a one-line reply or a fully generated image.
@@ -30,7 +30,7 @@ Before you begin, make sure you have:
 1. **Node.js**: Version 24. Download from [nodejs.org](https://nodejs.org/en/download/).
 2. **Neon account**: Sign up for a free Neon account at [console.neon.tech](https://console.neon.tech/signup).
 3. **Discord account**: Sign up for a free Discord account at [discord.com](https://discord.com/register).
-4. **Neon CLI**: Installed globally (`npm i -g neon`) and authenticated (`neon login`). See [Neon CLI Quickstart](/docs/cli/quickstart) for more details.
+4. **Neon CLI**: Installed globally (`npm i -g neon@latest`) and authenticated (`neon login`). See [Neon CLI Quickstart](/docs/cli/quickstart) for more details.
 
 <Steps>
 
@@ -96,9 +96,10 @@ Linked .neon
   Branch          main
   Org             org-example-12345678
 
-Pulled 3 Neon variables into .env.local
+Pulled 5 Neon variables into .env.local
   Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
-  Branch          NEON_BRANCH
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
 ✔ Manage this project's Neon setup as code? Adds a neon.ts you can edit and apply with `neon config apply`. … yes
 Created neon.ts with a starter policy.
 Installing @neon/config, @neon/env with npm…
@@ -110,9 +111,10 @@ added 15 packages, and audited 42 packages in 3s
 
 found 0 vulnerabilities
 Next: edit neon.ts, then run `neon config plan` to preview and `neon config apply`.
-Pulled 3 Neon variables into .env.local
+Pulled 5 Neon variables into .env.local
   Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
-  Branch          NEON_BRANCH
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
 ```
 
 ## Configure environment variables
@@ -204,9 +206,9 @@ export default defineConfig({
       name: "Discord Bot",
       source: "./index.ts",
       env: {
-        DISCORD_APP_ID: process.env.DISCORD_APP_ID!,
-        DISCORD_PUBLIC_KEY: process.env.DISCORD_PUBLIC_KEY!,
-        DISCORD_BOT_TOKEN: process.env.DISCORD_BOT_TOKEN!,
+        DISCORD_APP_ID: { value: process.env.DISCORD_APP_ID, required: true },
+        DISCORD_PUBLIC_KEY: { value: process.env.DISCORD_PUBLIC_KEY, required: true },
+        DISCORD_BOT_TOKEN: { value: process.env.DISCORD_BOT_TOKEN, required: true },
       },
     },
   },
@@ -390,7 +392,7 @@ const app = new Hono();
 const sendChatResponse = async (prompt: string, token: string, application_id: string) => {
   try {
     const { text } = await generateText({
-      model: neon('gpt-5-mini'),
+      model: neon('gpt-5-4-mini'),
       prompt,
     });
 
@@ -412,10 +414,11 @@ const sendChatResponse = async (prompt: string, token: string, application_id: s
 const sendImagineResponse = async (prompt: string, token: string, application_id: string) => {
   try {
     const { toolResults } = await generateText({
-      model: neon('gpt-5-mini'),
+      model: neon('gpt-5-4-mini'),
       prompt,
       tools: {
         image_generation: neon.tools.imageGeneration({
+          model: 'gpt-image-2',
           outputFormat: 'jpeg',
           size: '1024x1024',
           quality: 'low',
@@ -512,7 +515,7 @@ The above code does the following:
 
 - **`sendChatResponse`**: This function runs after the deferred response has already been sent. It calls `generateText` with the user's prompt to get an LLM response, then sends a `PATCH` request to the [webhook endpoint](https://discord.com/developers/docs/interactions/receiving-and-responding#edit-original-interaction-response) to replace the "Bot is thinking..." message with the generated text. If the AI call throws, the `catch` block still sends an error message back to Discord instead of leaving the user stuck on "Bot is thinking...".
 
-- **`sendImagineResponse`**: This function works similarly but uses the `image_generation` tool provided by the Neon AI SDK. The AI model decides when to invoke the tool based on the prompt. The tool returns the image as a base64-encoded string, which the function converts to a `Blob` and uploads to Discord as a file attachment using `FormData`. This is necessary because Discord's [Edit Original Interaction Response](https://discord.com/developers/docs/interactions/receiving-and-responding#edit-original-interaction-response) endpoint accepts file uploads via multipart form data. You can't embed raw image data in a JSON payload.
+- **`sendImagineResponse`**: This function works similarly but uses the `image_generation` tool provided by the Neon AI SDK. The AI model decides when to invoke the tool based on the prompt. The tool's `model` option sets the image model, which is separate from the `gpt-5-4-mini` model that calls the tool. Set it to `gpt-image-2`. If you leave it out, the tool falls back to OpenAI's default image model (`gpt-image-1`), and the request fails on AI Gateway. The tool returns the image as a base64-encoded string, which the function converts to a `Blob` and uploads to Discord as a file attachment using `FormData`. This is necessary because Discord's [Edit Original Interaction Response](https://discord.com/developers/docs/interactions/receiving-and-responding#edit-original-interaction-response) endpoint accepts file uploads via multipart form data. You can't embed raw image data in a JSON payload.
 
 - **Deferred responses in the handler**: When the handler receives a `/chat` or `/imagine` command, it calls the corresponding async function (fire-and-forget with `.catch(console.error)`) and immediately returns `DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE`. This tells Discord to show the "thinking" indicator while the AI processes in the background. The actual response arrives later via the webhook PATCH.
 

@@ -1,4 +1,4 @@
-text: 'Major update to our Free Plan: now with 1 GB of Postgres storage per project, 100 projects included'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/neon-free-plan-1-gb-per-project'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

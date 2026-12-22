@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-polyscale-integration/cover.png
-  alt: null
+  alt: 'Neon and PolyScale logos joined by a plus sign on a dark background with blue and green shapes'
 isFeatured: false
 seo:
-  title: Speed up your global queries with caching for Serverless Postgres - Neon
-  description: Introducing the PolyScale Integration
+  title: Speed up global queries with caching for Serverless Postgres
+  description: 'The Neon PolyScale integration caches Postgres queries on a global edge network for low-latency reads, with no code changes, set up from the Neon Console.'
   keywords: []
   noindex: false
   ogTitle: Speed up your global queries with caching for Serverless Postgres - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-polyscale-integration/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-polyscale-integration/image-2-1024x576-450f0c4d.png)
+![Neon and PolyScale logos side by side with a plus sign, announcing the PolyScale caching integration](https://cdn.neonapi.io/public/images/pages/blog/neon-polyscale-integration/image-2-1024x576-450f0c4d.png)
 
 We’re excited to announce we have rolled out a new integration with PolyScale to distribute and cache your data globally, ensuring low-latency read queries no matter where in the world you are. The integration achieves this without the complexities of cross-regional replication or extensive coding and infrastructure changes.
 
@@ -78,4 +78,4 @@ Sign up with Neon, try it, and experience the seamless integration that can take
 
 ## Additional Resources
 
-To dive deeper into PolyScale and Neon, check out the [detailed documentation](https://neon.com/docs/guides/polyscale-integration) and join the [Neon community forum](https://community.neon.tech/) for insights and support.
+To dive deeper into PolyScale and Neon, check out the [detailed documentation (archived)](https://github.com/neondatabase/website/blob/e7510477babf3544ab64460f758c428165e95602/content/docs/guides/polyscale-integration.md) and join the [Neon community forum](https://community.neon.tech/) for insights and support.

@@ -1,3 +1,5 @@
+import { BASE_AGENT_PROMPT } from 'components/pages/doc/agent-setup-button';
+
 /**
  * Link opened when a user clicks the thumbnail or CTA.
  *
@@ -24,6 +26,16 @@
  */
 
 /**
+ * A/B test on a modal. Each device is assigned one variant at random and keeps it (see
+ * `utils/experiments`). A variant's fields override the modal's own fields (for example `title`).
+ * Keep `id` and the variant keys stable while the test runs, or devices get reassigned.
+ *
+ * @typedef {Object} ModalExperiment
+ * @property {string} id Unique, stable experiment identifier sent with every experiment event.
+ * @property {Object<string, Object>} variants Variant ID → field overrides. Use `{}` for control.
+ */
+
+/**
  * Docs video modal configuration.
  *
  * Closing a modal stores its `id` in `localStorage`, so the ID must remain unique and stable.
@@ -31,30 +43,51 @@
  *
  * @typedef {Object} VideoModalConfig
  * @property {string} id Unique, stable modal identifier.
- * @property {string} embedId YouTube video ID used for the thumbnail.
+ * @property {string} [embedId] YouTube video ID used for the thumbnail.
  * @property {string} title Modal heading and thumbnail accessible label.
  * @property {string} [description] Optional supporting text.
  * @property {ModalTargeting} [targeting] Page targeting rules; omit to show on every page.
- * @property {ModalDestination} destination Thumbnail and CTA destination.
+ * @property {ModalDestination} [destination] Thumbnail and CTA destination. Required unless
+ *   `copyPrompt` is set.
+ * @property {string} [copyPrompt] When set, the card renders a single-line prompt field and a
+ *   "Copy prompt" button instead of a video thumbnail and destination link. Copying the prompt
+ *   (button or manual) dismisses the card for good, like closing it.
+ * @property {ModalExperiment} [experiment] Optional A/B test on this modal's fields.
  */
 
 /**
- * Video modals are temporarily disabled: no videos pop up on doc pages for now.
+ * Docs modals are currently disabled: nothing pops up on doc pages for now.
  *
- * The modal capability is fully intact. To re-enable, move the entries below back into the
- * `MODALS` array (or add new ones).
+ * The modal capability is fully intact. To re-enable a modal, move its entry from
+ * `DISABLED_MODALS` back into this array (or add a new one).
  *
  * @type {VideoModalConfig[]}
  */
 const MODALS = [];
 
 /**
- * Disabled modal configurations, kept for easy re-enabling.
+ * Disabled modal configurations, kept for easy re-enabling. Exported so the modal component tests
+ * can keep exercising these configs while they're switched off.
  *
  * @type {VideoModalConfig[]}
  */
-// eslint-disable-next-line no-unused-vars
-const DISABLED_MODALS = [
+export const DISABLED_MODALS = [
+  {
+    id: 'docs-agent-setup',
+    title: 'Set up your agent',
+    description:
+      'Neon users who install MCP and skills get to production 3x faster. It only takes 2 minutes.',
+    targeting: { all: true },
+    copyPrompt: BASE_AGENT_PROMPT,
+    experiment: {
+      id: 'docs-agent-setup-title',
+      variants: {
+        control: {},
+        'onboard-your-agent': { title: 'Onboard your agent' },
+        'neon-superpowers': { title: 'Give your agent Neon superpowers' },
+      },
+    },
+  },
   {
     id: 'serverless-video',
     embedId: 'llSTZMVrbx8',

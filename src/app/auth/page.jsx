@@ -7,15 +7,25 @@ import BackendServices from 'components/pages/backend-platform/backend-services'
 import BuiltForAgents from 'components/pages/backend-platform/built-for-agents';
 import BackendHero from 'components/pages/backend-platform/hero';
 import Faq from 'components/shared/faq';
+import JsonLd from 'components/shared/json-ld';
 import NumberedSteps from 'components/shared/numbered-steps';
 import { authPageContent } from 'constants/auth-page-content';
+import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
+import getProductPageJsonLd from 'utils/get-product-page-json-ld';
 
 export const metadata = getMetadata(SEO_DATA.auth);
 
+const jsonLd = getProductPageJsonLd({
+  seo: SEO_DATA.auth,
+  updatedOn: authPageContent.updatedOn,
+  faqItems: authPageContent.faqItems,
+});
+
 const AuthPage = () => (
   <BackendPlatformPage>
+    <JsonLd data={jsonLd} id="auth-json-ld" />
     <BackendHero
       className="relative pt-45.5 text-white md:pt-24"
       content={authPageContent.hero}
@@ -38,11 +48,12 @@ const AuthPage = () => (
       {...authPageContent.setupSteps}
     />
     <Faq
+      updatedOn={authPageContent.updatedOn}
       items={authPageContent.faqItems}
       titleLines={['Your questions,', 'answered.']}
       variant="light"
     />
-    <BackendServices title={authPageContent.backendServicesTitle} />
+    <BackendServices currentProduct={LINKS.authPage} title={authPageContent.backendServicesTitle} />
     <BuiltForAgents />
   </BackendPlatformPage>
 );
