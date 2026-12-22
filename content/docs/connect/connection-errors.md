@@ -99,7 +99,7 @@ endpoint=<endpoint_id>$<password>
 Example, for a client that doesn't send SNI:
 
 ```txt
-postgresql://alex:endpoint=ep-cool-darkness-123456;AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
+postgresql://alex:endpoint=ep-cool-darkness-123456;AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require
 ```
 
 <Admonition type="note">
@@ -397,7 +397,7 @@ Failure to resolve the Neon hostname can happen for different reasons:
    - **Windows**: Control Panel → Network and Internet → Network Connections → Right-click your connection → Properties → Internet Protocol Version 4 (TCP/IPv4)
    - **Linux**: Edit `/etc/resolv.conf` or configure your network manager (for example, NetworkManager, Netplan)
 
-   This article provides detailed instructions: [How to Turn on Private DNS Mode](https://news.trendmicro.com/2023/03/21/how-to-turn-on-private-dns-mode/)
+   This article provides detailed instructions: [How to Turn on Private DNS Mode](https://trendlife.com/en-us/blog/how-to-turn-on-private-dns-mode)
 
 2. **Disable system-wide web proxies**
 
