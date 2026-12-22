@@ -24,17 +24,11 @@ cover:
 isFeatured: false
 seo:
   title: We're building the boring backend for apps and agents
-  description: >-
-    Why Neon is expanding beyond Postgres into a branchable stack of backend
-    primitives — auth, data API, object storage, compute, and an AI gateway —
-    for the agentic era.
+  description: 'Why Neon is adding auth, a Data API, Object Storage, compute, and an AI Gateway next to Postgres, all branchable, while its database team keeps growing.'
   keywords: []
   noindex: false
   ogTitle: We're building the boring backend for apps and agents
-  ogDescription: >-
-    Why Neon is expanding beyond Postgres into a branchable stack of backend
-    primitives — auth, data API, object storage, compute, and an AI gateway —
-    for the agentic era.
+  ogDescription: 'Why Neon is adding auth, a Data API, Object Storage, compute, and an AI Gateway next to Postgres, all branchable, while its database team keeps growing.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/were-building-backends/were-building-backends.jpg
 ---
@@ -42,7 +36,7 @@ seo:
 ![We're building the boring backend for apps and agents](https://cdn.neonapi.io/public/images/pages/blog/were-building-backends/were-building-backends.jpg)
 
 <Admonition type="important" title="Update" >
-Object Storage, Functions, and AI Gateway are now in beta and open for everyone to try. [Read the launch post](https://neon.com/blog/neon-backend-is-beta).
+Object Storage, Functions, and AI Gateway are now generally available and open for everyone to try. [Read the GA announcement](https://neon.com/blog/neon-backend-is-ga).
 </Admonition>
 
 Everyone has been talking about throwing it all away and building entirely new magic sci-fi cloud infrastructure for agents.

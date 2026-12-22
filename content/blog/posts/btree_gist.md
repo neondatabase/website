@@ -15,11 +15,11 @@ authors:
   - george-mackerron
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/btree_gist/cover.jpg'
-  alt: null
+  alt: 'White wizard hat with the Neon logo in front of a glowing portal and SQL EXCLUDE USING GIST code'
 isFeatured: false
 seo:
   title: btree_gist - How and when to use it - Neon
-  description: Be a wizard of space and time with Postgres
+  description: 'Use the btree_gist extension to build one GiST index over PostGIS location and date columns, making a space-and-time query almost 1000x faster.'
   keywords: []
   noindex: false
   ogTitle: btree_gist - How and when to use it - Neon
@@ -32,7 +32,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/btree_gist/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/btree_gist/neon-wizard-btreegist-1024x576-eeb63d76.jpg)
+![Wizard hat with the Neon logo over SQL code using EXCLUDE USING GIST on a zoo table, illustrating btree_gist](https://cdn.neonapi.io/public/images/pages/blog/btree_gist/neon-wizard-btreegist-1024x576-eeb63d76.jpg)
 
 The right indexes make big SQL queries fast. If you’ve been using Postgres for more than 5 minutes, you’re almost certainly familiar with the everyday [B-Tree index](https://www.postgresql.org/docs/current/indexes-types.html#INDEXES-TYPES-BTREE). This can deal with data that has a one-dimensional ordering: numbers, timestamps, text, and so on.
 

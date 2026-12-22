@@ -17,12 +17,11 @@ authors:
   - bryan-clark
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-backend-is-beta/neon-backend-beta.jpg
-  alt: null
+  alt: 'Neon backend: storage, functions, AI gateway are beta, with a metal key, database and a neon deploy command box'
 isFeatured: true
 seo:
-  title: 'Test out the Neon backend: Object Storage, Functions, and AI Gateway are beta - Neon'
-  description: >-
-    Our platform is expanding
+  title: Neon Object Storage, Functions, and AI Gateway are beta
+  description: 'Object Storage, Functions, and AI Gateway are in beta on Neon: storage that branches with your data, long-running Node.js functions, and one model API.'
   keywords: []
   noindex: false
   ogTitle: 'Test out the Neon backend: Object Storage, Functions, and AI Gateway are beta - Neon'
@@ -34,6 +33,10 @@ seo:
 ---
 
 ![Neon backend products now in beta](https://cdn.neonapi.io/public/images/pages/blog/neon-backend-is-beta/neon-backend-beta.jpg)
+
+<Admonition type="note" title="Update, September 2026">
+The Neon backend is now generally available. Read the [GA announcement](https://neon.com/blog/neon-backend-is-ga) for the latest on Object Storage, Functions, and AI Gateway. The post below is the original beta announcement.
+</Admonition>
 
 **Storage, Functions, and AI Gateway are now in beta and available to all users: object storage that branches with your data, long-running compute that lives next to your database, and one API with one bill for seven model providers backed by Databricks. Let your agent deploy a full Neon backend by declaring it in a single `neon.ts` file and running `neon deploy`.**
 
@@ -139,6 +142,8 @@ These tools just achieved beta, meaning that they are not yet feature-complete. 
 ### Which projects and regions have access during beta?
 
 All Neon projects in the us-east-2 region only. More regions will roll out progressively after beta.
+
+_Update: region availability has since expanded. See [Regions](/docs/introduction/regions) for current coverage._
 
 ### Which plans have access?
 

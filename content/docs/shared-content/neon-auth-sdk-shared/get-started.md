@@ -1,10 +1,8 @@
 ---
-updatedOn: '2026-07-31T15:27:48.506Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
-<FeatureBetaProps feature_name="Managed Better Auth" />
-
-Managed Better Auth lets you add authentication to your app in seconds. User data is synced directly to your database, so you can query and join it just like any other table.
+Managed Better Auth lets you add authentication to your app in seconds. User data is stored directly in your database, so you can query and join it just like any other table.
 
 <Steps>
 
@@ -12,7 +10,7 @@ Managed Better Auth lets you add authentication to your app in seconds. User dat
 
 Go to the [Neon Console](https://console.neon.tech) to create a new Neon project.
 
-Once your project is ready, open your project's **Auth** page and click **Enable Managed Better Auth** to get started.
+Once your project is ready, open your project's **Better Auth** page and click **Enable Managed Better Auth** to get started.
 
 ![Managed Better Auth Console - Ready for users](/docs/neon-auth/enable-neon-auth.png)
 
@@ -35,7 +33,7 @@ If you're using the [Vercel-Managed Integration](https://vercel.com/marketplace/
 **Clone our template** for the fastest way to see Managed Better Auth in action.
 
 ```bash shouldWrap
-git clone https://github.com/neondatabase-labs/{templateRepo}.git
+git clone https://github.com/neondatabase/{templateRepo}.git
 ```
 
 Or **add Managed Better Auth** to an existing project.
@@ -52,12 +50,12 @@ Now you can [see your users in the database](#see-your-users-in-the-database).
 
 ## See your users in the database
 
-As users sign up or log in (through your app or by creating test users in the Console), their profiles are synced to your Neon database in the `neon_auth.users_sync` table.
+As users sign up or log in (through your app or by creating test users in the Console), their profiles are stored in your Neon database in the `neon_auth.user` table.
 
 Query your users table in the SQL Editor to see your new user:
 
 ```sql
-SELECT * FROM neon_auth.users_sync;
+SELECT * FROM neon_auth.user;
 ```
 
 | id          | name      | email           | created_at          | updated_at          | deleted_at | raw_json                     |
@@ -70,7 +68,7 @@ SELECT * FROM neon_auth.users_sync;
 
 Want to learn more or go deeper?
 
-- [How Managed Better Auth works](/docs/guides/neon-auth-how-it-works): See a before and after showing the benefits of having your user data right in your database
-- [Managed Better Auth tutorial](/docs/guides/neon-auth-demo): Walk through our demo app for more examples of how Managed Better Auth can simplify your code
-- [Best Practices & FAQ](/docs/guides/neon-auth-best-practices): Tips, patterns, and troubleshooting
+- [How Managed Better Auth works](/docs/auth/about): See a before and after showing the benefits of having your user data right in your database
+- [Managed Better Auth tutorial](/docs/auth/migrate/from-legacy-auth): Walk through our demo app for more examples of how Managed Better Auth can simplify your code
+- [Best Practices & FAQ](/docs/auth/about): Tips, patterns, and troubleshooting
 - [Manage Managed Better Auth via the API](/docs/auth/guides/manage-auth-api): Automate and manage Managed Better Auth via the API

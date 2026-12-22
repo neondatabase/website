@@ -50,7 +50,7 @@ On Monday May 19, 2025 at 13:17 UTC we made further attempts to effect a long-te
 
 On Friday,
 
-- A change in the [execution plan](https://neon.com/blog/delayed-start-compute-operations-triggering-event/) for an expensive query in our control plane service’s backing database caused it to overload, increasing query execution times by 1-2 orders of magnitude (10x-100x)
+- A change in the [execution plan](https://neon.com/blog/delayed-start-compute-operations-triggering-event) for an expensive query in our control plane service’s backing database caused it to overload, increasing query execution times by 1-2 orders of magnitude (10x-100x)
 - As a result, our control plane was unable to suspend inactive databases (a usual rate is ~10/second); this led to a very high number of running pods in this cluster (~8000), more than its planned capacity (6000). We test our clusters up to 10,000 pods, but not with the same level of dynamism that we experienced in production today.
 - Having that many active pods exhausted all available IP addresses in 2 of the 3 subnets in that region, which prevented starting new databases.
 - After reconfiguring [AWS CNI](https://github.com/aws/amazon-vpc-cni-k8s/) with _WARM_IP_TARGET=1_, some IPs were released and more databases were started, until we reached another ceiling of ~10k pods.
@@ -70,7 +70,7 @@ On Monday,
 
 _**Note:** During this incident, there was a period in which IPs were available in our subnets, but only a small number were successfully assigned to pods. We are currently investigating the root cause of this issue and working with AWS Support. We will update this article when the investigation concludes._
 
-Our [Production Readiness checklist](https://neon.com/docs/get-started-with-neon/production-checklist) recommends that customers with production databases disable [scale-to-zero](https://neon.com/blog/using-neons-auto-suspend-with-long-running-applications), so these customers were unaffected.
+Our [Production Readiness checklist](https://neon.com/docs/get-started/production-checklist) recommends that customers with production databases disable [scale-to-zero](https://neon.com/blog/using-neons-auto-suspend-with-long-running-applications), so these customers were unaffected.
 
 However, many of our customers rely on this mechanism to reduce costs for their development branches. These customers experienced significant outages, for which we apologize. We are taking active steps to prevent this from happening again.
 

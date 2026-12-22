@@ -7,7 +7,7 @@ excerpt: >-
   with no quotas to manage, no overages to worry about, and no need to guess how
   much capacity you’ll need upfront. We’re only enf...
 date: '2025-08-14T13:03:58'
-updatedOn: '2025-12-09T01:16:05'
+updatedOn: '2026-11-02T12:00:00.000Z'
 category: company
 categories:
   - company
@@ -16,29 +16,25 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/new-usage-based-pricing/cover.png
-  alt: null
+  alt: 'Neon Launch plan pricing card: Usage-based, $5/month minimum, with a Get started button and compute hours'
 isFeatured: true
 seo:
   title: 'Neon’s New Pricing, Explained: Usage-Based, No Minimum - Neon'
   description: >-
-    We just rolled out a major pricing update, including two of our most
-    requested changes: more storage for Free users, and a fully usage-based paid
-    plan with no minimum.
+    Neon's August 2025 move to fully usage-based paid plans. Plans and limits have changed since; see neon.com/pricing for current pricing.
   keywords: []
   noindex: false
   ogTitle: 'Neon’s New Pricing, Explained: Usage-Based, No Minimum - Neon'
   ogDescription: >-
-    We just rolled out a major pricing update, including two of our most
-    requested changes: more storage for Free users, and a fully usage-based paid
-    plan with no minimum.
+    Neon's August 2025 move to fully usage-based paid plans. Plans and limits have changed since; see neon.com/pricing for current pricing.
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/new-usage-based-pricing/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/new-usage-based-pricing/new-pricing-1-1024x570-0dc1bd83.png)
+![Launch plan card reading Usage-based, $5/month minimum, with a Get started button on an orange background](https://cdn.neonapi.io/public/images/pages/blog/new-usage-based-pricing/new-pricing-1-1024x570-0dc1bd83.png)
 
-<Admonition type="important" title="Update (December 2025)">
-We are no longer enforcing the $5 minimum in our paid plans - if you consume $3, that's what you'll be charged. [Check our pricing page for the up to date pricing information.](https://neon.com/pricing)
+<Admonition type="important" title="Pricing has changed since this post">
+This post describes the pricing Neon introduced in August 2025. As of December 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month, 1 GB of storage (up to 20 GB across all projects), and 5 GB of egress per month. Egress has no account-wide total: each project gets its own allowance. Launch compute is $0.106 per CU-hour, Scale compute is $0.222 per CU-hour, Launch and Scale include 500 GB of egress per project per month (then $0.09/GB), and paid plans have no monthly minimum. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
 </Admonition>
 
 We’ve just rolled out a major update to [Neon’s pricing](https://neon.com/pricing). **Starting today, our paid plans are fully usage-based.** That means you only pay for what you use, with no quotas to manage, no overages to worry about, no monthly minimum, and no need to guess how much capacity you’ll need upfront.
@@ -187,7 +183,7 @@ Rather than bundling these features into a flat monthly fee, we continue to tie 
 
 We built Neon fully serverless because we believe in the power and convenience of this architecture. Our infrastructure is dynamic by design, and we thought our pricing had to reflect that.
 
-With this update, we’ve moved away from fixed quotas and pre-packaged plans toward something more flexible and developer-friendly. Instead of choosing a bundle of resources up front, you can now grow usage organically, with a lower barrier to entry (usage-based with no minimum vs $19).
+With this update, we’ve moved away from fixed quotas and pre-packaged plans toward something more flexible and developer-friendly. Instead of choosing a bundle of resources up front, you can now grow usage organically, with a lower barrier to entry and no monthly minimum.
 
 This makes Neon more accessible at every stage, from hacking on the Free tier to scaling production workloads, with as little friction as possible.
 
@@ -201,4 +197,4 @@ Our new pricing plans are available immediately, but we won’t disrupt your cur
 
 **For paid plan users:<br />** You will not be migrated automatically. You can keep your current plan and rate for now, or switch to one of the new usage-based plans manually from the Neon console at any time (available immediately).
 
-As always, feel free to join us [on Discord](https://discord.gg/92vNTzKDGp) if you have any questions or want to talk to the team directly.
+As always, feel free to join us [on Discord](https://neon.com/discord) if you have any questions or want to talk to the team directly.

@@ -21,15 +21,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/delayed-start-compute-operations-triggering-event/social.png
-  alt: null
+  alt: 'Code diff: a query for the activity monitor rewritten to filter live computes in a materialized CTE before joining'
 isFeatured: false
 seo:
   title: Delayed Start Compute Operations - Triggering Event - Neon
-  description: >-
-    This post is part of a series discussing the Neon outages on 2025-05-16 and
-    2025-05-19 in the AWS us-east-1 region. In this post, we cover the
-    triggering cause of the outage, a change in a Postgres execution plan that
-    ultimately caused idle Computes to be unable to be suspended.
+  description: 'How a Postgres query plan change saturated CPU in Neon''s control plane and kept idle computes from suspending in us-east-1, and the fixes that followed.'
   keywords: []
   noindex: false
   ogTitle: Delayed Start Compute Operations - Triggering Event - Neon
@@ -45,7 +41,7 @@ seo:
 
 _For further details, read the_ [top-level Post-Mortem](https://neon.com/blog/postmortem-delayed-start-compute-operations)_._
 
-# Summary
+## Summary
 
 The Neon Control Plane service is backed by a Postgres database. A scheduled job in the Control plane, _Activity Monitor,_ is responsible for identifying Computes that are ready to be suspended. A Postgres query executed by this job against the region’s control plane database changed its [execution plan](https://www.postgresql.org/docs/current/using-explain.html).
 
@@ -53,13 +49,13 @@ Different execution plans can cause dramatic performance changes – in this cas
 
 This resulted in IP Allocation failures – the specifics of which are described in the [top-level Postmortem](https://neon.com/blog/postmortem-delayed-start-compute-operations).
 
-# Architecture
+## Architecture
 
 Behind the Neon Console is the Neon Control Plane service. It is a regional Golang service which orchestrates many supporting functions, but primarily it starts and suspends Neon Postgres VMs, which we call “_Computes_”. Neon’s Serverless architecture requires the Control Plane to start _Computes_ when customers execute SQL statements, and suspend them if there are no statements executed for a (configurable) period of time. We call this functionality, [scale-to-zero](https://neon.com/docs/guides/scale-to-zero-guide).
 
 The mechanism that suspends _Computes_ is called the “_Activity Monitor_”, a scheduled job running inside the Neon Control Plane that evaluates running computes, and identifies those which can be suspended.
 
-## Chain of events
+### Chain of events
 
 The _Activity Monitor_ relies on a Postgres SQL query, which contains several joins, including one against the `computes` table. The `computes` table contains rows for every _Compute_ which has been started or made idle.
 
@@ -79,7 +75,7 @@ During the incident, and in other regions afterwards:
 - We refactored _fetchEndpointWithCompute_ to wrap the potentially expensive sub-query in a [materialized CTE](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION). The CTE acts as an optimization fence, causing the planner to evaluate it once, use an appropriate index, and return a small set of relevant rows. This prevents the planner from occasionally choosing a suboptimal index and causing poor performance.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/delayed-start-compute-operations-triggering-event/screenshot-2025-05-30-at-205905-1024x436-275cf2c5.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/delayed-start-compute-operations-triggering-event/screenshot-2025-05-30-at-205905-1024x436-275cf2c5.png" alt="Code diff: a LEFT JOIN on computes replaced by a materialized live_computes CTE to stabilize the Postgres query plan" />
 <figcaption><em>By using a materialized CTE, we are seeing more stable results from the Postgres query planner.</em></figcaption>
 </figure>
 
@@ -89,7 +85,7 @@ During the incident, and in other regions afterwards:
 - In the medium-term, we intend to move all historical data outside of the ‘hot’ control plane OLTP backing database into an OLAP system.
 - We have considered moving the _Activity Monitor_ to read from a Postgres read replica. Unfortunately, this is not a viable option due to its need for reading consistent (not stale) results and making transactional writes.
 
-# Next steps
+## Next steps
 
 One item we’re currently working on is understanding the exact conditions that lead to a change in execution plan. We observed different behaviours by region, depending on the shape of the `computes` table in each backing database.
 

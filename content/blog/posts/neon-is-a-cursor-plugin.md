@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-a-cursor-plugin/cover.jpg
-  alt: null
+  alt: 'Cursor editor window with React code and the Neon and Cursor logos in front, on a purple background'
 isFeatured: false
 seo:
   title: Neon Is a Cursor Plugin - Neon
@@ -71,7 +71,7 @@ Thanks to plugins, Cursor can help you not just with writing code – but also w
 
 The [Neon](https://neon.com/) plugin is one of the Infrastructure options. To [install it](https://cursor.com/marketplace/neon), just click “Add to Cursor”:
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-is-a-cursor-plugin/image-1-1024x359-7e75077f.png)
+![Cursor Marketplace page for the Neon Postgres plugin with the Add to Cursor button and the add-plugin neon-postgres command](https://cdn.neonapi.io/public/images/pages/blog/neon-is-a-cursor-plugin/image-1-1024x359-7e75077f.png)
 
 The plugin bundles two things:
 
@@ -104,7 +104,7 @@ Because Neon branches don’t duplicate storage and [scale to zero,](https://neo
 
 ### 4. Restore instantly if a deploy goes wrong
 
-The same architecture that powers branching enables [instant restores.](https://neon.com/docs/introduction/branch-restore) Neon’s storage layer keeps a full history of WAL records and page versions; and because compute is separated from storage, Neon can spin up a branch at any previous point in time without copying data or waiting for long restore processes. That means you can ask Cursor things like
+The same architecture that powers branching enables [instant restores.](https://neon.com/docs/postgres/backup-restore/branch-restore) Neon’s storage layer keeps a full history of WAL records and page versions; and because compute is separated from storage, Neon can spin up a branch at any previous point in time without copying data or waiting for long restore processes. That means you can ask Cursor things like
 
 - “roll back this branch 5 minutes”
 - “restore this database to yesterday’s state”
@@ -122,4 +122,4 @@ This API maturity is highly relevant to make the Cursor experience truly useful 
 
 [Install the Neon plugin from the Cursor Marketplace](https://cursor.com/en-US/marketplace/neon) and start experimenting with real database workflows from Cursor.
 
-If you’re new to Neon, you can [create a free account](https://console.neon.tech/signup) in a minute – and if you have any questions, [you’ll find us in the Neon Discord](https://discord.gg/92vNTzKDGp).
+If you’re new to Neon, you can [create a free account](https://console.neon.tech/signup) in a minute – and if you have any questions, [you’ll find us in the Neon Discord](https://neon.com/discord).

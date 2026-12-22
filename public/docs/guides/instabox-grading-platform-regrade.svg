@@ -1,0 +1,92 @@
+<svg viewBox="0 50 880 264" width="880" height="264" xmlns="http://www.w3.org/2000/svg" data-name="instabox-grading-platform-regrade" role="img" aria-label="The teacher creates the regrade-fizzbuzz branch from main and runs regrade.ts on it with the new tests. The regrades table on the branch has each score before and after, while main keeps the old scores. After the review, the teacher runs regrade.ts on main to publish.">
+<defs><marker id="instabox-grading-platform-regrade-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="instabox-grading-platform-regrade-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="instabox-grading-platform-regrade"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="instabox-grading-platform-regrade"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="instabox-grading-platform-regrade"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="instabox-grading-platform-regrade"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="instabox-grading-platform-regrade"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="instabox-grading-platform-regrade"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="instabox-grading-platform-regrade"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-regrade"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-regrade"] .code, svg[data-name="instabox-grading-platform-regrade"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-regrade"] .green { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-regrade"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="instabox-grading-platform-regrade"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="instabox-grading-platform-regrade"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-regrade"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="instabox-grading-platform-regrade"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-grading-platform-regrade"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="instabox-grading-platform-regrade"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="instabox-grading-platform-regrade"] .code.ok { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-regrade"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-regrade"] .pill.ok { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-regrade"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="instabox-grading-platform-regrade"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="instabox-grading-platform-regrade"] .mark.ok { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-regrade"] .mark.no { stroke: var(--no); }
+  svg[data-name="instabox-grading-platform-regrade"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="instabox-grading-platform-regrade"] .ln.green { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-regrade"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-grading-platform-regrade"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="instabox-grading-platform-regrade"] .tick { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-regrade"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-regrade"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="instabox-grading-platform-regrade"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="instabox-grading-platform-regrade"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="70" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(40,84.5) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="100.5" class="label" text-anchor="start">main</text>
+  <text x="74" y="120.5" class="code" text-anchor="start">old scores, live</text>
+  <path d="M134,144 L134,206" class="ln green" marker-end="url(#instabox-grading-platform-regrade-g)"/>
+  <text x="144" y="182" class="small code" text-anchor="start">neon branches create</text>
+  <rect x="24" y="210" width="220" height="74" rx="10" class="box accent"/>
+  <g transform="translate(40,224.5) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="240.5" class="label" text-anchor="start">regrade-fizzbuzz</text>
+  <text x="74" y="260.5" class="code" text-anchor="start">regrade.ts, v2 tests</text>
+  <path d="M244,247 L330,247" class="ln green" marker-end="url(#instabox-grading-platform-regrade-g)"/>
+  <rect x="334" y="70" width="522" height="224" rx="10" class="box"/>
+  <text x="354" y="100" class="title" text-anchor="start">regrades on the branch</text>
+  <text x="354" y="134" class="lane" text-anchor="start">Submission</text>
+  <text x="640" y="134" class="lane" text-anchor="end">Before</text>
+  <text x="740" y="134" class="lane" text-anchor="end">After</text>
+  <text x="836" y="134" class="lane" text-anchor="end">Status</text>
+  <path d="M354 146 H836" class="rule"/>
+  <text x="354" y="168" class="small" text-anchor="start">Ada Lovelace, first try</text>
+  <text x="640" y="168" class="small code" text-anchor="end">3/4</text>
+  <text x="740" y="168" class="small code" text-anchor="end">3/5</text>
+  <text x="836" y="168" class="small" text-anchor="end">failed</text>
+  <path d="M354 180 H836" class="rule"/>
+  <text x="354" y="202" class="small" text-anchor="start">Ada Lovelace</text>
+  <text x="640" y="202" class="small code" text-anchor="end">4/4</text>
+  <text x="740" y="202" class="small code" text-anchor="end">5/5</text>
+  <text x="836" y="202" class="small" text-anchor="end">passed</text>
+  <path d="M354 214 H836" class="rule"/>
+  <text x="354" y="236" class="small" text-anchor="start">Alan Turing</text>
+  <text x="640" y="236" class="small code" text-anchor="end">4/4</text>
+  <text x="740" y="236" class="small code" text-anchor="end">5/5</text>
+  <text x="836" y="236" class="small" text-anchor="end">passed</text>
+  <path d="M354 248 H836" class="rule"/>
+  <text x="354" y="270" class="small green" text-anchor="start">Linus Torvalds, hard-coded</text>
+  <text x="640" y="270" class="small code" text-anchor="end">4/4</text>
+  <text x="740" y="270" class="code ok" text-anchor="end">4/5</text>
+  <text x="836" y="270" class="small green" text-anchor="end">failed</text>
+  <path d="M330,100 L248,100" class="ln dash" marker-end="url(#instabox-grading-platform-regrade-a)"/>
+  <text x="289" y="88" class="small" text-anchor="middle">publish</text>
+</svg>

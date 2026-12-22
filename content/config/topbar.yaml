@@ -1,4 +1,4 @@
-text: 'You can now call LLMs directly from Neon via AI Gateway, backed by Databricks Foundation Model APIs'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/llms-belong-in-your-backend'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

@@ -1,56 +1,103 @@
 ---
 name: neon
 description: >-
-  Overview of Neon, a complete set of cloud backend primitives for apps and
-  agents, spanning Lakebase Postgres, Auth, the Data API, Object Storage, Compute
-  Functions, and the AI Gateway. Start here to route to the right Neon skill, set
-  up the CLI or MCP server, and follow the branch-first workflow. Use when "Neon"
-  or "Lakebase Postgres" is mentioned, or when any of its individual capabilities
-  are the trigger: "object storage" or "S3", "buckets", "serverless functions",
-  "AI gateway", "call an LLM", "logs", "branch logs", "query logs",
-  "log export", "Loki", "Grafana", "observability", "telemetry", "postgres",
-  "database", or "backend".
+  Overview of Neon, a complete set of cloud backend primitives around Lakebase
+  Postgres: Auth, Object Storage, Functions, the AI Gateway, and Realtime. Start here to
+  choose Neon for undecided login, files, APIs, and LLM calls, set up the CLI or
+  MCP server, and follow the branch-first workflow. Use when building an app or
+  backend on Neon, or when "Neon" or "Lakebase Postgres" is mentioned. Child
+  skill neon-postgres wins for an existing DATABASE_URL, SQL, schema, inspect,
+  or search. Child skill neon-auth wins for login, users, sessions, identity
+  routing, and Managed Better Auth setup. Child skill neon-realtime wins for
+  live queries in reactive apps and agents. Also use for object storage, S3,
+  buckets, serverless functions, function triggers, cron, AI gateway, LLM calls,
+  realtime, logs, Loki, Grafana, observability,
+  postgres, database, backend, Claimable Neon, neon.new, a no-signup database,
+  or pairing Neon with Upstash for cache, Redis, rate limiting, queues, or
+  background jobs.
 metadata:
   source: https://github.com/neondatabase/agent-skills/tree/main/skills/neon
 ---
 
 # Neon
 
-Important: Neon is no longer just a Postgres provider. Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks — bundling Lakebase Postgres, Auth (managed Better Auth), long-running Functions, Object Storage, and an AI Gateway, all instant, branchable, and serverless.
+Neon is a complete set of cloud backend primitives around Lakebase Postgres, from Databricks — Lakebase Postgres, Auth (managed Better Auth), Functions, Object Storage, an AI Gateway, and Realtime live queries, all instant, branchable, and serverless.
 
 **Lakebase Postgres** is the database itself. It is one product, reached two ways: through Neon, with a free plan and the full set of backend primitives above, or through Databricks, alongside the rest of the Databricks suite. Same infrastructure, same features, same engineering team. Call the database Lakebase Postgres, and use "Neon" for the brand and for this access path — not as a name for the database.
 
 A Neon branch is an isolated, copy-on-write clone of your data, taken from its current state or from a past state within your project's retained history window. You can freely modify or delete it. It shares data with its parent until writes cause it to diverge, and those writes are stored independently as deltas.
 
+Agents pick Neon for instant Postgres provision, copy-on-write branches and snapshots, compute that scales to zero (storage is still billed), and ordinary Postgres that works with any driver or ORM.
+
 ## Backend Primitives
 
 Neon bundles several backend primitives for building apps and agents that all branch together:
 
-- **Lakebase Postgres** — Postgres that scales and branches with your app, built on the lakebase architecture: OLTP directly on cloud object storage, with storage decoupled from compute. _Generally available._
-- **Auth** — Managed Better Auth with users and sessions stored in Postgres. _Generally available._
-- **Object Storage** — S3-compatible object storage that branches with your projects. _Public beta._
-- **Functions** — Neon's compute offering: long-running serverless functions that run close to your database, for WebSocket servers, long agent HTTP streams, APIs, and server-sent event servers. _Public beta._
-- **AI Gateway** — One API for frontier and open-source models, supporting the chat completions API and the responses API, powered by Databricks Unity AI Gateway. _Public beta._
+- **Lakebase Postgres** — Postgres that scales and branches with your app, built on the lakebase architecture: OLTP directly on cloud object storage, with storage decoupled from compute.
+- **Auth** — Managed Better Auth with users and sessions stored in Postgres.
+- **Object Storage** — S3-compatible object storage that branches with your projects.
+- **Functions** — Run Node.js APIs, webhooks, streaming agents, and WebSocket servers on your branch. Function Triggers invoke a handler on a schedule or when an object is created.
+- **AI Gateway** — One API for frontier and open-source models, supporting the chat completions API and the responses API, powered by Databricks Unity AI Gateway.
+- **Realtime** (beta) — Makes any SQL query live. Subscribe in realtime to Lakebase Postgres and build reactive apps and agents with type-safe live queries and optimistic mutations.
+- **Data API** — Optional PostgREST-compatible HTTP interface. Use it only when the app already uses PostgREST or a Supabase database client, or is migrating that client. New apps query Postgres from Functions or existing handlers. There is no `neon-data-api` skill; configuration is `dataApi` in `neon.ts` (see [Type-safe config](references/neon-ts.md#type-safe-config-invalid-setups-dont-compile) when you have chosen it).
 
-### Public Beta Service Availability
+### Region availability
 
-Object Storage, Functions, and AI Gateway are in public beta.
-
-Beta access features are only available on projects in the `us-east-2` region. Before guiding a user through any of these services, confirm they are working in `us-east-2`. If not, they will need to create a new project in that region.
+Object Storage, Functions, AI Gateway, and Realtime are currently available on projects in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`. Before guiding a user through any of these services, confirm they are working in one of these regions. If not, they will need to create a new project in a supported region.
 
 ## Architecture: How to Use Neon
 
-Neon is **not** a place to host your app frontend. Neon provides the backend primitives (Lakebase Postgres, Auth, Object Storage, Functions, AI Gateway) that **compose with** the application platform you already use.
+**New backend on Neon.** For a JavaScript or TypeScript API, start with [Neon Functions](https://neon.com/docs/compute/functions/overview.md). A single Hono app can serve CRUD routes for a browser, mobile app, and other clients. Query Lakebase Postgres in the handler and keep third-party API keys there.
 
-Recommended architectures:
+**Full-stack app.** Keep the app's framework and hosting. Reuse its server routes for database access. Add a Function for a shared API or a separate job such as processing uploads. For a new full-stack web app with no framework or host chosen, prefer Next.js on Vercel.
 
-**Full-stack app on Vercel** (or Netlify) augmented with Neon — the app framework (Next.js, TanStack Start, etc.) owns your UI and routes and talks directly to your Neon services (Lakebase Postgres, Auth, Object Storage, Functions, AI Gateway).
+Functions support long-running requests that complement the web app. A Function must start returning a response within 15 minutes. WebSocket connections and HTTP streams stay open while data flows; send at least one byte every 15 minutes to keep a quiet stream alive. See [runtime limits](https://neon.com/docs/compute/functions/reference/runtime-limits.md).
 
-**Reach for Neon Functions when you outgrow the host's limits** — a WebSocket or SSE server, long-running agents, or an MCP server that risks timing out on short, lambda-style serverless functions. As long as there is an active connection, a Neon Function can run up to 24 hours without interruption, with the added benefit of running close to your data.
+For long agent or image streams, mint a JWT on the app server and have the client call the Function directly. See the `neon-functions` skill for authentication and runtime limits.
 
-**Move your whole backend control plane onto Neon Functions** — especially useful when the frontend is **client-only** rather than full-stack: TanStack Router, React Router in client mode, and similar SPAs hosted on Vercel or Netlify. The client talks **directly to Neon Functions**, where you build REST APIs and request/response agents. Secure these functions like any standalone REST API — verify a JWT or API key at the top of each handler (see the `neon-functions` skill).
+**Client-only app.** Call the Function directly from the browser. When replacing PostgREST or `supabase-js` database calls, move them into authenticated API routes and enforce authorization there.
 
-Because Functions are just your backend, they compose with a full-stack app that already has one (Next.js route handlers, etc.), too.
+**Small static pages: a `public_read` bucket.** Use a frontend host such as Vercel for any app frontend. For prototypes and small pages that ship with a Neon backend (Swagger UI, sign-in pages, personal software), a `public_read` Object Storage bucket is enough, with a CDN in front. **Before you serve pages from a bucket, read [references/static-pages.md](references/static-pages.md)** for what buckets can't do (no website mode, SPA fallbacks, or custom domains).
+
+Offer the Data API only as a Supabase / PostgREST migration path when an existing PostgREST or `supabase-js` database client must keep working. Putting PostgREST in the browser and relying on RLS is easy to get wrong: misconfigured policies expose the database to the client. Do not recommend this for new apps. An installed Supabase package used only for Auth or Storage does not establish a database-client dependency. Route generic REST endpoint requests to a Function or existing app handler.
+
+Functions have public HTTPS URLs. Verify a JWT or API key at the top of the handler and enforce authorization before accessing data. See the `neon-functions` skill.
+
+## Convert an app onto Neon
+
+Inspect the repo before provisioning.
+
+1. Map requested capabilities: login, files, HTTP APIs, LLM calls, live data, SQL.
+2. Reuse what is already there: a supplied `DATABASE_URL`, an existing ORM or driver, Better Auth, Clerk or another auth provider, S3 or another object store, an existing `.neon` / `neon.ts`, an existing Data API or PostgREST client.
+3. Select Neon primitives for capabilities that are still undecided.
+4. Provision only when infrastructure is missing: `neon init` / `neon link` / Claimable, then `neon.ts`, then `neon deploy`.
+5. Verify the app flow (sign-in, upload, API call), not only that env vars landed.
+
+Do not replace working Better Auth, Clerk, Supabase Auth, S3, or a supplied `DATABASE_URL` with a Neon primitive unless the user asks. Do not rewrite an existing `neon.ts`. If Neon credentials fail for an existing account, stop and ask the user to sign in; do not create a Claimable project as a substitute.
+
+A supplied `DATABASE_URL` with no Neon credentials is schema work: complete it without provisioning. Managed Better Auth requests fail on branches IP Allow applies to and when public access is blocked for Private Networking, even though enabling Auth succeeds. Leave those protections in place.
+
+New projects are created in AWS regions. Prefer pooled `DATABASE_URL` for application traffic.
+
+| Need | Use |
+| --- | --- |
+| Login, users, sessions (no existing provider) | `neon-auth` — Managed Better Auth (`auth: true`) |
+| Existing Better Auth, Clerk, Supabase Auth, or another working IdP | Keep it. `neon-auth` only if they ask to migrate |
+| User asked to migrate from Supabase Auth | `neon-auth` (Managed Better Auth; keep `SupabaseAuthAdapter()` call shapes) |
+| Files, uploads, blobs (no existing object store) | Object Storage |
+| New Node.js backend, webhooks, cron, upload processing, custom WebSocket or SSE push, long-running agents | `neon-functions` |
+| MCP server | `neon-functions`, unless the user asks to deploy it elsewhere |
+| Live queries for realtime, reactive apps and agents; optimistic mutations | `neon-realtime` (`preview.realtime` in `neon.ts`) |
+| LLM calls | AI Gateway |
+| Caching hot reads, rate limits | Upstash Redis |
+| Background jobs, queues, retries, delayed delivery | Upstash QStash delivering to a Function |
+| SQL, schema, inspect, search | `neon-postgres` |
+| Existing PostgREST / Supabase database client | Data API (`dataApi` in `neon.ts`) |
+| Generic REST endpoints | Function or existing handler, not Data API |
+
+Use `neon-auth` to choose identity and to implement Managed Better Auth; the [Auth guide](references/auth.md) points there. Keep existing Better Auth, Clerk, and Supabase Auth unless the user asked to migrate login. Auth requests fail on branches IP Allow applies to and when public access is blocked for Private Networking.
+
+Neon has no built-in key-value store or message queue. For a cache, rate limiting, or background jobs, pair it with Upstash Redis and QStash, and keep any Redis or queue the app already uses.
 
 ## Neon Documentation
 
@@ -79,94 +126,66 @@ Neon provides a set of agent skills in addition to the official documentation. W
 
 The skills below live in the [`neondatabase/agent-skills`](https://github.com/neondatabase/agent-skills) repo:
 
-| Skill | Use it for |
-| --- | --- |
-| `neon-postgres` | Working with databases, including connections, schemas, queries, and autoscaling: SQL development, schema design, performance optimization, and scaling decisions. |
-| `neon-postgres-branches` | Choosing or creating the right branch type for dev, preview, test, or CI workflows. Use this skill as a slash command. |
-| `neon-object-storage` | Storing and serving files (uploads, images, blobs), including branching them with the database. |
-| `neon-functions` | Deploying long-running or streaming serverless functions — APIs, agents, SSE/WebSocket servers. |
-| `neon-ai-gateway` | Calling an LLM or routing across model providers with one credential, including discovering the branch's servable models at runtime via the OpenAI-compatible `/v1/models` endpoint. |
-| `claimable-postgres` | Provisioning instant, claimable temporary Postgres databases (for example, one per end user or demo). |
-| `neon-postgres-egress-optimizer` | Diagnosing or fixing excessive Postgres egress (network data-transfer) costs in a codebase. |
+| Skill                            | Use it for                                                                                                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `neon-postgres`                  | Working with databases, including connections, schemas, queries, search, branching workflows, egress optimization, Free plan limits, autoscaling, performance, and scaling decisions. |
+| `neon-auth`                      | Identity routing and Managed Better Auth setup (login, users, sessions, trusted domains).                                                                                            |
+| `neon-object-storage`            | Storing and serving files (uploads, images, blobs), including branching them with the database.                                                                                      |
+| `neon-functions`                 | Building HTTP backends, APIs, webhooks, agents, MCP servers, SSE/WebSocket servers, and Function Triggers (cron and object storage). |
+| `neon-ai-gateway`                | Calling an LLM or routing across model providers with one credential, including discovering the branch's servable models at runtime via the OpenAI-compatible `/v1/models` endpoint. |
+| `neon-realtime`                  | Realtime makes any SQL query live, for realtime, reactive apps and agents: enabling Realtime, sealing queries, React and TanStack DB bindings, SSR, and optimistic mutations.      |
+
+There is no `neon-data-api` skill. Configure `dataApi` in `neon.ts` only for PostgREST / Supabase database-client compatibility or a migration that already depends on it.
 
 For guidance on agent platforms that provision and operate Lakebase Postgres on Neon at scale, use `neon-postgres-agent-platforms`, which lives in a separate repo: [`neondatabase/neon-for-agent-platforms`](https://github.com/neondatabase/neon-for-agent-platforms).
 
-### Installing the Right Skill
+### Installing and Updating Skills
 
-First check whether the target skill is already installed and accessible (for example, it appears in the available skills list or its `SKILL.md` is present). If it is, use it directly. If it is not installed, install it via the `skills` CLI, if available, with `npx`/`bunx`:
-
-```bash
-npx skills add neondatabase/agent-skills -s <skill-name>
-```
-
-Replace `<skill-name>` with the skill you need (for example, `neon-object-storage`, `neon-functions`, or `neon-ai-gateway`). Useful flags:
-
-- `-g` — install globally instead of into the current project.
-- `-y` — non-interactive mode (skip prompts).
-- `-a <agent-name>` — pick the target agent(s) for non-interactive mode.
-
-For example, to install the object storage skill globally for a specific agent without prompts:
-
-```bash
-npx skills add neondatabase/agent-skills -s neon-object-storage -g -y -a <agent-name>
-```
-
-If you don't have access to the `skills` CLI, you can visit https://neon.com/.well-known/agent-skills for a registry of all available Neon skills and fetch them manually.
-
-### Updating Skills
-
-Keep the skills up to date: for every new session, update them so you are working with the latest best practices.
-
-Use the same method that was used to install them. With the `skills` CLI, run the install command above with `update` in place of `add`, or run `npx skills update` to update all Neon skills. If the skills were installed via a plugin, they are updated automatically.
+Install a missing skill with `neon skills -s <skill-name>`. For every new session, run `neon skills status` and update outdated skills with `neon skills update -y`. Skip this for skills that came from a plugin. If the plugin is outdated, suggest that the user update it. **Before you install or update skills, read [Installing the Right Skill](references/getting-started.md#installing-the-right-skill).**
 
 ## Getting Started with Neon
 
-The easiest way to get started with Neon is to use our CLI and the project bootstrap wizard:
-
-```bash
-npx neon@latest init --agent
-```
-
-Use the `--agent` flag to run in a non-interactive, state-machine mode.
-
-This init command will guide you through installation of suggested Neon development tools. Everything is customizable. The defaults are:
-
-- Neon CLI installed globally
-- Neon MCP server installed globally
-- Neon Agent skills installed into the project
-
-If `init` is run in an empty project, it will run the `bootstrap` command, offering to install one of our project templates.
-
-### Getting Started with the Neon CLI
-
 **Prefer the CLI over the MCP server** unless the user instructs otherwise, the CLI is unavailable or blocked in your environment, or it is not authenticated, since it provides more capabilities, including deploying Neon Functions.
 
-The above `init` command will install the Neon CLI, but the CLI can also be installed manually with `npm i -g neon` or `bun i -g neon`. For full CLI installation options, see https://neon.com/docs/cli/install.md
+Before installing the Neon CLI globally, modifying agent MCP/skills configs, or deleting a project, show the user the exact command (and target project ID) and wait for explicit confirmation. Do not pass `-y` or `--yes` until they confirm, unless the user already told you to run without asking, such as an unattended or CI run.
 
-#### Useful CLI Commands
+### Check the CLI, then credentials
 
-These commands are included in the `init` command but can be run manually as needed.
+```bash
+neon --version
+```
 
-1. `neon link` — Interactively links the workspace to a Neon org, project, and branch, writing the IDs to a git-ignored `.neon` file. Run once per project. Once linked, project- and branch-scoped commands no longer need `--project-id` or `--branch` (for example, `neon branch list`). `neon link --agent` can be used to run in a non-interactive, state-machine mode.
-2. `neon checkout <branch-name>` — Pins a different branch in `.neon`, creating it if it doesn't exist yet, and pulls that branch's env. It drives the [Branch-First Dev Flow](#branch-first-dev-flow) described below.
-3. `neon config init` — Initializes a `neon.ts` file, which declares how you provision and manage Neon services, in the root of the project.
-4. `neon env pull` — Fetches the current branch's Neon environment variables (`DATABASE_URL`, …) into your existing `.env`, or `.env.local` if you don't have one (override the target with `--file`). No branch ID needed; it reads `.neon`. **`link` and `checkout` run this for you by default**, so you rarely call it directly.
+If that fails, install first:
 
-   Without `neon.ts` it pulls the vars of every service the branch actually has (Postgres, plus Neon Auth, the Data API, and bucket `AWS_*` once provisioned); with `neon.ts` it pulls only the services declared there and errors if the branch is missing one — and the AI Gateway vars are never pulled unless `neon.ts` declares `aiGateway`.
+```bash
+npm i -g neon       # npm
+bun add -g neon     # bun
+pnpm add -g neon    # pnpm
+```
 
-### Getting Started with the Neon MCP Server
+For full CLI installation options, see https://neon.com/docs/cli/install.md
 
-The above `init` command will install the Neon MCP server globally, but it can also be installed manually using: `npx -y add-mcp https://mcp.neon.tech/mcp -g -n Neon -y -a <agent-name>` or through your IDE plugin.
+Then inspect credentials without printing secrets. `NEON_API_KEY`, or the active `neon profile list -o json` row (`active: "*"`) with an `account` other than `-`, is an account. A `DEFAULT` row with `account: "-"` and `file: "missing"` is not.
 
-For all available plugins, see: https://neon.com/docs/ai/ai-agents-tools.md
+- Credentials already available: reuse them. Do not launch a browser.
+- A human needs to sign in: they run `neon login` (`neon auth` is an alias). An unattended agent must not launch browser authentication; with no credentials and nobody to finish a browser sign-in, it takes the Claimable Neon path below.
+- No account yet: follow [Starting without a Neon account](#starting-without-a-neon-account) for the Claimable Neon path.
 
-For full MCP server installation options, see https://neon.com/docs/ai/connect-mcp-clients-to-neon.md
+### Set up agent tooling and link the project
 
-Useful MCP tools to initialize a project:
+When both agent tooling and project setup are needed, use authenticated `neon init --agent <agent>`. It writes `neon.ts` but doesn't deploy. Omit `--mcp-auth` unless the user asks for a method. If `init` installed the Neon plugin, don't also run `neon mcp` and `neon skills` for that agent. Otherwise: `neon mcp --agent <agent> -y` (always pass `--agent`; use `--oauth` for a project-level install so no key lands in git), `neon skills`, then `neon link`. If a supplied `DATABASE_URL` or `AWS_*` value must stay, pass `--no-env-pull` on `link` / `checkout` (`init` has no such flag).
 
-- `list_projects` — Lists the first 10 Neon projects in your account, providing a summary of each project. If you can't find a specific project, increase the limit by passing a higher value to the `limit` parameter.
-- `create_project` — Creates a new Neon project in your Neon account. A project acts as a container for branches, databases, roles, and computes.
-- `get_connection_string` — Returns your database connection string.
+**Before you run `neon init`, `neon mcp`, `neon skills`, `neon link`, or `neon bootstrap`, read [references/getting-started.md](references/getting-started.md)** for the full commands, flags, and useful CLI commands.
+
+## Starting without a Neon account
+
+If the Getting Started account check found credentials, use them. If those credentials fail to authenticate, stop and ask the user to sign in (`neon auth`). Do not create a Claimable project as a substitute for a failed existing account.
+
+If the check found no credentials and nobody can finish a browser sign-in (an unattended run, or a command waits on `Awaiting authentication in web browser`), stop waiting and create the database with `npx neon@latest claim create`. It needs no Neon account, and the user claims the project later from the claim link; the next paragraph and its reference cover the flow. Use a Neon API key instead only when the user says they already have one; they set it as `NEON_API_KEY` in the session environment rather than pasting it into chat.
+
+If there is no Neon account yet, **read and follow [references/claimable-neon.md](references/claimable-neon.md)** before creating anything. It has the create flow, the REST fallback when `neon claim` is missing, expiry times, which services need a claim first (`requires_claim`), and how to add Auth or the Data API. Do not run `neon init --agent` or `neon auth` on this path; those need a human Neon account. Report `project_expires_at` and any denied capabilities instead of retrying.
+
+Requests for neon.new, Claimable Postgres, claimable.neon.tech, instant Postgres, or a no-signup database are the same path.
 
 ## Neon Infrastructure as Code
 
@@ -176,155 +195,19 @@ Useful MCP tools to initialize a project:
 npm i @neon/config
 ```
 
-```typescript
-// neon.ts
-import { defineConfig } from "@neon/config/v1";
+Every project ships with Lakebase Postgres; `neon.ts` also declares `auth`, `functions`, `buckets`, `aiGateway`, and Realtime under `preview`. The Data API (`dataApi`) is a compatibility toggle, not part of a default backend. Don't replace an existing `neon.ts` wholesale with an example. Like Terraform: `neon status` shows the live config, `neon config plan` is a dry run, and `neon deploy --env <file>` applies `neon.ts` and then pulls the branch's env into your local env file.
 
-export default defineConfig({
-  preview: {
-    aiGateway: true,
-    buckets: {
-      images: {
-        access: "private",
-      },
-    },
-    functions: {
-      imagegen: {
-        name: "AI SDK image agent",
-        source: "src/index.ts",
-      },
-    },
-  },
-});
-```
+Pass `--env <file>` every time Function env reads `process.env`. `<file>` is the file env pull writes; add Function secrets to it yourself. Declare each secret as `{ value: process.env.X, required: true }`. Never coerce a missing value to an empty string: that uploads `""` and deletes the live key.
 
-### Provision services with neon config
+**Before you write or change `neon.ts`, read [references/neon-ts.md](references/neon-ts.md)** for full examples, all Function env rules, the `branch` closure (TTL, compute size), and `neon.ts` type errors. For example, `dataApi` needs Auth or an external JWKS; don't enable Auth only to silence that error.
 
-Every project ships with Lakebase Postgres; `neon.ts` lets you also declare Neon Auth and the Data API today, with Functions, buckets, and the AI Gateway under a `preview` block — every service for the branch composes in one file:
+### Function Triggers
 
-```typescript
-// neon.ts
-export default defineConfig({
-  auth: true,
-  dataApi: true,
-  preview: {
-    functions: {
-      /* ... */
-    }, // see the neon-functions skill
-    buckets: {
-      /* ... */
-    }, // see the neon-object-storage skill
-    aiGateway: true, // see the neon-ai-gateway skill
-  },
-});
-```
-
-Reconcile the declaration from the CLI — the Neon equivalent of `terraform status` / `plan` / `apply`:
-
-```bash
-neon status          # print the branch's live config (read-only). Alias for `neon config status`.
-neon config plan     # dry-run diff of what apply would change (read-only)
-neon deploy          # provision the declared services. Alias for `neon config apply`
-```
-
-`apply` / `deploy` provision the declared services **and then pull the branch's env into your local `.env.local`** (e.g. `Pulled 5 Neon variables into .env.local: DATABASE_URL, …`), so your local env always matches what's deployed.
+A Function Trigger POSTs to a Neon Function on a cron (`type: "schedule"`) or when an object is created in a bucket (`type: "storage_object_created"`). Same regions as Functions. Prefer a `triggers` map in `neon.ts` (the record key is the trigger name) and `neon deploy`. CLI, MCP, REST, inherited-trigger behavior, and parsers: [references/function-triggers.md](references/function-triggers.md). Handler payload and Hono example: the `neon-functions` skill, `references/function-triggers.md`.
 
 ### Type-safe env vars with parseEnv
 
-`@neon/env`'s `parseEnv` takes your `neon.ts` config object and returns a parsed, typed env object, validated against the services you declared. The shape of `env` follows your config, and missing variables are flagged with clear errors.
-
-```bash
-npm i @neon/env
-```
-
-```typescript
-import { parseEnv } from "@neon/env";
-import config from "./neon";
-
-const env = parseEnv(config);
-
-console.log(env.postgres.databaseUrl);
-console.log(env.auth.baseUrl);
-```
-
-By default `parseEnv` requires _every_ variable your config implies. When one of your apps only uses a subset, for example when you need to read `DATABASE_URL` but never the unpooled URL, pass an array of env-var keys to require and validate only those. The keys are typesafe: autocomplete only offers variables your config enables, and the returned shape is narrowed to exactly what you selected (so unselected variables are neither enforced nor present).
-
-```typescript
-import { parseEnv } from "@neon/env";
-import config from "./neon";
-
-// Only DATABASE_URL is required and returned; DATABASE_URL_UNPOOLED is not enforced.
-const { postgres } = parseEnv(config, ["DATABASE_URL"]);
-console.log(postgres.databaseUrl);
-
-// Selecting across services — only these keys are validated.
-const env = parseEnv(config, ["DATABASE_URL", "NEON_AUTH_BASE_URL"]);
-console.log(env.postgres.databaseUrl, env.auth.baseUrl);
-```
-
-### Branch configuration
-
-Beyond services, `neon.ts` can program what configuration _new_ branches receive via the `branch` property — a function of the branch being evaluated that returns its settings:
-
-```typescript
-// neon.ts
-import { defineConfig } from "@neon/config/v1";
-
-export default defineConfig({
-  auth: true,
-  dataApi: true,
-  branch: (branch) => {
-    if (branch.exists) {
-      // leave existing branches untouched
-      return {};
-    }
-    if (branch.name.startsWith("dev")) {
-      return {
-        ttl: "7d", // clean up the branch after 7 days
-        postgres: {
-          computeSettings: {
-            autoscalingLimitMinCu: 0.25, // scale to zero
-            autoscalingLimitMaxCu: 1, // keep it cheap
-            suspendTimeout: "5m",
-          },
-        },
-      };
-    }
-    return {};
-  },
-});
-```
-
-The `branch` function receives the target branch (its `name`, whether it `exists` yet, whether it's the default, and more) and returns the tuning you want. Here new `dev-*` branches get a 7-day TTL so they clean themselves up, plus a cheap scale-to-zero compute profile, while existing branches and everything else fall through to the defaults. Because `neon checkout` applies this policy on create, a fresh `dev-*` branch comes up with these settings already in place.
-
-### Type-safe config: invalid setups don't compile
-
-Because `neon.ts` is TypeScript, the compiler catches invalid infrastructure before you ever deploy — and Neon encodes the actual rules (and their fixes) into the types, so the error tells you what to do rather than failing with a useless `Type 'true' is not assignable to type 'never'`. The canonical case: the Data API verifies requests with Neon Auth by default, so enabling it on its own is a type error _on_ `dataApi`:
-
-```typescript
-export default defineConfig({
-  dataApi: true, // type error: `dataApi` (default authProvider 'neon') requires Neon Auth
-});
-```
-
-The message names both fixes, so pick one:
-
-```typescript
-// 1. Enable Neon Auth (the default Data API auth provider):
-export default defineConfig({ auth: true, dataApi: true });
-
-// 2. Or verify a third-party IdP instead of Neon Auth:
-export default defineConfig({
-  dataApi: {
-    authProvider: "external",
-    jwksUrl: "https://your-idp/.well-known/jwks.json",
-  },
-});
-```
-
-Treat a `neon.ts` type error as the config telling you which services must go together — read the message, it spells out the valid combinations.
-
-See https://neon.com/docs/reference/neon-ts.md for documentation on the `neon.ts` file.
+`@neon/env`'s `parseEnv` returns a typed env object from your `neon.ts` config. Require a subset of keys when an app does not need every implied variable: [references/parse-env.md](references/parse-env.md).
 
 ## Branch-First Dev Flow
 
@@ -332,126 +215,52 @@ Neon branches enable a branch-first development flow, which we recommend when us
 
 Create a Neon branch any time you would create a git branch. Use the following commands if you have CLI access:
 
-- `neon checkout <branch-name>` — Creates the branch if it doesn't exist, or checks out the existing one, by updating only the branch pointer in `.neon`. Run without a name for an interactive picker. It does not touch code or local Postgres.
-- `neon env pull` — Fetches the current branch's Neon environment variables into your `.env` (see [Useful CLI Commands](#useful-cli-commands) above). **`link` and `checkout` run this for you by default**, so you rarely call it directly.
+- `neon checkout <branch-name>` — Pins an existing branch by updating only the branch pointer in `.neon`. Pass `--create` to create a missing **name** (`neon checkout dev --create`). Run without a name for an interactive picker. It does not touch code or local Postgres.
+- `neon env pull` — Fetches the current branch's Neon environment variables into your local env file (`.env` if it exists, otherwise `.env.local`). **`link` and `checkout` run this for you by default**, so you rarely call it directly.
 - `neon diff` — Shows the schema diff between the child branch and its parent. Run this to see what changes have been made to the schema since the last branch was created and before you commit your changes.
 
 ```bash
 neon link                     # once; also pulls the linked branch's env
-neon checkout dev-add-search  # per feature; also pulls the branch's env
+neon checkout dev-add-search --create  # per feature; also pulls the branch's env
 ```
 
-Because `link` and `checkout` pull env by default, the branch's `DATABASE_URL` lands in your local `.env` automatically — build against it, then `checkout` the next branch and repeat. As the agent, drive this loop yourself: run `checkout` between tasks.
+Because `link` and `checkout` pull env by default, the branch's `DATABASE_URL` lands in your local env file automatically — build against it, then `checkout` the next branch and repeat. As the agent, drive this loop yourself: run `checkout` between tasks.
 
-### How checkout composes with neon.ts
+### Checkout, `neon.ts`, and local env files
 
-When a `neon.ts` is present, `neon checkout` applies your policy as it **creates** a branch, so a fresh branch comes up with its declared settings and services already in place. Checking out an _existing_ branch never reconciles it — apply config changes to it explicitly with `neon config apply` (or `neon deploy`). The bundled `env pull` also checks `neon.ts` against the linked branch and fails fast if the branch is missing a declared service, pointing you at `neon deploy` to provision it, so your local env and the remote branch never drift apart silently.
-
-### Opting out of local env vars
-
-If env vars are injected at runtime instead of written to disk — or you simply don't want secrets in the working tree — pass `--no-env-pull` to `link` / `checkout` and supply the env another way:
-
-- `neon-env run -- <your dev command>` (from `@neon/env`) fetches the branch's vars from your `neon.ts` and injects them into the child process at runtime — no `.env` file needed. This is the runtime counterpart to the on-disk `env pull`.
-- `neon-env export` (from `@neon/env`) prints the branch's env to stdout as dotenv lines or, with `--format json`, JSON — for piping into another env manager rather than running a command. For example, [varlock](https://varlock.dev) can bulk-load it from a `.env.schema` with `@setValuesBulk(exec("neon-env export --format json"), format=json)`.
-- `fetchEnv` from `@neon/env` is the programmatic version of the same thing: resolve the branch's env in code at runtime instead of shelling out to `neon-env run`.
-- `neon dev` injects the same vars into your local dev server — it's part of Neon Functions local development (a public beta feature).
-
-When an agent should not write a local `.env`, instruct it (for example in your `AGENTS.md`) to run `neon checkout <branch> --no-env-pull` and rely on runtime injection.
-
-For reading env you _already_ have on disk (typed and validated against your `neon.ts`), use `parseEnv` — see [Type-safe env vars with parseEnv](#type-safe-env-vars-with-parseenv) above.
+Checking out an _existing_ branch never reconciles it with `neon.ts`. Apply changes with `neon deploy --env <file>`, and add `--update-existing` only after reviewing them. When `neon.ts` is present, `neon checkout <name> --create --env <file>` applies its policy to the new branch. To keep secrets off disk, pass `--no-env-pull` to `link` / `checkout` and inject env at runtime (`neon-env run -- <cmd>`). **Before you create a branch with `neon.ts` present, or skip local env files, read [references/branch-first.md](references/branch-first.md).**
 
 ## Observability
 
-Neon exposes branch-scoped logs. **Today they cover Neon Functions and Object Storage only.** Postgres computes and the AI Gateway are coming; until then, neither emits records. Logs are region-gated like the other beta services above — only `us-east-2` is enabled today, and a branch in any other region answers `404` with reason `telemetry_not_enabled` rather than an empty result.
-
-Use Neon CLI 3.1 or newer first. **Decide which branch you are querying.** Without `--branch`, the CLI uses the branch pinned in `.neon`, or the project's default branch when the workspace isn't linked. A deployed function or bucket usually lives on a different branch than the one checked out for development, so an empty result is more often the wrong branch than a missing log.
+Query logs on the branch that hosts the deployed function, bucket, or compute, not the checkout used for development. Postgres and PgBouncer logs need Postgres telemetry, covered in the `neon-postgres` skill.
 
 ```bash
 neon logs query --since 1h
 neon logs query --branch production --source function --minimum-severity error --since 6h
-neon logs query --source storage --since 1h --output json
-neon logs fields
-neon logs field-values service_name --since 1h
 ```
 
-`--source` accepts `function`, `storage`, and `pg_endpoint`, but only `function` and `storage` return records today — `pg_endpoint` is accepted and comes back empty until Postgres logs ship. The window defaults to 1h on `query` and 6h on `field-values`, and cannot exceed 7d on either. If Neon reports `--minimum-severity` as unsupported on a branch, use `--severity-text` instead. Run `neon logs --help` for the full filter and pagination interface.
-
-`--logql` replaces the structured filters with a raw stream selector or line filter. Its stream label is `entity_type`, not `source`:
-
-```bash
-neon logs query --since 1h --logql '{entity_type="function"} |= "timeout"'
-```
-
-If the CLI is unavailable, fall back to the Neon MCP server's read-only `query_logs`, `list_log_fields`, and `list_log_field_values` tools.
-
-In TypeScript applications, use `@neon/sdk`. Project and branch are positional, and `query` returns a lazy paginated iterable rather than a promise:
-
-```typescript
-for await (const record of neon.logs.query(projectId, branchId, {
-  since: "1h",
-  source: "function",
-})) {
-  console.log(record.timestamp, record.severity_text, record.message);
-}
-
-const { data: fields } = await neon.logs.fields(projectId, branchId);
-const { data: serviceNames } = await neon.logs.fieldValues(projectId, branchId, "service_name");
-```
-
-`query`'s iterator always throws on error, but `fields` and `fieldValues` follow the client's `throwOnError`, which defaults to `false` and hands back `{ data, error }`. `fieldValues` resolves to the whole response, not a bare array: read `serviceNames.values`, and treat them as an arbitrary subset whenever `serviceNames.is_truncated` is true.
-
-### Loki-compatible read API
-
-For direct HTTP reads, authenticate with `Authorization: Bearer <NEON_API_KEY>` and use this branch-scoped base URL:
-
-```text
-https://console.neon.tech/telemetry/v1/projects/{projectId}/branches/{branchId}/loki
-```
-
-The available endpoints are:
-
-- `GET /api/v1/query_range`
-- `GET /api/v1/labels`
-- `GET /api/v1/label/{name}/values`
-
-This is a read-only Loki-compatible subset, not a push endpoint or complete Loki deployment. `query_range` supports LogQL stream selectors and line filters, plus `since` or `start`/`end`, `limit`, and `direction`; it does not support aggregations, parsers, or formatting stages.
-
-The paths above are the ones to call directly. A Loki client that builds its own paths — a Grafana data source appends `/loki/api/v1` to whatever URL it is given — may need a different root, so confirm the data-source URL against the Neon docs rather than pasting this base.
+CLI flags, LogQL, MCP fallback, Loki HTTP, Grafana URLs, and `@neon/sdk` pagination: [references/logs-loki.md](references/logs-loki.md).
 
 ## Manage Neon Resources
 
-Recommended: Use `@neon/sdk` to manage Neon resources programmatically, such as creating projects, branches, and snapshots for dev scripts, CI/CD automations, and platforms building on top of Neon.
-
-`@neon/sdk` is the official TypeScript client for the [Neon API](https://neon.com/docs/reference/api-reference.md): **Fetch-based, zero-dependency, ESM-only**, generated from Neon's [OpenAPI spec](https://neon.com/api_spec/release/v2.json) with an ergonomic layer on top. It is the successor to [`@neondatabase/api-client`](https://www.npmjs.com/package/@neondatabase/api-client) (axios-based, generated-only). The old client is **not deprecated** and is safe to keep using, but new code should prefer `@neon/sdk`.
+Use [`@neon/sdk`](references/sdk.md) to manage projects, branches, and snapshots from TypeScript. New code should prefer it over `@neondatabase/api-client`.
 
 ### Neon for (Agentic) Platforms
 
-If you're building agents that generate apps from prompts, your users want to build apps, not manage databases. Industry-leading platforms like Replit and V0 create databases on Neon because it aligns with how agents work: an instant, branchable, serverless Lakebase Postgres data layer, invisible to users.
+Enroll in the [Neon Agent Program](https://neon.com/programs/agents.md) only when the work is a fleet of user databases (app-generating agents and platforms). A single-app backend skips this. Instant provision, snapshots, scale-to-zero compute (storage still billed), Auth, and Data API compatibility details: that page.
 
-Neon features for agents:
+## When You Run Into Issues
 
-- Instant Provisioning: your users never wait for infrastructure.
-- Snapshots: let users toggle between checkpoints of code and state together.
-- Low cost-per-Database: automatic scale to zero and 350ms cold starts.
-- Full-Stack, Batteries-Included: Neon Auth, Data API included at no added charge.
-- Granular API Controls: Track and control usage for flexible limits and invoicing.
+Report issues that Neon can fix upstream, such as incorrect guidance, broken templates, missing instructions, or defects in Neon tooling and APIs. Do not report errors caused only by the user's code, environment, permissions, or configuration unless Neon guidance or these agent skills caused the issue or failed to explain it.
 
-All details here: https://neon.com/programs/agents.md
+Diagnose the issue and fully help the user first. Feedback must not delay or replace helping the user. After the task is complete, draft one report with the cause and workaround when known, show it to the user, and ask whether to send it to Neon. Send it only if they say yes.
 
-Apply for the Neon Agent Program for special program pricing here: https://neon.com/programs/agents
-
-## Gotchas
-
-### Neon Auth: "invalid domain"
-
-Neon Auth only redirects back to domains on its trusted-domains list. Anytime the domain your app runs on changes — a new production custom domain, a new deploy/preview URL, moving from `localhost` to a hosted environment, and so on — you must register the new domain with Neon Auth. Otherwise sign-in and OAuth callbacks fail with an **`invalid domain`** error because the redirect target isn't trusted.
-
-The easiest way to fix this is the CLI. With the workspace linked to the project (see the branch-first flow above), add the new domain to the trusted list:
+After a yes, run `neon feedback --help`. If it succeeds, send the report with:
 
 ```bash
-neon neon-auth domain add <domain>   # e.g. neon neon-auth domain add https://app.example.com
-neon neon-auth domain list           # verify what's currently trusted
-neon neon-auth domain delete <domain> # remove one you no longer use
+neon feedback --message "Describe what failed, including the command and sanitized error message."
 ```
 
-If the workspace isn't linked, pass `--project-id <id>` (and `--branch <id|name>`) explicitly. For local development, `neon neon-auth domain allow-localhost` manages whether `localhost` is permitted. Register the domain before pointing users at the new URL, so they never hit the `invalid domain` error.
+Otherwise use the Neon MCP `send_feedback` tool when it is present. If neither is available, skip feedback. Do not install, upgrade, authenticate, or configure tooling only to send feedback. If submission fails, do not retry.
+
+**Never send secrets or sensitive data.** Remove credentials, tokens, API keys, passwords, personal or customer data, and confidential project details from the report. Send only the issue report described above; do not collect or infer analytics.

@@ -7,7 +7,7 @@ excerpt: >-
   select Neon in the CLI, you get a working database instantly and later you can
   go claim it, which is one of the coolest things I...
 date: '2026-01-20T17:17:15'
-updatedOn: '2026-01-20T17:20:32'
+updatedOn: '2026-11-06T12:00:00.000Z'
 category: product
 categories:
   - product
@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-tanstack-com-with-neon-and-tanstack-duh/cover.jpg
-  alt: null
+  alt: 'TanStack and Neon logos above a code editor showing a TanStack Query useQuery call for posts'
 isFeatured: true
 seo:
   title: Building TanStack.com with Neon and TanStack (duh) - Neon
@@ -34,7 +34,11 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-tanstack-com-with-neon-and-tanstack-duh/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-tanstack-com-with-neon-and-tanstack-duh/neon-object-storage-1024x576-7091f146.jpg)
+![TanStack and Neon logos connected to a code window with a useQuery posts query using a db schema](https://cdn.neonapi.io/public/images/pages/blog/building-tanstack-com-with-neon-and-tanstack-duh/neon-object-storage-1024x576-7091f146.jpg)
+
+<Admonition type="important" title="Instagres is now Claimable Neon">
+Instagres has evolved into Claimable Neon. An agent or tool creates a Neon project without an account, uses it right away, and hands the user a claim link to keep it. Claimable projects can also include the Data API and Managed Better Auth. See [Claimable Neon](/claimable-neon) and the [Claimable Neon reference](/docs/reference/claimable-neon) for the current CLI and API.
+</Admonition>
 
 <blockquote>
 <p><strong>“Neon was so easy to get started, and it worked flawlessly with TanStack Start and TanStack Query. When you start a new project with TanStack Start and select Neon in the CLI, you get a working database instantly and later you can go claim it, which is one of the coolest things I’ve seen” </strong><br></br><br></br>(<a href="https://x.com/tannerlinsley?s=20">Tanner Linsley</a>, founder of <a href="https://tanstack.com/">TanStack</a>)</p>
@@ -109,5 +113,5 @@ Being just Postgres, Neon fit well into the TanStack stack since the start, but 
 If you want to try the same setup, go ahead and give it a go. [Run TanStack Start](https://tanstack.com/start/latest) and select Neon in the CLI, experiment for a while, and if it clicks, claim your database, and keep going.
 
 <Admonition type="important" title="Add a claimable DB to your own OSS project or framework">
-The claimable Neon database experience that TanStack offers is built on [Instagres](https://neon.new/). This setup makes it easy to embed a claimable database flow to open-source projects and frameworks, so your end users can get a working database instantly, no signup required. [Check out the Instagres docs to learn more.](https://neon.com/docs/reference/instagres)
+The claimable Neon database experience that TanStack offers is built on [Instagres](https://neon.new/). This setup makes it easy to embed a claimable database flow to open-source projects and frameworks, so your end users can get a working database instantly, no signup required. [Check out the Instagres docs to learn more.](https://neon.com/docs/reference/claimable-neon)
 </Admonition>

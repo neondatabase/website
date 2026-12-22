@@ -23,23 +23,17 @@ cover:
   alt: 'Blog cover graphic on a blue dotted background with the Neon logo, the headline "Introducing @neon/sdk: TypeScript client for the Neon API", and a wireframe toolbox illustration labeled "SDK module" and "all-in-one".'
 isFeatured: false
 seo:
-  title: "Introducing @neon/sdk, our new TypeScript client for the Neon API - Neon"
-  description: >-
-    Meet @neon/sdk, the new fetch-based, zero-dependency TypeScript client for
-    the Neon API. Generated from our OpenAPI spec with an ergonomic layer on
-    top, it replaces @neondatabase/api-client.
+  title: '@neon/sdk: our new TypeScript client for the Neon API'
+  description: '@neon/sdk is a zero-dependency TypeScript client for the Neon API with readiness polling, createAndConnect, snapshot restore previews, and org transfers.'
   keywords: []
   noindex: false
   ogTitle: "Introducing @neon/sdk, our new TypeScript client for the Neon API - Neon"
-  ogDescription: >-
-    Meet @neon/sdk, the new fetch-based, zero-dependency TypeScript client for
-    the Neon API. Generated from our OpenAPI spec with an ergonomic layer on
-    top, it replaces @neondatabase/api-client.
+  ogDescription: '@neon/sdk is a zero-dependency TypeScript client for the Neon API with readiness polling, createAndConnect, snapshot restore previews, and org transfers.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-sdk/cover.jpg
 ---
 
-Today, we're introducing [`@neon/sdk`](https://www.npmjs.com/package/@neon/sdk), the best way to work with the [Neon API](https://neon.com/docs/reference/api-reference) from TypeScript: project creation, branch & database management, project transfers and much more.
+Today, we're introducing [`@neon/sdk`](https://www.npmjs.com/package/@neon/sdk), the best way to work with the [Neon API](https://neon.com/docs/reference/api) from TypeScript: project creation, branch & database management, project transfers and much more.
 
 In this post, we'll highlight some of `@neon/sdk` capabitilies, cover how the package is structured, explain why we built it in the age of AI and discuss when you should use it.
 
@@ -49,7 +43,7 @@ Most importantly, you can install `@neon/sdk` today:
 npm install @neon/sdk
 ```
 
-And use ergonomic functions like `createAndConnect` to provision a Neon project, wait for the provisioning operations to finish and hand you back a ready-to-use Postgres connection string, all in a single call:
+And use ergonomic functions like `createAndConnect` to provision a Neon project, wait for the provisioning operations to finish, and hand you back `{ project, connectionString }` in a single call:
 
 ```ts
 import { createNeonClient } from "@neon/sdk";
@@ -79,7 +73,7 @@ import { createNeonClient, raw } from "@neon/sdk";
 - **`createNeonClient`**: the high-level ergonomic client, organized into resource namespaces like `neon.projects` and `neon.branches`.
 - **`raw`**: the low-level generated surface, every endpoint as a standalone, tree-shakeable function.
 
-Take readiness polling as an example. The Neon API provisions real infrastructure and a lot of that work happens in the background, so most mutations don't hand you a ready-to-use resource. They return `operations` that you'd normally poll yourself until the resource is ready. `@neon/sdk` offers an abstraction that does that polling behind the scenes, so a call only resolves once the resource is actually ready. `createAndConnect` does this by default and you can opt any other mutation into the same behavior.
+Take readiness polling as an example. The Neon API provisions real infrastructure and a lot of that work happens in the background, so most mutations don't hand you a ready-to-use resource. They return `operations` that you'd normally poll yourself until the resource is ready. `@neon/sdk` offers an abstraction that does that polling behind the scenes, so a call only resolves once the resource is actually ready. `projects.create`, `branches.create`, and both `createAndConnect` workflows poll by default. Other mutations take `{ waitForReadiness: true }`.
 
 We hope `createNeonClient` covers most of what you need to build platforms and programmatic automations on Neon: a type-safe, ergonomic way to use Neon's capabilities. That said, you can always reach for the raw API methods directly.
 
@@ -116,17 +110,12 @@ await neon.projects.transfer({
 });
 ```
 
-### Create a branch with its own compute
+### Create a branch and get a connection string
 
-If you create a Neon branch through the API, you have to chain two calls:
-
-1. Create the branch
-2. Provision compute for the branch
-
-If you're used to the Neon UI, this is done automatically for you, but over the REST API it's split into two calls, which usually takes both devs and agents a few attempts to get right. `createWithCompute` creates the branch, spins up a read-write endpoint, waits for it to be ready and returns a connection string, all in one call:
+`branches.create` attaches a read-write endpoint by default and returns the branch. `createAndConnect` does the same, waits until the branch is ready, and returns `{ branch, endpoint, connectionString }`:
 
 ```ts
-const { data, error } = await neon.branches.createWithCompute(projectId, {
+const { data, error } = await neon.branches.createAndConnect(projectId, {
   name: "preview/pr-123",
   compute: { minCu: 0.25, maxCu: 2 },
 });
@@ -154,7 +143,7 @@ const { data } = await raw.getProjectBranchSchema({
 
 ## Why we built a new client
 
-An expansive open APIs matters more than ever. We aim to expose every platform capability through our open API and follow the OpenAPI spec. If you can do it in the Neon console, you should be able to do it through the API too. I made that case recently when I [slop forked the Neon console](https://neon.com/blog/slop-fork-neon) and rebuilt most of the dashboard on top of the public API alone. In fact, I've already moved that [Neon Slop Fork](https://github.com/andrelandgraf/neon-slop-fork) over to `@neon/sdk` under the hood.
+An expansive open APIs matters more than ever. We aim to expose every platform capability through our open API and follow the OpenAPI spec. If you can do it in the Neon console, you should be able to do it through the API too. I made that case recently when I [slop forked the Neon console](https://neon.com/blog/slop-fork-neon) and rebuilt most of the dashboard on top of the public API alone. In fact, I've already moved that [Neon Slop Fork](https://github.com/neon-solutions/neon-slop-fork) over to `@neon/sdk` under the hood.
 
 We'd shipped a TypeScript client before this one: `@neondatabase/api-client`, generated with [openapi-typescript](https://openapi-ts.dev/). It did the job, but it was auto-generated and published straight from our private cloud platform repo, so there was no open source repo where we could add to it directly. That's why it stayed a thin generated wrapper and started to show its age (axios-based, no errors as values, etc.)
 
@@ -187,6 +176,6 @@ npx skills add neondatabase/neon-for-agent-platforms
 
 And if you haven't already, take a look at the [Neon Agent Plan](https://neon.com/programs/agents), with dedicated pricing for your agentic or cloud platform building on Neon.
 
-Have feedback or run into something missing? Drop into the [Neon Discord](https://discord.gg/HjupxCjXXp) and let us know.
+Have feedback or run into something missing? Drop into the [Neon Discord](https://neon.com/discord) and let us know.
 
 Happy coding!

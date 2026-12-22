@@ -1,8 +1,10 @@
 - nav: Get started
-  slug: introduction
-  title: Neon Docs
+  slug: /docs
+  title: Get started
   icon: home
   items:
+    - title: Overview
+      slug: /docs
     - section: Why Neon?
       icon: info
       items:
@@ -15,10 +17,12 @@
     - section: Start with Neon
       icon: start
       items:
-        - title: One-command setup
-          slug: get-started/with-an-agent
+        - title: Set up your AI agent
+          slug: ai/agent-setup
         - title: Full backend quickstart
           slug: get-started/full-backend-quickstart
+        - title: Connect your app
+          slug: connect/connect-hub
         - title: Tour the Neon backend
           slug: get-started/backend-overview
         - title: Tour the Neon Console
@@ -47,8 +51,6 @@
               slug: guides/nestjs
             - title: Next.js
               slug: guides/nextjs
-            - title: Node.js
-              slug: guides/node
             - title: Nuxt
               slug: guides/nuxt
             - title: Phoenix
@@ -71,6 +73,8 @@
               slug: guides/sveltekit
             - title: Symfony
               slug: guides/symfony
+            - title: TanStack Start
+              slug: guides/tanstack-start
             - title: Hono
               slug: guides/hono
             - title: RedwoodSDK
@@ -90,9 +94,11 @@
             - title: Java
               slug: guides/java
             - title: JavaScript
-              slug: guides/javascript
+              slug: guides/node
             - title: Kotlin
               slug: guides/kotlin
+            - title: Node.js
+              slug: guides/node
             - title: Python
               slug: guides/python
             - title: Rust
@@ -125,6 +131,28 @@
               slug: guides/typeorm
             - title: Better Drizzle
               slug: guides/better-drizzle
+    - section: Agents
+      items:
+        - title: Agents
+          slug: ai/agent-setup
+          icon: ai-agent
+          items:
+            - title: Claude Code
+              slug: ai/agent-setup/claude-code
+            - title: Claude.ai and Claude Desktop
+              slug: ai/agent-setup/claude-ai
+            - title: VS Code and GitHub Copilot
+              slug: ai/agent-setup/vscode
+            - title: ChatGPT
+              slug: ai/agent-setup/chatgpt
+            - title: Codex
+              slug: ai/agent-setup/codex
+            - title: Cursor
+              slug: ai/agent-setup/cursor
+            - title: Grok Bot
+              slug: ai/agent-setup/grok-bot
+            - title: Other agents
+              slug: ai/connect-mcp-clients-to-neon
     - section: Migrate to Neon
       icon: import
       items:
@@ -134,6 +162,7 @@
           items:
             - title: Import Data Assistant
               slug: import/import-data-assistant
+              tag: beta
             - title: pg_dump / pg_restore
               slug: import/migrate-from-postgres
             - title: pgcopydb
@@ -180,6 +209,8 @@
               slug: guides/logical-replication-postgres-to-neon
             - title: Neon to Neon
               slug: guides/logical-replication-neon-to-neon
+            - title: Lakebase to Neon
+              slug: guides/logical-replication-lakebase-to-neon
             - title: Supabase
               slug: guides/logical-replication-supabase-to-neon
             - title: RDS
@@ -204,12 +235,32 @@
               slug: import/migrate-neon-to-another-region
             - title: Neon to Lakebase
               slug: guides/migrate-neon-to-lakebase
+            - title: Neon to Lakebase (logical replication)
+              slug: guides/logical-replication-neon-to-lakebase
             - title: Postgres-compatible export
               slug: guides/export-neon-postgres-compatible
         - title: CSV
           slug: import/import-from-csv
         - title: Sample data
           slug: import/import-sample-data
+
+- nav: Concepts
+  slug: concepts/the-object-model
+  title: Concepts
+  icon: glossary
+  items:
+    - section: Backend primitives
+      icon: book
+      items:
+        - title: The object model
+          slug: concepts/the-object-model
+        - title: Branch your backend
+          slug: concepts/branch-your-backend
+    - section: Backend behavior
+      icon: settings
+      items:
+        - title: Credentials & access
+          slug: concepts/credentials-access
 
 - nav: Products
   title: Products
@@ -227,14 +278,15 @@
             - title: Connection methods
               slug: connect/choose-connection
               items:
-                - title: Overview
+                - title: Neon MCP Server
                   slug: ai/neon-mcp-server
-                - title: Connect MCP clients
-                  slug: ai/connect-mcp-clients-to-neon
                 - title: Connect from any app
                   slug: connect/connect-from-any-app
                 - title: Neon serverless driver
                   slug: serverless/serverless-driver
+                  items:
+                    - title: Configuration
+                      slug: serverless/serverless-driver-configuration
                 - title: Neon SQL Editor
                   slug: get-started/query-with-neon-sql-editor
                 - title: psql
@@ -253,6 +305,8 @@
                   slug: connect/connect-securely
                 - title: Connection pooling
                   slug: connect/connection-pooling
+                - title: Serverless connection pooling
+                  slug: guides/serverless-connection-pooling
                 - title: Latency benchmarks
                   slug: guides/benchmarking-latency
             - title: Troubleshooting
@@ -261,6 +315,312 @@
                   slug: connect/connection-errors
                 - title: Latency and timeouts
                   slug: connect/connection-latency
+        - section: Extensions & guides
+          icon: extension
+          items:
+            - title: Postgres extensions
+              slug: extensions/pg-extensions
+              icon: extension
+              items:
+                - title: Extension explorer
+                  slug: extensions/extension-explorer
+                - title: anon
+                  slug: extensions/postgresql-anonymizer
+                - title: btree_gin
+                  slug: extensions/btree_gin
+                - title: btree_gist
+                  slug: extensions/btree_gist
+                - title: citext
+                  slug: extensions/citext
+                - title: cube
+                  slug: extensions/cube
+                - title: dblink
+                  slug: extensions/dblink
+                - title: dict_int
+                  slug: extensions/dict_int
+                - title: earthdistance
+                  slug: extensions/earthdistance
+                - title: fuzzystrmatch
+                  slug: extensions/fuzzystrmatch
+                - title: hstore
+                  slug: extensions/hstore
+                - title: intarray
+                  slug: extensions/intarray
+                - title: ltree
+                  slug: extensions/ltree
+                - title: neon
+                  slug: extensions/neon
+                - title: neon_utils
+                  slug: extensions/neon-utils
+                - title: online_advisor
+                  slug: extensions/online_advisor
+                - title: pgcrypto
+                  slug: extensions/pgcrypto
+                - title: pgvector
+                  slug: extensions/pgvector
+                - title: pgrag
+                  slug: extensions/pgrag
+                  tag: deprecated
+                  tagTheme: gray
+                - title: pg_cron
+                  slug: extensions/pg_cron
+                - title: pg_graphql
+                  slug: extensions/pg_graphql
+                - title: pg_mooncake
+                  slug: extensions/pg_mooncake
+                  tag: deprecated
+                  tagTheme: gray
+                - title: pg_partman
+                  slug: extensions/pg_partman
+                - title: pg_prewarm
+                  slug: extensions/pg_prewarm
+                - title: pg_session_jwt
+                  slug: extensions/pg_session_jwt
+                - title: pg_stash_advice
+                  slug: extensions/pg_stash_advice
+                  tag: new
+                  tagTheme: green
+                - title: pg_stat_statements
+                  slug: extensions/pg_stat_statements
+                - title: pg_repack
+                  slug: extensions/pg_repack
+                - title: pg_tiktoken
+                  slug: extensions/pg_tiktoken
+                - title: pg_trgm
+                  slug: extensions/pg_trgm
+                - title: pg_uuidv7
+                  slug: extensions/pg_uuidv7
+                - title: pgrowlocks
+                  slug: extensions/pgrowlocks
+                - title: pgstattuple
+                  slug: extensions/pgstattuple
+                - title: plv8
+                  slug: extensions/plv8
+                - title: postgis
+                  slug: extensions/postgis
+                - title: postgis-related
+                  slug: extensions/postgis-related-extensions
+                - title: postgres_fdw
+                  slug: extensions/postgres_fdw
+                - title: tablefunc
+                  slug: extensions/tablefunc
+                - title: timescaledb
+                  slug: extensions/timescaledb
+                - title: unaccent
+                  slug: extensions/unaccent
+                - title: uuid-ossp
+                  slug: extensions/uuid-ossp
+                - title: wal2json
+                  slug: extensions/wal2json
+                - title: xml2
+                  slug: extensions/xml2
+                - section: AI & Search
+                  items:
+                    - title: AI App Starter Kit
+                      icon: sparks
+                      slug: ai/ai-intro
+                      items:
+                        - section: Core concepts
+                          icon: info
+                          items:
+                            - title: Introduction
+                              slug: ai/ai-intro
+                            - title: Embeddings
+                              slug: ai/ai-concepts
+                            - title: Pgvector
+                              slug: extensions/pgvector
+                        - section: AI frameworks
+                          icon: frameworks
+                          items:
+                            - title: LangChain
+                              slug: ai/langchain
+                            - title: LlamaIndex
+                              slug: ai/llamaindex
+                            - title: Semantic Kernel
+                              slug: ai/semantic-kernel
+                            - title: Inngest
+                              slug: ai/inngest
+                        - section: Optimize & scale
+                          icon: features
+                          items:
+                            - title: Optimize vector search
+                              slug: ai/ai-vector-search-optimization
+                            - title: Scale with Neon
+                              slug: ai/ai-scale-with-neon
+                        - title: Google Colab
+                          slug: ai/ai-google-colab
+            - title: Postgres guides
+              slug: postgresql/introduction
+              icon: book
+              items:
+                - title: Data types
+                  slug: data-types/introduction
+                  items:
+                    - title: Array
+                      slug: data-types/array
+                    - title: Boolean
+                      slug: data-types/boolean
+                    - title: Date and time
+                      slug: data-types/date-and-time
+                    - title: Character
+                      slug: data-types/character
+                    - title: JSON
+                      slug: data-types/json
+                    - title: Decimal
+                      slug: data-types/decimal
+                    - title: Floating point
+                      slug: data-types/floating-point
+                    - title: Integer
+                      slug: data-types/integer
+                    - title: Tsvector
+                      slug: data-types/tsvector
+                    - title: UUID
+                      slug: data-types/uuid
+                - title: Functions
+                  slug: functions/introduction
+                  items:
+                    - title: Aggregate functions
+                      slug: functions/array_agg
+                      items:
+                        - title: array_agg
+                          slug: functions/array_agg
+                        - title: avg
+                          slug: functions/avg
+                        - title: count
+                          slug: functions/count
+                        - title: max
+                          slug: functions/max
+                        - title: sum
+                          slug: functions/sum
+                    - title: Array functions
+                      slug: functions/array_length
+                      items:
+                        - title: array_length
+                          slug: functions/array_length
+                    - title: Date / Time functions
+                      slug: functions/age
+                      items:
+                        - title: age
+                          slug: functions/age
+                        - title: current_timestamp
+                          slug: functions/current_timestamp
+                        - title: date_trunc
+                          slug: functions/date_trunc
+                        - title: extract
+                          slug: functions/extract
+                        - title: now
+                          slug: functions/now
+                    - title: JSON functions
+                      slug: functions/array_to_json
+                      items:
+                        - title: array_to_json
+                          slug: functions/array_to_json
+                        - title: json
+                          slug: functions/json
+                        - title: json_agg
+                          slug: functions/json_agg
+                        - title: json_array_elements
+                          slug: functions/json_array_elements
+                        - title: json_build_object
+                          slug: functions/json_build_object
+                        - title: json_each
+                          slug: functions/json_each
+                        - title: json_exists
+                          slug: functions/json_exists
+                        - title: json_extract_path
+                          slug: functions/json_extract_path
+                        - title: json_extract_path_text
+                          slug: functions/json_extract_path_text
+                        - title: json_object
+                          slug: functions/json_object
+                        - title: json_populate_record
+                          slug: functions/json_populate_record
+                        - title: json_query
+                          slug: functions/json_query
+                        - title: json_scalar
+                          slug: functions/json_scalar
+                        - title: json_serialize
+                          slug: functions/json_serialize
+                        - title: json_table
+                          slug: functions/json_table
+                        - title: json_to_record
+                          slug: functions/json_to_record
+                        - title: json_value
+                          slug: functions/json_value
+                        - title: jsonb_array_elements
+                          slug: functions/jsonb_array_elements
+                        - title: jsonb_each
+                          slug: functions/jsonb_each
+                        - title: jsonb_extract_path
+                          slug: functions/jsonb_extract_path
+                        - title: jsonb_extract_path_text
+                          slug: functions/jsonb_extract_path_text
+                        - title: jsonb_object
+                          slug: functions/jsonb_object
+                        - title: jsonb_populate_record
+                          slug: functions/jsonb_populate_record
+                        - title: jsonb_to_record
+                          slug: functions/jsonb_to_record
+                    - title: Window functions
+                      slug: functions/dense_rank
+                      items:
+                        - title: dense_rank
+                          slug: functions/dense_rank
+                        - title: lag
+                          slug: functions/window-lag
+                        - title: lead
+                          slug: functions/window-lead
+                        - title: rank
+                          slug: functions/window-rank
+                    - title: String functions
+                      slug: functions/concat
+                      items:
+                        - title: concat
+                          slug: functions/concat
+                        - title: substring
+                          slug: functions/substring
+                        - title: lower
+                          slug: functions/lower
+                        - title: regexp_match
+                          slug: functions/regexp_match
+                        - title: regexp_replace
+                          slug: functions/regexp_replace
+                        - title: trim
+                          slug: functions/trim
+                    - title: Math functions
+                      slug: functions/math-abs
+                      items:
+                        - title: abs
+                          slug: functions/math-abs
+                        - title: random
+                          slug: functions/math-random
+                        - title: round
+                          slug: functions/math-round
+                - title: Indexes
+                  slug: postgresql/index-types
+                - title: Optimize queries
+                  slug: postgresql/query-performance
+                - title: Query reference
+                  slug: postgresql/query-reference
+                - title: Postgres RLS
+                  icon: lock
+                  slug: guides/row-level-security
+                  items:
+                    - title: RLS in Neon
+                      slug: guides/row-level-security
+                    - title: Simplify RLS with Drizzle
+                      slug: guides/rls-drizzle
+                    - title: Run RLS queries with Drizzle ORM
+                      slug: guides/rls-query-execution
+                - title: Version support
+                  slug: postgresql/postgres-version-support
+                  icon: version
+                - title: Upgrade
+                  slug: postgresql/postgres-upgrade
+                  icon: upgrade
+                - title: Compatibility
+                  slug: reference/compatibility
+                  icon: info
         - section: Compute & scaling
           icon: features
           items:
@@ -329,8 +689,6 @@
                   slug: guides/reset-from-parent
             - title: Automate & workflows
               items:
-                - title: Get started with branching
-                  slug: guides/branching-intro
                 - title: Branching workflows
                   slug: guides/branching-test-queries
                 - title: Branching with the CLI
@@ -344,9 +702,9 @@
                 - title: Neon Twin
                   slug: guides/neon-twin-intro
                   items:
-                    - title: pg_dump / pg_restore — Full Twin
+                    - title: Full Twin
                       slug: guides/neon-twin-full-pg-dump-restore
-                    - title: pg_dump / pg_restore — Partial Twin
+                    - title: Partial Twin
                       slug: guides/neon-twin-partial-pg-dump-restore
                 - title: Data anonymization
                   slug: workflows/data-anonymization
@@ -355,325 +713,77 @@
                       slug: workflows/data-anonymization-api
                     - title: GitHub Actions
                       slug: workflows/data-anonymization-github-actions
-        - title: Postgres guides
-          slug: postgresql/introduction
-          icon: book
+        - section: Realtime
+          icon: zap
           items:
-            - title: Data types
-              slug: data-types/introduction
-              items:
-                - title: Array
-                  slug: data-types/array
-                - title: Boolean
-                  slug: data-types/boolean
-                - title: Date and time
-                  slug: data-types/date-and-time
-                - title: Character
-                  slug: data-types/character
-                - title: JSON
-                  slug: data-types/json
-                - title: Decimal
-                  slug: data-types/decimal
-                - title: Floating point
-                  slug: data-types/floating-point
-                - title: Integer
-                  slug: data-types/integer
-                - title: Tsvector
-                  slug: data-types/tsvector
-                - title: UUID
-                  slug: data-types/uuid
-            - title: Functions
-              slug: functions/introduction
-              items:
-                - title: Aggregate functions
-                  slug: functions/array_agg
-                  items:
-                    - title: array_agg
-                      slug: functions/array_agg
-                    - title: avg
-                      slug: functions/avg
-                    - title: count
-                      slug: functions/count
-                    - title: max
-                      slug: functions/max
-                    - title: sum
-                      slug: functions/sum
-                - title: Array functions
-                  slug: functions/array_length
-                  items:
-                    - title: array_length
-                      slug: functions/array_length
-                - title: Date / Time functions
-                  slug: functions/age
-                  items:
-                    - title: age
-                      slug: functions/age
-                    - title: current_timestamp
-                      slug: functions/current_timestamp
-                    - title: date_trunc
-                      slug: functions/date_trunc
-                    - title: extract
-                      slug: functions/extract
-                    - title: now
-                      slug: functions/now
-                - title: JSON functions
-                  slug: functions/array_to_json
-                  items:
-                    - title: array_to_json
-                      slug: functions/array_to_json
-                    - title: json
-                      slug: functions/json
-                    - title: json_agg
-                      slug: functions/json_agg
-                    - title: json_array_elements
-                      slug: functions/json_array_elements
-                    - title: json_build_object
-                      slug: functions/json_build_object
-                    - title: json_each
-                      slug: functions/json_each
-                    - title: json_exists
-                      slug: functions/json_exists
-                    - title: json_extract_path
-                      slug: functions/json_extract_path
-                    - title: json_extract_path_text
-                      slug: functions/json_extract_path_text
-                    - title: json_object
-                      slug: functions/json_object
-                    - title: json_populate_record
-                      slug: functions/json_populate_record
-                    - title: json_query
-                      slug: functions/json_query
-                    - title: json_scalar
-                      slug: functions/json_scalar
-                    - title: json_serialize
-                      slug: functions/json_serialize
-                    - title: json_table
-                      slug: functions/json_table
-                    - title: json_to_record
-                      slug: functions/json_to_record
-                    - title: json_value
-                      slug: functions/json_value
-                    - title: jsonb_array_elements
-                      slug: functions/jsonb_array_elements
-                    - title: jsonb_each
-                      slug: functions/jsonb_each
-                    - title: jsonb_extract_path
-                      slug: functions/jsonb_extract_path
-                    - title: jsonb_extract_path_text
-                      slug: functions/jsonb_extract_path_text
-                    - title: jsonb_object
-                      slug: functions/jsonb_object
-                    - title: jsonb_populate_record
-                      slug: functions/jsonb_populate_record
-                    - title: jsonb_to_record
-                      slug: functions/jsonb_to_record
-                - title: Window functions
-                  slug: functions/dense_rank
-                  items:
-                    - title: dense_rank
-                      slug: functions/dense_rank
-                    - title: lag
-                      slug: functions/window-lag
-                    - title: lead
-                      slug: functions/window-lead
-                    - title: rank
-                      slug: functions/window-rank
-                - title: String functions
-                  slug: functions/concat
-                  items:
-                    - title: concat
-                      slug: functions/concat
-                    - title: substring
-                      slug: functions/substring
-                    - title: lower
-                      slug: functions/lower
-                    - title: regexp_match
-                      slug: functions/regexp_match
-                    - title: regexp_replace
-                      slug: functions/regexp_replace
-                    - title: trim
-                      slug: functions/trim
-                - title: Math functions
-                  slug: functions/math-abs
-                  items:
-                    - title: abs
-                      slug: functions/math-abs
-                    - title: random
-                      slug: functions/math-random
-                    - title: round
-                      slug: functions/math-round
-            - title: Indexes
-              slug: postgresql/index-types
-            - title: Optimize queries
-              slug: postgresql/query-performance
-            - title: Query reference
-              slug: postgresql/query-reference
-            - title: Postgres RLS
-              icon: lock
-              slug: guides/row-level-security
-              items:
-                - title: RLS in Neon
-                  slug: guides/row-level-security
-                - title: Simplify RLS with Drizzle
-                  slug: guides/rls-drizzle
-                - title: Run RLS queries with Drizzle ORM
-                  slug: guides/rls-query-execution
-            - title: Version support
-              slug: postgresql/postgres-version-policy
-              icon: version
-            - title: Upgrade
-              slug: postgresql/postgres-upgrade
-              icon: upgrade
-            - title: Compatibility
-              slug: reference/compatibility
-              icon: info
-        - title: Extensions
-          slug: extensions/pg-extensions
-          icon: extension
+            - title: 'Live SQL queries'
+              slug: introduction/live-sql-queries
+            - title: 'Reactivity'
+              slug: introduction/reactivity
+        - section: Data API
+          icon: api
           items:
-            - title: Extension explorer
-              slug: extensions/extension-explorer
-            - title: anon
-              slug: extensions/postgresql-anonymizer
-            - title: btree_gin
-              slug: extensions/btree_gin
-            - title: btree_gist
-              slug: extensions/btree_gist
-            - title: citext
-              slug: extensions/citext
-            - title: cube
-              slug: extensions/cube
-            - title: dblink
-              slug: extensions/dblink
-            - title: dict_int
-              slug: extensions/dict_int
-            - title: earthdistance
-              slug: extensions/earthdistance
-            - title: fuzzystrmatch
-              slug: extensions/fuzzystrmatch
-            - title: hstore
-              slug: extensions/hstore
-            - title: intarray
-              slug: extensions/intarray
-            - title: lakebase_text
-              slug: extensions/lakebase-text
-            - title: lakebase_vector
-              slug: extensions/lakebase-vector
-            - title: ltree
-              slug: extensions/ltree
-            - title: neon
-              slug: extensions/neon
-            - title: neon_utils
-              slug: extensions/neon-utils
-            - title: online_advisor
-              slug: extensions/online_advisor
-            - title: pgcrypto
-              slug: extensions/pgcrypto
-            - title: pgvector
-              slug: extensions/pgvector
-            - title: pgrag
-              slug: extensions/pgrag
-            - title: pg_cron
-              slug: extensions/pg_cron
-            - title: pg_graphql
-              slug: extensions/pg_graphql
-            - title: pg_mooncake
-              slug: extensions/pg_mooncake
-            - title: pg_partman
-              slug: extensions/pg_partman
-            - title: pg_prewarm
-              slug: extensions/pg_prewarm
-            - title: pg_session_jwt
-              slug: extensions/pg_session_jwt
-            - title: pg_stat_statements
-              slug: extensions/pg_stat_statements
-            - title: pg_repack
-              slug: extensions/pg_repack
-            - title: pg_search
-              slug: extensions/pg_search
-            - title: pg_tiktoken
-              slug: extensions/pg_tiktoken
-            - title: pg_trgm
-              slug: extensions/pg_trgm
-            - title: pg_uuidv7
-              slug: extensions/pg_uuidv7
-            - title: pgrowlocks
-              slug: extensions/pgrowlocks
-            - title: pgstattuple
-              slug: extensions/pgstattuple
-            - title: plv8
-              slug: extensions/plv8
-            - title: postgis
-              slug: extensions/postgis
-            - title: postgis-related
-              slug: extensions/postgis-related-extensions
-            - title: postgres_fdw
-              slug: extensions/postgres_fdw
-            - title: tablefunc
-              slug: extensions/tablefunc
-            - title: timescaledb
-              slug: extensions/timescaledb
-            - title: unaccent
-              slug: extensions/unaccent
-            - title: uuid-ossp
-              slug: extensions/uuid-ossp
-            - title: wal2json
-              slug: extensions/wal2json
-            - title: xml2
-              slug: extensions/xml2
-            - section: AI & Search
+            - title: Overview
+              slug: data-api/overview
+            - title: Get started
+              slug: data-api/get-started
+            - title: Guides
               items:
-                - title: AI App Starter Kit
-                  icon: sparks
-                  slug: ai/ai-intro
-                  items:
-                    - section: Core concepts
-                      icon: info
-                      items:
-                        - title: Introduction
-                          slug: ai/ai-intro
-                        - title: Embeddings
-                          slug: ai/ai-concepts
-                        - title: Pgvector
-                          slug: extensions/pgvector
-                    - section: AI frameworks
-                      icon: frameworks
-                      items:
-                        - title: LangChain
-                          slug: ai/langchain
-                        - title: LlamaIndex
-                          slug: ai/llamaindex
-                        - title: Semantic Kernel
-                          slug: ai/semantic-kernel
-                        - title: Inngest
-                          slug: ai/inngest
-                    - section: Optimize & scale
-                      icon: features
-                      items:
-                        - title: Optimize vector search
-                          slug: ai/ai-vector-search-optimization
-                        - title: Scale with Neon
-                          slug: ai/ai-scale-with-neon
-                    - title: Google Colab
-                      slug: ai/ai-google-colab
-                - title: Lakebase Search
-                  icon: sparks
-                  slug: ai/lakebase-search
-                  items:
-                    - title: Overview
-                      slug: ai/lakebase-search
-                    - title: Get started
-                      slug: ai/lakebase-search-get-started
-                    - title: Migrate from pg_search
-                      slug: extensions/migrate-pg-search-to-lakebase-text
+                - title: Access control & security
+                  slug: data-api/access-control
+                - title: Secure your app with RLS
+                  slug: guides/rls-tutorial
+                - title: Custom authentication providers
+                  slug: data-api/custom-authentication-providers
+                - title: Data API Advisors
+                  slug: data-api/database-advisor
+            - title: Tools
+              items:
+                - title: Auth and Data API SDK
+                  slug: reference/javascript-sdk
+                - title: SQL to REST API Translator
+                  slug: data-api/sql-to-rest
+                - title: Generate TypeScript types
+                  slug: data-api/generate-types
+            - title: Using the Data API
+              items:
+                - title: Building a note-taking app
+                  slug: data-api/demo
+                - title: Managing the Data API
+                  slug: data-api/manage
+                - title: Troubleshooting
+                  slug: data-api/troubleshooting
+        - section: Backup & restore
+          icon: report
+          items:
+            - title: Backup strategies
+              slug: postgres/backup-restore/backups
+            - title: Instant restore
+              slug: postgres/backup-restore/branch-restore
+            - title: Time Travel
+              slug: postgres/backup-restore/time-travel-assist
+              items:
+                - title: Time Travel tutorial
+                  slug: guides/time-travel-tutorial
+            - title: History window
+              slug: postgres/backup-restore/history-window
+            - title: Backup with pg_dump
+              slug: manage/backup-pg-dump
+            - title: Automate pg_dump backups
+              slug: manage/backup-pg-dump-automate
+              items:
+                - title: Part 1 - Create an S3 bucket
+                  slug: manage/backups-aws-s3-backup-part-1
+                - title: Part 2 - Automate nightly backups
+                  slug: manage/backups-aws-s3-backup-part-2
     - title: Auth
       icon: auth
       slug: auth/overview
       items:
         - section: Introduction
           items:
-            - title: Overview
-              slug: auth/overview
+            - title: About Managed Better Auth
+              slug: auth/about
             - title: Authentication Flow
               slug: auth/authentication-flow
             - title: Branching Authentication
@@ -723,6 +833,8 @@
                   slug: auth/guides/plugins/jwt
                 - title: Magic Link
                   slug: auth/guides/plugins/magic-link
+                - title: OAuth Provider
+                  slug: auth/guides/plugins/oauth-provider
                 - title: OpenAPI
                   slug: auth/guides/plugins/openapi
                 - title: Organization
@@ -754,43 +866,75 @@
                   slug: auth/legacy/overview
                 - title: Database integration
                   slug: auth/legacy/database-integration
-    - title: Data API
-      icon: api
-      slug: data-api/overview
+    - title: Realtime
+      icon: zap
+      slug: realtime/overview
+      tag: beta
       items:
         - section: Introduction
           items:
-            - title: Overview
-              slug: data-api/overview
-            - title: Get started
-              slug: data-api/get-started
+            - title: 'Overview'
+              slug: realtime/overview
+            - title: 'Quickstart'
+              slug: realtime/quickstart
+            - title: 'How it works'
+              slug: realtime/how-it-works
         - section: Guides
           items:
-            - title: Access control & security
-              slug: data-api/access-control
-            - title: Secure your app with RLS
-              slug: guides/rls-tutorial
-            - title: Custom authentication providers
-              slug: data-api/custom-authentication-providers
-            - title: Data API Advisors
-              slug: data-api/database-advisor
-        - section: Tools
+            - title: 'Defining queries'
+              slug: realtime/guides/queries
+            - title: 'Subscribing to queries'
+              slug: realtime/guides/subscribing
+            - title: 'Client-side reactivity'
+              slug: realtime/guides/reactivity
+            - title: 'Optimistic mutations'
+              slug: realtime/guides/mutations
+            - title: 'Server-side rendering'
+              slug: realtime/guides/ssr
+        - section: Migrate from
           items:
-            - title: Auth and Data API SDK
-              slug: reference/javascript-sdk
-            - title: SQL to REST API Translator
-              slug: data-api/sql-to-rest
-            - title: Generate TypeScript types
-              slug: data-api/generate-types
-        - section: Using the Data API
+            - title: 'Convex'
+              slug: realtime/migrate-from/convex
+            - title: 'Electric'
+              slug: realtime/migrate-from/electric
+        - section: Examples
           items:
-            - title: Building a note-taking app
-              slug: data-api/demo
-            - title: Managing the Data API
-              slug: data-api/manage
-            - title: Troubleshooting
-              slug: data-api/troubleshooting
-    - title: Neon Functions
+            - title: 'Overview'
+              slug: realtime/examples/overview
+            - title: 'Next.js'
+              slug: realtime/examples/nextjs
+            - title: 'TanStack'
+              slug: realtime/examples/tanstack
+            - title: 'Mastra'
+              slug: realtime/examples/mastra
+            - title: 'Drizzle'
+              slug: realtime/examples/drizzle
+            - title: 'Kysely'
+              slug: realtime/examples/kysely
+        - section: SDKs
+          items:
+            - title: 'TypeScript'
+              slug: realtime/sdks/typescript
+              items:
+                - title: 'Backend'
+                  slug: realtime/sdks/typescript/backend
+                - title: 'Client'
+                  slug: realtime/sdks/typescript/client
+                - title: 'React'
+                  slug: realtime/sdks/typescript/react
+                - title: 'TanStack DB'
+                  slug: realtime/sdks/typescript/tanstack-db
+                - title: 'Drizzle'
+                  slug: realtime/sdks/typescript/drizzle
+                - title: 'Kysely'
+                  slug: realtime/sdks/typescript/kysely
+        - section: Reference
+          items:
+            - title: 'API'
+              slug: realtime/reference/api
+            - title: 'Extensions'
+              slug: realtime/reference/extensions
+    - title: Functions
       icon: features
       slug: compute/functions/overview
       items:
@@ -798,22 +942,54 @@
           slug: compute/functions/overview
         - title: Get started
           slug: compute/functions/get-started
+        - title: Python functions
+          slug: compute/functions/python
+        - title: Use templates
+          slug: compute/functions/templates
         - title: Deploy and manage
           slug: compute/functions/deploy
+        - title: Custom domains
+          slug: compute/functions/custom-domains
         - title: Logs
           slug: compute/functions/logs
         - title: Environment variables
           slug: compute/functions/environment-variables
         - title: Authentication
           slug: compute/functions/authentication
-        - title: AI agents
-          slug: compute/functions/agents
-        - title: WebSockets and SSE
-          slug: compute/functions/websockets
+        - section: Function Triggers
+          items:
+            - title: Overview
+              slug: compute/functions/triggers/overview
+            - title: Schedule a function
+              slug: compute/functions/triggers/schedule
+            - title: Trigger on object upload
+              slug: compute/functions/triggers/object-storage
+        - section: Use cases
+          items:
+            - title: Backend API for a frontend app
+              slug: compute/functions/frontend-api
+            - title: AI agents
+              slug: compute/functions/agents
+            - title: WebSockets and SSE
+              slug: compute/functions/websockets
+            - title: Resumable agent streams
+              slug: compute/functions/durable-streams
+            - title: Build an MCP server
+              slug: compute/functions/mcp-server
+        - section: Example apps
+          items:
+            - title: Discord bot
+              slug: compute/functions/discord-bot
+            - title: Telegram bot
+              slug: compute/functions/telegram-bot
+            - title: WhatsApp bot
+              slug: compute/functions/whatsapp-bot
         - section: Reference
           items:
             - title: Runtime limits
               slug: compute/functions/reference/runtime-limits
+            - title: Contribute a template
+              slug: compute/functions/registry
     - title: Object Storage
       icon: import
       slug: storage/overview
@@ -832,8 +1008,27 @@
               slug: storage/objects
             - title: Authentication
               slug: storage/authentication
+            - title: User access to files
+              slug: storage/user-files
             - title: Logs
               slug: storage/logs
+            - title: Resumable uploads
+              slug: storage/uploads/resumable-uploads
+              items:
+                - title: Uppy with a signing endpoint
+                  slug: storage/uploads/uppy-s3-multipart
+                - title: Uppy Companion
+                  slug: storage/uploads/uppy-companion
+                - title: Import from URLs and cloud services
+                  slug: storage/uploads/uppy-remote-sources
+                - title: Browser-side signing
+                  slug: storage/uploads/uppy-browser-signing
+                - title: Uppy with tus
+                  slug: storage/uploads/uppy-tus
+                - title: Recover after a reload
+                  slug: storage/uploads/uppy-golden-retriever
+            - title: rclone
+              slug: storage/rclone
         - section: Reference
           items:
             - title: S3 compatibility
@@ -850,24 +1045,188 @@
               slug: ai-gateway/overview
             - title: Quickstart
               slug: ai-gateway/get-started
-            - title: Models
+            - title: Model reference
               slug: ai-gateway/models
+            - title: Prepaid credits
+              slug: ai-gateway/prepaid-credits
+        - section: Coding agents
+          items:
+            - title: Overview
+              slug: ai-gateway/coding-agents
+            - title: Aider
+              slug: /guides/aider-neon-ai-gateway
+            - title: AnythingLLM
+              slug: /guides/anythingllm-neon-ai-gateway
+            - title: Chatbox
+              slug: /guides/chatbox-neon-ai-gateway
+            - title: Cherry Studio
+              slug: /guides/cherry-studio-neon-ai-gateway
+            - title: Claude Code
+              slug: /guides/claude-code-neon-ai-gateway
+            - title: Cline
+              slug: /guides/cline-neon-ai-gateway
+            - title: Codex CLI
+              slug: /guides/codex-neon-ai-gateway
+            - title: Command Code
+              slug: /guides/command-code-neon-ai-gateway
+            - title: Continue CLI
+              slug: /guides/continue-neon-ai-gateway
+            - title: Crush
+              slug: /guides/crush-neon-ai-gateway
+            - title: Deep Agents Code
+              slug: /guides/deep-agents-cli-neon-ai-gateway
+            - title: DeepSeek Harness
+              slug: /guides/deepseek-harness-neon-ai-gateway
+            - title: Factory Droid
+              slug: /guides/factory-droid-neon-ai-gateway
+            - title: fast-agent
+              slug: /guides/fast-agent-neon-ai-gateway
+            - title: ForgeCode
+              slug: /guides/forgecode-neon-ai-gateway
+            - title: fx
+              slug: /guides/fx-neon-ai-gateway
+            - title: Gemini CLI
+              slug: /guides/gemini-cli-neon-ai-gateway
+            - title: GitHub Copilot CLI
+              slug: /guides/github-copilot-cli-neon-ai-gateway
+            - title: Goose
+              slug: /guides/goose-neon-ai-gateway
+            - title: gptme
+              slug: /guides/gptme-neon-ai-gateway
+            - title: Grok Build TUI
+              slug: /guides/grok-build-neon-ai-gateway
+            - title: Harbor
+              slug: /guides/harbor-neon-ai-gateway
+            - title: Hermes Agent
+              slug: /guides/hermes-agent-neon-ai-gateway
+            - title: Junie CLI
+              slug: /guides/junie-neon-ai-gateway
+            - title: Kilo Code
+              slug: /guides/kilo-code-neon-ai-gateway
+            - title: Kimchi
+              slug: /guides/kimchi-neon-ai-gateway
+            - title: Kimi Code CLI
+              slug: /guides/kimi-code-neon-ai-gateway
+            - title: Letta Code
+              slug: /guides/letta-code-neon-ai-gateway
+            - title: LibreChat
+              slug: /guides/librechat-neon-ai-gateway
+            - title: Mistral Vibe
+              slug: /guides/mistral-vibe-neon-ai-gateway
+            - title: omp
+              slug: /guides/omp-neon-ai-gateway
+            - title: Open WebUI
+              slug: /guides/open-webui-neon-ai-gateway
+            - title: OpenCode
+              slug: /guides/opencode-neon-ai-gateway
+            - title: OpenHands
+              slug: /guides/openhands-neon-ai-gateway
+            - title: Pi
+              slug: /guides/pi-neon-ai-gateway
+            - title: Poolside
+              slug: /guides/poolside-neon-ai-gateway
+            - title: ProxyAI
+              slug: /guides/proxyai-neon-ai-gateway
+            - title: Qoder CLI
+              slug: /guides/qoder-cli-neon-ai-gateway
+            - title: Qwen Code
+              slug: /guides/qwen-code-neon-ai-gateway
+            - title: Stakpak
+              slug: /guides/stakpak-neon-ai-gateway
+            - title: Strix
+              slug: /guides/strix-neon-ai-gateway
+            - title: T3 Code
+              slug: /guides/t3-code-neon-ai-gateway
+            - title: ZCode
+              slug: /guides/zcode-neon-ai-gateway
+            - title: Zed
+              slug: /guides/zed-neon-ai-gateway
         - section: APIs
           items:
             - title: Chat completions
               slug: ai-gateway/chat-completions
+            - title: Embeddings
+              slug: ai-gateway/embeddings
+            - title: Decisions
+              slug: ai-gateway/decisions
+              tag: new
+              tagTheme: green
             - title: OpenAI Responses API
               slug: ai-gateway/openai-responses
             - title: Anthropic Messages API
               slug: ai-gateway/anthropic-messages
             - title: Gemini API
               slug: ai-gateway/gemini
+        - section: Recipes
+          items:
+            - title: Overview
+              slug: ai-gateway/recipes
+            - title: Core patterns
+              items:
+                - title: Tool calling
+                  slug: ai-gateway/recipes/tool-calling
+                - title: Structured output
+                  slug: ai-gateway/recipes/structured-output
+                - title: Search grounding
+                  slug: ai-gateway/recipes/search-grounding
+                - title: Model fallback on 429 and 503
+                  slug: ai-gateway/recipes/model-fallback
+                - title: Vision, PDF, and audio input
+                  slug: ai-gateway/recipes/multimodal-input
+            - title: Text and image tasks
+              items:
+                - title: Summarize text
+                  slug: ai-gateway/recipes/summarize
+                - title: Classify text
+                  slug: ai-gateway/recipes/classify
+                - title: Translate text
+                  slug: ai-gateway/recipes/translate
+                - title: Image generation
+                  slug: ai-gateway/recipes/image-generation
+                - title: Caption images
+                  slug: ai-gateway/recipes/caption
+            - title: Full workflows
+              items:
+                - title: Invoice and receipt extraction
+                  slug: ai-gateway/recipes/invoice-extraction
+                - title: Audio transcription
+                  slug: ai-gateway/recipes/audio-transcription
+                - title: Per-user cost and rate limits
+                  slug: ai-gateway/recipes/per-user-cost-rate-limits
+                - title: Evals
+                  slug: ai-gateway/recipes/evals
         - section: Reference
           items:
+            - title: Prompt caching
+              slug: ai-gateway/prompt-caching
+              tag: new
+              tagTheme: green
             - title: Authentication
               slug: ai-gateway/authentication
+            - title: Data retention
+              slug: ai-gateway/data-retention
+            - title: Logs
+              slug: ai-gateway/logs
             - title: Troubleshooting
               slug: ai-gateway/troubleshooting
+    - title: Lakebase Search
+      icon: search
+      slug: ai/lakebase-search
+      items:
+        - title: Overview
+          slug: ai/lakebase-search
+        - title: Get started
+          slug: ai/lakebase-search-get-started
+        - title: Optimize
+          slug: ai/lakebase-search-optimization
+        - section: Extension reference
+          items:
+            - title: lakebase_vector
+              slug: extensions/lakebase-vector
+            - title: lakebase_text
+              slug: extensions/lakebase-text
+            - title: lakebase_tokenizer
+              slug: extensions/lakebase-tokenizer
 
 - nav: Platform
   title: Platform
@@ -901,8 +1260,8 @@
                   items:
                     - title: Manage organizations via API
                       slug: manage/orgs-api
-                    - title: Query organization metrics via API
-                      slug: manage/orgs-api-consumption
+                    - title: Query consumption metrics via API
+                      slug: guides/consumption-metrics
                 - title: CLI
                   items:
                     - title: CLI actions
@@ -918,8 +1277,6 @@
         - section: Projects & resources
           icon: book
           items:
-            - title: Object hierarchy
-              slug: manage/overview
             - title: Projects
               slug: manage/projects
             - title: Multitenancy
@@ -936,61 +1293,11 @@
               slug: guides/tables
             - title: Integrations
               slug: manage/integrations
-        - section: Monitoring & observability
-          icon: report
-          items:
-            - title: Overview
-              slug: introduction/monitoring
-            - title: Metrics & logs
-              slug: reference/metrics-logs
-              icon: report
-            - title: Monitoring dashboard
-              slug: introduction/monitoring-page
-            - title: System operations
-              slug: manage/operations
-            - title: Active queries
-              slug: introduction/monitor-active-queries
-            - title: Query performance
-              slug: introduction/monitor-query-performance
-            - title: Logs
-              slug: introduction/monitor-logs
-            - title: Third-party monitoring
-              items:
-                - title: Datadog
-                  slug: guides/datadog
-                - title: Grafana Cloud
-                  slug: guides/grafana-cloud
-                - title: OpenTelemetry
-                  slug: guides/opentelemetry
-                - title: pgAdmin
-                  slug: introduction/monitor-pgadmin
-                - title: PgHero
-                  slug: introduction/monitor-pghero
         - section: Operations & maintenance
           icon: settings
           items:
             - title: Production checklist
               slug: get-started/production-checklist
-            - title: Backup & restore
-              slug: manage/backups
-              items:
-                - title: Backup & restore
-                  slug: guides/backup-restore
-                - title: History window
-                  slug: introduction/history-window
-                - title: Instant restore
-                  slug: introduction/branch-restore
-                - title: Overview
-                  slug: manage/backups
-                - title: Backup with pg_dump
-                  slug: manage/backup-pg-dump
-                - title: Automate pg_dump backups
-                  slug: manage/backup-pg-dump-automate
-                  items:
-                    - title: Part 1 - Create an S3 bucket
-                      slug: manage/backups-aws-s3-backup-part-1
-                    - title: Part 2 - Automate nightly backups
-                      slug: manage/backups-aws-s3-backup-part-2
             - title: Updates
               slug: manage/updates
               items:
@@ -1002,6 +1309,37 @@
                   slug: manage/updates
             - title: Regions
               slug: introduction/regions
+    - title: Monitoring & observability
+      slug: introduction/monitoring
+      icon: report
+      items:
+        - title: Overview
+          slug: introduction/monitoring
+        - title: Metrics & logs
+          slug: reference/metrics-logs
+          icon: report
+        - title: Monitoring dashboard
+          slug: introduction/monitoring-page
+        - title: System operations
+          slug: manage/operations
+        - title: Active queries
+          slug: introduction/monitor-active-queries
+        - title: Query performance
+          slug: introduction/monitor-query-performance
+        - title: Logs
+          slug: introduction/monitor-logs
+        - title: Third-party monitoring
+          items:
+            - title: Datadog
+              slug: guides/datadog
+            - title: Grafana Cloud
+              slug: guides/grafana-cloud
+            - title: OpenTelemetry
+              slug: guides/opentelemetry
+            - title: pgAdmin
+              slug: introduction/monitor-pgadmin
+            - title: PgHero
+              slug: introduction/monitor-pghero
     - title: Resilience & architecture
       slug: introduction/architecture-overview
       icon: architecture
@@ -1034,15 +1372,6 @@
           items:
             - title: Backup & restore
               slug: guides/backup-restore
-            - title: History window
-              slug: introduction/history-window
-            - title: Instant restore
-              slug: introduction/branch-restore
-            - title: Time Travel
-              slug: guides/time-travel-assist
-              items:
-                - title: Time Travel tutorial
-                  slug: guides/time-travel-tutorial
             - title: Schema diff
               slug: guides/schema-diff
               items:
@@ -1054,16 +1383,22 @@
       items:
         - title: Overview
           slug: security/security-overview
+        - title: Security checklist
+          slug: security/security-checklist
         - title: Security reporting
           slug: security/security-reporting
         - title: Compliance
           slug: security/compliance
         - title: HIPAA
           slug: security/hipaa
-        - title: Acceptable Use Policy
-          slug: security/acceptable-use-policy
         - title: AI use in Neon
           slug: security/ai-use-in-neon
+        - section: Legal
+          items:
+            - title: Service Level Agreement
+              slug: legal/sla
+            - title: Acceptable Use Policy
+              slug: security/acceptable-use-policy
     - title: Plans & billing
       slug: introduction/about-billing
       icon: billing
@@ -1076,16 +1411,16 @@
           slug: introduction/agent-plan
         - title: Manage billing
           slug: introduction/manage-billing
-        - title: Spending notifications
-          slug: introduction/spending-notifications
-          tag: new
-          tagTheme: green
+        - title: Spending limits
+          slug: introduction/spending-limits
         - title: Monitor billing
           slug: introduction/monitor-usage
         - title: Usage and cost calculations
           slug: introduction/usage-calculations
         - title: Cost optimization
           slug: introduction/cost-optimization
+        - title: Reduce storage
+          slug: introduction/reduce-storage
         - title: Network transfer costs
           slug: introduction/network-transfer
         - title: AWS Marketplace
@@ -1115,77 +1450,76 @@
               slug: guides/consumption-metrics
             - title: Query consumption metrics (legacy)
               slug: guides/consumption-metrics-legacy
-        - section: Claimable Postgres
+        - section: Claimable Neon
           icon: rocket
           items:
-            - title: Claimable Postgres
-              slug: reference/claimable-postgres
+            - title: Claimable Neon
+              slug: reference/claimable-neon
         - section: Guides
           icon: book
           items:
             - title: Claimable database integration
               slug: workflows/claimable-database-integration
     - title: AI agents on Neon
-      slug: ai/ai-agents-tools
+      slug: ai/agent-setup
       icon: ai-agent
       items:
-        - section: Neon for AI Agents
+        - section: Set up your AI agent
           icon: ai-agent
+          items:
+            - title: Overview
+              slug: ai/agent-setup
+            - title: Claude Code
+              slug: ai/agent-setup/claude-code
+            - title: Cursor
+              slug: ai/agent-setup/cursor
+            - title: Codex
+              slug: ai/agent-setup/codex
+            - title: VS Code and GitHub Copilot
+              slug: ai/agent-setup/vscode
+            - title: Claude.ai and Claude Desktop
+              slug: ai/agent-setup/claude-ai
+            - title: ChatGPT
+              slug: ai/agent-setup/chatgpt
+            - title: Grok Bot
+              slug: ai/agent-setup/grok-bot
+            - title: Other agents
+              slug: ai/connect-mcp-clients-to-neon
+        - section: Reference
+          icon: docs
+          items:
+            - title: Neon MCP Server
+              slug: ai/neon-mcp-server
+            - title: Agent Skills
+              slug: ai/agent-skills
+        - section: Build agents on Neon
+          icon: openai
           items:
             - title: Agent plan
               slug: introduction/agent-plan
             - title: AI Agent integration
               slug: guides/ai-agent-integration
-        - title: AI for Agents
-          icon: ai-agent
-          slug: ai/ai-agents-tools
+            - title: Neon for Agent platforms
+              slug: https://neon.com/use-cases/ai-agents
+            - title: Database versioning
+              slug: ai/ai-database-versioning
+            - title: Software factory starter prompt
+              slug: ai/software-factory-starter-prompt
+            - title: Neon API Reference
+              slug: reference/api
+        - section: Agent frameworks
+          icon: frameworks
           items:
-            - title: Overview
-              slug: ai/ai-agents-tools
-            - section: MCP integration
-              icon: api
-              items:
-                - title: Overview
-                  slug: ai/neon-mcp-server
-                - title: Connect MCP clients
-                  slug: ai/connect-mcp-clients-to-neon
-            - section: Agent Skills
-              icon: docs
-              items:
-                - title: Agent Skills
-                  slug: ai/agent-skills
-                - title: Claude Code plugin
-                  slug: ai/ai-claude-code-plugin
-                - title: Codex plugin
-                  slug: ai/ai-codex-plugin
-                - title: Cursor plugin
-                  slug: ai/ai-cursor-plugin
-                - title: GitHub Copilot agents
-                  slug: ai/ai-github-copilot-agents
-            - section: Build AI agents
-              icon: openai
-              items:
-                - title: Neon for Agent platforms
-                  slug: https://neon.com/use-cases/ai-agents
-                - title: Database versioning
-                  slug: ai/ai-database-versioning
-                - title: Neon API Reference
-                  slug: reference/api
-                - title: Lakebase Search
-                  slug: ai/lakebase-search
-            - section: Agent frameworks
-              icon: frameworks
-              items:
-                - title: AgentStack
-                  slug: https://neon.com/guides/agentstack-neon
-                - title: AutoGen
-                  slug: https://neon.com/guides/autogen-neon
-                - title: Azure AI Agent Service
-                  slug: https://neon.com/guides/azure-ai-agent-service
-                - title: Composio + CrewAI
-                  slug: https://neon.com/guides/composio-crewai-neon
-                - title: LangGraph
-                  slug: https://neon.com/guides/langgraph-neon
+            - title: AgentStack
+              slug: https://neon.com/guides/agentstack-neon
+            - title: AutoGen
+              slug: https://neon.com/guides/autogen-neon
+            - title: Azure AI Agent Service
+              slug: https://neon.com/guides/azure-ai-agent-service
+            - title: Composio + CrewAI
+              slug: https://neon.com/guides/composio-crewai-neon
+            - title: LangGraph
+              slug: https://neon.com/guides/langgraph-neon
 
 - nav: Reference
   title: Reference
@@ -1208,16 +1542,34 @@
                   slug: cli/quickstart
             - title: Setup and context
               items:
-                - title: auth
-                  slug: cli/auth
+                - title: login
+                  slug: cli/login
                 - title: init
                   slug: cli/init
+                - title: ask
+                  slug: cli/ask
+                - title: docs
+                  slug: cli/docs
+                  tag: new
+                  tagTheme: green
+                - title: mcp
+                  slug: cli/mcp
+                - title: skills
+                  slug: cli/skills
+                - title: plugins
+                  slug: cli/plugins
+                - title: claim
+                  slug: cli/claim
                 - title: bootstrap
                   slug: cli/bootstrap
                 - title: link
                   slug: cli/link
                 - title: checkout
                   slug: cli/checkout
+                - title: git
+                  slug: cli/git
+                  tag: new
+                  tagTheme: green
                 - title: env
                   slug: cli/env
                 - title: set-context
@@ -1232,6 +1584,8 @@
                   slug: cli/api-keys
                 - title: completion
                   slug: cli/completion
+                - title: feedback
+                  slug: cli/feedback
             - title: Projects and branches
               items:
                 - title: snapshots
@@ -1242,6 +1596,8 @@
                   slug: cli/projects
                 - title: branches
                   slug: cli/branches
+                - title: postgres
+                  slug: cli/postgres
                 - title: databases
                   slug: cli/databases
                 - title: roles
@@ -1268,12 +1624,18 @@
               items:
                 - title: functions
                   slug: cli/functions
+                - title: triggers
+                  slug: cli/triggers
                 - title: buckets
                   slug: cli/buckets
                 - title: data-api
                   slug: cli/data-api
                 - title: neon-auth
                   slug: cli/neon-auth
+                - title: realtime
+                  slug: cli/realtime
+                - title: credentials
+                  slug: cli/credentials
             - title: Organizations and networking
               items:
                 - title: api
@@ -1290,6 +1652,8 @@
                   slug: cli/inspect
                 - title: logs
                   slug: cli/logs
+                - title: incidents
+                  slug: cli/incidents
         - section: API
           icon: api
           items:
@@ -1299,9 +1663,9 @@
               slug: reference/api/get-started
             - title: Key concepts
               slug: reference/api/key-concepts
-            - section: API Reference
-              title: Endpoint index
+            - title: Search endpoints
               slug: reference/api/reference
+            - section: API Reference
               items: []
         - section: SDKs
           icon: sdk
@@ -1310,8 +1674,12 @@
               slug: reference/sdk
             - title: Auth and Data API SDK
               slug: reference/javascript-sdk
+            - title: Live SQL API SDK
+              slug: realtime/sdks/typescript
             - title: Neon Management SDK
               slug: reference/typescript-sdk
+            - title: Effect bindings
+              slug: reference/effect-sdk
             - title: Migrate to @neon/sdk
               slug: reference/migrate-api-client-to-sdk
             - title: Python SDK (Neon API)
@@ -1351,8 +1719,8 @@
                       slug: guides/cloudflare-pages
                     - title: Cloudflare Workers
                       slug: guides/cloudflare-workers
-                - title: Deno
-                  slug: guides/deno
+                - title: Fly.io
+                  slug: guides/fly
                 - title: Heroku
                   slug: guides/heroku
                 - title: Koyeb
@@ -1378,8 +1746,6 @@
                       slug: guides/vercel-manual
                     - title: Connecting to Neon from Vercel
                       slug: guides/vercel-connection-methods
-                    - title: Migrating from Vercel Postgres
-                      slug: guides/vercel-postgres-transition-guide
             - title: Develop
               items:
                 - title: Convex
@@ -1392,6 +1758,31 @@
                   slug: guides/prisma
                 - title: TypeORM
                   slug: guides/typeorm
+            - title: Email
+              items:
+                - title: Resend
+                  slug: guides/resend
+                  items:
+                    - title: Send email with Resend
+                      slug: guides/resend
+                    - title: Store Resend webhook events
+                      slug: guides/resend-webhooks
+                - title: Loops
+                  slug: guides/loops
+                  items:
+                    - title: Send email with Loops
+                      slug: guides/loops
+                    - title: Store Loops webhook events
+                      slug: guides/loops-webhooks
+                - title: AutoSend
+                  slug: guides/autosend
+                - title: Mailtrap
+                  slug: guides/mailtrap
+                  items:
+                    - title: Send email with Mailtrap
+                      slug: guides/mailtrap
+                    - title: Store Mailtrap webhook events
+                      slug: guides/mailtrap-webhooks
             - title: File & media storage
               items:
                 - title: File storage
@@ -1416,33 +1807,25 @@
                   slug: guides/askyourdatabase
                 - title: Cloudflare Hyperdrive
                   slug: guides/cloudflare-hyperdrive
-                - title: Draxlr
-                  slug: guides/draxlr
                 - title: Exograph
                   slug: guides/exograph
-                - title: Grafbase
-                  slug: guides/grafbase
                 - title: Hasura
                   slug: guides/hasura
                 - title: PostgREST
                   slug: guides/postgrest
-                - title: WunderGraph
-                  slug: guides/wundergraph
             - title: Replicate from Neon
               items:
                 - title: Airbyte
                   slug: guides/logical-replication-airbyte
-                - title: Bemi
-                  slug: guides/bemi
                 - title: ClickHouse
                   slug: guides/logical-replication-clickhouse
                 - title: Confluent
                   slug: guides/logical-replication-kafka-confluent
                 - title: Databricks
                   slug: guides/logical-replication-databricks
-                - title: Decodable
-                  slug: guides/logical-replication-decodable
-                - title: Estuary Flow
+                - title: DBConvert Streams
+                  slug: guides/logical-replication-dbconvert-streams
+                - title: Estuary
                   slug: guides/logical-replication-estuary-flow
                 - title: Fivetran
                   slug: guides/logical-replication-fivetran
@@ -1450,18 +1833,14 @@
                   slug: guides/logical-replication-inngest
                 - title: Materialize
                   slug: guides/logical-replication-materialize
+                - title: Neon to Lakebase
+                  slug: guides/logical-replication-neon-to-lakebase
                 - title: Neon to Neon
                   slug: guides/logical-replication-neon-to-neon
                 - title: Postgres
                   slug: guides/logical-replication-postgres
-                - title: Prisma Pulse
-                  slug: guides/logical-replication-prisma-pulse
-                - title: Sequin
-                  slug: guides/sequin
                 - title: Snowflake
                   slug: guides/logical-replication-airbyte-snowflake
-                - title: Stacksync
-                  slug: guides/logical-replication-stacksync
             - title: Replicate to Neon
               items:
                 - title: AlloyDB
@@ -1470,13 +1849,15 @@
                   slug: guides/logical-replication-rds-to-neon
                 - title: Cloud SQL
                   slug: guides/logical-replication-cloud-sql
+                - title: Lakebase to Neon
+                  slug: guides/logical-replication-lakebase-to-neon
                 - title: Neon to Neon
                   slug: guides/logical-replication-neon-to-neon
                 - title: Postgres
                   slug: guides/logical-replication-postgres-to-neon
-                - title: Replicate from Azure
+                - title: Azure
                   slug: import/migrate-from-azure-postgres
-                - title: Replicate from Supabase
+                - title: Supabase
                   slug: guides/logical-replication-supabase-to-neon
             - title: Schema Migration
               items:
@@ -1520,6 +1901,9 @@
                   slug: serverless/serverless-driver
                 - title: Trigger serverless functions with Inngest
                   slug: guides/trigger-serverless-functions
+        - title: Set up your AI agent
+          icon: ai-agent
+          slug: ai/agent-setup
         - title: Local development
           icon: container
           slug: local/neon-local
@@ -1531,6 +1915,13 @@
         - title: Terraform
           slug: reference/terraform
           icon: terraform
+          items:
+            - title: Manage Neon with Terraform
+              slug: reference/terraform
+              tag: beta
+            - title: Migrate from kislerdm/neon
+              slug: reference/terraform-migrate
+              tag: beta
         - title: CI/CD
           icon: workflows
           slug: guides/branching-github-actions
@@ -1552,6 +1943,9 @@
         - title: Support
           slug: introduction/support
           icon: support
+        - title: Send feedback
+          slug: introduction/feedback
+          icon: info
         - title: Community
           slug: community/community-intro
           icon: community
@@ -1560,6 +1954,10 @@
               slug: community/community-intro
             - title: Docs contribution guide
               slug: community/contribution-guide
+            - title: Style guide
+              slug: community/style-guide
+            - title: Glossary guidelines
+              slug: community/glossary-guide
             - title: Using Mermaid diagrams
               slug: community/mermaid-diagrams
             - title: Component guide
@@ -1568,8 +1966,6 @@
               slug: community/component-specialized
             - title: Component icon guide
               slug: community/component-icon-guide
-            - title: Component architecture
-              slug: community/component-architecture
             - title: AI tools for documentation
               slug: community/ai-tools
             - title: Using docs as Markdown (LLMs)

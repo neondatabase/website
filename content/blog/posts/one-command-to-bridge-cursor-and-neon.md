@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/one-command-to-bridge-cursor-and-neon/cover.jpg
-  alt: null
+  alt: 'Terminal running npx neonctl init to configure the Neon MCP server, with a Neon integration enabled notice'
 isFeatured: true
 seo:
   title: One Command to Bridge Cursor and Neon - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/one-command-to-bridge-cursor-and-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/one-command-to-bridge-cursor-and-neon/neon-one-command-1-1024x576-25f153c0.jpg)
+![Terminal running npx neonctl init to configure the Neon MCP server, with a Neon integration enabled notice](https://cdn.neonapi.io/public/images/pages/blog/one-command-to-bridge-cursor-and-neon/neon-one-command-1-1024x576-25f153c0.jpg)
 
 **We’ve built a new way to connect your app to Neon right from Cursor.** You can now run a single command to set up your Neon project, configure the MCP server, and enable the Neon integration:
 
@@ -120,7 +120,7 @@ Once `neonctl init` connects your app to Neon, Cursor gains full project context
 
 ## Try it
 
-If you’re a Cursor user, you can try this today, and [tell us in Discord how it went](https://discord.gg/92vNTzKDGp). You can also email us at [feedback@neon.com](mailto:feedback@neon.com) – we read every single email and truly appreciate your input.
+If you’re a Cursor user, you can try this today, and [tell us in Discord how it went](https://neon.com/discord). You can also email us at [feedback@neon.com](mailto:feedback@neon.com) – we read every single email and truly appreciate your input.
 
 <Admonition type="tip" title="Coming soon to other IDEs">
 `neonctl init` is currently in beta for Cursor, but VS Code and Claude Code support is coming soon. [Keep an eye on our changelog.](https://neon.com/docs/changelog)

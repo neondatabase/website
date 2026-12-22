@@ -74,6 +74,7 @@ public/robots.txt
 public/md
 public/docs/**/llms.txt
 public/docs/llms-full.txt
+public/guides/**/llms.txt
 src/utils/data/github-stars.generated.json
 
 # API ref generator output (never commit — CI regenerates on every deploy)
@@ -111,3 +112,8 @@ package-lock.json
 .evals/
 
 scripts/docs-checks/neonctl/fragments/
+
+# Copybook test and eval results
+.copybook/
+# Gauge's local state, with every local run's transcript
+.gauge/

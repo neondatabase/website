@@ -1,10 +1,10 @@
 ---
-title: 'Build replayable AI Agents with Neon Snapshots'
+title: 'Build replayable AI agents with Neon snapshots'
 subtitle: 'Learn how to build AI agents that can checkpoint execution, replay failed runs, and restore previous state using Neon snapshots and the OpenAI Agents SDK.'
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-05-21T00:00:00.000Z'
-updatedOn: '2026-07-31T19:05:29.503Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 Most AI agents today are effectively black boxes.
@@ -18,20 +18,20 @@ In this guide, you'll build a **replayable AI agent** using the [OpenAI Agents S
 - Replayable runs and state restoration
 - Time-travel debugging
 
-The key idea is simple: **pair your agent's execution state with durable database state**. Every time the agent reaches a critical juncture, take a Neon snapshot and serialize the agent's memory. If a failure occurs, you can restore the database and resume the agent from the same logical point.
+The idea: **pair your agent's execution state with durable database state**. Every time the agent reaches a point you might want to return to, take a Neon snapshot and serialize the agent's memory. If a failure occurs, you can restore the database and resume the agent from the same logical point.
 
 ## Architecture overview
 
-Making an agent replayable requires capturing two critical pieces of state at the moment of interruption:
+Making an agent replayable requires capturing two pieces of state at the moment of interruption:
 
 1. **Agent state**: The conversation history, tool calls, and execution graph. The OpenAI Agents SDK provides this via the [`RunState`](https://openai.github.io/openai-agents-python/ref/run_state/) object, which can be serialized to JSON and resumed after a [human-in-the-loop](https://openai.github.io/openai-agents-python/human_in_the_loop/) interruption.
-2. **Database state**: The schema and data at the moment of the pause. Neon handles this with copy-on-write **snapshots**, which capture large databases instantly without heavy duplication.
+2. **Database state**: The schema and data at the moment of the pause. Neon handles this with copy-on-write **snapshots**, which are created instantly without copying the data.
 
-### What are Neon Snapshots?
+### What are Neon snapshots?
 
-A [Snapshot](/docs/reference/glossary#snapshot) in Neon is an immutable, point-in-time backup of your database branch's schema and data. While standard database branching is great for development and creating an isolated environment with a new connection string, snapshots are built for versioning and time-travel recovery.
+A [snapshot](/docs/reference/glossary#snapshot) in Neon is a read-only, point-in-time copy of a root branch's schema and data. A branch gives you an isolated environment with its own connection string. A snapshot is for versioning and recovery.
 
-When you call Neon's Restore API, you can restore a snapshot directly to your active branch. This in-place restore replaces the corrupted data while preserving the original database connection string. For an AI application, this means you don't need to restart or reconfigure the app after rolling back: the agent can resume execution against the restored database.
+When you call Neon's Restore API with `finalize_restore`, Neon restores the snapshot to a new branch and moves your active branch's compute and name to it. The restore replaces the corrupted data while preserving the original database connection string, and Neon keeps the previous branch. For an AI application, this means you don't need to restart or reconfigure the app after rolling back: the agent can resume execution against the restored database.
 
 By tying the agent's memory and the database snapshot together, you create a **checkpoint**. If the agent makes a destructive mistake, you can revert the database, load the `RunState` JSON, reject the bad decision, and let the agent choose a different path.
 
@@ -39,72 +39,80 @@ By tying the agent's memory and the database snapshot together, you create a **c
 
 To follow this guide, you will need:
 
-- **Python 3.10+** installed locally.
-- **Neon account:** Sign up at [console.neon.tech](https://console.neon.tech/signup) if you do not already have an account.
-- **OpenAI API key:** Required for use with the OpenAI Agents SDK. You can generate one in the [OpenAI dashboard](https://platform.openai.com/api-keys). Alternatively, you can use any LLM provider supported by the Agents SDK such as [OpenRouter](https://openrouter.ai/).
+1. **Python 3.10+** installed locally.
+2. **A Neon account with AI Gateway credits:** The AI Gateway requires [prepaid credits](/docs/ai-gateway/prepaid-credits), which are available for purchase on all plans, including Free. Sign up at [console.neon.tech](https://console.neon.tech/signup). The Free plan supports only one manual snapshot. Before running the checkpoint script a second time, delete the demo snapshot to free up your snapshot allowance. Paid plans support up to 100 snapshots ([Backup & restore](/docs/guides/backup-restore)).
+3. **The Neon CLI**, installed and authenticated:
+
+   ```bash filename="Terminal"
+   npm i -g neon@latest
+   neon login
+   ```
+
+   See the [Neon CLI quickstart](/docs/cli/quickstart) for more details.
 
 <Steps>
 
-## Create a Neon project and get credentials
+## Create a Neon project and enable AI Gateway
 
-You need a Lakebase Postgres database for the demo application, plus a Neon API key to programmatically create snapshots and restorations.
+Create a new directory for your project and run the following command to create a Neon project and enable AI Gateway:
 
-1. Log in to the [Neon Console](https://console.neon.tech/app/projects).
-2. Open your organization settings from the sidebar and go to the **API Keys** tab.
-3. Click **Create new API Key**, give it a name such as "Replayable agent demo", and copy the generated key. You will use this as `NEON_API_KEY` in your application.
-   ![Create Neon API Key](/docs/manage/org_api_keys.png)
-4. Go back to the Projects page and create a new project. You can choose any name and region.
-5. From the project dashboard, click **Connect** and copy the connection string. You will use this as the `DATABASE_URL` in your application.
+```bash filename="Terminal"
+mkdir replayable-agent-demo && cd replayable-agent-demo
+neon link
+```
 
-   ![Connection details in Neon Console](/docs/connect/connection_details.png)
+Follow the prompts:
 
-6. Go to **Settings** > **General**, to copy the **Project ID**. You will use this as `NEON_PROJECT_ID` in your application.
+1. **Organization**: Select your Neon organization.
+2. **Project**: Choose **Create new project** and name it `replayable-agent-demo`.
+3. **Region**: Choose **AWS US East (Ohio)** (`aws-us-east-2`), **AWS US East (N. Virginia)** (`aws-us-east-1`), **AWS Europe (Frankfurt)** (`aws-eu-central-1`), or **AWS Asia Pacific (Singapore)** (`aws-ap-southeast-1`). The AI Gateway is currently available only in these regions. This guide uses US East (Ohio).
+4. **Setup as code**: Accept **Manage this project's Neon setup as code**, then select **AI Gateway**. Postgres is always included.
 
-   ![Neon project Settings page](/docs/manage/settings_page.png)
+The `neon link` command creates a `.env.local` file in your project root with `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN`. You'll use these variables to connect to your Neon database and AI Gateway from Python.
 
-7. Go to **Branches**, select your default branch, and copy the **Branch ID**. You will use this as `NEON_BRANCH_ID` in your application.
+## Create an API key and save the project and branch IDs
 
-   ![Neon Console Branch ID](/docs/guides/neon-console-branch-id.png)
+The snapshot helpers call the Neon API, so they need an API key and your project ID. The `neon link` step already wrote the project ID to the `.neon` context file, and the Neon CLI can read it from there. Run the following commands to append both values to `.env.local`:
+
+```bash filename="Terminal"
+echo "NEON_PROJECT_ID=$(jq -r .projectId .neon)" >> .env.local
+echo "NEON_API_KEY=$(neon api-keys create --name replayable-agent-demo -o json | jq -r .key)" >> .env.local
+```
+
+- `jq -r .projectId .neon` reads the project ID from the `.neon` context file that `neon link` created.
+- `neon api-keys create` creates an API key for your account. The `-o json` flag outputs the key in JSON format, and `jq -r .key` extracts the key value.
 
 ## Set up the Python environment
 
-Create a new directory for your project and set up a Python virtual environment:
+Set up a Python virtual environment in your project directory and install the required dependencies:
 
-```bash
-mkdir replayable-agent-demo && cd replayable-agent-demo
-python -m venv .venv
+```bash filename="Terminal"
+python3 -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
-pip install openai-agents httpx "psycopg[binary]" python-dotenv
+pip install "openai-agents==0.26.0" "httpx==0.29.0" "psycopg[binary]==3.3.9" "python-dotenv==1.2.4"
 ```
 
-Create a `.env` file in the root of your project and add your API keys, Neon project ID, branch ID, and database URL:
-
-```env
-OPENAI_API_KEY="sk-proj-..."
-NEON_API_KEY="your-neon-api-key"
-NEON_PROJECT_ID="your-project-id"
-NEON_BRANCH_ID="br-..."  # The ID of your project's default branch
-DATABASE_URL="postgres://..."  # Your Neon connection string
-```
+<Admonition type="note" title="Version pins">
+The code in this guide is tested with `openai-agents` 0.26.0. Tool approval and `RunState` handling have changed across 0.x releases, so pin the version. Check the [OpenAI Agents SDK releases](https://github.com/openai/openai-agents-python/releases) before upgrading.
+</Admonition>
 
 ## Implement the Neon snapshot helpers
 
 You need a way to programmatically interact with Neon's API to take and restore snapshots.
 
-Create a file named `neon_helpers.py`:
+Create a file named `neon_helpers.py`. The scripts in this guide load variables from `.env.local`:
 
-```python
+```python filename="neon_helpers.py"
 import os
 import time
 import httpx
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(".env.local")
 
 NEON_API_KEY = os.getenv("NEON_API_KEY")
 PROJECT_ID = os.getenv("NEON_PROJECT_ID")
-BRANCH_ID = os.getenv("NEON_BRANCH_ID")
 
 HEADERS = {
     "Authorization": f"Bearer {NEON_API_KEY}",
@@ -115,10 +123,24 @@ HEADERS = {
 BASE_URL = f"https://console.neon.tech/api/v2/projects/{PROJECT_ID}"
 
 
+def get_root_branch_id() -> str:
+    """Return the ID of the project's root branch.
+
+    A finalized restore replaces the branch, so the root branch ID changes.
+    Resolve it fresh instead of reusing an ID saved earlier.
+    """
+    with httpx.Client() as client:
+        response = client.get(f"{BASE_URL}/branches", headers=HEADERS)
+        response.raise_for_status()
+        root = next(b for b in response.json()["branches"] if b["default"])
+        return root["id"]
+
+
 def create_snapshot(name: str) -> str:
     """Create a Neon snapshot and return its ID."""
     print(f"📸 Taking database snapshot: {name}...")
-    url = f"{BASE_URL}/branches/{BRANCH_ID}/snapshot"
+    branch_id = get_root_branch_id()
+    url = f"{BASE_URL}/branches/{branch_id}/snapshot"
 
     with httpx.Client() as client:
         response = client.post(url, headers=HEADERS, params={"name": name})
@@ -130,13 +152,14 @@ def create_snapshot(name: str) -> str:
 
 
 def restore_snapshot(snapshot_id: str) -> None:
-    """Restore a snapshot to the active branch and wait for completion."""
+    """Restore a snapshot to the root branch and wait for completion."""
     print(f"⏪ Restoring database to snapshot {snapshot_id}...")
+    branch_id = get_root_branch_id()
     url = f"{BASE_URL}/snapshots/{snapshot_id}/restore"
 
     # finalize_restore keeps the connection string stable after restore.
     payload = {
-        "target_branch_id": BRANCH_ID,
+        "target_branch_id": branch_id,
         "finalize_restore": True,
     }
 
@@ -149,10 +172,6 @@ def restore_snapshot(snapshot_id: str) -> None:
             _wait_for_operation(op["id"])
 
     print("✅ Database restore complete!")
-    print(
-        "ℹ️  After a finalized restore, fetch and store the new active branch ID "
-        "before creating more snapshots."
-    )
 
 
 def _wait_for_operation(operation_id: str):
@@ -173,93 +192,20 @@ def _wait_for_operation(operation_id: str):
 ```
 
 <Admonition type="note" title="Branch IDs after restore">
-When `finalize_restore` is `True`, Neon preserves your connection string by moving the compute endpoint to the restored branch. The connection string stays stable, but the active branch ID changes. This simple helper is enough for this demo; in production, store the new active branch ID after restore before creating the next snapshot (using the Restore API response -> Branch -> ID. Checkout the [Neon API Restore snapshot](/docs/reference/api/snapshots/restore-snapshot) for details).
+When `finalize_restore` is `True`, Neon preserves your connection string by moving the compute endpoint to the restored branch. The connection string stays stable, but the branch ID changes: the restored data lands on a new branch and the previous one is kept as `<branch_name> (old)`. If that name is already taken, for example after a second restore, Neon adds a number: `<branch_name> (old) (1)`. That is why the helpers resolve the root branch ID on each call instead of reusing a static branch ID. See [Restore snapshot](/docs/reference/api/snapshots/restore-snapshot) in the Neon API reference for details.
 </Admonition>
 
 ## Define the agent and tools
 
-You’ll create a **Database Admin agent** that serves as the administrator for a Postgres database. Whenever the agent attempts a sensitive operation such as dropping a table it will automatically pause. At that point, you’ll trigger a Neon snapshot and preserve the agent’s memory state.
+You’ll create a **Database Admin agent** that serves as the administrator for a Postgres database. Whenever the agent attempts a sensitive operation, such as dropping a table, it pauses. At that point, you’ll trigger a Neon snapshot and preserve the agent’s memory state.
 
 <Admonition type="note" title="Use your own agents">  
-The agent and tools in this guide are intentionally kept simple to highlight the basics of replayability. In a real application, your agents and tools will naturally be more sophisticated and you wouldn’t typically provide one with the ability to drop an entire table. The important takeaway is to identify the key points in your agent’s workflow where you want to capture checkpoints to enable replay and recovery.
+The agent and tools in this guide are intentionally kept simple to highlight the basics of replayability. In a real application, your agents and tools will be more complex, and you wouldn’t typically provide one with the ability to drop an entire table. What matters is identifying the points in your agent's workflow where you want checkpoints for replay and recovery.
 </Admonition>
 
 Create a file named `agent.py`:
 
-<CodeTabs labels={["OpenAI API", "OpenRouter API"]}>
-
-```python
-import os
-import psycopg
-from agents import Agent, function_tool
-from dotenv import load_dotenv
-
-load_dotenv()
-DB_URL = os.getenv("DATABASE_URL", "")
-
-
-def setup_db():
-    """Create and seed the demo users table."""
-    with psycopg.connect(DB_URL) as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                "CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, name TEXT);"
-            )
-            cur.execute("TRUNCATE users;")
-            cur.execute("INSERT INTO users (name) VALUES ('Alice'), ('Bob');")
-        conn.commit()
-
-
-def get_current_users() -> str:
-    """Return the current users from the database."""
-    try:
-        with psycopg.connect(DB_URL) as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT name FROM users;")
-                users = [row[0] for row in cur.fetchall()]
-        return f"Current users: {', '.join(users)}"
-    except psycopg.errors.UndefinedTable:
-        return "Error: The users table does not exist."
-
-
-@function_tool
-def add_user(name: str) -> str:
-    """Add a new user to the database."""
-    with psycopg.connect(DB_URL) as conn:
-        with conn.cursor() as cur:
-            cur.execute("INSERT INTO users (name) VALUES (%s)", (name,))
-        conn.commit()
-    return f"User {name} added successfully."
-
-
-@function_tool(needs_approval=True)
-def drop_users_table() -> str:
-    """Drop the entire users table. REQUIRES APPROVAL."""
-    with psycopg.connect(DB_URL) as conn:
-        with conn.cursor() as cur:
-            cur.execute("DROP TABLE users;")
-        conn.commit()
-    return "Users table dropped."
-
-
-@function_tool
-def list_users() -> str:
-    """List all current users in the database."""
-    return get_current_users()
-
-
-admin_agent = Agent(
-    name="DB Admin",
-    instructions=(
-        "You are a database administrator. You manage the 'users' table. "
-        "Use your tools to answer user requests. Verify the database state after making changes."
-    ),
-    tools=[add_user, drop_users_table, list_users],
-    model="gpt-5-mini"
-)
-```
-
-```python
+```python filename="agent.py"
 import os
 from openai import AsyncOpenAI
 import psycopg
@@ -271,7 +217,7 @@ from agents import (
 )
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(".env.local")
 DB_URL = os.getenv("DATABASE_URL", "")
 
 set_tracing_disabled(disabled=True)
@@ -328,22 +274,23 @@ def list_users() -> str:
 
 
 client = AsyncOpenAI(
-    api_key=os.getenv("OPENAI_API_KEY"), base_url=os.getenv("OPENAI_BASE_URL")
+    api_key=os.getenv("NEON_AI_GATEWAY_TOKEN"),
+    base_url=f"{os.getenv('NEON_AI_GATEWAY_BASE_URL')}/v1",
 )
-model = OpenAIChatCompletionsModel(model="openai/gpt-5-mini", openai_client=client)
+model = OpenAIChatCompletionsModel(model="gpt-5-4-mini", openai_client=client)
 
 admin_agent = Agent(
     name="DB Admin",
     instructions=(
         "You are a database administrator. You manage the 'users' table. "
-        "Use your tools to answer user requests. Verify the database state after making changes."
+        "Carry out every requested action by calling the appropriate tool. "
+        "Never ask for confirmation in chat: tools that need approval pause the run automatically. "
+        "Verify the database state after making changes."
     ),
     tools=[add_user, drop_users_table, list_users],
     model=model,
 )
 ```
-
-</CodeTabs>
 
 ## Create checkpoints on interruption
 
@@ -351,9 +298,10 @@ Now wire everything together. If the agent hits an interruption for the `drop_us
 
 Create `run.py`:
 
-```python
+```python filename="run.py"
 import asyncio
 import json
+import time
 from pathlib import Path
 from agents import Runner
 from agent import admin_agent, setup_db
@@ -378,7 +326,9 @@ async def main():
         print("\n⏸️ Agent paused for approval.")
 
         # Take a database snapshot before approving the destructive action.
-        snap_id = create_snapshot(name="pre_drop_table")
+        # Snapshot names must be unique within a project.
+        snap_name = f"pre_drop_table_{int(time.time())}"
+        snap_id = create_snapshot(name=snap_name)
 
         # Serialize the agent run state.
         agent_state = result.to_state()
@@ -419,7 +369,7 @@ The output will show the agent adding "Charlie", pausing before the destructive 
 User: Add Charlie to the database, then drop the users table entirely.
 
 ⏸️ Agent paused for approval.
-📸 Taking database snapshot: pre_drop_table...
+📸 Taking database snapshot: pre_drop_table_1780200000...
 ✅ Snapshot created: snap-fragrant-pine-ap8212hy
 💾 Checkpoint saved to checkpoint.json
 ⚠️ Approving tool: drop_users_table...
@@ -436,7 +386,7 @@ Because you saved both the Neon `snapshot_id` and the OpenAI `RunState`, you can
 
 Create `recover.py`:
 
-```python
+```python filename="recover.py"
 import asyncio
 import json
 from pathlib import Path
@@ -530,27 +480,27 @@ Notice what happens:
 
 </Steps>
 
-## Why this architecture matters
+## Benefits of this pattern
 
-This pattern of pairing agent state with Neon snapshots creates a powerful architecture for building reliable, replayable AI agents. It addresses the core challenges of AI agent failure modes:
+Pairing agent state with Neon snapshots addresses three common problems with agents that change data:
 
 - **Recoverable state:** Standard retry logic fails if an agent has already mutated state. Neon snapshots let you restore the database to the checkpointed state.
-- **Stable connections:** By using `target_branch_id` and `finalize_restore: True` in the Neon API, the compute endpoint for your database moves to the restored state. Your application connection string does not have to change.
+- **Stable connections:** By using `target_branch_id` and `finalize_restore: True` in the Neon API, the compute endpoint for your database moves to the restored branch. Your application connection string does not have to change.
 - **Auditable AI:** By serializing the `RunState` alongside database checkpoints, you maintain an audit log of what an agent saw, planned, and executed.
 
-With this pattern, your AI agents are no longer black boxes making irreversible changes. They are fully versioned, durable, and easily debuggable systems. The recovery flow above shows the immediate case; the same idea also works for older runs that you need to replay without touching production.
+The recovery flow above shows the immediate case. The same idea also works for older runs that you need to replay without touching production.
 
 ## Replay historical runs safely with branches
 
 You demonstrated an immediate rollback by restoring the database in place using `finalize_restore: True`. But what happens if you discover a bad agent decision **10 days later**?
 
-Imagine your agent processed a massive financial reconciliation workflow a week ago. Today, you realize the agent's prompt had a subtle hallucination, and it categorized a batch of transactions incorrectly. You want to replay that exact execution from 10 days ago and fix it.
+Imagine your agent processed a large financial reconciliation workflow 10 days ago. Today, you realize the agent's prompt had a subtle hallucination, and it categorized a batch of transactions incorrectly. You want to replay that exact execution from 10 days ago and fix it.
 
-You cannot restore your production database in-place to 10 days ago. You would wipe out a week of real user activity!
+You cannot restore your production database in-place to 10 days ago. You would wipe out 10 days of real user activity.
 
-This is where Neon's branching capabilities make historical replay safe:
+Neon branches make historical replay safe:
 
-1. **Create an isolated branch:** Instead of an in-place restore, use the Neon API to create a **new branch** from the 10-day-old snapshot. This creates an isolated, ephemeral clone of the database exactly as it was. You can achieve this by calling the [Restore API](/docs/reference/api/snapshots/restore-snapshot) with `finalize_restore: False` and a new `target_branch_id` for the isolated branch.
+1. **Create an isolated branch:** Instead of an in-place restore, use the Neon API to create a **new branch** from the 10-day-old snapshot. This creates an isolated, ephemeral clone of the database exactly as it was. Call the [Restore API](/docs/reference/api/snapshots/restore-snapshot) with `finalize_restore: False` (and optionally a `name` for the new branch). This restores the snapshot to a new branch and leaves production untouched.
 2. **Load the historical agent:** You retrieve the agent's 10-day-old `RunState` JSON from your object store or metadata database and load it into memory.
 3. **Inject the new connection string:** You pass the new, isolated branch's `DATABASE_URL` into the agent's environment.
 4. **Replay and correct:** You reject the historical hallucination, provide the corrected prompt, and let the agent re-run the reconciliation in the isolated branch.
@@ -562,23 +512,21 @@ By combining serialized agent memory with copy-on-write database branches, you c
 
 The examples in this guide show the minimal components required for replayability: a Postgres database, a sample `users` table, and a local `checkpoint.json` file.
 
-In practice, AI systems run inside a robust **agent harness** using an asynchronous, event-driven architecture. The core primitive that pairs an agent state with a Neon snapshot remains the same, but the surrounding infrastructure ensures the system is durable and maintainable:
+In practice, AI systems run inside an **agent harness** using an asynchronous, event-driven architecture. The core step that pairs an agent state with a Neon snapshot stays the same, but the surrounding infrastructure changes:
 
 - **Cloud state persistence:** Instead of a local `checkpoint.json`, agent memory and execution graphs are stored in an object store like AWS S3 or in a JSONB column in a separate metadata database. Every `step_id` is durably linked to a Neon `snapshot_id`.
-- **Asynchronous approvals:** Instead of a local script, an interruption triggers a webhook that sends a Slack message (or email) to a human reviewer. The agent process gracefully shuts down while waiting. When the reviewer clicks "Approve", an API endpoint wakes up the orchestrator, reloads the checkpoint, and resumes the agent.
-- **Durable orchestration:** The `while result.interruptions:` loop is replaced by a durable execution framework like Temporal, [DBOS](/guides/pydantic-ai-dbos-neon), or AWS Step Functions. If a server crashes, the orchestrator seamlessly restores the latest agent state and database snapshot on a new node.
+- **Asynchronous approvals:** Instead of a local script, an interruption triggers a webhook that sends a Slack message (or email) to a human reviewer. The agent process shuts down while waiting. When the reviewer clicks "Approve", an API endpoint wakes up the orchestrator, reloads the checkpoint, and resumes the agent.
+- **Durable orchestration:** The `while result.interruptions:` loop is replaced by a durable execution framework like Temporal, [DBOS](/guides/pydantic-ai-dbos-neon), or AWS Step Functions. If a server crashes, the orchestrator restores the latest agent state and database snapshot on a new node.
 - **Observability:** Every snapshot and agent state ID is injected as metadata into your LLM observability platform (e.g., LangSmith, Braintrust, Datadog). When looking at a trace of a failed tool call, you have a direct link to the exact database snapshot needed to debug it.
 
 ## Apply the pattern to other agent frameworks
 
-Though this guide used the OpenAI Agents SDK for demonstration, the core pattern of pairing an agent state with Neon snapshots is framework-agnostic. The key requirement is that your agent framework has some concept of current execution state or memory that can be saved and reloaded.
-
-Whether you are using [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) or [LlamaIndex Workflow Checkpointer](https://developers.llamaindex.ai/python/examples/workflow/checkpointing_workflows/), or raw API calls, every agent framework has a concept of current memory or execution state. By integrating Neon snapshots at the right points in your agent's workflow, you can achieve replayability and recoverability regardless of the specific agent framework you choose.
+This guide used the OpenAI Agents SDK, but pairing agent state with Neon snapshots works with any framework that can save and reload its execution state or memory. For example, [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) and the [LlamaIndex Workflow Checkpointer](https://developers.llamaindex.ai/python/examples/workflow/checkpointing_workflows/) both expose that state, and with raw API calls you manage it yourself. Take a Neon snapshot at the same points where you save that state.
 
 ## Resources
 
-- [Neon Snapshots API Reference](/docs/reference/api/snapshots/create-snapshot)
-- [OpenAI Agents SDK Documentation](https://openai.github.io/openai-agents-python/)
+- [Neon snapshots API reference](/docs/reference/api/snapshots/create-snapshot)
+- [OpenAI Agents SDK documentation](https://openai.github.io/openai-agents-python/)
 - [Database versioning with snapshots](/docs/ai/ai-database-versioning)
 - [Build Checkpoints For Your Agent Using Neon Snapshots](/blog/checkpoints-for-agents-with-neon-snapshots)
 - [Promoting Postgres Changes Safely From Multiple Environments to Production](/blog/promoting-postgres-changes-safely-production)

@@ -11,10 +11,9 @@ summary: >-
   and the branch is unavailable while anonymization runs.
 redirectFrom:
   - /docs/concepts/anonymized-data
-tag: new
-tagTheme: green
+  - /docs/guides/neosync-anonymize
 enableTableOfContents: true
-updatedOn: '2026-08-18T10:29:02.410Z'
+updatedOn: '2026-12-18T18:40:44.503Z'
 ---
 
 <FeatureBeta />
@@ -29,6 +28,10 @@ Neon uses [PostgreSQL Anonymizer](https://postgresql-anonymizer.readthedocs.io/)
 - **PostgreSQL Anonymizer integration**: Uses the [PostgreSQL Anonymizer extension's](/docs/extensions/postgresql-anonymizer) masking functions
 - **Branch-specific rules**: You can define different masking rules for each anonymized Neon branch
 
+<Admonition type="note" title="Postgres 19 not supported yet">
+Data anonymization isn't available on Postgres 19 projects yet because the `anon` extension doesn't support Postgres 19. Use a project on Postgres 14 through 18.
+</Admonition>
+
 <Admonition type="info" title="Static versus dynamic masking">
 This feature uses **static masking**, which permanently transforms data in the branch when anonymization runs. Unlike dynamic masking (which masks data during queries), static masking creates an actual masked copy of the data. To get fresh data from the parent, create a new anonymized branch.
 </Admonition>
@@ -42,7 +45,7 @@ This feature uses **static masking**, which permanently transforms data in the b
 To create a branch with anonymized data from the Neon Console:
 
 1. Select your project.
-2. Select **Branches** under **Project**.
+2. Select **Branches** in the sidebar.
 3. Click **New branch** to open the branch creation dialog.
    ![Neon Console 'Create new branch' dialog with 'Anonymized data' selected](/docs/workflows/anon-create-a-new-branch.png)
 4. Select a **Parent branch**. This determines the origin of the schema and data for your new branch. By default, your project's default branch (named `main` if the project was created with the CLI or API, or `production` if created in the Console) is selected, but you can choose any existing branch in your project.
@@ -61,7 +64,7 @@ Use the [Create anonymized branch](/docs/reference/api/branches/create-project-b
 ```bash
 curl -X POST \
   'https://console.neon.tech/api/v2/projects/{project_id}/branch_anonymized' \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Accept: application/json' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -101,6 +104,8 @@ The parent branch data remains unchanged. Rerunning anonymization applies rules 
 <Admonition type="note">
 The branch is unavailable for connections while anonymization is in progress.
 </Admonition>
+
+To check the result, open the **Tables** page for the branch. Masked tables and columns are marked there, and export and copy stay off until masking succeeds. See [Masked data on anonymized branches](/docs/guides/tables#masked-data-on-anonymized-branches).
 
 ## Manage masking rules
 
@@ -150,7 +155,7 @@ Example request to mask an email column:
 ```bash
 curl -X PATCH \
   'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/masking_rules' \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
     "masking_rules": [{
@@ -225,7 +230,7 @@ Use the [Get masking rules](/docs/reference/api/branches/get-masking-rules) endp
 ```bash
 curl -X GET \
   'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/masking_rules' \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Accept: application/json'
 ```
 
@@ -299,6 +304,7 @@ This query returns all rules regardless of how they were created (Console, API, 
 
 ## Limitations
 
+- Not supported on Postgres 19 yet. The `anon` extension isn't available on Postgres 19.
 - Currently cannot reset to parent, restore, or delete the read-write endpoint for anonymized branches.
 - Branch is unavailable during anonymization.
 - Masking does not fully enforce database constraints, but improvements are ongoing. For example, use **Random Unique Email** for columns with unique constraints on emails.

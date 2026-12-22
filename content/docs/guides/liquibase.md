@@ -9,7 +9,7 @@ summary: >-
   JDBC URL format for Neon and demonstrates the update and rollbackCount
   commands.
 enableTableOfContents: true
-updatedOn: '2026-08-18T10:29:02.410Z'
+updatedOn: '2026-12-22T13:46:40.580Z'
 ---
 
 Liquibase is an open-source library for tracking, managing, and applying database schema changes. To learn more about Liquibase, refer to the [Liquibase documentation](https://docs.liquibase.com/home.html).
@@ -20,11 +20,11 @@ This guide steps you through installing the Liquibase CLI, configuring Liquibase
 
 - A Neon account. See [Sign up](/docs/get-started/signing-up).
 - A Neon project. See [Create your first project](/docs/get-started/signing-up).
-- Liquibase requires Java. For Liquibase Java requirements, see [Requirements](https://docs.liquibase.com/start/install/liquibase-requirements.html). To check if you have Java installed, run `java --version`, or `java -version` on macOS.
+- Liquibase requires Java. For Liquibase Java requirements, see [Requirements](https://docs.liquibase.com/community/get-started-5-0-5/system-requirements). To check if you have Java installed, run `java --version`, or `java -version` on macOS.
 
 ## Download and extract Liquibase
 
-1. Download the Liquibase CLI from [https://www.liquibase.com/download](https://www.liquibase.com/download).
+1. Download the Liquibase Community CLI from the [Liquibase releases page on GitHub](https://github.com/liquibase/liquibase/releases).
 
 2. Extract the Liquibase files. For example:
 
@@ -109,7 +109,7 @@ For demonstration purposes, create a `blog` database in Neon with two tables, `p
 
 ## Retrieve your Neon database connection string
 
-Find your database connection string by clicking the **Connect** button on your **Project Dashboard** to open the **Connect to your database** modal. Use the selection drop-down menu.
+Find your database connection string by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal. Use the selection drop-down menu.
 
 Your Java connection string should look something like the one shown below.
 
@@ -244,10 +244,10 @@ liquibase update
 If the command was successful, you’ll see output similar to the following:
 
 ```bash
-Starting Liquibase at 07:33:53 (version 4.24.0 #14062 built at 2023-09-28 12:18+0000)
-Liquibase Version: 4.24.0
-Liquibase Open Source 4.24.0 by Liquibase
-Running Changeset: dbchangelog.xml::myIDNumber1234::AlexL
+Starting Liquibase at 07:33:53 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+Running Changeset: dbchangelog.xml::myIDNumber1234::alex
 
 UPDATE SUMMARY
 Run:                          1
@@ -256,7 +256,7 @@ Filtered out:                 0
 -------------------------------
 Total change sets:            1
 
-Liquibase: Update has been successful. Rows affected: 1
+Liquibase: Update has been successful. Rows affected: 0
 Liquibase command 'update' was executed successfully.
 ```
 
@@ -285,10 +285,10 @@ liquibase rollbackCount 1
 If the command was successful, you’ll see output similar to the following:
 
 ```bash
-Starting Liquibase at 07:36:22 (version 4.24.0 #14062 built at 2023-09-28 12:18+0000)
-Liquibase Version: 4.24.0
-Liquibase Open Source 4.24.0 by Liquibase
-Rolling Back Changeset: dbchangelog.xml::myIDNumber1234::AlexL
+Starting Liquibase at 07:36:22 (version 4.33.0 #8744 built at 2025-07-08 20:43+0000)
+Liquibase Version: 4.33.0
+Liquibase Open Source 4.33.0 by Liquibase
+Rolling Back Changeset: dbchangelog.xml::myIDNumber1234::alex
 Liquibase command 'rollbackCount' was executed successfully.
 ```
 

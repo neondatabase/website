@@ -9,10 +9,10 @@ summary: >-
   Useful when migrating from Heroku Postgres or hosting a new Node app on
   Heroku with Neon.
 enableTableOfContents: true
-updatedOn: '2026-08-18T10:29:02.410Z'
+updatedOn: '2026-11-16T20:51:17.000Z'
 ---
 
-[Heroku](https://heroku.com) is a popular platform as a service (PaaS) that enables developers to build, run, and operate applications entirely in the cloud. It simplifies the deployment process, making it a favorite among developers for its ease of use and integration capabilities.
+[Heroku](https://heroku.com) is a popular platform as a service (PaaS) that enables developers to build, run, and operate applications entirely in the cloud. It simplifies the deployment process.
 
 This guide walks you through deploying a simple Node.js application connected to a Lakebase Postgres database, on Heroku.
 
@@ -33,7 +33,7 @@ To follow along with this guide, you will need:
 
 2. Click **New Project** to create a new project.
 
-3. In your project dashboard, go to **Postgres database** > **SQL Editor** and run the following SQL command to create a new table:
+3. In the Neon Console, go to **Postgres database** > **SQL Editor** and run the following SQL command to create a new table:
 
    ```sql
    CREATE TABLE music_albums (
@@ -52,7 +52,7 @@ To follow along with this guide, you will need:
 
 ### Retrieve your Neon database connection string
 
-You can find your database connection string by clicking the **Connect** button on your **Project Dashboard**. It should look similar to this:
+You can find your database connection string by clicking the **Connect** button in the Console nav. It should look similar to this:
 
 ```bash
 postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
@@ -131,8 +131,6 @@ We will use the `Heroku CLI` to deploy our application to Heroku manually. You c
 
 ```bash
 ❯ heroku login
- ›   Warning: Our terms of service have changed:
- ›   https://dashboard.heroku.com/terms-of-service
 heroku: Press any key to open up the browser to login or q to exit:
 Opening browser to https://cli-auth.heroku.com/auth/cli/browser/...
 ```
@@ -172,10 +170,7 @@ remote: -----> Launching...
 remote:        Released v4
 remote:        https://neon-heroku-example-fda03f6acbbe.herokuapp.com/ deployed to Heroku
 remote:
-remote: Verifying deploy... done.
-remote: 2024/02/21 07:26:49 Rollbar error: empty token
 To https://git.heroku.com/neon-heroku-example.git
-remote: Verifying deploy... done.
 ```
 
 Once the deployment is complete, you should see a message with the URL of your deployed application. Navigate to this URL in your browser to see your application live on Heroku.
@@ -192,7 +187,7 @@ To delete your Neon project, follow the steps outlined in the Neon documentation
 
 - [Heroku Documentation](https://devcenter.heroku.com/)
 - [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli)
-- [Neon](/docs/introduction)
+- [Neon](/docs)
 - [Import data from Heroku Postgres to Neon](/docs/import/migrate-from-heroku)
 
 <NeedHelp/>

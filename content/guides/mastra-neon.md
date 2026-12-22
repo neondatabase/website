@@ -1,55 +1,73 @@
 ---
-title: 'Building stateful AI Agents with Mastra and Lakebase Postgres'
-subtitle: 'Learn how to give your Mastra AI agents long-term memory by integrating them with Lakebase Postgres for scalable, persistent storage.'
+title: 'Building stateful AI agents with Mastra and Lakebase Postgres'
+subtitle: 'Give your Mastra AI agents long-term memory by storing it in Lakebase Postgres on Neon.'
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-30T00:00:00.000Z'
-updatedOn: '2026-07-31T19:05:29.503Z'
+updatedOn: '2026-12-01T23:07:08.667Z'
 ---
 
 AI agents are increasingly used to create conversational assistants, customer support bots, and productivity tools. A common limitation, however, is their lack of memory. Most agents are stateless, meaning each interaction begins without awareness of past conversations or user preferences. Without the ability to recall prior exchanges, agents struggle to manage multi-turn dialogues or maintain continuity across sessions.
 
-[Mastra](https://mastra.ai/) is an unopinionated TypeScript framework for building full‑stack AI applications. To address the challenge of statelessness, it includes a native Memory module. By default, Mastra uses local file‑based storage (such as libSQL) to support rapid prototyping. For production environments, however, applications require a storage backend that is scalable, durable, and cloud‑native.
+[Mastra](https://mastra.ai/) is an unopinionated TypeScript framework for building full‑stack AI applications. To handle statelessness, it includes a built-in Memory module. By default, Mastra uses local file‑based storage (such as libSQL) for prototyping. In production, you need a durable, hosted storage backend instead.
 
-This guide explains how to integrate Mastra’s Memory component with Lakebase Postgres. By connecting Mastra to Neon, you can easily build robust AI assistants that remember user interactions across threads and sessions.
+This guide connects Mastra’s Memory module to a Postgres database on Neon and routes model requests through the [Neon AI Gateway](/docs/ai-gateway/overview), so your agents remember user interactions across threads and sessions.
 
 ## Prerequisites
 
-Before you begin, ensure you have the following:
+Before you begin, make sure you have:
 
-- **Node.js:** Version `18` or later installed on your machine.
-- **Neon account:** A free Neon project. If you don't have one, sign up at [Neon](https://console.neon.tech/signup).
-- **OpenRouter API key**: An API key from [OpenRouter](https://openrouter.ai/) (or any another provider supported by [Mastra](https://mastra.ai/models) such as OpenAI, Anthropic, etc.) to power your AI agent.
+1. **Node.js:** Version `22.13.0` or later installed on your machine. You can download it from [nodejs.org](https://nodejs.org/).
+2. **A Neon account with AI Gateway credits:** The AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan, including the Free plan. Sign up at [console.neon.tech](https://console.neon.tech/signup).
+3. The **Neon CLI**, installed and authenticated:
+
+   ```bash filename="Terminal"
+   npm i -g neon@latest
+   neon login
+   ```
+
+   See the [Neon CLI quickstart](/docs/cli/quickstart) for more details.
 
 <Steps>
 
-## Create a Neon project
+## Create a Neon project and enable AI Gateway
 
-You need a Lakebase Postgres database to store your agent's memory. Mastra will automatically create the necessary tables for you on its first interaction.
+You need a Neon project with a Postgres database to store your agent's memory and the AI Gateway enabled to serve models for your agent.
 
-1. Log in to the [Neon Console](https://console.neon.tech) and select your project.
-2. Navigate to the **Dashboard** and click on the **Connect** button to view your connection details.
-3. Copy the Postgres connection string (it should look like `postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/postgres?sslmode=require&channel_binding=require`).
+Run the following commands to create a new project directory and link it to Neon:
 
-![Connection details in Neon Console](/docs/connect/connection_details.png)
+```bash filename="Terminal"
+mkdir mastra-neon-agent && cd mastra-neon-agent
+neon link
+```
+
+Follow the prompts:
+
+1. **Organization**: Select your Neon organization.
+2. **Project**: Choose **Create new project** and name it `mastra-neon-agent`.
+3. **Region**: Choose **AWS US East (Ohio)** (`aws-us-east-2`), **AWS US East (N. Virginia)** (`aws-us-east-1`), **AWS Europe (Frankfurt)** (`aws-eu-central-1`), or **AWS Asia Pacific (Singapore)** (`aws-ap-southeast-1`). This guide uses US East (Ohio).
+4. **Setup as code**: Accept **Manage this project's Neon setup as code**, then select **AI Gateway**. Postgres is always included.
+
+The `neon link` command creates a `.env.local` file in your project root with `DATABASE_URL`, `NEON_AI_GATEWAY_BASE_URL`, and `NEON_AI_GATEWAY_TOKEN`. You'll use these variables in your Mastra configuration to connect to your database on Neon and route model requests through the AI Gateway.
 
 ## Initialize a new Mastra project
 
-Open your terminal and create a new directory for your agent project. Initialize a standard Node.js project and install Mastra's core packages alongside the PostgreSQL adapter and Memory module.
+In the `mastra-neon-agent` directory you linked with `neon link`, install Mastra and its dependencies:
 
 ```bash
-mkdir mastra-neon-agent && cd mastra-neon-agent
-npm init -y
-
-npm install -D typescript @types/node mastra@latest
-npm install @mastra/core@latest zod@^4 @mastra/memory@latest @mastra/pg@latest
+npm install -D "typescript@7.0.2" "@types/node@26.6.11" "tsx@4.23.15" "mastra@1.40.2"
+npm install "@mastra/core@1.86.0" "zod@4.6.7" "@mastra/memory@1.41.3" "@mastra/pg@1.38.0"
 
 npx tsc --init
 ```
 
+<Admonition type="note" title="Mastra version">
+The example code in this guide uses `@mastra/core` v1.86.0. If you are using a different version, check the [Mastra changelog](https://mastra.ai/topics/changelog) for any breaking changes that may affect your code.
+</Admonition>
+
 Update your `tsconfig.json` to ensure TypeScript resolves modules correctly for Mastra:
 
-```json
+```json filename="tsconfig.json"
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -60,7 +78,8 @@ Update your `tsconfig.json` to ensure TypeScript resolves modules correctly for 
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "outDir": "dist"
+    "outDir": "dist",
+    "types": ["node"]
   },
   "include": ["src/**/*"]
 }
@@ -68,7 +87,7 @@ Update your `tsconfig.json` to ensure TypeScript resolves modules correctly for 
 
 Update your `package.json` to add `dev` and `build` scripts:
 
-```json
+```json filename="package.json"
 {
   "scripts": {
     "dev": "mastra dev", // [!code ++]
@@ -77,24 +96,9 @@ Update your `package.json` to add `dev` and `build` scripts:
 }
 ```
 
-## Set your environment variables
-
-Create a `.env` file in the root of your project to hold your API keys and Neon connection string.
-
-```bash
-touch .env
-```
-
-Add the following values, replacing the placeholders with your actual credentials:
-
-```bash
-DATABASE_URL="postgresql://<user>:<password>@<endpoint>.neon.tech/<dbname>?sslmode=require"
-OPENROUTER_API_KEY="your-openrouter-api-key"
-```
-
 ## Configure Mastra to use your database on Neon for storage
 
-Mastra uses a central configuration file to tie your agents, workflows, and storage together. By default, agents share **instance-level storage**.
+Mastra uses a central configuration file to tie your agents, workflows, and storage together. By default, agents share **instance-level storage**, which you declare once on the `Mastra` instance.
 
 Create a new directory structure `src/mastra` and add an `index.ts` file:
 
@@ -103,9 +107,9 @@ mkdir -p src/mastra
 touch src/mastra/index.ts
 ```
 
-Add the following code to `src/mastra/index.ts` to configure Mastra to use Neon as the storage backend:
+Add the following code to `src/mastra/index.ts` to configure Mastra to use your database on Neon as the storage backend:
 
-```typescript
+```typescript filename="src/mastra/index.ts"
 import { Mastra } from '@mastra/core';
 import { PostgresStore } from '@mastra/pg';
 
@@ -119,7 +123,7 @@ export const mastra = new Mastra({
 
 ## Create a stateful agent
 
-Create a simple agent that uses Mastra's Memory module to remember user interactions. This agent will store its memory in Neon, allowing it to recall past conversations.
+Create a simple agent that uses Mastra's Memory module to remember user interactions. This agent will store its memory in Lakebase Postgres, allowing it to recall past conversations.
 
 1. Create a folder for your agents:
 
@@ -129,7 +133,7 @@ Create a simple agent that uses Mastra's Memory module to remember user interact
 
 2. Create a new file `src/mastra/agents/memory-agent.ts` and add the following code:
 
-   ```typescript
+   ```typescript filename="src/mastra/agents/memory-agent.ts"
    import { Agent } from '@mastra/core/agent';
    import { Memory } from '@mastra/memory';
 
@@ -137,20 +141,22 @@ Create a simple agent that uses Mastra's Memory module to remember user interact
      id: 'memory-agent',
      name: 'Memory Agent',
      instructions: 'You are a helpful assistant. You remember details the user shares with you.',
-     model: 'openrouter/anthropic/claude-haiku-4.5',
+     model: 'neon/claude-haiku-5-5',
      memory: new Memory({
        options: {
-         lastMessages: 10, // Injects the last 10 messages into the context window
+         messageHistory: { maxTokens: 10_000 }, // Keeps recent history within a token budget
        },
      }),
    });
    ```
 
-   The above code defines a simple agent that uses the Memory module to retain the last 10 messages of conversation. The agent is powered by the `claude-haiku-4.5` model from OpenRouter.
+   The above code defines a simple agent that uses the `claude-haiku-5-5` model and has a memory module that stores interactions in your Lakebase Postgres database. The `messageHistory` option caps the conversation history sent to the model, set here to 10,000 tokens.
+
+   The agent is powered by the `claude-haiku-5-5` model through the [Neon AI Gateway](/docs/ai-gateway/overview). When you use a `neon/<model-id>` identifier such as `neon/claude-haiku-5-5`, Mastra's model router reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` from the `.env.local` file that `neon link` wrote and routes requests through your branch's AI Gateway. You can use any model from the [Neon model catalog](/docs/ai-gateway/overview#available-models) with the same setup.
 
 3. Update your Mastra configuration in `src/mastra/index.ts` to include the new agent:
 
-   ```typescript
+   ```typescript filename="src/mastra/index.ts"
    import { Mastra } from '@mastra/core';
    import { PostgresStore } from '@mastra/pg';
    import { memoryAgent } from './agents/memory-agent'; // [!code ++]
@@ -173,7 +179,7 @@ You can now test your agent to see how it retains memory across interactions. In
 
 Create a `src/test.ts` file in your project root:
 
-```typescript
+```typescript filename="src/test.ts"
 import { mastra } from './mastra/index';
 
 async function main() {
@@ -190,31 +196,40 @@ async function main() {
     );
     console.log('Agent:', response1.text);
 
+    const question2 = 'What is my favorite color?';
     const response2 = await agent.generate(
-        'What is my favorite color?',
+        question2,
         { memory: memoryContext }
     );
+    console.log('\n--- Question 2 ---');
+    console.log('User:', question2);
     console.log('Agent:', response2.text);
 
+    const question3 = 'What is the capital of France?';
     const randomQuestionResponse1 = await agent.generate(
-        'What is the capital of France?',
+        question3,
         { memory: memoryContext }
     );
     console.log('\n--- Random Question ---');
+    console.log('User:', question3);
     console.log('Agent:', randomQuestionResponse1.text);
 
+    const question4 = 'What is the speed of light in vacuum?';
     const randomQuestionResponse2 = await agent.generate(
-        'What is the speed of light in vacuum?',
+        question4,
         { memory: memoryContext }
     );
     console.log('\n--- Another Random Question ---');
+    console.log('User:', question4);
     console.log('Agent:', randomQuestionResponse2.text);
 
+    const summaryQuestion = 'Can you summarize our conversation so far?';
     const summaryResponse = await agent.generate(
-        'Can you summarize our conversation so far?',
+        summaryQuestion,
         { memory: memoryContext }
     );
     console.log('\n--- Conversation Summary ---');
+    console.log('User:', summaryQuestion);
     console.log('Agent:', summaryResponse.text);
 }
 
@@ -225,52 +240,41 @@ main().then(() => {
 });
 ```
 
-Execute the script using `tsx` (which automatically loads your `.env` and executes TypeScript):
+The first `generate()` call creates the thread in Lakebase Postgres and stores the user's favorite color. The second call retrieves that memory, and the subsequent calls demonstrate that the agent can answer unrelated questions while still retaining context.
 
-```bash
-npx tsx --env-file=.env src/test.ts
+Run the script with `tsx`. The `--env-file` flag loads the `.env.local` file:
+
+```bash filename="Terminal"
+npx tsx --env-file=.env.local src/test.ts
 ```
 
 You should see output similar to the following:
 
 ```text shouldWrap
-Agent: Hello! Nice to meet you! I've noted that your favorite color is **Blue**. I'll remember this detail about you for our future conversations.
+Agent: Hello! Thanks for sharing that. Blue is a popular favorite, and it's often associated with calm, trust, and clarity. I'll keep that in mind as we talk.
 
 Is there anything I can help you with today?
 
-Agent: Your favorite color is **Blue**!
-
-I remembered that from when you told me at the start of our conversation.
+--- Question 2 ---
+User: What is my favorite color?
+Agent: Your favorite color is blue, based on what you told me earlier.
 
 --- Random Question ---
-Agent: The capital of France is **Paris**.
-
-Is there anything else you'd like to know?
+User: What is the capital of France?
+Agent: The capital of France is Paris.
 
 --- Another Random Question ---
-Agent: The speed of light in vacuum is approximately **299,792,458 meters per second**, or about **300,000 km/s**.
-
-It's often rounded to **3 × 10⁸ m/s** in scientific calculations and is denoted by the letter "c" in physics equations.
+User: What is the speed of light in vacuum?
+Agent: The speed of light in a vacuum is exactly 299,792,458 meters per second (about 300,000 km/s, or roughly 186,000 miles per second). This value is fixed by definition, since the meter is defined in terms of the distance light travels in a specific fraction of a second.
 
 --- Conversation Summary ---
-Agent: Of course! Here's a summary of our conversation so far:
-
-1. **Your favorite color**: You told me that Blue is your favorite color, which I've remembered.
-
-2. **Question about your favorite color**: You asked me to recall your favorite color, and I correctly answered that it's Blue.
-
-3. **Capital of France**: You asked what the capital of France is, and I answered Paris.
-
-4. **Speed of light**: You asked about the speed of light in vacuum, and I explained that it's approximately 299,792,458 meters per second (or about 300,000 km/s), often denoted as "c" in physics.
-
-5. **This summary**: You've now asked me to summarize our conversation, which I'm doing right now!
-
-Is there anything else you'd like to discuss?
+User: Can you summarize our conversation so far?
+Agent: So far, you told me your favorite color is blue, and I acknowledged it. Then you asked three questions: I confirmed your favorite color is blue, told you the capital of France is Paris, and gave you the speed of light in a vacuum, which is exactly 299,792,458 meters per second.
 ```
 
-You can see that the agent successfully recalls the user's favorite color and can answer questions based on that memory. Additionally, it can provide a summary of the conversation, demonstrating its ability to retain and utilize context across multiple interactions.
+The agent recalls the user's favorite color and summarizes the whole conversation, so it's keeping context across multiple turns. Because each message is stored in Lakebase Postgres, the same `resource` and `thread` values in a later run load that history again and the agent still knows the favorite color.
 
-If you log into the [Neon Console](https://console.neon.tech) and inspect your database tables, you will now see tables like `mastra_messages` and `mastra_threads` populated with these interactions.
+If you log in to the [Neon Console](https://console.neon.tech) and inspect your database tables, you will now see tables like `mastra_messages` and `mastra_threads` populated with these interactions.
 
 ![Mastra Memory tables in Neon Console](/docs/guides/mastra-tables-neon.png)
 
@@ -278,19 +282,18 @@ If you log into the [Neon Console](https://console.neon.tech) and inspect your d
 
 ## Conclusion
 
-You’ve successfully built a stateful AI agent using Mastra and Lakebase Postgres. Your agent can now retain context across sessions, supporting more natural and consistent interactions over time.
+You built a Mastra agent that stores its memory in Lakebase Postgres and sends model requests through the Neon AI Gateway. The agent keeps context across turns and sessions, and one Neon credential reaches every model in the catalog.
 
-To go further, you can explore Mastra’s advanced memory features:
+To go further, look at Mastra’s other memory features:
 
 - [Observational Memory](https://mastra.ai/docs/memory/observational-memory): enables long‑context, continuously evolving agent memory.
 - [Semantic Recall](https://mastra.ai/docs/memory/semantic-recall): retrieves relevant past interactions using vector similarity.
 - [Custom Templates](https://mastra.ai/docs/memory/working-memory#custom-templates): define what information to store or discard for finer control.
 
-Together, these tools allow you to design agents with richer memory management, tailored to the needs of your application.
-
 ## Resources
 
 - [Neon Documentation](/docs)
+- [Neon AI Gateway](/docs/ai-gateway/overview)
 - [Mastra Docs](https://mastra.ai/docs)
 - [Mastra Memory](https://mastra.ai/docs/memory/overview)
 

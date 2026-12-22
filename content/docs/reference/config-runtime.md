@@ -8,14 +8,15 @@ summary: >-
   CI step, a deploy script, or another tool that needs to reconcile a branch
   against a neon.ts policy.
 enableTableOfContents: true
+updatedOn: '2026-12-15T21:26:22.081Z'
 ---
 
-`@neon/config-runtime` is the package the [`neon` CLI](/docs/cli/config) itself uses to run a [`neon.ts`](/docs/reference/neon-ts) policy: read a branch's live state, diff a policy against it, apply the result, and bundle and deploy Neon Functions. Import it directly when you're writing your own CI step or script and the CLI commands (`neon config plan`, `neon deploy`) don't fit. For example, a custom GitHub Actions job that applies a policy to a freshly created preview branch.
+`@neon/config-runtime` is the package the [`neon` CLI](/docs/cli/config) itself uses to run a [`neon.ts`](/docs/reference/neon-ts) policy: read a branch's live state, diff a policy against it, apply the result, bundle and deploy Neon Functions, and register their custom domains. Import it directly when you're writing your own CI step or script and the CLI commands (`neon config plan`, `neon deploy`) don't fit. For example, a custom GitHub Actions job that applies a policy to a freshly created preview branch.
 
 If you just want to run `neon.ts` from the command line, use the [`neon config` / `neon deploy` commands](/docs/cli/config) instead. Reach for this package only when you need to call the same logic from your own Node.js code.
 
 <Admonition type="note">
-`@neon/config-runtime` is filesystem- and env-agnostic: it never reads a `.neon` context file or `NEON_*` environment variables (except the `NEON_API_KEY` / `NEON_API_HOST` fallbacks documented under [Authentication](#authentication)). You resolve `projectId` and `branchId` yourself and pass them in explicitly. This is different from the `neon` CLI, which resolves both from `.neon` / `NEON_*` for you.
+`@neon/config-runtime` doesn't read a `.neon` context file, `NEON_*` environment variables, or CLI credential files. Resolve `projectId` and `branchId` yourself, then pass either an API key or a custom `api` adapter. This is different from the `neon` CLI, which resolves project context and credentials for you.
 </Admonition>
 
 ## Install
@@ -48,7 +49,11 @@ Passing a branch name where an id is expected fails with a `PLATFORM_BRANCH_NOT_
 import config from "../neon";
 import { apply, inspect, plan } from "@neon/config-runtime/v1";
 
-const target = { projectId: "solitary-fog-12345678", branchId: "br-cool-forest-12345678" };
+const target = {
+  projectId: "solitary-fog-12345678",
+  branchId: "br-cool-forest-12345678",
+  apiKey: process.env.NEON_API_KEY!,
+};
 
 const live = await inspect(target); // read the branch's current live state
 const diff = await plan(config, target); // dry-run: what would apply change?
@@ -59,15 +64,11 @@ const result = await apply(config, target); // apply the policy for real
 
 ## Authentication
 
-None of the functions on this page take a Neon session or browser login. They authenticate with a Neon API key, resolved in this order:
+None of the functions on this page take a Neon session or browser login. [Create a Neon API key in the Console](https://console.neon.tech/app/settings/api-keys), then pass it in the `apiKey` option, or inject your own `NeonApi` adapter with `api`. The package doesn't read `NEON_API_KEY` or the credentials written by `neon login`. If you omit both `apiKey` and `api`, the operation throws a `PlatformError` with code `PLATFORM_MISSING_API_KEY`.
 
-1. The `apiKey` option, if you pass one.
-2. The `NEON_API_KEY` environment variable.
-3. `~/.config/neonctl/credentials.json`, written after running `neon auth` (or `npx neonctl auth`): the same file the CLI itself uses.
+For `inspect`, `plan`, `apply`, `pullConfig`, and `pushConfig`, the optional `apiHost` selects a non-production API host. If you omit it, the package uses Neon's production API. The package doesn't read `NEON_API_HOST`. `CreateBranchOptions` has no `apiHost` field, so you can't override the host per call to `createBranch`.
 
-If none of these resolve, every function throws a `PlatformError` with code `PLATFORM_MISSING_API_KEY` and a message pointing you to [console.neon.tech/app/settings/api-keys](https://console.neon.tech/app/settings/api-keys) to generate a key. `apiHost` follows the same pattern for `inspect`, `plan`, `apply`, `pullConfig`, and `pushConfig`: pass it explicitly, or let it fall back to `NEON_API_HOST` and then Neon's production API. `createBranch` is the exception: `CreateBranchOptions` has no `apiHost` field, so you can't override the host per call there. It still honors `NEON_API_HOST` from the environment if you set it.
-
-For CI, don't rely on the local CLI credentials fallback. A script that works on a developer machine because `neon auth` wrote `~/.config/neonctl/credentials.json` will fail in a clean CI runner. Pass `apiKey` explicitly or set `NEON_API_KEY` in the job environment.
+In CI, read the secret from your CI environment and pass its value as `apiKey`, as shown in [A custom CI step](#a-custom-ci-step).
 
 Pass `api` instead to inject your own `NeonApi` adapter (used internally for tests; most callers don't need this).
 
@@ -78,7 +79,7 @@ The three functions below mirror the Terraform mental model (`inspect` reads sta
 ### `inspect`
 
 ```ts
-function inspect(options: ConfigOperationOptions): Promise<PulledBranchConfig>;
+function inspect(options: ConfigOperationOptions & { realtime?: boolean }): Promise<PulledBranchConfig>;
 ```
 
 Reads a branch's live Neon state and reverse-engineers it into a `neon.ts`-shaped `Config`, plus raw project/branch metadata. Read-only, and never mutates anything.
@@ -87,18 +88,21 @@ Reads a branch's live Neon state and reverse-engineers it into a `neon.ts`-shape
 | ------------------------------ | ---------- | ------------------------------------------------------------------------- |
 | `projectId`                    | `string`   | Required.                                                                 |
 | `branchId`                     | `string`   | Required. Must already exist on the project; `inspect` never creates one. |
-| `apiKey`                       | `string?`  | See [Authentication](#authentication).                                    |
-| `apiHost`                      | `string?`  | See [Authentication](#authentication).                                    |
+| `apiKey`                       | `string?`  | Required unless you pass `api`.                                           |
+| `apiHost`                      | `string?`  | Optional non-production API host. Defaults to Neon's production API.      |
 | `api`                          | `NeonApi?` | Inject a custom adapter (mainly for tests).                               |
+
+`inspect` also accepts `realtime` (`boolean`, optional). It defaults to `true`, which reads the branch's Realtime state. Pass `false` to skip it.
 
 Returns a `PulledBranchConfig`:
 
-| Field     | Type                                                      | Description                                                                                                                                                 |
-| --------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `project` | `{ id, name, region, pgVersion, orgId? }`                 | Project metadata.                                                                                                                                           |
-| `branch`  | `{ id, name, parent?, isDefault, protected, expiresAt? }` | Branch metadata.                                                                                                                                            |
-| `config`  | `Config`                                                  | The branch's state, expressed as a `neon.ts`-shaped policy (static `auth`/`dataApi` toggles plus a `branch` closure carrying its lifecycle/compute tuning). |
-| `preview` | `PulledPreview?`                                          | Buckets, functions, and issued credentials on the branch. Omitted entirely when the branch has none.                                                        |
+| Field                | Type                                                      | Description                                                                                                                                                                                                                          |
+| -------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `project`            | `{ id, name, region, pgVersion, orgId? }`                 | Project metadata.                                                                                                                                                                                                                    |
+| `branch`             | `{ id, name, parent?, isDefault, protected, expiresAt? }` | Branch metadata.                                                                                                                                                                                                                     |
+| `config`             | `Config`                                                  | The branch's state, expressed as a `neon.ts`-shaped policy (static `auth`/`dataApi` toggles, Realtime under `preview.realtime`, any buckets under `preview.buckets`, plus a `branch` closure carrying its lifecycle/compute tuning). |
+| `preview`            | `PulledPreview?`                                          | Buckets, functions, and issued credentials on the branch. Omitted entirely when the branch has none.                                                                                                                                 |
+| `bucketsUnavailable` | `{ status?, neonMessage?, requestId? }?`                  | Set when the bucket list request failed because Object Storage looked unavailable. `config` and `preview` then carry no buckets, so don't read an empty bucket list as "no buckets" when this is present.                            |
 
 A pulled function is reported as `{ slug, name }` only: the remote has no record of the local `source` file path, so a pulled config can't redeploy a function without you re-adding `source` by hand.
 
@@ -120,25 +124,31 @@ function apply(config: Config, options: ApplyOptions): Promise<PushResult>;
 
 Applies a `neon.ts` policy to an existing branch. Never creates a project or branch: both must already exist (use [`createBranch`](#createbranch) to provision one from a policy). `ApplyOptions` extends `ConfigOperationOptions` with:
 
-| Field                  | Type               | Default | Description                                                                                                                                                          |
-| ---------------------- | ------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `updateExisting`       | `boolean`          | `false` | Auto-confirm overriding existing remote settings (TTL, `protected`, compute settings). Without it, drift from the branch's current state throws `PushConflictError`. |
-| `allowProtectedBranch` | `boolean`          | `false` | Auto-confirm applying to a branch marked protected on Neon (see the note below the table).                                                                           |
-| `bundleFunction`       | `FunctionBundler?` | esbuild | Custom bundler for function source. See [Function bundling](#function-bundling).                                                                                     |
+| Field                     | Type                                                           | Default | Description                                                                                                                                                                                                                                                                                                              |
+| ------------------------- | -------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `updateExisting`          | `boolean`                                                      | `false` | Auto-confirm overriding existing remote settings (TTL, `protected`, compute settings, changes to or removal of Realtime and the Data API, and moving a custom domain from another function). Without it, drift from the branch's current state throws `PushConflictError`.                                               |
+| `allowProtectedBranch`    | `boolean`                                                      | `false` | Auto-confirm applying to a branch marked protected on Neon (see the note below the table).                                                                                                                                                                                                                               |
+| `confirm`                 | `(context: PushConfirmContext) => boolean \| Promise<boolean>` | none    | Asked once, before any change, when the apply needs confirmation. See [`pushConfig`](#pushconfig) for when it runs and what it receives.                                                                                                                                                                                 |
+| `beforeMutations`         | `() => void \| Promise<void>`                                  | none    | Runs once on every real apply (not on a dry run), after `confirm` approves or isn't needed and before the first change or function bundle, even when there's nothing to change. A throw aborts the apply with nothing changed.                                                                                           |
+| `bundleFunction`          | `FunctionBundler?`                                             | esbuild | Custom bundler for function source. See [Function bundling](#function-bundling).                                                                                                                                                                                                                                         |
+| `waitForFunctionBuilds`   | `boolean`                                                      | `true`  | Wait for every function deployment the apply submits to finish building, and throw when one fails or doesn't finish in time. With `false`, `apply` returns once each deployment is accepted, and a new function's URL answers `404` until its build finishes. Retargeting a custom domain always waits for its function. |
+| `onWaitForFunctionBuilds` | `(slugs: readonly string[]) => void`                           | none    | Called once with the function slugs before waiting for their builds, for example to show progress.                                                                                                                                                                                                                       |
 
-`apply` doesn't accept an interactive confirmation callback (that's only on the lower-level [`pushConfig`](#pushconfig)), so it's either non-interactive (pass `updateExisting`/`allowProtectedBranch` up front) or it fails closed: unresolved drift throws `PushConflictError` (see [Error handling](#error-handling)). Note that a protected branch with **no** other drift is not itself blocked by `allowProtectedBranch: false`; that flag only matters together with the interactive `confirm` callback on `pushConfig`.
+Without a `confirm` callback, `apply` is non-interactive: pass `updateExisting`/`allowProtectedBranch` up front, or unresolved drift throws `PushConflictError` (see [Error handling](#error-handling)). Pass `confirm` to ask before overriding existing settings or applying to a protected branch instead. A protected branch with **no** other drift isn't blocked when `allowProtectedBranch` is `false` and no `confirm` callback is set.
 
 Returns a `PushResult`:
 
-| Field        | Type               | Description                                                                                                                               |
-| ------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `projectId`  | `string`           | Target project id.                                                                                                                        |
-| `orgId`      | `string?`          | Organization id for the target project, when the API returns one.                                                                         |
-| `branchId`   | `string`           | Target branch id.                                                                                                                         |
-| `branchName` | `string`           | Target branch name.                                                                                                                       |
-| `dryRun`     | `boolean`          | `true` for `plan` / `pushConfig({ dryRun: true })`; `applied` then records planned changes only.                                          |
-| `applied`    | `AppliedChange[]`  | Ordered list of policy changes that were applied or, on dry runs, would be applied. Each entry identifies the changed resource and field. |
-| `conflicts`  | `ConflictReport[]` | Conflicts found while comparing local policy with remote state. Empty when the push can proceed.                                          |
+| Field           | Type                                     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `projectId`     | `string`                                 | Target project id.                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `orgId`         | `string?`                                | Organization id for the target project, when the API returns one.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `branchId`      | `string`                                 | Target branch id.                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `branchName`    | `string`                                 | Target branch name.                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `dryRun`        | `boolean`                                | `true` for `plan` / `pushConfig({ dryRun: true })`; `applied` then records planned changes only.                                                                                                                                                                                                                                                                                                                                                                        |
+| `applied`       | `AppliedChange[]`                        | Ordered list of policy changes that were applied or, on dry runs, would be applied. Each entry identifies the changed resource and field.                                                                                                                                                                                                                                                                                                                               |
+| `conflicts`     | `ConflictReport[]`                       | Conflicts found while comparing local policy with remote state. Empty when the push can proceed.                                                                                                                                                                                                                                                                                                                                                                        |
+| `customDomains` | `Array<{ domain, slug, cnameTarget? }>?` | Custom domains declared for the branch after the push, or what `apply` would leave in place on a dry run. `cnameTarget` is absent for a not-yet-registered domain on a dry run, and is an empty string when the region has no custom-domains front door.                                                                                                                                                                                                                |
+| `warnings`      | `string[]`                               | Advisory messages from the push, for example a function that bundles a native dependency it never declared. Always present, and empty when there's nothing to report. Bundling warnings come from the default bundler, so if you pass your own `bundleFunction`, you report your own. The push also warns about a custom domain with no CNAME target in its region, and about a custom `api` adapter that can't update a function's display name or wait for its build. |
 
 ### `createBranch`
 
@@ -148,19 +158,20 @@ function createBranch(config: Config, options: CreateBranchOptions): Promise<Cre
 
 Creates a branch **from** a `neon.ts` policy and brings it up with its declared settings in one step: it calls the Neon API directly to create the branch, then applies the rest of the policy to it with `pushConfig`. This is the flow `neon checkout <new-name>` needs when it creates a new branch, and the CLI calls this function to get it (not the other way around). Concretely, `createBranch` evaluates the policy with `branch.exists: false` (so creation-time tuning gated on `!branch.exists` actually resolves), creates the branch from the policy's `parent` (falling back to the project's default branch), then reconciles the rest of the policy onto it.
 
-| `CreateBranchOptions` field | Type               | Description                                                  |
-| --------------------------- | ------------------ | ------------------------------------------------------------ |
-| `projectId`                 | `string`           | Required.                                                    |
-| `branchName`                | `string`           | Required. Must not already exist on the project.             |
-| `apiKey`                    | `string?`          | See [Authentication](#authentication).                       |
-| `api`                       | `NeonApi?`         | Inject a custom adapter.                                     |
-| `bundleFunction`            | `FunctionBundler?` | Custom bundler. See [Function bundling](#function-bundling). |
+| `CreateBranchOptions` field | Type                                 | Description                                                                                                           |
+| --------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `projectId`                 | `string`                             | Required.                                                                                                             |
+| `branchName`                | `string`                             | Required. Must not already exist on the project.                                                                      |
+| `apiKey`                    | `string?`                            | Required unless you pass `api`.                                                                                       |
+| `api`                       | `NeonApi?`                           | Inject a custom adapter.                                                                                              |
+| `bundleFunction`            | `FunctionBundler?`                   | Custom bundler. See [Function bundling](#function-bundling).                                                          |
+| `onWaitForFunctionBuilds`   | `(slugs: readonly string[]) => void` | Called once with the function slugs before waiting for their builds. `createBranch` always waits for function builds. |
 
-Returns `{ branchId, branchName, result: PushResult }`. Throws a `PlatformError` (`PLATFORM_CONFLICT`) if `branchName` already exists, or (`PLATFORM_BRANCH_NOT_FOUND`) if the policy's `parent` names a branch that doesn't exist on the project.
+Returns `{ branchId, branchName, result: PushResult }`. Throws a `PlatformError` (`PLATFORM_CONFLICT`) if `branchName` already exists, or (`PLATFORM_BRANCH_NOT_FOUND`) if the policy's `parent` names a branch that doesn't exist on the project. If the branch is created but applying the rest of the policy then fails, it throws a `PartialBranchCreateError` (`PLATFORM_PARTIAL_BRANCH_CREATE`) that carries `branchId`, `branchName`, and `reason`. The branch exists at that point. Check for it with `isPartialBranchCreateError(err)`, then run `apply` with `updateExisting: true` to finish applying the policy.
 
 ## Lower-level: `pullConfig` and `pushConfig`
 
-`inspect`, `plan`, and `apply` are thin, intent-revealing wrappers over two lower-level primitives. Reach for these directly when you need control they don't expose: most commonly, an interactive confirmation prompt, or evaluating the `branch` closure as a creation (`branchExists: false`) so creation-time tuning resolves.
+`inspect`, `plan`, and `apply` are thin, intent-revealing wrappers over two lower-level primitives. Reach for these directly when you need control they don't expose: most commonly, evaluating the `branch` closure as a creation (`branchExists: false`) so creation-time tuning resolves.
 
 `pushConfig` always requires a `branchId` that already exists on the project; `branchExists: false` only changes how the policy is evaluated, not whether the branch has to exist. `pushConfig` never creates a branch, on `dryRun` or otherwise. If the branch doesn't exist yet, use [`createBranch`](#createbranch) instead.
 
@@ -180,7 +191,7 @@ function pushConfig(config: Config, options: PushConfigOptions): Promise<PushRes
 
 Returns the same `PushResult` shape as [`apply`](#apply). With `dryRun: true`, `applied` is the ordered list of changes that would be applied, and the function does not mutate remote state.
 
-The engine behind `plan` and `apply`. `PushConfigOptions` is `ApplyOptions` plus:
+The engine behind `plan` and `apply`. `PushConfigOptions` takes every `ApplyOptions` field, adds `branchExists` and `dryRun`, and the table below describes `confirm` in full:
 
 | Field          | Type                                                           | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | -------------- | -------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -190,11 +201,12 @@ The engine behind `plan` and `apply`. `PushConfigOptions` is `ApplyOptions` plus
 
 `PushConfirmContext` passed to `confirm`:
 
-| Field             | Type      | Description                                                                                                                                                            |
-| ----------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `branchName`      | `string`  | Target branch's name.                                                                                                                                                  |
-| `protectedBranch` | `boolean` | `true` when the branch is protected on Neon and `allowProtectedBranch` wasn't set.                                                                                     |
-| `overrideUpdates` | `boolean` | `true` when the plan would override existing remote settings and `updateExisting` wasn't set. Additive changes (enabling a service for the first time) never set this. |
+| Field             | Type                        | Description                                                                                                                                                            |
+| ----------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `branchName`      | `string`                    | Target branch's name.                                                                                                                                                  |
+| `protectedBranch` | `boolean`                   | `true` when the branch is protected on Neon and `allowProtectedBranch` wasn't set.                                                                                     |
+| `overrideUpdates` | `boolean`                   | `true` when the plan would override existing remote settings and `updateExisting` wasn't set. Additive changes (enabling a service for the first time) never set this. |
+| `overrides`       | `readonly ConflictReport[]` | The settings that would be overridden, as current and desired values, so you can show what you're asking about. Empty when only `protectedBranch` applies.             |
 
 Use `confirm` to render your own "are you sure?" prompt instead of failing closed with `PushConflictError`, for example in an interactive CLI built on top of this package.
 
@@ -210,7 +222,7 @@ function buildFunctionBundle(fn: ResolvedFunctionConfig): Promise<Uint8Array>;
 
 `buildFunctionBundle` is loaded lazily and only when a deploy actually bundles a function, so a caller that never deploys functions, or that supplies its own `bundleFunction`, never pulls esbuild's native binary into their build. Inject a custom bundler via the `bundleFunction` option on `apply` / `pushConfig` / `createBranch` when your runtime can't ship that binary, for example a single-file packaged CLI, or a restricted CI sandbox.
 
-`ResolvedFunctionConfig` (what your bundler receives) has all deploy defaults already applied: `slug`, `name`, `source` (path to the entry file), `env` (resolved key/value pairs), `runtime`, and an optional `dev` block used only by `neon dev`.
+`ResolvedFunctionConfig` (what your bundler receives) has all deploy defaults already applied: `slug`, `name`, `source` (path to the entry file), `env` (resolved key/value pairs), `runtime`, `bundler` (`"esbuild"`, `"none"`, or a custom bundler function), and an optional `dev` block used only by `neon dev`. It can also include `envVars` (the function's env declarations from `neon.ts`, unresolved; absent when it declares none) and `customDomains` (the hostnames the function should own on the branch; absent when the branch has no list to apply).
 
 <Admonition type="note">
 The `neon` CLI has its own separate `NEON_ESBUILD_PATH` escape hatch for "esbuild not found" errors (see [Deploy and manage Neon Functions](/docs/compute/functions/deploy#deploy-with-neon-functions-deploy)). That variable is read by the CLI's own bundler, not by `buildFunctionBundle` in this package, so it has no effect when you call `@neon/config-runtime` directly. Pass `bundleFunction` instead.
@@ -239,18 +251,19 @@ Putting the pieces together: a script that plans and applies a policy against a 
 ```ts filename="scripts/deploy-branch.ts"
 import { loadConfigFromFile, plan, apply } from "@neon/config-runtime/v1";
 
-// Resolve these yourself: from CI variables you set, `neon branches list --output json`,
-// or the Neon API. This package never reads `.neon` or `NEON_*` (besides NEON_API_KEY / NEON_API_HOST).
+// Resolve these yourself from CI variables, `neon branches list --output json`,
+// or the Neon API. This package never reads `.neon` or `NEON_*`.
 const projectId = process.env.NEON_PROJECT_ID!;
 const branchId = process.env.NEON_BRANCH_ID!;
+const apiKey = process.env.NEON_API_KEY!;
 const shouldApply = process.env.NEON_APPLY === "true";
 
 const { config } = await loadConfigFromFile();
 
-// NEON_API_KEY in the environment is picked up automatically, so there's no need to pass apiKey.
 const target = {
   projectId,
   branchId,
+  apiKey,
   updateExisting: true,
   allowProtectedBranch: true,
 };
@@ -280,13 +293,14 @@ Every error this package throws extends `PlatformError` (also re-exported here f
 
 The subclasses relevant to programmatic use:
 
-| Class                                                 | `code`                        | Thrown by             | When                                                                                                                                                                           |
-| ----------------------------------------------------- | ----------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `PushConflictError`                                   | `PLATFORM_PUSH_CONFLICT`      | `apply`, `pushConfig` | Local policy conflicts with remote state and you didn't pass `updateExisting`. Carries a `conflicts: ConflictReport[]` array.                                                  |
-| `PushAbortedError`                                    | `PLATFORM_PUSH_ABORTED`       | `pushConfig`          | Your `confirm` callback returned `false`. Carries `branchName` and `reasons`.                                                                                                  |
-| `ConfigLoadError`                                     | `PLATFORM_CONFIG_LOAD_FAILED` | `loadConfigFromFile`  | No config file found, or it failed to evaluate.                                                                                                                                |
-| `PlatformError` with code `PLATFORM_MISSING_API_KEY`  | `PLATFORM_MISSING_API_KEY`    | any operation         | No `apiKey` could be resolved. See [Authentication](#authentication).                                                                                                          |
-| `PlatformError` with code `PLATFORM_BRANCH_NOT_FOUND` | `PLATFORM_BRANCH_NOT_FOUND`   | any operation         | `branchId` doesn't exist on the project (see [Resolving project and branch ids](#resolving-project-and-branch-ids)), or a policy's `parent` names a branch that doesn't exist. |
+| Class                                                 | `code`                           | Thrown by             | When                                                                                                                                                                                         |
+| ----------------------------------------------------- | -------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PushConflictError`                                   | `PLATFORM_PUSH_CONFLICT`         | `apply`, `pushConfig` | Local policy conflicts with remote state and you passed neither `updateExisting` nor a `confirm` callback, or the conflict can't be resolved. Carries a `conflicts: ConflictReport[]` array. |
+| `PushAbortedError`                                    | `PLATFORM_PUSH_ABORTED`          | `apply`, `pushConfig` | Your `confirm` callback returned `false`. Carries `branchName` and `reasons`.                                                                                                                |
+| `ConfigLoadError`                                     | `PLATFORM_CONFIG_LOAD_FAILED`    | `loadConfigFromFile`  | No config file found, or it failed to evaluate.                                                                                                                                              |
+| `PlatformError` with code `PLATFORM_MISSING_API_KEY`  | `PLATFORM_MISSING_API_KEY`       | any operation         | You passed neither `apiKey` nor an `api` adapter. See [Authentication](#authentication).                                                                                                     |
+| `PlatformError` with code `PLATFORM_BRANCH_NOT_FOUND` | `PLATFORM_BRANCH_NOT_FOUND`      | any operation         | `branchId` doesn't exist on the project (see [Resolving project and branch ids](#resolving-project-and-branch-ids)), or a policy's `parent` names a branch that doesn't exist.               |
+| `PartialBranchCreateError`                            | `PLATFORM_PARTIAL_BRANCH_CREATE` | `createBranch`        | The branch was created, but applying its policy failed. The branch exists. Carries `branchId`, `branchName`, and `reason`. Check with `isPartialBranchCreateError(err)`.                     |
 
 A `ConflictReport` (on `PushConflictError.conflicts` and `PushResult.conflicts`) has `kind`, `identifier`, `field`, `current`, `desired`, and a human-readable `reason`.
 

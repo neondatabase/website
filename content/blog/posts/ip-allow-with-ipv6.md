@@ -15,11 +15,11 @@ authors:
   - raouf-chebri
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/ip-allow-with-ipv6/cover.png'
-  alt: null
+  alt: 'Street sign with a left arrow showing the IPv6 address 2001:0db8:85a3:0000:0000:8a2e:0370:7334'
 isFeatured: false
 seo:
   title: IP Allow with IPv6 - Neon
-  description: Adding support for IPv6 for access control
+  description: 'Neon''s IP Allow now accepts IPv6 addresses, so you can limit database access to trusted IPv6 clients while keeping IPv4 support. Covers why IPv6 matters.'
   keywords: []
   noindex: false
   ogTitle: IP Allow with IPv6 - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/ip-allow-with-ipv6/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/ip-allow-with-ipv6/image-5-18276193.png)
+![Street sign with an arrow showing an example IPv6 address, illustrating IPv6 support in IP Allow](https://cdn.neonapi.io/public/images/pages/blog/ip-allow-with-ipv6/image-5-18276193.png)
 
 **We’re Neon. We’re building Postgres that helps you confidently ship reliable and scalable apps. You can** [try Neon now for free](https://console.neon.tech)**. We recently added support for IPv6 addresses in the IP Allow feature. This post explains what IPv6 is and its benefits.**
 
@@ -63,4 +63,4 @@ Dual-stack devices that support communicating over both IPv4 and IPv6 will often
 
 Adding IPv6 support to Neon allows you to overcome IPv4 limitations and build highly scalable architectures while maintaining backward compatibility with your existing IPv4 workloads. This is particularly useful for large-scale and containerized applications, allowing you to focus on migrating and scaling applications without devoting effort towards overcoming IPv4 limits.
 
-Thanks for reading. We would love to get your feedback. Follow us on [X](https://x.com/neondatabase), join us on [Discord](https://neon.tech/discord), and let us know how we can help you build secure, reliable, and scalable applications.
+Thanks for reading. We would love to get your feedback. Follow us on [X](https://x.com/neondatabase), join us on [Discord](https://neon.com/discord), and let us know how we can help you build secure, reliable, and scalable applications.

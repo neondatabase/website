@@ -12,7 +12,7 @@ summary: >-
   datasets.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-07-31T15:27:48.506Z'
+updatedOn: '2026-11-13T18:57:19.000Z'
 ---
 
 This guide describes how to replicate data from Supabase to Neon using native Postgres logical replication with Lakebase Postgres. The steps in this guide follow those described in [Replicate to another Postgres database using Logical Replication](https://supabase.com/docs/guides/database/postgres/setup-replication-external), in the _Supabase documentation_.
@@ -104,7 +104,7 @@ Publications are a fundamental part of logical replication in Postgres. They def
 Defining specific tables lets you add or remove tables from the publication later, which you cannot do when creating publications with `FOR ALL TABLES`.
 </Admonition>
 
-For syntax details, see [CREATE PUBLICATION](https://www.postgresql.org/docs/current/sql-createpublication.html), in the PostgreSQL documentation.
+For syntax details, see [CREATE PUBLICATION](https://www.postgresql.org/docs/current/sql-createpublication.html), in the Postgres documentation.
 
 ## Prepare your Neon destination database
 
@@ -130,13 +130,13 @@ After creating a publication on the source database, you need to create a subscr
 
    ```sql shouldWrap
    CREATE SUBSCRIPTION my_subscription
-   CONNECTION 'postgresql://<supabase_connection_string>'
+   CONNECTION 'postgresql://[user]:[password]@[supabase_hostname]:5432/postgres'
    PUBLICATION my_publication;
    ```
 
    Replace the following placeholders in the statement:
    - `my_subscription`: A name you chose for the subscription.
-   - `postgresql://<supabase_connection_string>`: The **direct connection string** for your Supabase database, obtained with the IPv4 add-on enabled.
+   - `postgresql://[user]:[password]@[supabase_hostname]:5432/postgres`: The **direct connection string** for your Supabase database, obtained with the IPv4 add-on enabled. Replace the bracketed values with the ones from that string.
    - `my_publication`: The name of the publication you created on the Supabase database.
 
 3. Verify that the subscription was created in Neon by running the following query:
@@ -194,7 +194,7 @@ After the replication operation is complete and you have verified that data is b
 2. Wait for any final transactions to be replicated to Neon. Monitor `pg_stat_subscription` in Neon until `received_lsn` and `latest_end_lsn` are close or equal, indicating minimal replication lag.
 3. Update your application's connection string to point to your Neon database.
 
-You can find your Neon database connection details by clicking the **Connect** button on your **Project Dashboard** to open the **Connect to your database** modal. For details, see [Connect from any application](/docs/connect/connect-from-any-app).
+You can find your Neon database connection details by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal. For details, see [Connect from any application](/docs/connect/connect-from-any-app).
 
 </Steps>
 

@@ -10,7 +10,7 @@ summary: >-
   host-level installation are not supported by Neon. PgHero runs externally
   and connects over the standard Postgres protocol.
 enableTableOfContents: true
-updatedOn: '2026-07-31T15:27:48.506Z'
+updatedOn: '2026-12-09T17:01:11.753Z'
 ---
 
 [PgHero](https://github.com/pghero/pghero) is an open-source performance tool for Postgres that can help you find and fix data issues, using a dashboard interface.
@@ -33,7 +33,7 @@ Neon does not currently support monitoring tools or platforms that require insta
 
 ## How to install PgHero
 
-PgHero supports installation with [Docker](https://github.com/ankane/pghero/blob/master/guides/Docker.md), [Linux](https://github.com/ankane/pghero/blob/master/guides/Linux.md), and [Rails](https://github.com/ankane/pghero/blob/master/guides/Rails.md). Here, we'll show how to install PgHero with Docker and connect it to a Neon database.
+PgHero supports installation with [Docker](https://github.com/ankane/pghero/blob/master/guides/Docker.md) and [Rails](https://github.com/ankane/pghero/blob/master/guides/Rails.md). Here, we'll show how to install PgHero with Docker and connect it to a Neon database.
 
 Before you begin:
 
@@ -48,14 +48,14 @@ docker pull ankane/pghero
 
 ## How to connect to your database from PgHero
 
-Find the connection string for your database by clicking the **Connect** button on your **Project Dashboard**.
+Find the connection string for your database by clicking the **Connect** button in the Console nav.
 
-![Connection details modal](/docs/connect/connection_details.png)
+![Connection details modal](/docs/connect/connect_to_branch_modal.png)
 
 Finally, run this command, replacing `$NEON_DB` with your Neon database connection string.
 
 ```
-docker run -ti -e DATABASE_URL='$NEON_DB' -p 8080:8080 ankane/pghero
+docker run -ti -e DATABASE_URL="$NEON_DB" -p 8080:8080 ankane/pghero
 ```
 
 Then visit http://localhost:8080 in your browser to open the PgHero Dashboard.

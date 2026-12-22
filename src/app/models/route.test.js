@@ -62,7 +62,7 @@ describe('/models is additive over /models.json', () => {
 });
 
 describe('GET /models', () => {
-  it.each(['chat', 'image-generation', 'web-search'])(
+  it.each(['chat', 'image-generation', 'web-search', 'embeddings'])(
     'allows cross-origin requests for the %s use case',
     async (useCase) => {
       const res = await GET(request(`?use_case=${useCase}`));
@@ -105,46 +105,75 @@ describe('GET /models', () => {
   });
 
   it('400s an unknown use case', async () => {
-    const res = await GET(request('?use_case=embeddings'));
+    const res = await GET(request('?use_case=audio-transcription'));
     const payload = await body(res);
 
     expect(res.status).toBe(400);
-    expect(payload.supported).toEqual(['chat', 'image-generation', 'web-search']);
+    expect(payload.supported).toEqual([
+      'chat',
+      'image-generation',
+      'web-search',
+      'embeddings',
+      'systemone',
+    ]);
   });
 
   describe('example selection follows measured capability, not model family', () => {
-    it('omits the OpenAI SDK examples for a model that returns array content', async () => {
+    it('serves OpenAI SDK examples for a Gemini model that returns string content', async () => {
       const res = await GET(request('?model=gemini-3-5-flash'));
       const { model } = await body(res);
       const ids = model.examples.map((e) => e.id);
-
-      expect(model.capabilities.chat).toBe('array-content');
-      expect(ids).toContain('ai-sdk');
-      // The OpenAI SDKs type `content` as a string, so an array silently misbehaves.
-      expect(ids).not.toContain('typescript');
-      expect(ids).not.toContain('python');
-    });
-
-    it('points cURL at the native dialect where one exists', async () => {
-      const res = await GET(request('?model=gemini-3-5-flash'));
-      const { model } = await body(res);
+      const mastra = model.examples.find((e) => e.id === 'mastra');
       const curl = model.examples.find((e) => e.id === 'curl');
 
-      expect(curl.endpoint).toContain('/gemini/v1beta');
-      expect(curl.variantReason).toBeTruthy();
-    });
-
-    it('keeps cURL on chat completions for an array-content model with no native dialect', async () => {
-      const res = await GET(request('?model=gpt-oss-20b'));
-      const { model } = await body(res);
-      const curl = model.examples.find((e) => e.id === 'curl');
-
-      expect(model.capabilities.native_dialect).toBe('none');
+      expect(model.capabilities.chat).toBe('conforms');
+      expect(model.capabilities.native_dialect).toBe('gemini');
+      expect(ids).toEqual(
+        expect.arrayContaining(['ai-sdk', 'mastra', 'typescript', 'python', 'curl'])
+      );
+      expect(mastra.files[0].content).toContain('model: "neon/gemini-3-5-flash"');
+      expect(mastra.files[0].content).not.toContain('neon(');
       expect(curl.endpoint).toBe('/v1/chat/completions');
     });
 
+    it.each(['gpt-oss-20b', 'gpt-oss-120b', 'qwen35-122b-a10b'])(
+      'serves OpenAI SDK examples for conforming %s',
+      async (id) => {
+        const res = await GET(request(`?model=${id}`));
+        const { model } = await body(res);
+        const ids = model.examples.map((e) => e.id);
+        const mastra = model.examples.find((e) => e.id === 'mastra');
+        const curl = model.examples.find((e) => e.id === 'curl');
+
+        expect(model.capabilities.chat).toBe('conforms');
+        expect(model.capabilities.native_dialect).toBe('none');
+        expect(ids).toEqual(
+          expect.arrayContaining(['ai-sdk', 'mastra', 'typescript', 'python', 'curl'])
+        );
+        expect(mastra.files[0].content).toContain(`model: "neon/${id}"`);
+        expect(mastra.files[0].content).not.toContain('neon(');
+        expect(curl.endpoint).toBe('/v1/chat/completions');
+      }
+    );
+
+    it('explains the array on cURL when an array-content model has no native dialect', async () => {
+      const { models } = await body(await GET(request()));
+      const chatOnly = models.filter(
+        (m) => m.capabilities.chat === 'array-content' && m.capabilities.native_dialect === 'none'
+      );
+      expect(chatOnly.map((m) => m.id)).toContain('gemini-helium');
+
+      for (const { id } of chatOnly) {
+        const { model } = await body(await GET(request(`?model=${id}`)));
+        expect(model.examples.map((e) => e.id)).toEqual(['ai-sdk', 'mastra', 'curl']);
+        const curl = model.examples.find((e) => e.id === 'curl');
+        expect(curl.endpoint).toBe('/v1/chat/completions');
+        expect(curl.variantReason).toMatch(/array/);
+      }
+    });
+
     it('points cURL at Anthropic Messages for a Claude model that returns array content', async () => {
-      const res = await GET(request('?model=claude-opus-5'));
+      const res = await GET(request('?model=claude-opus-5-5'));
       const { model } = await body(res);
       const ids = model.examples.map((e) => e.id);
       const curl = model.examples.find((e) => e.id === 'curl');
@@ -155,6 +184,19 @@ describe('GET /models', () => {
       expect(ids).not.toContain('python');
       expect(curl.endpoint).toBe('/anthropic/v1/messages');
       expect(curl.variantReason).toBeTruthy();
+    });
+
+    // It returns a string for a trivial prompt, so only a reasoning probe catches it.
+    it('serves no OpenAI SDK chat examples for claude-fable-5-1, which returns array content once it reasons', async () => {
+      const res = await GET(request('?model=claude-fable-5-1'));
+      const { model } = await body(res);
+      const ids = model.examples.map((e) => e.id);
+      const curl = model.examples.find((e) => e.id === 'curl');
+
+      expect(model.capabilities.chat).toBe('array-content');
+      expect(ids).not.toContain('typescript');
+      expect(ids).not.toContain('python');
+      expect(curl.endpoint).toBe('/anthropic/v1/messages');
     });
 
     it('keeps cURL on chat completions for a conforming Claude model', async () => {
@@ -169,11 +211,12 @@ describe('GET /models', () => {
     });
 
     it('gives Mastra a provider instance when the neon/ string cannot work', async () => {
-      const res = await GET(request('?model=gemini-3-5-flash'));
+      const res = await GET(request('?model=claude-opus-5-5'));
       const { model } = await body(res);
       const mastra = model.examples.find((e) => e.id === 'mastra');
 
-      expect(mastra.dependencies).toContain('@neondatabase/ai-sdk-provider');
+      expect(model.capabilities.chat).toBe('array-content');
+      expect(mastra.dependencies).toContain('@neon/ai-sdk-provider');
       expect(mastra.files[0].content).toContain('model: neon(');
     });
 
@@ -207,23 +250,158 @@ describe('GET /models', () => {
     });
 
     it('returns image examples for a model that supports the tool', async () => {
-      const res = await GET(request('?model=gpt-5-nano&use_case=image-generation'));
+      const res = await GET(request('?model=gpt-5-4-nano&use_case=image-generation'));
       const { model } = await body(res);
 
       expect(model.unsupported).toBeUndefined();
       expect(model.examples.map((e) => e.id)).toEqual(['ai-sdk', 'mastra', 'typescript', 'python']);
     });
 
+    it.each([
+      'gemini-3-pro-image',
+      'gemini-3-1-flash-image',
+      'gemini-nano-banana-2-1',
+      'gemini-nano-banana-3',
+    ])('returns native image examples for %s, which returns the image itself', async (id) => {
+      const res = await GET(request(`?model=${id}&use_case=image-generation`));
+      const { model } = await body(res);
+
+      expect(model.unsupported).toBeUndefined();
+      expect(model.capabilities.image_output).toBe(true);
+      expect(model.examples.map((e) => [e.id, e.endpoint])).toEqual([
+        ['ai-sdk', '/v1/chat/completions (via provider)'],
+        ['typescript', `/gemini/v1beta/models/${id}:generateContent`],
+        ['python', `/gemini/v1beta/models/${id}:generateContent`],
+        ['curl', '/v1/chat/completions'],
+      ]);
+      for (const example of model.examples) {
+        expect(example.files[0].content).not.toContain('image_generation');
+      }
+    });
+
+    it.each([
+      ['gemini-nano-banana-2-1', 'png'],
+      ['gemini-nano-banana-3', 'jpeg'],
+    ])('saves %s images with the .%s extension it returns', async (id, extension) => {
+      const res = await GET(request(`?model=${id}&use_case=image-generation`));
+      const { model } = await body(res);
+
+      for (const example of model.examples) {
+        const [, saved] = example.files[0].content.match(/image(?:-\$?\{i\})?\.(png|jpeg)/);
+        expect(saved).toBe(extension);
+      }
+    });
+
+    it('does not mark tool-only image models as returning images themselves', async () => {
+      const res = await GET(request('?model=gpt-5-4-nano&use_case=image-generation'));
+      const { model } = await body(res);
+
+      expect(model.capabilities.image_output).toBe(false);
+    });
+
     it('carries the provider-executed tool in the Mastra tool examples', async () => {
       for (const useCase of ['image-generation', 'web-search']) {
-        const res = await GET(request(`?model=gpt-5-nano&use_case=${useCase}`));
+        const res = await GET(request(`?model=gpt-5-4-nano&use_case=${useCase}`));
         const { model } = await body(res);
         const mastra = model.examples.find((e) => e.id === 'mastra');
 
         // The tool factory lives in the provider package even though the model is a router string.
-        expect(mastra.dependencies).toContain('@neondatabase/ai-sdk-provider');
-        expect(mastra.files[0].content).toContain('model: "neon/gpt-5-nano"');
+        expect(mastra.dependencies).toContain('@neon/ai-sdk-provider');
+        expect(mastra.files[0].content).toContain('model: "neon/gpt-5-4-nano"');
         expect(mastra.files[0].content).toContain('neon.tools.');
+      }
+    });
+  });
+
+  describe('systemone', () => {
+    it.each(['typesafeai-jev-1-14-0', 'openjev-qwen35-4b'])(
+      'serves AI SDK, TypeScript, Python and cURL decision examples for %s',
+      async (id) => {
+        const res = await GET(request(`?model=${id}&use_case=systemone`));
+        const { model } = await body(res);
+
+        expect(model.unsupported).toBeUndefined();
+        expect(model.capabilities.decision).toBe(true);
+        expect(model.examples.map((e) => e.id)).toEqual(['ai-sdk', 'typescript', 'python', 'curl']);
+        for (const example of model.examples) {
+          expect(example.endpoint).toMatch(/^\/typesafe\/v1\/systemone/);
+          expect(example.files[0].content).toContain(id);
+        }
+        const [aiSdk, typescript, python] = model.examples;
+        expect(aiSdk.files[0].content).toContain(`neon.decisionModel("${id}")`);
+        expect(aiSdk.dependencies).toEqual(['ai@7', '@neon/ai-sdk-provider']);
+        expect(typescript.dependencies).toEqual(['@typesafe-ai/sdk']);
+        expect(python.dependencies).toEqual(['typesafe-sdk']);
+      }
+    );
+
+    it('refuses systemone for a chat model', async () => {
+      const res = await GET(request('?model=gpt-5-4-mini&use_case=systemone'));
+      const { model } = await body(res);
+
+      expect(model.examples).toEqual([]);
+      expect(model.unsupported).toMatch(/not a System One decision model/);
+    });
+
+    it('refuses chat for a decision model with a message pointing at the systemone use case', async () => {
+      const res = await GET(request('?model=typesafeai-jev-1-14-0'));
+      const { model } = await body(res);
+
+      expect(model.examples).toEqual([]);
+      expect(model.unsupported).toMatch(/systemone use case/);
+      expect(model.capabilities.chat).toBe('not-served');
+    });
+  });
+
+  describe('embeddings', () => {
+    it('serves AI SDK/Mastra/TypeScript/Python/cURL examples for an embedding model', async () => {
+      const res = await GET(request('?model=qwen3-embedding-0-6b&use_case=embeddings'));
+      const { model } = await body(res);
+      const byId = Object.fromEntries(model.examples.map((e) => [e.id, e]));
+
+      expect(model.unsupported).toBeUndefined();
+      expect(Object.keys(byId)).toEqual(['ai-sdk', 'mastra', 'typescript', 'python', 'curl']);
+      for (const example of model.examples) {
+        expect(example.endpoint).toMatch(/^\/v1\/embeddings/);
+        expect(example.files[0].content).toContain('qwen3-embedding-0-6b');
+      }
+      expect(byId['ai-sdk'].files[0].content).toContain(
+        'neon.embeddingModel("qwen3-embedding-0-6b")'
+      );
+      expect(byId.mastra.files[0].content).toContain(
+        'new ModelRouterEmbeddingModel("neon/qwen3-embedding-0-6b")'
+      );
+      for (const id of ['typescript', 'python', 'curl']) {
+        expect(byId[id].files[0].content).toContain('encoding_format');
+      }
+    });
+
+    it('refuses embeddings for a chat model rather than returning examples that would fail', async () => {
+      const res = await GET(request('?model=gpt-5-4-mini&use_case=embeddings'));
+      const { model } = await body(res);
+
+      expect(model.examples).toEqual([]);
+      expect(model.unsupported).toMatch(/not an embedding model/);
+    });
+
+    it('refuses chat completions for an embedding model with a message pointing at the right use case', async () => {
+      const res = await GET(request('?model=gte-large-en'));
+      const { model } = await body(res);
+
+      expect(model.examples).toEqual([]);
+      expect(model.unsupported).toMatch(/embedding model/);
+      expect(model.capabilities.chat).toBe('not-served');
+    });
+
+    // Embeddings bill on input tokens only — there is no completion to charge for, so
+    // neither model has an output rate.
+    it('carries dimensions and an input-only cost, no invented output rate', () => {
+      expect(catalog.neon.models['qwen3-embedding-0-6b'].cost).toEqual({ input: 0.02 });
+      expect(catalog.neon.models['gte-large-en'].cost).toEqual({ input: 0.13 });
+      for (const id of ['qwen3-embedding-0-6b', 'gte-large-en']) {
+        expect(catalog.neon.models[id].type).toBe('embedding');
+        expect(catalog.neon.models[id].dimensions).toBe(1024);
+        expect(catalog.neon.models[id].cost.output).toBeUndefined();
       }
     });
   });

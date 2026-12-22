@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 ON CONFLICT DO SELECT'
 page_title: 'PostgreSQL 19 ON CONFLICT DO SELECT - Atomic Get-or-Create'
 page_description: 'Learn how to use PostgreSQL 19 ON CONFLICT DO SELECT for atomic get-or-create operations without dead rows, extra queries, or CTE workarounds.'
 ogImage: ''
-updatedOn: '2026-06-19T17:44:03.964Z'
+updatedOn: '2026-12-22T09:42:05.015Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 SQL/PGQ Graph Queries'
@@ -12,10 +12,6 @@ nextLink:
   title: 'PostgreSQL 19 Temporal Data Operations'
   slug: 'postgresql-19/temporal-data-operations'
 ---
-
-<Admonition type="note" title="PostgreSQL 19 Beta 1 is here">
-[PostgreSQL 19 Beta 1 was released on June 4, 2026](https://www.postgresql.org/about/news/postgresql-19-beta-1-released-3313/), so you can try `ON CONFLICT DO SELECT` for yourself ahead of the final release expected later in 2026. Beta 1 adds `INSERT ... ON CONFLICT DO SELECT ... RETURNING`, which returns conflicting rows (optionally locked with `FOR UPDATE`/`SHARE`) for atomic get-or-create.
-</Admonition>
 
 **Summary**: PostgreSQL 19 adds `ON CONFLICT DO SELECT` to the `INSERT` statement, giving you an atomic get-or-create operation that returns existing rows on conflict without generating dead tuples or requiring CTE workarounds.
 
@@ -254,6 +250,12 @@ A few things to keep in mind when using `DO SELECT`:
 | `DO NOTHING` | You do not need the conflicting row back. Fire-and-forget inserts, bulk loads where duplicates should be silently skipped.           |
 | `DO SELECT`  | You need the row back (inserted or existing) but do not want to modify existing data. Get-or-create patterns, idempotent operations. |
 | `DO UPDATE`  | You want to change the existing row's data on conflict. True upsert semantics where newer data should overwrite older data.          |
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={289} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 4:49, the video shows the get-or-create pattern with INSERT ... ON CONFLICT DO SELECT, and why it beats a second query or a no-op update that leaves a dead tuple.
 
 ## Summary
 

@@ -1,339 +1,203 @@
 ---
-
 name: neon-postgres-agent-platforms
 description: >-
-  Build and operate multi-tenant AI agent platforms on Neon. Use this skill
-  whenever the user is designing an agent/app builder, provisioning a Neon
-  project or database per user/app/agent run, managing thousands of tenant
-  projects, separating sponsored free users from paid customers, moving projects
-  between orgs, choosing personal vs organization vs project-scoped API keys,
-  tracking fleet consumption or Agent Plan costs, creating compound checkpoints
-  that combine DB snapshots with source revisions/secrets/deploy metadata, or
-  orchestrating snapshot/restore flows for generated apps. Also use it for Neon
-  Agent Program, Agent Plan, org/project limits, HIPAA, co-marketing, support, or
-  neondatabase/neon-for-agent-platforms examples.
+  Build an AI agent platform, app builder, or multi-tenant SaaS that provisions
+  and operates Neon projects for users, apps, or agents. Use for the Neon
+  Agent Plan or Agent Program, sponsored and paid organizations, project
+  transfers, fleet quotas and consumption, scale to zero, tenant-scoped
+  @neon/tools, @neon/sdk automation, preview databases, compound checkpoints,
+  snapshot restore, plan limits, HIPAA, co-marketing, support, and the
+  neon-for-agent-platforms samples.
 license: Apache-2.0
 ---
 
-# Neon AI Agent Program
+# Neon Agent Plan for platforms
 
-Companion to `**neon-postgres**` (install that first). This skill covers
-fleet-scale control plane for the Neon Agent Program: dual-org layout, project
-transfer, per-tenant provisioning, compound checkpoints, consumption, and
-commercial terms.
+Use this skill for the platform that manages a fleet. For a single app, start
+with `neon` in the [core skills](https://github.com/neondatabase/agent-skills).
+Use `neon-postgres` for Lakebase Postgres connections, SQL, ORMs and branching,
+`neon-auth` for identity and Managed Better Auth, `neon-object-storage` for
+files, `neon-functions` for APIs and triggers, `neon-ai-gateway` for model
+calls, and `neon-realtime` for live queries.
 
-For connection strings, drivers, ORMs, branching tutorials, Auth in apps, Data
-API, and MCP, use `**neon-postgres**` and [Neon docs](https://neon.com/docs).
-
-## Scope
-
-Use `**neon-postgres**` for general Neon usage. Use **this skill** when the
-question involves:
-
-- Dual-org economics and API keys (personal, organization, project-scoped)
-- Project-per-tenant provisioning and transfer
-- Fleet-wide snapshot/restore orchestration and housekeeping
-- Compound checkpoints
-- Consumption polling for metered fleets
-- Agent Plan commercial terms (with links, not invented numbers)
-- Partner support paths
-
-## Install Skills
+Install a missing skill with `neon skills -s <skill-name>`. The platform
+skill requires explicit selection:
 
 ```bash
-npx skills add neondatabase/agent-skills -s neon-postgres
+neon skills -s neon-postgres-agent-platforms -y
 ```
 
-## Assistants: what you can do after install
+## Provision a tenant
 
-With `**neon-postgres**` and **this skill** loaded, you have enough context for
-platform-level Neon work: dual-org layout, provisioning a project for a new
-tenant, compound checkpoints, org-wide consumption polling, and
-transfer/upgrade flows—without the user pasting long documentation.
+Follow the [AI Agent integration guide](https://neon.com/docs/guides/ai-agent-integration.md).
+Enrollment requires an active Scale plan with a card on file and Neon approval.
+After enrollment, use [Agent Plan limits](references/pricing-and-plan-features.md)
+for each organization.
 
-**Where runnable examples live:** TypeScript samples run from this skill’s [`scripts/`](https://github.com/neondatabase/neon-for-agent-platforms/tree/main/skills/neon-postgres-agent-platforms/scripts)
-directory (`package.json`, `npm run …`). The `**references/**` directory
-keeps markdown guides beside the runnable examples;
-[MANAGEMENT_API_SAMPLES.md](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/skills/neon-postgres-agent-platforms/references/MANAGEMENT_API_SAMPLES.md)
-is the script catalog and env map. The human **Quick start** is the root
-[README](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/README.md#quick-start).
+1. Route free-tier users to the sponsored organization and paying users to
+   the paid organization. Use the corresponding organization API key in your
+   control plane. Keep it out of tenant apps and model inputs.
+2. Create one project per tenant (user, app, or agent). Use branches inside
+   that project for staging and temporary previews. Use separate projects
+   when workloads need independent ownership, access or billing. Track the
+   platform's own environments separately.
+3. Select a region that supports the app's services before creating the
+   project. Check `neon` for current availability of Functions, Object
+   Storage, AI Gateway and Realtime. Keep working providers and existing
+   `neon.ts` declarations. For new APIs use a Function or an existing server
+   handler; reserve Data API for existing PostgREST or Supabase database clients.
+4. Use [@neon/sdk](https://neon.com/docs/reference/typescript-sdk.md) for
+   platform automation. Set `settings.quota` for the tenant's tier and
+   `default_endpoint_settings` for new computes. For example, using the
+   sponsored tier quotas from the integration guide:
 
-## Gotchas
+```ts
+import { createNeonClient } from "@neon/sdk";
 
-Non-obvious facts agents often get wrong:
+const neon = createNeonClient<true>({
+  apiKey: orgApiKey,
+  throwOnError: true,
+  waitForReadiness: true,
+});
 
-- **Checkpoints are compound records.** A tenant checkpoint includes source
-revision + Neon snapshot/branch + secrets/env version + deploy URL + agent
-metadata. Do not equate "checkpoint" with "Neon branch" alone. See the
-[compound checkpoints doc](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/skills/neon-postgres-agent-platforms/references/COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md).
-- **Cross-org transfer** needs a **personal** API key (org keys only work
-inside one org). Projects with **GitHub or Vercel** integrations in Neon **cannot
-be transferred**; the API returns **422** ([Transfer projects](https://neon.com/docs/manage/orgs-project-transfer.md)).
-- **After a finalized snapshot restore**, the active branch ID changes. Poll
-operations to completion before reconnecting. Delete orphaned `(old)` branches
-to avoid storage cost.
-- **Billing-aligned usage:** prefer
-`GET /api/v2/consumption_history/v2/projects` over legacy consumption
-endpoints. The legacy account-level endpoint has been retired; use the v2
-**per-project** endpoint
-([legacy consumption guide](https://neon.com/docs/guides/consumption-metrics-legacy.md)).
-- **V2 `metrics` parameter values** (for implementers): `compute_unit_seconds`,
-`root_branch_bytes_month`, `child_branch_bytes_month`,
-`instant_restore_bytes_month`, `snapshot_storage_bytes_month`,
-`public_network_transfer_bytes`, `private_network_transfer_bytes`,
-`extra_branches_month` ([consumption metrics](https://neon.com/docs/guides/consumption-metrics.md#required-parameters)).
-- **Snapshot schedules** are not provided on Agent Plan. Partners implement via
-snapshot API + their own scheduler.
-- **Rates and caps:** never invent dollar amounts or limits. Confirm on live
-neon.com docs.
+const { project, connectionString } = await neon.projects.createAndConnect({
+  name: `tenant-${tenantId}`,
+  org_id: orgId,
+  region_id: regionId,
+  settings: {
+    quota: {
+      active_time_seconds: 360000,
+      logical_size_bytes: 1073741824,
+      data_transfer_bytes: 5368709120,
+    },
+  },
+  default_endpoint_settings: {
+    autoscaling_limit_min_cu: 0.25,
+    autoscaling_limit_max_cu: 2,
+    suspend_timeout_seconds: 300,
+  },
+});
 
-## Agent Plan and two organizations
+const branch = await neon.branches.getDefault({ projectId: project.id });
+```
 
-Partners run **two Neon organizations**:
+Store the tenant, tier, organization, project and branch IDs together. Put
+the pooled `connectionString` in the app's secret store. Use the branch ID
+for subsequent operations even if the user renames the branch.
 
+### Scale to zero
 
-| Org                    | Role                                       |
-| ---------------------- | ------------------------------------------ |
-| **Sponsored free org** | Free-tier end users (within program rules) |
-| **Paid org**           | Paying customers (metered per Agent Plan)  |
+Set `suspend_timeout_seconds` to control idle suspension. `0` uses the default
+(300 seconds); `-1` keeps a compute running where the plan permits it.
+The minimum compute size is 0.25 CU. Suspended computes stop accruing
+compute time, but storage still accrues charges. Periodic queries can keep
+computes awake. Account for wake-up latency and reconnect after suspension.
 
+Changing project defaults affects future computes. For an existing compute:
 
-Key points:
+```ts
+await neon.postgres.endpoints.update({
+  projectId: project.id,
+  endpointId,
+  suspend_timeout_seconds: 300,
+});
+```
 
-- Dollar rates, credits, and project caps come only from the live
-[Agent Plan](https://neon.com/docs/introduction/agent-plan.md) and
-[neon.com/agents](https://neon.com/agents). Do not invent numbers.
-- **Organization API key:** automation inside one org (create project, set
-quotas).
-- **Personal API key:** required to transfer a project between orgs when a
-customer changes tier, then PATCH quotas to match the new tier.
-- **Project-scoped API key:** [member-level access](https://neon.com/docs/manage/api-keys.md#create-project-scoped-organization-api-keys) to **one** project only—narrower than an org key and useful for per-tenant runtime or automation that must not touch the rest of the org. Cannot create new projects org-wide; invalid if the project is transferred out of the org.
+## Change a tenant's tier
 
-Links:
-[Agent Plan](https://neon.com/docs/introduction/agent-plan.md) ·
-[AI Agents](https://neon.com/use-cases/ai-agents) ·
-[Project transfer](https://neon.com/docs/manage/orgs-project-transfer.md) ·
-[AI Agent integration](https://neon.com/docs/guides/ai-agent-integration.md)
+For a transfer between your Agent Plan organizations:
 
-## HIPAA
+1. Check destination capacity, region and plan eligibility. Before a
+   downgrade, check the tenant's usage against the sponsored limits. If it
+   exceeds them, let the tenant reduce usage or stay paid. Disconnect active
+   project integrations such as GitHub or Vercel before transferring.
+   Vercel-managed organizations cannot send or receive transfers.
+2. Use a **personal API key** with source Admin and destination project
+   creation permissions. Call `projects.transfer({ fromOrgId, toOrgId, projectIds })`
+   with up to 400 IDs. The [transfer requirements](https://neon.com/docs/manage/orgs-project-transfer.md)
+   cover plan and capacity failures (406) and active integrations (422).
+3. After success, record the destination organization and tier, switch to
+   its organization key and update quotas and compute settings. The database
+   connection string stays valid. [Project-scoped keys](https://neon.com/docs/manage/api-keys.md)
+   from the source organization stop working. Replace them in the destination.
 
-- **Agent Plan includes HIPAA** with no extra fee. Partners must still follow
-Neon's published HIPAA program (workflows, agreements, configuration).
-- To get access or start the process, reach out to your **primary Neon
-contact**.
-- This skill is not legal advice.
+## SDK vs agent tools
 
-Link: [HIPAA on Neon](https://neon.com/docs/security/hipaa.md)
+Keep org-wide provisioning, transfers and billing in the control plane. To
+let an agent manage its tenant project, select only the required
+[@neon/tools](https://github.com/neondatabase/neon-pkgs/tree/main/packages/tools#readme)
+tools. Derive the project and its project-scoped API key from the authenticated
+tenant:
 
-## Fleet shape: project-per-tenant
+```ts
+import { createNeonTools } from "@neon/tools";
 
-- **Project-per-tenant** is Neon's documented fleet pattern: each **tenant** you
-provision for (an end **user**, a customer **app**, or an **agent** workload)
-gets its own **dedicated Neon project**. That project is the isolation boundary
-for **branches**, **databases**, **roles**, and **computes**—not a shared
-Postgres cluster where you only partition by schema.
-- **Isolation and billing:** Separate projects give **complete data and resource
-isolation** between tenants, keep **consumption limits and billing**
-straightforward at project scale (aligned with Agent Plan metering elsewhere in
-this skill), and match **how the Neon Management API and Console are structured**
-(project-scoped create, quota, and lifecycle calls).
+const tools = createNeonTools({
+  apiKey: projectApiKey,
+  tools: ["projects.get", "branches.create"] as const,
+  inject: { projectId: tenantProjectId, omitFromSchema: true },
+  secrets: "none",
+});
+```
 
-### Staging and production
+- `inject` with `omitFromSchema: true` fixes the URL path parameter. Query
+  and body fields stay caller-controlled, and `projects.list` has no project
+  path. A project-scoped key grants Editor access to one project. It can't
+  create or delete projects or manage project membership.
+- `projects.create` and `branches.create` return resources.
+  `projects.createAndConnect` and `branches.createAndConnect` also return a
+  connection string when secrets are allowed. Keep credentials in the host
+  when the model doesn't need them.
+- `toolIds` lists selectors; `publishedId("projects.get")` gives the default
+  model-facing name `get_projects`. For MCP, use `registerNeonTools` from
+  `@neon/tools/mcp` (2.x) or `@neon/tools/mcp-v1` (1.x). Enforce approvals
+  in the host using `_meta["neon/requiresApproval"]` before execution.
+- For short-lived Neon tokens, `apiKey` accepts a function called per
+  request. An authenticated remote MCP server can omit the constructor
+  key when `authInfo.token` carries the caller's Neon credential.
 
-- For **each** tenant project, treat **staging versus production** (and ephemeral
-**previews**) as **branch- and snapshot-driven** lifecycle inside that
-project—use **Snapshots and database versioning** and **Sandbox and preview
-databases** below for fleet orchestration, not a second project by default.
-- **Agent and app builders:** separate **your platform's** environments (for
-example how you host the builder or control plane) from **each tenant's** staging
-and production **branches**—avoid conflating "our production service" with "the
-tenant's production branch" in ledgers and automation.
-- Some **embedded** products also split an end customer's **production and
-development** Neon assets across **separate orgs** for trust, keys, and billing
-boundaries; when that applies, read **Isolation beyond branches (project and org
-edge cases)** next.
+## Version a generated app
 
-Link:
-[AI Agent integration guide](https://neon.com/docs/guides/ai-agent-integration.md)
+- **Recent undo:** use point-in-time recovery within the project's history
+  window, except on [branches created by snapshot restore](https://neon.com/docs/guides/backup-restore.md#limitations).
+  If you need to undo a replacement, take a separate snapshot of the target
+  before replacing it and keep it unused for rollback.
+- **Isolated experiments:** branch from the desired timestamp, track the
+  branch per run and remove unused previews.
+- **Milestones:** take a manual snapshot on a root branch before a migration
+  or release. Check available slots first. On the sponsored tier, replacing
+  the only snapshot means deleting it first. Confirm the user wants to lose
+  that restore point. [Automated snapshot schedules](https://neon.com/docs/introduction/agent-plan.md#agent-vs-scale)
+  are available on request.
+- **Whole app:** record the source revision, Neon IDs, secret version,
+  deployment URL and run metadata in a [compound checkpoint](references/COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md).
+  Follow the [restore workflow](references/CHECKPOINT_ORCHESTRATION_PATTERN.md)
+  to keep code, configuration and data in sync.
 
-## Isolation beyond branches (project and org edge cases)
+Pass the current `targetBranchId` to `snapshots.restore`. Without it, the
+API targets the snapshot's source branch. Use `finalize: false` for a
+preview. After approval, finalize that preview with `branches.finalizeRestore`
+or, for a one-step replacement without a preview, restore with `finalize: true`.
+A snapshot can only be finalized once.
 
-Use **project-** or **org-level** splits when tenant scope or trust needs go
-beyond **branch- and snapshot-first** staging and production in **Fleet shape**.
-**Embedded** products may isolate an end customer's **production versus
-development** databases across **separate Neon orgs**, not only branches—tighter
-billing, org API keys, and console boundaries while you still manage branches
-**within** each org.
+Wait for operations to finish and persist the **new branch ID**. The hostname
+stays the same, but a protected target gets new role passwords. Refresh its
+connection strings before reconnecting. Verify the app before deleting the
+old branch. See [database versioning](https://neon.com/docs/ai/ai-database-versioning.md)
+and [backup and restore](https://neon.com/docs/guides/backup-restore.md).
 
-**Project-level isolation (multiple projects per tenant or workload):**
+## Track usage and request support
 
-- Stronger **blast radius** if a connection string or role is compromised—one
-leak should not span unrelated workloads.
-- **Separate operational lifecycles** (for example a disposable analytics or
-migration sandbox versus production data) when automation or ownership would
-otherwise collide in one Postgres.
-- **Different teams or automation** with conflicting migration or admin rights.
-- **Harder compliance or data-mixing rules** where a single database must not
-host combined workloads.
+Use `GET /api/v2/consumption_history/v2/projects` for invoice-aligned usage
+and `/api/v2/consumption_history/v2/branches` for attribution to previews
+and development branches. Poll at most once every 15 minutes. These calls
+don't wake computes. See [metrics, quotas and Agent Plan terms](references/pricing-and-plan-features.md)
+for supported metrics, credit eligibility, HIPAA and limit requests.
 
-Each extra project adds fleet surface area: more API keys, more consumption
-rows, more housekeeping, and higher operational cost—keep **project-per-tenant**
-as the default unless a boundary above clearly applies.
+## Runnable examples
 
-**Org-level isolation (beyond sponsored free versus paid):**
-
-- The **two-organization** layout in **Agent Plan and two organizations** is
-the commercial split (free-tier users versus paying customers). That pattern
-can **stack** with an embedded product split: for example **prod org versus dev
-org per end customer** so playground databases never share org scope with shipped
-production. Keep a clear internal map of which org owns which environment and
-tier.
-- Separately, partners sometimes need **additional Neon orgs or accounts** for
-contracting (enterprise “their org only”), reseller or MSP models, or
-geographic or legal separation—product defaults and limits belong on live docs;
-do not invent caps.
-- **Organization API keys are scoped to one org.** Cross-org moves use a
-**personal** API key and project transfer, as in **Gotchas**—do not assume an
-org key can operate across orgs. **Project-scoped** keys are further limited to a
-single project ([API keys](https://neon.com/docs/manage/api-keys.md)).
-
-**Embedding hygiene:**
-
-- Map each platform service (control plane, tenant runtime, billing or
-consumption jobs) to **least-privilege** keys; do not reuse production keys in
-sandboxes at the wrong layer.
-- When prod and dev for an end customer live in **different Neon orgs**, scope
-automation per org (typically **one organization API key per org**) and persist
-`org_id` with `project_id` / `branch_id` so jobs and restores target the correct
-side.
-- Keep your ledger (`project_id`, `branch_id`, org, checkpoint metadata)
-aligned with the isolation layer you chose so restores, transfers, and audits
-stay consistent.
-
-## Snapshots and database versioning
-
-For snapshot semantics, active-branch patterns, and restore tutorials, defer to
-`**neon-postgres`** and
-[AI database versioning](https://neon.com/docs/ai/ai-database-versioning.md).
-Here, emphasize tenant fleets:
-
-- Persist snapshot and branch IDs per tenant in your ledger. Tie each to
-non-Neon state via
-[compound checkpoints](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/skills/neon-postgres-agent-platforms/references/COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md).
-- After finalized restores, branch IDs change and orphaned `(old)` branches
-accumulate. Automate cleanup and update stored IDs.
-- Poll operations to completion before reconnecting tenant apps.
-- Product semantics (snapshot counts per tier, Beta pricing dates) change.
-Confirm on [Agent Plan](https://neon.com/docs/introduction/agent-plan.md) docs.
-
-Typical platform-level checkpoint triggers:
-
-- Before promoting generated schema changes for a tenant
-- Start or end of an agent run that mutates a tenant's database
-- Before destructive migrations or customer-visible restore actions
-
-Links:
-[AI database versioning](https://neon.com/docs/ai/ai-database-versioning.md) ·
-[Backup and restore](https://neon.com/docs/guides/backup-restore.md) ·
-[Snapshots-as-checkpoints demo](https://github.com/neondatabase-labs/snapshots-as-checkpoints-demo)
-
-## Sandbox and preview databases
-
-Use this when a partner needs per-tenant preview or sandbox databases for
-generated apps. ("How do I create a branch?" for a single app goes to
-`**neon-postgres**`.)
-
-- Track `project_id` / `branch_id` per customer / agent run when spinning
-previews via the Management API.
-- Branch and storage counts scale with fleet size. Monitor caps and
-garbage-collect idle previews.
-- Short `suspend_timeout_seconds` on preview computes reduces cost.
-- Pair branch/snapshot lifecycle with secrets rotation and deploy URLs via
-compound checkpoints.
-
-Link:
-[AI Agent integration guide](https://neon.com/docs/guides/ai-agent-integration.md)
-
-## Cost, consumption, and entitlements
-
-- **Never invent** pricing, quotas, or limits. Confirm on
-[Agent Plan](https://neon.com/docs/introduction/agent-plan.md) and
-[consumption metrics](https://neon.com/docs/guides/consumption-metrics.md).
-- Use `GET /api/v2/consumption_history/v2/projects` for billing-aligned fields.
-Legacy endpoints differ. The legacy account-level endpoint has been retired;
-use v2 per-project metrics instead
-([legacy guide](https://neon.com/docs/guides/consumption-metrics-legacy.md)).
-- V2 `metrics` query strings are exactly: `compute_unit_seconds`,
-`root_branch_bytes_month`, `child_branch_bytes_month`,
-`instant_restore_bytes_month`, `snapshot_storage_bytes_month`,
-`public_network_transfer_bytes`, `private_network_transfer_bytes`,
-`extra_branches_month`.
-- Poll consumption roughly every 15 minutes. Polling does not wake suspended
-computes.
-- Run `auth-users.ts meta` from
-[scripts/](https://github.com/neondatabase/neon-for-agent-platforms/tree/main/skills/neon-postgres-agent-platforms/scripts)
-for a routing map (Neon Auth REST vs Postgres roles vs consumption APIs).
-
-Links:
-[Agent Plan](https://neon.com/docs/introduction/agent-plan.md) ·
-[Consumption metrics](https://neon.com/docs/guides/consumption-metrics.md) ·
-[Consumption limits](https://neon.com/docs/guides/consumption-limits.md) ·
-[Cost optimization](https://neon.com/docs/introduction/cost-optimization.md) ·
-[Plans](https://neon.com/docs/introduction/plans.md)
-
-## Organization and project limit increases
-
-- Current defaults and ceilings are on
-[Agent Plan](https://neon.com/docs/introduction/agent-plan.md) and
-[AI Agent integration](https://neon.com/docs/guides/ai-agent-integration.md).
-Do not invent limits.
-- For project increase requests, email
-[agents@neon.tech](mailto:agents@neon.tech) with org ID(s), growth context,
-and timeline. Also flag in shared Slack if available.
-
-## Co-marketing
-
-- Co-marketing is an included Agent Plan benefit.
-- Available: joint blog posts, social promotion, hackathon sponsorship, case
-studies, landing page features.
-- Reach out via shared Slack or your Neon representative with context on what
-you're building.
-
-Link: [Agent Plan](https://neon.com/docs/introduction/agent-plan.md)
-
-## Support
-
-- **Shared Slack channel:** fastest path for technical questions and urgent
-issues.
-- **Neon representative:** account-level requests, custom configuration,
-escalations.
-- **Limit increases:** email
-[agents@neon.tech](mailto:agents@neon.tech) with org ID(s), growth context,
-and timeline.
-- **Billing:** raise via Slack or your Neon representative. Credit balances and
-invoices are in the Neon Console under Billing.
-- **Community:** [Neon Discord](https://discord.gg/92vNTzKDGp) ·
-[Docs](https://neon.com/docs) ·
-[API reference](https://api-docs.neon.tech)
-
-## Repository samples
-
-Runnable Management API automation from
-[neondatabase/neon-for-agent-platforms](https://github.com/neondatabase/neon-for-agent-platforms).
-
-- **Quick start:**
-[README](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/README.md#quick-start)
-- **Script catalog:**
-[MANAGEMENT_API_SAMPLES.md](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/skills/neon-postgres-agent-platforms/references/MANAGEMENT_API_SAMPLES.md)
-- **Compound checkpoints:**
-[COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/skills/neon-postgres-agent-platforms/references/COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md)
-- **Checkpoint orchestration:**
-[CHECKPOINT_ORCHESTRATION_PATTERN.md](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/skills/neon-postgres-agent-platforms/references/CHECKPOINT_ORCHESTRATION_PATTERN.md)
-- **Doc index:**
-[SCRIPT-OVERVIEW.md](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/skills/neon-postgres-agent-platforms/references/SCRIPT-OVERVIEW.md)
-
-All scripts use `@neon/sdk` only. Shared
-[utils.ts](https://github.com/neondatabase/neon-for-agent-platforms/blob/main/skills/neon-postgres-agent-platforms/scripts/utils.ts)
-builds the client and resolves the default branch; the SDK polls async
-operations (readiness) for you. For SQL access from app code (drivers, pooling, ORMs),
-use `**neon-postgres`**.
+Run `npm ci` and `npm run auth-users -- meta` in [scripts/](scripts/) to
+inspect the Managed Better Auth and Postgres role examples without a key.
+See the [sample catalog](references/MANAGEMENT_API_SAMPLES.md) for inputs
+and side effects, or the [file index](references/SCRIPT-OVERVIEW.md) for
+individual scripts.

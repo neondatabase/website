@@ -24,12 +24,8 @@ cover:
   alt: Neon Postgres with Cloudflare Hyperdrive
 isFeatured: false
 seo:
-  title: >-
-    Build and Deploy a Global Serverless Nuxt SSR App with Cloudflare Hyperdrive
-    and Postgres - Neon
-  description: >-
-    Deploy a Nuxt app on Cloudflare using Neon Postgres, Drizzle, and Cloudflare
-    Hyperdrive
+  title: Serverless Nuxt SSR with Cloudflare Hyperdrive and Postgres
+  description: 'Deploy a Nuxt SSR app to Cloudflare Pages that queries Neon Postgres through a Worker with Cloudflare Hyperdrive, using Drizzle''s HTTP proxy and Hono.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -478,4 +474,4 @@ Delete and remove the Cloudflare Pages app and worker. Additionally, remove the 
 
 ## Conclusion
 
-In this post, we’ve walked through the process of creating a global serverless Nuxt SSR application, leveraging Cloudflare Hyperdrive and Neon Postgres. Hyperdrive optimizes the query routing to reduce latency, while Neon provides scalable, cloud-optimized serverless Postgres.<br /><br />By integrating Cloudflare Hyperdrive, we’ve seen how to efficiently route queries to optimize our app’s responsiveness globally. The use of Nuxt, Drizzle, and Hono has streamlined the development process, offering a smoother experience.<br /><br />To get started with incorporating Serverless Postgres with your Cloudflare infrastructure, sign up and [try Neon for free](https://console.neon.tech/signup). Follow us on [Twitter/X](https://twitter.com/neondatabase), join us on [Discord](https://neon.tech/discord), and let us know how we can help you build the next generation of applications.
+In this post, we’ve walked through the process of creating a global serverless Nuxt SSR application, leveraging Cloudflare Hyperdrive and Neon Postgres. Hyperdrive optimizes the query routing to reduce latency, while Neon provides scalable, cloud-optimized serverless Postgres.<br /><br />By integrating Cloudflare Hyperdrive, we’ve seen how to efficiently route queries to optimize our app’s responsiveness globally. The use of Nuxt, Drizzle, and Hono has streamlined the development process, offering a smoother experience.<br /><br />To get started with incorporating Serverless Postgres with your Cloudflare infrastructure, sign up and [try Neon for free](https://console.neon.tech/signup). Follow us on [Twitter/X](https://twitter.com/neondatabase), join us on [Discord](https://neon.com/discord), and let us know how we can help you build the next generation of applications.

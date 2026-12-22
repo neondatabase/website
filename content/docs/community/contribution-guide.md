@@ -2,45 +2,82 @@
 title: Docs contribution guide
 subtitle: Learn how to contribute to the Neon documentation
 summary: >-
-  How to submit edits and new guides to the neondatabase/website repository.
-  Edit files directly on GitHub or fork the repo and open a pull request. The
-  full authoring workflow covers frontmatter fields, navigation.yaml sidebar
-  updates, Markdown syntax, CodeTabs, admonitions, image paths, and style rules
-  for voice, capitalization, connection strings, and fake user data. Also covers
-  the doc AI tools (Cursor and Claude slash commands) for consistency checks,
-  redirects, and guided writing.
+  How to contribute to Neon content in the neondatabase/website repository.
+  Fixes to the Neon docs and PostgreSQL tutorials are welcome. New guides are
+  considered for the community guides section. Function templates and examples
+  are also welcome. Covers how to submit a pull
+  request, add yourself as a guide author, frontmatter, navigation.yaml,
+  Markdown, components, and style rules.
 enableTableOfContents: true
-updatedOn: '2026-07-31T15:49:10.111Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
-This page covers everything you need to contribute to the Neon documentation, whether you're fixing a typo or writing a full guide.
+Thanks for helping improve Neon content. This page explains ways to contribute, how to submit a contribution, and the Markdown and style conventions we follow.
 
-<Admonition type="note" title="TL;DR: Contributing to the Neon Docs">
-- You can edit files on GitHub via the **Edit this page** link on our documentation pages or by forking the [neondatabase/website](https://github.com/neondatabase/website) repository and submitting a pull request.
-- If you want to contribute a guide, we provide a [template](https://github.com/neondatabase/website/blob/main/content/docs/guides/GUIDE_TEMPLATE.md) to help you get started. See [How to contribute](#how-to-contribute) for details.
-- Reference this contribution guide as needed for Markdown and style guidelines.
-</Admonition>
+## Ways to contribute
 
-## Why should you contribute?
+We welcome contributions of many kinds. Some common ones:
 
-Open-source projects are always evolving. Contributing to documentation is a good starting point for open source beginners, and a way for experienced developers to share knowledge with the community.
+- **Docs and tutorial updates:** Improve existing pages in the [Neon docs](/docs) or [PostgreSQL tutorials](/postgresql/tutorial), from fixing a typo to clarifying a confusing section.
+- **Community guides:** Share a walkthrough of building something with Neon. New guides are generally considered for the [community guides](#contribute-a-community-guide) section rather than the main documentation.
+- **Function templates:** Add a reusable function to the Neon Function Registry. See [Contribute a function template](/docs/compute/functions/registry).
+- **Examples:** Add a sample app or code example to the [neondatabase/examples](https://github.com/neondatabase/examples) repository.
 
-By contributing to the Neon docs, you're helping us create a stronger learning resource for all developers. Whether you've found a typo, a section that's hard to understand, or a topic that's missing, we'd love to have your contribution.
+Have another idea? Reach out on our [Discord server](https://neon.com/discord).
+
+We appreciate every contribution, but we can't accept all of them. What we publish is at Neon's discretion and depends on factors such as fit with our products and direction, value to Neon users, adoption of the tools covered, and overlap with existing content.
+
+If you're contributing on behalf of a tool or service, we also consider whether your own documentation covers using it with Neon. If it does, include a link to that page in your pull request description.
+
+We review every contribution. We may test your instructions and code, ask for revisions, make revisions ourselves, or decide not to merge it. By submitting, you agree that Neon can edit, update, or remove your contribution at any time, including guides published under your name.
 
 ## How to contribute
 
-Documentation source files are located in the [neondatabase/website](https://github.com/neondatabase/website) repository, in the `/content/docs` directory. To contribute, you have two options:
+Docs, tutorials, and guides live in the [neondatabase/website](https://github.com/neondatabase/website) repository: Neon docs in `/content/docs`, PostgreSQL tutorials in `/content/postgresql`, and community guides in `/content/guides`.
 
-1. Edit files directly on GitHub.
-2. Fork the [neondatabase/website](https://github.com/neondatabase/website) repository, create a branch for your changes, and submit a pull request.
+- **Small fixes:** Click **Edit this page** at the bottom of any docs page, make your change on GitHub, and commit it to open a pull request.
 
-If you prefer the first option, which is great for edits and small updates, there is an **Edit this page** link at the bottom of each Neon documentation page.
+  ![GitHub edit this page link](/docs/community/edit_this_page.png)
 
-![GitHub edit this page link](/docs/community/edit_this_page.png)
+- **Larger changes and guides:** Fork the repository, create a branch, and open a pull request. If you're new to this, see the [GitHub Open Source Guide](https://opensource.guide/how-to-contribute/#opening-a-pull-request).
 
-Clicking the link takes you to the Markdown file in GitHub, where you can click the **Edit this page** icon to make a change. When you finish editing, commit your changes to create a pull request.
+## Contribute a community guide
 
-If you would rather fork the [neondatabase/website](https://github.com/neondatabase/website) repository and submit a pull request, but you're not familiar with the process, we suggest going through the [GitHub Open Source Guide](https://opensource.guide/how-to-contribute/#opening-a-pull-request). This guide describes how to fork a repository, create a branch, and submit a pull request. To help you get started, we provide a [GUIDE_TEMPLATE.md](https://github.com/neondatabase/website/blob/main/content/docs/guides/GUIDE_TEMPLATE.md) file, which you can find in the [neondatabase/website](https://github.com/neondatabase/website) repository, under the `/content/docs/guides` directory. After you create a branch, copy the template file and rename it. Don't forget to add your guide to the sidebar. See [Add a new page](#add-a-new-page).
+Each Markdown file in `/content/guides` becomes a page under [neon.com/guides](/guides). Guides don't need a `navigation.yaml` entry.
+
+1. Create a kebab-case file such as `content/guides/my-tool-neon.md`. The file name becomes the URL.
+1. Add frontmatter. Only `title` is required, and the title renders as the page heading, so don't add an `h1`. See the [guides README](https://github.com/neondatabase/website/blob/main/content/guides/README.md#fields) for all fields.
+
+   ```yaml
+   ---
+   title: Build a search API with My Tool and Neon
+   subtitle: Use My Tool to index and query data stored in Neon
+   author: alex-lopez
+   enableTableOfContents: true
+   createdAt: '2026-11-14T00:00:00.000Z'
+   ---
+   ```
+
+1. Put images in `/public/guides/images/<guide-name>/` and reference them as `/guides/images/<guide-name>/image.png`.
+1. Write a self-contained walkthrough with working code, following the [Style guide](#style-guide) below.
+
+### Add yourself as an author
+
+1. Add an entry to `content/guides/authors/data.json`. The key is your author ID, your name in kebab-case. Only `name` is required.
+
+   ```json
+   "alex-lopez": {
+     "name": "Alex Lopez",
+     "position": "Developer Advocate",
+     "bio": "Alex writes about databases and developer tooling.",
+     "link": { "title": "GitHub", "url": "https://github.com/example_username" }
+   }
+   ```
+
+1. Add a square photo named `<your-id>.jpg` to `public/guides/authors/`, for example `alex-lopez.jpg`. It must be a `.jpg` file with that exact name, or it won't display.
+1. Set `author: alex-lopez` in your guide's frontmatter. For multiple authors, use `authors: [alex-lopez, dana-smith]`.
+
+If you've contributed before, reuse your existing ID.
 
 ## Markdown
 
@@ -56,40 +93,18 @@ At Neon, we use VSCode for writing documentation. VSCode includes a built-in mar
 
 To use this feature, open the command palette (⌘ + ⇧ + V on Mac or Ctrl + Shift + V on Windows). This opens a preview window for viewing your changes in formatted Markdown.
 
-## Contribution review process
-
-After you submit a contribution, the Neon documentation team reviews your changes, provides feedback, and merges the pull request when it's ready.
-
-Please reach out to us on our [Discord Server](https://discord.gg/92vNTzKDGp) if you have any questions or need further assistance.
-
 ## Documentation file structure
 
-The Neon documentation file structure reflects the navigation you see on the website. However, the order of the directories under `/content/docs/` is alphabetical.
+The Neon documentation file structure reflects the navigation you see on the website, with one directory per area under `/content/docs/` (for example, `get-started`, `guides`, `reference`). Browse [`content/docs`](https://github.com/neondatabase/website/tree/main/content/docs) for the current directories, and see `navigation.yaml` for how they map to the sidebar.
 
-```text
-└── content
-  └── docs
-    ├── ai
-    ├── community
-    ├── connect
-    ├── extensions
-    ├── get-started
-    ├── guides
-    ├── introduction
-    ├── manage
-    ├── reference
-    ├── security
-    └── serverless
-```
-
-- Every Markdown file in the `/docs` folder becomes a documentation page unless it's defined with an `isDraft: true` property in the page [frontmatter](#markdown-frontmatter).
+- Every Markdown file in the `/docs` folder becomes a documentation page, with these exceptions: `README.md` files, files in `shared-content/` and `unused/` folders, and `GUIDE_TEMPLATE.md`. A page with `isDraft: true` in its [frontmatter](#markdown-frontmatter) appears only in local development, not in production.
 - Folder and file names should use [kebab-case](https://en.wiktionary.org/wiki/kebab_case) (hyphens between words).
 
 ## Documentation table of contents
 
 This section describes how to modify the documentation table of contents, also referred to as the "sidebar". Adding, removing, or moving a page in the documentation requires updating the sidebar. The sidebar is defined in `navigation.yaml`, which you can find at the root of the `/docs` directory.
 
-Refer to the [## Navigation](https://github.com/neondatabase/website/blob/main/content/docs/README.md#navigation) in the docs README for more information on how to update the sidebar.
+See [Navigation](https://github.com/neondatabase/website/blob/main/content/docs/README.md#navigation) in the docs README for how to update the sidebar.
 
 ## Markdown frontmatter
 
@@ -97,7 +112,7 @@ Each Neon documentation Markdown file includes a frontmatter section at the begi
 
 ```yaml
 ---
-tile: Page Title
+title: Page Title
 enableTableOfContents: true
 ---
 ```
@@ -112,9 +127,11 @@ Frontmatter attributes include:
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | subtitle              | A secondary title or description that appears on the page, under the main title.                                                                                                                                      |
 | enableTableOfContents | A boolean flag (i.e., true or false) that tells the static site generator whether to generate a right-hand table of contents for the page. We recommend adding this option if your page has more than a few sections. |
-| isDraft               | Adding this attribute and setting it to `true` prevents the page from becoming a documentation page and being searchable. Include this option to avoid publishing the content before it's ready.                      |
+| isDraft               | Set to `true` to keep the page out of production. It still appears when you run the site locally. Include this option to avoid publishing the content before it's ready.                                              |
 | redirectFrom          | A list of directory paths that should redirect to this file. This is useful if the page has moved and you want old URLs to continue working.                                                                          |
 | updatedOn             | This attribute is added automatically. You do not need to add it.                                                                                                                                                     |
+
+This table covers the common attributes. For the full list, including `summary`, `tag`, `layout`, and `docType`, see [Fields](https://github.com/neondatabase/website/blob/main/content/docs/README.md#fields) in the docs README.
 
 Example:
 
@@ -195,12 +212,9 @@ SELECT * FROM posts ORDER BY id;
 ```
 ````
 
-You can add language-specific highlighting to code blocks, as in the example above. See [Supported language highlighting for code blocks](https://shiki.matsu.io/languages).
+You can add language-specific highlighting to code blocks, as in the example above. See [Supported language highlighting for code blocks](https://shiki.style/languages).
 
-Code block accepts the following options:
-
-- `showLineNumbers`: Shows the line numbers in the code block
-- `shouldWrap`: Enables code wrapping in the code block. This is useful for long commands or connection strings that would otherwise require the reader to scroll.
+Code blocks accept options such as `shouldWrap`, which wraps long lines like commands or connection strings so readers don't have to scroll. For the full set (line numbers, filenames, line highlighting, collapsed ranges, and diff notation), see [Code blocks](https://github.com/neondatabase/website/blob/main/content/docs/README.md#code-blocks) in the docs README.
 
 Example:
 
@@ -228,19 +242,11 @@ npm install postgres
 </CodeTabs>
 ````
 
-To view this example in the Neon documentation, see [Create a Next.js project and add dependencies](/docs/guides/nextjs#create-a-nextjs-project-and-add-dependencies).
+To view this example in the Neon documentation, see [Install a Postgres driver](/docs/guides/nextjs#install-a-postgres-driver).
 
 ## Admonitions
 
-The Neon documentation supports the following admonitions:
-
-- Note
-- Important
-- Tip
-- Warning
-- Info
-
-To use an admonition, enclose your text with `<Admonition></Admonition>` and specify the admonition type: `note`, `important`, `tip`, `warning`, and `info`. The default is `note`.
+To use an admonition, enclose your text with `<Admonition></Admonition>` and specify the type: `note`, `important`, `tip`, `info`, `warning`, or `comingSoon`. The default is `note`.
 
 For a complete list of available components and their usage, see the [Component Guide](/docs/community/component-guide).
 
@@ -270,8 +276,6 @@ Neon uses Figma to create diagrams.
 
 If you're interested in updating or adding a diagram, please open a GitHub issue with your suggestions. Please include a draft, if possible. You can use a tool like [tldraw](https://www.tldraw.com/) to create a draft.
 
-For technical details about how components are implemented, see the [Component Architecture](/docs/community/component-architecture) guide.
-
 If possible, please take screen captures on a high resolution monitor (UHD/4K). Screen captures should be unaltered (no borders or special effects).
 
 Diagrams and images are stored in the `/public/docs` directory in the Neon website repository. The directory location of the diagram or image under `public` mirrors the location of the file that includes the diagram or image, as shown below:
@@ -298,124 +302,19 @@ To add an image to your Markdown file, add an entry that looks like this:
 
 ## Style Guide
 
-This section covers the style conventions we follow.
+The [Style guide](/docs/community/style-guide) is the single source of truth for voice and mechanical rules. Read it before writing or editing a page. It covers:
 
-### Voice and language
+- **Voice:** plain, developer-first prose. Contractions, second-person "you", active voice, brief sentences (about 25 words), US English, no emojis or exclamation marks, and no filler or hedging.
+- **Mechanical rules:** sentence-case page titles and headings, consistent terminology, the Postgres vs PostgreSQL rule, product-name casing, fake example data only, and connection string format.
 
-The voice in the documentation should sound like one human being explaining something to another, while striking the right balance between being approachable and professional.
-
-#### Guidelines
-
-1. **Use contractions**:
-   - **Do**: Use contractions like "it's", "don't", "you're" to make the tone more conversational.
-     - _Example_: "It's essential to save your progress."
-   - **Don't**: Overuse contractions, which can compromise clarity.
-
-2. **Simplicity over jargon**:
-   - **Do**: Choose simpler words when possible.
-     - _Example_: "Use the tool," not "Utilize the instrument."
-   - **Don't**: Oversimplify to the point of being inaccurate or leaving out useful context.
-
-3. **Active voice**:
-   - **Do**: Prefer active voice.
-     - _Example_: "The software converts the file."
-   - **Don't**: Over-rely on passive voice.
-     - _Example_: "The file is converted by the software."
-
-4. **Brief sentences**:
-   - **Do**: Keep sentences concise.
-     - _Example_: "Check the settings."
-
-5. **Personalize when relevant**:
-   - **Do**: Use "you" to address the reader.
-     - _Example_: "You can adjust the setting."
-   - **Don't**: Overdo direct addresses. Not every sentence should start with "You".
-
-6. **Consistent terminology**:
-   - **Do**: Stick to one term for one concept.
-     - _Example_: Always use "dashboard". Don't mix that term with "control panel".
-   - **Don't**: Confuse with synonyms.
-     - _Example_: Switching between "log-in", "sign-in", and "access point".
-
-7. **Examples for clarity**:
-   - **Do**: Provide clear examples.
-     - _Example_: "For instance, to upload a file, click on the 'Upload' button."
-
-8. **Use US English**:
-   - **Do**: Adhere to US English spelling and grammar rules.
-
-9. **Avoid emojis and exclamations**:
-   - **Don't**: Use emojis or exclamation marks in the documentation.
-
-### Link instead of repeating text
-
-Avoid repeating or duplicating information from other topics. Instead, link to the original source of information and explain why it is important.
-
-### Capitalization
-
-Use lowercase wherever possible.
-
-For topic titles, use sentence-style capitalization. For example: "Create your first project"
-
-Product names should align with the official names of the products, protocols, etc., maintaining exact capitalization.
-
-#### UI text
-
-When referencing specific user interface text, such as button labels or menu items, use the same capitalization displayed in the user interface wherever possible.
-
-#### Feature names
-
-Generally, feature names should be lowercase.
-
-#### Other terms
-
-Capitalize names of:
-
-- Third-party organizations, software, and products. Kubernetes, Git, and Vercel.
-- Methods or methodologies. Continuous Integration, Continuous Deployment, etc.
-
-Follow the capitalization style used by the authoritative source, which may use non-standard case styles. For example: PostgreSQL, GitHub, npm.
-
-### Fake user information
-
-When including user information in connection details, API calls, or UI instructions, don't use real user information or email addresses.
-
-- Use an email address ending in `@example.com` or `domain.com`.
-- Use strings like `example_username` or one of the following diverse and non-gendered names: Zhang Kai, Alex Lopez, or Dana Smith.
-
-### Connection strings
-
-Connection strings should be defined as follows:
-
-```text
-postgresql://[user]:[password]@[neon_hostname]/[dbname]
-```
-
-If you need to provide a connection string with realistic values, use one of the user names mentioned above, `AbC123dEf` for the password, and `dbname` for the database name:
-
-```text
-postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
-```
-
-### Commands, parameters, values, filenames
-
-Commands, parameters, values, filenames, error messages, connection strings, and other similar items should be enclosed in backticks. For example:
-
-- "Run the `neon projects list` command."
-
-- "Execute `git clone` to clone a Git repository..."
-
-- `git clone` is a command that should be in lowercase, whereas Git is the product and should have a capital G.
-
-- "A connection string has this format: `postgresql://[user]:[password]@[neon_hostname]/[dbname]`"
+See the [Style guide](/docs/community/style-guide) for the full set of rules and examples.
 
 ## Working with doc AI
 
-The Neon website repo includes rules and commands (in Cursor and Claude) to keep documentation consistent. You don't need to memorize them.
+The Neon website repo includes Claude commands to keep documentation consistent. You don't need to memorize them.
 
 - **Open the doc** you're editing so the right rules apply, then describe what you want in plain language.
 - **Optional:** You can ask for specific help (for example "check consistency on this page," "use our style examples," or "walk me through the redirect steps.").
-- **Curious what's available?** Ask: "What doc AI tools are available?" to see the list.
 - All changes go through a pull request and human review.
 
 For the full list of tools, see [AI tools for documentation](/docs/community/ai-tools).
@@ -427,6 +326,5 @@ These resources are also worth bookmarking:
 - **[Component Guide](/docs/community/component-guide)**: Complete reference for common MDX components
 - **[Component Specialized Guide](/docs/community/component-specialized)**: Advanced and specialized components
 - **[Component Icon Guide](/docs/community/component-icon-guide)**: Icon systems and usage guidelines
-- **[Component Architecture](/docs/community/component-architecture)**: Technical implementation details
 
 <NeedHelp/>
