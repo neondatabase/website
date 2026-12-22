@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-12-10T20:55:16.989Z'
+updatedOn: '2026-12-14T09:28:10.239Z'
 ---
 
 <div className="mb-6">
@@ -46,7 +46,7 @@ neon realtime enable
 
 <Admonition type="important" title="Before you enable Realtime">
 - Your project must be in a [supported region](#which-regions-is-it-enabled-in).
-- Your project must run Postgres 18. Realtime isn't available on other Postgres versions yet, including Postgres 19.
+- Your project must run Postgres 18 or 19.
 - Enabling Realtime turns on [logical replication](/docs/guides/logical-replication-neon) for the whole project. This permanently changes `wal_level` to `logical` and restarts all computes in the project, on all branches, so active connections drop and reconnect. Disabling Realtime later doesn't turn logical replication off.
 </Admonition>
 
@@ -299,7 +299,7 @@ See [Using a query builder or ORM](/docs/realtime/guides/queries#using-a-query-b
 
 Realtime supports any read-only, deterministic SQL query that [Postgres supports](/postgresql/tutorial/select), including joins, aggregates, window functions and [sub-queries](/postgresql/tutorial/subquery).
 
-Queries can't have side effects, and any functions they use must be deterministic, so you can't use `now()` or `gen_random_uuid()`. Complex queries add write-processing latency, especially on larger datasets.
+Queries can't have side effects. Functions generally need deterministic results under Realtime's fixed execution environment, so you can't use `now()` or `gen_random_uuid()`. Specific [extension contracts](/docs/realtime/reference/extensions) allow PostGIS transforms with fixed spatial reference data and BM25 search whose scores and rankings may stay stale. Complex queries add write-processing latency, especially on larger datasets.
 
 See [Defining live queries](/docs/realtime/guides/queries#defining-live-queries) for the details.
 

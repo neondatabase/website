@@ -9,10 +9,10 @@ summary: >-
   preloaded on Postgres 19 projects and loads pg_plan_advice with it. Use this
   page to find a slow query, generate advice with EXPLAIN (PLAN_ADVICE), test it
   in a session, stash it for a query ID, and apply it per session, role, or
-  database. Advice stashes aren't saved across compute restarts yet.
+  database. Advice stashes persist across compute restarts.
 enableTableOfContents: true
 tag: new
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-22T09:42:05.015Z'
 ---
 
 Postgres usually picks a good query plan, but not always. When the planner chooses a slow plan for an important query, the usual fixes are better statistics, a new index, or a rewritten query. Postgres 19 adds a more direct option with two modules that work together:
@@ -385,7 +385,7 @@ ALTER DATABASE neondb RESET pg_stash_advice.stash_name;
 
 ## Limitations on Neon
 
-- **Stashes don't survive a compute restart yet.** Stashes are lost when your compute restarts, including when it scales to zero and starts again. Settings made with `ALTER ROLE` and `ALTER DATABASE` are kept, but they point to a stash that no longer exists, so your queries quietly go back to the planner's own plans without an error. Keep the `pg_create_advice_stash` and `pg_set_stashed_advice` calls in a script so you can run them again after a restart. For more about restarts, see [Compute lifecycle](/docs/introduction/compute-lifecycle) and [Scale to zero](/docs/introduction/scale-to-zero).
+- **Stashes persist across restarts, with a short save interval.** `pg_stash_advice.persist` is on, so stashes are written to disk and survive compute restarts and scale-to-zero. A background worker saves changes every 30 seconds (`pg_stash_advice.persist_interval`), so a restart immediately after creating or editing a stash can load an older saved version. For more about restarts, see [Compute lifecycle](/docs/introduction/compute-lifecycle) and [Scale to zero](/docs/introduction/scale-to-zero).
 - **New branches start with no stashes.** Stash contents aren't copied to child branches.
 - **Advice can be visible to other users.** Any role can set `pg_stash_advice.stash_name`, and the PostgreSQL documentation advises assuming that advice strings may become visible to non-privileged users. Don't put sensitive information in advice strings.
 - **Stashes use shared memory.** Keep stashes small, and store advice only for the queries that need it.
@@ -402,5 +402,6 @@ From 1:51, the video shows when plan advice helps, using a skewed customers-and-
 - [pg_stash_advice](https://www.postgresql.org/docs/19/pgstashadvice.html) in the PostgreSQL documentation
 - [pg_plan_advice: Plan Stability and User Planner Control for PostgreSQL?](https://rhaas.blogspot.com/2026/03/pgplanadvice-plan-stability-and-user.html), by Robert Haas, the modules' author
 - [PostgreSQL 19 pg_plan_advice](/postgresql/postgresql-19/pg-plan-advice) tutorial
+- [Try Postgres 19's REPACK and plan advice on a Neon branch](/guides/postgres-19-repack-plan-advice): a hands-on walkthrough that pairs plan advice with `REPACK` on a Neon branch
 
 <NeedHelp/>

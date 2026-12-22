@@ -833,3 +833,85 @@ describe('parseCommandFile: const positional specs and Object.keys choices', () 
     expect(parsed.options.source.choices).toEqual(['function', 'storage', 'neon_auth']);
   });
 });
+
+describe('parseCommandFile: spread choices', () => {
+  it('resolves choices built from spreads of Object.keys over const objects', () => {
+    // Mirrors logs.ts in neon 9.22.x: LOG_SOURCE_CHOICES spreads LOG_SOURCES
+    // (Object.keys of an inline object with `satisfies`) and the keys of a
+    // const alias object. Before spreads resolved, `choices` came from a
+    // frozen override that went stale when `ai_gateway` was added.
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      const LOG_SOURCES = Object.keys({
+        function: true,
+        storage: true,
+        ai_gateway: true,
+      } satisfies Record<string, true>) as readonly string[];
+      const LOG_SOURCE_ALIASES = {
+        functions: "function",
+      } as const satisfies Record<string, string>;
+      const LOG_SOURCE_CHOICES = [
+        ...LOG_SOURCES,
+        ...(Object.keys(LOG_SOURCE_ALIASES) as (keyof typeof LOG_SOURCE_ALIASES)[]),
+      ] as const;
+      export const command = "logs";
+      export const describe = "Query logs";
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({
+          source: { type: "string", describe: "Source", choices: LOG_SOURCE_CHOICES },
+        });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.source.choices).toEqual([
+      'function',
+      'storage',
+      'ai_gateway',
+      'functions',
+    ]);
+  });
+
+  it('resolves a const assigned Object.keys of another const', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      const OPTS = { fast: 1, safe: 2 } as const;
+      const MODES = Object.keys(OPTS);
+      export const command = "x";
+      export const describe = "X";
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({
+          mode: { type: "string", describe: "Mode", choices: MODES },
+          both: { type: "string", describe: "Both", choices: [...MODES, "auto"] },
+        });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.mode.choices).toEqual(['fast', 'safe']);
+    expect(parsed.options.both.choices).toEqual(['fast', 'safe', 'auto']);
+  });
+
+  it('drops choices instead of recursing forever on mutually spreading consts', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      const A = ["a", ...B];
+      const B = ["b", ...A];
+      export const command = "x";
+      export const describe = "X";
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({ mode: { type: "string", describe: "Mode", choices: A } });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.mode.choices).toBeUndefined();
+  });
+
+  it('drops choices when a spread cannot be resolved', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      import { EXTERNAL } from "./elsewhere";
+      export const command = "x";
+      export const describe = "X";
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({ mode: { type: "string", describe: "Mode", choices: ["a", ...EXTERNAL] } });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.mode.choices).toBeUndefined();
+  });
+});

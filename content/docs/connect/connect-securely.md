@@ -17,7 +17,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/security/secure-connections
-updatedOn: '2026-12-10T20:27:24.428Z'
+updatedOn: '2026-12-18T18:17:12.839Z'
 ---
 
 Neon requires that all connections use SSL/TLS encryption to ensure that data sent over the Internet cannot be viewed or manipulated by third parties. Neon rejects connections that do not use SSL/TLS, behaving in the same way as standalone Postgres with only `hostssl` records in a `pg_hba.conf` configuration file.
@@ -34,11 +34,11 @@ postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=verify-full
 
 Neon supports the following `sslmode` settings, in order of least to most secure.
 
-| sslmode       | Description                                                                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `require`     | Encryption is required. The client doesn't verify the server's certificate, unless a root certificate file is present, in which case it acts like `verify-ca`. |
-| `verify-ca`   | Encryption is required, and the client verifies that the server's certificate is signed by a trusted certificate authority (CA).                               |
-| `verify-full` | Encryption is required, the client verifies that the server's certificate is signed by a trusted CA, and the server's host name must match the certificate.    |
+| sslmode       | Description                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `require`     | Encryption is required. Whether the server's certificate is verified depends on your driver. libpq-based clients such as `psql` don't verify it, so they can't tell whether they're connected to Neon or to an impostor, unless a root certificate file is present, in which case `require` behaves like `verify-ca`. Current versions of node-postgres treat `require` as `verify-full`, unless you set `uselibpqcompat=true`. |
+| `verify-ca`   | Encryption is required, and the client verifies that the server's certificate was issued by a trusted certificate authority (CA). The client doesn't check that the certificate matches the hostname you connected to. Current versions of node-postgres treat `verify-ca` as `verify-full`, unless you set `uselibpqcompat=true`.                                                                                              |
+| `verify-full` | Encryption is required, the client verifies that the server's certificate was issued by a trusted CA, and the client checks that the hostname you connected to matches the certificate. This protects against man-in-the-middle attacks. [Channel binding](#channel-binding-for-enhanced-security) also protects against them when the client doesn't verify the certificate.                                                   |
 
 The choice of which mode to use depends on the specific security requirements of the application and the level of risk that you are willing to tolerate. Neon recommends that you always use `verify-full` mode, which ensures the highest level of security and protects against a wide range of attacks including man-in-the-middle attacks. The following sections describe how to configure connections using `verify-full` mode.
 
@@ -116,7 +116,7 @@ However, if your client application uses a non-standard Postgres client, SSL/TLS
 
 Every Neon endpoint supports TLS 1.3 with the hybrid post-quantum key exchange `X25519MLKEM768`, which combines classical X25519 with ML-KEM-768 ([NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)). Hybrid key exchange protects your traffic against "harvest now, decrypt later" attacks, where someone records encrypted traffic today and decrypts it once quantum computers can break classical key exchange. For background, see [Post-quantum TLS for Postgres](/blog/post-quantum-tls-for-postgres).
 
-You don't need to configure anything on the Neon side. Neon's proxy handles TLS, as described in [Check that a connection is encrypted](#check-that-a-connection-is-encrypted), so hybrid key exchange works on every Postgres version Neon supports. This includes connections from the [Neon serverless driver](/docs/serverless/serverless-driver).
+You don't need to configure anything on the Neon side. Neon's proxy handles TLS, as described in [Check that a connection is encrypted](#check-that-a-connection-is-encrypted), so hybrid key exchange works on every Postgres version Neon supports. This includes connections from the [Neon serverless driver](/docs/serverless/serverless-driver) and connections over [Private Networking](/docs/guides/neon-private-networking) (AWS PrivateLink), which Neon's proxy also handles.
 
 Your client decides whether the connection uses hybrid key exchange. If your client doesn't offer `X25519MLKEM768`, the connection falls back to classical X25519. Neon also still accepts TLS 1.2 for older clients, and TLS 1.2 connections use classical key exchange only.
 

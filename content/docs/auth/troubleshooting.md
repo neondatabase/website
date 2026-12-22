@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-12-11T21:59:22.802Z'
+updatedOn: '2026-12-22T00:05:45.572Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -38,12 +38,14 @@ See the [Next.js Server SDK reference](/docs/auth/reference/nextjs-server) for t
 
 You may see structured **`warn`** or **`error`** lines in the Next.js server console when the auth proxy cannot reach Managed Better Auth or when session cookies fail validation. This is expected: the SDK defaults to **`logLevel: 'warn'`** (opt-out).
 
-You may also see these lines during `next build`, and in production logs when Next.js prerenders a page:
+With `@neon/auth` 0.9.0 and later, `next build` doesn't print `[neon-auth]` lines for routes that call `getSession()`, with or without Cache Components. You don't need `await connection()` to silence them.
 
-- `[neon-auth] Cookie validation error before getSession upstream call`
-- `[neon-auth] Server API unexpected fetch error`
+`@neon/auth` 0.8.2 and earlier log `[neon-auth] Cookie validation error before getSession upstream call` during `next build`, and in production logs when Next.js prerenders a route that calls `getSession()`. The detail depends on whether Cache Components is on:
 
-The detail reads `During prerendering, cookies() rejects when the prerender is complete` (or `fetch() rejects`). Next.js stops the prerender at the session read, which is how request-time rendering works. These lines aren't failures, and the build still succeeds.
+- With Cache Components: `During prerendering, cookies() rejects when the prerender is complete`
+- Without Cache Components: `Dynamic server usage: Route / couldn't be rendered statically because it used cookies`
+
+Next.js stops the prerender at the session read, which is how request-time rendering works. These lines aren't failures, and the build still succeeds. To stop them, upgrade to 0.9.0 or later.
 
 To mute Managed Better Auth console output:
 
@@ -94,7 +96,7 @@ Any `localhost` origin is trusted while [localhost access](/docs/auth/production
 
 ## Cookies blocked in iframe or cross-site embeds
 
-Managed Better Auth cookies default to **`SameSite=Lax`**, which allows top-level cross-site navigations such as OAuth callbacks but not third-party **iframe** embeds. If your app runs inside another site's iframe, cookies are not sent and sessions may not persist.
+Cookies that the Next.js server SDK (`createNeonAuth`) sets default to **`SameSite=Lax`**, which allows top-level cross-site navigations such as OAuth callbacks but not third-party **iframe** embeds. If your app runs inside another site's iframe, cookies are not sent and sessions may not persist.
 
 Set `sameSite: 'none'` when creating the auth instance so cookies are sent in a cross-site iframe:
 

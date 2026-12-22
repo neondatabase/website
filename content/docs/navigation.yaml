@@ -932,6 +932,8 @@
           items:
             - title: 'API'
               slug: realtime/reference/api
+            - title: 'Extensions'
+              slug: realtime/reference/extensions
     - title: Functions
       icon: features
       slug: compute/functions/overview
@@ -940,6 +942,8 @@
           slug: compute/functions/overview
         - title: Get started
           slug: compute/functions/get-started
+        - title: Python functions
+          slug: compute/functions/python
         - title: Use templates
           slug: compute/functions/templates
         - title: Deploy and manage
@@ -1004,6 +1008,8 @@
               slug: storage/objects
             - title: Authentication
               slug: storage/authentication
+            - title: User access to files
+              slug: storage/user-files
             - title: Logs
               slug: storage/logs
             - title: Resumable uploads
@@ -1021,6 +1027,8 @@
                   slug: storage/uploads/uppy-tus
                 - title: Recover after a reload
                   slug: storage/uploads/uppy-golden-retriever
+            - title: rclone
+              slug: storage/rclone
         - section: Reference
           items:
             - title: S3 compatibility
@@ -1041,6 +1049,72 @@
               slug: ai-gateway/models
             - title: Prepaid credits
               slug: ai-gateway/prepaid-credits
+        - section: Coding agents
+          items:
+            - title: Overview
+              slug: ai-gateway/coding-agents
+            - title: Aider
+              slug: /guides/aider-neon-ai-gateway
+            - title: Chatbox
+              slug: /guides/chatbox-neon-ai-gateway
+            - title: Claude Code
+              slug: /guides/claude-code-neon-ai-gateway
+            - title: Cline
+              slug: /guides/cline-neon-ai-gateway
+            - title: Codex CLI
+              slug: /guides/codex-neon-ai-gateway
+            - title: Command Code
+              slug: /guides/command-code-neon-ai-gateway
+            - title: Continue CLI
+              slug: /guides/continue-neon-ai-gateway
+            - title: Crush
+              slug: /guides/crush-neon-ai-gateway
+            - title: Deep Agents Code
+              slug: /guides/deep-agents-cli-neon-ai-gateway
+            - title: DeepSeek Harness
+              slug: /guides/deepseek-harness-neon-ai-gateway
+            - title: Factory Droid
+              slug: /guides/factory-droid-neon-ai-gateway
+            - title: ForgeCode
+              slug: /guides/forgecode-neon-ai-gateway
+            - title: fx
+              slug: /guides/fx-neon-ai-gateway
+            - title: GitHub Copilot CLI
+              slug: /guides/github-copilot-cli-neon-ai-gateway
+            - title: Goose
+              slug: /guides/goose-neon-ai-gateway
+            - title: gptme
+              slug: /guides/gptme-neon-ai-gateway
+            - title: Grok Build TUI
+              slug: /guides/grok-build-neon-ai-gateway
+            - title: Harbor
+              slug: /guides/harbor-neon-ai-gateway
+            - title: Hermes Agent
+              slug: /guides/hermes-agent-neon-ai-gateway
+            - title: Junie CLI
+              slug: /guides/junie-neon-ai-gateway
+            - title: Kilo Code
+              slug: /guides/kilo-code-neon-ai-gateway
+            - title: Kimi Code CLI
+              slug: /guides/kimi-code-neon-ai-gateway
+            - title: Mistral Vibe
+              slug: /guides/mistral-vibe-neon-ai-gateway
+            - title: omp
+              slug: /guides/omp-neon-ai-gateway
+            - title: Open WebUI
+              slug: /guides/open-webui-neon-ai-gateway
+            - title: OpenCode
+              slug: /guides/opencode-neon-ai-gateway
+            - title: OpenHands
+              slug: /guides/openhands-neon-ai-gateway
+            - title: Pi
+              slug: /guides/pi-neon-ai-gateway
+            - title: Qwen Code
+              slug: /guides/qwen-code-neon-ai-gateway
+            - title: ZCode
+              slug: /guides/zcode-neon-ai-gateway
+            - title: Zed
+              slug: /guides/zed-neon-ai-gateway
         - section: APIs
           items:
             - title: Chat completions
@@ -1097,10 +1171,16 @@
                   slug: ai-gateway/recipes/evals
         - section: Reference
           items:
+            - title: Prompt caching
+              slug: ai-gateway/prompt-caching
+              tag: new
+              tagTheme: green
             - title: Authentication
               slug: ai-gateway/authentication
             - title: Data retention
               slug: ai-gateway/data-retention
+            - title: Logs
+              slug: ai-gateway/logs
             - title: Troubleshooting
               slug: ai-gateway/troubleshooting
     - title: Lakebase Search
@@ -1277,6 +1357,8 @@
       items:
         - title: Overview
           slug: security/security-overview
+        - title: Security checklist
+          slug: security/security-checklist
         - title: Security reporting
           slug: security/security-reporting
         - title: Compliance
@@ -1303,8 +1385,8 @@
           slug: introduction/agent-plan
         - title: Manage billing
           slug: introduction/manage-billing
-        - title: Spending notifications
-          slug: introduction/spending-notifications
+        - title: Spending limits
+          slug: introduction/spending-limits
         - title: Monitor billing
           slug: introduction/monitor-usage
         - title: Usage and cost calculations
@@ -1666,6 +1748,13 @@
                       slug: guides/loops-webhooks
                 - title: AutoSend
                   slug: guides/autosend
+                - title: Mailtrap
+                  slug: guides/mailtrap
+                  items:
+                    - title: Send email with Mailtrap
+                      slug: guides/mailtrap
+                    - title: Store Mailtrap webhook events
+                      slug: guides/mailtrap-webhooks
             - title: File & media storage
               items:
                 - title: File storage
