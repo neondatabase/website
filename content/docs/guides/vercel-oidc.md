@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-22T20:02:36.430Z'
+updatedOn: '2026-12-22T20:04:40.482Z'
 ---
 
 <InfoBlock>
@@ -263,7 +263,7 @@ If you connect more than one Neon database to the same project, give each extra 
 
 The name has to match exactly, and `'neon'` doesn't match a connection that has a name. Read the connection string from the same prefixed variable, for example `process.env.MYDB_DATABASE_URL`.
 
-The resource ID is Vercel's ID for the database, and it starts with `store_`. Find it in the database's URL in the Vercel dashboard (open **Storage**, then the database), or in the `id` field of `vercel integration list --json`. Use it if names are ambiguous: when two Neon databases are connected with the same connection name, or both with none, `getIntegrationToken()` throws an `ambiguous_resource` error.
+The resource ID is Vercel's ID for the database, and it starts with `store_`. In the Vercel dashboard, open **Storage**, then the database: the ID is the last part of the page's URL (`vercel.com/<team>/~/stores/integration/store_...`). You can also find it in the `id` field of `vercel integration list --json`. Use it if names are ambiguous: when two Neon databases are connected with the same connection name, or both with none, `getIntegrationToken()` throws an `ambiguous_resource` error.
 
 ## Environment variables
 
