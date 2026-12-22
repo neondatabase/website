@@ -11,7 +11,7 @@ summary: >-
   old syntax produces.
 enableTableOfContents: true
 tag: beta
-updatedOn: '2026-12-03T18:37:07.667Z'
+updatedOn: '2026-12-22T21:03:04.169Z'
 ---
 
 `neondatabase/neon` is the official Neon Terraform provider and continues the community provider `kislerdm/neon`. Your projects, branches, computes, roles, and databases stay in place during the migration: the provider upgrades the state written by `kislerdm/neon` v0.18.0 on the first plan, so nothing is imported again or recreated.
@@ -160,7 +160,7 @@ ephemeral "neon_connection_uri" "app" {
 }
 ```
 
-Pass `ephemeral.neon_connection_uri.app.uri` to a write-only argument of another resource, for example `value_wo` of `aws_ssm_parameter`. To learn more, see [ephemeral resources](https://developer.hashicorp.com/terraform/language/resources/ephemeral) in the Terraform documentation.
+Pass `ephemeral.neon_connection_uri.app.uri` to a write-only argument of another resource, for example `value_wo` of `aws_ssm_parameter`. To learn more, see [ephemeral resources](https://developer.hashicorp.com/terraform/language/manage-sensitive-data/ephemeral) in the Terraform documentation.
 
 ### neon_jwks_url
 
