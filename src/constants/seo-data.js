@@ -94,9 +94,9 @@ export default {
     pathname: LINKS.examples,
   },
   auth: {
-    title: 'Neon Auth — Managed Better Auth that branches with your backend',
+    title: 'Managed Better Auth: sign-in that branches with Postgres | Neon',
     description:
-      'Managed Better Auth built into Neon. Keep users, sessions, and auth configuration in Postgres, and test real login flows in isolated database branches.',
+      'Neon runs Better Auth for you. Test sign-in and OAuth on Postgres branches with their own users and sessions. Free for up to 60,000 monthly active users per project.',
     pathname: LINKS.authPage,
     markdownPath: '/md/auth-page.md',
   },
