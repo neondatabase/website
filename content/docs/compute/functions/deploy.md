@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-15T23:57:04.191Z'
+updatedOn: '2026-12-22T14:20:05.953Z'
 ---
 
 ## Deploy with `neon.ts`
