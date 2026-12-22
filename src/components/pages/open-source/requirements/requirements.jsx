@@ -35,7 +35,7 @@ const ELIGIBILITY = [
 const Requirements = () => (
   <NumberedSteps
     id="who-should-apply"
-    className="requirements my-40 py-0 xl:my-32 xl:py-0 lg:my-24 lg:py-0 md:my-20 md:py-0"
+    className="requirements my-40 scroll-mt-20 py-0 xl:my-32 xl:py-0 lg:my-24 lg:scroll-mt-5 lg:py-0 md:my-20 md:py-0"
     title="Who should apply."
     highlightedTitle="Any open source project developers rely on, commercial ones included, if it has these three things."
     items={ELIGIBILITY}
