@@ -1356,43 +1356,6 @@
           "cache_read": 0.03
         }
       },
-      "gemini-3-6-flash": {
-        "id": "gemini-3-6-flash",
-        "name": "Gemini 3.6 Flash",
-        "lab": "google",
-        "provider": "databricks",
-        "family": "gemini-flash",
-        "released": true,
-        "attachment": true,
-        "reasoning": true,
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": ["minimal", "low", "medium", "high"]
-          }
-        ],
-        "tool_call": true,
-        "temperature": false,
-        "structured_output": true,
-        "open_weights": false,
-        "knowledge": "2026-03",
-        "release_date": "2026-07-21",
-        "last_updated": "2026-07-21",
-        "modalities": {
-          "input": ["text", "image", "video", "audio", "pdf"],
-          "output": ["text"]
-        },
-        "limit": {
-          "context": 1048576,
-          "output": 65536
-        },
-        "cost": {
-          "input": 1.5,
-          "output": 7.5,
-          "cache_read": 0.15,
-          "input_audio": 1.5
-        }
-      },
       "gemma-3-12b": {
         "id": "gemma-3-12b",
         "name": "Gemma 3 12B",
@@ -1716,7 +1679,23 @@
         "cost": {
           "input": 2,
           "output": 6,
-          "cache_read": 0.5
+          "cache_read": 0.5,
+          "tiers": [
+            {
+              "input": 4,
+              "output": 12,
+              "cache_read": 1,
+              "tier": {
+                "type": "context",
+                "size": 200000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 4,
+            "output": 12,
+            "cache_read": 1
+          }
         }
       },
       "qwen3-embedding-0-6b": {
@@ -1771,7 +1750,7 @@
         ],
         "tool_call": true,
         "temperature": false,
-        "structured_output": true,
+        "structured_output": false,
         "open_weights": false,
         "release_date": "2026-09-28",
         "last_updated": "2026-09-28",
@@ -1786,7 +1765,7 @@
         "cost": {
           "input": 2,
           "output": 10,
-          "cache_read": 0.2,
+          "cache_read": 0.1,
           "cache_write": 2.5
         }
       },
@@ -1811,7 +1790,7 @@
         ],
         "tool_call": true,
         "temperature": false,
-        "structured_output": true,
+        "structured_output": false,
         "open_weights": false,
         "release_date": "2026-10-07",
         "last_updated": "2026-10-07",
@@ -2185,9 +2164,25 @@
           "output": 524288
         },
         "cost": {
-          "input": 2.5,
-          "output": 7.5,
-          "cache_read": 0.5
+          "input": 2,
+          "output": 6,
+          "cache_read": 0.5,
+          "tiers": [
+            {
+              "input": 4,
+              "output": 12,
+              "cache_read": 1,
+              "tier": {
+                "type": "context",
+                "size": 200000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 4,
+            "output": 12,
+            "cache_read": 1
+          }
         }
       },
       "glm-5-3": {
@@ -2538,9 +2533,9 @@
           "output": 65536
         },
         "cost": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.075
         }
       },
       "gemini-4-neon": {
@@ -2571,6 +2566,419 @@
           "input": 3,
           "output": 15,
           "cache_read": 0.15
+        }
+      },
+      "gemini-nano-banana-3": {
+        "id": "gemini-nano-banana-3",
+        "name": "Gemini Nano Banana 3",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "tool_call": false,
+        "temperature": false,
+        "structured_output": false,
+        "open_weights": false,
+        "release_date": "2026-12-15",
+        "last_updated": "2026-12-15",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text", "image"]
+        },
+        "limit": {
+          "context": 131072,
+          "output": 65536
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "output_image": 0
+        }
+      },
+      "gemini-helium": {
+        "id": "gemini-helium",
+        "name": "Gemini Helium",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "release_date": "2026-12-18",
+        "last_updated": "2026-12-18",
+        "modalities": {
+          "input": ["text", "image", "pdf"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1000000,
+          "output": 8192
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "kimi-k3-1-pro-fast": {
+        "id": "kimi-k3-1-pro-fast",
+        "name": "Kimi K3.1 Pro Fast",
+        "lab": "moonshotai",
+        "provider": "databricks",
+        "family": "kimi-k3-1",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "high", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-11-25",
+        "last_updated": "2026-11-25",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 65536
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "glm-5-4": {
+        "id": "glm-5-4",
+        "name": "GLM 5.4",
+        "lab": "zhipuai",
+        "provider": "databricks",
+        "family": "glm",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "high", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": false,
+        "release_date": "2026-11-30",
+        "last_updated": "2026-11-30",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 262144
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "deepseek-v4-1-flash-1017": {
+        "id": "deepseek-v4-1-flash-1017",
+        "name": "DeepSeek V4.1 Flash (1017)",
+        "lab": "deepseek",
+        "provider": "databricks",
+        "family": "deepseek-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-10-17",
+        "last_updated": "2026-10-17",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 384000
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "deepseek-v4-1-flash-1017-fast": {
+        "id": "deepseek-v4-1-flash-1017-fast",
+        "name": "DeepSeek V4.1 Flash 1017 Fast",
+        "lab": "deepseek",
+        "provider": "databricks",
+        "family": "deepseek-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-12-09",
+        "last_updated": "2026-12-09",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 384000
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "deepseek-v4-1-flash-1214-fast": {
+        "id": "deepseek-v4-1-flash-1214-fast",
+        "name": "DeepSeek V4.1 Flash 1214 Fast",
+        "lab": "deepseek",
+        "provider": "databricks",
+        "family": "deepseek-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-12-17",
+        "last_updated": "2026-12-17",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 393216
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "gpt-6-2-astra": {
+        "id": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra",
+        "lab": "openai",
+        "provider": "databricks",
+        "family": "gpt-astra",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh"]
+          }
+        ],
+        "tool_call": false,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2026-05-18",
+        "release_date": "2026-11-17",
+        "last_updated": "2026-11-17",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.4,
+          "cache_write": 10,
+          "tiers": [
+            {
+              "input": 16,
+              "output": 60,
+              "cache_read": 0.8,
+              "cache_write": 20,
+              "tier": {
+                "type": "context",
+                "size": 272000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 16,
+            "output": 60,
+            "cache_read": 0.8,
+            "cache_write": 20
+          }
+        }
+      },
+      "gpt-6-2-sol": {
+        "id": "gpt-6-2-sol",
+        "name": "GPT-6.2 Sol",
+        "lab": "openai",
+        "provider": "databricks",
+        "family": "gpt-sol",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": false,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "release_date": "2026-11-17",
+        "last_updated": "2026-11-17",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 2,
+          "output": 10,
+          "cache_read": 0.1,
+          "cache_write": 2.5,
+          "tiers": [
+            {
+              "input": 4,
+              "output": 15,
+              "cache_read": 0.2,
+              "cache_write": 5,
+              "tier": {
+                "type": "context",
+                "size": 272000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 4,
+            "output": 15,
+            "cache_read": 0.2,
+            "cache_write": 5
+          }
+        }
+      },
+      "gpt-6-3-astra": {
+        "id": "gpt-6-3-astra",
+        "name": "GPT-6.3 Astra",
+        "lab": "openai",
+        "provider": "databricks",
+        "family": "gpt-astra",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": false,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2026-05-18",
+        "release_date": "2026-12-11",
+        "last_updated": "2026-12-11",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.4,
+          "cache_write": 10,
+          "tiers": [
+            {
+              "input": 16,
+              "output": 60,
+              "cache_read": 0.8,
+              "cache_write": 20,
+              "tier": {
+                "type": "context",
+                "size": 272000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 16,
+            "output": 60,
+            "cache_read": 0.8,
+            "cache_write": 20
+          }
         }
       }
     }

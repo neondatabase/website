@@ -4,7 +4,10 @@ import path from 'path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { lakebasePageContent } from '../constants/backend-platform-page-content';
+import {
+  lakebasePageContent,
+  sharedBackendPlatformContent,
+} from '../constants/backend-platform-page-content';
 import LINKS from '../constants/links';
 import { realtimePageContent } from '../constants/realtime-page-content';
 import { softwareFactoryPageContent } from '../constants/software-factory-page-content';
@@ -66,6 +69,16 @@ describe('backend platform page Markdown', () => {
     );
   });
 
+  it('preserves the shared quotes and links the attributions with case studies', () => {
+    for (const render of [renderObjectStorageMarkdown, renderRealtimeMarkdown]) {
+      const markdown = render(LINKS);
+      for (const { text, author, post, source } of sharedBackendPlatformContent.backedBy.quotes) {
+        expect(markdown).toContain(`#### ${author}\n\n> ${text.join('')}`);
+        expect(markdown).toContain(source ? `[${post}](${source})` : post);
+      }
+    }
+  });
+
   it('renders Functions unique and shared content from the page data', () => {
     const markdown = renderFunctionsMarkdown(LINKS);
 
@@ -103,19 +116,36 @@ describe('backend platform page Markdown', () => {
     expect(markdown).toContain('## Trusted at scale.');
   });
 
-  it('renders Object Storage config, FAQ, and matching shared content', () => {
+  it('renders Object Storage setup, environments, resources, and FAQ in page order', () => {
     const markdown = renderObjectStorageMarkdown(LINKS);
 
     expect(markdown).toContain('# Files that branch with your Neon database');
+    expect(markdown).toContain('Neon Object Storage is S3-compatible file storage');
     expect(markdown).toContain('[Read the docs](https://neon.com/docs/storage/overview)');
-    expect(markdown).toContain('```typescript\nimport { defineConfig }');
-    expect(markdown).toContain('uploads: {}');
+    expect(markdown).not.toContain('defineConfig');
     expect(markdown).toContain('`neon deploy`');
     expect(markdown).toContain('`.env.local`');
-    expect(markdown).toContain('Your files branch with everything else.');
+    expect(markdown.match(/^## .+$/gm).slice(2, 7)).toEqual([
+      '## Set up Object Storage with your agent',
+      '## Test on real environments.',
+      '## Build with Object Storage',
+      '## Frequently asked questions',
+      '## Deep dives',
+    ]);
+    const guideUrl = 'https://neon.com/guides/safe-file-changes-neon-branching';
+    expect(markdown.split(guideUrl)).toHaveLength(2);
+    expect(markdown.indexOf(guideUrl)).toBeGreaterThan(markdown.indexOf('### Disposable'));
+    expect(markdown.indexOf(guideUrl)).toBeLessThan(
+      markdown.indexOf('## Build with Object Storage')
+    );
+    expect(markdown).toContain('```text\nHelp me get set up with Neon Object Storage');
+    expect(markdown).toContain('(Blog post, 2026-08-06)');
+    expect(markdown).toContain('### How much does Neon Object Storage cost?');
+    expect(markdown).toContain(
+      'Object Storage works with the rest of the Neon backend: Lakebase Postgres, Managed Better Auth, Neon Functions, and AI Gateway.'
+    );
     expect(markdown).not.toContain('Your LLM branches');
-    expect(markdown).toContain('### Is this the same credential I use for Postgres?');
-    expect(markdown).not.toMatch(/<\/?(?:p|strong|code)>/);
+    expect(markdown).not.toMatch(/<\/?(?:p|strong|code|a)(?:\s|>)/);
   });
 
   it('renders Auth content without confusing it with Claimable Neon', () => {

@@ -50,7 +50,7 @@ In the Neon Console, select your project and then **Postgres database** > **Real
 
 Click **Enable Realtime**. Once enabled, you'll see the Realtime page:
 
-![Realtime enabled view](/docs/realtime/realtime-enabled.png)
+![Realtime page with the Realtime SQL API endpoint URL and the Copy secret and Rotate secret buttons](/docs/realtime/realtime-enabled.png)
 
 The page gives you the two values your app needs:
 

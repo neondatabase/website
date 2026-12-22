@@ -6,10 +6,10 @@ summary: >-
   Gateway with Postgres advisory locks, model pricing from
   neon.com/models.json, and the AI SDK.
 enableTableOfContents: true
-updatedOn: '2026-12-06T12:38:55.890Z'
+updatedOn: '2026-12-22T17:34:29.810Z'
 ---
 
-Neon AI Gateway enforces account-wide usage limits of 200,000 input tokens per minute and 200,000 output tokens per minute, along with a default daily spending cap of $20. These limits are shared across the entire account, so every service or script using the same gateway token draws from the same prepaid balance. As a result, a single user or script can consume the entire allowance, leaving other users blocked.
+Neon AI Gateway enforces usage limits per account: tokens-per-minute limits per model and across all models, and a daily spend limit. For unverified accounts, that's 200,000 tokens per minute per model, 400,000 across all models, and $20 per day. See [Rate limits](/docs/ai-gateway/models#rate-limits). These limits are shared across the entire account, so every service or script using the same gateway token draws from the same prepaid balance. As a result, a single user or script can consume the entire allowance, leaving other users blocked.
 
 This recipe introduces a per-user usage and budget enforcement layer backed by Neon Postgres. It provides configurable requests-per-minute (RPM) limits, monthly spending budgets in USD, and an append-only usage ledger. Before each request, the system reserves capacity under a per-user advisory lock to prevent concurrent requests from exceeding configured limits. It then calls the gateway, calculates the actual request cost based on the model's published rates, and records the result in the ledger. The ledger can be queried to report top users, daily spend by model, and users approaching their monthly budget.
 

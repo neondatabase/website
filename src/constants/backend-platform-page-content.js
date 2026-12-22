@@ -685,6 +685,17 @@ const sharedBackendPlatformContent = {
     quotes: [
       {
         text: [
+          'Lakebase Postgres helped us build an in-app solution that delivers ',
+          '10x faster performance',
+          '.',
+        ],
+        highlight: '10x faster performance',
+        author: 'Shishir Tewari',
+        post: 'Senior Manager, Data Engineering at Procore',
+        source: 'https://www.databricks.com/customers/procore/lakebase',
+      },
+      {
+        text: [
           "Neon's serverless philosophy is ",
           'aligned with our vision:',
           ' no infrastructure to manage, no servers to provision, no database cluster to maintain.',
@@ -698,6 +709,17 @@ const sharedBackendPlatformContent = {
         highlight: "faster than we've even been",
         author: 'Alex Klarfeld',
         post: 'CEO and co-founder of Supergood.ai',
+      },
+      {
+        text: [
+          'Lakebase allowed us to move from traditional query-based KPI delivery to a low-latency serving layer where ',
+          'every metric is exposed as an API in milliseconds',
+          '.',
+        ],
+        highlight: 'every metric is exposed as an API in milliseconds',
+        author: 'Michele Piunti',
+        post: 'Data Platform Manager at PRADA Group',
+        source: 'https://www.databricks.com/customers/pradagroup/lakebase',
       },
       {
         text: [
