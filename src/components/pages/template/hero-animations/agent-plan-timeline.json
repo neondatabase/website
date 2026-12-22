@@ -1,0 +1,19 @@
+{
+  "duration": 6400,
+  "chart": { "turns": 1, "tint": 0.4 },
+  "project": { "delay": 60, "scale": 0.8, "brightness": 0.4, "hold": 67, "cool": 500 },
+  "credits": { "trail": 300, "hold": 400 },
+  "clips": {
+    "chart": { "start": 0, "duration": 6400, "ease": [0, 0, 1, 1] },
+    "project-1": { "start": 459, "duration": 240, "ease": [0.35, 0.23, 0.04, 1.26] },
+    "project-2": { "start": 959, "duration": 240, "ease": [0.35, 0.23, 0.04, 1.26] },
+    "project-3": { "start": 1459, "duration": 240, "ease": [0.35, 0.23, 0.04, 1.26] },
+    "project-4": { "start": 2570, "duration": 240, "ease": [0.35, 0.23, 0.04, 1.26] },
+    "project-5": { "start": 1891, "duration": 240, "ease": [0.35, 0.23, 0.04, 1.26] },
+    "project-6": { "start": 2990, "duration": 240, "ease": [0.35, 0.23, 0.04, 1.26] },
+    "project-7": { "start": 3459, "duration": 240, "ease": [0.35, 0.23, 0.04, 1.26] },
+    "project-8": { "start": 3959, "duration": 240, "ease": [0.35, 0.23, 0.04, 1.26] },
+    "light": { "start": 4650, "duration": 700, "ease": [0.26, 0.08, 0.76, 0.9] },
+    "label": { "start": 5283, "duration": 800, "ease": [0, 0, 1, 1] }
+  }
+}

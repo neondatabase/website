@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-17T01:34:10.525Z'
+updatedOn: '2026-12-22T13:43:17.485Z'
 ---
 
 <InfoBlock>
@@ -388,6 +388,14 @@ On Vercel-managed projects, you may see these errors:
 
 - `The neondb_owner role cannot be renamed in a Vercel integration project.` or `The neondb_owner role cannot be deleted from a Vercel integration project.`: Vercel connects as `neondb_owner`, so Neon blocks renaming or deleting it.
 - `the role uses OIDC token authentication and has no password`: The role uses [token authentication](/docs/guides/vercel-oidc), so there's no password to reveal or reset. Connect with a token, or [switch to password authentication](/docs/guides/vercel-oidc#switch-back-to-a-password).
+
+### Emails from Neon don't arrive at an Apple Private Relay address
+
+If your Vercel account uses an Apple Hide My Email address (one that ends in `@privaterelay.appleid.com` or `@private.icloud.com`), emails Neon sends to it, such as verification emails, may never reach your inbox. Neon can't change the address Vercel shares with it. To work around it:
+
+1. Create a Vercel account with a regular email address.
+2. Add that account to your Vercel team. On the Vercel Hobby plan, you have to upgrade the team before you can add a member.
+3. Open the Neon Console from the integration page with that account.
 
 ### Preview deployments can't connect to the database
 

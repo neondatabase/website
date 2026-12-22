@@ -52,7 +52,7 @@ This section describes how to create a read-only role with access to a specific 
 To skip the SQL, create the role with the Neon CLI instead. [`neon roles create --access read_only`](/docs/cli/roles#create) grants `SELECT` on the tables the database owner owns, now and later, in the `public` schema or the schemas you pass with `--schema`:
 
 ```bash
-neon roles create --name readonly_user1 --access read_only --database neondb
+neon roles create --name readonly_user1 --access read_only --database neondb --project-id <project-id>
 ```
 
 <Admonition type="info">
@@ -295,6 +295,24 @@ CREATE ROLE dev_user1 WITH LOGIN PASSWORD '<password>';
 GRANT dev_users TO dev_user1;
 ```
 
+## Grant membership in a role
+
+In Postgres 16 and later, granting membership in a role, such as `GRANT readonly TO readonly_user1`, requires the `ADMIN` option on that role. Membership in [neon_superuser](/docs/manage/roles#the-neonsuperuser-role) doesn't bypass this. A role that creates another role with SQL gets the `ADMIN` option on it automatically, so your Neon role can grant the group roles it created, as in the steps above.
+
+Your Neon role can't grant a role created in the Neon Console, with the Neon CLI or API, or by another role:
+
+```sql
+GRANT api_role TO readonly_user1;
+-- ERROR:  permission denied to grant role "api_role"
+-- DETAIL:  Only roles with the ADMIN option on role "api_role" may grant this role.
+```
+
+Create the group roles you plan to grant with SQL, as the role that will manage their membership. To let another role manage a role that a different role created, have the creating role grant it with the `ADMIN` option:
+
+```sql
+GRANT group_role TO neondb_owner WITH ADMIN OPTION;
+```
+
 ## Revoke privileges
 
 If you set up privilege-holding roles as described above, you can revoke privileges by removing assigned roles. For example, to remove the `readwrite` role from `readwrite_user1`, run the following SQL statement:
@@ -342,6 +360,15 @@ Unless you grant it more, a role's session on `postgres` or `template1` is limit
 - It can read system catalogs such as `pg_database` and `pg_roles`, as any Postgres role can. They show the names of roles and databases, but no rows from your tables.
 - In `postgres`, it can create temporary tables, which Postgres drops when the session ends. `template1` doesn't allow them.
 - In `postgres`, it can query `pg_stat_statements`, but it sees only the text of its own statements. Other roles' statements show as `<insufficient privilege>`.
+
+You can't revoke that `pg_stat_statements` access with `REVOKE`. Neon's system role `cloud_admin` owns the `pg_stat_statements` view, and `PUBLIC` has `SELECT` on it. The same applies in a database you create when you install the extension there yourself. Revoking `SELECT` from `PUBLIC` changes nothing, and revoking it from one role has no effect while `PUBLIC` holds the grant:
+
+```sql
+REVOKE SELECT ON public.pg_stat_statements FROM PUBLIC;
+
+SELECT relacl FROM pg_class WHERE oid = 'public.pg_stat_statements'::regclass;
+-- The =r/cloud_admin entry is the PUBLIC grant, and it's still there
+```
 
 ## Built-in function privileges
 

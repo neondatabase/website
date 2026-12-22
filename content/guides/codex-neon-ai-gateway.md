@@ -3,8 +3,9 @@ title: Use OpenAI Codex CLI with Neon AI Gateway
 subtitle: Connect the Codex CLI to Neon AI Gateway's OpenAI Responses endpoint and run GPT models with one Neon credential, without an OpenAI API key or a ChatGPT plan.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-10T11:46:13.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
 The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) can log in with a ChatGPT plan or an OpenAI API key. [Neon AI Gateway](/docs/ai-gateway/overview) provides an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), the API that Codex talks to, for each branch of your project. You can use it as a model provider for Codex with a Neon credential instead.
@@ -15,7 +16,7 @@ This guide shows how to give Codex metadata for the gateway's models and configu
 
 ## Demo
 
-The tabs below show Codex running through the gateway. The steps were tested with Codex CLI 0.175.0 on Linux and macOS 15:
+The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 <Tabs labels={["Session", "Status", "Models"]}>
 
@@ -215,7 +216,7 @@ args = ["-c", "cat ~/.neon-ai-gateway-token"]
 
 In the config above:
 
-- `model` is the gateway model ID that Codex will use by default. You should set this, because the built-in default in Codex 0.175.0 is `gpt-6.2-sol`, which the gateway doesn't have.
+- `model` is the gateway model ID that Codex will use by default. Set it, because Codex otherwise uses its built-in default model, which the gateway doesn't serve.
 - `model_catalog_json` is the path to the catalog you created in the previous step.
 - `wire_api = "responses"` uses the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). It's the only value Codex supports and also the default, so the line is optional, but it shows which API the provider uses.
 - `[model_providers.neon.auth]` is a command that outputs the token, which Codex sends in the `Authorization: Bearer` header. Codex runs the command again every five minutes, and on a `401` response. It doesn't run it in a shell, so `~` in `args` won't be expanded, which is why the Linux version uses `sh -c` to run `cat`.
@@ -251,9 +252,9 @@ nak_live_2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e  codex  user            ai_gateway:inv
 
 ## Choose a model
 
-Codex uses the `model` you configured. You can use `/model` in a session to change models, which also sets the reasoning level. You can also start with `codex -m gpt-6-sol`. The [gateway catalog](/docs/ai-gateway/models) has the prices.
+Codex uses the `model` you configured. You can use `/model` in a session to change models, which also sets the reasoning level. You can also start with `codex -m gpt-6-sol`. The [gateway catalog](/docs/ai-gateway/overview#available-models) lists each model's ID and prices.
 
-The catalog file from [Create a model catalog for the gateway](#create-a-model-catalog-for-the-gateway) includes the gateway models that Codex has metadata for: GPT-6.1 Sol and Terra, GPT-6 Astra, Sol, and Luna, GPT-5.6 Sol, Terra, and Luna, and GPT-5.5. You can select other GPT models from the gateway catalog, like `gpt-5-3-codex` or `gpt-5-4`, with `-m`, but Codex will print the fallback metadata warning for them.
+The catalog file from [Create a model catalog for the gateway](#create-a-model-catalog-for-the-gateway) includes the gateway's GPT models that Codex has metadata for. You can select other GPT models from the gateway catalog with `-m`, like `gpt-5-3-codex`, but Codex prints the fallback metadata warning for them.
 
 To keep a different model and reasoning level for some sessions, put them in a profile file. Codex loads `~/.codex/config.toml` and then the profile's keys on top:
 
@@ -264,9 +265,9 @@ model_reasoning_effort = "high"
 
 Start it with `codex -p deep`.
 
-Shell commands, `apply_patch` edits, image input via `-i`, subagents, `/compact`, session resume, and prompt caching also worked through the gateway in testing. After the first request of a task, almost all of each request's input is read from the cache. The gateway catalog lists cache reads for GPT-6.1 Sol at $0.10 per million tokens, versus $2 for uncached input.
+Shell commands, `apply_patch` edits, image input via `-i`, subagents, `/compact`, session resume, and prompt caching also work through the gateway. After the first request of a task, most of each request's input is read from the cache. Cache reads cost less than uncached input.
 
-Codex's web search tool worked with `gpt-5-5` and `gpt-5-3-codex`. With GPT-6.1 Sol, Codex 0.175.0 didn't send the tool to the gateway.
+Codex's web search tool works with `gpt-5-5` and `gpt-5-3-codex`. With GPT-6.1 Sol, Codex doesn't send the tool to the gateway.
 
 The endpoint only serves OpenAI models. Running `codex -m claude-sonnet-5-5` returns `model "claude-sonnet-5-5" is not available on the openai_responses endpoint`.
 
@@ -310,7 +311,7 @@ To stop Codex from calling models, revoke the credential:
 neon credentials revoke <token-id>
 ```
 
-Subsequent prompts error with `unexpected status 401 Unauthorized: invalid or missing credential` after a few seconds of retries. To reconnect to the gateway, create a new credential as in [Create a credential for Codex](#create-a-credential-for-codex).
+Later prompts fail with `unexpected status 401 Unauthorized: invalid or missing credential` after Codex retries them. To reconnect to the gateway, create a new credential as in [Create a credential for Codex](#create-a-credential-for-codex).
 
 </Steps>
 
@@ -340,7 +341,7 @@ pong
 
 ## Usage limits
 
-Each request to the gateway includes Codex's instructions, tool definitions, and the conversation so far. The first request in a new session sent about 11,000 input tokens in testing, so long sessions can hit the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). When a request exceeds the token limit per minute, Codex will retry and show `Server is busy, reconnecting 1/5` and `Exceeded retry limit, last status: 429 Too Many Requests`. The response arrives once the minute resets.
+Each request to the gateway includes Codex's instructions, tool definitions, and the conversation so far, so long sessions can hit the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). When a request exceeds the token limit per minute, Codex retries and shows `Server is busy, reconnecting` and `Exceeded retry limit, last status: 429 Too Many Requests`. The response arrives once the minute resets.
 
 ## Troubleshooting
 
@@ -361,7 +362,7 @@ The base URL is wrong. The `url` in the message is the path that Codex tried to 
 <details>
 <summary>unknown model "gpt-6.1-sol"</summary>
 
-The gateway doesn't have that model ID. Gateway model IDs use dashes, like `gpt-6-1-sol`. Pick one from the [gateway catalog](/docs/ai-gateway/models), or create the [model catalog](#create-a-model-catalog-for-the-gateway) so that `/model` shows the gateway IDs.
+The gateway doesn't have that model ID. Gateway model IDs use dashes, like `gpt-6-1-sol`. Pick one from the [gateway catalog](/docs/ai-gateway/overview#available-models), or create the [model catalog](#create-a-model-catalog-for-the-gateway) so that `/model` shows the gateway IDs.
 
 </details>
 
@@ -401,7 +402,7 @@ When stdin is piped, `codex exec` reads it to the end and appends it to the prom
 </details>
 
 <details>
-<summary>Server is busy, reconnecting 1/5</summary>
+<summary>Server is busy, reconnecting</summary>
 
 If the message continues with `last status: 429 Too Many Requests`, a [usage limit](#usage-limits) was hit. Codex retries on its own.
 
@@ -420,7 +421,7 @@ Yes. Instead of putting the gateway config in `~/.codex/config.toml`, you can pu
 </FaqItem>
 
 <FaqItem question="Which models can Codex use through the gateway?">
-The OpenAI models in the [AI Gateway catalog](/docs/ai-gateway/models), like GPT-6.1 Sol, GPT-6 Astra, GPT-5.5, and GPT-5.3 Codex. You can't use Claude, Gemini, or open-weight models with Codex, because they're not available from the OpenAI Responses endpoint.
+All GPT models in the [gateway catalog](/docs/ai-gateway/overview#available-models). You can't use Claude, Gemini, or open-weight models with Codex, because they're not available from the OpenAI Responses endpoint.
 </FaqItem>
 
 <FaqItem question="Does the gateway support streaming and tool calls for Codex?">

@@ -3,8 +3,9 @@ title: Use Pi with Neon AI Gateway
 subtitle: Add Neon AI Gateway to Pi as a custom provider and run Claude, GPT, Gemini, Kimi, and GLM models with one Neon credential, with Claude on Anthropic Messages and GPT on OpenAI Responses.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-20T18:00:00.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
 [Pi](https://pi.dev) is an open-source coding agent that runs in your terminal. Its source and docs are in the [Pi repository](https://github.com/earendil-works/pi).
@@ -348,13 +349,13 @@ To check on the Neon side that Pi used the credential, run `neon credentials lis
 
 Pass a model ID with `--model`, like `pi --provider neon --model gpt-6-1-sol`, or switch models in a session with `/model`. `Ctrl+P` cycles through the models in the scope that `--models` sets. Pass `--models` with a comma-separated list of model IDs to limit the cycle to those models. With `pi --models neon/kimi-k3,neon/claude-sonnet-5-5`, Pi starts on `kimi-k3`, and each `Ctrl+P` switches to the other model in the list.
 
-These models work with tool calls with the configuration in this guide:
+These model families work with tool calls with the configuration in this guide. The script adds the catalog's chat models for you. Copy each model ID from the [model catalog](/docs/ai-gateway/overview#available-models):
 
-| Endpoint                                  | Model IDs                                                                                                                                                          |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Anthropic Messages (`anthropic-messages`) | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`                                                                                     |
-| OpenAI Responses (`openai-responses`)     | `gpt-6-1-sol`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5-5`, `gpt-5-4-mini`, `gpt-5-3-codex`                                                                               |
-| Chat Completions (`openai-completions`)   | `gemini-3-flash`, `gemini-3-1-pro`, `gemini-3-8-flash`, `gemini-4-argon`, `kimi-k3`, `glm-5-3`, `qwen35-122b-a10b`, `grok-4-7`, `llama-4-maverick`, `gpt-oss-120b` |
+| Models                                            | `api`                | Endpoint           |
+| ------------------------------------------------- | -------------------- | ------------------ |
+| Claude                                            | `anthropic-messages` | Anthropic Messages |
+| GPT                                               | `openai-responses`   | OpenAI Responses   |
+| Gemini, Kimi, GLM, Qwen, Grok, Llama, and gpt-oss | `openai-completions` | Chat Completions   |
 
 Models with a reasoning effort accept the levels the catalog lists for them. Pick a level with `--thinking <level>` or `/thinking`, or cycle levels with Shift+Tab. The [thinking table](#pick-thinking-levels) shows the value that Pi sends for each level.
 
@@ -435,7 +436,7 @@ Pi sends `thinking.type: "adaptive"` with each Claude Sonnet 5.5 request, and th
 
 Pi sends `cache_control` markers with each Claude request on the Anthropic Messages endpoint, and the gateway forwards them, so later requests in a session read from the cache. The footer shows cache reads (`R`) and the cache hit rate (`CH`), as in the Caching tab of the [demo](#demo). Pi sends no `cache_control` markers on Chat Completions, so the script routes Claude models to Anthropic Messages.
 
-Pi computes the cost in the footer from the `cost` values that the script wrote to `models.json`. Those values come from the catalog, so the footer follows the per-token list prices in the [model catalog](/docs/ai-gateway/models#pricing).
+Pi computes the cost in the footer from the `cost` values that the script wrote to `models.json`. Those values come from the catalog, so the footer follows the per-token list prices in the [model catalog](/docs/ai-gateway/overview#available-models).
 
 To see how many tokens went through the gateway, query the [consumption metrics API](/docs/guides/consumption-metrics) for the branch with `neon api`. Use the project, branch, and organization IDs from `neon status`:
 
@@ -474,7 +475,7 @@ When a request exceeds a [usage limit](/docs/ai-gateway/prepaid-credits#usage-li
 429 You've exceeded your AI Gateway input token limit for model "claude-haiku-5-5". Retry after the current minute resets.
 ```
 
-[Pi's settings](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/settings.md#network-and-retries) set the retry count in `retry.maxRetries`. The default is `3`. Provider-level retries can honor the server's delay, and they're off by default. The gateway also returns `429` when your prepaid balance drops below $2, according to the [prepaid credits page](/docs/ai-gateway/prepaid-credits).
+[Pi's settings](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/settings.md#network-and-retries) set the retry count in `retry.maxRetries`. Provider-level retries can honor the server's delay, and they're off by default. The gateway also returns `429` when your prepaid balance drops below $2, according to the [prepaid credits page](/docs/ai-gateway/prepaid-credits).
 
 ## Troubleshooting
 

@@ -6,7 +6,7 @@ summary: >-
   streamGenerateContent APIs through Neon AI Gateway. Use the google-genai SDK
   with a custom base URL.
 enableTableOfContents: true
-updatedOn: '2026-12-07T17:33:31.400Z'
+updatedOn: '2026-12-22T16:52:26.615Z'
 ---
 
 The Gemini endpoint exposes the [Google Gemini API](https://ai.google.dev/api/generate-content) through Neon AI Gateway. Use it when you're already working with the `google-genai` SDK and want to keep your existing code. For most use cases, the [chat completions](/docs/ai-gateway/chat-completions) endpoint is simpler to set up and works with Gemini models via the OpenAI SDK.
@@ -39,6 +39,7 @@ This endpoint accepts Google models only:
 | `gemini-4-neon`          | Supports `temperature` and `thinkingConfig.thinkingLevel` on this endpoint, but not on [chat completions](/docs/ai-gateway/chat-completions#switching-models). |
 | `gemini-4-carbon`        | Supports `temperature` and `thinkingConfig.thinkingLevel` on this endpoint, but not on [chat completions](/docs/ai-gateway/chat-completions#switching-models). |
 | `gemini-4-argon`         | Supports `temperature` and `thinkingConfig.thinkingLevel` on this endpoint, but not on [chat completions](/docs/ai-gateway/chat-completions#switching-models). |
+| `gemini-nano-banana-3`   | Generates images as JPEG. Doesn't support `temperature`, function calling, or JSON mode. `thinkingLevel` accepts `minimal`, `medium`, and `high`.              |
 | `gemini-nano-banana-2-1` | Generates images. On [chat completions](/docs/ai-gateway/chat-completions), the image comes back as an `image_url` content block.                              |
 | `gemini-3-pro-image`     | Generates images. On [chat completions](/docs/ai-gateway/chat-completions), the image comes back as an `image_url` content block.                              |
 | `gemini-3-1-flash-image` | Generates images. On [chat completions](/docs/ai-gateway/chat-completions), the image comes back as an `image_url` content block.                              |
