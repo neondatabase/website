@@ -11,7 +11,7 @@ summary: >-
   @auth/neon-adapter, @neondatabase/serverless, and Resend as the email provider
   for magic link delivery.
 enableTableOfContents: true
-updatedOn: '2026-12-02T15:33:24.366Z'
+updatedOn: '2026-12-22T13:38:10.061Z'
 ---
 
 <Admonition type="important" title="Start here: pick your auth setup">
@@ -442,7 +442,7 @@ This will start the Next.js development server. Open your browser and navigate t
 
 Note that if you are using the test email address (`onboarding@resend.dev`) to send emails, you won't be able to sign in from other email accounts.
 
-### Run a production build outside Vercel
+### Run a production build outside Vercel or Cloudflare Pages
 
 `npm run dev` works without extra settings. To serve a production build with `npm run build` and `npm run start` on a host other than Vercel or Cloudflare Pages, add `AUTH_TRUST_HOST=true` to your `.env` file. Without it, the home page loads, but sign-in fails with a server configuration error and the server logs `UntrustedHost: Host must be trusted`. Set it only when your hosting platform or reverse proxy controls the `Host` header, so untrusted clients can't change it.
 
