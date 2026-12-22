@@ -4,7 +4,7 @@ subtitle: Copy Stripe, QuickBooks, Xero, or Paddle billing data into Neon tables
 author: ilshaad
 enableTableOfContents: true
 createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-19T13:48:55.748Z'
+updatedOn: '2026-12-22T13:48:42.715Z'
 ---
 
 [Codeless Sync](https://codelesssync.com) copies data from Stripe, QuickBooks, Xero, and Paddle into tables in your own Postgres database, and can keep those tables up to date on a schedule. With the data in Neon, you can join it with your app's tables and query it with any Postgres client.
@@ -129,7 +129,7 @@ On Postgres 15 and later, a new role can't create tables in the `public` schema 
 GRANT CREATE ON SCHEMA public TO codeless_sync;
 ```
 
-The role owns the tables it creates, so it can write to them. If the tables already exist and belong to another role, the new role can't write to them.
+The role owns the tables it creates, so it can write to them. A role created with SQL can't write to tables that already exist and belong to another role.
 
 See [Manage roles](/docs/manage/roles), [Manage databases](/docs/manage/databases), and [Manage database access](/docs/manage/database-access).
 
