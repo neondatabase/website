@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-15T17:50:34.649Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -70,6 +70,7 @@ Returns an `auth` object with:
 - `handler()` - Creates API route handlers
 - `middleware()` - Creates Next.js middleware for route protection
 - `getSession()` - Retrieves current session
+- [`token()`](#auth-token) - Retrieves a JWT for the signed-in user
 - All Better Auth server methods (signIn, signUp, signOut, etc.)
 
 ### Parameters
@@ -306,6 +307,30 @@ export async function GET() {
 ```
 
 </CodeTabs>
+</TwoColumnLayout.Block>
+</TwoColumnLayout.Item>
+
+<TwoColumnLayout.Item title="auth.token()" method="auth.token()" id="auth-token">
+<TwoColumnLayout.Block>
+
+Call `auth.token()` when your Next.js server needs to call another service on behalf of the signed-in user. The method reads the session cookie from the current request and returns `{ data, error }`. On success, `data.token` is a JWT string.
+
+If TypeScript reports `auth.token` as `unknown` with `@neon/auth` 0.8.2, [upgrade to 0.9.0 or later](#installation).
+
+</TwoColumnLayout.Block>
+<TwoColumnLayout.Block>
+
+```typescript filename="lib/auth/get-jwt.ts"
+import 'server-only';
+import { auth } from '@/lib/auth/server';
+
+export async function getJwt(): Promise<string> {
+  const { data, error } = await auth.token();
+  if (error) throw new Error(error.message);
+  return data.token;
+}
+```
+
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Item>
 

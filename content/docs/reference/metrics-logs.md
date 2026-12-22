@@ -11,7 +11,7 @@ summary: >-
   suspended by Scale to Zero, which can cause gaps; log export also counts
   toward your plan's public network transfer allowance.
 enableTableOfContents: true
-updatedOn: '2026-12-11T00:55:51.647Z'
+updatedOn: '2026-12-22T14:24:30.041Z'
 ---
 
 This page provides a comprehensive reference for all metrics and log fields that Neon exports to observability platforms through integrations like [Datadog](/docs/guides/datadog), [Grafana Cloud](/docs/guides/grafana-cloud), and [OpenTelemetry](/docs/guides/opentelemetry).
@@ -133,6 +133,8 @@ curl --request PATCH \
 <Admonition type="warning">
 Slow-query log lines include the full statement text, including any literal values in the query. If your queries contain sensitive data, consider what you send to your observability platform before you turn this on.
 </Admonition>
+
+The request replaces the compute's whole `pg_settings` object, so include any other compute parameters you've already set, such as timeouts. See [Configure Postgres parameters for a compute](/docs/reference/compatibility#configure-postgres-parameters-for-a-compute).
 
 The other statement logging parameters, such as `log_statement` and `log_lock_waits`, can't be changed. You can't set any of them with `SET` or `ALTER DATABASE`, because they require superuser privileges.
 

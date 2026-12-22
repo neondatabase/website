@@ -53,14 +53,14 @@ To create a branch:
 4. Select a **Parent branch**. This determines the origin of the schema and data for your new branch. By default, your project's default branch (named `main` if the project was created with the CLI or API, or `production` if created in the Console) is selected, but you can choose any existing branch in your project.
 5. Specify a branch name, or leave it blank to use the default generated name.
 6. Select what to include in the new branch:
-   - **Current data**: Creates a copy of the parent branch’s latest data and schema, resulting in an isolated database that reflects the parent at the time of creation.
-   - **Past data**: Creates a copy using data from a specific past date and time of the parent branch. The parent branch must have the relevant history.
+   - **Branch data and schema**: Creates a copy of the parent branch’s latest data and schema, resulting in an isolated database that reflects the parent at the time of creation.
+   - **Branch data and schema from a past point in time**: Creates a copy using data from a specific past date and time of the parent branch. The parent branch must have the relevant history.
      <Admonition type="note">
      You can only specify a date and time that falls within your [history window](/docs/postgres/backup-restore/history-window).
      </Admonition>
-   - **Schema only**: Replicates only the database schema (tables, views, roles, etc.) from the parent branch, without copying any of the actual data. This is useful for testing migrations or building new test data without exposing sensitive real-world data. See [Schema-only branches](/docs/guides/branching-schema-only).
-   - **Anonymized data**: Creates a branch with masked sensitive data. You can configure data anonymization rules to protect personally identifiable information while preserving realistic data sets for development. See [Data anonymization](/docs/workflows/data-anonymization).
-7. Configure auto-deletion: By default, **Automatically delete branch after** is checked with 1 day selected to help prevent unused branches from accumulating. You can choose 1 hour, 1 day, or 7 days, or uncheck to disable expiration entirely. This is useful for CI/CD pipelines and short-lived development environments. Note: This default only applies when creating branches through the Console; API and CLI branches have no expiration by default. Refer to our [Branch expiration guide](/docs/guides/branch-expiration) for details.
+   - **Branch schema only**: Replicates only the database schema (tables, views, roles, etc.) from the parent branch, without copying any of the actual data. This is useful for testing migrations or building new test data without exposing sensitive real-world data. See [Schema-only branches](/docs/guides/branching-schema-only).
+   - **Branch & anonymize data**: Creates a branch with masked sensitive data. You can configure data anonymization rules to protect personally identifiable information while preserving realistic data sets for development. See [Data anonymization](/docs/workflows/data-anonymization).
+7. Configure auto-deletion: By default, **Auto-delete** is set to **After 1 day** to help prevent unused branches from accumulating. You can choose 1 hour, 1 day, or 7 days, or choose to disable expiration entirely. This is useful for CI/CD pipelines and short-lived development environments. Note: This default only applies when creating branches through the Console; API and CLI branches have no expiration by default. Refer to our [Branch expiration guide](/docs/guides/branch-expiration) for details.
 8. Click **Create** to create your branch.
 
 You are presented with the connection details for your new branch and directed to the **Branch** overview page where you are shown the details for your new branch.
@@ -758,8 +758,10 @@ The query value may differ slightly from the **Data size** reported in the Neon 
 
 Data size is your logical data size.
 
+To find what's taking up space and free it, see [Reduce your storage](/docs/introduction/reduce-storage).
+
 <Admonition type="note" title="Storage is unlimited on paid plans">
-**Storage is unlimited on paid plans (Launch and Scale): there's no hard per-branch size limit, and your branch storage grows with your usage.** The Free plan is limited to 1 GB per project.
+**Storage is unlimited on paid plans (Launch and Scale): there's no hard per-branch size limit, and your branch storage grows with your usage.** The Free plan includes 1 GB of Postgres storage per project, and each branch can hold up to 1 GB. See [Reduce your storage](/docs/introduction/reduce-storage) if a branch reaches the limit.
 </Admonition>
 
 ## Branch types
