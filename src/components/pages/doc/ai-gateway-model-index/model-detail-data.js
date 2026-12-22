@@ -13,6 +13,11 @@ const getLabDescription = (row) =>
         ? `${row.labName} makes ${row.name}. Access the model through the Neon AI Gateway using ${row.endpoints.join(' and ')}.`
         : `${row.labName} makes ${row.name}. Verified AI Gateway code examples are not currently available for this model.`;
 
+const getInputPrice = ({ costInputLabel }) =>
+  costInputLabel === 'Free'
+    ? 'Free. Your organization still needs AI Gateway credits to call this model; see [Pricing](/docs/ai-gateway/models#pricing).'
+    : costInputLabel;
+
 // Embeddings has no inputs/context/output-cost to report — a fixed vector length replaces them,
 // and there is no completion to charge for.
 // A decision model has no vector length either, but it does have a context window.
@@ -24,7 +29,7 @@ const getSections = (row) =>
         { title: 'Provider', id: 'provider', value: row.providerName },
         { title: 'Context', id: 'context', value: row.contextLabel },
         { title: 'Released', id: 'released', value: row.releaseLabel },
-        { title: 'Input /M', id: 'input-m', value: row.costInputLabel },
+        { title: 'Input /M', id: 'input-m', value: getInputPrice(row) },
       ]
     : row.isEmbedding
       ? [
@@ -33,7 +38,7 @@ const getSections = (row) =>
           { title: 'Provider', id: 'provider', value: row.providerName },
           { title: 'Dimensions', id: 'dimensions', value: String(row.dimensions) },
           { title: 'Released', id: 'released', value: row.releaseLabel },
-          { title: 'Input /M', id: 'input-m', value: row.costInputLabel },
+          { title: 'Input /M', id: 'input-m', value: getInputPrice(row) },
         ]
       : [
           { title: 'Model ID', id: 'model-id', value: row.id },
@@ -42,14 +47,14 @@ const getSections = (row) =>
           { title: 'Inputs', id: 'inputs', value: capitalize(row.inputsLabel) },
           { title: 'Context', id: 'context', value: row.contextLabel },
           { title: 'Released', id: 'released', value: row.releaseLabel },
-          { title: 'Input /M', id: 'input-m', value: row.costInputLabel },
+          { title: 'Input /M', id: 'input-m', value: getInputPrice(row) },
           { title: 'Output /M', id: 'output-m', value: row.costOutputLabel },
           ...(row.costOutputImageLabel
             ? [
                 {
                   title: 'Image output /M',
                   id: 'image-output-m',
-                  value: `${row.costOutputImageLabel}. The cost per image depends on the image size; see [Image output pricing](/docs/ai-gateway/models#image-output-pricing).`,
+                  value: `${row.costOutputImageLabel}. The number of image tokens depends on the image size; see [Image output pricing](/docs/ai-gateway/models#image-output-pricing).`,
                 },
               ]
             : []),

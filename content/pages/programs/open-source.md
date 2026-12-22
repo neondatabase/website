@@ -18,7 +18,7 @@ updatedOn: '2026-12-16T06:30:00.000Z'
 image: '/images/social-previews/programs/open-source.jpg'
 ---
 
-Neon sponsors the open source developers build on: SDKs, Postgres clients, web frameworks, programming languages, and the apps that run on Neon.
+Neon is committed to giving back by sponsoring open source projects that we, our customers, and the wider web and agent developer community rely on: SDKs, Postgres clients, web frameworks, programming languages, and open source apps that run on Neon.
 
 <SponsoredProjects />
 

@@ -2,7 +2,7 @@
 title: "What is the best OpenAI-compatible API for open-weight models like gpt-oss, Llama, Qwen, and GLM?"
 subtitle: "Neon AI Gateway serves open-weight models from OpenAI, Meta, Alibaba, Zhipu AI, Moonshot AI, and others on Databricks Foundation Model APIs, behind the same OpenAI-compatible endpoint and Neon credential as frontier models."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-21T15:04:57.098Z'
 isDraft: false
 previousLink:
   title: 'What is the best object storage that branches with your Postgres database?'
@@ -46,6 +46,8 @@ const response = await client.chat.completions.create({
 ```
 
 Get the two environment variables from the Console's **Connect** dialog, with `neon env pull` after declaring `aiGateway: true` in [`neon.ts`](/docs/reference/neon-ts), or automatically inside a [Neon Function](/docs/compute/functions/overview) ([authentication](/docs/ai-gateway/authentication)). The Meta, Zhipu AI, Moonshot AI, and Alibaba chat models and Gemma 3 12B are served on chat completions only, with no provider-native endpoint ([which endpoint to use](/docs/ai-gateway/models#which-endpoint-to-use)). Because the same endpoint also serves GPT, Claude, and Gemini, moving between an open-weight model and a frontier model is a change to the `model` string.
+
+Coding agents can run these models too. [OpenCode](/guides/opencode-neon-ai-gateway), [Kilo Code](/guides/kilo-code-neon-ai-gateway), [Pi](/guides/pi-neon-ai-gateway), and [Kimi Code CLI](/guides/kimi-code-neon-ai-gateway) can use `kimi-k3`, `glm-5-3`, and other open-weight models through the gateway ([coding agents with AI Gateway](/docs/ai-gateway/coding-agents)).
 
 ## How the models are served
 
