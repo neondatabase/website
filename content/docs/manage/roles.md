@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-22T18:59:56.083Z'
+updatedOn: '2026-12-22T18:55:53.798Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -43,7 +43,7 @@ Neon supports creating and managing roles from the following interfaces:
 Roles created in the Neon Console or API, roles created with `neon roles create` unless you pass `--access`, and the role created with a Neon project are granted membership in the `neon_superuser` role. Users can't log in as `neon_superuser`, but they inherit the privileges assigned to this role. The privileges and predefined role memberships granted to `neon_superuser` include:
 
 - `CREATEDB`: Provides the ability to create databases.
-- `CREATEROLE`: Provides the ability to create new roles (which also means it can alter and drop roles).
+- `CREATEROLE`: Provides the ability to create new roles, and to alter and drop roles. On Postgres 16 and later, altering or dropping a role also needs the `ADMIN` option on it, which your role gets on the roles it creates with SQL. See [Change LOGIN on Postgres 16 and later](#change-login-on-postgres-16-and-later).
 - `BYPASSRLS`: Provides the ability to bypass row-level security (RLS) policies. This attribute is only included in `neon_superuser` roles in projects created after the [August 15, 2023 release](/docs/changelog/2023-08-15).
 - `NOLOGIN`: The role cannot be used to log in to the Postgres server. Neon is a managed Postgres service, so you cannot access the host operating system directly.
 - `pg_read_all_data`: A predefined Postgres role provides the ability to read all data (tables, views, sequences), as if having `SELECT` rights on those objects, and `USAGE` rights on all schemas.
@@ -475,9 +475,20 @@ ALTER ROLE app_user VALID UNTIL 'infinity';
 neon roles reset-password app_user
 ```
 
-If you intentionally keep the role's password expired between maintenance windows, set `VALID UNTIL` back to a past timestamp afterward (`ALTER ROLE app_user VALID UNTIL '<past_timestamp>';`). The role keeps its `LOGIN`/`NOLOGIN` attribute, memberships, and grants. Anyone with access to the project can view a role's password in Neon; resetting a password does not clear `NOLOGIN`, so another `neon_superuser` role must run `ALTER ROLE app_user LOGIN` when you are ready to allow logins.
+If you intentionally keep the role's password expired between maintenance windows, set `VALID UNTIL` back to a past timestamp afterward (`ALTER ROLE app_user VALID UNTIL '<past_timestamp>';`). The role keeps its `LOGIN`/`NOLOGIN` attribute, memberships, and grants. Anyone with access to the project can view a role's password in Neon; resetting a password does not clear `NOLOGIN`, so run `ALTER ROLE app_user LOGIN` when you are ready to allow logins.
 
 A password set in SQL is saved in `pg_stat_statements` and in the SQL Editor's query history. To keep a role's real password out of both, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
+
+#### Change LOGIN on Postgres 16 and later
+
+On Postgres 16 and later, `CREATEROLE` isn't enough to change another role's `LOGIN`, `VALID UNTIL`, or password. Your role also needs the `ADMIN` option on that role. Your role gets it on the roles it creates with SQL, so run `ALTER ROLE app_user LOGIN` as the role that created `app_user`. Another `neon_superuser` role gets this error instead:
+
+```text
+ERROR:  permission denied to alter role
+DETAIL:  Only roles with the CREATEROLE attribute and the ADMIN option on role "app_user" may alter this role.
+```
+
+Your roles don't have the `ADMIN` option on the default owner role (such as `neondb_owner`) or on roles created in the Console, CLI, or API. You can't change `LOGIN` or `VALID UNTIL` on these roles with SQL, even from another `neon_superuser` role. On Postgres 14 and 15, any role with `CREATEROLE` can change `LOGIN` on an ordinary role created with SQL, such as `app_user`, whichever role created it.
 
 ## Create a least-privilege role
 
