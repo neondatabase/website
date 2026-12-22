@@ -1,0 +1,32 @@
+{
+  "duration": 14350,
+  "settings": {
+    "windowShiftX": 12,
+    "windowShiftY": 0,
+    "statusHold": 600,
+    "statusLetters": 400,
+    "statusSpark": 250,
+    "exitFade": 420
+  },
+  "clips": {
+    "preview-line": { "start": 300, "duration": 500, "ease": [0.7, 0.22, 0.79, 0.68] },
+    "preview-pin": { "start": 118, "duration": 500, "ease": [0.17, 0.17, 0, 1] },
+    "preview-window": { "start": 740, "duration": 282, "ease": [0.11, 0.76, 0.5, 1] },
+    "cubes": { "start": 1072, "duration": 1000, "ease": [0.34, 0.05, 0.13, 1] },
+    "status-ready": { "start": 2272, "duration": 1000, "ease": [0.47, 0, 0.08, 1] },
+    "ci-line": { "start": 2667, "duration": 612, "ease": [0.43, 0.07, 0.09, 0.53] },
+    "ci-pin": { "start": 2667, "duration": 500, "ease": [0.17, 0.17, 0, 1] },
+    "ci-window": { "start": 3209, "duration": 250, "ease": [0.25, 1, 0.5, 1] },
+    "spinner-1": { "start": 3509, "duration": 170, "ease": [0.17, 0.17, 0, 1] },
+    "check-1": { "start": 3989, "duration": 370, "ease": [0, 0, 1, 1] },
+    "spinner-2": { "start": 4409, "duration": 170, "ease": [0.17, 0.17, 0, 1] },
+    "check-2": { "start": 4889, "duration": 370, "ease": [0, 0, 1, 1] },
+    "spinner-3": { "start": 5309, "duration": 170, "ease": [0.17, 0.17, 0, 1] },
+    "check-3": { "start": 5789, "duration": 370, "ease": [0, 0, 1, 1] },
+    "status-passed": { "start": 6259, "duration": 1000, "ease": [0, 0, 1, 1] },
+    "delete": { "start": 7760, "duration": 400, "ease": [0.47, 0, 0.08, 1] },
+    "status-deleted": { "start": 7760, "duration": 1000, "ease": [0, 0, 1, 1] },
+    "merge-line": { "start": 9000, "duration": 680, "ease": [0.25, 0, 0.31, 1] },
+    "status-merged": { "start": 9680, "duration": 1000, "ease": [0, 0, 1, 1] }
+  }
+}

@@ -56,7 +56,7 @@ Before you begin any migration method, complete these steps:
       ```
       This provides a list of your installed extensions, their versions, and descriptions. Compare this list to the [Postgres extensions supported on Neon](/docs/extensions/pg-extensions). For any unsupported extensions, find alternatives or modify your application.
 
-2.  **Set up your Neon project:** If you don't have one, [create a Neon account and project](/docs/get-started/signing-up#sign-up).
+2.  **Set up your Neon project:** If you don't have one, [create a Neon account and project](/docs/get-started/signing-up).
 
 ## Option 1: Use Neon's Import Data Assistant
 

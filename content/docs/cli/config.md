@@ -14,7 +14,7 @@ summary: >-
   evaluating it, and --allow-protected, --update-existing, or -y to answer
   the apply confirmation prompts in non-interactive use.
 enableTableOfContents: true
-updatedOn: '2026-12-07T17:38:41.154Z'
+updatedOn: '2026-12-22T18:46:43.398Z'
 ---
 
 The `config` command manages a branch declaratively with a `neon.ts` policy file: scaffold a starter config, inspect the branch's live state, preview what an apply would change, and apply the policy. For the `neon.ts` file format, see the [neon.ts reference](/docs/reference/neon-ts).
@@ -63,6 +63,8 @@ neon config init
 ```
 
 Pass `--services` to declare services in the file it scaffolds, for example `neon config init --services auth,functions,realtime`. When it creates a new `neon.ts` without `--services` or `--from-branch`, it asks you which services to declare if it's running in a terminal outside CI. Otherwise, it writes the starter policy. This applies only when creating a new `neon.ts`; to add services to a file that already exists, use [`config add`](#add).
+
+`neon config init --services search` writes [`search: true`](/docs/reference/neon-ts#search) to `neon.ts`. `neon config init --from-branch` writes the same setting when both Lakebase Search extensions are installed.
 
 In a linked project, declaring the Data API makes `config init` check the branch's Data API and pick `dataApi: true` or the external form, [as `init` does](/docs/cli/init). If the check fails, it declares `dataApi: true` with `auth: true` and prints a warning.
 
@@ -115,6 +117,18 @@ Enables the Data API by setting `dataApi: true`, and enables Managed Better Auth
 
 ```bash
 neon config add data-api
+```
+
+### neon config add search (#add-search)
+
+Sets [`search: true`](/docs/reference/neon-ts#search) in `neon.ts`. Run [`neon config apply`](#apply) to install [Lakebase Search](/docs/ai/lakebase-search), the `lakebase_vector` and `lakebase_text` extensions, on Postgres 16 or later. Requires the Neon CLI 9.21.0 or later, and `@neon/config` 1.18.0 or later in the project.
+
+<CliUsage command="config add search" />
+
+<CliOptions command="config add search" />
+
+```bash
+neon config add search
 ```
 
 ### neon config add ai-gateway (#add-ai-gateway)
@@ -195,6 +209,18 @@ neon config status
 ```
 
 When Realtime is enabled on the branch, the status table includes `Realtime` and `Realtime Origins` rows. `Realtime Origins` lists the allowed origins, or `any` when every origin is allowed.
+
+`neon config status` skips Lakebase Search by default. To check for both extensions, run:
+
+```bash
+neon config status --search
+```
+
+The check runs SQL, which wakes the compute if it's suspended. When both extensions are installed, the status table includes this row:
+
+```text
+Search  enabled
+```
 
 The top-level `neon status` command is an alias for `config status` and accepts the same options.
 
