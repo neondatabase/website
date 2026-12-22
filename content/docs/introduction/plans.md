@@ -26,7 +26,10 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-12-11T00:55:51.647Z'
+  - /docs/introduction/technical-preview-free-tier
+  - /docs/introduction/usage-limits
+  - /docs/reference/limits
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -286,9 +289,9 @@ Available only on the **Scale** plan.
 
 ### Spending notifications
 
-Get email alerts when your organization's monthly Neon charges reach 80% and 100% of a threshold you set, so you can act before the bill grows. Available on the **Launch** and **Scale** plans.
+Set a monthly spending limit for your organization. Neon emails organization admins at 80% and 100% of the limit and can suspend services when you reach it. Available on the **Launch** and **Scale** plans.
 
-See [Spending notifications](/docs/introduction/spending-notifications) for how to set a threshold.
+See [Spending limits](/docs/introduction/spending-limits) to set one up.
 
 ### Instant restore
 
@@ -638,13 +641,15 @@ On the Free plan, limits apply to each project separately. When a project runs o
 <FaqItem question="How do I restore or export a Free plan project that hit its limits?">
 It depends on which limit you hit. If you hit the storage limit, your compute stays available. You can still query the project or export it with [pg_dump](/docs/import/migrate-from-postgres), but writes fail until you free space or upgrade.
 
-If you ran out of CU-hours or public network transfer, the compute is suspended until the next billing period, and connections, including `pg_dump`, fail with SQLSTATE `53000`. To restore access sooner, upgrade the organization that contains the project to Launch (**Billing** > **Change plan** in the Neon Console). Launch has no minimum monthly fee and invoices under $0.50 are not collected, so if you only restore access or export your data and then downgrade, the round trip usually costs nothing. When you downgrade back to Free, the plan change resets the Free plan's monthly compute and network transfer allowances. If you plan to export your data, do it before you downgrade, because `pg_dump` counts toward network transfer. If you ran out of network transfer, check what's using it so the project doesn't hit the limit again. See [Reduce network transfer costs](/docs/introduction/network-transfer).
+If you ran out of CU-hours or public network transfer, the compute is suspended until the next billing period, and connections, including `pg_dump`, fail with SQLSTATE `53000`. To restore access sooner, upgrade the organization that contains the project to Launch (**Billing** > **Change plan** in the Neon Console). If the project is in a Vercel-managed organization, you change the plan in Vercel and pay through your Vercel invoice instead. See [Managing & billing](/docs/guides/vercel-managed-integration#managing-and-billing). In a Neon-managed organization, Launch has no minimum monthly fee and invoices under $0.50 are not collected, so if you only restore access or export your data and then downgrade, the round trip usually costs nothing. When you downgrade back to Free, the plan change resets the Free plan's monthly compute and network transfer allowances. If you plan to export your data, do it before you downgrade, because `pg_dump` counts toward network transfer. If you ran out of network transfer, check what's using it so the project doesn't hit the limit again. See [Reduce network transfer costs](/docs/introduction/network-transfer).
 
 You can load a dump into a new project in another Free organization, as long as the data fits within the Free plan's 1 GB per-project storage limit. You can't use [project transfer](/docs/manage/orgs-project-transfer) to move a project from a Launch organization to a Free one, because the destination organization must be on the same plan or higher.
 </FaqItem>
 
 <FaqItem question="How do I upgrade or downgrade my plan?">
 In the Neon Console, go to **Billing** and select **Change plan**. After an upgrade, a compute picks up the new plan limits (such as maximum compute size) the next time it restarts. Before you downgrade, remove any projects, branches, or data that exceed the new plan's allowances. See [Change your plan](/docs/introduction/manage-billing#change-your-plan).
+
+In a Vercel-managed organization, Vercel manages your Neon subscription, so you change the plan in Vercel. On the **Billing** page, click **Manage Neon subscription** to open the integration in Vercel. See [Managing & billing](/docs/guides/vercel-managed-integration#managing-and-billing).
 </FaqItem>
 
 <FaqItem question="Do you charge for idle computes?">
@@ -672,7 +677,7 @@ For more detailed strategies, see our [Cost optimization](/docs/introduction/cos
 </FaqItem>
 
 <FaqItem question="Do you offer credits for startups?">
-Yes, venture-backed startups may apply for the Neon Startup Program. Learn more: [Startup Program](/startups)
+Yes. Self-funded and venture-backed startups can apply for the Databricks Startup Program, which gives credits for Neon and Databricks. Startup Program credits cover paid-plan usage, so upgrade to a paid plan, with a payment method on file, for them to take effect. Learn more: [Startup Program](/startups)
 </FaqItem>
 
 <FaqItem question="How is storage charged for snapshots?">

@@ -1,24 +1,27 @@
 ---
 title: 'Branching Workflows for Your Whole Backend'
 subtitle: Give every developer, pull request, preview, test run, and coding agent its own copy of production, without copying data
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/branching-workflows.svg
+  alt: A pull request preview and CI tests run on separate branches while production continues on main
+  buttonText: Get started
+  buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
   A Neon branch gives each pull request, preview, CI run, or coding agent
-  an isolated copy of a Postgres database in seconds without duplicating
-  storage. Files, auth, functions, and model endpoints branch with the
-  data. Automate creation and cleanup with the Neon CLI, GitHub Actions,
+  an isolated copy of your backend. Files, auth, functions, and the AI
+  Gateway endpoint branch with Lakebase Postgres without duplicating
+  storage. Automate creation and cleanup with the Neon CLI, GitHub Actions,
   Vercel, or neon.ts.
 enableTableOfContents: true
 seo:
-  title: 'Postgres Branching Workflows: A Database per PR | Neon'
+  title: 'Backend Branching for Pull Requests and CI | Neon'
   description: >-
-    Give each pull request, preview, or CI run an isolated Postgres branch
-    in seconds. Files, auth, and functions branch with it without copying
-    the data.
-updatedOn: '2026-12-15T14:50:59.701Z'
-image: '/images/social-previews/use-cases/branching-workflows.jpg'
+    Give every pull request, CI run, and coding agent an isolated backend.
+    Branch Postgres, files, auth, and functions together without copying data.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/branching-workflows-hero.jpg'
 ---
-
-![Timeline showing preview, test, and dev branches created from a production branch and deleted when work finishes](/use-cases/branching-workflows/branch-timeline.jpg 'priority')
 
 A [Neon branch](/docs/introduction/branching) gives a developer, pull request, preview, CI run, or coding agent an isolated copy of your backend. It starts with a copy-on-write clone of [Lakebase Postgres](/lakebase), ready in seconds whether the database holds 1 GB or several TB.
 

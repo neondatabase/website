@@ -3,17 +3,22 @@ title: Use OpenCode V2 and V1 with Neon AI Gateway
 subtitle: Connect OpenCode V2 or V1 to Neon AI Gateway with its built-in Neon provider, run Claude, GPT, Gemini, Kimi, GLM, and Qwen models with one Neon credential, and give each OpenCode agent its own model.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-15T09:56:55.000Z'
-updatedOn: '2026-12-15T13:55:57.700Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
-OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line. Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses). All of them use a single Neon credential, and usage is billed against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. Since it's a Neon credential, you can use the Neon CLI to see when it was last used, rotate it, or revoke it.
+OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line.
 
-This guide shows how to set up a Neon credential for OpenCode. You'll save it to a token file and configure OpenCode to use the gateway. Then you'll test tool calls, select models, use a different model for each OpenCode agent, and rotate and revoke the credential. V2 and V1 use different config formats, so the steps that differ are in tabs labeled **OpenCode V2** and **OpenCode V1**.
+Both get their model catalog from [models.dev](https://models.dev), which includes a `neon` provider for [Neon AI Gateway](/docs/ai-gateway/overview). The provider routes Claude, Gemini, and open-weight models, like Kimi K3 and GLM-5.3, to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions). GPT and Grok models go to the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses).
+
+All of them use a single Neon credential. Neon bills usage against your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at the provider's list price, without any Neon markup. You can rotate or revoke the credential with the Neon CLI.
+
+This guide shows how to save the credential to a token file and configure OpenCode to use the gateway. You'll also test tool calls, select models, and use a different model for each OpenCode agent. V2 and V1 use different config formats, so the steps that differ are in tabs labeled **OpenCode V2** and **OpenCode V1**.
 
 ## Demo
 
-The demos below show the same tasks running through the gateway. They were tested with OpenCode 2.5.1 and 1.19.6 on macOS and Linux.
+The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running through the gateway.
 
 <details open>
 <summary>OpenCode V2 demo</summary>
@@ -255,50 +260,48 @@ Create primes.mjs that prints the first 10 prime numbers, run it with node, and 
 
 OpenCode creates the file, runs `node primes.mjs`, and replies with `2, 3, 5, 7, 11, 13, 17, 19, 23, 29`, as shown in the Session tab of each [demo](#demo).
 
-To confirm on the Neon side, run `neon status` and check the credential's **Last Used At** column. It can take a few minutes to update:
+To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
-Credentials
-ID            Name                               Scopes                       Last Used At
-71ff203af1e7  Default AI gateway credential      ai_gateway:invoke
-0183fb1b09e0  Default object storage credential  storage:read, storage:write
-ea0d94a3a27e  opencode                           ai_gateway:invoke            2026-12-14T21:42:45Z
+Token ID                                   Name                               Principal Type  Scopes                       Created At
+nak_live_6f1e2d3c4b5a69788796a5b4c3d2e1f0  Default AI gateway credential      user            ai_gateway:invoke            2026-12-01T10:14:52Z
+nak_live_a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2  Default object storage credential  user            storage:read, storage:write  2026-12-01T10:14:52Z
+nak_live_3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f  opencode                           user            ai_gateway:invoke            2026-12-14T21:30:12Z
 ```
 
 ## Choose a model
 
-You can switch models with `/models` in a session, as in the Models tab of each [demo](#demo). You can also use the `-m` flag to `opencode run`, like `opencode run -m neon/kimi-k3 "..."`. These models wrote and ran `primes.mjs` through the gateway in testing:
+You can switch models with `/models` in a session, as in the Models tab of each [demo](#demo). You can also use the `-m` flag to `opencode run`, like `opencode run -m neon/kimi-k3 "..."`. These model families work with tool calls through the gateway. Copy each model ID from the [model catalog](/docs/ai-gateway/overview#available-models):
 
 <Tabs labels={["OpenCode V2", "OpenCode V1"]}>
 
 <TabItem>
 
-| Models                                     | Endpoint         |
-| ------------------------------------------ | ---------------- |
-| Claude Opus 5.5, Sonnet 5.5, and Haiku 5.5 | Chat Completions |
-| Gemini 3.1 Pro and Gemini 3.8 Flash        | Chat Completions |
-| Kimi K3, GLM-5.3, and Qwen3.5 122B         | Chat Completions |
-| GPT-6.1 Sol, GPT-5.3 Codex, and Grok 4.7   | OpenAI Responses |
+| Models                      | Endpoint         |
+| --------------------------- | ---------------- |
+| Claude                      | Chat Completions |
+| Gemini, Kimi, GLM, and Qwen | Chat Completions |
+| GPT and Grok                | OpenAI Responses |
+
+Some Qwen models don't accept the OpenCode V2 tool definitions, as described in [Troubleshooting](#troubleshooting).
 
 </TabItem>
 
 <TabItem>
 
-| Models                                             | Endpoint         |
-| -------------------------------------------------- | ---------------- |
-| Claude Opus 5.5, Sonnet 5.5, and Haiku 5.5         | Chat Completions |
-| Gemini 3.1 Pro                                     | Chat Completions |
-| Kimi K3, GLM-5.3, Qwen3.5 122B, and Qwen3 Next 80B | Chat Completions |
-| Llama 4 Maverick and gpt-oss-120b                  | Chat Completions |
-| GPT-6.1 Sol, GPT-5.3 Codex, and Grok 4.7           | OpenAI Responses |
+| Models                                      | Endpoint         |
+| ------------------------------------------- | ---------------- |
+| Claude                                      | Chat Completions |
+| Gemini, Kimi, GLM, Qwen, Llama, and gpt-oss | Chat Completions |
+| GPT and Grok                                | OpenAI Responses |
 
-OpenCode V1 adds Anthropic prompt caching markers to Claude requests without any config. Later requests in a task read most of their input from the cache.
+OpenCode V1 adds Anthropic prompt caching markers to Claude requests without any config, but through the gateway those requests don't read from the cache, so they're billed at the full input price. To cache Claude requests, use OpenCode V2 with the `compatibility` entries from [Configure OpenCode to use the gateway](#configure-opencode-to-use-the-gateway).
 
 </TabItem>
 
 </Tabs>
 
-The models.dev catalog doesn't list every model the gateway serves. If you want one that `/models` doesn't show, like Claude Fable 5.2 or GLM-5.4, add it to the `neon` provider's `models` in `opencode.json`. Add it alongside the settings from [Configure OpenCode to use the gateway](#configure-opencode-to-use-the-gateway), using its gateway ID as the key. You also need `cost` with the prices from the [gateway catalog](/docs/ai-gateway/models). Otherwise OpenCode reports a cost of 0 for it:
+The models.dev catalog doesn't list every model the gateway serves. If you want one that `/models` doesn't show, like Claude Fable 5.2 or GLM-5.4, add it to the `neon` provider's `models` in `opencode.json`. Add it alongside the settings from [Configure OpenCode to use the gateway](#configure-opencode-to-use-the-gateway), using its gateway ID as the key. You also need `cost` with the prices from the model's `cost` field in [`neon.com/models.json`](https://neon.com/models.json). Otherwise OpenCode reports a cost of 0 for it:
 
 <Tabs labels={["OpenCode V2", "OpenCode V1"]}>
 
@@ -437,21 +440,21 @@ In [OpenCode V1](https://opencode.ai/v1/docs/agents/), you switch between Build 
 
 ### Build
 
-Build is the default agent, and it can edit files and run commands with all tools enabled. It uses the top-level `model` unless you override it with `agents.build.model` in V2 or `agent.build.model` in V1. It ran on Claude Sonnet 5.5 in the Agents tab of both [demos](#demo).
+Build is the default agent, and it can edit files and run commands with all tools enabled. It uses the top-level `model` unless you override it with `agents.build.model` in V2 or `agent.build.model` in V1.
 
 ### Plan
 
-Plan analyzes code and plans changes without editing project files. Plan and Build share the same session, and when you switch between them, the other agent's model picks up the same conversation. In the Agents tab of the [demos](#demo), Plan ran on Claude Opus 5.5 in V2 and on GPT-6.1 Sol in V1, with Build on Claude Sonnet 5.5 in both.
+Plan analyzes code and plans changes without editing project files. Plan and Build share the same session, and when you switch between them, the other agent's model picks up the same conversation.
 
-The two versions differ when a Claude agent continues a conversation from another model. OpenCode V2 adds the reasoning from other models to the conversation. Claude models on the Chat Completions endpoint don't accept that reasoning. If Plan is set to a model that returns reasoning, switching to a Claude-based Build agent fails with `reasoning_content: Extra inputs are not permitted`. Models that return reasoning include Kimi K3, GLM-5.3, and GPT-6.1 Sol with the `high` variant. Use Claude models for both agents, such as Claude Opus 5.5 for Plan and Claude Sonnet 5.5 for Build. In OpenCode V1, switching between Claude, GPT, Kimi, GLM, and Qwen models in one session worked in testing.
+The two versions differ when a Claude agent continues a conversation from another model. OpenCode V2 adds the reasoning from other models to the conversation. Claude models on the Chat Completions endpoint don't accept that reasoning. If Plan is set to a model that returns reasoning, switching to a Claude-based Build agent fails with `reasoning_content: Extra inputs are not permitted`. Models that return reasoning include Kimi K3, GLM-5.3, and GPT-6.1 Sol with the `high` variant. Use Claude models for both agents, such as Claude Opus 5.5 for Plan and Claude Sonnet 5.5 for Build. In OpenCode V1, you can switch between Claude, GPT, Kimi, GLM, and Qwen models in one session.
 
 ### Explore
 
-Explore can search and read code without making edits, so it can run on a fast, cheap model. In the Subagent tab of both [demos](#demo), it used Claude Haiku 5.5 for its searches. The gateway catalog lists that model starting at $0.10 per million input tokens, compared to $2 for Claude Sonnet 5.5.
+Explore can search and read code without making edits, so it can run on a fast, cheap model. For example, the [model catalog](/docs/ai-gateway/overview#available-models) lists a lower price per token for Claude Haiku 5.5 than for Claude Sonnet 5.5.
 
 ### General
 
-General can run multi-step tasks with full access to tools, including file changes, in its own child session. Since a subagent starts with a fresh context, it can use any model, even in OpenCode V2, without the reasoning error from the [Plan](#plan) section. In testing, General ran `npm start` on Kimi K3 in both versions, while Build stayed on Claude Sonnet 5.5.
+General can run multi-step tasks with full access to tools, including file changes, in its own child session. Since a subagent starts with a fresh context, it can use any model, even in OpenCode V2, without the reasoning error from the [Plan](#plan) section. For example, General can run on Kimi K3 while Build stays on Claude Sonnet 5.5.
 
 ### Scout (OpenCode V1)
 
@@ -489,7 +492,7 @@ In OpenCode V1, the `-f` flag accepts more than one file, so put the message bef
 
 </Tabs>
 
-OpenCode sends images inside the request, and Claude, GPT, Gemini, and Kimi K3 models read them through the gateway in both versions. PDFs worked with GPT and Gemini models, but not with Claude models. The Chat Completions endpoint doesn't accept PDFs in the format that OpenCode sends to Claude.
+OpenCode sends images inside the request, and Claude, GPT, Gemini, and Kimi K3 models read them through the gateway in both versions. PDFs work with GPT and Gemini models, but not with Claude models. The Chat Completions endpoint doesn't accept PDFs in the format that OpenCode sends to Claude.
 
 ## Run OpenCode in scripts and CI
 
@@ -536,7 +539,7 @@ Both versions print `pong`, writing the result to stdout and the agent and model
 
 ## Usage limits
 
-Each request to the gateway includes OpenCode's system prompt, tool definitions, and the conversation so far. In testing, the first request in a new session contained about 7,900 input tokens for Claude Sonnet 5.5 in OpenCode V2 and about 10,600 in V1. A long session can reach the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). If a request exceeds a limit, OpenCode retries it, and the request goes through once the minute resets. In OpenCode V2, the retry shows as `retrying (attempt 2)` with the error from the gateway.
+Each request to the gateway includes OpenCode's system prompt, tool definitions, and the conversation so far. A long session can reach the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits). If a request exceeds a limit, OpenCode retries it, and the request goes through once the minute resets. In OpenCode V2, the retry shows as `retrying` with the attempt number and the error from the gateway.
 
 ## Troubleshooting
 
@@ -585,7 +588,7 @@ OpenCode's catalog doesn't include that model ID, and V2 shows this error for it
 <details>
 <summary>reasoning_content: Extra inputs are not permitted</summary>
 
-In OpenCode V2, a Claude model was given a conversation that contains reasoning from another model. Start a new session with `Ctrl+X N`, or see the [Plan](#plan) section for combinations that worked.
+In OpenCode V2, a Claude model was given a conversation that contains reasoning from another model. Start a new session with `Ctrl+X N`, or see the [Plan](#plan) section for combinations that work.
 
 </details>
 
@@ -629,6 +632,6 @@ OpenCode sends your prompts and the contents of any files it reads as part of th
 
 - To learn about request options, streaming, and error codes, see the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) reference.
 - To run OpenCode in GitHub Actions with its own Neon branch, see [Triaging pull requests with OpenCode and Neon branching](/guides/opencode-neon-github-actions).
-- To use other coding agents with the gateway, see [Use Claude Code with Neon AI Gateway](/guides/claude-code-neon-ai-gateway) and [Use OpenAI Codex CLI with Neon AI Gateway](/guides/codex-neon-ai-gateway).
+- You can connect [other coding agents](/docs/ai-gateway/coding-agents) to the gateway, each with its own credential.
 
 <NeedHelp/>

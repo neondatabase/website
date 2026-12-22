@@ -1,24 +1,27 @@
 ---
 title: 'A Usage-Based Backend for Bursty Workloads'
 subtitle: Postgres and functions scale with traffic and down to zero when idle. Pay for the compute you use, even when demand changes by the minute.
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/bursty-workloads.svg
+  alt: Compute autoscales with demand and scales to zero when idle
+  buttonText: Get started
+  buttonUrl: 'https://console.neon.tech/signup'
 summary: >-
-  Bursty workloads alternate between traffic spikes and quiet periods. On
-  Neon, Lakebase Postgres autoscales within a compute range you set and can
-  scale to zero when idle. Neon's December 2025 analysis estimated about
-  50% lower compute costs on average than fixed provisioning for the same
-  production workloads.
+  Neon handles traffic spikes without requiring you to provision your
+  backend for peak demand. Lakebase Postgres autoscales within limits you
+  set and can scale to zero when idle. Neon bills for function invocations
+  and runtime, stored files by the gigabyte, and AI models by the token.
 enableTableOfContents: true
 seo:
-  title: 'Autoscaling Postgres for Bursty Workloads | Neon'
+  title: 'Usage-Based Backend for Bursty Workloads | Neon'
   description: >-
-    Handle traffic spikes with autoscaling Postgres and serverless
-    functions. Set compute limits, pool connections, and scale to zero when
-    idle on Neon.
-updatedOn: '2026-12-15T14:50:59.701Z'
-image: '/images/social-previews/use-cases/bursty-workloads.jpg'
+    Handle traffic spikes without sizing your backend for peak demand.
+    Neon autoscales Postgres, runs functions on demand, and bills for the
+    compute you use.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/bursty-workloads-hero.jpg'
 ---
-
-![Neon autoscaling allocating compute above a spiky database load curve, with a panel reporting that resources were adjusted by four compute units](/use-cases/bursty-workloads/autoscaling-hero.svg 'priority')
 
 A bursty workload needs much more compute for short periods than it does the rest of the time. Think launch traffic, a nightly batch job, or hundreds of agents querying Postgres at once.
 

@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/guides/partner-consumption-metrics
   - /docs/manage/orgs-api-consumption
 enableTableOfContents: true
-updatedOn: '2026-11-22T11:42:17.881Z'
+updatedOn: '2026-12-11T21:27:12.278Z'
 ---
 
 Using the Neon API, you can query consumption metrics to track your resource usage. This page covers the project and branch metrics endpoints for usage-based plans. To monitor usage in the Console instead, see [Monitor billing and usage](/docs/introduction/monitor-usage).
@@ -106,7 +106,7 @@ Use `snapshot_storage_bytes_month` for invoice-aligned, time-windowed snapshot s
 
 The four Functions metrics, the six AI Gateway metrics, and `object_storage_network_transfer_bytes` are available from both the project and branch endpoints. `object_storage_bytes_month` is available only from this endpoint.
 
-The AI Gateway metrics are token counts summed across all models. They don't include cost or a per-model breakdown, and model prices differ, so to bill AI usage per project or branch, combine these counts with your own record of which models each one used. For current rates, see [AI Gateway pricing](/docs/introduction/plans#ai-gateway). For current Functions rates, see [Plans](/docs/introduction/plans#functions).
+By default, the AI Gateway metrics are token counts summed across all models, and they don't include cost. Model prices differ, so to bill AI usage per project or branch, you need the counts for each model. If your organization has per-model metrics enabled, set [`group_by=model`](#split-ai-gateway-metrics-by-model) to get them. Otherwise, combine these counts with your own record of which models each project or branch used. For current rates, see [AI Gateway pricing](/docs/introduction/plans#ai-gateway). For current Functions rates, see [Plans](/docs/introduction/plans#functions).
 
 To convert these raw values into readable units and, where applicable, calculate costs, see [Usage and cost calculations](/docs/introduction/usage-calculations).
 
@@ -137,6 +137,7 @@ Date-time values are automatically rounded according to the specified granularit
 - **`project_ids`** (array of strings, 0-100 items): Filter to specific project IDs. If omitted, the response contains all projects. Can be an array of parameter values or a comma-separated list in a single parameter value.
 - **`limit`** (integer, 1-100): Number of projects in the response. Default: `10`.
 - **`cursor`** (string): Cursor value from the previous response to get the next batch of projects.
+- **`group_by`** (string): Set to `model` to return each AI Gateway metric once per model. Every metric in `metrics` must be an `ai_gateway_*` metric. Available only to organizations that have per-model metrics enabled. See [Split AI Gateway metrics by model](#split-ai-gateway-metrics-by-model).
 
 ## Example request and response
 
@@ -271,7 +272,7 @@ The [project metrics endpoint](#request-overview) on this page returns project u
 
 Common error responses you may encounter:
 
-- **400 Bad Request**: The request is invalid. For example, `from` is before March 1, 2024, or the endpoint doesn't support a metric (such as `extra_branches_month` on the branch endpoint).
+- **400 Bad Request**: The request is invalid. For example, `from` is before March 1, 2024, or the endpoint doesn't support a metric (such as `extra_branches_month` on the branch endpoint). A request with `group_by=model` also returns `400` when it includes a metric that isn't an AI Gateway metric, or when it reads AI Gateway metrics and your organization doesn't have per-model metrics enabled. See [Split AI Gateway metrics by model](#split-ai-gateway-metrics-by-model).
 - **403 Forbidden**: This endpoint is not available for your plan. It is only supported with Launch, Scale, Agent, and Enterprise plan accounts.
 - **404 Not Found**: Account is not a member of the organization specified by `org_id`.
 - **406 Not Acceptable**: The specified date-time range is outside the boundaries of the specified granularity. Adjust your `from` and `to` values or select a different `granularity`.
@@ -331,6 +332,7 @@ GET https://console.neon.tech/api/v2/consumption_history/v2/branches
 - **`branch_ids`** (array of strings, up to 100): Filter to specific branches. If omitted, all branches in the specified projects are returned.
 - **`limit`** (integer, 1-1000): Branches per page. Default: 100.
 - **`cursor`** (string): Pagination cursor from the previous response.
+- **`group_by`** (string): Set to `model` to return each AI Gateway metric once per model. Every metric in `metrics` must be an `ai_gateway_*` metric. Available only to organizations that have per-model metrics enabled. See [Split AI Gateway metrics by model](#split-ai-gateway-metrics-by-model).
 
 ### Example request and response (#example-request-and-response-2)
 
@@ -379,5 +381,82 @@ curl --request GET \
 </details>
 
 For full API details, see [Retrieve branch consumption metrics](/docs/reference/api/consumption/get-consumption-history-per-branch-v2).
+
+## Split AI Gateway metrics by model
+
+<EarlyAccessProps feature_name="Per-model AI Gateway metrics" />
+
+By default, each AI Gateway metric is one total across every model. To get one value per model, add `group_by=model` to a request on the project or branch endpoint. This only works for organizations that have per-model metrics enabled.
+
+With `group_by=model`:
+
+- Every metric in `metrics` must be an `ai_gateway_*` metric. Including any other metric returns `400 Bad Request` with the message `group_by=model needs only ai_gateway metrics`.
+- Each metric appears once per model, and each value has a `model` field. The model name is the model's short id, as listed by [`GET /v1/models`](/docs/ai-gateway/models#list-available-models) (for example, `claude-sonnet-4-6`). Usage with no model name is reported as `unknown`.
+- Adding up a metric's values across all models gives the same total you get without `group_by`.
+- If your organization doesn't have per-model metrics enabled, a request that reads AI Gateway metrics returns `400 Bad Request` with the message `group_by is not available`.
+
+Leave out `group_by` for the default response, which has no `model` field.
+
+```bash shouldWrap
+curl --request GET \
+  --url "https://console.neon.tech/api/v2/consumption_history/v2/projects?from=2026-10-01T00:00:00Z&to=2026-10-02T00:00:00Z&granularity=daily&org_id=$ORG_ID&metrics=ai_gateway_input_tokens,ai_gateway_output_tokens&group_by=model" \
+  --header 'Accept: application/json' \
+  --header "Authorization: Bearer $NEON_API_KEY" | jq
+```
+
+<details>
+<summary>Response body</summary>
+
+```json
+{
+  "projects": [
+    {
+      "project_id": "delicate-dawn-54854667",
+      "periods": [
+        {
+          "period_id": "90c7f107-3fe7-4652-b1da-c61f71043128",
+          "period_plan": "launch",
+          "period_start": "2026-02-02T18:04:52Z",
+          "consumption": [
+            {
+              "timeframe_start": "2026-10-01T00:00:00Z",
+              "timeframe_end": "2026-10-02T00:00:00Z",
+              "metrics": [
+                {
+                  "metric_name": "ai_gateway_input_tokens",
+                  "model": "claude-sonnet-4-6",
+                  "value": 182400
+                },
+                {
+                  "metric_name": "ai_gateway_input_tokens",
+                  "model": "gpt-5-mini",
+                  "value": 51200
+                },
+                {
+                  "metric_name": "ai_gateway_output_tokens",
+                  "model": "claude-sonnet-4-6",
+                  "value": 24100
+                },
+                {
+                  "metric_name": "ai_gateway_output_tokens",
+                  "model": "gpt-5-mini",
+                  "value": 9800
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "cursor": "delicate-dawn-54854667"
+  }
+}
+```
+
+</details>
+
+The branch endpoint accepts the same parameter and adds the same `model` field to each value in its response.
 
 <NeedHelp/>

@@ -1,20 +1,27 @@
 ---
 title: 'The Backend for AI Agent Platforms and App Builders'
 subtitle: Give each generated app its own Postgres database in about a second. Add auth, files, functions, and model access through the Neon API.
+hero:
+  label: Use cases
+  image: /images/pages/use-cases/ai-agents.svg
+  alt: A coding agent creates a calendar app, a storefront, and a dashboard, each with its own backend
+  buttonText: Explore the Agent Plan
+  buttonUrl: '/programs/agents'
 summary: >-
-  AI agent platforms and app builders can provision a Neon project per
-  generated app in about a second through the Neon API. Use branches for
-  previews, snapshots for database checkpoints, and project transfers for
-  handoff. Specific manages more than 10,000 databases for coding agents.
+  AI agent platforms and app builders can use the Neon API to give each
+  generated app its own backend. Start with Lakebase Postgres, then add
+  auth, storage, functions, and model access. Use branches for previews,
+  snapshots for database checkpoints, and project transfers for handoff.
+  Specific manages more than 10,000 databases for coding agents.
 enableTableOfContents: true
 seo:
   title: 'Backend for AI Agent Platforms and App Builders | Neon'
   description: >-
-    Provision Postgres per generated app in about a second via the Neon
-    API. Add auth, files, functions, and model access. Branch for previews
-    and test changes.
-updatedOn: '2026-12-15T14:50:59.701Z'
-image: '/images/social-previews/use-cases/ai-agents.jpg'
+    Give each AI-generated app its own backend through the Neon API.
+    Provision Postgres in about a second, then add auth, storage, functions,
+    and model access.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/ai-agents-hero.jpg'
 ---
 
 [AI app builders](/blog/the-agent-builds-the-app-the-user-claims-the-database-how-ideavo-does-it) can give each generated app its own backend without asking users to sign up for another service. Your platform creates a project through the [Neon API](/docs/reference/api), gets a [Lakebase Postgres](/lakebase) database in about a second, and enables the services the app needs.

@@ -1,6 +1,12 @@
 ---
 title: 'The Neon Agent Plan'
 subtitle: Pricing, limits, and incentives for platforms whose agents create a backend for every app, user, or session
+hero:
+  label: Programs
+  image: /images/pages/use-cases/agent-plan.svg
+  alt: Agent Plan benefits include Launch-rate compute, a sponsored free tier, and a shared Slack channel
+  buttonText: Apply for the Agent Plan
+  buttonUrl: '#agent-form'
 summary: >-
   The Neon Agent Plan is for platforms that provision a backend per
   generated app or user. Apply from Scale with a credit card on file.
@@ -9,13 +15,12 @@ summary: >-
   platforms can receive up to $25K in credits.
 enableTableOfContents: true
 seo:
-  title: 'Neon Agent Plan: Pricing for AI Agent Platforms'
+  title: 'Neon Agent Plan: Pricing, Limits, and Eligibility'
   description: >-
-    Compare Neon Agent Plan pricing and limits with Scale. See who
-    qualifies for a sponsored free tier and up to $25K in credits, and how
-    to apply.
-updatedOn: '2026-12-15T14:50:59.701Z'
-image: '/images/social-previews/use-cases/ai-agents.jpg'
+    Compare Agent and Scale pricing for AI agent platforms and app builders.
+    See how to apply for a sponsored free tier and up to $25K in credits.
+updatedOn: '2026-12-15T16:07:21.292Z'
+image: '/images/social-previews/use-cases/agent-plan-hero.jpg'
 ---
 
 The Neon Agent Plan is for [AI agent platforms and app builders](/use-cases/ai-agents) that create a backend for each app, user, or session. Compute starts at $0.106 per CU-hour. Neon can sponsor your free tier, and eligible platforms can receive up to $25K in credits.

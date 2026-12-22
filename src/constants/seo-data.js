@@ -87,6 +87,12 @@ export default {
       "Open-source function templates, built with tools like Vercel's Chat SDK, Mastra, and TanStack AI, that you or your agent add to a Neon project with one command and start from working code.",
     pathname: LINKS.functionsTemplates,
   },
+  examples: {
+    title: 'Neon example apps: live demos and source code',
+    description:
+      'Example apps built on Neon. Try live demos and read the code for Lakebase Postgres, Functions, Object Storage, AI Gateway, Auth and Realtime.',
+    pathname: LINKS.examples,
+  },
   auth: {
     title: 'Neon Auth — Managed Better Auth that branches with your backend',
     description:
@@ -100,6 +106,14 @@ export default {
       'S3-compatible object storage built into the Neon backend. Branch files alongside Postgres, use your existing S3 tools, and authenticate with a Neon credential.',
     pathname: LINKS.objectStorage,
     markdownPath: `${LINKS.objectStorage}.md`,
+  },
+  realtime: {
+    title: 'Neon Realtime: live SQL queries inside Postgres | Neon',
+    description:
+      'Neon Realtime turns any SQL query into a live query in Lakebase Postgres. Results update as data changes, joins included, with no separate realtime service.',
+    pathname: LINKS.realtimePage,
+    markdownPath: `${LINKS.realtimePage}.md`,
+    imagePath: '/images/social-previews/realtime.jpg',
   },
   mcpServerStats: {
     title: 'Neon MCP leaderboard: which AI agents use Neon',
@@ -151,14 +165,6 @@ export default {
     pathname: LINKS.branching,
     type: 'article',
   },
-  platforms: {
-    title: 'Embedded Postgres for Platforms: A Database per User | Neon',
-    description:
-      'Embed Postgres in your product with one database per user. Compare API provisioning, claimable projects, and OAuth, and set per-tenant quotas on Neon.',
-    pathname: LINKS.platforms,
-    type: 'article',
-    imagePath: '/images/social-previews/platforms.jpg',
-  },
   storage: {
     title: 'Lakebase Postgres Storage: Bottomless, Copy-on-Write Database Storage',
     description:
@@ -177,6 +183,18 @@ export default {
       'Neon is SOC 2 Type II, ISO 27001, and ISO 27701 certified and supports GDPR, CCPA, and HIPAA. Review encryption, access controls, sub-processors, and the Trust Center.',
     imagePath: '/images/social-previews/security.jpg',
     pathname: LINKS.security,
+  },
+  softwareFactory: {
+    title: 'How to build a software factory with AI coding agents | Neon',
+    description:
+      'Build an AI software factory on Neon. Turn GitHub issues into pull requests with a working template, or give each coding agent an isolated Postgres branch.',
+    openGraphTitle: 'Build a software factory with AI coding agents on Neon',
+    openGraphDescription:
+      'See how Neon teams run software factories. Start with a working GitHub and Sentry template or use the starter prompt to build a branch-per-request workflow.',
+    imagePath:
+      'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png',
+    pathname: LINKS.softwareFactory,
+    markdownPath: `${LINKS.softwareFactory}.md`,
   },
   startups: {
     title: 'Neon Credits for Startups',
