@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-21T17:54:30.896Z'
+updatedOn: '2026-12-22T06:59:57.537Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -461,12 +461,22 @@ Set a first password with SQL, then reset it from the Console, CLI, or API:
 ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
 ```
 
-If the role's `VALID UNTIL` timestamp is in the past, any SQL `ALTER ROLE ... PASSWORD` statement fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`), because Neon reads the role's current password before it forwards the change. The statement rolls back, and the password Neon stores doesn't change. Resetting the password from the Console, CLI, or API alone doesn't help either: the reset succeeds, but the role stays expired, so sign-in still fails.
+If the role's `VALID UNTIL` timestamp is in the past, an `ALTER ROLE ... PASSWORD` statement that leaves it in the past fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`), because Neon reads the role's current password before it forwards the change. The statement rolls back, and the password Neon stores doesn't change. For a role that has a password, resetting it from the Console, CLI, or API alone doesn't help either: the reset succeeds, but the role stays expired, so sign-in still fails.
 
-Move `VALID UNTIL` forward first, without a password in the statement, then reset the password from the Console, CLI, or API:
+If the expired role already has a password, move `VALID UNTIL` forward first, without a password in the statement, then reset the password from the Console, CLI, or API:
 
 ```sql
 ALTER ROLE app_user VALID UNTIL 'infinity';
+```
+
+```bash
+neon roles reset-password app_user
+```
+
+If the expired role has no password, moving `VALID UNTIL` forward isn't enough: the reset still fails with `cannot update password for role without password`. Set a temporary password and move `VALID UNTIL` forward in the same statement, then reset the password from the Console, CLI, or API:
+
+```sql
+ALTER ROLE app_user PASSWORD '<temporary_password>' VALID UNTIL 'infinity';
 ```
 
 ```bash
