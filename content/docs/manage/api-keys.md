@@ -115,7 +115,7 @@ To view the API documentation for this method, refer to the [Neon API Reference]
 
 Organization API keys provide admin-level access to all organization resources. Only organization admins can create these keys. To create an organization API key, you must use your personal API key and be an administrator in the organization. Neon will verify your admin status before allowing the key creation.
 
-For more detail about organization-related methods, see [Organization API Keys](/docs/manage/orgs-api#api-keys).
+For more detail about organization-related methods, see [Organization API Keys](/docs/manage/orgs-api#create-api-keys).
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
