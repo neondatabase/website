@@ -22,17 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: "I Slop Forked Neon. You Should Too. - Neon"
-  description: >-
-    In the agentic era, APIs are the product. I rebuilt the Neon dashboard
-    with a coding agent using only the Neon public API. Here's why every
-    developer platform should be agent-native — and how you can fork it.
+  description: 'Neon Slop Fork rebuilds the Neon console on the public Neon API, OpenAPI spec, and TypeScript SDK, made with Cursor in about 20 prompts and $100 in tokens.'
   keywords: []
   noindex: false
   ogTitle: "I Slop Forked Neon. You Should Too. - Neon"
-  ogDescription: >-
-    In the agentic era, APIs are the product. I rebuilt the Neon dashboard
-    with a coding agent using only the Neon public API. Here's why every
-    developer platform should be agent-native — and how you can fork it.
+  ogDescription: 'Neon Slop Fork rebuilds the Neon console on the public Neon API, OpenAPI spec, and TypeScript SDK, made with Cursor in about 20 prompts and $100 in tokens.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/slop-fork-neon/cover.png
 ---
@@ -69,11 +63,11 @@ Following the same line of thinking — creating the best possible developer and
 ![Screenshot of the Neon Slop Fork dashboard showing the branch overview for the "my-app" project — compute, storage, history, and network transfer metrics, plus the primary compute and connect button.](https://cdn.neonapi.io/public/images/pages/blog/slop-fork-neon/dashboard.png)
 
 - Live demo: [Neon Slop Fork](https://neon-slop-fork.vercel.app/)
-- Source code: [GitHub Repository](https://github.com/andrelandgraf/neon-slop-fork)
+- Source code: [GitHub Repository](https://github.com/neon-solutions/neon-slop-fork)
 
 I gave my coding agent:
 
-- the [Neon public API](https://neon.com/docs/reference/api-reference)
+- the [Neon public API](https://neon.com/docs/reference/api)
 - our [OpenAPI spec](https://neon.com/api_spec/release/v2.json)
 - the [TypeScript admin SDK](https://neon.com/docs/reference/typescript-sdk)
 - a few screenshots of the Neon console

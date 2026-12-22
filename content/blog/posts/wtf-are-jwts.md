@@ -15,7 +15,7 @@ authors:
   - andrew-tate
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/wtf-are-jwts/social.jpg'
-  alt: null
+  alt: 'Neon logo and the text WTF are JWTs? beside a metal key on a green and teal background'
 isFeatured: false
 seo:
   title: WTF Are JWTs? - Neon
@@ -31,7 +31,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/wtf-are-jwts/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/wtf-are-jwts/neon-jwt-1-1024x576-0397aca7.jpg)
+![Metal key next to a small round logo badge on a green and teal background, illustrating JWT authorization](https://cdn.neonapi.io/public/images/pages/blog/wtf-are-jwts/neon-jwt-1-1024x576-0397aca7.jpg)
 
 <Admonition type="important" title="Update: Neon RLS is now part of the Neon Data API">
 We’ve moved the functionality previously known as Neon RLS / Neon Authorize into the Neon Data API. You can [read more about the Data API here](https://neon.com/docs/data-api/get-started) and start using it in your projects today.
@@ -39,7 +39,7 @@ We’ve moved the functionality previously known as Neon RLS / Neon Authorize in
 
 We recently launched [Neon RLS](https://neon.com/blog/introducing-neon-authorize) to simplify Postgres authorization with row-level security.
 
-If you’ve been reading our posts, [tutorials](https://neon.com/docs/guides/neon-authorize-tutorial), or [READMEs](https://github.com/neondatabase-labs/clerk-nextjs-neon-authorize) on the subject, you’ll have come across three little letters: JWT. This whole world seems to run on JWTs–so what are they?
+If you’ve been reading our posts, [tutorials](https://neon.com/docs/guides/rls-tutorial), or [READMEs](https://github.com/neondatabase-labs/clerk-nextjs-neon-authorize) on the subject, you’ll have come across three little letters: JWT. This whole world seems to run on JWTs–so what are they?
 
 JWTs, or JSON Web Tokens to give them their full titles, or JOTs to give their weird pronunciation, are standardized, compact, self-contained tokens for transmitting information. They are JSON objects that are digitally signed so each party can trust and verify the information.
 
@@ -220,7 +220,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJ
 
 We can head to [jwt.io](https://jwt.io/#debugger-io) and input our JWT to decode the data:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/wtf-are-jwts/ad4nxcqdymntx8ekhac7skraibyy4tr41kh3rnljvtmbzbkn2nc7ft3iuu5jz9inptk44zrb0ndmkmu4qr6yqcnd9lqjzztejbq6drdtiiwbksslgadvzfks8oxb29s5whumznstg-ebfa648c.png)
+![Screenshot of the jwt.io debugger: an encoded JWT decoded into an HS256 header and a payload of Clerk user claims](https://cdn.neonapi.io/public/images/pages/blog/wtf-are-jwts/ad4nxcqdymntx8ekhac7skraibyy4tr41kh3rnljvtmbzbkn2nc7ft3iuu5jz9inptk44zrb0ndmkmu4qr6yqcnd9lqjzztejbq6drdtiiwbksslgadvzfks8oxb29s5whumznstg-ebfa648c.png)
 
 Each part is visible, separated by dots. Each part is base64url-encoded, so it’s safe to use in URLs and easy to transmit.
 
@@ -264,9 +264,9 @@ This system allows for:
 - Multiple keys: Different keys for different purposes or environments
 - Trust verification: Everyone knows they’re using the correct keys
 
-For Neon RLS, you don’t have to manage keys yourself. You just point Neon at your [auth provider’s JWKS endpoint](https://neon.com/docs/guides/neon-authorize#supported-providers), which handles the verification automatically.
+For Neon RLS, you don’t have to manage keys yourself. You just point Neon at your [auth provider’s JWKS endpoint](https://neon.com/docs/data-api/custom-authentication-providers#supported-providers), which handles the verification automatically.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/wtf-are-jwts/screenshot-2024-11-29-at-83349percente2percent80percentafam-1024x908-66444d48.png)
+![Table of auth providers Neon Authorize supports with JWKS URLs: Clerk, Auth0 and Stytch supported; Firebase and Supabase Auth not](https://cdn.neonapi.io/public/images/pages/blog/wtf-are-jwts/screenshot-2024-11-29-at-83349percente2percent80percentafam-1024x908-66444d48.png)
 
 The JWT claims in your RLS policies are guaranteed to be legitimate because they’ve been verified using the correct public keys.
 
@@ -314,7 +314,7 @@ Remember the key points:
 - Your auth provider handles the complex stuff
 - Neon uses JWT claims to enforce row-level security
 
-Want to learn more? Check out our posts about using [Neon RLS](https://neon.com/docs/guides/neon-authorize) and our [guides](https://neon.com/docs/guides/neon-authorize-tutorial) for using Neon RLS with your auth provider.
+Want to learn more? Check out our posts about using [Neon RLS](https://neon.com/docs/data-api/custom-authentication-providers) and our [guides](https://neon.com/docs/guides/rls-tutorial) for using Neon RLS with your auth provider.
 
 ---
 

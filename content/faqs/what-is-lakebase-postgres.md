@@ -2,11 +2,11 @@
 title: "What is Lakebase Postgres, and why does it matter for app developers?"
 subtitle: "Lakebase Postgres is the Postgres database at the center of Neon. It separates compute from storage and treats the write-ahead log as the source of truth, so branches are instant, restores don't depend on database size, and compute autoscales and suspends when idle."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 isDraft: false
 previousLink:
-  title: 'How do I use Clerk, Auth0, or Firebase tokens with Postgres Row-Level Security?'
-  slug: use-clerk-auth0-firebase-jwt-postgres-rls
+  title: 'What is a software factory?'
+  slug: what-is-a-software-factory
 nextLink:
   title: 'Where should an AI agent store the files it generates?'
   slug: where-ai-agents-store-generated-files

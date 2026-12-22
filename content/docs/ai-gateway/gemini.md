@@ -6,7 +6,7 @@ summary: >-
   streamGenerateContent APIs through Neon AI Gateway. Use the google-genai SDK
   with a custom base URL.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:17:54.883Z'
+updatedOn: '2026-12-07T17:33:31.400Z'
 ---
 
 The Gemini endpoint exposes the [Google Gemini API](https://ai.google.dev/api/generate-content) through Neon AI Gateway. Use it when you're already working with the `google-genai` SDK and want to keep your existing code. For most use cases, the [chat completions](/docs/ai-gateway/chat-completions) endpoint is simpler to set up and works with Gemini models via the OpenAI SDK.
@@ -34,18 +34,22 @@ NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aw
 
 This endpoint accepts Google models only:
 
-| Model ID                | Notes                                                                                                                                                          |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `gemini-4-carbon`       | Supports `temperature` and `thinkingConfig.thinkingLevel` on this endpoint, but not on [chat completions](/docs/ai-gateway/chat-completions#switching-models). |
-| `gemini-4-argon`        | Supports `temperature` and `thinkingConfig.thinkingLevel` on this endpoint, but not on [chat completions](/docs/ai-gateway/chat-completions#switching-models). |
-| `gemini-3-8-flash`      |                                                                                                                                                                |
-| `gemini-3-7-flash`      |                                                                                                                                                                |
-| `gemini-3-6-flash`      |                                                                                                                                                                |
-| `gemini-3-5-flash`      |                                                                                                                                                                |
-| `gemini-3-5-flash-lite` |                                                                                                                                                                |
-| `gemini-3-1-pro`        |                                                                                                                                                                |
-| `gemini-3-1-flash-lite` |                                                                                                                                                                |
-| `gemini-3-flash`        |                                                                                                                                                                |
+| Model ID                 | Notes                                                                                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gemini-4-neon`          | Supports `temperature` and `thinkingConfig.thinkingLevel` on this endpoint, but not on [chat completions](/docs/ai-gateway/chat-completions#switching-models). |
+| `gemini-4-carbon`        | Supports `temperature` and `thinkingConfig.thinkingLevel` on this endpoint, but not on [chat completions](/docs/ai-gateway/chat-completions#switching-models). |
+| `gemini-4-argon`         | Supports `temperature` and `thinkingConfig.thinkingLevel` on this endpoint, but not on [chat completions](/docs/ai-gateway/chat-completions#switching-models). |
+| `gemini-nano-banana-2-1` | Generates images. On [chat completions](/docs/ai-gateway/chat-completions), the image comes back as an `image_url` content block.                              |
+| `gemini-3-pro-image`     | Generates images. On [chat completions](/docs/ai-gateway/chat-completions), the image comes back as an `image_url` content block.                              |
+| `gemini-3-1-flash-image` | Generates images. On [chat completions](/docs/ai-gateway/chat-completions), the image comes back as an `image_url` content block.                              |
+| `gemini-3-8-flash`       |                                                                                                                                                                |
+| `gemini-3-7-flash`       |                                                                                                                                                                |
+| `gemini-3-6-flash`       |                                                                                                                                                                |
+| `gemini-3-5-flash`       |                                                                                                                                                                |
+| `gemini-3-5-flash-lite`  |                                                                                                                                                                |
+| `gemini-3-1-pro`         |                                                                                                                                                                |
+| `gemini-3-1-flash-lite`  |                                                                                                                                                                |
+| `gemini-3-flash`         |                                                                                                                                                                |
 
 Sending a non-Google model ID returns `400 model "<model-id>" is not available on the gemini_generate_content endpoint`, naming whichever model you sent. Use the [chat completions endpoint](/docs/ai-gateway/chat-completions) if you want to call Gemini models alongside other providers from the same code.
 
@@ -291,13 +295,13 @@ root_agent = Agent(
 app = App(name="fact_checker", root_agent=root_agent)
 ```
 
-The code above implements a simple fact-checking agent using Google ADK, leveraging the `google_search` tool to ground its responses in relevant web search results.
+The code above implements a fact-checking agent with Google ADK and the `google_search` tool to ground its responses in relevant web search results.
 
 ## URL structure
 
 The gateway uses the model ID and action directly in the URL path. The `google-genai` SDK constructs this from the base URL, API version, and model parameter:
 
-```
+```text
 base_url:    https://<branch-host>/gemini
 api_version: v1beta
 model:       gemini-3-flash

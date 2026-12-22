@@ -1,4 +1,4 @@
-text: 'Postgres 19 is available on Neon. Try it on the Free Plan'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/postgres-19-is-out-try-it-on-neon'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'
