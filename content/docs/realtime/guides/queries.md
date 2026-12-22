@@ -307,11 +307,12 @@ const sealedQuery = await query.seal()
 
 `realtime.query()` needs `@neon/realtime` 0.3 or later. The older [`realtime.seal({ query })`](../sdks/typescript/backend#backend-realtimeserverseal) form does the same thing and still works. Keep the handle on your backend. Each `seal()` call issues a fresh sealed query with a new expiry.
 
-Sealing is local [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) work with no network call, so it's cheap to run on every request. `seal()` returns a [`SealedLiveQuery<Row>`](../sdks/typescript/backend#backend-sealedlivequery), which has three fields:
+Sealing is local [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) work with no network call, so it's cheap to run on every request. `seal()` returns a [`SealedLiveQuery<Row>`](../sdks/typescript/backend#backend-sealedlivequery), which has these fields:
 
 - `capability`: the encrypted query
 - `expiresAt`: when it expires, in Unix milliseconds
 - `queryFingerprint`: a stable identity for the exact query
+- `issuedAt`: when it was issued, in Unix milliseconds. It's optional, because sealed queries from SDK versions before 0.3 don't have it.
 
 The client can subscribe to a sealed query, but it can't read or change it. Your secret, your SQL and the parameter values bound to it are not readable anywhere in it. The [Live SQL API](../how-it-works#live-sql-api) verifies the capability itself, so subscribing doesn't need a call back to your server.
 
