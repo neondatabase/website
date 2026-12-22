@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-04T17:32:02.335Z'
+updatedOn: '2026-12-22T21:05:40.940Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -22,6 +22,7 @@ This topic describes how to resolve connection errors you may encounter when usi
 - [Password authentication failed for user](#password-authentication-failed-for-user)
 - [Couldn't connect to compute node](#couldnt-connect-to-compute-node)
 - [Can't reach database server](#cant-reach-database-server)
+- [Port 5432 is blocked](#port-5432-is-blocked)
 - [Error undefined: Database error](#error-undefined-database-error)
 - [Terminating connection due to administrator command](#terminating-connection-due-to-administrator-command)
 - [Unsupported startup parameter](#unsupported-startup-parameter)
@@ -31,8 +32,10 @@ This topic describes how to resolve connection errors you may encounter when usi
 - [cannot execute ... in a read-only transaction (SQLSTATE 25006)](#error-read-only-transaction)
 - [Postgrex: DBConnection ConnectionError ssl send: closed](#postgrex-dbconnection-connectionerror-ssl-send-closed)
 - [query_wait_timeout SSL connection has been closed unexpectedly](#querywaittimeout-ssl-connection-has-been-closed-unexpectedly)
+- [Connection pool exhaustion](#connection-pool-exhaustion)
 - [The request could not be authorized due to an internal error](#the-request-could-not-be-authorized-due-to-an-internal-error)
 - [Terminating connection due to idle-in-transaction timeout](#terminating-connection-due-to-idle-in-transaction-timeout)
+- [Could not extend file because project size limit has been exceeded](#could-not-extend-file-because-project-size-limit-has-been-exceeded)
 - [Tables page can't reach the database](#tables-page-cant-reach-the-database)
 - [DNS resolution issues](#dns-resolution-issues)
 
@@ -96,17 +99,30 @@ or
 endpoint=<endpoint_id>$<password>
 ```
 
-Example:
+Example, for a client that doesn't send SNI:
 
 ```txt
-postgresql://alex:endpoint=ep-cool-darkness-123456;AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
+postgresql://alex:endpoint=ep-cool-darkness-123456;AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require
 ```
 
 <Admonition type="note">
 Using a dollar sign (`$`) character as a separator may be required if a semicolon (`;`) is not a permitted character in a password field. For example, the [AWS Database Migration Service (DMS)](https://aws.amazon.com/dms/) does not permit a semicolon character in the **Password** field when defining connection details for database endpoints.
 </Admonition>
 
-This approach causes the authentication method to be downgraded from `scram-sha-256` (never transfers a plain text password) to `password` (transfers a plain text password). However, the connection is still TLS-encrypted, so the level of security is equivalent to the security provided by `https` websites as long as `sslmode=verify-full` or channel binding is used. We intend to deprecate this option when most libraries and applications provide SNI support.
+This approach causes the authentication method to be downgraded from `scram-sha-256` (never transfers a plain text password) to `password` (transfers a plain text password). However, the connection is still TLS-encrypted, so the level of security is equivalent to the security provided by `https` websites as long as you use `sslmode=verify-full`. Channel binding doesn't work with this method: with `channel_binding=require`, the client refuses to send the password. We intend to deprecate this option when most libraries and applications provide SNI support.
+
+### Which endpoint ID Neon uses
+
+If a connection names a compute in more than one way, Neon applies these rules:
+
+- If the hostname your client sends through SNI and the `endpoint` option point to different computes, Neon rejects the connection with this error. The deprecated `project` option gets the same check.
+
+  ```txt shouldWrap
+  ERROR: Inconsistent project name inferred from SNI ('ep-cool-darkness-123456') and project option ('ep-other-name-654321').
+  ```
+
+- If you set both the `endpoint` and `project` options, Neon ignores both. Set only one.
+- Neon reads an endpoint ID from the password field only when neither the hostname nor a connection option identifies your compute. If your client sends your Neon hostname through SNI, Neon checks the whole field as your password, `endpoint=<endpoint_id>;` prefix included. Because the prefix isn't part of your password, the connection fails with `password authentication failed`. Use the password field workaround only with clients that don't support SNI.
 
 ### Libraries
 
@@ -180,6 +196,17 @@ A compute in Neon has two main states: **Active** and **Idle**. Active means tha
 
 When you connect to an idle compute, Neon automatically activates it. Activation typically happens within a few seconds. If the error above is reported, it most likely means that the Prisma query engine timed out before your Neon compute was activated. For dealing with this connection timeout scenario, refer to the [Troubleshooting section](/docs/guides/prisma#troubleshooting) of our Prisma guide. Our [connection latency and timeout](/docs/connect/connection-latency) documentation may also be useful in addressing this issue.
 
+## Port 5432 is blocked
+
+Some networks, such as office, school, or ISP networks, block outbound traffic on port 5432. That's the port Neon uses for standard Postgres connections. On these networks, those connections time out or fail with errors like Prisma's `P1001: Can't reach database server`.
+
+You can still reach Neon on port 443:
+
+- **Application queries:** use the [Neon serverless driver](/docs/serverless/serverless-driver) from JavaScript or TypeScript. It sends queries over HTTPS, or over secure WebSockets when you use `Pool` or `Client`. Both use port 443.
+- **One-off SQL and schema changes:** run them in the [SQL Editor](/docs/get-started/query-with-neon-sql-editor) in the Neon Console.
+
+Tools that open a standard Postgres connection, such as `psql`, `pg_dump`, and most migration tools, still need port 5432. Run them from a network that allows it, such as a CI runner or a cloud VM.
+
 ## Error undefined: Database error
 
 This error is sometimes encountered when using Prisma Migrate with Neon.
@@ -212,7 +239,7 @@ unsupported startup parameter in options: <...>
 
 In both variations, the message ends with: `Please use unpooled connection or remove this parameter from the startup package. More details: https://neon.com/docs/connect/connection-errors#unsupported-startup-parameter`.
 
-The error occurs when using a pooled Neon connection string with startup options that are not supported by PgBouncer. PgBouncer allows only startup parameters it can keep track of in startup packets. These include: `client_encoding`, `datestyle`, `timezone`, `standard_conforming_strings`, and `application_name`. See **track_extra_parameters**, in the [PgBouncer documentation](https://www.pgbouncer.org/config.html#track_extra_parameters). To resolve this error, you can either remove the unsupported parameter from your connection string or use an unpooled Neon connection string. For information about pooled and unpooled connections in Neon, see [Connection pooling](/docs/connect/connection-pooling).
+The error occurs when using a pooled Neon connection string with startup options that are not supported by PgBouncer. PgBouncer allows only startup parameters it can keep track of in startup packets. These include: `client_encoding`, `DateStyle`, `TimeZone`, `standard_conforming_strings`, `application_name`, `IntervalStyle`, and `default_transaction_read_only`. See **track_extra_parameters**, in the [PgBouncer documentation](https://www.pgbouncer.org/config.html#track_extra_parameters). To resolve this error, you can either remove the unsupported parameter from your connection string or use an unpooled Neon connection string. For information about pooled and unpooled connections in Neon, see [Connection pooling](/docs/connect/connection-pooling).
 
 ## You have exceeded the limit of concurrently active endpoints
 
@@ -222,10 +249,13 @@ Neon limits [concurrently active computes](/docs/reference/glossary#concurrently
 
 ## Remaining connection slots are reserved for roles with the SUPERUSER attribute
 
-This error occurs when the maximum number of simultaneous database connections, defined by the Postgres `max_connections` setting, is reached.
+This error (SQLSTATE `53300`, `too_many_connections`) occurs when the maximum number of simultaneous database connections, defined by the Postgres `max_connections` setting, is reached. The limit depends on your compute size. See [How to size your compute](/docs/manage/computes#how-to-size-your-compute).
 
-To resolve this issue, you have several options:
+When every connection slot is in use, new connections fail on both the direct and the pooled connection string, because the pooler also needs a Postgres connection. You can't connect to close the idle sessions yourself. To get back in, [restart the compute](/docs/manage/computes#restart-a-compute) from the Console or with the API. A restart closes all connections.
 
+To keep the error from coming back, you have several options:
+
+- Set `idle_in_transaction_session_timeout` or `idle_session_timeout` so Postgres closes abandoned sessions. You can set them for a role or database, or for the whole compute with the Neon API. See [Configure Postgres parameters for a compute](/docs/reference/compatibility#configure-postgres-parameters-for-a-compute).
 - Find and remove long-running or idle connections. See [Find long-running or idle connections](/docs/postgresql/query-reference#find-long-running-or-idle-connections).
 - Use a larger compute, with a higher `max_connections` configuration. See [How to size your compute](/docs/manage/computes#how-to-size-your-compute).
 - Enable [connection pooling](/docs/connect/connection-pooling).
@@ -284,6 +314,52 @@ To avoid this error, we recommend reviewing your workload. If it includes batch 
 
 Alternatively, Neon can increase the `query_wait_timeout` value for you, but this is not typically recommended, as increasing the timeout can lead to higher latency or blocked queries under heavy workloads.
 
+## Connection pool exhaustion
+
+When an application runs out of database connections, requests fail or hang, often on several endpoints at once. The error your client gets tells you which limit you hit:
+
+| Error                                                                                               | Connection string | Cause                                                                               | What to do                                                                                                                                |
+| --------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `remaining connection slots are reserved for roles with the SUPERUSER attribute` (SQLSTATE `53300`) | Direct or pooled  | The compute's `max_connections` is full                                             | See [Remaining connection slots are reserved](#remaining-connection-slots-are-reserved-for-roles-with-the-superuser-attribute)            |
+| `query_wait_timeout` (SQLSTATE `08P01`)                                                             | Pooled            | Every connection in the pool for that user and database stayed busy for 120 seconds | Keep transactions short, or use a larger compute. See [query_wait_timeout](#querywaittimeout-ssl-connection-has-been-closed-unexpectedly) |
+| `no more connections allowed (max_client_conn)`                                                     | Pooled            | 10,000 client connections to the pooler                                             | Close leaked connections, use a client-side pool, or run fewer application instances                                                      |
+| `too many connections for role "<role>"` (SQLSTATE `53300`)                                         | Direct            | The role's own `CONNECTION LIMIT`, not the compute's limit                          | Raise the limit with `ALTER ROLE <role> CONNECTION LIMIT <n>;`, or remove it with `-1`                                                    |
+
+On the pooled connection string, a role at its `CONNECTION LIMIT` doesn't fail right away. Its queries wait in the pooler's queue and then fail with `query_wait_timeout`.
+
+The pooler limits, and the compute size that sets each one, are in [Connection limits](/docs/connect/connection-pooling#connection-limits).
+
+### Find what's holding connections
+
+Count sessions by user, database, and state, and compare the total with `SHOW max_connections;`:
+
+```sql
+SELECT usename, datname, state, count(*)
+FROM pg_stat_activity
+GROUP BY usename, datname, state
+ORDER BY count(*) DESC;
+```
+
+The pooler keeps a separate pool for each user and database pair, so one busy pair can fill its pool while others still have room. Many sessions in the `idle in transaction` state usually mean the application opens transactions and doesn't finish them. The [Monitoring page](/docs/introduction/monitoring-page#postgres-connections-count) graphs connections over time, and its [pooler graphs](/docs/introduction/monitoring-page#pooler-client-connections) show clients waiting for a pool connection.
+
+### Common causes
+
+- **Connections that are never released.** Return each client to its pool, even when a query throws:
+
+  ```javascript
+  const client = await pool.connect();
+  try {
+    await client.query('SELECT * FROM users');
+  } finally {
+    client.release();
+  }
+  ```
+
+- **A large client-side pool in every serverless instance.** Each instance multiplies its pool size, so keep it at 1 or 2 per instance and let the pooler share connections. See [Serverless connection pooling](/docs/guides/serverless-connection-pooling).
+- **A direct connection string in the application.** Use the pooled connection string, with `-pooler` in the hostname. See [Choose a connection](/docs/connect/connection-pooling#choose-a-connection).
+- **Long or abandoned transactions.** They hold a pool connection until they end. Set `idle_in_transaction_session_timeout` so Postgres closes abandoned ones. See [Terminating connection due to idle-in-transaction timeout](#terminating-connection-due-to-idle-in-transaction-timeout).
+- **A compute that's too small for the workload.** A larger compute raises both `max_connections` and the pool size. See [Connection limits without connection pooling](/docs/connect/connection-pooling#connection-limits-without-connection-pooling).
+
 ## The request could not be authorized due to an internal error
 
 This error page in the Neon Console is most often the result of attempting to access a Neon project in one browser window after you've have logged in under a different Neon user account from another browser window. The error occurs because the currently logged in Neon user account does not have access to the Neon project. To avoid this issue, ensure that you're logged in with a Neon user account that has access to the Neon project you're trying to access.
@@ -301,6 +377,21 @@ If you encounter this error, you can adjust the `idle_in_transaction_session_tim
 3. Change at the role level: `ALTER ROLE <role> SET idle_in_transaction_session_timeout = 0;` (replace `<role>` with the name of the user role)
 
 Be aware that leaving transactions idle for extended periods can prevent vacuuming and increase the number of open connections. Please use caution and consider only changing the value temporarily, as needed.
+
+## Could not extend file because project size limit has been exceeded
+
+You may see this error when a write fails because your project has reached its storage limit. The message shows the limit in MB, for example:
+
+```txt shouldWrap
+ERROR: could not extend file because project size limit (1024 MB) has been exceeded
+HINT: This limit is defined externally by the project size limit, and internally by neon.max_cluster_size GUC
+```
+
+Older computes print `cluster size limit` instead of `project size limit`. Both mean the same thing.
+
+On the Free plan, writes that add data, such as inserts and updates, fail once a project reaches its storage limit. Your compute stays available, so you can still run read queries and export your data. To write again, delete data and run `VACUUM`, drop tables you don't need, or [upgrade to a paid plan](/docs/introduction/manage-billing#change-your-plan). For the Free plan storage limits, see [Plans](/docs/introduction/plans).
+
+If the error persists after an upgrade, restart your compute. See [Restart a compute](/docs/manage/computes#restart-a-compute).
 
 ## Tables page can't reach the database
 
@@ -321,6 +412,14 @@ The most common causes, in order, are:
 ## DNS resolution issues
 
 Some users encounter DNS resolution failures when connecting to their Neon database. These issues are often reported when using the **Tables** page in the Neon Console, where they appear as a [Tables page can't reach the database](#tables-page-cant-reach-the-database) error.
+
+With the [Neon serverless driver](/docs/serverless/serverless-driver), a failed HTTP request to your database appears as an error like this:
+
+```txt shouldWrap
+NeonDbError: Error connecting to database: TypeError: Failed to fetch
+```
+
+The text after `Error connecting to database:` comes from the underlying network request, so it varies by runtime. For example, Node.js reports `TypeError: fetch failed`. A DNS resolution failure is one possible cause. Run the checks below to rule it in or out.
 
 To check for a DNS resolution issue, you can run `nslookup` on your Neon hostname, which is the part of your Neon database [connection string](/docs/reference/glossary#connection-string) starting with your endpoint ID (for example, `ep-cool-darkness-a1b2c3d4`) and ending with `neon.tech`. For example:
 
@@ -384,7 +483,7 @@ Failure to resolve the Neon hostname can happen for different reasons:
    - **Windows**: Control Panel → Network and Internet → Network Connections → Right-click your connection → Properties → Internet Protocol Version 4 (TCP/IPv4)
    - **Linux**: Edit `/etc/resolv.conf` or configure your network manager (for example, NetworkManager, Netplan)
 
-   This article provides detailed instructions: [How to Turn on Private DNS Mode](https://news.trendmicro.com/2023/03/21/how-to-turn-on-private-dns-mode/)
+   This article provides detailed instructions: [How to Turn on Private DNS Mode](https://trendlife.com/en-us/blog/how-to-turn-on-private-dns-mode)
 
 2. **Disable system-wide web proxies**
 
