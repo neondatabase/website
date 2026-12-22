@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-22T13:43:02.860Z'
+updatedOn: '2026-12-22T18:51:09.947Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -582,6 +582,39 @@ To get this membership automatically for the roles you create in a session, set 
 SET createrole_self_grant = 'set, inherit';
 CREATE ROLE app_user NOLOGIN;
 ```
+
+#### Why you can't revoke the creator's membership
+
+On Postgres 16 and later, when your role creates a role with SQL, Postgres grants the new role back to your role with `ADMIN` but without `INHERIT` or `SET`. The grantor is `cloud_admin`, the bootstrap superuser. You can see the grant in `pg_auth_members`:
+
+```sql
+SELECT m.rolname AS member, g.rolname AS grantor,
+       admin_option, inherit_option, set_option
+FROM pg_auth_members am
+JOIN pg_roles r ON r.oid = am.roleid
+JOIN pg_roles m ON m.oid = am.member
+JOIN pg_roles g ON g.oid = am.grantor
+WHERE r.rolname = 'app_user';
+```
+
+```text
+    member    |   grantor   | admin_option | inherit_option | set_option
+--------------+-------------+--------------+----------------+------------
+ neondb_owner | cloud_admin | t            | f              | f
+```
+
+If you set `createrole_self_grant` before creating the role, the query also returns a second row with your role as the grantor. That row is the extra grant the setting adds. The `cloud_admin` row is still there.
+
+Your role can't revoke this grant or change its options, because it doesn't have the privileges of `cloud_admin`:
+
+```sql
+REVOKE app_user FROM neondb_owner GRANTED BY cloud_admin;
+-- ERROR:  permission denied to revoke privileges granted by role "cloud_admin"
+```
+
+The error's SQLSTATE is `42501`. A plain `REVOKE app_user FROM neondb_owner` removes only grants your role made itself, such as `GRANT app_user TO CURRENT_USER`, and leaves this one in place. The grant goes away when you [drop the role](#delete-a-role-with-sql). This is how Postgres 16 and later treat a role that has `CREATEROLE` but isn't a superuser (see [Role attributes](https://www.postgresql.org/docs/16/role-attributes.html)). It's separate from `neon_superuser` membership.
+
+If two roles must not be members of each other, don't create one from the other. On Postgres 16 and later, a role with `CREATEROLE` becomes a member of every role it creates. Create both roles from a third role instead, such as `neondb_owner` or a role you use only for provisioning. Neither one is then a member of the other.
 
 ### Delete a role with SQL
 
