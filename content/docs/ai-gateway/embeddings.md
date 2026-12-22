@@ -7,7 +7,7 @@ summary: >-
   bge-large-en, or gte-large-en, all 1024-dimensional, with the same Neon
   credential you use for chat completions.
 enableTableOfContents: true
-updatedOn: '2026-12-17T16:33:19.937Z'
+updatedOn: '2026-12-22T20:04:24.828Z'
 ---
 
 Embeddings turn text into vectors that capture meaning, so you can match text by what it means rather than by the exact words. They power semantic search, recommendations, clustering, and retrieval-augmented generation (RAG).
