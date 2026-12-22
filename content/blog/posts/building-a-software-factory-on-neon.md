@@ -17,13 +17,17 @@ cover:
 isFeatured: false
 seo:
   title: 'Building a software factory on Neon - Neon'
-  description: 'We use software factories every day on our team now. Here''s how to set up yours'
+  description: 'How to build a software factory: an agent pipeline that turns Slack requests into PRs, with state in Postgres and an expiring Neon branch per request.'
   keywords: []
   noindex: false
   ogTitle: 'Building a software factory on Neon - Neon'
-  ogDescription: 'We use software factories every day on our team now. Here''s how to set up yours'
+  ogDescription: 'How to build a software factory: an agent pipeline that turns Slack requests into PRs, with state in Postgres and an expiring Neon branch per request.'
   image: null
 ---
+
+<Admonition type="tip" title="Build your own software factory">
+This post explains how our factories work. To build one, start with [How to build a software factory](/software-factory): it has a Functions template that turns GitHub issues and Sentry errors into pull requests, a starter prompt for your coding agent, more factories Neon teams run, and answers to common questions.
+</Admonition>
 
 <video autoPlay muted loop playsInline width="708" height="398" aria-label="A software factory turns Slack requests into pull requests that engineers review and approve">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/building-a-software-factory-on-neon/software-factory.webm" type="video/webm" />
@@ -311,3 +315,5 @@ Schema diff: https://neon.com/docs/guides/schema-diff.md
 Don't touch the production branch, and stop if it isn't a protected branch. Ask me for the
 app's project ID and its production branch name before you create anything.
 ```
+
+The prompt also has its own page, with a Markdown copy for agents: [Software factory starter prompt](https://neon.com/docs/ai/software-factory-starter-prompt).

@@ -10,7 +10,7 @@ redirectFrom:
   - /docs/how-to-guides/hasura-heroku-migration
   - /docs/how-to-guides/import-from-heroku
   - /docs/import/import-from-heroku
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-12-04T17:32:02.335Z'
 ---
 
 This guide describes how to import your data from Heroku Postgres to Neon.
@@ -156,6 +156,6 @@ heroku-cli: Pulling complete.
 1. Log in to the [Neon Console](https://console.neon.tech/app/projects).
 2. Select the Neon project that you transferred data to.
 3. In the sidebar, select **Postgres database** > **Tables**.
-4. In the sidebar, verify that your database tables appear under the **Tables** heading.
+4. Verify that your database tables appear under your database's schema in the **Tables** page sidebar.
 
 </Steps>

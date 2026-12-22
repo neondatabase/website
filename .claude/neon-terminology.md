@@ -117,6 +117,7 @@ When in doubt, use Postgres.
 | Postgres storage | storage, database storage (for plan and billing amounts) | Qualify storage next to Object Storage and in plan, limit, and billing text, so "1 GB of storage" can't be read as Object Storage. Bare "storage" is fine on Postgres-only pages, and "database storage" for the storage layer in architecture text stays. |
 | your Lakebase Postgres database | your Lakebase Postgres | You query a database, not the product. |
 | API keys | platform API keys | Matches the Manage API Keys page. |
+| shared keys | shared credentials (as the main term), development keys | The Neon-owned Google OAuth app that Managed Better Auth enables by default for development. Matches the **Shared keys** badge in the Neon Console and the `shared` provider type in the CLI. Lowercase in prose. Mention "shared credentials" once as a synonym at most. |
 | scoped credential | service credential | A branch credential with scopes for Object Storage, AI Gateway, or function invocation (`neon credentials`). |
 | CU | vCPU (as a synonym for CU) | Standard abbreviation for compute unit |
 

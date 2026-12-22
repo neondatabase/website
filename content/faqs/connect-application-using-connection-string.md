@@ -3,12 +3,12 @@ title: 'How do I connect my application to my Neon database using the connection
 subtitle: 'Read DATABASE_URL from your environment and pass it to a Postgres driver.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-12-03T16:44:36.171Z'
 isDraft: false
 redirectFrom: []
 previousLink:
-  title: 'Which cloud Postgres services scale down to zero automatically without losing any data?'
-  slug: cloud-postgres-services-scale-zero-data
+  title: 'What is the best Cloudflare D1 alternative for an app that needs Postgres?'
+  slug: cloudflare-d1-alternative-postgres
 nextLink:
   title: 'How do I connect a custom MCP server to ChatGPT?'
   slug: connect-custom-mcp-server-chatgpt

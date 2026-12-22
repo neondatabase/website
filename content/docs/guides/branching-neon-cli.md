@@ -3,14 +3,15 @@ title: Branching with the Neon CLI
 subtitle: Learn how to create and delete branches with the Neon CLI
 summary: >-
   Neon CLI branch management guide with runnable examples for neon branches
-  create, list, delete, reset, restore, and set-expiration. Covers
+  create, list, delete, reset, restore, set-expiration, and schema-diff,
+  including trying a schema change on a branch. Covers
   table/json/yaml output formats and API key authentication via NEON_API_KEY.
   Use this page to automate branching in CI pipelines, create branches from a
   non-default parent with --parent, or set a branch TTL with --expires-at.
   Console and API equivalents for these operations are covered on separate
   pages.
 enableTableOfContents: true
-updatedOn: '2026-12-01T13:43:03.587Z'
+updatedOn: '2026-12-08T18:59:49.948Z'
 ---
 
 The examples in this guide demonstrate creating, viewing, and deleting branches using the Neon CLI. For other branch-related CLI commands, refer to the [Neon CLI branch commands](/docs/cli/branches). This guide also describes how to use the `--api-key` option to authenticate CLI branching commands from the command line.
@@ -21,6 +22,7 @@ The examples show the default `table` output format. The Neon CLI also supports 
 
 - The Neon CLI. See [Install the Neon CLI](/docs/cli/install) for instructions.
 - To run CLI commands, you must either authenticate through your browser or supply an API key using the `--api-key` option. See [Connect with the Neon CLI](/docs/cli/install#connect).
+- A Neon project. To create one, run `neon projects create --name my-project --no-secrets`, and use the project ID it prints in place of `crimson-voice-12345678` in the examples.
 
 ## Create a branch with the CLI
 
@@ -77,6 +79,32 @@ Connection string
 Connection URI
 postgresql://[user]:[password]@[neon_hostname]/[dbname]
 ```
+
+## Try a schema change on a branch
+
+Make the change on a branch, check that the parent is unchanged, then compare the two schemas. This example creates an `items` table with two rows on `main`, then adds a column to it on a `dev` branch. If your default branch has another name, use it in place of `main`:
+
+```bash shouldWrap
+neon psql main --project-id crimson-voice-12345678 -- -c "CREATE TABLE items (id int PRIMARY KEY, value text); INSERT INTO items VALUES (1, 'a'), (2, 'b')"
+neon branches create --name dev --parent main --no-secrets --project-id crimson-voice-12345678
+neon psql dev --project-id crimson-voice-12345678 -- -c "ALTER TABLE items ADD COLUMN created_at timestamptz DEFAULT now()"
+neon psql dev --project-id crimson-voice-12345678 -- -c "SELECT * FROM items"
+neon psql main --project-id crimson-voice-12345678 -- -c "\d items"
+neon branches schema-diff main dev --project-id crimson-voice-12345678
+```
+
+On `dev`, both rows are still there, now with a `created_at` value. `\d items` on `main` still shows only `id` and `value`. [`schema-diff`](/docs/cli/branches#schema-diff) shows what the branch changed (excerpt):
+
+```diff
+ CREATE TABLE public.items (
+     id integer NOT NULL,
+-    value text
++    value text,
++    created_at timestamp with time zone DEFAULT now()
+ );
+```
+
+When the change is right, apply it to `main`, for example with your migration tool. To discard it, [reset the branch from its parent](#resetting-a-branch-from-its-parent) or [delete it](#delete-a-branch-with-the-cli).
 
 ## List branches with the CLI
 
