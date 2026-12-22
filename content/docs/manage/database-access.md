@@ -52,7 +52,7 @@ This section describes how to create a read-only role with access to a specific 
 To skip the SQL, create the role with the Neon CLI instead. [`neon roles create --access read_only`](/docs/cli/roles#create) grants `SELECT` on the tables the database owner owns, now and later, in the `public` schema or the schemas you pass with `--schema`:
 
 ```bash
-neon roles create --name readonly_user1 --access read_only --database neondb
+neon roles create --name readonly_user1 --access read_only --database neondb --project-id <project-id>
 ```
 
 <Admonition type="info">
