@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-github-app
-updatedOn: '2026-12-17T11:12:15.731Z'
+updatedOn: '2026-12-22T14:52:58.809Z'
 ---
 
 The Neon GitHub integration connects your Neon project to a GitHub repository, so you can manage database changes alongside your application code. For instance, you can configure GitHub Actions to create a database branch for each pull request and automatically apply schema changes to that database branch. To help you get started, we provide a [sample GitHub Actions workflow](#add-the-github-actions-workflow-to-your-repository).
@@ -66,7 +66,7 @@ This path also lets you use a [project-scoped API key](/docs/manage/api-keys#cre
 Before you start:
 
 - Sign in to the Neon CLI with `neon auth`.
-- Sign in to the GitHub CLI with `gh auth login`. You need admin access to the repository to set its secrets and variables.
+- Sign in to the GitHub CLI with `gh auth login`. You need write access to the repository to set its secrets and variables.
 - Run the commands from a local clone of the repository, so `gh` knows which repository to update.
 
 <Steps>
@@ -80,7 +80,7 @@ NEON_PROJECT_ID=<project-id>
 NEON_API_KEY=$(neon api-keys create --name "github-actions" --project-id "$NEON_PROJECT_ID" -o json | jq -r .key)
 ```
 
-Only organization admins can create project-scoped keys. If you aren't an admin, create a personal API key with `neon api-keys create --name "github-actions" -o json` instead. A personal key has the same access you do.
+Only organization admins can create project-scoped keys. If you aren't an admin, create a personal API key instead with `NEON_API_KEY=$(neon api-keys create --name "github-actions" -o json | jq -r .key)`. A personal key has the same access you do.
 
 ## Store the key and project ID in the repository
 
