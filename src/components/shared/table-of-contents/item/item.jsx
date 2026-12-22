@@ -3,6 +3,7 @@
 import { AnimatePresence, LazyMotion, domAnimation, m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
+import { TABS_REVEAL_HASH_TARGET_EVENT } from 'constants/docs';
 import { cn } from 'utils/cn';
 import sendGtagEvent from 'utils/send-gtag-event';
 
@@ -30,7 +31,10 @@ const Item = ({
     }
 
     const element = document.getElementById(anchor.replace(/^#/, ''));
-    if (element) {
+    // A heading in an inactive <Tabs> panel isn't rendered, so it has no position to
+    // scroll to. Tabs opens that panel and scrolls to the heading instead.
+    const isHidden = !!element && element.getClientRects().length === 0;
+    if (element && !isHidden) {
       // Account for scroll margin and header offset
       const elementTop = element.getBoundingClientRect().top + window.pageYOffset;
       const offset = 130 - 1; // Match ANCHOR_SCROLL_MARGIN
@@ -52,6 +56,10 @@ const Item = ({
     // changing hash without default jumps to anchor
     if (history.pushState) {
       history.pushState({}, '', anchor);
+      // pushState doesn't fire `hashchange`, so tell Tabs to open the heading's panel
+      if (isHidden) {
+        window.dispatchEvent(new Event(TABS_REVEAL_HASH_TARGET_EVENT));
+      }
     } else {
       // old browser support
       window.location.hash = anchor;

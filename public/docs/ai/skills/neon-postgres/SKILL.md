@@ -207,7 +207,11 @@ Use MCP `list_slow_queries` instead of `inspect_database` when the user specific
 
 ### Postgres logs
 
-`neon logs` and MCP `query_logs` do not return Postgres server logs yet: source `pg_endpoint` returns no records, so an empty result does not mean there were no errors. Postgres logs reach the user only through the Datadog, OpenTelemetry, or Grafana Cloud export on the Scale plan ([what's exported](https://neon.com/docs/reference/metrics-logs.md); setup: [OpenTelemetry](https://neon.com/docs/guides/opentelemetry.md), [Datadog](https://neon.com/docs/guides/datadog.md), [Grafana Cloud](https://neon.com/docs/guides/grafana-cloud.md)).
+On projects with Postgres telemetry enabled, Postgres and PgBouncer logs are branch logs. `neon logs query --source pg_endpoint` returns both; with `neon logs loki`, select one with `{entity_type="pg_endpoint"} | log_source="postgres"` or `log_source="pgbouncer"`. An empty `pg_endpoint` result does not mean there were no errors, and with telemetry off it is always empty. Turn telemetry on under the project's Settings > Postgres, or set `settings.postgres_telemetry_enabled` in a project update. Turning it on or off restarts all of the project's computes, so ask first. Flags, MCP tools, and the Loki API are in the parent `neon` skill's [logs reference](https://neon.com/docs/ai/skills/neon/references/logs-loki.md). The Scale plan exports Postgres logs through the [Datadog](https://neon.com/docs/guides/datadog.md), [Grafana Cloud](https://neon.com/docs/guides/grafana-cloud.md), and [OpenTelemetry](https://neon.com/docs/guides/opentelemetry.md) integrations.
+
+To count records by severity, run `neon logs loki 'sum by (severity_text) (count_over_time({entity_type="pg_endpoint"} | log_source="postgres"[1m]))'`; the logs reference covers sizing the interval and reading the result.
+
+By default Postgres logs warnings and errors (without the SQL statement), connections, disconnections, checkpoints, autovacuum runs over 1 second, and temp files of 1 GB or more. Slow queries are logged only after `log_min_duration_statement` is set in the compute's `pg_settings` through the endpoint API. Those lines include literal values, so ask first ([what's logged](https://neon.com/docs/reference/metrics-logs.md#postgres-logs)). Query Postgres and PgBouncer metrics with PromQL through the API, using the branch ID rather than its name: `neon api /projects/<project-id>/branches/<branch-id>/prometheus/api/v1/query_range --api-host https://console.neon.tech/telemetry/v1 -Q query=<promql> -Q start=<rfc3339> -Q end=<rfc3339> -Q step=<seconds>`. The same base's `label/__name__/values` lists the metric names.
 
 ## Computes
 
@@ -327,12 +331,8 @@ Neon gives you two connection strings for the same database: a **pooled** one (h
 
 Running migrations, dumps, or replication over the pooled connection can fail, and never in a way that names pooling: `prepared statement "s0" already exists` from Prisma Migrate, a `SET search_path` that doesn't persist past its own transaction so the next query reports `relation "mytable" does not exist`, or a write intermittently hitting a read-only transaction (`SQLSTATE 25006`) that a pooled backend inherited from an earlier client. Migration tools generally take both strings at once — Prisma's `directUrl` alongside `url` — so point that at the direct one rather than swapping `DATABASE_URL` and losing pooling for the application. See https://neon.com/docs/connect/connection-pooling.md.
 
-### Least-privilege Postgres roles
+### Roles and privileges on Neon
 
-For a role without `neon_superuser`, run `neon roles create --name app_user --access read_write` (or `read_only`); requires neon CLI 8.18+ (older versions ignore `--access` and create a `neon_superuser` role).
-
-For custom grants: `CREATE ROLE app_user NOLOGIN PASSWORD '<random alphanumeric>';`, your `GRANT`s, `neon roles reset-password app_user`, then `ALTER ROLE app_user LOGIN;`.
-
-`neondb_owner` can't revoke grants owned by Neon's `cloud_admin`: `PUBLIC` keeps `CONNECT` on `postgres` and `template1` (the `REVOKE` only warns) and `EXECUTE` on `pg_catalog.lo_*`, and on PG 16+ your role's `ADMIN` option on roles it creates is granted by `cloud_admin`, so you can't revoke it. Use a separate Neon project for hard isolation.
+Use CLI 8.18+ for `neon roles create --name app_user --access read_write` or `read_only`. Older versions silently ignore `--access` and grant `neon_superuser`, as do the Console and API. Before writing custom grants, revoking privileges, deleting another role's Large Objects, managing roles on a branch without a compute, or touching `neon_auth`, read [Roles and privileges](references/roles.md).
 
 See https://neon.com/docs/manage/roles.md and https://neon.com/docs/manage/database-access.md.

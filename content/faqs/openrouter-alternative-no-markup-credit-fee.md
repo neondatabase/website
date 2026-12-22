@@ -2,7 +2,7 @@
 title: "Is there an OpenRouter alternative without a markup or credit fee?"
 subtitle: "Neon AI Gateway charges each provider's published per-token rate with no markup, and credits cost their face value: 1 credit is $1. OpenRouter also passes through provider prices, but adds a 5.5% fee (Standard) or 8% (Business) when you buy credits."
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-21T15:04:57.098Z'
 isDraft: false
 previousLink:
   title: 'Where can I find Neon''s list of subprocessors?'
@@ -58,6 +58,8 @@ const response = await client.chat.completions.create({
 ```
 
 Clients that ask for an OpenRouter-style base URL work with `https://<branch-host>/v1` ([chat completions](/docs/ai-gateway/chat-completions)). `neon env pull` writes both variables for the current branch ([authentication](/docs/ai-gateway/authentication)).
+
+If you use OpenRouter as the model provider for a coding agent, AI Gateway can replace it there too. OpenCode and Kilo Code have a built-in `neon` provider, and Claude Code, the Codex CLI, Pi, and other agents connect with a base URL and a Neon credential ([coding agents with AI Gateway](/docs/ai-gateway/coding-agents)).
 
 ## When OpenRouter fits better
 
