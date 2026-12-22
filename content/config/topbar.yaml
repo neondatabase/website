@@ -1,4 +1,4 @@
-text: 'Lakebase Search is GA: vector and full-text search in Postgres, with top price-performance'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/lakebase-search-retrieval-agents'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

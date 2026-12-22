@@ -11,9 +11,10 @@ summary: >-
   apply would change, and `neon config apply` (or its top-level alias
   `neon deploy`) to apply the policy to the branch. Supports --config to
   point at a neon.ts file, --env to load environment variables before
-  evaluating it, and --allow-protected and --update-existing confirmation flags
-  for non-interactive use.
+  evaluating it, and --allow-protected, --update-existing, or -y to answer
+  the apply confirmation prompts in non-interactive use.
 enableTableOfContents: true
+updatedOn: '2026-12-21T15:48:19.237Z'
 ---
 
 The `config` command manages a branch declaratively with a `neon.ts` policy file: scaffold a starter config, inspect the branch's live state, preview what an apply would change, and apply the policy. For the `neon.ts` file format, see the [neon.ts reference](/docs/reference/neon-ts).
@@ -51,7 +52,7 @@ export default defineConfig({
 
 If a `neon.ts`, `neon.mts`, `neon.js`, or `neon.mjs` file already exists, `config init` is idempotent: it leaves that file untouched instead of overwriting hand-written policy.
 
-`config init` runs entirely locally and does not call the Neon API. It detects your package manager (npm, pnpm, yarn, or bun) from how the command was invoked. Before installing, it makes sure `node_modules/` is listed in your `.gitignore`, appending it if it's missing. Pass `--no-install` to skip installation and just print the command to run.
+By default, `config init` runs locally and does not call the Neon API. With `--from-branch`, it reads the branch's live state through the Neon API, so it needs your Neon credentials and a project. It picks your package manager (npm, pnpm, yarn, or bun) from the project's lockfile, or from how the command was invoked if there's no lockfile. Before installing, it makes sure `node_modules/` is listed in your `.gitignore`, appending it if it's missing. Pass `--no-install` to skip installation and just print the command to run.
 
 <CliUsage command="config init" />
 
@@ -61,7 +62,9 @@ If a `neon.ts`, `neon.mts`, `neon.js`, or `neon.mjs` file already exists, `confi
 neon config init
 ```
 
-Pass `--services` to declare services in the file it scaffolds, for example `neon config init --services auth,functions`. This applies only when creating a new `neon.ts`; to add services to a file that already exists, use [`config add`](#add).
+Pass `--services` to declare services in the file it scaffolds, for example `neon config init --services auth,functions,realtime`. When it creates a new `neon.ts` without `--services` or `--from-branch`, it asks you which services to declare if it's running in a terminal outside CI. Otherwise, it writes the starter policy. This applies only when creating a new `neon.ts`; to add services to a file that already exists, use [`config add`](#add).
+
+In a linked project, declaring the Data API makes `config init` check the branch's Data API and pick `dataApi: true` or the external form, [as `init` does](/docs/cli/init). If the check fails, it declares `dataApi: true` with `auth: true` and prints a warning.
 
 For non-interactive setup, run it with package installation disabled, then install the printed dependencies yourself (or add them to your lockfile in a separate step):
 
@@ -86,13 +89,13 @@ Declares a service, function, or bucket in your `neon.ts`, creating the file if 
 
 `config add` runs entirely locally: it edits files, and never authenticates or resolves a project. Provisioning stays a separate [`neon config apply`](#apply) step.
 
-It finds your config by walking up from the current directory, stopping at a `.git` directory or your home directory. When it finds none, it creates `neon.ts` in the current directory and installs the `@neon/config` and `@neon/env` packages; pass `--no-install` to print the install command instead. Editing an existing file never installs packages. Pass `--config <path>` to target a specific file; a path that doesn't exist is an error.
+It looks for your config in the project directory: the directory holding the nearest `.neon` file (found by searching up from the current directory), or the current directory when there's no `.neon`. A `neon.ts` in a parent directory no longer applies. When it finds none, it creates `neon.ts` there and installs the `@neon/config` and `@neon/env` packages; pass `--no-install` to print the install command instead. Editing an existing file never installs packages. Pass `--config <path>` to target a specific file; a path that doesn't exist is an error.
 
-It edits the file in place, keeping your comments and formatting. It refuses edits it can't make safely, such as a service declared under the deprecated `preview` block, and prints the lines to add by hand instead. Re-adding an already-enabled service exits `0` with "nothing to change"; a duplicate function slug or bucket name exits `1`; a bare `neon config add` exits `1` and lists what you can add.
+It edits the file in place, keeping your comments and formatting. It refuses edits it can't make safely, such as a graduated service still declared under the `preview` block, where it's a deprecated alias, and prints the lines to add by hand instead. Re-adding an already-enabled service exits `0` with "nothing to change"; a duplicate function slug or bucket name exits `1`; a bare `neon config add` exits `1` and lists what you can add.
 
 ### neon config add auth (#add-auth)
 
-Enables Neon Auth by setting `auth: true`.
+Enables Managed Better Auth by setting `auth: true`.
 
 <CliUsage command="config add auth" />
 
@@ -104,7 +107,7 @@ neon config add auth
 
 ### neon config add data-api (#add-data-api)
 
-Enables the Data API by setting `dataApi: true`, and enables Neon Auth, which the default provider requires (it flips `auth: false` to `true`). An existing external auth provider is left unchanged.
+Enables the Data API by setting `dataApi: true`, and enables Managed Better Auth, which the default provider requires (it flips `auth: false` to `true`). An existing external auth provider is left unchanged.
 
 <CliUsage command="config add data-api" />
 
@@ -112,6 +115,18 @@ Enables the Data API by setting `dataApi: true`, and enables Neon Auth, which th
 
 ```bash
 neon config add data-api
+```
+
+### neon config add search (#add-search)
+
+Enables [Lakebase Search](/docs/ai/lakebase-search) by setting `search: true`. `neon config apply` then installs the `lakebase_vector` and `lakebase_text` extensions on Postgres 16 or later.
+
+<CliUsage command="config add search" />
+
+<CliOptions command="config add search" />
+
+```bash
+neon config add search
 ```
 
 ### neon config add ai-gateway (#add-ai-gateway)
@@ -126,9 +141,28 @@ Enables the AI Gateway by setting `aiGateway: true`.
 neon config add ai-gateway
 ```
 
+### neon config add realtime (#add-realtime)
+
+Enables [Neon Realtime](/docs/realtime/overview) by setting `preview.realtime: true`. Pass `--allowed-origin` (repeatable) to set the browser origins allowed to connect instead, which writes `preview.realtime: { allowedOrigins: [...] }`. Each origin must be `*` or an `http` or `https` origin with no path, query, or fragment, and the command checks them before editing the file. See [`neon realtime enable`](/docs/cli/realtime#enable) for the full rules.
+
+<CliUsage command="config add realtime" />
+
+<CliOptions command="config add realtime" />
+
+With an existing `neon.ts`, setting an allowed origin updates it in place:
+
+```bash
+neon config add realtime --allowed-origin https://app.example.com
+```
+
+```text
+Updated neon.ts: set preview.realtime to { allowedOrigins: ["https://app.example.com"] }.
+Next: `neon config plan` to preview, `neon config apply` to provision.
+```
+
 ### neon config add function (#add-function)
 
-Declares a [Neon Function](/docs/cli/functions) and creates its handler file. The handler defaults to `functions/<slug>.ts` (`.js` for a JavaScript config). A slug is 1 to 20 lowercase letters and digits, with no hyphens. Pass `--name` to set a display name (it defaults to the slug), or `--source` to register an existing handler relative to `neon.ts` without overwriting it.
+Declares a [Neon Function](/docs/cli/functions) and creates its handler file. The handler defaults to `functions/<slug>.ts` (`.js` for a JavaScript config). A slug is 1 to 20 lowercase letters and digits, with no hyphens. Pass `--name` to set a display name (it defaults to the slug), or `--source` to register an existing handler relative to `neon.ts` without overwriting it. To start from a [Function Registry template](/functions/templates) instead of the starter handler, use [`neon functions new`](/docs/cli/functions#new).
 
 <CliUsage command="config add function" />
 
@@ -141,10 +175,11 @@ neon config add function sendemail
 ```
 
 ```text
-INFO: Created functions/sendemail.ts.
-INFO: Created neon.ts: added functions.sendemail.
-INFO: Install the Neon config packages to use neon.ts: npm install @neon/config @neon/env
-INFO: Next: `neon dev` to run it locally, `neon config apply` to deploy.
+Created functions/sendemail.ts.
+Created neon.ts: added functions.sendemail.
+Created package.json.
+Installing @neon/config, @neon/env with npm…
+Next: `neon dev` to run it locally, `neon config apply` to deploy.
 ```
 
 ### neon config add bucket (#add-bucket)
@@ -170,6 +205,8 @@ Shows the branch's live Neon state.
 ```bash
 neon config status
 ```
+
+When Realtime is enabled on the branch, the status table includes `Realtime` and `Realtime Origins` rows. `Realtime Origins` lists the allowed origins, or `any` when every origin is allowed.
 
 The top-level `neon status` command is an alias for `config status` and accepts the same options.
 
@@ -238,8 +275,10 @@ Applies a `neon.ts` policy to the branch.
 
 <CliOptions command="config apply" />
 
-For non-interactive use (scripts, CI, agents), pass `--update-existing` and `--allow-protected` to auto-confirm the corresponding prompts.
+In a terminal, `apply` asks before it overrides branch settings that differ from `neon.ts` or applies to a branch marked protected on Neon. Declining applies nothing.
+
+Without a terminal, there's no prompt. This covers CI, runs with no TTY, and `-o json` or `-o yaml` output. In those cases, `apply` stops before changing anything and names the flag to re-run with. For scripts, CI, and agents, pass `--update-existing` to allow the overrides, `--allow-protected` to allow a protected branch, or `-y` for both:
 
 ```bash
-neon config apply --branch feature/auth --update-existing --allow-protected
+neon config apply --branch feature/auth -y
 ```

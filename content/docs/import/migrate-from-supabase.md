@@ -14,7 +14,7 @@ summary: >-
 redirectFrom:
   - /docs/import/import-from-supabase
 enableTableOfContents: true
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-11-06T11:14:41.532Z'
 ---
 
 This guide describes how to migrate a database from Supabase to Lakebase Postgres.
@@ -123,7 +123,7 @@ For more information, see [Create a database](/docs/manage/databases#create-a-da
 
 ### Retrieve Neon connection details
 
-1. In the Neon Console, go to your project dashboard.
+1. Open your project in the Neon Console.
 2. Select **Connect** to open the **Connect to your branch** modal.
 3. Copy the connection string. It will look similar to this:
 
@@ -211,5 +211,6 @@ For more information on the Postgres utilities used in this guide, refer to the 
 - [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
 - [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html)
 - [Migrating data to Neon](/docs/import/migrate-from-postgres)
+- [Neon vs Supabase comparison](/guides/neon-vs-supabase)
 
 <NeedHelp/>

@@ -1,23 +1,17 @@
-import { after } from 'next/server';
-
-import { buildAgent404Response } from 'utils/ai-agent-detection';
 import { getBlogPostRawBySlug } from 'utils/api-blog';
-import { trackLLMPageview } from 'utils/llm-analytics';
+import { markdownNotFoundResponse, markdownResponse } from 'utils/markdown-response';
 
-// Serves a blog post's raw markdown for the public `/blog/[slug].md` URL. The
-// middleware (src/proxy.js) rewrites `/blog/[slug].md` here because it runs on
-// the Edge runtime and can't read the blog snapshot from disk; this handler
-// runs on Node and reads the same in-repo snapshot the HTML page renders from,
-// so the markdown can never drift from the published post.
+// Serves a blog post's raw markdown from the same in-repo snapshot the HTML
+// page renders from, so the markdown can never drift from the published post.
+// The proxy (src/proxy.js) fetches this route for `/blog/[slug].md` and for AI
+// agents on `/blog/[slug]`, then returns the body and counts the read itself,
+// before any cache. This route doesn't count reads, so the CDN may cache it.
 export const dynamic = 'force-dynamic';
 
-// The public `.md` URL, not the internal rewrite target, is what the read
-// beacon should record.
-const canonicalUrlFor = (req, slug) => new URL(`/blog/${slug}.md`, req.url).href;
+const BLOG_LLMS_TXT = '/blog/llms.txt';
 
 export async function GET(req, { params }) {
   const { slug } = await params;
-  const beaconReq = { url: canonicalUrlFor(req, slug), headers: req.headers };
 
   let raw;
   try {
@@ -31,39 +25,17 @@ export async function GET(req, { params }) {
   }
 
   if (raw == null) {
-    // after(): the response returns immediately; the runtime keeps the function
-    // alive until the beacon flushes, so counts aren't lost to teardown.
-    after(trackLLMPageview(beaconReq, { is404: true }));
-    return new Response(
-      buildAgent404Response(`/blog/${slug}.md`, {
-        context: 'Neon Blog',
-        extraLinks: [
-          { label: 'Blog index', href: '/blog/llms.txt', description: 'All Neon blog posts' },
-        ],
-      }),
-      {
-        status: 404,
-        headers: {
-          'Content-Type': 'text/markdown; charset=utf-8',
-          'Cache-Control': 'public, max-age=60, s-maxage=300',
-          'X-Content-Source': 'agent-404',
-          'X-LLMs-Txt': '/blog/llms.txt',
-        },
-      }
-    );
+    return markdownNotFoundResponse(`/blog/${slug}.md`, {
+      source: 'agent-404',
+      context: 'Neon Blog',
+      extraLinks: [
+        { label: 'Blog index', href: BLOG_LLMS_TXT, description: 'All Neon blog posts' },
+      ],
+      llmsTxt: BLOG_LLMS_TXT,
+    });
   }
 
-  after(trackLLMPageview(beaconReq));
-  return new Response(raw, {
-    status: 200,
-    headers: {
-      'Content-Type': 'text/markdown; charset=utf-8',
-      // Short TTL so a cached hit still re-enters the beacon path (see src/proxy.js
-      // for the reasoning behind the short s-maxage on markdown responses).
-      'Cache-Control': 'public, max-age=60, s-maxage=300',
-      'X-Content-Source': 'markdown',
-      'X-Robots-Tag': 'noindex',
-      'X-LLMs-Txt': '/blog/llms.txt',
-    },
-  });
+  const response = markdownResponse(raw);
+  response.headers.set('X-LLMs-Txt', BLOG_LLMS_TXT);
+  return response;
 }

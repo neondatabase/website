@@ -4,6 +4,7 @@ subtitle: 'Learn how to build an image API that resizes, crops, optimizes, analy
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-08-24T00:00:00.000Z'
+updatedOn: '2026-11-06T20:35:55.000Z'
 ---
 
 If you're building an application that handles images (profile avatars, product photos, or user uploads), you run into the same set of problems every time. Users upload 12-megapixel photos straight from their phones, and if you serve those files back as-is, pages get slow and bandwidth costs climb. Every image needs resizing for different layouts, cropping to fit, and re-encoding into modern formats like WebP. On top of that, every image needs alt text for accessibility and SEO.
@@ -38,7 +39,7 @@ flowchart LR
 Before starting, ensure you have:
 
 1. **Node.js**: Version 20 or later (v24 recommended). Download from [nodejs.org](https://nodejs.org/).
-2. **Neon account on a paid plan**: Sign up at [console.neon.tech](https://console.neon.tech/signup). The captioning endpoint uses the AI Gateway, which requires a paid plan (Launch or Scale) with [prepaid credits](/docs/ai-gateway/prepaid-credits).
+2. **Neon account with AI Gateway credits**: Sign up at [console.neon.tech](https://console.neon.tech/signup). The captioning endpoint uses the AI Gateway, which needs [prepaid credits](/docs/ai-gateway/prepaid-credits). You can buy them on any plan, including Free.
 3. **The Neon CLI**: Installed globally (`npm i -g neon@latest`) and authenticated (`neon login`). See the [Neon CLI Quickstart](/docs/cli/quickstart) for details.
 
 <Steps>
@@ -80,19 +81,21 @@ $ neon link
 ✔ Which project would you like to link? › ＋ Create new project…
 ✔ Name for the new project: … image-api
 ✔ Which region should the new project run in? › AWS US East 2 (Ohio) (aws-us-east-2)
-Created project quiet-fog-09491284 ("image-api") in aws-us-east-2.
-Linked ~/image-api/.neon:
-  orgId:     org-example-12345678
-  projectId: quiet-fog-09491284
-  branch:    main
+Created project image-api in aws-us-east-2
+Linked .neon
+  Project         image-api (quiet-fog-09491284)
+  Branch          main
+  Org             org-example-12345678
 
+Pulled 5 Neon variables into .env.local
+  Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
 ✔ Manage this project's Neon setup as code? Adds a neon.ts you can edit and apply with `neon config apply`. … yes
 ✔ Which Neon services should neon.ts declare? (space to toggle, enter to confirm) › Functions, AI Gateway
-
-INFO: Pulled 5 Neon variables into ~/image-api/.env.local: NEON_BRANCH, DATABASE_URL, DATABASE_URL_UNPOOLED, NEON_AI_GATEWAY_TOKEN, NEON_AI_GATEWAY_BASE_URL
-INFO: Created neon.ts declaring functions, ai-gateway.
-INFO: Created hello.ts - the source of the hello function.
-INFO: Installing @neon/config, @neon/env with npm…
+Created neon.ts declaring functions, ai-gateway.
+Created hello.ts - the source of the hello function.
+Installing @neon/config, @neon/env with npm…
 ```
 
 The `neon link` command also creates a placeholder function: `hello.ts`, at your project root. You'll build the image API in your own `index.ts` file, so delete the placeholder:
@@ -340,7 +343,7 @@ Bad input throws `BadRequest`, mapped to a `400`; anything else becomes a `500`.
 <Admonition type="note" title="Model access">
 For better captions, you can use foundation vision models such as `claude-opus-5` or `gpt-5-6-sol` instead of `llama-4-maverick`.
 
-Foundation models are [rolling out gradually](/docs/ai-gateway/overview#model-access). If `claude-opus-5` or `gpt-5-6-sol` isn't available in your project yet, open-weight vision models such as `llama-4-maverick` and `gemma-3-12b` are available right away with prepaid credits. To switch, change the model ID in the `/caption` route. No other changes are required.
+Foundation models are [rolling out gradually](/docs/ai-gateway/models#model-access). If `claude-opus-5` or `gpt-5-6-sol` isn't available in your project yet, open-weight vision models such as `llama-4-maverick` and `gemma-3-12b` are available right away with prepaid credits. To switch, change the model ID in the `/caption` route. No other changes are required.
 </Admonition>
 
 ## Configure neon.ts

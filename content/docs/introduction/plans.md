@@ -1,15 +1,11 @@
 ---
 title: Neon plans
 summary: >-
-  Storage on Neon is unlimited on paid plans (Launch and Scale): there is no
-  hard per-branch size limit and your storage grows with your usage. The Free
-  plan includes 1 GB of Postgres storage per project, up to 20 GB across all projects.
-  Free, Launch, and Scale also differ in compute rates, branch counts, storage
-  pricing, and autoscaling limits. Compare per-unit pricing, feature
-  availability, and billing examples to choose a plan or estimate monthly costs.
-  Scale adds compliance certifications, uptime SLAs, private networking, and
-  configurable scale-to-zero. Launch and Free plans share pay-only-for-what-you-use
-  pricing with no monthly minimum.
+  Compare Neon's Free, Launch, and Scale plans: compute rates ($0.106/CU-hour on
+  Launch, $0.222/CU-hour on Scale), storage ($0.35/GB-month, unlimited on paid
+  plans), branch and project limits, autoscaling, and Free plan allowances,
+  which apply per project (including 5 GB of egress per project per month). Paid
+  plans have no monthly minimum. Includes billing examples for estimating costs.
 enableTableOfContents: true
 isDraft: false
 redirectFrom:
@@ -25,13 +21,19 @@ redirectFrom:
   - /docs/reference/billing-sample
   - /docs/introduction/legacy-plans
   - /docs/introduction/extra-usage
-updatedOn: '2026-10-01T22:38:59.908Z'
+  - /docs/introduction/free-plan
+  - /docs/introduction/limits
+  - /docs/introduction/pricing-estimation-guide
+  - /docs/introduction/billing-sample
+  - /docs/introduction/pricing
+  - /docs/introduction/technical-preview-free-tier
+  - /docs/introduction/usage-limits
+  - /docs/reference/limits
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
 Start for free, then **pay only for what you use** as your needs grow.
-
----
 
 ## Plan overview
 
@@ -41,33 +43,38 @@ Compare Neon's **Free**, **Launch**, and **Scale** plans.
 For AI agent platforms that provision thousands of databases, Neon offers an **Agent Plan** with unlimited projects, Launch-rate compute, and credits for **your** free tier. Agent limits differ from Scale. [Learn more](/docs/introduction/agent-plan)
 </Admonition>
 
-| Plan feature                                          | **Free**                                               | **Launch**                                 | **Scale**                                                                                         |
-| ----------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| [Price](#price)                                       | $0/month                                               | Pay for what you use                       | Pay for what you use                                                                              |
-| [Who it's for](#who-its-for)                          | Prototypes, side projects, and small teams             | Startups and growing teams                 | Production-grade workloads and larger companies                                                   |
-| [Organization members](#organization-members)         | Unlimited                                              | Unlimited                                  | Unlimited                                                                                         |
-| [Projects](#projects)                                 | 100                                                    | 100                                        | 1,000 (can be increased on request)                                                               |
-| [Branches](#branches)                                 | 10/project                                             | 10/project                                 | 25/project                                                                                        |
-| [Extra branches](#extra-branches)                     | —                                                      | $1.50/branch-month (prorated hourly)       | $1.50/branch-month (prorated hourly)                                                              |
-| [Compute](#compute)                                   | 100 CU-hours/project                                   | $0.106/CU-hour                             | $0.222/CU-hour                                                                                    |
-| [Autoscaling](#autoscaling)                           | Up to 2 CU (8 GB RAM)                                  | Up to 16 CU (64 GB RAM)                    | Up to 16 CU autoscaling, or fixed sizes up to 56 CU (224 GB RAM)                                  |
-| [Scale to zero](#scale-to-zero)                       | After 5 min                                            | After 5 min, can be disabled               | Configurable (1 minute to always on)                                                              |
-| [Storage](#storage)                                   | 1 GB/project, 20 GB account total                      | $0.35/GB-month                             | $0.35/GB-month                                                                                    |
-| [Public network transfer](#public-network-transfer)   | 5 GB per project included                              | 500 GB per project included, then $0.10/GB | 500 GB per project included, then $0.10/GB                                                        |
-| [Monitoring](#monitoring)                             | 1 day                                                  | 3 days                                     | 14 days                                                                                           |
-| [Metrics/logs export](#metricslogs-export)            | —                                                      | —                                          | ✅                                                                                                |
-| [Spending notifications](#spending-notifications)     | —                                                      | ✅                                         | ✅                                                                                                |
-| [Instant restore](#instant-restore)                   | —                                                      | $0.20/GB-month                             | $0.20/GB-month                                                                                    |
-| [History window](#history-window)                     | 6 hours, up to 1 GB-month                              | Up to 7 days                               | Up to 30 days                                                                                     |
-| [Snapshots](#snapshots)                               | 1 manual snapshot                                      | 100 manual snapshots                       | 100 manual snapshots                                                                              |
-| [Auth](#auth)                                         | Up to 60k MAU                                          | Up to 1M MAU                               | Up to 1M MAU                                                                                      |
-| [Object Storage](#object-storage)                     | 5 GB included                                          | $0.023/GB-month                            | $0.023/GB-month                                                                                   |
-| [Functions](#functions)                               | 10 active / 400 waiting Capacity-Hours, 1M invocations | $0.10/$0.025/Capacity-Hour, $0.60/M        | $0.12/$0.03/Capacity-Hour, $0.60/M                                                                |
-| [AI Gateway](#ai-gateway)                             | —                                                      | Prepaid credits                            | Prepaid credits                                                                                   |
-| [Private network transfer](#private-network-transfer) | —                                                      | —                                          | $0.01/GB                                                                                          |
-| [Compliance and security](#compliance-and-security)   | —                                                      | Protected branches                         | SOC 2, ISO, GDPR, [HIPAA](/docs/security/hipaa), Protected branches, IP Allow, Private Networking |
-| [Uptime SLA](#uptime-sla)                             | —                                                      | —                                          | ✅                                                                                                |
-| [Support](#support)                                   | Community                                              | Billing support                            | Standard (additional options for higher-volume customers)                                         |
+| Plan feature                                          | **Free**                                                           | **Launch**                                 | **Scale**                                                                                         |
+| ----------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| [Price](#price)                                       | $0/month                                                           | Pay for what you use                       | Pay for what you use                                                                              |
+| [Who it's for](#who-its-for)                          | Prototypes, side projects, and small teams                         | Startups and growing teams                 | Production-grade workloads and larger companies                                                   |
+| [Organization members](#organization-members)         | Unlimited                                                          | Unlimited                                  | Unlimited                                                                                         |
+| [Projects](#projects)                                 | 100                                                                | 100                                        | 1,000 (can be increased on request)                                                               |
+| [Branches](#branches)                                 | 10/project                                                         | 10/project                                 | 25/project                                                                                        |
+| [Extra branches](#extra-branches)                     | Not available                                                      | $1.50/branch-month (prorated hourly)       | $1.50/branch-month (prorated hourly)                                                              |
+| [Compute](#compute)                                   | 100 CU-hours/project                                               | $0.106/CU-hour                             | $0.222/CU-hour                                                                                    |
+| [Autoscaling](#autoscaling)                           | Up to 2 CU (8 GB RAM)                                              | Up to 16 CU (64 GB RAM)                    | Up to 16 CU autoscaling, or fixed sizes up to 56 CU (224 GB RAM)                                  |
+| [Scale to zero](#scale-to-zero)                       | After 5 min                                                        | After 5 min, can be disabled               | Configurable (1 minute to 1 week, or always on)                                                   |
+| [Read replicas](#read-replicas)                       | 3/project                                                          | 6/branch                                   | 6/branch                                                                                          |
+| [Storage](#storage)                                   | 1 GB/project, 20 GB account total                                  | $0.35/GB-month                             | $0.35/GB-month                                                                                    |
+| [Public network transfer](#public-network-transfer)   | 5 GB per project included                                          | 500 GB per project included, then $0.09/GB | 500 GB per project included, then $0.09/GB                                                        |
+| [Monitoring](#monitoring)                             | 1 day                                                              | 3 days                                     | 14 days                                                                                           |
+| [Metrics/logs export](#metricslogs-export)            | Not available                                                      | Not available                              | ✅                                                                                                |
+| [Spending notifications](#spending-notifications)     | Not available                                                      | ✅                                         | ✅                                                                                                |
+| [Instant restore](#instant-restore)                   | No charge, up to 6 hours                                           | $0.20/GB-month                             | $0.20/GB-month                                                                                    |
+| [History window](#history-window)                     | 6 hours, up to 1 GB of changes                                     | Up to 7 days                               | Up to 30 days                                                                                     |
+| [Snapshots](#snapshots)                               | 1 manual snapshot                                                  | 100 manual snapshots, $0.09/GB-month       | 100 manual snapshots, $0.09/GB-month                                                              |
+| [Auth](#auth)                                         | Up to 60k MAU/project                                              | Up to 1M MAU/project                       | Up to 1M MAU/project                                                                              |
+| [Object Storage](#object-storage)                     | 5 GB/project                                                       | $0.023/GB-month                            | $0.023/GB-month                                                                                   |
+| [Functions](#functions)                               | 10 active / 400 waiting Capacity-Hours, 1M invocations per project | $0.10/$0.025/Capacity-Hour, $0.60/M        | $0.12/$0.03/Capacity-Hour, $0.60/M                                                                |
+| [AI Gateway](#ai-gateway)                             | Prepaid credits                                                    | Prepaid credits                            | Prepaid credits                                                                                   |
+| [Data API](#data-api)                                 | No separate charge                                                 | No separate charge                         | No separate charge                                                                                |
+| [Realtime](#realtime)                                 | Free during beta                                                   | Free during beta                           | Free during beta                                                                                  |
+| [Private network transfer](#private-network-transfer) | Not available                                                      | Not available                              | $0.01/GB                                                                                          |
+| [Compliance and security](#compliance-and-security)   | Not available                                                      | Protected branches                         | SOC 2, ISO, GDPR, [HIPAA](/docs/security/hipaa), Protected branches, IP Allow, Private Networking |
+| [Uptime SLA](#uptime-sla)                             | Not available                                                      | Not available                              | ✅                                                                                                |
+| [Support](#support)                                   | Community                                                          | Billing support                            | Standard (additional options for higher-volume customers)                                         |
+
+To upgrade or downgrade, go to **Billing** > **Change plan** in the [Neon Console](https://console.neon.tech/app/billing#change_plan). See [Change your plan](/docs/introduction/manage-billing#change-your-plan) for what happens to your resources when you switch.
 
 ## Plan features
 
@@ -109,7 +116,7 @@ Included per plan:
 
 - **Free**: 100 projects
 - **Launch**: 100 projects
-- **Scale**: 1,000 projects (soft limit; request more if needed via [support](/docs/introduction/support))
+- **Scale**: 1,000 projects (soft limit; you can [request more](/docs/introduction/support#request-a-limit-increase) from the console)
 
 ### Branches
 
@@ -118,7 +125,7 @@ Postgres objects (databases, schemas, tables, records, indexes, roles) are creat
 
 You can create [child branches](/docs/reference/glossary#child-branch) for testing, previews, or development.
 
-Included per plan:
+Included per plan, counting the root branch:
 
 - **Free**: 10 branches/project
 - **Launch**: 10 branches/project
@@ -126,17 +133,17 @@ Included per plan:
 
 See [Extra branches](#extra-branches) for overage costs and [Storage](#storage) for how branch storage is billed.
 
-> Projects can have multiple root branches, with limits based on your plan. See [Branch types: Root branch](/docs/manage/branches#root-branch) for details.
+> Projects can have multiple [root branches](/docs/manage/branches#root-branch), with per-project limits based on your plan: **3 on Free**, **5 on Launch**, and **25 on Scale**. Restoring from a [snapshot](/docs/guides/backup-restore#restore-from-a-snapshot) creates a root branch and counts toward this limit.
 
 ### Extra branches
 
-On paid plans, you can create extra child branches. Extra branches beyond your plan's branch allowance (outlined [above](#-branches)) are billed in **branch-months**, metered hourly.
+On paid plans, you can create extra child branches. Extra branches beyond your plan's branch allowance (outlined [above](#branches)) are billed in **branch-months**, metered hourly.
 
 1 extra branch × 1 month = 1 branch-month
 
 Cost: **$1.50/branch-month** (~$0.002/hour).
 
-Example: The Launch plan includes 10 branches/project. You create 2 extra branches for 5 hours each → 10 extra branch-hours × $0.002/hour = ~$0.20 total.
+Example: The Launch plan includes 10 branches/project. You create 2 extra branches for 5 hours each → 10 extra branch-hours × $0.002/hour = ~$0.02 total.
 
 > Extra branches are not available on the Free plan. Delete branches or upgrade if you need more.
 
@@ -211,7 +218,13 @@ Suspends computes after inactivity.
 
 - **Free**: 5 min inactivity; cannot disable
 - **Launch**: 5 min inactivity; can disable
-- **Scale**: Fully configurable; 1 minute to always on
+- **Scale**: Fully configurable; 1 minute to 1 week, or always on
+
+### Read replicas
+
+[Read replicas](/docs/introduction/read-replicas) are read-only computes that serve reads from the same storage as your branch's primary compute. Each read replica is billed as compute.
+
+All plans are limited to 6 read replicas per branch. The Free plan is also limited to 3 read replica computes per project, and the [Agent plan](/docs/introduction/agent-plan) allows up to 3 read replicas per project.
 
 ### Storage
 
@@ -243,17 +256,19 @@ Even though child branch storage is capped at your logical data size, it's still
 
 ### Public network transfer
 
-Public network transfer (egress) is the total volume of data sent from your databases over the public internet during the monthly billing period.
+Public network transfer (egress) is the volume of data a project sends over the public internet during the monthly billing period. It's measured and allowed per project, not per account. It includes data sent from your databases, from [Object Storage](/docs/storage/overview), and from [Neon Functions](/docs/compute/functions/overview), and the allowance is shared across all three in each project.
 
 > Public network transfer includes data sent via [logical replication](/docs/reference/glossary#logical-replication) to any destination, including other Neon databases.
 
 Allowances per plan:
 
 - **Free**: 5 GB per project per month
-- **Launch**: 500 GB per project per month, then $0.10/GB
-- **Scale**: 500 GB per project per month, then $0.10/GB
+- **Launch**: 500 GB per project per month, then $0.09/GB
+- **Scale**: 500 GB per project per month, then $0.09/GB
 
-> On all plans, the network transfer allowance is per project and shared across all products in that project, including Postgres, [Object Storage](#object-storage), and [Functions](#functions).
+When a Free plan project exceeds its 5 GB monthly public network transfer quota, its compute is suspended and HTTP requests return `HTTP 402` until the next billing period or until you upgrade.
+
+> On all plans, the network transfer allowance is per project and shared across all products in that project, including Postgres, [Object Storage](#object-storage), and [Functions](#functions). There's no account-wide egress total: unlike Free plan Postgres storage, which is also capped at 20 GB across all projects, egress has no cap across projects. For example, 10 Free projects can each use 5 GB in the same month.
 
 ### Monitoring
 
@@ -274,19 +289,19 @@ Available only on the **Scale** plan.
 
 ### Spending notifications
 
-Get email alerts when your organization's monthly Neon charges reach 80% and 100% of a threshold you set, so you can act before the bill grows. Available on the **Launch** and **Scale** plans.
+Set a monthly spending limit for your organization. Neon emails organization admins at 80% and 100% of the limit and can suspend services when you reach it. Available on the **Launch** and **Scale** plans.
 
-See [Spending notifications](/docs/introduction/spending-notifications) for how to set a threshold.
+See [Spending limits](/docs/introduction/spending-limits) to set one up.
 
 ### Instant restore
 
-Neon stores a change history to support point-in-time restore (instant restore). You can only point-in-time restore from **root branches**, so PITR storage is charged only for root branches. Child branches do not add to this charge.
+Neon stores a change history to support point-in-time restore (instant restore). PITR storage is charged only for **root branches**. Child branches do not add to this charge, even though you can also restore them.
 
-- **Free**: No charge, 6-hour limit, capped at 1 GB of change history
+- **Free**: No charge, up to 6 hours, limited to 1 GB of change history per project
 - **Launch**: Up to 7 days, billed at $0.20/GB-month
 - **Scale**: Up to 30 days, billed at $0.20/GB-month
 
-You can change your [history window](#history-window) to control how much change history you retain for **instant restore**. See [Instant restore](/docs/introduction/branch-restore) for how to use the feature.
+You can change your [history window](#history-window) to control how much change history you retain for **instant restore**. See [Instant restore](/docs/postgres/backup-restore/branch-restore) for how to use the feature.
 
 > The change history is a log of write operations in the form of Postgres [Write-Ahead Logs](/docs/reference/glossary#write-ahead-logging-wal).
 
@@ -296,13 +311,13 @@ How far back **instant restore** can reach (and how much change history is retai
 
 The maximum history window per plan:
 
-- **Free**: No charge, 6-hour limit, capped at 1 GB-month of changes
+- **Free**: Up to 6 hours, limited to 1 GB of change history per project
 - **Launch**: Up to 7 days
 - **Scale**: Up to 30 days
 
 > The history window defaults are 6 hours for Free plan projects and 1 day for paid plan projects.
 
-Shortening the history window can reduce [instant restore](#instant-restore) storage costs but limits how far back you can restore. See [History window](/docs/introduction/history-window) for configuration details and more information.
+Shortening the history window can reduce [instant restore](#instant-restore) storage costs but limits how far back you can restore. See [History window](/docs/postgres/backup-restore/history-window) for configuration details and more information.
 
 ### Snapshots
 
@@ -326,11 +341,11 @@ Automated backup schedules are available on paid plans. On the Agent plan, they 
 
 Managed Better Auth is a managed authentication service built on [Better Auth](https://www.better-auth.com/), fully integrated into the Neon platform.
 
-Monthly Active User (MAU) limits per plan:
+Monthly Active User (MAU) limits per project:
 
-- **Free**: Up to 60,000 MAU
-- **Launch**: Up to 1M MAU ([request an increase in console](https://console.neon.tech/app/settings?modal=feedback&modalparams=%22Neon%20auth%20limit%20increase%22) if you need more)
-- **Scale**: Up to 1M MAU ([request an increase in console](https://console.neon.tech/app/settings?modal=feedback&modalparams=%22Neon%20auth%20limit%20increase%22) if you need more)
+- **Free**: Up to 60,000 MAU per project
+- **Launch**: Up to 1M MAU per project
+- **Scale**: Up to 1M MAU per project ([request a limit increase](/docs/introduction/support#request-a-limit-increase-scale-plan) if you need more)
 
 > An MAU (Monthly Active User) is a unique user who authenticates at least once during a monthly billing period.
 
@@ -370,21 +385,30 @@ Compute is measured in **Capacity-Hours**. Functions run at a fixed size, so one
 | Waiting compute | $0.025/Capacity-Hour | $0.03/Capacity-Hour |
 | Invocations     | $0.60/M              | $0.60/M             |
 
-On the **Free** plan, you get 10 active Capacity-Hours, 400 waiting Capacity-Hours, and 1 million invocations per month.
+On the **Free** plan, you get 10 active Capacity-Hours, 400 waiting Capacity-Hours, and 1 million invocations per project per month. Each project gets its own allowance, and it isn't shared with your other projects. The [concurrency limit](/docs/compute/functions/reference/runtime-limits#concurrency) is separate: it caps in-flight invocations across your account to prevent abuse and isn't a usage allowance.
 
-These Free allowances are enforced at two levels: an account-wide total across all your projects, and an independent per-project limit.
-
-Egress (data a function sends out) counts toward your [public network transfer](#public-network-transfer) allowance, which is shared across all products.
+Egress (data a function sends out) counts toward the project's [public network transfer](#public-network-transfer) allowance, which is also per project and shared across all products in that project.
 
 See [Neon Functions](/docs/compute/functions/overview) for what's included and current limitations.
 
 ### AI Gateway
 
-Neon AI Gateway provides access to open-weight and foundation models from multiple providers through a single Neon credential. It's available on paid plans (Launch and Scale). Any paid customer with prepaid credits can use every model in the catalog; see [Model access](/docs/ai-gateway/overview#model-access) for details.
+Neon AI Gateway provides access to open-weight and foundation models from multiple providers through a single Neon credential. It's available on all plans, including Free. On the Free plan, you add a payment card and buy prepaid credits without upgrading. Any account with prepaid credits can use every model in the catalog; see [Model access](/docs/ai-gateway/models#model-access) for details.
 
 Prices match each provider's published list prices, with no additional markup, and draw down a prepaid credit balance you buy from the **Billing** page in the Neon Console.
 
 See [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits) for pricing details, buying credits, and usage limits.
+
+### Data API
+
+The [Neon Data API](/docs/data-api/overview) lets you query your database over HTTP. It's available on all plans with no separate charge. The queries it runs use your database compute, so they count toward your [compute](#compute) usage like any other query. Responses count toward your [public network transfer](#public-network-transfer) allowance.
+
+### Realtime
+
+[Neon Realtime](/docs/realtime/overview) is free to use during the beta. Neon doesn't charge for the live query engine or the Live SQL API service. Your workload can still generate usage that's billed by your plan:
+
+- **Database compute**: starting a live query can wake your compute, which counts toward your [compute](#compute) usage.
+- **Network transfer**: data sent to clients counts toward your [public network transfer](#public-network-transfer) allowance.
 
 ### Private network transfer
 
@@ -399,7 +423,6 @@ Billed at $0.01/GB for network transferred to and from Neon. You'll only see thi
 Compliance certifications available on **Scale**:
 
 - SOC 2
-- SOC 3
 - ISO 27001
 - ISO 27701
 - GDPR
@@ -414,7 +437,7 @@ Security features:
 
 ### Uptime SLA
 
-Guaranteed service availability is offered on the **Scale** plan. Contact [support](https://console.neon.tech) via the console for details.
+Guaranteed service availability is offered on the **Scale** plan. For uptime commitments, Service Credits, and exclusions, see the [Neon Service Level Agreement](/docs/legal/sla).
 
 ### Support
 
@@ -442,12 +465,12 @@ Use the table below to understand how Console metrics map to invoice line items.
 | **Storage**          | Database storage (root branches), GB-month <br/> Database storage (child branches), GB-month                                              |
 | **History**          | Database storage (instant restore), GB-month <br/> Database storage (snapshots), GB-month                                                 |
 | **Network transfer** | Public network transfer, GB <br/> Private network transfer, GB (if [Private Networking](/docs/guides/neon-private-networking) is enabled) |
-| —                    | Database extra branches, branch-month                                                                                                     |
-| —                    | Function compute (active), capacity-hour <br/> Function compute (waiting), capacity-hour <br/> Function invocations, million              |
-| —                    | Object storage, GB-month                                                                                                                  |
+| Not shown            | Database extra branches, branch-month                                                                                                     |
+| Not shown            | Function compute (active), capacity-hour <br/> Function compute (waiting), capacity-hour <br/> Function invocations, million              |
+| Not shown            | Object storage, GB-month                                                                                                                  |
 
 <Admonition type="note">
-**Extra branches**, **Neon Functions**, and **Object Storage** do not appear in the Console usage summary but can appear on your invoice.
+**Extra branches**, **Neon Functions**, and **Object Storage** don't appear in the Console usage summary but can appear on your invoice. AI Gateway usage draws down your [prepaid credit balance](/docs/ai-gateway/prepaid-credits) rather than appearing as a usage line item.
 </Admonition>
 
 ## Invoice metrics
@@ -555,7 +578,7 @@ CU-hours = compute size (in CU) × hours running
 Examples:  
 • 0.25 CU for 4 hours = 1 CU-hour  
 • 2 CU for 3 hours = 6 CU-hours  
-Your plan's compute price per CU-hour depends on whether you are on Launch or Scale. On the Free plan, you have 100 CU-hours/month included.
+Your plan's compute price per CU-hour depends on whether you are on Launch or Scale. On the Free plan, each project includes 100 CU-hours per month.
 </FaqItem>
 
 <FaqItem question="How is storage usage billed in Neon?">
@@ -575,20 +598,20 @@ Example: If your plan includes 10 branches and you run 2 extra branches for 5 ho
 
 <FaqItem question="How are instant restores billed?">
 Neon charges for PITR (point-in-time restore) storage only for branches you can point-in-time restore from: root branches. The charge is based on the amount of change history retained on those branches, not the number of restores you perform. Child branches do not add to PITR storage charges.  
-• Free: Up to 6 hours of history, capped at 1 GB of changes, no charge.  
+• Free: Up to 6 hours of history, limited to 1 GB of changes per project, no charge.  
 • Launch: Up to 7 days of history, billed at $0.20/GB-month.  
 • Scale: Up to 30 days of history, billed at $0.20/GB-month.  
 Change history is stored as Postgres WAL records.
 </FaqItem>
 
 <FaqItem question="Is instant restore history accumulated at the project or branch level?">
-You can only point-in-time restore from root branches, so only root branches contribute to your billed PITR storage. You set a single **history window** (for example, 7 days or 30 days) for the entire project for **instant restore**. You cannot enable, disable, or configure the history window per branch.
+Only root branches contribute to your billed PITR storage. Child branches can also be restored, but their change history isn't billed. You set a single **history window** (for example, 7 days or 30 days) for the entire project for **instant restore**. You cannot enable, disable, or configure the history window per branch.
 </FaqItem>
 
 <FaqItem question="Can I disable scale-to-zero?">
 Free: No, it's always enabled (5 min idle timeout).  
 Launch: Yes, you can disable it.  
-Scale: Yes, fully configurable (1 minute to always-on). Learn more: [Scale to zero](/docs/introduction/scale-to-zero)
+Scale: Yes, fully configurable (1 minute to 1 week, or always on). Learn more: [Scale to zero](/docs/introduction/scale-to-zero)
 </FaqItem>
 
 <FaqItem question="What is autoscaling and how does it work?">
@@ -600,7 +623,7 @@ Each read replica is its own compute and contributes to CU-hours.
 </FaqItem>
 
 <FaqItem question="Do public network transfer limits reset each month?">
-Yes. Free includes 5 GB/month. Launch and Scale include 500 GB per project per month. Beyond that, it's $0.10/GB.
+Yes. Free includes 5 GB per project per month. Launch and Scale include 500 GB per project per month, then $0.09/GB.
 </FaqItem>
 
 <FaqItem question="How is private network transfer billed?">
@@ -608,11 +631,25 @@ Only available on Scale: $0.01/GB, bidirectional, between Neon and private netwo
 </FaqItem>
 
 <FaqItem question="What are the limits and quotas for the Free plan?">
-The Free plan costs $0/month and includes 100 projects, 10 branches per project, 100 CU-hours of compute per project per month, autoscaling up to 2 CU (≈8 GB RAM), 1 GB of Postgres storage per project (up to 20 GB total across all projects), and 5 GB of public network transfer per project per month. It also includes a 6-hour instant restore history (capped at 1 GB-month of changes), 1 manual snapshot, up to 60,000 Managed Better Auth MAU, 1 day of monitoring history, and community support. Scale to zero is always enabled (computes suspend after 5 minutes of inactivity) and can't be disabled. Compute (CU-hours) and network transfer reset each monthly billing period; projects, branches, and storage are continuous limits. For the full row-by-row breakdown, see the [Plan overview](#plan-overview) table.
+The Free plan costs $0/month and includes 100 projects, 10 branches per project, 100 CU-hours of compute per project per month, autoscaling up to 2 CU (≈8 GB RAM), 1 GB of Postgres storage per project (up to 20 GB total across all projects), and 5 GB of public network transfer per project per month (each project gets its own 5 GB; there's no account-wide egress total). It also includes a 6-hour instant restore history (up to 1 GB of changes per project), 1 manual snapshot, up to 60,000 Managed Better Auth MAU per project, 1 day of monitoring history, and community support. Scale to zero is always enabled (computes suspend after 5 minutes of inactivity) and can't be disabled. Compute (CU-hours) and network transfer reset each monthly billing period; projects, branches, and storage are continuous limits. For the full row-by-row breakdown, see the [Plan overview](#plan-overview) table.
 </FaqItem>
 
 <FaqItem question="What happens if I exceed my Free plan limits?">
-On the Free plan, when you run out of CU-hours or public network transfer, your compute is suspended until the next billing period or until you upgrade. Exceeding the 1 GB per-project storage cap, or the 20 GB total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
+On the Free plan, limits apply to each project separately. When a project runs out of its 100 CU-hours, that project's compute is suspended until the next billing period or until you upgrade. Each project also has its own 5 GB of public network transfer per month, shared by Postgres, Object Storage, and Neon Functions in that project. When the project uses it up, all three are restricted in that project until the next billing period or until you upgrade: its compute is suspended and HTTP requests return `HTTP 402`. Your other projects aren't affected. Exceeding the 1 GB per-project storage cap, or the 20 GB total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
+</FaqItem>
+
+<FaqItem question="How do I restore or export a Free plan project that hit its limits?">
+It depends on which limit you hit. If you hit the storage limit, your compute stays available. You can still query the project or export it with [pg_dump](/docs/import/migrate-from-postgres), but writes fail until you free space or upgrade.
+
+If you ran out of CU-hours or public network transfer, the compute is suspended until the next billing period, and connections, including `pg_dump`, fail with SQLSTATE `53000`. To restore access sooner, upgrade the organization that contains the project to Launch (**Billing** > **Change plan** in the Neon Console). If the project is in a Vercel-managed organization, you change the plan in Vercel and pay through your Vercel invoice instead. See [Managing & billing](/docs/guides/vercel-managed-integration#managing-and-billing). In a Neon-managed organization, Launch has no minimum monthly fee and invoices under $0.50 are not collected, so if you only restore access or export your data and then downgrade, the round trip usually costs nothing. When you downgrade back to Free, the plan change resets the Free plan's monthly compute and network transfer allowances. If you plan to export your data, do it before you downgrade, because `pg_dump` counts toward network transfer. If you ran out of network transfer, check what's using it so the project doesn't hit the limit again. See [Reduce network transfer costs](/docs/introduction/network-transfer).
+
+You can load a dump into a new project in another Free organization, as long as the data fits within the Free plan's 1 GB per-project storage limit. You can't use [project transfer](/docs/manage/orgs-project-transfer) to move a project from a Launch organization to a Free one, because the destination organization must be on the same plan or higher.
+</FaqItem>
+
+<FaqItem question="How do I upgrade or downgrade my plan?">
+In the Neon Console, go to **Billing** and select **Change plan**. After an upgrade, a compute picks up the new plan limits (such as maximum compute size) the next time it restarts. Before you downgrade, remove any projects, branches, or data that exceed the new plan's allowances. See [Change your plan](/docs/introduction/manage-billing#change-your-plan).
+
+In a Vercel-managed organization, Vercel manages your Neon subscription, so you change the plan in Vercel. On the **Billing** page, click **Manage Neon subscription** to open the integration in Vercel. See [Managing & billing](/docs/guides/vercel-managed-integration#managing-and-billing).
 </FaqItem>
 
 <FaqItem question="Do you charge for idle computes?">
@@ -640,7 +677,7 @@ For more detailed strategies, see our [Cost optimization](/docs/introduction/cos
 </FaqItem>
 
 <FaqItem question="Do you offer credits for startups?">
-Yes, venture-backed startups may apply for the Neon Startup Program. Learn more: [Startup Program](/startup)
+Yes. Self-funded and venture-backed startups can apply for the Databricks Startup Program, which gives credits for Neon and Databricks. Startup Program credits cover paid-plan usage, so upgrade to a paid plan, with a payment method on file, for them to take effect. Learn more: [Startup Program](/startups)
 </FaqItem>
 
 <FaqItem question="How is storage charged for snapshots?">

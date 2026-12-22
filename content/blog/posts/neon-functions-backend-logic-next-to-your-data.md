@@ -19,11 +19,11 @@ cover:
 isFeatured: true
 seo:
   title: 'Neon Functions: backend logic next to your data - Neon'
-  description: Serverless compute that sits on your Neon branch
+  description: 'Neon Functions run long-lived Node.js 24 handlers on your Neon branch next to Postgres, with DATABASE_URL injected and support for WebSockets and SSE.'
   keywords: []
   noindex: false
   ogTitle: 'Neon Functions: backend logic next to your data - Neon'
-  ogDescription: Serverless compute that sits on your Neon branch
+  ogDescription: 'Neon Functions run long-lived Node.js 24 handlers on your Neon branch next to Postgres, with DATABASE_URL injected and support for WebSockets and SSE.'
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-functions-backend-logic-next-to-your-data/cover.jpg
 ---
 
@@ -43,7 +43,7 @@ At runtime Neon injects that branch's DATABASE_URL, and if you're using other pa
 
 That cuts the cross-region (or even cross-VPC) hop you'd otherwise pay on every query from a remote serverless host. And because the function stays up across requests, you keep a long-lived pg Pool open instead of opening a fresh connection on every invoke the way edge-style handlers often do.
 
-![Diagram 1](https://cdn.neonapi.io/public/images/pages/blog/neon-functions-backend-logic-next-to-your-data/diagram-1.jpg)
+![Diagram: client calls Neon Functions on Node.js 24 with a pg Pool, connected to Lakebase Postgres, AI Gateway and Object Storage](https://cdn.neonapi.io/public/images/pages/blog/neon-functions-backend-logic-next-to-your-data/diagram-1.jpg)
 
 <Admonition type="note" title="Neon Functions aren't meant for full-stack hosting">
 We recommend you keep the UI on Vercel, Netlify, or wherever you already host frontends. Reach for Neon Functions when the work starts inside Neon, or when the primary job is reading and writing Neon primitives.
@@ -65,7 +65,7 @@ A function isn't a background job runner: it's always requested and always retur
 
 Now that Neon also has [Object Storage](https://neon.com/docs/storage/overview), files branch with the database as well - and the same goes for [Managed Better Auth](https://neon.com/docs/auth/overview) and [AI Gateway](https://neon.com/docs/ai-gateway/overview). We want all our backend primitives to branch, and Functions are no exception.
 
-![Diagram 2](https://cdn.neonapi.io/public/images/pages/blog/neon-functions-backend-logic-next-to-your-data/diagram-2.jpg)
+![Diagram: neon branches create copies main into preview/feature-x with Postgres, Functions and buckets via copy-on-write](https://cdn.neonapi.io/public/images/pages/blog/neon-functions-backend-logic-next-to-your-data/diagram-2.jpg)
 
 When you create a branch in Neon, functions follow that same branch_id:
 
@@ -138,8 +138,8 @@ Each of these is a complete, runnable build. Read the source on GitHub, or scaff
 - [Image-generation agent](https://github.com/neondatabase/examples/tree/main/with-ai-sdk) with the AI SDK, AI Gateway, and Object Storage (ai-sdk)
 - [Personal-assistant agent](https://github.com/neondatabase/examples/tree/main/with-mastra) with Mastra (mastra)
 - [MCP server](https://github.com/neondatabase/examples/tree/main/with-mcp) backed by Postgres (mcp)
-- [Realtime chat](https://github.com/neondatabase/examples/tree/main/with-realtime-chat) over WebSockets (realtime-chat)
-- [Realtime counter](https://github.com/neondatabase/examples/tree/main/with-realtime-sse) with SSE (realtime-sse)
+- [Realtime chat](https://github.com/neondatabase/examples/tree/main/with-websockets-function) over WebSockets (realtime-chat)
+- [Realtime counter](https://github.com/neondatabase/examples/tree/main/with-server-sent-events-function) with SSE (realtime-sse)
 - [Discord](https://github.com/neondatabase/examples/tree/main/bots/discord-bot-http), [Telegram](https://github.com/neondatabase/examples/tree/main/bots/telegram-bot-http), and [WhatsApp](https://github.com/neondatabase/examples/tree/main/bots/whatsapp-bot-http) bots
 
 Browse them all at [Build on Neon](http://build-on-neon.vercel.app).

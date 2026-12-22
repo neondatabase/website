@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/extensions/extensions-intro
-updatedOn: '2026-09-27T23:19:01.102Z'
+updatedOn: '2026-10-22T21:15:47.000Z'
 ---
 
 Browse supported Postgres extensions by category.
@@ -30,8 +30,6 @@ Browse supported Postgres extensions by category.
 ## Analytics
 
 <DetailIconCards>
-
-<a href="/docs/extensions/pg_mooncake" description="Adds columnstore tables and DuckDB execution for fast analytics in Postgres." icon="a-chart">pg_mooncake</a>
 
 <a href="https://github.com/citusdata/postgresql-hll" description="Implements a HyperLogLog data structure as a native data type for efficient and tunable distinct value counting" icon="a-chart">hll</a>
 
@@ -200,9 +198,9 @@ Browse supported Postgres extensions by category.
 
 <DetailIconCards>
 
-<a href="https://coffeescript.org/" description="Enables writing functions in CoffeeScript, a Javascript dialect with a syntax similar to Ruby" icon="binary-code">plcoffee</a>
+<a href="/docs/extensions/plv8" description="Deprecated on Neon. Was a CoffeeScript procedural language that ships with plv8; use plpgsql or app-side logic instead" icon="binary-code">plcoffee</a>
 
-<a href="https://livescript.net/" description="Enables writing functions in LiveScript, a Javascript dialect that serves as a more powerful successor to CoffeeScript" icon="binary-code">plls</a>
+<a href="/docs/extensions/plv8" description="Deprecated on Neon. Was a LiveScript procedural language that ships with plv8; use plpgsql or app-side logic instead" icon="binary-code">plls</a>
 
 <a href="/docs/extensions/plv8" description="Deprecated on Neon. Was a Postgres procedural language powered by V8 for JavaScript callable from SQL; use plpgsql or app-side logic instead" icon="binary-code">plv8</a>
 

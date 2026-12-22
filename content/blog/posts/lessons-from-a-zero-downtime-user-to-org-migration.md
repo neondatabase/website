@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/lessons-from-a-zero-downtime-user-to-org-migration/cover.jpg
-  alt: null
+  alt: 'Two stacked metal plates: a single-user icon below rising into a team icon above, on an orange background'
 isFeatured: true
 seo:
   title: Lessons From a Zero-Downtime User-to-Org Migration - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/lessons-from-a-zero-downtime-user-to-org-migration/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/lessons-from-a-zero-downtime-user-to-org-migration/neon-lessons-1024x576-9f844662.jpg)
+![Illustration of a single-user plate lifting into a team plate, representing the move from user accounts to organizations](https://cdn.neonapi.io/public/images/pages/blog/lessons-from-a-zero-downtime-user-to-org-migration/neon-lessons-1024x576-9f844662.jpg)
 
 Something fairly big happened at Neon recently, but nobody noticed – and that’s a good thing. We silently migrated many thousands of user accounts to [organizations](https://neon.com/docs/manage/organizations) (team-owned accounts), moving more than **+10M projects** in the process. We managed to do this without downtime, without API changes, and without asking customers to do anything at all.
 
@@ -89,7 +89,7 @@ Before writing any migration code, we agreed on a short list of rules that this 
 
 ## Solving Backwards Compatibility at the API Layer
 
-The biggest technical challenge in this migration was making sure existing [API](https://neon.com/docs/reference/api-reference) usage kept working exactly as it did before.
+The biggest technical challenge in this migration was making sure existing [API](https://neon.com/docs/reference/api) usage kept working exactly as it did before.
 
 In Neon, API requests are authenticated using API keys, and those keys have scopes. Some scopes are narrow (e.g. access to a specific project) but at a higher level, every API key is associated with either a user or an organization. That distinction mattered a lot once projects stopped being owned by users. Before the migration, many customers were using user-scoped API keys to do things like:
 

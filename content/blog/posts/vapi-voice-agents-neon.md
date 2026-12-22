@@ -16,13 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/vapi-voice-agents-neon/cover.jpg
-  alt: null
+  alt: 'Glowing microphone button with sound waves under the prompt: Can you simulate a sales call with a difficult customer?'
 isFeatured: false
 seo:
-  title: How Vapi Uses Neon to Power the Next Generation of Voice Agents - Neon
-  description: >-
-    The time is now: you can now add an AI voice to your apps using just a few
-    API calls. Build it with Vapi (powered by Neon).
+  title: Vapi Uses Neon to Power the Next Generation of Voice Agents
+  description: 'Vapi lets developers build voice AI agents and runs all its business-critical Postgres workloads on Neon to absorb spiky call traffic.'
   keywords: []
   noindex: false
   ogTitle: How Vapi Uses Neon to Power the Next Generation of Voice Agents - Neon
@@ -33,7 +31,18 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/vapi-voice-agents-neon/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/vapi-voice-agents-neon/neon-vapi-1024x576-dc6a44e4.jpg)
+<Admonition type="info" title="At a glance">
+Vapi lets developers build voice AI agents and runs all its business-critical Postgres workloads on Neon to absorb spiky call traffic.
+
+- **Use case:** [Bursty workloads](/use-cases/bursty-workloads)
+- **Neon features:** Lakebase Postgres, autoscaling, connection pooling
+- **From the story:**
+  - Neon now powers all of Vapi’s business-critical Postgres workloads.
+  - Vapi migrated from Supabase to Neon for exactly this reason: real-time autoscaling.
+  - Some of Vapi’s customers have a steady flow of interactions, while others trigger massive spikes (like outbound sales campaigns or a rise in customer service requests) that can generate thousands of concurrent calls.
+</Admonition>
+
+![Microphone button with sound waves under a voice agent prompt: Can you simulate a sales call with a difficult customer?](https://cdn.neonapi.io/public/images/pages/blog/vapi-voice-agents-neon/neon-vapi-1024x576-dc6a44e4.jpg)
 
 <Admonition type="tip" title="Apply to our Agents Program">
 If you’re building a full-stack AI Agent, apply to our Agents Program for higher resource limits, special pricing, and exclusive features. Fill out the form [here](https://neon.com/use-cases/ai-agents) and we’ll respond shortly.
@@ -89,7 +98,7 @@ Now, let’s take a look at Vapi’s database layer.
 
 Vapi’s AI voice agents handle dynamic, unpredictable workloads. Some of Vapi’s customers have a steady flow of interactions, while others trigger massive spikes (like outbound sales campaigns or a rise in customer service requests) that can generate thousands of concurrent calls.
 
-This load variability makes traditional database provisioning very inefficient. For this reason, Vapi turned to [Neon](https://neon.tech/home) (serverless Postgres) to support their workload.
+This load variability makes traditional database provisioning very inefficient. For this reason, Vapi turned to [Neon](https://neon.com/) (serverless Postgres) to support their workload.
 
 ### Autoscaling for spiky workloads
 

@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to integrating Zero with Lakebase Postgres
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-01T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 This guide shows how to integrate [Zero](https://zero.rocicorp.dev/) by [Rocicorp](https://rocicorp.dev/) with Lakebase Postgres. With Zero, you build reactive, real-time applications by writing queries in your client code against your backend database schema. Zero syncs query results to a client-side cache, so the UI updates instantly and feels local-first.
@@ -16,6 +16,12 @@ In this guide, you'll learn how to:
 - Prepare your Lakebase Postgres database for Zero integration.
 - Clone and run the Zero `hello-zero` quickstart application as a practical example.
 - Test that data syncs correctly between the application, `zero-cache`, and Neon.
+
+<Admonition type="tip" title="Neon now has realtime built in">
+
+[Neon Realtime](/docs/realtime/overview) turns any SQL query into a live query that stays up to date as your data changes. It runs directly from Lakebase Postgres, with no second realtime system to run, and it works with scale to zero and branching.
+
+</Admonition>
 
 ## Prerequisites
 
@@ -123,7 +129,7 @@ You should now have the `hello-zero` application running in your browser. It con
 3.  **Verify data in Neon (optional):** In the Neon Console, navigate to **Tables** and select the `message` table. You should see the messages you added in the application. This confirms that data is syncing between the application, `zero-cache`, and Neon.
     ![Neon messages table](/docs/guides/zero-message-table.png)
 
-You have set up Rocicorp Zero with Lakebase Postgres using the `hello-zero` example application. Check out [Canvas](https://github.com/neondatabase-labs/canvas), a collaborative drawing app built with Zero and Neon, for a more complex example of Zero in action.
+You have set up Rocicorp Zero with Lakebase Postgres using the `hello-zero` example application. Check out [Canvas](https://github.com/neondatabase/canvas), a collaborative drawing app built with Zero and Neon, for a more complex example of Zero in action.
 
 <Admonition type="note" title="Schema changes">
 Zero uses Postgres event triggers to handle schema migrations. Neon supports event triggers, but Zero may still perform a **full reset of the `zero-cache` and all connected client states** whenever schema changes are detected to ensure correctness.
@@ -138,6 +144,6 @@ This reset mechanism can be inefficient for larger databases (e.g., > 1GB) or ap
 - [Zero deployment guide](https://zero.rocicorp.dev/docs/deployment)
 - [`hello-zero` repository](https://github.com/rocicorp/hello-zero)
 - [Neon documentation](/docs)
-- [Canvas - A collaborative drawing app built with Zero and Neon](https://github.com/neondatabase-labs/canvas)
+- [Canvas - A collaborative drawing app built with Zero and Neon](https://github.com/neondatabase/canvas)
 
 <NeedHelp/>

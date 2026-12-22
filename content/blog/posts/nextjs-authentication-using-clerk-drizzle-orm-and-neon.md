@@ -22,20 +22,16 @@ cover:
 isFeatured: false
 seo:
   title: 'Next.js authentication using Clerk, Drizzle ORM, and Neon - Neon'
-  description: >-
-    Learn how to build a Next.js application that uses Clerk for authentication
-    and Neon's Serverless Postgres with Drizzle ORM to store data.
+  description: 'Build a Next.js app with Clerk authentication that stores per-user data in Neon Postgres using Drizzle ORM, the Neon serverless driver, and Drizzle Kit.'
   keywords: []
   noindex: false
   ogTitle: 'Next.js authentication using Clerk, Drizzle ORM, and Neon - Neon'
-  ogDescription: >-
-    Learn how to build a Next.js application that uses Clerk for authentication
-    and Neon's Serverless Postgres with Drizzle ORM to store data.
+  ogDescription: 'Build a Next.js app with Clerk authentication that stores per-user data in Neon Postgres using Drizzle ORM, the Neon serverless driver, and Drizzle Kit.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/social.jpeg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/neon-auth-clerk-1-1-087b606d.jpg)
+![Fingerprint scanner device on a purple background with Drizzle and Clerk logos](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/neon-auth-clerk-1-1-087b606d.jpg)
 
 Building an effective authentication and authorization system into your application is as equally fraught with challenges as managing database infrastructure. As the old wisdom says, never “roll your own” regarding authentication and authorization.
 
@@ -51,7 +47,7 @@ A complete example application with instructions for local development and deplo
 
 Before diving into the implementation, let’s review the high-level architecture of this application.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/clerk-solution-arch-ea74473c.jpg)
+![Diagram: user signs in through Clerk Auth, then Next.js on Vercel creates and deletes quotes in Neon Postgres](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/clerk-solution-arch-ea74473c.jpg)
 
 Vercel will provide serverless hosting for your Next.js application. The Next.js application will direct your users to Clerk for authentication. Clerk will redirect users to your application once they’ve completed an authentication flow using a supported provider such as Google or Discord [OAuth](https://oauth.net/2/).
 
@@ -68,17 +64,17 @@ Once a user is signed in, they can access protected pages and routes in your app
 
 You’ll instantly be provided with a connection string you can use to connect to your serverless Postgres database.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/neon-dashboard-25e90c9f.jpg)
+![Screenshot of the Neon Console: Project Dashboard showing the connection string for the neondb database](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/neon-dashboard-25e90c9f.jpg)
 
 ## Sign Up to Clerk and Configure Application Sign In
 
 Visit [dashboard.clerk.com](https://dashboard.clerk.com) and sign up, or sign in if you’re an existing user. Create a new application and enable some of the available sign-in options. You can see that I’ve enabled Discord and Google as sign-in options for my application.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/clerk-sign-up-5ea34d83.jpg)
+![Clerk new application setup with Google sign-in enabled and a Sign in preview offering Google and Discord](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/clerk-sign-up-5ea34d83.jpg)
 
 Once the application has been created on Clerk, you’ll find your API keys on the **Home** screen of your application in the Clerk dashboard. Specifically, you’ll need the API keys listed in the Next.js section soon!
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/clerk-dashboard-7d2c37be.jpg)
+![Clerk dashboard Home screen with Next.js quickstart selected and the API keys for the .env.local file](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/clerk-dashboard-7d2c37be.jpg)
 
 ## Using Neon’s Serverless Driver with Next.js and Drizzle ORM
 
@@ -152,7 +148,7 @@ DATABASE_URL=postgresql://user:pass@ep-adj-noun-12345.us-east-2.aws.neon.tech/my
 
 Use the npm run dev command to start your Next.js application in development mode and confirm it’s available at [https://localhost:3000](https://localhost:3000). You won’t be prompted to authenticate since you haven’t added the Clerk middleware to your application yet – you’ll take care of that soon.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/next-local-dev-d5e1b638.jpg)
+![Default Next.js starter page running locally, with Docs, Learn, Templates and Deploy links](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/next-local-dev-d5e1b638.jpg)
 
 ## Generate and Apply Database Migrations using Drizzle Kit
 
@@ -203,7 +199,7 @@ npx drizzle-kit push:pg -- dotenv_config_path='.env.local'
 
 Visit the **Tables** view in the Neon Console, and your new user_messages table will be listed once the push command has finished.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/neon-tables-view-14069806.jpg)
+![Screenshot of the Neon Console: Tables view listing the new user_messages table in the neondb public schema](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/neon-tables-view-14069806.jpg)
 
 ## Add Authentication to your Next.js Application using Clerk
 
@@ -266,7 +262,7 @@ CLERK_SECRET_KEY=sk_test_youruniquevalue
 
 Start your application using the npm run dev command, and visit [https://localhost:3000](https://localhost:3000) in your web browser. If you’re prompted to sign in to your application, everything is going as planned!
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/clerk-app-signin-3aae26f9.jpg)
+![Clerk Sign in page for My Application with Continue with Discord and Continue with Google buttons](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/clerk-app-signin-3aae26f9.jpg)
 
 ## Store Data in Postgres associated with a Clerk User ID
 
@@ -358,11 +354,11 @@ export default async function Home() {
 
 Start your application using `npm run dev`, visit [https://localhost:3000](https://localhost:3000), and sign in using one of your chosen providers. You will be redirected to your application after signing in. The application displays a web page that contains an input field where you can submit a quote to associate with your user account and a lovely header with your username and profile picture powered by Clerk’s `UserButton` component.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/next-app-with-auth-8ba9fd5c.jpg)
+![Sample app page reading Save an inspiring quote for yourself, with a quote input field and Save Quote button](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/next-app-with-auth-8ba9fd5c.jpg)
 
 Type in your favorite quote, for example, “To infinity and beyond!” by Buzz Lightyear. Click the **Save Quote** button or press Enter to save your quote. When you visit [https://localhost:3000](https://localhost:3000) in the future, the quote associated with your user ID will be displayed.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/next-app-quote-d12e3f35.jpg)
+![Sample app showing the saved quote To infinity and beyond! with a Delete Quote button](https://cdn.neonapi.io/public/images/pages/blog/nextjs-authentication-using-clerk-drizzle-orm-and-neon/next-app-quote-d12e3f35.jpg)
 
 ## Conclusion
 

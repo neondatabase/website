@@ -3,17 +3,18 @@ title: Branching with the Neon CLI
 subtitle: Learn how to create and delete branches with the Neon CLI
 summary: >-
   Neon CLI branch management guide with runnable examples for neon branches
-  create, list, delete, reset, restore, and set-expiration. Covers
+  create, list, delete, reset, restore, set-expiration, and schema-diff,
+  including trying a schema change on a branch. Covers
   table/json/yaml output formats and API key authentication via NEON_API_KEY.
   Use this page to automate branching in CI pipelines, create branches from a
   non-default parent with --parent, or set a branch TTL with --expires-at.
   Console and API equivalents for these operations are covered on separate
   pages.
 enableTableOfContents: true
-updatedOn: '2026-10-02T04:38:24.068Z'
+updatedOn: '2026-12-08T18:59:49.948Z'
 ---
 
-The examples in this guide demonstrate creating, viewing, and deleting branches using the Neon CLI. For other branch-related CLI commands, refer to [Neon CLI commands — branches](/docs/cli/branches). This guide also describes how to use the `--api-key` option to authenticate CLI branching commands from the command line.
+The examples in this guide demonstrate creating, viewing, and deleting branches using the Neon CLI. For other branch-related CLI commands, refer to the [Neon CLI branch commands](/docs/cli/branches). This guide also describes how to use the `--api-key` option to authenticate CLI branching commands from the command line.
 
 The examples show the default `table` output format. The Neon CLI also supports `json` and `yaml` output formats. For example, if you prefer output in `json`, add `--output json` to your Neon CLI command.
 
@@ -21,6 +22,7 @@ The examples show the default `table` output format. The Neon CLI also supports 
 
 - The Neon CLI. See [Install the Neon CLI](/docs/cli/install) for instructions.
 - To run CLI commands, you must either authenticate through your browser or supply an API key using the `--api-key` option. See [Connect with the Neon CLI](/docs/cli/install#connect).
+- A Neon project. To create one, run `neon projects create --name my-project --no-secrets`, and use the project ID it prints in place of `crimson-voice-12345678` in the examples.
 
 ## Create a branch with the CLI
 
@@ -36,21 +38,21 @@ neon branches create
 
 Branch
 Name           br-lucky-mud-123456
-Id             br-lucky-mud-123456
+ID             br-lucky-mud-123456
 Current State  ready
 Created At     2026-07-24T20:22:42Z
 
 Compute
-Id                    Created At
+ID                    Created At
 ep-mute-voice-123456  2026-07-24T20:22:42Z
 
 Connection string
-Connection Uri
+Connection URI
 postgresql://[user]:[password]@[neon_hostname]/[dbname]
 ```
 
 <Admonition type="tip">
-The Neon CLI provides a `neon connection-string` command you can use to extract a connection uri programmatically. See [Neon CLI commands — connection-string](/docs/cli/connection-string).
+The Neon CLI provides a `neon connection-string` command you can use to extract a connection uri programmatically. See the [connection-string command reference](/docs/cli/connection-string).
 </Admonition>
 
 Pass `--no-secrets` (Neon CLI 4.9.0+) to keep the connection string out of terminal scrollback and CI logs; older versions ignore it and still print it.
@@ -65,18 +67,44 @@ In this example, we're creating a hotfix branch called `hotfix/critical-fix` usi
 neon branches create --name hotfix/critical-fix --parent development --project-id crimson-voice-12345678
 Branch
 Name           hotfix/critical-fix
-Id             br-misty-mud-123456
+ID             br-misty-mud-123456
 Current State  ready
 Created At     2026-04-23T17:04:10Z
 
 Compute
-Id                      Created At
+ID                      Created At
 ep-orange-heart-123456  2026-04-23T17:04:10Z
 
 Connection string
-Connection Uri
+Connection URI
 postgresql://[user]:[password]@[neon_hostname]/[dbname]
 ```
+
+## Try a schema change on a branch
+
+Make the change on a branch, check that the parent is unchanged, then compare the two schemas. This example creates an `items` table with two rows on `main`, then adds a column to it on a `dev` branch. If your default branch has another name, use it in place of `main`:
+
+```bash shouldWrap
+neon psql main --project-id crimson-voice-12345678 -- -c "CREATE TABLE items (id int PRIMARY KEY, value text); INSERT INTO items VALUES (1, 'a'), (2, 'b')"
+neon branches create --name dev --parent main --no-secrets --project-id crimson-voice-12345678
+neon psql dev --project-id crimson-voice-12345678 -- -c "ALTER TABLE items ADD COLUMN created_at timestamptz DEFAULT now()"
+neon psql dev --project-id crimson-voice-12345678 -- -c "SELECT * FROM items"
+neon psql main --project-id crimson-voice-12345678 -- -c "\d items"
+neon branches schema-diff main dev --project-id crimson-voice-12345678
+```
+
+On `dev`, both rows are still there, now with a `created_at` value. `\d items` on `main` still shows only `id` and `value`. [`schema-diff`](/docs/cli/branches#schema-diff) shows what the branch changed (excerpt):
+
+```diff
+ CREATE TABLE public.items (
+     id integer NOT NULL,
+-    value text
++    value text,
++    created_at timestamp with time zone DEFAULT now()
+ );
+```
+
+When the change is right, apply it to `main`, for example with your migration tool. To discard it, [reset the branch from its parent](#resetting-a-branch-from-its-parent) or [delete it](#delete-a-branch-with-the-cli).
 
 ## List branches with the CLI
 
@@ -87,12 +115,12 @@ First, list your projects to get your project ID:
 ```bash
 neon projects list
 Projects
-Id                      Name      Region Id      Created At
+ID                      Name      Region ID      Created At
 crimson-voice-12345678  frontend  aws-us-east-2  2026-04-15T11:17:30Z
 calm-thunder-12121212   backend   aws-us-east-2  2026-04-10T15:21:01Z
 nameless-hall-87654321  billing   aws-us-east-2  2026-04-10T14:35:17Z
 Shared with you
-Id                 Name  Region Id         Created At
+ID                 Name  Region ID         Created At
 noisy-fire-212121  API   aws-eu-central-1  2026-04-22T18:41:13Z
 ```
 
@@ -100,9 +128,9 @@ Now list your branches using your project ID:
 
 ```bash
 neon branches list --project-id crimson-voice-12345678
-Name                      Id                   Current State  Created At
-development               br-calm-sky-123456   ready          2026-04-23T21:05:05Z
-[default] [current] main  br-bold-wind-123456  ready          2026-04-23T21:04:57Z
+Name                      ID                   Current State  Expires At  Created At
+development               br-calm-sky-123456   ready          never       2026-04-23T21:05:05Z
+[default] [current] main  br-bold-wind-123456  ready          never       2026-04-23T21:04:57Z
 ```
 
 <Admonition type="tip">
@@ -116,14 +144,14 @@ The following Neon CLI command deletes the specified branch. This command requir
 ```bash
 neon branches delete br-lucky-mud-123456 --project-id crimson-voice-12345678
 Name           br-lucky-mud-123456
-Id             br-lucky-mud-123456
+ID             br-lucky-mud-123456
 Current State  ready
 Created At     2026-07-24T20:22:42Z
 ```
 
 ## Branching automation with the Neon CLI
 
-The Neon CLI enables easy automation of branching operations for integration into your workflows or toolchains. To authenticate to Neon when running a CLI command, you can use an API key. For information about obtaining an API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+You can script branching operations with the Neon CLI and run them in your workflows or toolchains. To authenticate to Neon when running a CLI command, you can use an API key. For information about obtaining an API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 
 To use an API key, you can store it in an environment variable on your system. This prevents the key from being hardcoded into your automation scripts or exposed in another way. For example, you can add the following line to your shell's profile file (`.bashrc` or `.bash_profile` for bash shell):
 
@@ -135,7 +163,13 @@ After exporting your key, source the profile file (source `~/.bashrc` or source 
 
 You do not need to specify the variable name explicitly when using a Neon CLI command. A Neon CLI command looks for a `NEON_API_KEY` variable setting by default.
 
-This API key configuration ensures that the API key is kept secure while still providing a way to authenticate your CLI commands. Remember, you should handle your API key with the same level of security as your other credentials.
+To pass the key on a single command instead, use the `--api-key` option:
+
+```bash shouldWrap
+neon branches list --project-id <project-id> --api-key "$NEON_API_KEY"
+```
+
+This API key configuration ensures that the API key is kept secure while still providing a way to authenticate your CLI commands. Handle your API key with the same care as your other credentials.
 
 ## Branch expiration
 
@@ -143,7 +177,7 @@ For temporary environments, create branches with `--expires-at` to set a TTL for
 
 ```bash shouldWrap
 # Create a branch that expires at a specific date and time
-neon branches create --project-id <project-id> --name ci-test --parent <parent-branch> --expires-at "2025-07-15T18:02:16Z"
+neon branches create --project-id <project-id> --name ci-test --parent <parent-branch> --expires-at "2026-12-01T18:02:16Z"
 
 # Create a branch that expires in 2 hours (Linux/GNU)
 neon branches create --project-id <project-id> --name ci-test --parent <parent-branch> --expires-at "$(date -u -d '+2 hours' +%Y-%m-%dT%H:%M:%SZ)"
@@ -156,10 +190,10 @@ You can also update or remove expiration from existing branches:
 
 ```bash shouldWrap
 # Update expiration to a new timestamp
-neon branches set-expiration <branch-id> --expires-at "2025-07-20T12:00:00Z" --project-id <project-id>
+neon branches set-expiration <branch-id> --expires-at "2026-12-05T12:00:00Z" --project-id <project-id>
 
-# Remove expiration from a branch
-neon branches set-expiration <branch-id> --expires-at null --project-id <project-id>
+# Remove expiration from a branch (omit --expires-at)
+neon branches set-expiration <branch-id> --project-id <project-id>
 ```
 
 For details and configuration instructions, refer to our [Branch expiration guide](/docs/guides/branch-expiration).
@@ -181,7 +215,7 @@ This example resets a feature branch to match the latest state of its parent bra
 ```bash
 neon branches reset feature/user-auth --parent --project-id crimson-voice-12345678
 Name           feature/user-auth
-Id             br-twilight-smoke-123456
+ID             br-twilight-smoke-123456
 Current State  ready
 Created At     2026-04-23T17:01:49Z
 Last Reset At  2026-04-23T17:57:35Z
@@ -198,7 +232,7 @@ For example, here we are resetting `feature/user-auth` to its parent while prese
 ```bash
 neon branches reset feature/user-auth --parent --preserve-under-name feature/user-auth-backup --project-id crimson-voice-12345678
 Name           feature/user-auth
-Id             br-twilight-smoke-123456
+ID             br-twilight-smoke-123456
 Current State  ready
 Created At     2026-04-23T17:01:49Z
 Last Reset At  2026-04-23T18:02:36Z
@@ -211,7 +245,7 @@ For more details, see [Reset from parent](/docs/guides/reset-from-parent).
 Using the CLI, you can restore a branch to an earlier point in its history or another branch's history using the following command:
 
 ```bash shouldWrap
-neon branches restore <target id|name> <source id|name @ timestamp|lsn>
+neon branches restore <target-id|name> <source>[@(timestamp|lsn)]
 ```
 
 This command restores the branch `production` to an earlier timestamp in its own history, saving to a backup branch called `production_restore_backup_2026-05-06`:
@@ -223,17 +257,17 @@ neon branches restore production ^self@2026-05-06T10:00:00.000Z --preserve-under
 Results of the operation:
 
 ```bash shouldWrap
-INFO: Restoring production to production at timestamp 2026-05-06T10:00:00.000Z
+Restoring production to timestamp 2026-05-06T10:00:00.000Z of production
 Restored branch
-Id             br-purple-dust-123456
+ID             br-purple-dust-123456
 Name           production
 Last Reset At  2026-05-07T09:45:21Z
 
 Backup branch
-Id    br-flat-forest-123456
+ID    br-flat-forest-123456
 Name  production_restore_backup_2026-05-06
 ```
 
-For full details about the different restore options available with this command, see [Restoring using the CLI](/docs/introduction/branch-restore#how-to-use-instant-restore).
+For full details about the different restore options available with this command, see [Restoring using the CLI](/docs/postgres/backup-restore/branch-restore#how-to-use-instant-restore).
 
 <NeedHelp/>

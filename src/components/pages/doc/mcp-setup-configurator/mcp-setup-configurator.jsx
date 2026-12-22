@@ -9,6 +9,7 @@ import CodeBlockWrapper from 'components/shared/code-block-wrapper';
 import highlight from 'lib/shiki';
 
 import {
+  DEFAULT_SECRETS,
   MCP_PATH,
   MCP_SERVER_BASE,
   appendParams,
@@ -18,6 +19,7 @@ import {
   getTools,
   getToolsPreviewErrorMessage,
   getToolsPreviewResource,
+  isValidRoleName,
 } from './utils';
 
 const AUTH_MODES = [
@@ -30,6 +32,24 @@ const AUTH_MODES = [
     id: 'apiKey',
     label: 'API Key',
     description: 'Static bearer token. Best for headless and remote agents.',
+  },
+];
+
+const SECRETS_MODES = [
+  {
+    id: 'setup',
+    label: 'Setup credentials',
+    description: 'Connection strings, role passwords, and credential tokens.',
+  },
+  {
+    id: 'all',
+    label: 'All secrets',
+    description: 'Also the SMTP password and OAuth provider secrets stored in Neon Auth.',
+  },
+  {
+    id: 'none',
+    label: 'No secrets',
+    description: 'Results show ***redacted*** and secret-only tools are hidden.',
   },
 ];
 
@@ -46,6 +66,7 @@ const SCOPE_CATEGORIES = [
   { id: 'docs', label: 'Docs', description: 'Search and fetch docs' },
   { id: 'functions', label: 'Functions', description: 'List, deploy, and update functions' },
   { id: 'storage', label: 'Storage', description: 'Buckets, objects, and presigned URLs' },
+  { id: 'realtime', label: 'Realtime', description: 'Enable Realtime and manage its secret' },
 ];
 const SCOPE_IDS = SCOPE_CATEGORIES.map((scope) => scope.id);
 const SCOPE_ID_SET = new Set(SCOPE_IDS);
@@ -58,10 +79,15 @@ const FIELD_LABEL_CLASS =
   'mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-new-30 dark:text-gray-new-70';
 const HELPER_TEXT_CLASS = 'text-[13px] leading-relaxed text-gray-new-40 dark:text-gray-new-60';
 
-const SegmentedControl = ({ name, options, value, onChange }) => (
+const SegmentedControl = ({ name, options, value, onChange, disabled = false }) => (
   <div
-    className="relative grid grid-cols-2 gap-1 rounded-lg border border-gray-new-90 bg-gray-new-98 p-1 dark:border-gray-new-20 dark:bg-gray-new-8 sm:grid-cols-1"
+    className={clsx(
+      'relative grid gap-1 rounded-lg border border-gray-new-90 bg-gray-new-98 p-1 dark:border-gray-new-20 dark:bg-gray-new-8 sm:grid-cols-1',
+      options.length > 2 ? 'grid-cols-1' : 'grid-cols-2',
+      disabled && 'opacity-50'
+    )}
     role="radiogroup"
+    aria-disabled={disabled}
   >
     {options.map((option) => {
       const selected = value === option.id;
@@ -72,11 +98,13 @@ const SegmentedControl = ({ name, options, value, onChange }) => (
           role="radio"
           name={name}
           aria-checked={selected}
+          disabled={disabled}
           className={clsx(
             'flex flex-col items-start gap-0.5 rounded-md px-3 py-2 text-left text-sm transition-colors',
             selected
               ? 'bg-white text-gray-new-10 shadow-sm ring-1 ring-gray-new-90 dark:bg-gray-new-10 dark:text-white dark:ring-gray-new-20'
-              : 'text-gray-new-40 hover:text-gray-new-20 dark:text-gray-new-60 dark:hover:text-gray-new-90'
+              : 'text-gray-new-40 hover:text-gray-new-20 dark:text-gray-new-60 dark:hover:text-gray-new-90',
+            disabled && 'cursor-not-allowed'
           )}
           onClick={() => onChange(option.id)}
         >
@@ -99,6 +127,7 @@ SegmentedControl.propTypes = {
   ).isRequired,
   value: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
+  disabled: PropTypes.bool,
 };
 
 const Toggle = ({ checked, onChange, label, description }) => (
@@ -302,20 +331,25 @@ const McpSetupConfigurator = () => {
   const [apiKey, setApiKey] = useState('');
   const [installGlobally, setInstallGlobally] = useState(false);
   const [readOnly, setReadOnly] = useState(false);
+  const [secrets, setSecrets] = useState(DEFAULT_SECRETS);
   const [projectId, setProjectId] = useState('');
+  const [roleName, setRoleName] = useState('');
   const [selectedScopes, setSelectedScopes] = useState(SCOPE_IDS);
   const [toolsReloadNonce, setToolsReloadNonce] = useState(0);
+  const roleNameInvalid = roleName.trim() !== '' && !isValidRoleName(roleName.trim());
 
   const queryParams = useMemo(
     () =>
       buildQueryParams({
         projectId,
         readOnly,
+        roleName,
+        secrets,
         scopeIds: SCOPE_IDS,
         scopeIdSet: SCOPE_ID_SET,
         selectedScopes,
       }),
-    [readOnly, projectId, selectedScopes]
+    [readOnly, projectId, roleName, secrets, selectedScopes]
   );
   const queryString = queryParams.toString();
 
@@ -424,6 +458,21 @@ const McpSetupConfigurator = () => {
                 onChange={setReadOnly}
               />
               <div>
+                <span className={FIELD_LABEL_CLASS}>Secrets in tool results</span>
+                <SegmentedControl
+                  name="secrets"
+                  options={SECRETS_MODES}
+                  value={readOnly ? 'none' : secrets}
+                  disabled={readOnly}
+                  onChange={setSecrets}
+                />
+                <span className={clsx('mt-2 block', HELPER_TEXT_CLASS)}>
+                  {readOnly
+                    ? 'Read-only connections show no secrets.'
+                    : 'Which secrets tools return to the agent, and so to its model provider and transcript.'}
+                </span>
+              </div>
+              <div>
                 <label className="block">
                   <span className={FIELD_LABEL_CLASS}>Project ID (optional)</span>
                   <input
@@ -436,6 +485,47 @@ const McpSetupConfigurator = () => {
                 </label>
                 <span className={clsx('mt-2 block', HELPER_TEXT_CLASS)}>
                   Scopes the agent to a single project. Hides project-wide management tools.
+                </span>
+              </div>
+              <div>
+                <label className="block">
+                  <span className={FIELD_LABEL_CLASS}>Postgres role (optional)</span>
+                  <input
+                    type="text"
+                    value={roleName}
+                    placeholder="app_reader"
+                    aria-invalid={roleNameInvalid}
+                    aria-describedby={
+                      roleNameInvalid
+                        ? 'mcp-role-name-error mcp-role-name-help'
+                        : 'mcp-role-name-help'
+                    }
+                    className={clsx(
+                      'w-full rounded-lg border bg-white px-3 py-2 font-mono text-sm text-gray-new-20 transition-colors outline-none focus:ring-2 dark:bg-gray-new-10 dark:text-gray-new-90',
+                      roleNameInvalid
+                        ? 'border-secondary-1 focus:border-secondary-1 focus:ring-secondary-1/20'
+                        : 'border-gray-new-90 focus:border-secondary-8 focus:ring-secondary-8/20 dark:border-gray-new-20 dark:focus:border-primary-1 dark:focus:ring-primary-1/20'
+                    )}
+                    onChange={(event) => setRoleName(event.target.value)}
+                  />
+                </label>
+                {roleNameInvalid && (
+                  <span
+                    id="mcp-role-name-error"
+                    className="mt-2 block text-[13px] text-secondary-1 dark:text-secondary-4"
+                    role="alert"
+                  >
+                    Use one Postgres role name: letters, digits, _ or $, starting with a letter or
+                    _, at most 63 characters.
+                  </span>
+                )}
+                <span id="mcp-role-name-help" className={clsx('mt-2 block', HELPER_TEXT_CLASS)}>
+                  SQL tools log in as this role instead of the database owner, so its Postgres
+                  grants decide what the agent can read and change. Hides{' '}
+                  <code className="rounded bg-gray-new-94 px-1 py-0.5 text-[12px] dark:bg-gray-new-15">
+                    get_connection_string
+                  </code>
+                  .
                 </span>
               </div>
             </div>
@@ -453,8 +543,8 @@ const McpSetupConfigurator = () => {
               </button>
             </div>
             <p className={clsx('mt-2 mb-3', HELPER_TEXT_CLASS)}>
-              All tools are available by default; select categories to narrow the agent's access
-              through the{' '}
+              All tools are available by default; select categories to narrow the agent&apos;s
+              access through the{' '}
               <code className="rounded bg-gray-new-94 px-1 py-0.5 text-[12px] dark:bg-gray-new-15">
                 category
               </code>{' '}
@@ -517,42 +607,50 @@ const McpSetupConfigurator = () => {
             <p className={SECTION_LABEL_CLASS}>Result</p>
           </div>
 
-          <ToolsPreviewCard
-            filteredUrl={filteredToolsUrl}
-            reloadNonce={toolsReloadNonce}
-            onRetry={() => setToolsReloadNonce((prev) => prev + 1)}
-          />
+          {roleNameInvalid ? (
+            <p className={HELPER_TEXT_CLASS}>
+              Fix the Postgres role to generate the configuration.
+            </p>
+          ) : (
+            <>
+              <ToolsPreviewCard
+                filteredUrl={filteredToolsUrl}
+                reloadNonce={toolsReloadNonce}
+                onRetry={() => setToolsReloadNonce((prev) => prev + 1)}
+              />
 
-          <div>
-            <span className={FIELD_LABEL_CLASS}>add-mcp command</span>
-            <CodeBlockWrapper
-              className="!my-0 overflow-hidden rounded-xl border border-gray-new-90 dark:border-gray-new-20 [&>pre]:my-0 [&>pre]:!bg-gray-new-98 [&>pre]:!pt-2 [&>pre]:!pb-3 [&>pre]:dark:!bg-gray-new-10"
-              as="div"
-              copyCode={addMcpCommand}
-            >
-              <HighlightedCode code={addMcpCommand} language="bash" />
-            </CodeBlockWrapper>
-            {authMode === 'apiKey' && (
-              <div className="mt-3">
-                <Toggle
-                  checked={installGlobally}
-                  label="Install globally"
-                  onChange={setInstallGlobally}
-                />
+              <div>
+                <span className={FIELD_LABEL_CLASS}>add-mcp command</span>
+                <CodeBlockWrapper
+                  className="!my-0 overflow-hidden rounded-xl border border-gray-new-90 dark:border-gray-new-20 [&>pre]:my-0 [&>pre]:!bg-gray-new-98 [&>pre]:!pt-2 [&>pre]:!pb-3 [&>pre]:dark:!bg-gray-new-10"
+                  as="div"
+                  copyCode={addMcpCommand}
+                >
+                  <HighlightedCode code={addMcpCommand} language="bash" />
+                </CodeBlockWrapper>
+                {authMode === 'apiKey' && (
+                  <div className="mt-3">
+                    <Toggle
+                      checked={installGlobally}
+                      label="Install globally"
+                      onChange={setInstallGlobally}
+                    />
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
-          <div>
-            <span className={FIELD_LABEL_CLASS}>MCP JSON config</span>
-            <CodeBlockWrapper
-              className="overflow-hidden rounded-xl border border-gray-new-90 dark:border-gray-new-20 [&>pre]:my-0 [&>pre]:!bg-gray-new-98 [&>pre]:dark:!bg-gray-new-10"
-              as="div"
-              copyCode={generatedConfig}
-            >
-              <HighlightedCode code={generatedConfig} language="json" />
-            </CodeBlockWrapper>
-          </div>
+              <div>
+                <span className={FIELD_LABEL_CLASS}>MCP JSON config</span>
+                <CodeBlockWrapper
+                  className="overflow-hidden rounded-xl border border-gray-new-90 dark:border-gray-new-20 [&>pre]:my-0 [&>pre]:!bg-gray-new-98 [&>pre]:dark:!bg-gray-new-10"
+                  as="div"
+                  copyCode={generatedConfig}
+                >
+                  <HighlightedCode code={generatedConfig} language="json" />
+                </CodeBlockWrapper>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

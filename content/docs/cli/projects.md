@@ -10,13 +10,13 @@ summary: >-
   its 7-day recovery window. Projects created via the CLI default to Postgres
   18; use `--pg-version` to select a different major version.
 enableTableOfContents: true
-updatedOn: '2026-10-02T04:38:24.068Z'
+updatedOn: '2026-12-18T16:20:53.686Z'
 redirectFrom:
   - /docs/reference/cli-projects
   - /docs/cli/project
 ---
 
-The `projects` command lists, creates, updates, deletes, recovers, and retrieves Neon projects from the terminal. For information about projects in Neon, see [Projects](/docs/manage/projects). Subcommands that show no options table accept only the [global options](/docs/cli#global-options). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
+The `projects` command lists, creates, updates, deletes, recovers, and retrieves Neon projects from the terminal. For information about projects in Neon, see [Projects](/docs/manage/projects). Subcommands that show no options table accept only the [global options](/docs/cli#global-options). If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`.
 
 <CliSubcommands command="projects" />
 
@@ -28,7 +28,7 @@ Lists projects that belong to your Neon account, as well as any projects that we
 
 <CliOptions command="projects list" />
 
-- List projects in your [default organization](/docs/reference/glossary#default-organization). If no organization context is set, the CLI prompts you to select one.
+- List projects in your [default organization](/docs/reference/glossary#default-organization). If no organization context is set, the CLI prompts you to select one. Without an interactive terminal, with `--output json` or `--output yaml`, or when the `CI` environment variable is set, it uses your only organization, or fails and lists the IDs to pass with `--org-id`.
 
   ```bash
   neon projects list
@@ -36,14 +36,16 @@ Lists projects that belong to your Neon account, as well as any projects that we
 
   ```text
   Projects
-  Id                      Name      Region Id      Created At
+  ID                      Name      Region ID      Created At
   crimson-voice-12345678  frontend  aws-us-east-2  2026-04-15T11:17:30Z
   calm-thunder-12121212   backend   aws-us-east-2  2026-04-10T15:21:01Z
   nameless-hall-87654321  billing   aws-us-east-2  2026-04-10T14:35:17Z
   Shared with you
-  Id                 Name  Region Id         Created At
+  ID                 Name  Region ID         Created At
   noisy-fire-212121  API   aws-eu-central-1  2026-04-22T18:41:13Z
   ```
+
+  In the default table, your currently linked project (the one recorded in `.neon`) is marked `[current]` next to its name.
 
 List all projects belonging to a specific organization:
 
@@ -59,8 +61,8 @@ neon projects list --recoverable-only
 
 ```text filename="Output"
 Projects
-Id                   Name       Region Id      Created At            Deleted At            Recoverable Until
-crimson-voice-12345  myproject  aws-us-east-2  2026-04-15T11:17:30Z  2026-04-16T14:22:15Z  2026-04-23T14:22:15Z
+ID                   Name       Recoverable Until     Deleted At            Region ID      Created At
+crimson-voice-12345  myproject  2026-04-23T14:22:15Z  2026-04-16T14:22:15Z  aws-us-east-2  2026-04-15T11:17:30Z
 ```
 
 ## neon projects create (#create)
@@ -71,7 +73,7 @@ Creates a Neon project.
 
 <CliOptions command="projects create" />
 
-The `--region-id` value defaults to `aws-us-east-2` if not specified. `--block-public-connections` and `--block-vpc-connections` are part of [Private Networking](/docs/guides/neon-private-networking); `--hipaa` enables [HIPAA compliance](/docs/security/hipaa) for the project.
+If you don't pass `--region-id`, Neon uses its current default region (`aws-us-east-1` as of December 2026). Pass `--region-id` when the region matters. `--block-public-connections` and `--block-vpc-connections` are part of [Private Networking](/docs/guides/neon-private-networking); `--hipaa` enables [HIPAA compliance](/docs/security/hipaa) for the project.
 
 <Admonition type="note">
 Neon projects created using the CLI use the default Postgres version, which is Postgres 18. To create a project with a different Postgres version, pass `--pg-version`:
@@ -91,13 +93,13 @@ neon projects create --name mynewproject --region-id aws-us-west-2
 
 ```text filename="Output"
 Project
-Id          muddy-wood-123456
+ID          muddy-wood-123456
 Name        mynewproject
-Region Id   aws-us-west-2
+Region ID   aws-us-west-2
 Created At  2026-07-09T17:04:29Z
 
 Connection URIs
-Connection Uri
+Connection URI
 postgresql://[user]:[password]@[neon_hostname]/[dbname]
 ```
 
@@ -208,9 +210,9 @@ neon projects update muddy-wood-123456 --name dev_project_1
 ```
 
 ```text filename="Output"
-Id          muddy-wood-123456
+ID          muddy-wood-123456
 Name        dev_project_1
-Region Id   aws-us-west-2
+Region ID   aws-us-west-2
 Created At  2026-07-09T17:04:29Z
 ```
 
@@ -239,9 +241,9 @@ neon projects delete muddy-wood-123456
 ```
 
 ```text filename="Output"
-Id          muddy-wood-123456
+ID          muddy-wood-123456
 Name        dev_project_1
-Region Id   aws-us-west-2
+Region ID   aws-us-west-2
 Created At  2026-07-09T17:04:29Z
 ```
 
@@ -260,9 +262,9 @@ neon projects recover crimson-voice-12345678
 ```
 
 ```text filename="Output"
-Id          crimson-voice-12345678
+ID          crimson-voice-12345678
 Name        myproject
-Region Id   aws-us-east-2
+Region ID   aws-us-east-2
 Created At  2026-04-15T11:17:30Z
 ```
 
@@ -281,8 +283,16 @@ neon projects get muddy-wood-123456
 ```
 
 ```text filename="Output"
-Id          muddy-wood-123456
-Name        dev_project_1
-Region Id   aws-us-west-2
-Created At  2026-07-09T17:04:29Z
+Project
+Name               dev_project_1
+ID                 muddy-wood-123456
+Region ID          aws-us-west-2
+Postgres Version   18
+Organization       org-xxxxxxxx-xxxx
+Default Compute    0.25 CU
+History Retention  6 hours
+Created At         2026-07-09T17:04:29Z
+Updated At         2026-07-09T17:04:29Z
 ```
+
+The table shows a detail view: Postgres version, organization, default compute range, and history retention alongside the identifiers. For the complete project record, including all settings and quotas, use `--output json`.

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-your-staging-database-never-matches-production/cover.jpg
-  alt: null
+  alt: 'Two metal puzzle pieces labeled STAGE and PROD that don''t fit together, on a purple and black background'
 isFeatured: false
 seo:
   title: Why Your Staging Database Never Matches Production - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-your-staging-database-never-matches-production/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/why-your-staging-database-never-matches-production/neon-stage-prod-1-1024x576-86926ee3.jpg)
+![Mismatched metal puzzle pieces labeled STAGE and PROD, showing staging and production drifting apart](https://cdn.neonapi.io/public/images/pages/blog/why-your-staging-database-never-matches-production/neon-stage-prod-1-1024x576-86926ee3.jpg)
 
 Back when hashtags were a thing, you could search Twitter and find [#NoStaging](https://x.com/PipelineConf/status/1153952962835861505), a community dedicated to banishing the concept of staging from the development world. In the eyes of the #NoStagers, [staging was costly, confusing, and corruptible](https://readwrite.com/staging-servers/).
 

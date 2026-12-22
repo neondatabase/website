@@ -14,14 +14,14 @@ updatedOn: '2026-06-11T23:50:21.258Z'
 </DocsList>
 
 <DocsList title="Related topics" theme="docs">
-<a href="/docs/guides/vercel-native-integration">Neon Postgres Native Integration</a>
+<a href="/docs/guides/vercel-managed-integration">Neon Postgres Native Integration</a>
 </DocsList>
 </InfoBlock>
 
 The [Neon Postgres Native Integration](https://vercel.com/marketplace/neon), available on the Vercel Marketplace, allows you to add a Postgres database to your Vercel project. You can optionally configure the integration to create a database branch for each Vercel preview deployment. This guide explains how to set up that configuration.
 
 <Admonition type="note">
-The database branching preview feature requires a paid Neon plan (Launch or Scale). If you are on the Vercel Postgres legacy plan, you will need to [change your plan](/docs/guides/vercel-native-integration#changing-your-plan) to use this feature.
+The database branching preview feature requires a paid Neon plan (Launch or Scale). If you are on the Vercel Postgres legacy plan, you will need to [change your plan](/docs/guides/vercel-managed-integration) to use this feature.
 </Admonition>
 
 <details>
@@ -45,8 +45,8 @@ The database branching preview feature requires a paid Neon plan (Launch or Scal
 
 ## Prerequisites
 
-- You're a Vercel user and you've installed Neon's [Native Vercel Integration](https://vercel.com/marketplace/neon) from the Vercel Marketplace. For instructions, see [Install the Neon Postgres Native Integration on Vercel](/docs/guides/vercel-native-integration).
-- You have an existing Neon Database in Vercel, accessible from the **Storage** tab on the Vercel Dashboard. If not, see [Adding Databases](/docs/guides/vercel-native-integration#adding-more-databases).
+- You're a Vercel user and you've installed Neon's [Native Vercel Integration](https://vercel.com/marketplace/neon) from the Vercel Marketplace. For instructions, see [Install the Neon Postgres Native Integration on Vercel](/docs/guides/vercel-managed-integration).
+- You have an existing Neon Database in Vercel, accessible from the **Storage** tab on the Vercel Dashboard. If not, see [Adding Databases](/docs/guides/vercel-managed-integration).
 - Your Vercel project is **not** yet connected to a Neon Database in Vercel. If your database is already connected, you will need to disconnect before performing the setup. See [Disconnecting a database](#disconnecting-a-database).
 
 ## Connect your Vercel project to a Neon database
@@ -61,7 +61,7 @@ To connect your Vercel project to your Neon database:
 
 4. On the **Connect Project** dialog:
    1. Select the Vercel project you want to connect to.
-   1. Under **Environments**, choose the Vercel environments you want to make your database available to (**Development**, **Preview**, **Production**). This will add a set of database [environment variables](/docs/guides/vercel-native-integration#environment-variables-set-by-the-integration) to the selected environments in your Vercel project.
+   1. Under **Environments**, choose the Vercel environments you want to make your database available to (**Development**, **Preview**, **Production**). This will add a set of database [environment variables](/docs/guides/vercel-managed-integration#environment-variables-set-by-the-integration) to the selected environments in your Vercel project.
 
    1. Under **Deployments**:
       - Enable the **Resource is required to be in an active state before deployment can start** option. This setting ensures that a database branch can be created.
