@@ -39,4 +39,7 @@ export default defineConfig({
     exclude: ['**/*.test.*', '**/__tests__/**'],
     include: ['src/**/*.{js,jsx,mjs}', 'scripts/**/*.mjs', 'content/**/*.md'],
   },
+  verify: ['copybook/**/*.verify.mjs'],
+  // Eval sets sync to the hosted Gauge org the CLI is signed in to.
+  gauge: { hosted: true },
 });

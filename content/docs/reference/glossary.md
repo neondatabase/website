@@ -12,7 +12,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/conceptual-guides/glossary
   - /docs/cloud/concepts
-updatedOn: '2026-11-29T22:51:09.613Z'
+updatedOn: '2026-12-02T13:42:41.858Z'
 ---
 
 ## Core Neon terms
@@ -23,8 +23,8 @@ The terms most Neon tasks depend on: the Neon object model and each product area
 
 - [Neon](#neon): The backend for apps and agents.
 - [Organization](#organization): A shared account that lets a team manage projects, billing, and members together.
-- [Project](#project): A collection of branches, databases, roles, and other project resources and settings.
-- [Branch](#branch): An isolated copy of your data, similar to a Git branch, that includes databases, schemas, tables, and roles.
+- [Project](#project): The top-level container for your app's backend: its branches, settings, Postgres database, and backend services.
+- [Branch](#branch): An isolated copy of your data and backend services, similar to a Git branch.
 - [Region](#region): The geographic location that hosts a Neon project's resources.
 
 **Backend services**
@@ -53,7 +53,7 @@ The terms most Neon tasks depend on: the Neon object model and each product area
 
 **Data recovery**
 
-- [Instant restore](#instant-restore): Restoring a branch to its state at an earlier point in time, using Neon's change history.
+- [Instant restore](#instant-restore): Restoring a branch's Postgres data to its state at an earlier point in time, using Neon's change history.
 - [Snapshot](#snapshot): A point-in-time copy of a root branch's schema and data.
 
 **Tools**
@@ -121,7 +121,7 @@ A branch that saves a branch's previous state when you restore it with [instant 
 
 ## Branch
 
-An isolated copy of your data, similar to a Git branch, that includes databases, schemas, tables, and roles. You can create a branch from the current or a past state of another branch, and you connect to it through its [compute](#compute). See [Branching](/docs/introduction/branching).
+An isolated copy of your data and backend services, similar to a Git branch. Each branch has its own Postgres databases, schemas, tables, and roles, plus its own [Managed Better Auth](#managed-better-auth) users, [Object Storage](#object-storage) namespace, [Neon Functions](#neon-functions) deployments, [AI Gateway](#ai-gateway) endpoint, [Realtime](#realtime) setting, and [Data API](#data-api) configuration. You create a branch from the current or a past state of another branch, and connect to its database through its [compute](#compute). See [Branching](/docs/introduction/branching).
 
 ## Branch archiving
 
@@ -133,7 +133,7 @@ A setting that deletes a [branch](#branch) automatically at a time you choose, s
 
 ## Branching
 
-A Neon feature that creates [branches](#branch), isolated copies of your data for development, testing, and other workflows. See [Branching](/docs/introduction/branching).
+A Neon feature that creates [branches](#branch), isolated copies of your data and backend services for development, testing, and other workflows. See [Branching](/docs/introduction/branching).
 
 ## Business plan
 
@@ -309,7 +309,7 @@ A Neon Console tool that imports an existing Postgres database into Neon from it
 
 ## Instant restore
 
-Restoring a branch to its state at an earlier point in time, using Neon's change [history](#history). How far back you can go depends on your [history window](#history-window). See [Instant restore](/docs/postgres/backup-restore/branch-restore).
+Restoring a branch's Postgres data to its state at an earlier point in time, using Neon's change [history](#history). [Object Storage](#object-storage) buckets and objects stay as they are. How far back you can go depends on your [history window](#history-window). See [Instant restore](/docs/postgres/backup-restore/branch-restore).
 
 ## IP Allow
 
@@ -481,7 +481,7 @@ A Neon feature that connects your app to Neon databases through AWS PrivateLink,
 
 ## Project
 
-A collection of branches, databases, roles, and other project resources and settings. A project contains a primary [compute](#compute) that runs Postgres. It may also include [read replicas](#read-replica). A Neon account may have multiple projects.
+The top-level container for your app's backend: its branches, settings, [Lakebase Postgres](#lakebase-postgres) database, and backend services such as [Managed Better Auth](#managed-better-auth), [Object Storage](#object-storage), [Neon Functions](#neon-functions), the [AI Gateway](#ai-gateway), [Realtime](#realtime), and the [Data API](#data-api). Each branch has its own primary [compute](#compute) and can have [read replicas](#read-replica). An [organization](#organization) can have multiple projects. See [Manage projects](/docs/manage/projects).
 
 ## Project collaboration
 
@@ -541,7 +541,7 @@ In logical replication, a record on the publisher that tracks replication progre
 
 ## Reset from parent
 
-An operation that replaces a child branch's databases with the latest schema and data from its parent branch, discarding changes on the child. See [Reset from parent](/docs/guides/reset-from-parent).
+An operation that replaces a child branch's databases and [Object Storage](#object-storage) buckets with the latest state of its parent branch, discarding changes on the child. See [Reset from parent](/docs/guides/reset-from-parent).
 
 ## Root branch
 

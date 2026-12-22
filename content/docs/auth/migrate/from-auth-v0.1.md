@@ -323,6 +323,10 @@ const { data: session } = await auth.getSession();
 
 The new format is consistent with Better Auth's standard response pattern.
 
+#### Error handling
+
+The `{ data, error }` format applies to the server `auth` instance. Methods on the browser client from `createAuthClient()` throw when a request fails. [Handling errors](/docs/auth/quick-start/nextjs-api-only#handling-errors) describes the error shape in the current `@neon/auth` package.
+
 ## Configuration options
 
 The `createNeonAuth()` function accepts these configuration options:
@@ -342,8 +346,8 @@ export const auth = createNeonAuth({
 
 The v0.2 SDK includes automatic session caching that reduces API calls by 95-99%:
 
-- Session data is cached in a signed cookie (`__Secure-neon-auth.next.session_data`)
-- Cache is valid for 5 minutes by default (configurable via `sessionDataTtl`)
+- Session data is cached in a signed cookie (`__Secure-neon-auth.local.session_data`)
+- Cache is valid for 5 minutes by default (configurable with `cookies.sessionDataTtl`)
 - Automatically refreshed when the session token is refreshed
 - Falls back to API calls if cache is stale or missing
 

@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/relational-databases-success/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/relational-databases-success/neon-relational-databases-1-1-12ea01fc.jpg)
+![Cover reading The crushing success of relational databases, with a bronze medal bearing the Postgres elephant](https://cdn.neonapi.io/public/images/pages/blog/relational-databases-success/neon-relational-databases-1-1-12ea01fc.jpg)
 
 Every once in a while, a revolutionary product comes along and changes everything.
 
