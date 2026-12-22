@@ -24,7 +24,7 @@ updatedOn: '2026-12-22T13:43:17.485Z'
 <a href="#installation-walkthrough">How to install it from the Vercel Marketplace</a>
 <a href="#enable-automated-preview-branching-recommended">How (and why) to enable automated Preview Branching</a>
 <a href="#choose-a-production-branch">How to choose which branch feeds Vercel Production</a>
-<a href="#managing--billing">Where to manage billing and configuration</a>
+<a href="#managing-and-billing">Where to manage billing and configuration</a>
 </DocsList>
 
 <DocsList title="Related topics" theme="docs">
