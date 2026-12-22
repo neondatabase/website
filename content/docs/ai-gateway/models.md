@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:46:26.111Z'
+updatedOn: '2026-12-22T18:04:52.475Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -78,6 +78,8 @@ You can raise your limits in either of these ways:
 Verifying with LinkedIn is optional, and you can do it any time. Neon is part of Databricks, so LinkedIn's consent screen asks you to share your information with Databricks.
 
 If you're an organization admin and your organization isn't verified, your project's **AI Gateway** page shows a strip that reads "Verify your identity to raise your limits to ..." with a **Verify with LinkedIn** button. If you dismiss the strip, select **Raise limits** next to your limits to bring it back.
+
+![AI Gateway credits bar with unverified limits, and the strip with Verify with LinkedIn](/docs/ai-gateway/ai-gateway-verify-linkedin.png)
 
 The strip doesn't appear when:
 
