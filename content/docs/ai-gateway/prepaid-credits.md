@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:02:39.183Z'
+updatedOn: '2026-12-22T17:37:43.931Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -102,8 +102,8 @@ and abuse: per-minute token limits and a daily spend limit. Verified accounts
 get higher limits than unverified accounts. For the values, see
 [Rate limits](/docs/ai-gateway/models#rate-limits).
 
-The credits card on the project's **AI Gateway** page in the Console shows your
-current limits. A `429` response with `REQUEST_LIMIT_EXCEEDED` means you've
+The **AI Gateway credits** bar at the top of your project's **AI Gateway** page
+shows your current limits. The Billing page doesn't show them. A `429` response with `REQUEST_LIMIT_EXCEEDED` means you've
 reached one of them.
 
 Short-window rate limits, the daily spend limit, and balance depletion are distinct:
