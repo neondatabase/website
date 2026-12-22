@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-21T19:37:02.953Z'
+updatedOn: '2026-12-22T14:07:19.158Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -50,41 +50,48 @@ If you hit the limit, you'll receive a `429 Too Many Requests` response with a m
 
 The TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
 
-Both 200,000 TPM limits are soft limits, and you can raise them. See [Unverified and verified accounts](#unverified-and-verified-accounts) and [Raise your limits](#raise-your-limits).
+Both 200,000 TPM limits are soft limits. To raise them, see [Raise your limits](#raise-your-limits).
 
 A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day by default and can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
 ### Unverified and verified accounts
 
-AI Gateway accounts start as **unverified**, with lower limits. A **verified** account gets higher limits. An organization becomes verified when an organization admin [verifies with LinkedIn](#verify-with-linkedin), or when Neon's trust and safety checks verify it.
+AI Gateway accounts start as **unverified**, with lower limits. **Verified** accounts get higher limits. Your organization becomes verified when Neon's account check verifies it, or when an organization admin [verifies with LinkedIn](#verify-with-linkedin).
 
-To see your organization's current limits, open the project's **AI Gateway** page in the Console (not the Billing page). The credits card shows your current limits, tokens per minute and daily spend, with an **Unverified** or **Verified** badge. While verifying would raise your limits, the Console also shows the limits you get after verifying.
+To see your current limits, open your project's **AI Gateway** page in the Console. The credits card shows your tokens-per-minute and daily spend limits with an **Unverified** or **Verified** badge. If verifying would raise your limits, the page also shows the limits you'd get.
 
 ### Raise your limits
 
 You can raise your limits in either of these ways:
 
 - **Verify with LinkedIn.** Organization admins can do this from the Console. See [Verify with LinkedIn](#verify-with-linkedin).
-- **Request a limit increase from support.** This is available on paid plans except Launch. On the project's **AI Gateway** page, open the menu (▾) next to **Verify with LinkedIn** and select **Request limit increase from support**, which opens the support form with your current limits filled in. You can also select **Increase your platform limits** in the Console's support center. The **Free** and **Launch** plans have no support path for limit increases.
+- **Request a limit increase from support.** On the project's **AI Gateway** page, open the menu next to **Verify with LinkedIn** and select **Request limit increase from support**. The support form opens with your current limits filled in. You can also select **Increase your platform limits** in the Console's support center. This option is available on paid plans except Launch. The Free and Launch plans have no support path for limit increases.
 
 #### Verify with LinkedIn
 
-Verifying with LinkedIn is optional, and you can verify now or any time. Neon is part of Databricks, so LinkedIn's consent screen asks you to share your information with Databricks.
+Verifying with LinkedIn is optional, and you can do it any time. Neon is part of Databricks, so LinkedIn's consent screen asks you to share your information with Databricks.
 
-Organization admins see the offer on the project's **AI Gateway** page in the Console when their organization isn't verified yet and uses AI Gateway credits or a paid plan. A strip on that page reads "Verify your identity to raise your limits to ..." and has a **Verify with LinkedIn** button. If you dismiss the strip, **Raise limits** next to your limits brings it back.
+If you're an organization admin and your organization isn't verified, your project's **AI Gateway** page shows a strip that reads "Verify your identity to raise your limits to ..." with a **Verify with LinkedIn** button. If you dismiss the strip, select **Raise limits** next to your limits to bring it back.
+
+The strip doesn't appear when:
+
+- Your organization is already verified.
+- Neon's account check hasn't finished. On the Free plan, the check runs after your first credit purchase.
+- Verifying wouldn't raise any of your limits.
 
 To verify:
 
+1. In the Console, open your project's **AI Gateway** page.
 1. Select **Verify with LinkedIn**.
-1. In the **Verify you're a real person** dialog, review what LinkedIn shares and select **Verify on LinkedIn**. Allow popups for the Console if your browser blocks the LinkedIn window.
+1. In the **Verify you're a real person** dialog, review what LinkedIn shares and select **Verify on LinkedIn**. If your browser blocks the LinkedIn window, allow popups for the Console.
 1. Sign in to LinkedIn and allow access.
 1. You return to the Console.
 
 When verification succeeds, the Console shows "You're verified on LinkedIn", and your higher limits apply. Otherwise, you see one of these messages:
 
 - **One more step on LinkedIn**: your LinkedIn account needs additional verification. Complete it on LinkedIn, then verify again.
-- **LinkedIn verification unavailable**: LinkedIn isn't currently offered in your region or for your account type.
-- **Verification unavailable**: LinkedIn couldn't verify your account.
+- **LinkedIn verification unavailable**: LinkedIn isn't offered in your region or for your account type. [Contact Support](/docs/introduction/support) to verify your account another way.
+- **Verification unavailable**: LinkedIn couldn't verify your account. [Contact Support](/docs/introduction/support) if you need higher limits.
 
 The verification dialog describes what happens with your information:
 
