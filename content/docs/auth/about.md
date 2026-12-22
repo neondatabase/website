@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/guides/neon-auth-how-it-works
   - /docs/guides/neon-auth-best-practices
   - /docs/neon-auth/about
-updatedOn: '2026-12-02T13:37:46.861Z'
+updatedOn: '2026-12-18T01:04:32.676Z'
 ---
 
 Managed Better Auth is the managed authentication service in the Neon backend for apps and agents. It stores users, sessions, and auth configuration directly in your Neon database. When you branch your database, your entire auth state branches with it, so you can test real authentication workflows in preview environments.
@@ -157,7 +157,7 @@ Beyond the quick starts on this site, the [neondatabase/neon-js](https://github.
 
 Managed Better Auth is currently available for AWS regions only. Azure support is not yet available.
 
-Managed Better Auth isn't supported on projects with [IP Allow](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) or [Private Networking](/docs/guides/neon-private-networking#private-networking-and-other-neon-services) enabled. These controls don't protect Managed Better Auth, and auth requests fail while either is enabled.
+Managed Better Auth isn't supported on projects with [IP Allow](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) or [Private Networking](/docs/guides/neon-private-networking#private-networking-and-other-neon-services) enabled. These controls don't protect Managed Better Auth, and auth requests fail while either is enabled. If IP Allow applies to [protected branches only](/docs/introduction/ip-allow#ip-allow-together-with-protected-branches), you can still use Managed Better Auth on branches that aren't protected.
 
 ## Pricing
 

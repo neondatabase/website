@@ -6,7 +6,7 @@ const scaffoldCommand = 'neon functions new software-factory';
 
 const softwareFactoryPageContent = {
   // Update this date when the page copy changes.
-  updatedOn: '2026-12-16',
+  updatedOn: '2026-12-19',
   slug: 'software-factory',
   hero: {
     label: 'Software factory',
@@ -74,11 +74,21 @@ const softwareFactoryPageContent = {
       layout: 'covers',
       items: [
         {
+          type: 'Databricks blog',
+          title: 'Using Lakebase to make Lakebase more reliable',
+          description:
+            'Every hour, agents investigate Lakebase availability dips and open a pull request when the evidence supports a fix.',
+          url: 'https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable',
+          date: '2026-12-18',
+          author: 'Shivam Dixit and Hans Norheim',
+          image: '/images/pages/software-factory/using-lakebase-make-lakebase-more-reliable.jpg',
+        },
+        {
           type: 'Blog post',
-          title: 'Build a software factory for your growth experiments',
+          title: 'Build a software factory for your product experiments',
           description:
             'Agents find where users drop off in the Neon Console, suggest experiments, and build the A/B tests we pick.',
-          url: '/blog/build-a-software-factory-for-your-growth-experiments',
+          url: '/blog/build-a-software-factory-for-your-product-experiments',
           date: '2026-12-14',
           author: 'Rodney Sherwin Shibu',
           image:
@@ -315,7 +325,7 @@ const softwareFactoryPageContent = {
         id: 'software-factory-examples',
         question: 'What are real examples of software factories?',
         answer:
-          '<p>Neon’s <a href="/blog/build-a-software-factory-for-your-growth-experiments">growth factory</a> turns approved experiment ideas into A/B tests. Another factory <a href="/blog/how-to-safely-collect-product-feedback-from-coding-agents">triages feedback from coding agents</a>. In a <a href="/blog/we-let-a-software-factory-work-on-database-storage-for-a-month">month-long storage engineering experiment</a>, the team merged 187 pull requests and completed the code for four projects. Human review was the bottleneck.</p>',
+          '<p>Neon’s <a href="/blog/build-a-software-factory-for-your-product-experiments">experiment factory</a> turns approved experiment ideas into A/B tests. Another factory <a href="/blog/how-to-safely-collect-product-feedback-from-coding-agents">triages feedback from coding agents</a>. In a <a href="/blog/we-let-a-software-factory-work-on-database-storage-for-a-month">month-long storage engineering experiment</a>, the team merged 187 pull requests and completed the code for four projects. Human review was the bottleneck. The Lakebase team runs a <a href="https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable">reliability factory</a> that investigates availability dips and opens tested fixes for engineers to approve.</p>',
       },
     ],
   },

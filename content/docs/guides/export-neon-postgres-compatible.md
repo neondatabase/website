@@ -17,7 +17,7 @@ updatedOn: '2026-11-10T14:00:10.000Z'
 
 This topic describes how to export your **Neon** database to a **Postgres-compatible** archive using the Postgres **`pg_dump`** utility. You get a normal custom-format dump (for example `-Fc`) that any Postgres toolchain can consume.
 
-Once you have the archive, importing it is standard Postgres tooling. The **[Restore on your destination](#restore-on-your-destination-with-pg-restore)** section below shows a **`pg_restore`** command that pairs with the **`-Fc`** export. **You must still check your destination Postgres platform or provider.** Their docs are authoritative for SSL, networking, extensions, roles, empty-database requirements, and any managed import UI they offer.
+Once you have the archive, importing it is standard Postgres tooling. The **[Restore on your destination](#restore-on-your-destination-with-pgrestore)** section below shows a **`pg_restore`** command that pairs with the **`-Fc`** export. **You must still check your destination Postgres platform or provider.** Their docs are authoritative for SSL, networking, extensions, roles, empty-database requirements, and any managed import UI they offer.
 
 ## Export steps on Neon
 
