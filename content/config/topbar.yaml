@@ -1,4 +1,4 @@
-text: 'Learn how to build your software factory on Neon'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/building-a-software-factory-on-neon'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

@@ -14,7 +14,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/billing
-updatedOn: '2026-11-19T14:47:17.800Z'
+updatedOn: '2026-12-17T01:15:34.877Z'
 ---
 
 <InfoBlock>
@@ -72,7 +72,7 @@ If an auto-debit payment transaction fails, Neon sends a request to update your 
 
 ### Failing payments for Indian customers
 
-Neon’s billing system uses **Stripe Checkout**, which does not currently support **e-Mandates** (a requirement from the Reserve Bank of India) (RBI) for automatic recurring payments. Because of this, customers in India cannot set up automatic monthly payments. In the event of a payment failure, please [contact support](/docs/introduction/support) to request a link to your invoice to complete the payment manually.
+Neon’s billing system uses **Stripe Checkout**, which does not currently support **e-Mandates** (a requirement from the Reserve Bank of India) (RBI) for automatic recurring payments. Because of this, customers in India cannot set up automatic monthly payments. If a payment fails, you can complete it yourself: organization admins (or the account owner on a personal account) can select **Pay invoice** on the unpaid invoice. See [Pay an invoice](#pay-an-invoice).
 
 ## Update your billing email
 
@@ -185,6 +185,8 @@ To downgrade from a **legacy Enterprise plan**, please open a support ticket. Ca
 ## How to prevent further monthly charges to your account
 
 If you're on a Neon paid plan, you need to downgrade to the Free plan to avoid further monthly charges. You can do so from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console.
+
+When you downgrade to the Free plan, Neon closes your current billing period and issues a final invoice shortly after. The invoice covers the charges you've accrued so far in the current month and is charged to your payment method when it's issued, not on the first day of the next month.
 
 ## Delete your account
 

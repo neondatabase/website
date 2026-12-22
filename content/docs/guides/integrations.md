@@ -19,7 +19,7 @@ redirectFrom:
   - /docs/integrations/draxlr
   - /docs/guides/logical-replication-decodable
   - /docs/guides/logical-replication-stacksync
-updatedOn: '2026-11-27T05:28:08.327Z'
+updatedOn: '2026-12-16T12:43:37.289Z'
 ---
 
 ## Authentication
@@ -82,9 +82,13 @@ updatedOn: '2026-11-27T05:28:08.327Z'
 
 <TechCards>
 
+<a href="/docs/guides/resend" title="Resend" description="Send Managed Better Auth and app emails, store email events, and receive email with Resend" icon="resend"></a>
+
 <a href="/docs/guides/loops" title="Loops" description="Send Managed Better Auth emails and sync users with Loops" icon="loops"></a>
 
 <a href="/docs/guides/autosend" title="AutoSend" description="Send emails, start automations, and store email events with AutoSend" icon="autosend"></a>
+
+<a href="/docs/guides/mailtrap" title="Mailtrap" description="Send Managed Better Auth emails, test them on branches with Email Sandbox, and store email events with Mailtrap" icon="mailtrap"></a>
 
 </TechCards>
 

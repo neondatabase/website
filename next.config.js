@@ -39,6 +39,13 @@ const defaultConfig = {
       './public/images/og-image/docs-background.jpg',
       './public/images/technology-logos/neon-dark.svg',
     ],
+    '/examples/[slug]/og': [
+      './src/fonts/geist-mono/GeistMono-Regular.ttf',
+      './src/fonts/inter/Inter-Regular.ttf',
+      './public/images/og-image/logo.png',
+      './public/images/og-image/docs-background.jpg',
+      './content/data/examples.yaml',
+    ],
     '/mcp-server/stats/og': [
       './src/fonts/geist-mono/GeistMono-Regular.ttf',
       './src/fonts/inter/Inter-Regular.ttf',
@@ -305,11 +312,30 @@ const defaultConfig = {
         destination: '/about-us',
         permanent: true,
       },
-      ...['/plans', '/pricing/plans', '/pro', '/upgrade', '/premium'].map((source) => ({
-        source,
-        destination: '/pricing',
+      ...['/plans', '/pricing/plans', '/pro', '/upgrade', '/premium', '/docs/pricing'].map(
+        (source) => ({
+          source,
+          destination: '/pricing',
+          permanent: true,
+        })
+      ),
+      // Docs URLs that agents guess and that 404 (Vercel request logs). Redirects that
+      // land on a heading or outside /docs live here; the rest are redirectFrom entries.
+      {
+        source: '/docs/storage/limits',
+        destination: '/docs/storage/overview#limits',
         permanent: true,
-      })),
+      },
+      {
+        source: '/docs/introduction/change-plan',
+        destination: '/docs/introduction/manage-billing#change-your-plan',
+        permanent: true,
+      },
+      {
+        source: '/docs/introduction/what-is-neon',
+        destination: '/docs',
+        permanent: true,
+      },
       ...['/developer', '/developers'].map((source) => ({
         source,
         destination: '/docs',
@@ -2265,6 +2291,11 @@ const defaultConfig = {
         permanent: true,
       },
       {
+        source: '/blog/build-a-software-factory-for-your-growth-experiments',
+        destination: '/blog/build-a-software-factory-for-your-product-experiments',
+        permanent: true,
+      },
+      {
         source: '/blog/the-non-obviousness-of-postgres-roles',
         destination: '/blog/postgres-roles',
         permanent: true,
@@ -2408,6 +2439,23 @@ const defaultConfig = {
         destination: '/docs/ai-gateway/overview',
         permanent: true,
       },
+      // Retired AI Gateway models: send their detail pages (and .md copies) to the successor.
+      ...[
+        ['gpt-5', 'gpt-5-5'],
+        ['gpt-5-mini', 'gpt-5-4-mini'],
+        ['gpt-5-nano', 'gpt-5-4-nano'],
+      ].flatMap(([from, to]) => [
+        {
+          source: `/docs/ai-gateway/models/${from}`,
+          destination: `/docs/ai-gateway/models/${to}`,
+          permanent: true,
+        },
+        {
+          source: `/docs/ai-gateway/models/${from}.md`,
+          destination: `/docs/ai-gateway/models/${to}.md`,
+          permanent: true,
+        },
+      ]),
       {
         source: '/docs/auth',
         destination: '/docs/auth/overview',
@@ -3019,16 +3067,15 @@ const defaultConfig = {
         destination: '/platform-terms',
         permanent: true,
       },
-      // /demos index and /templates gallery removed (outdated marketing pages).
       // /demos/* sub-routes (regional-latency, ping-thing) remain as external rewrites below.
       {
         source: '/demos',
-        destination: '/use-cases',
+        destination: '/examples',
         permanent: true,
       },
       {
         source: '/templates',
-        destination: 'https://github.com/neondatabase/examples',
+        destination: '/functions/templates',
         permanent: true,
       },
       {
@@ -3054,6 +3101,26 @@ const defaultConfig = {
       {
         source: '/use-cases/fast-dev-workflows',
         destination: '/use-cases/branching-workflows',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/dev-test',
+        destination: '/use-cases/branching-workflows',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-tenant',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-user',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/postgres-for-saas',
+        destination: '/platforms',
         permanent: true,
       },
       ...docsRedirects,
@@ -3095,13 +3162,16 @@ const defaultConfig = {
         // /docs/skill.md is a single-entrypoint alias for the primary skill (see config/skills.json).
         // Update the destination here if the primary skill changes.
         { source: '/docs/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
+        // Every file in the skill, not just SKILL.md: SKILL.md links references/ and
+        // scripts/ relatively, so an agent that loaded it from a .well-known URL
+        // requests them there too.
         {
-          source: '/docs/.well-known/agent-skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/docs/.well-known/agent-skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         {
-          source: '/docs/.well-known/skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/docs/.well-known/skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         // /docs.md serves the canonical, curated docs index (llms.txt) instead of a
         // generated page-listing. beforeFiles so the [slug] catch-all doesn't intercept it.
@@ -3110,6 +3180,11 @@ const defaultConfig = {
         // /feedback.md is the agent feedback discovery URL; it serves the Send feedback
         // docs page mirror. Keep in sync with CUSTOM_MARKDOWN_PATHS in ai-agent-detection.js.
         { source: '/feedback.md', destination: '/md/docs/introduction/feedback.md' },
+        // Design system aliases for public/design.md (the DESIGN.md convention and the
+        // brand page's .md). Keep in sync with CUSTOM_MARKDOWN_PATHS in ai-agent-detection.js.
+        { source: '/DESIGN.md', destination: '/design.md' },
+        { source: '/brand.md', destination: '/design.md' },
+        { source: '/.well-known/design.md', destination: '/design.md' },
         ...Object.entries(GENERATED_PAGE_MARKDOWN_PATHS)
           // /auth.md is the existing Claimable Neon protocol. The Auth product
           // page exposes its separate Markdown mirror at /md/auth-page.md.
@@ -3146,12 +3221,12 @@ const defaultConfig = {
         // /skill.md is a single-entrypoint alias for the primary skill (see config/skills.json).
         // Update the destination here if the primary skill changes.
         {
-          source: '/.well-known/agent-skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/.well-known/agent-skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         {
-          source: '/.well-known/skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/.well-known/skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         { source: '/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
         { source: '/docs/changelog/:path*.md', destination: '/md/changelog/:path*.md' },
