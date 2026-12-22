@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:41:47.975Z'
+updatedOn: '2026-12-22T17:46:26.111Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -93,7 +93,7 @@ To verify:
 1. Sign in to LinkedIn and allow access.
 1. You return to the Console.
 
-When verification succeeds, the Console shows "You're verified on LinkedIn", and your higher limits apply. Otherwise, you see one of these messages:
+When verification succeeds, the Console shows "You're verified on LinkedIn", and your higher limits apply. The **AI Gateway credits** bar then shows a **Verified** badge with your new limits, and the strip no longer appears. Otherwise, you see one of these messages:
 
 - **One more step on LinkedIn**: your LinkedIn account needs additional verification. Complete it on LinkedIn, then verify again. See [Verifications on your LinkedIn profile](https://www.linkedin.com/help/linkedin/answer/a1359065).
 - **LinkedIn verification unavailable**: LinkedIn isn't offered in your region or for your account type. [Contact Support](/docs/introduction/support) to verify your account another way.
