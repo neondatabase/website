@@ -7,7 +7,7 @@ summary: >-
   layer 1.0 breaking changes. Use this page when updating scripts, CI jobs, or
   apps that call the Neon Platform API with TypeScript.
 enableTableOfContents: true
-updatedOn: '2026-12-17T19:48:16.643Z'
+updatedOn: '2026-12-22T19:22:17.759Z'
 ---
 
 <Admonition type="note" title="@neondatabase/api-client still works">
