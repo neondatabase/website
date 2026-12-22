@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T06:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [Command Code](https://commandcode.ai) is a coding agent for your terminal that you start with `cmd`. Besides the models in its own plans, it can send requests to any provider you add to `~/.commandcode/providers.json`, which it calls BYOK (bring your own key) providers.
@@ -66,7 +66,7 @@ Before each model request, Command Code runs the key command from `providers.jso
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir command-code-neon && cd command-code-neon
 neon link --project-name command-code --region-id aws-us-east-2
@@ -82,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name command-code -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -93,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name command-code -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -110,7 +110,7 @@ The credential can't access Object Storage or Neon Functions, and it's separate 
 
 Each branch has its own gateway host, so first run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -121,7 +121,7 @@ Branch            main (br-sweet-snow-boqvz7y1)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -246,7 +246,7 @@ The gateway caches requests to GPT, Gemini, Kimi, and GLM models without any set
 
 Rotating replaces the token and keeps the same token ID. Find the `command-code` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -256,7 +256,7 @@ The list also shows revoked credentials, so if more than one has the name `comma
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -265,7 +265,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -278,7 +278,7 @@ Running sessions keep working, because Command Code runs the key command for eac
 
 To stop Command Code from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -307,7 +307,7 @@ Headless mode, `cmd -p`, needs a Command Code login, even when the model comes f
 
 For the model requests, create a separate Neon credential for each runner, store its token as a CI secret named `NEON_AI_GATEWAY_TOKEN`, and reference that variable in `providers.json`:
 
-```bash
+```bash filename="Terminal"
 mkdir -p ~/.commandcode
 cat > ~/.commandcode/providers.json <<'EOF'
 {
