@@ -18,10 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/cover.png
-  alt: null
+  alt: 'Agent Chat window listing todos with a Cursor MCP tooltip that reads checking your agenda'
 isFeatured: true
 seo:
-  title: Solving the MCP Authentication Headache with Vercel & Better Auth - Neon
+  title: Solving MCP Authentication with Vercel & Better Auth - Neon
   description: >-
     Implementing secure MCPs by using the Vercel MCP adapter package and Better
     Auth integration.
@@ -36,7 +36,7 @@ seo:
 ---
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/og-no-text-1024x576-aba01d14.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/og-no-text-1024x576-aba01d14.png" alt="Illustration of an agent chat listing todo items with a Cursor MCP popup checking your agenda" />
 </figure>
 
 ## The Problem
@@ -62,7 +62,7 @@ Essentially, this package is a lifesaver for Next.js developers wanting their ap
 They were able to whip together a solution based on the Model Context Protocol (MCP) specification for authorization as seen below (pretty complex):
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/image-10-8059d765.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/image-10-8059d765.png" alt="Sequence diagram: MCP OAuth flow between client, MCP server and authorization server, from 401 response to access token" />
 <figcaption>https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization</figcaption>
 </figure>
 
@@ -205,13 +205,13 @@ This was a super easy implementation that I was able to implement in agenda in l
 What this will do now is when you open up the client and it hits that endpoint, it will check for authentication, if the user doesn’t have a session it will open a popup to the loginPage we set above and ask the user to login, once we are logged in and fully setup we should see the green light to start using it:
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/image-11-115244f7.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/image-11-115244f7.png" alt="Screenshot of Cursor showing 3 available MCP servers with green status: Neon, agenda and agentuity" />
 </figure>
 
 Now all we have to do is just see whats on our agenda 😃:
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/image-12-9d60ab01.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/solving-mcp-with-vercel-and-better-auth/image-12-9d60ab01.png" alt="Screenshot of Cursor chat calling the list_workspaces and list_todos MCP tools and listing three pending todos" />
 </figure>
 
 And just like that it lets you access your todos _directly_ from the LLM client!

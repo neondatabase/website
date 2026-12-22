@@ -1,0 +1,86 @@
+<svg viewBox="0 40 928 304" width="928" height="304" xmlns="http://www.w3.org/2000/svg" data-name="cline-neon-ai-gateway-flow" role="img" aria-label="Cline, in VS Code or the terminal, reads the gateway base URL and a Neon AI Gateway token from its provider settings file on your machine. It loads the model list from /v1/models and sends each model request with its tools to /v1/chat/completions, which routes Claude, GPT, Gemini, Kimi, GLM, and Qwen requests to the model and streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Cline runs it on your machine and sends the output in the next request.">
+<defs><marker id="cline-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="cline-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="cline-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="cline-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="cline-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .code, svg[data-name="cline-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="cline-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="cline-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,73.5) scale(1.0)" style="fill: var(--fg)" fill-rule="evenodd"><path d="M17.035 3.991c2.75 0 4.98 2.24 4.98 5.003v1.667l1.45 2.896a1.01 1.01 0 01-.002.909l-1.448 2.864v1.668c0 2.762-2.23 5.002-4.98 5.002H7.074c-2.751 0-4.98-2.24-4.98-5.002V17.33l-1.48-2.855a1.01 1.01 0 01-.003-.927l1.482-2.887V8.994c0-2.763 2.23-5.003 4.98-5.003h9.962zM8.265 9.6a2.274 2.274 0 00-2.274 2.274v4.042a2.274 2.274 0 004.547 0v-4.042A2.274 2.274 0 008.265 9.6zm7.326 0a2.274 2.274 0 00-2.274 2.274v4.042a2.274 2.274 0 104.548 0v-4.042A2.274 2.274 0 0015.59 9.6z"/><path d="M12.054 5.558a2.779 2.779 0 100-5.558 2.779 2.779 0 000 5.558z"/></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">Cline</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">VS Code or CLI</text>
+  <rect x="366" y="60" width="250" height="94" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/v1/models</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">Claude, GPT, Gemini</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">Kimi, GLM, Qwen</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">Tools</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">commands, edits, reads</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">providers.json</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">base URL, nt_live_ token</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#cline-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">request, tools</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#cline-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#cline-neon-ai-gateway-flow-g)"/>
+  <path d="M616,130 L684,212" class="ln green" marker-end="url(#cline-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#cline-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">tool call</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#cline-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">output</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#cline-neon-ai-gateway-flow-g)"/>
+  <text x="322" y="206" class="small green" text-anchor="start">settings</text>
+</svg>

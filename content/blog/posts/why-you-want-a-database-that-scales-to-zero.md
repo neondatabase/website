@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/why-you-want-a-database-that-scales-to-zero/cover.jpg
-  alt: null
+  alt: 'Silver number zero with two arrows pointing inward on an orange and yellow background'
 isFeatured: false
 seo:
   title: Why You Want a Database That Scales to Zero - Neon
-  description: 'Ignore the haters, scale-to-zero DBs are better for everyone.'
+  description: 'Why scale to zero suits production Postgres: Neon suspends idle compute and wakes it in about 500 ms, cutting costs for dev, internal, and tenant apps.'
   keywords: []
   noindex: false
   ogTitle: Why You Want a Database That Scales to Zero - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/why-you-want-a-database-that-scales-to-zero/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/why-you-want-a-database-that-scales-to-zero/neon-scales-to-zero-1-1024x576-d60f6983.jpg)
+![Metal zero with arrows pointing in toward it, illustrating a database that scales to zero](https://cdn.neonapi.io/public/images/pages/blog/why-you-want-a-database-that-scales-to-zero/neon-scales-to-zero-1-1024x576-d60f6983.jpg)
 
 **Scale to zero is the Neon feature where you can say: “When my database is idle for X seconds, shut it off so I’m not paying for it, but wake it up when I need it again.” This is possible because Neon separates compute and storage: we shut off compute, storage stays safe and sound in S3. Recently, we’ve heard people say “_Prod DB’s never idle, so scale to zero isn’t for real work._” That’s just silly, let’s talk about why.**..
 
@@ -43,7 +43,7 @@ Developers need a lot of databases.
 
 But most of these needs are ephemeral. Beyond your production database and maybe a core analytics warehouse, almost every other DB a developer uses every day has low throughput and is temporary. Yet, you have to spin up an entire instance and remember to turn it off when you’re done. This costs money.
 
-At Neon, we think this straightforwardly sucks. That’s why a core feature of every single Neon instance is “[scale to zero](https://neon.com/docs/introduction/auto-suspend).” If you aren’t using your db, we’ll store the data and put the compute to sleep. You’ll incur zero compute costs during this time.
+At Neon, we think this straightforwardly sucks. That’s why a core feature of every single Neon instance is “[scale to zero](https://neon.com/docs/introduction/scale-to-zero).” If you aren’t using your db, we’ll store the data and put the compute to sleep. You’ll incur zero compute costs during this time.
 
 Given this obvious benefit, why do scale-to-zero databases get such a bad wrap? It’s because people don’t understand German escalators.
 
