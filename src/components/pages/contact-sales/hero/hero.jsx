@@ -49,10 +49,7 @@ const Hero = () => (
             <p className="max-w-[544px] text-lg leading-normal tracking-tight text-pretty text-gray-new-70 xl:text-base lg:mt-[18px] lg:max-w-xl">
               We&apos;re happy to assist you with any questions about our tech, pricing plans, and
               custom contract options. Moving a production database?{' '}
-              <Link
-                className="text-gray-new-90 underline decoration-gray-new-40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-                to={LINKS.migrationAssistance}
-              >
+              <Link theme="white-dashed" to={LINKS.migrationAssistance}>
                 Get migration help
               </Link>
               .

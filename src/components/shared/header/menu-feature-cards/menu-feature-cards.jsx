@@ -85,65 +85,88 @@ const GRAPHICS = {
 // the mobile menu is an ordinary nav > ul, so there the cards stay plain links.
 const MenuFeatureCards = ({
   items,
+  footerLink,
   linkProps: { className, ...linkProps } = {},
   className: wrapperClassName,
   ariaLabelledBy,
   withMenuSemantics = false,
 }) => (
-  <ul
-    className={cn('flex w-full min-w-0 flex-col gap-y-4', wrapperClassName)}
-    role={withMenuSemantics ? 'group' : undefined}
-    aria-labelledby={ariaLabelledBy}
-  >
-    {items.map(({ title, description, to, isExternal, graphic }) => {
-      const Graphic = GRAPHICS[graphic];
+  <>
+    <ul
+      className={cn('flex w-full min-w-0 flex-col gap-y-4', wrapperClassName)}
+      role={withMenuSemantics ? 'group' : undefined}
+      aria-labelledby={ariaLabelledBy}
+    >
+      {items.map(({ title, description, to, isExternal, graphic }) => {
+        const Graphic = GRAPHICS[graphic];
 
-      return (
-        <li key={title} className="min-h-0 flex-1" role={withMenuSemantics ? 'none' : undefined}>
-          <Link
-            className={cn(
-              'group relative flex h-full min-h-[112px] items-stretch justify-between gap-x-4 overflow-hidden p-4 ring-1 transition-colors duration-200 ring-inset',
-              'bg-white ring-gray-new-90',
-              'dark:bg-black-pure dark:ring-gray-new-20',
-              className
-            )}
-            to={to}
-            isExternal={isExternal}
-            tagName="Navigation"
-            tagText={title}
-            role={withMenuSemantics ? 'menuitem' : undefined}
-            {...linkProps}
-          >
-            <span
-              className="pointer-events-none absolute inset-px z-0 bg-black-pure opacity-[0.075] dark:bg-white"
-              style={{
-                maskImage: `url(${noise.src})`,
-                WebkitMaskImage: `url(${noise.src})`,
-                maskSize: '330px 112px',
-                WebkitMaskSize: '330px 112px',
-              }}
-              aria-hidden
-            />
-            <div
+        return (
+          <li key={title} className="min-h-0 flex-1" role={withMenuSemantics ? 'none' : undefined}>
+            <Link
               className={cn(
-                'relative z-10 flex min-w-0 flex-1 flex-col justify-end gap-y-2',
-                Graphic && 'max-w-[154px]'
+                'group relative flex h-full min-h-[112px] items-stretch justify-between gap-x-4 overflow-hidden p-4 ring-1 transition-colors duration-200 ring-inset',
+                'bg-white ring-gray-new-90',
+                'dark:bg-black-pure dark:ring-gray-new-20',
+                className
               )}
+              to={to}
+              isExternal={isExternal}
+              tagName="Navigation"
+              tagText={title}
+              role={withMenuSemantics ? 'menuitem' : undefined}
+              {...linkProps}
             >
-              <p className="flex items-baseline gap-x-2 text-lg leading-none font-medium tracking-extra-tight text-black-pure dark:text-white">
-                {title}
-                <ArrowTopRightIcon className="-translate-x-2 scale-75 text-black-pure opacity-0 transition-[translate,opacity] duration-200 group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100 dark:text-white" />
-              </p>
-              <p className="text-[13px] leading-[18px] tracking-extra-tight text-gray-new-40 dark:text-gray-new-60">
-                {description}
-              </p>
-            </div>
-            {Graphic && <Graphic />}
-          </Link>
-        </li>
-      );
-    })}
-  </ul>
+              <span
+                className="pointer-events-none absolute inset-px z-0 bg-black-pure opacity-[0.075] dark:bg-white"
+                style={{
+                  maskImage: `url(${noise.src})`,
+                  WebkitMaskImage: `url(${noise.src})`,
+                  maskSize: '330px 112px',
+                  WebkitMaskSize: '330px 112px',
+                }}
+                aria-hidden
+              />
+              <div
+                className={cn(
+                  'relative z-10 flex min-w-0 flex-1 flex-col justify-end gap-y-2',
+                  Graphic && 'max-w-[154px]'
+                )}
+              >
+                <p className="flex items-baseline gap-x-2 text-lg leading-none font-medium tracking-extra-tight text-black-pure dark:text-white">
+                  {title}
+                  <ArrowTopRightIcon className="-translate-x-2 scale-75 text-black-pure opacity-0 transition-[translate,opacity] duration-200 group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100 dark:text-white" />
+                </p>
+                <p className="text-[13px] leading-[18px] tracking-extra-tight text-gray-new-40 dark:text-gray-new-60">
+                  {description}
+                </p>
+              </div>
+              {Graphic && <Graphic />}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+    {footerLink && (
+      <Link
+        className={cn(
+          'group relative mt-4 w-fit text-[13px] leading-tight text-gray-new-40 dark:text-gray-new-60',
+          'after:absolute after:inset-x-0 after:-inset-y-3.5',
+          withMenuSemantics ? 'tracking-extra-tight' : 'tracking-snug',
+          className
+        )}
+        to={footerLink.to}
+        tagName="Navigation"
+        tagText={`${footerLink.prompt} ${footerLink.text}`}
+        role={withMenuSemantics ? 'menuitem' : undefined}
+        {...linkProps}
+      >
+        {footerLink.prompt}{' '}
+        <span className="whitespace-nowrap text-black-pure underline decoration-gray-new-50 decoration-dashed decoration-1 underline-offset-4 transition-colors duration-200 group-hover:decoration-current group-focus-visible:decoration-current dark:text-white">
+          {footerLink.text}
+        </span>
+      </Link>
+    )}
+  </>
 );
 
 MenuFeatureCards.propTypes = {
@@ -156,6 +179,11 @@ MenuFeatureCards.propTypes = {
       graphic: PropTypes.oneOf(['agents', 'platforms']),
     })
   ).isRequired,
+  footerLink: PropTypes.shape({
+    prompt: PropTypes.string.isRequired,
+    text: PropTypes.string.isRequired,
+    to: PropTypes.string.isRequired,
+  }),
   linkProps: PropTypes.shape({
     className: PropTypes.string,
     tabIndex: PropTypes.number,

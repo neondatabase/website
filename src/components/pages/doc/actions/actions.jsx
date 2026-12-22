@@ -108,7 +108,7 @@ const CopyMCPServerButton = () => {
 };
 */
 
-const Actions = ({ gitHubPath, withBorder = false, isTemplate = false }) => {
+const Actions = ({ gitHubPath, editAction, withBorder = false, isTemplate = false }) => {
   const githubBase = process.env.NEXT_PUBLIC_GITHUB_PATH;
 
   const gitHubLink = `${githubBase}${gitHubPath}`;
@@ -125,15 +125,17 @@ const Actions = ({ gitHubPath, withBorder = false, isTemplate = false }) => {
         withBorder && 'mt-5 border-t border-gray-new-90 pt-5 dark:border-gray-new-20'
       )}
     >
-      <ActionItem
-        icon={GitHubIcon}
-        text="Suggest edits"
-        url={gitHubLink}
-        tooltip="Propose changes to this page"
-        onClick={() =>
-          sendGtagEvent('Action Clicked', { text: 'Suggest edits', tag_name: 'DocsSidebar' })
-        }
-      />
+      {editAction ?? (
+        <ActionItem
+          icon={GitHubIcon}
+          text="Suggest edits"
+          url={gitHubLink}
+          tooltip="Propose changes to this page"
+          onClick={() =>
+            sendGtagEvent('Action Clicked', { text: 'Suggest edits', tag_name: 'DocsSidebar' })
+          }
+        />
+      )}
       <ActionItem
         icon={ArrowBackToTopIcon}
         text="Back to top"
@@ -145,7 +147,8 @@ const Actions = ({ gitHubPath, withBorder = false, isTemplate = false }) => {
 };
 
 Actions.propTypes = {
-  gitHubPath: PropTypes.string.isRequired,
+  gitHubPath: PropTypes.string,
+  editAction: PropTypes.node,
   withBorder: PropTypes.bool,
   isTemplate: PropTypes.bool,
 };
