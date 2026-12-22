@@ -6,7 +6,7 @@ summary: >-
   buckets via the Neon Console, the Neon API, or the S3 API. Set the access
   level to private or public_read to control who can read objects.
 enableTableOfContents: true
-updatedOn: '2026-12-17T17:10:53.162Z'
+updatedOn: '2026-12-22T19:37:53.369Z'
 ---
 
 A bucket is a named container for objects in Neon Object Storage. Buckets are scoped to a branch and inherit from parent branches when a new branch is created. No data is copied on fork.
@@ -19,7 +19,7 @@ You can create a bucket from the Neon Console, the Neon CLI, the Neon API, or di
 
 **Neon Console**
 
-In the Neon Console, navigate to your project, select a branch, and open the **Object storage** page. Click **Create bucket**, enter a name, choose an access level, and click **Create bucket**.
+In the Neon Console, navigate to your project, select a branch, and open the **Object storage** page. Click **Create bucket** (on a branch with no buckets yet, click **create a bucket yourself**), enter a bucket name, choose a visibility (**Private** or **Public**), and click **Create bucket**.
 
 <CodeTabs labels={["neon", "Neon API", "TypeScript", "Python", "AWS CLI"]}>
 
