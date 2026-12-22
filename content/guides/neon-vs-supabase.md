@@ -5,7 +5,7 @@ author: rishi-raj-jain
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2026-05-06T00:00:00.000Z'
-updatedOn: '2026-12-12T14:19:44.251Z'
+updatedOn: '2026-12-17T10:30:57.478Z'
 ---
 
 For a full backend, pick **Neon** if you want services you can compose and a backend that branches. Every Neon service uses a standard interface (Postgres, the S3 protocol, Better Auth, and OpenAI-compatible model APIs), so you use only the services you need, point standard tools at any of them, and leave whenever you want. Coding agents already know these interfaces, so they get Neon right the first time. The whole backend also branches: every pull request, preview, or AI agent gets its own copy of the database, auth users, files, and functions, usually in under a second. Pick **Supabase** if you're looking for a backend-as-a-service (BaaS), where the database, auth, storage, and realtime are built to be used together through Supabase's client libraries and row-level security policies.
@@ -71,7 +71,7 @@ On Supabase, **the Spend Cap applies to the whole organization rather than to ea
 
 ### Database
 
-Neon's database is [Lakebase Postgres](/docs/introduction/architecture-overview): Postgres 14 to 18 on separate compute and storage ([source](/docs/reference/compatibility)). Supabase runs each project on a Postgres instance with its own disk.
+Neon's database is [Lakebase Postgres](/docs/introduction/architecture-overview): Postgres 14 to 19 on separate compute and storage ([source](/docs/reference/compatibility)). Supabase runs each project on a Postgres instance with its own disk.
 
 <InlineSvg src="/docs/guides/neon-vs-supabase-architecture.svg" title="Neon runs independent services on Lakebase Postgres, a serverless core that separates compute from storage, while Supabase builds its services on a traditional Postgres instance that couples compute and disk, with auth, API, and storage state living in the database" />
 

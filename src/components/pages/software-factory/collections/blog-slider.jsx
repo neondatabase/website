@@ -110,7 +110,7 @@ const BlogSlider = ({ header, label, children }) => {
 };
 
 BlogSlider.propTypes = {
-  header: PropTypes.node.isRequired,
+  header: PropTypes.node,
   label: PropTypes.string.isRequired,
   children: PropTypes.node.isRequired,
 };

@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-16T15:24:53.810Z'
+updatedOn: '2026-12-22T13:43:02.860Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -69,9 +69,13 @@ Roles with `neon_superuser` privileges also can't grant or revoke `EXECUTE` on b
 
 You may also see internal roles Neon uses to operate your project, such as `neon_service`. They act on your behalf (which is why they can appear with `neon_superuser` membership); their credentials are managed by Neon, and they are not intended for you to use or modify.
 
+In `pg_auth_members`, the roles listed above that get `neon_superuser` membership show `cloud_admin` as the grantor. This includes your project's role. Neon grants that membership for you, so a `cloud_admin` grantor doesn't make the role an internal Neon role. You can't revoke the membership with SQL, because your roles don't have the `ADMIN` option on `neon_superuser`. `REVOKE neon_superuser FROM <role>` fails with `permission denied to revoke role "neon_superuser"`. To delete one of these roles, [delete it](#delete-a-role) in the Console, CLI, or API.
+
 ## Manage roles
 
 You can create, list, delete, and reset passwords for roles using the Neon Console, CLI, or API. Roles created in the Console or API are granted membership in the [neon_superuser](#the-neonsuperuser-role) role, and so are roles from `neon roles create` unless you pass `--access`. To create roles with limited privileges, pass `--access read_only` or `--access read_write` to the CLI, or use [SQL](#manage-roles-with-sql).
+
+Creating a role, deleting a role, and resetting a password need a read-write compute on the branch. A branch created with `neon branches create --no-compute` has no compute. On that branch, these requests fail with an error such as `create read-write endpoint to manage roles on this branch`, and Neon doesn't add a compute for you. [Create a compute](/docs/manage/computes#create-a-compute) on the branch, then retry. Listing roles and the [Reveal role password](/docs/reference/api/branches/get-project-branch-role-password) API endpoint work without a compute.
 
 ### Create a role
 
@@ -94,13 +98,13 @@ You can create, list, delete, and reset passwords for roles using the Neon Conso
 Create a role with [`neon roles create`](/docs/cli/roles#create). Pass `--no-login` to create a passwordless role:
 
 ```bash
-neon roles create --name alex
+neon roles create --name alex --no-login --project-id <project-id>
 ```
 
 By default, the role joins `neon_superuser`. Pass `--access read_only` or `--access read_write` to create a role scoped to one database's tables instead:
 
 ```bash
-neon roles create --name reporting --access read_only
+neon roles create --name reporting --access read_only --project-id <project-id>
 ```
 
 </TabItem>
@@ -419,6 +423,8 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 
 </details>
 
+If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
+
 </TabItem>
 
 </Tabs>
@@ -455,6 +461,20 @@ Set a first password with SQL, then reset it from the Console, CLI, or API:
 ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
 ```
 
+If the role's `VALID UNTIL` timestamp is in the past, any SQL `ALTER ROLE ... PASSWORD` statement fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`), because Neon reads the role's current password before it forwards the change. The statement rolls back, and the password Neon stores doesn't change. Resetting the password from the Console, CLI, or API alone doesn't help either: the reset succeeds, but the role stays expired, so sign-in still fails.
+
+Move `VALID UNTIL` forward first, without a password in the statement, then reset the password from the Console, CLI, or API:
+
+```sql
+ALTER ROLE app_user VALID UNTIL 'infinity';
+```
+
+```bash
+neon roles reset-password app_user
+```
+
+If you intentionally keep the role's password expired between maintenance windows, set `VALID UNTIL` back to a past timestamp afterward (`ALTER ROLE app_user VALID UNTIL '<past_timestamp>';`). The role keeps its `LOGIN`/`NOLOGIN` attribute, memberships, and grants. Anyone with access to the project can view a role's password in Neon; resetting a password does not clear `NOLOGIN`, so another `neon_superuser` role must run `ALTER ROLE app_user LOGIN` when you are ready to allow logins.
+
 A password set in SQL is saved in `pg_stat_statements` and in the SQL Editor's query history. To keep a role's real password out of both, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
 
 ## Manage roles with SQL
@@ -489,6 +509,14 @@ CREATE ROLE <name> WITH LOGIN PASSWORD 'password';
   Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported. A SCRAM or MD5 hash, including the one psql's `\password` command computes on your machine, fails with `Neon only supports being given plaintext passwords`. Use `ALTER ROLE <name> WITH PASSWORD '<password>'` instead of `\password`.
 
   The guidelines should help you create a password with approximately 60 bits of entropy. However, depending on the exact characters used, the actual entropy might vary slightly. Always aim for a longer and more complex password if you're uncertain. It's also recommended to use a trusted password manager to create and store your complex passwords safely.
+
+  Neon checks the password when the transaction commits. If the password is too weak, `CREATE ROLE` or `ALTER ROLE ... PASSWORD` fails, including when you run it inside a `DO` block, and no change is made. For example:
+
+  ```text shouldWrap
+  ERROR:  Received HTTP code 400 from control plane: {"request_id":"...","error":"insecure password, try including more special characters, using uppercase letters, using numbers or using a longer password"}
+  ```
+
+  Use a longer password with more character types, then run the statement again.
   </Admonition>
 
 For example, to create a read-only role for one schema:
