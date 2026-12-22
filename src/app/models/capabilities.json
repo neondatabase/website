@@ -195,17 +195,6 @@
       "imageGeneration": false
     },
     {
-      "id": "gemini-3-6-flash",
-      "owner": "google",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "gemini",
-      "responses": false,
-      "webSearch": false,
-      "imageGeneration": false
-    },
-    {
       "id": "gemini-3-flash",
       "owner": "google",
       "entitled": true,
