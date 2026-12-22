@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-22T20:04:40.482Z'
+updatedOn: '2026-12-22T20:07:46.760Z'
 ---
 
 <InfoBlock>
@@ -275,7 +275,7 @@ The integration sets the [same variables](/docs/guides/vercel-managed-integratio
 - Stored credentials for other Neon services aren't set either: there's no `NEON_AI_GATEWAY_TOKEN` and no Object Storage keys.
 - If you leave **Sensitive** on when you connect the project, `vercel env pull` returns `[SENSITIVE]` instead of the Production and Preview values. Development values aren't sensitive, so pulling Development works.
 
-The **Connect** modal in the Neon Console shows the same connection strings without a password, along with a notice that your app must supply a token as the password. Copying a connection string from the modal doesn't give you a working credential on its own.
+The **Connect** modal in the Neon Console shows the same connection strings without a password, along with a notice that your app must supply a token as the password. Copying a connection string from the modal doesn't give you a working credential on its own. The modal also has code snippets for token authentication: the **Vercel SDK** options for node-postgres and the Neon serverless driver pass `getIntegrationToken('neon')` as the password, like the examples in [Connect your app](#connect-your-app).
 
 ## Branches and preview deployments
 
