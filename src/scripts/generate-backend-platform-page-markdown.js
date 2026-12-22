@@ -162,7 +162,10 @@ const renderBackedBy = ({ label, title, highlightedTitle, trustedByLabel, metric
     highlightedTitle,
     ...metrics.map(({ value, description }) => `- **${value}** ${description}`),
     `### ${trustedByLabel}`,
-    ...quotes.map(({ text, author, post }) => `#### ${author}\n\n> ${text.join('')}\n> — ${post}`),
+    ...quotes.map(({ text, author, post, source }) => {
+      const attribution = source ? renderLink(post, source) : post;
+      return `#### ${author}\n\n> ${text.join('')}\n> — ${attribution}`;
+    }),
   ].join('\n\n');
 
 const renderPlatformFooter = (links) => {
@@ -573,6 +576,7 @@ const renderRealtimeMarkdown = (links) => {
       ]),
     renderFaq(faqItems, faqTitleLines.join(' ')),
     renderBackendServices({ ...sharedBackendPlatformContent.backendServices, ...backendServices }),
+    renderBackedBy(sharedBackendPlatformContent.backedBy),
     `## ${cta.title}`,
     cta.description,
     renderLink(cta.buttonText, cta.buttonUrl),

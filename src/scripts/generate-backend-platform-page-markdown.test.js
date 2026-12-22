@@ -4,7 +4,10 @@ import path from 'path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { lakebasePageContent } from '../constants/backend-platform-page-content';
+import {
+  lakebasePageContent,
+  sharedBackendPlatformContent,
+} from '../constants/backend-platform-page-content';
 import LINKS from '../constants/links';
 import { realtimePageContent } from '../constants/realtime-page-content';
 import { softwareFactoryPageContent } from '../constants/software-factory-page-content';
@@ -64,6 +67,16 @@ describe('backend platform page Markdown', () => {
     expect(htmlToMarkdown('<p><a href="https://example.com/a)b c">Link</a></p>')).toBe(
       '[Link](https://example.com/a%29b%20c)'
     );
+  });
+
+  it('preserves the shared quotes and links the attributions with case studies', () => {
+    for (const render of [renderObjectStorageMarkdown, renderRealtimeMarkdown]) {
+      const markdown = render(LINKS);
+      for (const { text, author, post, source } of sharedBackendPlatformContent.backedBy.quotes) {
+        expect(markdown).toContain(`#### ${author}\n\n> ${text.join('')}`);
+        expect(markdown).toContain(source ? `[${post}](${source})` : post);
+      }
+    }
   });
 
   it('renders Functions unique and shared content from the page data', () => {
