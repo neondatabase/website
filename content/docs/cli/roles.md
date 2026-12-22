@@ -10,7 +10,7 @@ summary: >-
   names are capped at 63 bytes; commands require the Neon CLI and either
   browser-based auth or an API key.
 enableTableOfContents: true
-updatedOn: '2026-12-17T19:09:03.379Z'
+updatedOn: '2026-12-22T13:43:02.860Z'
 redirectFrom:
   - /docs/reference/cli-roles
   - /docs/cli/role
@@ -70,7 +70,7 @@ neon roles list --output json
 Creates a role. The role name cannot exceed 63 bytes.
 
 <Admonition type="tip" title="Pass --project-id">
-Without `--project-id`, the CLI can act on a different project than you expect when your organization has more than one project. Pass `--project-id` in scripts and automation.
+Without `--project-id`, the CLI uses the project in `NEON_PROJECT_ID` or the `.neon` file. If neither is set and the org has several projects, the command stops with an error. Pass `--project-id` in scripts and automation.
 </Admonition>
 
 <CliUsage command="roles create" />
