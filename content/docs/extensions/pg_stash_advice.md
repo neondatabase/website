@@ -12,7 +12,7 @@ summary: >-
   database. Advice stashes persist across compute restarts and scale to zero.
 enableTableOfContents: true
 tag: new
-updatedOn: '2026-12-22T12:38:32.460Z'
+updatedOn: '2026-12-22T14:32:26.803Z'
 ---
 
 Postgres usually picks a good query plan, but not always. When the planner chooses a slow plan for an important query, the usual fixes are better statistics, a new index, or a rewritten query. Postgres 19 adds a more direct option with two modules that work together:
@@ -385,7 +385,7 @@ ALTER DATABASE neondb RESET pg_stash_advice.stash_name;
 
 ## Limitations on Neon
 
-- **Stashes are saved every 30 seconds.** Neon saves your stashes every 30 seconds and when your compute shuts down, so they survive compute restarts, including when your compute scales to zero and starts again. If your compute stops unexpectedly, changes made in the last 30 seconds can be lost. For more about restarts, see [Compute lifecycle](/docs/introduction/compute-lifecycle) and [Scale to zero](/docs/introduction/scale-to-zero).
+- **Stashes are saved every 30 seconds.** Neon saves your stashes every 30 seconds and when your compute scales to zero, so they survive compute restarts and scale to zero. If your compute restarts or stops unexpectedly, changes made in the last 30 seconds can be lost. For more about restarts, see [Compute lifecycle](/docs/introduction/compute-lifecycle) and [Scale to zero](/docs/introduction/scale-to-zero).
 - **Saved stashes are limited to 1 MB.** If your stashes take more than 1 MB on disk, Neon stops saving them and they're lost at the next restart. `pg_create_advice_stash` and `pg_set_stashed_advice` return a warning while your stashes are over the limit.
 - **New branches start with no stashes.** Stash contents aren't copied to child branches. Settings made with `ALTER ROLE` and `ALTER DATABASE` are copied, but they point to a stash that doesn't exist on the new branch, so queries use the planner's own plans without an error. To use the same advice on a child branch, create the stash and its entries again on that branch.
 - **Advice can be visible to other users.** Any role can set `pg_stash_advice.stash_name`, and the PostgreSQL documentation advises assuming that advice strings may become visible to non-privileged users. Don't put sensitive information in advice strings.
