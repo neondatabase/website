@@ -7,7 +7,7 @@ summary: >-
   hosts the sign-in and consent pages, and each tool reads and writes only the
   signed-in user's rows.
 enableTableOfContents: true
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2026-12-14T11:43:12.993Z'
 ---
 
 Let your customers use your app from Claude, Cursor, or ChatGPT. They connect to your app's MCP server, sign in with their existing account, and call tools that read and write only their own rows in Lakebase Postgres.
@@ -255,13 +255,13 @@ Append `/mcp` to the function URL from the output and deploy again:
 ```bash shouldWrap
 neon functions deploy todos \
   --src functions/todos \
-  --env "MCP_RESOURCE=https://<branch_id>-todos.compute.<cell>.aws.neon.tech/mcp"
+  --env "MCP_RESOURCE=https://<branch_id>-todos.compute.<cell>.<region>.aws.neon.tech/mcp"
 ```
 
 A new deployment can take a few minutes to serve traffic. To confirm the running value, check that `resource` in the [protected resource metadata](/docs/auth/guides/plugins/oauth-provider#protect-an-mcp-server) matches `MCP_RESOURCE`:
 
 ```bash shouldWrap
-curl https://<branch_id>-todos.compute.<cell>.aws.neon.tech/.well-known/oauth-protected-resource/mcp
+curl https://<branch_id>-todos.compute.<cell>.<region>.aws.neon.tech/.well-known/oauth-protected-resource/mcp
 ```
 
 To serve the function from your own domain instead, see [Use a custom domain](#use-a-custom-domain-optional).
@@ -632,7 +632,7 @@ neon neon-auth domain add https://<your-app>.vercel.app
 neon neon-auth config oauth-server update --enabled \
   --login-page https://<your-app>.vercel.app/auth/sign-in \
   --consent-page https://<your-app>.vercel.app/auth/consent \
-  --mcp-resource https://<branch_id>-todos.compute.<cell>.aws.neon.tech/mcp \
+  --mcp-resource https://<branch_id>-todos.compute.<cell>.<region>.aws.neon.tech/mcp \
   --mcp-client-id-metadata-documents
 
 neon neon-auth config oauth-server get
@@ -649,10 +649,10 @@ neon functions get todos
 
 neon functions deploy todos \
   --src functions/todos \
-  --env "MCP_RESOURCE=https://<child_branch_id>-todos.compute.<cell>.aws.neon.tech/mcp"
+  --env "MCP_RESOURCE=https://<child_branch_id>-todos.compute.<cell>.<region>.aws.neon.tech/mcp"
 
 neon neon-auth config oauth-server update \
-  --mcp-resource https://<child_branch_id>-todos.compute.<cell>.aws.neon.tech/mcp
+  --mcp-resource https://<child_branch_id>-todos.compute.<cell>.<region>.aws.neon.tech/mcp
 ```
 
 ## Verify the server
@@ -667,7 +667,7 @@ neon neon-auth config oauth-server update \
 3. Call the function with no token. Expect `401` and a `WWW-Authenticate` header with `resource_metadata`:
 
    ```bash
-   curl -i https://<branch_id>-todos.compute.<cell>.aws.neon.tech/mcp
+   curl -i https://<branch_id>-todos.compute.<cell>.<region>.aws.neon.tech/mcp
    ```
 
 4. Create a user on `/auth/sign-up`. Connect ChatGPT (see [Connect ChatGPT](#connect-chatgpt)) or another MCP client that supports OAuth and Streamable HTTP to the function's `/mcp` URL. Complete sign-in and consent, then call `list_todos` and `add_todo`.
@@ -702,7 +702,7 @@ neon neon-auth domain add https://localhost:3010
 neon neon-auth config oauth-server update --enabled \
   --login-page https://localhost:3010/auth/sign-in \
   --consent-page https://localhost:3010/auth/consent \
-  --mcp-resource https://<branch_id>-todos.compute.<cell>.aws.neon.tech/mcp \
+  --mcp-resource https://<branch_id>-todos.compute.<cell>.<region>.aws.neon.tech/mcp \
   --mcp-client-id-metadata-documents
 ```
 

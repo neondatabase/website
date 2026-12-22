@@ -16,6 +16,14 @@ describe('getNofollowRel', () => {
     'https://planetscale.com/docs/concepts/branching',
     'https://app.planetscale.com',
     'https://github.com/planetscale/vitess',
+    'https://nhost.io',
+    'https://docs.nhost.io/platform/self-hosting/community',
+    'https://my-app.auth.eu-central-1.nhost.run/v1',
+    'https://github.com/nhost/nhost',
+    'https://hasura.io/docs/2.0/event-triggers/overview/',
+    'https://cloud.hasura.io',
+    'https://my-project.hasura.app/v1/graphql',
+    'https://github.com/hasura/graphql-engine',
   ])('adds nofollow for %s', (href) => {
     expect(getNofollowRel(href)).toBe('noopener noreferrer nofollow');
   });
@@ -38,6 +46,10 @@ describe('getNofollowRel', () => {
     'https://supabase.com.example.com',
     'https://github.com/supabase-communityfork/repo',
     'https://github.com/neondatabase/neon',
+    'https://neon.com/docs/guides/hasura',
+    'https://notnhost.io',
+    'https://hasura.io.example.com',
+    'https://github.com/hasura-fork/graphql-engine',
   ])('leaves %s unchanged', (href) => {
     expect(getNofollowRel(href, 'noopener noreferrer')).toBeUndefined();
   });

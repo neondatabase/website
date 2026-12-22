@@ -10,7 +10,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/user-permissions-preview
-updatedOn: '2026-11-21T12:20:55.628Z'
+updatedOn: '2026-11-29T23:30:57.194Z'
 ---
 
 In Neon, access works in two layers. Your **organization role** sets a baseline level of access across every project in the org, and **per-project permissions** grant additional access on individual projects. This page explains how the two layers combine and what each role and permission lets you do.
@@ -157,7 +157,7 @@ Lists the organization members who have access to a project, with each member's 
 curl --request GET \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members' \
      --header 'accept: application/json' \
-     --header "authorization: Bearer $ORG_API_KEY" | jq
+     --header "authorization: Bearer $PERSONAL_API_KEY" | jq
 ```
 
 Example response:
@@ -187,7 +187,7 @@ Grants or updates an organization member's role on a project. Send `viewer`, `ed
 curl --request PUT \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members/{member_id}/role' \
      --header 'accept: application/json' \
-     --header "authorization: Bearer $ORG_API_KEY" \
+     --header "authorization: Bearer $PERSONAL_API_KEY" \
      --header 'content-type: application/json' \
      --data '{"role": "editor"}' | jq
 ```
@@ -215,8 +215,13 @@ Removes a member's explicit role on a project. Their organization role's default
 curl --request DELETE \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members/{member_id}/role' \
      --header 'accept: application/json' \
-     --header "authorization: Bearer $ORG_API_KEY"
+     --header "authorization: Bearer $PERSONAL_API_KEY"
 ```
+
+The response from the set and remove calls can include two rotation hints:
+
+- `credential_rotation_recommended` is `true` when the change drops the member from Editor or Admin access to Viewer or no access. Database credentials may need rotation.
+- `org_api_key_rotation_recommended` is `true` when the change removes Admin access and the member created project-scoped API keys for this project. Those keys may need rotation.
 
 ## Legacy permissions
 

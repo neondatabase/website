@@ -4,7 +4,7 @@ subtitle: Create a separate development environment for each pull request with G
 author: bobbyiliev
 enableTableOfContents: true
 createdAt: '2024-08-18T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
 On a team project, separate environments for each feature or bug fix prevent conflicts and make changes easier to test. In this guide, we'll show you how to set up a process that creates a new development environment for each pull request. We'll use GitHub Codespaces for the coding environment and Neon branching for the database.
@@ -17,7 +17,7 @@ Before we start, make sure you have:
 
 - A GitHub account that can use Codespaces
 - A [Neon](https://console.neon.tech/signup) account and project
-- A Neon API key (you can learn how to get one [here](/docs/manage/api-keys#create-an-api-key))
+- A Neon API key (you can learn how to get one [here](/docs/manage/api-keys#create-a-personal-api-key))
 - Basic knowledge of Git, GitHub Actions, and CI/CD
 
 ## Creating a new project
@@ -133,7 +133,7 @@ Now we'll set up GitHub Actions to create and delete Neon database branches auto
 
 1. In your GitHub repository, go to **Settings**, then **Secrets and variables**, then **Actions**.
 2. Click **New repository secret**.
-3. Name it `NEON_API_KEY` and paste your [Neon API key](/docs/manage/api-keys#create-an-api-key) as the value.
+3. Name it `NEON_API_KEY` and paste your [Neon API key](/docs/manage/api-keys#create-a-personal-api-key) as the value.
 4. Click **Add secret**.
 
 Next, we'll create two GitHub Actions workflows: one to create a new Neon branch when a pull request is opened, and another to delete the branch when the pull request is closed.

@@ -14,7 +14,7 @@ description: >-
   "one API for all
   models", "use Claude/GPT/Gemini", "AI SDK", "Mastra agent", "Neon AI
   Gateway", "generate embeddings", "generate images", and "log/rate-limit AI
-  calls".
+  calls". Don't use for training or hosting models.
 metadata:
   parent: neon
   source: https://github.com/neondatabase/agent-skills/tree/main/skills/neon-ai-gateway

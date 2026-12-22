@@ -60,7 +60,7 @@ A [Neon branch](/docs/introduction/branching) is a copy-on-write fork of a paren
 
 Branch-per-PR applies that idea to your preview process. Every pull request gets its own branch, forked from a chosen parent (usually production). The PR can run migrations, seed data, and run destructive tests against its own branch without touching anyone else's work, and the branch is thrown away when the PR closes.
 
-Here's how you can create and connect to a branch using the [Neon CLI](/docs/reference/cli-branches) commands:
+Here's how you can create and connect to a branch using the [Neon CLI](/docs/cli/branches) commands:
 
 ```bash
 # fork the parent's schema, data, roles, and extensions in about a second

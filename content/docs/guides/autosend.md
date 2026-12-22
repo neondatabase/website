@@ -6,21 +6,23 @@ summary: >-
   password reset emails through AutoSend SMTP, send emails from AutoSend
   templates and record AutoSend events that start automations with the
   autosend-email Function template, and store AutoSend delivery, bounce, spam,
-  and unsubscribe webhooks in Lakebase Postgres on Neon.
+  and unsubscribe webhooks in Lakebase Postgres on Neon, and answer inbound
+  email with an AI agent.
 enableTableOfContents: true
-updatedOn: '2026-11-27T08:01:51.788Z'
+updatedOn: '2026-11-29T11:02:09.358Z'
 ---
 
 [AutoSend](https://autosend.com) is an email platform for transactional and marketing email. You design emails as [templates](https://docs.autosend.com/transactional-emails/email-templates), send them through the AutoSend API or SMTP, and start [automations](https://docs.autosend.com/automations): email sequences that run when a contact is added or an event arrives.
 
-You can use AutoSend with Neon in four ways:
+You can use AutoSend with Neon in five ways:
 
-| What you want                                                        | How it works                                                                        | Where to start                                                                            |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Send Managed Better Auth emails from your own domain                 | Managed Better Auth sends its emails through AutoSend SMTP                          | [Send Managed Better Auth emails](#send-managed-better-auth-emails-through-autosend-smtp) |
-| Send transactional emails from your backend                          | A Neon Function calls the AutoSend Send Email API with a template and `dynamicData` | [Send emails from Neon Functions](#send-emails-from-neon-functions)                       |
-| Start an AutoSend automation when something happens in your app      | The same function records an AutoSend event for a contact                           | [Start automations with events](#start-automations-with-events)                           |
-| Keep a record of deliveries, bounces, spam reports, and unsubscribes | AutoSend webhooks call a Neon Function that writes each event to Postgres           | [Store email events](#store-autosend-email-events-in-postgres)                            |
+| What you want                                                        | How it works                                                                           | Where to start                                                                            |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Send Managed Better Auth emails from your own domain                 | Managed Better Auth sends its emails through AutoSend SMTP                             | [Send Managed Better Auth emails](#send-managed-better-auth-emails-through-autosend-smtp) |
+| Send transactional emails from your backend                          | A Neon Function calls the AutoSend Send Email API with a template and `dynamicData`    | [Send emails from Neon Functions](#send-emails-from-neon-functions)                       |
+| Start an AutoSend automation when something happens in your app      | The same function records an AutoSend event for a contact                              | [Start automations with events](#start-automations-with-events)                           |
+| Keep a record of deliveries, bounces, spam reports, and unsubscribes | AutoSend webhooks call a Neon Function that writes each event to Postgres              | [Store email events](#store-autosend-email-events-in-postgres)                            |
+| Answer email sent to an AI agent's address                           | AutoSend Inbound calls a Neon Function that replies with AI Gateway in the same thread | [Answer inbound email](#answer-inbound-email-with-an-ai-agent)                            |
 
 Each way needs a [verified sending domain](https://docs.autosend.com/domain) in AutoSend.
 
@@ -183,6 +185,14 @@ AutoSend [webhooks](https://docs.autosend.com/others/webhooks/introduction) repo
 
 <DetailIconCards>
 <a href="/guides/autosend-webhooks" description="Receive AutoSend webhooks in a Neon Function, store them in Postgres without duplicates, and test on a branch" icon="code">Store AutoSend webhook events in Neon</a>
+</DetailIconCards>
+
+## Answer inbound email with an AI agent
+
+AutoSend [Inbound](https://docs.autosend.com/inbound/introduction) gives your project a receiving address and sends an `email.received` webhook for each message. A Neon Function can fetch the message, store its attachments in Object Storage, write an answer with AI Gateway, and reply in the same email thread, keeping the conversation in Postgres.
+
+<DetailIconCards>
+<a href="/guides/autosend-agent-inbox" description="Receive email in a Neon Function, answer it with AI Gateway, store attachments in Object Storage, and test on a branch" icon="code">Give your AI agent an email inbox with AutoSend and Neon</a>
 </DetailIconCards>
 
 <NeedHelp/>

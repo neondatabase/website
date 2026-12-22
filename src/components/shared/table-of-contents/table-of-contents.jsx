@@ -46,8 +46,13 @@ const TableOfContents = ({ items, isTemplate }) => {
       return top - ANCHOR_SCROLL_MARGIN >= 0;
     });
 
-    const idx =
-      currentTitleIdx === -1 ? titles.current.length - 1 : Math.max(currentTitleIdx - 1, 0);
+    let idx = currentTitleIdx === -1 ? titles.current.length - 1 : Math.max(currentTitleIdx - 1, 0);
+
+    // Headings in inactive <Tabs> panels aren't rendered. Highlight the nearest
+    // rendered heading above instead.
+    while (idx > 0 && titles.current[idx].getClientRects().length === 0) {
+      idx -= 1;
+    }
 
     const currentTitle = titles.current[idx];
 

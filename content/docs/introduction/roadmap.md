@@ -3,17 +3,18 @@ title: Roadmap
 summary: >-
   Neon's product roadmap in two lists: what's coming and what we've shipped
   recently. Coming soon: Realtime general availability, more regions for backend
-  services, spend limits, SSO with identity providers, major version upgrades,
-  larger computes, high availability, and customer-managed encryption keys.
-  Recently shipped: Postgres 19, the official Terraform provider, Managed Better
-  Auth GA, and project permissions for backend services.
+  services, SSO with identity providers, major version upgrades, larger
+  computes, high availability, and customer-managed encryption keys. Recently
+  shipped: spending limits that suspend services, post-quantum TLS, Durable
+  Streams, sign in with ChatGPT, lower egress pricing, Postgres 19, and the
+  official Terraform provider.
 enableTableOfContents: true
 redirectFrom:
   - /docs/cloud/roadmap
   - /docs/conceptual-guides/roadmap
   - /docs/reference/roadmap
   - /docs/community/public-preview
-updatedOn: '2026-11-28T11:46:33.410Z'
+updatedOn: '2026-12-19T12:15:27.603Z'
 ---
 
 This page has two lists: [what's coming](#whats-coming) and [what we've shipped recently](#what-weve-shipped-recently). Items in **What's coming** are planned or in progress. They're grouped by product area, not listed in priority order, and don't have committed dates, so plans can change. For release-by-release detail, see the [Changelog](/docs/changelog).
@@ -22,7 +23,7 @@ This page has two lists: [what's coming](#whats-coming) and [what we've shipped 
 
 ### Backend services
 
-- **Realtime general availability**: Realtime is in public beta and moving to general availability with usage-based billing. [Learn more](/docs/realtime/overview).
+- **Realtime general availability**: Realtime is in beta and moving to general availability with usage-based billing. [Learn more](/docs/realtime/overview).
 - **More regions for backend services**: Functions, Object Storage, AI Gateway, and Realtime are expanding beyond their current AWS regions, starting with US West (Oregon), Europe (London), Asia Pacific (Sydney), and South America (São Paulo). [Learn more](/docs/introduction/regions).
 - **Observability for backend services**: Logs and metrics for every backend service in one place in the Console.
 - **Backend services in the Vercel Marketplace**: Add Functions, Object Storage, AI Gateway, and Managed Better Auth to a Vercel project through the Neon integration, with billing through Vercel.
@@ -55,7 +56,6 @@ For plugin-level status, see the [Managed Better Auth roadmap](/docs/auth/roadma
 
 ### Billing & cost controls
 
-- **Spend limits**: Set a monthly cap on your organization's spend. Today, [spending notifications](/docs/introduction/spending-notifications) email you at a threshold but don't stop usage.
 - **Usage and cost dashboards for your whole backend**: See usage and cost for Functions, Object Storage, AI Gateway, Managed Better Auth, and Realtime in the Console, next to Postgres. Today, the Console shows Postgres usage, and the [consumption API](/docs/guides/consumption-metrics) reports backend usage.
 
 ### Postgres compute
@@ -113,6 +113,19 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 
 ## What we've shipped recently
 
+- **Realtime on Claimable Neon**: Claimable projects now support Neon Realtime, so an agent can build a live app you can try before you sign up. [Learn more](/docs/cli/claim#create).
+- **Test Tables editor changes on protected branches**: On a protected branch, run a Tables editor change in a disposable branch first and check the result before you apply it. [Learn more](/docs/guides/tables#test-changes-on-a-protected-branch).
+- **Spending limits that suspend services**: Set a monthly spending limit for your organization, and Neon suspends Postgres compute, Functions, and Object Storage access when usage reaches it. Limits can still be notifications only. [Learn more](/docs/introduction/spending-limits).
+- **Post-quantum TLS on every endpoint**: Connections to Neon support post-quantum encryption, which protects recorded traffic from being decrypted by a future quantum computer. [Read the blog post](/blog/post-quantum-tls-for-postgres).
+- **Live updates in the Tables editor**: Turn on Neon Realtime to see rows change as they happen, along with multi-column sort, OR filters, foreign key columns, and pasting from a spreadsheet. [Learn more](/docs/guides/tables#live-updates).
+- **Bring your Convex app to Neon**: `@neon/convex-to-postgres` turns a Convex schema into Postgres tables and indexes and loads a `convex export` snapshot. [Learn more](/docs/realtime/migrate-from/convex).
+- **Software factory template**: The `software-factory` Function template turns Sentry errors, GitHub issues, and pull requests into coding-agent jobs, and gives you an MCP server to list and start them. [Read the blog post](/blog/build-your-first-software-factory).
+- **Durable Streams on Neon**: The `@neon/durable-streams` library runs a Durable Streams server in your own Neon Function, so agent output streams survive a page refresh or dropped connection and can be replayed from another tab or device. [Learn more](/docs/compute/functions/durable-streams).
+- **Sign in with ChatGPT**: Sign up for Neon or log in with your ChatGPT account, alongside Google, GitHub, and Microsoft.
+- **Lower egress pricing**: Egress on every paid plan now costs $0.09/GB, down from $0.10/GB, for usage above the 500 GB included per project each month. [Read the blog post](/blog/were-lowering-egress-prices).
+- **New Tables editor in the Console**: The **Tables** page puts rows, table structure, and filters in one place, and loads table data about 3x faster. [Learn more](/docs/guides/tables).
+- **Object Storage in Vercel deployments**: The Vercel-Managed Integration now sets Object Storage variables on each deployment, and preview deployments get their own branch's credentials. [Learn more](/docs/guides/vercel-managed-integration#environment-variables-set-by-the-integration).
+- **Gemini 4 Neon and Gemini 4 Hydrogen on the AI Gateway**: Two new Google models with 1M-token context windows joined the catalog. Gemini 4 Neon accepts text, image, video, audio, and file input. [Learn more](/docs/ai-gateway/overview#available-models).
 - **Logs for Managed Better Auth (beta)**: Export your branch's sign-up and sign-in events, failed attempts included, to your branch logs, then view them on the **Monitoring** page or query them with `neon logs query --source neon_auth`. [Learn more](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
 - **Call any Neon API route from the Neon MCP Server**: Your agent can find and run any [Neon API](/docs/reference/api) route with the `search_api` and `call_api` tools, including routes the built-in tools don't cover. [Learn more](/docs/ai/neon-mcp-server).
 - **Postgres 19 support**: Postgres 19 is now available on Neon. Select it when you create a project. Postgres 18 remains the default. [Learn more](/docs/postgresql/postgres-version-support).
@@ -140,7 +153,7 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 - **OAuth provider for Managed Better Auth (beta)**: Managed Better Auth can act as an OAuth 2.1 authorization server, so your users can sign in to your MCP server, API, or other apps with their existing accounts. [Learn more](/docs/auth/guides/plugins/oauth-provider).
 - **Scaffold functions and search the docs from the Neon CLI**: `neon functions new` scaffolds a Neon Function from a template, and `neon docs search` searches neon.com from your terminal. [Learn more](/docs/cli/functions#new).
 - **Support center in the Console**: Ask the AI assistant, open a support ticket, or reach the community from one place under **Help** > **Get help** in your organization menu. [Learn more](/docs/introduction/support#open-the-support-center).
-- **Neon Realtime (public beta)**: Turn any SQL query into a live query that stays up to date as your data changes, running directly from Lakebase Postgres with support for scale to zero and branching. [Learn more](/docs/realtime/overview).
+- **Neon Realtime (beta)**: Turn any SQL query into a live query that stays up to date as your data changes, running directly from Lakebase Postgres with support for scale to zero and branching. [Learn more](/docs/realtime/overview).
 - **Sync Stripe data to Neon in real time**: Stripe Data Pipeline can now stream your Stripe data into a Neon database and keep it in sync, so you can join payments and subscriptions with your app data without webhook handlers. [Read the blog post](/blog/stripe-data-pipeline-realtime-sync-to-postgres).
 - **CJK full-text search in Lakebase Search**: The `lakebase_tokenizer` extension now splits Chinese, Japanese, and Korean text into search terms, so you can run keyword and BM25 search over CJK content. [Learn more](/docs/extensions/lakebase-tokenizer#cjk-text).
 - **New AI Gateway models**: Eleven new models from Anthropic, OpenAI, Google, xAI, and open-weight providers joined the AI Gateway catalog, including `claude-sonnet-5-5` and `gpt-6-sol`. [Learn more](/docs/ai-gateway/overview#available-models).
@@ -187,7 +200,7 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 - **Require 2FA for your organization**: Org admins can now enforce two-factor authentication for all members from Organization Settings. [Learn more](/docs/manage/orgs-manage#require-2fa-for-organization-members).
 - **One-click Neon MCP setup for Kiro**: The Neon MCP Server now supports an Add to Kiro badge for one-click MCP setup in the Kiro IDE. [Learn more](/docs/ai/connect-mcp-clients-to-neon).
 - **Postgres 18 general availability**: Postgres 18 is now generally available on Neon. [Read the announcement](/blog/postgres-18).
-- **Organization spending notifications**: Set a monthly spending threshold for your organization from the Billing page and receive email alerts when you reach 80% and 100% of that threshold. [Learn more](/docs/introduction/spending-notifications).
+- **Organization spending notifications**: Set a monthly spending threshold for your organization from the Billing page and receive email alerts when you reach 80% and 100% of that threshold. [Learn more](/docs/introduction/spending-limits).
 - **Neon plugin for OpenAI Codex**: The Neon plugin is now available in the OpenAI Codex plugin directory, adding the Neon MCP Server and Agent Skills to Codex so you can manage projects, branches, and databases from chat. [Learn more](/docs/ai/agent-setup/codex)
 - **Lakebase Postgres in Stripe Projects**: Neon is now part of Stripe Projects, so you can provision a Neon database as part of a Stripe CLI app setup alongside other services. [Read the announcement](/blog/neon-works-with-stripe-projects-for-agentic-provisioning)
 - **Automatic cache prewarming**: Neon now prewarms your compute's in-memory cache during scheduled compute updates, protecting query performance immediately after the update restarts Postgres. [Read the blog post](/blog/prewarming)
@@ -263,7 +276,7 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 - **Neon Chat for Visual Studio Code**: This AI-powered assistant lets you chat with the latest Neon documentation without leaving your IDE. You can find it here: [Neon VS Code Extension](https://marketplace.visualstudio.com/items?itemName=buildwithlayer.neon-integration-expert-15j6N).
 - **A GitHub Copilot extension**: This extension provides chat-based access to the latest Neon documentation directly from your repository. You can find it here: [Neon Copilot Extension](https://github.com/marketplace/neon-database)
 - **Schema Diff API**: Neon now supports schema checks in agentic systems and deployment pipelines with the new schema diff API endpoint. Learn more about [Schema Diff](/docs/guides/schema-diff), which is also available via the console and CLI.
-- **Managed Better Auth**: Sync user profiles from your auth provider to your database automatically. Includes OAuth provider management - enable or disable providers (Google, GitHub, Vercel, Microsoft, Apple, and Discord). Google can use shared Managed Better Auth credentials for development, and the other providers use custom client credentials. See [Managed Better Auth](/docs/guides/neon-auth) for details.
+- **Managed Better Auth**: Sync user profiles from your auth provider to your database automatically. Includes OAuth provider management - enable or disable providers (Google, GitHub, Vercel, Microsoft, Apple, and Discord). Google can use shared Managed Better Auth credentials for development, and the other providers use custom client credentials. See [Managed Better Auth](/docs/auth/migrate/from-legacy-auth) for details.
 - **Postgres 17**: Now the default version for all newly created projects.
 - **Support for [pg_cron](/docs/extensions/pg_cron)**: Schedule and manage periodic jobs directly in your Postgres database with this extension.
 - **Neon on AgentStack**: Integrate Neon with AgentStack to enable AI agents to create ephemeral or long-lived Postgres instances for structured data storage. Explore the [Neon tool](https://github.com/AgentOps-AI/AgentStack/blob/main/agentstack/_tools/neon/__init__.py) in AgentStack's repo.
@@ -293,7 +306,7 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 - **End-to-end RAG pipelines in Postgres**: Shipped the open source [pgrag](/docs/extensions/pgrag) extension for RAG in SQL. Now deprecated; see [Lakebase Search](/docs/ai/lakebase-search).
 - **Support for analytics with pg_mooncake**: This new extension, brought to the community by [mooncake.dev](https://mooncake.dev/), introduces native columnstore tables with DuckDB execution for _fast_ analytics directly in Postgres. [Read the announcement](https://www.mooncake.dev/blog/pgmooncake-neon).
 - **Datadog integration**: Scale users can now export Neon metrics to Datadog.
-- **Deletion of backup branches created by restore operations**: To help minimize storage and keep your Neon project organized, we added support for deleting obsolete backup branches created by [restore](/docs/guides/branch-restore) operations. Previously, these backup branches could not be removed. [Learn more](/docs/guides/branch-restore#deleting-backup-branches).
+- **Deletion of backup branches created by restore operations**: To help minimize storage and keep your Neon project organized, we added support for deleting obsolete backup branches created by [restore](/docs/postgres/backup-restore/branch-restore) operations. Previously, these backup branches could not be removed. [Learn more](/docs/postgres/backup-restore/branch-restore#deleting-backup-branches).
 - **Read replicas on the Free plan**: Read Replicas are now available to all Neon users. [Read the announcement](/blog/create-read-replicas-in-the-free-plan)
 - **ISO27110 & ISO27701 compliance**: These new certifications add to our growing list of compliance achievements. For more about Neon's compliance milestones, see [Compliance](/docs/security/compliance).
 - **Increased limits for Neon projects**: We increased the number of projects included in all our paid plans: Launch (100 projects), Scale (1000 projects), and Business (5000 projects). More projects supports use cases such as database-per-tenant and AI agents. [Read the announcement](/blog/thousands-of-neon-projects-now-included-in-your-pricing-plan).

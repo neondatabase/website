@@ -13,9 +13,9 @@ summary: >-
   trimming the PITR history window. Instant restore storage is billed at
   $0.20/GB-month on paid plans for root branches only. Extra branches cost
   $1.50/branch-month over the plan allowance. Paid plans include 500 GB of
-  public data transfer per project per month, then $0.10/GB.
+  public data transfer per project per month, then $0.09/GB.
 enableTableOfContents: true
-updatedOn: '2026-09-29T17:10:40.931Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 Managing your Neon costs effectively requires understanding how each billing factor works and implementing strategies to control usage. This guide provides actionable recommendations for optimizing costs across all billing metrics.
@@ -154,7 +154,7 @@ Instant restore storage (PITR storage) is the change history retained for point-
 
 **Optimization strategies:**
 
-- **Adjust your history window.** By default, Neon retains instant restore history for 6 hours on Free plan projects and 1 day on paid plan projects. You can increase this up to the maximum for your plan (6 hours for Free, 7 days for Launch, 30 days for Scale). If you don't need much recovery capability, reduce your history window to lower costs. See [History window](/docs/introduction/history-window).
+- **Adjust your history window.** By default, Neon retains instant restore history for 6 hours on Free plan projects and 1 day on paid plan projects. You can increase this up to the maximum for your plan (6 hours for Free, 7 days for Launch, 30 days for Scale). If you don't need much recovery capability, reduce your history window to lower costs. See [History window](/docs/postgres/backup-restore/history-window).
 
 - **Understand the trade-offs.** A longer history window means more recovery options for **instant restore** but higher instant restore storage costs. A shorter window reduces costs but limits how far back **instant restore** can go. Consider your actual recovery requirements when setting the window.
 
@@ -174,7 +174,7 @@ Extra branches beyond your plan's allowance are billed at $1.50/branch-month, pr
 
 ## Public data transfer
 
-Public network transfer (egress) is the data sent over the public internet from your databases, Object Storage, and Neon Functions. Free plans include 5 GB per project per month. On paid plans, the first 500 GB per project per month is included, then $0.10/GB. You see no data transfer cost until a project exceeds that allowance, so the charge might show up unexpectedly if you're not monitoring data transfer. For a deeper look at what causes high network transfer and how to monitor it, see [Network transfer](/docs/introduction/network-transfer).
+Public network transfer (egress) is the data sent over the public internet from your databases, Object Storage, and Neon Functions. Free plans include 5 GB per project per month. On paid plans, the first 500 GB per project per month is included, then $0.09/GB. You see no data transfer cost until a project exceeds that allowance, so the charge might show up unexpectedly if you're not monitoring data transfer. For a deeper look at what causes high network transfer and how to monitor it, see [Network transfer](/docs/introduction/network-transfer).
 
 **Optimization strategies:**
 

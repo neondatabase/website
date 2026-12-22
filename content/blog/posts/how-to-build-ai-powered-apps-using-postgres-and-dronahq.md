@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-ai-powered-apps-using-postgres-and-dronahq/cover.png
-  alt: null
+  alt: 'Robotic hand stacking metal building blocks marked with the Neon and DronaHQ logos on a green background'
 isFeatured: false
 seo:
   title: How to build AI-powered apps using Postgres and DronaHQ - Neon
-  description: A guide to building an AI app with DronaHQ
+  description: 'Build an AI lead management app with DronaHQ, a Neon Postgres database, and the OpenAI connector to write personalized emails sent through Gmail.'
   keywords: []
   noindex: false
   ogTitle: How to build AI-powered apps using Postgres and DronaHQ - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-ai-powered-apps-using-postgres-and-dronahq/cover.png
 ---
 
-<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-ai-powered-apps-using-postgres-and-dronahq/image-15-1024x576-d9e3f056.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/how-to-build-ai-powered-apps-using-postgres-and-dronahq/image-15-1024x576-d9e3f056.png" alt="Robot hand placing a DronaHQ block on a Neon block, illustrating building AI apps with Postgres and DronaHQ" />
 
 AI, no-code, and low-code have captured the world’s imagination. Developers now have an easier time adding new features than ever before. These new tools have really made a difference for developers, helping them build bigger systems, and do it all much faster.
 
