@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-22T00:03:20.177Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -33,7 +33,7 @@ Every project comes with a default AI Gateway credential. With the [Neon CLI](/d
 neon env pull --service ai-gateway --file .env
 ```
 
-This sets `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`. If the CLI prints "new credential value", it wrote the token to the file; `neon env pull` reuses your project's existing credential. You can skip to [Install dependencies](#install-dependencies). Run it in a directory linked with [`neon link`](/docs/cli/link), or add `--project-id`. To create a separate, named credential instead, run `neon credentials create --scope ai_gateway:invoke --name <name>` (see [`neon credentials`](/docs/cli/credentials)).
+This sets `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`. If the CLI prints "new credential value", it wrote the token to the file; `neon env pull` reuses your project's existing credential. Run it in a directory linked with [`neon link`](/docs/cli/link), or add `--project-id`. You can skip to [Install dependencies](#install-dependencies). To create a separate, named credential instead, run `neon credentials create --scope ai_gateway:invoke --name <name>` (see [`neon credentials`](/docs/cli/credentials)).
 
 Or, in the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. Click **Reveal credential** to show `NEON_AI_GATEWAY_TOKEN`, or **Copy snippet** to copy it together with `NEON_AI_GATEWAY_BASE_URL`. Use **Rotate credential** to issue a new token.
 
@@ -58,7 +58,7 @@ export NEON_AI_GATEWAY_TOKEN=nt_live_...
 
 ## Find your branch host
 
-`neon env pull` writes your branch's AI Gateway host as `NEON_AI_GATEWAY_BASE_URL`. It's also in the Neon Console, in the **Connect** dialog's **AI Gateway** tab. It follows this format:
+`neon env pull` writes your branch's AI Gateway host as `NEON_AI_GATEWAY_BASE_URL`. It's also in the Neon Console, in the **Connect** dialog's **AI Gateway** tab, and in the API as `base_url` from `GET /projects/{project_id}/branches/{branch_id}/ai_gateway`. It follows this format:
 
 ```
 br-<name>-api.ai.<cell>.<region>.aws.neon.tech
