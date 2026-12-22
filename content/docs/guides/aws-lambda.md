@@ -8,7 +8,7 @@ summary: >-
   Neon database using the pg library, the Serverless Framework CLI, and
   DATABASE_URL with SSL enabled via sslmode=require.
 enableTableOfContents: true
-updatedOn: '2026-12-02T15:33:44.359Z'
+updatedOn: '2026-12-22T14:13:35.978Z'
 ---
 
 AWS Lambda is a serverless, event-driven compute service that allows you to run code without provisioning or managing servers. It is a convenient and cost-effective solution for running various types of workloads, including those that require a database.
@@ -79,59 +79,9 @@ Create the Lambda function using the [Serverless Framework](https://www.serverle
     serverless
    ```
 
-   Follow the prompts, as demonstrated below. You will be required to provide your AWS account credentials. The process creates an `aws-node-project` directory.
+   Follow the prompts. At **Select A Template**, choose **AWS / Node.js / Simple Function**, and at **Name Your Project**, enter `aws-node-project`. The process creates an `aws-node-project` directory. You'll need your AWS account credentials to deploy.
 
-Serverless Framework v4 requires you to sign in to use the CLI. The CLI is free for organizations with up to $2 million in annual revenue. Signing in doesn't require the Serverless Dashboard. To deploy with the CLI only, answer `No` to the Dashboard prompt, or leave the `app` setting out of `serverless.yml`.
-
-```bash
-? What do you want to make? AWS - Node.js - Starter
-? What do you want to call this project? aws-node-project
-
-✔ Project successfully created in aws-node-project folder
-
-? Do you want to login/register to Serverless Dashboard? Yes
-Logging into the Serverless Dashboard via the browser
-If your browser does not open automatically, please open this URL:
-https://app.serverless.com?client=cli&transactionId=jP-Zz5A9xu67PPYqzIhOe
-
-✔ You are now logged into the Serverless Dashboard
-
-? What application do you want to add this to? [create a new app]
-? What do you want to name this application? aws-node-project
-
-✔ Your project is ready to be deployed to Serverless Dashboard (org: "myorg", app: "aws-node-project")
-
-? No AWS credentials found, what credentials do you want to use? AWS Access Role
-(most secure)
-
-If your browser does not open automatically, please open this URL: https://app.serverless.com/myorg/settings/providers?source=cli&providerId=new&provider=aws
-
-To learn more about providers, visit: http://slss.io/add-providers-dashboard
-?
-[If you encountered an issue when setting up a provider, you may press Enter to
-skip this step]
-
-✔ AWS Access Role provider was successfully created
-
-? Do you want to deploy now? Yes
-
-Deploying aws-node-project to stage dev (us-east-1, "default" provider)
-
-✔ Service deployed to stack aws-node-project-dev (71s)
-
-dashboard: https://app.serverless.com/myorg/apps/my-aws-node-project/aws-node-project/dev/us-east-1
-
-functions:
-  hello: aws-node-project-dev-hello (225 kB)
-
-What next?
-Run these commands in the project directory:
-
-serverless deploy    Deploy changes
-serverless info      View deployed endpoints and resources
-serverless invoke    Invoke deployed functions
-serverless --help    Discover more commands
-```
+   Serverless Framework v4 requires you to sign in to use the CLI. The CLI is free for organizations with up to $2 million in annual revenue. Signing in doesn't require the Serverless Dashboard. To deploy with the CLI only, choose **Skip Adding An App** when the CLI asks you to **Create Or Select An Existing App**, or leave the `app` setting out of `serverless.yml`.
 
 4. Navigate to the `aws-node-project` directory created by the previous step and install the `node-postgres` package, which you will use to connect to the database.
 
