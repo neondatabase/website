@@ -17,7 +17,7 @@ Choose a branch and database in the Neon Console. If the project restricts conne
 
 ### Create a reporting role with SQL
 
-Create the reporting role with SQL, not in the Console, the CLI, or the API. A role created there is a member of `neon_superuser` and can read every table, so the dashboard could read data you meant to keep out of it. A role created with SQL gets only the grants you give it. See [Manage roles](/docs/manage/roles).
+Create the reporting role with SQL, not in the Console, the CLI, or the API. By default, a role created there is a member of `neon_superuser` and can read every table, so the dashboard could read data you meant to keep out of it. The CLI's `--access read_only` option makes a scoped role, but it still cannot limit the role to some tables. A role created with SQL gets only the grants you give it. See [Manage roles](/docs/manage/roles).
 
 Connect to the branch and database as an admin role and run, changing the schema and table names to yours:
 
