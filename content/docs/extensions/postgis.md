@@ -10,7 +10,7 @@ summary: >-
   extensions such as pgRouting, PostGIS SFCGAL, and PostGIS Tiger Geocoder, see
   the PostGIS-related extensions page.
 enableTableOfContents: true
-updatedOn: '2026-11-25T17:08:04.460Z'
+updatedOn: '2026-12-22T21:03:39.320Z'
 ---
 
 The `postgis` extension adds support for spatial data such as coordinates, maps, and polygons. It introduces new data types, functions, and operators to manage and analyze spatial data effectively.
