@@ -15,6 +15,18 @@ describe('AI Gateway model rows', () => {
     expect(row.endpoints).toEqual(['chat/completions', 'openai/responses']);
   });
 
+  it('counts models that return images themselves as image models', () => {
+    for (const id of [
+      'gemini-3-pro-image',
+      'gemini-3-1-flash-image',
+      'gemini-nano-banana-2-1',
+      'gemini-nano-banana-3',
+    ]) {
+      expect(rows.find((row) => row.id === id).isImageCapable).toBe(true);
+    }
+    expect(rows.find(({ id }) => id === 'gemini-3-flash').isImageCapable).toBe(false);
+  });
+
   it('uses only the measured Responses endpoint for Codex models', () => {
     const row = rows.find(({ id }) => id === 'gpt-5-3-codex');
 
@@ -38,9 +50,23 @@ describe('AI Gateway model rows', () => {
   it('labels Grok as xAI and includes the Responses endpoint', () => {
     const row = rows.find(({ id }) => id === 'grok-4-6');
 
-    expect(row.provider).toBe('xai');
-    expect(row.providerName).toBe('xAI');
+    expect(row.lab).toBe('xai');
+    expect(row.labName).toBe('xAI');
     expect(row.endpoints).toEqual(['chat/completions', 'openai/responses']);
+  });
+
+  it('separates the lab that made a model from the provider that serves it', () => {
+    const row = rows.find(({ id }) => id === 'gpt-oss-120b');
+
+    expect(row.labName).toBe('OpenAI');
+    expect(row.providerName).toBe('Databricks');
+  });
+
+  it.each([
+    ['zhipuai', 'Zhipu AI'],
+    ['baai', 'BAAI'],
+  ])('labels the %s lab as %s', (lab, label) => {
+    expect(rows.find((row) => row.lab === lab).labName).toBe(label);
   });
 
   // Embeddings is a different shape, not a chat model missing capabilities: its chat-shaped
@@ -111,5 +137,31 @@ describe('AI Gateway model rows', () => {
     expect(row.inputs).toEqual([]);
     expect(row.costInputLabel).toBe('$0.10');
     expect(row.costOutputLabel).toBe('—');
+  });
+
+  it('labels a separately billed image output rate and leaves text-only models without one', () => {
+    const [row] = buildRows(
+      {
+        models: {
+          'example-image': {
+            id: 'example-image',
+            name: 'Example Image',
+            cost: { input: 2, output: 12, output_image: 120 },
+          },
+        },
+      },
+      { models: [] }
+    );
+
+    expect(row.costOutputLabel).toBe('$12');
+    expect(row.costOutputImageLabel).toBe('$120');
+    expect(rows.find(({ id }) => id === 'gpt-5-4').costOutputImageLabel).toBeNull();
+  });
+
+  it('keeps sub-cent digits and reports a decision model context window', () => {
+    const row = rows.find(({ id }) => id === 'typesafeai-jev-1-14-0');
+
+    expect(row.costInputLabel).toBe('$0.042');
+    expect(row.contextLabel).toBe('66K');
   });
 });

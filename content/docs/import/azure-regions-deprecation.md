@@ -10,6 +10,10 @@ summary: >-
   region, migrate to Databricks Lakebase, delete, or export), and how to confirm
   which region a project is in.
 enableTableOfContents: true
+redirectFrom:
+  - /docs/introduction/azure-deprecation
+  - /docs/introduction/azure-regions-deprecation
+updatedOn: '2026-10-17T02:32:04.000Z'
 ---
 
 <Admonition type="warning">
@@ -98,7 +102,7 @@ A region migration creates a **new** Neon project in the target region. The new 
 
 <FaqItem question="Should I take a backup before migrating?">
 
-If your migration method uses `pg_dump` and `pg_restore`, the dump itself is a backup. If you're using Postgres logical replication, it's good practice to take a `pg_dump` snapshot of your source database first. See [Backups](/docs/manage/backups).
+If your migration method uses `pg_dump` and `pg_restore`, the dump itself is a backup. If you're using Postgres logical replication, it's good practice to take a `pg_dump` snapshot of your source database first. See [Backups](/docs/postgres/backup-restore/backups).
 
 </FaqItem>
 

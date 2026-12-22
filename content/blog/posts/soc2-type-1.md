@@ -15,7 +15,7 @@ authors:
   - rory-de-zoete
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/soc2-type-1/social.png'
-  alt: null
+  alt: 'Neon cover with a SOC2 Type 1 AICPA badge and the text Achieving SOC2 Type 1 audit compliance'
 isFeatured: false
 seo:
   title: Achieving SOC2 Type 1 Audit Compliance  - Neon
@@ -31,7 +31,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/soc2-type-1/social.png'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/soc2-type-1/image-37-1024x576-21600b0f.jpg)
+![SOC2 Type 1 AICPA SOC shield badge with a padlock and checkmark on a blue and black background](https://cdn.neonapi.io/public/images/pages/blog/soc2-type-1/image-37-1024x576-21600b0f.jpg)
 
 We’re excited to share that we have completed the SOC2 Type 1 audit- a significant milestone in our commitment to security.
 

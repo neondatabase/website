@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-10-23T16:17:19.164Z'
+updatedOn: '2026-12-22T17:37:43.931Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -15,19 +15,25 @@ credits, how pricing and usage limits work, how to purchase or top up, and how t
 check your balance.
 
 <Admonition type="note">
-The AI Gateway is available on **paid Neon plans only**. It is not included in
-the Free plan. See [Neon plans](/docs/introduction/plans) and
+The AI Gateway is available on **every Neon plan**, including Free. On the Free
+plan, you add a payment card and buy credits without upgrading. Your
+organization stays on the Free plan. See [Neon plans](/docs/introduction/plans) and
 [About billing](/docs/introduction/about-billing).
 </Admonition>
 
 ## How credits and pricing work
 
 - **1 credit = $1 USD.** Credits are prepaid, purchased before use.
+- **No markup.** Usage is billed at each provider's published per-token price,
+  with no Neon markup. See the [model catalog](/docs/ai-gateway/overview#available-models)
+  for per-model rates.
 - **Minimum purchase: $5.**
-- **Minimum balance: $2.**
+- **Minimum balance: $2.** Once your balance drops below $2, new requests return
+  HTTP 429 until you add credits.
 - **Credits expire 12 months after purchase.**
-- Your balance can go **negative**. Usage is metered after a request is served,
-  so a final request can push the balance below zero.
+- Your balance can go **below $2, or negative**. Usage is metered after a
+  request is served, so a long or large request, or several running at once,
+  can take the balance below $2 or below zero before new requests are blocked.
 
 Your balance **draws down as usage is metered**. Each request consumes credits
 based on its token usage, so your balance decreases as you send requests. For
@@ -36,7 +42,8 @@ example, a small request might reduce a $25.00 balance to $24.99.
 ## Who can buy credits
 
 - Only **organization admins** can purchase credits.
-- The organization must be billed directly by payment card.
+- The organization must be billed directly by payment card. On the Free plan,
+  add a payment card first. Adding a card doesn't change your plan.
 - Members, editors, and viewers cannot purchase credits.
 - Sales-invoiced, marketplace, trial, sponsored, and shared-token accounts cannot
   purchase credits through this self-service flow. Contact your account team for
@@ -47,7 +54,9 @@ example, a small request might reduce a $25.00 balance to $24.99.
 Buying credits is a Neon Console flow:
 
 1. In the Neon Console, select **Billing**.
-2. Find the **AI gateway credits** card and select **Add credits**.
+2. Find the **AI gateway credits** card and select **Add credits**. On the Free
+   plan with no payment card on file, the card shows **Add a card** instead.
+   Select it, add your card, and then select **Add credits**.
 3. Select a preset amount: **$5**, **$10**, **$25**, **$50**, or **$100**. You can
    also select **Other** to enter a custom amount. The default selection is $25,
    and the minimum purchase is $5.
@@ -89,40 +98,42 @@ visibly change it even though their metered usage still draws down the balance.
 ## Usage limits
 
 AI Gateway usage is subject to **soft limits** that guard against runaway cost
-and abuse:
+and abuse: per-minute token limits and a daily spend limit. Verified accounts
+get higher limits than unverified accounts. For the values, see
+[Rate limits](/docs/ai-gateway/models#rate-limits).
 
-- **Per-minute token limit.** A soft limit of **200,000 tokens per minute
-  (TPM)** applies, but this may vary by account.
-- **Daily spend cap.** A **$20 per day** limit applies to total usage, but this
-  may vary by account.
+The **AI Gateway credits** bar at the top of your project's **AI Gateway** page
+shows your current limits. The Billing page doesn't show them. A `429` response with `REQUEST_LIMIT_EXCEEDED` means you've
+reached one of them.
 
-Short-window rate limits, the daily spend cap, and balance depletion are distinct:
+Short-window rate limits, the daily spend limit, and balance depletion are distinct:
 
-- **Short-window rate limits** are surfaced through `x-ratelimit-*` response
-  headers on each request.
-- The **daily spend cap** limits how much you can spend in a single day.
+- **Short-window rate limits** return HTTP 429 with a `Retry-After` header that
+  points to the start of the next minute. `x-ratelimit-*` headers, when present,
+  come from the upstream provider, not from Neon's limits.
+- The **daily spend limit** limits how much you can spend in a single day.
 - **Balance depletion** happens when your prepaid credits run out.
 
-If you're blocked and need a limit raised, [contact Support](/docs/introduction/support).
-See [Rate limits](/docs/ai-gateway/models#rate-limits) for details.
+If you're blocked and [need a limit raised](/docs/ai-gateway/models#raise-your-limits), see
+[Rate limits](/docs/ai-gateway/models#rate-limits) for how verified and unverified accounts differ.
 
 When you exceed a limit, the API returns **HTTP 429**:
 
 ```json
 {
   "error_code": "REQUEST_LIMIT_EXCEEDED",
-  "message": "ai gateway daily token limit exceeded"
+  "message": "You've reached your AI Gateway daily spend limit. You can retry after it resets, or ask Neon support to raise it (we review all increases to prevent abuse): https://console.neon.tech/app/projects?modal=support"
 }
 ```
 
 ## Model access
 
-A paid account with prepaid credits can use every AI Gateway model.
+Any account with prepaid credits can use every AI Gateway model.
 See [Model access](/docs/ai-gateway/models#model-access) for details.
 
 After you buy credits, locked models unlock once Neon confirms access. If a
 model still shows a padlock on the **AI Gateway** page, reload the page. See
-[Some models are restricted in the Console](/docs/ai-gateway/troubleshooting#some-models-are-restricted-in-the-console).
+[Locked models in the Console](/docs/ai-gateway/troubleshooting#some-models-are-restricted-in-the-console).
 
 The model list is subject to change. See
 [Supported models](/docs/ai-gateway/models) for the current catalog.
@@ -133,9 +144,9 @@ Turn on **auto-reload** to keep your balance from running out. When your balance
 drops below a threshold you set, Neon buys a fixed amount of credits with the
 payment card on file, with no action needed from you.
 
-Only organization admins can set up auto-reload, and the organization must meet
-the same requirements as for [buying credits](#who-can-buy-credits): a paid plan,
-billed directly by payment card.
+Auto-reload is available on every plan, including the Free plan. Only
+organization admins can set it up, and the organization must be billed directly
+by payment card.
 
 To set up auto-reload:
 
@@ -169,15 +180,13 @@ auto-reload back on.
 
 The AI Gateway is available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore) (more [regions](/docs/introduction/regions) to follow).
 
-<Admonition type="note">
-**IP Allow** and **Private Link** do not cover AI Gateway traffic.
-</Admonition>
+[IP Allow](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) and [Private Networking](/docs/guides/neon-private-networking#private-networking-and-other-neon-services) don't protect AI Gateway requests. Access is controlled by credentials.
 
 ## If you downgrade to Free
 
-If your organization moves to the Free plan, any AI Gateway credits **remain on
-your account**, but the AI Gateway is **not usable on Free**. Your credits become
-usable again when you upgrade to a paid plan.
+If your organization moves to the Free plan, your AI Gateway credits **remain on
+your account** and you can keep using them. Auto-reload turns off when you
+downgrade.
 
 ## Related
 
@@ -192,7 +201,7 @@ usable again when you upgrade to a paid plan.
 <Faq>
 
 <FaqItem question="Who can use AI Gateway?">
-AI Gateway is available on Neon's paid plans (Launch and Scale). Any paid Neon customer with prepaid credits can use every model in the catalog.
+Any Neon organization with prepaid credits, on any plan, including Free. On the Free plan, add a payment card to buy credits. You don't need to upgrade. Credits give you every model in the catalog.
 </FaqItem>
 
 <FaqItem question="How much do AI Gateway credits cost?">
@@ -204,7 +213,7 @@ Yes, by a small amount. Usage can exceed your remaining balance before it's dete
 </FaqItem>
 
 <FaqItem question="Can I top up credits automatically?">
-Yes. Organization admins can turn on auto-reload from the **AI gateway credits** card on the **Billing** page. When your balance drops below the threshold you set, Neon buys the amount you chose with the payment card on file. See [Automatic top-up](#automatic-top-up).
+Yes, on every plan, including the Free plan. Organization admins can turn it on from the **AI gateway credits** card on the **Billing** page. When your balance drops below the threshold you set, Neon buys the amount you chose with the payment card on file. See [Automatic top-up](#automatic-top-up).
 </FaqItem>
 
 <FaqItem question="Do credits expire?">
@@ -212,15 +221,15 @@ Credits are valid for 12 months from the date of purchase.
 </FaqItem>
 
 <FaqItem question="What happens to my credits if I downgrade to Free?">
-Your credits stay on your account, but you can't use AI Gateway while on the Free plan. They become available again if you upgrade to a paid plan.
+Your credits stay on your account, and you can keep using AI Gateway on the Free plan. Auto-reload turns off when you downgrade.
 </FaqItem>
 
 <FaqItem question="What are the default usage limits?">
-By default, each account has a soft limit of 200,000 tokens per minute (TPM) and a $20 per day spend cap, though both may vary by account. Both guard against runaway costs. If you're blocked and need a limit raised, [contact Support](/docs/introduction/support). See [Usage limits](#usage-limits) for details.
+Unverified accounts have soft limits of 200,000 tokens per minute (TPM) per model and 400,000 TPM across all models, applied to input and output tokens separately, and a $20 per day spend limit. Verified accounts get higher limits, and limits can vary by account. See [Rate limits](/docs/ai-gateway/models#rate-limits) for both tiers, or [Raise your limits](/docs/ai-gateway/models#raise-your-limits) if you're blocked.
 </FaqItem>
 
 <FaqItem question="What happens if I hit a usage limit?">
-Requests are blocked once you reach your per-minute token limit or daily spend cap, and the gateway returns an `HTTP 429` response with error code `REQUEST_LIMIT_EXCEEDED`. See [Usage limits](#usage-limits) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
+Requests are blocked once you reach your per-minute token limit or daily spend limit, and the gateway returns an `HTTP 429` response with error code `REQUEST_LIMIT_EXCEEDED`. See [Usage limits](#usage-limits) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 </FaqItem>
 
 </Faq>

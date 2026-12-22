@@ -8,15 +8,16 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
+updatedOn: '2026-12-21T15:48:19.237Z'
 ---
 
-The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a catalog template, see the [Function Registry](/docs/compute/functions/registry).
+The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
 
 <CliSubcommands command="functions" />
 
 ## neon functions new (#new)
 
-Creates a function from a [Function Registry](/docs/compute/functions/registry) template. It writes the template's files to `functions/<slug>/` and declares the function in `neon.ts`, creating the file if needed. It doesn't need a project or a signed-in session. Requires the Neon CLI 8.11.0 or later. See [Function Registry templates](/docs/compute/functions/registry/templates) for the current catalog.
+Creates a function from a [Function Registry template](/functions/templates). It writes the template's files to `functions/<slug>/` and declares the function in `neon.ts`, creating the file if needed. With Neon CLI 9.14.0 or later, it also turns on any services the template needs, such as AI Gateway, and adds the template's buckets and Function Triggers. It only turns services on, and it keeps any bucket or trigger your `neon.ts` already declares. It doesn't need a project or a signed-in session. Requires the Neon CLI 8.11.0 or later.
 
 <CliUsage command="functions new" />
 
@@ -72,11 +73,25 @@ Next:
   neon functions deploy hello --src functions/hello/index.ts
 ```
 
-Templates live in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. Set `NEON_FUNCTION_REGISTRY_DIR` to a local copy of that directory to install templates you're developing. See [Test a template locally](/docs/compute/functions/registry#test-a-template-locally).
+Templates live in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. Set `NEON_FUNCTION_REGISTRY_DIR` to a local copy of that directory to install templates you're developing. See [Test a template locally](/docs/compute/functions/registry#test-your-template-locally).
+
+## neon functions add (#add)
+
+Declares a function in `neon.ts` from a handler file or an existing Node or Python project, creating `neon.ts` if needed. It's the same command as [`neon config add function`](/docs/cli/config#add-function), and it makes no API calls. For how the CLI reads a Python project, see [Add a Python function](/docs/compute/functions/python#add-a-python-function).
+
+<CliUsage command="functions add" />
+
+<CliOptions command="functions add" />
+
+Declare the Python project in `./api` as the `api` function:
+
+```bash
+neon functions add api --source ./api
+```
 
 ## neon functions templates (#templates)
 
-Browse the templates in the [Function Registry](/docs/compute/functions/registry). The live catalog is [registry.json](https://neon.com/functions/registry/registry.json); see [Function Registry templates](/docs/compute/functions/registry/templates) for a readable list.
+Browse the templates at [neon.com/functions/templates](/functions/templates). For the end-to-end workflow, see [Use function templates](/docs/compute/functions/templates). The live catalog is [registry.json](https://neon.com/functions/registry/registry.json). To contribute your own, see [Contribute a function template](/docs/compute/functions/registry).
 
 <CliSubcommands command="functions templates" anchorParts="templates" />
 
@@ -127,11 +142,13 @@ Memory         2048 MiB
 Created At     2026-06-12T00:14:58.044690Z
 ```
 
-Deploy with environment variables and wait for the build:
+Deploy with environment variables and wait for the build. `--env` sets a write-only secret, and `--config-var` (Neon CLI 9.20.0 or later) a config variable whose value you can read back:
 
-```bash
-neon functions deploy hello --src functions/hello.ts --env LOG_LEVEL=info --wait
+```bash shouldWrap
+neon functions deploy hello --src functions/hello.ts --env RESEND_API_KEY=re_... --config-var LOG_LEVEL=info --wait
 ```
+
+An empty value deletes a variable: `--env KEY=` deletes a secret, and `--config-var KEY=` a config variable. A secret can't become a config variable in one deploy: delete it with `--env KEY=` first. See [Secrets and config variables](/docs/compute/functions/environment-variables#secrets-and-config-variables).
 
 ## neon functions list (#list)
 
@@ -212,6 +229,15 @@ Status         completed
 Runtime        nodejs24
 Memory         2048 MiB
 Created At     2026-06-12T00:14:58.044690Z
+```
+
+Add `--list-env-variables` to list the deployment's variables with their type, `secret` or `config`, and each config variable's value (Neon CLI 9.19.0 or later):
+
+```text filename="Output"
+Environment
+Name            Type    Value
+LOG_LEVEL       config  info
+RESEND_API_KEY  secret
 ```
 
 ## neon functions delete (#delete)

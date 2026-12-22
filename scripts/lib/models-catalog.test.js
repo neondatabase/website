@@ -12,7 +12,8 @@ const CATALOG = JSON.parse(
 const model = (over = {}) => ({
   id: 'a',
   name: 'A',
-  provider: 'openai',
+  lab: 'openai',
+  provider: 'databricks',
   family: 'gpt',
   released: true,
   attachment: false,
@@ -34,6 +35,7 @@ const catalog = (models) => ({
 const embeddingModel = (over = {}) => ({
   id: 'a',
   name: 'A',
+  lab: 'alibaba',
   provider: 'alibaba',
   family: 'text-embedding',
   released: true,
@@ -48,6 +50,7 @@ const embeddingModel = (over = {}) => ({
 const decisionModel = (over = {}) => ({
   id: 'a',
   name: 'A',
+  lab: 'example',
   provider: 'example',
   family: 'decision',
   released: true,
@@ -111,6 +114,15 @@ describe('classifyDrift', () => {
     expect(drift.inSync).toBe(true);
   });
 
+  it('does not count an image output rate models.dev cannot carry as drift', () => {
+    const drift = classifyDrift(
+      { a: model({ cost: { input: 2, output: 12, output_image: 120 } }) },
+      { a: model({ cost: { input: 2, output: 12 } }) }
+    );
+
+    expect(drift.inSync).toBe(true);
+  });
+
   it('ignores key order within a compared field', () => {
     const drift = classifyDrift(
       { a: model({ cost: { input: 1, output: 2 } }) },
@@ -159,6 +171,7 @@ describe('validateCatalog', () => {
 
   it.each([
     ['name', { name: '' }],
+    ['lab', { lab: undefined }],
     ['provider', { provider: undefined }],
     ['family', { family: 42 }],
   ])('rejects a missing or malformed %s', (field, over) => {
@@ -169,6 +182,7 @@ describe('validateCatalog', () => {
 
   it.each([
     ['name', { name: "{[]['constructor']['constructor']('return 1')()}" }],
+    ['lab', { lab: '<b>' }],
     ['provider', { provider: '<script>' }],
     ['family', { family: 'gpt}' }],
   ])('rejects MDX syntax in %s, which the detail page would evaluate', (field, over) => {
@@ -274,6 +288,17 @@ describe('validateCatalog', () => {
     );
 
     expect(errors).toEqual([expect.stringContaining('a.cost.per_wish is not a known rate')]);
+  });
+
+  it('accepts an image output rate and holds it to the same rules as other rates', () => {
+    const priced = (outputImage) =>
+      validateCatalog(
+        catalog({ a: model({ cost: { input: 2, output: 12, output_image: outputImage } }) })
+      );
+
+    expect(priced(120)).toEqual([]);
+    expect(priced('120')).toEqual([expect.stringContaining('a.cost.output_image')]);
+    expect(priced(-1)).toEqual([expect.stringContaining('a.cost.output_image')]);
   });
 
   it('rejects a malformed or duplicated tier descriptor', () => {
@@ -513,6 +538,15 @@ describe('validateCatalog', () => {
   describe('type: "decision"', () => {
     it('accepts a decision model with input-only cost and no chat fields, limits or dimensions', () => {
       expect(validateCatalog(catalog({ a: decisionModel() }))).toEqual([]);
+    });
+
+    it('accepts a context window without an output limit', () => {
+      expect(validateCatalog(catalog({ a: decisionModel({ limit: { context: 65536 } }) }))).toEqual(
+        []
+      );
+      expect(validateCatalog(catalog({ a: decisionModel({ limit: { context: 0 } }) }))).toEqual([
+        expect.stringContaining('a.limit.context must be a positive integer'),
+      ]);
     });
 
     it('still rejects an empty cost block', () => {

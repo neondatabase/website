@@ -17,11 +17,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/cover.jpg
-  alt: null
+  alt: 'DNS response latency chart with a tooltip: with NodeLocalDNS, p99 improves 84% and p99.9 improves 87%'
 isFeatured: false
 seo:
   title: Improving DNS performance with NodeLocalDNS - Neon
-  description: Optimizing tail latencies with DNS caching in our Kubernetes clusters
+  description: 'How Neon rolled out node-local-dns on Kubernetes to cut p99 DNS latency by about 84% and CoreDNS traffic by 97%, plus a kube-proxy race to avoid.'
   keywords: []
   noindex: false
   ogTitle: Improving DNS performance with NodeLocalDNS - Neon
@@ -35,23 +35,23 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/neon-nodelocaldns-1024x576-2d6d9de8.jpg)
+![Chart: DNS response latency drops sharply with NodeLocalDNS, with p99 improved by 84% and p99.9 by 87%](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/neon-nodelocaldns-1024x576-2d6d9de8.jpg)
 
 At Neon, we run hundreds of thousands of Postgres databases as ephemeral Kubernetes pods. Because of our scale-to-zero feature, every time a user connects to their database, there’s a chance that we need to spin up a new Postgres process to serve that connection.
 
 The newly spun Postgres instance needs to be configured to serve that particular database for that specific user. In our [architecture](https://neon.com/docs/introduction/architecture-overview), the Postgres instance pulls this information from the Neon control plane. As we scaled the number of Postgres instances in our AWS EKS clusters, we observed that traffic to CoreDNS pods increased linearly with the number of active Postgres instances, as expected.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-1024x352-dc22b136.png)
+![Chart: Postgres instances grow steadily from about 1,200 to 6,500 between mid-July and mid-October](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-1024x352-dc22b136.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-6-1024x398-1f74ca27.png)
+![Chart: DNS requests rise linearly from about 500 to 2,500 req/s between mid-July and mid-October](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-6-1024x398-1f74ca27.png)
 
 There were no signs of suboptimal DNS performance, and resource usage increased linearly with load.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-1-1024x393-577d5b3c.png)
+![Chart: DNS response latency stays flat from July to October, with p90 near 200 µs, p99 near 2 ms and p99.9 around 10 to 25 ms](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-1-1024x393-577d5b3c.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-3-1024x397-4046b8f1.png)
+![Chart: CoreDNS CPU usage rises linearly from about 0.1 to 0.4 cores between mid-July and mid-October](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-3-1024x397-4046b8f1.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-4-1024x397-b2b05091.png)
+![Chart: DNS cache hit rate climbs from about 94% to nearly 97% between mid-July and mid-October](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-4-1024x397-b2b05091.png)
 
 Given that 95+% of the requests were cache hits at the CoreDNS pods, we saw an opportunity to take the overwhelming majority of DNS traffic off the network by distributing that DNS cache, trading some additional memory usage for lower DNS latency. This post is the story of how we deployed [node-local-dns](https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/) across our fleet, the benefits we reaped, and the lessons we learned along the way.
 
@@ -87,7 +87,7 @@ The most immediate impact was on the tail latency for DNS responses at the CoreD
 
 After deployment, the 90th percentile remained roughly the same, the 99th percentile dropped to 240 µs (a ~84% improvement), and the 99.9th percentile dropped to &lt;2ms (a ~87% improvement).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-5-1024x392-2aaf87c2.png)
+![Chart: after NodeLocalDNS rollout on 11/12, p99 DNS latency drops to about 244 µs and p99.9 falls below 2 ms](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-5-1024x392-2aaf87c2.png)
 
 The cache hit rate at the central CoreDNS pod dropped to ~30%, indicating that the great majority of cache hits were now being served directly at the nodes, eliminating the network round-trip for frequent lookups.
 
@@ -95,7 +95,7 @@ The cache hit rate at the central CoreDNS pod dropped to ~30%, indicating that t
 
 As noted [elsewhere](https://aws.plainenglish.io/how-we-reduced-system-latency-dns-caching-smarter-cpu-configuration-in-kubernetes-2dacc9a68904), serving the majority of DNS requests in the node itself also reduces the load on the central CoreDNS pods. Our CoreDNS pods went from ~2k requests/s to ~60 requests/s, a 97% reduction.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-2-1024x398-e8018af5.png)
+![Chart: CoreDNS requests fall from about 1.5K to 2K req/s to near zero after NodeLocalDNS rollout on 11/12](https://cdn.neonapi.io/public/images/pages/blog/improving-dns-performance-with-nodelocaldns/image-2-1024x398-e8018af5.png)
 
 Perhaps more important than the one-time reduction is the fact that the number of DNS requests that travel over the network now scales with the number of nodes, not with the number of Postgres instances.
 

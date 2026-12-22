@@ -7,7 +7,7 @@ summary: >-
   BM25 full-text index, and running vector and keyword searches from a
   TypeScript application using @neondatabase/serverless and the Vercel AI SDK.
 enableTableOfContents: true
-updatedOn: '2026-10-23T14:49:00.291Z'
+updatedOn: '2026-12-22T18:46:43.398Z'
 ---
 
 This guide sets up Lakebase Search on a Neon project: enabling both extensions, creating a schema that supports vector and full-text search, inserting documents with embeddings, and querying from TypeScript.
@@ -18,7 +18,7 @@ This guide sets up Lakebase Search on a Neon project: enabling both extensions, 
 - Postgres 16 or later (Lakebase Search requires PG16+)
 - Node.js 22 or later
 - Choose an embedding provider to turn text into vectors:
-  - **Neon AI Gateway** (this guide's default): set `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` (see [Get started](/docs/ai-gateway/get-started)) and use the [`qwen3-embedding-0-6b`](/docs/ai-gateway/embeddings) model (1024 dimensions). Requires a paid plan in a [Neon AI Gateway region](/docs/ai-gateway/overview).
+  - **Neon AI Gateway** (this guide's default): set `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` (see [Get started](/docs/ai-gateway/get-started)) and use the [`qwen3-embedding-0-6b`](/docs/ai-gateway/embeddings) model (1024 dimensions). Requires [prepaid AI Gateway credits](/docs/ai-gateway/prepaid-credits), available on any plan, and a project in a [Neon AI Gateway region](/docs/ai-gateway/overview).
   - **OpenAI directly**: install `@ai-sdk/openai`, set `OPENAI_API_KEY`, and use `openai.embeddingModel('text-embedding-3-small')` from that provider (1536 dimensions).
   - **Any other provider**: generate the vector with its SDK and match the `VECTOR` column to its dimensions.
 
@@ -26,14 +26,23 @@ This guide sets up Lakebase Search on a Neon project: enabling both extensions, 
 
 ## Enable the extensions
 
-Install the extensions in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or any connected Postgres client:
+You can install both extensions with SQL or the Neon CLI. To use SQL, run these statements in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or any connected Postgres client:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;
 CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;
 ```
 
-`CASCADE` automatically installs `pgvector` if it is not already present, since `lakebase_vector` depends on it.
+`lakebase_vector` depends on `vector` (pgvector), so `CASCADE` installs `vector` if it's missing.
+
+To use the Neon CLI (9.21.0 or later, with `@neon/config` 1.18.0 or later in the project) instead, add `search: true` to [`neon.ts`](/docs/reference/neon-ts#search) and apply it:
+
+```bash
+neon config add search
+neon config apply
+```
+
+The CLI uses the branch's only database. If the branch has multiple databases, it uses `neondb`, and refuses when none is named `neondb`.
 
 ## Create a table
 
@@ -190,6 +199,8 @@ Vector search finds matches by meaning, while keyword search finds matches by wo
 ### Use Jev through Neon AI Gateway
 
 Jev reads each result alongside your query and estimates how likely it is to answer your question. The example below combines both searches, removes duplicates, and puts the most likely answers first. It follows the [TypeSafe reranking cookbook](https://docs.typesafe.ai/cookbooks/rerank_typesafe).
+
+Jev runs through AI Gateway, so it has the same credits requirement as AI Gateway embeddings. If you don't have AI Gateway, use [RRF](#fuse-ranks-with-rrf) instead.
 
 Add the following code to `search.ts`. It reuses the provider and credentials from the embedding example. See [Decision models](/docs/ai-gateway/decisions#use-with-the-vercel-ai-sdk) for more about the SDK.
 

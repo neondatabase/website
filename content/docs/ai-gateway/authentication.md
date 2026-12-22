@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-10-09T09:48:21.765Z'
+updatedOn: '2026-12-22T20:04:24.828Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -15,6 +15,8 @@ AI Gateway uses Neon bearer credentials, the same scoped-credential system as [O
 ## Creating a credential
 
 A credential must include the `ai_gateway:invoke` scope.
+
+Create a separate credential for each app and each coding agent, so you can rotate or revoke one without affecting the others. The [coding agent guides](/docs/ai-gateway/coding-agents) create one credential per agent, named after the agent.
 
 <Tabs labels={["CLI", "Console", "API"]}>
 <TabItem>
@@ -25,14 +27,14 @@ Create a credential with the [Neon CLI](/docs/cli/credentials):
 neon credentials create --scope ai_gateway:invoke --name my-app-credential
 ```
 
-The `api_token` is printed once; set it as `NEON_AI_GATEWAY_TOKEN`. Run it in a directory [linked](/docs/cli/link) to your project, or pass `--project-id` and `--branch`.
+The `api_token` is printed when you create the credential; set it as `NEON_AI_GATEWAY_TOKEN`. To show it again later, run `neon credentials reveal <token_id>`. Run it in a directory [linked](/docs/cli/link) to your project, or pass `--project-id` and `--branch`.
 
 </TabItem>
 <TabItem>
 
-In the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. The snippet includes both gateway env vars (see [Environment variables](#environment-variables) below). Click **Reveal credential** to show the token, or **Copy snippet** to copy the full `.env`. Use **Rotate credential** to replace the token in place.
+In the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. The snippet includes both gateway env vars (see [Environment variables](#environment-variables) below). Click **Reveal credential** to show the token, or **Copy snippet** to copy the full `.env`. Use **Rotate credential** to replace the token in place. On the Free plan, the Connect dialog has no **AI Gateway** tab, so create one with the `ai_gateway:invoke` scope from **Settings** > **Credentials**, as described below.
 
-The Connect dialog reveals and rotates the current credential. To create a credential with specific scopes, open your project's **Settings** > **Credentials** and select **Create credential**. To list all credentials for the branch or revoke one, use the [Neon CLI](/docs/cli/credentials) or the API (below).
+The Connect dialog reveals and rotates the current credential. If the branch has none, the **AI Gateway** tab offers **Create & copy credential**, which creates one with the `ai_gateway:invoke` scope. To create a credential with other scopes, open your project's **Settings** > **Credentials** and select **Create credential**. To list all credentials for the branch or revoke one, use the [Neon CLI](/docs/cli/credentials) or the API (below).
 
 </TabItem>
 <TabItem>
@@ -67,7 +69,7 @@ This populates `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` for the cu
 neon config status
 ```
 
-For production deployments, use the [API-based workflow](#creating-a-credential) to create named credentials. `expires_at` is accepted but not currently enforced. Revoke credentials explicitly instead of relying on expiry.
+For production deployments, use the [API-based workflow](#creating-a-credential) to create named credentials. To make a credential stop working on a set date, pass `expires_at` (an RFC 3339 timestamp between 1 minute and 365 days from now). After it expires, AI Gateway requests with it return `401`.
 
 ## Using your credential
 
@@ -148,7 +150,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   input: 'What is Neon?',
 });
 ```
@@ -186,18 +188,19 @@ This design lets you use a single credential across your entire development work
 
 ## Common auth errors
 
-| Error                     | Cause                                      | Fix                                                                                                                             |
-| ------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `401 Unauthorized`        | Missing or invalid credential              | Check that `NEON_AI_GATEWAY_TOKEN` is set and contains the full token                                                           |
-| `403 Forbidden`           | Credential lacks `ai_gateway:invoke` scope | Recreate the credential with the correct scope                                                                                  |
-| `403 Forbidden`           | Branch not in credential lineage           | Use a credential created on this branch or an ancestor branch. The gateway returns: `credential not authorized for this branch` |
-| `503 Service Unavailable` | Auth store temporarily unavailable         | Retry the request                                                                                                               |
+| Error                     | Cause                                      | Fix                                                                                                                                           |
+| ------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `401 Unauthorized`        | Missing or invalid credential              | Check that `NEON_AI_GATEWAY_TOKEN` is set and contains the full token                                                                         |
+| `403 Forbidden`           | Credential lacks `ai_gateway:invoke` scope | Recreate the credential with the correct scope                                                                                                |
+| `403 Forbidden`           | Branch not in credential lineage           | Use a credential created on this branch or an ancestor branch. The gateway returns: `credential not authorized for this branch`               |
+| `403 Forbidden`           | No payment card and no AI Gateway credits  | Add a payment card and buy credits on the **Billing** page. See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits) |
+| `503 Service Unavailable` | Auth store temporarily unavailable         | Retry the request                                                                                                                             |
 
 ## Rotating credentials
 
 To rotate a credential in place with the [Neon CLI](/docs/cli/credentials), run `neon credentials rotate <token_id>` (find the id with `neon credentials list`). The `token_id` stays the same and a new `api_token` is minted, so update `NEON_AI_GATEWAY_TOKEN` with it. Otherwise, create a new credential, update your environment variables, then revoke the old one.
 
-The Console's **Connect** dialog can rotate a credential (**AI Gateway** tab > **Rotate credential**) but not revoke one. To revoke, use the [Neon CLI](/docs/cli/credentials) (`neon credentials revoke <token_id>`) or the API:
+The Console's **Connect** dialog can rotate a credential (**AI Gateway** tab > **Rotate credential**) but not revoke one. On the Free plan, the Connect dialog has no **AI Gateway** tab. To revoke, use the [Neon CLI](/docs/cli/credentials) (`neon credentials revoke <token_id>`) or the API:
 
 ```bash shouldWrap
 curl -X DELETE "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/credentials/{token_id}" \

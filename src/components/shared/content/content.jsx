@@ -28,11 +28,11 @@ import DetailIconCards from 'components/pages/doc/detail-icon-cards';
 import DocsLink from 'components/pages/doc/docs-link';
 import DocsList from 'components/pages/doc/docs-list';
 import Faq, { FaqItem } from 'components/pages/doc/faq';
-import FunctionRegistryCards from 'components/pages/doc/function-registry-cards';
 import IncludeBlock from 'components/pages/doc/include-block';
 import InfoBlock from 'components/pages/doc/info-block';
 import LinkPreview from 'components/pages/doc/link-preview';
 import McpSetupConfigurator from 'components/pages/doc/mcp-setup-configurator';
+import PromptBlock from 'components/pages/doc/prompt-block';
 import Steps from 'components/pages/doc/steps';
 import StickyTable from 'components/pages/doc/sticky-table';
 import Tabs from 'components/pages/doc/tabs';
@@ -67,10 +67,14 @@ import MegaLink from 'components/shared/mega-link';
 import Mermaid from 'components/shared/mermaid';
 import ProgramForm from 'components/shared/program-form';
 import RequestForm from 'components/shared/request-form';
+import SponsoredProjects from 'components/shared/sponsored-projects';
 import SqlToRestConverter from 'components/shared/sql-to-rest-converter';
 import StatBlock from 'components/shared/stat-block';
 import SubprocessorsForm from 'components/shared/subprocessors-form';
 import getCodeProps from 'lib/rehype-code-props';
+import openDetails from 'lib/rehype-open-details';
+import rehypeTaskListLabels from 'lib/rehype-task-list-labels';
+import remarkUniqueTabHeadingIds from 'lib/remark-unique-tab-heading-ids';
 import { cn } from 'utils/cn';
 
 import sharedMdxComponents from '../../../../content/docs/shared-content';
@@ -250,13 +254,14 @@ const getComponents = (withoutAnchorHeading, isReleaseNote, isPostgres, isTempla
   InlineSvg,
   MegaLink,
   CopyPrompt,
+  PromptBlock,
   AgentPrompt,
   ImageWithCommand,
   McpSetupConfigurator,
   SqlToRestConverter,
   StatBlock,
+  SponsoredProjects,
   AiGatewayModelIndex,
-  FunctionRegistryCards,
   ...sharedComponents,
 });
 
@@ -268,6 +273,7 @@ const Content = ({
   isReleaseNote = false,
   isPostgres = false,
   isTemplate = false,
+  expandDetails = false,
 }) => {
   const rootClassName = cn(
     'prose-doc post-content prose dark:prose-invert xs:prose-code:break-words',
@@ -288,8 +294,12 @@ const Content = ({
             remarkPlugins: [
               // Adds support for GitHub Flavored Markdown
               remarkGfm,
+              // Gives duplicate headings inside <Tabs> panels unique ids
+              remarkUniqueTabHeadingIds,
             ],
-            rehypePlugins: [getCodeProps],
+            rehypePlugins: expandDetails
+              ? [getCodeProps, rehypeTaskListLabels, openDetails]
+              : [getCodeProps, rehypeTaskListLabels],
           },
           blockJS: false,
           blockDangerousJS: true,
@@ -306,6 +316,7 @@ Content.propTypes = {
   isReleaseNote: PropTypes.bool,
   isPostgres: PropTypes.bool,
   isTemplate: PropTypes.bool,
+  expandDetails: PropTypes.bool,
 };
 
 export default Content;

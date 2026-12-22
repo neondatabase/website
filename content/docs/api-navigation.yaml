@@ -113,6 +113,9 @@
     - title: "Update magic link plugin configuration"
       slug: reference/api/auth/update-neon-auth-magic-link-plugin
       method: PATCH
+    - title: "Update Neon Auth logs export setting"
+      slug: reference/api/auth/update-neon-auth-logs-export
+      method: PATCH
     - title: "Update Neon Auth webhook configuration"
       slug: reference/api/auth/update-neon-auth-webhook-config
       method: PUT
@@ -211,6 +214,9 @@
     - title: "Start anonymization"
       slug: reference/api/branches/start-anonymization
       method: POST
+    - title: "Switch role authentication"
+      slug: reference/api/branches/update-project-branch-role
+      method: PATCH
     - title: "Update branch"
       slug: reference/api/branches/update-project-branch
       method: PATCH
@@ -400,6 +406,9 @@
     - title: "Delete VPC endpoint"
       slug: reference/api/organizations/delete-organization-vpc-endpoint
       method: DELETE
+    - title: "Disable organization spending limit enforcement"
+      slug: reference/api/organizations/disable-organization-spending-limit
+      method: POST
     - title: "List organization API keys"
       slug: reference/api/organizations/list-org-api-keys
       method: GET
@@ -418,7 +427,7 @@
     - title: "Remove organization member"
       slug: reference/api/organizations/remove-organization-member
       method: DELETE
-    - title: "Remove organization spending limit"
+    - title: "Remove organization spending notification threshold"
       slug: reference/api/organizations/delete-organization-spending-limit
       method: DELETE
     - title: "Retrieve organization details"
@@ -427,7 +436,7 @@
     - title: "Retrieve organization member details"
       slug: reference/api/organizations/get-organization-member
       method: GET
-    - title: "Retrieve organization spending limit"
+    - title: "Retrieve organization spending notification threshold"
       slug: reference/api/organizations/get-organization-spending-limit
       method: GET
     - title: "Retrieve VPC endpoint details"
@@ -436,7 +445,7 @@
     - title: "Revoke organization API key"
       slug: reference/api/organizations/revoke-org-api-key
       method: DELETE
-    - title: "Set organization spending limit"
+    - title: "Set organization spending notification threshold"
       slug: reference/api/organizations/set-organization-spending-limit
       method: PUT
     - title: "Transfer projects between organizations"
@@ -543,6 +552,9 @@
   items:
     - title: "List supported regions"
       slug: reference/api/regions/get-active-regions
+      method: GET
+    - title: "List VPC endpoint service names for a region"
+      slug: reference/api/regions/get-region-vpc-endpoint-services
       method: GET
 - title: "Snapshots"
   slug: reference/api/snapshots

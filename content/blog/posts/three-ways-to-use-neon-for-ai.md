@@ -7,7 +7,7 @@ excerpt: >-
   used in three AI workflows: Vector search with pgvector Many AI applications
   rely on vector embeddings for semantic search,...
 date: '2025-07-29T16:34:01'
-updatedOn: '2025-10-02T00:22:03'
+updatedOn: '2026-11-06T12:00:00.000Z'
 category: product
 categories:
   - product
@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-neon-for-ai/cover.jpg
-  alt: null
+  alt: 'Three metal tiles with a network graph, a gear and sparkle icons, on a purple background'
 isFeatured: false
 seo:
   title: Three Ways to Use Neon for AI - Neon
@@ -32,6 +32,10 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/three-ways-to-use-neon-for-ai/social.jpg
 ---
+
+<Admonition type="important" title="Launchpad is now Claimable Neon">
+Neon Launchpad has evolved into Claimable Neon. An agent or tool creates a Neon project without an account, uses it right away, and hands the user a claim link to keep it. Claimable projects can also include the Data API and Managed Better Auth. See [Claimable Neon](/claimable-neon) and the [Claimable Neon reference](/docs/reference/claimable-neon) for the current CLI and API.
+</Admonition>
 
 It’s not only hype: developers are working with AI every day – both using new AI-powered tools and building their own. At Neon, we’re seeing Postgres widely used in three AI workflows:
 
@@ -69,11 +73,11 @@ Neon’s [MCP Server](https://neon.com/docs/ai/neon-mcp-server) simplifies provi
 
 - Cursor supports Neon via a [one-click setup](https://neon.com/guides/cursor-mcp-neon#option-1-setting-up-the-remote-hosted-neon-mcp-server)
 - Devin connect to Neon via the [MCP Marketplace](https://cognition.ai/blog/mcp-marketplace)
-- You can also use it via [GitHub Copilot in VS Code](https://neon.com/guides/neon-mcp-server-github-copilot-vs-code?utm_source=chatgpt.com)
+- You can also use it via [GitHub Copilot in VS Code](https://neon.com/docs/ai/agent-setup/vscode?utm_source=chatgpt.com)
 - Or in [Windsurf](https://neon.com/guides/windsurf-mcp-neon), [Claude Desktop](https://neon.com/guides/neon-mcp-server), or [Cline](https://neon.com/guides/cline-mcp-neon)
 
 <Admonition type="warning" title="before proceeding, healthy disclaimer">
-The MCP Server works best for development. Agents can work on Neon’s [dev branches](https://neon.com/flow/branch-per-developer) - any changes will be isolated from your production data.
+The MCP Server works best for development. Agents can work on Neon’s [dev branches](https://neon.com/branching/branching-workflows-for-development) - any changes will be isolated from your production data.
 </Admonition>
 
 Neon MCP supports a broad set of dev-focused actions, including

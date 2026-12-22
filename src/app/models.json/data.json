@@ -10,7 +10,8 @@
       "claude-fable-5": {
         "id": "claude-fable-5",
         "name": "Claude Fable 5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-fable",
         "released": true,
         "attachment": true,
@@ -46,7 +47,8 @@
       "claude-fable-5-1": {
         "id": "claude-fable-5-1",
         "name": "Claude Fable 5.1",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-fable",
         "released": true,
         "attachment": true,
@@ -82,7 +84,8 @@
       "claude-haiku-4-5": {
         "id": "claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-haiku",
         "released": true,
         "attachment": true,
@@ -122,7 +125,8 @@
       "claude-opus-4-1": {
         "id": "claude-opus-4-1",
         "name": "Claude Opus 4.1",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-opus",
         "released": true,
         "attachment": true,
@@ -162,7 +166,8 @@
       "claude-opus-4-5": {
         "id": "claude-opus-4-5",
         "name": "Claude Opus 4.5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-opus",
         "released": true,
         "attachment": true,
@@ -202,7 +207,8 @@
       "claude-opus-4-6": {
         "id": "claude-opus-4-6",
         "name": "Claude Opus 4.6",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-opus",
         "released": true,
         "attachment": true,
@@ -242,7 +248,8 @@
       "claude-opus-4-7": {
         "id": "claude-opus-4-7",
         "name": "Claude Opus 4.7",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-opus",
         "released": true,
         "attachment": true,
@@ -281,7 +288,8 @@
       "claude-opus-4-8": {
         "id": "claude-opus-4-8",
         "name": "Claude Opus 4.8",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-opus",
         "released": true,
         "attachment": true,
@@ -320,7 +328,8 @@
       "claude-opus-5": {
         "id": "claude-opus-5",
         "name": "Claude Opus 5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-opus",
         "released": true,
         "attachment": true,
@@ -359,7 +368,8 @@
       "claude-opus-5-5": {
         "id": "claude-opus-5-5",
         "name": "Claude Opus 5.5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-opus",
         "released": true,
         "attachment": true,
@@ -395,7 +405,8 @@
       "claude-sonnet-4-5": {
         "id": "claude-sonnet-4-5",
         "name": "Claude Sonnet 4.5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
         "attachment": true,
@@ -435,7 +446,8 @@
       "claude-sonnet-4-6": {
         "id": "claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
         "attachment": true,
@@ -475,7 +487,8 @@
       "claude-sonnet-5": {
         "id": "claude-sonnet-5",
         "name": "Claude Sonnet 5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
         "attachment": true,
@@ -514,7 +527,8 @@
       "gpt-oss-120b": {
         "id": "gpt-oss-120b",
         "name": "GPT OSS 120B",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-oss",
         "released": true,
         "attachment": false,
@@ -547,7 +561,8 @@
       "gpt-oss-20b": {
         "id": "gpt-oss-20b",
         "name": "GPT OSS 20B",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-oss",
         "released": true,
         "attachment": false,
@@ -577,118 +592,11 @@
           "output": 0.3
         }
       },
-      "gpt-5": {
-        "id": "gpt-5",
-        "name": "GPT-5",
-        "provider": "openai",
-        "family": "gpt",
-        "released": true,
-        "attachment": true,
-        "reasoning": true,
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": ["minimal", "low", "medium", "high"]
-          }
-        ],
-        "tool_call": true,
-        "temperature": false,
-        "structured_output": true,
-        "open_weights": false,
-        "knowledge": "2024-09-30",
-        "release_date": "2025-08-07",
-        "last_updated": "2025-08-07",
-        "modalities": {
-          "input": ["text", "image"],
-          "output": ["text", "image"]
-        },
-        "limit": {
-          "context": 400000,
-          "input": 272000,
-          "output": 128000
-        },
-        "cost": {
-          "input": 1.25,
-          "output": 10,
-          "cache_read": 0.125
-        }
-      },
-      "gpt-5-mini": {
-        "id": "gpt-5-mini",
-        "name": "GPT-5 Mini",
-        "provider": "openai",
-        "family": "gpt-mini",
-        "released": true,
-        "attachment": true,
-        "reasoning": true,
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": ["minimal", "low", "medium", "high"]
-          }
-        ],
-        "tool_call": true,
-        "temperature": false,
-        "structured_output": true,
-        "open_weights": false,
-        "knowledge": "2024-05-30",
-        "release_date": "2025-08-07",
-        "last_updated": "2025-08-07",
-        "modalities": {
-          "input": ["text", "image"],
-          "output": ["text", "image"]
-        },
-        "limit": {
-          "context": 400000,
-          "input": 272000,
-          "output": 128000
-        },
-        "cost": {
-          "input": 0.25,
-          "output": 2,
-          "cache_read": 0.025
-        }
-      },
-      "gpt-5-nano": {
-        "id": "gpt-5-nano",
-        "name": "GPT-5 Nano",
-        "provider": "openai",
-        "family": "gpt-nano",
-        "released": true,
-        "attachment": true,
-        "reasoning": true,
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": ["minimal", "low", "medium", "high"]
-          }
-        ],
-        "tool_call": true,
-        "temperature": false,
-        "structured_output": true,
-        "open_weights": false,
-        "knowledge": "2024-05-30",
-        "release_date": "2025-08-07",
-        "last_updated": "2025-08-07",
-        "modalities": {
-          "input": ["text", "image"],
-          "output": ["text", "image"]
-        },
-        "limit": {
-          "context": 400000,
-          "input": 272000,
-          "output": 128000
-        },
-        "cost": {
-          "input": 0.05,
-          "output": 0.4,
-          "cache_read": 0.01
-        }
-      },
       "gpt-5-1": {
         "id": "gpt-5-1",
         "name": "GPT-5.1",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt",
         "released": true,
         "attachment": true,
@@ -724,7 +632,8 @@
       "gpt-5-2": {
         "id": "gpt-5-2",
         "name": "GPT-5.2",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt",
         "released": true,
         "attachment": true,
@@ -760,7 +669,8 @@
       "gpt-5-3-codex": {
         "id": "gpt-5-3-codex",
         "name": "GPT-5.3 Codex",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-codex",
         "released": true,
         "attachment": true,
@@ -796,7 +706,8 @@
       "gpt-5-4": {
         "id": "gpt-5-4",
         "name": "GPT-5.4",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt",
         "released": true,
         "attachment": true,
@@ -848,7 +759,8 @@
       "gpt-5-4-mini": {
         "id": "gpt-5-4-mini",
         "name": "GPT-5.4 Mini",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-mini",
         "released": true,
         "attachment": true,
@@ -884,7 +796,8 @@
       "gpt-5-4-nano": {
         "id": "gpt-5-4-nano",
         "name": "GPT-5.4 Nano",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-nano",
         "released": true,
         "attachment": true,
@@ -920,7 +833,8 @@
       "gpt-5-5": {
         "id": "gpt-5-5",
         "name": "GPT-5.5",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt",
         "released": true,
         "attachment": true,
@@ -972,7 +886,8 @@
       "gpt-5-5-pro": {
         "id": "gpt-5-5-pro",
         "name": "GPT-5.5 Pro",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-pro",
         "released": true,
         "attachment": true,
@@ -1021,7 +936,8 @@
       "gpt-5-6-luna": {
         "id": "gpt-5-6-luna",
         "name": "GPT-5.6 Luna",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-luna",
         "released": true,
         "attachment": true,
@@ -1076,7 +992,8 @@
       "gpt-5-6-sol": {
         "id": "gpt-5-6-sol",
         "name": "GPT-5.6 Sol",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-sol",
         "released": true,
         "attachment": true,
@@ -1131,7 +1048,8 @@
       "gpt-5-6-terra": {
         "id": "gpt-5-6-terra",
         "name": "GPT-5.6 Terra",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-terra",
         "released": true,
         "attachment": true,
@@ -1186,7 +1104,8 @@
       "gpt-6-astra": {
         "id": "gpt-6-astra",
         "name": "GPT-6 Astra",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-astra",
         "released": true,
         "attachment": true,
@@ -1241,7 +1160,8 @@
       "gemini-3-flash": {
         "id": "gemini-3-flash",
         "name": "Gemini 3 Flash",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
         "attachment": true,
@@ -1277,7 +1197,8 @@
       "gemini-3-1-flash-lite": {
         "id": "gemini-3-1-flash-lite",
         "name": "Gemini 3.1 Flash Lite",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini-flash-lite",
         "released": true,
         "attachment": true,
@@ -1313,7 +1234,8 @@
       "gemini-3-1-pro": {
         "id": "gemini-3-1-pro",
         "name": "Gemini 3.1 Pro",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini-pro",
         "released": true,
         "attachment": true,
@@ -1364,7 +1286,8 @@
       "gemini-3-5-flash": {
         "id": "gemini-3-5-flash",
         "name": "Gemini 3.5 Flash",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
         "attachment": true,
@@ -1400,7 +1323,8 @@
       "gemini-3-5-flash-lite": {
         "id": "gemini-3-5-flash-lite",
         "name": "Gemini 3.5 Flash Lite",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini-flash-lite",
         "released": true,
         "attachment": true,
@@ -1435,7 +1359,8 @@
       "gemini-3-6-flash": {
         "id": "gemini-3-6-flash",
         "name": "Gemini 3.6 Flash",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
         "attachment": true,
@@ -1471,7 +1396,8 @@
       "gemma-3-12b": {
         "id": "gemma-3-12b",
         "name": "Gemma 3 12B",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemma",
         "released": true,
         "attachment": true,
@@ -1499,7 +1425,8 @@
       "meta-llama-3-1-8b-instruct": {
         "id": "meta-llama-3-1-8b-instruct",
         "name": "Meta Llama 3.1 8B Instruct",
-        "provider": "meta",
+        "lab": "meta",
+        "provider": "databricks",
         "family": "llama",
         "released": true,
         "attachment": false,
@@ -1527,7 +1454,8 @@
       "llama-4-maverick": {
         "id": "llama-4-maverick",
         "name": "Llama 4 Maverick",
-        "provider": "meta",
+        "lab": "meta",
+        "provider": "databricks",
         "family": "llama",
         "released": true,
         "attachment": true,
@@ -1555,7 +1483,8 @@
       "meta-llama-3-3-70b-instruct": {
         "id": "meta-llama-3-3-70b-instruct",
         "name": "Meta Llama 3.3 70B Instruct",
-        "provider": "meta",
+        "lab": "meta",
+        "provider": "databricks",
         "family": "llama",
         "released": true,
         "attachment": false,
@@ -1583,7 +1512,8 @@
       "qwen3-next-80b-a3b-instruct": {
         "id": "qwen3-next-80b-a3b-instruct",
         "name": "Qwen3 Next Instruct",
-        "provider": "alibaba",
+        "lab": "alibaba",
+        "provider": "databricks",
         "family": "qwen",
         "released": true,
         "attachment": false,
@@ -1611,7 +1541,8 @@
       "qwen35-122b-a10b": {
         "id": "qwen35-122b-a10b",
         "name": "Qwen3.5 122B A10B",
-        "provider": "alibaba",
+        "lab": "alibaba",
+        "provider": "databricks",
         "family": "qwen",
         "released": true,
         "attachment": false,
@@ -1644,7 +1575,8 @@
       "glm-5-2": {
         "id": "glm-5-2",
         "name": "GLM 5.2",
-        "provider": "zhipuai",
+        "lab": "zhipuai",
+        "provider": "databricks",
         "family": "glm",
         "released": true,
         "attachment": false,
@@ -1681,7 +1613,8 @@
       "glm-5-3-flash": {
         "id": "glm-5-3-flash",
         "name": "GLM 5.3 Flash",
-        "provider": "zhipuai",
+        "lab": "zhipuai",
+        "provider": "databricks",
         "family": "glm-flash",
         "released": true,
         "attachment": true,
@@ -1712,47 +1645,11 @@
           "cache_read": 0.03
         }
       },
-      "inkling": {
-        "id": "inkling",
-        "name": "Inkling",
-        "provider": "thinkingmachines",
-        "family": "ling",
-        "released": true,
-        "attachment": true,
-        "reasoning": true,
-        "reasoning_options": [
-          {
-            "type": "toggle"
-          },
-          {
-            "type": "effort",
-            "values": ["none", "minimal", "low", "medium", "high", "max"]
-          }
-        ],
-        "tool_call": true,
-        "temperature": true,
-        "structured_output": false,
-        "open_weights": true,
-        "release_date": "2026-07-15",
-        "last_updated": "2026-07-15",
-        "modalities": {
-          "input": ["text", "image", "audio"],
-          "output": ["text"]
-        },
-        "limit": {
-          "context": 1048576,
-          "output": 65536
-        },
-        "cost": {
-          "input": 1,
-          "output": 4.05,
-          "cache_read": 0.17
-        }
-      },
       "kimi-k3": {
         "id": "kimi-k3",
         "name": "Kimi K3",
-        "provider": "moonshotai",
+        "lab": "moonshotai",
+        "provider": "databricks",
         "family": "kimi-k3",
         "released": true,
         "attachment": true,
@@ -1789,7 +1686,8 @@
       "grok-4-6": {
         "id": "grok-4-6",
         "name": "Grok 4.6",
-        "provider": "xai",
+        "lab": "xai",
+        "provider": "databricks",
         "family": "grok",
         "released": true,
         "attachment": true,
@@ -1818,13 +1716,30 @@
         "cost": {
           "input": 2,
           "output": 6,
-          "cache_read": 0.5
+          "cache_read": 0.5,
+          "tiers": [
+            {
+              "input": 4,
+              "output": 12,
+              "cache_read": 1,
+              "tier": {
+                "type": "context",
+                "size": 200000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 4,
+            "output": 12,
+            "cache_read": 1
+          }
         }
       },
       "qwen3-embedding-0-6b": {
         "id": "qwen3-embedding-0-6b",
         "name": "Qwen3 Embedding 0.6B",
-        "provider": "alibaba",
+        "lab": "alibaba",
+        "provider": "databricks",
         "family": "text-embedding",
         "released": true,
         "type": "embedding",
@@ -1839,7 +1754,8 @@
       "gte-large-en": {
         "id": "gte-large-en",
         "name": "GTE Large (En)",
-        "provider": "alibaba",
+        "lab": "alibaba",
+        "provider": "databricks",
         "family": "text-embedding",
         "released": true,
         "type": "embedding",
@@ -1854,7 +1770,8 @@
       "claude-sonnet-5-5": {
         "id": "claude-sonnet-5-5",
         "name": "Claude Sonnet 5.5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
         "attachment": true,
@@ -1870,7 +1787,7 @@
         ],
         "tool_call": true,
         "temperature": false,
-        "structured_output": true,
+        "structured_output": false,
         "open_weights": false,
         "release_date": "2026-09-28",
         "last_updated": "2026-09-28",
@@ -1885,14 +1802,15 @@
         "cost": {
           "input": 2,
           "output": 10,
-          "cache_read": 0.2,
+          "cache_read": 0.1,
           "cache_write": 2.5
         }
       },
       "claude-haiku-5-5": {
         "id": "claude-haiku-5-5",
         "name": "Claude Haiku 5.5",
-        "provider": "anthropic",
+        "lab": "anthropic",
+        "provider": "databricks",
         "family": "claude-haiku",
         "released": true,
         "attachment": true,
@@ -1909,7 +1827,7 @@
         ],
         "tool_call": true,
         "temperature": false,
-        "structured_output": true,
+        "structured_output": false,
         "open_weights": false,
         "release_date": "2026-10-07",
         "last_updated": "2026-10-07",
@@ -1949,7 +1867,8 @@
       "gemini-3-7-flash": {
         "id": "gemini-3-7-flash",
         "name": "Gemini 3.7 Flash",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
         "attachment": true,
@@ -1983,7 +1902,8 @@
       "gemini-3-8-flash": {
         "id": "gemini-3-8-flash",
         "name": "Gemini 3.8 Flash",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
         "attachment": true,
@@ -2017,7 +1937,8 @@
       "gpt-6-sol": {
         "id": "gpt-6-sol",
         "name": "GPT-6 Sol",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-sol",
         "released": true,
         "attachment": true,
@@ -2071,7 +1992,8 @@
       "gpt-6-1-sol": {
         "id": "gpt-6-1-sol",
         "name": "GPT-6.1 Sol",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-sol",
         "released": true,
         "attachment": true,
@@ -2122,10 +2044,67 @@
           }
         }
       },
+      "gpt-6-1-terra": {
+        "id": "gpt-6-1-terra",
+        "name": "GPT-6.1 Terra",
+        "lab": "openai",
+        "provider": "databricks",
+        "family": "gpt-terra",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["none", "low", "medium", "high", "xhigh"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2026-06-01",
+        "release_date": "2026-10-27",
+        "last_updated": "2026-10-27",
+        "modalities": {
+          "input": ["text", "image", "pdf"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 1,
+          "output": 5,
+          "cache_read": 0.05,
+          "cache_write": 1.25,
+          "tiers": [
+            {
+              "input": 2,
+              "output": 7.5,
+              "cache_read": 0.1,
+              "cache_write": 2.5,
+              "tier": {
+                "type": "context",
+                "size": 272000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 2,
+            "output": 7.5,
+            "cache_read": 0.1,
+            "cache_write": 2.5
+          }
+        }
+      },
       "gpt-6-luna": {
         "id": "gpt-6-luna",
         "name": "GPT-6 Luna",
-        "provider": "openai",
+        "lab": "openai",
+        "provider": "databricks",
         "family": "gpt-luna",
         "released": true,
         "attachment": true,
@@ -2179,7 +2158,8 @@
       "bge-large-en": {
         "id": "bge-large-en",
         "name": "BGE Large (En)",
-        "provider": "baai",
+        "lab": "baai",
+        "provider": "databricks",
         "family": "text-embedding",
         "released": true,
         "type": "embedding",
@@ -2194,7 +2174,8 @@
       "grok-4-7": {
         "id": "grok-4-7",
         "name": "Grok 4.7",
-        "provider": "xai",
+        "lab": "xai",
+        "provider": "databricks",
         "family": "grok",
         "released": true,
         "attachment": false,
@@ -2220,15 +2201,32 @@
           "output": 524288
         },
         "cost": {
-          "input": 2.5,
-          "output": 7.5,
-          "cache_read": 0.5
+          "input": 2,
+          "output": 6,
+          "cache_read": 0.5,
+          "tiers": [
+            {
+              "input": 4,
+              "output": 12,
+              "cache_read": 1,
+              "tier": {
+                "type": "context",
+                "size": 200000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 4,
+            "output": 12,
+            "cache_read": 1
+          }
         }
       },
       "glm-5-3": {
         "id": "glm-5-3",
         "name": "GLM 5.3",
-        "provider": "zhipuai",
+        "lab": "zhipuai",
+        "provider": "databricks",
         "family": "glm",
         "released": true,
         "attachment": false,
@@ -2259,44 +2257,20 @@
           "cache_read": 0.26
         }
       },
-      "deepseek-v4-1-flash": {
-        "id": "deepseek-v4-1-flash",
-        "name": "DeepSeek V4.1 Flash",
-        "provider": "deepseek",
-        "family": "deepseek-flash",
-        "released": true,
-        "attachment": true,
-        "reasoning": true,
-        "tool_call": true,
-        "temperature": true,
-        "structured_output": false,
-        "open_weights": true,
-        "release_date": "2026-09-10",
-        "last_updated": "2026-09-10",
-        "modalities": {
-          "input": ["text", "image"],
-          "output": ["text"]
-        },
-        "limit": {
-          "context": 128000,
-          "output": 8192
-        },
-        "cost": {
-          "input": 0.3,
-          "output": 1.2,
-          "cache_read": 0.03
-        }
-      },
       "openjev-qwen35-4b": {
         "id": "openjev-qwen35-4b",
         "name": "OpenJev (Qwen 3.5 4B)",
-        "provider": "typesafe",
+        "lab": "alibaba",
+        "provider": "databricks",
         "family": "openjev",
         "released": true,
         "type": "decision",
         "open_weights": true,
         "release_date": "2026-10-01",
         "last_updated": "2026-10-01",
+        "limit": {
+          "context": 131072
+        },
         "cost": {
           "input": 0.042
         }
@@ -2304,6 +2278,7 @@
       "typesafeai-jev-1-14-0": {
         "id": "typesafeai-jev-1-14-0",
         "name": "Jev 1.14",
+        "lab": "typesafe",
         "provider": "typesafe",
         "family": "jev",
         "released": true,
@@ -2311,6 +2286,9 @@
         "open_weights": false,
         "release_date": "2026-10-15",
         "last_updated": "2026-10-15",
+        "limit": {
+          "context": 65536
+        },
         "cost": {
           "input": 0.042
         }
@@ -2318,7 +2296,8 @@
       "gemini-4-argon": {
         "id": "gemini-4-argon",
         "name": "Gemini 4 Argon",
-        "provider": "google",
+        "lab": "google",
+        "provider": "databricks",
         "family": "gemini",
         "released": true,
         "attachment": true,
@@ -2348,6 +2327,695 @@
           "input": 4,
           "output": 20,
           "cache_read": 0.2
+        }
+      },
+      "kimi-k3-1-pro": {
+        "id": "kimi-k3-1-pro",
+        "name": "Kimi K3.1 Pro",
+        "lab": "moonshotai",
+        "provider": "databricks",
+        "family": "kimi-k3-1",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["none", "minimal", "low", "medium", "high", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-11-04",
+        "last_updated": "2026-11-04",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 65536
+        },
+        "cost": {
+          "input": 2,
+          "output": 10,
+          "cache_read": 0.2
+        }
+      },
+      "claude-fable-5-2": {
+        "id": "claude-fable-5-2",
+        "name": "Claude Fable 5.2",
+        "lab": "anthropic",
+        "provider": "databricks",
+        "family": "claude-fable",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": false,
+        "open_weights": false,
+        "knowledge": "2026-06",
+        "release_date": "2026-11-09",
+        "last_updated": "2026-11-09",
+        "modalities": {
+          "input": ["text", "image", "pdf"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1000000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.2,
+          "cache_write": 10
+        }
+      },
+      "gemini-4-carbon": {
+        "id": "gemini-4-carbon",
+        "name": "Gemini 4 Carbon",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "release_date": "2026-11-10",
+        "last_updated": "2026-11-10",
+        "modalities": {
+          "input": ["text", "image", "video", "audio", "pdf"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 65536
+        },
+        "cost": {
+          "input": 4,
+          "output": 20,
+          "cache_read": 0.2
+        }
+      },
+      "gemini-3-pro-image": {
+        "id": "gemini-3-pro-image",
+        "name": "Gemini 3 Pro Image",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini-pro",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2025-01",
+        "release_date": "2025-11-20",
+        "last_updated": "2025-11-20",
+        "modalities": {
+          "input": ["text", "image", "pdf"],
+          "output": ["text", "image"]
+        },
+        "limit": {
+          "context": 65536,
+          "output": 32768
+        },
+        "cost": {
+          "input": 2,
+          "output": 12,
+          "output_image": 120
+        }
+      },
+      "gemini-3-1-flash-image": {
+        "id": "gemini-3-1-flash-image",
+        "name": "Gemini 3.1 Flash Image",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2025-01",
+        "release_date": "2026-02-26",
+        "last_updated": "2026-02-26",
+        "modalities": {
+          "input": ["text", "image", "pdf"],
+          "output": ["text", "image"]
+        },
+        "limit": {
+          "context": 131072,
+          "output": 32768
+        },
+        "cost": {
+          "input": 0.5,
+          "output": 3,
+          "output_image": 60
+        }
+      },
+      "gemini-nano-banana-2-1": {
+        "id": "gemini-nano-banana-2-1",
+        "name": "Gemini Nano Banana 2.1",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "release_date": "2026-11-12",
+        "last_updated": "2026-11-12",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text", "image"]
+        },
+        "limit": {
+          "context": 131072,
+          "output": 32768
+        },
+        "cost": {
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.15,
+          "output_image": 30
+        }
+      },
+      "gemini-4-hydrogen": {
+        "id": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini",
+        "released": true,
+        "attachment": false,
+        "reasoning": true,
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2026-03",
+        "release_date": "2026-11-12",
+        "last_updated": "2026-11-12",
+        "modalities": {
+          "input": ["text"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "input": 983040,
+          "output": 65536
+        },
+        "cost": {
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.075
+        }
+      },
+      "gemini-4-neon": {
+        "id": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2026-03",
+        "release_date": "2026-11-18",
+        "last_updated": "2026-11-18",
+        "modalities": {
+          "input": ["text", "image", "video", "audio", "pdf"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 65536
+        },
+        "cost": {
+          "input": 3,
+          "output": 15,
+          "cache_read": 0.15
+        }
+      },
+      "gemini-nano-banana-3": {
+        "id": "gemini-nano-banana-3",
+        "name": "Gemini Nano Banana 3",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "tool_call": false,
+        "temperature": false,
+        "structured_output": false,
+        "open_weights": false,
+        "release_date": "2026-12-15",
+        "last_updated": "2026-12-15",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text", "image"]
+        },
+        "limit": {
+          "context": 131072,
+          "output": 65536
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "output_image": 0
+        }
+      },
+      "gemini-helium": {
+        "id": "gemini-helium",
+        "name": "Gemini Helium",
+        "lab": "google",
+        "provider": "databricks",
+        "family": "gemini",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "release_date": "2026-12-18",
+        "last_updated": "2026-12-18",
+        "modalities": {
+          "input": ["text", "image", "pdf"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1000000,
+          "output": 8192
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "kimi-k3-1-pro-fast": {
+        "id": "kimi-k3-1-pro-fast",
+        "name": "Kimi K3.1 Pro Fast",
+        "lab": "moonshotai",
+        "provider": "databricks",
+        "family": "kimi-k3-1",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "high", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-11-25",
+        "last_updated": "2026-11-25",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 65536
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "glm-5-4": {
+        "id": "glm-5-4",
+        "name": "GLM 5.4",
+        "lab": "zhipuai",
+        "provider": "databricks",
+        "family": "glm",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "high", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": false,
+        "release_date": "2026-11-30",
+        "last_updated": "2026-11-30",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 262144
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "deepseek-v4-1-flash-1017": {
+        "id": "deepseek-v4-1-flash-1017",
+        "name": "DeepSeek V4.1 Flash (1017)",
+        "lab": "deepseek",
+        "provider": "databricks",
+        "family": "deepseek-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-10-17",
+        "last_updated": "2026-10-17",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 384000
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "deepseek-v4-1-flash-1017-fast": {
+        "id": "deepseek-v4-1-flash-1017-fast",
+        "name": "DeepSeek V4.1 Flash 1017 Fast",
+        "lab": "deepseek",
+        "provider": "databricks",
+        "family": "deepseek-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-12-09",
+        "last_updated": "2026-12-09",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 384000
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "deepseek-v4-1-flash-1214-fast": {
+        "id": "deepseek-v4-1-flash-1214-fast",
+        "name": "DeepSeek V4.1 Flash 1214 Fast",
+        "lab": "deepseek",
+        "provider": "databricks",
+        "family": "deepseek-flash",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": ["low", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": true,
+        "structured_output": true,
+        "open_weights": true,
+        "release_date": "2026-12-17",
+        "last_updated": "2026-12-17",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 393216
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "gpt-6-2-astra": {
+        "id": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra",
+        "lab": "openai",
+        "provider": "databricks",
+        "family": "gpt-astra",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh"]
+          }
+        ],
+        "tool_call": false,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2026-05-18",
+        "release_date": "2026-11-17",
+        "last_updated": "2026-11-17",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.4,
+          "cache_write": 10,
+          "tiers": [
+            {
+              "input": 16,
+              "output": 60,
+              "cache_read": 0.8,
+              "cache_write": 20,
+              "tier": {
+                "type": "context",
+                "size": 272000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 16,
+            "output": 60,
+            "cache_read": 0.8,
+            "cache_write": 20
+          }
+        }
+      },
+      "gpt-6-2-sol": {
+        "id": "gpt-6-2-sol",
+        "name": "GPT-6.2 Sol",
+        "lab": "openai",
+        "provider": "databricks",
+        "family": "gpt-sol",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": false,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "release_date": "2026-11-17",
+        "last_updated": "2026-11-17",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 2,
+          "output": 10,
+          "cache_read": 0.1,
+          "cache_write": 2.5,
+          "tiers": [
+            {
+              "input": 4,
+              "output": 15,
+              "cache_read": 0.2,
+              "cache_write": 5,
+              "tier": {
+                "type": "context",
+                "size": 272000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 4,
+            "output": 15,
+            "cache_read": 0.2,
+            "cache_write": 5
+          }
+        }
+      },
+      "gpt-6-3-astra": {
+        "id": "gpt-6-3-astra",
+        "name": "GPT-6.3 Astra",
+        "lab": "openai",
+        "provider": "databricks",
+        "family": "gpt-astra",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": false,
+        "temperature": false,
+        "structured_output": true,
+        "open_weights": false,
+        "knowledge": "2026-05-18",
+        "release_date": "2026-12-11",
+        "last_updated": "2026-12-11",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.4,
+          "cache_write": 10,
+          "tiers": [
+            {
+              "input": 16,
+              "output": 60,
+              "cache_read": 0.8,
+              "cache_write": 20,
+              "tier": {
+                "type": "context",
+                "size": 272000
+              }
+            }
+          ],
+          "context_over_200k": {
+            "input": 16,
+            "output": 60,
+            "cache_read": 0.8,
+            "cache_write": 20
+          }
         }
       }
     }

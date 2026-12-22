@@ -4,7 +4,7 @@ subtitle: 'Use the TypeSafe System One model through the Neon AI Gateway to clas
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-17T00:00:00.000Z'
-updatedOn: '2026-10-23T10:50:13.441Z'
+updatedOn: '2026-11-05T23:41:12.000Z'
 ---
 
 Content moderation is a common problem when building products that accept user-generated content. You need to evaluate every message against a few key questions: Is it spam? Does it contain abusive language? Does it expose sensitive personal information? Should it be allowed, flagged for review, or blocked? A common approach is to use a large language model (LLM) to assess content and explain its decisions in natural language. LLMs are good at understanding text, but their responses can be inconsistent and difficult to integrate into automated workflows. For pipelines that process large volumes of messages, typed, machine-readable outputs are more reliable for driving moderation decisions.
@@ -162,7 +162,7 @@ The examples use both state forms: a plain string in the Score tab, and an objec
 Before you begin, make sure you have the following:
 
 - **Node.js 22 or later:** Download it from [nodejs.org](https://nodejs.org/).
-- **A Neon account on the Launch or Scale plan:** The AI Gateway is available only on paid plans. Sign up at [console.neon.tech](https://console.neon.tech/signup).
+- **A Neon account with AI Gateway credits:** The AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan, including Free. Sign up at [console.neon.tech](https://console.neon.tech/signup).
 - **Prepaid AI Gateway credits:** Buy credits from the **Billing** page in the Neon Console. One credit is $1 USD, with a $5 minimum purchase. See [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits).
 
 <Admonition type="info" title="Region availability">

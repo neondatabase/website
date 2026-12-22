@@ -11,12 +11,12 @@ summary: >-
   like `neon projects list`, `neon branches create`, and
   `neon connection-string`.
 enableTableOfContents: true
-updatedOn: '2026-09-18T04:16:26.638Z'
+updatedOn: '2026-12-15T21:27:47.531Z'
 redirectFrom:
   - /docs/reference/cli-quickstart
 ---
 
-The Neon CLI lets you manage Neon directly from the terminal. This guide helps you set up and start using it. The CLI is invoked as `neon`; `neonctl` is an alias for `neon`, so commands work with either name.
+The Neon CLI lets you manage Neon directly from the terminal. This guide helps you set up and start using it. The CLI is invoked as `neon`. The separate `neonctl` package also provides a `neonctl` command, so existing scripts that use that name keep working. See [Install the Neon CLI](/docs/cli/install) for how to switch to it.
 
 <Steps>
 
@@ -135,7 +135,7 @@ neon link --org-id <your-org-id> --project-id <your-project-id> --branch main
 ```
 
 <Admonition type="tip">
-If you run a CLI command without an organization context, the CLI prompts you to select an organization and offers to save it as your default, creating a `.neon` context file automatically.
+If `neon projects list` or `neon projects create` needs an organization you haven't set, the CLI prompts you to select one and offers to save it as your default in a `.neon` context file. It doesn't prompt in CI. Most other commands don't prompt. If you belong to more than one organization, they stop with a `Multiple organizations found` error. Pass `--project-id` or `--org-id`, or run `neon link` first, which asks for the organization and saves it.
 </Admonition>
 
 <Admonition type="tip">

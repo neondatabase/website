@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/generate-api-ref.mjs — do not edit by hand",
-  "count": 193,
+  "count": 197,
   "operationIds": [
     "acceptProjectTransferRequest",
     "addBranchNeonAuthOauthProvider",
@@ -60,6 +60,7 @@
     "deleteProjectVPCEndpoint",
     "deleteSnapshot",
     "disableNeonAuth",
+    "disableOrganizationSpendingLimit",
     "disableProjectBranchRealtime",
     "enableProjectBranchRealtime",
     "finalizeRestoreBranch",
@@ -109,6 +110,7 @@
     "getProjectEndpoint",
     "getProjectJWKS",
     "getProjectOperation",
+    "getRegionVPCEndpointServices",
     "getSnapshotSchedule",
     "grantPermissionToProject",
     "listApiKeys",
@@ -178,6 +180,7 @@
     "updateNeonAuthEmailAndPasswordConfig",
     "updateNeonAuthEmailProvider",
     "updateNeonAuthEmailServer",
+    "updateNeonAuthLogsExport",
     "updateNeonAuthMagicLinkPlugin",
     "updateNeonAuthOAuthClient",
     "updateNeonAuthOAuthProviderPlugin",
@@ -192,6 +195,7 @@
     "updateProjectBranchDataAPI",
     "updateProjectBranchDatabase",
     "updateProjectBranchFunction",
+    "updateProjectBranchRole",
     "updateProjectBranchTrigger",
     "updateProjectEndpoint",
     "updateSnapshot"

@@ -10,7 +10,7 @@ import MODALS from 'components/pages/doc/modal/data';
 import selectModal from 'components/pages/doc/modal/select-modal';
 import Content from 'components/shared/content';
 import DocFooter from 'components/shared/doc-footer';
-import Link from 'components/shared/link';
+import LastUpdatedDate from 'components/shared/doc-footer/last-updated-date';
 import NavigationLinks from 'components/shared/navigation-links';
 import { DOCS_BASE_PATH } from 'constants/docs';
 import { cn } from 'utils/cn';
@@ -39,17 +39,18 @@ const MarkdownViewIcon = (props) => (
   </svg>
 );
 
-const Changelog = ({ posts }) => (
+const Changelog = ({ posts, hasMore }) => (
   <>
     <Hero />
     {/* <SubscribeForm className="mt-3.5" /> */}
     <SubscribeForm />
-    <ChangelogList className="mt-14" posts={posts} />
+    <ChangelogList className="mt-14" posts={posts} hasMore={hasMore} />
   </>
 );
 
 Changelog.propTypes = {
   posts: PropTypes.arrayOf(PropTypes.object).isRequired,
+  hasMore: PropTypes.bool,
 };
 
 const Post = ({
@@ -65,6 +66,7 @@ const Post = ({
     contentLayout = null,
     hideCopyPage = false,
     agentPrompt = null,
+    updatedOn = null,
   },
   content,
   breadcrumbs,
@@ -74,11 +76,12 @@ const Post = ({
   isChangelog = false,
   isPostgres = false,
   changelogPosts = [],
+  changelogHasMore = false,
   currentSlug,
   gitHubPath,
   markdownPath,
   tableOfContents,
-  author,
+  authors = [],
   aboveContent = null,
   titleLeading = null,
   isFaq = false,
@@ -113,30 +116,58 @@ const Post = ({
 
   // Page actions row: Copy page (menu) · View as Markdown · Set up agent.
   // Text-only, left-aligned, with 1px dividers between items.
+  // A page with its own prompt (a <PromptBlock>) already gives the reader a prompt to copy, so
+  // skip the generic Set up agent button rather than offer two different prompts.
+  // content is an empty object on the changelog index, so check the type first.
+  const showAgentSetup = !(typeof content === 'string' && content.includes('<PromptBlock'));
+  // Hide the dividers once the row is too narrow to fit every action on one line. A divider is
+  // its own flex item, so when the row wraps it would be left dangling at the end of a line.
+  // Thresholds are the measured one-line widths: about 460px with all three actions and about
+  // 320px with two.
+  const hasAllActions = !hideCopyPage && Boolean(docMarkdownPath) && showAgentSetup;
   const actionsDivider = (
-    <span aria-hidden="true" className="h-4 w-px shrink-0 bg-gray-new-85 dark:bg-gray-new-20" />
+    <span
+      aria-hidden="true"
+      className={cn(
+        'h-4 w-px shrink-0 bg-gray-new-85 dark:bg-gray-new-20',
+        hasAllActions ? '@max-[464px]:hidden' : '@max-[324px]:hidden'
+      )}
+    />
   );
+  // The actions and the date are separate groups, so on narrow columns the date wraps to its
+  // own line (kept right-aligned by ml-auto) instead of sitting next to Set up agent.
   const pageActionsRow = (
-    <div className="mt-3.5 flex flex-wrap items-center gap-3.5">
-      {!hideCopyPage && (
-        <>
-          <DropdownMenu variant="inline" gitHubPath={gitHubPath} markdownPath={docMarkdownPath} />
-          {actionsDivider}
-        </>
+    <div className="@container mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+      <div className="flex flex-wrap items-center gap-3.5">
+        {!hideCopyPage && (
+          <>
+            <DropdownMenu variant="inline" gitHubPath={gitHubPath} markdownPath={docMarkdownPath} />
+            {(docMarkdownPath || showAgentSetup) && actionsDivider}
+          </>
+        )}
+        {docMarkdownPath && (
+          <>
+            {/* Plain <a>, not <Link>: the .md isn't a Next.js route, so <Link> only
+              adds a prefetch and an extra RSC fetch on click. */}
+            <a
+              className="flex items-center gap-[7px] text-sm leading-none text-gray-new-20 transition-colors duration-[120ms] ease-out hover:text-black-new dark:text-gray-new-94 dark:hover:text-white"
+              href={docMarkdownPath}
+            >
+              <MarkdownViewIcon />
+              View as Markdown
+            </a>
+            {showAgentSetup && actionsDivider}
+          </>
+        )}
+        {showAgentSetup && <AgentSetupButton agentPrompt={agentPrompt} />}
+      </div>
+      {updatedOn && (
+        <LastUpdatedDate
+          className="ml-auto text-gray-new-40 dark:text-gray-new-60"
+          updatedOn={updatedOn}
+          monthFormat="short"
+        />
       )}
-      {docMarkdownPath && (
-        <>
-          <Link
-            className="flex items-center gap-[7px] text-sm leading-none text-gray-new-20 transition-colors duration-[120ms] ease-out hover:text-black-new dark:text-gray-new-94 dark:hover:text-white"
-            to={docMarkdownPath}
-          >
-            <MarkdownViewIcon />
-            View as Markdown
-          </Link>
-          {actionsDivider}
-        </>
-      )}
-      <AgentSetupButton agentPrompt={agentPrompt} />
     </div>
   );
 
@@ -159,7 +190,7 @@ const Post = ({
         )}
 
         {isChangelog ? (
-          <Changelog currentSlug={currentSlug} posts={changelogPosts} />
+          <Changelog currentSlug={currentSlug} posts={changelogPosts} hasMore={changelogHasMore} />
         ) : (
           <article>
             {isFaq ? (
@@ -186,6 +217,7 @@ const Post = ({
                       {subtitle}
                     </p>
                   )}
+                  {updatedOn && <LastUpdatedDate className="mt-4" updatedOn={updatedOn} />}
                 </div>
               </>
             ) : (
@@ -261,7 +293,7 @@ const Post = ({
           enableTableOfContents={enableTableOfContents}
           tableOfContents={tableOfContents}
           gitHubPath={gitHubPath}
-          author={author}
+          authors={authors}
         />
       )}
       {modal && <Modal {...modal} />}
@@ -282,6 +314,7 @@ Post.propTypes = {
     contentLayout: PropTypes.oneOf(['split', null]),
     hideCopyPage: PropTypes.bool,
     agentPrompt: PropTypes.string,
+    updatedOn: PropTypes.string,
   }).isRequired,
   content: PropTypes.string.isRequired,
   breadcrumbs: PropTypes.arrayOf(PropTypes.shape({})),
@@ -299,21 +332,24 @@ Post.propTypes = {
       content: PropTypes.string,
     })
   ),
+  changelogHasMore: PropTypes.bool,
   currentSlug: PropTypes.string.isRequired,
   gitHubPath: PropTypes.string.isRequired,
   markdownPath: PropTypes.string,
   tableOfContents: PropTypes.arrayOf(PropTypes.shape({})),
-  author: PropTypes.shape({
-    slug: PropTypes.string,
-    name: PropTypes.string.isRequired,
-    position: PropTypes.string,
-    bio: PropTypes.string,
-    link: PropTypes.shape({
-      url: PropTypes.string,
-      title: PropTypes.string,
-    }),
-    photo: PropTypes.string,
-  }),
+  authors: PropTypes.arrayOf(
+    PropTypes.shape({
+      slug: PropTypes.string,
+      name: PropTypes.string.isRequired,
+      position: PropTypes.string,
+      bio: PropTypes.string,
+      link: PropTypes.shape({
+        url: PropTypes.string,
+        title: PropTypes.string,
+      }),
+      photo: PropTypes.string,
+    })
+  ),
   aboveContent: PropTypes.node,
   titleLeading: PropTypes.node,
   isFaq: PropTypes.bool,

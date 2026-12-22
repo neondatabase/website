@@ -4,6 +4,7 @@ subtitle: 'Using Realtime with your Drizzle schema and queries.'
 summary: >-
   Use Drizzle ORM with Neon Realtime: add the Drizzle adapter, seal Drizzle selects with parameters and aliases, decode rows with drizzleParsers and return the txid from Drizzle writes.
 enableTableOfContents: true
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 This page shows how to build a Realtime app with [Drizzle ORM](https://orm.drizzle.team), using your existing schema, queries, types and writes. You'll learn which Drizzle queries seal unchanged, when a field needs an SQL alias, how live rows keep Drizzle's types in the browser, and how a Drizzle write returns its transaction ID.
@@ -35,7 +36,7 @@ The queries guide's [setup](../guides/queries#setup) covers the rest: Neon's [Ma
 
 ### Create the Realtime server
 
-Pass `drizzleAdapter()` to [`createRealtime`](../sdks/typescript#backend-createrealtime), so the Realtime server accepts Drizzle queries:
+Pass `drizzleAdapter()` to [`createRealtime`](../sdks/typescript/backend#backend-createrealtime), so the Realtime server accepts Drizzle queries:
 
 ```ts filename="backend/realtime.ts" {2,7}
 import { createRealtime } from "@neon/realtime/server"
@@ -48,7 +49,7 @@ export const realtime = createRealtime({
 })
 ```
 
-- [`drizzleAdapter()`](../sdks/typescript#drizzle-drizzleadapter) takes no options. When you seal a Drizzle select, it compiles it to SQL and bind parameters
+- [`drizzleAdapter()`](../sdks/typescript/drizzle#drizzle-drizzleadapter) takes no options. When you seal a Drizzle select, it compiles it to SQL and bind parameters
 - `db` is the database name, such as `"neondb"`, not a Drizzle client. Use the database in your `DATABASE_URL`, and keep `NEON_REALTIME_SECRET` [on the server](../guides/queries#sealing-queries)
 - the same server still seals [`rawSql`](../guides/queries#using-raw-sql) queries, so you can mix the two. Add `url` and it can [subscribe in trusted backend code](../guides/subscribing#subscribe-in-trusted-backend-code), where `subscribe()` takes a Drizzle query directly
 
@@ -88,7 +89,7 @@ export type Message = typeof messages.$inferSelect
 - give each table a primary key. That's all Realtime needs from it. See the [table requirements](../guides/queries#table-requirements)
 - `Message` is the row type of a select of every `messages` column. You'll use it when you [type rows in the browser](#type-rows-in-the-browser)
 
-Create the tables with your usual Drizzle workflow. Realtime needs nothing extra from your migrations: no publications, triggers or grants. See [Schema migration with Neon Postgres and Drizzle ORM](/docs/guides/drizzle-migrations).
+Create the tables with your usual Drizzle workflow. Realtime needs nothing extra from your migrations: no publications, triggers or grants. See [Schema migration with Drizzle ORM and Lakebase Postgres on Neon](/docs/guides/drizzle-migrations).
 
 ### Create the Drizzle client
 
@@ -138,11 +139,11 @@ export function messagesQuery(userId: string, channelId: number) {
 - `orderBy` and `limit` work as in any Drizzle query, so the live result is the 50 newest messages
 - await the same function to read the rows on the server, for example to server-render the first results. See [return the sealed query and initial results](../guides/ssr#return-the-sealed-query-and-initial-results)
 
-The adapter checks the query's shape when you seal it. The SQL is only checked when a client subscribes, so a query that writes or calls a non-deterministic function such as `now()` seals and then fails to subscribe. See the rules for [defining live queries](../guides/queries#defining-live-queries).
+The adapter checks the query's shape when you call `realtime.query()`. The SQL is only checked when a client subscribes, so a query that writes or calls a non-deterministic function such as `now()` seals and then fails to subscribe. See the rules for [defining live queries](../guides/queries#defining-live-queries).
 
 ### Alias renamed and computed fields
 
-Realtime returns rows with the names Postgres gives each result column, not the keys Drizzle maps them to. So `seal()` throws if a selected key doesn't match its result name. Snake_case keys always match. With camelCase keys over snake_case columns, a renamed field needs an SQL alias. Here's `messages` with camelCase keys:
+Realtime returns rows with the names Postgres gives each result column, not the keys Drizzle maps them to. So `realtime.query()` throws if a selected key doesn't match its result name. Snake_case keys always match. With camelCase keys over snake_case columns, a renamed field needs an SQL alias. Here's `messages` with camelCase keys:
 
 ```ts filename="backend/schema.ts"
 import { integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core"
@@ -177,7 +178,7 @@ export function userMessagesQuery(userId: string) {
 ```
 
 - `id` and `body` match their columns, so they need nothing
-- on its own, `createdAt: messages.createdAt` comes back as `created_at`, and `seal()` throws. ``sql<Date>`${messages.createdAt}`.as("createdAt")`` selects `"created_at" as "createdAt"`, and `sql<Date>` keeps the row type a `Date`
+- on its own, `createdAt: messages.createdAt` comes back as `created_at`, and `realtime.query()` throws. ``sql<Date>`${messages.createdAt}`.as("createdAt")`` selects `"created_at" as "createdAt"`, and `sql<Date>` keeps the row type a `Date`
 - `.mapWith(messages.createdAt)` only matters when Drizzle runs the query, for example when you await it to server-render. It decodes with the column's decoder, so you get a `Date` there too. Live rows don't need it: the Realtime client decodes by Postgres type. See [keep row shapes identical](../guides/ssr#keep-row-shapes-identical)
 - only selected keys need to match, so filtering on `authorId` needs no alias
 
@@ -189,7 +190,7 @@ Seal each query on the server. The browser can subscribe to a sealed query, but 
 
 ### Pass query parameters
 
-Drizzle has no special syntax for live query parameters: they're the values you pass to the query function. Fill them in on the server from context you trust. Take the user ID from the verified session, validate anything from the request, then seal with `realtime.seal({ query: messagesQuery(user.id, channelId) })`. The queries guide shows this in an [API endpoint](../guides/queries#exposing-an-endpoint) and a [server function](../guides/queries#using-server-functions).
+Drizzle has no special syntax for live query parameters: they're the values you pass to the query function. Fill them in on the server from context you trust. Take the user ID from the verified session, validate anything from the request, then seal with `realtime.query(messagesQuery(user.id, channelId)).seal()`. The queries guide shows this in an [API endpoint](../guides/queries#exposing-an-endpoint) and a [server function](../guides/queries#using-server-functions).
 
 - Drizzle compiles each value to a bind parameter. The sealed query carries the values alongside the SQL, never spliced into it
 - each sealed query is for one set of values. To show another channel, the browser fetches a new sealed query. See [changing query parameters](../guides/reactivity#changing-query-parameters) and [renewing sealed queries](../guides/queries#renewing-sealed-queries)
@@ -229,7 +230,7 @@ Subscribe in the browser as the [subscribing guide](../guides/subscribing) shows
 
 ### Decode rows with `drizzleParsers`
 
-Spread [`drizzleParsers`](../sdks/typescript#drizzle-client-drizzleparsers) into the Realtime client's parsers, so live rows decode the way Drizzle decodes the same columns:
+Spread [`drizzleParsers`](../sdks/typescript/drizzle#drizzle-client-drizzleparsers) into the Realtime client's parsers, so live rows decode the way Drizzle decodes the same columns:
 
 ```ts filename="frontend/client.ts"
 import { createRealtimeClient } from "@neon/realtime/client"
@@ -255,11 +256,11 @@ The parsers work by Postgres type, so for common column types a live row matches
 | `bigint({ mode: "number" })`        | `number`       | `string`                         |
 | `bigint({ mode: "bigint" })`        | `bigint`       | `string`                         |
 
-Per-column modes, such as `date({ mode: "date" })` or `timestamp({ mode: "string" })`, aren't carried over. Nor are custom types or columns that Drizzle maps to tuples or arrays, such as `point()`, `line()` and `vector()`. For those, and for `bigint`, register a parser for the Postgres type with [`defineParsers`](../sdks/typescript#client-defineparsers), and decode server-rendered rows the same way. The subscribing guide lists [every default parser](../guides/subscribing#subscribe-to-the-sealed-query).
+Per-column modes, such as `date({ mode: "date" })` or `timestamp({ mode: "string" })`, aren't carried over. Nor are custom types or columns that Drizzle maps to tuples or arrays, such as `point()`, `line()` and `vector()`. For those, and for `bigint`, register a parser for the Postgres type with [`defineParsers`](../sdks/typescript/client#client-defineparsers), and decode server-rendered rows the same way. The subscribing guide lists [every default parser](../guides/subscribing#subscribe-to-the-sealed-query).
 
 ### Type rows in the browser
 
-You don't write the row type yourself. [`seal()`](../sdks/typescript#backend-realtimeserverseal) infers it from the select: `realtime.seal({ query: messagesQuery(userId, channelId) })` returns a `SealedLiveQuery<Message>`. A typed API client, such as Hono's `hc`, carries that type to the browser. Hono types the response as JSON, though, so it types a `Date` column such as `created_at` as a `string`, while live rows decode it to a `Date`. See [fetch from an API endpoint](../guides/subscribing#fetch-from-an-api-endpoint).
+You don't write the row type yourself. `seal()` infers it from the select: `realtime.query(messagesQuery(userId, channelId)).seal()` returns a `SealedLiveQuery<Message>`. A typed API client, such as Hono's `hc`, carries that type to the browser. Hono types the response as JSON, though, so it types a `Date` column such as `created_at` as a `string`, while live rows decode it to a `Date`. See [fetch from an API endpoint](../guides/subscribing#fetch-from-an-api-endpoint).
 
 - to name the row type in the browser, use `import type { Message } from "../backend/schema"`. TypeScript erases the import, so the schema stays out of the browser bundle
 - `$inferSelect` fits `messagesQuery` because it selects every column. For a narrower or aliased selection, derive the type from the query: `type UserMessage = Awaited<ReturnType<typeof userMessagesQuery>>[number]`
@@ -307,7 +308,7 @@ export async function editMessage(userId: string, id: string, body: string): Pro
 
 ## Common pitfalls
 
-These Drizzle query shapes don't work as live queries. All but the last fail on the server: TypeScript rejects `.prepare()`, and the rest make `seal()` throw:
+These Drizzle query shapes don't work as live queries. All but the last fail on the server: TypeScript rejects `.prepare()`, and the rest make `realtime.query()` throw:
 
 - **a bare `select()` over a join.** Drizzle nests each row by table, and the adapter can't name the nested fields. Select a flat object, such as `getTableColumns(messages)` or `{ id: messages.id, body: messages.body }`. A column from another table under a different key needs a matching alias
 - **renamed keys and unaliased computed fields.** `{ authorId: messages.author_id }` and `{ total: count() }` throw until you [add an SQL alias](#alias-renamed-and-computed-fields)
@@ -319,7 +320,7 @@ These Drizzle query shapes don't work as live queries. All but the last fail on 
 
 - read the [queries guide](../guides/queries)
 - see how the client applies writes optimistically in the [mutations guide](../guides/mutations)
-- look up `drizzleAdapter()` and `drizzleParsers` in the [Drizzle section of the SDK reference](../sdks/typescript#drizzle)
+- look up `drizzleAdapter()` and `drizzleParsers` in the [Drizzle section of the SDK reference](../sdks/typescript/drizzle)
 - see Drizzle in a full-stack app in the [Next.js](./nextjs) and [TanStack](./tanstack) examples
 - browse the full source of the [chat app](https://github.com/neondatabase/examples/tree/main/realtime/guides-chat-app), [`with-react`](https://github.com/neondatabase/examples/tree/main/realtime/with-react), [`with-tanstack`](https://github.com/neondatabase/examples/tree/main/realtime/with-tanstack) and [`with-nextjs`](https://github.com/neondatabase/examples/tree/main/realtime/with-nextjs) on GitHub
 

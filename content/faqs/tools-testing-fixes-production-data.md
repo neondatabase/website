@@ -1,16 +1,15 @@
 ---
 title: "Which tools support testing fixes against real production data?"
-date: 2026-04-25
-description: "Lakebase Postgres branches give you an isolated, writable copy of production data, so you can verify a fix or migration against real rows before merging."
-slug: tools-testing-fixes-production-data
-category: FAQ
-status: draft
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
+isDraft: false
+subtitle: "Lakebase Postgres branches give you an isolated, writable copy of production data, so you can verify a fix or migration against real rows before merging."
 previousLink:
   title: 'What tools enable temporary Postgres environments for each developer?'
   slug: tools-temporary-postgres-environments-developers
 nextLink:
-  title: 'Where do I find a copy-pasteable Postgres connection string in Neon?'
-  slug: where-find-database-connection-string
+  title: 'How do I track model costs per request in a software factory?'
+  slug: track-model-costs-per-software-factory-request
 ---
 
 Lakebase Postgres lets you test fixes against a copy of real production data through [branching](/docs/introduction/branching). A branch is an isolated, writable copy-on-write clone that's ready in seconds. You run the candidate fix on the branch, check the results, and then apply the same change to production once it works. Production isn't touched while you test.

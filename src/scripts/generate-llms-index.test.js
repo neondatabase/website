@@ -3,6 +3,8 @@ import { createRequire } from 'module';
 import { describe, it, expect } from 'vitest';
 
 const require = createRequire(import.meta.url);
+const { AGENT_SKILLS_NOTE } = require('../constants/agent-directives');
+
 const { generateIndexText, generateUnlinkedIndexText } = require('./generate-llms-index');
 const config = require('./llms-index-config');
 
@@ -38,7 +40,7 @@ describe('generateIndexText — Get started', () => {
     expect(config.getStarted).toContain('https://neon.com/auth.md');
     expect(config.getStarted).toContain('npm i -g neon');
     expect(config.getStarted).toContain('# oauth signup - use --help for other auth options');
-    expect(config.getStarted).toMatch(/^neon auth$/m);
+    expect(config.getStarted).toMatch(/^neon login$/m);
     expect(config.getStarted).toContain('# in the project folder init Neon');
     expect(config.getStarted).toMatch(/^neon init$/m);
     expect(config.getStarted).not.toContain('neon projects create');
@@ -54,6 +56,15 @@ describe('generateIndexText — Get started', () => {
       '[Get started with your AI agent](https://neon.com/docs/get-started/with-an-agent.md)'
     );
     expect(text.indexOf(config.getStarted)).toBeLessThan(text.indexOf('## Get Started'));
+  });
+});
+
+describe('Agent skills note', () => {
+  it('is covered by getStarted in llms.txt, not repeated as a separate note', () => {
+    const text = generateIndexText(buildMinimalOrganized(), []);
+    expect(text).not.toContain(AGENT_SKILLS_NOTE);
+    expect(config.getStarted).toContain('Check with the user before running them');
+    expect(config.getStarted).toContain('`npx neon@latest skills -y`');
   });
 });
 
@@ -92,6 +103,12 @@ describe('generateIndexText — Common tasks', () => {
       'public/guides/llms.txt',
       'public/docs/changelog/llms.txt',
     ]);
+  });
+});
+
+describe('collapsed Community Guides entry', () => {
+  it('links the /guides.md listing, not the HTML page or the guides llms.txt', () => {
+    expect(config.collapsedRoutes.guides.url).toBe('https://neon.com/guides.md');
   });
 });
 

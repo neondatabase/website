@@ -7,9 +7,10 @@ summary: >-
   levels derived from HTTP status. Covers scope_name values and common
   patterns that look like a problem but aren't.
 enableTableOfContents: true
+updatedOn: '2026-12-07T15:12:42.513Z'
 ---
 
-Every S3 request against a bucket streams a log line to the Neon Console. So does any bucket or object change made through the Console or Neon API (creating a bucket, deleting a bucket, deleting an object or prefix):
+Every S3 request that reaches one of your buckets streams a log line to the Neon Console. So does any bucket or object change made through the Console or Neon API (creating a bucket, deleting a bucket, deleting an object or prefix):
 
 ```text
 service_name:  neon-storage/my-bucket
@@ -26,11 +27,13 @@ body: {
 }
 ```
 
+Two kinds of requests don't appear. S3 requests rejected before they reach your branch aren't logged: an invalid signature, or a credential without access to this branch or without the storage scope the operation needs. Reads through the Console or Neon API, such as downloading an object, aren't logged either; only changes are.
+
 ## View logs
 
 Bucket logs live on the branch's [Monitoring page, in the **Storage** tab](/docs/introduction/monitor-logs). To jump straight to one bucket's logs, open the bucket list, open that bucket's menu, and select **View logs**. Or go to **Monitoring** and open the **Storage** tab to see every bucket's logs together.
 
-Expand a row to see its full context: `timestamp`, `severity`, `entity_type` (`storage`), `scope_name`, and `service_name` (`neon-storage/<bucket>`). The message body carries per-request detail: `operation` (the HTTP method), `object_key`, `http_status`, `bytes`, `duration_ms`, `request_id`, and `remote_ip`. `access_key_id` is included for authenticated requests and omitted entirely for anonymous reads against a `public_read` bucket, which is expected, not a sign of broken auth.
+Expand a row to see its full context: `timestamp`, `severity`, `entity_type` (`storage`), `scope_name`, and `service_name` (`neon-storage/<bucket>`). The message body carries per-request detail: `operation` (the HTTP method), `object_key`, `http_status`, `bytes`, `duration_ms`, `request_id`, and `remote_ip`. The access key ID that made the request isn't shown in the Console or returned by `neon logs`.
 
 `scope_name` identifies what generated the line:
 
@@ -53,7 +56,7 @@ A bucket's log level comes from the HTTP status code of the request, not from an
 
 Most of what shows up here is routine S3 traffic. A few entries look worse than they are, and one common request type doesn't show up at all.
 
-`403` and `404` lines are expected client-side errors, not incidents. Wrong or revoked credentials, a missing scope, or a bucket-scoped credential used from the wrong branch all return a `403` and log at `WARN`, same as any other 4xx. See [Authentication errors](/docs/storage/troubleshooting#authentication-errors) for the specific error codes and fixes.
+`403` and `404` lines are expected client-side errors, not incidents. They log at `WARN`, same as any other 4xx. A `403` you see here comes from a request that reached your branch, such as an anonymous request to a private bucket. An S3 API or presigned request with a wrong or revoked credential, a missing scope, or a credential from a branch that isn't this one or one of its ancestors also returns a `403`, but it doesn't appear in the logs, as noted above. See [Authentication errors](/docs/storage/troubleshooting#authentication-errors) for the specific error codes and fixes.
 
 **Seeing `503 SlowDown` logged as `ERROR`? It's a healthy rate limit, not a server failure.** `SlowDown` is a rate-limit signal returned when a request exceeds the per-IP or per-tenant limit; the storage service is otherwise healthy. It logs at `ERROR` only because the level is derived purely from the 5xx status code. Treat it as a signal to back off and retry. See [Connection and performance errors](/docs/storage/troubleshooting#connection-and-performance-errors).
 
@@ -61,9 +64,9 @@ Calls to `ListBuckets` or the bucket list root don't appear here. Bucketless req
 
 **Seeing a `501` for an operation you expected to work? It's an unsupported operation, not a server failure, even though it logs at `ERROR`.** Calls like `PutBucketAcl`, `PutBucketPolicy`, or `PutBucketNotificationConfiguration` return `501 Not Implemented` because Neon Object Storage doesn't support them. See [Not supported](/docs/storage/s3-compatibility#not-supported) for the full list.
 
-## Filter, search, and retention
+## Filter and search
 
-For details on filtering by level or service name, searching log bodies, live tail, downloading logs, and the 3-day retention window, see [Monitor logs](/docs/introduction/monitor-logs).
+For details on filtering by level or service name, searching log bodies, live tail, and downloading logs, see [Monitor logs](/docs/introduction/monitor-logs).
 
 You can also read storage logs from the terminal with [`neon logs query`](/docs/cli/logs), scoped with `--source storage`:
 

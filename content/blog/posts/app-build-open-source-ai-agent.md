@@ -22,7 +22,7 @@ cover:
   alt: null
 isFeatured: true
 seo:
-  title: 'app.build: An Open-Source AI Agent That Builds Full-Stack Apps - Neon'
+  title: 'app.build: Open-Source AI Agent That Builds Full-Stack Apps'
   description: >-
     A reference implementation built from everything we’ve learned helping agent
     platforms scale. Use it, fork it, remix it.
@@ -81,11 +81,11 @@ We’ve taken a lot of steps towards having an agent architecture that is focuse
 
 Furthermore, we have a very solid base template for every app (for now, just 1 template, which is for web apps), and we made sure that the agent is extremely well-versed on all the technologies that are used in this template (Fastify, Drizzle, React, Vite, etc.).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/app-build-open-source-ai-agent/appbuild-1-1024x928-81e63aed.png)
+![Diagram: app.build decomposes an app into types and DB schema, then parallel handlers and tests, then a router](https://cdn.neonapi.io/public/images/pages/blog/app-build-open-source-ai-agent/appbuild-1-1024x928-81e63aed.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/app-build-open-source-ai-agent/appbuild-2-1024x686-0d9ff52f.png)
+![Diagram: agent state machine moving from draft to handlers and tests, index and router, then frontend](https://cdn.neonapi.io/public/images/pages/blog/app-build-open-source-ai-agent/appbuild-2-1024x686-0d9ff52f.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/app-build-open-source-ai-agent/appbuild-3-1024x819-9d3a69a5.png)
+![Diagram: parallel completions run in isolated sandboxes with feedback, and one becomes the accepted solution](https://cdn.neonapi.io/public/images/pages/blog/app-build-open-source-ai-agent/appbuild-3-1024x819-9d3a69a5.png)
 
 Our agent follows the “divide-and-conquer” principle — app creation is decomposed into multiple tasks, and each can be solved independently. Furthermore, those tasks themselves may have their own subtasks, so we don’t rely on LLMs generating large chunks of code at once. Each particular task passes a series of checks (e.g. Does it compile? Does it pass ESLint? Does it pass tests?), thus ensuring the final app works.
 

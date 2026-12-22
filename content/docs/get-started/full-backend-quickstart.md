@@ -11,6 +11,10 @@ summary: >-
   providers.
 enableTableOfContents: true
 layout: wide
+updatedOn: '2026-12-19T12:53:16.885Z'
+redirectFrom:
+  - /docs/get-started/quickstart
+  - /docs/getting-started
 ---
 
 ## Before you start
@@ -22,7 +26,7 @@ npm i -g neon
 ```
 
 <Admonition type="important" title="Create your project in a supported region">
-Object Storage, Functions, and the AI Gateway are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), on new or existing projects in those regions, so use a project in one of them to follow this guide. Support is expanding toward [all regions](/docs/introduction/regions). Postgres works in any region. Object Storage and Functions work on any plan, subject to usage limits; the AI Gateway requires a paid plan.
+Object Storage, Functions, and the AI Gateway are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), on new or existing projects in those regions, so use a project in one of them to follow this guide. Support is expanding toward [all regions](/docs/introduction/regions). Postgres works in any region. Object Storage and Functions work on any plan, subject to usage limits; the AI Gateway works on any plan with prepaid credits.
 </Admonition>
 
 <TwoColumnLayout>
@@ -111,6 +115,13 @@ Postgres is already available on the branch, so `DATABASE_URL` is in `.env.local
 neon link --no-config  # select the my-backend project; skip link's neon.ts prompt
 neon checkout main     # pin the branch, pull env vars into .env.local
 neon config init       # scaffold neon.ts, install @neon/config and @neon/env
+```
+
+To skip the prompts, for example from a coding agent or CI, pass the IDs. `neon link --yes` also pins the default branch and pulls its env vars, so you don't need `neon checkout`:
+
+```bash filename="Terminal"
+neon link --yes --org-id <org-id> --project-id <project-id>
+neon config init
 ```
 
 </TwoColumnLayout.Block>
@@ -205,7 +216,7 @@ INSERT INTO posts (author, content, is_published) VALUES
 <TwoColumnLayout.Step title="List posts in a Server Component">
 <TwoColumnLayout.Block>
 
-Create the Drizzle client and a `/posts` page. The page is a Server Component, so the Drizzle query runs on the server at request time. `dynamic = 'force-dynamic'` keeps the data fresh on every request.
+Create the Drizzle client and a `/posts` page. The page is a Server Component, so the Drizzle query runs on the server. `connection()` waits for a request, so the list renders at request time inside `<Suspense>` and stays fresh. This works whether or not your app enables Cache Components.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>
@@ -223,10 +234,11 @@ export const db = drizzle(sql, { schema });
 import { db } from '@/lib/db/client';
 import { posts } from '@/lib/db/schema';
 import { desc, eq } from 'drizzle-orm';
+import { connection } from 'next/server';
+import { Suspense } from 'react';
 
-export const dynamic = 'force-dynamic';
-
-export default async function PostsPage() {
+async function PostList() {
+  await connection();
   const allPosts = await db
     .select()
     .from(posts)
@@ -235,16 +247,24 @@ export default async function PostsPage() {
     .limit(10);
 
   return (
+    <ul className="space-y-2">
+      {allPosts.map((post) => (
+        <li key={post.id} className="rounded border p-3">
+          <p>{post.content}</p>
+          <p className="mt-1 text-xs text-gray-500">by {post.author}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function PostsPage() {
+  return (
     <main className="p-8">
       <h1 className="mb-4 text-2xl font-bold">Published posts</h1>
-      <ul className="space-y-2">
-        {allPosts.map((post) => (
-          <li key={post.id} className="rounded border p-3">
-            <p>{post.content}</p>
-            <p className="mt-1 text-xs text-gray-500">by {post.author}</p>
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<p>Loading…</p>}>
+        <PostList />
+      </Suspense>
     </main>
   );
 }
@@ -261,6 +281,8 @@ Add an `images` bucket to your `neon.ts` and run `neon deploy`. Neon provisions 
 Then add a client upload page that submits the file to a Server Action. The [Files SDK](https://files-sdk.dev) `neon` adapter reads the injected `AWS_*` variables and configures the endpoint for you, so there's no client setup.
 
 The action returns the object's public URL. In a real app you'd store that URL on a row, for example an `image_url` column on `posts`, so a record can reference its file. This step keeps the upload standalone to focus on the storage flow.
+
+`public_read` keeps this tutorial short, but anyone with a file's URL can read it. For files that belong to a user, keep the bucket private (the default) and hand out short-lived links with `files.url()`, as the [backend tour](/docs/get-started/backend-overview#object-storage-the-attachments) shows.
 
 <Admonition type="note">
 `neon deploy` merges credentials into `.env.local` without discarding your own entries.

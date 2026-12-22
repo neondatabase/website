@@ -5,14 +5,17 @@ import BackendHero from 'components/pages/backend-platform/hero';
 import HeroAnimation from 'components/pages/object-storage/hero/hero-animation';
 import Configuration from 'components/shared/configuration';
 import Faq from 'components/shared/faq';
+import JsonLd from 'components/shared/json-ld';
 import NumberedSteps from 'components/shared/numbered-steps';
 import ProductBenefits from 'components/shared/product-benefits';
+import LINKS from 'constants/links';
 import { objectStoragePageContent } from 'constants/object-storage-page-content';
 import SEO_DATA from 'constants/seo-data';
 import branchableStorageImage from 'images/pages/object-storage/branchable-storage.jpg';
 import oneCredentialImage from 'images/pages/object-storage/one-credential.jpg';
 import s3CompatibleImage from 'images/pages/object-storage/s3-compatible.jpg';
 import getMetadata from 'utils/get-metadata';
+import getProductPageJsonLd from 'utils/get-product-page-json-ld';
 
 const LOGOS = ['replit', 'outfront', 'doordash', 'bcg', 'pepsi', 'retool', 'meta'];
 
@@ -24,8 +27,15 @@ const ITEM_IMAGES = {
 
 export const metadata = getMetadata(SEO_DATA.objectStorage);
 
+const jsonLd = getProductPageJsonLd({
+  seo: SEO_DATA.objectStorage,
+  updatedOn: objectStoragePageContent.updatedOn,
+  faqItems: objectStoragePageContent.faqItems,
+});
+
 const ObjectStoragePage = () => (
   <BackendPlatformPage>
+    <JsonLd data={jsonLd} id="object-storage-json-ld" />
     <BackendHero
       className="relative pt-46.5 text-white md:pt-24"
       content={objectStoragePageContent.hero}
@@ -56,11 +66,15 @@ const ObjectStoragePage = () => (
       figmaNodeId="2070:6690"
     />
     <Faq
+      updatedOn={objectStoragePageContent.updatedOn}
       items={objectStoragePageContent.faqItems}
       titleLines={['Your questions,', 'answered.']}
       variant="light"
     />
-    <BackendServices title={objectStoragePageContent.backendServicesTitle} />
+    <BackendServices
+      currentProduct={LINKS.objectStorage}
+      title={objectStoragePageContent.backendServicesTitle}
+    />
     <BuiltForAgents />
   </BackendPlatformPage>
 );
