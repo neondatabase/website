@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:37:43.931Z'
+updatedOn: '2026-12-22T17:40:18.118Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -62,7 +62,7 @@ A separate account-level daily spend limit also applies and can block AI Gateway
 
 AI Gateway accounts start as **unverified**, with lower limits. **Verified** accounts get higher limits. Your organization becomes verified when Neon's account check verifies it, or when an organization admin [verifies with LinkedIn](#verify-with-linkedin).
 
-To see your current limits, open your project's **AI Gateway** page in the Console. The **AI Gateway credits** bar at the top of the page shows your tokens-per-minute and daily spend limits next to your balance, with an **Unverified** or **Verified** badge. The AI Gateway credits section on the **Billing** page doesn't show limits. If verifying would raise your limits, the AI Gateway page also shows the limits you'd get.
+To see your current limits, open your project's **AI Gateway** page in the Console. The **AI Gateway credits** bar at the top of the page shows your account-wide TPM limit (across all models) and your daily spend limit next to your balance, with an **Unverified** or **Verified** badge. The AI Gateway credits section on the **Billing** page doesn't show limits. If verifying would raise your limits, the AI Gateway page also shows the limits you'd get.
 
 ### Raise your limits
 
