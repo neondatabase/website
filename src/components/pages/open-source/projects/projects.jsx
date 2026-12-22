@@ -12,10 +12,21 @@ import SectionHeading from '../section-heading';
 // A few projects get large cards with a description. A long list becomes a compact logo wall.
 const LARGE_CARDS_LIMIT = 5;
 
-const getColumns = (count) =>
-  count <= LARGE_CARDS_LIMIT
-    ? 'grid-cols-3 lg:grid-cols-2 md:grid-cols-1'
-    : 'grid-cols-5 lg:grid-cols-3 md:grid-cols-2';
+const getGridClasses = (count) => {
+  // Prefer five columns when both layouts have complete rows (e.g. 20 projects).
+  const desktop = count % 5 === 0 ? 'grid-cols-5' : 'grid-cols-4';
+  if (count <= LARGE_CARDS_LIMIT) return [desktop, 'lg:grid-cols-2 md:grid-cols-1'];
+
+  const tabletColumns = count % 3 === 0 && count % 4 !== 0 ? 3 : 4;
+  return [
+    desktop,
+    tabletColumns === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4',
+    'md:grid-cols-2',
+    // A single remaining logo fills the last row.
+    count % tabletColumns === 1 && 'lg:[&>li:last-child]:col-span-full',
+    count % 2 === 1 && 'md:[&>li:last-child]:col-span-full',
+  ];
+};
 
 const Projects = ({ projects = SPONSORED_PROJECTS }) => {
   const isLarge = projects.length <= LARGE_CARDS_LIMIT;
@@ -52,7 +63,9 @@ const Projects = ({ projects = SPONSORED_PROJECTS }) => {
         </div>
 
         {/* Same grid as the case studies page: each cell has its own border, and borders overlap. */}
-        <ul className={cn('mt-14 grid pt-px pl-px lg:mt-10 md:mt-8', getColumns(projects.length))}>
+        <ul
+          className={cn('mt-14 grid pt-px pl-px lg:mt-10 md:mt-8', getGridClasses(projects.length))}
+        >
           {projects.map(({ id, name, url, description }) => {
             const Mark = marks[id];
 
@@ -81,7 +94,7 @@ const Projects = ({ projects = SPONSORED_PROJECTS }) => {
                       </span>
                     </>
                   ) : (
-                    <span className="text-xl text-gray-new-80 transition-colors duration-200 group-hover:text-white lg:text-lg md:text-base">
+                    <span className="text-xl text-gray-new-80 transition-colors duration-200 group-hover:text-white lg:text-lg md:text-[clamp(0.875rem,4.5vw,1rem)]">
                       <ProjectLogo id={id} name={name} />
                     </span>
                   )}
