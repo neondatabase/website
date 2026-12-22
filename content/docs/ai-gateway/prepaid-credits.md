@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:00:41.773Z'
+updatedOn: '2026-12-22T17:02:39.183Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -225,7 +225,7 @@ Your credits stay on your account, and you can keep using AI Gateway on the Free
 </FaqItem>
 
 <FaqItem question="What are the default usage limits?">
-By default, each unverified account has soft limits of 200,000 tokens per minute (TPM) per model and 400,000 TPM across all models, applied to input and output tokens separately, and a $20 per day spend limit, though both may vary by account. Both guard against runaway costs. If you're blocked, see [Raise your limits](/docs/ai-gateway/models#raise-your-limits). See [Usage limits](#usage-limits) for details.
+Unverified accounts have soft limits of 200,000 tokens per minute (TPM) per model and 400,000 TPM across all models, applied to input and output tokens separately, and a $20 per day spend limit. Verified accounts get higher limits, and limits can vary by account. See [Rate limits](/docs/ai-gateway/models#rate-limits) for both tiers, or [Raise your limits](/docs/ai-gateway/models#raise-your-limits) if you're blocked.
 </FaqItem>
 
 <FaqItem question="What happens if I hit a usage limit?">
