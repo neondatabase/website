@@ -13,6 +13,7 @@ author: neon-team
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-10-21T00:00:00.000Z'
+updatedOn: '2026-12-22T13:42:37.097Z'
 ---
 
 <InfoBlock>
@@ -33,7 +34,7 @@ createdAt: '2026-10-21T00:00:00.000Z'
 
 A **lakebase** is a serverless database that stores its data on low-cost cloud object storage (the lake) in open formats, with compute running independently on top.
 
-Moving the database onto the lake has three consequences. Compute owns no data, so it can wake in a few hundred milliseconds, scale with load, and shut down when no one's using it. Copies are pointers into shared storage, so you can branch a whole database in seconds and pay only for what changes. The data is on the lake, so analytics engines can read it without an ETL pipeline.
+Moving the database onto the lake has three consequences. Compute owns no data, so it can wake on the next query, scale with load, and shut down when no one's using it. Copies are pointers into shared storage, so you can branch a whole database in seconds and pay only for what changes. The data is on the lake, so analytics engines can read it without an ETL pipeline.
 
 People and AI agents can create, branch, break, restore, and delete a database as easily as a Git branch, and run thousands of them without paying for idle servers.
 
@@ -41,7 +42,7 @@ People and AI agents can create, branch, break, restore, and delete a database a
 
 ## What makes a database a lakebase
 
-Let's define a lakebase in terms of: how it's built, what that enables for agents, and what you get from keeping your app's data on the same storage as your analytics.
+Let's define a lakebase by how it's built, what that enables for agents, and what you get from keeping your app's data on the same storage as your analytics.
 
 ### How it's built
 
@@ -60,7 +61,6 @@ Let's define a lakebase in terms of: how it's built, what that enables for agent
 ### Analytics on the same data
 
 9. **Rows for transactions, columns for analytics, on one lake.** Your app's data is stored in row format for fast reads and writes, and lands on the same lake in columnar, open table formats for analytics. Lakehouse engines query fresh app data directly, with no nightly exports or fragile sync jobs.
-
 
 ## Questions to ask any database
 
