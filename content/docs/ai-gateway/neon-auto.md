@@ -10,7 +10,7 @@ summary: >-
   it well, then runs and bills the request as that model. Response headers show
   which model ran.
 enableTableOfContents: true
-updatedOn: '2026-12-21T16:59:56.346Z'
+updatedOn: '2026-12-22T14:25:57.548Z'
 ---
 
 `neon-auto` is a virtual model. You send `"model": "neon-auto"` instead of a real model ID, and the gateway picks one model from the [catalog](/docs/ai-gateway/models) for that request: the cheapest one it expects to answer well. It then runs the request as that model. Everything after the pick, including validation, rate limits, and billing, applies to the picked model as if you had named it.
@@ -27,7 +27,7 @@ For every request that needs a decision, the gateway sends one request to Jev, a
 
 - The latest user message, cut to its head and tail when it's long.
 - The system prompt.
-- Recent turns of the conversation, newest first. This includes earlier assistant replies and tool results, as text. A tool call appears only as `[calls tool NAME]`.
+- The most recent turns of the conversation that fit the budget, in conversation order. This includes earlier assistant replies and tool results, as text. A tool call appears only as `[calls tool NAME]`.
 - A one-line summary of the request's shape, such as the number of attachments, the number of tools, or whether the answer must follow a JSON schema.
 - The candidate model IDs, with a one-line description of each.
 
@@ -39,6 +39,7 @@ The gateway makes no decision call, and sends nothing to Jev, when:
 
 - Only one model qualifies for the request. The response reports `single_candidate`.
 - The key's [model allowlist](#allowlists) doesn't include Jev. The request runs on a fallback model.
+- Your account's billing-country rules don't allow Jev. The request runs on a fallback model.
 - The account or key is already over its token-per-minute limit. The request runs on a fallback model.
 
 Jev isn't a zero data retention (ZDR) model. TypeSafe AI processes requests on its own infrastructure, under its own terms. See [Data retention](/docs/ai-gateway/data-retention#typesafe-ai-data-retention) for what TypeSafe AI states about retention.
@@ -78,7 +79,7 @@ const { data, response } = await client.chat.completions
   .create({
     model: 'neon-auto',
     messages: [{ role: 'user', content: 'Translate to Spanish: The meeting moved to Thursday.' }],
-    max_tokens: 256,
+    max_tokens: 1024,
   })
   .withResponse();
 
@@ -99,7 +100,7 @@ client = OpenAI(
 raw = client.chat.completions.with_raw_response.create(
     model="neon-auto",
     messages=[{"role": "user", "content": "Translate to Spanish: The meeting moved to Thursday."}],
-    max_tokens=256,
+    max_tokens=1024,
 )
 
 print(raw.parse().choices[0].message.content)
@@ -114,7 +115,7 @@ curl -i -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -d '{
     "model": "neon-auto",
     "messages": [{"role": "user", "content": "Translate to Spanish: The meeting moved to Thursday."}],
-    "max_tokens": 256
+    "max_tokens": 1024
   }'
 ```
 
@@ -255,6 +256,7 @@ The `model` field in the response body, and in each streamed chunk, is the picke
 - **`fallback`**: the request ran on a fallback model because no decision was obtained. This happens when:
   - the decision call failed, took longer than 3 seconds, or returned something unusable;
   - the key's [allowlist](#allowlists) excludes Jev, so no call was made;
+  - your account's billing-country rules exclude Jev, so no call was made;
   - the account or key is over its token-per-minute limit, so no call was made.
 
   The fallback model is the first of these that qualifies: the balanced tier, then the strong tier, then the fast tier, then the frontier tier. The gateway doesn't return the reason for a fallback.
@@ -285,15 +287,15 @@ Each endpoint has a fixed ladder. The first model in a tier that qualifies for t
 
 Some features narrow the choice. If no model on the endpoint can serve the request, you get a `400` that names what's missing. See [Errors](#errors).
 
-| The request uses                                                                                                                              | Models that can serve it                                                                       |
-| --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Images or PDFs as input                                                                                                                       | Models whose catalog entry lists the input type. Most ladder models accept both.               |
-| Audio input                                                                                                                                   | Gemini models, on chat completions only.                                                       |
-| Video input                                                                                                                                   | Chat completions only: Gemini models and `kimi-k3`.                                            |
-| Web search                                                                                                                                    | Models with the web search capability: the OpenAI models on the ladders. Not Claude or Gemini. |
-| Native image output (`modalities: ["image"]` on chat completions)                                                                             | Gemini image models.                                                                           |
-| `previous_response_id` or `conversation` on OpenAI Responses                                                                                  | OpenAI models, which is every model on that ladder.                                            |
-| Built-in tools with no catalog capability, such as `file_search`, `code_interpreter`, `mcp`, and Anthropic server tools other than web search | No model. The gateway doesn't pick a model for these and returns the "no model" error.         |
+| The request uses                                                                                                                              | Models that can serve it                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Images or PDFs as input                                                                                                                       | Models whose catalog entry lists the input type. Most ladder models accept both.                                                             |
+| Audio input                                                                                                                                   | Gemini models, on chat completions only.                                                                                                     |
+| Video input                                                                                                                                   | Chat completions only: Gemini models and `kimi-k3`.                                                                                          |
+| Web search                                                                                                                                    | Models with the web search capability: OpenAI models that have it. A ladder model without it is skipped for that tier. Not Claude or Gemini. |
+| Native image output (`modalities: ["image"]` on chat completions)                                                                             | Gemini image models.                                                                                                                         |
+| `previous_response_id` or `conversation` on OpenAI Responses                                                                                  | OpenAI models, which is every model on that ladder.                                                                                          |
+| Built-in tools with no catalog capability, such as `file_search`, `code_interpreter`, `mcp`, and Anthropic server tools other than web search | No model. The gateway doesn't pick a model for these and returns the "no model" error.                                                       |
 
 ## Limits
 
@@ -301,8 +303,8 @@ Some features narrow the choice. If no model on the endpoint can serve the reque
 - **No controls over the pick.** You can't bias the choice or exclude a model in the request. The only lever is the key's [allowlist](#allowlists).
 - **Dropped parameters.** See [below](#dropped-parameters).
 - **No failover.** If the picked model returns a `429` or a `5xx`, you get that response. The gateway doesn't retry on another candidate. For your own fallback logic, see [Model fallback](/docs/ai-gateway/recipes/model-fallback).
-- **Long requests.** The gateway estimates your prompt before it picks, at up to one token per byte of text, and attachments count as 1,500 tokens each. Models whose context window can't hold the estimate aren't offered, so a very long prompt can lose the fast tier. A request too long for every model gets the "no model" error with no constraint named.
-- **Reasoning models and output caps.** A hard request can be routed to a reasoning model that spends the whole output cap on reasoning. Set a generous `max_tokens`. On chat completions, some Claude models return `message.content` as an array instead of a string. See [Content shape varies by model](/docs/ai-gateway/models#which-endpoint-to-use).
+- **Long requests.** The gateway estimates your prompt before it picks, at up to one token per byte of text, and attachments count as 1,500 tokens each. The estimate also counts tool definitions, schemas, and your `max_tokens` against the context window, and the gateway retries at a looser two bytes per token before it refuses. Models whose context window can't hold the estimate aren't offered, so a very long prompt can lose the fast tier. A request too long for every model gets the "no model" error with no constraint named.
+- **Reasoning models and output caps.** A hard request can be routed to a reasoning model that spends the whole output cap on reasoning. Set a generous `max_tokens`.
 - **Not always the best model.** The gateway picks the cheapest model it expects to answer well. A decision model makes that call, and it can be wrong.
 
 ### Dropped parameters
@@ -311,7 +313,7 @@ The gateway removes a request field only when the picked model would reject it a
 
 - `temperature`, `top_p`, and `top_k` are removed when the picked model doesn't accept them.
 - On chat completions, some unsupported fields are removed per provider: for Anthropic models, `seed`, `user`, `metadata`, `frequency_penalty`, and `presence_penalty`; for OpenAI models, `metadata`, `frequency_penalty`, and `presence_penalty`; for Google models, `frequency_penalty` and `presence_penalty`.
-- `parallel_tool_calls: true` is removed for Anthropic and OpenAI models. `parallel_tool_calls: false` is kept.
+- On chat completions, `parallel_tool_calls: true` is removed for Anthropic and OpenAI models. `parallel_tool_calls: false` is kept.
 
 Other fields, including `stop` and `logprobs`, are passed through. If the picked model rejects one of them, you get that model's own error.
 
@@ -321,7 +323,7 @@ A key can restrict which models it may call with an `allowed_models` list in its
 
 - The list must name `neon-auto`. If it doesn't, the request fails with `403` and `model_not_allowed` before any decision is made.
 - The pick stays inside the list. Models the key can't call are never offered. A list that names only `neon-auto` leaves nothing to pick from, so every request returns the "no model" `400`. Add the models you want it to choose from.
-- If the list excludes Jev, the request still runs, on a fallback model, and no decision call is made.
+- The list should also include the decision model, currently `typesafeai-jev-1-14-0`, together with `neon-auto` and the models you want it to choose from. If it doesn't, the request still runs, on a fallback model, and no decision call is made.
 
 The Console's **Allowed models** picker doesn't list `neon-auto` yet, so you can't add it there. Set `allowed_models` through the credential policy API instead.
 
@@ -348,7 +350,7 @@ For accounts where `neon-auto` is enabled, it appears first in `GET /v1/models`,
 
 The `400` and `403` errors use the endpoint's usual error envelope, for example `{"error": {"message": ...}}` on chat completions and `{"type": "error", "error": {...}}` on Anthropic Messages.
 
-The endpoint name in a `400` is the gateway's internal name for the API: `chat_completions`, `openai_responses`, `anthropic_messages`, `gemini_generate_content`, `embeddings`, or `systemone`. The text after `it needs:` names what the request required: `image_input`, `pdf_input`, `audio_input`, `video_input`, `tools`, `forced_tool_choice`, `image_generation_tool`, `image_output`, `audio_output`, `web_search`, `structured_output`, `reasoning`, `openai_stored_state`, or `tool:<name>` for a built-in tool the gateway doesn't route. The parenthetical is left out when no single feature explains the refusal, for example when the prompt is too long.
+The endpoint name in a `400` is the gateway's internal name for the API: `chat_completions`, `openai_responses`, `anthropic_messages`, `gemini_generate_content`, `embeddings`, or `systemone`. The text after `it needs:` lists the special features the request uses: `image_input`, `pdf_input`, `audio_input`, `video_input`, `tools`, `forced_tool_choice`, `image_generation_tool`, `image_output`, `audio_output`, `web_search`, `structured_output`, `reasoning`, `openai_stored_state`, or `tool:<name>` for a built-in tool the gateway doesn't route. The parenthetical is left out when the request uses none of them, for example a plain text prompt that is too long.
 
 For `429` errors, the `X-Neon-Router-*` headers still tell you which model was picked. See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting).
 
