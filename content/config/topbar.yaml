@@ -1,4 +1,4 @@
-text: 'Neon now has realtime: Live SQL with full reactivity. Try it in Beta today'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/neon-now-has-realtime'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

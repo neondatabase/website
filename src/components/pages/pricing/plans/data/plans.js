@@ -229,7 +229,7 @@ export default {
       feature: {
         title: 'AI Gateway',
       },
-      free: false,
+      free: "<a href='/docs/ai-gateway/overview#available-models'>List prices here</a><span>Prepaid credits, card required</span>",
       launch:
         "<a href='/docs/ai-gateway/overview#available-models'>List prices here</a><span>Prepaid credits</span>",
       scale:
@@ -275,8 +275,8 @@ export default {
         subtitle: 'Egress',
       },
       free: '5 GB per project included',
-      launch: '500 GB per project included<span>then $0.10/GB</span>',
-      scale: '500 GB per project included<span>then $0.10/GB</span>',
+      launch: '500 GB per project included<span>then $0.09/GB</span>',
+      scale: '500 GB per project included<span>then $0.09/GB</span>',
     },
     {
       rows: '2',

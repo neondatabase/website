@@ -7,10 +7,8 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/custom-domains
-tag: beta
+updatedOn: '2026-11-10T21:39:54.000Z'
 ---
-
-<FeatureBetaProps feature_name="Custom domains for Neon Functions" />
 
 Each Neon Function has a native invocation URL. You can also serve it from a
 domain you own, such as `api.example.com`. Neon routes the custom domain to one
@@ -40,6 +38,7 @@ You need:
 
 - A deployed Neon Function.
 - A domain you control, and access to its DNS settings.
+- The project **Admin** role, if your organization uses [per-project permissions](/docs/manage/user-permissions#per-project-permissions). Registering and deleting custom domains requires Admin. Viewers and Editors can list them.
 - Optional: The latest [Neon CLI](/docs/cli), if you want to manage the domain from the command line.
 - Optional: `@neon/sdk` 5.0.0 or later, if you want to manage the domain with the SDK.
 
@@ -174,6 +173,8 @@ Configure the record as DNS-only. If your provider proxies the record, Neon
 can't validate the domain. On Cloudflare, set the record to "DNS only" (grey
 cloud), not "Proxied" (orange cloud).
 
+![Cloudflare CNAME record example](/docs/guides/neon-functions-custom-domain-cloudflare.png)
+
 Remove conflicting `A`, `AAAA`, or CNAME records for the same hostname. DNS
 changes can take time to propagate according to the record's TTL.
 
@@ -307,9 +308,9 @@ native Neon hostname, not the custom hostname. To read the hostname the client
 requested, use the `x-forwarded-host` header; Neon overwrites any client-supplied
 value, so it's safe to trust for tenant routing.
 
-When your `neon.ts` declares the function, `neon env pull` writes its native URL
-as `NEON_FUNCTION_<SLUG>_BASE_URL`. Store the custom URL separately in your
-application configuration.
+[`functionBaseUrl('<slug>')`](/docs/compute/functions/environment-variables#call-another-function)
+from `@neon/env` returns the function's native URL, not the custom one. Store
+the custom URL separately in your application configuration.
 
 If a browser calls the custom domain directly, configure
 [CORS and authentication](/docs/compute/functions/authentication) for that

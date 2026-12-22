@@ -16,13 +16,11 @@ cover:
 isFeatured: true
 seo:
   title: 'Neon now has realtime - Neon'
-  description: >-
-    Neon Realtime is live in public beta. Any SQL query can now be a live query. Subscribe to it and the result stays up to date as your data changes. That makes your whole app reactive, with no polling or refetch logic.
+  description: 'Neon Realtime, in public beta, turns any SQL query into a live query inside Postgres. Subscribe via useLiveQuery or the SDK and results update with your data.'
   keywords: []
   noindex: false
   ogTitle: 'Neon now has realtime - Neon'
-  ogDescription: >-
-    Neon Realtime is live in public beta. Any SQL query can now be a live query. Subscribe to it and the result stays up to date as your data changes. That makes your whole app reactive, with no polling or refetch logic.
+  ogDescription: 'Neon Realtime, in public beta, turns any SQL query into a live query inside Postgres. Subscribe via useLiveQuery or the SDK and results update with your data.'
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-now-has-realtime/neon-realtime.jpg
 ---
 

@@ -29,7 +29,7 @@ The trigger name is the `neon.ts` map key (CLI `--name`). It must be unique amon
 | `bucket`       | storage  | Bucket name. REST: `storage_object_created.bucket_name`               |
 | `prefix`       | no       | Object-key prefix filter. REST: `storage_object_created.prefix`       |
 | `functionPath` | no       | Path on the function. Default `/`. CLI: `--function-path`             |
-| `enabled`      | no       | Default `true`. CLI: `--enabled false` to create disabled             |
+| `enabled`      | no       | Omitted: enabled on create only ([Inheritance](#inheritance))         |
 
 ## neon.ts (preferred)
 
@@ -150,27 +150,25 @@ Parsed (`@neon/functions` ≥ 0.11.0) is camelCase. `parseTriggerDelivery` also 
 ```typescript
 import { parseTriggerDelivery } from "@neon/functions/triggers";
 
-export default {
-  async fetch(request: Request): Promise<Response> {
-    const parsed = await parseTriggerDelivery(request);
-    if (!parsed.ok) {
-      const status = parsed.error === "invalid_body" ? 400 : 401;
-      return new Response(parsed.error, { status });
-    }
+export default async function handler(request: Request): Promise<Response> {
+  const parsed = await parseTriggerDelivery(request);
+  if (!parsed.ok) {
+    const status = parsed.error === "invalid_body" ? 400 : 401;
+    return new Response(parsed.error, { status });
+  }
 
-    const invocation = parsed.invocation;
-    if (invocation.type === "storage_object_created") {
-      return Response.json({
-        bucketName: invocation.data.bucketName,
-        objectKey: invocation.data.objectKey,
-      });
-    }
-
+  const invocation = parsed.invocation;
+  if (invocation.type === "storage_object_created") {
     return Response.json({
-      scheduledAt: invocation.data.scheduledAt,
+      bucketName: invocation.data.bucketName,
+      objectKey: invocation.data.objectKey,
     });
-  },
-};
+  }
+
+  return Response.json({
+    scheduledAt: invocation.data.scheduledAt,
+  });
+}
 ```
 
 `parseTriggerDelivery(request)` clones the Request before `json()`, so `request.json()` still works. If you already have the body: `parseTriggerDelivery({ headers, body })` (sync). `parsed.error` is `missing_header`, `invalid_body`, or `invocation_id_mismatch`. Unknown `trigger.type` values fail as `invalid_body`.
@@ -201,19 +199,17 @@ app.post("/cron", async (c) => {
 ```typescript
 import { parseTriggerInvocation } from "@neon/functions/triggers";
 
-export default {
-  async fetch(request: Request): Promise<Response> {
-    const parsed = await parseTriggerInvocation(request);
-    if (!parsed.ok) {
-      const status = parsed.error === "invalid_body" ? 400 : 401;
-      return new Response(parsed.error, { status });
-    }
-    return Response.json({
-      ok: true,
-      invocationId: parsed.invocation.invocationId,
-    });
-  },
-};
+export default async function handler(request: Request): Promise<Response> {
+  const parsed = await parseTriggerInvocation(request);
+  if (!parsed.ok) {
+    const status = parsed.error === "invalid_body" ? 400 : 401;
+    return new Response(parsed.error, { status });
+  }
+  return Response.json({
+    ok: true,
+    invocationId: parsed.invocation.invocationId,
+  });
+}
 ```
 
 ## Local `neon dev`
@@ -238,7 +234,7 @@ A public POST to the **deployed** function that includes that header still retur
 
 Triggers are branch-scoped. A trigger created on a parent is visible on children (`inherited: true`, `source_branch_id` points at the origin) and starts disabled there.
 
-`neon deploy` of a `neon.ts` that declares the same trigger (default `enabled: true`) enables that inherited copy on the child. Omit it from `neon.ts` to leave the inherited trigger disabled. Enable without applying `neon.ts` with `neon triggers enable <id> --branch <branch>`.
+When `enabled` is omitted, `neon deploy` enables a trigger only when it creates it, so an inherited copy stays disabled. Set `enabled: true` to have every deploy enable it on the target branch.
 
 ## Logs
 

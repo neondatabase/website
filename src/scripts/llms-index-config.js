@@ -15,22 +15,26 @@
  * Build warnings flag stale entries (excludePaths matching nothing, empty sections, etc.).
  */
 
+const { AGENT_PLATFORM_NOTE } = require('../constants/agent-directives');
+
 module.exports = {
-  tagline:
-    'Neon is a complete set of cloud backend primitives built around Lakebase Postgres, for developers, startups, and agent platforms, from Databricks. Services include Lakebase Postgres, Managed Better Auth, Realtime, Data API, Functions, Object Storage, AI Gateway. Lakebase Postgres on Neon includes autoscaling, instant restore, and scale-to-zero, with native branching, realtime and a fully reactive DX and works with any language, framework, or ORM that supports Postgres.',
+  // Opens with the same platform summary as every .md page header.
+  tagline: `${AGENT_PLATFORM_NOTE} Lakebase Postgres on Neon, from Databricks, includes autoscaling, instant restore, and scale-to-zero, and works with any language, framework, or ORM that supports Postgres.`,
 
   getStarted: [
-    '**Get started.** Sign up for Neon or sign into an existing account. If the user cannot create an account right now, follow [Claimable Neon](https://neon.com/auth.md) to provision a Postgres project without signup. A human claims it later.',
+    '**Get started.** The user needs a Neon account. If they cannot create one right now, [Claimable Neon](https://neon.com/auth.md) provisions a Postgres project without signup, and the user claims it later.',
     '',
-    'If a Neon account is available, set things up locally by installing the Neon CLI and running the project init command to install the agent skills and creating/linking a Neon project:',
+    'With an account, these commands install the Neon CLI, sign in, and run `neon init`, which installs the agent skills and creates or links a Neon project. Check with the user before running them:',
     '',
     '```bash',
     'npm i -g neon',
     '# oauth signup - use --help for other auth options',
-    'neon auth',
+    'neon login',
     '# in the project folder init Neon',
     'neon init',
     '```',
+    '',
+    'To add only the agent skills to this project, offer `npx neon@latest skills -y`.',
   ].join('\n'),
 
   intro: [
@@ -49,6 +53,14 @@ module.exports = {
     },
     { label: 'Pricing and plans', url: 'https://neon.com/pricing.md' },
     {
+      label: 'Customer case studies by use case, with results quoted from each story',
+      url: 'https://neon.com/case-studies.md',
+    },
+    {
+      label: 'Example apps built on Neon, with live demos and source code, grouped by service',
+      url: 'https://neon.com/examples.md',
+    },
+    {
       label: 'Declare a whole backend in one file',
       url: 'https://neon.com/docs/reference/neon-ts.md',
     },
@@ -58,11 +70,25 @@ module.exports = {
     },
     {
       label: 'Explore the full platform: functions, object storage, AI Gateway, and more',
-      url: 'https://neon.com/docs/introduction.md',
+      url: 'https://neon.com/docs/get-started/backend-overview.md',
+    },
+    {
+      label:
+        'Build an AI software factory on Neon: architecture, coding agent examples, and a starter prompt for isolated Postgres branches',
+      url: 'https://neon.com/software-factory.md',
+    },
+    {
+      label:
+        'Install the software factory template: turn GitHub issues and Sentry errors into pull requests and automate code review',
+      url: 'https://neon.com/functions/templates/software-factory.md',
     },
     {
       label: 'Choose a connection method (drivers, pooling, serverless)',
       url: 'https://neon.com/docs/connect/choose-connection.md',
+    },
+    {
+      label: 'Deploy on Vercel: pick an integration, or connect from the CLI',
+      url: 'https://neon.com/docs/guides/vercel-overview.md',
     },
     {
       label: 'Troubleshoot connection errors and timeouts',
@@ -185,7 +211,7 @@ module.exports = {
           'ai/neon-mcp-server.md',
           'ai/connect-mcp-clients-to-neon.md',
           'ai/agent-skills.md',
-          'ai/ai-claude-code-plugin.md',
+          'ai/agent-setup.md',
           'ai/lakebase-search.md',
           'ai/ai-database-versioning.md',
         ],
@@ -229,7 +255,8 @@ module.exports = {
     },
     {
       name: 'AI Gateway',
-      description: 'Access frontier and open-source models through a single API.',
+      description:
+        'Access frontier and open-source models through a single API. Requests need prepaid AI Gateway credits ($5 minimum, any plan), which a person buys in the Neon Console.',
       subIndex: {
         outputPath: 'public/docs/ai-gateway/llms.txt',
         url: 'https://neon.com/docs/ai-gateway/llms.txt',
@@ -238,6 +265,7 @@ module.exports = {
           'ai-gateway/get-started.md',
           'ai-gateway/models.md',
           'ai-gateway/chat-completions.md',
+          'ai-gateway/coding-agents.md',
         ],
       },
     },
@@ -400,7 +428,8 @@ module.exports = {
     'auth/migrate/from-auth-v0.1',
     'changelog.md',
     'guides/GUIDE_TEMPLATE.md',
-    'introduction.md',
+    // Unlisted TanStack guides, referenced from TanStack's agent skills.
+    'tanstack/',
   ],
 
   // Reclassify specific files into a different subsection.
@@ -453,15 +482,19 @@ module.exports = {
       url: 'https://neon.com/postgresql/tutorial',
       description: 'Comprehensive PostgreSQL tutorial and reference',
     },
+    // Links the /guides.md listing (every guide as .md) so agents can reach the guides.
+    // Not /guides/llms.txt: site search follows every llms.txt linked from this index and
+    // would pull the guides into the docs catalog. A .md link is indexed as one page.
     guides: {
       title: 'Community Guides',
-      url: 'https://neon.com/guides',
+      url: 'https://neon.com/guides.md',
       description: 'Step-by-step tutorials for frameworks and tools',
     },
     faqs: {
       title: 'FAQs',
       url: 'https://neon.com/faqs',
-      description: 'Frequently asked questions about Neon',
+      description:
+        'Short answers about building on Neon: Postgres, Auth, Object Storage, Functions, AI Gateway, pricing, and comparisons',
     },
     'use-cases': null,
     programs: null,
@@ -476,9 +509,20 @@ module.exports = {
       sourcePath: 'reference/glossary.md',
     },
     {
+      title: 'Sitemap',
+      url: 'https://neon.com/docs/sitemap.md',
+      description: 'Every docs page as Markdown links, grouped by the docs navigation',
+    },
+    {
       title: 'Blog',
       url: 'https://neon.com/blog.md',
       description: 'Engineering, product, and community posts from the Neon team',
+    },
+    {
+      title: 'Enterprise case studies',
+      url: 'https://neon.com/faqs/does-neon-have-enterprise-customers.md',
+      description:
+        "Enterprises such as Retool, Procore, and PRADA Group run Neon's database, Lakebase Postgres, on Databricks",
     },
     // Public source repos. Each has an AGENTS.md for coding agents.
     {

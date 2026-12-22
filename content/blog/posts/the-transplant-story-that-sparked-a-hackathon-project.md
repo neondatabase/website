@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-transplant-story-that-sparked-a-hackathon-project/cover.jpg
-  alt: null
+  alt: 'NephroCompass CKD risk form with a card showing Probability of CKD 0.985, above threshold, from a Random Forest model'
 isFeatured: false
 seo:
   title: The Transplant Story That Sparked a Hackathon Project - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-transplant-story-that-sparked-a-hackathon-project/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-transplant-story-that-sparked-a-hackathon-project/neon-transplant-story-1024x576-c067515d.jpg)
+![NephroCompass CKD risk form with a card showing Probability of CKD 0.985, above threshold, from a Random Forest model](https://cdn.neonapi.io/public/images/pages/blog/the-transplant-story-that-sparked-a-hackathon-project/neon-transplant-story-1024x576-c067515d.jpg)
 
 <blockquote>
 <p><strong>“I’ve worked with Postgres, Snowflake, and AWS in my professional environment, but for building a side project, I wanted something easier to set up. It hardly took me 10 minutes to understand how to link Neon with my application and how to make my ML workflows connect to it” </strong><br></br><br></br>(<a href="https://www.linkedin.com/in/deepti-bahel/">Deepti Bahel</a>, Data Engineer and creator of <a href="https://medium.com/@baheldeepti/nephrocompass-how-my-own-kidney-transplant-inspired-an-ai-powered-ckd-early-warning-system-1ed40483bec5">NephroCompass</a>)</p>
@@ -55,7 +55,7 @@ That question eventually turned into a hackathon project. Deepti brought togethe
 
 And NephroCompass was born.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-transplant-story-that-sparked-a-hackathon-project/image-8-1024x582-bbbca36b.png)
+![Screenshot of the NephroCompass Kidney Health Radar app: lab value form comparing Random Forest, XGBoost and logistic regression](https://cdn.neonapi.io/public/images/pages/blog/the-transplant-story-that-sparked-a-hackathon-project/image-8-1024x582-bbbca36b.png)
 
 NephroCompass is an end-to-end clinical decision support tool that combines several layers of intelligence:
 
@@ -64,7 +64,7 @@ NephroCompass is an end-to-end clinical decision support tool that combines seve
 - **LLM-powered guidance.** An integrated agent uses the stored results to generate red flags, follow-up steps, and high-level lifestyle suggestions, always paired with clear disclaimers.
 - **Historical tracking.** Lab inputs, model predictions, and usage logs are stored behind the scenes, enabling model retraining and ongoing improvement.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-transplant-story-that-sparked-a-hackathon-project/image-9-1024x545-e10a4686.png)
+![Screenshot of NephroCompass results: three models flag CKD follow-up, with bar charts of the top features driving each prediction](https://cdn.neonapi.io/public/images/pages/blog/the-transplant-story-that-sparked-a-hackathon-project/image-9-1024x545-e10a4686.png)
 
 Behind the interface, NephroCompass relies on a lightweight Postgres setup powered by the [Neon Data API](https://neon.com/docs/data-api/get-started).
 

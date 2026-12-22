@@ -7,7 +7,7 @@ summary: >-
   repeating `--org-id` on every command, set a persistent org context with
   `set-context`.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:17:33.920Z'
+updatedOn: '2026-12-18T10:05:45.760Z'
 ---
 
 Neon's CLI provides an expanding set of commands to manage your organizations.
@@ -34,6 +34,27 @@ org-ocean-art-12345678  Example Org  Launch
 ```
 
 See [Orgs - CLI](/docs/cli/orgs) to learn more.
+
+## Manage members and invitations
+
+The `neon orgs members` commands list, inspect, update, and remove the members of an organization, and `neon orgs invitations` lists and sends invitations. Changing a role or removing a member requires an organization Admin. Organization API keys can't send invitations, so use a personal API key.
+
+```bash
+neon orgs members list --org-id org-xxxx-xxxx
+neon orgs invitations create --email dana@example.com --role editor --org-id org-xxxx-xxxx
+```
+
+See [Orgs - CLI](/docs/cli/orgs#members) to learn more.
+
+## Manage spending limits
+
+The `neon orgs spending-limit` commands get, set, disable, and delete the organization's monthly [spending limit](/docs/introduction/spending-limits), in US dollars. Neon emails your organization's admins at 80% and 100% of the limit and, with suspension on, suspends services when you reach it. Changing the limit requires an organization admin, and the commands are available on the Launch and Scale plans:
+
+```bash
+neon orgs spending-limit set --amount 500 --org-id org-xxxx-xxxx
+```
+
+See [Orgs - CLI](/docs/cli/orgs#spending-limit) to learn more.
 
 ## Manage projects within an Organization
 
@@ -79,4 +100,4 @@ The [API key's permissions](/docs/manage/api-keys#types-of-api-keys) determine w
 
 To simplify your workflow, the Neon CLI `set-context` command supports setting an organization context. This means you don't have to specify an organization ID every time you run a CLI command.
 
-Sees [set-context - CLI](/docs/cli/set-context) to learn more.
+See [set-context - CLI](/docs/cli/set-context) to learn more.

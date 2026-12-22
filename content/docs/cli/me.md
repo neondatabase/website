@@ -7,12 +7,12 @@ summary: >-
   account is active and how it's authenticated. JSON output (`-o json`) exposes
   additional fields, such as the account id, plan, and linked auth accounts.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:17:33.920Z'
+updatedOn: '2026-12-16T19:07:54.878Z'
 redirectFrom:
   - /docs/reference/cli-me
 ---
 
-The `me` command shows information about the authenticated Neon CLI user: login, email, name, and how you're authenticated (the credential source, such as `OAuth` or an API key, and the profile in use).
+The `me` command shows who the Neon CLI is authenticated as: a user (login, email, and name), the organization for an organization API key, or the Claimable project in a directory linked by `neon claim create`. It also shows how you're authenticated (the credential source, such as `OAuth` or an API key, and the profile in use).
 
 ## Usage
 
@@ -35,11 +35,41 @@ Name            Sally Smith
 Authentication  OAuth (profile DEFAULT)
 ```
 
-When you're signed out, `me` doesn't start a browser sign-in. It prints a notice to stderr and exits with status `1`, so scripts and agents can run `neon me` as a sign-in check:
+An organization API key has no user, so `me` shows the organization ID instead:
+
+```bash
+neon me --profile work
+```
 
 ```text filename="Output"
-Not signed in: profile "DEFAULT" has no stored credential. Run `neon login --profile DEFAULT` to sign in, or use an API key with --api-key or NEON_API_KEY.
+Organization    org-polished-surf-12345678
+Authentication  API key (profile work)
 ```
+
+With `-o json`, it prints `{"account_id": "org-…", "auth_method": "api_key_org"}`. Check `auth_method` to tell an organization key apart from a user.
+
+A [project-scoped API key](/docs/manage/api-keys#create-project-scoped-organization-api-keys) reaches one project, so `me` also names it: a `Project` row in the table, and `project_id` in JSON.
+
+When you're signed out, `me` doesn't start a browser sign-in. It prints a notice to stderr and exits with status `1`, so scripts and agents can run `neon me` as a sign-in check. The notice lists the ways to authenticate. In a terminal, it looks like this:
+
+```text filename="Output"
+Not signed in: profile "DEFAULT" has no stored credential.
+Sign in with a browser on this machine: `neon login`
+Or use an API key: create one at https://console.neon.tech/app/settings/api-keys, then set NEON_API_KEY or save it: `echo "$KEY" | neon profile create DEFAULT --api-key -`
+Or create a temporary project without an account: `neon claim create` (it expires in 72 hours unless claimed)
+```
+
+The wording changes when a coding agent runs `me`, in CI, and in an SSH session or a Linux session without a display.
+
+In a directory linked by [`neon claim create`](/docs/cli/claim), `me` shows the Claimable project the CLI authenticates as and when it expires:
+
+```text filename="Output"
+Project ID          lucky-haze-12345678
+Project Expires At  2026-11-27T22:05:54.178Z
+Authentication      Claimable project
+```
+
+With `-o json`, it prints `{"auth_method": "claimable", "project_id": "…", "project_expires_at": "…"}`.
 
 Show details with `--output json`, which includes data omitted from the `table` output:
 

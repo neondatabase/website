@@ -8,7 +8,7 @@ summary: >-
   delete an organization from the UI. Admins control deletions, billing
   changes, and 2FA enforcement.
 enableTableOfContents: true
-updatedOn: '2026-08-04T15:25:12.468Z'
+updatedOn: '2026-11-29T23:30:07.183Z'
 ---
 
 Learn how to manage your organization's projects, invite members, set their access, and oversee billing details. For a breakdown of what each organization role and per-project permission allows, see [User permissions](/docs/manage/user-permissions).
@@ -23,16 +23,29 @@ Organizations managed through the [Vercel-managed integration](/docs/guides/verc
 
 To create a new org, use the **Create organization** button in the profile menu in the top-right of the console.
 
-
 Select a plan for your new organization. Organizations can be free or paid; if you choose a paid plan, you'll enter billing details.
 
 ![create organization with billing](/docs/manage/orgs_create_with_billing.png)
 
 After confirming, you'll be directed to your new organization's **Projects** page, where you can get started creating projects and inviting [members](/docs/manage/orgs-manage#invite-members).
 
+## Switch organizations
+
+If you belong to more than one organization, use the org switcher in the profile menu to change which one you're working in.
+
+1. Click your name in the top-right corner of the Console to open the profile menu.
+1. Under **Organization**, click the name of your current organization. A list of every organization you belong to opens, with a check mark next to the active one.
+1. Select the organization you want to work in. If you belong to many organizations, type in **Search organizations** to filter the list.
+
+The Console opens that organization's projects, and the rest of the Console now applies to the organization you selected.
+
+![org switcher in the Neon Console profile menu](/docs/manage/orgs_switch.png)
+
+If someone has shared a project with you through [project sharing](#project-sharing), select **Projects shared with me** in the switcher to see those projects.
+
 ## Invite members
 
-Only Admins can invite new members to the organization. Invitations are issued via email. If a recipient does not have a Neon account, they will receive instructions to create one. Alternatively, you can [auto-provision members by domain](/docs/manage/orgs-add-members-by-domain) so that users with a matching email domain are added automatically when they sign up or log in.
+Only Admins can invite new members to the organization. Each invitee gets an email. If the person already has a Neon account, they join the organization right away. If they don't, the email explains how to create one, and they join when they finish signing up. Alternatively, you can [auto-provision members by domain](/docs/manage/orgs-add-members-by-domain) so that users with a matching email domain are added automatically when they sign up or log in.
 
 ![organizations people tab](/docs/manage/orgs_people.png)
 
@@ -41,13 +54,13 @@ To invite members:
 - Navigate to the **People** page in your Organization.
 - Click **Invite member** and enter the email addresses in a comma-separated list.
 - Choose the organization role each person should get. The role sets their baseline access across every project in the organization. See [Organization roles](/docs/manage/user-permissions#organization-roles).
-- Monitor the status of sent invites on the **Pending Invites** section; from here, you can resend or cancel invitations as needed.
+- Monitor the status of sent invites in the **Pending invites** section; from here, you can resend or cancel invitations as needed.
 
 <Admonition type="note" title="Invites not received?">
 If invite emails aren't received, they may be in spam or quarantined. Recipients should check these folders and mark Neon emails as safe.
 </Admonition>
 
-To list members, update roles, or manage invitations programmatically, see [Manage organizations using the Neon API](/docs/manage/orgs-api) (including [List members](/docs/manage/orgs-api#list-members)).
+To list members, update roles, or send invitations from the terminal, use [`neon orgs members`](/docs/cli/orgs#members) and [`neon orgs invitations`](/docs/cli/orgs#invitations). To do it programmatically, see [Manage organizations using the Neon API](/docs/manage/orgs-api) (including [List members](/docs/manage/orgs-api#list-members)).
 
 The **People** page also shows deactivated organization members with a **Deactivated** badge, so admins can review access without opening each member profile.
 

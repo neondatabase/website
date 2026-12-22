@@ -11,10 +11,10 @@ summary: >-
   automatic synchronization of max_connections and related Postgres parameters
   between primary and replica computes.
 enableTableOfContents: true
-updatedOn: '2026-09-25T09:40:59.046Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
-[Read replicas](/docs/introduction/read-replicas) are supported with all Neon plans. The Free plan is limited to a maximum of 3 read replica computes per project. This guide steps you through the process of creating and managing read replicas.
+[Read replicas](/docs/introduction/read-replicas) are supported with all Neon plans. The number of read replicas you can add depends on your plan. See [Read replicas](/docs/introduction/plans#read-replicas) on the plans page. This guide steps you through the process of creating and managing read replicas.
 
 The general purpose of read replicas is to segregate read-only work from your production database operations. This can be applied to different uses cases, such as:
 
@@ -34,7 +34,7 @@ Regardless of the application, the steps for creating, configuring, and connecti
 Creating a read replica involves adding a read replica compute to a branch. You can add a read replica compute to any branch in your Neon project using the Neon Console, [Neon CLI](/docs/cli/branches#create), or [Neon API](/docs/reference/api/endpoints/create-project-endpoint).
 
 <Admonition type="note">
-The Free plan is limited to a maximum of 3 read replica computes per project.
+The number of read replicas you can add depends on your plan. See [Read replicas](/docs/introduction/plans#read-replicas) on the plans page.
 </Admonition>
 
 <Tabs labels={["Console", "CLI", "API"]}>
@@ -131,7 +131,7 @@ curl -X 'GET' \
   -H "Authorization: Bearer $NEON_API_KEY"
 ```
 
-For information about obtaining the required `project_id` parameter for this command, refer to [Get endpoints](/docs/reference/api/endpoints/list-project-endpoints), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+For information about obtaining the required `project_id` parameter for this command, refer to [Get endpoints](/docs/reference/api/endpoints/list-project-endpoints), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 
 In the response body for this method, read replica computes are identified by the `type` value, which is `read_only`.
 </TabItem>
@@ -166,16 +166,16 @@ curl --request PATCH \
      --data '
 {
   "endpoint": {
-    "autoscaling_limit_min_cu": 25,
-    "autoscaling_limit_max_cu": 3,
-    "suspend_timeout_seconds": 604800,
+    "autoscaling_limit_min_cu": 0.5,
+    "autoscaling_limit_max_cu": 2,
+    "suspend_timeout_seconds": 300,
     "provisioner": "k8s-neonvm"
   }
 }
 '
 ```
 
-Computes are identified by their `project_id` and `endpoint_id`. For information about obtaining the required `project_id` and `endpoint_id` parameters, refer to [Update endpoint](/docs/reference/api/endpoints/update-project-endpoint), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+Computes are identified by their `project_id` and `endpoint_id`. For information about obtaining the required `project_id` and `endpoint_id` parameters, refer to [Update endpoint](/docs/reference/api/endpoints/update-project-endpoint), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 
 </TabItem>
 
@@ -207,7 +207,7 @@ curl --request DELETE \
      --header "Authorization: Bearer $NEON_API_KEY"
 ```
 
-Computes are identified by their `project_id` and `endpoint_id`. For information about obtaining the required `project_id` and `endpoint_id` parameters, refer to [Delete endpoint](/docs/reference/api/endpoints/delete-project-endpoint), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+Computes are identified by their `project_id` and `endpoint_id`. For information about obtaining the required `project_id` and `endpoint_id` parameters, refer to [Delete endpoint](/docs/reference/api/endpoints/delete-project-endpoint), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 
 </TabItem>
 
@@ -257,10 +257,14 @@ If your read replicas are falling behind, follow these steps to diagnose and res
    - `max_worker_processes`
 
 3. **Restart read-replica computes if configurations are misaligned**  
-   If the configurations are not aligned, restart your read-replica computes to automatically update their settings. For instructions, see [Restart a Compute](/docs/manage/endpoints#restart-a-compute).
+   If the configurations are not aligned, restart your read-replica computes to automatically update their settings. For instructions, see [Restart a compute](/docs/manage/computes#restart-a-compute).
 
    <Admonition type="tip">
    When increasing the size of your primary read-write compute, always restart associated read replicas to ensure their configurations remain aligned.
    </Admonition>
+
+## Resources
+
+- [Scale your Next.js application with Drizzle ORM and Lakebase Postgres read replicas](/guides/read-replica-drizzle)
 
 <NeedHelp/>

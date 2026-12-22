@@ -7,7 +7,14 @@ summary: >-
   its own view of storage. Point an S3 SDK at your branch endpoint and
   authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-10-09T10:41:50.089Z'
+redirectFrom:
+  - /docs/storage/object-storage
+  - /docs/object-storage/overview
+  - /docs/guides/object-storage
+  - /docs/object-storage
+  - /docs/introduction/object-storage
+  - /docs/guides/neon-object-storage
+updatedOn: '2026-12-17T11:51:53.548Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -15,7 +22,7 @@ hideCopyPage: true
 <div className="not-prose -mb-4 grid grid-cols-[minmax(0,7fr)_minmax(0,4fr)] items-start gap-16 lg:mb-6 lg:grid-cols-1 lg:gap-10">
 
 <div className="[&>div]:my-0!">
-<p className="mt-0 mb-6 max-w-2xl text-base leading-[1.6] tracking-tight text-gray-new-20 [text-wrap:pretty] dark:text-gray-new-80">S3-style object storage that lives in your backend, so your files branch and fork copy-on-write with your data.</p>
+<p className="mt-0 mb-6 max-w-2xl text-base leading-[1.6] tracking-tight text-gray-new-20 [text-wrap:pretty] dark:text-gray-new-80">Store images, video, and user uploads in S3-style object storage that lives in your backend, so your files branch with your data.</p>
 <AgentPrompt title="Set up with your agent" src="/prompts/object-storage-landing.md" buttonText="Copy prompt" />
 </div>
 
@@ -47,6 +54,8 @@ hideCopyPage: true
 
 <a href="/docs/compute/functions/triggers/object-storage" description="Run a function when an object is uploaded to a bucket." icon="stopwatch">Triggers</a>
 
+<a href="/docs/storage/uploads/resumable-uploads" description="Upload large files from the browser with Uppy, with pause, resume, and recovery after a reload." icon="refresh">Resumable uploads</a>
+
 <a href="/docs/storage/s3-compatibility" description="See which S3 operations Neon supports and point any S3 SDK at your bucket." icon="network">S3 API support</a>
 
 <a href="/docs/storage/logs" description="View, search, and download a bucket's logs in the Console." icon="search">Logs</a>
@@ -57,10 +66,11 @@ hideCopyPage: true
 
 Neon Object Storage is file storage built into your Neon project, reached through an S3-style API. Key capabilities include:
 
-- **Branches with your database.** Each branch has its own view of storage, so you can test uploads and deletes in a preview branch without touching production files.
+- **Branches with your database.** Each branch has its own view of storage, so you can test uploads and deletes in a preview branch without touching production files. [Reset a branch from its parent](/docs/guides/reset-from-parent) to return its storage to the parent's state.
 - **Copy-on-write forking.** Branches inherit the parent's objects at the moment of forking, with no data copied.
-- **S3-style access.** Point the AWS SDKs, boto3, the AWS CLI, or the [Files SDK](https://files-sdk.dev) at your branch endpoint. Neon implements a subset of the S3 API.
+- **S3-style access.** Point the AWS SDKs, boto3, the AWS CLI, [rclone](/docs/storage/rclone), or the [Files SDK](https://files-sdk.dev) at your branch endpoint. Neon implements a subset of the S3 API.
 - **One credential system.** The same Neon credential system used by AI Gateway and Functions.
+- **Separate from your compute.** Object Storage requests don't go through your Postgres compute, so uploads and downloads work while it's suspended and don't wake it.
 - **Event-driven.** Run a function when an object is uploaded with [Function Triggers](/docs/compute/functions/triggers/object-storage).
 
 ## Starter templates
@@ -83,15 +93,19 @@ neon bootstrap --template ai-sdk
 
 The following limits apply:
 
-| Limit                    | Value                                                                                                          |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| Object size (maximum)    | 5 GiB, whether uploaded in a single request or with [multipart upload](/docs/storage/objects#multipart-upload) |
-| Free plan object storage | 5 GB per project ([rates](/docs/introduction/plans#object-storage))                                            |
+| Limit                                                                             | Value                                                                        |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Object size, single-request upload (maximum)                                      | 5 GiB                                                                        |
+| Object size, [multipart upload](/docs/storage/objects#multipart-upload) (maximum) | 10 GiB                                                                       |
+| Upload with `neon buckets object put` (CLI, maximum per file)                     | 100 MiB. Use an [S3 client](/docs/storage/s3-compatibility) for larger files |
+| Free plan object storage                                                          | 5 GB per project ([rates](/docs/introduction/plans#object-storage))          |
 
-Two limits are behavioral rather than fixed numbers:
+Some limits are behavioral rather than fixed numbers:
 
 - **Region**: object storage is available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`). Support is expanding toward all regions.
+- **Single region, no CDN**: objects are stored only in your project's region and aren't replicated to other regions or cached at the edge. Every request, including reads from a `public_read` bucket or a presigned URL, is served from that region. To serve public files globally with low latency, put your own CDN in front of a `public_read` bucket.
 - **Rate limiting**: requests may be throttled during heavy use, returning a `503 SlowDown` response. Back off and retry. See [Connection and performance errors](/docs/storage/troubleshooting#connection-and-performance-errors).
+- **Network controls**: [IP Allow](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) and [Private Networking](/docs/guides/neon-private-networking#private-networking-and-other-neon-services) don't protect Object Storage requests. Access is controlled by credentials.
 
 To see how much Object Storage your project uses, check the **Object storage** row in the **Project** panel on your branch's **Overview** page. The value covers all branches in the project.
 

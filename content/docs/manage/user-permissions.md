@@ -10,7 +10,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/user-permissions-preview
-updatedOn: '2026-07-29T13:53:54.324Z'
+updatedOn: '2026-11-29T23:30:57.194Z'
 ---
 
 In Neon, access works in two layers. Your **organization role** sets a baseline level of access across every project in the org, and **per-project permissions** grant additional access on individual projects. This page explains how the two layers combine and what each role and permission lets you do.
@@ -113,12 +113,26 @@ To grant one, see [Assign project access](#assign-project-access). The following
 | Create, restore, delete, or reschedule snapshots                                          |   ❌   |   ✅   |  ✅   |
 | Configure integrations (GitHub, Vercel)                                                   |   ❌   |   ✅   |  ✅   |
 | Change project settings                                                                   |   ❌   |   ✅   |  ✅   |
+| List Object Storage buckets, objects, and credentials                                     |   ✅   |   ✅   |  ✅   |
+| Download objects and create presigned download URLs                                       |   ❌   |   ✅   |  ✅   |
+| Upload or delete objects, create private buckets, and delete buckets                      |   ❌   |   ✅   |  ✅   |
+| Create, reveal, rotate, or revoke Object Storage and AI Gateway credentials               |   ❌   |   ✅   |  ✅   |
+| Deploy, update, or delete Neon Functions and their triggers                               |   ❌   |   ✅   |  ✅   |
+| Enable, disable, or rotate [Realtime](/docs/realtime/overview), and copy its secret       |   ❌   |   ✅   |  ✅   |
+| Create a public (`public_read`) Object Storage bucket                                     |   ❌   |   ❌   |  ✅   |
+| Register or delete a Neon Functions custom domain                                         |   ❌   |   ❌   |  ✅   |
 | Manage who can access the project                                                         |   ❌   |   ❌   |  ✅   |
 | Delete the project                                                                        |   ❌   |   ❌   |  ✅   |
 
 As a rule, Viewers can see a project's resources, Editors can change them, and Admins manage access and the project itself.
 
-Newer Neon products, including Managed Better Auth, Storage, Functions, and the AI Gateway, don't fully enforce per-project permissions yet. Per-project permission support for these products is being added over time.
+Making a bucket public or serving a function on a custom domain exposes project data under a public address, so these actions need Admin.
+
+The Object Storage, AI Gateway, Functions, and Realtime rules above apply to people: Console sessions, personal API keys, and OAuth apps acting for a user. Organization API keys, including project-scoped keys, keep the write access they already have and aren't subject to the Admin checks. A legacy shared-project collaborator can still download objects, but sharing never grants Admin and doesn't allow Realtime changes. Three of these denials return `403` with an error code: `OBJECT_DOWNLOAD_ACCESS_DENIED`, `PUBLIC_BUCKET_ADMIN_REQUIRED`, and `CUSTOM_DOMAIN_ADMIN_REQUIRED`. Other permission denials return `404`, the same as for a project you can't access.
+
+A credential that someone already copied keeps working after they lose access, until it expires or is rotated or revoked. To limit that window, set `expires_at` when you create a credential. A presigned URL also keeps working until it expires, for up to 7 days. See [Object Storage authentication](/docs/storage/authentication#creating-a-credential).
+
+Per-project permission support for Managed Better Auth is still being added.
 
 ### Inherited and explicit access (#inherited-and-explicit-access)
 
@@ -131,7 +145,7 @@ When a user has both an organization-role default and an explicit grant, the hig
 
 ## Manage project access with the API
 
-You can manage project access programmatically with the [Neon API](/docs/reference/api). These calls require an [organization API key](/docs/manage/api-keys) with the Admin role. Roles are sent in the request as lowercase values (`viewer`, `editor`, `admin`) and returned in responses as uppercase permission levels (`VIEWER`, `EDITOR`, `ADMIN`). Response fields vary by endpoint; get a member's `member_id` from the [List project members](#list-project-members) response.
+You can manage project access programmatically with the [Neon API](/docs/reference/api). These calls need a user-backed credential: a [personal API key](/docs/manage/api-keys) or OAuth token for an organization member with Admin access to the project. Organization API keys get a `404` response with the message `Project permissions can only be managed by user-backed requests`. Send roles in requests as lowercase values (`viewer`, `editor`, `admin`). In responses, `org_role` and `project_role` are lowercase, and the permission fields (`org_default_project_permission`, `explicit_project_permission`, `effective_project_permission`) are uppercase (`VIEWER`, `EDITOR`, `ADMIN`). Response fields vary by endpoint; get a member's `member_id` from the [List project members](#list-project-members) response.
 
 The Neon CLI doesn't have a dedicated command for these operations yet. You can call the same routes with the [`neon api`](/docs/cli/api) passthrough command, for example `neon api /projects/{project_id}/members/{member_id}/role -X PUT -F role=editor`.
 
@@ -143,7 +157,7 @@ Lists the organization members who have access to a project, with each member's 
 curl --request GET \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members' \
      --header 'accept: application/json' \
-     --header 'authorization: Bearer $ORG_API_KEY' | jq
+     --header "authorization: Bearer $PERSONAL_API_KEY" | jq
 ```
 
 Example response:
@@ -173,7 +187,7 @@ Grants or updates an organization member's role on a project. Send `viewer`, `ed
 curl --request PUT \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members/{member_id}/role' \
      --header 'accept: application/json' \
-     --header 'authorization: Bearer $ORG_API_KEY' \
+     --header "authorization: Bearer $PERSONAL_API_KEY" \
      --header 'content-type: application/json' \
      --data '{"role": "editor"}' | jq
 ```
@@ -201,8 +215,13 @@ Removes a member's explicit role on a project. Their organization role's default
 curl --request DELETE \
      --url 'https://console.neon.tech/api/v2/projects/{project_id}/members/{member_id}/role' \
      --header 'accept: application/json' \
-     --header 'authorization: Bearer $ORG_API_KEY'
+     --header "authorization: Bearer $PERSONAL_API_KEY"
 ```
+
+The response from the set and remove calls can include two rotation hints:
+
+- `credential_rotation_recommended` is `true` when the change drops the member from Editor or Admin access to Viewer or no access. Database credentials may need rotation.
+- `org_api_key_rotation_recommended` is `true` when the change removes Admin access and the member created project-scoped API keys for this project. Those keys may need rotation.
 
 ## Legacy permissions
 

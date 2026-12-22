@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/cloud/tutorials
   - /docs/how-to-guides/import-an-existing-database
   - /docs/import/import-from-postgres
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-12-16T15:25:54.059Z'
 ---
 
 This topic describes migrating data from one Postgres database to another using the `pg_dump` and `pg_restore`.
@@ -42,7 +42,7 @@ If you are performing this procedure to migrate data from one Neon project to an
   ```
 
 - Consider running a test migration first to ensure your actual migration goes smoothly. See [Run a test migration](#run-a-test-migration).
-- If your database is small, you can pipe `pg_dump` output directly to `pg_restore` to save time. See [Pipe pg_dump to pg_restore](#pipe-pg_dump-to-pg_restore).
+- If your database is small, you can pipe `pg_dump` output directly to `pg_restore` to save time. See [Pipe pg_dump to pg_restore](#pipe-pgdump-to-pgrestore).
 
 ## Export data with pg_dump
 
@@ -59,7 +59,7 @@ The `pg_dump` command above includes these arguments:
 - `-d`: Specifies the source database name or [connection string](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING).
 - `-f`: The dump file name. It can be any name you choose (`mydumpfile.bak`, for example).
 
-For more command options, see [Advanced pg_dump and pg_restore options](#advanced-pg_dump-and-pg_restore-options).
+For more command options, see [Advanced pg_dump and pg_restore options](#advanced-pgdump-and-pgrestore-options).
 
 ### Export a database as a plain SQL file
 
@@ -91,7 +91,7 @@ The example above includes these arguments:
 - `-d`: Specifies the Neon database to connect to. The value is a Neon database connection string. See [Before you begin](#before-you-begin).
 - `<dump_file_name>` is the name of the dump file you created with `pg_dump`.
 
-For more command options, see [Advanced pg_dump and pg_restore options](#advanced-pg_dump-and-pg_restore-options).
+For more command options, see [Advanced pg_dump and pg_restore options](#advanced-pgdump-and-pgrestore-options).
 
 ## pg_dump and pg_restore example
 
@@ -131,10 +131,10 @@ After migrating your data, update your applications to connect to your new datab
 
 ## Database object ownership considerations
 
-Roles created in the Neon Console, including the default role created with your Neon project, are automatically granted membership in the [neon_superuser](/docs/manage/roles#the-neon_superuser-role) role. This role can create roles and databases, select from all tables and views, and insert, update, or delete data in all tables. However, the `neon_superuser` is not a PostgreSQL `superuser`. It cannot run `ALTER OWNER` statements to grant ownership of database objects. As a result, if you granted ownership of database objects in your source database to different roles, your dump file will contain `ALTER OWNER` statements, and those statements will cause non-fatal errors when you restore data to your Neon database.
+Roles created in the Neon Console, including the default role created with your Neon project, are automatically granted membership in the [neon_superuser](/docs/manage/roles#the-neonsuperuser-role) role. This role can create roles and databases, select from all tables and views, and insert, update, or delete data in all tables. However, the `neon_superuser` is not a PostgreSQL `superuser`. By default, it can't make another role the owner of a database object, so `ALTER ... OWNER TO` statements fail. As a result, if you granted ownership of database objects in your source database to different roles, your dump file will contain `ALTER OWNER` statements, and those statements will cause non-fatal errors when you restore data to your Neon database.
 
 <Admonition type="note">
-Regardless of `ALTER OWNER` statement errors, a restore operation still succeeds because assigning ownership is not necessary for the data itself to be restored. The restore operation will still create tables, import data, and create other objects.
+Regardless of `ALTER OWNER` statement errors, the restore still creates tables, imports data, and creates other objects, because assigning ownership isn't needed to restore the data. `pg_restore` reports the errors it ignored and exits with status 1.
 </Admonition>
 
 To avoid the non-fatal errors, you can ignore database object ownership statements when restoring data by specifying the `-O, --no-owner` option in your `pg_restore` command:
@@ -144,6 +144,36 @@ pg_restore -v -O -d postgresql://[user]:[password]@[neon_hostname]/pagila mydump
 ```
 
 The Neon role performing the restore operation becomes the owner of all database objects.
+
+### Keep the original owner
+
+On Postgres 16 and later, you can keep the owner your objects had in the source database instead of using `--no-owner`. This works when one role owns the objects in the dump, such as a `NOLOGIN` role that owns your schema and tables.
+
+Without these steps, `pg_restore` reports `must be able to SET ROLE "app_owner"` for each `ALTER ... OWNER TO` statement, and the restoring role owns the restored objects.
+
+1. Connect as the role you restore with, for example `neondb_owner`. Create the owner role, let your role act as it, and let it create schemas in the target database (`pagila` in this example):
+
+   ```sql
+   CREATE ROLE app_owner NOLOGIN;
+   GRANT app_owner TO neondb_owner WITH SET TRUE, INHERIT FALSE;
+   GRANT CREATE ON DATABASE pagila TO app_owner;
+   ```
+
+   Create the role with SQL from the role you restore with. That gives you the `ADMIN` option on it, but not `SET`, so the `GRANT` is what lets the restore switch to it (see [Switch to a role you created](/docs/manage/roles#switch-to-a-role-you-created)). `INHERIT FALSE` keeps your role from picking up the owner's privileges outside the restore.
+
+2. Restore as the owner role with `--role`:
+
+   ```bash shouldWrap
+   pg_restore -v --role=app_owner -d postgresql://[user]:[password]@[neon_hostname]/pagila mydumpfile.bak
+   ```
+
+3. Remove the grant you added in step 1:
+
+   ```sql
+   REVOKE app_owner FROM neondb_owner GRANTED BY neondb_owner;
+   ```
+
+   This removes only that grant. The `ADMIN` option you got when you created the role stays, so you can still grant and revoke the role.
 
 ## Advanced pg_dump and pg_restore options
 
@@ -185,6 +215,8 @@ Table-level data migration (using CSV files, for example) does not preserve data
 
 - You can load data using the `psql` utility, but it only supports plain-text SQL dumps, which you should only consider for small datasets or specific use cases. To create a plain-text SQL dump with `pg_dump` utility, leave out the `-F` format option. Plain-text SQL is the default `pg_dump` output format.
 - `pg_dumpall` is not supported.
+- Use `pg_dump` and `pg_restore` from the same Postgres version as the destination or newer. They can read data from older versions, but an older `pg_restore` refuses to restore into a newer server (`aborting because of server version mismatch`). If your package manager doesn't have the newer version yet, the official `postgres:<version>` Docker image includes the tools.
+- When the source is a Neon project, `pg_restore` can report `permission denied to change default privileges` errors for the `cloud_admin` role. You can ignore them. The destination project already has those privileges.
 - `pg_dump` with the `-C, --create` option is not supported.
 - Some PostgreSQL features, such as tablespaces and large objects, which require access to the local file system are not supported by Neon. To exclude selecting tablespaces, specify the `--no-tablespaces` option with `pg_restore`. To exclude large objects, specify the `--no-blobs` option with `pg_dump`.
 

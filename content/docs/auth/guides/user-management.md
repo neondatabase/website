@@ -10,15 +10,14 @@ summary: >-
   which are covered in separate guides. The `revokeOtherSessions` flag in
   `changePassword()` lets you sign out all other devices in the same call.
 enableTableOfContents: true
-updatedOn: '2026-10-09T11:46:19.949Z'
+updatedOn: '2026-12-02T09:34:18.703Z'
 ---
 
 Manage user profiles and account settings after users sign in. This guide covers:
 
 - Updating profile information (name, image, phone number)
 - Changing passwords securely
-- Changing email addresses with verification
-- Deleting user accounts
+- Refreshing user data
 
 ## Update user profile
 
@@ -100,7 +99,7 @@ const { data, error } = await authClient.changePassword({
 ```
 
 <Admonition type="note">
-If a user forgot their password, use the password reset flow (`requestPasswordReset()` and `resetPassword()`) instead. See [Password Reset](/docs/auth/guides/password-reset).
+If a user forgot their password, use the password reset flow (`requestPasswordReset()` and `resetPassword()`) instead. See [Password Reset](/docs/auth/guides/password-reset). To sign users out of every session after a reset, turn on [Revoke sessions on password reset](/docs/auth/guides/password-reset#sign-users-out-after-a-reset).
 </Admonition>
 
 ## Refresh user data

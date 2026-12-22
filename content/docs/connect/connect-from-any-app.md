@@ -8,7 +8,11 @@ summary: >-
   your driver requires a native connection. A serverless driver enables
   WebSocket and HTTP for edge runtimes where TCP is unavailable.
 enableTableOfContents: true
-updatedOn: '2026-09-16T20:12:32.981Z'
+redirectFrom:
+  - /docs/connect/connection-string
+  - /docs/introduction/connection-string
+  - /docs/connect/connection-details
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 <InfoBlock>

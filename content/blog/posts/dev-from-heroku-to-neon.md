@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/dev-from-heroku-to-neon/cover.jpg
-  alt: null
+  alt: 'Folder with DEV and Neon logo stickers holding cards of SQL code and a microphone icon on a blue background'
 isFeatured: true
 seo:
   title: 'From Heroku to Neon: The dev.to Story - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/dev-from-heroku-to-neon/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/dev-from-heroku-to-neon/neon-from-heroku-1-1024x576-0a79df39.jpg)
+![Folder with DEV and Neon logo stickers holding cards of SQL code and a microphone icon on a blue background](https://cdn.neonapi.io/public/images/pages/blog/dev-from-heroku-to-neon/neon-from-heroku-1-1024x576-0a79df39.jpg)
 
 <blockquote>
 <p><strong>“We didn’t just want a better Postgres database, we wanted a partner who shared our focus on developers. With Neon, we finally have a setup that scales with our platform and our values.” </strong>(Peter Frank, <a href="https://dev.to/">DEV</a> Co-Founder)</p>
@@ -74,7 +74,7 @@ The team started looking for a new Postgres provider that could support their sc
 
 ### Serverless Postgres with autoscaling (no overprovisioning)
 
-The immediate win was how Neon eliminated the need to overprovision. With Neon, there are no instance sizes – instead, [Neon is serverless:](https://neon.com/docs/get-started-with-neon/why-neon) CPU, memory, connections, and storage scale up and down with actual usage and responding to [highly performant algorithms](https://neon.com/docs/guides/autoscaling-algorithm).
+The immediate win was how Neon eliminated the need to overprovision. With Neon, there are no instance sizes – instead, [Neon is serverless:](https://neon.com/docs/get-started/why-neon) CPU, memory, connections, and storage scale up and down with actual usage and responding to [highly performant algorithms](https://neon.com/docs/guides/autoscaling-algorithm).
 
 Capacity spikes? Neon handles it. Quiet periods? Neon scales down automatically. No manual resizing, no guessing at tiers, no paying for “just in case.” It’s that simple.
 
@@ -104,9 +104,9 @@ The DEV team can now launch lightweight, read-only replicas for analytics or int
 
 DEV’s architecture is a Ruby on Rails app deeply integrated with Postgres via ActiveRecord. Their main database stores most of the platform’s application logic and state – prod was 1.2TB at the moment of migration and it’s growing steadily.
 
-With such a large dataset, Neon’s [branching model](https://neon.com/flow) offers a major advantage over conventional setups like Heroku. Instead of provisioning separate database instances for staging or QA (and constantly working to keep them in sync), [branches](https://neon.com/docs/introduction/branching#what-is-a-branch) in Neon act like lightweight clones of your production data.
+With such a large dataset, Neon’s [branching model](https://neon.com/branching) offers a major advantage over conventional setups like Heroku. Instead of provisioning separate database instances for staging or QA (and constantly working to keep them in sync), [branches](https://neon.com/docs/introduction/branching#what-is-a-branch) in Neon act like lightweight clones of your production data.
 
-Branches share the same underlying storage but operate in isolated compute environments, so you can spin up dev, testing or preview environments in seconds, with no duplication or overhead. And because branches can be created and torn down programmatically, they fit naturally into [modern CI/CD workflows](https://neon.com/docs/get-started-with-neon/workflow-primer).
+Branches share the same underlying storage but operate in isolated compute environments, so you can spin up dev, testing or preview environments in seconds, with no duplication or overhead. And because branches can be created and torn down programmatically, they fit naturally into [modern CI/CD workflows](https://neon.com/docs/get-started/workflow-primer).
 
 ## More Than a Migration: A Developer-First Partnership
 
@@ -126,4 +126,4 @@ If you’re exploring Neon for the first time, [sign up with this link](https://
 
 Like many others, DEV grew frustrated with the waste and rigidity of serverful architectures. When they found Neon, they didn’t just switch database providers – they entered a partnership built on a shared belief: that developers deserve Postgres infrastructure that’s efficient, modern, and built for how software gets made today.
 
-Whether you’re scaling a production app or hacking on a side project, Neon makes it easy to get started with Postgres. [Sign up to Free plan](https://console.neon.tech/signup) and start building right away, or [reach out to our team](https://neon.tech/contact-sales) if you (like DEV) are exploring leaner Postgres solutions for your business.
+Whether you’re scaling a production app or hacking on a side project, Neon makes it easy to get started with Postgres. [Sign up to Free plan](https://console.neon.tech/signup) and start building right away, or [reach out to our team](https://neon.com/contact-sales) if you (like DEV) are exploring leaner Postgres solutions for your business.

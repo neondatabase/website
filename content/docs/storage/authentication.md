@@ -6,7 +6,7 @@ summary: >-
   Each credential maps to an S3 Access Key ID and Secret Access Key. Credentials
   are scoped to a branch and valid for that branch and all its descendants.
 enableTableOfContents: true
-updatedOn: '2026-10-21T12:36:11.000Z'
+updatedOn: '2026-12-16T10:42:07.099Z'
 ---
 
 Neon Object Storage uses the same scoped-credential system as [AI Gateway](/docs/ai-gateway/authentication): one credential API mints branch-scoped tokens that differ by scope (Object Storage uses `storage:read` and `storage:write`). You create a scoped credential via the Neon API, and it maps directly to the S3 Access Key ID and Secret Access Key your SDK expects. No AWS account or IAM configuration required.
@@ -15,8 +15,8 @@ Neon Object Storage uses the same scoped-credential system as [AI Gateway](/docs
 
 An object storage credential requires at minimum one of:
 
-- [`storage:read`](#read-vs-write-scopes): allows GetObject, HeadObject, ListObjects, and ListBuckets
-- [`storage:write`](#read-vs-write-scopes): allows all read operations plus PutObject and DeleteObject
+- [`storage:read`](#read-vs-write-scopes): allows GetObject, HeadObject, ListObjects, ListBuckets, ListParts, and ListMultipartUploads
+- [`storage:write`](#read-vs-write-scopes): allows PutObject, DeleteObject, and other writes, but no reads. Add `storage:read` when the same credential also downloads or lists objects.
 
 <Tabs labels={["CLI", "Console", "API"]}>
 <TabItem>
@@ -33,6 +33,8 @@ The `api_token` and `s3_secret_access_key` are printed once, so store them right
 <TabItem>
 
 In the Neon Console, click **Connect** at the top of the sidebar and open the **Storage** tab. Use the client selector to pick **S3 client**, **Files SDK**, or **Python** for a ready-to-run snippet, or **Parameters only** for the raw `.env`. Click **Reveal credential** to show `AWS_SECRET_ACCESS_KEY`, **Copy credentials** to copy it, or **Rotate credentials** to issue new keys.
+
+![Connect to your branch modal with the Storage tab open](/docs/connect/connect_to_branch_storage_tab.png)
 
 To create a separate credential with only the scopes you need, open your project's **Settings** > **Credentials**, select **Create credential**, enter a name, and choose `storage:read`, `storage:write`, or both. Copy the secret right away.
 
@@ -55,11 +57,7 @@ curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{b
   -d '{"scopes": ["storage:read", "storage:write"], "principal_type": "user", "name": "my-app-credential"}'
 ```
 
-The `name` and `expires_at` fields are optional.
-
-<Admonition type="warning">
-`expires_at` is not currently enforced. A credential created with an `expires_at` value in the past still authenticates successfully. Don't rely on it for access control; revoke credentials explicitly instead. See [Revoking credentials](#revoking-credentials).
-</Admonition>
+The `name` and `expires_at` fields are optional. Set `expires_at` to an RFC 3339 timestamp between 1 minute and 365 days from now. Values outside that range return `400`. If you leave it out, the credential never expires. After it expires, S3 requests with the credential return `403 InvalidAccessKeyId`. Rotating a credential keeps its expiry. An expired credential can't be shown again or rotated (both return `404`), but you can still revoke it.
 
 The response includes these fields:
 
@@ -155,9 +153,10 @@ For production deployments, use the [API-based workflow](#creating-a-credential)
 
 Issue separate credentials for read and write access when you want to limit exposure:
 
-- **Server-side code** that uploads files: `storage:write` (includes read)
+- **Server-side code** that uploads files: `storage:write`, plus `storage:read` if it also lists objects or resumes multipart uploads
+- **Server-side code** that uploads files and serves them back, including presigned GET URLs: `storage:read` and `storage:write`. `storage:write` alone doesn't include reads.
 - **Client-side or CDN code** that only fetches: `storage:read`
-- **Presigned URLs**: generate these server-side from a `storage:write` credential. The URL itself requires no credential in the browser.
+- **Presigned URLs**: generate these server-side from a credential with the scope the request needs: `storage:read` for downloads, `storage:write` for uploads. Neon checks the signing credential's scopes when the URL is used, and the URL itself requires no credential in the browser.
 
 The S3 data plane enforces scope on every request. A credential without a storage scope returns `403 AccessDenied` on all S3 operations. Server-side COPY requires both `storage:read` and `storage:write`.
 
@@ -208,7 +207,7 @@ staging  ──── credential NOT valid here (different lineage)
 
 ## Listing credentials
 
-To list all credentials for the current branch (name, key ID, creation date, and last used time), use the [Neon CLI](/docs/cli/credentials) (`neon credentials list`) or the API:
+To list the credentials on the current branch, use the [Neon CLI](/docs/cli/credentials) (`neon credentials list`) or the API. Both list each credential's token ID, name, principal type, scopes, and creation date:
 
 ```bash shouldWrap
 curl "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/credentials" \
@@ -236,11 +235,11 @@ To rotate a credential in place, run `neon credentials rotate <token_id>` or use
 
 ## Common errors
 
-| Error                       | Cause                               | Fix                                                                                                                  |
-| --------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `403 InvalidAccessKeyId`    | `token_id` is wrong or revoked      | Check `AWS_ACCESS_KEY_ID` is set correctly. If you rotated the credential, update the value.                         |
-| `403 SignatureDoesNotMatch` | Wrong secret access key             | Check `AWS_SECRET_ACCESS_KEY` is the value from credential creation. If lost, [show it again](#listing-credentials). |
-| `403 AccessDenied`          | Credential lacks the required scope | Recreate with `storage:write` for uploads/deletes                                                                    |
-| `403 AccessDenied`          | Branch not in credential lineage    | Use a credential created on this branch or an ancestor                                                               |
+| Error                       | Cause                                    | Fix                                                                                                                                                                           |
+| --------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `403 InvalidAccessKeyId`    | `token_id` is wrong, revoked, or expired | Check `AWS_ACCESS_KEY_ID` is set correctly. Rotating keeps the same ID, but if you replaced the credential with a new one, update the value. If it expired, create a new one. |
+| `403 SignatureDoesNotMatch` | Wrong secret access key                  | Check `AWS_SECRET_ACCESS_KEY` is the value from credential creation. If lost, [show it again](#listing-credentials).                                                          |
+| `403 AccessDenied`          | Credential lacks the required scope      | Recreate with `storage:read` for downloads and listing, `storage:write` for uploads and deletes, or both                                                                      |
+| `403 AccessDenied`          | Branch not in credential lineage         | Use a credential created on this branch or an ancestor                                                                                                                        |
 
 <NeedHelp/>

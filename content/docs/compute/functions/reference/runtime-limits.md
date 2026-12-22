@@ -3,19 +3,24 @@ title: Neon Functions runtime limits
 subtitle: Hard constraints for Neon Functions.
 summary: >-
   Hard limits for Neon Functions: lifecycle and eviction behavior, 15-minute
-  timeouts, slug constraints, and the Node.js 24 runtime. Functions are
+  timeouts, slug constraints, and the Node.js 24 and Python 3.14 runtimes. Functions are
   long-running but still serverless.
 enableTableOfContents: true
-updatedOn: '2026-09-16T15:38:57.808Z'
+redirectFrom:
+  - /docs/compute/functions/runtime-limits
+  - /docs/compute/functions/limits
+  - /docs/functions/runtime-limits
+  - /docs/functions/limits
+updatedOn: '2026-12-21T23:50:00.708Z'
 ---
 
-Neon Functions run on Node.js 24.
+Neon Functions run on Node.js 24 (`nodejs24`) or Python 3.14 (`python314`). Python functions run an ASGI app; see [Python functions](/docs/compute/functions/python).
 
 ## Lifecycle
 
 Neon Functions are long-running: you can host WebSocket servers, SSE endpoints, and agents that stream over HTTP without hitting a short execution timeout. They're still serverless. The platform shuts a function down when it's idle, with no open connections or pending `waitUntil` work, and can also evict and restart it for operational reasons. Treat eviction like a process restart: clients should reconnect when a connection drops.
 
-When the platform stops a function, it sends `SIGINT`. If the process is still running 5 seconds later, the platform forcibly stops the function. Handle `SIGINT` with `process.on('SIGINT', ...)` to flush in-flight work within that window. You don't need to drain a `pg` pool: when the process exits, the OS closes its sockets and Neon's pooler reclaims those connections, so dropped connections are detected without extra handling.
+When the platform stops a function, it sends `SIGINT`. If the process is still running 5 seconds later, the platform forcibly stops the function. Handle `SIGINT` with `process.on('SIGINT', ...)` to flush in-flight work within that window. A Python function doesn't see `SIGINT`: put cleanup in the app's [lifespan shutdown](/docs/compute/functions/python#startup-and-shutdown) instead. You don't need to drain a `pg` pool: when the process exits, the OS closes its sockets and Neon's pooler reclaims those connections, so dropped connections are detected without extra handling.
 
 ## Timeouts
 
@@ -39,11 +44,11 @@ app.post('/event', async (c) => {
 export default app;
 ```
 
-Pass `waitUntil` a promise and the invocation stays alive until the promise settles, up to the 15-minute cap. The API follows the same shape as `waitUntil` on [Vercel](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package#waituntil) and other serverless platforms. Off the Neon runtime (local dev, tests) it's a no-op: the promise still runs but isn't tracked, so the same code is safe to call in `neon dev`.
+Pass `waitUntil` a promise and the invocation stays alive until the promise settles, up to the 15-minute cap. The API follows the same shape as `waitUntil` on [Vercel](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package#waituntil) and other serverless platforms. In a Python function, use [`BackgroundTasks` or `wait_until`](/docs/compute/functions/python#work-after-the-response), which have the same 15-minute budget. Off the Neon runtime (local dev, tests) `waitUntil` is a no-op: the promise still runs but isn't tracked, so the same code is safe to call in `neon dev`.
 
 ## Concurrency
 
-Each isolate is a Node.js process. Because work runs on the event loop, a single isolate can handle several requests at once, interleaving them. Under load the platform starts more isolates on demand: a request that doesn't fit on an existing isolate goes to a freshly booted one or waits briefly in a queue.
+In a Node.js function, each isolate is a Node.js process. Because work runs on the event loop, a single isolate can handle several requests at once, interleaving them. Under load the platform starts more isolates on demand: a request that doesn't fit on an existing isolate goes to a freshly booted one or waits briefly in a queue.
 
 Because each isolate is its own process and handles concurrent requests, module-scope state behaves as follows:
 
@@ -59,13 +64,24 @@ Slugs must match `^[a-z0-9]{1,20}$` and are immutable after the first deployment
 
 ## Runtime
 
-| Property          | Value                                                                                                                                           |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Runtime           | Node.js 24                                                                                                                                      |
-| Isolation         | microVM per isolate                                                                                                                             |
-| Concurrency       | Multiple requests in flight per isolate (interleaved on the event loop), scaling out with additional isolates. See [Concurrency](#concurrency). |
-| Concurrency limit | 100 concurrent invocations per account (default). See [Concurrency](#concurrency).                                                              |
-| Memory            | 2048 MiB (fixed, not configurable)                                                                                                              |
+| Property                | Value                                                                                                                                                                               |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime                 | Node.js 24 or Python 3.14                                                                                                                                                           |
+| Isolation               | microVM per isolate                                                                                                                                                                 |
+| Concurrency             | Multiple requests in flight per isolate (interleaved on the event loop), scaling out with additional isolates. See [Concurrency](#concurrency).                                     |
+| Concurrency limit       | 100 concurrent invocations per account (default). See [Concurrency](#concurrency).                                                                                                  |
+| Memory                  | 2048 MiB (fixed, not configurable)                                                                                                                                                  |
+| Bundle size (ZIP)       | 256 MiB compressed                                                                                                                                                                  |
+| Bundle size (extracted) | 1 GiB total. A single file can use all of it.                                                                                                                                       |
+| Bundle entries          | 262,144 ZIP entries and 262,144 directories, counting those implied by file paths. Archives with more than 65,535 entries need ZIP64, which standard zip tools write automatically. |
+
+Neon rejects a ZIP over 256 MiB with HTTP 413 and the message `compressed ZIP exceeds the 256 MiB limit`, before it creates a deployment. With Neon CLI 9.20.0 or later, `neon functions deploy` checks the size before it uploads, so you see a CLI error such as `Function "my-function" archive is 260.1 MiB compressed; the limit is 256.0 MiB` instead of the HTTP 413. An archive that passes that check but breaks the extracted-size, entry, or directory limits fails the build with an error code such as `too_many_entries` or `zip_bomb`. A build also fails with `image_too_large` when the compressed image doesn't fit the build's 256 MiB of scratch space. That's most likely for an archive near 256 MiB made mostly of large, highly compressible files. Remove files the function doesn't need, or split the code across functions.
+
+An archive close to the entry limit can also make the build time out before it finishes. Neon CLI 9.19.3 and earlier stop a `--no-bundle` deploy before upload at 10 MiB compressed, 64 MiB extracted, or 4,096 files. Use Neon CLI 9.20.0 or later to deploy up to the limits above.
+
+## Network controls
+
+On a project with [IP Allow](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) or [Private Networking](/docs/guides/neon-private-networking#private-networking-and-other-neon-services) enabled, a function can't connect to Postgres through `DATABASE_URL`. Functions don't have a fixed outbound IP range to add to an allowlist. These controls don't protect function URLs.
 
 ## Environment variables
 

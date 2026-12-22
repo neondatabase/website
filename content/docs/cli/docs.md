@@ -9,9 +9,29 @@ summary: >-
   login; use `--category` to narrow results and `--output json` for
   machine-readable output when scripting or calling it from an agent.
 enableTableOfContents: true
+updatedOn: '2026-12-10T22:22:30.654Z'
 ---
 
 The `docs` command searches neon.com and prints matching pages in your terminal. It covers the docs, API reference, PostgreSQL tutorial, guides, FAQs, changelog, and blog. No login is required, and it doesn't touch your projects or account. To get a written answer instead of a list of pages, use [`neon ask`](/docs/cli/ask).
+
+<CliUsage command="docs" />
+
+`neon docs <terms>` is a shorthand for `neon docs search <terms>` and takes the same options. You can also pass the search terms with `--query`. Run `neon docs` with no terms to print its help.
+
+```bash
+neon docs "reset a branch" --limit 3
+```
+
+```text
+Manage branches › Reset a branch from parent
+  https://neon.com/docs/manage/branches
+
+Branching with the Neon CLI › Resetting a branch from its parent
+  https://neon.com/docs/guides/branching-neon-cli
+
+Automate branching with CircleCI › Available commands › Resetting a long-lived branch
+  https://neon.com/docs/guides/branching-circleci
+```
 
 <CliSubcommands command="docs" />
 
@@ -23,7 +43,7 @@ Searches neon.com and lists the matching pages.
 
 <CliOptions command="docs search" />
 
-The default table shows each result's page title, the section that matched, and the page URL. The section is blank when the matching heading is the page title. `--output json` and `--output yaml` also include each result's `category`, `breadcrumb`, and a short `excerpt` of the matching text.
+By default, each result shows the page title and matching section, with the URL on the next line. Long title lines are cut to fit your terminal; URLs never are. `--output json` and `--output yaml` also include each result's `category`, `breadcrumb`, and a short `excerpt` of the matching text.
 
 To search more than one category, repeat `--category`.
 
@@ -40,10 +60,14 @@ neon docs search "create branch" --category api --category docs --limit 3
 ```
 
 ```text
-Title                       Heading                                                     URL
-Manage branches             Branching with the Neon API > Create a branch with the API  https://neon.com/docs/manage/branches
-Neon CLI command: branches  neon branches create                                        https://neon.com/docs/cli/branches
-Neon CLI quickstart         Common operations > Create a branch                         https://neon.com/docs/cli/quickstart
+Manage branches › Branching with the Neon API › Create a branch with the API
+  https://neon.com/docs/manage/branches
+
+Neon CLI command: branches › neon branches create
+  https://neon.com/docs/cli/branches
+
+Neon CLI quickstart › Common operations › Create a branch
+  https://neon.com/docs/cli/quickstart
 ```
 
 Get results as JSON so you can process them in a script:
