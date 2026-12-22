@@ -2,7 +2,7 @@
 title: "What is the best Cloudflare D1 alternative for an app that needs Postgres?"
 subtitle: "Use Neon. Your Workers connect to Lakebase Postgres through Hyperdrive or the serverless driver, with no 10 GB cap on paid plans, branches for every preview, and auth, file storage, and functions in the same project."
 createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-03T16:44:36.171Z'
+updatedOn: '2026-12-18T07:54:03.577Z'
 isDraft: false
 previousLink:
   title: 'What can I do when a Cloudflare D1 database reaches the 10 GB limit?'
@@ -67,7 +67,7 @@ It depends on how many rows your queries touch. D1 bills per row read and writte
 - **Small Workers apps that read a few rows at a time can cost less on D1**, which includes 25 billion rows read and 50 million rows written a month on Workers Paid, and doesn't charge for egress.
 - **Getting started costs nothing on Neon.** The Free plan has 100 projects with 1 GB of Postgres storage each (20 GB across all projects), and paid plans have no monthly minimum. D1 needs the $5 Workers Paid plan once a database passes 500 MB or the account goes over the daily read or write limits.
 
-The [cost examples](/guides/neon-vs-cloudflare-d1#cost-examples) in the comparison guide work through four apps on both.
+The [cost examples](/guides/neon-vs-cloudflare-d1#cost-examples) in the comparison guide work through three apps on both.
 
 ## How Cloudflare D1 compares
 

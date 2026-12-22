@@ -11,7 +11,7 @@ summary: >-
   require manual intervention on the subscriber.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-12-05T08:23:04.819Z'
+updatedOn: '2026-12-10T00:38:05.281Z'
 ---
 
 This topic provides commands for managing publications, subscriptions, and replication slots.
@@ -169,6 +169,12 @@ WARNING:  out of logical replication worker slots
 ```
 
 You can't change `max_logical_replication_workers` yourself. `ALTER SYSTEM` is denied, `SET` fails because the setting only changes on restart, and the endpoint `pg_settings` in the Neon API rejects it. To run more subscriptions on one compute, ask [Neon Support](/docs/introduction/support) to raise the limit, and include the project IDs and the number of workers you need.
+
+Support raises the limit for each compute, and a compute only picks up the new value when Postgres restarts, because `max_logical_replication_workers` is a `postmaster` setting. After Support confirms the change, [restart each compute](/docs/manage/computes#restart-a-compute) that runs subscriptions. To check that a compute has the new limit, run:
+
+```sql
+SHOW max_logical_replication_workers;
+```
 
 ## Replication slots
 
