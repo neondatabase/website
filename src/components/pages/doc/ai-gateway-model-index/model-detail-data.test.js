@@ -52,7 +52,7 @@ describe('getModelDetailPageData', () => {
     });
 
     expect(content).toContain(
-      '## Output /M\n\n$12\n\n## Image output /M\n\n$120. The cost per image depends on the image size; see [Image output pricing](/docs/ai-gateway/models#image-output-pricing).'
+      '## Output /M\n\n$12\n\n## Image output /M\n\n$120. The number of image tokens depends on the image size; see [Image output pricing](/docs/ai-gateway/models#image-output-pricing).'
     );
     expect(tableOfContents.slice(-2).map(({ title, id }) => ({ title, id }))).toEqual([
       { title: 'Output /M', id: 'output-m' },

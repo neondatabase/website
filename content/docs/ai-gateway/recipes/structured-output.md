@@ -6,7 +6,7 @@ summary: >-
   Responses API, the Anthropic Messages API, or the Gemini API, and get a typed
   object back from the official SDK helpers.
 enableTableOfContents: true
-updatedOn: '2026-12-06T06:04:24.839Z'
+updatedOn: '2026-12-22T16:58:35.768Z'
 ---
 
 Structured output makes a model return JSON that matches a schema you provide.
@@ -600,7 +600,7 @@ print(json.loads(response.text))
 
 </CodeTabs>
 
-Each native endpoint serves only its own provider's models. Sending a model from another provider returns `400`.
+Check the endpoint's supported model list before you choose a model. Sending a model that the endpoint doesn't serve returns `400`.
 
 ## Model support
 

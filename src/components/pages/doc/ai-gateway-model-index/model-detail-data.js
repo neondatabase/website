@@ -49,7 +49,7 @@ const getSections = (row) =>
                 {
                   title: 'Image output /M',
                   id: 'image-output-m',
-                  value: `${row.costOutputImageLabel}. The cost per image depends on the image size; see [Image output pricing](/docs/ai-gateway/models#image-output-pricing).`,
+                  value: `${row.costOutputImageLabel}. The number of image tokens depends on the image size; see [Image output pricing](/docs/ai-gateway/models#image-output-pricing).`,
                 },
               ]
             : []),

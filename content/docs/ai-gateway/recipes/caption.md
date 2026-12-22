@@ -6,7 +6,7 @@ summary: >-
   text, searchable tags, and a scene description as structured JSON. Covers
   local files, remote HTTPS URLs, and provider-native Anthropic and Gemini SDKs.
 enableTableOfContents: true
-updatedOn: '2026-12-08T19:58:56.381Z'
+updatedOn: '2026-12-22T16:58:35.768Z'
 ---
 
 Send an image to a vision model on Neon AI Gateway and return accessible alt text, searchable tags, and a scene description.
@@ -271,7 +271,7 @@ The OpenAI SDK and cURL examples accept a public HTTPS URL directly in `image_ur
 
 ## Provider-native SDKs
 
-If your application already uses the Anthropic or Google GenAI SDK, you can send images and request the same structured caption directly on the native endpoints. Each native endpoint serves only its own provider's models.
+If your application already uses the Anthropic or Google GenAI SDK, you can send images and request the same structured caption directly on the native endpoints. Check the endpoint's supported model list before you choose a model.
 
 <CodeTabs labels={["TypeScript (Anthropic SDK)", "Python (Anthropic SDK)", "TypeScript (google-genai)", "Python (google-genai)"]}>
 
