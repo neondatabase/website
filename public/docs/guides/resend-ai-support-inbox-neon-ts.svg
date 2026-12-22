@@ -1,0 +1,87 @@
+<svg viewBox="0 37 880 317" width="880" height="317" xmlns="http://www.w3.org/2000/svg" data-name="resend-ai-support-inbox-neon-ts" role="img" aria-label="neon.ts declares the supportinbox function, the support-attachments bucket, and Neon AI Gateway. On deploy, Neon creates them and injects DATABASE_URL, the bucket credentials, and the AI Gateway token into the function.">
+<defs><marker id="resend-ai-support-inbox-neon-ts-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-ai-support-inbox-neon-ts-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="resend-ai-support-inbox-neon-ts"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="resend-ai-support-inbox-neon-ts"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="resend-ai-support-inbox-neon-ts"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .code, svg[data-name="resend-ai-support-inbox-neon-ts"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .green { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .code.ok { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .pill.ok { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .mark.ok { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .mark.no { stroke: var(--no); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .ln.green { stroke: var(--green); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .tick { fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="resend-ai-support-inbox-neon-ts"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="167.0" width="180" height="74" rx="10" class="box"/>
+  <g transform="translate(40,181.5) scale(0.34375) translate(0,0)"><path d="M63 0.0177909V63.5526L38.4178 42.2501V63.5526H0V0L63 0.0177909ZM7.72251 55.8389H30.6953V25.3238L55.2779 47.0476V7.72922L7.72251 7.71559V55.8389Z" fill="var(--brand)"/></g>
+  <text x="74" y="197.5" class="label" text-anchor="start">neon.ts</text>
+  <text x="74" y="217.5" class="code" text-anchor="start">one config file</text>
+  <text x="584" y="70" class="label" text-anchor="start">Neon injects</text>
+  <path d="M204,204.0 L252,204.0 L252,116 L296,116" class="ln green" marker-end="url(#resend-ai-support-inbox-neon-ts-g)"/>
+  <rect x="300" y="80" width="230" height="72" rx="10" class="box"/>
+  <g transform="translate(316,93.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="350" y="109.5" class="label" text-anchor="start">Function</text>
+  <text x="350" y="129.5" class="code" text-anchor="start">supportinbox</text>
+  <path d="M530 116 H580" class="rule"/>
+  <rect x="584" y="102" width="272" height="28" rx="6" class="chip ok"/>
+  <text x="595" y="120.5" class="code ok" text-anchor="start">DATABASE_URL</text>
+  <path d="M204,204.0 L252,204.0 L252,204 L296,204" class="ln green" marker-end="url(#resend-ai-support-inbox-neon-ts-g)"/>
+  <rect x="300" y="168" width="230" height="72" rx="10" class="box"/>
+  <g transform="translate(316,181.5) scale(1.3750)" fill="none"><path d="M0.5 4.5V2.5H2.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0.5 9.5V6.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.5 13.5H0.5V11.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 4.5V2.5H4.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 9.5V6.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 13.5H6.5V11.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5 0.5H9.5V15.5H15.5V0.5Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="350" y="197.5" class="label" text-anchor="start">Bucket</text>
+  <text x="350" y="217.5" class="code" text-anchor="start">support-attachments</text>
+  <path d="M530 204 H580" class="rule"/>
+  <rect x="584" y="190" width="272" height="28" rx="6" class="chip ok"/>
+  <text x="595" y="208.5" class="code ok" text-anchor="start">AWS_* bucket keys</text>
+  <path d="M204,204.0 L252,204.0 L252,292 L296,292" class="ln green" marker-end="url(#resend-ai-support-inbox-neon-ts-g)"/>
+  <rect x="300" y="256" width="230" height="72" rx="10" class="box"/>
+  <g transform="translate(316,269.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/>
+<path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="350" y="285.5" class="label" text-anchor="start">AI Gateway</text>
+  <text x="350" y="305.5" class="code" text-anchor="start">aiGateway: true</text>
+  <path d="M530 292 H580" class="rule"/>
+  <rect x="584" y="278" width="272" height="28" rx="6" class="chip ok"/>
+  <text x="595" y="296.5" class="code ok" text-anchor="start">NEON_AI_GATEWAY_*</text>
+  <text x="584" y="330" class="small" text-anchor="start">from .env.local: RESEND_*, SUPPORT_*</text>
+</svg>

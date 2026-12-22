@@ -1,4 +1,4 @@
-text: 'Build an MCP server for your app with a few prompts to your agent'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/every-app-needs-an-mcp-server'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

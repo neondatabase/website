@@ -13,9 +13,9 @@ summary: >-
   trimming the PITR history window. Instant restore storage is billed at
   $0.20/GB-month on paid plans for root branches only. Extra branches cost
   $1.50/branch-month over the plan allowance. Paid plans include 500 GB of
-  public data transfer per project per month, then $0.10/GB.
+  public data transfer per project per month, then $0.09/GB.
 enableTableOfContents: true
-updatedOn: '2026-09-29T17:10:40.931Z'
+updatedOn: '2026-12-01T16:33:55.002Z'
 ---
 
 Managing your Neon costs effectively requires understanding how each billing factor works and implementing strategies to control usage. This guide provides actionable recommendations for optimizing costs across all billing metrics.
@@ -43,6 +43,8 @@ Compute is typically the largest component of your Neon bill. You're charged bas
 ## Storage (root and child branches)
 
 Storage costs are based on actual data size for root branches and the minimum of accumulated changes or logical data size for child branches, billed in GB-months.
+
+For a step-by-step guide to freeing space, including what to do when a Free plan branch is at its limit, see [Reduce your storage](/docs/introduction/reduce-storage).
 
 **Optimization strategies:**
 
@@ -78,7 +80,7 @@ Yes. Any data-modifying operation, including deletes, generates [WAL records](/d
 
 Storage limits depend on your Neon plan:
 
-- **Free plan**: The Free plan includes 1 GB of storage per project. If you reach this limit, database operations that would increase storage (inserts, updates, and deletes) will fail until you reduce your storage or [upgrade to a paid plan](/docs/introduction/manage-billing#change-your-plan).
+- **Free plan**: The Free plan includes 1 GB of storage per project, enforced on each branch. If a branch reaches this limit, operations that need more space, such as inserts, updates, and index builds, fail with a `could not extend file because project size limit (1024 MB) has been exceeded` error until you reduce your storage or [upgrade to a paid plan](/docs/introduction/manage-billing#change-your-plan). `DELETE`, `TRUNCATE`, `DROP`, and `VACUUM` still work, so you can free space. See [Reduce your storage](/docs/introduction/reduce-storage).
 - **Paid plans**: Storage is unlimited on Launch and Scale: there's no hard per-branch size limit, your storage grows with your usage, and you pay only for what you use.
 
 </details>
@@ -122,7 +124,7 @@ VACUUM FULL your_table_name;
 However, there are some trade-offs:
 
 - **Table locking.** `VACUUM FULL` locks your table during the operation. If this is your production database, this may not be an option.
-- **Temporary storage spike.** The process creates a new copy of the table, temporarily increasing your storage usage. On the Free plan, this could cause the operation to fail if you hit the 1 GB storage limit.
+- **Temporary storage spike.** The process creates a new copy of the table, temporarily increasing your storage usage. `VACUUM FULL` still runs on a Free plan branch that's at the 1 GB limit.
 
 In short, `VACUUM FULL` can help reduce your data size and future storage costs, but be aware of the temporary storage spike and table locking during the operation.
 
@@ -154,7 +156,7 @@ Instant restore storage (PITR storage) is the change history retained for point-
 
 **Optimization strategies:**
 
-- **Adjust your history window.** By default, Neon retains instant restore history for 6 hours on Free plan projects and 1 day on paid plan projects. You can increase this up to the maximum for your plan (6 hours for Free, 7 days for Launch, 30 days for Scale). If you don't need much recovery capability, reduce your history window to lower costs. See [History window](/docs/introduction/history-window).
+- **Adjust your history window.** By default, Neon retains instant restore history for 6 hours on Free plan projects and 1 day on paid plan projects. You can increase this up to the maximum for your plan (6 hours for Free, 7 days for Launch, 30 days for Scale). If you don't need much recovery capability, reduce your history window to lower costs. See [History window](/docs/postgres/backup-restore/history-window).
 
 - **Understand the trade-offs.** A longer history window means more recovery options for **instant restore** but higher instant restore storage costs. A shorter window reduces costs but limits how far back **instant restore** can go. Consider your actual recovery requirements when setting the window.
 
@@ -174,7 +176,7 @@ Extra branches beyond your plan's allowance are billed at $1.50/branch-month, pr
 
 ## Public data transfer
 
-Public network transfer (egress) is the data sent over the public internet from your databases, Object Storage, and Neon Functions. Free plans include 5 GB per project per month. On paid plans, the first 500 GB per project per month is included, then $0.10/GB. You see no data transfer cost until a project exceeds that allowance, so the charge might show up unexpectedly if you're not monitoring data transfer. For a deeper look at what causes high network transfer and how to monitor it, see [Network transfer](/docs/introduction/network-transfer).
+Public network transfer (egress) is the data sent over the public internet from your databases, Object Storage, and Neon Functions. Free plans include 5 GB per project per month. On paid plans, the first 500 GB per project per month is included, then $0.09/GB. You see no data transfer cost until a project exceeds that allowance, so the charge might show up unexpectedly if you're not monitoring data transfer. For a deeper look at what causes high network transfer and how to monitor it, see [Network transfer](/docs/introduction/network-transfer).
 
 **Optimization strategies:**
 

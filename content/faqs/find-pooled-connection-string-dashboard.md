@@ -3,15 +3,15 @@ title: 'Where can I find the pooled connection string in my Neon dashboard?'
 subtitle: 'Open the Connect modal in the Neon Console and turn Connection pooling on.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-10-29T21:25:47.650Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 isDraft: false
 redirectFrom: []
 previousLink:
   title: 'Where can I find or generate API keys for Neon?'
   slug: find-or-generate-neon-api-keys
 nextLink:
-  title: 'Which auth service is free for up to 60,000 monthly active users?'
-  slug: free-auth-service-60000-monthly-active-users
+  title: 'How do I automatically fix Sentry errors with AI coding agents?'
+  slug: fix-sentry-errors-automatically-ai-coding-agents
 ---
 
 Open your project in the [Neon Console](https://console.neon.tech), click **Connect** in the Console nav, and make sure the **Connection pooling** toggle is on (it's on by default for new projects). The hostname in the pooled string has a `-pooler` suffix, which routes traffic through Neon's PgBouncer pooler. The pooler is always available, and the toggle only changes which string the modal shows.

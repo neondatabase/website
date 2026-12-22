@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to integrating feature flags in SvelteKit apps wi
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-05-24T13:24:36.612Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 This guide walks through adding feature flags to a SvelteKit app, with the flags stored in a Postgres database on Neon. Feature flags let you change your application's behavior without deploying new code, so you can test and roll out new features gradually.
@@ -32,7 +32,7 @@ To get started, go to the [Neon console](https://console.neon.tech/app/projects)
 
 You'll then see a dialog with your database connection string. Enable the **Connection pooling** toggle for a pooled connection string.
 
-![](/guides/images/feature-flags-sveltekit/index.png)
+![](https://cdn.neonapi.io/public/guides/images/feature-flags-sveltekit/index.png)
 
 All Neon connection strings have the following format:
 

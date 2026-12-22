@@ -6,20 +6,20 @@ summary: >-
   against a branch in your Neon project, including pooled connections and
   time-travel support.
 enableTableOfContents: true
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-12-03T23:32:11.857Z'
 redirectFrom:
   - /docs/reference/cli-psql
 ---
 
 The `psql` command connects to a database in your Neon project using the `psql` client. It builds a connection string for the specified branch (or the default branch from your [context file](/docs/cli/link)) and launches `psql`, equivalent to running [`neon connection-string --psql`](/docs/cli/connection-string) as a dedicated top-level command. It's also available as [`neon postgres psql`](/docs/cli/postgres#psql).
 
-If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`. `--role-name` and `--database-name` are needed only when the branch has more than one role or database.
+If `--project-id` is omitted, the CLI resolves it from your [context file](/docs/cli/link), then the `NEON_PROJECT_ID` environment variable, auto-selects when your account has only one project, and otherwise asks you to pass `--project-id`. `--role-name` and `--database-name` are needed only when the branch has more than one role or database.
 
 ## Usage
 
 <CliUsage command="psql" />
 
-The `[branch]` is the branch name or ID. If omitted, the default branch from your context (or the project's default branch) is used. You can also use the point-in-time format `branch@timestamp` or `branch@lsn` for [time travel](/docs/guides/time-travel-assist) connections. Arguments after `--` are forwarded to `psql`.
+The `[branch]` is the branch name or ID. If omitted, the default branch from your context (or the project's default branch) is used. You can also use the point-in-time format `branch@timestamp` or `branch@lsn` for [time travel](/docs/postgres/backup-restore/time-travel-assist) connections. Arguments after `--` are forwarded to `psql`.
 
 ## Options
 

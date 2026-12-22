@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/top-3-features-in-postgres-17/cover.jpg
-  alt: null
+  alt: 'Large number 17 lit by a teal spotlight on a dark background, for Postgres 17'
 isFeatured: false
 seo:
   title: Top 3 features in Postgres 17 - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/top-3-features-in-postgres-17/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/top-3-features-in-postgres-17/neon-postgres-17-1024x576-43ef1e97.jpg)
+![Large number 17 lit by a teal spotlight on a dark background, for Postgres 17](https://cdn.neonapi.io/public/images/pages/blog/top-3-features-in-postgres-17/neon-postgres-17-1024x576-43ef1e97.jpg)
 
 One more year, Postgres is the most loved and trusted database in the world—and it’s about to get better with [Postgres 17](https://www.postgresql.org/about/news/postgresql-17-beta-1-released-2865/). This upcoming release comes with improvements both in developer experience and performance.
 

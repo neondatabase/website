@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Logical Replication Improvements'
 page_title: 'PostgreSQL 19 Logical Replication - Sequence Sync, EXCEPT TABLE, and More'
 page_description: 'Learn about PostgreSQL 19 logical replication improvements including sequence synchronization, EXCEPT TABLE for publications, and dynamic WAL level configuration.'
 ogImage: ''
-updatedOn: '2026-06-04T14:03:00.799Z'
+updatedOn: '2026-12-22T09:42:05.015Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 REPACK Command'
@@ -12,10 +12,6 @@ nextLink:
   title: 'PostgreSQL 19 JSON COPY TO'
   slug: 'postgresql-19/json-copy-to'
 ---
-
-<Admonition type="note" title="PostgreSQL 19 Beta 1 is here">
-[PostgreSQL 19 Beta 1 was released on June 4, 2026](https://www.postgresql.org/about/news/postgresql-19-beta-1-released-3313/), so you can try the logical replication improvements for yourself ahead of the final release expected later in 2026. Beta 1 adds sequence value synchronization, an `EXCEPT` clause to exclude tables from publications, and automatic enablement of logical replication when `wal_level` is `replica`.
-</Admonition>
 
 **Summary**: PostgreSQL 19 brings several improvements to logical replication, including sequence synchronization between publisher and subscriber, the ability to exclude specific tables from `FOR ALL TABLES` publications, and dynamic WAL level adjustment.
 
@@ -159,6 +155,12 @@ SELECT slot_name,
 FROM pg_replication_slots
 WHERE slot_type = 'logical';
 ```
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={193} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 3:13, the video covers turning on logical replication without a server restart, synchronizing sequences before a cutover, and WAIT FOR LSN for read-your-writes on standbys.
 
 ## Summary
 
