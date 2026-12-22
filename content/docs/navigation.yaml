@@ -932,6 +932,8 @@
           items:
             - title: 'API'
               slug: realtime/reference/api
+            - title: 'Extensions'
+              slug: realtime/reference/extensions
     - title: Functions
       icon: features
       slug: compute/functions/overview
@@ -1169,6 +1171,10 @@
                   slug: ai-gateway/recipes/evals
         - section: Reference
           items:
+            - title: Prompt caching
+              slug: ai-gateway/prompt-caching
+              tag: new
+              tagTheme: green
             - title: Authentication
               slug: ai-gateway/authentication
             - title: Data retention
