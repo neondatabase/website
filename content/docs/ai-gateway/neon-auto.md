@@ -190,7 +190,7 @@ const client = new Anthropic({
 const { data, response } = await client.messages
   .create({
     model: 'neon-auto',
-    max_tokens: 256,
+    max_tokens: 1024,
     messages: [{ role: 'user', content: 'Explain optimistic and pessimistic locking, briefly.' }],
   })
   .withResponse();
@@ -210,7 +210,7 @@ client = anthropic.Anthropic(
 
 raw = client.messages.with_raw_response.create(
     model="neon-auto",
-    max_tokens=256,
+    max_tokens=1024,
     messages=[{"role": "user", "content": "Explain optimistic and pessimistic locking, briefly."}],
 )
 
@@ -225,7 +225,7 @@ curl -i -X POST "$NEON_AI_GATEWAY_BASE_URL/anthropic/v1/messages" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "neon-auto",
-    "max_tokens": 256,
+    "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Explain optimistic and pessimistic locking, briefly."}]
   }'
 ```
@@ -236,15 +236,15 @@ On Anthropic Messages, the picked model is always a Claude model. On OpenAI Resp
 
 ## Response headers
 
-Every response from a `neon-auto` request carries these headers. They're set before the body, so they're present on streamed responses too, and on errors the gateway returns after the pick.
+These headers are on every response where the gateway picked a model. They're set before the body, so they're present on streamed responses too, and on errors returned after the pick, such as `429`. Errors returned before a pick, the `400` and `403` errors in [Errors](#errors), don't carry them.
 
-| Header                         | Value                                                               | Meaning                                                                                                                |
-| ------------------------------ | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `X-Neon-Router-Model`          | A model ID, for example `claude-sonnet-5-5`                         | The model the request ran on.                                                                                          |
-| `X-Neon-Router-Decision`       | `jev`, `single_candidate`, or `fallback`                            | How the pick was made. See [Decision values](#decision-values).                                                        |
-| `X-Neon-Router-Decision-Ms`    | Milliseconds, for example `156`                                     | Time spent picking. `0` for `single_candidate`.                                                                        |
-| `X-Neon-Router-Candidates`     | Comma-separated model IDs, in ladder order                          | The models the decision could choose from.                                                                             |
-| `X-Neon-Router-Dropped-Params` | Comma-separated request field names, for example `seed,temperature` | Present only when the gateway removed request fields the picked model would reject. See [Limits](#dropped-parameters). |
+| Header                         | Value                                                               | Meaning                                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `X-Neon-Router-Model`          | A model ID, for example `claude-sonnet-5-5`                         | The model the request ran on.                                                                                                 |
+| `X-Neon-Router-Decision`       | `jev`, `single_candidate`, or `fallback`                            | How the pick was made. See [Decision values](#decision-values).                                                               |
+| `X-Neon-Router-Decision-Ms`    | Milliseconds, for example `156`                                     | Time spent picking. `0`, or close to it, when no decision call was made (`single_candidate`, or a `fallback` without a call). |
+| `X-Neon-Router-Candidates`     | Comma-separated model IDs, in ladder order                          | The models the decision could choose from.                                                                                    |
+| `X-Neon-Router-Dropped-Params` | Comma-separated request field names, for example `seed,temperature` | Present only when the gateway removed request fields the picked model would reject. See [Limits](#dropped-parameters).        |
 
 The `model` field in the response body, and in each streamed chunk, is the picked model's upstream name, for example `system.ai.claude-haiku-5-5`. It isn't `neon-auto`, and it isn't the ID in `X-Neon-Router-Model`. If your code logs or branches on `model`, read the header instead.
 
@@ -337,14 +337,16 @@ For accounts where `neon-auto` is enabled, it appears first in `GET /v1/models`,
 
 ## Errors
 
-| Status | When                                                  | Message                                                                                                   |
-| ------ | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `400`  | `neon-auto` isn't enabled for your account.           | `unknown model "neon-auto"`                                                                               |
-| `400`  | You sent `neon-auto` to an endpoint it doesn't serve. | `model "neon-auto" is not available on the gemini_generate_content endpoint`                              |
-| `400`  | No model on the endpoint can serve the request.       | `no model on the openai_responses endpoint can serve this neon-auto request (it needs: tool:file_search)` |
-| `403`  | The key's allowlist doesn't include `neon-auto`.      | `This API key is not allowed to use this model.` with `unavailable_reason: "model_not_allowed"`           |
-| `403`  | Your account has no AI Gateway credits.               | See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits).                        |
-| `429`  | The picked model or your key hit a rate limit.        | `REQUEST_LIMIT_EXCEEDED`                                                                                  |
+| Status | When                                                  | Message                                                                                                                                                                                   |
+| ------ | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `neon-auto` isn't enabled for your account.           | `unknown model "neon-auto"`                                                                                                                                                               |
+| `400`  | You sent `neon-auto` to an endpoint it doesn't serve. | `model "neon-auto" is not available on the gemini_generate_content endpoint`                                                                                                              |
+| `400`  | No model on the endpoint can serve the request.       | `no model on the openai_responses endpoint can serve this neon-auto request (it needs: tool:file_search)`                                                                                 |
+| `403`  | The key's allowlist doesn't include `neon-auto`.      | `This API key is not allowed to use this model.` with `unavailable_reason: "model_not_allowed"`                                                                                           |
+| `403`  | Your account has no AI Gateway credits.               | See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits).                                                                                                        |
+| `429`  | The picked model or your key hit a rate limit.        | `error_code: "REQUEST_LIMIT_EXCEEDED"` in a flat `{error_code, message}` body, with `Retry-After`. See [Error response formats](/docs/ai-gateway/troubleshooting#error-response-formats). |
+
+The `400` and `403` errors use the endpoint's usual error envelope, for example `{"error": {"message": ...}}` on chat completions and `{"type": "error", "error": {...}}` on Anthropic Messages.
 
 The endpoint name in a `400` is the gateway's internal name for the API: `chat_completions`, `openai_responses`, `anthropic_messages`, `gemini_generate_content`, `embeddings`, or `systemone`. The text after `it needs:` names what the request required: `image_input`, `pdf_input`, `audio_input`, `video_input`, `tools`, `forced_tool_choice`, `image_generation_tool`, `image_output`, `audio_output`, `web_search`, `structured_output`, `reasoning`, `openai_stored_state`, or `tool:<name>` for a built-in tool the gateway doesn't route. The parenthetical is left out when no single feature explains the refusal, for example when the prompt is too long.
 
