@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-12-17T16:57:05.102Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -15,6 +15,8 @@ AI Gateway uses Neon bearer credentials, the same scoped-credential system as [O
 ## Creating a credential
 
 A credential must include the `ai_gateway:invoke` scope.
+
+Create a separate credential for each app and each coding agent, so you can rotate or revoke one without affecting the others. The [coding agent guides](/docs/ai-gateway/coding-agents) create one credential per agent, named after the agent.
 
 <Tabs labels={["CLI", "Console", "API"]}>
 <TabItem>

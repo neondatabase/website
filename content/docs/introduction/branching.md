@@ -14,7 +14,9 @@ redirectFrom:
   - /docs/concepts/branching
   - /docs/guides/branching
   - /docs/introduction/point-in-time-restore
-updatedOn: '2026-12-09T11:12:02.150Z'
+  - /docs/introduction/branches
+  - /docs/branching
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 With Neon, you can quickly branch your data for development, testing, and various other purposes, enabling you to improve developer productivity and optimize continuous integration and delivery (CI/CD) pipelines.
