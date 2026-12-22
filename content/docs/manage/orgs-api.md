@@ -8,7 +8,7 @@ summary: >-
   projects, require a personal admin key and reject organization API keys. A
   permission matrix maps each endpoint to its supported key type.
 enableTableOfContents: true
-updatedOn: '2026-12-01T21:21:27.882Z'
+updatedOn: '2026-12-02T15:49:25.839Z'
 ---
 
 Learn how to manage Neon Organizations using the Neon API, including managing organization API keys, working with organization members, and handling member invitations.
@@ -364,4 +364,4 @@ For organizations on the [new permissions model](/docs/manage/user-permissions),
 
 ## Query organization usage metrics
 
-To retrieve usage metrics for the projects in an organization, use `GET /consumption_history/v2/projects` with your `org_id`. For per-branch metrics, use `GET /consumption_history/v2/branches`, which requires both `org_id` and `project_ids` (1 to 100 projects). They're available on the Launch, Scale, Agent, and Enterprise plans. See [Query consumption metrics](/docs/guides/consumption-metrics) for parameters, examples, and metric definitions.
+To retrieve usage metrics for the projects in an organization, use `GET /consumption_history/v2/projects` with `org_id`, `from`, `to`, `granularity`, and `metrics`. For per-branch metrics, use `GET /consumption_history/v2/branches`, which requires both `org_id` and `project_ids` (1 to 100 projects). They're available on the Launch, Scale, Agent, and Enterprise plans. See [Query consumption metrics](/docs/guides/consumption-metrics) for parameters, examples, and metric definitions.

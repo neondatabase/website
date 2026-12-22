@@ -10,7 +10,7 @@ summary: >-
   automatic retries, readiness polling, and auto-pagination built in. A raw
   1:1 layer exposes every endpoint and is generated from the Neon OpenAPI spec.
 enableTableOfContents: true
-updatedOn: '2026-12-09T21:35:23.574Z'
+updatedOn: '2026-12-18T09:18:53.285Z'
 ---
 
 <InfoBlock>
@@ -414,13 +414,13 @@ await fetch(presign.url, {
 
 Branch-scoped Neon Functions. <small>REST: [Functions API](/docs/reference/api/functions)</small>
 
-| Method                                       | Returns                                                   | Arguments                                                                                                                                               |
-| -------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `list({ projectId, branchId, ...query })`    | [`Paginated`](#lazy-auto-paginated-lists)`<NeonFunction>` | `query`: `{ limit? }`                                                                                                                                   |
-| `get({ projectId, branchId, slug })`         | `NeonFunction`                                            |                                                                                                                                                         |
-| `update({ projectId, branchId, slug, ... })` | `NeonFunction`                                            | Fields: `{ name: string \| null }`. `null` clears the display name                                                                                      |
-| `delete({ projectId, branchId, slug })`      | `void`                                                    |                                                                                                                                                         |
-| `deploy({ projectId, branchId, slug, ... })` | `NeonFunctionDeployment`                                  | Multipart. Fields: `{ zip?: Blob \| File, runtime?: "nodejs24", environment?: string }`, where `environment` is a JSON-encoded `Record<string, string>` |
+| Method                                       | Returns                                                   | Arguments                                                                                                                                                                                                                                                                                                                               |
+| -------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list({ projectId, branchId, ...query })`    | [`Paginated`](#lazy-auto-paginated-lists)`<NeonFunction>` | `query`: `{ limit? }`                                                                                                                                                                                                                                                                                                                   |
+| `get({ projectId, branchId, slug })`         | `NeonFunction`                                            |                                                                                                                                                                                                                                                                                                                                         |
+| `update({ projectId, branchId, slug, ... })` | `NeonFunction`                                            | Fields: `{ name: string \| null }`. `null` clears the display name                                                                                                                                                                                                                                                                      |
+| `delete({ projectId, branchId, slug })`      | `void`                                                    |                                                                                                                                                                                                                                                                                                                                         |
+| `deploy({ projectId, branchId, slug, ... })` | `NeonFunctionDeployment`                                  | Multipart. Fields: `{ zip?: Blob \| File, runtime?: "nodejs24", environment?: string, config?: string }`. `environment` is a JSON-encoded `Record<string, string>` of write-only secrets, and `config` one of readable [config variables](/docs/compute/functions/environment-variables#secrets-and-config-variables) (7.21.0 or later) |
 
 ```ts
 // Deploy a bundled index.mjs inside a zip (first deploy must include the zip)

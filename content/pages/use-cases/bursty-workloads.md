@@ -4,6 +4,12 @@ subtitle: Postgres and functions scale with traffic and down to zero when idle. 
 hero:
   label: Use cases
   image: /images/pages/use-cases/bursty-workloads.svg
+  minHeight: 736
+  animation: bursty-workloads
+  titleLines:
+    - A Usage-Based
+    - Backend for Bursty
+    - Workloads
   alt: Compute autoscales with demand and scales to zero when idle
   buttonText: Get started
   buttonUrl: 'https://console.neon.tech/signup'

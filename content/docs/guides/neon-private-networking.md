@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-private-access
-updatedOn: '2026-12-15T23:25:01.341Z'
+updatedOn: '2026-12-22T00:58:22.551Z'
 ---
 
 <Admonition type="info" title="Private Networking availability">
@@ -439,5 +439,7 @@ A VPC endpoint can be assigned to only one Neon organization. If you try to assi
 If you remove a VPC endpoint from a Neon organization, that VPC endpoint cannot be added back to the same Neon organization. Attempting to do so will result in an error. In this case, you must set up a new VPC endpoint.
 
 Before you remove a VPC endpoint from a Neon organization, remove it from any project-level VPC endpoint restrictions that use it. Neon doesn't let you remove an endpoint from an organization while a project in that organization is still restricted to it.
+
+This also applies to deleted projects. Deleting a project doesn't remove its VPC endpoint restriction, so the endpoint still can't be removed from the organization. To fix this, [recover the project](/docs/manage/projects#recover-a-deleted-project) within the 7-day recovery period, remove its VPC endpoint restriction, and then delete the project again. If you can't recover the project, [open a support ticket](/docs/introduction/support#support-tickets).
 
 <NeedHelp />

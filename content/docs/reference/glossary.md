@@ -12,7 +12,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/conceptual-guides/glossary
   - /docs/cloud/concepts
-updatedOn: '2026-12-02T13:42:41.858Z'
+updatedOn: '2026-12-07T17:26:43.988Z'
 ---
 
 ## Core Neon terms
@@ -237,7 +237,7 @@ See [Public network transfer](#public-network-transfer).
 
 ## Data-at-rest encryption
 
-Encryption of stored data so it's unreadable without a key. Neon stores data on NVMe SSD volumes, encrypted with AES-256 in a hardware module on the instance. See [Security overview](/docs/security/security-overview).
+Encryption of stored data so it's unreadable without a key. Neon stores data on NVMe SSD volumes, encrypted with AES-256 in a hardware module on the instance. See [Data-at-rest encryption](/docs/security/compliance#data-at-rest-encryption).
 
 ## Database
 

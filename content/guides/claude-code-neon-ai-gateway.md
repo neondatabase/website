@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-22T09:17:27.842Z'
 ---
 
 Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
@@ -53,6 +53,12 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 </TabItem>
 
 </Tabs>
+
+## How Claude Code uses the gateway
+
+Claude Code gets the token by running the `apiKeyHelper` command in its settings file, which reads the token from your keychain or a token file. It sends each model request with its tool definitions to the gateway's Anthropic Messages endpoint, and the gateway streams the reply back from the Claude model. When the model asks for a tool, like a shell command or a file edit, Claude Code runs it on your machine and sends the output in the next request:
+
+<InlineSvg src="/docs/guides/claude-code-neon-ai-gateway-flow.svg" title="Claude Code on your machine reads the gateway base URL and an apiKeyHelper command from settings.json. The command prints the Neon AI Gateway token from your keychain or a token file. Claude Code sends each model request with its tools to /anthropic/v1/messages on your branch's gateway host, which routes Fable, Opus, Sonnet, and Haiku requests to the model and streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Claude Code runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

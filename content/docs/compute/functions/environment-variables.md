@@ -1,12 +1,13 @@
 ---
 title: Neon Functions environment variables
-subtitle: Neon-injected variables and how to set your own secrets.
+subtitle: Neon-injected variables, and how to set your own secrets and config variables.
 summary: >-
   Neon injects branch-scoped variables like DATABASE_URL into deployed
-  functions automatically. Set your own variables with --env at deploy time or
-  in neon.ts, and pull branch variables locally with neon env pull.
+  functions automatically. Set your own variables as write-only secrets or
+  readable config variables, with --env and --config-var at deploy time or in
+  neon.ts, and pull branch variables locally with neon env pull.
 enableTableOfContents: true
-updatedOn: '2026-12-05T08:23:05.372Z'
+updatedOn: '2026-12-18T11:06:49.573Z'
 ---
 
 ## Neon-injected variables
@@ -61,21 +62,62 @@ TypeScript narrows the shape based on your config: `env.auth` is only present wh
 
 Each deployment carries its own snapshot of user-defined variables. To change one, deploy again.
 
+### Secrets and config variables
+
+Each variable you set is either a secret or a config variable. Your function reads both the same way, from `process.env`. They differ in what you can read back:
+
+| Type   | Use it for                                                | What Neon returns                            | Set it with                                                                  |
+| ------ | --------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------- |
+| Secret | API keys, tokens, passwords, connection strings           | The name only. The value can't be read back. | `--env`, a `neon.ts` declaration (the default), the API's `environment` part |
+| Config | Settings that aren't sensitive, like `LOG_LEVEL` or flags | The name and the value                       | `--config-var`, `type: "config"` in `neon.ts`, the API's `config` part       |
+
+Secrets are the default. Every variable set before config variables existed is a secret. Never make a variable config if its value must stay private: anyone with access to the project can read config values through the CLI or the API.
+
+To see each variable's type, and the value of each config variable:
+
+```bash
+neon functions get hello --list-env-variables
+```
+
+```text filename="Output"
+Environment
+Name            Type    Value
+LOG_LEVEL       config  info
+RESEND_API_KEY  secret
+```
+
+This needs Neon CLI 9.19.0 or later. With `-o json`, the deployment's `secrets` field lists the secret names, and `config` maps each config variable to its value.
+
+A name is one type at a time:
+
+- **Config to secret:** set a config variable as a secret, and it becomes a secret. Its value can't be read back after that.
+- **Secret to config:** a secret can't become a config variable in one deploy. A deploy that sets an existing secret as config fails with `409 secret_reclassified`. Delete the secret in one deploy, then set it as config in the next. Between the two deploys, the function runs without the variable, so make sure it can start without it, for example by giving it a default. Each branch has its own variables, so a branch that still has the secret, such as one created before the change, needs the same two deploys.
+- The same name can't be given both types in one deploy.
+
 ### At deploy time
 
-Pass `--env KEY=VALUE` to `neon functions deploy`. The flag is repeatable:
+Pass `--env KEY=VALUE` to `neon functions deploy` to set a secret, and `--config-var KEY=VALUE` to set a config variable. Both flags are repeatable:
 
 ```bash shouldWrap
-neon functions deploy hello --src functions/hello.ts --env RESEND_API_KEY=re_...
+neon functions deploy hello --src functions/hello.ts --env RESEND_API_KEY=re_... --config-var LOG_LEVEL=info
 ```
+
+`--config-var` needs Neon CLI 9.20.0 or later.
 
 Neon injects variables like `DATABASE_URL`, `NEON_AI_GATEWAY_*`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION` when the matching service is enabled on the branch. These are defaults, not reserved names: if you define a variable with the same name, your value overrides the injected one.
 
-A deploy doesn't wipe variables set by earlier deploys. The `--env` flags you pass are merged into the existing set:
+A deploy doesn't wipe variables set by earlier deploys. The `--env` and `--config-var` flags you pass are merged into the existing set:
 
-- `--env KEY=value` adds or updates `KEY`
-- `--env KEY=` (empty value) deletes `KEY`
+- `--env KEY=value` adds or updates the secret `KEY`, and `--config-var KEY=value` the config variable `KEY`
+- `--env KEY=` (empty value) deletes the secret `KEY`, and `--config-var KEY=` the config variable `KEY`. Deleting a variable with the other type's flag fails with `400`
 - Variables you don't mention carry over unchanged
+
+To turn the secret `LOG_LEVEL` into a config variable, deploy twice:
+
+```bash
+neon functions deploy hello --src functions/hello.ts --env LOG_LEVEL=
+neon functions deploy hello --src functions/hello.ts --config-var LOG_LEVEL=info
+```
 
 ### In neon.ts
 
@@ -96,6 +138,19 @@ export default defineConfig({
   },
 });
 ```
+
+Declarations are secrets by default. Add `type: "config"` to make one a config variable:
+
+```ts filename="neon.ts"
+env: {
+  RESEND_API_KEY: { value: process.env.RESEND_API_KEY, required: true },
+  LOG_LEVEL: { value: process.env.LOG_LEVEL ?? "info", required: true, type: "config" },
+},
+```
+
+`type` needs Neon CLI 9.19.0 or later and `@neon/config` 1.16.0 or later. A literal string, such as `LOG_LEVEL: "info"`, is always a secret. `neon config plan` lists config variables on their own `config set` and `config unset` lines.
+
+If you add `type: "config"` to a variable that's already deployed as a secret, `neon deploy` fails with `409 secret_reclassified`. Change it in two deploys: first declare it as `{ value: undefined, required: false }` without `type` and run `neon deploy`, which deletes the secret. Then restore its declaration with `type: "config"` and deploy again. A variable you set with `--config-var` and also declare in `neon.ts` without `type` becomes a secret on the next `neon deploy`.
 
 Load a `.env` file before running `neon deploy` to make secrets available during config evaluation:
 
@@ -154,6 +209,6 @@ Neon CLI 9.0.0 and `@neon/env` 2.0.0 replaced the per-function `NEON_FUNCTION_<S
 | Max variables per deployment | 1,000  |
 | Max total size               | 32 KiB |
 
-The total size counts every variable's name and value. A deploy that exceeds it fails with `400 invalid environment: total size <N> bytes exceeds the 32768-byte limit`. To fix it, remove or shorten variables in the same deploy. Leave some headroom: the variables Neon injects at runtime, such as `DATABASE_URL`, also count toward the limit when your function runs.
+The total size counts every variable's name and value, secrets and config variables alike. A deploy that exceeds it fails with `400 invalid environment: total size <N> bytes exceeds the 32768-byte limit`. To fix it, remove or shorten variables in the same deploy. Leave some headroom: the variables Neon injects at runtime, such as `DATABASE_URL`, also count toward the limit when your function runs.
 
 <NeedHelp/>
