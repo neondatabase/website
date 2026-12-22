@@ -173,24 +173,6 @@
         }
       }
     },
-    "logs": {
-      "commands": {
-        "query": {
-          "options": {
-            "source": {
-              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"]
-            }
-          }
-        },
-        "field-values": {
-          "options": {
-            "source": {
-              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"]
-            }
-          }
-        }
-      }
-    },
     "orgs": {
       "commands": {
         "spending-limit": {
