@@ -4,7 +4,7 @@ subtitle: 'Full-stack example app using Realtime with TanStack.'
 summary: >-
   Build a per-user todo app with TanStack Start, TanStack DB, Drizzle and Managed Better Auth on Neon Realtime: seal live queries in server functions, seed a Realtime collection in a route loader, and settle optimistic writes by txid.
 enableTableOfContents: true
-updatedOn: '2026-11-30T23:44:16.570Z'
+updatedOn: '2026-12-22T09:58:37.949Z'
 ---
 
 This example shows how to use Neon Realtime with [TanStack&nbsp;Start](https://tanstack.com/start), [TanStack&nbsp;DB](https://tanstack.com/db), Drizzle and Neon's [Managed Better Auth](/docs/auth/overview), with support for [auth](#authorize-with-the-session), [SSR](#server-side-rendering), [client-side reactivity](#client-side-reactivity) and [optimistic mutations](#optimistic-mutations).
@@ -179,7 +179,7 @@ import { selectTodos } from "./todos.server"
 // Re-seals the live query before it expires.
 export const refreshTodosQuery = createServerFn({ method: "POST" })
   .middleware([requireUser])
-  .handler(({ context }) => realtime.seal({ query: selectTodos(context.user.id) }))
+  .handler(({ context }) => realtime.query(selectTodos(context.user.id)).seal())
 ```
 
 ## Server-side rendering
@@ -203,13 +203,13 @@ export const loadTodos = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const [rows, query] = await Promise.all([
       selectTodos(context.user.id),
-      realtime.seal({ query: selectTodos(context.user.id) })
+      realtime.query(selectTodos(context.user.id)).seal()
     ])
     return { rows, query }
   })
 ```
 
-[`realtime.seal()`](../sdks/typescript/backend#backend-realtimeserverseal) returns a typed [`SealedLiveQuery<Todo>`](../sdks/typescript/backend#backend-sealedlivequery), so the row type flows through to the collection and the page.
+`seal()` returns a typed [`SealedLiveQuery<Todo>`](../sdks/typescript/backend#backend-sealedlivequery), so the row type flows through to the collection and the page.
 
 ### Keep signed-in pages private
 

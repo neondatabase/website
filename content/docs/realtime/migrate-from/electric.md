@@ -4,7 +4,7 @@ subtitle: "Migrate a reactive app from Electric to Neon Realtime."
 summary: >-
   Migrate a reactive app's shapes, proxy auth and writes from Electric to use Neon Realtime instead.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-22T09:58:37.949Z'
 ---
 
 [Neon Realtime](../overview) is the successor to <a className="group inline text-pretty" href="https://electric.ax" target="_blank" rel="nofollow noopener noreferrer">Electric<span className="whitespace-nowrap no-underline"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14" className="ml-1 inline-block size-3.5! shrink-0 align-[-0.125em]"><path fill="currentColor" d="M0 0h14v14H0z" opacity="0.2"></path><path stroke="currentColor" strokeLinecap="square" d="M9.915 8.885V4.08H5.11M9.625 4.375 4.083 9.917"></path></svg></span></a>, built by the Electric team [inside Neon](/blog/electric-joins-neon). Live SQL queries are a drop-in replacement for shapes, and this page shows how to migrate your Electric app.
@@ -162,7 +162,7 @@ export const app = new Hono()
 
     // Authorize in the query: it only returns messages from channels the user
     // belongs to, so removing a membership removes them from the live result.
-    const sealedQuery = await realtime.seal({ query: messagesQuery(user.id, channelId) })
+    const sealedQuery = await realtime.query(messagesQuery(user.id, channelId)).seal()
 
     return c.json(sealedQuery)
   })

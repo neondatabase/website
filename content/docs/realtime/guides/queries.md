@@ -4,7 +4,7 @@ subtitle: 'Define live SQL queries that you can subscribe to.'
 summary: >-
   Define live queries in your backend with raw SQL or Drizzle, fill in their parameters from the authenticated request, and seal them so clients can subscribe without being able to read or change them.
 enableTableOfContents: true
-updatedOn: '2026-11-30T23:44:16.570Z'
+updatedOn: '2026-12-22T09:58:37.949Z'
 ---
 
 Realtime works by defining and [subscribing](./subscribing) to live SQL queries. Queries are designed to be [defined&nbsp;securely](#defining-live-queries) in your backend code and [subscribed&#8209;to&nbsp;safely](#exposing-queries) in your frontend.
@@ -293,19 +293,21 @@ This is where **sealing** comes in. Sealing signs and encrypts the exact query, 
 Anyone with `NEON_REALTIME_SECRET` can seal any query. Treat it like your `DATABASE_URL`, and never ship it in a browser bundle. In a Vite app, that means never giving it a `VITE_` prefix. To replace it, run [`neon realtime rotate-secret`](/docs/cli/realtime#rotate-secret).
 </Admonition>
 
-To seal a query you pass your query instance, e.g.:
+To seal a query, pass your query instance to the `query()` method of the `RealtimeServer` instance you created above. It returns a query handle for that exact query:
 
 ```ts filename="backend/server.ts"
-const query = messagesQuery(userId, channelId)
+const query = realtime.query(messagesQuery(userId, channelId))
 ```
 
-To the [`seal`](../sdks/typescript/backend#backend-realtimeserverseal) method of the `RealtimeServer` instance you created above:
+Then call the handle's `seal()` method:
 
 ```ts filename="backend/server.ts"
-const sealedQuery = await realtime.seal({ query })
+const sealedQuery = await query.seal()
 ```
 
-It's local [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) work with no network call, so it's cheap to run on every request. It returns a [`SealedLiveQuery<Row>`](../sdks/typescript/backend#backend-sealedlivequery), which has three fields:
+`realtime.query()` needs `@neon/realtime` 0.3 or later. The older [`realtime.seal({ query })`](../sdks/typescript/backend#backend-realtimeserverseal) form does the same thing and still works. Keep the handle on your backend. Each `seal()` call issues a fresh sealed query with a new expiry.
+
+Sealing is local [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) work with no network call, so it's cheap to run on every request. `seal()` returns a [`SealedLiveQuery<Row>`](../sdks/typescript/backend#backend-sealedlivequery), which has three fields:
 
 - `capability`: the encrypted query
 - `expiresAt`: when it expires, in Unix milliseconds
@@ -446,8 +448,8 @@ const app = new Hono().post(
     const user = await requireUser(c)
     const { channelId } = c.req.valid("json")
 
-    const query = messagesQuery(user.id, channelId)
-    const sealedQuery = await realtime.seal({ query })
+    const query = realtime.query(messagesQuery(user.id, channelId))
+    const sealedQuery = await query.seal()
 
     return c.json(sealedQuery)
   }
@@ -485,7 +487,7 @@ export const sealMessages = createServerFn({ method: "POST" })
     return data
   })
   .handler(({ data, context }) =>
-    realtime.seal({ query: messagesQuery(context.user.id, data.channelId) })
+    realtime.query(messagesQuery(context.user.id, data.channelId)).seal()
   )
 ```
 

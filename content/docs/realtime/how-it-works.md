@@ -4,7 +4,7 @@ summary: >-
   How Realtime works and how the layers compose and fit together.
 titleWidth: '530'
 enableTableOfContents: true
-updatedOn: '2026-10-15T14:51:27.000Z'
+updatedOn: '2026-12-22T09:58:37.949Z'
 ---
 
 Realtime is a live SQL query and sync engine, with (optional) higher-level reactivity primitives for client-side development.
@@ -110,7 +110,7 @@ async function sealQuery(userId: string): Promise<SealedLiveQuery<Message>> {
       .where(eq(messages.author_id, userId))
 
   // Seal the query
-  return realtime.seal({ query })
+  return realtime.query(query).seal()
 }
 ```
 

@@ -4,7 +4,7 @@ subtitle: 'Using Realtime with your Drizzle schema and queries.'
 summary: >-
   Use Drizzle ORM with Neon Realtime: add the Drizzle adapter, seal Drizzle selects with parameters and aliases, decode rows with drizzleParsers and return the txid from Drizzle writes.
 enableTableOfContents: true
-updatedOn: '2026-11-18T16:41:34.386Z'
+updatedOn: '2026-12-22T09:58:37.949Z'
 ---
 
 This page shows how to build a Realtime app with [Drizzle ORM](https://orm.drizzle.team), using your existing schema, queries, types and writes. You'll learn which Drizzle queries seal unchanged, when a field needs an SQL alias, how live rows keep Drizzle's types in the browser, and how a Drizzle write returns its transaction ID.
@@ -143,7 +143,7 @@ The adapter checks the query's shape when you seal it. The SQL is only checked w
 
 ### Alias renamed and computed fields
 
-Realtime returns rows with the names Postgres gives each result column, not the keys Drizzle maps them to. So `seal()` throws if a selected key doesn't match its result name. Snake_case keys always match. With camelCase keys over snake_case columns, a renamed field needs an SQL alias. Here's `messages` with camelCase keys:
+Realtime returns rows with the names Postgres gives each result column, not the keys Drizzle maps them to. So `realtime.query()` throws if a selected key doesn't match its result name. Snake_case keys always match. With camelCase keys over snake_case columns, a renamed field needs an SQL alias. Here's `messages` with camelCase keys:
 
 ```ts filename="backend/schema.ts"
 import { integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core"
@@ -178,7 +178,7 @@ export function userMessagesQuery(userId: string) {
 ```
 
 - `id` and `body` match their columns, so they need nothing
-- on its own, `createdAt: messages.createdAt` comes back as `created_at`, and `seal()` throws. ``sql<Date>`${messages.createdAt}`.as("createdAt")`` selects `"created_at" as "createdAt"`, and `sql<Date>` keeps the row type a `Date`
+- on its own, `createdAt: messages.createdAt` comes back as `created_at`, and `realtime.query()` throws. ``sql<Date>`${messages.createdAt}`.as("createdAt")`` selects `"created_at" as "createdAt"`, and `sql<Date>` keeps the row type a `Date`
 - `.mapWith(messages.createdAt)` only matters when Drizzle runs the query, for example when you await it to server-render. It decodes with the column's decoder, so you get a `Date` there too. Live rows don't need it: the Realtime client decodes by Postgres type. See [keep row shapes identical](../guides/ssr#keep-row-shapes-identical)
 - only selected keys need to match, so filtering on `authorId` needs no alias
 
@@ -190,7 +190,7 @@ Seal each query on the server. The browser can subscribe to a sealed query, but 
 
 ### Pass query parameters
 
-Drizzle has no special syntax for live query parameters: they're the values you pass to the query function. Fill them in on the server from context you trust. Take the user ID from the verified session, validate anything from the request, then seal with `realtime.seal({ query: messagesQuery(user.id, channelId) })`. The queries guide shows this in an [API endpoint](../guides/queries#exposing-an-endpoint) and a [server function](../guides/queries#using-server-functions).
+Drizzle has no special syntax for live query parameters: they're the values you pass to the query function. Fill them in on the server from context you trust. Take the user ID from the verified session, validate anything from the request, then seal with `realtime.query(messagesQuery(user.id, channelId)).seal()`. The queries guide shows this in an [API endpoint](../guides/queries#exposing-an-endpoint) and a [server function](../guides/queries#using-server-functions).
 
 - Drizzle compiles each value to a bind parameter. The sealed query carries the values alongside the SQL, never spliced into it
 - each sealed query is for one set of values. To show another channel, the browser fetches a new sealed query. See [changing query parameters](../guides/reactivity#changing-query-parameters) and [renewing sealed queries](../guides/queries#renewing-sealed-queries)
@@ -260,7 +260,7 @@ Per-column modes, such as `date({ mode: "date" })` or `timestamp({ mode: "string
 
 ### Type rows in the browser
 
-You don't write the row type yourself. [`seal()`](../sdks/typescript/backend#backend-realtimeserverseal) infers it from the select: `realtime.seal({ query: messagesQuery(userId, channelId) })` returns a `SealedLiveQuery<Message>`. A typed API client, such as Hono's `hc`, carries that type to the browser. Hono types the response as JSON, though, so it types a `Date` column such as `created_at` as a `string`, while live rows decode it to a `Date`. See [fetch from an API endpoint](../guides/subscribing#fetch-from-an-api-endpoint).
+You don't write the row type yourself. `seal()` infers it from the select: `realtime.query(messagesQuery(userId, channelId)).seal()` returns a `SealedLiveQuery<Message>`. A typed API client, such as Hono's `hc`, carries that type to the browser. Hono types the response as JSON, though, so it types a `Date` column such as `created_at` as a `string`, while live rows decode it to a `Date`. See [fetch from an API endpoint](../guides/subscribing#fetch-from-an-api-endpoint).
 
 - to name the row type in the browser, use `import type { Message } from "../backend/schema"`. TypeScript erases the import, so the schema stays out of the browser bundle
 - `$inferSelect` fits `messagesQuery` because it selects every column. For a narrower or aliased selection, derive the type from the query: `type UserMessage = Awaited<ReturnType<typeof userMessagesQuery>>[number]`
@@ -308,7 +308,7 @@ export async function editMessage(userId: string, id: string, body: string): Pro
 
 ## Common pitfalls
 
-These Drizzle query shapes don't work as live queries. All but the last fail on the server: TypeScript rejects `.prepare()`, and the rest make `seal()` throw:
+These Drizzle query shapes don't work as live queries. All but the last fail on the server: TypeScript rejects `.prepare()`, and the rest make `realtime.query()` throw:
 
 - **a bare `select()` over a join.** Drizzle nests each row by table, and the adapter can't name the nested fields. Select a flat object, such as `getTableColumns(messages)` or `{ id: messages.id, body: messages.body }`. A column from another table under a different key needs a matching alias
 - **renamed keys and unaliased computed fields.** `{ authorId: messages.author_id }` and `{ total: count() }` throw until you [add an SQL alias](#alias-renamed-and-computed-fields)

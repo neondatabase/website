@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-12-14T09:28:10.239Z'
+updatedOn: '2026-12-22T09:58:37.949Z'
 ---
 
 <div className="mb-6">
@@ -110,7 +110,7 @@ const query = db.select().from(messages)
 [Seal the live queries](/docs/realtime/guides/queries#sealing-queries) to safely [expose them to your frontend](/docs/realtime/guides/queries#exposing-queries):
 
 ```ts filename="your-api-server.ts"
-const sealedQuery = await realtime.seal({ query })
+const sealedQuery = await realtime.query(query).seal()
 ```
 
 ---
@@ -161,7 +161,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 
 const loadMessages = createServerFn({ method: "GET" }).handler(async () => {
-  const [initialData, sealedQuery] = await Promise.all([query, realtime.seal({ query })])
+  const [initialData, sealedQuery] = await Promise.all([query, realtime.query(query).seal()])
 
   return { initialData, sealedQuery }
 })

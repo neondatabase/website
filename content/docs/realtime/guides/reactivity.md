@@ -4,7 +4,7 @@ subtitle: 'Bind live queries to component and agent state.'
 summary: >-
   Bind live queries to React component state with useLiveQuery, change their parameters and handle errors, or sync a broader live query into a TanStack DB collection and derive instant, local queries from it.
 enableTableOfContents: true
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-22T09:58:37.949Z'
 ---
 
 Build reactive apps and agents using higher-level reactivity primitives that manage live query [subscriptions](./subscribing) for you.
@@ -252,7 +252,7 @@ Then expose it. In `backend/server.ts`, import `inboxQuery` alongside `messagesQ
   .post("/api/v1/inbox/live", async (c) => {
     const user = await requireUser(c)
 
-    const sealedQuery = await realtime.seal({ query: inboxQuery(user.id) })
+    const sealedQuery = await realtime.query(inboxQuery(user.id)).seal()
 
     return c.json(sealedQuery)
   })
