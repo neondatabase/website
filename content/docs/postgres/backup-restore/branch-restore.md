@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-22T19:38:32.207Z'
+updatedOn: '2026-12-22T19:45:47.994Z'
 ---
 
 <InfoBlock>
