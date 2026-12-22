@@ -4,7 +4,7 @@ subtitle: 'Subscribe to live queries using the Realtime client.'
 summary: >-
   Subscribe to live queries from trusted backend code or the browser. Fetch sealed queries from your API, handle every callback and renew sealed queries before they expire.
 enableTableOfContents: true
-updatedOn: '2026-12-02T11:28:39.889Z'
+updatedOn: '2026-12-22T06:59:58.951Z'
 ---
 
 Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript/client#client-createrealtimeclient).
@@ -402,6 +402,8 @@ function renderMessage(message: Message): HTMLLIElement {
 If the replacement's `queryFingerprint` doesn't match, the promise that `renew()` returns rejects. A changed parameter, like a different channel, makes a different query, so subscribe to the new one and unsubscribe from the old.
 
 You don't write this yourself when you use the bindings. The [React and TanStack&nbsp;DB bindings](./reactivity) take a `refreshQuery` function and renew with the same timing, 10 seconds before expiry with a 1-second retry. They're built on [`QueryRefreshController`](../sdks/typescript/client#client-queryrefreshcontroller), which you can use if you're writing a binding for another framework.
+
+`renew()` works only on a subscription that's still open. After a page reload or a process restart, the old subscription is gone, and a new one can't pick up where it stopped. `subscribe()` takes no saved position, so you can't fetch only the changes you missed. By default, a new subscription loads the query's full current result. To show rows while it loads, pass rows you saved as `initialData`, as a [server render](./ssr) does.
 
 ## Handle errors
 
