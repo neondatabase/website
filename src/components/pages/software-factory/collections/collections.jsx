@@ -234,9 +234,19 @@ ComingSoonCard.propTypes = {
 
 // A collection with `theme: light` is the page's light section, in the colors of the
 // light section on /lakebase. The others stay on black.
-const Collection = ({ id, label, title, description, layout, theme, items, comingSoon }) => {
+const Collection = ({
+  id,
+  label,
+  title,
+  description,
+  layout,
+  theme,
+  hideHeader = false,
+  items,
+  comingSoon,
+}) => {
   const isLight = theme === 'light';
-  const header = (
+  const header = hideHeader ? null : (
     <>
       <SectionLabel theme={isLight ? 'black' : 'white'}>{label}</SectionLabel>
       <h2
@@ -254,7 +264,8 @@ const Collection = ({ id, label, title, description, layout, theme, items, comin
   return (
     <section
       className={cn(
-        'collection mt-40 scroll-mt-24 safe-paddings xl:mt-32 lg:mt-24 md:mt-20',
+        'collection scroll-mt-24 safe-paddings',
+        hideHeader ? 'mt-14 lg:mt-12 md:mt-10' : 'mt-40 xl:mt-32 lg:mt-24 md:mt-20',
         isLight &&
           'scroll-mt-15 bg-[#E4F1EB] py-40 text-black-pure xl:py-32 lg:scroll-mt-14 lg:py-24 md:py-20 sm:py-16'
       )}
@@ -297,10 +308,12 @@ const Collection = ({ id, label, title, description, layout, theme, items, comin
 const collectionPropTypes = {
   id: PropTypes.string.isRequired,
   label: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
+  title: PropTypes.string,
+  description: PropTypes.string,
   layout: PropTypes.oneOf(['cards', 'covers']),
   theme: PropTypes.oneOf(['light']),
+  // Continues the collection above it, so it has no label or title of its own.
+  hideHeader: PropTypes.bool,
   comingSoon: PropTypes.shape(ComingSoonCard.propTypes),
   items: PropTypes.arrayOf(PropTypes.shape(itemPropTypes)).isRequired,
 };

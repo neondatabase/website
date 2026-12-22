@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 
 import AlchemyLogo from './images/alchemy.inline.svg';
 import BetterTStackLogo from './images/better-t-stack.inline.svg';
+import ElysiaLogo from './images/elysia.inline.svg';
 import FallowLogo from './images/fallow.inline.svg';
 import FumadocsLogo from './images/fumadocs.inline.svg';
 import HeyApiLogo from './images/hey-api.inline.svg';
@@ -20,6 +21,7 @@ import ZustandLogo from './images/zustand.inline.svg';
 export const marks = {
   alchemy: AlchemyLogo,
   'better-t-stack': BetterTStackLogo,
+  elysia: ElysiaLogo,
   fallow: FallowLogo,
   fumadocs: FumadocsLogo,
   'hey-api': HeyApiLogo,
