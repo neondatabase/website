@@ -47,6 +47,33 @@ describe('tokenize', () => {
     expect(tokenize('foo "a b" \'c d\' bar')).toEqual(['foo', 'a b', 'c d', 'bar']);
   });
 
+  it('stops at an unquoted shell operator', () => {
+    expect(tokenize("connection-string main --pooled | sed -E 's#a#b#'")).toEqual([
+      'connection-string',
+      'main',
+      '--pooled',
+    ]);
+    expect(tokenize('branches list -o json|jq -r .name')).toEqual([
+      'branches',
+      'list',
+      '-o',
+      'json',
+    ]);
+    expect(tokenize('projects list && echo done')).toEqual(['projects', 'list']);
+    expect(tokenize('env pull ; cat .env')).toEqual(['env', 'pull']);
+    expect(tokenize('branches list > out.txt')).toEqual(['branches', 'list']);
+    expect(tokenize('branches list 2>&1')).toEqual(['branches', 'list']);
+    expect(tokenize('branches get <branch> > out.txt')).toEqual(['branches', 'get', '<branch>']);
+  });
+
+  it('keeps shell operators inside quotes', () => {
+    expect(tokenize('connection-string "a|b" \'c;d\'')).toEqual([
+      'connection-string',
+      'a|b',
+      'c;d',
+    ]);
+  });
+
   it('keeps placeholders intact', () => {
     expect(tokenize('branches create --project-id <project-id> --name ${NAME}')).toEqual([
       'branches',
@@ -756,5 +783,135 @@ describe('parseCommandFile: shorthand describe from an option factory', () => {
     `);
     const parsed = parseCommandFile(file, new Map());
     expect(parsed.commands.update.options.role.describe).toBeUndefined();
+  });
+});
+
+describe('parseCommandFile: const positional specs and Object.keys choices', () => {
+  it('resolves a positional spec held in a module const (like docs.ts)', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      export const command = "docs [query]";
+      export const describe = "Search";
+      const QUERY_POSITIONAL = { describe: "What to search for", type: "string" } as const;
+      export const builder = (argv: yargs.Argv) =>
+        argv
+          .positional("query", QUERY_POSITIONAL)
+          .command("search <query>", "Search", (yargs) =>
+            yargs.positional("query", QUERY_POSITIONAL),
+          );
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.positionals[0]).toMatchObject({
+      name: 'query',
+      describe: 'What to search for',
+      type: 'string',
+    });
+    expect(parsed.commands.search.positionals[0]).toMatchObject({
+      name: 'query',
+      required: true,
+      describe: 'What to search for',
+      type: 'string',
+    });
+  });
+
+  it('resolves choices built with Object.keys({...}) (like logs.ts LOG_SOURCES)', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      export const command = "logs";
+      export const describe = "Logs";
+      const LOG_SOURCES = Object.keys({
+        function: true,
+        storage: true,
+        "neon_auth": true,
+      } satisfies Record<string, true>) as readonly string[];
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({
+          source: { describe: "Source", type: "string", choices: LOG_SOURCES },
+        });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.source.choices).toEqual(['function', 'storage', 'neon_auth']);
+  });
+});
+
+describe('parseCommandFile: spread choices', () => {
+  it('resolves choices built from spreads of Object.keys over const objects', () => {
+    // Mirrors logs.ts in neon 9.22.x: LOG_SOURCE_CHOICES spreads LOG_SOURCES
+    // (Object.keys of an inline object with `satisfies`) and the keys of a
+    // const alias object. Before spreads resolved, `choices` came from a
+    // frozen override that went stale when `ai_gateway` was added.
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      const LOG_SOURCES = Object.keys({
+        function: true,
+        storage: true,
+        ai_gateway: true,
+      } satisfies Record<string, true>) as readonly string[];
+      const LOG_SOURCE_ALIASES = {
+        functions: "function",
+      } as const satisfies Record<string, string>;
+      const LOG_SOURCE_CHOICES = [
+        ...LOG_SOURCES,
+        ...(Object.keys(LOG_SOURCE_ALIASES) as (keyof typeof LOG_SOURCE_ALIASES)[]),
+      ] as const;
+      export const command = "logs";
+      export const describe = "Query logs";
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({
+          source: { type: "string", describe: "Source", choices: LOG_SOURCE_CHOICES },
+        });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.source.choices).toEqual([
+      'function',
+      'storage',
+      'ai_gateway',
+      'functions',
+    ]);
+  });
+
+  it('resolves a const assigned Object.keys of another const', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      const OPTS = { fast: 1, safe: 2 } as const;
+      const MODES = Object.keys(OPTS);
+      export const command = "x";
+      export const describe = "X";
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({
+          mode: { type: "string", describe: "Mode", choices: MODES },
+          both: { type: "string", describe: "Both", choices: [...MODES, "auto"] },
+        });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.mode.choices).toEqual(['fast', 'safe']);
+    expect(parsed.options.both.choices).toEqual(['fast', 'safe', 'auto']);
+  });
+
+  it('drops choices instead of recursing forever on mutually spreading consts', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      const A = ["a", ...B];
+      const B = ["b", ...A];
+      export const command = "x";
+      export const describe = "X";
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({ mode: { type: "string", describe: "Mode", choices: A } });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.mode.choices).toBeUndefined();
+  });
+
+  it('drops choices when a spread cannot be resolved', () => {
+    const file = writeTempSource(`
+      import type yargs from "yargs";
+      import { EXTERNAL } from "./elsewhere";
+      export const command = "x";
+      export const describe = "X";
+      export const builder = (argv: yargs.Argv) =>
+        argv.options({ mode: { type: "string", describe: "Mode", choices: ["a", ...EXTERNAL] } });
+    `);
+    const parsed = parseCommandFile(file, new Map());
+    expect(parsed.options.mode.choices).toBeUndefined();
   });
 });

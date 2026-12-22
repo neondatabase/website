@@ -9,7 +9,7 @@ summary: >-
   `lower()` or `upper()`. The extension supports btree indexing, regex
   functions, and casting back to `text` for case-sensitive operations.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-28T15:34:37.337Z'
 ---
 
 The `citext` extension in Postgres provides a case-insensitive data type for text. Use it for columns where case shouldn't matter, like usernames or email addresses.
@@ -96,7 +96,7 @@ This query returns the following:
 ```text
 | id | username    | email              |
 |----|-------------|--------------------|
-| 1  | AliceSmith  | ALICE@example.com  |
+| 2  | AliceSmith  | ALICE@example.com  |
 ```
 
 **Using citext data as TEXT**
@@ -109,9 +109,15 @@ Query:
 SELECT * FROM users WHERE email::text LIKE '%EVE%';
 ```
 
-This query will only return results if it finds a user with an email address containing 'EVE'.
+This query returns no rows, because `LIKE` is case-sensitive and the stored address is `eve@example.com`. To match the lowercase address, use a lowercase pattern:
 
-## Benefits of Using citext
+```sql
+SELECT * FROM users WHERE email::text LIKE '%eve%';
+```
+
+This query returns the row for `eve@example.com`.
+
+## Benefits of using citext
 
 - **Query simplicity**: No need for functions like `lower()` or `upper()` to perform case-insensitive comparisons.
 - **Data integrity**: Helps maintain data consistency, especially in user input scenarios.
@@ -126,11 +132,11 @@ Indexing `citext` fields is similar to indexing regular text fields. However, it
 CREATE INDEX idx_email ON users USING btree(email);
 ```
 
-This index will improve the performance of queries involving the `email` field. Depending on whether the more frequent use case is case-sensitive or case-insensitive, you can choose to index the `citext` field or cast it to `text` and index that.
+Because the `email` column in the example table is `UNIQUE`, Postgres already creates a btree index on it, so this index is only needed for tables without that constraint. Otherwise, this index improves the performance of queries involving the `email` field. Depending on whether the more frequent use case is case-sensitive or case-insensitive, you can choose to index the `citext` field or cast it to `text` and index that.
 
 ### Comparison with `lower()` function
 
-`Citext` internally does an operation similar to `lower()` on both sides of the comparison, so there is not a big performance jump. However, using `citext` ensures consistent case-insensitive behavior across queries without the need for repeatedly applying the `lower()` function, which makes errors less likely.
+`citext` internally does an operation similar to `lower()` on both sides of the comparison, so there is not a big performance jump. However, using `citext` ensures consistent case-insensitive behavior across queries without the need for repeatedly applying the `lower()` function, which makes errors less likely.
 
 ## Conclusion
 
@@ -138,6 +144,6 @@ The `citext` extension helps manage case-insensitivity in text data within Postg
 
 ## Resources
 
-- [PostgreSQL citext documentation](https://www.postgresql.org/docs/current/citext.html)
+- [citext documentation in the Postgres docs](https://www.postgresql.org/docs/current/citext.html)
 
 <NeedHelp/>

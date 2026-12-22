@@ -1,3 +1,6 @@
+import BackendScenarios from 'components/pages/pricing/backend-scenarios';
+import scenarios from 'components/pages/pricing/backend-scenarios/data/scenarios';
+import formatUsd from 'components/pages/pricing/backend-scenarios/format-usd';
 import Features from 'components/pages/pricing/features';
 import Hero from 'components/pages/pricing/hero';
 import Plans from 'components/pages/pricing/plans';
@@ -32,6 +35,87 @@ const logos = [
   'bitso',
   'framer',
 ];
+
+const CU_CHARTS = {
+  140: {
+    file: '140-CU-Hours',
+    text: 'scales to zero when idle and runs between 0.25 and 2 CU when active',
+  },
+  190: {
+    file: '190-CU-Hours',
+    text: 'has scale to zero disabled and stays near 0.25 CU (about 182.5 CU-hours is the always-on minimum)',
+  },
+  3000: { file: '3000-CU-Hours', text: 'is typical of a database scaling between 3 and 7 CU' },
+  6000: { file: '6000-CU-Hours', text: 'is typical of a database scaling between 6 and 14 CU' },
+};
+
+const exampleAppAnswer = ({
+  name,
+  load,
+  cu,
+  storage,
+  description,
+  architecture,
+  specs,
+  functions,
+  launch,
+  scale,
+}) => {
+  const plan = launch || scale;
+  const chart = CU_CHARTS[cu];
+  return `
+      <h3 class="mt-6 text-lg text-white font-semibold">${name} (${load})</h3>
+      <p>${description}</p>
+      <p><strong>Neon setup:</strong> ${architecture}</p>
+      <p><strong>Usage:</strong></p>
+      <ul>
+        ${specs.map(({ label, value }) => `<li><strong>${label}:</strong> ${value}</li>`).join('')}
+      </ul>
+      <p><strong>Monthly cost on ${launch ? 'Launch' : 'Scale'}:</strong></p>
+      <ul>
+        <li><strong>Lakebase Postgres:</strong> ${cu.toLocaleString('en-US')} CU-hours and ${storage.toLocaleString('en-US')} GB of storage, ${formatUsd(plan.database)}.</li>
+        <li><strong>Managed Better Auth:</strong> included.</li>
+        <li><strong>Branches:</strong> $0. No per-branch fee within your plan's included branches; their compute is part of the CU-hours above.</li>
+        <li><strong>Object Storage:</strong> ${formatUsd(plan.objectStorage)}.</li>
+        <li><strong>Functions:</strong> ${functions}, ${formatUsd(plan.functions)}.</li>
+        <li><strong>Egress:</strong> ${plan.egress ? `${formatUsd(plan.egress)} for transfer beyond the 500 GB included in the project` : 'within the 500 GB included per project, $0'}.</li>
+        ${launch && scale ? `<li><strong>On Scale:</strong> Lakebase Postgres costs ${formatUsd(scale.database)} and Functions cost ${formatUsd(scale.functions)}. The other line items stay the same.</li>` : ''}
+        <li><strong>Total:</strong> ${[launch && `${formatUsd(launch.total)}/month on Launch`, scale && `${formatUsd(scale.total)}/month on Scale`].filter(Boolean).join(', ')}.</li>
+      </ul>
+      ${
+        chart
+          ? `<img class="my-4" src="/images/pricing/${chart.file}.webp" alt="" width="640" height="221" loading="lazy" />
+      <p>${cu.toLocaleString('en-US')} CU-hours a month ${chart.text}.</p>`
+          : ''
+      }`;
+};
+
+const exampleAppsAnswer = `
+      <p><strong>Each estimate covers the entire app for one month, across all projects and branches. Neon has no monthly minimum or per-project fee.</strong> We use 1 TB = 1,000 GB and round line items to the nearest cent and totals to the nearest dollar.</p>
+      <p>We use these <a href="${LINKS.docs}/introduction/plans">published rates</a>:</p>
+      <ul>
+        <li><strong>Lakebase Postgres:</strong> CU-hours × $0.106 (Launch) or $0.222 (Scale), plus storage GB-months × $0.35. Add up compute size × hours running at each size. Suspended compute uses no CU-hours, but storage is still billed.</li>
+        <li><strong>Managed Better Auth:</strong> included up to 1M monthly active users per project on paid plans.</li>
+        <li><strong>Branches:</strong> $0 means no extra branch fee within the plan allowance (10 per project on Launch, 25 on Scale). The Postgres figures already include branch compute and billable storage.</li>
+        <li><strong>Object Storage:</strong> GB-months × $0.023.</li>
+        <li><strong>Functions:</strong> active Capacity-Hours × $0.10 (Launch) or $0.12 (Scale), plus waiting Capacity-Hours × $0.025 or $0.03, plus $0.60 per million invocations. API calls are modeled at 0.25 seconds and 30% CPU; agent runs at 20 seconds and 10% CPU.</li>
+        <li><strong>Egress:</strong> add up public transfer from Postgres, Object Storage, and Functions in each project. Only the amount above 500 GB per project per month costs $0.09/GB. For example, the production SaaS pays (750 GB − 500 GB) × $0.09 = $22.50.</li>
+      </ul>
+      <p>Not included in these totals: instant restore history ($0.20/GB-month), snapshots ($0.09/GB-month), branches beyond those included in your plan ($1.50/branch-month), and AI Gateway usage, which is billed from prepaid credits at model provider list prices with no markup. Realtime is free during the beta.</p>
+      <p>Here's what each example app uses and what it costs:</p>
+      ${scenarios.map(exampleAppAnswer).join('')}
+      <p>Your actual costs will vary based on:</p>
+      <ul>
+        <li>How much your database autoscales and how long it runs before scaling to zero</li>
+        <li>Your data size, number of branches, and history window for instant restore</li>
+        <li>How long your functions run and how much of that time is spent waiting on I/O</li>
+        <li>How much data you store in Object Storage and transfer out</li>
+      </ul>
+      <p>Neon bills for actual usage, not estimates. Use these examples as reference points, then monitor your usage in the <a href="${LINKS.console}">Neon Console</a>. <a href="${LINKS.billing}">Learn more about how Neon billing works.</a></p>
+    `;
+
+const agentApp = scenarios.find(({ id }) => id === 'agent-app');
+const productionSaas = scenarios.find(({ id }) => id === 'production-saas');
 
 const faqItems = [
   {
@@ -82,7 +166,7 @@ const faqItems = [
       <p>On the Free plan, each project gets 100 CU-hours of <strong>database compute</strong> per month, and compute automatically scales down to zero when idle. What this means in practice:</p>
       <ul>
         <li>You can create up to 100 projects, each with its own independent 100 CU-hour allowance</li>
-        <li>CU-hours are only consumed while a database is actively running queries. When a project is idle, compute scales to zero and uses no CU-hours</li>
+        <li>CU-hours accrue while compute is running, including idle time before it scales to zero. Suspended compute uses no CU-hours</li>
         <li>Usage is typically spread across short bursts of activity, not continuous runtime</li>
       </ul>
       <p>A realistic example for a single project:</p>
@@ -100,7 +184,7 @@ const faqItems = [
     answer: `
       <p>The Free plan is permanent, not a trial, and doesn't require a credit card. Most limits are per project, and none of them delete your data:</p>
       <ul>
-        <li>If a project uses up its 100 CU-hours or 5 GB of network transfer for the month, its compute is suspended until the next billing period</li>
+        <li>If a project uses up its 100 CU-hours or 5 GB of network transfer for the month, its compute is suspended until the next billing period. Your other projects keep running, each with its own 100 CU-hours and 5 GB.</li>
         <li>If a project exceeds 1 GB of Postgres storage, or your projects exceed 20 GB in total, operations that increase storage fail until you free space</li>
         <li>Branch creation fails once a project has 10 branches</li>
       </ul>
@@ -130,55 +214,18 @@ const faqItems = [
     `,
   },
   {
-    question: 'How are the workload cost estimates calculated?',
+    question: 'How are the example app costs calculated?',
     id: 'workload-cost-estimates',
+    answer: exampleAppsAnswer,
+  },
+  {
+    question: 'How do I compare backend costs across providers?',
+    id: 'compare-backend-costs',
     answer: `
-      <p><strong>The typical monthly cost estimates shown in our pricing plans are based on representative database workloads that reflect common usage patterns across different application types. These estimates cover Postgres compute and storage only. They don't factor in Object Storage, Functions, or AI Gateway usage, which are billed separately.</strong></p>
-      <p>Each estimate combines two components:</p>
-      <ul>
-        <li><strong>Database compute cost:</strong> Based on the specified CU-hours per month. </li>
-        <li><strong>Database storage cost:</strong> Based on the specified amount of database storage in GB. </li>
-      </ul>
-      <p>These estimates help you compare typical workloads across plans.</p>
-      <p>Here's a detailed breakdown of each of the workload sizes and what they represent:</p>
-      <h3 class="mt-6 text-lg text-white font-semibold">Intermittent load</h3>
-      <p>
-        140 CU-hours compute, 1 GB-month of storage. Typical of a small database that doesn't need to run 24/7.
-        <img class="my-4" src="/images/pricing/140-CU-Hours.webp" alt="" width="640" height="221" loading="lazy" />
-        A database using 140 CU-hours compute per month can scale to zero when idle, and start back up within a few hundred milliseconds when it's needed. When it's running it is set to a minimum size of 0.25 CU but can scale up to 2 CU when needed.</p>
-      <h3 class="mt-6 text-lg text-white font-semibold">Low load</h3>
-      <p>
-        190 CU-hours compute, 5 GB-month of storage. A small database that <em>does</em> need to run 24/7.
-        <img class="my-4" src="/images/pricing/190-CU-Hours.webp" alt="" width="640" height="221" loading="lazy" />
-        Once scale to zero is disabled, the minimum CU-hours a database can use in a month is about 182.5 <em>(about 730 hours in a month × 0.25 minimum CU size ≈ 182.5)</em>, so this example represents a database that has scale to zero disabled but only occasionally needs to scale above the 0.25 minimum size. Good for small production applications and databases that need to be always-on for features like real-time sync.
-      </p>
-      <h3 class="mt-6 text-lg text-white font-semibold">Medium load</h3>
-      <p>
-        720 CU-hours compute, 10 GB-month of storage. Representative of a constant-load application database.
-        <img class="my-4" src="/images/pricing/720-CU-Hours.webp" alt="" width="640" height="221" loading="lazy" />
-        As you can see from the autoscaling chart above, 720 CU hours translates to a database that scales between 0.5 and 4 CU based on load. 
-      </p>
-      <h3 class="mt-6 text-lg text-white font-semibold">High load</h3>
-      <p>
-        3,000 CU-hours compute, 100 GB-month of storage.
-        <img class="my-4" src="/images/pricing/3000-CU-Hours.webp" alt="" width="640" height="221" loading="lazy" />
-        As an example, a database that is scaling between 3 CU and 7 CU will often use around 3000 CU hours in a month. This level represents production applications with sustained traffic, higher data volumes, and more complex queries requiring consistent compute resources.
-      </p>
-      <h3 class="mt-6 text-lg text-white font-semibold">XL load</h3>
-      <p>
-        6,000 CU-hours compute, 1,000 GB-month of storage.
-        <img class="my-4" src="/images/pricing/6000-CU-Hours.webp" alt="" width="640" height="221" loading="lazy" />
-        A database scaling between 6 and 14 CU can use in the range of 6,000 CU hours in a month. This is representative of large-scale production workloads with high traffic volumes, extensive datasets, and applications requiring significant compute capacity and storage.
-      </p>
-      
-      <p>Your actual costs will vary based on:</p>
-      <ul>
-        <li>How much your database autoscales based on actual query load</li>
-        <li>How long your computes run before scaling to zero</li>
-        <li>Your actual data size and number of branches</li>
-        <li>Your configured history window for instant restore (affects History storage costs)</li>
-      </ul>
-      <p>Remember that Neon bills based on actual usage, not estimates. Use these workload examples as reference points, then monitor your usage in the <a href="${LINKS.console}">Neon Console</a> to understand your real costs. <a href="${LINKS.billing}">Learn more about how Neon billing works.</a></p>
+      <p>Compare the same workload and the same level of isolation. Include plan fees, compute credits, branch lifetimes, monthly active users, file storage, Functions, and egress. Check which allowances apply per project and which apply across the account.</p>
+      <p>For example, the <a href="#agent-app">AI agent app</a> runs 100 isolated projects, each with a dev branch. At 0.25 CU for 28.8 hours per project, that's 100 × 0.25 × 28.8 = 720 CU-hours in total. Launch costs about ${formatUsd(agentApp.launch.total)}/month for all 100 backends (${formatUsd(agentApp.launch.total / 100)} per backend on average), excluding model usage. One shared database is a different setup.</p>
+      <p>For an always-on instance, price the hours it's provisioned and state whether you sized it for average or peak load. For autoscaling, use actual CU-hours, not peak size × 730 hours.</p>
+      <p>Match security, compliance, and uptime requirements. The <a href="#production-saas">production SaaS</a> with 250,000 monthly active users costs about ${formatUsd(productionSaas.launch.total)}/month on Launch or ${formatUsd(productionSaas.scale.total)}/month on Scale. Both include Auth at that volume. Choose Scale if you need an uptime SLA.</p>
     `,
   },
   {
@@ -208,8 +255,9 @@ const faqItems = [
       <p>Public network transfer is counted per project, not per account:</p>
       <ul>
         <li>Free plan: 5 GB per project per month, across up to 100 projects</li>
-        <li>Launch and Scale: 500 GB per project per month, then $0.10 per GB</li>
+        <li>Launch and Scale: 500 GB per project per month, then $0.09 per GB</li>
       </ul>
+      <p>There's no account-wide egress total. For example, 10 Free projects can each use 5 GB in the same month, and a project that uses up its 5 GB doesn't affect your other projects.</p>
       <p>Each project's allowance is shared by everything in it: Postgres, Object Storage, and Functions. Eligible startups can apply for up to $100k in credits through the <a href="${LINKS.startups}">Startup Program</a>. <a href="${LINKS.docs}/introduction/network-transfer">Learn how to reduce network transfer.</a></p>
     `,
   },
@@ -234,7 +282,7 @@ const faqItems = [
         <li><strong>Free plan:</strong> up to 100 projects at $0, each with its own 100 CU-hours and 1 GB of storage, enough to build and test a database-per-tenant app.</li>
         <li><strong>Launch and Scale:</strong> you pay only for the compute each tenant actually runs and the storage it holds. Idle tenant databases scale to zero, so inactive tenants don't add compute cost; storage is still billed. Launch includes 100 projects, and Scale includes 1,000, with more on request.</li>
       </ul>
-      <p>For example, 100 tenant databases on Launch, each running at 0.25 CU for about an hour a day and storing 150 MB, use about 750 CU-hours and 15 GB of storage: roughly $85 a month in total, or about $0.85 per tenant.</p>
+      <p>For example, 100 tenant databases on Launch, each running at 0.25 CU for about an hour a day and storing 150 MB, use about 750 CU-hours and 15 GB of storage: roughly $85 a month for Postgres alone, or about $0.85 per tenant. The <a href="#agent-app">AI agent app example</a> models a different workload with Auth, files, and Functions.</p>
       <p>Platforms that provision databases for their users at scale can apply to the <a href="${LINKS.programsAgents}">Agent Plan</a>. For design guidance, see <a href="${LINKS.docs}/guides/multitenancy">Multitenancy with Neon</a>.</p>
     `,
   },
@@ -264,21 +312,14 @@ const faqItems = [
       <p>In Neon, you don't provision or manage database storage in advance. It scales automatically and invisibly as your data grows. At the end of each month, you're billed for the database storage actually consumed per project, measured in GB-months.</p>
       <p>Neon bills storage usage using two separate metrics:</p>
       <p><strong>History storage (or instant restore storage)</strong></p>
-      <p><strong>Instant restore</strong> relies on Neon retaining a history of database changes so you can restore a branch to a previous point in time, create branches from past states, run Time Travel queries, and more. How long that history is kept is controlled by the <strong>history window</strong> on <strong>Settings → Instant restore</strong> (1 day by default on paid plans). See <a href="${LINKS.docs}/introduction/history-window">History window</a>.</p>
-      <p><strong>History</strong> storage is billed based on the amount of Write-Ahead Log (WAL) retained within that history window, at $0.20 per GB-month on paid plans. This is billed separately from your regular database storage.</p>
+      <p><strong>Instant restore</strong> relies on Neon retaining a history of database changes so you can restore a branch to a previous point in time, create branches from past states, run Time Travel queries, and more. How long that history is kept is controlled by the <strong>history window</strong> on <strong>Settings → Instant restore</strong> (1 day by default on paid plans). See <a href="${LINKS.docs}/postgres/backup-restore/history-window">History window</a>.</p>
+      <p>On paid plans, Neon charges $0.20 per GB-month for write-ahead log (WAL) history retained on root branches. Child branches don't add instant restore charges. Database storage is billed separately.</p>
       <p>If you don't need deep recovery or long Time Travel, shorten the history window to reduce costs.</p>
       <p><strong>Database storage (root and child branches)</strong></p>
-      <p>This is the storage used by your database data itself. Since Neon databases can branch, this is how branches contribute to database storage:</p>
+      <p>On paid plans, <a href="${LINKS.docs}/introduction/plans#storage">Postgres storage</a> costs $0.35 per GB-month:</p>
       <ul>
-        <li>Root branches are billed based on their actual data size (for example, 5 GB)</li>
-        <li>Child branches <em>might</em> be billed based on the minimum of: the accumulated data changes since the branch was created, or the underlying storage footprint, which is zero if the branch is still within the history window used for instant restore (in this case, the child branch effectively shares storage with its parent).</li>
-      </ul>
-      <p>The sum of both components will be billed as your database storage at $0.35 per GB-month.</p>
-      <p>What this implies:</p>
-      <ul>
-        <li>A child branch that has no data changes compared to its parent and is still within the <a href="${LINKS.docs}/introduction/history-window">history window</a> does not incur additional database storage costs.</li>
-        <li>As a child branch accumulates changes over time, its storage usage increases.</li>
-        <li>If a child branch falls out of the history window, it becomes as expensive as a root branch, since it no longer shares storage with its parent.</li>
+        <li>Root branches are billed for their actual data size.</li>
+        <li>Child branches share data with their parent through copy-on-write. A new branch adds no storage charge. You pay for accumulated changes on the child branch, capped at its logical data size.</li>
       </ul>
       <p>To keep database storage costs low, keep child branches short-lived: set <a href="${LINKS.docs}/guides/branch-expiration">expiration times</a>, <a href="${LINKS.docs}/guides/reset-from-parent">reset them</a> frequently, or delete branches when they're no longer needed.</p>
     `,
@@ -371,6 +412,7 @@ const PricingPage = () => (
       dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
     />
     <Hero />
+    <BackendScenarios />
     <Logos className="mt-[104px] md:mt-20" logos={logos} size="sm" />
     <Plans
       className="mt-[200px] scroll-mt-5 px-safe xl:mt-[184px] lg:mt-40 md:mt-[120px]"

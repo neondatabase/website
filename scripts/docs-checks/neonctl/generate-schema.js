@@ -59,16 +59,83 @@ function stringLiteralValue(node) {
   return undefined;
 }
 
-function arrayLiteralStrings(node, consts) {
+function arrayLiteralStrings(node, consts, seen = new Set()) {
+  const keys = objectKeysCallStrings(node, consts);
+  if (keys) return keys;
   if (!node || !ts.isArrayLiteralExpression(node)) return undefined;
   const out = [];
   for (const el of node.elements) {
+    // `...OTHER` / `...(Object.keys(OBJ) as K[])`: logs.ts builds
+    // LOG_SOURCE_CHOICES as `[...LOG_SOURCES, ...Object.keys(ALIASES)]`.
+    if (ts.isSpreadElement(el)) {
+      const inner = unwrapExpression(el.expression);
+      const spread =
+        objectKeysCallStrings(inner, consts) ??
+        (inner &&
+        ts.isIdentifier(inner) &&
+        consts &&
+        consts.has(inner.text) &&
+        !seen.has(inner.text)
+          ? arrayLiteralStrings(consts.get(inner.text), consts, new Set(seen).add(inner.text))
+          : undefined);
+      if (spread === undefined) return undefined;
+      out.push(...spread);
+      continue;
+    }
     const v = stringLiteralValue(el) ?? enumMemberString(el, consts);
     // All-or-nothing: a partially resolved list (e.g. an enum member whose
     // enum isn't in `consts`) is worse than none — it would validate real
     // values as invalid choices.
     if (v === undefined) return undefined;
     out.push(v);
+  }
+  return out;
+}
+
+// True for any `Object.keys(x)` call. collectModuleConsts pools these
+// before every const is known, so `const MODES = Object.keys(OPTS)` resolves
+// later, when objectKeysCallStrings runs with the full `consts` map.
+function isObjectKeysCall(node) {
+  const e = unwrapExpression(node);
+  return Boolean(
+    e &&
+    ts.isCallExpression(e) &&
+    ts.isPropertyAccessExpression(e.expression) &&
+    ts.isIdentifier(e.expression.expression) &&
+    e.expression.expression.text === 'Object' &&
+    e.expression.name.text === 'keys' &&
+    e.arguments.length === 1
+  );
+}
+
+// `Object.keys({ a: true, b: true })` → ['a', 'b']. logs.ts builds
+// LOG_SOURCES this way so the build fails when the SDK gains a source the
+// CLI doesn't offer. Only plain identifier or string-literal keys resolve.
+// The argument can also name a module-level const object
+// (`Object.keys(LOG_SOURCE_ALIASES)`), resolved through `consts`.
+function objectKeysCallStrings(node, consts) {
+  const e = unwrapExpression(node);
+  if (
+    !e ||
+    !ts.isCallExpression(e) ||
+    !ts.isPropertyAccessExpression(e.expression) ||
+    !ts.isIdentifier(e.expression.expression) ||
+    e.expression.expression.text !== 'Object' ||
+    e.expression.name.text !== 'keys' ||
+    e.arguments.length !== 1
+  ) {
+    return undefined;
+  }
+  let obj = unwrapExpression(e.arguments[0]);
+  if (obj && ts.isIdentifier(obj) && consts && consts.has(obj.text)) {
+    obj = unwrapExpression(consts.get(obj.text));
+  }
+  if (!obj || !ts.isObjectLiteralExpression(obj)) return undefined;
+  const out = [];
+  for (const p of obj.properties) {
+    if (!ts.isPropertyAssignment(p) && !ts.isShorthandPropertyAssignment(p)) return undefined;
+    if (ts.isIdentifier(p.name) || ts.isStringLiteral(p.name)) out.push(p.name.text);
+    else return undefined;
   }
   return out;
 }
@@ -177,6 +244,7 @@ function collectModuleConsts(sf) {
           ts.isArrayLiteralExpression(init) ||
           ts.isNumericLiteral(init) ||
           ts.isTemplateExpression(init) ||
+          isObjectKeysCall(init) ||
           stringLiteralValue(init) !== undefined)
       ) {
         consts.set(decl.name.text, init);
@@ -214,6 +282,11 @@ function resolveSpecObject(expr, consts) {
   const e = unwrapExpression(expr);
   if (!e) return undefined;
   if (ts.isObjectLiteralExpression(e)) return e;
+  // A bare const, e.g. docs.ts's `.positional('query', QUERY_POSITIONAL)`.
+  if (ts.isIdentifier(e) && consts && consts.has(e.text)) {
+    const c = unwrapExpression(consts.get(e.text));
+    return c && ts.isObjectLiteralExpression(c) ? c : undefined;
+  }
   if (
     ts.isElementAccessExpression(e) &&
     ts.isIdentifier(e.expression) &&

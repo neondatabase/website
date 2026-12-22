@@ -22,17 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Generate a CMS based on your Neon Postgres schema - Neon
-  description: >-
-    Flashboard is an instant CMS for your Postgres database. Connect your Neon
-    database and get a full admin panel with a Notion-style editor, file
-    uploads, and more - no setup required.
+  description: 'Flashboard connects to your Neon Postgres database and generates a CMS admin panel with a Notion-style editor and file uploads, no headless CMS needed.'
   keywords: []
   noindex: false
   ogTitle: Generate a CMS based on your Neon Postgres schema - Neon
-  ogDescription: >-
-    Flashboard is an instant CMS for your Postgres database. Connect your Neon
-    database and get a full admin panel with a Notion-style editor, file
-    uploads, and more - no setup required.
+  ogDescription: 'Flashboard connects to your Neon Postgres database and generates a CMS admin panel with a Notion-style editor and file uploads, no headless CMS needed.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/generate-a-cms-based-on-your-neon-postgres-schema/social.png
 ---

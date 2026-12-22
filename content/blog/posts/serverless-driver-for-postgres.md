@@ -20,7 +20,7 @@ cover:
 isFeatured: false
 seo:
   title: Edge-compatible Serverless Driver for Postgres - Neon
-  description: Postgres driver over WebSocket
+  description: 'Neon''s @neondatabase/serverless driver connects to Postgres over WebSockets from Cloudflare Workers, as a drop-in replacement for node-postgres.'
   keywords: []
   noindex: false
   ogTitle: Edge-compatible Serverless Driver for Postgres - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/social.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/cover.jpg)
+![Vercel and Cloudflare Workers logos on a dark background with abstract white shapes](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/cover.jpg)
 
 Serverless computing has a range of benefits. It means quick and simple deployments with no servers to manage or maintain. It means true scalability, serving a large demand without breaking a sweat if and when you get it. (On the other hand, it also means pay-per-use, so you don’t end up out of pocket on hosting costs if a very large demand never comes). Serverless typically also means low latency because your code runs near users.
 
@@ -48,7 +48,7 @@ We plan to extend and improve this driver in the coming weeks. In particular, we
 
 ## How to use it
 
-As [we’ve explained elsewhere](https://blog.cloudflare.com/neon-postgres-database-from-workers/), the `@neondatabase/serverless` driver is a drop-in replacement for [node-postgres](https://node-postgres.com/), the popular npm `pg` package you may already know. After going through our [getting started](https://neon.com/docs/get-started-with-neon/signing-up/) process to set up a Neon database, you could create a minimal Cloudflare Worker to ask Postgres for the current time like so:<br />
+As [we’ve explained elsewhere](https://blog.cloudflare.com/neon-postgres-database-from-workers/), the `@neondatabase/serverless` driver is a drop-in replacement for [node-postgres](https://node-postgres.com/), the popular npm `pg` package you may already know. After going through our [getting started](https://neon.com/docs/get-started/signing-up) process to set up a Neon database, you could create a minimal Cloudflare Worker to ask Postgres for the current time like so:<br />
 
 1. **Create a new Worker** — Run `npx wrangler init neon-cf-demo` and accept all the defaults. Enter the new folder with `cd neon-cf-demo`.<br />
 2. **Install our driver package** — Run `npm install @neondatabase/serverless`.<br />
@@ -81,7 +81,7 @@ If the Worker hasn’t been run in a while, you may experience a few seconds of 
 
 For an example with a bit more bite, [check out the source](https://github.com/neondatabase/serverless-cfworker-demo) for our [nearest UNESCO World Heritage sites app](https://places-neon-demo.pages.dev/). This uses IP geolocation in Cloudflare Workers and nearest-neighbor sorting in PostGIS.
 
-![Demo app](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/demo-app-1024x822-faca4b3e.png)
+![Demo app listing the nearest UNESCO World Heritage sites to Brighton, such as Maritime Greenwich at 70 km, found via IP geolocation](https://cdn.neonapi.io/public/images/pages/blog/serverless-driver-for-postgres/demo-app-1024x822-faca4b3e.png)
 
 How does this work? We take the coordinates supplied to our Cloudflare Worker in `request.cf.longitude` and `request.cf.latitude`. We then feed these coordinates to a SQL query that uses the [PostGIS distance operator `&lt;-&gt;`](https://postgis.net/docs/geometry_distance_knn.html) to order our results:
 
@@ -159,9 +159,9 @@ The SCRAM-SHA-256 [RFC](https://www.rfc-editor.org/rfc/rfc7677#section-4) recomm
 
 You may already see a problem here. Edge functions establish a new database connection on each run, and we want that to be as quick as possible. Even worse, serverless providers typically limit the CPU time allocated to each run. For example, a Cloudflare Worker currently gets 10ms on the free plan or 50ms on the paid plan. 100ms of SCRAM calculations would use that up (and then some) before we even got started on making a query.
 
-In the medium term, we may look at reducing the number of SCRAM rounds our servers demand. Since we generate all database passwords on our platform, we can in principle, do that without compromising security by increasing password length (and, therefore the size of the brute-force search space) simultaneously. For now, we instead fall back to cleartext authentication by automatically using our [Workaround D](https://neon.com/docs/connect/connectivity-issues#d-specify-the-endpoint-id-in-the-password-field). This is OK since mandatory TLS secures our database connections and authenticates that the database server is really who it says it is.
+In the medium term, we may look at reducing the number of SCRAM rounds our servers demand. Since we generate all database passwords on our platform, we can in principle, do that without compromising security by increasing password length (and, therefore the size of the brute-force search space) simultaneously. For now, we instead fall back to cleartext authentication by automatically using our [Workaround D](https://neon.com/docs/connect/connection-errors#d-specify-the-endpoint-id-in-the-password-field). This is OK since mandatory TLS secures our database connections and authenticates that the database server is really who it says it is.
 
-(On a related note, earlier work by [Arthur](https://neon.tech/about-us/) on a driver based on deno-postgres uncovered SCRAM-related bugs [in both deno-postgres](https://github.com/denodrivers/postgres/pull/411) [and Deno itself](https://github.com/denodrivers/postgres/pull/411)).
+(On a related note, earlier work by [Arthur](https://neon.com/about-us) on a driver based on deno-postgres uncovered SCRAM-related bugs [in both deno-postgres](https://github.com/denodrivers/postgres/pull/411) [and Deno itself](https://github.com/denodrivers/postgres/pull/411)).
 
 ### Latency
 

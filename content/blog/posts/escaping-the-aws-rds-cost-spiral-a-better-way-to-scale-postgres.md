@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/escaping-the-aws-rds-cost-spiral-a-better-way-to-scale-postgres/cover.jpg
-  alt: null
+  alt: 'AWS logo on a silver coin surrounded by orange spiral rings and falling coins on a dark background'
 isFeatured: false
 seo:
   title: Escaping the AWS RDS Cost Spiral - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/escaping-the-aws-rds-cost-spiral-a-better-way-to-scale-postgres/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/escaping-the-aws-rds-cost-spiral-a-better-way-to-scale-postgres/neon-cost-spiral-1024x576-815e734b.jpg)
+![AWS logo on a silver coin surrounded by orange spiral rings and falling coins on a dark background](https://cdn.neonapi.io/public/images/pages/blog/escaping-the-aws-rds-cost-spiral-a-better-way-to-scale-postgres/neon-cost-spiral-1024x576-815e734b.jpg)
 
 If you look at RDS pricing, everything looks quite affordable (storage, compute, backups) – so how are so many teams [spending six figures on it](https://www.reddit.com/r/devops/comments/1gyjwoj/postgres_rds_is_too_expensive/)? Usage is part of the story, of course, but those bills are also very inflated. At scale, there’s more going on. Scaling a database doesn’t just mean more usage, it also means more regions, more environments, stricter recovery policies. That’s when costs really start climbing in AWS.
 
@@ -70,21 +70,21 @@ Once your Postgres instance in RDS reaches a certain size, full logical backups 
 
 ## A Better Architecture for Scaling Postgres
 
-When storage and compute are tightly coupled, when environments are full instance clones, and when scaling is manual, costs naturally spiral as you scale – there’s no other way around it. [Neon](https://neon.tech/home) was built to break this pattern.
+When storage and compute are tightly coupled, when environments are full instance clones, and when scaling is manual, costs naturally spiral as you scale – there’s no other way around it. [Neon](https://neon.com/) was built to break this pattern.
 
-If you’re new here: Neon is a [serverless Postgres platform](https://neon.com/docs/get-started-with-neon/why-neon) built to fix all the inefficiencies of traditional managed databases. By [separating storage and compute](https://neon.com/docs/introduction/architecture-overview) and implementing an innovative storage design with [copy-on-write branching](https://neon.com/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write), Neon enables a more flexible and efficient way to manage Postgres at scale.
+If you’re new here: Neon is a [serverless Postgres platform](https://neon.com/docs/get-started/why-neon) built to fix all the inefficiencies of traditional managed databases. By [separating storage and compute](https://neon.com/docs/introduction/architecture-overview) and implementing an innovative storage design with [copy-on-write branching](https://neon.com/blog/instantly-copy-tb-size-datasets-the-magic-of-copy-on-write), Neon enables a more flexible and efficient way to manage Postgres at scale.
 
 ### Create branches instead of full instances
 
 _**No more duplicating multi-terabyte volumes just to test a migration.**_
 
-Neon lets you spin up [copy-on-write branches](https://neon.tech/flow) of your database in a second, even if you’re working with tens of terabytes. Branches act like fully isolated environments that don’t duplicate storage and reflect their parent perfectly, but they have their own compute endpoint to avoid interfering with production in any way. Whether you need a dev environment, a test sandbox, or a point-in-time clone, you can spin up a branch. They’re instant and lightweight, and can also be handled programmatically via CI/CD or API.
+Neon lets you spin up [copy-on-write branches](https://neon.com/branching) of your database in a second, even if you’re working with tens of terabytes. Branches act like fully isolated environments that don’t duplicate storage and reflect their parent perfectly, but they have their own compute endpoint to avoid interfering with production in any way. Whether you need a dev environment, a test sandbox, or a point-in-time clone, you can spin up a branch. They’re instant and lightweight, and can also be handled programmatically via CI/CD or API.
 
 ### Autoscale compute and storage
 
 _**You only pay for the compute and storage that your databases actually use.**_
 
-[Neon automatically scales compute up or down based on workload](https://neon.tech/use-cases/serverless-apps). If a dev database is not being used, it scales to zero. When demand spikes in production, it scales up in real time, both connections and throughput. Storage also scales dynamically, up or down, with no manual provisioning required. There’s no need to pick an instance size or preallocate storage. Usage drives cost directly, not guesses about peak traffic.
+[Neon automatically scales compute up or down based on workload](https://neon.com/use-cases/bursty-workloads). If a dev database is not being used, it scales to zero. When demand spikes in production, it scales up in real time, both connections and throughput. Storage also scales dynamically, up or down, with no manual provisioning required. There’s no need to pick an instance size or preallocate storage. Usage drives cost directly, not guesses about peak traffic.
 
 ### Restore from any point in time in seconds
 
@@ -121,4 +121,4 @@ Neon implements [point-in-time restore (PITR](https://neon.com/blog/recover-larg
 
 ## If You’re Running Into These Walls…
 
-You’re not alone. Neon offers a modern alternative for scaling Postgres without the architectural baggage that translates not only in a cost spiral but also on a degraded developer experience. [Start a free Neon project](https://neon.tech/) to get a feel for the platform, or [book a call with our team](https://neon.tech/contact-sales) to see if we can help reduce your AWS RDS bill.
+You’re not alone. Neon offers a modern alternative for scaling Postgres without the architectural baggage that translates not only in a cost spiral but also on a degraded developer experience. [Start a free Neon project](https://neon.com/) to get a feel for the platform, or [book a call with our team](https://neon.com/contact-sales) to see if we can help reduce your AWS RDS bill.
