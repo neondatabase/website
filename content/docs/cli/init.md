@@ -9,7 +9,7 @@ summary: >-
   runs interactively by default; pass -y for the recommended setup with no prompts,
   or add flags such as --skill, MCP options, or --claimable for the custom setup.
 enableTableOfContents: true
-updatedOn: '2026-12-18T19:50:56.868Z'
+updatedOn: '2026-12-22T18:46:43.398Z'
 redirectFrom:
   - /docs/reference/cli-init
 ---
