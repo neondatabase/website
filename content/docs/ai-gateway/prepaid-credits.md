@@ -106,8 +106,9 @@ and abuse:
 - **Daily spend limit.** A **$20 per day** limit applies to total usage, but this
   may vary by account.
 
-You can't see your account's current limits in the Console or API yet. A `429`
-response with `REQUEST_LIMIT_EXCEEDED` means you've reached one of them.
+The credits card on the project's **AI Gateway** page in the Console shows your
+current limits. A `429` response with `REQUEST_LIMIT_EXCEEDED` means you've
+reached one of them.
 
 Short-window rate limits, the daily spend limit, and balance depletion are distinct:
 
@@ -117,8 +118,8 @@ Short-window rate limits, the daily spend limit, and balance depletion are disti
 - The **daily spend limit** limits how much you can spend in a single day.
 - **Balance depletion** happens when your prepaid credits run out.
 
-If you're blocked and need a limit raised, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console.
-See [Rate limits](/docs/ai-gateway/models#rate-limits) for details.
+If you're blocked and [need a limit raised](/docs/ai-gateway/models#raise-your-limits), see
+[Rate limits](/docs/ai-gateway/models#rate-limits) for how verified and unverified accounts differ.
 
 When you exceed a limit, the API returns **HTTP 429**:
 
@@ -128,35 +129,6 @@ When you exceed a limit, the API returns **HTTP 429**:
   "message": "You've reached your AI Gateway daily spend limit. You can retry after it resets, or ask Neon support to raise it (we review all increases to prevent abuse): https://console.neon.tech/app/projects?modal=support"
 }
 ```
-
-### Raise your limits with LinkedIn verification
-
-You can raise your AI Gateway limits by verifying your identity with LinkedIn. This is optional, and you can verify now or any time. Neon is part of Databricks, so LinkedIn's consent screen asks you to share your information with Databricks.
-
-Organization admins see the offer on the project's **AI Gateway** page in the Console when their organization isn't verified yet and uses AI Gateway credits or a paid plan. The credits card shows your current limits, with an **Unverified** or **Verified** badge. Below it, a line reads "Verify your identity to raise your limits to ..." and has a **Verify with LinkedIn** button. If you dismiss the line, **Raise limits** next to the limits brings it back.
-
-To verify:
-
-1. Select **Verify with LinkedIn**.
-1. In the **Verify you're a real person** dialog, review what LinkedIn shares and select **Verify on LinkedIn**. Allow popups for the Console if your browser blocks the LinkedIn window.
-1. Sign in to LinkedIn and allow access.
-1. You return to the Console.
-
-When verification succeeds, the Console shows "You're verified on LinkedIn", and higher limits apply within a few minutes. Otherwise, you see one of these messages:
-
-- **One more step on LinkedIn**: your LinkedIn account needs additional verification. Complete it on LinkedIn, then verify again.
-- **LinkedIn verification unavailable**: LinkedIn isn't currently offered in your region or for your account type.
-- **Verification unavailable**: LinkedIn couldn't verify your account.
-
-If you can't or don't want to use LinkedIn, [request a limit increase](/docs/introduction/support#request-a-limit-increase) instead.
-
-> **What we keep:** LinkedIn will ask for permission to share your profile information and verification details. If your verification succeeds, we keep your LinkedIn member ID, profile URL, email domain (not your full email address), current job title and company, most recent education, and language and country settings. If verification doesn't succeed, we don't keep any of it.
->
-> **How we use it:** This gives us signal that you are a real person, which may allow us to offer enhanced features, such as increased AI Gateway limits.
->
-> **What we won't do:** Post on your behalf or access your connections.
->
-> Your information is handled in accordance with our [Privacy Notice](https://www.databricks.com/legal/privacynotice).
 
 ## Model access
 

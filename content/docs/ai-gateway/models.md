@@ -50,9 +50,51 @@ If you hit the limit, you'll receive a `429 Too Many Requests` response with a m
 
 The TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
 
-Both 200,000 TPM limits are soft limits. You can request a higher limit. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console. You can also [raise your limits with LinkedIn verification](/docs/ai-gateway/prepaid-credits#raise-your-limits-with-linkedin-verification).
+Both 200,000 TPM limits are soft limits, and you can raise them. See [Unverified and verified accounts](#unverified-and-verified-accounts) and [Raise your limits](#raise-your-limits).
 
 A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day by default and can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
+
+### Unverified and verified accounts
+
+AI Gateway accounts start as **unverified**, with lower limits. A **verified** account gets higher limits. An organization becomes verified when an organization admin [verifies with LinkedIn](#verify-with-linkedin), or when Neon's trust and safety checks verify it.
+
+To see your organization's current limits, open the project's **AI Gateway** page in the Console (not the Billing page). The credits card shows your current limits, tokens per minute and daily spend, with an **Unverified** or **Verified** badge. While verifying would raise your limits, the Console also shows the limits you get after verifying.
+
+### Raise your limits
+
+You can raise your limits in either of these ways:
+
+- **Verify with LinkedIn.** Organization admins can do this from the Console. See [Verify with LinkedIn](#verify-with-linkedin).
+- **Request a limit increase from support.** This is available on paid plans except Launch. On the project's **AI Gateway** page, open the menu (▾) next to **Verify with LinkedIn** and select **Request limit increase from support**, which opens the support form with your current limits filled in. You can also select **Increase your platform limits** in the Console's support center. The **Free** and **Launch** plans have no support path for limit increases.
+
+#### Verify with LinkedIn
+
+Verifying with LinkedIn is optional, and you can verify now or any time. Neon is part of Databricks, so LinkedIn's consent screen asks you to share your information with Databricks.
+
+Organization admins see the offer on the project's **AI Gateway** page in the Console when their organization isn't verified yet and uses AI Gateway credits or a paid plan. A strip on that page reads "Verify your identity to raise your limits to ..." and has a **Verify with LinkedIn** button. If you dismiss the strip, **Raise limits** next to your limits brings it back.
+
+To verify:
+
+1. Select **Verify with LinkedIn**.
+1. In the **Verify you're a real person** dialog, review what LinkedIn shares and select **Verify on LinkedIn**. Allow popups for the Console if your browser blocks the LinkedIn window.
+1. Sign in to LinkedIn and allow access.
+1. You return to the Console.
+
+When verification succeeds, the Console shows "You're verified on LinkedIn", and higher limits apply within a few minutes. Otherwise, you see one of these messages:
+
+- **One more step on LinkedIn**: your LinkedIn account needs additional verification. Complete it on LinkedIn, then verify again.
+- **LinkedIn verification unavailable**: LinkedIn isn't currently offered in your region or for your account type.
+- **Verification unavailable**: LinkedIn couldn't verify your account.
+
+The verification dialog describes what happens with your information:
+
+> **What we keep:** LinkedIn will ask for permission to share your profile information and verification details. If your verification succeeds, we keep your LinkedIn member ID, profile URL, email domain (not your full email address), current job title and company, most recent education, and language and country settings. If verification doesn't succeed, we don't keep any of it.
+>
+> **How we use it:** This gives us signal that you are a real person, which may allow us to offer enhanced features, such as increased AI Gateway limits.
+>
+> **What we won't do:** Post on your behalf or access your connections.
+>
+> Your information is handled in accordance with our [Privacy Notice](https://www.databricks.com/legal/privacynotice).
 
 ## Pricing
 
@@ -85,7 +127,7 @@ The number of image tokens depends on the image size. Set it with `imageConfig.i
 
 Cost per image is image tokens times the image output rate, rounded to a tenth of a cent, and leaves out prompt and thinking tokens. Every response reports the tokens it used: `usage.image_output_tokens` on chat completions, and the `IMAGE` entry of `usageMetadata.candidatesTokensDetails` on the Gemini endpoint. `gemini-3-pro-image` and `gemini-nano-banana-2-1` also return draft images while they think, marked `thought: true` on the Gemini endpoint. Usage counts only the final image.
 
-Independent of billing, Neon enforces an account-level daily spend limit on AI Gateway usage, separate from the per-minute rate limits above. If your account exceeds it, every AI Gateway endpoint returns `429 Too Many Requests` with error code `REQUEST_LIMIT_EXCEEDED` until the cap resets or the block is lifted. The cap is $20 per day by default, but it may vary by account. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the Console. See [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit this.
+Independent of billing, Neon enforces an account-level daily spend limit on AI Gateway usage, separate from the per-minute rate limits above. If your account exceeds it, every AI Gateway endpoint returns `429 Too Many Requests` with error code `REQUEST_LIMIT_EXCEEDED` until the cap resets or the block is lifted. The cap is $20 per day by default, but it may vary by account. See [Raise your limits](#raise-your-limits) to increase it, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
 ## Which endpoint to use
 
