@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:43:43.171Z'
+updatedOn: '2026-12-22T20:02:36.430Z'
 ---
 
 <InfoBlock>
@@ -251,15 +251,19 @@ password: await getIntegrationToken('neon'), // one token, which expires
 
 ## Choose which database a token is for
 
-The first argument to `getIntegrationToken()` says which database the token is for:
+The first argument to `getIntegrationToken()` says which database the token is for. With one Neon database connected to your project, use `'neon'`.
 
-| Argument      | Selects                                                                                                                                                      |
-| :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `'neon'`      | The Neon database connected to your project without a [connection name](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project) |
-| `'neon/MYDB'` | The Neon database connected with the connection name `MYDB`, which prefixes its variables (`MYDB_DATABASE_URL`)                                              |
-| `'store_...'` | The database with that Vercel resource ID                                                                                                                    |
+If you connect more than one Neon database to the same project, give each extra connection a **Connection Name** when you [connect it](/docs/guides/vercel-managed-integration#connecting-the-database-to-a-vercel-project). The name is a prefix that Vercel adds to that database's environment variables, so they don't clash: with the name `MYDB`, you get `MYDB_DATABASE_URL`, `MYDB_PGHOST`, and so on. Add the same name after a slash to get a token for that database:
 
-`'neon'` matches only a connection with no connection name, and a name has to match exactly. Read the connection string from the prefixed variable too, for example `process.env.MYDB_DATABASE_URL`. If two Neon databases are connected to the project with the same connection name, or both with none, `getIntegrationToken()` throws an `ambiguous_resource` error: give one of the connections a different name, or pass the resource ID.
+| Argument      | Token for                                                                                      |
+| :------------ | :--------------------------------------------------------------------------------------------- |
+| `'neon'`      | The Neon database connected with no connection name. Its variables have no prefix.             |
+| `'neon/MYDB'` | The Neon database connected with the connection name `MYDB`. Its variables start with `MYDB_`. |
+| `'store_...'` | The database with this Vercel resource ID, whatever its connection name.                       |
+
+The name has to match exactly, and `'neon'` doesn't match a connection that has a name. Read the connection string from the same prefixed variable, for example `process.env.MYDB_DATABASE_URL`.
+
+The resource ID is Vercel's ID for the database, and it starts with `store_`. Find it in the database's URL in the Vercel dashboard (open **Storage**, then the database), or in the `id` field of `vercel integration list --json`. Use it if names are ambiguous: when two Neon databases are connected with the same connection name, or both with none, `getIntegrationToken()` throws an `ambiguous_resource` error.
 
 ## Environment variables
 
