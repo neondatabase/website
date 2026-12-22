@@ -24,6 +24,7 @@
  * - <details>/<summary> -> preserved as HTML
  * - CTA -> blockquote with title, description, command, link
  * - CopyPrompt -> description text (buttons/icons omitted)
+ * - PromptBlock -> lead-in sentence + the prompt file in a fenced block
  * - RequestForm -> title + description (form controls omitted)
  * - NeedHelp, Comment -> removed (UI-only)
  *
@@ -50,6 +51,7 @@ const {
 } = require('../components/pages/doc/ai-gateway-model-index/model-markdown');
 const { agentHeaderLines } = require('../constants/agent-directives');
 const { isUnusedOrSharedContent } = require('../constants/content');
+const { SPONSORED_PROJECTS } = require('../constants/sponsored-projects');
 
 // AI Gateway model catalog: <AiGatewayModelIndex/> renders an interactive table
 // with Text/Image tabs and links to per-model copy-paste quickstarts on the web page.
@@ -293,7 +295,9 @@ function resolveAuthorSlug(slug) {
  */
 function getMarkdownOptions() {
   return {
-    extensions: [mdxToMarkdown(), gfmToMarkdown()],
+    // Aligned pipes pad every cell to its column's widest cell, which can double the size
+    // of a table with long cells and push a page past agents' fetch limits.
+    extensions: [mdxToMarkdown(), gfmToMarkdown({ tablePipeAlign: false })],
     bullet: '-',
     listItemIndent: 'one', // "- item" not "-   item"
     emphasis: '_', // Use underscores for emphasis (matches source/Python)
@@ -786,7 +790,13 @@ const componentHandlers = {
         const linkText = a.children?.length > 0 ? childrenToMarkdown(a.children) : href;
 
         const linkChildren = [
-          { type: 'link', url: toAbsoluteUrl(href), children: [{ type: 'text', value: linkText }] },
+          href
+            ? {
+                type: 'link',
+                url: toAbsoluteUrl(href),
+                children: [{ type: 'text', value: linkText }],
+              }
+            : { type: 'strong', children: [{ type: 'text', value: linkText }] },
         ];
         if (description) {
           linkChildren.push({ type: 'text', value: `: ${description}` });
@@ -1251,6 +1261,21 @@ const componentHandlers = {
   },
 
   /**
+   * SponsoredProjects -> the label followed by a link to each sponsored project
+   * <SponsoredProjects />
+   * -> Proudly sponsoring: [Alchemy](https://github.com/alchemy-run/alchemy), [Better-T-Stack](...), ...
+   */
+  SponsoredProjects() {
+    const children = [{ type: 'text', value: 'Proudly sponsoring: ' }];
+    SPONSORED_PROJECTS.forEach(({ name, url }, index) => {
+      if (index > 0) children.push({ type: 'text', value: ', ' });
+      children.push({ type: 'link', url, children: [{ type: 'text', value: name }] });
+    });
+    children.push({ type: 'text', value: '.' });
+    return { type: 'paragraph', children };
+  },
+
+  /**
    * ProgramForm -> hardcoded text based on form type
    * <ProgramForm type="agent" />
    */
@@ -1632,6 +1657,23 @@ const componentHandlers = {
     return { type: 'blockquote', children: paragraphs };
   },
 
+  // Preserve the screenshot and its copyable command, not the image layout props.
+  ImageWithCommand(node) {
+    const src = getAttr(node, 'src');
+    const alt = getAttr(node, 'alt') || '';
+    const description = getAttr(node, 'description');
+    const command = getAttr(node, 'command');
+    const blocks = [];
+    if (src) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'image', url: src, alt }] });
+    }
+    if (description) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'text', value: description }] });
+    }
+    if (command) blocks.push({ type: 'code', lang: 'bash', value: command });
+    return blocks;
+  },
+
   /**
    * CopyPrompt -> emit the description text and a link to the prompt source.
    * The copy button and icon are UI-only and are intentionally omitted.
@@ -1663,6 +1705,28 @@ const componentHandlers = {
    */
   AgentPrompt(node) {
     return componentHandlers.CopyPrompt.call(this, node);
+  },
+
+  /**
+   * PromptBlock -> the prompt file in a fenced block, after a sentence telling an
+   * agent that followed the prompt here not to run it again.
+   */
+  PromptBlock(node) {
+    const src = getAttr(node, 'src');
+    const prompt = fsSync.readFileSync(path.join(projectRoot, 'public', src), 'utf-8').trim();
+    return [
+      {
+        type: 'paragraph',
+        children: [
+          {
+            type: 'text',
+            value:
+              'This prompt is for pasting into an AI coding agent. If it brought you to this page, you are already following it, so continue with the rest of the page.',
+          },
+        ],
+      },
+      { type: 'code', lang: 'text', value: prompt },
+    ];
   },
 
   /**
@@ -2527,7 +2591,11 @@ function buildNavigationFooter(slug, navMap) {
   const lines = ['\n---\n', `## Related docs (${entry.sectionName})\n`];
 
   for (const sibling of entry.siblings) {
-    const url = `${BASE_URL}/${entry.urlPrefix}/${sibling.slug}`;
+    // Nav entries can link outside the section's prefix with an absolute URL
+    // (https://neon.com/guides/...) or a root-relative path (/guides/...).
+    let url = `${BASE_URL}/${entry.urlPrefix}/${sibling.slug}`;
+    if (/^https?:\/\//.test(sibling.slug)) url = sibling.slug;
+    else if (sibling.slug.startsWith('/')) url = `${BASE_URL}${sibling.slug}`;
     lines.push(`- [${sibling.title}](${url})`);
   }
 
@@ -2575,8 +2643,9 @@ function buildPageHeader(slug, navMap, relativePath) {
     }
   }
 
-  // Index line (always) and agent skills line (not on changelog markdown)
-  lines.push(...agentHeaderLines({ skills: !isChangelogPath(relativePath) }));
+  // Index line (always); platform summary and agent skills line (not on changelog markdown)
+  const agentLines = !isChangelogPath(relativePath);
+  lines.push(...agentHeaderLines({ platform: agentLines, skills: agentLines }));
 
   return `${lines.join('\n')}\n\n`;
 }
@@ -2641,7 +2710,7 @@ function addNavigationContext(content, relativePath, navMap) {
  */
 function stripNavigationContext(content) {
   let stripped = content.replace(
-    /^(?:> This page location:[^\n]*\n)?> Full Neon documentation index:[^\n]*\n(?:>\n> Agent skills:[^\n]*\n)?(?:> IMPORTANT: If this page[^\n]*\n)?\n/,
+    /^(?:> This page location:[^\n]*\n)?(?:> Neon is a [^\n]*\n)?> Full Neon documentation index:[^\n]*\n(?:>\n> Agent skills:[^\n]*\n)?(?:> IMPORTANT: If this page[^\n]*\n)?\n/,
     ''
   );
 

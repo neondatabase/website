@@ -10,15 +10,14 @@ summary: >-
   which are covered in separate guides. The `revokeOtherSessions` flag in
   `changePassword()` lets you sign out all other devices in the same call.
 enableTableOfContents: true
-updatedOn: '2026-11-05T12:32:49.453Z'
+updatedOn: '2026-12-02T09:34:18.703Z'
 ---
 
 Manage user profiles and account settings after users sign in. This guide covers:
 
 - Updating profile information (name, image, phone number)
 - Changing passwords securely
-- Changing email addresses with verification
-- Deleting user accounts
+- Refreshing user data
 
 ## Update user profile
 

@@ -40,7 +40,7 @@ describe('generateIndexText — Get started', () => {
     expect(config.getStarted).toContain('https://neon.com/auth.md');
     expect(config.getStarted).toContain('npm i -g neon');
     expect(config.getStarted).toContain('# oauth signup - use --help for other auth options');
-    expect(config.getStarted).toMatch(/^neon auth$/m);
+    expect(config.getStarted).toMatch(/^neon login$/m);
     expect(config.getStarted).toContain('# in the project folder init Neon');
     expect(config.getStarted).toMatch(/^neon init$/m);
     expect(config.getStarted).not.toContain('neon projects create');

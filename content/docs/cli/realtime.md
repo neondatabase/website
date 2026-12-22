@@ -7,20 +7,24 @@ summary: >-
   to connect, `disable` to remove it, `rotate-secret` to replace its shared
   secret, and `subscribe` to stream a live SQL query.
 enableTableOfContents: true
-updatedOn: '2026-11-05T15:33:57.188Z'
+updatedOn: '2026-12-03T23:32:11.857Z'
 redirectFrom:
   - /docs/cli/subscribe
 ---
 
-The `realtime` command enables and disables [Neon Realtime](/docs/realtime/overview) on a branch and rotates the branch's Realtime secret. Once Realtime is on, you can stream a live SQL query's results with `neon realtime subscribe`, and [`neon env pull`](/docs/cli/env) writes the branch's `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` to your `.env`. To manage Realtime declaratively instead, add it to your `neon.ts` with [`neon config add realtime`](/docs/cli/config#add-realtime).
+The `realtime` command enables and disables [Neon Realtime](/docs/realtime/overview) on a branch and rotates the branch's Realtime secret. Once Realtime is on, you can stream a live SQL query's results with `neon realtime subscribe`, and [`neon env pull`](/docs/cli/env) writes the branch's `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` to `.env.local`, or to `.env` if one already exists. To manage Realtime declaratively instead, add it to your `neon.ts` with [`neon config add realtime`](/docs/cli/config#add-realtime).
 
 <CliSubcommands command="realtime" />
 
-If `--project-id` is omitted, the CLI reads it from your [context file](/docs/cli/link) or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
+If `--project-id` is omitted, the CLI reads it from your [context file](/docs/cli/link) or the `NEON_PROJECT_ID` environment variable, or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
 
 ## neon realtime enable (#enable)
 
-Requests Realtime provisioning for a branch. Provisioning finishes in the background, usually within a few seconds. Run it again on a branch that already has Realtime to replace its allowed origins with the ones you pass. Without `--allowed-origin`, a re-run keeps the existing origins.
+Enables Realtime on a branch and waits until the branch applies it, for up to 60 seconds. Pass `--no-wait` to return as soon as the request is accepted; provisioning then finishes in the background, usually within a few seconds. If the wait times out, the command exits with an error, but the change may still be in progress; run the command again to keep waiting. Run it again on a branch that already has Realtime to replace its allowed origins with the ones you pass. Without `--allowed-origin`, a re-run keeps the existing origins. To check a branch's Realtime state later, run [`neon status`](/docs/cli/status): it lists Realtime and its allowed origins when Realtime is enabled.
+
+<Admonition type="important" title="Enabling Realtime restarts your computes">
+Enabling Realtime turns on [logical replication](/docs/guides/logical-replication-neon) for the whole project. This restarts all computes in the project, on all branches, so active connections drop and reconnect. See [Before you enable Realtime](/docs/realtime/overview#get-started).
+</Admonition>
 
 <CliUsage command="realtime enable" />
 
@@ -35,8 +39,10 @@ neon realtime enable --allowed-origin https://app.example.com --allowed-origin h
 ```
 
 ```text
-Realtime enable requested for branch br-cool-darkness-123456.
+Realtime is enabled on branch br-cool-darkness-123456.
 ```
+
+With `--no-wait`, it prints `Realtime enable requested for branch br-cool-darkness-123456.` instead.
 
 ## neon realtime disable (#disable)
 
@@ -94,9 +100,11 @@ Runs a `SELECT` query as a live subscription and prints its results as they chan
 
 <CliOptions command="realtime subscribe" />
 
-The CLI resolves the branch's Realtime URL, secret, and database name for you, the same values [`neon env pull`](/docs/cli/env) writes, so you don't need a `.env` file first. If Realtime is still provisioning, it waits until it's ready. Quote the query so your shell passes it as one argument. If `--project-id` is omitted, it reads it from your [context file](/docs/cli/link) or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
+The CLI resolves the branch's Realtime URL, secret, and database name for you, the same values [`neon env pull`](/docs/cli/env) writes, so you don't need a `.env` file first. If Realtime is still provisioning, it waits until it's ready. Quote the query so your shell passes it as one argument. If `--project-id` is omitted, it reads it from your [context file](/docs/cli/link) or the `NEON_PROJECT_ID` environment variable, or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
 
 The subscription runs until you press Ctrl+C, or until the server closes it or reports an error.
+
+`--debug` turns on [debug mode](/docs/realtime/guides/subscribing#show-full-database-errors) for the subscription, the same as setting `debugMode` in the SDK. When a query is rejected or fails, you see the database's own error message, with its SQLSTATE code when there is one, instead of a generic message.
 
 ### Output
 
@@ -200,6 +208,12 @@ remove  1257d5759a0894512f6859dd60b504e69cbf6f8d9d4d977ee9b3b396661928bf
 ```
 
 </details>
+
+Show the database's full error when a query is rejected or fails:
+
+```bash
+neon realtime subscribe --debug "SELECT * FROM items"
+```
 
 Stream events as newline-delimited JSON, for example to pipe into another tool. Each event is a full snapshot of the result:
 

@@ -19,11 +19,11 @@ cover:
 isFeatured: false
 seo:
   title: Inside branch-based restores in Lakebase Postgres - Neon
-  description: How to make a past database state queryable without rebuilding it first
+  description: 'Why Postgres point-in-time recovery takes hours on RDS, and how Lakebase Postgres restores in seconds by creating a branch at a timestamp, even at 100 TB.'
   keywords: []
   noindex: false
   ogTitle: Inside branch-based restores in Lakebase Postgres - Neon
-  ogDescription: How to make a past database state queryable without rebuilding it first
+  ogDescription: 'Why Postgres point-in-time recovery takes hours on RDS, and how Lakebase Postgres restores in seconds by creating a branch at a timestamp, even at 100 TB.'
   image: https://cdn.neonapi.io/public/images/pages/blog/inside-branch-based-restores-in-lakebase-postgres/social.jpg
 ---
 

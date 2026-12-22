@@ -4,7 +4,7 @@ subtitle: 'Run scheduled jobs and react to object uploads with Neon Function Tri
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-09-19T00:00:00.000Z'
-updatedOn: '2026-10-09T15:17:33.920Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 If you're building a backend, you eventually need work that runs outside the request-response cycle. Some of it runs on the clock: nightly reports, cleanup jobs, periodic syncs. Some of it runs on events: a file lands in storage, and something needs to process it before anyone notices it's there.
@@ -668,6 +668,12 @@ This guide keeps the pipeline narrow so you can see how the two triggers work. A
 - **Multiple schedules on one function**: a function can have several triggers, each evaluated independently. Add a weekly deep-clean trigger with its own `functionPath`, and use `trigger.name` from the request body to tell them apart in the handler.
 - **Larger files**: the handler loads the whole CSV into memory. For files that don't fit, stream the object body and insert in batches inside a transaction.
 - **Notifications**: on the failure path, call a webhook or enqueue an alert instead of only recording the error. The function can reach any external HTTP API. See [Monitor Neon Functions with Sentry](/guides/sentry-neon-functions) for error tracking and alerts.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="MUZrvlObbYQ" title="Event-Driven Architecture is Simpler Than You Think" />
+
+This 8-minute video builds a similar pipeline: an object upload trigger runs AI tagging on each new photo, and a schedule trigger runs a nightly cleanup, both on Neon Functions.
 
 ## Resources
 

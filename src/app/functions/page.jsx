@@ -13,6 +13,7 @@ import {
   functionsPageContent,
   sharedBackendPlatformContent,
 } from 'constants/backend-platform-page-content';
+import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
 import getWebPageJsonLd from 'utils/get-web-page-json-ld';
@@ -55,7 +56,10 @@ const FunctionsPage = () => (
       titleLines={sharedBackendPlatformContent.faqTitleLines}
       variant="light"
     />
-    <BackendServices title={functionsPageContent.backendServices.title} />
+    <BackendServices
+      currentProduct={LINKS.functions}
+      title={functionsPageContent.backendServices.title}
+    />
     <BuiltForAgents />
   </BackendPlatformPage>
 );

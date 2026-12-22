@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/elephantshark-monitor-postgres-network-traffic/cover.jpg
-  alt: null
+  alt: 'Elephantshark mascot, half elephant and half shark, over a window of Postgres network traffic and server to client messages'
 isFeatured: true
 seo:
-  title: 'Introducing Elephantshark, a tool to monitor Postgres network traffic - Neon'
+  title: 'Elephantshark: a tool to monitor Postgres network traffic'
   description: >-
     Elephantshark helps you monitor, understand and troubleshoot Postgres
     servers, clients, drivers and ORMs talking to Postgres.

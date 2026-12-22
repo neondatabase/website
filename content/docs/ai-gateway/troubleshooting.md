@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-11-04T20:10:08.844Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 ## Authentication errors
@@ -24,9 +24,14 @@ The credential exists but lacks the `ai_gateway:invoke` scope.
 
 ### `403 credential not authorized for this branch`
 
-The credential was issued on a branch that is not an ancestor of the branch in the request hostname.
+The gateway couldn't match the credential to the branch in the request hostname. Common causes:
 
-**Fix:** Use a credential issued on the current branch or an ancestor branch. See [Authentication](/docs/ai-gateway/authentication#how-branch-binding-works) for how branch lineage works.
+- The credential was issued on a branch that is not an ancestor of the branch in the request hostname.
+- The branch ID in the request host is mistyped, so it names a branch the credential isn't bound to.
+
+A host that isn't an AI Gateway host at all, for example one that doesn't end in `.neon.tech`, never reaches the gateway. The request fails DNS lookup or returns `404` with an empty body.
+
+**Fix:** Use a credential issued on the current branch or an ancestor branch. See [Authentication](/docs/ai-gateway/authentication#how-branch-binding-works) for how branch lineage works. Use the AI Gateway host from the Neon Console or API. The host format for production is `<branch-id>-api.ai.<cell>.<region>.aws.neon.tech`. Don't construct the host manually.
 
 ### `503 authorization temporarily unavailable`
 
@@ -42,7 +47,7 @@ The credential store or branch resolver is temporarily unavailable.
 
 The `model` field in the request body does not match any entry in the AI Gateway catalog. The error message includes the model ID you sent.
 
-**Fix:** Check the model ID against the [full model catalog](/docs/ai-gateway/models). Use the short form (e.g., `gpt-5-mini`) or the `databricks-` prefixed form (`databricks-gpt-5-mini`) — both are accepted.
+**Fix:** Check the model ID against the [full model catalog](/docs/ai-gateway/models). Use the short form (e.g., `gpt-5-4-mini`) or the `databricks-` prefixed form (`databricks-gpt-5-4-mini`) — both are accepted.
 
 ### `400 model "<model-id>" is not available on the <endpoint> endpoint`
 
@@ -60,6 +65,12 @@ See [Which endpoint to use](/docs/ai-gateway/models#which-endpoint-to-use).
 The request body does not contain a valid `model` field.
 
 **Fix:** Include `"model": "<model-id>"` in the request body.
+
+### `403`: `AI Gateway is not enabled on this account's current plan` (#403-no-ai-gateway-credits)
+
+Your organization hasn't added a payment card and bought AI Gateway credits, so no model is enabled. Every new Free account starts in this state. The response's `unavailable_reason` is `paid_plan_required`, and `GET /v1/models` lists every model with `enabled: false`, the same `unavailable_reason`, and a `recovery_url` that links to your organization's **Billing** page.
+
+**Fix:** Despite the message and the reason name, an organization billed directly by Neon doesn't need to change its plan, including on Free. An organization admin adds a payment card and buys credits on the **Billing** page. See [Buy or top up credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits). Models unlock once Neon confirms access, usually within a few seconds. If your organization can't buy credits in the Console, for example because it's billed through a marketplace, the padlock on your project's **AI Gateway** page shows what to do instead. See [Locked models in the Console](#some-models-are-restricted-in-the-console).
 
 ### Locked models in the Console (#some-models-are-restricted-in-the-console)
 
@@ -81,6 +92,12 @@ Only organization admins can add a card or buy credits. After you buy credits, m
 
 ## Gemini-specific errors
 
+### `404 page not found`
+
+The request didn't reach a gateway route. The Gemini endpoint is served at `/gemini/v1beta/...`, but `google-genai` 3.x defaults to the `v1` API version, so a client configured with only the base URL calls `/gemini/v1/models/...`.
+
+**Fix:** Set `httpOptions.apiVersion` (TypeScript) or `http_options.api_version` (Python) to `v1beta` when you configure the SDK. See [Gemini API](/docs/ai-gateway/gemini#basic-request).
+
 ### `404 unsupported gemini action`
 
 The action in the Gemini endpoint URL is unsupported. The AI Gateway supports Gemini `generateContent` and streaming `streamGenerateContent` calls.
@@ -95,29 +112,13 @@ The `{modelAction}` segment in the Gemini URL path is malformed. It must follow 
 
 ---
 
-## Workspace resolution errors
-
-### `403` or `400`: `could not resolve workspace from host`
-
-The request host does not match the expected format or region.
-
-**Common causes:**
-
-- The host does not end with a trusted suffix (`.neon.tech` in production). Returns 403.
-- The host has no parseable AWS region label. Returns 400.
-- The region in the host has no configured workspace. Returns 404.
-
-**Fix:** Verify that you are using the correct AI Gateway host from the Neon Console or API. The host format for production is `<branch-id>-api.ai.<cell>.<region>.aws.neon.tech`. Do not construct the host manually.
-
----
-
 ## Rate limiting and quota
 
 ### `429`: upstream provider rate limit
 
 The request hit the upstream Databricks/provider rate limit.
 
-**Fix:** Implement exponential backoff. The response includes a `Retry-After` header and provider-specific rate limit headers (`X-Ratelimit-*`). See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting).
+**Fix:** Implement exponential backoff. The response includes a `Retry-After` header and provider-specific rate limit headers (`X-Ratelimit-*`). See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting) and [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback) for automatic backoff and cross-provider fallback patterns.
 
 ### `429`: account quota exceeded
 

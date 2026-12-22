@@ -6,6 +6,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { lakebasePageContent } from '../constants/backend-platform-page-content';
 import LINKS from '../constants/links';
+import { realtimePageContent } from '../constants/realtime-page-content';
+import { softwareFactoryPageContent } from '../constants/software-factory-page-content';
 
 import {
   generateBackendPlatformPageMarkdown,
@@ -15,6 +17,8 @@ import {
   renderFunctionsMarkdown,
   renderObjectStorageMarkdown,
   renderLakebaseMarkdown,
+  renderRealtimeMarkdown,
+  renderSoftwareFactoryMarkdown,
 } from './generate-backend-platform-page-markdown';
 
 const tempDirs = [];
@@ -82,8 +86,19 @@ describe('backend platform page Markdown', () => {
     expect(markdown).toContain('### Text models');
     expect(markdown).toContain('`gemini-3-5-flash`');
     expect(markdown).toContain('| Released |');
-    expect(markdown).toContain('Inference is free during the private preview.');
+    expect(markdown).toContain('Inference draws down your prepaid AI Gateway credits.');
+    expect(markdown).toContain('## Coding agents');
+    expect(markdown).toContain(
+      '- [Claude Code](https://neon.com/guides/claude-code-neon-ai-gateway): '
+    );
+    expect(markdown).toContain('### Hosted agent platforms');
+    expect(markdown.indexOf('## Coding agents')).toBeLessThan(
+      markdown.indexOf('## LLMs belong in your backend.')
+    );
     expect(markdown).toContain('## Compatibility');
+    expect(markdown).toContain('One API key reaches OpenAI, Anthropic, Google Gemini');
+    expect(markdown).toContain('## Key facts');
+    expect(markdown).toContain('- **Daily spend cap.** $20 per day');
     expect(markdown).toContain('## Built for agents and the developers behind them.');
     expect(markdown).toContain('## Trusted at scale.');
   });
@@ -144,6 +159,50 @@ describe('backend platform page Markdown', () => {
     expect(markdown).not.toContain('## Built for agents and the developers behind them.');
   });
 
+  it('formats Software Factory commands, FAQ links, and database requirements as Markdown', () => {
+    const markdown = renderSoftwareFactoryMarkdown();
+    const introduction = markdown.split('\n## ')[0];
+
+    expect(introduction).toContain('](https://neon.com/functions/templates/software-factory)');
+    expect(introduction).toContain('](https://neon.com/docs/ai/software-factory-starter-prompt)');
+    expect(markdown).not.toContain('<a href=');
+    expect(markdown).toContain('](https://neon.com/examples/github-issues-to-prs)');
+    expect(markdown).toContain('```bash\nneon functions new software-factory\n```');
+    expect(markdown).toContain('](https://neon.com/faqs/what-is-a-software-factory)');
+    expect(markdown).toContain('| --- | --- | --- | --- |');
+  });
+
+  it('keeps the software factory FAQ linkable and mirrors every answer', () => {
+    const markdown = renderSoftwareFactoryMarkdown();
+    const { items } = softwareFactoryPageContent.faq;
+    expect(new Set(items.map(({ id }) => id)).size).toBe(items.length);
+    for (const { id, question, answer } of items) {
+      expect(id).toMatch(/^[a-z0-9-]+$/);
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    }
+  });
+
+  it('mirrors the Realtime agent prompt, stack links, resources, and every FAQ answer', async () => {
+    const markdown = renderRealtimeMarkdown(LINKS);
+    const prompt = await fs.readFile(
+      path.resolve(__dirname, '../..', realtimePageContent.setup.prompt.src),
+      'utf8'
+    );
+
+    expect(markdown).toContain(`\`\`\`text\n${prompt.trim()}\n\`\`\``);
+    expect(markdown).toContain('](https://neon.com/docs/realtime/quickstart)');
+    expect(markdown).toContain('- [Next.js](https://neon.com/docs/realtime/examples/nextjs)');
+    expect(markdown).toContain('](https://neon.com/blog/neon-now-has-realtime)');
+    expect(markdown).toContain(
+      '](https://neon.com/faqs/supabase-realtime-alternative-live-sql-joins)'
+    );
+    expect(markdown).not.toContain('<a href=');
+    expect(markdown).not.toMatch(/(^|[^`])``([^`]|$)/m);
+    for (const { question, answer } of realtimePageContent.faqItems) {
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    }
+  });
+
   it('writes all mirrors without deleting other generated Markdown', async () => {
     const rootDir = await fs.mkdtemp(path.join(os.tmpdir(), 'neon-platform-markdown-'));
     tempDirs.push(rootDir);
@@ -154,28 +213,20 @@ describe('backend platform page Markdown', () => {
 
     const files = await generateBackendPlatformPageMarkdown(rootDir);
 
-    expect(files.map((file) => path.basename(file))).toEqual([
-      'functions.md',
-      'ai-gateway.md',
-      'object-storage.md',
-      'auth-page.md',
-      'lakebase.md',
-    ]);
-    expect(await fs.readFile(path.join(outputDir, 'functions.md'), 'utf8')).toContain(
-      '# Long-running functions'
-    );
-    expect(await fs.readFile(path.join(outputDir, 'ai-gateway.md'), 'utf8')).toContain(
-      '# Call the latest models'
-    );
-    expect(await fs.readFile(path.join(outputDir, 'object-storage.md'), 'utf8')).toContain(
-      '# Files that branch with your Neon database'
-    );
-    expect(await fs.readFile(path.join(outputDir, 'auth-page.md'), 'utf8')).toContain(
-      '# Better Auth that branches, managed by Neon'
-    );
-    expect(await fs.readFile(path.join(outputDir, 'lakebase.md'), 'utf8')).toContain(
-      '# The Neon database: Lakebase Postgres'
-    );
+    const headings = {
+      'functions.md': '# Long-running functions',
+      'ai-gateway.md': '# Call the latest models',
+      'object-storage.md': '# Files that branch with your Neon database',
+      'auth-page.md': '# Better Auth that branches, managed by Neon',
+      'lakebase.md': '# The Neon database: Lakebase Postgres',
+      'software-factory.md': '# How to build a software factory with AI coding agents',
+      'realtime.md': '# Live SQL queries, inside Postgres',
+    };
+
+    expect(files).toEqual(Object.keys(headings).map((filename) => path.join(outputDir, filename)));
+    for (const file of files) {
+      expect(await fs.readFile(file, 'utf8')).toContain(headings[path.basename(file)]);
+    }
     expect(await fs.readFile(sentinelPath, 'utf8')).toBe('keep me');
   });
 

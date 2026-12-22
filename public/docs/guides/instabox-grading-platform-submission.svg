@@ -1,0 +1,96 @@
+<svg viewBox="0 35 880 354" width="880" height="354" xmlns="http://www.w3.org/2000/svg" data-name="instabox-grading-platform-submission" role="img" aria-label="The student uploads solution.py. The upload trigger calls POST /grade, which claims the submission row, creates a machine from the snapshot with no credentials, writes the code and then the tests, runs pytest with the assignment timeout, saves the score, and deletes the machine.">
+<defs><marker id="instabox-grading-platform-submission-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="instabox-grading-platform-submission-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="instabox-grading-platform-submission"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="instabox-grading-platform-submission"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="instabox-grading-platform-submission"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="instabox-grading-platform-submission"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="instabox-grading-platform-submission"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="instabox-grading-platform-submission"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="instabox-grading-platform-submission"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-submission"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-submission"] .code, svg[data-name="instabox-grading-platform-submission"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="instabox-grading-platform-submission"] .green { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-submission"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="instabox-grading-platform-submission"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="instabox-grading-platform-submission"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-submission"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="instabox-grading-platform-submission"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-grading-platform-submission"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="instabox-grading-platform-submission"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="instabox-grading-platform-submission"] .code.ok { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-submission"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-submission"] .pill.ok { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-submission"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="instabox-grading-platform-submission"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="instabox-grading-platform-submission"] .mark.ok { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-submission"] .mark.no { stroke: var(--no); }
+  svg[data-name="instabox-grading-platform-submission"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="instabox-grading-platform-submission"] .ln.green { stroke: var(--green); }
+  svg[data-name="instabox-grading-platform-submission"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-grading-platform-submission"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="instabox-grading-platform-submission"] .tick { fill: var(--green); }
+  svg[data-name="instabox-grading-platform-submission"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="instabox-grading-platform-submission"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="instabox-grading-platform-submission"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="instabox-grading-platform-submission"] .tick.off { fill: var(--line); }
+</style>
+  <circle cx="44" cy="65" r="10" class="badge"/>
+  <text x="44" y="69" class="num" text-anchor="middle">1</text>
+  <text x="70" y="70" class="label" text-anchor="start">Upload</text>
+  <text x="170" y="70" class="code" text-anchor="start">PUT solution.py to a presigned URL</text>
+  <text x="856" y="70" class="small" text-anchor="end">Student</text>
+  <path d="M44 77 V101" class="ln green"/>
+  <circle cx="44" cy="107" r="10" class="badge"/>
+  <text x="44" y="111" class="num" text-anchor="middle">2</text>
+  <text x="70" y="112" class="label" text-anchor="start">Trigger</text>
+  <text x="170" y="112" class="code" text-anchor="start">storage_object_created calls POST /grade</text>
+  <text x="856" y="112" class="small" text-anchor="end">Neon</text>
+  <path d="M44 119 V143" class="ln green"/>
+  <circle cx="44" cy="149" r="10" class="badge"/>
+  <text x="44" y="153" class="num" text-anchor="middle">3</text>
+  <text x="70" y="154" class="label" text-anchor="start">Claim</text>
+  <text x="170" y="154" class="code" text-anchor="start">status 'waiting' becomes 'running'</text>
+  <text x="856" y="154" class="small" text-anchor="end">Postgres</text>
+  <path d="M44 161 V185" class="ln green"/>
+  <circle cx="44" cy="191" r="10" class="badge"/>
+  <text x="44" y="195" class="num" text-anchor="middle">4</text>
+  <text x="70" y="196" class="label" text-anchor="start">Create</text>
+  <text x="170" y="196" class="code" text-anchor="start">machine from the snapshot, no credentials</text>
+  <text x="856" y="196" class="small" text-anchor="end">InstaBox</text>
+  <path d="M44 203 V227" class="ln green"/>
+  <circle cx="44" cy="233" r="10" class="badge"/>
+  <text x="44" y="237" class="num" text-anchor="middle">5</text>
+  <text x="70" y="238" class="label" text-anchor="start">Copy</text>
+  <text x="170" y="238" class="code" text-anchor="start">solution.py, then test_solution.py</text>
+  <text x="856" y="238" class="small" text-anchor="end">InstaBox</text>
+  <path d="M44 245 V269" class="ln green"/>
+  <circle cx="44" cy="275" r="10" class="badge"/>
+  <text x="44" y="279" class="num" text-anchor="middle">6</text>
+  <text x="70" y="280" class="label" text-anchor="start">Run</text>
+  <text x="170" y="280" class="code" text-anchor="start">pytest, stopped after timeout_seconds</text>
+  <text x="856" y="280" class="small" text-anchor="end">InstaBox</text>
+  <path d="M44 287 V311" class="ln green"/>
+  <circle cx="44" cy="317" r="10" class="badge"/>
+  <text x="44" y="321" class="num" text-anchor="middle">7</text>
+  <text x="70" y="322" class="label" text-anchor="start">Save</text>
+  <text x="170" y="322" class="code" text-anchor="start">status, passed, total, output</text>
+  <text x="856" y="322" class="small" text-anchor="end">Postgres</text>
+  <path d="M44 329 V353" class="ln green"/>
+  <circle cx="44" cy="359" r="10" class="badge"/>
+  <text x="44" y="363" class="num" text-anchor="middle">8</text>
+  <text x="70" y="364" class="label" text-anchor="start">Delete</text>
+  <text x="170" y="364" class="code" text-anchor="start">the machine</text>
+  <text x="856" y="364" class="small" text-anchor="end">InstaBox</text>
+</svg>

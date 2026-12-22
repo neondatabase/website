@@ -269,16 +269,17 @@ const REGISTRY_CATEGORY_LABELS = {
 
 const UPPERCASE_CATEGORY_WORDS = new Set(['ai', 'api', 'cdn', 'cli', 'llm', 'mcp', 'sdk', 'sql']);
 
-export const registryCategoryLabel = (id) => {
-  if (REGISTRY_CATEGORY_LABELS[id]) return REGISTRY_CATEGORY_LABELS[id];
-  const words = id.split('-').filter(Boolean);
-  return words
+const humanizeRegistryId = (id) =>
+  id
+    .split(/[-_]/)
+    .filter(Boolean)
     .map((word, index) => {
       if (UPPERCASE_CATEGORY_WORDS.has(word)) return word.toUpperCase();
       return index === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word;
     })
     .join(' ');
-};
+
+export const registryCategoryLabel = (id) => REGISTRY_CATEGORY_LABELS[id] ?? humanizeRegistryId(id);
 
 export const normalizeRegistryCategories = (value) => {
   if (!Array.isArray(value)) return [];
@@ -382,13 +383,54 @@ export const normalizeRegistryTemplates = (data) => {
       ...template,
       categories: normalizeRegistryCategories(template.categories),
       website: registryWebsiteUrl(template.website),
-    }));
+      featured: template.featured === true,
+    }))
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
 };
 
 const fetchRegistryJson = async (path) => {
   const response = await fetch(registrySourceUrl(path), registryFetchInit());
   if (!response.ok) return null;
   return response.json();
+};
+
+// registry.schema.json defines an entry's `path` as relative to the index unless the entry has a
+// `source`, so these are the template.json files served next to registry.json.
+const isIndexRelativeTemplate = (template) =>
+  template?.source == null && isSafeTemplateJsonPath(template?.path);
+
+const MARKDOWN_TYPE = 'text/markdown; charset=utf-8';
+
+// Each index-relative template's template.json, and the README.md in the same folder.
+const indexRelativeTemplateFiles = (data) =>
+  normalizeRegistryTemplates(data)
+    .filter(isIndexRelativeTemplate)
+    .flatMap(({ path }) => [
+      { path, contentType: JSON_TYPE },
+      {
+        path: `${path.slice(0, -TEMPLATE_JSON_FILE_NAME.length)}${README_FILE_NAME}`,
+        contentType: MARKDOWN_TYPE,
+      },
+    ]);
+
+export const getRegistryTemplateFilePaths = async () =>
+  indexRelativeTemplateFiles(await fetchRegistryJson('registry.json')).map(({ path }) => path);
+
+const TEMPLATE_FILE_NAMES = new Set([TEMPLATE_JSON_FILE_NAME, README_FILE_NAME]);
+
+// Serves only the template.json and README.md of templates the index lists, so the route can't be
+// used to read other files from the examples repo. Throws when the index is unreachable, so a
+// GitHub outage answers 502 instead of caching a 404 for a template that exists.
+export const resolveRegistryTemplateFilePath = async (segments) => {
+  if (!Array.isArray(segments) || !segments.every((segment) => typeof segment === 'string')) {
+    return null;
+  }
+  const path = segments.join('/');
+  if (!safePathSegments(path) || !TEMPLATE_FILE_NAMES.has(segments.at(-1))) return null;
+  const response = await fetch(registrySourceUrl('registry.json'), registryFetchInit());
+  if (!response.ok) throw new Error(`Function Registry index returned ${response.status}`);
+  const files = indexRelativeTemplateFiles(await response.json());
+  return files.find((file) => file.path === path) ?? null;
 };
 
 const TEMPLATE_JSON_MAX_BYTES = 256 * 1024;
@@ -453,6 +495,65 @@ export const registryEnvironmentRequiredLabel = (value) =>
 export const hasRegistryEnvironmentRequirements = (variables) =>
   variables.some(({ required }) => REGISTRY_ENV_REQUIRED_LABELS.has(required));
 
+const REGISTRY_FEATURE_MAX_ITEMS = 16;
+
+const REGISTRY_FEATURES = {
+  postgres: { label: 'Lakebase Postgres', href: '/docs/postgres/overview' },
+  'lakebase-search': { label: 'Lakebase Search', href: '/docs/ai/lakebase-search' },
+  auth: { label: 'Managed Better Auth', href: '/docs/auth/overview' },
+  'data-api': { label: 'Data API', href: '/docs/data-api/overview' },
+  realtime: { label: 'Realtime', href: '/docs/realtime/overview' },
+  'object-storage': { label: 'Object Storage', href: '/docs/storage/overview' },
+  'ai-gateway': { label: 'AI Gateway', href: '/docs/ai-gateway/overview' },
+  'function-triggers': {
+    label: 'Function Triggers',
+    href: '/docs/compute/functions/triggers/overview',
+    types: {
+      schedule: { label: 'Schedule', href: '/docs/compute/functions/triggers/schedule' },
+      storage_object_created: {
+        label: 'Object upload',
+        href: '/docs/compute/functions/triggers/object-storage',
+      },
+    },
+  },
+};
+
+const REGISTRY_FEATURE_TYPE_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
+
+const isRegistryFeatureId = (id, pattern = REGISTRY_ID_PATTERN) =>
+  typeof id === 'string' && id.length <= REGISTRY_CATEGORY_MAX_LENGTH && pattern.test(id);
+
+const normalizeRegistryFeatureTypes = (value) =>
+  Array.isArray(value)
+    ? [...new Set(value.filter((id) => isRegistryFeatureId(id, REGISTRY_FEATURE_TYPE_PATTERN)))]
+    : [];
+
+export const normalizeRegistryFeatures = (value) => {
+  if (!Array.isArray(value)) return [];
+  const features = value
+    .map((item) => (typeof item === 'string' ? { id: item } : item))
+    .filter((item) => item && isRegistryFeatureId(item.id))
+    .map(({ id, types }) => ({ id, types: normalizeRegistryFeatureTypes(types) }));
+  return features
+    .filter(({ id }, index) => features.findIndex((feature) => feature.id === id) === index)
+    .slice(0, REGISTRY_FEATURE_MAX_ITEMS);
+};
+
+export const registryTemplateFeatures = (template) =>
+  normalizeRegistryFeatures(template?.features).map(({ id, types }) => {
+    const feature = REGISTRY_FEATURES[id];
+    return {
+      id,
+      label: feature?.label ?? humanizeRegistryId(id),
+      href: feature?.href ?? null,
+      types: types.map((typeId) => ({
+        id: typeId,
+        label: feature?.types?.[typeId]?.label ?? humanizeRegistryId(typeId),
+        href: feature?.types?.[typeId]?.href ?? null,
+      })),
+    };
+  });
+
 const pickTemplateJsonFields = (data) => {
   if (!data || typeof data !== 'object') return {};
   const picked = {};
@@ -477,6 +578,8 @@ const pickTemplateJsonFields = (data) => {
     );
   }
   if (typeof data.provider === 'string' && data.provider) picked.provider = data.provider;
+  const features = normalizeRegistryFeatures(data.features);
+  if (features.length > 0) picked.features = features;
   return picked;
 };
 

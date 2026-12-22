@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/aws-privatelink-for-neon-databases/cover.jpg
-  alt: null
+  alt: 'Neon and AWS logos on a white cloud with a chain link icon, on an orange and black background'
 isFeatured: true
 seo:
   title: AWS PrivateLink for Neon Databases - Neon
@@ -34,19 +34,19 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/aws-privatelink-for-neon-databases/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/aws-privatelink-for-neon-databases/neon-aws-privatelink-for-neon-databases-1-1024x576-2721599f.jpg)
+![Neon and AWS logos on a white cloud with a chain link icon, representing AWS PrivateLink for Neon](https://cdn.neonapi.io/public/images/pages/blog/aws-privatelink-for-neon-databases/neon-aws-privatelink-for-neon-databases-1-1024x576-2721599f.jpg)
 
 <Admonition type="important" title="Plans have changed since this post">
 This post refers to the Business and Enterprise plans. Neon's plans are now Free, Launch, and Scale, and Private Networking is available on Scale. See [Private Networking](/docs/guides/neon-private-networking) and the [plans documentation](/docs/introduction/plans).
 </Admonition>
 
-**We just shipped** [Neon Private Networking](https://neon.com/docs/guides/neon-private-networking), **a feature that lets you connect to your Neon database through [AWS PrivateLink](https://aws.amazon.com/privatelink/) with zero exposure to the public internet.** If your infra is in AWS, this feature makes it much easier to meet your security and compliance requirements while enjoying Neon’s developer experience. Private Networking is available in our [Business and Enterprise](https://neon.tech/pricing) plans.
+**We just shipped** [Neon Private Networking](https://neon.com/docs/guides/neon-private-networking), **a feature that lets you connect to your Neon database through [AWS PrivateLink](https://aws.amazon.com/privatelink/) with zero exposure to the public internet.** If your infra is in AWS, this feature makes it much easier to meet your security and compliance requirements while enjoying Neon’s developer experience. Private Networking is available in our [Business and Enterprise](https://neon.com/pricing) plans.
 
 ## Securing Connectivity Between AWS and Neon
 
 If your infrastructure runs on AWS, you’re probably familiar with keeping services inside a VPC for security. Companies using Amazon RDS or Aurora typically deploy those databases in private subnets, ensuring that database traffic never leaves AWS’s internal network.
 
-However, using a managed cloud database service outside your AWS account (like [Neon](https://neon.tech/home)) would mean your application had to connect over the public internet—and even with encryption, sending database queries over the internet can raise security flags. Compliance regulations might also demand guarantees that their data flows are contained within controlled networks, or internal policies might prohibit direct internet access for critical systems.
+However, using a managed cloud database service outside your AWS account (like [Neon](https://neon.com/)) would mean your application had to connect over the public internet—and even with encryption, sending database queries over the internet can raise security flags. Compliance regulations might also demand guarantees that their data flows are contained within controlled networks, or internal policies might prohibit direct internet access for critical systems.
 
 ## How Neon Private Networking works
 
@@ -58,7 +58,7 @@ Neon Private Networking solves this problem by integrating Neon with AWS Private
 
 The entire setup is self-serve and easy to configure, and there’s no code changes required (your database connection string stays the same).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/aws-privatelink-for-neon-databases/ad4nxeumgeqhxu5eim2vxsifjzba28njwvf1nvs8vqrfa-yvglkw8zzyezdarztprq01f0derbhlkc4eyq2y3ijdthd9j-drmtph43nlb8zszt6boof28yabjn9f8lpec8wn7jyu4w-5e10441c.png)
+![Diagram: a client VPC connects through AWS PrivateLink to a Neon VPC endpoint and Neon Private Proxy to Postgres, apart from public access](https://cdn.neonapi.io/public/images/pages/blog/aws-privatelink-for-neon-databases/ad4nxeumgeqhxu5eim2vxsifjzba28njwvf1nvs8vqrfa-yvglkw8zzyezdarztprq01f0derbhlkc4eyq2y3ijdthd9j-drmtph43nlb8zszt6boof28yabjn9f8lpec8wn7jyu4w-5e10441c.png)
 
 ## How to set it up
 
@@ -68,7 +68,7 @@ For step-by-step instructions, [check out our Private Networking setup guide.](h
 
 ## Wrap up
 
-Neon’s Private Networking is available now for all customers on our Business and Enterprise plans. If you have questions, [contact us](https://neon.tech/contact-sales), and we’ll be happy to help.
+Neon’s Private Networking is available now for all customers on our Business and Enterprise plans. If you have questions, [contact us](https://neon.com/contact-sales), and we’ll be happy to help.
 
 ---
 

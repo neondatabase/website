@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/handle-pii-staging-databases/cover.jpg
-  alt: null
+  alt: 'Cards for three PII approaches: anonymization scripts, data masking libraries with Faker code, and synthetic data generation'
 isFeatured: false
 seo:
-  title: How to Handle PII in Staging Databases Without Losing Realistic Data - Neon
+  title: PII in Staging Databases Without Losing Realistic Data
   description: >-
     A guide to managing PII in staging via masking scripts, synthetic data,
     replication, and Neon's anonymized branches.
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/handle-pii-staging-databases/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/handle-pii-staging-databases/neon-pii-1-1024x576-a959cf64.jpg)
+![Illustration of PII handling options: anonymization scripts, data masking libraries using Faker, and synthetic data generation](https://cdn.neonapi.io/public/images/pages/blog/handle-pii-staging-databases/neon-pii-1-1024x576-a959cf64.jpg)
 
 If you’ve got real data, you’ve got a real problem. And that problem has a name – PII.
 
