@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-22T19:03:57.122Z'
+updatedOn: '2026-12-22T19:02:14.129Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -101,7 +101,7 @@ Create a role with [`neon roles create`](/docs/cli/roles#create). Pass `--no-log
 neon roles create --name alex --no-login --project-id <project-id>
 ```
 
-By default, the role joins `neon_superuser`. Pass `--access read_only` or `--access read_write` to create a role scoped to one database's tables instead:
+By default, the role joins `neon_superuser`. Pass `--access read_only` or `--access read_write` to create a role scoped to one database's tables instead (see [Create a least-privilege role](#create-a-least-privilege-role)):
 
 ```bash
 neon roles create --name reporting --access read_only --project-id <project-id>
@@ -439,13 +439,15 @@ ALTER ROLE role_name WITH PASSWORD 'new_password';
 For password requirements, see [Manage roles with SQL](/docs/manage/roles#manage-roles-with-sql). A password set in SQL is saved in your statement history. To avoid that, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
 </Admonition>
 
-A password reset takes effect immediately: the old password stops working on the next connection, so copy the new connection string from the **Connect** modal and update it wherever it is stored (deployment environment variables, secret managers, and `.env` files). Resets are branch-scoped, so reset the role on each branch where it is used.
+A password reset takes effect as soon as the compute applies it. After that, the old password stops working on the next connection, so copy the new connection string from the **Connect** modal and update it wherever it is stored (deployment environment variables, secret managers, and `.env` files). Resets are branch-scoped, so reset the role on each branch where it is used.
 
 A reset from the Console, CLI, or API changes only the password. The role keeps its other attributes (`NOLOGIN`, `VALID UNTIL`, `CONNECTION LIMIT`), memberships, and grants.
 
 Existing open sessions, including already-authenticated pooled connections through PgBouncer, remain connected until they close or the compute restarts or suspends. To disconnect existing direct and pooled connections immediately and require every client to re-authenticate with the new password, [restart the compute](/docs/manage/computes#restart-a-compute).
 
 Resetting a password is also how you rotate the credential behind a connection string. To rotate after a leak or as routine security practice, see [Rotate credentials](/docs/security/security-overview#rotate-credentials).
+
+Console and API password resets apply to the compute asynchronously through an `apply_config` operation. Wait for the operation to finish before testing a login, or use [`neon roles reset-password`](/docs/cli/roles#reset-password), which waits by default. Connecting before the update finishes can fail with `SQLSTATE 28P01` (`password authentication failed`).
 
 ### Set a first password on a role created with SQL
 
@@ -498,6 +500,22 @@ DETAIL:  Only roles with the CREATEROLE attribute and the ADMIN option on role "
 
 Your roles don't have the `ADMIN` option on the default owner role (such as `neondb_owner`) or on roles created in the Console, CLI, or API. You can't change `LOGIN` or `VALID UNTIL` on these roles with SQL, even from another `neon_superuser` role. On Postgres 14 and 15, any role with `CREATEROLE` can change `LOGIN` on an ordinary role created with SQL, such as `app_user`, whichever role created it.
 
+## Create a least-privilege role
+
+To create a restricted application role in one command without placing its final password in SQL history, use [`neon roles create`](/docs/cli/roles#create) with `--access read_write` or `--access read_only`:
+
+```bash
+neon roles create --name <role_name> --access read_write --database <db> --schema public
+```
+
+Replace `--access read_write` with `--access read_only` for read-only table access. When you run this command, the Neon CLI:
+
+1. Creates a non-`neon_superuser` role with `NOLOGIN` and a random throwaway password, and grants the requested privileges on the specified database and schema.
+2. Resets the role's password through the Neon API to a generated SCRAM verifier.
+3. Waits for the compute to apply the configuration (`apply_config`), then enables `LOGIN` and prints the new password.
+
+If your application needs narrower access (for example, specific tables or columns), adjust the role's grants afterward with `REVOKE` and `GRANT` statements, or create the role directly with [SQL](#manage-roles-with-sql).
+
 ## Manage roles with SQL
 
 Roles created with SQL have the same basic `public` schema privileges as newly created roles in a standalone Postgres installation. Unlike roles created in the Neon Console or API, or with `neon roles create` by default, these roles are not granted membership in the [neon_superuser](#the-neonsuperuser-role) role. You must grant these roles the privileges you want them to have.
@@ -527,7 +545,9 @@ CREATE ROLE <name> WITH LOGIN PASSWORD 'password';
 
   Example password: `T3sting!23Ab` (DO NOT USE THIS EXAMPLE PASSWORD)
 
-  Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported. A SCRAM or MD5 hash, including the one psql's `\password` command computes on your machine, fails with `Neon only supports being given plaintext passwords`. Use `ALTER ROLE <name> WITH PASSWORD '<password>'` instead of `\password`.
+  Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported. Passing a pre-hashed `SCRAM-SHA-256$...` or `md5` string, or using psql's `\password` command (which hashes on the client), fails at `COMMIT` with `SQLSTATE XX000` (`SendDeltasToControlPlane`, HTTP 400) and `Neon only supports being given plaintext passwords`. Use `ALTER ROLE <name> WITH PASSWORD '<password>'` instead of `\password`.
+
+  Console, CLI, and API password resets require the role to already have a password. If a role has `PASSWORD NULL` (created without a password clause), set an initial plaintext password with `ALTER ROLE <name> WITH PASSWORD '<temporary_password>'` first, then reset it. See [Set a first password on a role created with SQL](#set-a-first-password-on-a-role-created-with-sql).
 
   The guidelines should help you create a password with approximately 60 bits of entropy. However, depending on the exact characters used, the actual entropy might vary slightly. Always aim for a longer and more complex password if you're uncertain. It's also recommended to use a trusted password manager to create and store your complex passwords safely.
 
@@ -539,6 +559,14 @@ CREATE ROLE <name> WITH LOGIN PASSWORD 'password';
 
   Use a longer password with more character types, then run the statement again.
   </Admonition>
+
+<Admonition type="note" title="SQL password logging and statement history">
+In Neon computes, `log_statement` defaults to `none`, so normal SQL statements (including `CREATE ROLE ... PASSWORD` and `ALTER ROLE ... PASSWORD`) are not written to Postgres server logs.
+
+`pg_stat_statements` (which backs the [Query performance](/docs/introduction/monitor-query-performance) view) records query text in memory, including plaintext passwords passed in SQL. Any role with `neon_superuser` privileges can clear `pg_stat_statements` immediately with `SELECT pg_stat_statements_reset();`.
+
+Because the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) keeps query history, run SQL password statements from an external client such as [psql](/docs/connect/query-with-psql-editor), or provision the role with `neon roles create --access` so the final password is never passed in SQL.
+</Admonition>
 
 For example, to create a read-only role for one schema:
 
