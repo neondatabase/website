@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-22T16:52:26.615Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -59,6 +59,7 @@ A separate account-level daily spend limit also applies and can block AI Gateway
 AI Gateway usage draws down a prepaid credit balance. Here's how pricing works:
 
 - **Any plan.** AI Gateway is available on every Neon plan, including Free, with no difference in pricing or model access between plans. On the Free plan, you add a payment card to buy credits and your organization stays on Free. Any account with prepaid credits can use every model in the catalog. See [Model access](#model-access) for details.
+- **Free models.** A model listed as **Free** in the model catalog (`0` in [`/models.json`](https://neon.com/models.json)) currently costs nothing to use. The [model access](#model-access) requirements still apply, and the model can get a price later.
 - **No markup.** Neon charges the same per-token rate as the model provider. Published provider prices are passed on to users with no additional markup.
 - **Prepaid credits.** Inference draws down a prepaid credit balance. 1 credit equals $1 USD, with a $5 minimum purchase, and credits are valid for 12 months from purchase. You buy credits from the **Billing** page in the [Neon Console](https://console.neon.tech/app/billing).
 
@@ -68,7 +69,7 @@ See the [model catalog](/docs/ai-gateway/overview#available-models) for per-mode
 
 ### Image output pricing
 
-`gemini-3-pro-image`, `gemini-3-1-flash-image`, and `gemini-nano-banana-2-1` bill each generated image as image output tokens, at a separate rate: the **Image output /M** price in the model catalog, also published as `cost.output_image` in [`/models.json`](https://neon.com/models.json). The prompt bills at the input rate, and text output, including thinking, at the output rate.
+`gemini-3-pro-image`, `gemini-3-1-flash-image`, and `gemini-nano-banana-2-1` bill each generated image as image output tokens, at a separate rate: the **Image output /M** price in the model catalog, also published as `cost.output_image` in [`/models.json`](https://neon.com/models.json). The prompt bills at the input rate, and text output, including thinking, at the output rate. `gemini-nano-banana-3` counts image tokens the same way and is currently free.
 
 The number of image tokens depends on the image size. Set it with `imageConfig.imageSize` on the [Gemini endpoint](/docs/ai-gateway/gemini). Requests that don't set it, including every chat completions request, generate a `1K` image.
 
@@ -84,6 +85,10 @@ The number of image tokens depends on the image size. Set it with `imageConfig.i
 | `gemini-nano-banana-2-1` | $30             | `1K` (default) | 1,120        | $0.034         |
 |                          |                 | `2K`           | 1,680        | $0.05          |
 |                          |                 | `4K`           | 3,780        | $0.113         |
+| `gemini-nano-banana-3`   | Free            | `1K` (default) | 1,120        | Free           |
+|                          |                 | `2K`           | 1,680        | Free           |
+|                          |                 | `4K`           | 3,780        | Free           |
+|                          |                 | `8K`           | 11,340       | Free           |
 
 Cost per image is image tokens times the image output rate, rounded to a tenth of a cent, and leaves out prompt and thinking tokens. Every response reports the tokens it used: `usage.image_output_tokens` on chat completions, and the `IMAGE` entry of `usageMetadata.candidatesTokensDetails` on the Gemini endpoint. `gemini-3-pro-image` and `gemini-nano-banana-2-1` also return draft images while they think, marked `thought: true` on the Gemini endpoint. Usage counts only the final image.
 
@@ -101,9 +106,9 @@ All paths below are appended to your branch's bare AI Gateway host (`NEON_AI_GAT
 | OpenAI (`gpt-5-3-codex`, `gpt-5-5-pro`) | `/openai/v1/responses`   | These models require the Responses API and don't work with chat/completions                                    |
 | Anthropic Claude                        | `/v1/chat/completions`   | Use `/anthropic/v1/messages` with the Anthropic SDK for extended thinking                                      |
 | Google Gemini                           | `/v1/chat/completions`   | Use `/gemini/v1beta/models/{model}:generateContent` with the google-genai SDK and set `apiVersion` to `v1beta` |
-| Google Gemini 4 Hydrogen                | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
+| Google Gemini 4 Hydrogen, Gemini Helium | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
 | Google Gemma 3 12B                      | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
-| Meta, Zhipu AI, Moonshot AI             | `/v1/chat/completions`   | Chat completions only                                                                                          |
+| Meta, Zhipu AI, Moonshot AI, DeepSeek   | `/v1/chat/completions`   | Chat completions only, except `kimi-k3-1-pro-fast`, which also works on `/anthropic/v1/messages`               |
 | Alibaba (chat models)                   | `/v1/chat/completions`   | Chat completions only                                                                                          |
 | Alibaba, BAAI (embedding models)        | `/v1/embeddings`         | No chat completions. Returns a vector, not text                                                                |
 | TypeSafe AI (decision models)           | `/typesafe/v1/systemone` | No chat completions. Returns answers to questions, not text. See [Decisions](/docs/ai-gateway/decisions)       |
@@ -111,8 +116,8 @@ All paths below are appended to your branch's bare AI Gateway host (`NEON_AI_GAT
 <Admonition type="warning" title="Content shape varies by model">
 On `/v1/chat/completions`, `message.content` is a plain string for most models. For the models below, the gateway returns an array of typed content blocks instead. This is a known gateway issue that we're fixing.
 
-- `gemini-3-7-flash`, `gemini-3-8-flash`, `gemini-4-argon`, and `gemini-4-carbon` return an array on every non-streaming response, even for a trivial prompt. Their streamed `delta.content` values are strings, with `null` on the final chunk.
-- `gemini-3-pro-image`, `gemini-3-1-flash-image`, and `gemini-nano-banana-2-1` return an array on every non-streaming response, and some streamed `delta.content` values are arrays too. When the model generates an image, the array includes an `image_url` block with the image as a base64 `data:image/png` URL.
+- `gemini-3-7-flash`, `gemini-3-8-flash`, `gemini-4-argon`, `gemini-4-carbon`, and `gemini-helium` return an array on every non-streaming response, even for a trivial prompt. Their streamed `delta.content` values are strings, with `null` on the final chunk.
+- `gemini-3-pro-image`, `gemini-3-1-flash-image`, `gemini-nano-banana-2-1`, and `gemini-nano-banana-3` return an array on every non-streaming response, and some streamed `delta.content` values are arrays too. When the model generates an image, the array includes an `image_url` block with the image as a base64 `data:image/png` URL, or `data:image/jpeg` for `gemini-nano-banana-3`.
 - `claude-opus-5-5`, `claude-haiku-5-5`, `claude-fable-5-1`, and `claude-fable-5-2` return an array whenever the model reasons and a string when it doesn't. They decide on their own when to reason, so even a trivial prompt can return an array. When they reason while streaming, some `delta.content` values are arrays too. A low `max_tokens` value can cut a response off before the `text` block appears, leaving only a `reasoning` block.
 
 The arrays have these shapes:
