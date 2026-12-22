@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-22T19:02:14.129Z'
+updatedOn: '2026-12-22T19:08:05.154Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -463,9 +463,9 @@ Set a first password with SQL, then reset it from the Console, CLI, or API:
 ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
 ```
 
-If the role's `VALID UNTIL` timestamp is in the past, any SQL `ALTER ROLE ... PASSWORD` statement fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`), because Neon reads the role's current password before it forwards the change. The statement rolls back, and the password Neon stores doesn't change. Resetting the password from the Console, CLI, or API alone doesn't help either: the reset succeeds, but the role stays expired, so sign-in still fails.
+If the role's `VALID UNTIL` timestamp is in the past, an `ALTER ROLE ... PASSWORD` statement that leaves it in the past fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`). It fails because Neon reads the role's current password before it forwards the change. The statement rolls back, and the password Neon stores doesn't change. For a role that has a password, resetting it from the Console, CLI, or API alone doesn't help either: the reset succeeds, but the role stays expired, so sign-in still fails.
 
-Move `VALID UNTIL` forward first, without a password in the statement, then reset the password from the Console, CLI, or API:
+If the expired role already has a password, move `VALID UNTIL` forward first, without a password in the statement, then reset the password from the Console, CLI, or API:
 
 ```sql
 ALTER ROLE app_user VALID UNTIL 'infinity';
@@ -475,7 +475,17 @@ ALTER ROLE app_user VALID UNTIL 'infinity';
 neon roles reset-password app_user
 ```
 
-If you intentionally keep the role's password expired between maintenance windows, set `VALID UNTIL` back to a past timestamp afterward (`ALTER ROLE app_user VALID UNTIL '<past_timestamp>';`). The role keeps its `LOGIN`/`NOLOGIN` attribute, memberships, and grants. Anyone with access to the project can view a role's password in Neon; resetting a password does not clear `NOLOGIN`, so run `ALTER ROLE app_user LOGIN` when you are ready to allow logins.
+If the expired role has no password, moving `VALID UNTIL` forward isn't enough: the reset still fails with `cannot update password for role without password`. Set a temporary password and move `VALID UNTIL` forward in the same statement, then reset the password from the Console, CLI, or API:
+
+```sql
+ALTER ROLE app_user PASSWORD '<temporary_password>' VALID UNTIL 'infinity';
+```
+
+```bash
+neon roles reset-password app_user
+```
+
+This also removes an expiry you set on purpose. If you intentionally keep the role's password expired between maintenance windows, set `VALID UNTIL` back to a past timestamp afterward (`ALTER ROLE app_user VALID UNTIL '<past_timestamp>';`). The role keeps its `LOGIN`/`NOLOGIN` attribute, memberships, and grants. Anyone with access to the project can view a role's password in Neon; resetting a password does not clear `NOLOGIN`, so run `ALTER ROLE app_user LOGIN` when you are ready to allow logins.
 
 A password set in SQL is saved in `pg_stat_statements` and in the SQL Editor's query history. To keep a role's real password out of both, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
 
