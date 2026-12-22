@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 New Features'
 page_title: "PostgreSQL 19 New Features: What's New and Why It Matters"
 page_description: 'Explore PostgreSQL 19 new features including REPACK, pg_plan_advice, ON CONFLICT DO SELECT, WAIT FOR LSN for read-your-writes on standbys, parallel autovacuum, logical replication improvements, and more.'
 ogImage: ''
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-22T14:03:19.512Z'
 enableTableOfContents: true
 nextLink:
   title: 'PostgreSQL 19 SQL/PGQ Graph Queries'
@@ -11,14 +11,14 @@ nextLink:
 ---
 
 <Admonition type="important" title="Several beta features won't ship in PostgreSQL 19">
-[PostgreSQL 19 RC 1 was released on October 15, 2026](https://www.postgresql.org/about/news/postgresql-19-rc-1-released-3409/), and general availability is planned for November 19, 2026. During the beta, these features were removed and won't ship in PostgreSQL 19: SQL/PGQ property graph queries, `UPDATE/DELETE FOR PORTION OF`, online enabling and disabling of data checksums, the `pg_get_*_ddl()` functions, and the non-text output formats for `pg_dumpall`. They're marked below. See the [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html) for the final feature list.
+PostgreSQL 19 became generally available on November 19, 2026. During the beta, these features were removed and won't ship in PostgreSQL 19: SQL/PGQ property graph queries, `UPDATE/DELETE FOR PORTION OF`, online enabling and disabling of data checksums, the `pg_get_*_ddl()` functions, and the non-text output formats for `pg_dumpall`. They're marked below. See the [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html) for the final feature list.
 </Admonition>
 
 **Summary**: PostgreSQL 19 brings online table repacking with `REPACK`, query plan hints with `pg_plan_advice`, atomic get-or-create with `ON CONFLICT DO SELECT`, read-your-writes on standbys with `WAIT FOR LSN`, parallel autovacuum, native JSON export, and logical replication improvements. This overview covers the highlights with links to detailed guides, and marks the beta features that were reverted before the final release.
 
 ## Introduction
 
-PostgreSQL 19 reached feature freeze in April 2026, shipped its first beta in June 2026, and is planned for general availability on November 19, 2026. Native graph query support (SQL/PGQ) was the planned headline addition, but it was reverted during the beta. The release still includes a dozen features that address long-standing developer and operator pain points.
+PostgreSQL 19 reached feature freeze in April 2026, shipped its first beta in June 2026, and became generally available on November 19, 2026. Native graph query support (SQL/PGQ) was the planned headline addition, but it was reverted during the beta. The release still includes a dozen features that address long-standing developer and operator pain points.
 
 The release spans six areas:
 
