@@ -129,9 +129,15 @@ describe('backend platform page Markdown', () => {
       '## Set up Object Storage with your agent',
       '## Test on real environments.',
       '## Build with Object Storage',
-      '## Deep dives',
       '## Frequently asked questions',
+      '## Deep dives',
     ]);
+    const guideUrl = 'https://neon.com/guides/safe-file-changes-neon-branching';
+    expect(markdown.split(guideUrl)).toHaveLength(2);
+    expect(markdown.indexOf(guideUrl)).toBeGreaterThan(markdown.indexOf('### Disposable'));
+    expect(markdown.indexOf(guideUrl)).toBeLessThan(
+      markdown.indexOf('## Build with Object Storage')
+    );
     expect(markdown).toContain('```text\nHelp me get set up with Neon Object Storage');
     expect(markdown).toContain('(Blog post, 2026-08-06)');
     expect(markdown).toContain('### How much does Neon Object Storage cost?');

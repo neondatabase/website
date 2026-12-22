@@ -7,6 +7,7 @@ import AgentSetup from 'components/shared/agent-setup';
 import Collections from 'components/shared/collections';
 import Faq from 'components/shared/faq';
 import JsonLd from 'components/shared/json-ld';
+import Link from 'components/shared/link';
 import NumberedSteps from 'components/shared/numbered-steps';
 import ProductBenefits from 'components/shared/product-benefits';
 import LINKS from 'constants/links';
@@ -32,6 +33,8 @@ const ENVIRONMENT_VISUALS = {
   'copy-on-write': <CopyOnWrite className="h-full w-auto" />,
   disposable: <Disposable className="h-full w-auto" />,
 };
+
+const { branchingGuide } = objectStoragePageContent;
 
 export const metadata = getMetadata(SEO_DATA.objectStorage);
 
@@ -68,16 +71,36 @@ const ObjectStoragePage = () => (
       figmaNodeId="2070:6669"
       itemVisuals={ENVIRONMENT_VISUALS}
       {...objectStoragePageContent.isolatedEnvironments}
-    />
-    <Collections items={objectStoragePageContent.collections} />
+    >
+      <div className="relative mt-14 flex items-center justify-between gap-8 border border-gray-new-20 bg-gray-new-8 p-8 md:mt-10 md:flex-col md:items-start md:gap-5 md:p-5">
+        <div>
+          <h3 className="text-2xl tracking-extra-tight md:text-xl">{branchingGuide.title}</h3>
+          <p className="mt-2 max-w-180 text-lg leading-normal tracking-extra-tight text-pretty text-gray-new-70 lg:text-base">
+            {branchingGuide.description}
+          </p>
+        </div>
+        <Link
+          className="shrink-0 gap-2 after:absolute after:inset-0"
+          to={branchingGuide.url}
+          theme="green"
+          aria-label={`Read the guide: ${branchingGuide.title}`}
+          withArrow
+        >
+          Read the guide
+        </Link>
+      </div>
+    </NumberedSteps>
+    <Collections items={objectStoragePageContent.learn} />
     <Faq
-      className="mt-40 xl:mt-32 lg:mt-24 md:mt-20 [&_p_a]:underline [&_p_a]:underline-offset-2"
+      className="mt-40! xl:mt-32! lg:mt-24! md:mt-20! [&_p_a]:underline [&_p_a]:underline-offset-2"
       updatedOn={objectStoragePageContent.updatedOn}
       items={objectStoragePageContent.faqItems}
       titleLines={objectStoragePageContent.faqTitleLines}
       variant="light"
     />
+    <Collections items={objectStoragePageContent.deepDives} />
     <BackendServices
+      className="mt-40 xl:mt-32 lg:mt-24 md:mt-20"
       currentProduct={LINKS.objectStorage}
       {...objectStoragePageContent.backendServices}
     />

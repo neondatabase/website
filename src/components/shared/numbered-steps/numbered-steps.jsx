@@ -15,6 +15,7 @@ const NumberedSteps = ({
   highlightedTitle,
   items,
   itemVisuals,
+  children,
   columns = 3,
   figmaNodeId,
 }) => (
@@ -72,6 +73,7 @@ const NumberedSteps = ({
           </li>
         ))}
       </ol>
+      {children}
     </Container>
   </section>
 );
@@ -89,6 +91,7 @@ NumberedSteps.propTypes = {
     })
   ).isRequired,
   itemVisuals: PropTypes.objectOf(PropTypes.node),
+  children: PropTypes.node,
   columns: PropTypes.oneOf([3, 4]),
   figmaNodeId: PropTypes.string,
 };

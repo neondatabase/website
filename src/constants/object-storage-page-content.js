@@ -66,6 +66,12 @@ const objectStoragePageContent = {
       },
     ],
   },
+  branchingGuide: {
+    title: 'Set up a branch to test file changes',
+    description:
+      'Point a Next.js gallery at your branch’s storage endpoint, then upload, replace, and delete images without changing production.',
+    url: '/guides/safe-file-changes-neon-branching',
+  },
   setup: {
     title: 'Set up Object Storage with your agent',
     description:
@@ -81,7 +87,7 @@ const objectStoragePageContent = {
       url: '/docs/storage/get-started',
     },
   },
-  collections: [
+  learn: [
     {
       id: 'object-storage-learn',
       label: 'Learn',
@@ -141,12 +147,6 @@ const objectStoragePageContent = {
           title: 'Branch Explorer',
           description: 'Fork a branch to copy its tables and files at once, then explore the copy.',
           url: '/examples/database-storage-branching',
-        },
-        {
-          type: 'Guide',
-          title: 'Safely test file changes with branching',
-          description: 'Test uploads and deletes on a branch, with production untouched.',
-          url: '/guides/safe-file-changes-neon-branching',
         },
         {
           type: 'Guide',
@@ -219,6 +219,8 @@ const objectStoragePageContent = {
         },
       ],
     },
+  ],
+  deepDives: [
     {
       id: 'object-storage-deep-dives',
       label: 'Deep dives',

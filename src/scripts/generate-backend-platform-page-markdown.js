@@ -301,7 +301,9 @@ const renderObjectStorageMarkdown = (links) => {
     storageBenefits,
     setup,
     isolatedEnvironments,
-    collections,
+    branchingGuide,
+    learn,
+    deepDives,
     faqTitleLines,
     faqItems,
   } = objectStoragePageContent;
@@ -323,8 +325,11 @@ const renderObjectStorageMarkdown = (links) => {
       `### ${title}`,
       description,
     ]),
-    renderCollections(collections),
+    `### ${renderLink(branchingGuide.title, branchingGuide.url)}`,
+    branchingGuide.description,
+    renderCollections(learn),
     renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
     renderSharedSections(links, objectStoragePageContent.backendServices),
     renderFeedbackFooter(objectStoragePageContent.slug),
   ];
