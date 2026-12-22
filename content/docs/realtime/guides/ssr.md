@@ -4,7 +4,7 @@ subtitle: 'Render sealed queries and initial query results on the server.'
 summary: >-
   Server-render pages that use live queries. Read and seal the same query for each request, send both to the browser, render the initial rows straight away and let the first result bring the page live.
 enableTableOfContents: true
-updatedOn: '2026-12-15T09:17:19.409Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 [Server-side rendering (SSR)](https://developer.mozilla.org/en-US/docs/Glossary/SSR) lets a page arrive with its rows already in the HTML, then subscribe to ongoing changes as soon as it hydrates.
@@ -36,7 +36,7 @@ export interface MessagesPageData {
 export async function loadMessagesPage(userId: string, channelId: number): Promise<MessagesPageData> {
   const query = messagesQuery(userId, channelId)
 
-  const [initialData, sealedQuery] = await Promise.all([query, realtime.seal({ query })])
+  const [initialData, sealedQuery] = await Promise.all([query, realtime.query(query).seal()])
 
   return { initialData, sealedQuery }
 }
@@ -146,7 +146,7 @@ export async function POST(_request: Request, { params }: Context) {
     return Response.json({ error: "channelId must be an integer" }, { status: 400 })
   }
 
-  const sealedQuery = await realtime.seal({ query: messagesQuery(session.user.id, channelId) })
+  const sealedQuery = await realtime.query(messagesQuery(session.user.id, channelId)).seal()
 
   return Response.json(sealedQuery, { headers: { "Cache-Control": "no-store" } })
 }
@@ -295,7 +295,7 @@ const sealMessages = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .validator(validateChannel)
   .handler(({ data, context }) =>
-    realtime.seal({ query: messagesQuery(context.user.id, data.channelId) })
+    realtime.query(messagesQuery(context.user.id, data.channelId)).seal()
   )
 
 export const Route = createFileRoute("/channels/$channelId")({
@@ -580,7 +580,7 @@ import { requireUser } from "./session-middleware"
 
 export const sealInbox = createServerFn({ method: "POST" })
   .middleware([requireUser])
-  .handler(({ context }) => realtime.seal({ query: inboxQuery(context.user.id) }))
+  .handler(({ context }) => realtime.query(inboxQuery(context.user.id)).seal())
 ```
 
 ### Seed the collection in a loader
@@ -600,7 +600,7 @@ const loadInbox = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .handler(async ({ context }) => {
     const query = inboxQuery(context.user.id)
-    const [initialData, sealedQuery] = await Promise.all([query, realtime.seal({ query })])
+    const [initialData, sealedQuery] = await Promise.all([query, realtime.query(query).seal()])
 
     return { initialData, sealedQuery }
   })
