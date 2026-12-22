@@ -11,7 +11,7 @@ summary: >-
   suspended by Scale to Zero, which can cause gaps; log export also counts
   toward your plan's public network transfer allowance.
 enableTableOfContents: true
-updatedOn: '2026-12-11T00:55:51.647Z'
+updatedOn: '2026-12-22T14:24:30.041Z'
 ---
 
 This page provides a comprehensive reference for all metrics and log fields that Neon exports to observability platforms through integrations like [Datadog](/docs/guides/datadog), [Grafana Cloud](/docs/guides/grafana-cloud), and [OpenTelemetry](/docs/guides/opentelemetry).

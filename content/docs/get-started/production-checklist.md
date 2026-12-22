@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/production-checklist
-updatedOn: '2026-12-03T15:15:27.352Z'
+updatedOn: '2026-12-22T14:24:30.041Z'
 ---
 
 <CheckList title="Production checklist">
