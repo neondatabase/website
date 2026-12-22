@@ -11,7 +11,7 @@ summary: >-
   migration guide instead.
 enableTableOfContents: true
 tag: beta
-updatedOn: '2026-12-03T18:37:07.667Z'
+updatedOn: '2026-12-22T21:03:11.955Z'
 ---
 
 <Admonition type="note" title="Beta">
