@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-12-17T19:24:16.187Z'
+updatedOn: '2026-12-22T19:39:45.507Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.

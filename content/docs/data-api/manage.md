@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-17T19:24:16.187Z'
+updatedOn: '2026-12-22T19:39:45.507Z'
 ---
 
 <InfoBlock>

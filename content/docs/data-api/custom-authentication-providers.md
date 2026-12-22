@@ -10,7 +10,7 @@ summary: >-
   uses an existing auth provider and you need provider-specific configuration
   details rather than the default Managed Better Auth setup.
 enableTableOfContents: true
-updatedOn: '2026-12-22T19:39:38.350Z'
+updatedOn: '2026-12-22T19:39:45.507Z'
 redirectFrom:
   - /docs/guides/neon-authorize
 ---
