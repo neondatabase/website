@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-17T01:34:10.525Z'
+updatedOn: '2026-12-22T13:43:17.485Z'
 ---
 
 <InfoBlock>
@@ -360,7 +360,7 @@ The database's **Settings** page in Vercel can show **Realtime** as **False** fo
 
 ### Emails from Neon don't arrive at an Apple Private Relay address
 
-If your Vercel account uses an Apple Hide My Email address (one that ends in `@privaterelay.appleid.com`), emails Neon sends to it, such as verification emails, may never reach your inbox. Neon can't change the address Vercel shares with it. To work around it:
+If your Vercel account uses an Apple Hide My Email address (one that ends in `@privaterelay.appleid.com` or `@private.icloud.com`), emails Neon sends to it, such as verification emails, may never reach your inbox. Neon can't change the address Vercel shares with it. To work around it:
 
 1. Create a Vercel account with a regular email address.
 2. Add that account to your Vercel team. On the Vercel Hobby plan, you have to upgrade the team before you can add a member.
