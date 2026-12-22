@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/cover.jpg
-  alt: null
+  alt: 'Black and white DeLorean time machine with its gull-wing door open, against a pink and purple swirl'
 isFeatured: false
 seo:
   title: Time Travel with Serverless Postgres - Neon
-  description: Data recovery with database branching
+  description: 'How to recover lost data with Neon point-in-time branching, plus a Python script that binary searches LSNs via the Neon API to find when data was lost.'
   keywords: []
   noindex: false
   ogTitle: Time Travel with Serverless Postgres - Neon
@@ -34,15 +34,15 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/neon-time-travel-with-postgres-1024x576-ee4eec7a.jpg)
+![Black and white DeLorean time machine with its gull-wing door open, against a pink and purple swirl](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/neon-time-travel-with-postgres-1024x576-ee4eec7a.jpg)
 
 One unfortunate scenario you might run into is running a SQL query that accidentally results in data loss. To deal with this issue, you would typically need to have backups and then roll back your database to a previous state.
 
 Neon’s database branching feature enables you to create copies of your database at any point in time to restore your data to a previous state within seconds.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-4-1024x391-201f91d9.png)
+![Diagram: after data loss on main, a new branch is created from a past state, chosen by time or LSN](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-4-1024x391-201f91d9.png)
 
-This article will cover how Neon’s data branching works and how you can use it for disaster recovery. If you prefer to watch a video instead, you can check out this [Developer Days](https://neon.tech/developer-days-1/) talk, presented by one of Neon’s Co-Founders, [Stas Kelvich](https://github.com/kelvich).
+This article will cover how Neon’s data branching works and how you can use it for disaster recovery. If you prefer to watch a video instead, you can check out this [Developer Days](https://neon.com/blog/neon-developer-days-1-6-8-december-2022) talk, presented by one of Neon’s Co-Founders, [Stas Kelvich](https://github.com/kelvich).
 
 <YoutubeIframe embedId="Qq6wzfopJ38" isDocPost={false} />
 
@@ -56,21 +56,21 @@ To get started, you first need to create a project in the [console](https://cons
 
 To create a branch via the console, navigate to the Branches tab and click on “New Branch”
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-5-1024x576-8c12e1fd.png)
+![Screenshot of the Neon Console Branches page with the New Branch button highlighted](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-5-1024x576-8c12e1fd.png)
 
 You will then need to select a parent branch. If this is your first branch, then the parent branch will be main. When it comes to which data you want this branch to copy, you have several options:
 
 - **Head**: creates a branch with all data from the parent branch up to the current point in time.
 - **Time**: creates a branch and pulls all data from the parent branch up to a certain point in time. This feature enables you to restore your database to a previous state within a specific time window. During the technical preview, we offer a window of 7 days.
-- **LSN**: creates a branch and pulls all data from the parent branch up to a certain LSN ([Log Sequence Number](https://neon.com/docs/reference/glossary/#lsn)). This is a pointer to a location in the WAL ([Write-Ahead Log](https://neon.com/docs/reference/glossary/#wal)), which is the log of changes made to the database cluster.
+- **LSN**: creates a branch and pulls all data from the parent branch up to a certain LSN ([Log Sequence Number](https://neon.com/docs/reference/glossary#lsn)). This is a pointer to a location in the WAL ([Write-Ahead Log](https://neon.com/docs/reference/glossary#wal)), which is the log of changes made to the database cluster.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-6-1024x576-a939e6aa.png)
+![Screenshot of the Neon Console Create a branch form with parent branch main and Head, Time and LSN data options](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-6-1024x576-a939e6aa.png)
 
 If you have a rough idea of when the database was in the correct state, pick the “Time” option.
 
 Alternatively, you can also create branches via the [Neon API](https://neon.com/docs/reference/api/get-started). To do that, you will first need to generate an API key. Go to the profile icon in the upper right corner and choose the “Account” option from the dropdown menu. Next, go to the Developer Settings tab and click on “Generate new API key”
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-7-1024x576-96c2b22b.png)
+![Screenshot of Neon Console Developer Settings: steps Account, Developer Settings, then Generate new API key highlighted](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-7-1024x576-96c2b22b.png)
 
 Now that you have an API key, you can send a request to the API to create branches. Here’s an example cURL command:
 
@@ -148,7 +148,7 @@ SELECT count (*) FROM users > 1
 
 Depending on your database schema and the type of data loss that occurred, this validation function will be different.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-8-1024x576-252bcce9.png)
+![Diagram: binary search across branch points between yesterday and now, checking a SELECT count query until it flips to False](https://cdn.neonapi.io/public/images/pages/blog/time-travel-with-postgres/image-8-1024x576-252bcce9.png)
 
 Here is a complete example script using Python and Neon’s API:
 

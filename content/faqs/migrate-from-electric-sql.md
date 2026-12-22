@@ -1,18 +1,18 @@
 ---
 title: "How do I migrate from Electric to Neon Realtime?"
-subtitle: "Neon Realtime (public beta) is built by the team behind Electric and is a drop-in replacement for Electric's role in your stack. Shapes become live SQL queries, your auth proxy becomes a sealing endpoint, and electricCollectionOptions() becomes realtimeCollectionOptions()."
+subtitle: "Neon Realtime (beta) is built by the team behind Electric and is a drop-in replacement for Electric's role in your stack. Shapes become live SQL queries, your auth proxy becomes a sealing endpoint, and electricCollectionOptions() becomes realtimeCollectionOptions()."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
-  title: 'Is there a managed alternative to running PostgREST myself?'
-  slug: managed-postgrest-alternative
+  title: 'How do I migrate from Cloudflare D1 to Postgres?'
+  slug: migrate-cloudflare-d1-to-postgres
 nextLink:
   title: 'How do I move a supabase-js app to another backend without rewriting my queries?'
   slug: move-supabase-js-app-without-rewriting-queries
 ---
 
-Move to [Neon Realtime](/docs/realtime/overview) (public beta). The Electric team [joined Neon](/blog/electric-joins-neon) and built Realtime from what they learned building Electric. Realtime isn't based on Electric's code, but it's a drop-in replacement for Electric's role, and Neon recommends that teams using Electric migrate ([Realtime FAQ](/docs/realtime/overview#frequently-asked-questions), [launch post](/blog/neon-now-has-realtime)).
+Move to [Neon Realtime](/docs/realtime/overview) (beta). The Electric team [joined Neon](/blog/electric-joins-neon) and built Realtime from what they learned building Electric. Realtime isn't based on Electric's code, but it's a drop-in replacement for Electric's role, and Neon recommends that teams using Electric migrate ([Realtime FAQ](/docs/realtime/overview#frequently-asked-questions), [launch post](/blog/neon-now-has-realtime)).
 
 ## What maps to what
 
@@ -20,7 +20,7 @@ Move to [Neon Realtime](/docs/realtime/overview) (public beta). The Electric tea
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | Shape (table, `where`, `columns`)                | [Live SQL query](/docs/realtime/guides/queries#defining-live-queries), raw SQL, Drizzle, or Kysely         |
 | Auth proxy or gatekeeper in front of `/v1/shape` | [Sealing endpoint](/docs/realtime/guides/queries#exposing-an-endpoint) that authorizes and seals the query |
-| `electricCollectionOptions()` in TanStack DB     | [`realtimeCollectionOptions()`](/docs/realtime/sdks/typescript#tanstack-db) from `@neon/realtime-tanstack` |
+| `electricCollectionOptions()` in TanStack DB     | [`realtimeCollectionOptions()`](/docs/realtime/sdks/typescript/tanstack-db) from `@neon/realtime-tanstack` |
 | Electric service you run next to Postgres        | Realtime enabled on the branch with `neon realtime enable`                                                 |
 | Writes through your API                          | Writes through your API, returning a txid for [`awaitTxId()`](/docs/realtime/guides/mutations)             |
 

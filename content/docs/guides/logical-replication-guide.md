@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/guides/logical-replication-aurora-to-neon
   - /docs/guides/sequin
   - /docs/guides/bemi
-updatedOn: '2026-10-21T11:04:20.383Z'
+updatedOn: '2026-11-14T16:16:16.000Z'
 ---
 
 Neon's logical replication feature, available to all Neon users, allows you to replicate data to and from your Lakebase Postgres database:
@@ -64,8 +64,6 @@ To replicate data from Neon, you must first enable logical replication on your p
 <a href="/docs/guides/logical-replication-kafka-confluent" title="Confluent (Kafka)" description="Replicate data from Neon with Confluent (Kafka)" icon="confluent"></a>
 
 <a href="/docs/guides/logical-replication-databricks" title="Databricks" description="Replicate data from Neon to Databricks" icon="databricks"></a>
-
-<a href="/docs/guides/logical-replication-decodable" title="Decodable" description="Replicate data from Neon with Decodable" icon="decodable"></a>
 
 <a href="/docs/guides/logical-replication-estuary-flow" title="Estuary" description="Replicate data from Neon with Estuary" icon="estuary"></a>
 

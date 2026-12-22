@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/cover.jpg
-  alt: null
+  alt: 'Browser window at psql.sh with the Netflix dataset selected and a psql prompt connected to Neon server 17.2'
 isFeatured: true
 seo:
   title: psql from the browser - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/neon-psql-browser-1-1024x576-5c935f2e.jpg)
+![psql.sh browser terminal where selecting the Netflix dataset starts a psql session on a Neon database](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/neon-psql-browser-1-1024x576-5c935f2e.jpg)
 
 If you’ve ever worked with Postgres, you’ve probably launched [psql](https://www.google.com/search?client=safari&rls=en&q=psql+postgres&ie=UTF-8&oe=UTF-8) at least once. It’s the default database client packaged with the Postgres server. This is a command-line application, written in C, and it’s packed with many features such as autocompletion, command history, and data export/import.
 
@@ -65,7 +65,7 @@ Our browser app instantiates a database from one of the chosen templates, so you
 
 You can write SQL queries that will be executed against this fresh database. This database is exclusive to you, so you can experiment with its data any way you like. You can also use slash commands to inspect the database schema, such as `\\d` or `\\d <table-name>`.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/ad4nxfekoryv7uvanyp6tmzolrelwgmkr9fwfmbqnmfv-whzysq3ebrqzsuyuzffsvzs6psqkncokmq8x3wiqvjddcuxwl9duzywb0j2huebh5oqxaafkcqba86vsudx3rehgbgzr-929456c4.png)
+![psql.sh app with the Netflix dataset selected, running a SQL query that counts shows by country and type](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/ad4nxfekoryv7uvanyp6tmzolrelwgmkr9fwfmbqnmfv-whzysq3ebrqzsuyuzffsvzs6psqkncokmq8x3wiqvjddcuxwl9duzywb0j2huebh5oqxaafkcqba86vsudx3rehgbgzr-929456c4.png)
 
 ## How we built it
 
@@ -77,13 +77,13 @@ For this, I created a Neon project with several branches—one for each template
 
 When someone instantiates a new connection, the backend simply creates a new child branch from the corresponding template (the `main` branch):
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/screenshot-2024-12-11-at-102932percente2percent80percentafam-1024x437-38999378.png)
+![Screenshot of the Neon Console Branches page with template branches and a new child branch of template/netflix highlighted](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/screenshot-2024-12-11-at-102932percente2percent80percentafam-1024x437-38999378.png)
 
 Since Neon branching is instantaneous, we can get a connection string right away. This connection string is also unique and isolated.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/screenshot-2024-12-11-at-102910percente2percent80percentafam-1024x420-2bd2778d.png)
+![Screenshot of the Neon Console: details of branch br-quiet-dream-a820k4y0, created from template/netflix, with an active compute](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/screenshot-2024-12-11-at-102910percente2percent80percentafam-1024x420-2bd2778d.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/screenshot-2024-12-11-at-102918percente2percent80percentafam-1024x464-961f8ad9.png)
+![Screenshot of the Neon Console: Connection details dialog showing the connection string for the new child branch](https://cdn.neonapi.io/public/images/pages/blog/psql-from-the-browser/screenshot-2024-12-11-at-102918percente2percent80percentafam-1024x464-961f8ad9.png)
 
 ### Slash commands
 

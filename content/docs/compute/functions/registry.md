@@ -3,10 +3,10 @@ title: Contribute a function template
 subtitle: Share a reusable Neon Function that anyone can add to their project with neon functions new.
 summary: >-
   How to contribute a template to the Neon Function Registry: module format,
-  template.json and registry.json fields, layouts, categories, limits, local
+  template.json and registry.json fields, layouts, categories, features, limits, local
   testing with NEON_FUNCTION_REGISTRY_DIR, and the review checklist.
 enableTableOfContents: true
-updatedOn: '2026-11-07T22:08:33.797Z'
+updatedOn: '2026-12-14T17:19:13.072Z'
 ---
 
 The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
@@ -28,7 +28,7 @@ registry/
         └── <operation>.ts   # one module per operation
 ```
 
-The CLI lists templates from `registry.json`. Installing one downloads the `neondatabase/examples` tarball from GitHub and extracts only `registry/<id>/`. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
+The CLI lists templates from `registry.json`, and installing one copies the files in `registry/<id>/` into the project. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
 
 <Steps>
 
@@ -37,11 +37,13 @@ The CLI lists templates from `registry.json`. Installing one downloads the `neon
 Each module default-exports a fetch handler:
 
 ```ts filename="functions/send-email.ts"
-export default {
+const handler = {
   async fetch(request: Request): Promise<Response> {
     return Response.json({ ok: true });
   },
 };
+
+export default handler;
 ```
 
 - Read configuration from `process.env`, and declare every variable you read in `environment`.
@@ -115,6 +117,7 @@ Run the [local test](#test-your-template-locally), go through the [review checkl
 | `dependencies`         | no       | Exact `name@version` pins, scoped packages included. No ranges and no `latest`, so users install the version a reviewer approved.                       |
 | `environment`          | no       | `UPPER_SNAKE` names, each with a description. The CLI declares them in `neon.ts` and adds them to `.env.example`, using the description as the comment. |
 | `operations`           | no       | 1 to 40 entries. Leave them out for a single-module template.                                                                                           |
+| `features`             | no       | 1 to 16 Neon products the template uses, shown under **Built with** on its neon.com page. See [Features](#features).                                    |
 
 Each operation takes these fields:
 
@@ -171,6 +174,31 @@ Add at least one topical label to `template.json`, even though the schema doesn'
 
 To add a new topical category, use it in your `template.json` and add a row to the categories table in the registry [README](https://github.com/neondatabase/examples/blob/main/registry/README.md).
 
+## Features
+
+`features` lists the Neon products a template uses. The template's page on [neon.com/functions/templates](/functions/templates) shows them under **Built with**, in the order you list them, so put the product the template is mainly about first. Leave out Functions, since every template is one, and leave out `features` entirely if the template uses nothing else.
+
+| Feature             | Product                                                        |
+| ------------------- | -------------------------------------------------------------- |
+| `postgres`          | [Lakebase Postgres](/docs/postgres/overview)                   |
+| `lakebase-search`   | [Lakebase Search](/docs/ai/lakebase-search)                    |
+| `auth`              | [Managed Better Auth](/docs/auth/overview)                     |
+| `data-api`          | [Data API](/docs/data-api/overview)                            |
+| `realtime`          | [Realtime](/docs/realtime/overview)                            |
+| `object-storage`    | [Object Storage](/docs/storage/overview)                       |
+| `ai-gateway`        | [AI Gateway](/docs/ai-gateway/overview)                        |
+| `function-triggers` | [Function Triggers](/docs/compute/functions/triggers/overview) |
+
+Write each feature as its id, and list each one once. For Function Triggers, you can write an object instead that lists the trigger types the template sets up: `schedule` for a [cron schedule](/docs/compute/functions/triggers/schedule), or `storage_object_created` for an [object upload](/docs/compute/functions/triggers/object-storage).
+
+```json filename="template.json"
+"features": [
+  "ai-gateway",
+  "object-storage",
+  { "id": "function-triggers", "types": ["storage_object_created"] }
+]
+```
+
 ## Limits
 
 | Limit                                | Value          |
@@ -183,7 +211,7 @@ To add a new topical category, use it in your `template.json` and add a row to t
 
 ## Test your template locally
 
-Point the CLI at your checkout with `NEON_FUNCTION_REGISTRY_DIR`. In this mode, the CLI reads the files in that folder and doesn't download the GitHub tarball.
+Point the CLI at your checkout with `NEON_FUNCTION_REGISTRY_DIR`. In this mode, the CLI reads `registry.json` and the templates from that folder.
 
 ```bash
 export NEON_FUNCTION_REGISTRY_DIR=/path/to/examples/registry
@@ -207,17 +235,21 @@ The last command prints a `neon dev --source …` line for each function it crea
 - Every `process.env` read is declared in `environment`, and no secret or default key is hard-coded.
 - There are no network calls at import time and no telemetry the user didn't ask for.
 - The recommended operations are the ones most users want on day one.
-- `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. The `Next:` list from `neon functions new` doesn't cover services, so users rely on the README for them.
+- `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. With Neon CLI 9.14.0 or later, `neon functions new` also declares the services listed in a `neon.ts` that the template ships next to a function module (`<module>.neon.ts`). Users on an older CLI rely on the README for those services.
 
 ## Where the catalog is served
 
 The CLI reads the catalog from neon.com, which proxies `registry/` on the `main` branch of `neondatabase/examples`. If neon.com is unreachable, the CLI falls back to [the same files on GitHub](https://raw.githubusercontent.com/neondatabase/examples/main/registry/registry.json).
 
-| File            | URL                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Catalog index   | [https://neon.com/functions/registry/registry.json](https://neon.com/functions/registry/registry.json)                               |
-| Catalog schema  | [https://neon.com/functions/registry/schemas/registry.schema.json](https://neon.com/functions/registry/schemas/registry.schema.json) |
-| Template schema | [https://neon.com/functions/registry/schemas/template.schema.json](https://neon.com/functions/registry/schemas/template.schema.json) |
+| File              | URL                                                                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalog index     | [https://neon.com/functions/registry/registry.json](https://neon.com/functions/registry/registry.json)                                                           |
+| Catalog schema    | [https://neon.com/functions/registry/schemas/registry.schema.json](https://neon.com/functions/registry/schemas/registry.schema.json)                             |
+| Template schema   | [https://neon.com/functions/registry/schemas/template.schema.json](https://neon.com/functions/registry/schemas/template.schema.json)                             |
+| Template metadata | `https://neon.com/functions/registry/<path>`, for example [upload-alt-text/template.json](https://neon.com/functions/registry/upload-alt-text/template.json)     |
+| Template README   | `https://neon.com/functions/registry/<folder>/README.md`, for example [upload-alt-text/README.md](https://neon.com/functions/registry/upload-alt-text/README.md) |
+
+Each template in the index is also served next to the index: its `template.json` at the entry's `path`, and its `README.md` in the same folder. Templates with their own `source` aren't served there. `neon functions new` still downloads template files from GitHub.
 
 The CLI's parser and these schemas define the format together. If your template needs a field the parser doesn't know yet, see "Changing the schema" in [CONTRIBUTING.md](https://github.com/neondatabase/examples/blob/main/registry/CONTRIBUTING.md) before you use it.
 

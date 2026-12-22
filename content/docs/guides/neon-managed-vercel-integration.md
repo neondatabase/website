@@ -17,7 +17,7 @@ summary: >-
 redirectFrom:
   - /docs/guides/vercel-previews-integration
 enableTableOfContents: true
-updatedOn: '2026-10-23T11:36:04.672Z'
+updatedOn: '2026-12-04T13:07:54.836Z'
 ---
 
 <InfoBlock>
@@ -227,6 +227,16 @@ By default, the integration sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for 
 
 ![Select Vercel variables](/docs/guides/vercel_select_variables.png)
 
+### Custom environment mappings
+
+Each Vercel custom environment should map to one Neon branch. If two or more Neon branches share the same custom environment, the integration can't tell which branch is current. It then stops updating the variables you selected for that environment and keeps their current values in Vercel. Object Storage variables you deselected are still removed. Sync resumes once only one branch maps to the environment.
+
+Production, Development, and Preview variables, and custom environments that map to one branch, keep syncing as usual.
+
+When this happens, the Neon Console shows a warning titled **Custom environment mapping conflicts** on the **Branches** and **Settings** tabs of the integration drawer. The same warning appears in **Project Settings > Vercel**. It lists each custom environment ID with links to the conflicting branches. Remove the duplicate mappings so that each custom environment maps to a single Neon branch. [Contact support](/docs/introduction/support) if you need help.
+
+If the Console can't check the mappings, it shows **Custom environment mappings unavailable** instead. Refresh the page to try again.
+
 ### Password rotation behavior
 
 When you rotate the selected role password in Neon, the integration automatically syncs updated credentials to Vercel environment variables for connected projects.
@@ -245,6 +255,10 @@ If needed, you can delete branches manually:
 
 - **Neon Console:** delete branches from your project's **Branches** page. See [Delete a branch](/docs/manage/branches#delete-a-branch).
 - **API/CLI:** Use the [Neon CLI](/docs/cli/branches#delete) or [Neon API](/docs/manage/branches#delete-a-branch-with-the-api) for programmatic cleanup
+
+<Admonition type="note" title="Preview branches count toward your active compute limit">
+Each preview branch gets its own compute, and active computes on non-default branches count toward your project's [concurrently active compute limit](/docs/manage/computes#concurrently-active-compute-limit). If many preview deployments run at once, computes beyond the limit stay suspended and connections to them fail. Preview computes [scale to zero](/docs/introduction/scale-to-zero) when idle, and cleaning up stale preview branches keeps the count down.
+</Admonition>
 
 <Admonition type="warning" title="Important cleanup considerations">
 - **Don't rename branches:** Renaming either the Git branch or Neon branch breaks name-matching logic and may cause unintended deletions
@@ -305,5 +319,11 @@ If you see "Failed to set environment variables" during setup, remove conflictin
 **Issue:** Preview branches no longer created
 **Cause:** The PostgreSQL role selected during setup was deleted
 **Solution:** Reinstall the integration with a valid role, or change the role under **Default database and role** on the **Settings** tab (**Neon Console → Integrations → Manage**)
+
+### Preview deployments can't connect to the database
+
+**Issue:** Preview deployments fail to connect while many previews are active, with the error `You have exceeded the limit of concurrently active endpoints`
+**Cause:** The project reached its [concurrently active compute limit](/docs/manage/computes#concurrently-active-compute-limit), so new preview computes stay suspended
+**Solution:** Delete preview branches you no longer need, or let idle computes [scale to zero](/docs/introduction/scale-to-zero) so they stop counting toward the limit. If your team regularly needs more active previews, [request a limit increase](/docs/introduction/support#request-a-limit-increase)
 
 <NeedHelp/>

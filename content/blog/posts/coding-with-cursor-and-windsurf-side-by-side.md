@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/cover.png
-  alt: null
+  alt: 'Two metallic cubes etched with circuit traces, one with the Cursor logo and one with the Windsurf logo'
 isFeatured: true
 seo:
   title: Coding With Cursor and Windsurf Side by Side - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/neon-pgversus-1024x576-662c2ec8.png)
+![Two metallic cubes etched with circuit traces, bearing the Cursor and Windsurf logos, on a dark background](https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/neon-pgversus-1024x576-662c2ec8.png)
 
 Since the release of GitHub Copilot, AI integration in IDEs has evolved dramatically. Now, two IDEs are being talked about more than any other: Windsurf and Cursor. Both tools are forks of VSCode, offer a similar set of features, and use Anthropic’s Claude model under the hood.
 
@@ -41,7 +41,7 @@ I vibe coded with both IDEs and took some notes, using my experience developing 
 
 ## What feels the same?
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/ad4nxcyibkhej0hw179mbmibie7hui3afd18m-zm-cic979agfsyqvsdwylsi2oy9ufbd-pkco3rmosq3yepbazbriyxxwkabrm44d9rdxahcjkfijgx8szz5ud8uob3wzicnv6vea-9b5492a6.gif)
+![Animated GIF: Cursor editing neon.py in the Neon Python driver, with a chat panel and terminal showing 132 tests passed](https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/ad4nxcyibkhej0hw179mbmibie7hui3afd18m-zm-cic979agfsyqvsdwylsi2oy9ufbd-pkco3rmosq3yepbazbriyxxwkabrm44d9rdxahcjkfijgx8szz5ud8uob3wzicnv6vea-9b5492a6.gif)
 
 On the surface, Windsurf and Cursor feel strikingly similar. So much so that at first glance, you might think you’re simply looking at two VSCode windows. This means you get the familiar editor you already know and love, with the extensive extension marketplace and setting customization still available.
 
@@ -55,7 +55,7 @@ While both Windsurf and Cursor offer far better autocomplete experiences than Gi
 
 For a long time, Cursor held the edge in tab completions when compared to Windsurf’s SuperComplete. But Windsurf is shipping fast. As I was writing this article, they released Windsurf Wave 5, which introduced the Windsurf Tab, and the gap has narrowed. Previously, Cursor felt more aware of the codebase for tabs and provided more useful completions, but Windsurf autocompletions now benefit from the same context engine that powers its AI Agent Cascade, along with a larger and more powerful model.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/ad4nxfe0qatfcgdpjt6sawiu9vj11cswfm-u6rbzxwf5yot0urewlwoljuorn0zh8pravqu5uqr415s92rgs0cbhyypp23ydnshzitx6qzn3hsdlb27krqaehlv3ke2z6jcciocoof-pa-d5a8d8c7.gif)
+![Animated GIF: tab completion filling in pytest parametrize cases for a test of Postgres to Python type conversion](https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/ad4nxfe0qatfcgdpjt6sawiu9vj11cswfm-u6rbzxwf5yot0urewlwoljuorn0zh8pravqu5uqr415s92rgs0cbhyypp23ydnshzitx6qzn3hsdlb27krqaehlv3ke2z6jcciocoof-pa-d5a8d8c7.gif)
 
 ## Context management: Attaching the relevant information
 
@@ -63,7 +63,7 @@ Context management, or the way IDEs handle relevant information to inform their 
 
 Yet Windsurf excels in one crucial area: context indexing. Its automatic indexing and understanding of the project structure felt superior. For example, when I made changes to the core logic of the application, Windsurf would reach out to the tests directory and update the relevant unit and integration tests. Cursor is also capable of this, but it requires prompting to get it there, which gets tedious and can easily be forgotten. On the other hand, it offers a wider variety of options for attaching content including most recent changes, git history, lint errors, and most importantly custom docs. Here, at the beginning of my project I was able to create a custom documentation context for Psycopg which I could easily reference.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/ad4nxdjx5u3jdi1tambdz2fswfm454p5psa7vtk0clidp8loq8kcmwngwledwimuiai9rwvc0hkvqx50ueruzqng4ci5kb07wpu4kjx3flacktvpp0dcus70fe428gp3f1hzelazbh-c89e6363.gif)
+![Animated GIF: Cursor chat panel where the Add context button attaches custom documentation to a prompt](https://cdn.neonapi.io/public/images/pages/blog/coding-with-cursor-and-windsurf-side-by-side/ad4nxdjx5u3jdi1tambdz2fswfm454p5psa7vtk0clidp8loq8kcmwngwledwimuiai9rwvc0hkvqx50ueruzqng4ci5kb07wpu4kjx3flacktvpp0dcus70fe428gp3f1hzelazbh-c89e6363.gif)
 
 Windsurf offers only a pre-set documentation library without the means to extend it, though you can attach the link of the documentation as web context to achieve a very similar result. Despite this limitation in customizable context attachments, Windsurf’s automatic context management is really a standout feature and as AI models continue to evolve, this strength will only become more pronounced.
 

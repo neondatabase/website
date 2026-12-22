@@ -32,47 +32,6 @@
         }
       }
     },
-    "realtime": {
-      "commands": {
-        "subscribe": {
-          "_comment": "The static parser finds the subcommand in realtime.ts but cannot follow its imported builder into subscribe.ts. These builder-defined values are verified against subscribe.ts at neon 8.4.4.",
-          "positionals": [
-            {
-              "name": "query",
-              "required": true,
-              "describe": "SELECT query to subscribe to",
-              "type": "string"
-            }
-          ],
-          "options": {
-            "branch": {
-              "type": "string",
-              "describe": "Branch ID or name"
-            },
-            "changes": {
-              "type": "boolean",
-              "describe": "Show raw rows and changes events",
-              "default": false
-            },
-            "project-id": {
-              "type": "string",
-              "describe": "Project ID"
-            }
-          },
-          "usage": "$0 realtime subscribe \"<query>\" [options]",
-          "examples": [
-            {
-              "command": "$0 realtime subscribe \"SELECT * FROM items\"",
-              "description": "Print the initial result followed by a readable transaction log"
-            },
-            {
-              "command": "$0 realtime subscribe --changes \"SELECT * FROM items\"",
-              "description": "Print raw rows and changes events"
-            }
-          ]
-        }
-      }
-    },
     "env": {
       "commands": {
         "pull": {
@@ -195,10 +154,10 @@
         "create": {
           "options": {
             "service": {
-              "_comment": "Built by the servicesOption() factory in neon_services.ts (see config init services override). Passed as `.option(\"service\", servicesOption(...))`, which the parser drops entirely, so this override supplies the whole option. Verified against claim.ts at neonctl 8.3.4.",
+              "_comment": "Built by the servicesOption() factory in neon_services.ts (see config init services override). Passed as `.option(\"service\", servicesOption(...))`, which the parser drops entirely, so this override supplies the whole option. Verified against claim.ts at neonctl 8.3.4; 9.19.0 (#1477) allowed all NEON_SERVICES, adding realtime; reverified at 9.19.3.",
               "type": "array",
               "alias": ["s", "services"],
-              "describe": "Services to request for the claimable project: postgres, auth, data-api, functions, object-storage, ai-gateway. Repeat the flag or comma-separate. Postgres is always included. Services unavailable before claim are recorded and reported."
+              "describe": "Services to request for the claimable project: postgres, auth, data-api, functions, object-storage, ai-gateway, realtime. Repeat the flag or comma-separate. Postgres is always included. Services unavailable before claim are recorded and reported."
             }
           }
         }
@@ -211,6 +170,73 @@
           "type": "array",
           "alias": ["s", "service"],
           "describe": "Services to declare in neon.ts: postgres, auth, data-api, functions, object-storage, ai-gateway, realtime. Repeat the flag or comma-separate. postgres alone writes the starter policy; every branch has Postgres. Implies creating neon.ts. Cannot be combined with --no-config."
+        }
+      }
+    },
+    "orgs": {
+      "commands": {
+        "spending-limit": {
+          "commands": {
+            "set": {
+              "_comment": "In neonctl 9.19.2 these are added through a shared options builder the static parser can't evaluate. Values copied from `neon orgs spending-limit set --help` at 9.19.2.",
+              "positionals": [
+                {
+                  "name": "usd",
+                  "type": "string",
+                  "describe": "Monthly limit in US dollars, e.g. 500 or 250.50"
+                }
+              ],
+              "options": {
+                "amount": {
+                  "type": "string",
+                  "describe": "Positive USD amount with at most two decimal places; use instead of <usd>"
+                },
+                "suspend-on-limit": {
+                  "type": "boolean",
+                  "describe": "true enables service suspension; --suspend-on-limit=false selects email notifications only. Omit to use the new-limit default or preserve an existing setting"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "functions": {
+      "commands": {
+        "add": {
+          "_comment": "Built by functionAddBuilder(yargs).options(...) in functions.ts, a builder call the static parser can't evaluate (see generate-schema.js parseOptionSpec). It's the same builder as config add function; options verified against functions.ts and config_add_options.ts at neonctl 9.22.3.",
+          "options": {
+            "build": {
+              "type": "string",
+              "describe": "Python: a shell command run before each deploy, written to neon.ts. --no-build writes none"
+            },
+            "entrypoint": {
+              "type": "string",
+              "describe": "Python: the ASGI app as module:attr. Without it the CLI looks for the app and a terminal asks to confirm"
+            },
+            "framework": {
+              "type": "string",
+              "describe": "Python: the app's framework, which proposes the build command (django: collectstatic). Without it the CLI recognises it and a terminal asks to confirm"
+            },
+            "name": {
+              "type": "string",
+              "describe": "Display name. Defaults to the slug"
+            },
+            "runtime": {
+              "type": "string",
+              "describe": "Runtime of a directory source. Without it a terminal asks, proposing what the directory looks like",
+              "choices": ["nodejs24", "python314"]
+            },
+            "source": {
+              "type": "string",
+              "describe": "Handler file or source directory, relative to neon.ts. A file defaults to functions/<slug>.ts and is created when missing. A directory is a Node project (with index.ts, index.js or index.mjs) or a Python uv project (with pyproject.toml)"
+            },
+            "yes": {
+              "type": "boolean",
+              "describe": "Don't ask: take what the CLI finds, or fail naming the flag to pass",
+              "alias": ["y", "default"]
+            }
+          }
         }
       }
     }

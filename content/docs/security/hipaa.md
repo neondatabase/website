@@ -7,7 +7,9 @@ summary: >-
   CLI. Enabling HIPAA on a project is irreversible and triggers a compute
   restart. Breach notifications are issued within five business days.
 enableTableOfContents: true
-updatedOn: '2026-10-30T18:05:21.319Z'
+redirectFrom:
+  - /docs/extensions/pgaudit
+updatedOn: '2026-12-11T19:50:53.911Z'
 ---
 
 Neon offers HIPAA compliance as a self-serve feature available to customers on the [Scale](/docs/introduction/plans) plan.
@@ -79,7 +81,7 @@ To enable HIPAA compliance for an existing Neon project:
 
 <TabItem>
 
-To create a new HIPAA-compliant Neon project via the Neon API, set `audit_log_level` to `hipaa` in the `project settings` object, as shown below.
+To create a new HIPAA-compliant Neon project via the Neon API, set `hipaa` to `true` in the `project settings` object, and set `org_id` to the organization you enabled HIPAA for, as shown below.
 
 ```bash
 curl --request POST \
@@ -90,6 +92,7 @@ curl --request POST \
      --data '
 {
   "project": {
+    "org_id": "YOUR_ORG_ID",
     "settings": {
       "hipaa": true
     },
@@ -351,9 +354,9 @@ The `pgaudit` extension is preloaded on HIPAA-enabled Neon projects. For extensi
 
 ## Non-HIPAA-compliant features
 
-The following feature is not currently HIPAA-compliant and should not be used in projects containing HIPAA-protected data:
+The following feature isn't HIPAA-compliant yet. Don't use it with PHI in a HIPAA-enabled project:
 
-- [Data API](/docs/data-api/get-started) – Not covered under Neon’s HIPAA compliance.
+- [Data API](/docs/data-api/get-started): not yet covered by Neon's HIPAA compliance.
 
 ## Security incidents
 

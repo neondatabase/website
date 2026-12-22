@@ -13,7 +13,7 @@ summary: >-
   and troubleshooting for common errors. Optional settings are on the Neon
   serverless driver configuration page. Install with
   `npm install @neondatabase/serverless`; TypeScript types are bundled.
-updatedOn: '2026-10-05T14:13:05.152Z'
+updatedOn: '2026-12-02T19:36:11.264Z'
 ---
 
 <CopyPrompt src="/prompts/serverless-driver-prompt.md" 
@@ -53,7 +53,9 @@ Then change your imports from `@neon/serverless` to `@neondatabase/serverless`.
 
 ## Configure your Neon database connection
 
-You can obtain a connection string for your database by clicking the **Connect** button in the Console nav. Your Neon connection string will look something like this:
+If you don't have a Neon account, [create a temporary project with Claimable Neon](/docs/reference/claimable-neon) to get a Postgres connection string.
+
+For an existing Neon project, click the **Connect** button in the Console nav to get the connection string. Your Neon connection string will look something like this:
 
 ```shell
 DATABASE_URL=postgresql://[user]:[password]@[neon_hostname]/[dbname]
@@ -470,7 +472,7 @@ The GitHub repository and [changelog](https://github.com/neondatabase/serverless
 - [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
 - [node-postgres](https://node-postgres.com/)
 - [Drizzle-ORM](https://orm.drizzle.team/docs/quick-postgresql/neon)
-- [Schema migration with Lakebase Postgres and Drizzle ORM](/docs/guides/drizzle-migrations)
+- [Schema migration with Drizzle ORM and Lakebase Postgres on Neon](/docs/guides/drizzle-migrations)
 - [kysely](https://github.com/kysely-org/kysely)
 - [Zapatos](https://jawj.github.io/zapatos/)
 - [Vercel Functions](https://vercel.com/docs/functions)

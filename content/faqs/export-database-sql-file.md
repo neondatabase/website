@@ -3,14 +3,14 @@ title: 'How do I export or download my Neon database as a SQL file?'
 subtitle: 'Run pg_dump in plain-text format against a direct (non-pooled) connection string.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-09-23T21:00:25.204Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 isDraft: false
 redirectFrom: []
 previousLink:
-  title: 'How do I enable the pgvector extension in my Neon database?'
-  slug: enable-pgvector-extension
+  title: 'What happens when I go over my egress quota on Supabase, and how does Neon handle it?'
+  slug: exceed-egress-quota-supabase-vs-neon
 nextLink:
-  title: 'Why am I getting ''Error connecting to database: Failed to fetch'' in the Neon Console Tables view?'
+  title: "Why does the Neon Console Tables page say it couldn't reach the database?"
   slug: failed-to-fetch-error-tables-view
 ---
 
@@ -42,7 +42,7 @@ pg_dump -d "$NEON_URL" --no-owner -f dump.sql
 pg_dump -d "$NEON_URL" -t public.customers -f customers.sql
 ```
 
-Use `--no-owner` when you'll restore into Neon under different roles. Roles created through Neon are members of `neon_superuser`, which isn't a full Postgres superuser and can't run `ALTER OWNER`, so those statements would fail during the restore. See [Database object ownership considerations](/docs/import/migrate-from-postgres#database-object-ownership-considerations).
+Use `--no-owner` when you'll restore into Neon under different roles. Roles created through Neon are members of `neon_superuser`, which isn't a full Postgres superuser and by default can't run `ALTER OWNER`, so those statements would fail during the restore. See [Database object ownership considerations](/docs/import/migrate-from-postgres#database-object-ownership-considerations).
 
 ## Plain SQL vs custom format
 
