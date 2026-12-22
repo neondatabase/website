@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-22T20:11:10.767Z'
+updatedOn: '2026-12-22T20:13:31.462Z'
 ---
 
 <InfoBlock>
@@ -328,12 +328,18 @@ During the beta, these cases aren't supported or haven't been tested with token 
 Check these first:
 
 - **No password in the connection**: Pass `getIntegrationToken()` as the password. The connection strings in your environment variables don't include one.
-- **Connections fail a few minutes after a deploy**: You're probably passing a token value instead of a function. Pass `() => getIntegrationToken('neon')` so each new connection gets a current token.
+- **Connections fail a few minutes after a deploy**: You're probably passing a token value instead of a function. Pass `() => getIntegrationToken('neon')` so each new connection gets a current token:
+
+  ```typescript
+  password: await getIntegrationToken('neon'), // [!code --]
+  password: () => getIntegrationToken('neon'), // [!code ++]
+  ```
+
 - **`This JWT does not have authorization to access this resource`**: The token isn't valid for this connection. It was issued for another branch, project, or role. A token works only on the branch it was issued for, so get it in the same deployment that connects. Tokens minted outside a deployment, with the Vercel CLI or in local development, don't name a branch and fail on every branch: connect with a role that has a password. See [Set up local development](#set-up-local-development).
 - **`password authentication failed for user 'neondb_owner'`** when you connect with a token: The role was [switched to password authentication](#switch-back-to-a-password), so it doesn't accept tokens. Switch it back to OIDC, or connect with its password.
 - **`Provided authentication token is not a valid JWT encoding`**: The password isn't a token, for example a stored password, an empty value, or a token cut short when you copied it. Pass the value from `getIntegrationToken()`.
 - **`signature error`**: The token's signature doesn't check out, usually because it was changed or damaged after Vercel issued it. Get a new token.
-- **`JWT token has expired`**: The connection used a token after it expired. Pass `getIntegrationToken` as a function, not a token value, so each new connection gets a current token.
+- **`JWT token has expired`**: The connection used a token after it expired. Pass `getIntegrationToken` as a function, not a token value, so each new connection gets a current token, as shown for connections that fail a few minutes after a deploy.
 - **Channel binding**: Remove `channel_binding=require` if you added it. It requires a stored password.
 - **Certificate errors**: Keep `sslmode=verify-full`. `parseIntoClientConfig()` turns it into certificate and hostname checks; if you build the connection options yourself, set `ssl: { rejectUnauthorized: true }` for node-postgres. For `psql`, add `sslrootcert=system` (libpq 16 or later).
 
