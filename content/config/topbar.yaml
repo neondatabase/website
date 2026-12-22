@@ -1,4 +1,4 @@
-text: 'Build Durable Streams on Neon: resumable agent streaming that survives refreshes and works across devices'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/rethinking-streaming-for-agents'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

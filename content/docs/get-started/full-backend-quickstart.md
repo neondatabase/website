@@ -11,7 +11,10 @@ summary: >-
   providers.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-19T12:53:16.885Z'
+redirectFrom:
+  - /docs/get-started/quickstart
+  - /docs/getting-started
 ---
 
 ## Before you start
@@ -112,6 +115,13 @@ Postgres is already available on the branch, so `DATABASE_URL` is in `.env.local
 neon link --no-config  # select the my-backend project; skip link's neon.ts prompt
 neon checkout main     # pin the branch, pull env vars into .env.local
 neon config init       # scaffold neon.ts, install @neon/config and @neon/env
+```
+
+To skip the prompts, for example from a coding agent or CI, pass the IDs. `neon link --yes` also pins the default branch and pulls its env vars, so you don't need `neon checkout`:
+
+```bash filename="Terminal"
+neon link --yes --org-id <org-id> --project-id <project-id>
+neon config init
 ```
 
 </TwoColumnLayout.Block>
@@ -271,6 +281,8 @@ Add an `images` bucket to your `neon.ts` and run `neon deploy`. Neon provisions 
 Then add a client upload page that submits the file to a Server Action. The [Files SDK](https://files-sdk.dev) `neon` adapter reads the injected `AWS_*` variables and configures the endpoint for you, so there's no client setup.
 
 The action returns the object's public URL. In a real app you'd store that URL on a row, for example an `image_url` column on `posts`, so a record can reference its file. This step keeps the upload standalone to focus on the storage flow.
+
+`public_read` keeps this tutorial short, but anyone with a file's URL can read it. For files that belong to a user, keep the bucket private (the default) and hand out short-lived links with `files.url()`, as the [backend tour](/docs/get-started/backend-overview#object-storage-the-attachments) shows.
 
 <Admonition type="note">
 `neon deploy` merges credentials into `.env.local` without discarding your own entries.

@@ -21,11 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: Neon skills landed in the Vercel CLI - Neon
-  description: One CLI command = Neon + agent skills on your Vercel project
+  description: 'Running vercel integration add neon now provisions a Neon database on your Vercel project, pulls connection variables, and installs Neon''s agent skills.'
   keywords: []
   noindex: false
   ogTitle: Neon skills landed in the Vercel CLI - Neon
-  ogDescription: One CLI command = Neon + agent skills on your Vercel project
+  ogDescription: 'Running vercel integration add neon now provisions a Neon database on your Vercel project, pulls connection variables, and installs Neon''s agent skills.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-skills-landed-in-the-vercel-cli/cover.jpg
 ---

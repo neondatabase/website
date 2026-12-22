@@ -1,8 +1,8 @@
 ---
 title: "How do I build a live dashboard on Postgres without polling the database?"
-subtitle: "With Neon Realtime (public beta), you subscribe to the dashboard's aggregate SQL query and Lakebase Postgres pushes the new result only when a write changes it. The incremental work runs on a replica, so the primary isn't affected."
+subtitle: "With Neon Realtime (beta), you subscribe to the dashboard's aggregate SQL query and Lakebase Postgres pushes the new result only when a write changes it. The incremental work runs on a replica, so the primary isn't affected."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'How do I get my MCP server listed in the ChatGPT or Claude directories?'
@@ -12,7 +12,7 @@ nextLink:
   slug: llm-gateway-provider-prices-single-bill
 ---
 
-Use [Neon Realtime](/docs/realtime/overview) (public beta). Write each dashboard tile as the SQL query you'd run anyway, including `GROUP BY`, aggregates, and window functions, and subscribe to it. When a write commits, Realtime updates only the live queries that write affects and sends the change to every open dashboard ([defining live queries](/docs/realtime/guides/queries#defining-live-queries), [launch post](/blog/neon-now-has-realtime)).
+Use [Neon Realtime](/docs/realtime/overview) (beta). Write each dashboard tile as the SQL query you'd run anyway, including `GROUP BY`, aggregates, and window functions, and subscribe to it. When a write commits, Realtime updates only the live queries that write affects and sends the change to every open dashboard ([defining live queries](/docs/realtime/guides/queries#defining-live-queries), [launch post](/blog/neon-now-has-realtime)).
 
 ## Why polling a dashboard gets expensive
 

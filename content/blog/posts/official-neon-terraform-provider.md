@@ -23,15 +23,11 @@ cover:
 isFeatured: false
 seo:
   title: 'The Neon Terraform provider is now official - Neon'
-  description: >-
-    neondatabase/neon is the official Terraform provider for Neon. It started as the community provider
-    kislerdm/neon and now supports ephemeral credentials, Functions, Object Storage, Neon Auth and Realtime.
+  description: 'neondatabase/neon, built from kislerdm/neon, is now the official Neon Terraform provider, adding ephemeral credentials and Functions and Object Storage.'
   keywords: []
   noindex: false
   ogTitle: 'The Neon Terraform provider is now official - Neon'
-  ogDescription: >-
-    neondatabase/neon is the official Terraform provider for Neon. It started as the community provider
-    kislerdm/neon and now supports ephemeral credentials, Functions, Object Storage, Neon Auth and Realtime.
+  ogDescription: 'neondatabase/neon, built from kislerdm/neon, is now the official Neon Terraform provider, adding ephemeral credentials and Functions and Object Storage.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/official-neon-terraform-provider/social-v1.jpg'
 ---
 
@@ -109,7 +105,7 @@ Ephemeral resources need Terraform 1.10 or OpenTofu 1.11 or later. The rest of t
 
 Here are the resources we added since 0.18, grouped by Neon primitive:
 
-- [Neon Functions](https://neon.com/docs/functions): `neon_function`, `neon_trigger`
+- [Neon Functions](https://neon.com/docs/compute/functions/overview): `neon_function`, `neon_trigger`
 - [Object Storage](https://neon.com/docs/storage/overview): `neon_bucket`, `neon_bucket_object`, `neon_service_credential`
 - [Neon Auth](https://neon.com/docs/auth/overview): `neon_auth` (including sign-in methods, the email provider and webhooks), `neon_auth_trusted_domain`, `neon_auth_oauth_provider`
 - [Realtime](https://neon.com/docs/realtime/overview): `neon_branch_realtime` and the ephemeral `neon_branch_realtime_secret`

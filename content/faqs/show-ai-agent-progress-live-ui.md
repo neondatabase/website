@@ -1,8 +1,8 @@
 ---
 title: "How do I show an AI agent's progress live in my app's UI while it works?"
-subtitle: "Store the agent's sessions, messages, and traces in Lakebase Postgres, then subscribe to them with Neon Realtime (public beta) live queries. Every browser and device sees each step as the agent writes it, and the agent itself can run for minutes on a Neon Function."
+subtitle: "Store the agent's sessions, messages, and traces in Lakebase Postgres, then subscribe to them with Neon Realtime (beta) live queries. Every browser and device sees each step as the agent writes it, and the agent itself can run for minutes on a Neon Function."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'Which serverless functions run in the same region as my Postgres database?'
@@ -12,7 +12,7 @@ nextLink:
   slug: simplest-postgres-setup-for-startups
 ---
 
-Treat the agent as one more writer on your data. Point its storage at Lakebase Postgres, and have the UI subscribe to those tables with [Neon Realtime](/docs/realtime/overview) (public beta) live queries. The [Mastra example](/docs/realtime/examples/mastra) does exactly this: agent sessions, memory, and traces sync to the browser while the agent works, and a user's edit restarts the agent.
+Treat the agent as one more writer on your data. Point its storage at Lakebase Postgres, and have the UI subscribe to those tables with [Neon Realtime](/docs/realtime/overview) (beta) live queries. The [Mastra example](/docs/realtime/examples/mastra) does exactly this: agent sessions, memory, and traces sync to the browser while the agent works, and a user's edit restarts the agent.
 
 ## Why streaming the response isn't enough
 

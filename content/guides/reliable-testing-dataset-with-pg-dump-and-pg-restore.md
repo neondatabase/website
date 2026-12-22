@@ -2,7 +2,7 @@
 author: paul-scanlon
 enableTableOfContents: true
 createdAt: '2025-02-14T00:00:00.000Z'
-updatedOn: '2026-11-30T15:38:54.685Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 title: How to create a reliable testing dataset with pg_dump and pg_restore
 subtitle: Extract a test dataset from Postgres using pg_dump, pg_restore, and psql
 ---
@@ -285,4 +285,4 @@ In this step, I use `psql` to restore the data to the target database from the `
 
 Once the Action completes successfully, your target database will have a fresh test data set ready for use.
 
-This workflow fits the [dev/test use case](/use-cases/dev-test): production stays where it is, and testing runs against a dedicated Neon database, where you also get the [SQL Editor](/docs/get-started/query-with-neon-sql-editor), the [Tables page](/docs/guides/tables), and [branching](/docs/introduction/branching).
+This workflow fits the [dev/test use case](/use-cases/branching-workflows): production stays where it is, and testing runs against a dedicated Neon database, where you also get the [SQL Editor](/docs/get-started/query-with-neon-sql-editor), the [Tables page](/docs/guides/tables), and [branching](/docs/introduction/branching).

@@ -11,7 +11,7 @@ enableTableOfContents: false
 redirectFrom:
   - /docs/security/soc2-compliance
   - /docs/security/soc-3-report
-updatedOn: '2026-12-03T10:34:20.945Z'
+updatedOn: '2026-12-05T08:23:06.776Z'
 ---
 
 At Neon, we prioritize data security and privacy, and we have achieved several key compliances that validate our efforts. We have completed SOC 2 Type 1 and Type 2 audits, and we adhere to GDPR and CCPA regulations. Neon is also covered by Databricks' ISO 27001 and ISO 27701 certifications.
@@ -53,3 +53,5 @@ If you need a PCI DSS compliant Postgres database, [Lakebase](https://docs.datab
 To learn more about how we protect your data and uphold the highest standards of security and privacy, visit our [Trust Center](https://trust.neon.com/), where paid customers can request the SOC 2 report and the latest penetration test report. ISO certificates are in the due diligence package on the [Databricks Security & Trust Center](https://www.databricks.com/trust/compliance).
 
 For privacy-related questions, reach out to [privacy@databricks.com](mailto:privacy@databricks.com).
+
+Neon's [Data Processing Addendum (DPA)](https://neon.com/pdf/DPA.pdf) and [list of subprocessors](https://neon.com/subprocessors) are public. To get notified when the subprocessor list changes, [subscribe to subprocessor updates](https://neon.com/subscribe-to-subprocessors).

@@ -7,7 +7,7 @@ summary: >-
   created on your main branch works in all preview branches. No provider
   API keys are required.
 enableTableOfContents: true
-updatedOn: '2026-12-05T13:29:04.140Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 AI Gateway uses Neon bearer credentials, the same scoped-credential system as [Object Storage](/docs/storage/authentication): one credential API mints branch-scoped tokens that differ by scope (AI Gateway uses `ai_gateway:invoke`). No provider API keys are needed.
@@ -15,6 +15,8 @@ AI Gateway uses Neon bearer credentials, the same scoped-credential system as [O
 ## Creating a credential
 
 A credential must include the `ai_gateway:invoke` scope.
+
+Create a separate credential for each app and each coding agent, so you can rotate or revoke one without affecting the others. The [coding agent guides](/docs/ai-gateway/coding-agents) create one credential per agent, named after the agent.
 
 <Tabs labels={["CLI", "Console", "API"]}>
 <TabItem>
@@ -25,7 +27,7 @@ Create a credential with the [Neon CLI](/docs/cli/credentials):
 neon credentials create --scope ai_gateway:invoke --name my-app-credential
 ```
 
-The `api_token` is printed once; set it as `NEON_AI_GATEWAY_TOKEN`. Run it in a directory [linked](/docs/cli/link) to your project, or pass `--project-id` and `--branch`.
+The `api_token` is printed when you create the credential; set it as `NEON_AI_GATEWAY_TOKEN`. To show it again later, run `neon credentials reveal <token_id>`. Run it in a directory [linked](/docs/cli/link) to your project, or pass `--project-id` and `--branch`.
 
 </TabItem>
 <TabItem>
@@ -148,7 +150,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   input: 'What is Neon?',
 });
 ```
