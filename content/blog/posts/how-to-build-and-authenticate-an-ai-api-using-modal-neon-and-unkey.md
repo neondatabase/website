@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-and-authenticate-an-ai-api-using-modal-neon-and-unkey/cover.png
-  alt: null
+  alt: 'Steel vault door with a keypad lock on a purple and black background'
 isFeatured: false
 seo:
-  title: 'How to build and authenticate an AI API using Modal, Neon, and Unkey - Neon'
-  description: A guide to building an OpenAI Whisper API
+  title: Build and authenticate an AI API with Modal, Neon, and Unkey
+  description: 'Build an OpenAI Whisper transcription API with FastAPI on Modal, store transcripts in Neon Postgres, and secure the endpoint with Unkey API keys.'
   keywords: []
   noindex: false
   ogTitle: 'How to build and authenticate an AI API using Modal, Neon, and Unkey - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-build-and-authenticate-an-ai-api-using-modal-neon-and-unkey/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-and-authenticate-an-ai-api-using-modal-neon-and-unkey/image-16-1024x576-2d9f474b.png)
+![Metal vault with a keypad lock, representing API key authentication for an AI API](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-and-authenticate-an-ai-api-using-modal-neon-and-unkey/image-16-1024x576-2d9f474b.png)
 
 As a developer building a product, you might want to open up access to your API. But this requires you to solve a few problems:
 
@@ -100,7 +100,7 @@ python3 -m modal serve main.py
 
 With this, we will see our Modal application initialized and running on a deployed URL – straight to the deployed step, with no need for a preview URL.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-and-authenticate-an-ai-api-using-modal-neon-and-unkey/image-17-1024x160-03a35bc5.png)
+![Terminal output: Modal builds the image, creates a fastapi_app at a modal.run URL and serves the Whisper API](https://cdn.neonapi.io/public/images/pages/blog/how-to-build-and-authenticate-an-ai-api-using-modal-neon-and-unkey/image-17-1024x160-03a35bc5.png)
 
 ### Creating a transcription route
 

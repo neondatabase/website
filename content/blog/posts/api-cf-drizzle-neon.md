@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/cover.jpg
-  alt: null
+  alt: 'Cloudflare, Neon and Drizzle ORM logos on dark tiles over a blue and purple gradient'
 isFeatured: false
 seo:
-  title: >-
-    Build a serverless API using Cloudflare Workers, Drizzle ORM, and Neon -
-    Neon
+  title: Serverless API with Cloudflare Workers, Drizzle ORM and Neon
   description: >-
     In this guide, you will learn how to build and deploy a serverless API using
     Cloudflare Workers, Drizzle ORM, and Neon.
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-5-1024x576-b2e79a47.png)
+![Cloudflare, Neon and Drizzle ORM logos on dark tiles over a blue and purple gradient](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-5-1024x576-b2e79a47.png)
 
 In this guide, you will learn how to build a serverless API using [Cloudflare Workers](https://workers.cloudflare.com/), [Hono](https://hono.dev/), [Drizzle ORM](https://orm.drizzle.team/), and Neon.
 
@@ -179,7 +177,7 @@ You are first importing `Hono` and creating a new instance. You then pass the `E
 
 Go ahead and [create an account](https://console.neon.tech) if you do not have one already. Next, create a new project. Choose `15` as the Postgres version, pick the region closest to where you want to deploy your app and pick a size for your compute endpoint (you can change this later).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-1024x576-3d28c3f2.png)
+![Neon Console Create project form with Postgres version 15 and the US East (Ohio) region selected](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-1024x576-3d28c3f2.png)
 
 After you create the project, you get a connection string that you can use to connect to your database. In the root of your project, create a .`dev.vars` file and add the connection string as an environment variable. It should be formatted like a `dotenv` file, such as `KEY=VALUE`.
 
@@ -307,7 +305,7 @@ npm run db:migrate
 
 You can check that the tables have been created successfully by going to the “Tables” page in the Neon console.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-2-1024x576-84300f72.png)
+![Neon Console Tables page showing the products table with description, id, name and price columns](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-2-1024x576-84300f72.png)
 
 ### Add data using Neon’s SQL editor
 
@@ -322,7 +320,7 @@ INSERT INTO products (name, price, description) VALUES
   ('Product E', 20.99, 'This is the description for Product E.');
 ```
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-1-1024x576-712894ea.png)
+![Neon SQL Editor with an INSERT INTO products query adding five sample products](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-1-1024x576-712894ea.png)
 
 The next step is to connect to the database from the worker.
 
@@ -375,7 +373,7 @@ Now, if you start your development server and go to `https://localhost:8787`, yo
 
 To deploy your app, you must first log into your Cloudflare account. To do that, run `npx` `wrangler login`. You will be redirected to Cloudflare, where you can connect the CLI to your account.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-29-1024x573-bd4d1e5e.png)
+![Cloudflare OAuth consent screen asking to allow Wrangler to make changes to your Cloudflare account](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-29-1024x573-bd4d1e5e.png)
 
 Once logged in, you can run `npx wrangler deploy`, which deploys your worker. If you try to visit the deployed version, you will run into an error because you have not included the `DATABASE_URL` environment variable. To do that, you will leverage the Neon integration on Cloudflare.
 
@@ -385,11 +383,11 @@ Log into the Cloudflare dashboard, select “Workers & Pages” from the sidebar
 
 Next, choose the Worker you deployed, go to the “Settings” tab, choose “Integrations”, and select “Neon”. After accepting the terms, you will be redirected to an OAuth consent screen where you can authorize Cloudflare. Finally, select your project, branch, database, and role to finish setting up the integration.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-4-1024x576-ec83e03e.png)
+![Cloudflare dashboard for the deployed Worker, showing the Metrics, Integrations and Settings tabs](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-4-1024x576-ec83e03e.png)
 
 Adding the integration automatically redeploys your worker. So now, when you visit the deployed worker, you will be able to see data returned from the database as JSON.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-3-1024x576-654524be.png)
+![JSON response from the deployed Worker listing five products with id, name, description and price](https://cdn.neonapi.io/public/images/pages/blog/api-cf-drizzle-neon/image-3-1024x576-654524be.png)
 
 ## Conclusion
 

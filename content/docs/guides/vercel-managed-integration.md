@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-11-29T23:19:20.702Z'
+updatedOn: '2026-12-17T01:34:10.525Z'
 ---
 
 <InfoBlock>
@@ -125,7 +125,7 @@ Once enabled, the flow looks like this:
 
 1.  Developer pushes to feature branch → Vercel kicks off Preview Deployment.
 2.  Vercel sends a webhook to Neon → Neon creates branch `preview/<git-branch>` from your default branch, or reuses it if it already exists.
-3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings).
+3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings). The connection uses the `neondb_owner` role on the preview branch. If the branch has no `neondb_owner` role, the integration uses the first role the Neon API lists for the branch, and you can't predict which one that is. To control which role your previews use, keep the `neondb_owner` role on the branch your preview branches are created from.
 4.  (Optional) Run migrations in build step so schema matches code.
 
     ![Vercel build commands](/docs/guides/vercel_build_command.png)
@@ -198,19 +198,21 @@ Because your database is managed by Vercel, you can only perform these actions *
 
 Everything else (querying data, branching, monitoring usage) works exactly the same in the Neon Console.
 
+If Neon grants your organization credits, Neon applies them to the usage it reports to Vercel. Your Vercel invoice shows the Neon charge after credits, and any unused credit stays on your Neon account. Credits are applied on the Neon side only, so there's nothing for Vercel to sync to your invoice. Credits apply to usage that Neon hasn't invoiced yet. They don't change a Vercel invoice that's already been issued.
+
 You can rename a database from either side. Renaming the project in the Neon Console or with the Neon API also renames the database in Vercel, so the names stay in sync.
 
 If you're on Neon's Scale plan, you can open support tickets for any Neon issue directly from the Neon Console. See [Support tickets](/docs/introduction/support#support-tickets) for details.
 
 ### Team member synchronization
 
-Team membership changes in Vercel automatically sync to your Neon organization:
+Team membership changes in Vercel usually sync to your Neon organization automatically:
 
 - **Initial access**: Team members must click **Open in Neon** from the Vercel integration page and complete authentication before they appear in the Neon organization. This one-time step links their Vercel identity to Neon.
 - **Role changes**: When a team member's role changes in Vercel, their Neon role updates based on Vercel's JWT token mapping (see [FAQ](#why-do-vercel-team-members-with-member-role-have-the-admin-role-in-neon) for details). Most Vercel roles (Owner, Admin, Member) map to 'Admin' in Neon, while read-only roles (Viewer, Billing) map to 'Member' in Neon.
-- **Removals**: When a user is removed from your Vercel team, they're automatically removed from the associated Neon organization.
+- **Removals**: When you remove someone from your Vercel team, Vercel notifies Neon, and Neon removes them from the associated Neon organization. If that notice doesn't reach Neon, Neon removes them the next time they log in to Neon. Until then, they remain a member and still appear in the organization's member list.
 
-This ensures both platforms stay aligned for security and access control.
+This sync helps keep both platforms aligned for security and access control.
 
 <Admonition type="note">
 Organizations managed through the Vercel-managed integration use Neon's legacy roles (Admin and Member), as described above. The newer [organization roles and per-project permissions](/docs/manage/user-permissions) don't apply to Vercel-managed organizations.
@@ -298,15 +300,21 @@ Branches you don't delete are eventually [archived](/docs/guides/branch-archivin
 
 ## Environment variables set by the integration
 
-| Variable                                                          | Purpose                                                                                                                                     |
-| :---------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| `DATABASE_URL`                                                    | Pooled connection string (PgBouncer)                                                                                                        |
-| `DATABASE_URL_UNPOOLED`                                           | Direct connection string                                                                                                                    |
-| `PGHOST`, `PGHOST_UNPOOLED`, `PGUSER`, `PGDATABASE`, `PGPASSWORD` | Raw pieces to build custom strings                                                                                                          |
-| `POSTGRES_*` (legacy)                                             | Provided for backwards compatibility with Vercel Postgres templates                                                                         |
-| `NEON_PROJECT_ID`                                                 | ID of the Neon project behind the database                                                                                                  |
-| `NEON_AUTH_BASE_URL`, `VITE_NEON_AUTH_URL`                        | Managed Better Auth endpoints (when enabled on production branch)                                                                           |
-| `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`                       | [Neon Realtime](/docs/realtime/overview) endpoint and secret (when Realtime is enabled). Preview deployments get their own branch's values. |
+| Variable                                                                          | Purpose                                                                                                                                                                      |
+| :-------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                                    | Pooled connection string (PgBouncer)                                                                                                                                         |
+| `DATABASE_URL_UNPOOLED`                                                           | Direct connection string                                                                                                                                                     |
+| `PGHOST`, `PGHOST_UNPOOLED`, `PGUSER`, `PGDATABASE`, `PGPASSWORD`                 | Raw pieces to build custom strings                                                                                                                                           |
+| `POSTGRES_*` (legacy)                                                             | Provided for backwards compatibility with Vercel Postgres templates                                                                                                          |
+| `NEON_PROJECT_ID`                                                                 | ID of the Neon project behind the database                                                                                                                                   |
+| `NEON_AUTH_BASE_URL`, `VITE_NEON_AUTH_URL`                                        | Managed Better Auth endpoints (when enabled on production branch)                                                                                                            |
+| `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`                                       | [Neon Realtime](/docs/realtime/overview) endpoint and secret (when Realtime is enabled). Preview deployments get their own branch's values.                                  |
+| `NEON_DATA_API_URL`                                                               | Base URL for the [Data API](/docs/data-api/get-started) (when the Data API is enabled)                                                                                       |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | [Object Storage](/docs/storage/overview) credentials and endpoint for the AWS SDK (when the branch has a bucket)                                                             |
+| `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN`                               | [AI Gateway](/docs/ai-gateway/overview) endpoint and credential                                                                                                              |
+| `NEON_FUNCTION_<SLUG>_BASE_URL`                                                   | [Neon Function](/docs/compute/functions/overview) base URL, one per function on the branch (Production and Preview only). Preview deployments get their own branch's values. |
+
+The integration sets one `NEON_FUNCTION_<SLUG>_BASE_URL` per function. Unlike [`neon env pull`](/docs/cli/env), which writes a single `NEON_FUNCTION_HOST_SUFFIX`, these variables hold the full URL. See [Call another function](/docs/compute/functions/environment-variables#call-another-function) for building function URLs in code.
 
 ---
 
@@ -331,6 +339,10 @@ Check how the database is connected under **Storage → `<your database>` → Pr
 - **Branch-specific values not visible**: With preview branching on, each preview deployment's branch credentials are injected at deployment time. They don't appear in your Vercel project's environment variable settings. Check the Neon Console **Branches** page to confirm a `preview/<git-branch>` branch was created.
 
 Variables only apply to deployments created after you change the connection, so redeploy after updating it.
+
+### Function URL variables are missing
+
+Neon publishes the `NEON_FUNCTION_<SLUG>_BASE_URL` variables when you create a function. Publishing to Vercel is best effort, so a variable can occasionally be missing. To fix it, add the variable to your Vercel project yourself, using the function's URL from [`neon functions get <slug>`](/docs/cli/functions), then redeploy on Vercel.
 
 ### Connecting another database fails with a prefix error
 

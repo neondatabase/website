@@ -20,16 +20,12 @@ cover:
   alt: 'Provision Your Entire Stack with Neon and Stripe Projects Build'
 isFeatured: false
 seo:
-  title: 'Provision Your Entire Stack with Neon and Stripe Projects Build - Neon'
-  description: >-
-    Stripe's new `stripe projects build` command scaffolds fully wired,
-    community-contributed project templates in one step.
+  title: Provision Your Stack with Neon and Stripe Projects Build
+  description: 'The stripe projects build command scaffolds templates like a Next.js, Clerk, Stripe, and Neon SaaS app, creating a Neon database and setting DATABASE_URL.'
   keywords: []
   noindex: false
   ogTitle: 'Provision Your Entire Stack with Neon and Stripe Projects Build - Neon'
-  ogDescription: >-
-    Stripe's new `stripe projects build` command scaffolds fully wired,
-    community-contributed project templates in one step.
+  ogDescription: 'The stripe projects build command scaffolds templates like a Next.js, Clerk, Stripe, and Neon SaaS app, creating a Neon database and setting DATABASE_URL.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/provision-your-stack-neon-stripe-projects-build/cover.jpg'
 ---
 

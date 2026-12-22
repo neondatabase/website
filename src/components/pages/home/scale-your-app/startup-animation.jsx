@@ -344,7 +344,8 @@ const StartupAnimation = ({ onStart, timelineElapsed }) => {
           100K+
         </strong>
         <p className="mt-[29px] max-w-[320px] text-xl leading-tight tracking-extra-tight text-gray-new-80 sm:mt-5 sm:max-w-[290px] sm:text-base">
-          Projects built and launched with Neon, from early-stage products to growing applications.
+          Businesses built and launched with Neon, from early-stage products to growing
+          applications.
         </p>
       </div>
     </div>

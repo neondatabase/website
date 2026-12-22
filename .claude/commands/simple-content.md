@@ -11,7 +11,6 @@ allowed_tools:
     'Glob',
     'Grep',
     'TodoWrite',
-    'mcp__proxy__jira__jira_get_issue',
     'mcp__proxy__github__create_pull_request',
   ]
 ---
@@ -134,7 +133,6 @@ I'll create documentation content using an interactive workflow with user confir
 
 ## Error Handling
 
-- **Missing JIRA ticket:** Proceed with description-based approach
 - **File conflicts:** Confirm with user before overwriting
 - **Unclear requirements:** Ask specific clarifying questions
 - **Build issues:** Report and suggest fixes

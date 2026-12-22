@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/cover.jpg
-  alt: null
+  alt: 'Four connected metal cubes engraved with the Neon logo, the Cedalio logo, a branch icon and a resize arrow'
 isFeatured: false
 seo:
-  title: How Cedalio uses Neon for an efficient development workflow - Neon
+  title: How Cedalio uses Neon for an efficient development workflow
   description: >-
     They choose Neon over RDS because of its superior developer experience with
     scale to zero, database branching, and a user-friendly API.
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/neon-cedalio-1-1024x576-cec779f0.jpg)
+![Metal cubes linked by paths, showing the Neon and Cedalio logos with branching and scaling icons](https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/neon-cedalio-1-1024x576-cec779f0.jpg)
 
 <blockquote>
 <p><strong>We love Postgres, and for us, being able to use Postgres database branches that can be integrated with our CI/CD pipeline is a killer feature. The ability to spawn databases that can scale down to zero is also incredibly helpful. This model fits well with our one database per customer architecture.</strong></p>
@@ -42,7 +42,7 @@ seo:
 
 [Cedalio](https://cedalio.com/) (YC23) is a data platform that focuses on sustainability and transparency by leveraging AI and smart contracts. It offers a robust solution for companies needing to streamline their Environmental, Social, and Governance (ESG) reporting and data verification processes, automating the entire experience and making the data untamperable.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/cedalio-platform-1024x650-5b96e39b.png)
+![Cedalio homepage: Automate data collection for sustainability, beside an AI gathered data table of utility invoices](https://cdn.neonapi.io/public/images/pages/blog/how-cedalio-uses-neon-for-an-efficient-development-workflow/cedalio-platform-1024x650-5b96e39b.png)
 
 ## Making sustainability information auditable by default
 
@@ -63,7 +63,7 @@ After trying out Neon, the team at Cedalio much preferred Neon’s intuitive API
 
 ## Adopting database branching workflows via GitHub Actions and Fly.io
 
-Cedalio **[uses Neon branches to automate the setup of isolated environments for each PR](https://neon.tech/flow): when a developer creates a PR, GitHub Actions trigger the creation of a new database branch in Neon and deploy a corresponding application instance on Fly.io.** This isolated setup allows the Cedalio engineers to test changes without affecting the production database and without doing any manual work.
+Cedalio **[uses Neon branches to automate the setup of isolated environments for each PR](https://neon.com/branching): when a developer creates a PR, GitHub Actions trigger the creation of a new database branch in Neon and deploy a corresponding application instance on Fly.io.** This isolated setup allows the Cedalio engineers to test changes without affecting the production database and without doing any manual work.
 
 Once the PR is approved and merged, GitHub Actions automates the deployment of changes to the production environment and cleans up the temporary database branch and application instance. This workflow accelerates the development cycle while reducing manual steps.
 
@@ -100,4 +100,4 @@ By persisting WAL operations and database checkpoints in decentralized storage, 
 
 ## Wrap up
 
-If you want to learn more about Cedalio, you can book yourself some time with the team [here](https://calendly.com/lucianareznik/30min?month=2024-05). And if you’re also on the hunt for a developer-friendly Postgres, [give Neon a go](https://console.neon.tech/signup) — you can get started with our [free tier,](https://neon.tech/pricing) and take it from there as you scale.
+If you want to learn more about Cedalio, you can book yourself some time with the team [here](https://calendly.com/lucianareznik/30min?month=2024-05). And if you’re also on the hunt for a developer-friendly Postgres, [give Neon a go](https://console.neon.tech/signup) — you can get started with our [free tier,](https://neon.com/pricing) and take it from there as you scale.

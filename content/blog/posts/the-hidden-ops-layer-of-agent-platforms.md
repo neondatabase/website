@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-hidden-ops-layer-of-agent-platforms/cover.jpg
-  alt: null
+  alt: 'Stacked glass folders labeled Ops Layer and Anything on a blue background'
 isFeatured: true
 seo:
   title: The Hidden Ops Layer of Agent Platforms - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-hidden-ops-layer-of-agent-platforms/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-hidden-ops-layer-of-agent-platforms/neon-hidden-layer-1024x576-3495f78c.jpg)
+![Stacked glass folders labeled Ops Layer and Anything on a blue background](https://cdn.neonapi.io/public/images/pages/blog/the-hidden-ops-layer-of-agent-platforms/neon-hidden-layer-1024x576-3495f78c.jpg)
 
 <Admonition type="tip" title="Agent Builders x Neon">
 This post was created in collaboration with [Anything](https://www.createanything.com/) as part of our Agent Builders series, where agent platform teams share how they built, scaled, and refined their systems.
@@ -64,7 +64,7 @@ The lifecycle looks like this:
 
 1. **Create:** when the agent starts, we call Neon’s API to create a new branch from development. It takes about 200 milliseconds.
 2. **Work:** the agent applies its migrations to the isolated branch – sometimes one migration, sometimes twenty. Nobody else sees them.
-3. **Merge:** when the agent finishes successfully, we use Neon’s [restore branch API](https://neon.com/docs/introduction/branch-restore) to merge the agent branch back into development. It’s atomic, all or nothing.
+3. **Merge:** when the agent finishes successfully, we use Neon’s [restore branch API](https://neon.com/docs/postgres/backup-restore/branch-restore) to merge the agent branch back into development. It’s atomic, all or nothing.
 4. **Cleanup:** once merged, we delete the branch.
 
 We let users run up to four agents in parallel, which means four different Neon branches active at once, all making schema changes simultaneously (more about this in a minute).
