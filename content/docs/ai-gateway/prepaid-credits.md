@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-21T19:37:02.953Z'
+updatedOn: '2026-12-22T16:52:13.170Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -100,9 +100,10 @@ visibly change it even though their metered usage still draws down the balance.
 AI Gateway usage is subject to **soft limits** that guard against runaway cost
 and abuse:
 
-- **Per-minute token limit.** A soft limit of **200,000 tokens per minute
-  (TPM)** applies to input and output tokens separately, but this may vary by
-  account.
+- **Per-minute token limits.** Soft limits of **200,000 tokens per minute
+  (TPM)** per model and **400,000 TPM** across all models apply to input and
+  output tokens separately, but these may vary by account. Verified accounts
+  get higher limits. See [Rate limits](/docs/ai-gateway/models#rate-limits).
 - **Daily spend limit.** A **$20 per day** limit applies to total usage, but this
   may vary by account.
 
@@ -229,7 +230,7 @@ Your credits stay on your account, and you can keep using AI Gateway on the Free
 </FaqItem>
 
 <FaqItem question="What are the default usage limits?">
-By default, each account has a soft limit of 200,000 tokens per minute (TPM), applied to input and output tokens separately, and a $20 per day spend limit, though both may vary by account. Both guard against runaway costs. If you're blocked, see [Raise your limits](/docs/ai-gateway/models#raise-your-limits). See [Usage limits](#usage-limits) for details.
+By default, each unverified account has soft limits of 200,000 tokens per minute (TPM) per model and 400,000 TPM across all models, applied to input and output tokens separately, and a $20 per day spend limit, though both may vary by account. Both guard against runaway costs. If you're blocked, see [Raise your limits](/docs/ai-gateway/models#raise-your-limits). See [Usage limits](#usage-limits) for details.
 </FaqItem>
 
 <FaqItem question="What happens if I hit a usage limit?">

@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-22T16:29:32.641Z'
+updatedOn: '2026-12-22T16:52:13.170Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -39,18 +39,21 @@ To ask for a model that isn't in the catalog, [send feedback](/docs/introduction
 
 ## Rate limits
 
-The following limits apply per account. Input and output tokens are limited separately:
+Two tokens-per-minute (TPM) limits apply at the same time: one for each model you call, and one for your account's total across all models:
 
-| Limit                          | Value   |
-| ------------------------------ | ------- |
-| Input tokens per minute (TPM)  | 200,000 |
-| Output tokens per minute (TPM) | 200,000 |
+| Limit                 | Unverified accounts | Verified accounts |
+| --------------------- | ------------------- | ----------------- |
+| TPM per model         | 200,000             | 600,000           |
+| TPM across all models | 400,000             | 1,200,000         |
+| Daily spend           | $20                 | $500              |
 
-If you hit the limit, you'll receive a `429 Too Many Requests` response with a message that starts with `You've exceeded your AI Gateway input token limit for model "<model-id>"`. Requests resume when the rate limit window resets.
+For example, an unverified account can use up to 200,000 input TPM on one model. Spread across two or more models, it can use up to 400,000 input TPM in total. See [Unverified and verified accounts](#unverified-and-verified-accounts).
 
-The TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
+If you hit a limit, you'll receive a `429 Too Many Requests` response. The message names the model for a per-model limit, or says "across all models" for the account limit. Requests resume when the rate limit window resets.
 
-Both 200,000 TPM limits are soft limits. To raise them, see [Raise your limits](#raise-your-limits).
+Each TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
+
+These are soft limits, and they can vary by account. To raise them, see [Raise your limits](#raise-your-limits).
 
 A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day by default and can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
