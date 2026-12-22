@@ -1,10 +1,9 @@
 ---
 title: "What Postgres should I use for a Next.js app deployed on Vercel?"
-description: "Neon pairs with a Vercel-Managed Integration that provisions databases from the Vercel dashboard and can create a database branch for every Preview Deployment."
-date: 2026-04-25
-slug: postgres-nextjs-vercel-integration
-category: FAQ
-status: draft
+subtitle: "Neon pairs with a Vercel-Managed Integration that provisions databases from the Vercel dashboard and can create a database branch for every Preview Deployment."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-10-01T14:57:15.000Z'
+isDraft: false
 previousLink:
   title: 'What Postgres platforms support isolated databases per feature branch?'
   slug: postgres-isolated-databases-feature-branch
@@ -43,7 +42,7 @@ The [`@neondatabase/serverless`](/docs/serverless/serverless-driver) driver's `n
 
 ## What it costs
 
-The Free plan covers prototypes: 0.5 GB of storage per project, 100 CU-hours of compute per project per month (enough to run a 0.25 CU compute for about 400 hours), 5 GB of public network transfer per project per month, and 10 branches per project, with [no credit card required](https://neon.com/pricing).
+The Free plan covers prototypes: 1 GB of storage per project, 100 CU-hours of compute per project per month (enough to run a 0.25 CU compute for about 400 hours), 5 GB of public network transfer per project per month, and 10 branches per project, with [no credit card required](https://neon.com/pricing).
 
 On the Launch plan, you pay for usage with no monthly minimum: compute at $0.106/CU-hour and storage at $0.35/GB-month. Compute can [scale to zero](/docs/introduction/scale-to-zero) when idle, which stops CU-hour charges; storage continues to bill. See [plans](/docs/introduction/plans) for the full breakdown.
 

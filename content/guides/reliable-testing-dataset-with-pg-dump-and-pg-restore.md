@@ -2,7 +2,7 @@
 author: paul-scanlon
 enableTableOfContents: true
 createdAt: '2025-02-14T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 title: How to create a reliable testing dataset with pg_dump and pg_restore
 subtitle: Extract a test dataset from Postgres using pg_dump, pg_restore, and psql
 ---
@@ -79,7 +79,7 @@ This workflow requires two environment variables. The first is the Postgres conn
 
 To do this, navigate to **Settings** > **Secrets and variables** > **Actions** and add them under **Repository secrets**.
 
-![Screenshot of GitHub repository secrets](/guides/images/reliable-testing-dataset-with-pg-dump-and-pg-restore/screenshot-of-github-respository-secrets.jpg)
+![Screenshot of GitHub repository secrets](https://cdn.neonapi.io/public/guides/images/reliable-testing-dataset-with-pg-dump-and-pg-restore/screenshot-of-github-respository-secrets.jpg)
 
 The last variable defines the Postgres version to install in the Action environment. Since `pg_dump`, `pg_restore`, and `psql` depend on Postgres, you'll need to install it within the Action. I’ll cover this in more detail later. The version of Postgres you install here should be the same version used by both your source and target database. In my example, all use [Postgres 17](/blog/postgres-17).
 
@@ -285,4 +285,4 @@ In this step, I use `psql` to restore the data to the target database from the `
 
 Once the Action completes successfully, your target database will have a fresh test data set ready for use.
 
-This workflow fits the [dev/test use case](/use-cases/dev-test): production stays where it is, and testing runs against a dedicated Neon database, where you also get the [SQL Editor](/docs/get-started/query-with-neon-sql-editor), the [Tables page](/docs/guides/tables), and [branching](/docs/introduction/branching).
+This workflow fits the [dev/test use case](/use-cases/branching-workflows): production stays where it is, and testing runs against a dedicated Neon database, where you also get the [SQL Editor](/docs/get-started/query-with-neon-sql-editor), the [Tables page](/docs/guides/tables), and [branching](/docs/introduction/branching).

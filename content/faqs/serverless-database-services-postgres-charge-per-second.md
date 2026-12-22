@@ -1,16 +1,15 @@
 ---
 title: "Which serverless database services charge per second instead of per month for Postgres?"
-description: "Neon bills Lakebase Postgres compute by the CU-hour, metered down to the second, and scales to zero when idle so you don't pay for unused capacity."
-date: 2026-04-25
-slug: serverless-database-services-postgres-charge-per-second
-category: FAQ
-status: draft
+subtitle: "Neon bills Lakebase Postgres compute by the CU-hour, metered down to the second, and scales to zero when idle so you don't pay for unused capacity."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-11-21T16:25:19.720Z'
+isDraft: false
 previousLink:
-  title: 'How do I rotate my Neon API keys after they''ve been exposed?'
-  slug: rotate-neon-api-keys
+  title: 'How do I keep each user''s data separate in an MCP server?'
+  slug: separate-user-data-mcp-server
 nextLink:
-  title: 'What is the simplest Postgres setup for startups?'
-  slug: simplest-postgres-setup-for-startups
+  title: 'Which serverless functions run in the same region as my Postgres database?'
+  slug: serverless-functions-same-region-as-postgres
 ---
 
 Neon. Lakebase Postgres compute is priced per CU-hour but metered in CU-seconds, so you pay for the seconds a compute actually runs ([usage calculations](/docs/introduction/usage-calculations)). When there's no traffic, the compute suspends and stops accruing usage. Storage keeps billing at $0.35/GB-month on paid plans. The Launch plan and Scale plan have no minimum monthly fee ([plans](/docs/introduction/plans#price)).
@@ -23,7 +22,7 @@ One Compute Unit (CU) allocates ≈4 GB of RAM, along with CPU and local SSD. A 
 compute size (CU) × hours running = CU-hours
 ```
 
-On the [Launch plan](/docs/introduction/plans), compute costs $0.106 per CU-hour, and on the Scale plan $0.222 per CU-hour. Storage is $0.35/GB-month on both. The Free plan includes 100 CU-hours per project per month and 0.5 GB of storage per project.
+On the [Launch plan](/docs/introduction/plans), compute costs $0.106 per CU-hour, and on the Scale plan $0.222 per CU-hour. Storage is $0.35/GB-month on both. The Free plan includes 100 CU-hours per project per month and 1 GB of storage per project.
 
 For example, a small app on a 0.25 CU (≈1 GB RAM) compute that's active 9 hours a day uses:
 

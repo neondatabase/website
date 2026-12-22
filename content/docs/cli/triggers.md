@@ -6,11 +6,12 @@ summary: >-
   list, get, create, update, enable, disable, and delete triggers that invoke a
   Neon Function on a cron schedule or when an object is created in Object Storage.
 enableTableOfContents: true
+updatedOn: '2026-12-10T00:54:52.853Z'
 ---
 
 The `triggers` command manages function triggers on a branch. A trigger invokes a [Neon Function](/docs/compute/functions/overview) on a cron schedule (`schedule`), or when an object is created in an [Object Storage](/docs/storage/overview) bucket (`storage_object_created`). Use it to run recurring work like a nightly report or cleanup job, or to process uploads as they land, without a separate scheduler. You deploy the function with [`neon functions deploy`](/docs/cli/functions), then point a trigger at it by slug.
 
-Triggers are branch-scoped. Pass `--project-id` and `--branch` to target a branch, or let the CLI resolve them from your [context file](/docs/cli/link). Triggers can also be inherited: a trigger created on a parent branch is visible on its child branches, where the `Inherited` column shows `true`. An inherited trigger stays disabled on the child until you enable it there with [`neon triggers enable`](#enable).
+Triggers are branch-scoped. Pass `--project-id` and `--branch` to target a branch, or let the CLI resolve them from your [context file](/docs/cli/link). For the project, the CLI falls back to the `NEON_PROJECT_ID` environment variable when the context file names none. Triggers can also be inherited: a trigger created on a parent branch is visible on its child branches, where the `Inherited` column shows `true`. An inherited trigger stays disabled on the child until you enable it there with [`neon triggers enable`](#enable).
 
 <CliSubcommands command="triggers" />
 
@@ -29,7 +30,7 @@ neon triggers list --project-id solitary-heart-93902637 --branch main
 The `Type` column shows each trigger's type, currently `schedule` or `storage_object_created`. `Schedule` holds the cron for schedule triggers; `Storage` holds the bucket (and prefix, if set) for storage triggers.
 
 ```text filename="Output" shouldWrap
-Trigger Id                                    Name            Type                    Function Slug  Function Path  Schedule   Storage        Enabled  Inherited  Next Run At
+Trigger ID                                    Name            Type                    Function Slug  Function Path  Schedule   Storage        Enabled  Inherited  Next Run At
 trigger-12345678-90ab-cdef-1234-567890abcdef  nightly-report  schedule                child404       /              0 6 * * *                 true     false      2026-09-11T06:00:00.000000Z
 trigger-abcdef12-3456-7890-abcd-ef1234567890  on-upload       storage_object_created  ingest         /object                       assets logos/  true     false
 ```
@@ -116,7 +117,7 @@ neon triggers create --function-slug child404 --name nightly-report --cron '0 6 
 ```
 
 ```text filename="Output"
-Trigger Id     trigger-12345678-90ab-cdef-1234-567890abcdef
+Trigger ID     trigger-12345678-90ab-cdef-1234-567890abcdef
 Name           nightly-report
 Type           schedule
 Function Slug  child404
@@ -135,7 +136,7 @@ neon triggers create --function-slug ingest --name on-upload --bucket assets --p
 
 ## neon triggers update (#update)
 
-Updates a trigger. Pass at least one of `--function-slug`, `--name`, `--function-path`, or `--enabled`, plus the field matching the trigger's type: `--cron` for a schedule trigger, or `--bucket`/`--prefix` for a `storage_object_created` trigger. With no fields to change, the command returns an error. The type is fixed at creation, so passing `--cron` to a storage trigger, or `--bucket`/`--prefix` to a schedule trigger, is rejected (`Trigger <id> is type <type>; ...`). Changing a schedule recomputes `Next Run At`.
+Updates a trigger. Pass at least one field to change: `--function-slug`, `--name`, `--function-path`, `--enabled`, or the field for the trigger's type (`--cron` for a schedule trigger, or `--bucket`/`--prefix` for a `storage_object_created` trigger). With no fields to change, the command returns an error. The type is fixed at creation, so passing `--cron` to a storage trigger, or `--bucket`/`--prefix` to a schedule trigger, is rejected (`Trigger <id> is type <type>; ...`). Changing a schedule recomputes `Next Run At`.
 
 <CliUsage command="triggers update" />
 
@@ -190,5 +191,5 @@ neon triggers delete trigger-12345678-90ab-cdef-1234-567890abcdef --project-id s
 ```
 
 ```text filename="Output"
-INFO: Trigger trigger-12345678-90ab-cdef-1234-567890abcdef deleted
+Trigger trigger-12345678-90ab-cdef-1234-567890abcdef deleted
 ```

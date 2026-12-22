@@ -9,7 +9,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/production-readiness
   - /docs/get-started/production-readiness
-updatedOn: '2026-09-15T18:26:27.284Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 Neon fits into every stage of growth, from the first side project to operating large fleets of production backends, without forcing you to rethink your architecture along the way.
@@ -20,8 +20,8 @@ Neon fits into every stage of growth, from the first side project to operating l
 
 When you’re looking for a free plan to start building, what you want is simplicity and enough room to work. Neon’s Free plan abstracts most backend configuration, delivers real-world performance, and gives you branching and autoscaling. And you get more than a database: alongside Lakebase Postgres, you can deploy Managed Better Auth, Object Storage for your files, and Functions, all on the same plan.
 
-- A [Free plan with real resources](/docs/introduction/plans): up to 100 projects, each project with its own 100 CU-hours of database compute (autoscaling between 0.25 and 2 CU), 0.5 GB of database storage, and 5 GB of egress, enough to build and test real applications
-- Plus the rest of the backend: [Managed Better Auth](/docs/auth/overview) (up to 60,000 MAU), [Object Storage](/docs/storage/overview) (5 GB per project), and [Functions](/docs/compute/functions/overview) (1 million invocations per month)
+- A [Free plan with real resources](/docs/introduction/plans): up to 100 projects, each project with its own 100 CU-hours of database compute (autoscaling between 0.25 and 2 CU), 1 GB of Postgres storage, and 5 GB of egress, enough to build and test real applications
+- Plus the rest of the backend: [Managed Better Auth](/docs/auth/overview) (up to 60,000 MAU), [Object Storage](/docs/storage/overview) (5 GB per project), and [Functions](/docs/compute/functions/overview) (1 million invocations per project per month)
 - [Scale to zero](/docs/introduction/scale-to-zero) means idle projects don’t eat into your compute allowance: only active time counts
 - [Instant branching](/docs/introduction/branching) gives each experiment its own copy of the whole backend, data and buckets included, so you can try changes without risk
 - It’s real Postgres: it works with [any framework, ORM, or tool that speaks Postgres](/docs/get-started/frameworks), plus a [broad catalog of extensions](/docs/extensions/pg-extensions)
@@ -36,6 +36,7 @@ As a project becomes a product, small teams need to ship quickly and support rea
 
 - [Autoscaling](/docs/introduction/autoscaling) adapts automatically to unpredictable workloads: you don’t have to plan capacity in advance
 - [Branching](https://neon.com/branching) lets you spin up development, preview, and test environments instantly, matching the latest production state, without manual work
+- [Realtime](/docs/realtime/overview) is built-in, so you can build fast, modern, collaborative apps
 - [Out-of-the-box integrations](/docs/guides/integrations) with platforms like Vercel further simplify previews and deployments
 - [API-first workflows](/docs/reference/api) make it easy to automate almost all database operations
 - AI-coding support via [MCP](/docs/ai/neon-mcp-server) and [Agent Skills](/docs/ai/agent-skills) allows tools like Cursor and Claude to fully interact with Neon
@@ -62,7 +63,7 @@ At this stage, teams need performance, reliability, isolation, and automation wi
 
 ### Multi-tenancy
 
-- A [database-per-tenant setup](https://neon.com/use-cases/database-per-tenant) gives each customer a dedicated Neon project, providing strong isolation, eliminating noisy neighbors, and ensuring consistent performance
+- A [database-per-tenant setup](https://neon.com/platforms) gives each customer a dedicated Neon project, providing strong isolation, eliminating noisy neighbors, and ensuring consistent performance
 - [API-first tenant management](/blog/provision-postgres-neon-api) enables programmatic provisioning, configuration, scaling, recovery, and deletion of tenant databases, making it practical for small teams to manage thousands of tenants
 
 ### Fleet management for platforms and agents
@@ -73,5 +74,11 @@ At this stage, teams need performance, reliability, isolation, and automation wi
 - A mature API exposes [fleet management and cost-control capabilities](/docs/guides/consumption-limits) including quotas, usage limits, and lifecycle operations
 - You can build versioning, checkpoints, rollbacks, and time-travel workflows with minimal engineering effort via [snapshots](/blog/promoting-postgres-changes-safely-production)
 - Backend primitives such as [Managed Better Auth](/docs/auth/overview), [Object Storage](/docs/storage/overview), [Functions](/docs/compute/functions/overview), the PostgREST-compatible [Data API](/docs/data-api/overview), and the [AI Gateway](/docs/ai-gateway/overview) let you hook up full-stack applications by default
+
+### Realtime that doesn't explode at scale
+
+Realtime systems famously demo well but explode at scale. Most sync engines compromise between query expressivity, latency and write throughput.
+
+[Realtime is different](/docs/realtime/how-it-works). It's a live SQL system designed from the ground up for Lakebase scale. With 1:1 query expressivity with standard interactive queries, high write throughput and a design that scales with flat latency to millions of concurrent subscribers.
 
 <CTA title="Agent Plan" description="If you’re building a full-stack agent platform, apply to our Agent Plan for special pricing, resource limits, and assistance." buttonText="Check it out" buttonUrl="/programs/agents" />

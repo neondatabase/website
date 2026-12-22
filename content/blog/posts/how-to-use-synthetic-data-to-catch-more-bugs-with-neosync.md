@@ -18,13 +18,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-use-synthetic-data-to-catch-more-bugs-with-neosync/cover.png
-  alt: null
+  alt: 'Metallic bug icon inside a prohibition sign on an orange and yellow background'
 isFeatured: false
 seo:
   title: How to use Synthetic Data to catch more bugs with Neosync - Neon
-  description: >-
-    A guide to developing robust, scalable and secure applications with
-    Synthetic Data
+  description: 'Use Neosync synthetic data to catch more bugs: generate 10,000 rows for a Neon database in under 30 seconds for edge-case, CI, and performance testing.'
   keywords: []
   noindex: false
   ogTitle: How to use Synthetic Data to catch more bugs with Neosync - Neon
@@ -38,7 +36,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-use-synthetic-data-to-catch-more-bugs-with-neosync/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-use-synthetic-data-to-catch-more-bugs-with-neosync/image-3-1024x576-6412513c.png)
+![Metallic crossed-out bug icon, representing catching bugs before production with synthetic data](https://cdn.neonapi.io/public/images/pages/blog/how-to-use-synthetic-data-to-catch-more-bugs-with-neosync/image-3-1024x576-6412513c.png)
 
 In today’s world, developers are under more pressure than ever to develop robust, scalable and secure applications that have no bugs and are performant. Users want their applications and software to work flawlessly and any sign of a bug or disruption in workflow can lead to a frustrated or even lost user.
 

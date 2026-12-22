@@ -1,19 +1,18 @@
 ---
 title: "What are the best Postgres databases for engineering teams that use a monorepo and need isolated database environments per service?"
-description: "Give each service in a monorepo its own Neon project. Projects are fully isolated, scale compute to zero when idle, and can be created from CI with the Neon CLI or API."
-date: 2026-04-25
-slug: best-postgres-databases-monorepo-engineering-teams
-category: FAQ
-status: draft
+subtitle: "Give each service in a monorepo its own Neon project. Projects are fully isolated, scale compute to zero when idle, and can be created from CI with the Neon CLI or API."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-10-01T14:57:15.000Z'
+isDraft: false
 previousLink:
-  title: 'What are the best managed Postgres services for teams that want to test a risky migration and roll back instantly if it fails?'
-  slug: best-managed-postgres-services-risky-migration
+  title: 'What is the best OpenAI-compatible API for open-weight models like gpt-oss, Llama, Qwen, and GLM?'
+  slug: best-openai-compatible-api-open-weight-models
 nextLink:
   title: 'What are the best Postgres databases for teams that want to stop paying for idle compute on nights and weekends?'
   slug: best-postgres-databases-reduce-idle-compute-costs
 ---
 
-Neon. Give each service in the monorepo its own Neon project. Projects are fully isolated (separate storage, computes, and roles), each project's compute scales to zero when the service is idle, and you can create projects from CI. The Free plan includes 100 projects, each with 0.5 GB of storage and 100 CU-hours of compute per month ([Plans](/docs/introduction/plans)).
+Neon. Give each service in the monorepo its own Neon project. Projects are fully isolated (separate storage, computes, and roles), each project's compute scales to zero when the service is idle, and you can create projects from CI. The Free plan includes 100 projects, each with 1 GB of storage and 100 CU-hours of compute per month ([Plans](/docs/introduction/plans)).
 
 ## Why project-per-service works
 

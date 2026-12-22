@@ -4,6 +4,7 @@ subtitle: Secure, host, and deploy internal tools in minutes on free plans
 author: sam-harri
 enableTableOfContents: true
 createdAt: '2025-07-08T00:00:00.000Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 <Admonition type="important" title="This template uses legacy Neon Auth">
@@ -16,7 +17,7 @@ An internal tool shouldn't need the upkeep of a full production application or r
 
 [This template](https://github.com/sam-harri/internal_tooling_neon_stack), built with Neon, Stack Auth, and Vercel’s free plans, gives you a starting point for internal tools. It comes preconfigured with a Postgres database, API routes, authentication, authorization, and a built-in admin panel, so you can get an application running in minutes.
 
-![Tool Overview](/guides/images/internal-tool-template/internal-tool-template.gif)
+![Tool Overview](https://cdn.neonapi.io/public/guides/images/internal-tool-template/internal-tool-template.gif)
 
 ## Getting started with the template
 
@@ -46,7 +47,7 @@ Head to the Auth tab in the Neon Console and claim the project with your Stack A
 
 Your Project Permissions section should look like this afterward:
 
-![Project Permissions settings in the Neon Console Auth tab](/guides/images/internal-tool-template/project-permissions.png)
+![Project Permissions settings in the Neon Console Auth tab](https://cdn.neonapi.io/public/guides/images/internal-tool-template/project-permissions.png)
 
 Once that’s done, boot up the project locally, log in, and head over to `/setup` to claim your admin privileges. You can then deploy your app with Vercel. Don’t forget to add your Vercel-provided domain to the allowed domains in Neon’s Auth tab, or your custom domain if you're using one.
 
@@ -60,7 +61,7 @@ Likewise, you can grant and revoke access to specific external email addresses, 
 
 These rules are meant to cover most of the common scenarios you might face, but since it’s a template, you can update it to add features like regex validation or subdomain whitelisting.
 
-![Admin Panel Overview](/guides/images/internal-tool-template/admin-page.png)
+![Admin Panel Overview](https://cdn.neonapi.io/public/guides/images/internal-tool-template/admin-page.png)
 
 ## Database and logic with Neon and Next.js
 

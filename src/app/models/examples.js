@@ -1,23 +1,31 @@
 // Runnable code examples per model and use case.
 //
 // Support on the AI Gateway is not uniform per model, and the differences are not derivable
-// from the model id. Three independent facts decide which examples are correct:
+// from the model id. Four independent facts decide which examples are correct:
 //
 //   1. whether /v1/chat/completions returns a spec-conforming body,
 //   2. whether the model has a provider-native dialect,
-//   3. whether /openai/v1/responses is served for it (image generation and web search).
+//   3. whether /openai/v1/responses is served for it (image generation and web search),
+//   4. whether the model returns images itself (`imageOutput`, the Gemini image models).
 //
 // Every branch below keys off a measured value in ./capabilities.json, never off a family name.
 
 const ENV = ['NEON_AI_GATEWAY_BASE_URL', 'NEON_AI_GATEWAY_TOKEN'];
-const AI_SDK_DEPS = ['ai', '@neondatabase/ai-sdk-provider'];
+const AI_SDK_DEPS = ['ai', '@neon/ai-sdk-provider'];
+// experimental_decide needs ai 7.0.133 or later, so pin the major.
+const DECISION_AI_SDK_DEPS = ['ai@7', '@neon/ai-sdk-provider'];
+// Earlier provider versions drop the image and return empty `files` without an error.
+const NATIVE_IMAGE_AI_SDK_DEPS = ['ai', '@neon/ai-sdk-provider@^1.6.0'];
 
 const CHAT_PROMPT = 'Explain Serverless Postgres.';
 const SEARCH_PROMPT = 'What is the latest stable Postgres release?';
 const IMAGE_PROMPT = 'A red apple on a wooden table.';
+const NATIVE_IMAGE_PROMPT = 'Generate an image of a red apple on a wooden table.';
 const EMBEDDING_INPUT = 'Explain Serverless Postgres.';
+const DECISION_STATE = 'I was charged twice this month.';
+const DECISION_QUESTION = 'Is the user asking about billing?';
 
-export const USE_CASES = ['chat', 'image-generation', 'web-search', 'embeddings'];
+export const USE_CASES = ['chat', 'image-generation', 'web-search', 'embeddings', 'systemone'];
 
 const example = ({
   id,
@@ -54,7 +62,7 @@ const aiSdkChat = (model, responsesOnly) =>
     dependencies: AI_SDK_DEPS,
     endpoint: responsesOnly ? '/openai/v1 (via provider)' : '/v1/chat/completions (via provider)',
     content: `import { generateText } from "ai";
-import { neon } from "@neondatabase/ai-sdk-provider";
+import { neon } from "@neon/ai-sdk-provider";
 
 const { text } = await generateText({
   model: neon("${model}"),
@@ -76,7 +84,7 @@ const mastraChat = (model, needsProvider, responsesOnly) =>
       : undefined,
     content: needsProvider
       ? `import { Agent } from "@mastra/core/agent";
-import { neon } from "@neondatabase/ai-sdk-provider";
+import { neon } from "@neon/ai-sdk-provider";
 
 const agent = new Agent({
   id: "neon-demo",
@@ -176,7 +184,7 @@ print(resp.choices[0].message.content)
   });
 
 // cURL swaps to a provider-native dialect only when the unified route is the broken one.
-// A native dialect on its own is not a reason to leave `/v1/chat/completions` — the eight
+// A native dialect on its own is not a reason to leave `/v1/chat/completions` — the
 // conforming Claude models are served at /anthropic/v1/messages too, and showing that
 // instead would trade a portable snippet for a vendor-specific one to fix nothing.
 const curlChat = (model, nativeDialect, responsesOnly, arrayContent) => {
@@ -281,7 +289,7 @@ const webSearchExamples = (model) => [
     dependencies: AI_SDK_DEPS,
     endpoint: '/openai/v1 (via provider)',
     content: `import { generateText } from "ai";
-import { neon } from "@neondatabase/ai-sdk-provider";
+import { neon } from "@neon/ai-sdk-provider";
 
 const { text, sources } = await generateText({
   model: neon("${model}"),
@@ -302,7 +310,7 @@ console.log(sources.filter((source) => source.sourceType === "url").map((source)
     // own webSearchTool cannot be used here: that one infers the provider from the model id prefix
     // and rejects neon/… with WEB_SEARCH_UNSUPPORTED_PROVIDER.
     content: `import { Agent } from "@mastra/core/agent";
-import { neon } from "@neondatabase/ai-sdk-provider";
+import { neon } from "@neon/ai-sdk-provider";
 
 const agent = new Agent({
   id: "neon-demo",
@@ -374,11 +382,44 @@ print(response.output_text)
 
 /* ---------------------------------------------------------------- embeddings */
 
-// No AI SDK or Mastra variant: neither has an EmbeddingModelV2 implementation for the Neon
-// provider yet. `encoding_format: "float"` is not a style choice — the gateway always returns a
-// float array regardless of what is requested, and the OpenAI SDKs default that field to
-// "base64" and decode accordingly, silently producing a corrupt vector if it is left out.
+// `encoding_format: "float"` in the OpenAI SDK and cURL variants is not a style choice — the
+// gateway always returns a float array regardless of what is requested, and the OpenAI SDKs
+// default that field to "base64" and decode accordingly, silently producing a corrupt vector if it
+// is left out. Mastra resolves the neon/<model> string for embeddings from @mastra/core 1.83.0 on;
+// its router model is specification v2, so it pairs with embedV2 rather than the AI SDK's embed.
 const embeddingExamples = (model) => [
+  tsExample({
+    id: 'ai-sdk',
+    title: 'AI SDK',
+    dependencies: AI_SDK_DEPS,
+    endpoint: '/v1/embeddings (via provider)',
+    content: `import { embed } from "ai";
+import { neon } from "@neon/ai-sdk-provider";
+
+const { embedding, usage } = await embed({
+  model: neon.embeddingModel("${model}"),
+  value: "${EMBEDDING_INPUT}",
+});
+
+console.log(embedding.length, usage);
+`,
+  }),
+  tsExample({
+    id: 'mastra',
+    title: 'Mastra',
+    dependencies: ['@mastra/core'],
+    endpoint: '/v1/embeddings',
+    content: `import { ModelRouterEmbeddingModel } from "@mastra/core/llm";
+import { embedV2 } from "@mastra/core/vector";
+
+const { embedding, usage } = await embedV2({
+  model: new ModelRouterEmbeddingModel("neon/${model}"),
+  value: "${EMBEDDING_INPUT}",
+});
+
+console.log(embedding.length, usage);
+`,
+  }),
   tsExample({
     id: 'typescript',
     title: 'TypeScript',
@@ -437,6 +478,8 @@ print(len(resp.data[0].embedding), resp.usage)
 
 /* ------------------------------------------------------ image generation */
 
+// Always set the image tool's model to gpt-image-2. The OpenAI default (gpt-image-1) is not
+// available on the gateway.
 // A generated image is ~3 MB of base64 and the gateway rejects buffered responses over 655,360
 // bytes, which is why the SDK variants stream and why there is no cURL variant. Mastra is the
 // exception: its agent call returns once, with the base64 whole.
@@ -447,13 +490,16 @@ const imageExamples = (model) => [
     dependencies: AI_SDK_DEPS,
     endpoint: '/openai/v1 (via provider)',
     content: `import { streamText } from "ai";
-import { neon } from "@neondatabase/ai-sdk-provider";
+import { neon } from "@neon/ai-sdk-provider";
 
 const result = streamText({
   model: neon("${model}"),
   prompt: "${IMAGE_PROMPT}",
   tools: {
-    image_generation: neon.tools.imageGeneration({ outputFormat: "jpeg" }),
+    image_generation: neon.tools.imageGeneration({
+      model: "gpt-image-2",
+      outputFormat: "jpeg",
+    }),
   },
 });
 
@@ -471,14 +517,19 @@ console.log(images.length);
     // Mastra returns once with the base64 whole, so it is the one variant that does not iterate a
     // stream. Its tool results carry an envelope the AI SDK does not have, hence payload.*.
     content: `import { Agent } from "@mastra/core/agent";
-import { neon } from "@neondatabase/ai-sdk-provider";
+import { neon } from "@neon/ai-sdk-provider";
 
 const agent = new Agent({
   id: "neon-demo",
   name: "neon-demo",
   instructions: "Generate the image the user asks for.",
   model: "neon/${model}",
-  tools: { image_generation: neon.tools.imageGeneration({ outputFormat: "jpeg" }) },
+  tools: {
+    image_generation: neon.tools.imageGeneration({
+      model: "gpt-image-2",
+      outputFormat: "jpeg",
+    }),
+  },
 });
 
 const { toolResults } = await agent.generate("${IMAGE_PROMPT}");
@@ -501,7 +552,7 @@ const client = new OpenAI({
 const stream = client.responses.stream({
   model: "${model}",
   input: "${IMAGE_PROMPT}",
-  tools: [{ type: "image_generation" }],
+  tools: [{ type: "image_generation", model: "gpt-image-2" }],
 });
 
 const response = await stream.finalResponse();
@@ -528,7 +579,7 @@ client = OpenAI(
 with client.responses.stream(
     model="${model}",
     input="${IMAGE_PROMPT}",
-    tools=[{"type": "image_generation"}],
+    tools=[{"type": "image_generation", "model": "gpt-image-2"}],
 ) as stream:
     for _ in stream:
         pass
@@ -540,6 +591,230 @@ sizes = [
     if item.type == "image_generation_call" and getattr(item, "result", None)
 ]
 print(sizes)
+`,
+  }),
+];
+
+// Models that return the image themselves (the Gemini image models). The image comes back as an
+// `image_url` block in chat completions `content`, or as an `inlineData` part on the Gemini route.
+// gemini-3-pro-image also returns draft images while it thinks; those parts set `thought` and are
+// not billed, so the Gemini variants skip them. The OpenAI SDK variants are left out: the SDKs
+// type `content` as a string, and this content is always an array.
+const nativeImageExamples = (model) => {
+  const genaiPath = `/gemini/v1beta/models/${model}:generateContent`;
+  return [
+    tsExample({
+      id: 'ai-sdk',
+      title: 'AI SDK',
+      dependencies: NATIVE_IMAGE_AI_SDK_DEPS,
+      endpoint: '/v1/chat/completions (via provider)',
+      content: `import { writeFile } from "node:fs/promises";
+import { generateText } from "ai";
+import { neon } from "@neon/ai-sdk-provider";
+
+const { files, usage } = await generateText({
+  model: neon("${model}"),
+  prompt: "${NATIVE_IMAGE_PROMPT}",
+});
+
+for (const [i, file] of files.entries()) {
+  await writeFile(\`image-\${i}.png\`, file.uint8Array);
+}
+console.log(files.length, usage.raw);
+`,
+    }),
+    tsExample({
+      id: 'typescript',
+      title: 'TypeScript',
+      dependencies: ['@google/genai'],
+      endpoint: genaiPath,
+      content: `import { writeFile } from "node:fs/promises";
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({
+  apiKey: "placeholder",
+  httpOptions: {
+    apiVersion: "v1beta",
+    baseUrl: \`\${process.env.NEON_AI_GATEWAY_BASE_URL}/gemini\`,
+    headers: { Authorization: \`Bearer \${process.env.NEON_AI_GATEWAY_TOKEN}\` },
+  },
+});
+
+const response = await client.models.generateContent({
+  model: "${model}",
+  contents: "${NATIVE_IMAGE_PROMPT}",
+  config: { responseModalities: ["TEXT", "IMAGE"], imageConfig: { imageSize: "1K" } },
+});
+
+const images = (response.candidates?.[0]?.content?.parts ?? []).flatMap((part) =>
+  part.inlineData?.data && !part.thought ? [part.inlineData.data] : [],
+);
+for (const [i, data] of images.entries()) {
+  await writeFile(\`image-\${i}.png\`, Buffer.from(data, "base64"));
+}
+console.log(images.length, response.usageMetadata);
+`,
+    }),
+    example({
+      id: 'python',
+      title: 'Python',
+      language: 'python',
+      dependencies: ['google-genai'],
+      endpoint: genaiPath,
+      path: 'main.py',
+      content: `import os
+from google import genai
+from google.genai import types
+
+client = genai.Client(
+    api_key="placeholder",
+    http_options=types.HttpOptions(
+        api_version="v1beta",
+        base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/gemini",
+        headers={"Authorization": f"Bearer {os.environ['NEON_AI_GATEWAY_TOKEN']}"},
+    ),
+)
+
+response = client.models.generate_content(
+    model="${model}",
+    contents="${NATIVE_IMAGE_PROMPT}",
+    config=types.GenerateContentConfig(
+        response_modalities=["TEXT", "IMAGE"],
+        image_config=types.ImageConfig(image_size="1K"),
+    ),
+)
+
+images = [
+    part.inline_data.data
+    for part in response.candidates[0].content.parts
+    if part.inline_data and not part.thought
+]
+for i, data in enumerate(images):
+    with open(f"image-{i}.png", "wb") as f:
+        f.write(data)
+print(len(images), response.usage_metadata)
+`,
+    }),
+    shExample({
+      id: 'curl',
+      title: 'cURL',
+      endpoint: '/v1/chat/completions',
+      content: `set -euo pipefail
+
+curl -sS --fail-with-body "\${NEON_AI_GATEWAY_BASE_URL}/v1/chat/completions" \\
+  -H "Authorization: Bearer \${NEON_AI_GATEWAY_TOKEN}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "${model}",
+    "messages": [{"role": "user", "content": "${NATIVE_IMAGE_PROMPT}"}]
+  }' \\
+  -o response.json
+
+jq -er '.choices[0].message.content[] | select(.type == "image_url") | .image_url.url' response.json \\
+  | sed 's/^data:image\\/[a-z]*;base64,//' \\
+  | base64 --decode > image.png
+`,
+    }),
+  ];
+};
+
+/* ------------------------------------------------------------ systemone */
+
+// System One decision models are served only on /typesafe/v1/systemone. The TypeSafe SDKs take
+// `${NEON_AI_GATEWAY_BASE_URL}/typesafe` and append /v1/systemone themselves.
+const decisionExamples = (model) => [
+  tsExample({
+    id: 'ai-sdk',
+    title: 'AI SDK',
+    dependencies: DECISION_AI_SDK_DEPS,
+    endpoint: '/typesafe/v1/systemone (via provider)',
+    content: `import { experimental_decide as decide } from "ai";
+import { neon } from "@neon/ai-sdk-provider";
+
+const { answers, usage } = await decide({
+  model: neon.decisionModel("${model}"),
+  state: "${DECISION_STATE}",
+  questions: {
+    billing: {
+      type: "boolean",
+      instructions: "${DECISION_QUESTION}",
+      criteria: { true: "Billing related", false: "Not billing" },
+    },
+  },
+});
+console.log(answers, usage);
+`,
+  }),
+  tsExample({
+    id: 'typescript',
+    title: 'TypeScript',
+    dependencies: ['@typesafe-ai/sdk'],
+    endpoint: '/typesafe/v1/systemone',
+    content: `import { noul, TypeSafeClient } from "@typesafe-ai/sdk";
+
+const client = new TypeSafeClient({
+  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
+  baseURL: \`\${process.env.NEON_AI_GATEWAY_BASE_URL}/typesafe\`,
+  defaultModel: "${model}",
+});
+
+const { answers, usage } = await client.systemOne({
+  state: "${DECISION_STATE}",
+  questions: {
+    billing: noul("${DECISION_QUESTION}", {
+      true: "Billing related",
+      false: "Not billing",
+    }),
+  },
+});
+console.log(answers, usage);
+`,
+  }),
+  example({
+    id: 'python',
+    title: 'Python',
+    language: 'python',
+    dependencies: ['typesafe-sdk'],
+    endpoint: '/typesafe/v1/systemone',
+    path: 'main.py',
+    content: `import os
+from typesafe_sdk import Noul, TypeSafeClient
+
+with TypeSafeClient(
+    api_key=os.environ["NEON_AI_GATEWAY_TOKEN"],
+    base_url=f"{os.environ['NEON_AI_GATEWAY_BASE_URL']}/typesafe",
+    model="${model}",
+) as client:
+    response = client.system_one(
+        state="${DECISION_STATE}",
+        questions={
+            "billing": Noul(
+                instructions="${DECISION_QUESTION}",
+                criteria={"true": "Billing related", "false": "Not billing"},
+            ),
+        },
+    )
+print(response.answers, response.usage)
+`,
+  }),
+  shExample({
+    id: 'curl',
+    title: 'cURL',
+    endpoint: '/typesafe/v1/systemone',
+    content: `curl "\${NEON_AI_GATEWAY_BASE_URL}/typesafe/v1/systemone" \\
+  -H "Authorization: Bearer \${NEON_AI_GATEWAY_TOKEN}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "${model}",
+    "state": "${DECISION_STATE}",
+    "questions": {
+      "billing": {
+        "type": "noul",
+        "instructions": "${DECISION_QUESTION}",
+        "criteria": {"true": "Billing related", "false": "Not billing"}
+      }
+    }
+  }'
 `,
   }),
 ];
@@ -569,6 +844,7 @@ export function buildExamples(modelId, useCase, caps) {
   }
 
   if (useCase === 'image-generation') {
+    if (caps.imageOutput) return { examples: nativeImageExamples(modelId) };
     return caps.imageGeneration
       ? { examples: imageExamples(modelId) }
       : {
@@ -581,6 +857,19 @@ export function buildExamples(modelId, useCase, caps) {
     return caps.embeddings
       ? { examples: embeddingExamples(modelId) }
       : { examples: [], unsupported: `${modelId} is not an embedding model.` };
+  }
+
+  if (useCase === 'systemone') {
+    return caps.decision
+      ? { examples: decisionExamples(modelId) }
+      : { examples: [], unsupported: `${modelId} is not a System One decision model.` };
+  }
+
+  if (caps.decision) {
+    return {
+      examples: [],
+      unsupported: `${modelId} is a System One decision model served only on /typesafe/v1/systemone — see the systemone use case.`,
+    };
   }
 
   // An embedding model has no chat shape to fall back to — POST /v1/embeddings is its only

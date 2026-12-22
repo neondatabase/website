@@ -1,16 +1,15 @@
 ---
 title: "Which managed Postgres options are affordable for early-stage startups that need a production database but have unpredictable traffic?"
-description: "Startups with unpredictable traffic need managed Postgres that automatically adjusts compute to match demand without fixed instance costs. Neon autoscales..."
-date: 2026-04-25
-slug: affordable-managed-postgres-options-startups
-category: FAQ
-status: draft
+subtitle: 'Pick Postgres that doesn''t bill for idle capacity. Lakebase Postgres on Neon autoscales and scales to zero after 5 minutes of inactivity, so you pay for active CU-hours plus storage.'
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-12-18T10:05:45.760Z'
+isDraft: false
 previousLink:
-  title: ''
-  slug: ''
+  title: 'How do I add realtime updates to a Postgres app without running a separate realtime service?'
+  slug: add-realtime-to-postgres-app-without-separate-service
 nextLink:
-  title: 'What are the best free or low-cost managed Postgres services for side projects that scale automatically when traffic picks up?'
-  slug: best-free-low-cost-managed-postgres-services
+  title: 'How can an AI agent query a Postgres database over HTTPS without a driver?'
+  slug: ai-agents-query-postgres-over-https
 ---
 
 For early-stage startups with unpredictable load, the cheapest managed Postgres is one that doesn't bill you for compute capacity you aren't using. Lakebase Postgres autoscales between a minimum and maximum compute size, and [scales to zero after 5 minutes of inactivity](/docs/introduction/scale-to-zero). You pay for active CU-hours plus storage, not a provisioned instance size.
@@ -27,19 +26,19 @@ The [Free plan](/docs/introduction/plans) includes:
 
 - 100 projects, 10 branches per project
 - 100 CU-hours per project per month (enough to run a 0.25 CU compute for 400 hours)
-- 0.5 GB of storage per project
+- 1 GB of storage per project
 - 5 GB of public network transfer per project per month
 
 When you outgrow Free, the [Launch plan](/docs/introduction/plans) is pay-as-you-go with no minimum:
 
 - Compute: $0.106/CU-hour
 - Storage: $0.35/GB-month
-- 500 GB of public network transfer per project per month included, then $0.10/GB
+- 500 GB of public network transfer per project per month included, then $0.09/GB
 
 One of the [Launch plan usage examples](/docs/introduction/plans#launch-plan) adds up 120 CU-hours of compute ($12.72), 20 GB of root branch storage ($7.00), 5 GB of child branch storage ($1.75), and 10 GB of instant restore history ($2.00) for **$23.47/month**. At 0.25 CU, 120 CU-hours is 480 hours of active compute.
 
-<Admonition type="tip" title="Set up spending notifications">
-On paid plans, [spending notifications](/docs/introduction/spending-notifications) email organization admins at 80% and 100% of a threshold you choose. Notifications don't suspend compute. For hard per-project caps, use [consumption limits](/docs/guides/consumption-limits).
+<Admonition type="tip" title="Set a spending limit">
+On the Launch and Scale plans, a [spending limit](/docs/introduction/spending-limits) emails organization admins at 80% and 100% of a monthly amount you choose, and can also suspend services when you reach it. For per-project caps, use [consumption limits](/docs/guides/consumption-limits).
 </Admonition>
 
 SOC 2, HIPAA, private networking, and the uptime SLA are on the [Scale plan](/docs/introduction/plans#compliance-and-security) only, so if you sell to regulated buyers, budget for Scale's $0.222/CU-hour compute rate.

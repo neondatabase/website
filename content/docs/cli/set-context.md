@@ -11,7 +11,7 @@ summary: >-
   tree to the project root, supports multiple independent named files, and
   persists until reset with `neon set-context` or deleted manually.
 enableTableOfContents: true
-updatedOn: '2026-09-18T04:16:26.638Z'
+updatedOn: '2026-12-10T00:53:39.629Z'
 redirectFrom:
   - /docs/reference/cli-set-context
 ---
@@ -24,6 +24,8 @@ The `set-context` command sets a background context for your CLI sessions, so yo
 
 <Admonition type="tip" title="How the CLI finds your `.neon` file">
 When you run a command, the CLI starts in your current directory and checks for a `.neon` file. If it does not find one, it checks the parent directory, then the parent of that, and so on until it finds a `.neon` file or reaches your home directory. This means you can run commands from any subdirectory of a linked project without re-specifying `--project-id`.
+
+In an app directory with its own `package.json` and `neon.ts` but no `.neon`, commands that read the context still use the parent's `.neon` and print a warning. `set-context` run there also writes the parent's file. Run `neon link` in the app directory to give it its own `.neon`. See [Apps nested in a linked directory](/docs/cli/link#nested-apps).
 
 To write context to a specific file or location, use `--context-file`.
 </Admonition>
@@ -38,7 +40,7 @@ To save the context to a file other than the default `.neon` file, add the globa
 
 <CliOptions command="set-context" />
 
-Set at least one of these options.
+Run `set-context` with no options to clear the project, organization, and branch context. See [Reset or remove context](#reset-or-remove-context).
 
 ## Using the default context file
 
@@ -55,13 +57,9 @@ neon branches list
 ```
 
 ```text filename="Output"
-┌──────────────────────────┬─────────────┬─────────┬──────────────────────┬──────────────────────┐
-│ Id                       │ Name        │ Default │ Created At           │ Updated At           │
-├──────────────────────────┼─────────────┼─────────┼──────────────────────┼──────────────────────┤
-│ br-raspy-meadow-26349337 │ development │ false   │ 2023-11-28T19:19:11Z │ 2023-12-01T00:18:21Z │
-├──────────────────────────┼─────────────┼─────────┼──────────────────────┼──────────────────────┤
-│ br-curly-bar-82389180    │ main        │ true    │ 2023-10-23T12:49:41Z │ 2023-12-01T00:18:21Z │
-└──────────────────────────┴─────────────┴─────────┴──────────────────────┴──────────────────────┘
+Name            ID                      Current State  Expires At  Created At
+development     br-raspy-meadow-123456  ready          never       2026-11-28T19:19:11Z
+[default] main  br-curly-bar-123456     ready          never       2026-10-23T12:49:41Z
 ```
 
 ## Using a named context file (#using-a-named-context-file)
@@ -79,15 +77,10 @@ neon branches list --context-file Documents/MyContext
 ```
 
 ```text filename="Output"
-┌─────────────────────────────┬─────────────┬─────────┬──────────────────────┬──────────────────────┐
-│ Id                          │ Name        │ Default │ Created At           │ Updated At           │
-├─────────────────────────────┼─────────────┼─────────┼──────────────────────┼──────────────────────┤
-│ br-soft-base-86343042       │ development │ false   │ 2023-11-21T18:41:47Z │ 2023-12-01T00:00:14Z │
-├─────────────────────────────┼─────────────┼─────────┼──────────────────────┼──────────────────────┤
-│ br-young-bush-89857627      │ main        │ true    │ 2023-11-21T18:00:10Z │ 2023-12-01T03:33:53Z │
-├─────────────────────────────┼─────────────┼─────────┼──────────────────────┼──────────────────────┤
-│ br-billowing-union-41102466 │ staging     │ false   │ 2023-11-21T18:44:22Z │ 2023-12-01T08:32:40Z │
-└─────────────────────────────┴─────────────┴─────────┴──────────────────────┴──────────────────────┘
+Name            ID                         Current State  Expires At  Created At
+development     br-soft-base-123456        ready          never       2026-11-21T18:41:47Z
+[default] main  br-young-bush-123456       ready          never       2026-11-21T18:00:10Z
+staging         br-billowing-union-123456  ready          never       2026-11-21T18:44:22Z
 ```
 
 <Admonition type="note">

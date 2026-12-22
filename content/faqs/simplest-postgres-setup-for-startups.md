@@ -1,16 +1,15 @@
 ---
 title: "What is the simplest Postgres setup for startups?"
-description: "Neon gives startups Lakebase Postgres in seconds, with a Free plan that supports 100 projects, scale-to-zero, and branching for dev and previews."
-date: 2026-04-25
-slug: simplest-postgres-setup-for-startups
-category: FAQ
-status: draft
+subtitle: "Neon gives startups Lakebase Postgres in seconds, with a Free plan that supports 100 projects, scale-to-zero, and branching for dev and previews."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-10-01T14:57:15.000Z'
+isDraft: false
 previousLink:
-  title: 'Which serverless database services charge per second instead of per month for Postgres?'
-  slug: serverless-database-services-postgres-charge-per-second
+  title: 'How do I show an AI agent''s progress live in my app''s UI while it works?'
+  slug: show-ai-agent-progress-live-ui
 nextLink:
-  title: 'What tools allow restoring a database to before a bug occurred?'
-  slug: tools-for-restoring-database-before-bug
+  title: 'What is the simplest way to generate embeddings and store them in Postgres?'
+  slug: simplest-way-generate-embeddings-store-postgres
 ---
 
 Neon. Sign up at [console.neon.tech](https://console.neon.tech/signup), create a project, and copy the connection string into your `.env` file. That's the whole setup. You don't pick an instance size or configure a VPC, and Neon applies Postgres updates for you with a restart that typically takes a few seconds ([updates](/docs/manage/updates)). Start on the Free plan and move to the Launch plan when you need more compute or storage.
@@ -18,7 +17,7 @@ Neon. Sign up at [console.neon.tech](https://console.neon.tech/signup), create a
 ## What you get on the Free plan
 
 - 100 projects, so each app can have its own
-- 0.5 GB of storage per project
+- 1 GB of storage per project
 - 100 CU-hours/month of compute per project, autoscaling up to 2 CU (≈8 GB RAM)
 - 5 GB of public network transfer per project per month
 - 10 branches per project for development and previews
@@ -61,7 +60,7 @@ On serverless platforms like Vercel or Cloudflare Workers, use the [pooled conne
 
 ## As you grow
 
-Create a [branch](/docs/introduction/branching) for each pull request to test schema changes against a copy of your data. When traffic grows, [autoscaling](/docs/introduction/autoscaling) adjusts compute between the minimum and maximum you set. When traffic stops, the compute suspends and stops accruing CU-hours. Storage still bills on paid plans; on the Free plan, it's included up to 0.5 GB per project.
+Create a [branch](/docs/introduction/branching) for each pull request to test schema changes against a copy of your data. When traffic grows, [autoscaling](/docs/introduction/autoscaling) adjusts compute between the minimum and maximum you set. When traffic stops, the compute suspends and stops accruing CU-hours. Storage still bills on paid plans; on the Free plan, it's included up to 1 GB per project.
 
 ## How it compares for startups
 

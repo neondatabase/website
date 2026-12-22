@@ -4,17 +4,18 @@ enableTableOfContents: true
 isDraft: false
 subtitle: Learn how to manage Neon projects from the Neon Console or the Neon API.
 summary: >-
-  Storage is unlimited on paid plans: there's no hard per-branch size limit
+  Postgres storage is unlimited on paid plans: there's no hard per-branch size limit
   and project storage grows with your usage. A Neon project is the top-level
   workspace that groups branches,
   databases, roles, and computes. This page covers the full project lifecycle: create, configure, and
   delete, via the Console or API. Use it when you need to set project-level
   defaults such as compute autoscaling, history window for instant restore and
   Time Travel, IP Allow rules, logical replication, or project access. Deleted
-  projects can be recovered within a 7-day window using the CLI or API.
+  projects can be recovered within a 7-day window using the Console, CLI, or API.
 redirectFrom:
   - /docs/get-started/projects
-updatedOn: '2026-09-17T20:16:14.131Z'
+  - /docs/get-started/setting-up-a-project
+updatedOn: '2026-12-22T13:57:35.694Z'
 ---
 
 In Neon, the project is your main workspace. Within a project, you create branches for different workflows, like environments, features, or previews. Each branch contains its own databases, roles, computes, and replicas. Your [Neon Plan](/docs/introduction/plans) determines how many projects you can create and the resource limits within those projects.
@@ -27,7 +28,7 @@ When you add a new project, Neon creates the following resources by default:
 - A single primary read-write compute. This is the compute associated with the branch. For more information, see [Manage computes](/docs/manage/computes).
 - A Postgres database that resides on the project's default branch. If you did not specify your own database name when creating the project, the database created is named `neondb`.
 - A Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a default role named `neondb_owner`.
-- Storage depends on your [Neon plan](/docs/introduction/plans). **On paid plans (Launch and Scale), there's no hard per-branch size limit**; your storage grows with your usage, and you pay only for the storage you use. The Free plan includes 0.5 GB per project, shared across all branches.
+- Postgres storage depends on your [Neon plan](/docs/introduction/plans). **On paid plans (Launch and Scale), there's no hard per-branch size limit**; your storage grows with your usage, and you pay only for the storage you use. The Free plan includes 1 GB of Postgres storage per project, shared across all branches. This is separate from [Object Storage](/docs/storage/overview), which has its own allowance.
 
 ## Create a project
 
@@ -41,11 +42,11 @@ You can create a project from the Console or the Neon CLI. To create one with th
 
 1. Navigate to the [Neon Console](https://console.neon.tech).
 2. Click **New Project**.
-3. Enter a **Project name** and choose a **Region** (the cloud provider is part of the region). Project names are limited to 64 characters.
+3. Enter a **Project name** and choose a **Region** (the cloud provider is part of the region). In the Console, a project name can be up to 64 characters. The API and CLI accept up to 256.
 4. Under **Services**, choose what to enable. **Postgres database** is on by default (expand it to set the **Postgres version**). Where the selected region supports them, you can also enable **Object storage**, **Functions**, **AI gateway**, and **Neon Auth**. Services that aren't available in the selected region aren't shown.
 5. Click **Create project**.
 
-After creating a project, you are directed to the **Project Dashboard**.
+After creating a project, you are directed to the project's **Overview** page.
 
 </TabItem>
 
@@ -71,6 +72,10 @@ To view your projects:
 1. From the profile menu in the top-right of the console, select your organization.
 1. The **Projects** page lists your projects, including any projects that have been shared with you.
 
+### A database you use isn't in any of your organizations
+
+A platform that creates a Neon database for you, such as Replit, may provision it in the platform's own Neon organization. Your app connects to it, but it doesn't appear in your organizations, and you can't transfer it into one. To own it, copy the database into a project in your organization with the [Import Data Assistant](/docs/import/import-data-assistant) or another [migration method](/docs/import/migrate-intro), then point your app at the new connection string.
+
 ## Project settings
 
 Once you open a project, you use the **Settings** page to manage the project and configure its defaults. Settings are grouped into tabs, and project-wide settings are labeled **Applies to all branches** to distinguish them from branch-level settings.
@@ -78,10 +83,10 @@ Once you open a project, you use the **Settings** page to manage the project and
 The **Settings** page includes these tabs:
 
 - **General**: View the project and branch IDs, rename the project or branch, protect a branch, set branch expiration, change the project's default branch, and transfer or delete the project.
-- **Postgres**: Configure project-wide database defaults (all labeled **Applies to all branches**): compute defaults (size and scale to zero) for new computes, the history window for [instant restore](/docs/introduction/branch-restore) and [Time Travel](/docs/guides/time-travel-assist), your [update schedule](/docs/manage/updates), [logical replication](/docs/guides/logical-replication-guide), and the [Data API](/docs/data-api/overview).
+- **Postgres**: Configure project-wide database defaults (all labeled **Applies to all branches**): compute defaults (size and scale to zero) for new computes, the history window for [instant restore](/docs/postgres/backup-restore/branch-restore) and [Time Travel](/docs/postgres/backup-restore/time-travel-assist), your [update schedule](/docs/manage/updates), [logical replication](/docs/guides/logical-replication-guide), and the [Data API](/docs/data-api/overview).
 - **Networking**: Control **Public internet access** (allow any IP address or restrict to an [IP allowlist](/docs/introduction/ip-allow)) and **VPC access** ([Private Networking](/docs/guides/neon-private-networking)).
 - **Credentials**: Manage branch-scoped, per-service credentials, used as S3 access keys for [Object Storage](/docs/storage/overview) and as Bearer API tokens for the [AI Gateway](/docs/ai-gateway/overview).
-- **Auth**: Configure [Neon Auth](/docs/auth/overview): application info and URLs, trusted redirect domains, email sign-up and sign-in, OAuth providers, the email provider, and webhooks.
+- **Auth**: Configure [Managed Better Auth](/docs/auth/overview): application info and URLs, trusted redirect domains, email sign-up and sign-in, OAuth providers, the email provider, and webhooks.
 - **Functions**: Manage [custom domains](/docs/compute/functions/custom-domains) for your [Neon Functions](/docs/compute/functions/overview).
 - **HIPAA compliance**: Enable [HIPAA compliance](/docs/security/hipaa) for the project.
 - **Sharing** and **Project permissions**: Invite external collaborators and grant organization members per-project access. See [User permissions](/docs/manage/user-permissions).
@@ -113,10 +118,10 @@ Neon supports two compute configurations:
 
 By default, Neon retains a history of changes for all branches in your project, enabling features like:
 
-- [Instant restore](/docs/introduction/branch-restore) for recovering lost data
-- [Time Travel](/docs/guides/time-travel-assist) queries for investigating data issues
+- [Instant restore](/docs/postgres/backup-restore/branch-restore) for recovering lost data
+- [Time Travel](/docs/postgres/backup-restore/time-travel-assist) queries for investigating data issues
 
-For plan limits, billing, and how retention works, see [History window](/docs/introduction/history-window).
+For plan limits, billing, and how retention works, see [History window](/docs/postgres/backup-restore/history-window).
 
 If you extend the history window, you expand how far back **instant restore** and Time Travel can go, but you also increase **History** usage (change history billed for instant restore) on your project.
 
@@ -125,7 +130,7 @@ Also note that adjusting the history window affects _all_ branches in your proje
 To configure the history window:
 
 1. Select a project in the Neon Console.
-2. On your **Project Dashboard**, select **Settings**.
+2. Select **Settings** in the sidebar.
 3. Select **Postgres**.
 4. Under **History window**, use the slider to choose how long to keep change history.
 5. Click **Save**.
@@ -180,7 +185,11 @@ The IP Allow feature provides an added layer of security for your data, restrict
 
 Optionally, you can allow unrestricted access to your project's non-protected branches. For instance, you might want to restrict access to protected branches to a handful of trusted IPs while allowing unrestricted access to your development branches.
 
-By default, Neon allows IP addresses from `0.0.0.0`, which means that Neon accepts connections from any IP address. Once you configure IP Allow by adding IP addresses or ranges, only those IP addresses will be allowed to access Neon.
+By default, Neon allows IP addresses from `0.0.0.0`, which means that Neon accepts connections from any IP address. Once you configure IP Allow by adding IP addresses or ranges, only those IP addresses can connect to your databases.
+
+<Admonition type="warning" title="IP Allow restricts Postgres connections only">
+It doesn't protect the Data API, Realtime, Managed Better Auth, Object Storage, the AI Gateway, or function URLs. Realtime, Managed Better Auth, and database connections from Neon Functions also stop working while IP Allow is enabled. See [IP Allow and other Neon services](/docs/introduction/ip-allow#ip-allow-and-other-neon-services).
+</Admonition>
 
 <Admonition type="note">
 Neon projects provisioned on AWS support both [IPv4](https://en.wikipedia.org/wiki/Internet_Protocol_version_4) and [IPv6](https://en.wikipedia.org/wiki/IPv6) addresses. Neon project provisioned on Azure currently on support IPv4.
@@ -193,10 +202,10 @@ Neon projects provisioned on AWS support both [IPv4](https://en.wikipedia.org/wi
 To configure an allowlist:
 
 1. Select a project in the Neon Console.
-2. On the **Project Dashboard**, select **Settings**.
+2. Select **Settings** in the sidebar.
 3. Select **Networking**.
 4. Under **Public internet access**, select **Only addresses on the allowlist**, then specify the IP addresses you want to permit. Separate multiple entries with commas.
-5. Optionally, select **Restrict IP Access to protected branches only** to restrict access to only the branches you have designated as protected.
+5. Optionally, under **Restricted branches**, select **Protected branches only** to enforce the allowlist only on branches you've designated as protected. Every other branch keeps accepting any address.
 6. Click **Save changes**.
 
 </TabItem>
@@ -207,12 +216,10 @@ The [Neon CLI ip-allow command](/docs/cli/ip-allow) supports IP Allow configurat
 
 ```bash
 neon ip-allow add 203.0.113.0 203.0.113.1
-┌─────────────────────┬─────────────────────┬──────────────┬─────────────────────┐
-│ Id                  │ Name                │ IP Addresses │ Protected Only      │
-├─────────────────────|─────────────────────┼──────────────┼─────────────────────┤
-│ wispy-haze-26469780 │ wispy-haze-26469780 │ 203.0.113.0  │ false               │
-│                     │                     │ 203.0.113.1  │                     │
-└─────────────────────┴─────────────────────┴──────────────┴─────────────────────┘
+ID                       wispy-haze-123456
+Name                     wispy-haze-123456
+IP Addresses             203.0.113.0, 203.0.113.1
+Protected Branches Only  false
 ```
 
 To apply an IP allowlist to protected branches only, you can use the `--protected-only` option:
@@ -237,7 +244,7 @@ The [Create project](/docs/reference/api/projects/create-project) and [Update pr
 curl -X PATCH \
      https://console.neon.tech/api/v2/projects/falling-salad-31638542 \
      -H 'accept: application/json' \
-     -H 'authorization: Bearer $NEON_API_KEY' \
+     -H "authorization: Bearer $NEON_API_KEY" \
      -H 'content-type: application/json' \
      -d '
 {
@@ -261,7 +268,7 @@ curl -X PATCH \
 
 #### How to specify IP addresses
 
-You can define an allowlist with individual IP addresses, IP ranges, or [CIDR notation](/docs/reference/glossary#cidr-notation). A combination of these options is also permitted. Multiple entries, whether they are the same or of different types, must be separated by a comma. Whitespace is ignored.
+You can define an allowlist with individual IP addresses, IP ranges, or [CIDR notation](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing). A combination of these options is also permitted. Multiple entries, whether they are the same or of different types, must be separated by a comma. Whitespace is ignored.
 
 - **Add individual IP addresses**: You can add individual IP addresses that you want to allow. This is useful for granting access to specific users or devices. This example represents a single IP address:
 
@@ -275,7 +282,7 @@ You can define an allowlist with individual IP addresses, IP ranges, or [CIDR no
   198.51.100.20-198.51.100.50
   ```
 
-- **Use CIDR notation**: For more advanced control, you can use [CIDR (Classless Inter-Domain Routing) notation](/docs/reference/glossary#cidr-notation). This is a compact way of defining a range of IPs and is useful for larger networks or subnets. Using CIDR notation can be advantageous when managing access to branches with numerous potential users, such as in a large development team or a company-wide network.
+- **Use CIDR notation**: For more advanced control, you can use [CIDR (Classless Inter-Domain Routing) notation](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing). This is a compact way of defining a range of IPs and is useful for larger networks or subnets. Using CIDR notation can be advantageous when managing access to branches with numerous potential users, such as in a large development team or a company-wide network.
 
   This CIDR notation example represents all 256 IP addresses from `203.0.113.0` to `203.0.113.255`.
 
@@ -316,17 +323,16 @@ To remove an IP configuration entirely to go back to the default "no IP restrict
 <TabItem>
 
 1. Select a project in the Neon Console.
-2. On the **Project Dashboard**, select **Settings**.
+2. Select **Settings** in the sidebar.
 3. Select **Networking**.
-4. Under **Public internet access**, clear the allowlisted IP addresses.
-5. If applicable, clear the **Restrict IP Access to protected branches only** checkbox.
-6. Click **Save changes**.
+4. Under **Public internet access**, select **Any IP address**.
+5. Click **Save changes**.
 
 </TabItem>
 
 <TabItem>
 
-The [Neon CLI ip-allow command](/docs/cli/ip-allow) supports removing an IP Allow configuration. To do so, specify `--ip-allow reset` without specifying any IP address values:
+The [Neon CLI ip-allow command](/docs/cli/ip-allow) supports removing an IP Allow configuration. To do so, run `neon ip-allow reset` without any IP addresses:
 
 ```bash
 neon ip-allow reset
@@ -336,13 +342,13 @@ neon ip-allow reset
 
 <TabItem>
 
-Specify the `ips` option with an empty string. If applicable, also include `"protected_branches_only": false`.
+Specify the `ips` option as an empty array (`[]`). If applicable, also include `"protected_branches_only": false`.
 
 ```bash
 curl -X PATCH \
      https://console.neon.tech/api/v2/projects/falling-salad-31638542 \
      -H 'accept: application/json' \
-     -H 'authorization: Bearer $NEON_API_KEY' \
+     -H "authorization: Bearer $NEON_API_KEY" \
      -H 'content-type: application/json' \
      -d '
 {
@@ -381,7 +387,7 @@ Enabling logical replication changes the PostgreSQL `wal_level` setting from `re
 <TabItem>
 
 1. Select your project in the Neon Console.
-2. On the **Project Dashboard**, select **Settings**.
+2. Select **Settings** in the sidebar.
 3. Select **Postgres**, then find **Logical replication**.
 4. Click **Enable** to enable logical replication.
 
@@ -441,18 +447,22 @@ To delete a project:
 1. Navigate to the [Neon Console](https://console.neon.tech).
 2. Select the project that you want to delete.
 3. Select **Settings**.
-4. Select **Delete**.
+4. On the **General** tab, under **Delete project**, select **Delete project**.
+
+<Admonition type="note">
+Deleting a project doesn't release its [custom domains](/docs/compute/functions/custom-domains#delete-a-custom-domain). Delete any domains you want to reuse before you delete the project.
+</Admonition>
 
 <Admonition type="note">
 For HIPAA-compliant projects, see [HIPAA Compliance](/docs/security/hipaa#delete-a-hipaa-compliant-project) before deleting a project—for example, to export audit logs you may need.
 </Admonition>
 
 <Admonition type="important">
-If you are any of Neon's paid plans, deleting all your Neon projects won't stop monthly billing. To avoid charges, you also need to downgrade to the Free plan. You can do so from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console.
+On the Launch and Scale plans, you pay only for usage, and there's no minimum monthly fee. After you delete all your projects, you aren't charged for new usage. Usage from earlier in the billing period still appears on your next invoice. Your organization stays on its paid plan until you downgrade it. You can change plans from the [Billing](https://console.neon.tech/app/billing#change_plan) page in the Neon Console.
 </Admonition>
 
 <Admonition type="note">
-Deleted projects can be recovered within the deletion recovery period (7 days) via the API or CLI. For details, see [Recover a deleted project](#recover-a-deleted-project).
+Deleted projects can be recovered within the deletion recovery period (7 days) from the Console, CLI, or API. For details, see [Recover a deleted project](#recover-a-deleted-project).
 </Admonition>
 
 ## Manage projects with the Neon API
@@ -467,7 +477,7 @@ The `jq` option specified in each example is an optional third-party tool that f
 
 ### Prerequisites
 
-A Neon API request requires an API key. For information about obtaining an API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key). In the cURL examples shown below, `$NEON_API_KEY` is specified in place of an actual API key, which you must provide when making a Neon API request.
+A Neon API request requires an API key. For information about obtaining an API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key). In the cURL examples shown below, `$NEON_API_KEY` is specified in place of an actual API key, which you must provide when making a Neon API request.
 
 <LinkAPIKey />
 
@@ -541,8 +551,8 @@ For attribute definitions, find the [Create project](/docs/reference/api/project
     "store_passwords": true,
     "creation_source": "console",
     "history_retention_seconds": 86400,
-    "created_at": "2025-08-04T05:15:41Z",
-    "updated_at": "2025-08-04T05:15:41Z",
+    "created_at": "2026-08-04T05:15:41Z",
+    "updated_at": "2026-08-04T05:15:41Z",
     "consumption_period_start": "0001-01-01T00:00:00Z",
     "consumption_period_end": "0001-01-01T00:00:00Z",
     "owner_id": "91cbdacd-06c2-49f5-bacf-78b9463c81ca"
@@ -561,56 +571,56 @@ For attribute definitions, find the [Create project](/docs/reference/api/project
   ],
   "roles": [
     {
-      "branch_id": "br-gentle-salad-ad7v90qq",
+      "branch_id": "br-gentle-salad-123456",
       "name": "neondb_owner",
       "password": "npg_Se0ECYqaJ5jA",
       "protected": false,
-      "created_at": "2025-08-04T05:15:41Z",
-      "updated_at": "2025-08-04T05:15:41Z"
+      "created_at": "2026-08-04T05:15:41Z",
+      "updated_at": "2026-08-04T05:15:41Z"
     }
   ],
   "databases": [
     {
       "id": 5140981,
-      "branch_id": "br-gentle-salad-ad7v90qq",
+      "branch_id": "br-gentle-salad-123456",
       "name": "neondb",
       "owner_name": "neondb_owner",
-      "created_at": "2025-08-04T05:15:41Z",
-      "updated_at": "2025-08-04T05:15:41Z"
+      "created_at": "2026-08-04T05:15:41Z",
+      "updated_at": "2026-08-04T05:15:41Z"
     }
   ],
   "operations": [
     {
       "id": "cacca1d4-ad0e-46dc-ae82-886ffb96889d",
       "project_id": "ep-cool-darkness-123456",
-      "branch_id": "br-gentle-salad-ad7v90qq",
+      "branch_id": "br-gentle-salad-123456",
       "action": "create_timeline",
       "status": "running",
       "failures_count": 0,
-      "created_at": "2025-08-04T05:15:41Z",
-      "updated_at": "2025-08-04T05:15:41Z",
+      "created_at": "2026-08-04T05:15:41Z",
+      "updated_at": "2026-08-04T05:15:41Z",
       "total_duration_ms": 0
     },
     {
       "id": "1df43d11-5c07-4de1-9440-ac09d305fdf3",
       "project_id": "ep-cool-darkness-123456",
-      "branch_id": "br-gentle-salad-ad7v90qq",
+      "branch_id": "br-gentle-salad-123456",
       "endpoint_id": "ep-cool-darkness-123456",
       "action": "start_compute",
       "status": "scheduling",
       "failures_count": 0,
-      "created_at": "2025-08-04T05:15:41Z",
-      "updated_at": "2025-08-04T05:15:41Z",
+      "created_at": "2026-08-04T05:15:41Z",
+      "updated_at": "2026-08-04T05:15:41Z",
       "total_duration_ms": 0
     }
   ],
   "branch": {
-    "id": "br-gentle-salad-ad7v90qq",
+    "id": "br-gentle-salad-123456",
     "project_id": "ep-cool-darkness-123456",
     "name": "main",
     "current_state": "init",
     "pending_state": "ready",
-    "state_changed_at": "2025-08-04T05:15:41Z",
+    "state_changed_at": "2026-08-04T05:15:41Z",
     "creation_source": "console",
     "primary": true,
     "default": true,
@@ -620,8 +630,8 @@ For attribute definitions, find the [Create project](/docs/reference/api/project
     "active_time_seconds": 0,
     "written_data_bytes": 0,
     "data_transfer_bytes": 0,
-    "created_at": "2025-08-04T05:15:41Z",
-    "updated_at": "2025-08-04T05:15:41Z",
+    "created_at": "2026-08-04T05:15:41Z",
+    "updated_at": "2026-08-04T05:15:41Z",
     "init_source": "parent-data"
   },
   "endpoints": [
@@ -629,7 +639,7 @@ For attribute definitions, find the [Create project](/docs/reference/api/project
       "host": "ep-cool-darkness-123456.c-2.us-east-1.aws.neon.tech",
       "id": "ep-cool-darkness-123456",
       "project_id": "ep-cool-darkness-123456",
-      "branch_id": "br-gentle-salad-ad7v90qq",
+      "branch_id": "br-gentle-salad-123456",
       "autoscaling_limit_min_cu": 0.25,
       "autoscaling_limit_max_cu": 0.25,
       "region_id": "aws-us-east-1",
@@ -642,8 +652,8 @@ For attribute definitions, find the [Create project](/docs/reference/api/project
       "disabled": false,
       "passwordless_access": true,
       "creation_source": "console",
-      "created_at": "2025-08-04T05:15:41Z",
-      "updated_at": "2025-08-04T05:15:41Z",
+      "created_at": "2026-08-04T05:15:41Z",
+      "updated_at": "2026-08-04T05:15:41Z",
       "proxy_host": "c-2.us-east-1.aws.neon.tech",
       "suspend_timeout_seconds": 0,
       "provisioner": "k8s-neonvm"
@@ -712,12 +722,12 @@ For attribute definitions, find the [List projects](/docs/reference/api/projects
       "active_time": 1260,
       "cpu_used_sec": 319,
       "creation_source": "console",
-      "created_at": "2024-11-08T17:20:01Z",
-      "updated_at": "2025-08-03T01:16:18Z",
+      "created_at": "2026-11-08T17:20:01Z",
+      "updated_at": "2026-08-03T01:16:18Z",
       "synthetic_storage_size": 96929448,
-      "quota_reset_at": "2025-09-01T00:00:00Z",
+      "quota_reset_at": "2026-09-01T00:00:00Z",
       "owner_id": "91cbdacd-06c2-49f5-bacf-78b9463c81ca",
-      "compute_last_active_at": "2025-08-03T01:16:18Z",
+      "compute_last_active_at": "2026-08-03T01:16:18Z",
       "history_retention_seconds": 86400
     },
     {
@@ -754,12 +764,12 @@ For attribute definitions, find the [List projects](/docs/reference/api/projects
       "active_time": 0,
       "cpu_used_sec": 0,
       "creation_source": "console",
-      "created_at": "2024-10-28T16:26:49Z",
-      "updated_at": "2025-08-01T00:34:48Z",
+      "created_at": "2026-10-28T16:26:49Z",
+      "updated_at": "2026-08-01T00:34:48Z",
       "synthetic_storage_size": 31082816,
-      "quota_reset_at": "2025-09-01T00:00:00Z",
+      "quota_reset_at": "2026-09-01T00:00:00Z",
       "owner_id": "91cbdacd-06c2-49f5-bacf-78b9463c81ca",
-      "compute_last_active_at": "2025-02-14T09:51:30Z",
+      "compute_last_active_at": "2026-02-14T09:51:30Z",
       "history_retention_seconds": 86400
     }
   ],
@@ -777,6 +787,30 @@ For attribute definitions, find the [List projects](/docs/reference/api/projects
 ```
 
 </details>
+
+### Count projects with the API
+
+To get the number of projects without paging through the list, use the following Neon API method. It counts active projects only. Projects that are being created, or that were deleted and are still within the recovery window, aren't included. To view the API documentation for this method, refer to the [Neon API Reference](/docs/reference/api/projects/count-projects).
+
+```http
+GET /projects/count
+```
+
+If you use a personal API key, include the `org_id` parameter to specify the organization. With an org API key, the organization is inferred from the key.
+
+```bash
+curl 'https://console.neon.tech/api/v2/projects/count?org_id=org-example-12345678' \
+ -H 'Accept: application/json' \
+ -H "Authorization: Bearer $NEON_API_KEY"
+```
+
+The response contains the count:
+
+```json
+{
+  "count": 12
+}
+```
 
 ### Update a project with the API
 
@@ -846,13 +880,13 @@ For attribute definitions, find the [Update project](/docs/reference/api/project
     "store_passwords": true,
     "creation_source": "console",
     "history_retention_seconds": 86400,
-    "created_at": "2025-08-04T05:15:41Z",
-    "updated_at": "2025-08-04T05:55:58Z",
+    "created_at": "2026-08-04T05:15:41Z",
+    "updated_at": "2026-08-04T05:55:58Z",
     "synthetic_storage_size": 35697544,
     "consumption_period_start": "0001-01-01T00:00:00Z",
     "consumption_period_end": "0001-01-01T00:00:00Z",
     "owner_id": "91cbdacd-06c2-49f5-bacf-78b9463c81ca",
-    "compute_last_active_at": "2025-08-04T05:15:47Z"
+    "compute_last_active_at": "2026-08-04T05:15:47Z"
   },
   "operations": []
 }
@@ -923,13 +957,13 @@ For attribute definitions, find the [Delete project](/docs/reference/api/project
     "store_passwords": true,
     "creation_source": "console",
     "history_retention_seconds": 86400,
-    "created_at": "2025-08-04T05:15:41Z",
-    "updated_at": "2025-08-04T06:10:55Z",
+    "created_at": "2026-08-04T05:15:41Z",
+    "updated_at": "2026-08-04T06:10:55Z",
     "synthetic_storage_size": 35697544,
     "consumption_period_start": "0001-01-01T00:00:00Z",
     "consumption_period_end": "0001-01-01T00:00:00Z",
     "owner_id": "91cbdacd-06c2-49f5-bacf-78b9463c81ca",
-    "compute_last_active_at": "2025-08-04T05:15:47Z"
+    "compute_last_active_at": "2026-08-04T05:15:47Z"
   }
 }
 ```
@@ -941,18 +975,20 @@ For attribute definitions, find the [Delete project](/docs/reference/api/project
 If you accidentally delete a project, you can recover it within 7 days. This **deletion recovery period** restores the resources and settings listed below. Some integrations and Data API configuration require setup again after recovery.
 
 <Admonition type="note">
-The deletion recovery period is different from the [history window](/docs/introduction/history-window) used for **instant restore** on branch data. The history window enables point-in-time recovery (PITR) for branch data, while the deletion recovery period allows you to recover (undelete) an entire deleted project.
+The deletion recovery period is different from the [history window](/docs/postgres/backup-restore/history-window) used for **instant restore** on branch data. The history window enables point-in-time recovery (PITR) for branch data, while the deletion recovery period allows you to recover (undelete) an entire deleted project.
 </Admonition>
 
 ### What's recovered
 
 When you recover a deleted project, the following are restored:
 
-- All branches, endpoints, snapshots, and compute configurations
+- All branches, endpoints, snapshots, and compute configurations that existed when you deleted the project
 - Project settings (IP Allow, logical replication, protected branches, scheduled updates)
 - Project collaborators
 - Connection strings
 - Vercel-Managed Neon integration projects are re-imported into Vercel for management and billing
+
+Branches with an [expiration time](/docs/guides/branch-expiration) that passes during the deletion recovery period are permanently deleted and aren't restored.
 
 ### What requires reconfiguration
 
@@ -963,14 +999,42 @@ The following features are **not** recovered and must be manually re-enabled aft
 - **Neon-Managed Vercel integration** (Vercel Connected Accounts)
 - **Vercel-Managed Neon integration** (project reconnection via Storage)
 - **Monitoring integrations** (Datadog, OpenTelemetry, etc.)
+- **Scoped credentials** for Object Storage and the AI Gateway. Deleting a project revokes them, and they stay revoked after recovery. [Create new credentials](/docs/cli/credentials) and update your apps. Neon Functions get a new credential automatically.
+
+### While a project is deleted
+
+You can't connect to a deleted project's databases. Access returns when you recover the project.
 
 ### Costs
 
 There are no storage costs or recovery fees during the 7-day deletion recovery period.
 
+### Requirements and limitations
+
+- **Permissions:** Recovering a project requires the same access as deleting one: organization Admin, or **Admin** on that project. See [Per-project permissions](/docs/manage/user-permissions#per-project-permissions).
+- **HIPAA projects:** Projects with [HIPAA compliance](/docs/security/hipaa) enabled can't be recovered. Deleting a HIPAA-compliant project is permanent.
+- **Vercel-Managed Neon projects:** Recovery re-imports the project into Vercel, so the Vercel integration for the organization must still exist. If the Neon organization was also deleted (for example, when you remove the database from Vercel Storage), [contact Support](/docs/introduction/support).
+
 ### Recover a project
 
-<Tabs labels={["CLI", "API"]}>
+<Tabs labels={["Console", "CLI", "API", "MCP server"]}>
+
+<TabItem>
+
+When an organization has projects that can be recovered, its **Projects** page shows a banner stating how many projects are set to be permanently deleted. The banner doesn't appear when there's nothing to recover.
+
+To recover a deleted project:
+
+1. Navigate to the [Neon Console](https://console.neon.tech) and open the **Projects** page for the organization the project belonged to.
+2. On the banner that says projects are set to be permanently deleted, select **Manage**.
+3. In the **Recently deleted projects** dialog, find the project. The **Delete forever in** column shows how much time is left to recover it.
+4. Select **Recover**.
+
+The Console opens the recovered project. A **Project recovered** notice on the project dashboard reminds you to review the project's integrations and reconnect any that stopped working. See [What requires reconfiguration](#what-requires-reconfiguration).
+
+If recovery fails, the Console shows an error and you can try again.
+
+</TabItem>
 
 <TabItem>
 
@@ -992,11 +1056,10 @@ The command returns details about the recovered project.
 
 ```bash
 neon projects recover crimson-voice-12345678
-┌────────────────────────┬───────────┬───────────────┬──────────────────────┐
-│ Id                     │ Name      │ Region Id     │ Created At           │
-├────────────────────────┼───────────┼───────────────┼──────────────────────┤
-│ crimson-voice-12345678 │ myproject │ aws-us-east-2 │ 2024-04-15T11:17:30Z │
-└────────────────────────┴───────────┴───────────────┴──────────────────────┘
+ID          crimson-voice-12345678
+Name        myproject
+Region ID   aws-us-east-2
+Created At  2026-04-15T11:17:30Z
 ```
 
 For more information about the Neon CLI, see [Neon CLI — projects](/docs/cli/projects).
@@ -1035,6 +1098,12 @@ curl -X POST \
 ```
 
 The API returns a `200` status code with the restored project object.
+
+</TabItem>
+
+<TabItem>
+
+With the [Neon MCP Server](/docs/ai/neon-mcp-server), ask your agent to recover the project. The `list_projects` tool takes `recoverable: true` to find projects that can still be recovered, and the `recover_project` tool recovers one by its `project_id`. [Project-scoped mode](/docs/ai/neon-mcp-server#project-scoped-mode) hides project management tools such as `list_projects`, so use an unscoped connection.
 
 </TabItem>
 

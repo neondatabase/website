@@ -2,6 +2,7 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 });
 
+const { SITEMAP_MD } = require('./src/constants/agent-discovery');
 const { CONTENT_ROUTES, GENERATED_PAGE_MARKDOWN_PATHS } = require('./src/constants/content');
 const { getAllPosts, getAllChangelogs } = require('./src/utils/api-docs');
 const generateChangelogPath = require('./src/utils/generate-changelog-path');
@@ -30,6 +31,25 @@ const defaultConfig = {
       './src/fonts/inter/Inter-Regular.ttf',
       './public/images/og-image/logo.png',
       './public/images/og-image/docs-background.jpg',
+    ],
+    '/functions/templates/[id]/og': [
+      './src/fonts/geist-mono/GeistMono-Regular.ttf',
+      './src/fonts/inter/Inter-Regular.ttf',
+      './public/images/og-image/logo.png',
+      './public/images/og-image/docs-background.jpg',
+      './public/images/technology-logos/neon-dark.svg',
+    ],
+    '/examples/[slug]/og': [
+      './src/fonts/geist-mono/GeistMono-Regular.ttf',
+      './src/fonts/inter/Inter-Regular.ttf',
+      './public/images/og-image/logo.png',
+      './public/images/og-image/docs-background.jpg',
+      './content/data/examples.yaml',
+    ],
+    '/mcp-server/stats/og': [
+      './src/fonts/geist-mono/GeistMono-Regular.ttf',
+      './src/fonts/inter/Inter-Regular.ttf',
+      './public/images/og-image/logo.png',
     ],
     // The blog `.md` route handler reads the blog snapshot from disk at request
     // time (unlike the blog pages, which are statically generated at build).
@@ -208,6 +228,14 @@ const defaultConfig = {
       },
       ...mdIndexHeaders,
       ...generatedPageMarkdownHeaders,
+      {
+        source: '/feedback.md',
+        headers: [
+          { key: 'Content-Disposition', value: 'inline' },
+          { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
     ];
   },
   async redirects() {
@@ -243,6 +271,16 @@ const defaultConfig = {
     }, []);
 
     return [
+      {
+        source: '/docs/guides/cloudflare_sandbox_neon_branching.png',
+        destination: '/docs/guides/cloudflare_sandbox_neon_branching.jpg',
+        permanent: true,
+      },
+      {
+        source: '/pg-us-conf-raffle',
+        destination: '/pg-eu-conf-raffle',
+        permanent: true,
+      },
       // Common paths from the logs with no page of their own; send them to the closest real page.
       {
         source: '/about',
@@ -274,6 +312,67 @@ const defaultConfig = {
         destination: '/about-us',
         permanent: true,
       },
+      ...['/plans', '/pricing/plans', '/pro', '/upgrade', '/premium', '/docs/pricing'].map(
+        (source) => ({
+          source,
+          destination: '/pricing',
+          permanent: true,
+        })
+      ),
+      // Docs URLs that agents guess and that 404 (Vercel request logs). Redirects that
+      // land on a heading or outside /docs live here; the rest are redirectFrom entries.
+      {
+        source: '/docs/storage/limits',
+        destination: '/docs/storage/overview#limits',
+        permanent: true,
+      },
+      {
+        source: '/docs/introduction/change-plan',
+        destination: '/docs/introduction/manage-billing#change-your-plan',
+        permanent: true,
+      },
+      {
+        source: '/docs/introduction/what-is-neon',
+        destination: '/docs',
+        permanent: true,
+      },
+      ...['/developer', '/developers'].map((source) => ({
+        source,
+        destination: '/docs',
+        permanent: true,
+      })),
+      {
+        source: '/api',
+        destination: '/docs/reference/api',
+        permanent: true,
+      },
+      {
+        source: '/agent',
+        destination: '/docs/ai/agent-setup',
+        permanent: true,
+      },
+      // Agents request AGENTS.md the way they request llms.txt.
+      ...['/llms', '/AGENTS.md', '/agents.md'].map((source) => ({
+        source,
+        destination: '/llms.txt',
+        permanent: false,
+      })),
+      {
+        source: '/design',
+        destination: '/brand',
+        permanent: true,
+      },
+      {
+        source: '/docs/sitemap.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
+        // The proxy maps /.well-known/agent-skills/<name>/SKILL.md to the vendored skill of the same name; there is no `postgres` skill.
+        source: '/.well-known/agent-skills/postgres/SKILL.md',
+        destination: '/.well-known/agent-skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
       {
         // Legacy favicon path removed in #4345; redirect stale references to the current icon.
         source: '/favicon/favicon.png',
@@ -286,8 +385,18 @@ const defaultConfig = {
         permanent: true,
       },
       {
+        source: '/guides/vector-search',
+        destination: '/docs/ai/lakebase-search-get-started',
+        permanent: true,
+      },
+      {
+        source: '/blog/neon-serverless-driver-on-jsr',
+        destination: '/docs/serverless/serverless-driver',
+        permanent: true,
+      },
+      {
         source: '/backend',
-        destination: '/docs/introduction#products',
+        destination: '/docs',
         permanent: false,
       },
       {
@@ -318,6 +427,27 @@ const defaultConfig = {
       {
         source: '/burningmonk',
         destination: '/?ref=tbm-p',
+        permanent: true,
+      },
+      // Function Registry templates moved from docs to the /functions/templates marketing pages
+      {
+        source: '/docs/compute/functions/registry/templates',
+        destination: '/functions/templates',
+        permanent: true,
+      },
+      {
+        source: '/docs/compute/functions/registry/templates/:id',
+        destination: '/functions/templates/:id',
+        permanent: true,
+      },
+      {
+        source: '/docs/compute/functions/registry-templates',
+        destination: '/functions/templates',
+        permanent: true,
+      },
+      {
+        source: '/docs/compute/functions/registry-templates/:id',
+        destination: '/functions/templates/:id',
         permanent: true,
       },
       // Branching page redirects — old slugs deleted in PR #4374 (Jan 2026)
@@ -2161,6 +2291,11 @@ const defaultConfig = {
         permanent: true,
       },
       {
+        source: '/blog/build-a-software-factory-for-your-growth-experiments',
+        destination: '/blog/build-a-software-factory-for-your-product-experiments',
+        permanent: true,
+      },
+      {
         source: '/blog/the-non-obviousness-of-postgres-roles',
         destination: '/blog/postgres-roles',
         permanent: true,
@@ -2223,16 +2358,167 @@ const defaultConfig = {
       // Proxy has an error message, that suggests to read `https://neon.com/sni` for more details.
       {
         source: '/sni',
-        destination: '/docs/connect/connection-errors',
+        destination: '/docs/connect/connection-errors#the-endpoint-id-is-not-specified',
         permanent: true,
       },
-      // NOTE: bare `/docs` is intentionally NOT redirected here. The middleware
-      // (src/proxy.js) owns it: agents / Accept: markdown get /docs/llms.txt, and
-      // browsers are redirected to /docs/introduction. A next.config redirect would
-      // run before middleware and intercept the markdown case.
+      // NOTE: bare `/docs` is the docs front page (src/app/(docs)/docs/page.jsx) and
+      // is intentionally NOT redirected here. The middleware (src/proxy.js) answers
+      // agents / Accept: markdown with /docs/llms.txt; browsers get the page.
+      // The former docs home moved to `/docs`. Only the exact path redirects:
+      // `/docs/introduction/*` subpages are real pages and keep their URLs.
+      {
+        source: '/docs/introduction',
+        destination: '/docs',
+        permanent: true,
+      },
+      // Its markdown copy goes to the markdown form of the front page (/docs.md,
+      // rewritten to the curated /docs/llms.txt index below). The proxy's
+      // resolveMarkdownRedirect would infer this too, but an explicit rule is
+      // deterministic, unit-tested, and skips its probe fetches.
+      {
+        source: '/docs/introduction.md',
+        destination: '/docs.md',
+        permanent: true,
+      },
+      // The former Get started section landing was folded into the `/docs` home
+      // (the home IS the Get started overview now). Only the exact path
+      // redirects: `/docs/get-started/*` subpages are real pages and keep their
+      // URLs.
+      {
+        source: '/docs/get-started',
+        destination: '/docs',
+        permanent: true,
+      },
+      // Former redirectFrom entries of content/docs/introduction.md, pointed
+      // straight at the new front page so they don't double-hop.
+      {
+        source: '/guides/neon-azure-integration',
+        destination: '/docs',
+        permanent: true,
+      },
+      {
+        source: '/guides/azure-service-connector',
+        destination: '/docs',
+        permanent: true,
+      },
+      {
+        source: '/guides/azure-todo-static-web-app',
+        destination: '/docs',
+        permanent: true,
+      },
+      {
+        source: '/guides/azure-functions-referral-system',
+        destination: '/docs',
+        permanent: true,
+      },
       {
         source: '/docs/postgres',
         destination: '/docs/postgres/index',
+        permanent: true,
+      },
+      {
+        source: '/docs/realtime',
+        destination: '/docs/realtime/overview',
+        permanent: true,
+      },
+      // Section roots. Each `/docs/<section>` path prefix is a directory under
+      // `content/docs/`, not a page, so it 404s unless it is redirected here.
+      // Destinations are taken from `content/docs/navigation.yaml`: the section's
+      // own landing slug where the nav declares one, otherwise its first child.
+      // `/docs/guides` and `/docs/workflows` are deliberately absent: neither has a
+      // single landing page in the nav. `/docs/cli` and `/docs/changelog` are
+      // absent because they have real root pages; `/docs/get-started` and
+      // `/docs/introduction` are absent because they redirect to `/docs` (above).
+      {
+        source: '/docs/ai',
+        destination: '/docs/ai/agent-setup',
+        permanent: true,
+      },
+      {
+        source: '/docs/ai-gateway',
+        destination: '/docs/ai-gateway/overview',
+        permanent: true,
+      },
+      // Retired AI Gateway models: send their detail pages (and .md copies) to the successor.
+      ...[
+        ['gpt-5', 'gpt-5-5'],
+        ['gpt-5-mini', 'gpt-5-4-mini'],
+        ['gpt-5-nano', 'gpt-5-4-nano'],
+      ].flatMap(([from, to]) => [
+        {
+          source: `/docs/ai-gateway/models/${from}`,
+          destination: `/docs/ai-gateway/models/${to}`,
+          permanent: true,
+        },
+        {
+          source: `/docs/ai-gateway/models/${from}.md`,
+          destination: `/docs/ai-gateway/models/${to}.md`,
+          permanent: true,
+        },
+      ]),
+      {
+        source: '/docs/auth',
+        destination: '/docs/auth/overview',
+        permanent: true,
+      },
+      {
+        source: '/docs/community',
+        destination: '/docs/community/community-intro',
+        permanent: true,
+      },
+      {
+        source: '/docs/compute',
+        destination: '/docs/compute/functions/overview',
+        permanent: true,
+      },
+      {
+        source: '/docs/connect',
+        destination: '/docs/connect/connect-intro',
+        permanent: true,
+      },
+      {
+        source: '/docs/data-api',
+        destination: '/docs/data-api/overview',
+        permanent: true,
+      },
+      {
+        source: '/docs/data-types',
+        destination: '/docs/data-types/introduction',
+        permanent: true,
+      },
+      {
+        source: '/docs/extensions',
+        destination: '/docs/extensions/pg-extensions',
+        permanent: true,
+      },
+      {
+        source: '/docs/import',
+        destination: '/docs/import/migrate-intro',
+        permanent: true,
+      },
+      {
+        source: '/docs/local',
+        destination: '/docs/local/neon-local',
+        permanent: true,
+      },
+      {
+        source: '/docs/manage',
+        destination: '/docs/manage/platform',
+        permanent: true,
+      },
+      {
+        source: '/docs/postgresql',
+        destination: '/docs/postgresql/introduction',
+        permanent: true,
+      },
+      {
+        source: '/docs/serverless',
+        destination: '/docs/serverless/serverless-driver',
+        permanent: true,
+      },
+      {
+        source: '/docs/storage',
+        destination: '/docs/storage/overview',
         permanent: true,
       },
       {
@@ -2259,6 +2545,11 @@ const defaultConfig = {
         source: '/driver',
         destination: '/docs/serverless/serverless-driver',
         permanent: false,
+      },
+      {
+        source: '/blog/databutton-neon-integration',
+        destination: '/blog/riff-neon-integration',
+        permanent: true,
       },
       {
         source: '/blog/postgres-autoscaling',
@@ -2456,6 +2747,57 @@ const defaultConfig = {
         destination: '/auth.md',
         permanent: true,
       },
+      // Retired skills folded into neon-postgres (branching and egress references).
+      {
+        source: '/docs/ai/skills/neon-postgres-branches/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/.well-known/agent-skills/neon-postgres-branches/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/.well-known/skills/neon-postgres-branches/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/docs/.well-known/agent-skills/neon-postgres-branches/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/docs/.well-known/skills/neon-postgres-branches/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/docs/ai/skills/neon-postgres-egress-optimizer/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/.well-known/agent-skills/neon-postgres-egress-optimizer/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/.well-known/skills/neon-postgres-egress-optimizer/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/docs/.well-known/agent-skills/neon-postgres-egress-optimizer/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/docs/.well-known/skills/neon-postgres-egress-optimizer/:path*',
+        destination: '/docs/ai/skills/neon-postgres/SKILL.md',
+        permanent: true,
+      },
       {
         source: '/docs/local/neon-local-vscode',
         destination: '/docs/local/neon-local-connect',
@@ -2553,6 +2895,31 @@ const defaultConfig = {
         permanent: true,
       },
       {
+        source: '/enterprise',
+        destination: 'https://www.databricks.com/product/lakebase',
+        permanent: true,
+      },
+      {
+        source: '/ai',
+        destination: '/docs/ai/agent-setup',
+        permanent: true,
+      },
+      {
+        source: '/migration',
+        destination: '/docs/import/migrate-intro',
+        permanent: true,
+      },
+      {
+        source: '/cli',
+        destination: '/docs/cli',
+        permanent: true,
+      },
+      {
+        source: '/variable-load',
+        destination: '/use-cases/bursty-workloads',
+        permanent: true,
+      },
+      {
         source: '/partners',
         destination: 'https://neon.com/docs/guides/platform-integration-overview',
         permanent: true,
@@ -2621,73 +2988,73 @@ const defaultConfig = {
       // Deprecated Neon Azure Native ISV docs (EOL); redirect to docs home
       {
         source: '/docs/manage/azure',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/import/migrate-from-azure-native',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/azure/azure-deploy',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/azure/azure-manage',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/azure/azure-develop',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/introduction/billing-azure-marketplace',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/get-started/azure-get-started',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       // Same deprecated Azure Native ISV slugs as raw `.md` URLs (rewrites otherwise miss file)
       {
         source: '/docs/manage/azure.md',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/import/migrate-from-azure-native.md',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/azure/azure-deploy.md',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/azure/azure-manage.md',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/azure/azure-develop.md',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/introduction/billing-azure-marketplace.md',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
         source: '/docs/get-started/azure-get-started.md',
-        destination: '/docs/introduction',
+        destination: '/docs',
         permanent: true,
       },
       {
@@ -2696,25 +3063,19 @@ const defaultConfig = {
         permanent: true,
       },
       {
-        source: '/neon-business-sla',
-        destination: '/sla',
-        permanent: true,
-      },
-      {
         source: '/msa',
         destination: '/platform-terms',
         permanent: true,
       },
-      // /demos index and /templates gallery removed (outdated marketing pages).
       // /demos/* sub-routes (regional-latency, ping-thing) remain as external rewrites below.
       {
         source: '/demos',
-        destination: '/use-cases',
+        destination: '/examples',
         permanent: true,
       },
       {
         source: '/templates',
-        destination: 'https://github.com/neondatabase/examples',
+        destination: '/functions/templates',
         permanent: true,
       },
       {
@@ -2740,6 +3101,26 @@ const defaultConfig = {
       {
         source: '/use-cases/fast-dev-workflows',
         destination: '/use-cases/branching-workflows',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/dev-test',
+        destination: '/use-cases/branching-workflows',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-tenant',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/database-per-user',
+        destination: '/platforms',
+        permanent: true,
+      },
+      {
+        source: '/use-cases/postgres-for-saas',
+        destination: '/platforms',
         permanent: true,
       },
       ...docsRedirects,
@@ -2781,18 +3162,29 @@ const defaultConfig = {
         // /docs/skill.md is a single-entrypoint alias for the primary skill (see config/skills.json).
         // Update the destination here if the primary skill changes.
         { source: '/docs/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
+        // Every file in the skill, not just SKILL.md: SKILL.md links references/ and
+        // scripts/ relatively, so an agent that loaded it from a .well-known URL
+        // requests them there too.
         {
-          source: '/docs/.well-known/agent-skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/docs/.well-known/agent-skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         {
-          source: '/docs/.well-known/skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/docs/.well-known/skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         // /docs.md serves the canonical, curated docs index (llms.txt) instead of a
         // generated page-listing. beforeFiles so the [slug] catch-all doesn't intercept it.
         { source: '/docs.md', destination: '/docs/llms.txt' },
         { source: '/blog.md', destination: '/blog/llms.txt' },
+        // /feedback.md is the agent feedback discovery URL; it serves the Send feedback
+        // docs page mirror. Keep in sync with CUSTOM_MARKDOWN_PATHS in ai-agent-detection.js.
+        { source: '/feedback.md', destination: '/md/docs/introduction/feedback.md' },
+        // Design system aliases for public/design.md (the DESIGN.md convention and the
+        // brand page's .md). Keep in sync with CUSTOM_MARKDOWN_PATHS in ai-agent-detection.js.
+        { source: '/DESIGN.md', destination: '/design.md' },
+        { source: '/brand.md', destination: '/design.md' },
+        { source: '/.well-known/design.md', destination: '/design.md' },
         ...Object.entries(GENERATED_PAGE_MARKDOWN_PATHS)
           // /auth.md is the existing Claimable Neon protocol. The Auth product
           // page exposes its separate Markdown mirror at /md/auth-page.md.
@@ -2823,16 +3215,18 @@ const defaultConfig = {
         // Serve /llms.txt and /llms-full.txt from /docs/ (canonical location is public/docs/)
         { source: '/llms.txt', destination: '/docs/llms.txt' },
         { source: '/llms-full.txt', destination: '/docs/llms-full.txt' },
+        // Serve /sitemap.md and /.well-known/sitemap.md from /docs/sitemap.md (same pattern)
+        ...SITEMAP_MD.aliases.map((source) => ({ source, destination: SITEMAP_MD.path })),
         // Agent skill discovery — wildcard :name handles all skills (agentskills.io 0.2.0 and v0.1.0).
         // /skill.md is a single-entrypoint alias for the primary skill (see config/skills.json).
         // Update the destination here if the primary skill changes.
         {
-          source: '/.well-known/agent-skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/.well-known/agent-skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         {
-          source: '/.well-known/skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/.well-known/skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         { source: '/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
         { source: '/docs/changelog/:path*.md', destination: '/md/changelog/:path*.md' },
@@ -2884,7 +3278,7 @@ const defaultConfig = {
         },
         {
           source: '/ai-chat',
-          destination: '/docs/introduction#ai-chat',
+          destination: '/docs',
         },
       ],
     };

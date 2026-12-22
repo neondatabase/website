@@ -1,20 +1,20 @@
 ---
 title: Tour the Neon Console
-subtitle: 'Explore Neon''s core Postgres database features: the SQL Editor, branching, the Tables view, and Managed Better Auth'
+subtitle: 'Explore Neon''s core Postgres database features: the SQL Editor, branching, the Tables page, and Managed Better Auth'
 summary: >-
   The Neon Console tour walks you through querying with
-  the SQL Editor and AI assistant, editing rows in the Tables view, enabling
+  the SQL Editor and AI assistant, editing rows on the Tables page, enabling
   Managed Better Auth, and creating an isolated development branch with the Neon CLI.
   Choose this page to understand the object hierarchy (project, branch,
   database, compute) and how branching isolates schema and data from production
   before you connect an application stack.
 enableTableOfContents: true
 redirectFrom:
-  - /docs/quickstart/console/
-  - /docs/cloud/getting-started/
-  - /docs/cloud/getting_started/
+  - /docs/quickstart/console
+  - /docs/cloud/getting-started
+  - /docs/cloud/getting_started
   - /docs/get-started-with-neon/signing-up
-updatedOn: '2026-09-25T10:52:19.537Z'
+updatedOn: '2026-12-04T17:32:02.335Z'
 ---
 
 <InfoBlock>
@@ -58,7 +58,7 @@ You can create additional branches for development, staging, and other environme
 
 ## Add sample data
 
-Let's get familiar with the **SQL Editor**, where you can run queries against your databases directly from the Neon Console, as well as access more advanced features like [Time Travel](/docs/guides/time-travel-assist) and [Explain and Analyze](/docs/get-started/query-with-neon-sql-editor#explain-and-analyze).
+Let's get familiar with the **SQL Editor**, where you can run queries against your databases directly from the Neon Console, as well as access more advanced features like [Time Travel](/docs/postgres/backup-restore/time-travel-assist) and [Explain and Analyze](/docs/get-started/query-with-neon-sql-editor#explain-and-analyze).
 
 From the Neon Console, use the sidebar navigation to open **Postgres database** > **SQL Editor**. Notice that your default branch `production` is already selected, along with your project's default database, `neondb`.
 
@@ -109,24 +109,24 @@ Learn more about AI features in the [SQL Editor documentation](/docs/get-started
 
 ## View and modify data in the console
 
-Now that you have some data to play with, let's take a look at it on the **Tables** page in the Neon Console. The **Tables** page, powered by [Drizzle Studio](https://orm.drizzle.team/drizzle-studio/overview), provides a visual interface for exploring and modifying data and schemas directly from the console. The integration with Drizzle Studio provides the ability to add, update, and delete records, filter data, export data in `.json` and `.csv` formats, manage schemas (including creating and altering tables, views, and enums), create Postgres roles, and define RLS policies.
+Now that you have some data to play with, let's take a look at it on the **Tables** page in the Neon Console. Select **Postgres database** > **Tables** in the sidebar, then select the `playing_with_neon` table. The **Tables** page lets you browse, filter, sort, and edit rows, export them as JSON, CSV, or SQL, and manage your schema, including tables, columns, constraints, indexes, views, enums, and RLS policies.
 
-![Tables page Drizzle integration](/docs/get-started/tables_drizzle.png)
+![Tables page in the Neon Console](/docs/get-started/tables-page.png)
 
-For a detailed guide on how to interact with your data using the **Tables** page, visit [Managing your data with interactive tables](/docs/guides/tables).
+For a detailed guide on how to interact with your data using the **Tables** page, visit [Managing your data and schemas in the Neon Console](/docs/guides/tables).
 
 ## Set up Managed Better Auth
 
 Neon includes **managed authentication**, so your app's users live in your Postgres database and branch with the rest of your data.
 
-From the Neon Console sidebar, open the **Auth** page and toggle Managed Better Auth on for your project. You'll get:
+From the Neon Console sidebar, open the **Better Auth** page and toggle Managed Better Auth on for your project. You'll get:
 
 - A sign-up / sign-in flow ready to wire up to any framework
 - Users and sessions stored in your own Postgres database — query the `neon_auth.user` table directly alongside your application data
 - Branch-aware auth: every preview or development branch you create gets its own isolated copy of users and sessions
 - OAuth providers, email and password, magic links, and more, all configurable from the console
 
-For framework-specific setup, see the [Managed Better Auth quickstarts](/docs/auth/overview) (Next.js, React, TanStack Router) or open the **Auth** tab in the console and follow the prompts.
+For framework-specific setup, see the [Managed Better Auth quickstarts](/docs/auth/overview) (Next.js, React, TanStack Router) or open the **Better Auth** page in the console and follow the prompts.
 
 ## Working with your development branch
 
@@ -171,24 +171,17 @@ Let's create a `development` branch and learn how to use the Neon CLI to manage 
 
    ```bash
    Projects
-   ┌─────────────────────┬────────────┬───────────────┬──────────────────────┐
-   │ Id                  │ Name       │ Region Id     │ Created At           │
-   ├─────────────────────┼────────────┼───────────────┼──────────────────────┤
-   │ cool-forest-12345678│ myproject  │ aws-us-east-2 │ 2025-10-14T14:33:43Z │
-   └─────────────────────┴────────────┴───────────────┴──────────────────────┘
+   ID                    Name       Region ID      Created At
+   cool-forest-12345678  myproject  aws-us-east-2  2026-10-14T14:33:43Z
    ```
 
    Now list your branches using your project ID:
 
    ```bash
    neon branches list --project-id cool-forest-12345678
-   ┌──────────────┬────────────────────────────┬───────────────┬──────────────────────┐
-   │ Name         │ Id                         │ Current State │ Created At           │
-   ├──────────────┼────────────────────────────┼───────────────┼──────────────────────┤
-   │ development  │ br-calm-sky-a5xd78mn       │ ready         │ 2025-12-23T21:05:05Z │
-   ├──────────────┼────────────────────────────┼───────────────┼──────────────────────┤
-   │ ✱ production │ br-bold-wind-a4p92kpx      │ ready         │ 2025-12-23T21:04:57Z │
-   └──────────────┴────────────────────────────┴───────────────┴──────────────────────┘
+   Name                            ID                   Current State  Expires At  Created At
+   development                     br-calm-sky-123456   ready          never       2026-12-23T21:05:05Z
+   [default] [current] production  br-bold-wind-123456  ready          never       2026-12-23T21:04:57Z
    ```
 
    This command shows your existing branches, including the `production` branch and the `development` branch you just created.

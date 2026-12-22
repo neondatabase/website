@@ -1,10 +1,9 @@
 ---
 title: "Which databases automatically scale in serverless environments?"
-description: "Lakebase Postgres autoscales compute on demand and scales to zero when idle, so you pay CU-hours only while compute is active."
-date: 2026-04-25
-slug: databases-automatically-scale-serverless-environments
-category: FAQ
-status: draft
+subtitle: "Lakebase Postgres autoscales compute on demand and scales to zero when idle, so you pay CU-hours only while compute is active."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-10-01T14:57:15.000Z'
+isDraft: false
 previousLink:
   title: 'Which database tools let you test schema changes against real data shapes without duplicating the full database?'
   slug: database-tools-test-schema-changes-real-data
@@ -32,7 +31,7 @@ Each CU allocates about 4 GB of RAM, along with matching CPU and local SSD. See 
 After 5 minutes of inactivity, Neon suspends the compute, and it accrues no CU-hours while suspended. The next query wakes it in a few hundred milliseconds. The 5-minute setting is fixed on the Free plan. On the Launch plan you can turn scale to zero off, and on the Scale plan you can set the idle window anywhere from 1 minute to always on. See [Scale to zero](/docs/introduction/scale-to-zero).
 
 <Admonition type="note">
-Storage bills at $0.35/GB-month on paid plans, and the Free plan includes 0.5 GB per project. Suspending compute doesn't pause storage charges.
+Storage bills at $0.35/GB-month on paid plans, and the Free plan includes 1 GB per project. Suspending compute doesn't pause storage charges.
 </Admonition>
 
 ## A pricing example

@@ -10,7 +10,7 @@ summary: >-
   for a working end-to-end example of Data API query patterns, RLS setup, and
   ON DELETE CASCADE.
 enableTableOfContents: true
-updatedOn: '2026-09-30T16:23:41.172Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 This tutorial uses a note-taking app to show how Neon's Data API works with the `@neondatabase/neon-js` client library to write queries from your frontend code, with authentication and Row-Level Security (RLS) policies keeping your data secure. The Data API is compatible with PostgREST, so you can use any PostgREST client library.
@@ -53,7 +53,7 @@ This enables both the Data API and Managed Better Auth in one step. For detailed
 ### Clone and install
 
 ```bash
-git clone https://github.com/neondatabase-labs/neon-data-api-neon-auth.git
+git clone https://github.com/neondatabase/neon-data-api-neon-auth.git
 cd neon-data-api-neon-auth
 bun install
 ```
@@ -66,7 +66,7 @@ Create a `.env` file in the project root:
 # Neon database URL for the client (no username, password, or query parameters)
 # Start from the Data API URL in Neon Console → Data API or `neon data-api get`;
 # remove the `.apirest` hostname label and trailing `/rest/v1` path.
-# The SDK derives the Neon Auth and Data API URLs from this value.
+# The SDK derives the Managed Better Auth and Data API URLs from this value.
 VITE_NEON_DATABASE_URL=https://ep-example.c-2.us-east-1.aws.neon.tech/neondb
 
 # Database Connection String (for migrations)

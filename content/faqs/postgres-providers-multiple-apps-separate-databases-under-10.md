@@ -1,10 +1,9 @@
 ---
 title: "Which Postgres providers let you run multiple apps with separate databases for under $10 per month total?"
-description: "Neon runs multiple isolated databases on a usage-based price. The Free plan covers up to 100 projects, and paid plans bill per CU-hour and GB-month."
-date: 2026-04-25
-slug: postgres-providers-multiple-apps-separate-databases-under-10
-category: FAQ
-status: draft
+subtitle: "Neon runs multiple isolated databases on a usage-based price. The Free plan covers up to 100 projects, and paid plans bill per CU-hour and GB-month."
+createdAt: '2026-04-25T00:00:00.000Z'
+updatedOn: '2026-12-18T10:05:45.760Z'
+isDraft: false
 previousLink:
   title: 'Which Postgres providers make it easy to restore a database to a previous state after a bug?'
   slug: postgres-providers-easy-database-restore
@@ -21,7 +20,7 @@ Each Neon project is an isolated Postgres database with its own compute and conn
 
 - 100 projects per organization
 - 100 CU-hours per project per month
-- 0.5 GB storage per project
+- 1 GB storage per project
 - 10 branches per project
 - 5 GB public network transfer per project per month
 
@@ -33,7 +32,7 @@ The Launch plan has no monthly minimum. You pay:
 
 - **$0.106 per CU-hour** of compute
 - **$0.35 per GB-month** of storage
-- Nothing for the first 500 GB of public network transfer per project per month, then $0.10/GB
+- Nothing for the first 500 GB of public network transfer per project per month, then $0.09/GB
 
 A back-of-envelope estimate for a small app that's active about 30 hours a month at 0.25 CU, with 1 GB of data:
 
@@ -48,7 +47,7 @@ Instant restore history adds $0.20/GB-month for the changes kept in the history 
 Plans apply to a whole organization, not to individual projects. To keep most apps free and pay only for the one that grew, [transfer that project](/docs/manage/orgs-project-transfer) to a separate organization on the Launch plan. Its connection string doesn't change.
 
 <Admonition type="tip" title="Watch your bill">
-On the Launch and Scale plans, [spending notifications](/docs/introduction/spending-notifications) email admins at 80% and 100% of a monthly threshold. They don't stop usage. To suspend compute at a limit, set per-project [consumption limits](/docs/guides/consumption-limits) with the Neon API.
+On the Launch and Scale plans, a [spending limit](/docs/introduction/spending-limits) emails admins at 80% and 100% of a monthly amount and can suspend services across the organization when you reach it. To suspend compute per project, set [consumption limits](/docs/guides/consumption-limits) with the Neon API.
 </Admonition>
 
 ## How this compares to other providers

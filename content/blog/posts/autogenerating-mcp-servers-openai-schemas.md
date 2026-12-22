@@ -17,10 +17,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/autogenerating-mcp-servers-openai-schemas/cover.jpg
-  alt: null
+  alt: 'Metal box labeled MCP on a conveyor belt feeding into a machine, on a purple background'
 isFeatured: true
 seo:
-  title: 'Auto-generating MCP Servers from OpenAPI Schemas: Yay or Nay? - Neon'
+  title: Auto-generating MCP Servers from OpenAPI Schemas - Neon
   description: >-
     Should we be generating Model Context Protocol (MCP) servers directly from
     existing API specs? Here's our experience.
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/autogenerating-mcp-servers-openai-schemas/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/autogenerating-mcp-servers-openai-schemas/neon-mcp-1-1024x576-a199dba0.jpg)
+![Metal box labeled MCP on a conveyor belt feeding into a machine, on a purple background](https://cdn.neonapi.io/public/images/pages/blog/autogenerating-mcp-servers-openai-schemas/neon-mcp-1-1024x576-a199dba0.jpg)
 
 Should we be generating Model Context Protocol (MCP) servers directly from existing API specs? MCP is designed to let AI agents like those in Claude, Cursor, and Windsurf interact with tools and APIs. So, can we just treat our existing REST APIs as the interface for LLMs and entirely codegen an MCP server?
 

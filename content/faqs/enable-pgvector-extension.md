@@ -3,15 +3,15 @@ title: 'How do I enable the pgvector extension in my Neon database?'
 subtitle: 'Run CREATE EXTENSION vector once and start storing embeddings.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-09-23T21:00:25.204Z'
+updatedOn: '2026-11-20T14:29:56.440Z'
 isDraft: false
 redirectFrom: []
 previousLink:
   title: 'How do I enable or disable connection pooling for my Neon database?'
   slug: enable-disable-connection-pooling-neon
 nextLink:
-  title: 'How do I export or download my Neon database as a SQL file?'
-  slug: export-database-sql-file
+  title: 'What happens when I go over my egress quota on Supabase, and how does Neon handle it?'
+  slug: exceed-egress-quota-supabase-vs-neon
 ---
 
 Connect to your database and run `CREATE EXTENSION IF NOT EXISTS vector;`. There's nothing else to install, and `pgvector` is available on every Neon plan with no add-on required. Run the statement from the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor), psql, or any Postgres client. See [The pgvector extension](/docs/extensions/pgvector) for distance operators, index types, and supported vector types.
@@ -69,5 +69,7 @@ The operator class has to match the distance operator you query with: `vector_l2
 <Admonition type="tip" title="Sizing index builds">
 HNSW indexes build much faster when the graph fits in `maintenance_work_mem`. You can raise it for the session, for example `SET maintenance_work_mem = '4 GB';` on a 4 CU (≈16 GB RAM) compute. Keep it under 50 to 60 percent of your compute's RAM. See [HNSW index build time](/docs/extensions/pgvector#hnsw-index-build-time).
 </Admonition>
+
+If your vectors outgrow an in-memory HNSW index, or you also want BM25 keyword ranking, look at [Lakebase Search](/docs/ai/lakebase-search), a set of Postgres extensions for vector, BM25, and hybrid search in Lakebase Postgres. Its `lakebase_vector` extension adds a `lakebase_ann` index that works on the same `vector` columns and operators you set up here, so `CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;` is the only extra step ([lakebase_vector](/docs/extensions/lakebase-vector)). It requires Postgres 16 or later.
 
 <CTA title="Tune pgvector for production" description="Walk through HNSW vs IVFFlat, vector types (halfvec, bit, sparsevec), and query tuning for similarity search." buttonText="Read the pgvector docs" buttonUrl="/docs/extensions/pgvector" />
