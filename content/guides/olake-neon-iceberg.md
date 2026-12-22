@@ -4,7 +4,7 @@ subtitle: Use OLake Go and logical replication to copy a Lakebase Postgres table
 author: gauri
 enableTableOfContents: true
 createdAt: '2026-12-22T00:00:00.000Z'
-updatedOn: '2026-12-22T10:38:48.719Z'
+updatedOn: '2026-12-22T14:51:07.718Z'
 ---
 
 [OLake Go](https://olake.io/docs/) is an open-source EL (Extract-Load) platform that writes Apache Iceberg tables or Parquet files to object storage. It supports Incremental Sync, Change Data Capture (CDC), and stateful, resumable syncs.
@@ -33,7 +33,7 @@ Enabling logical replication restarts all computes in the project and can't be r
 Run these statements in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) as your project's default role, for example `neondb_owner`:
 
 ```sql
-CREATE ROLE olake_role WITH LOGIN PASSWORD 'AbC123dEf';
+CREATE ROLE olake_role WITH LOGIN PASSWORD 'Example-Replication-Pass#2026';
 ALTER ROLE olake_role REPLICATION;
 ALTER ROLE olake_role SET wal_sender_timeout = 0;
 
@@ -92,12 +92,11 @@ In the `olake-neon` folder, create `source.json`. The `options` parameter passes
   "port": 5432,
   "database": "neondb",
   "username": "olake_role",
-  "password": "AbC123dEf",
+  "password": "Example-Replication-Pass#2026",
   "jdbc_url_params": { "options": "endpoint=ep-cool-darkness-123456" },
   "schemas": ["public"],
   "ssl": { "mode": "require" },
   "update_method": {
-    "type": "CDC",
     "replication_slot": "olake_slot",
     "publication": "olake_publication",
     "initial_wait_time": 120
