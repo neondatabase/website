@@ -10,7 +10,7 @@ summary: >-
   rate-limited and does not support verification links. A custom SMTP provider
   is required for both.
 enableTableOfContents: true
-updatedOn: '2026-12-04T09:46:54.558Z'
+updatedOn: '2026-12-22T18:58:28.807Z'
 ---
 
 Complete these steps before taking your application to production with Managed Better Auth.
@@ -122,6 +122,14 @@ neon neon-auth config email-provider test --recipient-email you@example.com
 <Admonition type="note">
 The shared email provider (`auth@mail.myneon.app`) is suitable for development and testing. For production applications, use a custom email provider for better deliverability and to avoid rate limits.
 </Admonition>
+
+### Test without sending email
+
+There's no setting that turns off email delivery. The email provider is always either the shared provider or your own SMTP server. Once Managed Better Auth is on, verification emails, password resets, and sign-in codes go out as real messages through that provider. The only exception is an event you've subscribed a delivery webhook to (`send.otp` or `send.magic_link`), which your webhook handles instead.
+
+To keep test messages out of real inboxes, point custom SMTP at an email testing service that captures messages. Managed Better Auth still sends each message, and the testing service keeps it in a test inbox.
+
+Webhooks and SMS send nothing unless you set them up. Managed Better Auth calls your webhook only after you enable it and subscribe to events, and it doesn't deliver SMS itself. See [Webhooks](/docs/auth/guides/webhooks).
 
 ## Application name (#application-name)
 
