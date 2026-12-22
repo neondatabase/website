@@ -11,7 +11,7 @@ summary: >-
   computes with scale-to-zero disabled. `cron.schedule_in_database()` is not
   supported in Neon.
 enableTableOfContents: true
-updatedOn: '2026-11-29T10:17:56.925Z'
+updatedOn: '2026-12-15T15:18:57.473Z'
 ---
 
 The `pg_cron` extension provides a simple, cron-based job scheduler for Postgres. It operates directly within your database, allowing you to schedule standard SQL commands or calls to stored procedures using familiar cron syntax. This eliminates the need for external cron utilities for many database maintenance and automation tasks.
@@ -29,6 +29,8 @@ This guide provides an introduction to the `pg_cron` extension. You'll learn how
 ## Enable the `pg_cron` extension
 
 To install `pg_cron` on Neon, you must first enable it by setting the `cron.database_name` parameter to the name of the database where you want to install `pg_cron`. This requires making an [Update compute endpoint](/docs/reference/api/endpoints/update-project-endpoint) API call.
+
+Until you change it, `cron.database_name` is `postgres`. The Neon SQL Editor doesn't list the `postgres` database, so to query `cron.job` there, connect with [psql](/docs/connect/query-with-psql-editor) or another SQL client and use `postgres` as the database name.
 
 The `cron.database_name` parameter is passed to your Postgres instance through the `pg_settings` option in the endpoint settings object. The following `Update endpoint` API example shows where to specify your Neon `project_id`, `endpoint_id`, [Neon API key](/docs/manage/api-keys), and database name.
 

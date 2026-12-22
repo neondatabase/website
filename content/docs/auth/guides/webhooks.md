@@ -13,7 +13,7 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-11-27T14:40:00.210Z'
+updatedOn: '2026-12-14T12:18:14.460Z'
 ---
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
@@ -26,15 +26,15 @@ For a step-by-step Next.js walkthrough that implements signature verification, c
 
 ## Supported events
 
-| Event                              | Type         | Trigger                                                        | Use case                                                                  |
-| ---------------------------------- | ------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `send.otp`                         | Blocking     | OTP code needs delivery                                        | Custom OTP delivery via SMS or email service                              |
-| `send.magic_link`                  | Blocking     | Magic link needs delivery                                      | Custom link delivery via any channel                                      |
-| `user.before_create`               | Blocking     | User attempts to sign up (before database write)               | Signup validation, allowlists, user data enrichment                       |
-| `user.created`                     | Non-blocking | User created in the database                                   | Sync to CRM, analytics, post-signup workflows                             |
-| `phone_number.verified`            | Non-blocking | User successfully verified a phone number                      | Post-verification workflows for phone OTP sign-in or phone number linking |
-| `organization.invitation.created`  | Non-blocking | An organization invitation is created                          | Custom invitation emails, audit logging, sync with external systems       |
-| `organization.invitation.accepted` | Non-blocking | A user accepts an organization invitation and becomes a member | Provision resources, update permissions, post-acceptance workflows        |
+| Event                              | Type         | Trigger                                                                    | Use case                                                                  |
+| ---------------------------------- | ------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `send.otp`                         | Blocking     | OTP code needs delivery                                                    | Custom OTP delivery via SMS or email service                              |
+| `send.magic_link`                  | Blocking     | Magic link, email verification link, or password reset link needs delivery | Custom link delivery via any channel                                      |
+| `user.before_create`               | Blocking     | User attempts to sign up (before database write)                           | Signup validation, allowlists, user data enrichment                       |
+| `user.created`                     | Non-blocking | User created in the database                                               | Sync to CRM, analytics, post-signup workflows                             |
+| `phone_number.verified`            | Non-blocking | User successfully verified a phone number                                  | Post-verification workflows for phone OTP sign-in or phone number linking |
+| `organization.invitation.created`  | Non-blocking | An organization invitation is created                                      | Custom invitation emails, audit logging, sync with external systems       |
+| `organization.invitation.accepted` | Non-blocking | A user accepts an organization invitation and becomes a member             | Provision resources, update permissions, post-acceptance workflows        |
 
 **Blocking** events pause the auth flow until your server responds (or the timeout expires). **Non-blocking** events are fire-and-forget; failures do not affect the user.
 
@@ -195,7 +195,7 @@ All events share a common JSON envelope:
   "event_data": {
     "otp_code": "123456",
     "otp_type": "sign-in",
-    "expires_at": "2026-02-23T12:10:00.000Z",
+    "expires_at": "2026-02-23T12:05:00.000Z",
     "ip_address": "192.0.2.1",
     "user_agent": "Mozilla/5.0"
   }
@@ -206,15 +206,15 @@ The `user` object uses a fixed allowlist. Fields are optional and vary by event;
 
 ### `send.otp` event data
 
-| Field                 | Type               | Description                                                                                                                 |
-| --------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `otp_code`            | string             | 6-digit OTP code                                                                                                            |
-| `otp_type`            | string             | `"sign-in"`, `"email-verification"`, or `"forget-password"`                                                                 |
-| `delivery_preference` | string (optional)  | `"email"` or `"sms"`                                                                                                        |
-| `user_exists`         | boolean (optional) | Whether an account exists for the recipient. Omitted for SMS OTPs (`delivery_preference: "sms"`) and when the lookup fails. |
-| `expires_at`          | ISO datetime       | Expiry time                                                                                                                 |
-| `ip_address`          | string             | Requester's IP address                                                                                                      |
-| `user_agent`          | string             | Requester's user agent                                                                                                      |
+| Field                 | Type               | Description                                                                                                                                                      |
+| --------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `otp_code`            | string             | 6-digit OTP code                                                                                                                                                 |
+| `otp_type`            | string             | `"sign-in"`, `"email-verification"`, `"forget-password"`, or `"phone-number"` (SMS codes from the [Phone Number plugin](/docs/auth/guides/plugins/phone-number)) |
+| `delivery_preference` | string (optional)  | `"email"` or `"sms"`                                                                                                                                             |
+| `user_exists`         | boolean (optional) | Whether an account exists for the recipient. Omitted for SMS OTPs (`delivery_preference: "sms"`) and when the lookup fails.                                      |
+| `expires_at`          | ISO datetime       | Expiry time                                                                                                                                                      |
+| `ip_address`          | string             | Requester's IP address                                                                                                                                           |
+| `user_agent`          | string             | Requester's user agent                                                                                                                                           |
 
 `send.otp` fires for first-time sign-ins too. Email OTP sign-in creates the account when the code is verified, so when a new user requests a code there is no account yet: `user` contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing account, `user` carries the full allowlisted user and `user_exists` is `true`. Don't rely on `user.id` or `user.name` for `sign-in` codes.
 
@@ -226,7 +226,7 @@ The `user` object uses a fixed allowlist. Fields are optional and vary by event;
     "otp_code": "123456",
     "otp_type": "sign-in",
     "user_exists": false,
-    "expires_at": "2026-02-23T12:10:00.000Z",
+    "expires_at": "2026-02-23T12:05:00.000Z",
     "ip_address": "192.0.2.1",
     "user_agent": "Mozilla/5.0"
   }
@@ -517,6 +517,13 @@ Return a 2xx status code with a JSON body.
 | `error_code`    | string (optional)  | Machine-readable code for client-side handling     |
 
 If the webhook fails or returns an invalid response, signup is rejected. This fail-closed behavior prevents bypassing your validation logic.
+
+The status code and `code` of a rejected email and password sign-up (`POST /sign-up/email`) tell you where it stopped:
+
+| Cause                                                                                                                                                                                                                                                                                          | Response                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Email and password authentication is off (`enabled: false`) or sign-up is disabled (`disable_sign_up: true`) in the [email and password configuration](/docs/reference/api/auth/update-neon-auth-email-and-password-config). Email sign-up needs `enabled: true` and `disable_sign_up: false`. | `400` with code `EMAIL_PASSWORD_SIGN_UP_DISABLED`; the webhook isn't called |
+| The webhook failed or returned an invalid response                                                                                                                                                                                                                                             | `502` with code `WEBHOOK_DELIVERY_FAILED`                                   |
 
 <Admonition type="important">
 If your webhook endpoint is unreachable, all signups fail. Monitor your endpoint availability and keep response times well under the configured timeout to leave room for network latency and retries.

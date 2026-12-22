@@ -17,10 +17,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-set-up-row-level-security-in-postgres-using-aws-cognito/cover.jpg
-  alt: null
+  alt: 'Login card with an AWS logo, user avatar, email and password fields and a Log In button on a purple background'
 isFeatured: false
 seo:
-  title: How to Set Up Row-Level Security in Postgres Using AWS Cognito - Neon
+  title: Row-Level Security in Postgres Using AWS Cognito - Neon
   description: >-
     Learn an easy method to implement row-level security in your Postgres
     database when using AWS Cognito for authorization.
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-set-up-row-level-security-in-postgres-using-aws-cognito/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-set-up-row-level-security-in-postgres-using-aws-cognito/neon-cognito-1024x576-04765de9.jpg)
+![AWS-branded login card with email, password and Log In button, representing Cognito sign-in for Postgres RLS](https://cdn.neonapi.io/public/images/pages/blog/how-to-set-up-row-level-security-in-postgres-using-aws-cognito/neon-cognito-1024x576-04765de9.jpg)
 
 <Admonition type="important" title="Update: Neon RLS is now part of the Neon Data API">
 We’ve moved the functionality previously known as Neon RLS / Neon Authorize into the Neon Data API. You can [read more about the Data API here](https://neon.com/docs/data-api/get-started) and start using it in your projects today.
@@ -51,16 +51,16 @@ This blog post teaches you an easy method to implement row-level security in you
 [AWS Cognito](https://aws.amazon.com/pm/cognito/?trk=814a4b59-9fc6-4dda-8199-bd06c380b692&sc_channel=ps&ef_id=CjwKCAiA3ZC6BhBaEiwAeqfvyk_0ibOUKOC_1-Ke8OflGNuMXBjb3ZkKZW3t50ck3O0C6aq1F0sCzRoCaMoQAvD_BwE:G:s&s_kwcid=AL!4422!3!652240143559!e!!g!!cognito!19878797452!155825919588&gbraid=0AAAAADjHtp8ebQXdQ6F9JJLkesdyUp56E&gclid=CjwKCAiA3ZC6BhBaEiwAeqfvyk_0ibOUKOC_1-Ke8OflGNuMXBjb3ZkKZW3t50ck3O0C6aq1F0sCzRoCaMoQAvD_BwE) is a popular tool for handing authorization in AWS architectures. It has good options for working with social sign-ins, traditional email/password combos, or federated identities, also making it easy to set up features like multi-factor authentication.
 
 <Admonition type="info">
-We also have tutorials for setting up RLS with many other Authorization providers, including Clerk, Auth0, Stack Auth, Keycloak, and more. [Check out our docs](https://neon.com/docs/guides/neon-authorize#supported-providers).
+We also have tutorials for setting up RLS with many other Authorization providers, including Clerk, Auth0, Stack Auth, Keycloak, and more. [Check out our docs](https://neon.com/docs/data-api/custom-authentication-providers#supported-providers).
 </Admonition>
 
 ### Neon and its serverless driver
 
-[Neon](https://neon.tech/home) is Postgres packaged into a serverless platform, offering features like autoscaling and scale-to-zero. It integrates very well within AWS architectures, especially in serverless apps: Neon comes with a HTTP/Websockets-based [serverless driver](https://neon.com/docs/serverless/serverless-driver) optimized for ephemeral environments (e.g. Lambdas) which often lead to connection issues with standard Postgres drivers. Neon has a Free Plan, so you can [create an account](https://console.neon.tech/signup) to follow along.
+[Neon](https://neon.com/) is Postgres packaged into a serverless platform, offering features like autoscaling and scale-to-zero. It integrates very well within AWS architectures, especially in serverless apps: Neon comes with a HTTP/Websockets-based [serverless driver](https://neon.com/docs/serverless/serverless-driver) optimized for ephemeral environments (e.g. Lambdas) which often lead to connection issues with standard Postgres drivers. Neon has a Free Plan, so you can [create an account](https://console.neon.tech/signup) to follow along.
 
 ### Neon Authorize
 
-[Neon Authorize](https://neon.com/docs/guides/neon-authorize) is an open-source tool that takes the Postgres developer experience up a notch by making row-level security easy to implement. Instead of hardcoding user permissions, Neon Authorize allows you to use JWTs from your authentication provider (like AWS Cognito) to enforce fine-grained access controls directly at the database level. [Read more about it.](https://neon.com/blog/introducing-neon-authorize)
+[Neon Authorize](https://neon.com/docs/data-api/custom-authentication-providers) is an open-source tool that takes the Postgres developer experience up a notch by making row-level security easy to implement. Instead of hardcoding user permissions, Neon Authorize allows you to use JWTs from your authentication provider (like AWS Cognito) to enforce fine-grained access controls directly at the database level. [Read more about it.](https://neon.com/blog/introducing-neon-authorize)
 
 ## Step-by-step guide: AWS Cognito and Postgres’ Row-Level Security
 
@@ -176,8 +176,8 @@ Now that we have the app running, let’s test how the RLS policies we set up ea
 
 ## Wrap up
 
-This application demonstrates how to enforce secure, fine-grained access control at the database level in a modern serverless stack with AWS Cognito and Neon Postgres. To dig deeper, explore the [Neon documentation](https://neon.tech/home) and [our examples for Neon Authorize](https://github.com/neondatabase-labs).
+This application demonstrates how to enforce secure, fine-grained access control at the database level in a modern serverless stack with AWS Cognito and Neon Postgres. To dig deeper, explore the [Neon documentation](https://neon.com/) and [our examples for Neon Authorize](https://github.com/neondatabase-labs).
 
 ---
 
-_Neon is a serverless Postgres platform that helps teams ship faster via instant provisioning, autoscaling, and database branching. We have a Free Plan – sign up [here](https://neon.tech/signup)._
+_Neon is a serverless Postgres platform that helps teams ship faster via instant provisioning, autoscaling, and database branching. We have a Free Plan – sign up [here](https://neon.com/signup)._
