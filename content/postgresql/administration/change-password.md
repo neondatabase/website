@@ -7,7 +7,7 @@ page_description: >-
 prev_url: >-
   https://www.postgresqltutorial.com/postgresql-administration/postgresql-change-password/
 ogImage: ''
-updatedOn: '2026-06-03T13:01:21.685Z'
+updatedOn: '2026-12-22T13:41:05.236Z'
 enableTableOfContents: true
 previousLink:
   title: PostgreSQL List Users
@@ -35,10 +35,10 @@ In this statement, to change the password of a user:
 - First, specify the `username` that you want to change the password.
 - Second, provide a new `password` wrapped within single quotes (‘).
 
-For example, the following statement changes the password of the `super` user to `secret123`.
+For example, the following statement changes the password of the `super` user to `correct-horse-battery-staple-42`.
 
 ```sql
-ALTER ROLE super WITH PASSWORD 'secret123';
+ALTER ROLE super WITH PASSWORD 'correct-horse-battery-staple-42';
 ```
 
 Sometimes, you want to set the password to be valid until a date and time. In this case, you use the `VALID UNTIL` clause:
