@@ -4,7 +4,7 @@ subtitle: 'Bloat a table, shrink it with REPACK, and pin a better query plan wit
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-22T00:00:00.000Z'
-updatedOn: '2026-12-22T09:42:05.015Z'
+updatedOn: '2026-12-22T21:07:53.068Z'
 ---
 
 If you've run Postgres in production for a while, you've probably hit at least one of these two problems.
@@ -466,7 +466,7 @@ You should see output similar to this:
 ```
 
 <Admonition type="note" title="Stash persistence on Neon">
-Neon saves stashes to disk so they survive compute restarts and Scale to Zero. The background worker saves changes every 30 seconds, so a restart right after you create or edit a stash can load an older version. See [Limitations on Neon](/docs/extensions/pg_stash_advice#limitations-on-neon).
+Neon saves stashes so they survive compute restarts and Scale to Zero. Changes are saved every 30 seconds and whenever the compute shuts down, so only an unexpected stop can lose changes made in the last 30 seconds. See [Limitations on Neon](/docs/extensions/pg_stash_advice#limitations-on-neon).
 </Admonition>
 
 A stash on its own doesn't change any plans. Attach it to the database so new sessions use it:
