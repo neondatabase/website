@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:41:47.508Z'
+updatedOn: '2026-12-22T18:43:43.171Z'
 ---
 
 <InfoBlock>
@@ -40,7 +40,7 @@ OIDC token authentication is in beta. Vercel is making it available to teams gra
 
 Check that token authentication fits your app. These are the cases most likely to block you:
 
-- **Neon Functions and Neon Realtime** don't work with a database that uses token authentication yet.
+- **Neon Functions** don't work with a database that uses token authentication yet.
 - **Migrations in the Vercel build step** (`prisma migrate deploy`, `drizzle-kit migrate`) read `DATABASE_URL`, which has no password, so they fail without extra setup.
 - **Apps not written in JavaScript or TypeScript**: getting a token requires the `@vercel/integrations` npm package.
 - **Preview deployments without preview branching** can't connect, because their tokens don't name a branch. Turn on preview branching, or use password authentication.
@@ -135,7 +135,7 @@ What the examples do:
 - `parseIntoClientConfig()` turns `DATABASE_URL` into connection options, including certificate checks for its `sslmode=verify-full`.
 - `getIntegrationToken('neon')` gets a token for the Neon database connected to your project. If you connected it with a connection name, see [Choose which database a token is for](#choose-which-database-a-token-is-for).
 - `attachDatabasePool()` closes idle connections before Vercel suspends the function. The 5-second idle timeout is the one Vercel recommends for it.
-- Prisma connects through the node-postgres pool with its [driver adapter](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/postgresql#using-driver-adapters), so it gets the same tokens.
+- If you use Drizzle or Prisma, they connect through the same node-postgres pool, so they get the same tokens. Drizzle takes the pool directly, and Prisma takes it through its [driver adapter](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/postgresql#using-driver-adapters).
 
 The Neon serverless driver needs `@neondatabase/serverless` 1.2.0 or later to accept a password function.
 
@@ -300,7 +300,7 @@ During the beta, these cases aren't supported or haven't been tested with token 
 
 | Case                                                                                                                                                                                          | Status            | What to do instead                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Neon Functions](/docs/compute/functions/overview) and [Neon Realtime](/docs/realtime/overview)                                                                                               | Not supported yet | Use a database with password authentication. Don't turn on Realtime for a database that uses token authentication.                                                                                                                                                                                                                                                                                                                                       |
+| [Neon Functions](/docs/compute/functions/overview)                                                                                                                                            | Not supported yet | Use a database with password authentication.                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Token roles other than `neondb_owner`                                                                                                                                                         | Not supported     | Connect as `neondb_owner`, or create a separate role with a password and connect with it.                                                                                                                                                                                                                                                                                                                                                                |
 | Moving an existing database to token authentication                                                                                                                                           | Not available yet | Keep using password authentication. See [Existing databases](#existing-databases).                                                                                                                                                                                                                                                                                                                                                                       |
 | Migrations in the build step, such as `prisma migrate deploy` or `drizzle-kit migrate`                                                                                                        | Not supported yet | Builds get a token for the deployment's branch, but migration tools that read only `DATABASE_URL` fail, because it has no password, and there's no supported way to pass them a token yet. Use a database with password authentication, or [switch `neondb_owner` to a password](#switch-back-to-a-password).                                                                                                                                            |

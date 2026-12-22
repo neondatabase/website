@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-22T13:43:17.485Z'
+updatedOn: '2026-12-22T18:43:43.171Z'
 ---
 
 <InfoBlock>
@@ -120,7 +120,7 @@ To set it up, see [Connect from Vercel with OIDC tokens](/docs/guides/vercel-oid
 
 ### Token authentication limitations
 
-Some Neon features and workflows don't work with token authentication yet, including Neon Functions, Neon Realtime, and migrations in the build step. See [Limitations](/docs/guides/vercel-oidc#limitations) before you opt in.
+Some Neon features and workflows don't work with token authentication yet, including Neon Functions, Object Storage, and migrations in the build step. See [Limitations](/docs/guides/vercel-oidc#limitations) before you opt in.
 
 ---
 
