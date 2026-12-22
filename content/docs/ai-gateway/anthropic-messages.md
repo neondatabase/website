@@ -6,7 +6,7 @@ summary: >-
   Gateway by changing only the base URL. Supports streaming, prompt caching,
   and extended thinking on Claude models.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:05:18.254Z'
+updatedOn: '2026-12-22T18:56:30.333Z'
 ---
 
 The Anthropic Messages endpoint exposes the [Anthropic Messages API](https://docs.anthropic.com/en/api/messages) through Neon AI Gateway. Use it when you want the native Anthropic SDK and response shape, for example for extended thinking. For standard completions, the [chat completions](/docs/ai-gateway/chat-completions) endpoint works with all Anthropic models and doesn't require the Anthropic SDK.
@@ -30,7 +30,7 @@ NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aw
 
 ## Supported models
 
-This endpoint accepts Anthropic models and a few models from OpenAI and Moonshot AI. See the [AI Gateway catalog](/docs/ai-gateway/models) for the full list. Supported models:
+This endpoint accepts Anthropic models and the OpenAI and Moonshot AI models listed below. See the [AI Gateway catalog](/docs/ai-gateway/models) for the full list. Supported models:
 
 - `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`
 - `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-opus-4-5`, `claude-opus-4-1`
