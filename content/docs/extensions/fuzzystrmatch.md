@@ -12,7 +12,7 @@ summary: >-
   Metaphone functions are unreliable with UTF-8 multibyte encodings; use
   `daitch_mokotoff` or `levenshtein` for non-ASCII data.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T10:58:23.334Z'
 ---
 
 The `fuzzystrmatch` extension for Postgres provides a suite of functions to determine similarities and distances between strings. This is useful for applications that need to handle misspellings, phonetic variations, or simply find "close enough" matches in text data. Whether you're building a search engine, cleaning customer data, or trying to identify duplicate records, `fuzzystrmatch` offers powerful tools to compare strings beyond exact equality.
@@ -59,7 +59,7 @@ Let's see these in action with SQL:
 
 ```sql
 SELECT soundex('Smith'), soundex('Smythe');
--- s530, s530
+-- S530, S530
 
 SELECT difference('Smith', 'Smythe');
 -- 4
@@ -138,8 +138,8 @@ SELECT levenshtein('book', 'Book');
 SELECT levenshtein('book', 'back', 1, 2, 3);
 -- 6
 -- Few possible paths of minimum cost:
--- 2 substitutions(o -> a, o -> c): cost = 2 x 3 (for substitution) = 6)
--- delete 2 o's and insert a c: cost = 2 x 2 (for deletion) + 2 x 1 (for insertion) = 6
+-- Two substitutions (o -> a, o -> c): cost = 2 x 3 (for substitution) = 6
+-- Delete two o's and insert a c: cost = 2 x 2 (for deletion) + 2 x 1 (for insertion) = 6
 
 -- Using levenshtein_less_equal for efficiency when only small distances matter
 SELECT levenshtein_less_equal('banana', 'bandana', 1);

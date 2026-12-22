@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/object-storage
   - /docs/introduction/object-storage
   - /docs/guides/neon-object-storage
-updatedOn: '2026-11-25T10:32:56.843Z'
+updatedOn: '2026-12-17T11:51:53.548Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -54,6 +54,8 @@ hideCopyPage: true
 
 <a href="/docs/compute/functions/triggers/object-storage" description="Run a function when an object is uploaded to a bucket." icon="stopwatch">Triggers</a>
 
+<a href="/docs/storage/uploads/resumable-uploads" description="Upload large files from the browser with Uppy, with pause, resume, and recovery after a reload." icon="refresh">Resumable uploads</a>
+
 <a href="/docs/storage/s3-compatibility" description="See which S3 operations Neon supports and point any S3 SDK at your bucket." icon="network">S3 API support</a>
 
 <a href="/docs/storage/logs" description="View, search, and download a bucket's logs in the Console." icon="search">Logs</a>
@@ -66,8 +68,9 @@ Neon Object Storage is file storage built into your Neon project, reached throug
 
 - **Branches with your database.** Each branch has its own view of storage, so you can test uploads and deletes in a preview branch without touching production files. [Reset a branch from its parent](/docs/guides/reset-from-parent) to return its storage to the parent's state.
 - **Copy-on-write forking.** Branches inherit the parent's objects at the moment of forking, with no data copied.
-- **S3-style access.** Point the AWS SDKs, boto3, the AWS CLI, or the [Files SDK](https://files-sdk.dev) at your branch endpoint. Neon implements a subset of the S3 API.
+- **S3-style access.** Point the AWS SDKs, boto3, the AWS CLI, [rclone](/docs/storage/rclone), or the [Files SDK](https://files-sdk.dev) at your branch endpoint. Neon implements a subset of the S3 API.
 - **One credential system.** The same Neon credential system used by AI Gateway and Functions.
+- **Separate from your compute.** Object Storage requests don't go through your Postgres compute, so uploads and downloads work while it's suspended and don't wake it.
 - **Event-driven.** Run a function when an object is uploaded with [Function Triggers](/docs/compute/functions/triggers/object-storage).
 
 ## Starter templates
@@ -90,11 +93,12 @@ neon bootstrap --template ai-sdk
 
 The following limits apply:
 
-| Limit                                                                             | Value                                                               |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Object size, single-request upload (maximum)                                      | 5 GiB                                                               |
-| Object size, [multipart upload](/docs/storage/objects#multipart-upload) (maximum) | 10 GiB                                                              |
-| Free plan object storage                                                          | 5 GB per project ([rates](/docs/introduction/plans#object-storage)) |
+| Limit                                                                             | Value                                                                        |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Object size, single-request upload (maximum)                                      | 5 GiB                                                                        |
+| Object size, [multipart upload](/docs/storage/objects#multipart-upload) (maximum) | 10 GiB                                                                       |
+| Upload with `neon buckets object put` (CLI, maximum per file)                     | 100 MiB. Use an [S3 client](/docs/storage/s3-compatibility) for larger files |
+| Free plan object storage                                                          | 5 GB per project ([rates](/docs/introduction/plans#object-storage))          |
 
 Some limits are behavioral rather than fixed numbers:
 

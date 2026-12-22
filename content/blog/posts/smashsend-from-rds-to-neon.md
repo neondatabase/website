@@ -16,13 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/smashsend-from-rds-to-neon/cover.jpg
-  alt: null
+  alt: 'SMASHSEND ticket showing 95% cost reduction with a Neon Postgres stamp on a blue and green background'
 isFeatured: true
 seo:
   title: How SMASHSEND Cut Costs by 95% by Moving from RDS to Neon - Neon
-  description: >-
-    SMASHSEND runs on Postgres, and at first, they picked AWS RDS. But soon
-    enough, RDS started introducing some problems.
+  description: 'SMASHSEND is an AI-powered email marketing tool for small businesses that moved its bursty Postgres workload from AWS RDS to Neon.'
   keywords: []
   noindex: false
   ogTitle: How SMASHSEND Cut Costs by 95% by Moving from RDS to Neon - Neon
@@ -33,6 +31,17 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/smashsend-from-rds-to-neon/social.jpg
 ---
 
+<Admonition type="info" title="At a glance">
+SMASHSEND is an AI-powered email marketing tool for small businesses that moved its bursty Postgres workload from AWS RDS to Neon.
+
+- **Use case:** [Bursty workloads](/use-cases/bursty-workloads)
+- **Neon features:** Lakebase Postgres, autoscaling, connection pooling, branching, Vercel integration
+- **From the story:**
+  - The SMASHSEND team ended up paying $1,000 to $1,500 every month, even when the database was idle most of the time.
+  - They followed a straightforward migration plan, and were fully moved over by the end of the afternoon.
+  - The moment SMASHSEND switched, their background jobs stopped failing.
+</Admonition>
+
 <blockquote>
 <p><strong>“We moved from AWS RDS to Neon in literally hours, and the benefits have already been massive. Built-in pooling fixed our background job failures, branching lets us test safely, and we cut our database bill from $1,500 to $70 a month”</strong>  (<a href="https://www.linkedin.com/in/jgferreiro/"><em>Jorge Ferreiro</em></a><em>, Founder of </em><a href="https://smashsend.com/"><em>SMASHSEND</em></a><em>)</em></p>
 </blockquote>
@@ -40,7 +49,7 @@ seo:
 [SMASHSEND](https://smashsend.com/) is an AI-powered email marketing platform specialized in helping small and medium-sized businesses grow through effective campaigns. The platform supports both marketing and transactional emails, and it offers a user-friendly, Notion-inspired editor for crafting professional emails without coding. Features include AI-assisted writing, smart segmentation, automation workflows, and seamless integrations via webhooks.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/smashsend-from-rds-to-neon/mockupsendingcampaignsd29edbaa-1024x577-06eebbf9.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/smashsend-from-rds-to-neon/mockupsendingcampaignsd29edbaa-1024x577-06eebbf9.png" alt="Screenshot of the SMASHSEND email campaign editor with a campaign list and a new message addressed to tagged contact segments" />
 <figcaption>Want to see it in action? Scroll to the end of this post</figcaption>
 </figure>
 

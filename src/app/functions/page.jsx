@@ -9,29 +9,29 @@ import Branching from 'components/pages/functions/branching';
 import HeroIllustration from 'components/pages/functions/hero/illustration';
 import TemplatesPreview from 'components/pages/functions/templates-preview';
 import Faq from 'components/shared/faq';
+import JsonLd from 'components/shared/json-ld';
 import {
   functionsPageContent,
   sharedBackendPlatformContent,
 } from 'constants/backend-platform-page-content';
+import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
-import getWebPageJsonLd from 'utils/get-web-page-json-ld';
+import getProductPageJsonLd from 'utils/get-product-page-json-ld';
 
 export const metadata = getMetadata(SEO_DATA.functions);
 
 export const revalidate = 3600;
 
-const jsonLd = getWebPageJsonLd({
-  ...SEO_DATA.functions,
+const jsonLd = getProductPageJsonLd({
+  seo: SEO_DATA.functions,
   updatedOn: functionsPageContent.updatedOn,
+  faqItems: functionsPageContent.faqItems,
 });
 
 const FunctionsPage = () => (
   <BackendPlatformPage>
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
+    <JsonLd data={jsonLd} id="functions-json-ld" />
     <BackendHero
       className="bg-black-pure pt-[146px] pb-20 text-white xl:pt-[122px] lg:pt-[98px] md:pt-24 md:pb-16"
       content={functionsPageContent.hero}
@@ -55,7 +55,10 @@ const FunctionsPage = () => (
       titleLines={sharedBackendPlatformContent.faqTitleLines}
       variant="light"
     />
-    <BackendServices title={functionsPageContent.backendServices.title} />
+    <BackendServices
+      currentProduct={LINKS.functions}
+      title={functionsPageContent.backendServices.title}
+    />
     <BuiltForAgents />
   </BackendPlatformPage>
 );

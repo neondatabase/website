@@ -3,7 +3,7 @@ title: Neon integration guides
 subtitle: Find setup instructions for connecting Neon to platforms and services.
 summary: >-
   Index of Neon integration guides organized by category: authentication,
-  deployment, development, file and media storage, monitoring, query,
+  deployment, development, email, file and media storage, monitoring, query,
   replication, schema migration, and serverless. Use this page to find setup
   instructions for connecting Neon to a specific platform or tool.
 enableTableOfContents: true
@@ -19,7 +19,7 @@ redirectFrom:
   - /docs/integrations/draxlr
   - /docs/guides/logical-replication-decodable
   - /docs/guides/logical-replication-stacksync
-updatedOn: '2026-11-18T16:41:34.386Z'
+updatedOn: '2026-12-16T12:43:37.289Z'
 ---
 
 ## Authentication
@@ -46,6 +46,8 @@ updatedOn: '2026-11-18T16:41:34.386Z'
 
 <a href="/docs/guides/cloudflare-workers" title="Cloudflare Workers" description="Use Neon with Cloudflare Workers" icon="cloudflare"></a>
 
+<a href="/docs/guides/fly" title="Fly.io" description="Use Neon with Fly.io" icon="fly"></a>
+
 <a href="/docs/guides/heroku" title="Heroku" description="Deploy an app with Neon on Heroku" icon="heroku"></a>
 
 <a href="/docs/guides/koyeb" title="Koyeb" description="Use Neon with Koyeb" icon="koyeb"></a>
@@ -64,6 +66,8 @@ updatedOn: '2026-11-18T16:41:34.386Z'
 
 <TechCards>
 
+<a href="/guides/codeless-sync" title="Codeless Sync" description="Sync Stripe, QuickBooks, Xero, and Paddle data to Neon with Codeless Sync" icon="codeless-sync"></a>
+
 <a href="/guides/convex-neon" title="Convex" description="Integrate Convex with Neon" icon="convex"></a>
 
 <a href="/docs/guides/neon-github-integration" title="GitHub integration" description="Use the Neon GitHub integration" icon="github"></a>
@@ -73,6 +77,20 @@ updatedOn: '2026-11-18T16:41:34.386Z'
 <a href="/docs/guides/prisma" title="Prisma" description="Connect from Prisma to Neon" icon="prisma"></a>
 
 <a href="/docs/guides/typeorm" title="TypeORM" description="Connect from TypeORM to Neon" icon="typeorm"></a>
+
+</TechCards>
+
+## Email
+
+<TechCards>
+
+<a href="/docs/guides/resend" title="Resend" description="Send Managed Better Auth and app emails, store email events, and receive email with Resend" icon="resend"></a>
+
+<a href="/docs/guides/loops" title="Loops" description="Send Managed Better Auth emails and sync users with Loops" icon="loops"></a>
+
+<a href="/docs/guides/autosend" title="AutoSend" description="Send emails, start automations, and store email events with AutoSend" icon="autosend"></a>
+
+<a href="/docs/guides/mailtrap" title="Mailtrap" description="Send Managed Better Auth emails, test them on branches with Email Sandbox, and store email events with Mailtrap" icon="mailtrap"></a>
 
 </TechCards>
 
@@ -139,6 +157,8 @@ updatedOn: '2026-11-18T16:41:34.386Z'
 <a href="/docs/guides/logical-replication-kafka-confluent" title="Confluent (Kafka)" description="Replicate data from Neon with Confluent (Kafka)" icon="confluent"></a>
 
 <a href="/docs/guides/logical-replication-databricks" title="Databricks" description="Replicate data from Neon to Databricks with Lakeflow Connect" icon="databricks"></a>
+
+<a href="/docs/guides/logical-replication-dbconvert-streams" title="DBConvert Streams" description="Replicate data from Neon with DBConvert Streams" icon="dbconvert-streams"></a>
 
 <a href="/docs/guides/logical-replication-estuary-flow" title="Estuary" description="Replicate data from Neon with Estuary" icon="estuary"></a>
 

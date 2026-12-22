@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/extensions/anon
-updatedOn: '2026-11-20T19:23:34.905Z'
+updatedOn: '2026-11-29T13:31:27.962Z'
 ---
 
 The `anon` extension ([PostgreSQL Anonymizer](https://postgresql-anonymizer.readthedocs.io)) provides data masking and anonymization capabilities to protect sensitive data in Postgres databases. It helps protect personally identifiable information (PII) and other sensitive data, facilitating compliance with regulations such as [GDPR](https://gdpr-info.eu/).
@@ -54,6 +54,12 @@ When working with SQL-based workflows (such as using `psql` or other SQL clients
    CREATE EXTENSION IF NOT EXISTS anon;
    ```
 
+4. Initialize the extension. Until you do, masking functions return `NULL` and print a notice:
+
+   ```sql
+   SELECT anon.init();
+   ```
+
 <Admonition type="tip">
 When using the Neon Console or API to create branches, the extension is enabled automatically. See the [data anonymization workflow guide](/docs/workflows/data-anonymization) for details.
 </Admonition>
@@ -66,15 +72,15 @@ Masking rules define which data to mask and how to mask it using SQL syntax. The
 
 PostgreSQL Anonymizer provides [built-in functions](https://postgresql-anonymizer.readthedocs.io/en/latest/masking_functions/) for different anonymization requirements, including but not limited to:
 
-| Function Type      | Description                                           | Example                                                                                         |
-| ------------------ | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Faking             | Generate realistic data                               | `anon.fake_first_name()` and `anon.lorem_ipsum()`                                               |
-| Pseudonymization   | Create consistent and reversible fake data            | `anon.pseudo_email(seed)`                                                                       |
-| Randomization      | Generate random values                                | `anon.random_int_between(10, 100)` and `anon.random_in_enum(enum_column)`                       |
-| Partial scrambling | Hide portions of strings                              | `anon.partial(ip_address, 8, ''XXX.XXX'', 0)` would change `192.168.1.100` to `192.168.XXX.XXX` |
-| Nullification      | Replace with static values or `NULL`                  | `MASKED WITH VALUE 'CONFIDENTIAL'`                                                              |
-| Noise addition     | Alter numerical values while maintaining distribution | `anon.noise(salary, 0.1)` adds `+/- 10%` noise to the `salary` column                           |
-| Generalization     | Replace specific values with broader categories       | `anon.generalize_int4range(age, 10)` would change `54` to `[50,60)`                             |
+| Function Type      | Description                                           | Example                                                                                       |
+| ------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Faking             | Generate realistic data                               | `anon.fake_first_name()` and `anon.lorem_ipsum()`                                             |
+| Pseudonymization   | Create consistent and reversible fake data            | `anon.pseudo_email(seed, salt)`                                                               |
+| Randomization      | Generate random values                                | `anon.random_int_between(10, 100)` and `anon.random_in_enum(enum_column)`                     |
+| Partial scrambling | Hide portions of strings                              | `anon.partial(ip_address, 8, 'XXX.XXX', 0)` would change `192.168.1.100` to `192.168.XXX.XXX` |
+| Nullification      | Replace with static values or `NULL`                  | `MASKED WITH VALUE 'CONFIDENTIAL'`                                                            |
+| Noise addition     | Alter numerical values while maintaining distribution | `anon.noise(salary, 0.1)` adds `+/- 10%` noise to the `salary` column                         |
+| Generalization     | Replace specific values with broader categories       | `anon.generalize_int4range(age, 10)` would change `54` to `[50,60)`                           |
 
 ## Static masking
 

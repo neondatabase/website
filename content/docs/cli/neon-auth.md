@@ -15,14 +15,14 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/reference/cli-neon-auth
-updatedOn: '2026-11-18T14:07:15.661Z'
+updatedOn: '2026-12-10T00:54:52.853Z'
 ---
 
 The `neon-auth` command manages [Managed Better Auth](/docs/auth/overview) on a database branch from the terminal. You can enable or disable Managed Better Auth, configure OAuth providers, trusted domains, email settings, and webhooks, and manage auth users.
 
 <CliSubcommands command="neon-auth" />
 
-If `--project-id` or `--branch` are omitted, the CLI resolves them from your [context file](/docs/cli/link), auto-selects when there is only one option, and otherwise asks you to pass the flag.
+If `--project-id` or `--branch` are omitted, the CLI resolves them from your [context file](/docs/cli/link), auto-selects when there is only one option, and otherwise asks you to pass the flag. For the project, the CLI falls back to the `NEON_PROJECT_ID` environment variable when the context file names none.
 
 ## Enable and status (#enable-and-status)
 
@@ -88,7 +88,7 @@ neon neon-auth oauth-provider list
 
 ### neon neon-auth oauth-provider add (#oauth-provider-add)
 
-Adds an OAuth provider.
+Adds an OAuth provider. If you omit `--oauth-client-id` and `--oauth-client-secret` for Google, the provider uses Neon's shared Google client, which is for development only ([details](/docs/auth/guides/setup-oauth#development-mode)).
 
 <CliUsage command="neon-auth oauth-provider add" />
 
@@ -308,6 +308,48 @@ Sends a test email through your saved SMTP provider so you can verify it works. 
 
 ```bash
 neon neon-auth config email-provider test --recipient-email user@example.com
+```
+
+### neon neon-auth config logs-export (#config-logs-export)
+
+Manages export of Managed Better Auth events, such as sign-ups and sign-ins, to the branch logs (beta). See [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
+
+<CliSubcommands command="neon-auth config logs-export" anchorParts="config-logs-export" />
+
+### neon neon-auth config logs-export get (#config-logs-export-get)
+
+Gets the logs export setting.
+
+<CliUsage command="neon-auth config logs-export get" />
+
+<CliOptions command="neon-auth config logs-export get" />
+
+```bash
+neon neon-auth config logs-export get
+```
+
+### neon neon-auth config logs-export enable (#config-logs-export-enable)
+
+Turns on logs export for the branch. Read the exported events with [`neon logs query --source neon_auth`](/docs/cli/logs).
+
+<CliUsage command="neon-auth config logs-export enable" />
+
+<CliOptions command="neon-auth config logs-export enable" />
+
+```bash
+neon neon-auth config logs-export enable
+```
+
+### neon neon-auth config logs-export disable (#config-logs-export-disable)
+
+Turns off logs export for the branch. Events already exported stay readable.
+
+<CliUsage command="neon-auth config logs-export disable" />
+
+<CliOptions command="neon-auth config logs-export disable" />
+
+```bash
+neon neon-auth config logs-export disable
 ```
 
 ### neon neon-auth config organization (#config-organization)

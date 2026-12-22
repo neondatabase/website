@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/conceptual-guides/architecture-overview
   - /docs/guides/neon-features
   - /docs/introduction/architecture
-updatedOn: '2026-11-21T12:38:54.885Z'
+updatedOn: '2026-12-02T15:49:25.839Z'
 ---
 
 ## Top level overview
@@ -34,7 +34,7 @@ The lakebase architecture intentionally keeps object storage off the critical pa
 ![Lakebase architecture overview](/docs/introduction/neon-architecture-overview.png)
 
 <Admonition type="note" title="What is the difference between Neon and Lakebase?">
-Neon and Databricks run the same database, Lakebase Postgres, on the same infrastructure. What surrounds it differs: on Neon it anchors a complete backend for apps and agents, while Databricks integrates it with the rest of the Data Intelligence Platform. For a full comparison, see [Neon and Lakebase](/docs/introduction/neon-and-lakebase).
+Lakebase Postgres is the database behind both Neon and Databricks. What surrounds it differs: on Neon it anchors a complete backend for apps and agents, while Databricks integrates it with the rest of the Data Intelligence Platform. For a full comparison, see [Neon and Lakebase](/docs/introduction/neon-and-lakebase).
 </Admonition>
 
 ## Resource hierarchy
@@ -166,7 +166,7 @@ This layering is what allows Lakebase Postgres to tolerate failures intrinsicall
 
 - **Serverless compute provisioning.** Because durable state lives outside the compute layer, compute endpoints can [automatically scale up and down according to load](/docs/introduction/autoscaling), or [scale to zero](/docs/introduction/scale-to-zero) entirely. When compute starts, it simply attaches to existing database history rather than reconstructing local state.
 - **Copy-on-write branching.** When you create a [branch](/docs/introduction/branching), the engine does not duplicate files or pages. Instead, the new branch points to an existing point in history and begins diverging from there using copy-on-write semantics. Only new or modified data consumes additional storage.
-- **Instant restores.** Because the database’s history is preserved as immutable page versions in object storage, [restoring the database](/docs/introduction/branch-restore) does not involve copying data back into place. Compute can reattach to a past point in history, and execution can resume from the restored state. This process is fast and predictable, even for multi-terabyte databases.
+- **Instant restores.** Because the database’s history is preserved as immutable page versions in object storage, [restoring the database](/docs/postgres/backup-restore/branch-restore) does not involve copying data back into place. Compute can reattach to a past point in history, and execution can resume from the restored state. This process is fast and predictable, even for multi-terabyte databases.
 - **One foundation for OLTP and OLAP.** Once transactional data lives in object storage, it is no longer isolated from analytical or AI workloads. The same underlying history that supports an OLTP engine (Lakebase Postgres) can also support OLAP engines and AI systems. This is the principle behind the [lakebase architecture](https://www.databricks.com/product/lakebase).
 
 ## In short

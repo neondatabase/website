@@ -4,7 +4,7 @@ subtitle: 'Bind live queries to component and agent state.'
 summary: >-
   Bind live queries to React component state with useLiveQuery, change their parameters and handle errors, or sync a broader live query into a TanStack DB collection and derive instant, local queries from it.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 Build reactive apps and agents using higher-level reactivity primitives that manage live query [subscriptions](./subscribing) for you.
@@ -16,6 +16,12 @@ The [React binding](#react) keeps a component's state in step with a live query,
 </Admonition>
 
 This page continues the [running example](https://github.com/neondatabase/examples/tree/main/realtime/guides-chat-app) from the [queries](./queries) and [subscribing](./subscribing) guides. It uses the `client` from `frontend/client.ts` and `fetchSealedMessages()` from `frontend/api.ts`.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="DgdKM5SHG8M" start={62} title="Neon Realtime: live SQL queries in Postgres" />
+
+From 1:02, the video subscribes to a sealed query with the useLiveQuery hook and shows optimistic updates confirmed by Realtime for every other user.
 
 ## React
 
@@ -246,13 +252,28 @@ Then expose it. In `backend/server.ts`, import `inboxQuery` alongside `messagesQ
   .post("/api/v1/inbox/live", async (c) => {
     const user = await requireUser(c)
 
-    const sealedQuery = await realtime.seal({ query: inboxQuery(user.id) })
+    const sealedQuery = await realtime.query(inboxQuery(user.id)).seal()
 
     return c.json(sealedQuery)
   })
 ```
 
 ### Create the collection
+
+In `frontend/client.ts`, import `createRealtimeClient` from `@neon/realtime-tanstack` (0.4.0 or later). Combine the core and Drizzle parser presets so `timestamptz` values stay `Date` objects and live rows match the schema:
+
+```ts filename="frontend/client.ts"
+import { createRealtimeClient } from "@neon/realtime-tanstack"
+import { nodePostgresParsers } from "@neon/realtime/client"
+import { drizzleParsers } from "@neon/realtime-drizzle/client"
+
+export const client = createRealtimeClient({
+  url: import.meta.env.VITE_NEON_REALTIME_URL,
+  parsers: { ...nodePostgresParsers, ...drizzleParsers }
+})
+```
+
+The factory supplies [TanStack parser defaults](../sdks/typescript/tanstack-db#create-the-client) for types you don't override. Share this one client with your collections and `RealtimeProvider`, as before.
 
 On the frontend, add `fetchSealedInbox()` to `frontend/api.ts`, next to `fetchSealedMessages()`. As before, the `as` restores the row type:
 

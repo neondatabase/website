@@ -8,21 +8,24 @@ import FromFirstLine from 'components/pages/lakebase/from-first-line';
 import HeroIllustration from 'components/pages/lakebase/hero/illustration';
 import Configuration from 'components/shared/configuration';
 import Faq from 'components/shared/faq';
+import JsonLd from 'components/shared/json-ld';
 import { lakebasePageContent } from 'constants/backend-platform-page-content';
+import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
-import getWebPageJsonLd from 'utils/get-web-page-json-ld';
+import getProductPageJsonLd from 'utils/get-product-page-json-ld';
 
 export const metadata = getMetadata(SEO_DATA.lakebase);
 
-const jsonLd = getWebPageJsonLd({ ...SEO_DATA.lakebase, updatedOn: lakebasePageContent.updatedOn });
+const jsonLd = getProductPageJsonLd({
+  seo: SEO_DATA.lakebase,
+  updatedOn: lakebasePageContent.updatedOn,
+  faqItems: lakebasePageContent.faqItems,
+});
 
 const LakebasePage = () => (
   <BackendPlatformPage>
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
+    <JsonLd data={jsonLd} id="lakebase-json-ld" />
     <BackendHero
       className="hero relative pt-46.5 pb-16"
       content={lakebasePageContent.hero}
@@ -44,6 +47,7 @@ const LakebasePage = () => (
       variant="lakebase"
     />
     <BackendServices
+      currentProduct={LINKS.lakebase}
       className="pb-40 lg:pt-12 md:pt-10"
       contentClassName="mt-[73.5px] min-h-[441px]"
     />

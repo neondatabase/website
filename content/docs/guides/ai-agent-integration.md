@@ -11,7 +11,7 @@ summary: >-
   Project transfers require a personal API key.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-10T13:22:08.000Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 This guide covers the technical implementation of the Neon agent plan for your platform. You'll learn how to provision databases, implement versioning, manage user upgrades, and monitor usage at scale.
@@ -45,7 +45,7 @@ Keep your API keys secure. You'll use them for all API operations in this guide.
 
 ### Project-per-tenant architecture
 
-This integration uses a **project-per-tenant model**, where each tenant (user, app, or agent) gets its own dedicated Neon [project](/docs/concepts/the-object-model) (containing branches, databases, roles, computes, and backend services like object storage and functions). This provides complete data and resource isolation, makes consumption limits and billing straightforward, and aligns with how the Neon API is designed. For more on this database-per-tenant approach, see [Data Isolation at Scale](https://neon.com/use-cases/database-per-tenant).
+This integration uses a **project-per-tenant model**, where each tenant (user, app, or agent) gets its own dedicated Neon [project](/docs/concepts/the-object-model) (containing branches, databases, roles, computes, and backend services like object storage and functions). This provides complete data and resource isolation, makes consumption limits and billing straightforward, and aligns with how the Neon API is designed. For more on this database-per-tenant approach, see [Embedded Postgres for Platforms](https://neon.com/platforms).
 
 <Admonition type="tip">
 For details about **Agent plan** structure, pricing, and benefits, refer to the [Neon Agent Plan](/docs/introduction/agent-plan) docs.
@@ -339,7 +339,7 @@ AI agents and codegen platforms need database versioning to manage schema evolut
 
 ### Point-in-time recovery (PITR)
 
-Use PITR for recent history. The [history window](/docs/introduction/history-window) differs between your two organizations:
+Use PITR for recent history. The [history window](/docs/postgres/backup-restore/history-window) differs between your two organizations:
 
 - **Free organization (sponsored by Neon)**: 1 day of point-in-time history (included at no charge)
 - **Paid organization**: Up to 7 days of point-in-time history (billed at $0.20/GB-month for change history)
@@ -366,7 +366,7 @@ curl --request POST \
 
 ### Snapshots for longer retention
 
-Use snapshots (branches) for versions you want to keep beyond the [history window](/docs/introduction/history-window):
+Use snapshots (branches) for versions you want to keep beyond the [history window](/docs/postgres/backup-restore/history-window):
 
 - **Persistent versions**: Keep snapshots as long as needed
 - **Named versions**: Give meaningful names to important database states

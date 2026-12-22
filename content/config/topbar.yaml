@@ -1,4 +1,4 @@
-text: 'Neon Object Storage: your files now branch with your database'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/add-files-to-your-branches'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'
