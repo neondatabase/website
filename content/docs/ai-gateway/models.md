@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-22T16:52:13.170Z'
+updatedOn: '2026-12-22T17:00:41.773Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -41,11 +41,12 @@ To ask for a model that isn't in the catalog, [send feedback](/docs/introduction
 
 Two tokens-per-minute (TPM) limits apply at the same time: one for each model you call, and one for your account's total across all models:
 
-| Limit                 | Unverified accounts | Verified accounts |
-| --------------------- | ------------------- | ----------------- |
-| TPM per model         | 200,000             | 600,000           |
-| TPM across all models | 400,000             | 1,200,000         |
-| Daily spend           | $20                 | $500              |
+| Limit                 | Unverified accounts                                                                                      | Verified accounts                                      |
+| --------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| TPM per model         | 200,000                                                                                                  | 600,000                                                |
+| TPM across all models | 400,000                                                                                                  | 1,200,000                                              |
+| Daily spend           | $20                                                                                                      | $500                                                   |
+| How to raise          | [Verify with LinkedIn](#verify-with-linkedin), or [request an increase from support](#raise-your-limits) | [Request an increase from support](#raise-your-limits) |
 
 For example, an unverified account can use up to 200,000 input TPM on one model. Spread across two or more models, it can use up to 400,000 input TPM in total. See [Unverified and verified accounts](#unverified-and-verified-accounts).
 
