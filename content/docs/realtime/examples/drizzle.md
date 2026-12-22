@@ -4,7 +4,7 @@ subtitle: 'Using Realtime with your Drizzle schema and queries.'
 summary: >-
   Use Drizzle ORM with Neon Realtime: add the Drizzle adapter, seal Drizzle selects with parameters and aliases, decode rows with drizzleParsers and return the txid from Drizzle writes.
 enableTableOfContents: true
-updatedOn: '2026-12-22T09:58:37.949Z'
+updatedOn: '2026-12-22T18:58:26.458Z'
 ---
 
 This page shows how to build a Realtime app with [Drizzle ORM](https://orm.drizzle.team), using your existing schema, queries, types and writes. You'll learn which Drizzle queries seal unchanged, when a field needs an SQL alias, how live rows keep Drizzle's types in the browser, and how a Drizzle write returns its transaction ID.
@@ -139,7 +139,7 @@ export function messagesQuery(userId: string, channelId: number) {
 - `orderBy` and `limit` work as in any Drizzle query, so the live result is the 50 newest messages
 - await the same function to read the rows on the server, for example to server-render the first results. See [return the sealed query and initial results](../guides/ssr#return-the-sealed-query-and-initial-results)
 
-The adapter checks the query's shape when you seal it. The SQL is only checked when a client subscribes, so a query that writes or calls a non-deterministic function such as `now()` seals and then fails to subscribe. See the rules for [defining live queries](../guides/queries#defining-live-queries).
+The adapter checks the query's shape when you call `realtime.query()`. The SQL is only checked when a client subscribes, so a query that writes or calls a non-deterministic function such as `now()` seals and then fails to subscribe. See the rules for [defining live queries](../guides/queries#defining-live-queries).
 
 ### Alias renamed and computed fields
 
