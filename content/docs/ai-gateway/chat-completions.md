@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-07T17:33:31.467Z'
+updatedOn: '2026-12-22T17:05:18.254Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -39,7 +39,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [
     { role: 'system', content: 'You are a helpful assistant.' },
     { role: 'user', content: 'What is Neon?' },
@@ -60,7 +60,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is Neon?"},
@@ -76,7 +76,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "What is Neon?"}
@@ -102,7 +102,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Explain branching in Postgres.' }],
   stream: true,
 });
@@ -122,12 +122,13 @@ client = OpenAI(
 )
 
 with client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[{"role": "user", "content": "Explain branching in Postgres."}],
     stream=True,
 ) as stream:
     for chunk in stream:
-        print(chunk.choices[0].delta.content or "", end="", flush=True)
+        if chunk.choices:
+            print(chunk.choices[0].delta.content or "", end="", flush=True)
 ```
 
 ```bash shouldWrap
@@ -135,7 +136,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [{"role": "user", "content": "Explain branching in Postgres."}],
     "stream": true
   }'
@@ -162,7 +163,7 @@ For a few Claude and Gemini models, `message.content` comes back as an array of 
 
 Gemini models don't support `parallel_tool_calls: false`, and a request that sets it returns `400` with `Unknown name "parallel_tool_calls"`. Leave the field out instead. Gemini makes parallel tool calls by default, so your code needs to handle more than one tool call per turn.
 
-`gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-nano-banana-2-1` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work. `gemini-4-hydrogen` also rejects both, and since this is its only endpoint, it has no way to set them.
+`gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-nano-banana-2-1` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work. `gemini-4-hydrogen` and `gemini-helium` also reject both, and since this is their only endpoint, they have no way to set them. `gemini-nano-banana-3` rejects both on this endpoint too. On the Gemini endpoint it accepts `thinkingConfig.thinkingLevel` but not `temperature`.
 
 See [Models](/docs/ai-gateway/models) for the full list.
 
@@ -209,6 +210,10 @@ Errors the gateway generates itself, such as an unknown model, use an OpenAI-sty
 ```
 
 Quota blocks and upstream errors use a flat object with `error_code` and `message` fields instead. See [Error response formats](/docs/ai-gateway/troubleshooting#error-response-formats).
+
+## Use with coding agents
+
+[Aider](/guides/aider-neon-ai-gateway) and [Cline](/guides/cline-neon-ai-gateway) send every model to this endpoint by default. [OpenCode](/guides/opencode-neon-ai-gateway) and [Kilo Code](/guides/kilo-code-neon-ai-gateway) send it every model except GPT and Grok. Most other [coding agents](/docs/ai-gateway/coding-agents) use it for models like Gemini, Kimi, and GLM.
 
 ## Next steps
 

@@ -14,7 +14,8 @@ summary: >-
   projects can be recovered within a 7-day window using the Console, CLI, or API.
 redirectFrom:
   - /docs/get-started/projects
-updatedOn: '2026-12-08T22:19:07.522Z'
+  - /docs/get-started/setting-up-a-project
+updatedOn: '2026-12-22T13:57:35.694Z'
 ---
 
 In Neon, the project is your main workspace. Within a project, you create branches for different workflows, like environments, features, or previews. Each branch contains its own databases, roles, computes, and replicas. Your [Neon Plan](/docs/introduction/plans) determines how many projects you can create and the resource limits within those projects.
@@ -27,7 +28,7 @@ When you add a new project, Neon creates the following resources by default:
 - A single primary read-write compute. This is the compute associated with the branch. For more information, see [Manage computes](/docs/manage/computes).
 - A Postgres database that resides on the project's default branch. If you did not specify your own database name when creating the project, the database created is named `neondb`.
 - A Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a default role named `neondb_owner`.
-- Postgres storage depends on your [Neon plan](/docs/introduction/plans). **On paid plans (Launch and Scale), there's no hard per-branch size limit**; your storage grows with your usage, and you pay only for the storage you use. The Free plan includes 1 GB of Postgres storage per project, shared across all branches. This is separate from [Object Storage](/docs/storage/overview), which has its own allowance.
+- Postgres storage depends on your [Neon plan](/docs/introduction/plans). **On paid plans (Launch and Scale), there's no hard per-branch size limit**; your storage grows with your usage, and you pay only for the storage you use. The Free plan includes 1 GB of Postgres storage per project. The limit is enforced on each branch: writes fail on a branch once its databases reach 1 GB. This is separate from [Object Storage](/docs/storage/overview), which has its own allowance.
 
 ## Create a project
 
@@ -41,7 +42,7 @@ You can create a project from the Console or the Neon CLI. To create one with th
 
 1. Navigate to the [Neon Console](https://console.neon.tech).
 2. Click **New Project**.
-3. Enter a **Project name** and choose a **Region** (the cloud provider is part of the region). Project names are limited to 64 characters.
+3. Enter a **Project name** and choose a **Region** (the cloud provider is part of the region). In the Console, a project name can be up to 64 characters. The API and CLI accept up to 256.
 4. Under **Services**, choose what to enable. **Postgres database** is on by default (expand it to set the **Postgres version**). Where the selected region supports them, you can also enable **Object storage**, **Functions**, **AI gateway**, and **Neon Auth**. Services that aren't available in the selected region aren't shown.
 5. Click **Create project**.
 
@@ -70,6 +71,10 @@ To view your projects:
 1. Navigate to the [Neon Console](https://console.neon.tech).
 1. From the profile menu in the top-right of the console, select your organization.
 1. The **Projects** page lists your projects, including any projects that have been shared with you.
+
+### A database you use isn't in any of your organizations
+
+A platform that creates a Neon database for you, such as Replit, may provision it in the platform's own Neon organization. Your app connects to it, but it doesn't appear in your organizations, and you can't transfer it into one. To own it, copy the database into a project in your organization with the [Import Data Assistant](/docs/import/import-data-assistant) or another [migration method](/docs/import/migrate-intro), then point your app at the new connection string.
 
 ## Project settings
 
@@ -327,7 +332,7 @@ To remove an IP configuration entirely to go back to the default "no IP restrict
 
 <TabItem>
 
-The [Neon CLI ip-allow command](/docs/cli/ip-allow) supports removing an IP Allow configuration. To do so, specify `--ip-allow reset` without specifying any IP address values:
+The [Neon CLI ip-allow command](/docs/cli/ip-allow) supports removing an IP Allow configuration. To do so, run `neon ip-allow reset` without any IP addresses:
 
 ```bash
 neon ip-allow reset
@@ -337,7 +342,7 @@ neon ip-allow reset
 
 <TabItem>
 
-Specify the `ips` option with an empty string. If applicable, also include `"protected_branches_only": false`.
+Specify the `ips` option as an empty array (`[]`). If applicable, also include `"protected_branches_only": false`.
 
 ```bash
 curl -X PATCH \

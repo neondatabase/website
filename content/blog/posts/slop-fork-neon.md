@@ -63,7 +63,7 @@ Following the same line of thinking — creating the best possible developer and
 ![Screenshot of the Neon Slop Fork dashboard showing the branch overview for the "my-app" project — compute, storage, history, and network transfer metrics, plus the primary compute and connect button.](https://cdn.neonapi.io/public/images/pages/blog/slop-fork-neon/dashboard.png)
 
 - Live demo: [Neon Slop Fork](https://neon-slop-fork.vercel.app/)
-- Source code: [GitHub Repository](https://github.com/andrelandgraf/neon-slop-fork)
+- Source code: [GitHub Repository](https://github.com/neon-solutions/neon-slop-fork)
 
 I gave my coding agent:
 

@@ -26,7 +26,10 @@ redirectFrom:
   - /docs/introduction/pricing-estimation-guide
   - /docs/introduction/billing-sample
   - /docs/introduction/pricing
-updatedOn: '2026-12-08T17:49:43.959Z'
+  - /docs/introduction/technical-preview-free-tier
+  - /docs/introduction/usage-limits
+  - /docs/reference/limits
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -130,7 +133,7 @@ Included per plan, counting the root branch:
 
 See [Extra branches](#extra-branches) for overage costs and [Storage](#storage) for how branch storage is billed.
 
-> Projects can have multiple root branches, with limits based on your plan. See [Branch types: Root branch](/docs/manage/branches#root-branch) for details.
+> Projects can have multiple [root branches](/docs/manage/branches#root-branch), with per-project limits based on your plan: **3 on Free**, **5 on Launch**, and **25 on Scale**. Restoring from a [snapshot](/docs/guides/backup-restore#restore-from-a-snapshot) creates a root branch and counts toward this limit.
 
 ### Extra branches
 
@@ -249,7 +252,7 @@ Even though child branch storage is capped at your logical data size, it's still
 
 #### Unlimited storage
 
-**Storage is unlimited on paid plans (Launch and Scale): there's no hard per-branch size limit, and your storage grows with your usage.** The Free plan is limited to 1 GB of Postgres storage per project, and to 20 GB in total across all your projects. These two limits are enforced independently: the total Postgres storage across all your Free projects can't exceed 20 GB, even though each project is also individually capped at 1 GB. This limit applies to Postgres storage and is separate from [Object Storage](#object-storage), which has its own Free allowance.
+**Storage is unlimited on paid plans (Launch and Scale): there's no hard per-branch size limit, and your storage grows with your usage.** The Free plan includes 1 GB of Postgres storage per project, up to 20 GB total across all your projects. The 1 GB limit is enforced on each branch: once the databases on a branch reach 1 GB, writes that need more space fail on that branch. Other branches aren't affected. The **Limit reached** banner in the Console and storage limit emails are based on a project total: your root branch's data size plus the data written on each child branch, including branches deleted during the current billing period. You can see these warnings while your branches still accept writes. This limit applies to Postgres storage and is separate from [Object Storage](#object-storage), which has its own Free allowance. If you reach the limit, see [Reduce your storage](/docs/introduction/reduce-storage) to free space.
 
 ### Public network transfer
 
@@ -262,6 +265,8 @@ Allowances per plan:
 - **Free**: 5 GB per project per month
 - **Launch**: 500 GB per project per month, then $0.09/GB
 - **Scale**: 500 GB per project per month, then $0.09/GB
+
+When a Free plan project exceeds its 5 GB monthly public network transfer quota, its compute is suspended and HTTP requests return `HTTP 402` until the next billing period or until you upgrade.
 
 > On all plans, the network transfer allowance is per project and shared across all products in that project, including Postgres, [Object Storage](#object-storage), and [Functions](#functions). There's no account-wide egress total: unlike Free plan Postgres storage, which is also capped at 20 GB across all projects, egress has no cap across projects. For example, 10 Free projects can each use 5 GB in the same month.
 
@@ -284,9 +289,9 @@ Available only on the **Scale** plan.
 
 ### Spending notifications
 
-Get email alerts when your organization's monthly Neon charges reach 80% and 100% of a threshold you set, so you can act before the bill grows. Available on the **Launch** and **Scale** plans.
+Set a monthly spending limit for your organization. Neon emails organization admins at 80% and 100% of the limit and can suspend services when you reach it. Available on the **Launch** and **Scale** plans.
 
-See [Spending notifications](/docs/introduction/spending-notifications) for how to set a threshold.
+See [Spending limits](/docs/introduction/spending-limits) to set one up.
 
 ### Instant restore
 
@@ -630,19 +635,21 @@ The Free plan costs $0/month and includes 100 projects, 10 branches per project,
 </FaqItem>
 
 <FaqItem question="What happens if I exceed my Free plan limits?">
-On the Free plan, limits apply to each project separately. When a project runs out of its 100 CU-hours, that project's compute is suspended until the next billing period or until you upgrade. Each project also has its own 5 GB of public network transfer per month, shared by Postgres, Object Storage, and Neon Functions in that project. When the project uses it up, all three are restricted in that project until the next billing period or until you upgrade, and its compute is suspended. Your other projects aren't affected. Exceeding the 1 GB per-project storage cap, or the 20 GB total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
+On the Free plan, limits apply to each project separately. When a project runs out of its 100 CU-hours, that project's compute is suspended until the next billing period or until you upgrade. Each project also has its own 5 GB of public network transfer per month, shared by Postgres, Object Storage, and Neon Functions in that project. When the project uses it up, all three are restricted in that project until the next billing period or until you upgrade: its compute is suspended and HTTP requests return `HTTP 402`. Your other projects aren't affected. When a project reaches the 1 GB per-project storage cap, or your projects reach the 20 GB total cap, operations that need more space, such as inserts, updates, and index builds, fail until you free space or upgrade. Deletes, `TRUNCATE`, and dropping tables still work, so you can free space. See [Reduce your storage](/docs/introduction/reduce-storage). Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
 </FaqItem>
 
 <FaqItem question="How do I restore or export a Free plan project that hit its limits?">
 It depends on which limit you hit. If you hit the storage limit, your compute stays available. You can still query the project or export it with [pg_dump](/docs/import/migrate-from-postgres), but writes fail until you free space or upgrade.
 
-If you ran out of CU-hours or public network transfer, the compute is suspended until the next billing period, and connections, including `pg_dump`, fail with SQLSTATE `53000`. To restore access sooner, upgrade the organization that contains the project to Launch (**Billing** > **Change plan** in the Neon Console). Launch has no minimum monthly fee and invoices under $0.50 are not collected, so if you only restore access or export your data and then downgrade, the round trip usually costs nothing. When you downgrade back to Free, the plan change resets the Free plan's monthly compute and network transfer allowances. If you plan to export your data, do it before you downgrade, because `pg_dump` counts toward network transfer. If you ran out of network transfer, check what's using it so the project doesn't hit the limit again. See [Reduce network transfer costs](/docs/introduction/network-transfer).
+If you ran out of CU-hours or public network transfer, the compute is suspended until the next billing period, and connections, including `pg_dump`, fail with SQLSTATE `53000`. To restore access sooner, upgrade the organization that contains the project to Launch (**Billing** > **Change plan** in the Neon Console). If the project is in a Vercel-managed organization, you change the plan in Vercel and pay through your Vercel invoice instead. See [Managing & billing](/docs/guides/vercel-managed-integration#managing-and-billing). In a Neon-managed organization, Launch has no minimum monthly fee and invoices under $0.50 are not collected, so if you only restore access or export your data and then downgrade, the round trip usually costs nothing. When you downgrade back to Free, the plan change resets the Free plan's monthly compute and network transfer allowances. If you plan to export your data, do it before you downgrade, because `pg_dump` counts toward network transfer. If you ran out of network transfer, check what's using it so the project doesn't hit the limit again. See [Reduce network transfer costs](/docs/introduction/network-transfer).
 
 You can load a dump into a new project in another Free organization, as long as the data fits within the Free plan's 1 GB per-project storage limit. You can't use [project transfer](/docs/manage/orgs-project-transfer) to move a project from a Launch organization to a Free one, because the destination organization must be on the same plan or higher.
 </FaqItem>
 
 <FaqItem question="How do I upgrade or downgrade my plan?">
 In the Neon Console, go to **Billing** and select **Change plan**. After an upgrade, a compute picks up the new plan limits (such as maximum compute size) the next time it restarts. Before you downgrade, remove any projects, branches, or data that exceed the new plan's allowances. See [Change your plan](/docs/introduction/manage-billing#change-your-plan).
+
+In a Vercel-managed organization, Vercel manages your Neon subscription, so you change the plan in Vercel. On the **Billing** page, click **Manage Neon subscription** to open the integration in Vercel. See [Managing & billing](/docs/guides/vercel-managed-integration#managing-and-billing).
 </FaqItem>
 
 <FaqItem question="Do you charge for idle computes?">
@@ -670,7 +677,7 @@ For more detailed strategies, see our [Cost optimization](/docs/introduction/cos
 </FaqItem>
 
 <FaqItem question="Do you offer credits for startups?">
-Yes, venture-backed startups may apply for the Neon Startup Program. Learn more: [Startup Program](/startups)
+Yes. Self-funded and venture-backed startups can apply for the Databricks Startup Program, which gives credits for Neon and Databricks. Startup Program credits cover paid-plan usage, so upgrade to a paid plan, with a payment method on file, for them to take effect. Learn more: [Startup Program](/startups)
 </FaqItem>
 
 <FaqItem question="How is storage charged for snapshots?">

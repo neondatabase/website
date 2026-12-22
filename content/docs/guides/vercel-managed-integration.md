@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-11T11:30:12.761Z'
+updatedOn: '2026-12-22T13:43:17.485Z'
 ---
 
 <InfoBlock>
@@ -24,7 +24,7 @@ updatedOn: '2026-12-11T11:30:12.761Z'
 <a href="#installation-walkthrough">How to install it from the Vercel Marketplace</a>
 <a href="#enable-automated-preview-branching-recommended">How (and why) to enable automated Preview Branching</a>
 <a href="#choose-a-production-branch">How to choose which branch feeds Vercel Production</a>
-<a href="#managing--billing">Where to manage billing and configuration</a>
+<a href="#managing-and-billing">Where to manage billing and configuration</a>
 </DocsList>
 
 <DocsList title="Related topics" theme="docs">
@@ -125,7 +125,7 @@ Once enabled, the flow looks like this:
 
 1.  Developer pushes to feature branch → Vercel kicks off Preview Deployment.
 2.  Vercel sends a webhook to Neon → Neon creates branch `preview/<git-branch>` from your default branch, or reuses it if it already exists.
-3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings).
+3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings). The connection uses the `neondb_owner` role on the preview branch. If the branch has no `neondb_owner` role, the integration uses the first role the Neon API lists for the branch, and you can't predict which one that is. To control which role your previews use, keep the `neondb_owner` role on the branch your preview branches are created from.
 4.  (Optional) Run migrations in build step so schema matches code.
 
     ![Vercel build commands](/docs/guides/vercel_build_command.png)
@@ -198,19 +198,21 @@ Because your database is managed by Vercel, you can only perform these actions *
 
 Everything else (querying data, branching, monitoring usage) works exactly the same in the Neon Console.
 
+If Neon grants your organization credits, Neon applies them to the usage it reports to Vercel. Your Vercel invoice shows the Neon charge after credits, and any unused credit stays on your Neon account. Credits are applied on the Neon side only, so there's nothing for Vercel to sync to your invoice. Credits apply to usage that Neon hasn't invoiced yet. They don't change a Vercel invoice that's already been issued.
+
 You can rename a database from either side. Renaming the project in the Neon Console or with the Neon API also renames the database in Vercel, so the names stay in sync.
 
 If you're on Neon's Scale plan, you can open support tickets for any Neon issue directly from the Neon Console. See [Support tickets](/docs/introduction/support#support-tickets) for details.
 
 ### Team member synchronization
 
-Team membership changes in Vercel automatically sync to your Neon organization:
+Team membership changes in Vercel usually sync to your Neon organization automatically:
 
 - **Initial access**: Team members must click **Open in Neon** from the Vercel integration page and complete authentication before they appear in the Neon organization. This one-time step links their Vercel identity to Neon.
 - **Role changes**: When a team member's role changes in Vercel, their Neon role updates based on Vercel's JWT token mapping (see [FAQ](#why-do-vercel-team-members-with-member-role-have-the-admin-role-in-neon) for details). Most Vercel roles (Owner, Admin, Member) map to 'Admin' in Neon, while read-only roles (Viewer, Billing) map to 'Member' in Neon.
-- **Removals**: When a user is removed from your Vercel team, they're automatically removed from the associated Neon organization.
+- **Removals**: When you remove someone from your Vercel team, Vercel notifies Neon, and Neon removes them from the associated Neon organization. If that notice doesn't reach Neon, Neon removes them the next time they log in to Neon. Until then, they remain a member and still appear in the organization's member list.
 
-This ensures both platforms stay aligned for security and access control.
+This sync helps keep both platforms aligned for security and access control.
 
 <Admonition type="note">
 Organizations managed through the Vercel-managed integration use Neon's legacy roles (Admin and Member), as described above. The newer [organization roles and per-project permissions](/docs/manage/user-permissions) don't apply to Vercel-managed organizations.
@@ -355,6 +357,14 @@ Set a **Custom Prefix** for the second database. For example, the prefix `RT` gi
 ### Realtime shows as off in Vercel
 
 The database's **Settings** page in Vercel can show **Realtime** as **False** for a database you created with Realtime on, and turning it on there has no effect. You can only turn on Realtime when you create a database. To check whether it's on, look for the `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` variables in your Vercel project.
+
+### Emails from Neon don't arrive at an Apple Private Relay address
+
+If your Vercel account uses an Apple Hide My Email address (one that ends in `@privaterelay.appleid.com` or `@private.icloud.com`), emails Neon sends to it, such as verification emails, may never reach your inbox. Neon can't change the address Vercel shares with it. To work around it:
+
+1. Create a Vercel account with a regular email address.
+2. Add that account to your Vercel team. On the Vercel Hobby plan, you have to upgrade the team before you can add a member.
+3. Open the Neon Console from the integration page with that account.
 
 ### Preview deployments can't connect to the database
 
