@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:05:18.254Z'
+updatedOn: '2026-12-22T23:42:13.174Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -146,7 +146,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
 
 ## Tool calling
 
-Tool calling uses the standard OpenAI `tools` format, so code written for OpenAI's [function calling](https://platform.openai.com/docs/guides/function-calling) works unchanged with your Neon base URL and credential. Send `tools` with the request. When the response has `finish_reason: "tool_calls"`, run each call in `message.tool_calls`, send each result back as a `tool` message with the call's `tool_call_id`, and call the model again. A model can make more than one call in a turn.
+Tool calling uses the standard OpenAI `tools` format, so code written for OpenAI's [function calling](https://developers.openai.com/api/docs/guides/function-calling) works unchanged with your Neon base URL and credential. Send `tools` with the request. When the response has `finish_reason: "tool_calls"`, run each call in `message.tool_calls`, send each result back as a `tool` message with the call's `tool_call_id`, and call the model again. A model can make more than one call in a turn.
 
 Most chat models support tools. To check a model, look for `tools` in its `supported_parameters` from [`GET /v1/models`](/docs/ai-gateway/models#list-available-models).
 
