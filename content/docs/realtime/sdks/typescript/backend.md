@@ -3,7 +3,7 @@ title: 'TypeScript SDK: Backend'
 subtitle: Define live queries and seal them on your server with @neon/realtime/server
 summary: Reference for the Realtime Backend module, @neon/realtime/server, which creates the Realtime server, seals live queries for untrusted clients and subscribes to queries directly from trusted backend code.
 enableTableOfContents: true
-updatedOn: '2026-12-22T09:58:37.949Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 Import the Backend module from `@neon/realtime/server`. It runs only on your server, because it uses your Realtime secret. It defines live queries and seals them, so an untrusted client can subscribe to a query without being able to read or change it. It's taught in the [Defining queries](/docs/realtime/guides/queries) guide.

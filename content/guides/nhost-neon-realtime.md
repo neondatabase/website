@@ -4,7 +4,7 @@ subtitle: Use Nhost Auth tokens to authorize Neon Realtime queries, so signed-in
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-01T06:00:00.000Z'
-updatedOn: '2026-12-22T09:58:37.949Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 Hasura subscriptions rerun each query every second to look for changes. [Neon Realtime](/docs/realtime/overview) sends changes as they happen instead, using Postgres logical replication, and it also sees changes made outside Hasura. Users still sign in with Nhost Auth. A Neon Function checks their access token and creates a sealed query that only returns their own rows.

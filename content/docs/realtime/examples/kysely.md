@@ -4,7 +4,7 @@ subtitle: 'Using Realtime with your Kysely schema and queries.'
 summary: >-
   Use Kysely with Neon Realtime: add the Kysely adapter, seal a Kysely select, keep live rows typed and return the txid from Kysely writes.
 enableTableOfContents: true
-updatedOn: '2026-12-22T09:58:37.949Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 This page shows how to build a Realtime app with [Kysely](https://kysely.dev), using your existing schema, queries, types and writes.

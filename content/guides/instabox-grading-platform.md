@@ -4,7 +4,7 @@ subtitle: Grade each student submission on a fresh InstaBox machine with no cred
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-22T09:58:37.949Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 Auto-grading has grown fast: in [The Rise of Program Auto-grading in Introductory CS Courses](https://peer.asee.org/the-rise-of-program-auto-grading-in-introductory-cs-courses-a-case-study-of-zylabs), the zyLabs auto-grader went from 24,216 to 132,121 students a year between 2016 and 2020. With [InstaBox](https://instabox.sh), you can run each submission on a new machine that can't reach your keys or the internet, and then delete the machine.

@@ -4,7 +4,7 @@ subtitle: 'Using Realtime with Mastra to keep users and agents in sync.'
 summary: >-
   Use Mastra with Neon Realtime: start agents from your writes, store their memory and traces in Postgres, sync them to the browser and restart them when users edit.
 enableTableOfContents: true
-updatedOn: '2026-12-22T09:58:37.949Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 To Realtime, a [Mastra](https://mastra.ai) agent is one more writer on your data. This example [triggers agents when users write data](#start-agents-from-your-writes) and [syncs agent activity](#sync-agent-activity-to-the-browser) and [agent sessions](#store-mastras-data-in-your-database) through the database.

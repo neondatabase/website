@@ -4,7 +4,7 @@ summary: >-
   How Realtime works and how the layers compose and fit together.
 titleWidth: '530'
 enableTableOfContents: true
-updatedOn: '2026-12-22T09:58:37.949Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 Realtime is a live SQL query and sync engine, with (optional) higher-level reactivity primitives for client-side development.
