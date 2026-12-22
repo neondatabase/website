@@ -1,7 +1,7 @@
 ---
 title: Back up a database on Neon with ReviveDB and test that it restores
 subtitle: Schedule backups outside your Neon project, check that each one restores, and restore one into a Neon branch
-author: revivedb
+author: ak-d
 enableTableOfContents: true
 createdAt: '2026-12-22T00:00:00.000Z'
 updatedOn: '2026-12-22T09:34:27.000Z'
