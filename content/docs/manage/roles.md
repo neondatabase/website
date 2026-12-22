@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-18T17:37:37.559Z'
+updatedOn: '2026-12-22T19:08:05.154Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -43,7 +43,7 @@ Neon supports creating and managing roles from the following interfaces:
 Roles created in the Neon Console or API, roles created with `neon roles create` unless you pass `--access`, and the role created with a Neon project are granted membership in the `neon_superuser` role. Users can't log in as `neon_superuser`, but they inherit the privileges assigned to this role. The privileges and predefined role memberships granted to `neon_superuser` include:
 
 - `CREATEDB`: Provides the ability to create databases.
-- `CREATEROLE`: Provides the ability to create new roles (which also means it can alter and drop roles).
+- `CREATEROLE`: Provides the ability to create new roles, and to alter and drop roles. On Postgres 16 and later, altering or dropping a role also needs the `ADMIN` option on it, which your role gets on the roles it creates with SQL. See [Change LOGIN on Postgres 16 and later](#change-login-on-postgres-16-and-later).
 - `BYPASSRLS`: Provides the ability to bypass row-level security (RLS) policies. This attribute is only included in `neon_superuser` roles in projects created after the [August 15, 2023 release](/docs/changelog/2023-08-15).
 - `NOLOGIN`: The role cannot be used to log in to the Postgres server. Neon is a managed Postgres service, so you cannot access the host operating system directly.
 - `pg_read_all_data`: A predefined Postgres role provides the ability to read all data (tables, views, sequences), as if having `SELECT` rights on those objects, and `USAGE` rights on all schemas.
@@ -98,13 +98,13 @@ Creating a role, deleting a role, and resetting a password need a read-write com
 Create a role with [`neon roles create`](/docs/cli/roles#create). Pass `--no-login` to create a passwordless role:
 
 ```bash
-neon roles create --name alex
+neon roles create --name alex --no-login --project-id <project-id>
 ```
 
-By default, the role joins `neon_superuser`. Pass `--access read_only` or `--access read_write` to create a role scoped to one database's tables instead:
+By default, the role joins `neon_superuser`. Pass `--access read_only` or `--access read_write` to create a role scoped to one database's tables instead (see [Create a least-privilege role](#create-a-least-privilege-role)):
 
 ```bash
-neon roles create --name reporting --access read_only
+neon roles create --name reporting --access read_only --project-id <project-id>
 ```
 
 </TabItem>
@@ -423,6 +423,8 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 
 </details>
 
+If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
+
 </TabItem>
 
 </Tabs>
@@ -437,13 +439,15 @@ ALTER ROLE role_name WITH PASSWORD 'new_password';
 For password requirements, see [Manage roles with SQL](/docs/manage/roles#manage-roles-with-sql). A password set in SQL is saved in your statement history. To avoid that, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
 </Admonition>
 
-A password reset takes effect immediately: the old password stops working on the next connection, so copy the new connection string from the **Connect** modal and update it wherever it is stored (deployment environment variables, secret managers, and `.env` files). Resets are branch-scoped, so reset the role on each branch where it is used.
+A password reset takes effect as soon as the compute applies it. After that, the old password stops working on the next connection, so copy the new connection string from the **Connect** modal and update it wherever it is stored (deployment environment variables, secret managers, and `.env` files). Resets are branch-scoped, so reset the role on each branch where it is used.
 
 A reset from the Console, CLI, or API changes only the password. The role keeps its other attributes (`NOLOGIN`, `VALID UNTIL`, `CONNECTION LIMIT`), memberships, and grants.
 
 Existing open sessions, including already-authenticated pooled connections through PgBouncer, remain connected until they close or the compute restarts or suspends. To disconnect existing direct and pooled connections immediately and require every client to re-authenticate with the new password, [restart the compute](/docs/manage/computes#restart-a-compute).
 
 Resetting a password is also how you rotate the credential behind a connection string. To rotate after a leak or as routine security practice, see [Rotate credentials](/docs/security/security-overview#rotate-credentials).
+
+Console and API password resets apply to the compute asynchronously through an `apply_config` operation. Wait for the operation to finish before testing a login, or use [`neon roles reset-password`](/docs/cli/roles#reset-password), which waits by default. Connecting before the update finishes can fail with `SQLSTATE 28P01` (`password authentication failed`).
 
 ### Set a first password on a role created with SQL
 
@@ -459,9 +463,9 @@ Set a first password with SQL, then reset it from the Console, CLI, or API:
 ALTER ROLE app_user WITH PASSWORD '<temporary_password>';
 ```
 
-If the role's `VALID UNTIL` timestamp is in the past, any SQL `ALTER ROLE ... PASSWORD` statement fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`), because Neon reads the role's current password before it forwards the change. The statement rolls back, and the password Neon stores doesn't change. Resetting the password from the Console, CLI, or API alone doesn't help either: the reset succeeds, but the role stays expired, so sign-in still fails.
+If the role's `VALID UNTIL` timestamp is in the past, an `ALTER ROLE ... PASSWORD` statement that leaves it in the past fails on the compute with SQLSTATE `XX000` (`Failed to get encrypted password: User "<role>" has an expired password.`). It fails because Neon reads the role's current password before it forwards the change. The statement rolls back, and the password Neon stores doesn't change. For a role that has a password, resetting it from the Console, CLI, or API alone doesn't help either: the reset succeeds, but the role stays expired, so sign-in still fails.
 
-Move `VALID UNTIL` forward first, without a password in the statement, then reset the password from the Console, CLI, or API:
+If the expired role already has a password, move `VALID UNTIL` forward first, without a password in the statement, then reset the password from the Console, CLI, or API:
 
 ```sql
 ALTER ROLE app_user VALID UNTIL 'infinity';
@@ -471,9 +475,46 @@ ALTER ROLE app_user VALID UNTIL 'infinity';
 neon roles reset-password app_user
 ```
 
-If you intentionally keep the role's password expired between maintenance windows, set `VALID UNTIL` back to a past timestamp afterward (`ALTER ROLE app_user VALID UNTIL '<past_timestamp>';`). The role keeps its `LOGIN`/`NOLOGIN` attribute, memberships, and grants. Anyone with access to the project can view a role's password in Neon; resetting a password does not clear `NOLOGIN`, so another `neon_superuser` role must run `ALTER ROLE app_user LOGIN` when you are ready to allow logins.
+If the expired role has no password, moving `VALID UNTIL` forward isn't enough: the reset still fails with `cannot update password for role without password`. Set a temporary password and move `VALID UNTIL` forward in the same statement, then reset the password from the Console, CLI, or API:
+
+```sql
+ALTER ROLE app_user PASSWORD '<temporary_password>' VALID UNTIL 'infinity';
+```
+
+```bash
+neon roles reset-password app_user
+```
+
+This also removes an expiry you set on purpose. If you intentionally keep the role's password expired between maintenance windows, set `VALID UNTIL` back to a past timestamp afterward (`ALTER ROLE app_user VALID UNTIL '<past_timestamp>';`). The role keeps its `LOGIN`/`NOLOGIN` attribute, memberships, and grants. Anyone with access to the project can view a role's password in Neon; resetting a password does not clear `NOLOGIN`, so run `ALTER ROLE app_user LOGIN` when you are ready to allow logins.
 
 A password set in SQL is saved in `pg_stat_statements` and in the SQL Editor's query history. To keep a role's real password out of both, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
+
+#### Change LOGIN on Postgres 16 and later
+
+On Postgres 16 and later, `CREATEROLE` isn't enough to change another role's `LOGIN`, `VALID UNTIL`, or password. Your role also needs the `ADMIN` option on that role. Your role gets it on the roles it creates with SQL, so run `ALTER ROLE app_user LOGIN` as the role that created `app_user`. Another `neon_superuser` role gets this error instead:
+
+```text
+ERROR:  permission denied to alter role
+DETAIL:  Only roles with the CREATEROLE attribute and the ADMIN option on role "app_user" may alter this role.
+```
+
+Your roles don't have the `ADMIN` option on the default owner role (such as `neondb_owner`) or on roles created in the Console, CLI, or API. You can't change `LOGIN` or `VALID UNTIL` on these roles with SQL, even from another `neon_superuser` role. On Postgres 14 and 15, any role with `CREATEROLE` can change `LOGIN` on an ordinary role created with SQL, such as `app_user`, whichever role created it.
+
+## Create a least-privilege role
+
+To create a restricted application role in one command without placing its final password in SQL history, use [`neon roles create`](/docs/cli/roles#create) with `--access read_write` or `--access read_only`:
+
+```bash
+neon roles create --name <role_name> --access read_write --database <db> --schema public
+```
+
+Replace `--access read_write` with `--access read_only` for read-only table access. When you run this command, the Neon CLI:
+
+1. Creates a non-`neon_superuser` role with `NOLOGIN` and a random throwaway password, and grants the requested privileges on the specified database and schema.
+2. Resets the role's password through the Neon API to a generated SCRAM verifier.
+3. Waits for the compute to apply the configuration (`apply_config`), then enables `LOGIN` and prints the new password.
+
+If your application needs narrower access (for example, specific tables or columns), adjust the role's grants afterward with `REVOKE` and `GRANT` statements, or create the role directly with [SQL](#manage-roles-with-sql).
 
 ## Manage roles with SQL
 
@@ -504,7 +545,9 @@ CREATE ROLE <name> WITH LOGIN PASSWORD 'password';
 
   Example password: `T3sting!23Ab` (DO NOT USE THIS EXAMPLE PASSWORD)
 
-  Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported. A SCRAM or MD5 hash, including the one psql's `\password` command computes on your machine, fails with `Neon only supports being given plaintext passwords`. Use `ALTER ROLE <name> WITH PASSWORD '<password>'` instead of `\password`.
+  Passwords must be supplied in plain text but are encrypted when stored. Hashed passwords are not supported. Passing a pre-hashed `SCRAM-SHA-256$...` or `md5` string, or using psql's `\password` command (which hashes on the client), fails at `COMMIT` with `SQLSTATE XX000` (`SendDeltasToControlPlane`, HTTP 400) and `Neon only supports being given plaintext passwords`. Use `ALTER ROLE <name> WITH PASSWORD '<password>'` instead of `\password`.
+
+  Console, CLI, and API password resets require the role to already have a password. If a role has `PASSWORD NULL` (created without a password clause), set an initial plaintext password with `ALTER ROLE <name> WITH PASSWORD '<temporary_password>'` first, then reset it. See [Set a first password on a role created with SQL](#set-a-first-password-on-a-role-created-with-sql).
 
   The guidelines should help you create a password with approximately 60 bits of entropy. However, depending on the exact characters used, the actual entropy might vary slightly. Always aim for a longer and more complex password if you're uncertain. It's also recommended to use a trusted password manager to create and store your complex passwords safely.
 
@@ -516,6 +559,14 @@ CREATE ROLE <name> WITH LOGIN PASSWORD 'password';
 
   Use a longer password with more character types, then run the statement again.
   </Admonition>
+
+<Admonition type="note" title="SQL password logging and statement history">
+In Neon computes, `log_statement` defaults to `none`, so normal SQL statements (including `CREATE ROLE ... PASSWORD` and `ALTER ROLE ... PASSWORD`) are not written to Postgres server logs.
+
+`pg_stat_statements` (which backs the [Query performance](/docs/introduction/monitor-query-performance) view) records query text in memory, including plaintext passwords passed in SQL. Any role with `neon_superuser` privileges can clear `pg_stat_statements` immediately with `SELECT pg_stat_statements_reset();`.
+
+Because the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) keeps query history, run SQL password statements from an external client such as [psql](/docs/connect/query-with-psql-editor), or provision the role with `neon roles create --access` so the final password is never passed in SQL.
+</Admonition>
 
 For example, to create a read-only role for one schema:
 
@@ -580,6 +631,39 @@ To get this membership automatically for the roles you create in a session, set 
 SET createrole_self_grant = 'set, inherit';
 CREATE ROLE app_user NOLOGIN;
 ```
+
+#### Why you can't revoke the creator's membership
+
+On Postgres 16 and later, when your role creates a role with SQL, Postgres grants the new role back to your role with `ADMIN` but without `INHERIT` or `SET`. The grantor is `cloud_admin`, the bootstrap superuser. You can see the grant in `pg_auth_members`:
+
+```sql
+SELECT m.rolname AS member, g.rolname AS grantor,
+       admin_option, inherit_option, set_option
+FROM pg_auth_members am
+JOIN pg_roles r ON r.oid = am.roleid
+JOIN pg_roles m ON m.oid = am.member
+JOIN pg_roles g ON g.oid = am.grantor
+WHERE r.rolname = 'app_user';
+```
+
+```text
+    member    |   grantor   | admin_option | inherit_option | set_option
+--------------+-------------+--------------+----------------+------------
+ neondb_owner | cloud_admin | t            | f              | f
+```
+
+If you set `createrole_self_grant` before creating the role, the query also returns a second row with your role as the grantor. That row is the extra grant the setting adds. The `cloud_admin` row is still there.
+
+Your role can't revoke this grant or change its options, because it doesn't have the privileges of `cloud_admin`:
+
+```sql
+REVOKE app_user FROM neondb_owner GRANTED BY cloud_admin;
+-- ERROR:  permission denied to revoke privileges granted by role "cloud_admin"
+```
+
+The error's SQLSTATE is `42501`. A plain `REVOKE app_user FROM neondb_owner` removes only grants your role made itself, such as `GRANT app_user TO CURRENT_USER`, and leaves this one in place. The grant goes away when you [drop the role](#delete-a-role-with-sql). This is how Postgres 16 and later treat a role that has `CREATEROLE` but isn't a superuser (see [Role attributes](https://www.postgresql.org/docs/16/role-attributes.html)). It's separate from `neon_superuser` membership.
+
+If two roles must not be members of each other, don't create one from the other. On Postgres 16 and later, a role with `CREATEROLE` becomes a member of every role it creates. Create both roles from a third role instead, such as `neondb_owner` or a role you use only for provisioning. Neither one is then a member of the other.
 
 ### Delete a role with SQL
 

@@ -114,6 +114,8 @@ curl -X POST http://localhost:8787/ \
   -d '{"prompt":"An astronaut drinking coffee in a neon-lit cafe"}'
 ```
 
+`neon dev` doesn't run [Python templates](/docs/compute/functions/python#start-from-a-template) yet. Deploy one to a branch to try it.
+
 ## Deploy
 
 When it works locally, deploy it to your branch:

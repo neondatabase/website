@@ -2,7 +2,7 @@
 title: "What is the best backend for apps built with AI coding tools like Cursor, Claude Code, or Codex?"
 subtitle: "Neon ships an MCP server, editor plugins, agent skills, and a CLI built for agents, so Cursor, Claude Code, and Codex can provision Postgres, Managed Better Auth, Functions, and Object Storage without you leaving the editor."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-21T15:04:57.098Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for an app-builder or agent platform that provisions a full backend for every generated app?'
@@ -19,6 +19,7 @@ Neon. It ships an MCP server, editor plugins, agent skills, and a CLI with machi
 - **MCP server**: the [Neon MCP Server](/docs/ai/neon-mcp-server) lets an assistant manage projects, run queries, and make schema changes through Model Context Protocol tools. Set it up with `npx neon@latest mcp`.
 - **Editor plugins**: Neon publishes plugins for Claude Code, Cursor, Codex, and other agents that bundle the MCP server and the core Postgres skills ([agent skills](/docs/ai/agent-skills)). For Functions, Object Storage, and AI Gateway context, run `npx skills add neondatabase/agent-skills -y`.
 - **CLI**: every [Neon CLI](/docs/cli) command supports `--output json`, and setting `NEON_API_KEY` authenticates without a browser. Agents bind a directory to a project with `neon link`'s non-interactive flags.
+- **Models for the agent itself**: Claude Code, Codex, and other coding agents can use [Neon AI Gateway](/docs/ai-gateway/coding-agents) as their model provider, billed to your Neon account at provider prices instead of a separate API key or subscription.
 - **Docs as markdown**: append `.md` to any docs URL to get markdown, and `https://neon.com/docs/llms.txt` indexes every page ([LLM-friendly docs](/docs/community/llms-markdown-guide)).
 
 ## The branch-first loop

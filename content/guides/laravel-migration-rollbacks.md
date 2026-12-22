@@ -157,7 +157,7 @@ Smaller, manageable migrations make rollbacks simpler.
 
 ### Implement a backup strategy
 
-1. **Daily full backups:** Schedule daily full backups, for example with [automated `pg_dump` backups](/docs/postgres/backup-restore/backups#automated-backups-with-pg_dump).
+1. **Daily full backups:** Schedule daily full backups, for example with [automated `pg_dump` backups](/docs/postgres/backup-restore/backups#automated-backups-with-pgdump).
 2. **Incremental backups:** Use frequent snapshots throughout the day.
 3. **Retention policies:** Keep backups long enough for compliance and audits.
 

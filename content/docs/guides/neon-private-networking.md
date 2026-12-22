@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-private-access
-updatedOn: '2026-12-15T23:25:01.341Z'
+updatedOn: '2026-12-22T00:58:22.551Z'
 ---
 
 <Admonition type="info" title="Private Networking availability">
@@ -106,6 +106,7 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.us-west-2.vpce-svc-060e0d5f582365b8e
        com.amazonaws.vpce.us-west-2.vpce-svc-07b750990c172f22f
        com.amazonaws.vpce.us-west-2.vpce-svc-0a7b662960507808f
+       com.amazonaws.vpce.us-west-2.vpce-svc-0adbd21634fb5316f
        com.amazonaws.vpce.us-west-2.vpce-svc-0ed672a4d41b5e687
        ```
 
@@ -114,6 +115,7 @@ To configure Neon Private Networking, perform the following steps:
        <TabItem>
 
        ```text filename="eu-central-1"
+       com.amazonaws.vpce.eu-central-1.vpce-svc-00ae20149559c2087
        com.amazonaws.vpce.eu-central-1.vpce-svc-0165f3a480927c9a0
        com.amazonaws.vpce.eu-central-1.vpce-svc-0260f9dcc9bf59e3e
        com.amazonaws.vpce.eu-central-1.vpce-svc-04bac3120b20929cd
@@ -122,6 +124,7 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.eu-central-1.vpce-svc-05a252e6836f01cfd
        com.amazonaws.vpce.eu-central-1.vpce-svc-05a5b03b56954593a
        com.amazonaws.vpce.eu-central-1.vpce-svc-07617c7fc17794cc7
+       com.amazonaws.vpce.eu-central-1.vpce-svc-08bdb60643f415035
        com.amazonaws.vpce.eu-central-1.vpce-svc-0efb85c929a6ee91f
        com.amazonaws.vpce.eu-central-1.vpce-svc-0fef417ecf84ed325
        ```
@@ -140,6 +143,8 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-00eb29496a51d8bee
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-01c64edf7fe936ac7
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-028cc7060eb23ff43
+       com.amazonaws.vpce.ap-southeast-1.vpce-svc-0304a72ba129a982b
+       com.amazonaws.vpce.ap-southeast-1.vpce-svc-052e94f52a058c05f
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-07c68d307f9f05687
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-0d858726de58b2185
        ```
@@ -156,6 +161,7 @@ To configure Neon Private Networking, perform the following steps:
        ```text filename="sa-east-1"
        com.amazonaws.vpce.sa-east-1.vpce-svc-03cf6c871b7ae95e8
        com.amazonaws.vpce.sa-east-1.vpce-svc-061204a851dbd1a47
+       com.amazonaws.vpce.sa-east-1.vpce-svc-0c1d77fb391150734
        ```
 
        </TabItem>
@@ -433,5 +439,7 @@ A VPC endpoint can be assigned to only one Neon organization. If you try to assi
 If you remove a VPC endpoint from a Neon organization, that VPC endpoint cannot be added back to the same Neon organization. Attempting to do so will result in an error. In this case, you must set up a new VPC endpoint.
 
 Before you remove a VPC endpoint from a Neon organization, remove it from any project-level VPC endpoint restrictions that use it. Neon doesn't let you remove an endpoint from an organization while a project in that organization is still restricted to it.
+
+This also applies to deleted projects. Deleting a project doesn't remove its VPC endpoint restriction, so the endpoint still can't be removed from the organization. To fix this, [recover the project](/docs/manage/projects#recover-a-deleted-project) within the 7-day recovery period, remove its VPC endpoint restriction, and then delete the project again. If you can't recover the project, [open a support ticket](/docs/introduction/support#support-tickets).
 
 <NeedHelp />
