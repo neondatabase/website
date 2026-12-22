@@ -79,7 +79,7 @@
   <g transform="translate(656,333.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/>
 <path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="690" y="349.5" class="label" text-anchor="start">AI Gateway</text>
-  <text x="690" y="369.5" class="code" text-anchor="start">gpt-5-mini</text>
+  <text x="690" y="369.5" class="code" text-anchor="start">gpt-5-4-mini</text>
   <path d="M214,86 L326,86" class="ln green" marker-end="url(#resend-ai-support-inbox-architecture-g)"/>
   <text x="270.0" y="77" class="small green" text-anchor="middle">email</text>
   <path d="M326,112 L218,112" class="ln green" marker-end="url(#resend-ai-support-inbox-architecture-g)"/>
