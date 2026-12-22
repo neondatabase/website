@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/concepts/anonymized-data
   - /docs/guides/neosync-anonymize
 enableTableOfContents: true
-updatedOn: '2026-11-20T19:23:34.905Z'
+updatedOn: '2026-12-18T18:40:44.503Z'
 ---
 
 <FeatureBeta />
@@ -104,6 +104,8 @@ The parent branch data remains unchanged. Rerunning anonymization applies rules 
 <Admonition type="note">
 The branch is unavailable for connections while anonymization is in progress.
 </Admonition>
+
+To check the result, open the **Tables** page for the branch. Masked tables and columns are marked there, and export and copy stay off until masking succeeds. See [Masked data on anonymized branches](/docs/guides/tables#masked-data-on-anonymized-branches).
 
 ## Manage masking rules
 

@@ -1,0 +1,27 @@
+{
+  "duration": 10000,
+  "clips": {
+    "source-1": { "start": 180, "duration": 100, "ease": [0, 0, 1, 1] },
+    "source-label-1": { "start": 223, "duration": 250, "ease": [0, 0, 1, 1] },
+    "line-1": { "start": 385, "duration": 578, "ease": [0.45, 0, 0.64, 1] },
+    "project-1": { "start": 835, "duration": 100, "ease": [0, 0, 1, 1] },
+    "project-label-1": { "start": 888, "duration": 290, "ease": [0, 0, 1, 1] },
+    "icon-1": { "start": 835, "duration": 150, "ease": [0, 0, 1, 1] },
+    "settle-1": { "start": 1660, "duration": 400, "ease": [0, 0, 1, 1] },
+    "source-2": { "start": 1660, "duration": 100, "ease": [0, 0, 1, 1] },
+    "source-label-2": { "start": 1703, "duration": 357, "ease": [0, 0, 1, 1] },
+    "line-2": { "start": 2060, "duration": 578, "ease": [0.31, 0, 0.52, 1] },
+    "project-2": { "start": 2517, "duration": 100, "ease": [0, 0, 1, 1] },
+    "project-label-2": { "start": 2570, "duration": 290, "ease": [0, 0, 1, 1] },
+    "icon-2": { "start": 2517, "duration": 150, "ease": [0, 0, 1, 1] },
+    "settle-2": { "start": 3835, "duration": 400, "ease": [0, 0, 1, 1] },
+    "source-3": { "start": 3835, "duration": 100, "ease": [0, 0, 1, 1] },
+    "source-label-3": { "start": 3878, "duration": 282, "ease": [0, 0, 1, 1] },
+    "line-3": { "start": 4072, "duration": 578, "ease": [0.37, 0, 0.58, 0.95] },
+    "project-3": { "start": 4610, "duration": 100, "ease": [0, 0, 1, 1] },
+    "project-label-3": { "start": 4663, "duration": 290, "ease": [0, 0, 1, 1] },
+    "icon-3": { "start": 4610, "duration": 150, "ease": [0, 0, 1, 1] },
+    "settle-3": { "start": 5928, "duration": 400, "ease": [0, 0, 1, 1] },
+    "reset": { "start": 9583, "duration": 417, "ease": [0, 0, 1, 1] }
+  }
+}

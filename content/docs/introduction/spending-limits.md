@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/introduction/spending-limit
   - /docs/introduction/spending-notifications
 enableTableOfContents: true
-updatedOn: '2026-12-18T10:05:45.760Z'
+updatedOn: '2026-12-18T17:07:55.038Z'
 ---
 
 <InfoBlock>
@@ -62,9 +62,11 @@ Neon compares the limit with the latest observed usage on your organization's cu
 
 ## Notifications
 
-In both modes, Neon emails organization admins when usage reaches 80% and 100% of the limit. When suspension is on, the emails also say which services will be suspended. Each email links to the spending limit settings on the **Billing** page.
+In both modes, Neon emails organization admins when usage reaches 80% and 100% of the limit. When suspension is on, the emails also say which services will be suspended. Each email links to the spending limit settings on the **Billing** page. The emails come from Neon Alerts (`alerts@email.neon.tech`).
 
-While usage stays above a threshold, you can get a repeat email about once a day until you raise the limit or the month resets. The Neon Console also shows a banner when usage is approaching or has reached the limit.
+Neon checks the latest observed usage about every 15 minutes and sends the email for the level it has reached. Usage can take 1 to 2 hours to appear, so an email can arrive after your spending has passed a threshold. If usage goes past the limit between checks, you get the 100% email without the 80% one. With suspension on, the 100% email is also your suspension notice: Neon doesn't send a separate email when services are suspended.
+
+While usage stays above a threshold, Neon sends a repeat email about every 5 days until you raise the limit or the month resets. The Neon Console also shows a banner when usage is approaching or has reached the limit.
 
 ## What happens when you reach the limit
 
@@ -80,6 +82,8 @@ With suspension on, Neon starts suspending services once it detects that usage o
 | Object Storage      | Reads, writes, and deletes are blocked.                                                                                                                                                                   |
 | AI Gateway          | Not affected. AI Gateway uses your [prepaid credit balance](/docs/ai-gateway/prepaid-credits) as its own limit.                                                                                           |
 | Metrics/logs export | Not affected. Exports continue for any telemetry that's still produced.                                                                                                                                   |
+
+You can still create a branch without a compute while services are suspended. A request that also creates a compute is blocked, so you can't connect to a new branch until services are restored.
 
 Suspension doesn't delete anything. Your databases, branches, snapshots, and stored objects stay in place, and storage charges continue to accrue while they're stored. You can't delete data while services are suspended, so to delete data and reduce storage charges, raise or disable the limit first.
 
@@ -97,6 +101,8 @@ Most requests that are blocked by the spending limit fail with an error that nam
 | Data API                               | HTTP `403` with a message about the spending limit. The `code`, `details`, and `hint` fields are `null`. |
 | Neon Functions                         | HTTP `403` with `SPENDING_LIMIT_EXCEEDED` when you invoke or deploy a function                           |
 | Object Storage (S3 API)                | HTTP `403` with the S3 error code `SPENDING_LIMIT_EXCEEDED`                                              |
+
+Object Storage `HEAD` requests, such as the `HeadObject` call `aws s3 cp` makes before a download, return a plain `403 Forbidden`, because a `HEAD` response has no body to carry the code.
 
 Some computes return their usual connection error instead of the spending limit code. If connections fail and your organization has a spending limit with suspension on, check the limit's status on the **Billing** page.
 
