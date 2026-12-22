@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/cover.png
-  alt: null
+  alt: 'Replit Agent prompt card asking to build a tech meetup site, with a Start building button, on a purple background'
 isFeatured: false
 seo:
-  title: 'Building a News App with Replit Agent: A Step-by-Step Guide - Neon'
-  description: Build and Deploy a Neon-powered full-stack app using Replit Agent
+  title: 'Building a News App with Replit Agent: A Step-by-Step Guide'
+  description: 'A step-by-step tutorial using Replit Agent to build a news app that scrapes Hacker News, stores stories in a Neon Postgres database, and deploys it.'
   keywords: []
   noindex: false
   ogTitle: 'Building a News App with Replit Agent: A Step-by-Step Guide - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/image-1-1024x576-e1bf5cae.png)
+![Replit Agent prompt box with a request to build a meetup site that collects emails and names, and a Start building button](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/image-1-1024x576-e1bf5cae.png)
 
 **Replit released** [Replit Agent](https://docs.replit.com/replitai/agent)**, an AI Software Engineer that helps build full-stack apps. Replit Agent includes a planner, a code editor, integrations to third-party APIs such as Discord and Stripe, and the ability to create and deploy Postgres databases** [powered by Neon](https://neon.com/blog/neon-replit-integration).
 
@@ -109,7 +109,7 @@ Pro Tip: Click on “Improve Prompt” to generate a detailed prompt.
 
 2\. Approve the plan, and the agent will begin building the files and dependencies for your project.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235203-1024x551-a46c9b5b.png)
+![Replit Agent proposing a Hacker News reader plan with Flask and PostgreSQL, with an Approve plan and start button](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235203-1024x551-a46c9b5b.png)
 
 ### Step 4: Watch the Project Build
 
@@ -121,7 +121,7 @@ As the agent starts working, you’ll see:
 
 – A live console where the app is being compiled and executed
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235341-1024x551-649e9683.png)
+![Replit workspace with a SQLAlchemy Article model in models.py while the agent installs Flask and other packages](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235341-1024x551-649e9683.png)
 
 ### Step 5: Customize the Scraper
 
@@ -131,7 +131,7 @@ The scraper will continuously collect data from the **Hacker News** website. It�
 
 – **Flask** for handling API requests
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235411-1024x551-3a419df7.png)
+![Replit editor showing database.py, which sets up Flask-SQLAlchemy, while the agent edits models.py, scraper.py and app.py](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235411-1024x551-3a419df7.png)
 
 You can inspect the scraper code, which will look something like this:
 
@@ -171,7 +171,7 @@ if __name__ == '__main__':
 
 The Replit Agent automatically integrates Postgres to store your scraped news data.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235804-1024x551-378b1714.png)
+![Replit PostgreSQL panel showing a connected database with an article table, Powered by Neon](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235804-1024x551-378b1714.png)
 
 You can manage and view the schema within the Replit interface. Navigate to the Postgres section to see the schema.
 
@@ -189,7 +189,7 @@ The Replit Agent creates `base.html` and `index.hmtl` pages in the template fold
 
 After ensuring the app works as expected, you can deploy it directly from Replit. Simply click the **Deploy** button, and Replit will handle hosting and deployment for you.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235502-1024x551-b5f91cfb.png)
+![Replit preview of the hn_reader app listing Hacker News articles with points, comments and time in a terminal style](https://cdn.neonapi.io/public/images/pages/blog/building-a-news-app-with-replit-agent-a-step-by-step-guide/screenshot-2024-11-12-at-235502-1024x551-b5f91cfb.png)
 
 ### Step 9: Review the Results
 

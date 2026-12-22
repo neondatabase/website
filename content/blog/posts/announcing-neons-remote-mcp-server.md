@@ -17,20 +17,20 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-neons-remote-mcp-server/cover.jpg
-  alt: null
+  alt: 'Metallic server stack with the Neon logo on top and MCP printed on the base, on a purple background'
 isFeatured: true
 seo:
   title: Announcing Neon’s Remote MCP Server - Neon
-  description: Bringing MCP Servers to the cloud
+  description: 'Neon''s remote MCP server is hosted at mcp.neon.tech, so clients like Cursor and Windsurf connect over OAuth without creating API keys or upgrading locally.'
   keywords: []
   noindex: false
   ogTitle: Announcing Neon’s Remote MCP Server - Neon
-  ogDescription: Bringing MCP Servers to the cloud
+  ogDescription: 'Neon''s remote MCP server is hosted at mcp.neon.tech, so clients like Cursor and Windsurf connect over OAuth without creating API keys or upgrading locally.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-neons-remote-mcp-server/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/announcing-neons-remote-mcp-server/neon-remote-mcp-server-cover-v2-5971f229.jpg)
+![Server stack illustration with the Neon logo and the label MCP, representing Neon's remote MCP server](https://cdn.neonapi.io/public/images/pages/blog/announcing-neons-remote-mcp-server/neon-remote-mcp-server-cover-v2-5971f229.jpg)
 
 At Neon, we like to be on top of things, especially when it comes to AI. We first announced our MCP server [back on December 3rd, 2024](https://neon.com/blog/let-claude-manage-your-neon-databases-our-mcp-server-is-here). That was a long time before MCP really took off, and we’ve been iterating on our MCP server’s capabilities ever since. You can read more about our MCP server [in our docs](https://neon.com/docs/ai/neon-mcp-server).
 
@@ -64,10 +64,10 @@ Here’s a video of everything from start to finish using Windsurf:
 
 <br />If you’re looking for instructions for different clients, here they are:
 
-- [Claude Desktop](https://neon.tech/guides/neon-mcp-server)
-- [Cursor](https://neon.tech/guides/cursor-mcp-neon)
-- [Cline](https://neon.tech/guides/cline-mcp-neon)
-- [Windsurf](https://neon.tech/guides/windsurf-mcp-neon)
+- [Claude Desktop](https://neon.com/guides/neon-mcp-server)
+- [Cursor](https://neon.com/guides/cursor-mcp-neon)
+- [Cline](https://neon.com/guides/cline-mcp-neon)
+- [Windsurf](https://neon.com/guides/windsurf-mcp-neon)
 
 Note that these instructions might still refer to the self-managed version of our MCP Server, but in time they will all be updated to have both methods.
 

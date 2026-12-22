@@ -11,7 +11,8 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/connect/connection-string
   - /docs/introduction/connection-string
-updatedOn: '2026-09-16T20:12:32.981Z'
+  - /docs/connect/connection-details
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 <InfoBlock>

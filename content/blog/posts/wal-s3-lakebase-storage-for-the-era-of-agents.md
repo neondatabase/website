@@ -23,15 +23,11 @@ cover:
 isFeatured: true
 seo:
   title: 'WAL + S3: Lakebase storage for the era of agents - Neon'
-  description: >-
-    How treating WAL as the source of truth changes the way you work with
-    Postgres (a deep dive)
+  description: 'How Lakebase Postgres makes the WAL the source of truth, with safekeepers, pageservers and S3 enabling branching, instant restore, and time travel queries.'
   keywords: []
   noindex: false
   ogTitle: 'WAL + S3: Lakebase storage for the era of agents - Neon'
-  ogDescription: >-
-    How treating WAL as the source of truth changes the way you work with
-    Postgres (a deep dive)
+  ogDescription: 'How Lakebase Postgres makes the WAL the source of truth, with safekeepers, pageservers and S3 enabling branching, instant restore, and time travel queries.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/wal-s3-lakebase-storage-for-the-era-of-agents/cover.jpg
 ---
@@ -232,7 +228,7 @@ We're now extending this branching experience to the whole backend - starting wi
 
 ### Instant restore
 
-In this architecture, point-in-time recovery is branching with a different intent. Restoring means pointing at an earlier LSN and resuming from there, so it does not involve copying data back into place and its cost does not scale with database size. How far back you can go is simply a [retention setting](https://neon.com/docs/introduction/history-window).
+In this architecture, point-in-time recovery is branching with a different intent. Restoring means pointing at an earlier LSN and resuming from there, so it does not involve copying data back into place and its cost does not scale with database size. How far back you can go is simply a [retention setting](https://neon.com/docs/postgres/backup-restore/history-window).
 
 This makes an agent's mistakes cheap. When an agent runs the wrong statement, this is simply solved by pointing the branch back at the LSN from before it ran. Undo costs the same on a huge database as on an empty one. How fast can you restore is no longer a factor of how large your database is.
 

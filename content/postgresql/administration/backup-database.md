@@ -7,7 +7,7 @@ page_description: >-
 prev_url: >-
   https://www.postgresqltutorial.com/postgresql-administration/postgresql-backup-database/
 ogImage: ''
-updatedOn: '2026-06-19T17:44:03.964Z'
+updatedOn: '2026-12-17T18:08:55.677Z'
 enableTableOfContents: true
 previousLink:
   title: PostgreSQL DROP TABLESPACE Statement
@@ -67,8 +67,8 @@ The following table illustrates the options for the `pg_dump` command:
 | \-a, –data\-only         | Dumps only the data, not the schema (no schema\-creating commands are included).                       |
 | \-s, –schema\-only       | Dumps only the schema, not the data.                                                                   |
 | \-x, –no\-privileges     | Excludes access privileges (GRANT/REVOKE commands) from the dump.                                      |
-| \-X, –no\-owner          | Prevents dumping of object ownership information (such as `OWNER TO`).                                 |
-| \-h, –help               | Displays help and usage information.                                                                   |
+| \-O, –no\-owner          | Prevents dumping of object ownership information (such as `OWNER TO`).                                 |
+| \-?, –help               | Displays help and usage information.                                                                   |
 
 ### pg_dumpall
 
@@ -79,27 +79,28 @@ Unlike the `pg_dump` tool which backups individual databases or objects, the `pg
 Here’s the syntax for `pg_dumpall` command:
 
 ```bash
-pg_dump [connection_option] [option]
+pg_dumpall [connection_option] [option]
 ```
 
 The following table presents some common command\-line options for `pg_dumpall` utility:
 
-| Option                   | Description                                                                        |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| \-U, –username\=USERNAME | Specifies the username to connect to the PostgreSQL server.                        |
-| \-h, –host\=HOSTNAME     | Specifies the hostname of the server on which the PostgreSQL server is running.    |
-| \-p, –port\=PORT         | Specifies the port number on which the PostgreSQL server is listening.             |
-| \-g, –globals\-only      | Dumps only global objects (roles and tablespaces), no database\-specific objects.  |
-| \-r, –roles\-only        | Dumps only role (user and group) definitions, no databases or tablespaces.         |
-| \-t, –tablespaces\-only  | Dumps only the definitions of tablespaces, no databases or roles.                  |
-| \-c, –clean              | Adds SQL commands to clean (drop) database objects before recreating them.         |
-| \-C, –create             | Adds SQL commands to create the database before restoring data into it.            |
-| \-x, –no\-privileges     | Excludes access privileges (GRANT/REVOKE commands) from the dump.                  |
-| \-X, –no\-owner          | Prevents dumping of object ownership information (such as `OWNER TO`).             |
-| \-s, –schema\-only       | Dumps only the schema, no data.                                                    |
-| \-v, –verbose            | Displays verbose output, including informational messages during the dump process. |
-| \-V, –version            | Displays the version of pg_dumpall and exits.                                      |
-| \-?, –help               | Displays help and usage information.                                               |
+| Option                   | Description                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| \-U, –username\=USERNAME | Specifies the username to connect to the PostgreSQL server.                                            |
+| \-h, –host\=HOSTNAME     | Specifies the hostname of the server on which the PostgreSQL server is running.                        |
+| \-p, –port\=PORT         | Specifies the port number on which the PostgreSQL server is listening.                                 |
+| \-w, –no\-password       | Suppresses the password prompt, but the password might be supplied in other ways (e.g., .pgpass file). |
+| \-g, –globals\-only      | Dumps only global objects (roles and tablespaces), no database\-specific objects.                      |
+| \-r, –roles\-only        | Dumps only role (user and group) definitions, no databases or tablespaces.                             |
+| \-t, –tablespaces\-only  | Dumps only the definitions of tablespaces, no databases or roles.                                      |
+| \-c, –clean              | Adds SQL commands to clean (drop) database objects before recreating them.                             |
+| \-C, –create             | Adds SQL commands to create the database before restoring data into it.                                |
+| \-x, –no\-privileges     | Excludes access privileges (GRANT/REVOKE commands) from the dump.                                      |
+| \-O, –no\-owner          | Prevents dumping of object ownership information (such as `OWNER TO`).                                 |
+| \-s, –schema\-only       | Dumps only the schema, no data.                                                                        |
+| \-v, –verbose            | Displays verbose output, including informational messages during the dump process.                     |
+| \-V, –version            | Displays the version of pg_dumpall and exits.                                                          |
+| \-?, –help               | Displays help and usage information.                                                                   |
 
 ## PostgreSQL backup examples
 
@@ -147,7 +148,7 @@ This command will prompt you to enter a password for each database in the Postgr
 To suppress the password prompt, you can use the `-w` option:
 
 ```bash
-pg_dumpall -U postgres > D:\backup\all_databases.sql
+pg_dumpall -U postgres -w > D:\backup\all_databases.sql
 ```
 
 However, you need to use a [password file](postgresql-password-file-pgpass) with the following entry:
@@ -253,7 +254,7 @@ Third, save the script with a `.sh` extension such as `backup.sh`.
 Fourth, make the script executable by executing the following command on your terminal:
 
 ```bash
-chmod +x backup_script.sh
+chmod +x backup.sh
 ```
 
 Fifth, run the script by executing it in your terminal:

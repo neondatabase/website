@@ -12,7 +12,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/10x-projects-on-free-plan/cover.jpg
-  alt: null
+  alt: 'Free Plan pricing card showing $0 per month, a Start for free button and 10 projects'
 isFeatured: false
 seo:
   title: '10x-ing our Free Plan: Everyone Gets Ten Projects - Neon'
@@ -27,7 +27,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/10x-projects-on-free-plan/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/10x-projects-on-free-plan/neon-10-projects-1-1024x576-db211228.jpg)
+![Neon Free Plan card at $0 per month with a Start for free button and 10 projects highlighted](https://cdn.neonapi.io/public/images/pages/blog/10x-projects-on-free-plan/neon-10-projects-1-1024x576-db211228.jpg)
 
 <Admonition type="important" title="Free plan limits have changed since this post">
 This post describes the Free plan in October 2024. As of November 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month and 1 GB of storage (up to 20 GB across all projects). See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.

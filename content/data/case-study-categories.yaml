@@ -12,3 +12,6 @@
 
 - slug: 'backend'
   name: 'Backend'
+
+- slug: 'enterprise'
+  name: 'Enterprise'

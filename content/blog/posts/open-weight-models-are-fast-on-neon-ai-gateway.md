@@ -22,15 +22,11 @@ cover:
 isFeatured: false
 seo:
   title: Open-weight models are fast on Neon AI Gateway. Here's why - Neon
-  description: >-
-    AI Gateway runs on the Databricks Foundation Model APIs, which boosts
-    performance with prompt caching and other optimizations
+  description: 'Why open-weight models run fast on Neon AI Gateway: Databricks Foundation Model APIs bring continuous batching, quantization, and prompt caching.'
   keywords: []
   noindex: false
   ogTitle: Open-weight models are fast on Neon AI Gateway. Here's why - Neon
-  ogDescription: >-
-    AI Gateway runs on the Databricks Foundation Model APIs, which boosts
-    performance with prompt caching and other optimizations
+  ogDescription: 'Why open-weight models run fast on Neon AI Gateway: Databricks Foundation Model APIs bring continuous batching, quantization, and prompt caching.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/open-weight-models-are-fast-on-neon-ai-gateway-md-tmp-neon-open-weight-models-fast-on-neon-ai-gateway-content-blog-posts-open-weight-models-are-fast-on-neon-ai-gateway/neon-open-weight.jpg
 ---

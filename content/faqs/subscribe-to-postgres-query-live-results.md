@@ -1,8 +1,8 @@
 ---
 title: "How do I subscribe to a Postgres query and get its results live as the data changes?"
-subtitle: "Neon Realtime (public beta) turns any read-only, deterministic SQL query into a live query on Lakebase Postgres. You subscribe to the query once and get the updated result every time a write changes it, with no polling or LISTEN/NOTIFY plumbing."
+subtitle: "Neon Realtime (beta) turns any read-only, deterministic SQL query into a live query on Lakebase Postgres. You subscribe to the query once and get the updated result every time a write changes it, with no polling or LISTEN/NOTIFY plumbing."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 isDraft: false
 previousLink:
   title: 'How do I store private user files and share them with expiring links?'
@@ -12,7 +12,7 @@ nextLink:
   slug: supabase-realtime-alternative-live-sql-joins
 ---
 
-Use [Neon Realtime](/docs/realtime/overview) (public beta). Enable it on a branch, define the query your screen shows, and subscribe to it. The subscription starts with the full result, then receives changes in batches as transactions commit, so the result in your app always matches the database ([how it works](/docs/realtime/how-it-works#subscriptions-and-consistency)).
+Use [Neon Realtime](/docs/realtime/overview) (beta). Enable it on a branch, define the query your screen shows, and subscribe to it. The subscription starts with the full result, then receives changes in batches as transactions commit, so the result in your app always matches the database ([how it works](/docs/realtime/how-it-works#subscriptions-and-consistency)).
 
 ## Why polling and LISTEN/NOTIFY fall short
 
