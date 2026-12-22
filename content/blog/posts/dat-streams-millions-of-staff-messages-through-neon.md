@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/dat-streams-millions-of-staff-messages-through-neon/cover.jpg
-  alt: null
+  alt: 'Panel with the Neon logo reading Streaming message processing over an Anomalies in operations chart, with paper planes'
 isFeatured: false
 seo:
   title: DAT Streams Millions of Staff Messages Through Neon - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/dat-streams-millions-of-staff-messages-through-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/dat-streams-millions-of-staff-messages-through-neon/neon-dat-systems-1024x576-4a4ad5e3.jpg)
+![Streaming message processing panel with an Anomalies in operations chart flagging a spike, surrounded by paper planes](https://cdn.neonapi.io/public/images/pages/blog/dat-streams-millions-of-staff-messages-through-neon/neon-dat-systems-1024x576-4a4ad5e3.jpg)
 
 <blockquote>
 <p><strong>“Our system can’t afford any downtime. We manage field staff operations for thousands of workers through WhatsApp, and if a message fails to write, it’s lost. We’re leveraging all of Neon’s multi-region flexibility, autoscaling, and read replicas to optimize reliability at scale”</strong> (Ahsan Nabi Dar, CTO and co-founder of DAT)</p>
@@ -44,7 +44,7 @@ DAT is a Pakistan-based startup who 2 years ago set out to solve a uniquely loca
 Their flagship product integrates directly with WhatsApp, Telegram, and WeChat to manage field staff operations for thousands of workers. Staff in the field send updates through messaging apps (text, photos, videos, location pins, and voice notes), while managers monitor everything in real time through dashboards built on [Retool](https://retool.com/).
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/dat-streams-millions-of-staff-messages-through-neon/image-9-1024x547-e62d781e.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/dat-streams-millions-of-staff-messages-through-neon/image-9-1024x547-e62d781e.png" alt="DAT Systems dashboard for Clean Lahore showing a district map of Lahore covered with live staff location pins" />
 <figcaption>One of the dashboards built by DAT, used to track staff activity in real-time. Frontend powered by Retool</figcaption>
 </figure>
 

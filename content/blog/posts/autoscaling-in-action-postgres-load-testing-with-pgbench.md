@@ -17,11 +17,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/autoscaling-in-action-postgres-load-testing-with-pgbench/cover.jpg
-  alt: null
+  alt: 'Two sheep standing side by side over a green and purple gradient on a dark background'
 isFeatured: false
 seo:
   title: 'Autoscaling in Action: Postgres Load Testing with pgbench - Neon'
-  description: 'Develop, Test, Ship, Autoscale'
+  description: 'A pgbench load test of Neon autoscaling: 30 clients run a CPU-heavy factorial query as compute scales from 1/4 to 7 CU, with latency results.'
   keywords: []
   noindex: false
   ogTitle: 'Autoscaling in Action: Postgres Load Testing with pgbench - Neon'
@@ -150,7 +150,7 @@ you can create a [Neon project](https://console.neon.tech) if you don’t have a
 
 You should observe a rapid change in CPU and memory allocated. The result should look similar to the graph below.
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/autoscaling-in-action-postgres-load-testing-with-pgbench/screenshot-2024-02-23-at-100445-982x1024-b40450d8.png)
+![Neon autoscaling graph: vCPU usage spikes to about 6.4 vCPU during the pgbench load test, max set to 7 vCPU](https://cdn.neonapi.io/public/images/pages/blog/autoscaling-in-action-postgres-load-testing-with-pgbench/screenshot-2024-02-23-at-100445-982x1024-b40450d8.png)
 
 The performance summary returned by `pgbench` should look like this:
 

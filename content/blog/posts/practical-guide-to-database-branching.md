@@ -77,11 +77,11 @@ Here’s an eye side view of you your **branch hierarchy** would look like if yo
 
 - **If you don’t have PII (most common workflow):**
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/screenshot-2025-12-03-at-60755-pm-1024x665-ed1df1de.png)
+![Diagram: branch hierarchy without PII, with Staging and Dev branched from Production, Feature from Staging and Bugfix from Dev](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/screenshot-2025-12-03-at-60755-pm-1024x665-ed1df1de.png)
 
 - **If you have PII:**
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-1-1024x652-cc15cb0a.jpeg)
+![Diagram: branch hierarchy with PII, where Masked prod branches from Production and Staging, PR and Dev derive from Masked prod](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-1-1024x652-cc15cb0a.jpeg)
 
 <Admonition type="important" title="The workflow above is still in beta">
 The workflow with PII requires the use of [anonymized branches](https://neon.com/docs/workflows/data-anonymization) (in beta). Use with discretion until they reach GA.
@@ -91,7 +91,7 @@ The workflow with PII requires the use of [anonymized branches](https://neon.com
 
 ### Your first branch: the production branch
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-2-1024x157-5055f508.jpeg)
+![Diagram: a single Production branch, the root that all other branches derive from](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-2-1024x157-5055f508.jpeg)
 
 Your production branch is the source of truth for your application. On Neon, it’s “just a branch” – **the parent branch in your project**, but it’s the one that everything else depends on. Most other branches in your environment will derive from it or interact with it in some way.
 
@@ -107,7 +107,7 @@ Now let’s jump into the first common environment to create after production: *
 
 ### Staging branch derived directly from production (no PII)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-3-1024x265-05b2fe6d.jpeg)
+![Diagram: a Staging branch created directly from the Production branch](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-3-1024x265-05b2fe6d.jpeg)
 
 If your production data doesn’t contain PII, the simplest approach is to create a single, relatively long-lived\* staging branch derived directly from your production branch:
 
@@ -118,7 +118,7 @@ _What we mean by relatively long-lived: You’ll still have to resync this branc
 
 ### Staging as an anonymized branch (if you have PII)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-4-1024x403-1b2e90c8.jpeg)
+![Diagram: a Masked prod branch created from Production, with Staging derived from Masked prod](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-4-1024x403-1b2e90c8.jpeg)
 
 If your production data does contain PII, the recommended approach is to create an [anonymized branch](https://neon.com/docs/workflows/data-anonymization) from production, and then derive staging from that branch:
 
@@ -146,7 +146,7 @@ This feature is still in beta: use with discretion. Also, consider these present
 
 ### Branch-per-developer
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-5-1024x375-a6d067a7.jpeg)
+![Diagram: branch-per-developer setup with Dev 1 and Dev 2 branches created from Production](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-5-1024x375-a6d067a7.jpeg)
 
 This is a very popular pattern: every engineer gets their own isolated environment by creating a dev branch from production. This gives you:
 
@@ -156,11 +156,11 @@ This is a very popular pattern: every engineer gets their own isolated environme
 
 **What if you have PII and can’t branch directly from production:** You first create an anonymized version of production using anonymized branches, and then derive your dev branches from there.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-6-1024x513-042dae67.jpeg)
+![Diagram: Masked prod branch created from Production, with Dev 1 and Dev 2 branches derived from it](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-6-1024x513-042dae67.jpeg)
 
 ### The shared development branch
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-7-1024x265-529b8fa5.jpeg)
+![Diagram: a single shared Dev branch created from the Production branch](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-7-1024x265-529b8fa5.jpeg)
 
 A variant of the above (e.g. if you don’t have a large team that’s working on different things in parallel) is to keep a single, relatively long-lived\* dev branch where ongoing feature work happens, also derived from production / from an anonymized version of prod if you have PII.
 
@@ -168,7 +168,7 @@ _What we mean by relatively long-lived: You’ll still have to resync this branc
 
 ### Branch-per-pull-request
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-8-1024x418-6c524fc3.jpeg)
+![Diagram: branch-per-pull-request setup with Staging branched from Production and a PR branch derived from Staging](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-8-1024x418-6c524fc3.jpeg)
 
 This is also one of the most-loved Neon workflows and the closest analogue to Git. [You would set things up](https://neon.com/docs/guides/neon-github-integration) so every PR automatically gets its own database branch, giving you
 
@@ -178,7 +178,7 @@ This is also one of the most-loved Neon workflows and the closest analogue to Gi
 
 **You have a staging branch, these branches can derive from staging.** If not, you can derive them directly from production, or from the anonymized version of prod.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-9-1024x513-47f8eb5a.jpeg)
+![Diagram: Production branches to Masked prod, then Staging, with a PR branch derived from Staging](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-9-1024x513-47f8eb5a.jpeg)
 
 ### Automation
 
@@ -196,7 +196,7 @@ Thanks to Neon’s storage architecture, you can instantly create an independent
 
 ### Recovering dropped tables or deleted rows
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-10-1024x265-0ec4b582.jpeg)
+![Diagram: Production branch marked with a warning after an incident, with a Production (restored) branch from an earlier point](https://cdn.neonapi.io/public/images/pages/blog/practical-guide-to-database-branching/image-10-1024x265-0ec4b582.jpeg)
 
 If a table was dropped or data was unintentionally removed, you can create a [PITR branch](https://neon.com/docs/guides/backup-restore) from just before the incident happened. From there, inspect or export the data and restore only what you need without rewinding production.
 

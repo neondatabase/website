@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-copy-large-postgres-databases-in-seconds/cover.jpg
-  alt: null
+  alt: 'Metal keyboard key with a database copy icon on an orange, pink and purple background'
 isFeatured: false
 seo:
   title: How to copy large Postgres databases in seconds - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-copy-large-postgres-databases-in-seconds/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/how-to-copy-large-postgres-databases-in-seconds/neon-copy-databases-1024x576-a552e4d1.jpg)
+![Steel key showing a copy icon over a database, representing copying large Postgres databases with Neon branching](https://cdn.neonapi.io/public/images/pages/blog/how-to-copy-large-postgres-databases-in-seconds/neon-copy-databases-1024x576-a552e4d1.jpg)
 
 If you’re running Postgres in production, you’ll most likely be handling database copies not only as backups but also for creating development and testing environments that replicate production settings. Database copies also play a key role in preparing for migrations and upgrades, allowing for risk-free testing of changes.
 
@@ -67,4 +67,4 @@ The newly created branch allows for isolated changes without affecting the paren
 
 ## Try it yourself
 
-If you’re interested in exploring database branching, [sign up to Neon](https://console.neon.tech/signup). You can start experimenting with our free tier; once you’re ready to load a large dataset, [request an Enterprise trial](https://neon.tech/enterprise#request-trial) to gain full access to the platform for 30 days.
+If you’re interested in exploring database branching, [sign up to Neon](https://console.neon.tech/signup). You can start experimenting with our free tier; once you’re ready to load a large dataset, [request an Enterprise trial](https://neon.com/product/lakebase#request-trial) to gain full access to the platform for 30 days.

@@ -10,7 +10,7 @@ summary: >-
   Vercel-Managed Integration users must use an API key because web auth requires
   a Neon-registered account.
 enableTableOfContents: true
-updatedOn: '2026-10-27T02:35:14.797Z'
+updatedOn: '2026-12-15T21:27:47.531Z'
 redirectFrom:
   - /docs/reference/cli-install
 ---
@@ -23,7 +23,11 @@ Install the Neon CLI globally with [npm](https://www.npmjs.com/package/neon):
 npm i -g neon@latest
 ```
 
-Requires [Node.js 20.19.0](https://nodejs.org/en/download/) or higher. The CLI is invoked as `neon`, and `neonctl` is an alias for `neon`.
+Requires [Node.js 20.19.0](https://nodejs.org/en/download/) or higher. The CLI is invoked as `neon`. This package installs only the `neon` command. If your scripts call `neonctl`, install the separate `neonctl` package, which provides both names. Both packages provide a `neon` command, so remove `neon` first or the install fails with `EEXIST`:
+
+```bash
+npm rm -g neon && npm i -g neonctl
+```
 
 <details>
 <summary>Other install options</summary>
@@ -212,7 +216,7 @@ Run the following command to connect to Neon via web authentication:
 neon login
 ```
 
-The [neon login](/docs/cli/login) command launches a browser window where you can authorize the Neon CLI to access your Neon account. If you haven't authenticated previously, running any Neon CLI command launches the web authentication process automatically unless you've specified an API key.
+The [neon login](/docs/cli/login) command launches a browser window where you can authorize the Neon CLI to access your Neon account. If you haven't authenticated previously, running any Neon CLI command in a terminal launches the web authentication process automatically unless you've specified an API key. When no terminal is attached (stdin, stdout, and stderr are all piped or redirected) and `CI` is not set, as in a coding agent's shell or a script, the command exits with an error that names `neon login` and the API key options instead.
 
 <Admonition type="note">
 If you use Neon through the [Vercel-Managed Integration](/docs/guides/vercel-managed-integration), you must authenticate connections from the CLI client using a Neon API key (see below). The `neon login` command requires an account registered through Neon rather than Vercel.

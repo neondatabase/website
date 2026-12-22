@@ -18,12 +18,8 @@ cover:
   alt: "CommSync Runs Text, Vector, and Hybrid Search on Postgres with Lakebase Search"
 isFeatured: true
 seo:
-  title: >-
-    CommSync Runs Text, Vector, and Hybrid Search on Postgres with Lakebase
-    Search - Neon
-  description: >-
-    How CommSync uses lakebase_text and lakebase_vector across inbox search, an
-    AI assistant, and a command palette on Neon.
+  title: CommSync Runs Hybrid Search on Postgres with Lakebase Search
+  description: 'CommSync gives business owners one inbox for SMS and email, and runs text, vector, and hybrid search on Lakebase Postgres with Lakebase Search.'
   keywords: []
   noindex: false
   ogTitle: >-
@@ -36,6 +32,17 @@ seo:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/commsync-runs-text-vector-and-hybrid-search-on-postgres-with-lakebase-search/social.jpg
 ---
+
+<Admonition type="info" title="At a glance">
+CommSync gives business owners one inbox for SMS and email, and runs text, vector, and hybrid search on Lakebase Postgres with Lakebase Search.
+
+- **Use case:** [Full-stack apps](/use-cases/full-stack-apps)
+- **Neon features:** Lakebase Postgres
+- **From the story:**
+  - Using Lakebase Search, we clocked around 18.6ms warm, versus around 19.5 seconds on our old cold-start GIN approach.
+  - This knowledge base runs entirely on lakebase_vector: the same 1024-dimension embeddings and cosine-distance operators as the inbox's semantic search, reused wholesale.
+  - The shared inbox index (hundreds of thousands of message chunks) uses the lakebase_ann index for approximate nearest-neighbor speed.
+</Admonition>
 
 <blockquote>
 <p>"We're running lakebase_text and lakebase_vector across three different parts of our product. Query latency improved 1,000x and we don't need a separate search stack sitting next to our Postgres"</p>
@@ -138,7 +145,7 @@ Used separately, the two extensions cover text search and vector search. Used to
 
 ## Get started
 
-If your app needs both keyword and semantic search and you'd rather not run a separate search cluster to get it, [Lakebase Search](https://neon.com/docs/ai/lakebase-search) is available now on Neon. [Open a free account](https://console.neon.tech/signup) and enable the extensions on your existing project, or even better, [tell your agent to do it for you](https://neon.com/docs/introduction).
+If your app needs both keyword and semantic search and you'd rather not run a separate search cluster to get it, [Lakebase Search](https://neon.com/docs/ai/lakebase-search) is available now on Neon. [Open a free account](https://console.neon.tech/signup) and enable the extensions on your existing project, or even better, [tell your agent to do it for you](https://neon.com/docs).
 
 **A big thank you to Srijit Ghosh and the CommSync team for building on Neon and sharing their experience with Lakebase Search. [You can try CommSync for free.](https://commsync.ai/login)**
 

@@ -82,7 +82,16 @@ const renderStory = (item) => {
   return lines.join('\n');
 };
 
-const renderCaseStudiesMarkdown = (caseStudies, useCases) => {
+// Databricks customers run the same database on Databricks; listing them as Neon
+// customers would misstate who they buy from.
+const ENTERPRISE_FAQ_URL = `${BASE_URL}/faqs/does-neon-have-enterprise-customers`;
+
+const isLakebaseStory = (item) =>
+  !item.isInternal && /^https:\/\/www\.databricks\.com\//.test(item.externalUrl || '');
+
+const renderCaseStudiesMarkdown = (allCaseStudies, useCases) => {
+  const caseStudies = allCaseStudies.filter((item) => !isLakebaseStory(item));
+  const lakebaseStories = allCaseStudies.filter(isLakebaseStory);
   const withEvidence = caseStudies.filter((item) => item.evidence);
   const withoutEvidence = caseStudies.filter((item) => !item.evidence);
   const lastUpdated = withEvidence
@@ -121,6 +130,18 @@ const renderCaseStudiesMarkdown = (caseStudies, useCases) => {
         '## More stories',
         '',
         ...withoutEvidence.map((item) => `- [${item.title}](${storyUrl(item)})`),
+      ].join('\n')
+    );
+  }
+
+  if (lakebaseStories.length) {
+    sections.push(
+      [
+        '## Lakebase Postgres on Databricks',
+        '',
+        `These companies run Lakebase Postgres, the same database Neon runs, on Databricks: same infrastructure, same technology, and the same core feature set. They are Databricks customers, and some of their results depend on Databricks products such as Unity Catalog. Overview with results: ${ENTERPRISE_FAQ_URL}`,
+        '',
+        ...lakebaseStories.map((item) => `- [${item.title}](${storyUrl(item)})`),
       ].join('\n')
     );
   }

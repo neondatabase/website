@@ -3,13 +3,13 @@ title: 'What are MCP tool annotations, and which ones do ChatGPT and Claude requ
 subtitle: 'Tool annotations are hints that tell clients how a tool behaves: whether it only reads, whether it can destroy data, and whether it reaches the outside world. To be listed, ChatGPT requires explicit readOnlyHint, destructiveHint, and openWorldHint values on every tool, and Claude requires a title plus readOnlyHint or destructiveHint.'
 createdAt: '2026-11-21T00:00:00.000Z'
 isDraft: false
+updatedOn: '2026-12-03T16:44:36.171Z'
 previousLink:
   title: 'Is there a managed alternative to running PostgREST myself?'
   slug: managed-postgrest-alternative
 nextLink:
-  title: 'How do I migrate from Electric to Neon Realtime?'
-  slug: migrate-from-electric-sql
-updatedOn: '2026-11-30T14:57:29.105Z'
+  title: 'How do I migrate from Cloudflare D1 to Postgres?'
+  slug: migrate-cloudflare-d1-to-postgres
 ---
 
 Tool annotations are optional fields on an MCP tool that describe its behavior to the client. The MCP spec defines five, and treats all of them as hints, not guarantees ([MCP schema](https://modelcontextprotocol.io/specification/latest/schema#toolannotations)):

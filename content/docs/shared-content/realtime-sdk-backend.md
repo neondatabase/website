@@ -21,6 +21,7 @@
 | [`TypedRawSqlParameter`](#backend-typedrawsqlparameter)               | Interface  | A raw SQL parameter with an explicit PostgreSQL text encoder and type hint.                                                                                                                                                                                                                                                                         |
 | [`RawSqlParameter`](#backend-rawsqlparameter)                         | Type alias | A JavaScript value accepted as a PostgreSQL text-format parameter.                                                                                                                                                                                                                                                                                  |
 | [`RealtimeAdapterSource`](#backend-realtimeadaptersource)             | Type alias | Bounded query-builder family recorded in encrypted capabilities.                                                                                                                                                                                                                                                                                    |
+| [`RealtimeWrapper`](#backend-realtimewrapper)                         | Type alias | Client integrations recognized by Realtime usage telemetry.                                                                                                                                                                                                                                                                                         |
 | [`pgParam`](#backend-pgparam)                                         | Variable   | Helpers for values whose PostgreSQL text encoding or type is ambiguous.                                                                                                                                                                                                                                                                             |
 
 ### createRealtime (#backend-createrealtime)
@@ -260,11 +261,11 @@ transparently replaces an expired subscription after connectivity returns.
 
 #### Members (#backend-realtimedirectserver-members)
 
-| Name                                                  | Type                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                      |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `close`                                               | `() => void`                                                                                                                                                                                                                                                                                                        | Permanently close every direct subscription and the shared WebSocket.                                                                                                                                                                                                                                            |
-| [`seal`](#backend-realtimedirectserverseal)           | `<ConcreteQuery>(input: SealInput<ConcreteQuery>) => Promise<SealedLiveQuery<QueryRow<ConcreteQuery>>>`                                                                                                                                                                                                             | Encrypt a concrete query as a short-lived sealed query. Raw queries produced by [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql) are always accepted. Other query objects are prepared by the configured adapter. SQL validation is deferred to the Realtime proxy when the capability is used. |
-| [`subscribe`](#backend-realtimedirectserversubscribe) | `<ConcreteQuery>(query: ConcreteQuery, options?: MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>) => Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>> & <ConcreteQuery>(query: ConcreteQuery, options: RawLiveQueryOptions) => Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>` | Subscribe to a query and retain its current materialized rows.                                                                                                                                                                                                                                                   |
+| Name                                                  | Type                                                                                                                                                                                                                                                                                                                                                                         | Description                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `close`                                               | `() => void`                                                                                                                                                                                                                                                                                                                                                                 | Permanently close every direct subscription and the shared WebSocket.                                                                                                                                                                                                                                            |
+| [`seal`](#backend-realtimedirectserverseal)           | `<ConcreteQuery>(input: SealInput<ConcreteQuery>) => Promise<SealedLiveQuery<QueryRow<ConcreteQuery>>>`                                                                                                                                                                                                                                                                      | Encrypt a concrete query as a short-lived sealed query. Raw queries produced by [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql) are always accepted. Other query objects are prepared by the configured adapter. SQL validation is deferred to the Realtime proxy when the capability is used. |
+| [`subscribe`](#backend-realtimedirectserversubscribe) | `<ConcreteQuery>(query: ConcreteQuery, options?: Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">) => Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>> & <ConcreteQuery>(query: ConcreteQuery, options: Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">) => Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>` | Subscribe to a query and retain its current materialized rows.                                                                                                                                                                                                                                                   |
 
 #### RealtimeDirectServer.seal (#backend-realtimedirectserverseal)
 
@@ -292,7 +293,7 @@ and expiry.
 #### RealtimeDirectServer.subscribe (#backend-realtimedirectserversubscribe)
 
 ```ts
-subscribe<ConcreteQuery>(query: ConcreteQuery, options?: MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>): Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>>
+subscribe<ConcreteQuery>(query: ConcreteQuery, options?: Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">): Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>>
 ```
 
 Subscribe to a query and retain its current materialized rows.
@@ -304,13 +305,13 @@ capability has been minted locally.
 
 **Parameters**
 
-| Name       | Type                                                    | Description                                          |
-| ---------- | ------------------------------------------------------- | ---------------------------------------------------- |
-| `query`    | `ConcreteQuery`                                         | Concrete raw SQL or adapter-native query.            |
-| `options?` | `MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>` | Materialization and optional preloaded-row settings. |
+| Name       | Type                                                                    | Description                                          |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
+| `query`    | `ConcreteQuery`                                                         | Concrete raw SQL or adapter-native query.            |
+| `options?` | `Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">` | Materialization and optional preloaded-row settings. |
 
 ```ts
-subscribe<ConcreteQuery>(query: ConcreteQuery, options: RawLiveQueryOptions): Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>
+subscribe<ConcreteQuery>(query: ConcreteQuery, options: Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">): Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>
 ```
 
 Subscribe to complete rows and atomic change batches without retaining rows.
@@ -322,10 +323,10 @@ capability has been minted locally.
 
 **Parameters**
 
-| Name      | Type                  | Description                                         |
-| --------- | --------------------- | --------------------------------------------------- |
-| `query`   | `ConcreteQuery`       | Concrete raw SQL or adapter-native query.           |
-| `options` | `RawLiveQueryOptions` | Set `materialize` to `false` to consume raw events. |
+| Name      | Type                                                           | Description                                         |
+| --------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| `query`   | `ConcreteQuery`                                                | Concrete raw SQL or adapter-native query.           |
+| `options` | `Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">` | Set `materialize` to `false` to consume raw events. |
 
 ### RealtimeDirectServerOptions (#backend-realtimedirectserveroptions)
 
@@ -347,6 +348,7 @@ Configuration that enables trusted direct-query subscriptions.
 | `parsers?`                                                    | `readonly Readonly<Record<number, PostgreSQLBytesParser<unknown> \| PostgreSQLTextParser<unknown>> & BuiltInParsers>` | PostgreSQL result-parser overrides for trusted direct subscriptions.                                                                                                                                      |
 | `secret`                                                      | `readonly string`                                                                                                     | Opaque server-only credential issued by Realtime.                                                                                                                                                         |
 | `url`                                                         | `readonly string`                                                                                                     | Realtime WebSocket endpoint URL. Supplying it adds `subscribe()` and `close()` to the returned SDK.                                                                                                       |
+| `wrapper?`                                                    | `readonly RealtimeWrapper`                                                                                            | Optional integration identity for direct-subscription usage telemetry.                                                                                                                                    |
 
 #### RealtimeDirectServerOptions.debugMode (#backend-realtimedirectserveroptionsdebugmode)
 
@@ -485,6 +487,14 @@ type RealtimeAdapterSource = "drizzle" | "kysely" | "custom"
 ```
 
 Bounded query-builder family recorded in encrypted capabilities.
+
+### RealtimeWrapper (#backend-realtimewrapper)
+
+```ts
+type RealtimeWrapper = "durable_streams" | "tanstack_db"
+```
+
+Client integrations recognized by Realtime usage telemetry.
 
 ### pgParam (#backend-pgparam)
 
