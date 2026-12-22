@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-18T17:37:37.559Z'
+updatedOn: '2026-12-22T13:43:02.860Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -98,13 +98,13 @@ Creating a role, deleting a role, and resetting a password need a read-write com
 Create a role with [`neon roles create`](/docs/cli/roles#create). Pass `--no-login` to create a passwordless role:
 
 ```bash
-neon roles create --name alex
+neon roles create --name alex --no-login --project-id <project-id>
 ```
 
 By default, the role joins `neon_superuser`. Pass `--access read_only` or `--access read_write` to create a role scoped to one database's tables instead:
 
 ```bash
-neon roles create --name reporting --access read_only
+neon roles create --name reporting --access read_only --project-id <project-id>
 ```
 
 </TabItem>
@@ -422,6 +422,8 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 ```
 
 </details>
+
+If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
 
 </TabItem>
 

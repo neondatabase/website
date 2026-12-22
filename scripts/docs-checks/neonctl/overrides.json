@@ -173,24 +173,6 @@
         }
       }
     },
-    "logs": {
-      "commands": {
-        "query": {
-          "options": {
-            "source": {
-              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"]
-            }
-          }
-        },
-        "field-values": {
-          "options": {
-            "source": {
-              "choices": ["function", "storage", "pg_endpoint", "neon_auth", "functions"]
-            }
-          }
-        }
-      }
-    },
     "orgs": {
       "commands": {
         "spending-limit": {
@@ -214,6 +196,45 @@
                   "describe": "true enables service suspension; --suspend-on-limit=false selects email notifications only. Omit to use the new-limit default or preserve an existing setting"
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "functions": {
+      "commands": {
+        "add": {
+          "_comment": "Built by functionAddBuilder(yargs).options(...) in functions.ts, a builder call the static parser can't evaluate (see generate-schema.js parseOptionSpec). It's the same builder as config add function; options verified against functions.ts and config_add_options.ts at neonctl 9.22.3.",
+          "options": {
+            "build": {
+              "type": "string",
+              "describe": "Python: a shell command run before each deploy, written to neon.ts. --no-build writes none"
+            },
+            "entrypoint": {
+              "type": "string",
+              "describe": "Python: the ASGI app as module:attr. Without it the CLI looks for the app and a terminal asks to confirm"
+            },
+            "framework": {
+              "type": "string",
+              "describe": "Python: the app's framework, which proposes the build command (django: collectstatic). Without it the CLI recognises it and a terminal asks to confirm"
+            },
+            "name": {
+              "type": "string",
+              "describe": "Display name. Defaults to the slug"
+            },
+            "runtime": {
+              "type": "string",
+              "describe": "Runtime of a directory source. Without it a terminal asks, proposing what the directory looks like",
+              "choices": ["nodejs24", "python314"]
+            },
+            "source": {
+              "type": "string",
+              "describe": "Handler file or source directory, relative to neon.ts. A file defaults to functions/<slug>.ts and is created when missing. A directory is a Node project (with index.ts, index.js or index.mjs) or a Python uv project (with pyproject.toml)"
+            },
+            "yes": {
+              "type": "boolean",
+              "describe": "Don't ask: take what the CLI finds, or fail naming the flag to pass",
+              "alias": ["y", "default"]
             }
           }
         }

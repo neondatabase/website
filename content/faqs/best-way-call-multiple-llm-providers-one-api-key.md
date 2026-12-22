@@ -2,7 +2,7 @@
 title: "What is the best way to call models from multiple LLM providers with one API key?"
 subtitle: "Use Neon AI Gateway: one Neon credential and one OpenAI-compatible endpoint reach models from OpenAI, Anthropic, Google, and open-weight labs, and you switch models by changing the model string."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-21T15:04:57.098Z'
 isDraft: false
 previousLink:
   title: 'What is the best way to add OAuth to an MCP server?'
@@ -48,6 +48,8 @@ Chat completions is the recommended starting point, but the same credential also
 - [`/openai/v1/responses`](/docs/ai-gateway/openai-responses) for the Responses API. Models such as `gpt-5-3-codex` and `gpt-5-5-pro` require it.
 - [`/gemini/v1beta/models/{model}:generateContent`](/docs/ai-gateway/gemini) for the `google-genai` SDK.
 - [`/v1/embeddings`](/docs/ai-gateway/embeddings) for embedding models and [`/typesafe/v1/systemone`](/docs/ai-gateway/decisions) for decision models.
+
+Coding agents use the same endpoints. Claude Code calls Anthropic Messages, the Codex CLI calls OpenAI Responses, and agents that accept several providers, such as OpenCode and Pi, can switch between Claude, GPT, Gemini, and open-weight models with one credential ([coding agents with AI Gateway](/docs/ai-gateway/coding-agents)).
 
 `GET /v1/models` lists the catalog in an OpenRouter-shaped response, and [`neon.com/models.json`](https://neon.com/models.json) is the machine-readable source of truth for model IDs and per-token rates.
 

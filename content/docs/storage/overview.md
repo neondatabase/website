@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/object-storage
   - /docs/introduction/object-storage
   - /docs/guides/neon-object-storage
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-17T11:51:53.548Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -68,7 +68,7 @@ Neon Object Storage is file storage built into your Neon project, reached throug
 
 - **Branches with your database.** Each branch has its own view of storage, so you can test uploads and deletes in a preview branch without touching production files. [Reset a branch from its parent](/docs/guides/reset-from-parent) to return its storage to the parent's state.
 - **Copy-on-write forking.** Branches inherit the parent's objects at the moment of forking, with no data copied.
-- **S3-style access.** Point the AWS SDKs, boto3, the AWS CLI, or the [Files SDK](https://files-sdk.dev) at your branch endpoint. Neon implements a subset of the S3 API.
+- **S3-style access.** Point the AWS SDKs, boto3, the AWS CLI, [rclone](/docs/storage/rclone), or the [Files SDK](https://files-sdk.dev) at your branch endpoint. Neon implements a subset of the S3 API.
 - **One credential system.** The same Neon credential system used by AI Gateway and Functions.
 - **Separate from your compute.** Object Storage requests don't go through your Postgres compute, so uploads and downloads work while it's suspended and don't wake it.
 - **Event-driven.** Run a function when an object is uploaded with [Function Triggers](/docs/compute/functions/triggers/object-storage).

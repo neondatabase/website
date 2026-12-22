@@ -17,7 +17,9 @@ redirectFrom:
   - /docs/guides/connection-pooling
   - /docs/introduction/connection-pooling
   - /docs/manage/connection-pooling
-updatedOn: '2026-12-15T21:29:25.490Z'
+  - /docs/guides/neon-connection-pooling
+  - /docs/connect/serverless-connection-pooling
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 For most apps, use a pooled connection. It reuses database connections to help you avoid connection limits. Direct connections are typically used for schema migrations, backups, and other work that needs a single continuous session.
