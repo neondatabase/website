@@ -182,6 +182,8 @@ describe('getMarkdownPath', () => {
       ['/lakebase.md', '/md/lakebase.md'],
       ['/software-factory', '/md/software-factory.md'],
       ['/software-factory.md', '/md/software-factory.md'],
+      ['/realtime', '/md/realtime.md'],
+      ['/realtime.md', '/md/realtime.md'],
       ['/case-studies', '/md/case-studies.md'],
       ['/case-studies.md', '/md/case-studies.md'],
       ['/examples', '/md/examples.md'],
