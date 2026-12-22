@@ -11,7 +11,7 @@ summary: >-
   suspended by Scale to Zero, which can cause gaps; log export also counts
   toward your plan's public network transfer allowance.
 enableTableOfContents: true
-updatedOn: '2026-12-22T14:24:30.041Z'
+updatedOn: '2026-12-22T18:44:27.194Z'
 ---
 
 This page provides a comprehensive reference for all metrics and log fields that Neon exports to observability platforms through integrations like [Datadog](/docs/guides/datadog), [Grafana Cloud](/docs/guides/grafana-cloud), and [OpenTelemetry](/docs/guides/opentelemetry).
@@ -83,6 +83,8 @@ In Datadog, metric labels are referred to as `tags.` See [Getting Started with T
 ## Postgres logs
 
 Neon can export Postgres logs to observability platforms, providing visibility into database activity, errors, and performance. When log export is enabled, Postgres sends its standard server log output to the integration, so what you receive is controlled by the Postgres [logging parameters](https://www.postgresql.org/docs/current/runtime-config-logging.html).
+
+Export is separate from the Postgres logs on the [Logs page](/docs/introduction/monitor-logs#postgres-logs) in the Neon Console, which shows only a reviewed set of Postgres errors and warnings, with names redacted, and needs no integration.
 
 <Admonition type="note">
 Postgres logs are exported as emitted by Postgres, without Neon-side SQL parameter redaction guarantees. The Scale plan enables log export and does not add parameter redaction or scrubbing to exported logs.

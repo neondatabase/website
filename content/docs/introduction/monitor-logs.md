@@ -1,35 +1,42 @@
 ---
 title: Monitor logs
-subtitle: View, search, and download logs for Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway
+subtitle: View, search, and download logs for Postgres, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway
 summary: >-
-  Logs for Functions, Object Storage, Realtime, Managed Better Auth, and the AI
-  Gateway live on the Monitoring page, split across the Functions, Storage,
-  Realtime, Auth, and AI Gateway tabs (one viewer per service). An early-access
-  branch Logs page shows logs from several services in one view. Filter by level (DEBUG, INFO, NOTICE, WARN, ERROR, FATAL) or service
-  name, search log bodies, poll for new lines with Go live, and download the
-  current view as a .log file.
+  The Logs page (Observability > Logs, in beta) shows a branch's Postgres,
+  PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and AI
+  Gateway logs in one table, with search, filters, Go live, export, and Ask your
+  agent. Postgres logs need Postgres telemetry, which is on by default for new
+  projects and turned on under Settings > Postgres for existing ones. They
+  include a reviewed set of Postgres errors and warnings with names redacted,
+  not the full server log. Accounts without the Logs page see per-service log
+  tabs on the Monitoring page.
 enableTableOfContents: true
-updatedOn: '2026-12-22T14:54:32.210Z'
+updatedOn: '2026-12-22T18:44:27.194Z'
 ---
 
-The Monitoring page shows service logs in tabs: **Functions**, **Storage**, **Realtime**, **Auth**, and **AI Gateway**. Each tab is a log viewer for that service on the current branch. To search logs from several services in one place, use the [branch Logs page](#branch-logs-page), which is in early access. The tabs share the same controls, described below, except that the **AI Gateway** tab has no service name field. The **Realtime** tab appears only on branches where [Realtime](/docs/realtime/overview) is available. The **Auth** tab shows [Managed Better Auth](/docs/auth/overview) events, such as sign-ups and sign-ins. The **AI Gateway** tab shows one line per [AI Gateway](/docs/ai-gateway/overview) request with a valid credential.
+The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
+
+If your account doesn't have the Logs page yet, you'll see **Monitoring** in the sidebar instead of **Observability**, with a log tab for each service. See [View logs on the Monitoring page](#view-logs-on-the-monitoring-page).
 
 <Admonition type="note" title="Turn on logs export for the Auth tab">
-Managed Better Auth events appear on the **Auth** tab only while logs export is on for the branch. Export is on by default when you enable Managed Better Auth on a branch, but a branch that had Managed Better Auth before logs export was available may have it off, and its **Auth** tab stays empty. To turn it on, go to **Settings** > **Better Auth**, and under **Logs**, turn on **Enable logs**. You can also use the [Neon API or CLI](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs). Turning export off stops new events, but events already exported stay visible.
+Managed Better Auth events appear on the Logs page and the **Auth** tab only while logs export is on for the branch. Export is on by default when you enable Managed Better Auth on a branch, but a branch that had Managed Better Auth before logs export was available may have it off, and shows no Managed Better Auth events. To turn it on, go to **Settings** > **Better Auth**, and under **Logs**, turn on **Enable logs**. You can also use the [Neon API or CLI](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs). Turning export off stops new events, but events already exported stay visible.
 </Admonition>
 
-## Branch Logs page
+## Logs page
 
-<EarlyAccessProps feature_name="The branch Logs page" />
+<FeatureBetaProps feature_name="The Logs page" />
 
-The branch Logs page shows logs from several services on a branch in one table, newest first: Postgres, Functions, Object Storage, Realtime, and Managed Better Auth (labeled **Better Auth**). Realtime and Managed Better Auth logs appear only where their own Monitoring tabs do. AI Gateway request logs aren't on this page; use the **AI Gateway** tab.
+The Logs page shows a branch's logs in one table, newest first. Each row has a time, level, source, service, and message. The sources are:
 
-To open it, select a project and branch in the Neon Console, then go to **Observability** > **Logs** in the sidebar. Where the page is available, **Observability** replaces the **Monitoring** item, and **Observability** > **Postgres** opens the Monitoring page.
+- **Postgres**: Postgres and PgBouncer logs from the branch's computes. PgBouncer appears as the `PgBouncer` service. Postgres logs need Postgres telemetry turned on; see [Postgres logs](#postgres-logs).
+- **Functions**, **Object storage**, **Realtime**, **Better Auth** ([Managed Better Auth](/docs/auth/overview)), and **AI Gateway**. Realtime and Better Auth logs appear only on branches that use those services.
+
+To open the page, select a project and branch in the Neon Console, then go to **Observability** > **Logs** in the sidebar. **Observability** > **Postgres Metrics** opens the Postgres metrics charts, which no longer have per-service log tabs.
 
 ### Search and filter
 
-- **Search:** type in the search field and press Enter. You can mix plain text with `key:value` filters for `source`, `level`, `service`, `scope`, and `trace`, for example `timeout source:postgres level:warn`. Put `-` in front of a filter to exclude matches, as in `-scope:neon.http`. Any other `key:value` pair filters on that log field, such as `http_status:500`.
-- **Filters:** the **Filters** panel lists levels, sources, services, and scopes, with counts for the whole time range. Select values to narrow the results, or select **Exclude** to hide them.
+- **Search:** type in the search field and press Enter. You can mix plain text with `key:value` filters for `source`, `level`, `service`, `scope`, and `trace`, for example `timeout source:postgres level:error`. Source values are `postgres`, `functions`, `storage`, `realtime`, `auth`, and `aigw`. Put `-` in front of a filter to exclude matches, as in `-service:pgbouncer`. Any other `key:value` pair filters on that log field, such as `http_status:500`.
+- **Filters:** the **Filters** panel lists levels, sources, services, and scopes, with counts for the whole time range. Levels are grouped into **Error** (including `FATAL`), **Warning**, **Info** (including `NOTICE`), and **Debug**. Select values to narrow the results, or select **Exclude** to hide them.
 - **Time range:** pick a preset from the last 15 minutes to the last 7 days. For other windows, choose **Custom range…** and set a start and end time within the last 7 days.
 - **Chart:** the chart above the table shows log volume over the time range, with compute starts and suspends marked. Click a bar or drag across bars to zoom in, and select **Reset zoom** to step back out.
 
@@ -43,7 +50,49 @@ Open a log to see **Log details**. It shows the message, as raw text or as field
 - **Export logs** downloads the loaded lines as a JSON file or copies them as JSON. It can also copy the matching CLI command or a link to the current view.
 - **Ask your agent** copies a prompt for a coding agent about the current view or one log. Each prompt names the project and branch and includes the [`neon logs query`](/docs/cli/logs) commands the agent can run to read the logs. A prompt for the current view also includes its time range and filters.
 
-## View logs
+## Postgres logs
+
+The Logs page shows Postgres and PgBouncer logs from a branch's computes once Postgres telemetry is on for the project.
+
+### Turn on Postgres telemetry
+
+Postgres telemetry is on by default for new projects. For an existing project:
+
+1. In the Neon Console, select the project and go to **Settings** > **Postgres**.
+2. Under **Postgres telemetry**, select **Enable**, then confirm.
+
+The setting applies to every branch in the project. Turning it on or off restarts all of the project's computes, which briefly interrupts database connections, so pick a quiet time. Logs start to appear after the computes restart.
+
+To change the setting with the [Neon API](https://api-docs.neon.tech/reference/updateproject), set `settings.postgres_telemetry_enabled` in an update project request. Saving this field restarts the project's active computes, even when the value doesn't change.
+
+### What Postgres logs include
+
+Postgres logs on the Logs page aren't the full Postgres server log. To keep your data private, Neon collects only Postgres and PgBouncer messages that it has reviewed and knows are free of query data, and replaces names in them with `[REDACTED]`. Today, that includes these Postgres messages:
+
+| SQLSTATE | Level   | Message                                                                         |
+| -------- | ------- | ------------------------------------------------------------------------------- |
+| `22012`  | ERROR   | division by zero                                                                |
+| `42P01`  | ERROR   | relation "[REDACTED]" does not exist                                            |
+| `42601`  | ERROR   | syntax error at or near "[REDACTED]"                                            |
+| `25P02`  | ERROR   | current transaction is aborted, commands ignored until end of transaction block |
+| `25P01`  | WARNING | there is no transaction in progress                                             |
+| `25001`  | WARNING | there is already a transaction in progress                                      |
+| `57014`  | ERROR   | canceling statement due to statement timeout                                    |
+| `57014`  | ERROR   | canceling statement due to user request                                         |
+
+From PgBouncer, it includes the periodic `stats:` line and the client errors `password authentication failed` and `invalid SCRAM response (nonce does not match)`.
+
+Everything else is left out, including errors whose text includes your data (such as duplicate-key and permission errors), messages from `RAISE`, statement and duration logs, connection logs, and multi-line details. An empty Postgres view doesn't mean your database had no errors. For the full Postgres server log, [export Postgres logs](/docs/reference/metrics-logs#postgres-logs) to an observability platform.
+
+To read Postgres logs from the terminal, run [`neon logs query`](/docs/cli/logs) with `--source pg_endpoint`:
+
+```bash
+neon logs query --source pg_endpoint --since 1h
+```
+
+## View logs on the Monitoring page
+
+If your account doesn't have the Logs page yet, the Monitoring page shows service logs in tabs: **Functions**, **Storage**, **Realtime**, **Auth**, and **AI Gateway**. Each tab is a log viewer for that service on the current branch. The tabs share the same controls, described below, except that the **AI Gateway** tab has no service name field. The **Realtime** tab appears only on branches where [Realtime](/docs/realtime/overview) is available. The **Auth** tab shows [Managed Better Auth](/docs/auth/overview) events, such as sign-ups and sign-ins. The **AI Gateway** tab shows one line per [AI Gateway](/docs/ai-gateway/overview) request with a valid credential.
 
 1. In the Neon Console, select a project and branch.
 2. Go to **Monitoring**.
