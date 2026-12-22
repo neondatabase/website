@@ -12,7 +12,7 @@ summary: >-
   troubleshooting.
 tag: beta
 enableTableOfContents: true
-updatedOn: '2026-12-22T20:13:31.462Z'
+updatedOn: '2026-12-22T20:15:16.834Z'
 ---
 
 <InfoBlock>
@@ -327,7 +327,17 @@ During the beta, these cases aren't supported or haven't been tested with token 
 
 Check these first:
 
-- **No password in the connection**: Pass `getIntegrationToken()` as the password. The connection strings in your environment variables don't include one.
+- **No password in the connection**: The connection strings in your environment variables don't include one, so pass `getIntegrationToken()` as the password. With node-postgres:
+
+  ```typescript
+  const pool = new Pool({
+    ...parseIntoClientConfig(process.env.DATABASE_URL!),
+    password: () => getIntegrationToken('neon'), // [!code ++]
+  });
+  ```
+
+  For other drivers, see [Connect your app](#connect-your-app).
+
 - **Connections fail a few minutes after a deploy**: You're probably passing a token value instead of a function. Pass `() => getIntegrationToken('neon')` so each new connection gets a current token:
 
   ```typescript
@@ -337,7 +347,7 @@ Check these first:
 
 - **`This JWT does not have authorization to access this resource`**: The token isn't valid for this connection. It was issued for another branch, project, or role. A token works only on the branch it was issued for, so get it in the same deployment that connects. Tokens minted outside a deployment, with the Vercel CLI or in local development, don't name a branch and fail on every branch: connect with a role that has a password. See [Set up local development](#set-up-local-development).
 - **`password authentication failed for user 'neondb_owner'`** when you connect with a token: The role was [switched to password authentication](#switch-back-to-a-password), so it doesn't accept tokens. Switch it back to OIDC, or connect with its password.
-- **`Provided authentication token is not a valid JWT encoding`**: The password isn't a token, for example a stored password, an empty value, or a token cut short when you copied it. Pass the value from `getIntegrationToken()`.
+- **`Provided authentication token is not a valid JWT encoding`**: The password isn't a token, for example a stored password, an empty value, or a token cut short when you copied it. Pass `() => getIntegrationToken('neon')` as the password, as shown for no password in the connection.
 - **`signature error`**: The token's signature doesn't check out, usually because it was changed or damaged after Vercel issued it. Get a new token.
 - **`JWT token has expired`**: The connection used a token after it expired. Pass `getIntegrationToken` as a function, not a token value, so each new connection gets a current token, as shown for connections that fail a few minutes after a deploy.
 - **Channel binding**: Remove `channel_binding=require` if you added it. It requires a stored password.
@@ -360,25 +370,28 @@ Check these first:
 
 <FaqItem question="Why is there no password in my DATABASE_URL?">
 
-Your database uses OIDC token authentication. Instead of a stored password, your app gets a short-lived token from Vercel and passes it as the Postgres password. See [Connect your app](#connect-your-app).
+Your database uses OIDC token authentication. Instead of a stored password, your app gets a short-lived token from Vercel and uses it as the Postgres password. In your connection code, set the password to `() => getIntegrationToken('neon')`. See [Connect your app](#connect-your-app) for each driver.
 
 </FaqItem>
 
 <FaqItem question="Why doesn't my token work on a preview branch?">
 
-Each token works only on the branch it was issued for, not on any other branch, including that branch's children. Get the token in the deployment that connects, and `getIntegrationToken()` returns one for that deployment's branch. Don't reuse a token from another environment.
+Each token works only on the branch it was issued for, not on any other branch, including that branch's children. Check these:
+
+- **The preview has no preview branch.** A preview deployment gets a token only for its own preview branch. If [preview branching](/docs/guides/vercel-managed-integration#enable-automated-preview-branching-recommended) is off, or the deployment has no Git branch, there's no branch to issue a token for, and the connection fails. Turn on preview branching and redeploy.
+- **The token came from somewhere else.** Call `getIntegrationToken('neon')` in the code that connects, so each deployment gets a token for its own branch. Don't copy a token into an environment variable or reuse one from another deployment.
 
 </FaqItem>
 
 <FaqItem question="Can I switch back to a password?">
 
-Yes. In the Neon Console, switch `neondb_owner` to password authentication on the branch. Neon generates a new password and shows it once, and you update your app and Vercel environment variables yourself. See [Switch back to a password](#switch-back-to-a-password).
+Yes, one branch at a time. In the Neon Console, open the branch, select **Roles**, open the menu (**⋮**) next to `neondb_owner`, and select **Switch to password**. Neon generates a new password and shows it once. Then add it to the connection strings in your Vercel environment variables and redeploy. The role no longer accepts tokens, so remove the password function from your code, or use the code from [Support both token and password databases](#support-both-token-and-password-databases), which uses the password when `DATABASE_URL` has one. See [Switch back to a password](#switch-back-to-a-password), which also covers the API.
 
 </FaqItem>
 
 <FaqItem question="What happens to my existing Vercel database?">
 
-Nothing changes for now. Databases created before token authentication keep using passwords, and you don't need to do anything. See [Existing databases](#existing-databases).
+Nothing changes for now. Databases created before token authentication keep using passwords, and you don't need to do anything. To try tokens, [create a new database](#create-a-database-with-token-authentication) with **OIDC tokens** selected. See [Existing databases](#existing-databases).
 
 </FaqItem>
 
