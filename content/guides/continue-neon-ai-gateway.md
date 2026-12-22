@@ -3,8 +3,9 @@ title: Use Continue CLI with Neon AI Gateway
 subtitle: Connect the Continue CLI to Neon AI Gateway's Anthropic Messages, OpenAI Responses, and Chat Completions endpoints and run Claude, GPT, Gemini, Kimi, and GLM models with one Neon credential.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-20T04:00:00.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
 [Continue](https://continue.dev) is an open-source coding agent, and the Continue CLI (`cn`) runs it in your terminal. `cn` reads its models from `~/.continue/config.yaml`, where each model has its own provider and base URL.
@@ -17,7 +18,7 @@ This guide shows how to save the credential as a Continue secret and point each 
 
 ## Demo
 
-The tabs below show `cn` running through the gateway. The steps were tested with Continue CLI 1.5.47 on Linux, the latest release on npm. The [Continue repository](https://github.com/continuedev/continue) is read-only and no longer actively maintained.
+The tabs below show Continue CLI 1.5.47 (`cn`) running through the gateway on Linux. The [Continue repository](https://github.com/continuedev/continue) is read-only and no longer actively maintained.
 
 <Tabs labels={["Session", "Models", "Model switch"]}>
 
@@ -31,7 +32,7 @@ The tabs below show `cn` running through the gateway. The steps were tested with
 
 <TabItem>
 
-**Models** shows the `/model` picker with the models from `config.yaml`.
+**Models** shows the `/model` picker with Claude, GPT, Gemini, and Kimi models added to `config.yaml`.
 
 ![Continue CLI model picker listing Claude Sonnet 5.5, Claude Opus 5.5, GPT-5.5, GPT-6 Sol, Gemini 3.1 Pro, and Kimi K3](/docs/guides/continue-neon-ai-gateway-models.png)
 
@@ -145,27 +146,15 @@ models:
   - name: Claude Sonnet 5.5
     <<: *anthropic_messages
     model: claude-sonnet-5-5
-  - name: Claude Opus 5.5
-    <<: *anthropic_messages
-    model: claude-opus-5-5
   - name: GPT-5.5
     <<: *openai_responses
     model: gpt-5-5
-  - name: GPT-6 Sol
-    <<: *chat_completions
-    model: gpt-6-sol
-    requestOptions:
-      extraBodyProperties:
-        reasoning_effort: none
-  - name: Gemini 3.1 Pro
-    <<: *chat_completions
-    model: gemini-3-1-pro
   - name: Kimi K3
     <<: *chat_completions
     model: kimi-k3
 ```
 
-The `%YAML 1.1` header turns the three blocks at the top into [YAML anchors](https://docs.continue.dev/reference), and each model pulls in the settings for its gateway endpoint with `<<:`. If you already have a `config.yaml`, add the three blocks and the models to it, and keep the header as its first line. A model's `name` is what `/model` shows, its `model` is the ID from the [gateway catalog](/docs/ai-gateway/models), and `cn` fills in `${{ secrets.CONTINUE_NEON_AI_GATEWAY_TOKEN }}` from an environment variable or a `.env` file when it loads the config.
+The `%YAML 1.1` header turns the three blocks at the top into [YAML anchors](https://docs.continue.dev/reference), and each model pulls in the settings for its gateway endpoint with `<<:`. If you already have a `config.yaml`, add the three blocks and the models to it, and keep the header as its first line. A model's `name` is what `/model` shows, its `model` is the ID from the [model catalog](/docs/ai-gateway/overview#available-models), and `cn` fills in `${{ secrets.CONTINUE_NEON_AI_GATEWAY_TOKEN }}` from an environment variable or a `.env` file when it loads the config.
 
 Each block sends its models to one gateway endpoint through a different Continue provider:
 
@@ -206,16 +195,27 @@ nak_live_1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d  continue                           us
 
 ## Choose a model
 
-Run `/model` in a session to pick another model from `config.yaml`. `cn` saves your choice and starts with it the next time. To add a model, add an entry under `models` with the block for its endpoint and its ID from the gateway catalog. These models work with `cn` and its tools through the gateway:
+Run `/model` in a session to pick another model from `config.yaml`. `cn` saves your choice and starts with it the next time. To add a model, add an entry under `models` with the block for its endpoint and its ID from the [model catalog](/docs/ai-gateway/overview#available-models). These model families work with `cn` and its tools through the gateway:
 
-| Block                | Models                                                                                                                                                          |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `anthropic_messages` | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and Opus 4.8                                                                                                 |
-| `openai_responses`   | GPT-5.6 Sol, GPT-5.5, GPT-5.4 mini, and GPT-5.3 Codex                                                                                                           |
-| `chat_completions`   | GPT-6 Sol, GPT-6 Luna, and GPT-6.1 Terra, with `reasoning_effort: none`                                                                                         |
-| `chat_completions`   | Gemini 3.1 Pro, Gemini 3.8 Flash, Gemini 4 Argon, Gemini 4 Neon, Kimi K3, Kimi K3.1 Pro, GLM-5.3, Qwen3.5 122B, DeepSeek V4.1 Flash, gpt-oss-120b, and Grok 4.7 |
+| Models                                               | Block                |
+| ---------------------------------------------------- | -------------------- |
+| Claude                                               | `anthropic_messages` |
+| GPT-5 models                                         | `openai_responses`   |
+| GPT-6 models, with `reasoning_effort: none`          | `chat_completions`   |
+| Gemini, Kimi, GLM, Qwen, DeepSeek, gpt-oss, and Grok | `chat_completions`   |
 
-GPT-6 Astra, GPT-6.1 Sol, GPT-6.2 Sol, and GPT-6.3 Astra don't accept `reasoning_effort: none`, and without it the gateway rejects their tool calls on Chat Completions, so `cn` can't use them.
+A GPT-6 model on the `chat_completions` block needs `reasoning_effort: none` in its request options, as in this entry:
+
+```yaml
+- name: GPT-6 Sol
+  <<: *chat_completions
+  model: gpt-6-sol
+  requestOptions:
+    extraBodyProperties:
+      reasoning_effort: none
+```
+
+Some GPT-6 models don't accept `reasoning_effort: none`, and without it the gateway rejects their tool calls on Chat Completions, so `cn` can't use them. Their requests fail with the `400` error in [Troubleshooting](#troubleshooting).
 
 When you switch models with `/model`, `cn` adds a `Switched to model` system message to the conversation. Claude, GPT, and Kimi models continue the session, as in the Model switch tab of the [demo](#demo). Gemini models accept only one system message, so after a switch their requests fail with `400 status code (no body)`. To use a Gemini model, select it with `/model`, run `/exit`, and start `cn` again.
 
@@ -271,7 +271,7 @@ Each request includes `cn`'s system prompt, tool definitions, and the conversati
 
 The model uses the `openai` provider with an `apiBase` that ends in `/v1`, which loses the text of Claude, Gemini, and open-weight replies, as described in [Configure Continue to use the gateway](#configure-continue-to-use-the-gateway). Move the model to the `chat_completions` block, or a Claude model to the `anthropic_messages` block.
 
-With `cn -p` and no `--auto`, the model can also call a tool that `-p` leaves out, and the run ends without a reply. Qwen3.5 122B does this with `Write`, and adding `--auto` to the command fixes it.
+With `cn -p` and no `--auto`, the model can also call a tool that `-p` leaves out, and the run ends without a reply. Adding `--auto` to the command fixes it.
 
 </details>
 
@@ -313,7 +313,7 @@ The model uses Continue's `gemini` provider, which ignores `apiBase` and sends t
 <details>
 <summary>unknown model "claude-opus-9-9"</summary>
 
-The gateway doesn't serve that model ID, so pick one from the [gateway catalog](/docs/ai-gateway/models).
+The gateway doesn't serve that model ID, so pick one from the [model catalog](/docs/ai-gateway/overview#available-models).
 
 </details>
 
@@ -326,7 +326,7 @@ No. `cn` connects to the gateway with a Neon credential that has the `ai_gateway
 </FaqItem>
 
 <FaqItem question="Which models can the Continue CLI use through the gateway?">
-Claude through the Anthropic Messages endpoint, GPT-5.x through the OpenAI Responses endpoint, and GPT-6 Sol, GPT-6 Luna, GPT-6.1 Terra, Gemini, Kimi, GLM, Qwen, DeepSeek, gpt-oss, and Grok through Chat Completions. The GPT-6 models that don't accept `reasoning_effort: none`, like GPT-6.1 Sol, don't work with `cn`.
+Claude through the Anthropic Messages endpoint, GPT-5 models through the OpenAI Responses endpoint, and GPT-6 models, Gemini, Kimi, GLM, Qwen, DeepSeek, gpt-oss, and Grok through Chat Completions. GPT-6 models that don't accept `reasoning_effort: none` don't work with `cn`.
 </FaqItem>
 
 <FaqItem question="What happens to the code Continue sends to the gateway?">

@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/conceptual-guides/architecture-overview
   - /docs/guides/neon-features
   - /docs/introduction/architecture
-updatedOn: '2026-11-21T12:38:54.885Z'
+updatedOn: '2026-12-02T15:49:25.839Z'
 ---
 
 ## Top level overview
@@ -34,7 +34,7 @@ The lakebase architecture intentionally keeps object storage off the critical pa
 ![Lakebase architecture overview](/docs/introduction/neon-architecture-overview.png)
 
 <Admonition type="note" title="What is the difference between Neon and Lakebase?">
-Neon and Databricks run the same database, Lakebase Postgres, on the same infrastructure. What surrounds it differs: on Neon it anchors a complete backend for apps and agents, while Databricks integrates it with the rest of the Data Intelligence Platform. For a full comparison, see [Neon and Lakebase](/docs/introduction/neon-and-lakebase).
+Lakebase Postgres is the database behind both Neon and Databricks. What surrounds it differs: on Neon it anchors a complete backend for apps and agents, while Databricks integrates it with the rest of the Data Intelligence Platform. For a full comparison, see [Neon and Lakebase](/docs/introduction/neon-and-lakebase).
 </Admonition>
 
 ## Resource hierarchy

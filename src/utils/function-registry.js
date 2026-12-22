@@ -1,11 +1,11 @@
+import NEON_SERVICES from 'constants/neon-services';
+
 export const REGISTRY_SOURCE_BASE =
   'https://raw.githubusercontent.com/neondatabase/examples/main/registry/';
 
 export const EXAMPLES_REGISTRY_TREE = 'https://github.com/neondatabase/examples/tree/main/registry';
 
 export const REGISTRY_TEMPLATE_PAGE_BASE = 'functions/templates';
-
-export const REGISTRY_PAGE_SIZE = 9;
 
 const REGISTRY_USER_AGENT = { 'User-Agent': 'neon-website-function-registry' };
 
@@ -230,6 +230,7 @@ export const matchesRegistryTemplateQuery = (template, query) => {
     template.description,
     template.provider,
     ...registryTemplateCategories(template).map(registryCategoryLabel),
+    ...registryTemplateServices(template).map((id) => registryService(id).label),
   ]
     .filter(Boolean)
     .join(' ')
@@ -279,7 +280,10 @@ const humanizeRegistryId = (id) =>
     })
     .join(' ');
 
-export const registryCategoryLabel = (id) => REGISTRY_CATEGORY_LABELS[id] ?? humanizeRegistryId(id);
+export const registryCategoryLabel = (id) =>
+  Object.hasOwn(REGISTRY_CATEGORY_LABELS, id)
+    ? REGISTRY_CATEGORY_LABELS[id]
+    : humanizeRegistryId(id);
 
 export const normalizeRegistryCategories = (value) => {
   if (!Array.isArray(value)) return [];
@@ -325,6 +329,47 @@ export const registryCategoryIds = (templates) => {
   );
 };
 
+// Every template is a Neon Function, so `functions` says nothing about a template and is dropped.
+export const REGISTRY_IMPLICIT_SERVICE = 'functions';
+
+const NEON_SERVICE_BY_ID = new Map(NEON_SERVICES.map((service) => [service.id, service]));
+
+// Services are open-ended too: an id we don't know yet still gets a humanized label, without an
+// icon, description, or link.
+export const registryService = (id) =>
+  NEON_SERVICE_BY_ID.get(id) ?? {
+    id,
+    label: Object.hasOwn(REGISTRY_FEATURES, id)
+      ? REGISTRY_FEATURES[id].label
+      : humanizeRegistryId(id),
+    description: null,
+    href: null,
+  };
+
+export const registryTemplateServices = (template) =>
+  normalizeRegistryFeatures(template?.features)
+    .map(({ id }) => id)
+    .filter((id) => id !== REGISTRY_IMPLICIT_SERVICE);
+
+const registryServiceRank = (id) => {
+  const index = NEON_SERVICES.findIndex((service) => service.id === id);
+  return index === -1 ? NEON_SERVICES.length : index;
+};
+
+// Every known service, even one no template uses yet (it shows the empty state), then any
+// unknown ids from the data. Known ones keep Console order, unknown ones sort by label.
+export const registryServiceIds = (templates) => {
+  const ids = new Set([
+    ...NEON_SERVICES.map(({ id }) => id).filter((id) => id !== REGISTRY_IMPLICIT_SERVICE),
+    ...templates.flatMap(registryTemplateServices),
+  ]);
+  return [...ids].sort(
+    (a, b) =>
+      registryServiceRank(a) - registryServiceRank(b) ||
+      registryService(a).label.localeCompare(registryService(b).label)
+  );
+};
+
 export const registryTemplateFilters = (
   templates,
   categoryIds = registryCategoryIds(templates)
@@ -339,31 +384,28 @@ export const registryTemplateFilters = (
 
 export const filterRegistryTemplates = (
   templates,
-  { query = '', filter = REGISTRY_ALL_FILTER } = {}
+  { query = '', filter = REGISTRY_ALL_FILTER, categories = [filter], services = [] } = {}
 ) => {
   const q = query.trim().toLowerCase();
-  return templates.filter(
-    (template) =>
-      matchesRegistryTemplateQuery(template, q) && matchesRegistryTemplateFilter(template, filter)
-  );
-};
+  const categoryIds = categories.filter((id) => id && id !== REGISTRY_ALL_FILTER);
+  const selectedSources = categoryIds.filter((id) => REGISTRY_SOURCE_CATEGORIES.includes(id));
+  const selectedTopics = categoryIds.filter((id) => !REGISTRY_SOURCE_CATEGORIES.includes(id));
+  const selectedServices = services.filter(Boolean);
 
-export const paginateRegistryTemplates = (
-  templates,
-  { page = 1, pageSize = REGISTRY_PAGE_SIZE } = {}
-) => {
-  const total = templates.length;
-  const size = pageSize > 0 ? pageSize : REGISTRY_PAGE_SIZE;
-  const pageCount = Math.max(1, Math.ceil(total / size) || 1);
-  const currentPage = Math.min(Math.max(Number(page) || 1, 1), pageCount);
-  const start = (currentPage - 1) * size;
-  return {
-    items: templates.slice(start, start + size),
-    total,
-    pageCount,
-    currentPage,
-    pageSize: size,
-  };
+  return templates.filter((template) => {
+    if (!matchesRegistryTemplateQuery(template, q)) return false;
+
+    const templateCategories = registryTemplateCategories(template);
+    return (
+      (selectedSources.length === 0 ||
+        selectedSources.some((id) => templateCategories.includes(id))) &&
+      (selectedTopics.length === 0 ||
+        selectedTopics.some((id) => templateCategories.includes(id))) &&
+      // Unlike the other groups, a template must use every selected service.
+      (selectedServices.length === 0 ||
+        selectedServices.every((id) => registryTemplateServices(template).includes(id)))
+    );
+  });
 };
 
 export const normalizeRegistryTemplates = (data) => {
@@ -458,7 +500,7 @@ const fetchTemplateJson = async (template) => {
   return text === null ? null : JSON.parse(text);
 };
 
-const withTemplateJsonCategories = async (entry) => {
+const withTemplateJsonMetadata = async (entry) => {
   try {
     const data = await fetchTemplateJson(entry);
     if (!data) return entry;
@@ -466,7 +508,8 @@ const withTemplateJsonCategories = async (entry) => {
       (id) => !REGISTRY_SOURCE_CATEGORIES.includes(id)
     );
     const categories = normalizeRegistryCategories([...entry.categories, ...topicalCategories]);
-    return { ...entry, categories };
+    const features = normalizeRegistryFeatures(data.features ?? entry.features);
+    return { ...entry, categories, features };
   } catch {
     return entry;
   }
@@ -475,7 +518,7 @@ const withTemplateJsonCategories = async (entry) => {
 export const getFunctionRegistryCatalog = async () => {
   try {
     const templates = normalizeRegistryTemplates(await fetchRegistryJson('registry.json'));
-    return await Promise.all(templates.map(withTemplateJsonCategories));
+    return await Promise.all(templates.map(withTemplateJsonMetadata));
   } catch {
     return [];
   }
@@ -583,9 +626,9 @@ const pickTemplateJsonFields = (data) => {
   return picked;
 };
 
-export const getFunctionRegistryTemplate = async (id) => {
+export const getFunctionRegistryTemplate = async (id, catalog = null) => {
   if (typeof id !== 'string' || !REGISTRY_ID_PATTERN.test(id)) return null;
-  const templates = await getFunctionRegistryCatalog();
+  const templates = catalog ?? (await getFunctionRegistryCatalog());
   const entry = templates.find((template) => template.id === id);
   if (!entry) return null;
 
@@ -609,14 +652,12 @@ export const getFunctionRegistryTemplate = async (id) => {
 // Returns null for an unknown id. Throws when the catalog itself is unreachable,
 // so a transient GitHub failure doesn't get cached as a 404.
 export const getFunctionRegistryTemplatePage = async (id) => {
-  const [template, templates] = await Promise.all([
-    getFunctionRegistryTemplate(id),
-    getFunctionRegistryCatalog(),
-  ]);
+  const templates = await getFunctionRegistryCatalog();
+  const template = await getFunctionRegistryTemplate(id, templates);
   if (!template) {
     if (templates.length === 0) throw new Error('Function Registry catalog is unavailable');
     return null;
   }
   const index = templates.findIndex((item) => item.id === template.id);
-  return { template, previous: templates[index - 1], next: templates[index + 1] };
+  return { template, templates, previous: templates[index - 1], next: templates[index + 1] };
 };

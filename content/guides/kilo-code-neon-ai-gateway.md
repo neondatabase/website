@@ -3,8 +3,9 @@ title: Use Kilo Code with Neon AI Gateway
 subtitle: Connect the Kilo CLI and the Kilo Code VS Code extension to Neon AI Gateway with one Neon credential, and run Claude, GPT, Gemini, Kimi, and other models through the built-in neon provider.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-21T06:00:00.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
 [Kilo Code](https://kilo.ai) is an open-source coding agent with a terminal CLI and a VS Code extension. The Kilo CLI is a fork of [OpenCode](https://opencode.ai), and both surfaces read the same `kilo.jsonc` or `kilo.json` file.
@@ -208,7 +209,7 @@ In the config above:
 - `options.apiKey` reads the token from the file when Kilo loads the config. Keep the key reference in this global file, not in a project's `kilo.json` that you might commit.
 - `provider.neon.models` declares a model that Kilo's catalog doesn't list. The `claude-fable-5-2` entry is one example. [Choose a model](#choose-a-model) explains when to add one.
 - `agent` sets a model for individual agents. [Give each agent its own model](#give-each-agent-its-own-model) shows how it works.
-- `permission.bash` set to `ask` makes Kilo ask before it runs a shell command. Without a `bash` rule, Kilo 7.10.0 adds `"bash": "allow"` to this file the first time it starts, and then runs shell commands without asking.
+- `permission.bash` set to `ask` makes Kilo ask before it runs a shell command. Without a `bash` rule, Kilo adds `"bash": "allow"` to this file the first time it starts, and then runs shell commands without asking.
 
 On macOS, the token is in your keychain, so `{file:...}` doesn't apply. Use this `apiKey` line instead:
 
@@ -255,28 +256,15 @@ nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  kilo-code                          us
 
 ## Choose a model
 
-Pick a model with `ctrl+x m` during a session, or start a session on one with `kilo run -m neon/<model-id>`. These models work with tool calls through the gateway with the config above. The Endpoint column shows where Kilo sends each one:
+Pick a model with `ctrl+x m` during a session, or start a session on one with `kilo run -m neon/<model-id>`. These model families work with tool calls through the gateway with the config above. Copy each model ID from the [model catalog](/docs/ai-gateway/overview#available-models). The Endpoint column shows where Kilo sends each family:
 
-| Model             | Model ID            | Endpoint         |
-| ----------------- | ------------------- | ---------------- |
-| Claude Opus 5.5   | `claude-opus-5-5`   | Chat Completions |
-| Claude Sonnet 5.5 | `claude-sonnet-5-5` | Chat Completions |
-| Claude Haiku 5.5  | `claude-haiku-5-5`  | Chat Completions |
-| Claude Fable 5.2  | `claude-fable-5-2`  | Chat Completions |
-| GPT-6.1 Sol       | `gpt-6-1-sol`       | Responses        |
-| GPT-6 Luna        | `gpt-6-luna`        | Responses        |
-| GPT-5.5           | `gpt-5-5`           | Responses        |
-| GPT-5.3 Codex     | `gpt-5-3-codex`     | Responses        |
-| Grok 4.7          | `grok-4-7`          | Responses        |
-| Gemini 3.1 Pro    | `gemini-3-1-pro`    | Chat Completions |
-| Gemini 3.8 Flash  | `gemini-3-8-flash`  | Chat Completions |
-| Gemini 4 Argon    | `gemini-4-argon`    | Chat Completions |
-| Kimi K3           | `kimi-k3`           | Chat Completions |
-| GLM-5.3           | `glm-5-3`           | Chat Completions |
-| Qwen3.5 122B A10B | `qwen35-122b-a10b`  | Chat Completions |
-| Llama 4 Maverick  | `llama-4-maverick`  | Chat Completions |
+| Models                             | Endpoint         |
+| ---------------------------------- | ---------------- |
+| Claude                             | Chat Completions |
+| GPT and Grok                       | Responses        |
+| Gemini, Kimi, GLM, Qwen, and Llama | Chat Completions |
 
-The `neon` provider in Kilo's catalog covers most of these models. A model that isn't in the catalog, like `claude-fable-5-2` in the config above, gives `Error: Model not found: neon/claude-fable-5-2` until you declare it under `provider.neon.models`, as the config does. Copy the model ID from the [gateway catalog](/docs/ai-gateway/models) and give it a `name`, `tool_call`, `reasoning`, and `limit` as shown. Then select it with `ctrl+x m`.
+The `neon` provider in Kilo's catalog covers most of the gateway's models. A model that isn't in Kilo's catalog, like `claude-fable-5-2` in the config above, gives `Error: Model not found: neon/claude-fable-5-2` until you declare it under `provider.neon.models`, as the config does. Give it a `name`, `tool_call`, `reasoning`, and `limit` as shown, and take the `limit` values from the model's `limit` field in [`neon.com/models.json`](https://neon.com/models.json). Then select it with `ctrl+x m`.
 
 `kilo models neon` lists the models in Kilo's catalog and the ones you declare. It doesn't list the models that the gateway serves from its `/v1/models` endpoint.
 
