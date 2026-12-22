@@ -14,6 +14,9 @@ import LINKS from 'constants/links';
 import { objectStoragePageContent } from 'constants/object-storage-page-content';
 import SEO_DATA from 'constants/seo-data';
 import branchableStorageImage from 'images/pages/object-storage/branchable-storage.jpg';
+import CopyOnWrite from 'images/pages/object-storage/copy-on-write.inline.svg';
+import Disposable from 'images/pages/object-storage/disposable.inline.svg';
+import IsolatedByDefault from 'images/pages/object-storage/isolated-by-default.inline.svg';
 import oneCredentialImage from 'images/pages/object-storage/one-credential.jpg';
 import s3CompatibleImage from 'images/pages/object-storage/s3-compatible.jpg';
 import getMetadata from 'utils/get-metadata';
@@ -23,6 +26,12 @@ const ITEM_IMAGES = {
   's3-compatible': s3CompatibleImage,
   'one-credential': oneCredentialImage,
   'branchable-storage': branchableStorageImage,
+};
+
+const ENVIRONMENT_VISUALS = {
+  'isolated-by-default': <IsolatedByDefault className="h-full w-auto" />,
+  'copy-on-write': <CopyOnWrite className="h-full w-auto" />,
+  disposable: <Disposable className="h-full w-auto" />,
 };
 
 export const metadata = getMetadata(SEO_DATA.objectStorage);
@@ -57,6 +66,7 @@ const ObjectStoragePage = () => (
       className="isolated-environments"
       id="object-storage-isolated-environments"
       figmaNodeId="2070:6669"
+      itemVisuals={ENVIRONMENT_VISUALS}
       {...objectStoragePageContent.isolatedEnvironments}
     />
     <AgentSetup id="object-storage-agent-setup" {...objectStoragePageContent.setup} />
