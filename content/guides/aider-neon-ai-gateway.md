@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T08:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-22T17:05:18.254Z'
 ---
 
 [Aider](https://aider.chat) is an open-source AI pair programmer for your terminal. It edits the files in your git repository and commits each change.
@@ -369,7 +369,7 @@ cache-prompts: true
 
 Once caching is on, the banner shows `prompt cache` after the edit format. From the second request of a session, Claude reads the repeated part of each request from the cache, and the gateway bills cache reads at a lower price than input. Aider shows cache hits only when you start it with `--no-stream`, as in the Caching tab of the [demo](#demo), and its cost estimate doesn't apply the lower cache price.
 
-Aider ignores `--reasoning-effort` for `anthropic/` names and prints `does not support 'reasoning_effort', ignoring`, so use a Claude model's `openai/` name when you want to set a reasoning effort. The Anthropic Messages endpoint only serves Claude, so a name like `anthropic/gpt-6-1-sol` returns `model "gpt-6-1-sol" is not available on the anthropic_messages endpoint`.
+Aider ignores `--reasoning-effort` for `anthropic/` names and prints `does not support 'reasoning_effort', ignoring`, so use a Claude model's `openai/` name when you want to set a reasoning effort. The Anthropic Messages endpoint serves Claude models and `kimi-k3-1-pro-fast`, so a name like `anthropic/gpt-6-1-sol` returns `model "gpt-6-1-sol" is not available on the anthropic_messages endpoint`.
 
 ## Run Aider in scripts and CI
 

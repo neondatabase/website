@@ -82,7 +82,7 @@ The Neon SQL Editor provides **Explain** and **Explain (Analyze)** features.
 - The **Explain** feature runs the specified query with the Postgres [EXPLAIN](https://www.postgresql.org/docs/current/sql-explain.html) command, which returns the execution plan for the query. The **Explain** feature only returns a plan with estimates. It does not execute the query.
 - The **Explain (Analyze)** feature runs the specified query with [EXPLAIN ANALYZE](https://www.postgresql.org/docs/current/using-explain.html#USING-EXPLAIN-ANALYZE). The `ANALYZE` parameter causes the query to be executed and returns actual row counts and run times for plan nodes along with the `EXPLAIN` estimates.
 
-Both features include Neon's `PREFETCH` and `FILECACHE` options, so **Explain (Analyze)** also shows compute cache hits and misses and prefetch statistics. See [View compute cache metrics with EXPLAIN ANALYZE](/docs/extensions/neon#view-lfc-metrics-with-explain-analyze).
+Both features include Neon's `PREFETCH` and `FILECACHE` options, so **Explain (Analyze)** also shows compute cache hits and misses and prefetch statistics. See [View compute cache metrics with EXPLAIN ANALYZE](/docs/extensions/neon#view-compute-cache-metrics-with-explain-analyze).
 
 <Admonition type="warning">
 Because **Explain (Analyze)** executes the statement, running it on a data-modifying statement (`INSERT`, `UPDATE`, `DELETE`, or `MERGE`) changes your data.
