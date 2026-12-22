@@ -10,6 +10,7 @@ import Layout from 'components/shared/layout';
 import { PROGRAMS_DIR_PATH } from 'constants/content';
 import { FORM_ANCHOR, OPEN_SOURCE_PROGRAM_SLUG } from 'constants/open-source-program';
 import { getPostBySlug } from 'utils/api-content';
+import { slugifyHeading } from 'utils/get-heading-id';
 import getMarkdownFaqItems from 'utils/get-markdown-faq-items';
 import getTemplateMetadata from 'utils/get-template-metadata';
 
@@ -43,11 +44,19 @@ const OpenSourceProgramPage = () => {
       <Requirements />
       <Projects />
       <Tracks />
-      <Faq
-        items={faqItems.map(({ question, answer }) => ({ question, answer }))}
-        titleLines={['Frequently', 'asked questions']}
-        variant="light"
-      />
+      {/* The original markdown URL and the shared FAQ's #faq both point here. */}
+      <div id="frequently-asked-questions">
+        <Faq
+          className="[&_li[id]]:scroll-mt-15 lg:[&_li[id]]:scroll-mt-0"
+          items={faqItems.map(({ question, answer }) => ({
+            id: slugifyHeading(question),
+            question,
+            answer,
+          }))}
+          titleLines={['Frequently', 'asked questions']}
+          variant="light"
+        />
+      </div>
       <CTANew
         className="mt-0 bg-gray-new-10"
         label="Apply"

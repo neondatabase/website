@@ -34,7 +34,10 @@ const BENEFITS = [
 ];
 
 const Benefits = () => (
-  <section className="benefits mt-40 safe-paddings xl:mt-32 lg:mt-24 md:mt-20">
+  <section
+    className="benefits mt-40 scroll-mt-20 safe-paddings xl:mt-32 lg:mt-24 lg:scroll-mt-5 md:mt-20"
+    id="what-you-get"
+  >
     <Container size="1344">
       <SectionHeading
         className="text-balance"
