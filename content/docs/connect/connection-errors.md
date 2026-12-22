@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-22T19:38:24.762Z'
+updatedOn: '2026-12-22T19:38:32.207Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
