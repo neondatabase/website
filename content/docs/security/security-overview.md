@@ -115,7 +115,7 @@ Don't rely on that to catch a leak. GitHub doesn't scan private repositories or 
 
 Reserve roles with `neon_superuser` privileges (including the default database owner role and roles created in the Neon Console or API) for administrative tasks. For application workloads, provision a role scoped to the minimum privileges it needs:
 
-- Use the Neon CLI to create a read-only or read-write role for a single database and schema in one command: `neon roles create --name <role_name> --access read_only` or `neon roles create --name <role_name> --access read_write`.
+- Use the Neon CLI to create a read-only or read-write role for a single database and schema in one command: `neon roles create --name <role_name> --access read_only --database <db>` or `neon roles create --name <role_name> --access read_write --database <db>`.
 - For custom grants, create a role with SQL and rotate its initial password with `neon roles reset-password` so the final credential never appears in SQL query history.
 
 See [Manage roles](/docs/manage/roles) and [Manage database access](/docs/manage/database-access) for provisioning steps, SQL grant patterns, and default `public` schema privileges.

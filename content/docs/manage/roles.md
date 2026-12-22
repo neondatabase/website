@@ -439,7 +439,7 @@ ALTER ROLE role_name WITH PASSWORD 'new_password';
 For password requirements, see [Manage roles with SQL](/docs/manage/roles#manage-roles-with-sql). A password set in SQL is saved in your statement history. To avoid that, see [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password).
 </Admonition>
 
-A password reset takes effect immediately: the old password stops working on the next connection, so copy the new connection string from the **Connect** modal and update it wherever it is stored (deployment environment variables, secret managers, and `.env` files). Resets are branch-scoped, so reset the role on each branch where it is used.
+A password reset takes effect as soon as the compute applies it. After that, the old password stops working on the next connection, so copy the new connection string from the **Connect** modal and update it wherever it is stored (deployment environment variables, secret managers, and `.env` files). Resets are branch-scoped, so reset the role on each branch where it is used.
 
 A reset from the Console, CLI, or API changes only the password. The role keeps its other attributes (`NOLOGIN`, `VALID UNTIL`, `CONNECTION LIMIT`), memberships, and grants.
 

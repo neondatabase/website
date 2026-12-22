@@ -352,7 +352,7 @@ REVOKE CONNECT ON DATABASE postgres FROM PUBLIC;
 -- WARNING:  no privileges could be revoked for "postgres"
 ```
 
-Every role with `LOGIN` can therefore open a session on `postgres` or `template1`. On Postgres 15 and higher, `PUBLIC` has no `CREATE` privilege on the `public` schema, so a restricted role connecting to `postgres` or `template1` can't create persistent objects in `public`, can't alter `template1` to affect future databases, and can't access data in other databases (`CONNECT` on one database grants no privileges in another). For hard isolation between databases or tenants, use separate Neon projects.
+Every role with `LOGIN` can therefore open a session on `postgres` or `template1`. On Postgres 15 and higher, `PUBLIC` has no `CREATE` privilege on the `public` schema, so a restricted role connecting to `postgres` or `template1` can't create persistent objects in `public`. It also can't alter `template1` to affect future databases, or access data in other databases (`CONNECT` on one database grants no privileges in another). For hard isolation between databases or tenants, use separate Neon projects.
 
 Unless you grant it more, a role's session on `postgres` or `template1` is limited to this:
 
