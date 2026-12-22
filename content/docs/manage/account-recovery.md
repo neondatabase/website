@@ -7,7 +7,7 @@ summary: >-
   reset, third-party login recovery, updating your email while you can still
   sign in, contacting Neon Support, and steps that prevent lockouts.
 enableTableOfContents: true
-updatedOn: '2026-12-21T23:38:08.054Z'
+updatedOn: '2026-12-22T00:00:04.812Z'
 ---
 
 How you recover a Neon account depends on how the account signs in and whether you can still reach that login method. Start with the section that matches your situation:
@@ -36,7 +36,7 @@ If you signed up with Google, GitHub, Microsoft, or another identity provider an
 
 If you don't receive a reset email or no longer have access to that inbox, recover access through your third-party identity provider first. Neon can't bypass third-party authentication.
 
-If you can't recover the provider account but still have the connection string for your database, you can copy your data into a new account. Create a new Neon account, then use the [Import Data Assistant](/docs/import/import-data-assistant) to import the database into a new project. The assistant supports databases smaller than 10 GB. For larger databases, use [`pg_dump` and `pg_restore`](/docs/import/migrate-from-neon). Use a direct connection string, without the `-pooler` suffix, for a role with the [privileges the assistant needs](/docs/import/import-data-assistant). This copies your data only. It doesn't give you access to the original project.
+If you can't recover the provider account but still have the connection string for your database, you can copy your data into a new account. Create a new Neon account, then use the [Import Data Assistant](/docs/import/import-data-assistant) to import the database into a new project. The assistant supports databases smaller than 10 GB. For larger databases, use [`pg_dump` and `pg_restore`](/docs/import/migrate-from-postgres). Use a direct connection string, without the `-pooler` suffix, for a role with the [privileges the assistant needs](/docs/import/import-data-assistant#before-you-start). This copies your data only. It doesn't give you access to the original project.
 
 ### If you're losing access to your email
 
