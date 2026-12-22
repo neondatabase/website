@@ -4,7 +4,7 @@ subtitle: Use GitHub Actions to restore each nightly pg_dump from S3 into a temp
 author: super-lede
 enableTableOfContents: true
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-11-30T00:00:00.000Z'
+updatedOn: '2026-12-22T13:49:53.948Z'
 ---
 
 Neon's [Automate pg_dump backups](/docs/manage/backup-pg-dump-automate) guide sets up nightly backups in two parts. [Part 1](/docs/manage/backups-aws-s3-backup-part-1) creates the S3 bucket and the IAM role, and [part 2](/docs/manage/backups-aws-s3-backup-part-2) adds a GitHub Actions workflow that runs `pg_dump` and uploads a gzipped SQL file every night.
@@ -27,7 +27,7 @@ A green backup job tells you that `pg_dump` exited 0 and the upload finished. It
 - The connection string points at the wrong database. A new Neon project's first database is named `neondb` unless you pick another name. If your app's tables live in a database you created later, a dump of `neondb` is valid and nearly empty.
 - The dump needs an extension that the restore target doesn't have.
 
-Restoring catches the first and the third. The check also fails if the dump has no `COPY` blocks at all, but a dump of the wrong database with a few empty tables can still pass, so read the table list in the job log after the first run. If you also back up Postgres outside Neon, this host-agnostic guide to [pg_dump to S3](https://backupdrill.com/guides/pg-dump-to-s3) shows how to add checksums and encrypt the dump before upload, and compares storage costs.
+Restoring catches the first and the third. The check also fails if the dump has no `COPY` blocks at all, but a dump of the wrong database with a few empty tables can still pass, so read the table list in the job log after the first run.
 
 ## Prerequisites
 
@@ -207,7 +207,7 @@ The stock `postgres` image ships only the extensions that come with Postgres its
 
 ## Restore into a Neon branch instead
 
-If the container lacks an extension that Neon supports, restore into a temporary Neon branch. Create the branch, then add an empty database to it with [`neon databases create`](/docs/cli/databases) `--branch <branch> --name restore_check`. Add `--owner-name <role>` if the branch has more than one role. Get its direct connection string with [`neon connection-string`](/docs/cli/connection-string) `<branch> --database-name restore_check`. Pass that string to the script as `RESTORE_URL`, run `scripts/restore-check.sh` with the `s3://` path of the dump, and delete the branch when the check is done. The branch gets its own compute, so the restore doesn't compete with production for CPU.
+If the container lacks an extension that Neon supports, restore into a temporary Neon branch. Create the branch, then add an empty database to it with [`neon databases create`](/docs/cli/databases) `--branch <branch> --name restore_check --project-id <project>`. Add `--owner-name <role>` if the branch has more than one role. Get its direct connection string with [`neon connection-string`](/docs/cli/connection-string) `<branch> --database-name restore_check --project-id <project>`. Pass that string to the script as `RESTORE_URL`, run `scripts/restore-check.sh` with the `s3://` path of the dump, and delete the branch when the check is done. The branch gets its own compute, so the restore doesn't compete with production for CPU.
 
 ## Summary
 
