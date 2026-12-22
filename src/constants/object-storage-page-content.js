@@ -1,6 +1,6 @@
 const objectStoragePageContent = {
   // Bump when this page's copy changes; shown on the page and in its Markdown version.
-  updatedOn: '2026-12-21',
+  updatedOn: '2026-12-22',
   slug: 'object-storage',
   pageLabel: 'Object Storage',
   hero: {
@@ -67,7 +67,7 @@ const objectStoragePageContent = {
     ],
   },
   setup: {
-    title: 'Set up Object Storage with your agent.',
+    title: 'Set up Object Storage with your agent',
     description:
       'Copy this prompt into your coding agent. It links a Neon project, adds a private bucket, and tests it with a real file.',
     prompt: {
@@ -81,40 +81,12 @@ const objectStoragePageContent = {
       url: '/docs/storage/get-started',
     },
   },
-  configuration: {
-    label: 'Agent-first',
-    title: 'Ask your agent: deploy Postgres and files via the Neon backend',
-    filename: 'neon.ts',
-    code: `import { defineConfig } from "@neon/config/v1";
-
-export default defineConfig({
-  buckets: {
-    uploads: {},
-  },
-});`,
-    items: [
-      {
-        title: 'One config',
-        description:
-          'Define your bucket alongside Postgres and keep your database and files together in the same <code>neon.ts</code> configuration.',
-      },
-      {
-        title: 'One deploy',
-        description:
-          'Run <code>neon deploy</code> to provision the bucket and pull the S3 variables into <code>.env</code>, or <code>.env.local</code> if there’s no <code>.env</code>.',
-      },
-      {
-        title: 'Agent tools',
-        description: 'Agents are a first-class interface through Neon’s API, CLI, and MCP server.',
-      },
-    ],
-  },
   collections: [
     {
       id: 'object-storage-learn',
       label: 'Learn',
-      title: 'Learn Object Storage.',
-      description: 'Docs, an example app, guides, a short video, and posts from the Neon blog.',
+      title: 'Build with Object Storage.',
+      description: 'Browse the docs, follow a guide, or try the Branch Explorer demo.',
       items: [
         {
           type: 'Docs',
@@ -393,7 +365,10 @@ export default defineConfig({
         '<p>Copy the prompt on this page into your coding agent. It installs the Neon CLI, links a project in a supported region with <code>neon init</code>, adds a private bucket with <code>neon config add bucket</code>, provisions it with <code>neon deploy</code>, and proves it works by uploading and reading back a file. You can also install the skills with <code>neon skills -s neon -s neon-object-storage</code>. To set it up by hand, follow the <a href="/docs/storage/get-started">quickstart</a>.</p>',
     },
   ],
-  backendServicesTitle: 'Your files branch with everything else.',
+  backendServices: {
+    title: 'Object Storage works with the rest of the Neon backend:',
+    highlightedTitle: 'Lakebase Postgres, Managed Better Auth, Neon Functions, and AI Gateway.',
+  },
 };
 
 module.exports = { objectStoragePageContent };

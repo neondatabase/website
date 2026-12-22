@@ -5,7 +5,6 @@ import BackendHero from 'components/pages/backend-platform/hero';
 import HeroAnimation from 'components/pages/object-storage/hero/hero-animation';
 import AgentSetup from 'components/shared/agent-setup';
 import Collections from 'components/shared/collections';
-import Configuration from 'components/shared/configuration';
 import Faq from 'components/shared/faq';
 import JsonLd from 'components/shared/json-ld';
 import NumberedSteps from 'components/shared/numbered-steps';
@@ -62,18 +61,13 @@ const ObjectStoragePage = () => (
       itemImages={ITEM_IMAGES}
       unoptimizedImages
     />
+    <AgentSetup id="object-storage-agent-setup" {...objectStoragePageContent.setup} />
     <NumberedSteps
       className="isolated-environments"
       id="object-storage-isolated-environments"
       figmaNodeId="2070:6669"
       itemVisuals={ENVIRONMENT_VISUALS}
       {...objectStoragePageContent.isolatedEnvironments}
-    />
-    <AgentSetup id="object-storage-agent-setup" {...objectStoragePageContent.setup} />
-    <Configuration
-      content={objectStoragePageContent.configuration}
-      id="object-storage-configuration"
-      figmaNodeId="2070:6690"
     />
     <Collections items={objectStoragePageContent.collections} />
     <Faq
@@ -85,7 +79,7 @@ const ObjectStoragePage = () => (
     />
     <BackendServices
       currentProduct={LINKS.objectStorage}
-      title={objectStoragePageContent.backendServicesTitle}
+      {...objectStoragePageContent.backendServices}
     />
     <BuiltForAgents />
   </BackendPlatformPage>

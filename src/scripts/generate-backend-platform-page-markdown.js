@@ -177,14 +177,11 @@ const renderPlatformFooter = (links) => {
   ].join('\n\n');
 };
 
-const renderSharedSections = (links, backendServicesTitle) => {
+const renderSharedSections = (links, serviceOverrides) => {
   const { backendServices, builtForAgents } = sharedBackendPlatformContent;
 
   return [
-    renderBackendServices({
-      ...backendServices,
-      title: backendServicesTitle ?? backendServices.title,
-    }),
+    renderBackendServices({ ...backendServices, ...serviceOverrides }),
     renderBuiltForAgents(builtForAgents),
     renderPlatformFooter(links),
   ].join('\n\n');
@@ -299,9 +296,8 @@ const renderObjectStorageMarkdown = (links) => {
   const {
     hero,
     storageBenefits,
-    isolatedEnvironments,
     setup,
-    configuration,
+    isolatedEnvironments,
     collections,
     faqTitleLines,
     faqItems,
@@ -317,23 +313,16 @@ const renderObjectStorageMarkdown = (links) => {
       `### ${label}: ${title}`,
       description,
     ]),
+    renderAgentSetup(setup),
     `## ${isolatedEnvironments.title}`,
     isolatedEnvironments.highlightedTitle,
     ...isolatedEnvironments.items.flatMap(({ title, description }) => [
       `### ${title}`,
       description,
     ]),
-    renderAgentSetup(setup),
-    `## ${configuration.title}`,
-    `### ${configuration.filename}`,
-    `\`\`\`typescript\n${configuration.code}\n\`\`\``,
-    ...configuration.items.flatMap(({ title, description }) => [
-      `### ${title}`,
-      htmlToMarkdown(description),
-    ]),
     renderCollections(collections),
     renderFaq(faqItems, faqTitleLines.join(' ')),
-    renderSharedSections(links, objectStoragePageContent.backendServicesTitle),
+    renderSharedSections(links, objectStoragePageContent.backendServices),
     renderFeedbackFooter(objectStoragePageContent.slug),
   ];
 
@@ -373,7 +362,7 @@ const renderAuthMarkdown = (links) => {
       description,
     ]),
     renderFaq(faqItems),
-    renderSharedSections(links, authPageContent.backendServicesTitle),
+    renderSharedSections(links, { title: authPageContent.backendServicesTitle }),
     renderFeedbackFooter(authPageContent.slug),
   ];
 
