@@ -1,4 +1,4 @@
-text: 'Our software factory now runs our product experiments: funnel checks, A/B tests, flag-gated PRs'
+text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
 link:
-  url: 'https://neon.com/blog/build-a-software-factory-for-your-product-experiments'
+  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
   target: '_blank'

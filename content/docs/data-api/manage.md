@@ -131,6 +131,8 @@ Specifies the path within the JWT token that contains the database role name. Th
 
 The path uses the same JSON Path subset as PostgREST's `jwt-role-claim-key`: it starts with `$`, followed by one or more `.name`, `["key"]`, or `[n]` segments, for example `$.app_metadata.role`, `$.realm_access.roles[0]`, or `$["https://example.com/role"]`. Values that don't start with `$` are rejected, except the legacy `.role`, which is stored as `$.role`. The first match must be a string; if the path doesn't resolve to a string, the request runs as the [anonymous role](#anonymous-role).
 
+You can also edit this setting in the Data API advanced settings in the Neon Console. Dotted paths other than `.role`, such as `.user.role`, are refused with a `400` error, so write them as `$` paths, such as `$.user.role`.
+
 ### JWT cache max lifetime
 
 **Default:** `Empty`

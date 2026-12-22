@@ -1,3 +1,4 @@
+import CodingAgents from 'components/pages/ai-gateway/coding-agents';
 import Compatibility from 'components/pages/ai-gateway/compatibility';
 import HeroIllustration from 'components/pages/ai-gateway/hero/hero-diagram';
 import KeyFacts from 'components/pages/ai-gateway/key-facts';
@@ -17,6 +18,7 @@ import SEO_DATA from 'constants/seo-data';
 import fairPricingImage from 'images/pages/ai-gateway/gateway-benefits/fair-pricing.jpg';
 import simplifiedBillingImage from 'images/pages/ai-gateway/gateway-benefits/simplified-billing.jpg';
 import unifiedAccessImage from 'images/pages/ai-gateway/gateway-benefits/unified-access.jpg';
+import { getCodingAgentGuides } from 'utils/coding-agent-guides';
 import getMetadata from 'utils/get-metadata';
 import getWebPageJsonLd from 'utils/get-web-page-json-ld';
 
@@ -32,6 +34,8 @@ const jsonLd = getWebPageJsonLd({
   ...SEO_DATA.aiGateway,
   updatedOn: aiGatewayPageContent.updatedOn,
 });
+
+const codingAgentGuides = getCodingAgentGuides();
 
 const AiGatewayPage = () => (
   <BackendPlatformPage>
@@ -51,6 +55,7 @@ const AiGatewayPage = () => (
       testIdPrefix="ai-gateway"
     />
     <Models />
+    <CodingAgents {...codingAgentGuides} />
     <ProductBenefits
       className="gateway-benefits"
       {...aiGatewayPageContent.gatewayBenefits}

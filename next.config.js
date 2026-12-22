@@ -312,11 +312,30 @@ const defaultConfig = {
         destination: '/about-us',
         permanent: true,
       },
-      ...['/plans', '/pricing/plans', '/pro', '/upgrade', '/premium'].map((source) => ({
-        source,
-        destination: '/pricing',
+      ...['/plans', '/pricing/plans', '/pro', '/upgrade', '/premium', '/docs/pricing'].map(
+        (source) => ({
+          source,
+          destination: '/pricing',
+          permanent: true,
+        })
+      ),
+      // Docs URLs that agents guess and that 404 (Vercel request logs). Redirects that
+      // land on a heading or outside /docs live here; the rest are redirectFrom entries.
+      {
+        source: '/docs/storage/limits',
+        destination: '/docs/storage/overview#limits',
         permanent: true,
-      })),
+      },
+      {
+        source: '/docs/introduction/change-plan',
+        destination: '/docs/introduction/manage-billing#change-your-plan',
+        permanent: true,
+      },
+      {
+        source: '/docs/introduction/what-is-neon',
+        destination: '/docs',
+        permanent: true,
+      },
       ...['/developer', '/developers'].map((source) => ({
         source,
         destination: '/docs',
@@ -3143,23 +3162,16 @@ const defaultConfig = {
         // /docs/skill.md is a single-entrypoint alias for the primary skill (see config/skills.json).
         // Update the destination here if the primary skill changes.
         { source: '/docs/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
+        // Every file in the skill, not just SKILL.md: SKILL.md links references/ and
+        // scripts/ relatively, so an agent that loaded it from a .well-known URL
+        // requests them there too.
         {
-          source: '/docs/.well-known/agent-skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/docs/.well-known/agent-skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         {
-          source: '/docs/.well-known/skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
-        },
-        // SKILL.md links its references relatively, so an agent that loaded it
-        // from a .well-known URL requests the references there too.
-        {
-          source: '/docs/.well-known/agent-skills/:name/references/:file',
-          destination: '/docs/ai/skills/:name/references/:file',
-        },
-        {
-          source: '/docs/.well-known/skills/:name/references/:file',
-          destination: '/docs/ai/skills/:name/references/:file',
+          source: '/docs/.well-known/skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         // /docs.md serves the canonical, curated docs index (llms.txt) instead of a
         // generated page-listing. beforeFiles so the [slug] catch-all doesn't intercept it.
@@ -3209,20 +3221,12 @@ const defaultConfig = {
         // /skill.md is a single-entrypoint alias for the primary skill (see config/skills.json).
         // Update the destination here if the primary skill changes.
         {
-          source: '/.well-known/agent-skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
+          source: '/.well-known/agent-skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         {
-          source: '/.well-known/skills/:name/SKILL.md',
-          destination: '/docs/ai/skills/:name/SKILL.md',
-        },
-        {
-          source: '/.well-known/agent-skills/:name/references/:file',
-          destination: '/docs/ai/skills/:name/references/:file',
-        },
-        {
-          source: '/.well-known/skills/:name/references/:file',
-          destination: '/docs/ai/skills/:name/references/:file',
+          source: '/.well-known/skills/:name/:path+',
+          destination: '/docs/ai/skills/:name/:path+',
         },
         { source: '/skill.md', destination: '/docs/ai/skills/neon-postgres/SKILL.md' },
         { source: '/docs/changelog/:path*.md', destination: '/md/changelog/:path*.md' },
