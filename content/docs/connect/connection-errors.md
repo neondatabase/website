@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-22T19:38:32.207Z'
+updatedOn: '2026-12-22T19:35:39.631Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -98,17 +98,30 @@ or
 endpoint=<endpoint_id>$<password>
 ```
 
-Example:
+Example, for a client that doesn't send SNI:
 
 ```txt
-postgresql://alex:endpoint=ep-cool-darkness-123456;AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
+postgresql://alex:endpoint=ep-cool-darkness-123456;AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require
 ```
 
 <Admonition type="note">
 Using a dollar sign (`$`) character as a separator may be required if a semicolon (`;`) is not a permitted character in a password field. For example, the [AWS Database Migration Service (DMS)](https://aws.amazon.com/dms/) does not permit a semicolon character in the **Password** field when defining connection details for database endpoints.
 </Admonition>
 
-This approach causes the authentication method to be downgraded from `scram-sha-256` (never transfers a plain text password) to `password` (transfers a plain text password). However, the connection is still TLS-encrypted, so the level of security is equivalent to the security provided by `https` websites as long as `sslmode=verify-full` or channel binding is used. We intend to deprecate this option when most libraries and applications provide SNI support.
+This approach causes the authentication method to be downgraded from `scram-sha-256` (never transfers a plain text password) to `password` (transfers a plain text password). However, the connection is still TLS-encrypted, so the level of security is equivalent to the security provided by `https` websites as long as you use `sslmode=verify-full`. Channel binding doesn't work with this method: with `channel_binding=require`, the client refuses to send the password. We intend to deprecate this option when most libraries and applications provide SNI support.
+
+### Which endpoint ID Neon uses
+
+If a connection names a compute in more than one way, Neon applies these rules:
+
+- If the hostname your client sends through SNI and the `endpoint` option point to different computes, Neon rejects the connection with this error. The deprecated `project` option gets the same check.
+
+  ```txt shouldWrap
+  ERROR: Inconsistent project name inferred from SNI ('ep-cool-darkness-123456') and project option ('ep-other-name-654321').
+  ```
+
+- If you set both the `endpoint` and `project` options, Neon ignores both. Set only one.
+- Neon reads an endpoint ID from the password field only when neither the hostname nor a connection option identifies your compute. If your client sends your Neon hostname through SNI, Neon checks the whole field as your password, `endpoint=<endpoint_id>;` prefix included. Because the prefix isn't part of your password, the connection fails with `password authentication failed`. Use the password field workaround only with clients that don't support SNI.
 
 ### Libraries
 
@@ -423,7 +436,7 @@ Failure to resolve the Neon hostname can happen for different reasons:
    - **Windows**: Control Panel → Network and Internet → Network Connections → Right-click your connection → Properties → Internet Protocol Version 4 (TCP/IPv4)
    - **Linux**: Edit `/etc/resolv.conf` or configure your network manager (for example, NetworkManager, Netplan)
 
-   This article provides detailed instructions: [How to Turn on Private DNS Mode](https://news.trendmicro.com/2023/03/21/how-to-turn-on-private-dns-mode/)
+   This article provides detailed instructions: [How to Turn on Private DNS Mode](https://trendlife.com/en-us/blog/how-to-turn-on-private-dns-mode)
 
 2. **Disable system-wide web proxies**
 
