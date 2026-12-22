@@ -4,7 +4,7 @@ subtitle: Use Nhost Auth tokens to authorize Neon Realtime queries, so signed-in
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-01T06:00:00.000Z'
-updatedOn: '2026-12-02T00:01:24.534Z'
+updatedOn: '2026-12-14T09:28:10.239Z'
 ---
 
 Hasura subscriptions rerun each query every second to look for changes. [Neon Realtime](/docs/realtime/overview) sends changes as they happen instead, using Postgres logical replication, and it also sees changes made outside Hasura. Users still sign in with Nhost Auth. A Neon Function checks their access token and creates a sealed query that only returns their own rows.
@@ -17,15 +17,15 @@ In this guide, you'll:
 
 By the end, a browser page lists the signed-in user's todos and updates as soon as a row changes, including rows changed outside Hasura:
 
-![Browser page showing the signed-in Nhost user's todos, updated by Neon Realtime](/guides/images/self-host-nhost-neon/nhost-realtime-browser.png)
+![Browser page showing the signed-in Nhost user's todos, updated by Neon Realtime](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-realtime-browser.png)
 
 ## Prerequisites
 
-- The backend from [Self-host Nhost with Lakebase Postgres and Neon Object Storage](/guides/self-host-nhost-neon), on a Postgres 18 project
+- The backend from [Self-host Nhost with Lakebase Postgres and Neon Object Storage](/guides/self-host-nhost-neon), on a Postgres 18 or 19 project
 - The `todos` table and the `hooks` function from [Call Neon Functions from self-hosted Nhost](/guides/nhost-neon-functions)
 
 <Admonition type="warning" title="Before you enable Realtime">
-Realtime needs Postgres 18. Enabling it turns on logical replication for the whole project by setting `wal_level` to `logical`. Logical replication stays on even if you disable Realtime later. Enabling Realtime also restarts every compute in the project, and the Nhost containers reconnect on their own.
+Realtime needs Postgres 18 or 19. Enabling it turns on logical replication for the whole project by setting `wal_level` to `logical`. Logical replication stays on even if you disable Realtime later. Enabling Realtime also restarts every compute in the project, and the Nhost containers reconnect on their own.
 </Admonition>
 
 <Steps>

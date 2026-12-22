@@ -15,11 +15,11 @@ cover:
 isFeatured: true
 seo:
   title: 'Rethinking read replicas for the lakebase architecture - Neon'
-  description: 'When compute is decoupled from storage, adding a replica doesn''t mean copying the database'
+  description: 'How read replicas work in Lakebase Postgres: read-only computes on shared storage, ready in seconds, with no extra storage, autoscaling, and scale to zero.'
   keywords: []
   noindex: false
   ogTitle: 'Rethinking read replicas for the lakebase architecture - Neon'
-  ogDescription: 'When compute is decoupled from storage, adding a replica doesn''t mean copying the database'
+  ogDescription: 'How read replicas work in Lakebase Postgres: read-only computes on shared storage, ready in seconds, with no extra storage, autoscaling, and scale to zero.'
   image: https://cdn.neonapi.io/public/images/pages/blog/rethinking-read-replicas-for-the-lakebase-architecture/social.jpg
 ---
 

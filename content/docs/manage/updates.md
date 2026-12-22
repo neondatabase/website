@@ -12,7 +12,7 @@ summary: >-
   retry logic to handle the brief disruption.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-30T20:48:30.367Z'
+updatedOn: '2026-12-02T12:40:32.710Z'
 ---
 
 To keep your Neon [computes](/docs/reference/glossary#compute) and Postgres instances up to date with the latest patches and features, Neon applies updates to your project's computes. We notify you of updates in advance so that you can plan for them if necessary. On Neon's paid plans, you can select an update window (a specific day and hour for updates).
@@ -97,14 +97,14 @@ You can check your project's settings for upcoming updates. On all paid plans, w
 <TabItem>
 On Neon paid plans, the [Create project](/docs/reference/api/projects/create-project) and [Update project](/docs/reference/api/projects/update-project) APIs let you define an update window using the `maintenance_window` object, as shown in the `Update project` example below.
 
-- The `weekdays` parameter accepts an integer (`1` for Monday, `2` for Tuesday, and so on) or an array of integers to specify multiple weekdays.
+- The `weekdays` parameter is an array of integers, where `1` is Monday and `7` is Sunday. Use `[1]` for a single day, or list several days. A bare integer such as `"weekdays": 1` is rejected.
 - The `start_time` and `end_time` values must be in UTC (`HH:MM` format) and at least one hour apart. Shorter intervals are not supported. Both times must fall on the same day. For example, (`22:00`, `23:00`) and (`23:00`, `00:00`) are valid settings, but (`22:00`, `03:00`) is not, as it would span multiple days.
 
 ```bash
 curl --request PATCH \
      --url https://console.neon.tech/api/v2/projects/fragrant-mode-99795914 \
      --header 'accept: application/json' \
-     --header "authorization: Bearer $NEON_API" \
+     --header "authorization: Bearer $NEON_API_KEY" \
      --header 'content-type: application/json' \
      --data '
 {
@@ -146,18 +146,18 @@ In the response, locate the `maintenance_window` field. It specifies the selecte
 {
 ...
   "settings": {
-      "maintenance_window": {
-         "weekdays": [5],
-         "start_time": "07:00",
-         "end_time": "08:00"
-      },
-   }
+    "maintenance_window": {
+      "weekdays": [5],
+      "start_time": "07:00",
+      "end_time": "08:00"
+    }
+  },
   "maintenance_scheduled_for": "2025-02-07T07:00"
 ...
 }
 ```
 
-If there's a planned update, you'll also find a `maintenance_scheduled_for` field in the response body. This value matches the `start_time` in your `maintenance_window` but is formatted as a timestamp. If the `maintenance_scheduled_for` field in not present in the response, this means there is no planned update at this time.
+If there's a planned update, you'll also find a `maintenance_scheduled_for` field in the response body. This value matches the `start_time` in your `maintenance_window` but is formatted as a timestamp. If the `maintenance_scheduled_for` field isn't present in the response, there is no planned update at this time. Neon only schedules an update for a project that has at least one compute old enough to qualify, so a new project may not show this field.
 
 ## Applying updates ahead of schedule
 

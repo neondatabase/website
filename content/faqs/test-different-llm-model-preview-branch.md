@@ -2,7 +2,7 @@
 title: "How do I test a different LLM model on a preview branch before switching production?"
 subtitle: "Branch your Neon backend, deploy the branch with a different model ID through Neon AI Gateway, and run your evals against a copy-on-write clone of production data. Production keeps its model until you merge the change."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-17T18:07:26.865Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 isDraft: false
 previousLink:
   title: 'Is there a Supabase Realtime alternative that supports live queries with joins and aggregates?'
@@ -31,7 +31,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: process.env.CHAT_MODEL ?? 'gpt-5-mini',
+  model: process.env.CHAT_MODEL ?? 'gpt-5-4-mini',
   messages,
 });
 ```
@@ -43,7 +43,7 @@ functions: {
   chat: {
     name: 'Chat',
     source: './functions/chat.ts',
-    env: { CHAT_MODEL: process.env.CHAT_MODEL ?? 'gpt-5-mini' },
+    env: { CHAT_MODEL: process.env.CHAT_MODEL ?? 'gpt-5-4-mini' },
   },
 },
 aiGateway: true,

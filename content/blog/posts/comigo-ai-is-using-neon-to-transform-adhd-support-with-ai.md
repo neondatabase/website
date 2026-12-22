@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/comigo-ai-is-using-neon-to-transform-adhd-support-with-ai/cover.jpg
-  alt: null
+  alt: 'Chat bubbles where a user asks Comigo for an ADHD-friendly hobby and gets bullet journaling, gardening or baking'
 isFeatured: false
 seo:
   title: Comigo.ai is using Neon to transform ADHD support with AI - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/comigo-ai-is-using-neon-to-transform-adhd-support-with-ai/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/comigo-ai-is-using-neon-to-transform-adhd-support-with-ai/neon-comigoai-1024x576-ce4d9bb7.jpg)
+![Comigo chat conversation suggesting bullet journaling, gardening or baking as ADHD-friendly hobbies](https://cdn.neonapi.io/public/images/pages/blog/comigo-ai-is-using-neon-to-transform-adhd-support-with-ai/neon-comigoai-1024x576-ce4d9bb7.jpg)
 
 <blockquote>
 <p>“With Neon, we can start small and scale up. We don’t have to think about some level of operational stuff. That’s awesome.”  </p>
@@ -44,7 +44,7 @@ seo:
 
 [Comigo.ai](https://www.comigo.ai/) is a digital companion and coach for individuals with ADHD. The app leverages LLMs to offer support traditionally given by a body double—someone who helps individuals with ADHD stay focused and productive. It addresses the unique needs of people with ADHD, which are personalized productivity and therapeutic support, reducing the cognitive load to help people get into the right mind space to be productive, something absent in other apps aimed at those with ADHD.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/comigo-ai-is-using-neon-to-transform-adhd-support-with-ai/ad4nxcnfrhjabspnplh9utxs-cxe5dclf-uled9uzb3lta-pvtu1h6wu1yppy2ogd4hwbu9acc09z37ojrunqponaqozr4gqrydfhi5p0t7cuz2tcwkqm1zvtag9m54roikkgs7npezk5casqibizrpmbgta-eeaa4e81.png)
+![Comigo app screens around the tagline ADHD Therapy and Productivity All-in-One: chat, stats, checklist and client details](https://cdn.neonapi.io/public/images/pages/blog/comigo-ai-is-using-neon-to-transform-adhd-support-with-ai/ad4nxcnfrhjabspnplh9utxs-cxe5dclf-uled9uzb3lta-pvtu1h6wu1yppy2ogd4hwbu9acc09z37ojrunqponaqozr4gqrydfhi5p0t7cuz2tcwkqm1zvtag9m54roikkgs7npezk5casqibizrpmbgta-eeaa4e81.png)
 
 ## The next generation of ADHD support
 
@@ -70,7 +70,7 @@ When they first built Comigo, the team initially managed their database using Cl
 
 ## Offloading the DB management to Neon
 
-When Comigo tried [Neon](https://neon.tech/), they realized they’d found what they were looking for. Neon is a serverless Postgres platform built to enable developers to ship faster without babysitting their database.
+When Comigo tried [Neon](https://neon.com/), they realized they’d found what they were looking for. Neon is a serverless Postgres platform built to enable developers to ship faster without babysitting their database.
 
 Due to its unique architecture, Neon is much simpler to maintain than other Postgres solutions. Instead of provisioning CPU / memory / storage upfront, [Neon autoscales resources automatically in response to load.](https://neon.com/docs/introduction/autoscaling) It’s also developer-friendly in nature, with an lo API-first feel and [integrations](https://neon.com/docs/guides/integrations) with all the popular frameworks, tools, and ORMs. Even [small teams can manage thousands of Postgres databases](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) on Neon.
 
@@ -83,7 +83,7 @@ Due to its unique architecture, Neon is much simpler to maintain than other Post
 
 But one of the most unique advantages of Neon is its [branching](https://neon.com/docs/introduction/branching) capability. Neon allows you to “branch” your databases in order to create instant copies of data and schema via copy-and-write which feel similar to how Git branches code.
 
-This enables teams like Comigo to adopt [database branching workflows](https://neon.tech/flow) for their deployment and testing pipelines. Comigo uses branching for:
+This enables teams like Comigo to adopt [database branching workflows](https://neon.com/branching) for their deployment and testing pipelines. Comigo uses branching for:
 
 - **Efficiently managing development environments.** Branching allows the creation of full database copies at zero cost. For example, a script can be written to create a fresh branch every night for the staging server, ensuring the development site always has an up-to-date copy of the data.
 - **Improving CI/CD processes.** Each deploy can have a fresh copy of the data, enabling integration tests to run on current data without additional costs. This means CI/CD pipelines can spin up a fresh copy of the production data, run data checks, execute scripts, and perform necessary actions without incurring extra costs, paying only for the data used.

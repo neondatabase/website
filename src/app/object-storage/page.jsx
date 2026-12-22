@@ -7,6 +7,7 @@ import Configuration from 'components/shared/configuration';
 import Faq from 'components/shared/faq';
 import NumberedSteps from 'components/shared/numbered-steps';
 import ProductBenefits from 'components/shared/product-benefits';
+import LINKS from 'constants/links';
 import { objectStoragePageContent } from 'constants/object-storage-page-content';
 import SEO_DATA from 'constants/seo-data';
 import branchableStorageImage from 'images/pages/object-storage/branchable-storage.jpg';
@@ -71,7 +72,10 @@ const ObjectStoragePage = () => (
       titleLines={['Your questions,', 'answered.']}
       variant="light"
     />
-    <BackendServices title={objectStoragePageContent.backendServicesTitle} />
+    <BackendServices
+      currentProduct={LINKS.objectStorage}
+      title={objectStoragePageContent.backendServicesTitle}
+    />
     <BuiltForAgents />
   </BackendPlatformPage>
 );

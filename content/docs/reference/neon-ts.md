@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-11-09T17:21:19.806Z'
+updatedOn: '2026-12-18T09:02:32.652Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -34,7 +34,7 @@ npm install @neon/config
 
 The package [source is on GitHub](https://github.com/neondatabase/neon-pkgs/tree/main/packages/config).
 
-`neon.ts` is declarative: it describes the policy but doesn't apply it. `neon deploy` (an alias for `neon config apply`) applies it to the linked branch. It provisions or updates the declared services, applies your branch tuning, and pulls the branch's variables into your local `.env`. Run it whenever you change `neon.ts`.
+`neon.ts` is declarative: it describes the policy but doesn't apply it. `neon deploy` (an alias for `neon config apply`) applies it to the linked branch. It provisions or updates the declared services, applies your branch tuning, and pulls the branch's variables into your env file (`.env` if one exists in your project directory, otherwise `.env.local`). Run it whenever you change `neon.ts`.
 
 Link your working directory to a Neon project before using `neon.ts` commands:
 
@@ -74,19 +74,19 @@ export default defineConfig({
 
 ## Services
 
-Declare services as top-level keys in `defineConfig`; declare only the ones you use. Every branch always has Postgres, so `DATABASE_URL` is injected without being declared here. After `neon deploy`, `neon env pull` writes any injected URLs and credentials to your local `.env` file automatically.
+Declare services as top-level keys in `defineConfig`; declare only the ones you use. Every branch always has Postgres, so `DATABASE_URL` is injected without being declared here. After `neon deploy`, `neon env pull` writes any injected URLs and credentials to your env file (`.env` if one exists in your project directory, otherwise `.env.local`) automatically.
 
 To add any of these to an existing `neon.ts` without editing the file by hand, use [`neon config add`](/docs/cli/config#add); for a function it also creates the handler file.
 
-| Field              | Values / type                                      | Default | What it enables                                                                                                                                                                                                                                |
-| ------------------ | -------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `auth`             | `true`, `false`, `{ enabled: bool }`               | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                 |
-| `dataApi`          | `true`, `false`, [`DataApiConfig`](#dataapi)       | `false` | [Neon Data API](/docs/data-api/overview). Injects `NEON_DATA_API_URL`                                                                                                                                                                          |
-| `aiGateway`        | `true`, `false`, `{ enabled: bool }`               | `false` | [Neon AI Gateway](/docs/ai-gateway/overview). Injects `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                                                                                                                                      |
-| `functions`        | Record of slug → [function def](#functions)        | (none)  | [Neon Functions](/docs/compute/functions/overview). Long-running Node.js compute. The branch's service variables (`DATABASE_URL` and more) are injected at runtime; see [Environment variables](/docs/compute/functions/environment-variables) |
-| `buckets`          | Record of name → [bucket def](#buckets)            | (none)  | [Neon Object Storage](/docs/storage/overview). S3-compatible object storage, branched with your database. Injects `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`                                            |
-| `triggers`         | Record of name → [trigger def](#triggers)          | (none)  | [Function Triggers](/docs/compute/functions/triggers/overview). Invoke a function on a schedule or when an object is created in a bucket.                                                                                                      |
-| `preview.realtime` | `true`, `false`, [`{ allowedOrigins }`](#realtime) | (none)  | [Neon Realtime](/docs/realtime/overview). Live SQL query subscriptions. Injects `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`                                                                                                                    |
+| Field              | Values / type                                      | Default | What it enables                                                                                                                                                                                                                                          |
+| ------------------ | -------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auth`             | `true`, `false`, `{ enabled: bool }`               | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                           |
+| `dataApi`          | `true`, `false`, [`DataApiConfig`](#dataapi)       | `false` | [Neon Data API](/docs/data-api/overview). Injects `NEON_DATA_API_URL`                                                                                                                                                                                    |
+| `aiGateway`        | `true`, `false`, `{ enabled: bool }`               | `false` | [Neon AI Gateway](/docs/ai-gateway/overview). Injects `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                                                                                                                                                |
+| `functions`        | Record of slug → [function def](#functions)        | (none)  | [Neon Functions](/docs/compute/functions/overview). Long-running Node.js or Python compute. The branch's service variables (`DATABASE_URL` and more) are injected at runtime; see [Environment variables](/docs/compute/functions/environment-variables) |
+| `buckets`          | Record of name → [bucket def](#buckets)            | (none)  | [Neon Object Storage](/docs/storage/overview). S3-compatible object storage, branched with your database. Injects `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`                                                      |
+| `triggers`         | Record of name → [trigger def](#triggers)          | (none)  | [Function Triggers](/docs/compute/functions/triggers/overview). Invoke a function on a schedule or when an object is created in a bucket.                                                                                                                |
+| `preview.realtime` | `true`, `false`, [`{ allowedOrigins }`](#realtime) | (none)  | [Neon Realtime](/docs/realtime/overview). Live SQL query subscriptions. Injects `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`                                                                                                                              |
 
 <Admonition type="note" title="aiGateway, functions, and buckets moved out of preview">
 The `preview` block holds features that are still in preview, currently [`realtime`](#realtime). `aiGateway`, `functions`, and `buckets` used to live there too; `@neon/config` 1.6.0 and later accept them as the top-level keys shown here. Declaring those three under `preview` still works but logs a deprecation warning on `neon deploy`, so keep them there only if you're on a version earlier than 1.6.0. See [Troubleshooting](#troubleshooting) if a top-level config fails to apply on an older install.
@@ -122,7 +122,10 @@ Each key is the function's slug, the permanent identifier used in CLI commands a
 functions: {
   "<slug>": {
     name: string,       // display name shown in neon functions list and the console
-    source: string,     // path to entry file, relative to neon.ts
+    source: string,     // path to entry file (or Python project directory), relative to neon.ts
+    runtime?: "nodejs24" | "python314",  // default "nodejs24"; fixed after the first deploy
+    entrypoint?: string, // python314 only: the ASGI app as "module:attr"; default "main:app"
+    build?: string,      // python314 only: shell command run before packaging
     env?: Record<string, string | FunctionEnvVar>,  // literal or declaration; see below
     bundler?: "esbuild" | "none" | ((fn) => Promise<FunctionBundle>),  // default "esbuild"
     dev?: {
@@ -162,7 +165,8 @@ env: {
   SENTRY_DSN: { value: process.env.SENTRY_DSN, required: "default-branch" },
   ADMIN_TOKEN: { value: process.env.ADMIN_TOKEN, required: false, onUndefined: "skip" },
   SAMPLE_RATE: { value: process.env.SAMPLE_RATE ?? "1", required: true },
-  LOG_LEVEL: "info",
+  LOG_LEVEL: { value: process.env.LOG_LEVEL ?? "info", required: true, type: "config" },
+  REGION: "us",
 }
 ```
 
@@ -177,6 +181,8 @@ A declaration's value is checked only when `neon deploy`, [`neon dev`](/docs/cli
 `"default-branch"` means the branch Neon marks as the project's default. It doesn't look at branch names or protection. For a fallback, put it in `value`, as `SAMPLE_RATE` does above.
 
 `onUndefined` sets what "left out" means for `required: false` or `"default-branch"`. The default, `"unset"`, removes the variable from the deployed function (or from the function's environment in `neon dev`), so the deployment matches `neon.ts`. That also removes a value a new branch inherited from its parent. `"skip"` leaves the deployed value as it is. Use it for a value you set outside `neon.ts`, for example with `neon functions deploy <slug> --env KEY=VALUE`. Keys `neon.ts` doesn't declare are left as they are.
+
+`type` sets whether the deployed variable can be read back. `"secret"`, the default and the type of every literal string, is write-only: the Neon API returns only its name. `"config"` is readable: the API returns its value, and `neon functions get <slug> --list-env-variables` prints it. Use `"config"` only for values that aren't sensitive. `type` needs Neon CLI 9.19.0 or later and `@neon/config` 1.16.0 or later. A deployed secret can't become config in one deploy; see [Secrets and config variables](/docs/compute/functions/environment-variables#secrets-and-config-variables).
 
 A literal `process.env.X!` still works, but it's validated wherever `neon.ts` is evaluated, including app code and each deployed function that calls `parseEnv(config, ...)`. Each of those then needs every function's secrets. A declaration with `required: true` avoids that.
 
@@ -358,10 +364,53 @@ When `neon checkout` creates a new branch, the closure runs with `branch.exists 
 | ------------------------------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `parent`                                         | `string`                    | Parent branch name                                                                                                                                               |
 | `protected`                                      | `boolean`                   | Mark the branch as protected                                                                                                                                     |
-| `ttl`                                            | `string \| number`          | Branch lifetime: `"7d"`, `"2h"`, or seconds as a number. Maximum 30 days. Validated at deploy time, not by TypeScript                                            |
+| `ttl`                                            | `string \| number`          | Branch lifetime: `"7d"`, `"2h"`, or seconds as a number. Maximum 30 days, checked at deploy time. A string needs a unit: TypeScript rejects `"7"`                |
 | `postgres.computeSettings.autoscalingLimitMinCu` | `ComputeUnit`               | Minimum compute units. Any size Neon offers: 0.25, 0.5, every integer 1 to 16, and even sizes 18 to 56                                                           |
 | `postgres.computeSettings.autoscalingLimitMaxCu` | `ComputeUnit`               | Maximum compute units. For an autoscaling range, keep both bounds at 16 or below and no more than 8 CU apart; sizes above 16 are fixed-size (`min` equals `max`) |
 | `postgres.computeSettings.suspendTimeout`        | `false \| string \| number` | Idle suspend timeout. `false` disables suspend                                                                                                                   |
+
+## Env files (#envfiles)
+
+By default, [`neon env pull`](/docs/cli/env) writes one `.env` or `.env.local` file in the project directory, next to `.neon`. In a monorepo with `neon.ts` at the root and an env file per app, list each app's file with `envFiles`. Paths are relative to the directory that holds `neon.ts`:
+
+```ts
+export default defineConfig({
+  envFiles: ['apps/web/.env.local', 'apps/api/.env.local'],
+});
+```
+
+`neon env pull` without `--file`, `--service`, or `--env`, and the pull that [`neon link`](/docs/cli/link), [`neon checkout`](/docs/cli/checkout), and [`neon deploy`](/docs/cli/config) run, then writes the same Neon variables to every listed file, from any directory under the linked project directory (the one with `.neon`). Each file keeps its other lines, and stale Neon variables are removed from each file separately. The output lists every file:
+
+```text
+Pulled 5 Neon variables into 2 files
+  Files           apps/web/.env.local
+                  apps/api/.env.local
+  Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
+```
+
+To pick the files per branch, pass a function. It receives the same [`BranchTarget`](#branchtarget-fields) as the `branch` policy, for the branch being pulled, and returns the list. With this one, the database package gets connection strings for every branch except protected ones:
+
+```ts
+export default defineConfig({
+  envFiles: (branch) =>
+    branch.isProtected
+      ? ['apps/web/.env.local']
+      : ['apps/web/.env.local', 'packages/database/.env'],
+});
+```
+
+A pull writes only the files the list names, so a file left out keeps the variables an earlier pull wrote. After a pull of a protected branch, `packages/database/.env` above still holds the previous branch's. Keep each app on one file across branches, too: if a function returns `apps/web/.env` for one branch and `apps/web/.env.local` for another, Next.js loads `.env.local` over `.env`, so the old `.env.local` values stay in effect.
+
+Rules for the list, whether static or returned by the function:
+
+- It can't be empty. Remove `envFiles` to go back to the default file.
+- Each path is relative, uses forward slashes, names a file (not a path ending in `/`), and stays inside the directory that holds `neon.ts`.
+- Two entries can't name the same file.
+- Each file's directory must already exist. A pull checks every entry before it issues a credential or writes a file, and fails if one is missing, not writable, or a symlink that leads outside the `neon.ts` directory. In `neon link`, `neon checkout`, and `neon deploy`, that failure is a warning and the command still succeeds.
+
+`--file` writes only the file it names and doesn't call an `envFiles` function. `--service`, `--env`, and `neon claim create` also write a single file. `envFiles` affects only the local files a pull writes. It requires Neon CLI 9.17.0 or later and `@neon/config` 1.15.0 or later; older versions reject it as an unknown key.
 
 ## Type-safe environment variables
 
@@ -445,22 +494,22 @@ env.postgres.databaseUrl;
 
 ## CLI commands
 
-| Command                                     | What it does                                                                                              |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [`neon config init`](/docs/cli/config#init) | Scaffold a starter `neon.ts` and install the config packages                                              |
-| [`neon link`](/docs/cli/link)               | Connect the current directory to a Neon project. Required to use linked branch defaults in other commands |
-| [`neon deploy`](/docs/cli/config)           | Apply `neon.ts` to the linked branch (alias for `neon config apply`)                                      |
-| [`neon config plan`](/docs/cli/config)      | Preview what `neon deploy` would change, without applying                                                 |
-| [`neon config status`](/docs/cli/config)    | Show the current live state of the branch as a `neon.ts`-shaped config                                    |
-| [`neon env pull`](/docs/cli/env)            | Write the branch's Neon-managed variables to `.env.local` (or `.env` if it already exists)                |
-| [`neon checkout`](/docs/cli/checkout)       | Switch to or create a branch; new branches are created from the `neon.ts` policy (TTL, compute, services) |
-| [`neon dev`](/docs/cli/dev)                 | Run functions locally against the linked branch; watches for changes and hot-reloads                      |
+| Command                                     | What it does                                                                                                                  |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [`neon config init`](/docs/cli/config#init) | Scaffold a starter `neon.ts` and install the config packages                                                                  |
+| [`neon link`](/docs/cli/link)               | Connect the current directory to a Neon project. Required to use linked branch defaults in other commands                     |
+| [`neon deploy`](/docs/cli/config)           | Apply `neon.ts` to the linked branch (alias for `neon config apply`)                                                          |
+| [`neon config plan`](/docs/cli/config)      | Preview what `neon deploy` would change, without applying                                                                     |
+| [`neon config status`](/docs/cli/config)    | Show the branch's current live state. Add `--config-json` to print it as `neon.ts`-shaped JSON                                |
+| [`neon env pull`](/docs/cli/env)            | Write the branch's Neon-managed variables to `.env.local`, `.env` if it already exists, or each [`envFiles`](#envfiles) entry |
+| [`neon checkout`](/docs/cli/checkout)       | Switch to or create a branch; new branches are created from the `neon.ts` policy (TTL, compute, services)                     |
+| [`neon dev`](/docs/cli/dev)                 | Run functions locally against the linked branch; watches for changes and hot-reloads                                          |
 
 `neon deploy` is an alias for `neon config apply`. For its flags (`--branch`, `--project-id`, `--config`, `--env`, `--update-existing`, and more), see the [`neon config`](/docs/cli/config) reference.
 
 ## Full stack example
 
-All services combined. `neon deploy` provisions everything and writes credentials to `.env.local`.
+All services combined. `neon deploy` provisions everything and writes credentials to your env file (`.env` if one exists in your project directory, otherwise `.env.local`).
 
 ```ts filename="neon.ts"
 import { defineConfig } from "@neon/config/v1";
@@ -533,5 +582,7 @@ ConfigValidationError: Invalid Neon config:
 ```
 
 Your `@neon/config` is older than 1.6.0, which introduced top-level `aiGateway`, `functions`, and `buckets`. Upgrade with `npm install @neon/config@latest` (and `npm install -g neon@latest`), or keep the services under `preview`.
+
+`unknown key: "envFiles"` means your Neon CLI is older than 9.17.0 or your `@neon/config` is older than 1.15.0. Upgrade both the same way.
 
 <NeedHelp/>
