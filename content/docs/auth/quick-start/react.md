@@ -8,7 +8,7 @@ summary: >-
   own auth UI rather than dropping in ready-made components. Registered users are
   automatically synced to the `neon_auth.user` table in your database.
 enableTableOfContents: true
-updatedOn: '2026-12-21T14:54:41.395Z'
+updatedOn: '2026-12-22T19:39:16.276Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/react-router-components
