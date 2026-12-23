@@ -11,13 +11,13 @@ summary: >-
   include a reviewed set of Postgres errors and warnings with names redacted,
   not the full server log.
 enableTableOfContents: true
-updatedOn: '2026-12-23T13:13:07.858Z'
+updatedOn: '2026-12-23T14:04:50.967Z'
 ---
 
 The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
 
-<Admonition type="note" title="Turn on logs export for Managed Better Auth">
-Managed Better Auth events appear on the Logs page only while logs export is on for the branch. Export is on by default when you enable Managed Better Auth on a branch, but a branch that had Managed Better Auth before logs export was available may have it off, and shows no Managed Better Auth events. To turn it on, go to **Settings** > **Better Auth**, and under **Logs**, turn on **Enable logs**. You can also use the [Neon API or CLI](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs). Turning export off stops new events, but events already exported stay visible.
+<Admonition type="note" title="Managed Better Auth logs">
+Managed Better Auth events appear only while logs export is on for the branch. Export turns on by default when you enable Managed Better Auth, but older branches may have it off. To check or turn it on, see [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
 </Admonition>
 
 ## Logs page
@@ -35,14 +35,14 @@ The **Service** column names the specific function or bucket a line came from, s
 
 ### What each source logs
 
-| Source             | What it logs                                                                                                            | Use it to                                                               | More                                                                                                 |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Postgres**       | A reviewed set of Postgres errors and warnings, and PgBouncer stats and auth errors                                     | Find which query or service hit a database error                        | [Postgres logs](#postgres-logs)                                                                      |
-| **Functions**      | Your handler's `console.*` output, plus an `invoke begin` and `invoke end` line around each request                     | Trace a request through your code and see whether it finished           | [Function logs](/docs/compute/functions/logs)                                                        |
-| **Object storage** | Each S3 request to a bucket, and bucket and object changes made in the Console or API, with levels from the HTTP status | See which requests failed and why, such as access errors or rate limits | [Object Storage logs](/docs/storage/logs)                                                            |
-| **Realtime**       | Realtime service events, such as sessions closing                                                                       | Check what the Realtime service did on the branch                       | [Realtime](/docs/realtime/overview)                                                                  |
-| **Better Auth**    | Authentication events, such as sign-ups and sign-ins                                                                    | Confirm whether a sign-up or sign-in happened                           | [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs) |
-| **AI Gateway**     | One line per inference request with a valid credential: method, path, model, status, and latency                        | See which model calls failed or ran slowly                              | [AI Gateway logs](/docs/ai-gateway/logs)                                                             |
+| Source             | What it logs                                                                                                            | Use it to                                                               | More                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Postgres**       | A reviewed set of Postgres errors and warnings, and PgBouncer stats and auth errors                                     | Find which query or service hit a database error                        | [Postgres logs](#postgres-logs)                                                         |
+| **Functions**      | Your handler's `console.*` output, plus an `invoke begin` and `invoke end` line around each request                     | Trace a request through your code and see whether it finished           | [Function logs](/docs/compute/functions/logs)                                           |
+| **Object storage** | Each S3 request to a bucket, and bucket and object changes made in the Console or API, with levels from the HTTP status | See which requests failed and why, such as access errors or rate limits | [Object Storage logs](/docs/storage/logs)                                               |
+| **Realtime**       | Realtime service events, such as sessions closing                                                                       | Check what the Realtime service did on the branch                       | [Check the service logs](/docs/realtime/guides/subscribing#check-the-service-logs)      |
+| **Better Auth**    | Authentication events, such as sign-ups and sign-ins                                                                    | Confirm whether a sign-up or sign-in happened                           | [Managed Better Auth log entries](/docs/auth/guides/manage-auth-api#common-log-entries) |
+| **AI Gateway**     | One line per inference request with a valid credential: method, path, model, status, and latency                        | See which model calls failed or ran slowly                              | [AI Gateway log entries](/docs/ai-gateway/logs#common-log-entries)                      |
 
 Each service's page covers its levels and the entries that look like problems but aren't. Because all sources share one table, you can also follow a request across them, for example from a function error to the Postgres error it caused. See [When to check Postgres logs](#when-to-check-postgres-logs).
 
