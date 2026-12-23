@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { authPageContent } from '../constants/auth-page-content';
 import {
+  functionsPageContent,
   lakebasePageContent,
   sharedBackendPlatformContent,
 } from '../constants/backend-platform-page-content';
@@ -80,16 +81,44 @@ describe('backend platform page Markdown', () => {
     }
   });
 
-  it('renders Functions unique and shared content from the page data', () => {
+  it('mirrors Functions setup, linked workflows, resources and answers in page order', async () => {
     const markdown = renderFunctionsMarkdown(LINKS);
+    const { setup, backendCompute, branching, templates, faqItems } = functionsPageContent;
+    const prompt = await fs.readFile(setup.prompt.src, 'utf8');
 
     expect(markdown).toContain('# Long-running functions, right next to your database');
-    expect(markdown).toContain('## Backend compute');
+    expect(markdown).toContain(`\`\`\`text\n${prompt.trim()}\n\`\`\``);
+    for (const { url } of [
+      setup.quickstart,
+      ...backendCompute.workloads,
+      ...backendCompute.triggers,
+      branching.guide,
+    ]) {
+      expect(markdown).toContain(`](https://neon.com${url})`);
+    }
     expect(markdown).toContain('### Declared in `neon.ts`');
-    expect(markdown).toContain('## Your questions, answered');
+    expect(markdown).toContain('[Browse all templates](https://neon.com/functions/templates)');
+    expect(markdown).toContain('https://neon.com/examples/realtime-chat');
+    expect(markdown).toContain('https://neon.com/faqs/run-code-when-file-uploaded');
+    const headings = [
+      setup.title,
+      backendCompute.label,
+      branching.title,
+      templates.title,
+      'More resources to get started',
+      'Frequently asked questions',
+      'Deep dives',
+      'Backend services',
+    ];
+    const positions = headings.map((heading) => markdown.indexOf(`## ${heading}`));
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    faqItems.forEach(({ question, answer }) => {
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    });
     expect(markdown).toContain('## Built for agents and the developers behind them.');
     expect(markdown).toContain('[Contact us](https://neon.com/contact-sales)');
-    expect(markdown).not.toMatch(/<\/?(?:p|strong|code)>/);
+    expect(markdown).not.toMatch(/<\/?(?:p|strong|code|a)(?:\s|>)/);
   });
 
   it('renders AI Gateway page content and the live model catalog', () => {
