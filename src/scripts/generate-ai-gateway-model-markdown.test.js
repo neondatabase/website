@@ -32,7 +32,7 @@ describe('AI Gateway model Markdown', () => {
     expect(markdown).toContain('# Gemini 3.5 Flash');
     expect(markdown).toContain('## About');
     expect(markdown).toContain(
-      'Neon AI Gateway provides Gemini 3.5 Flash by Google. The model supports text, image, video, audio, pdf inputs and a 1,048,576 context window.'
+      'Neon AI Gateway provides Gemini 3.5 Flash by Google. The model supports text, image, video, audio, pdf inputs and a 1,048,576-token context window.'
     );
     expect(markdown).toContain('## Command');
     expect(markdown).toContain('#### TypeScript');
