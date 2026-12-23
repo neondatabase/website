@@ -32,8 +32,8 @@ const Tracks = () => (
   >
     <Container size="1344">
       <SectionHeading
-        title="Two ways to join."
-        description="Pick the badge that fits your project and show it in one agreed place: your site, docs, or README."
+        title="Add a Neon badge."
+        description="We ask sponsored projects to show one of these two badges in their README or docs."
       />
       <ul className="mt-14 flex flex-col gap-y-14 lg:mt-12 lg:gap-y-12 md:mt-10 md:gap-y-10">
         {TRACKS.map(({ id, label, title, description, code }) => (
