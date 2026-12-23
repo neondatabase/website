@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T06:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [Kilo Code](https://kilo.ai) is an open-source coding agent with a terminal CLI and a VS Code extension. The Kilo CLI is a fork of [OpenCode](https://opencode.ai), and both surfaces read the same `kilo.jsonc` or `kilo.json` file.
@@ -67,7 +67,7 @@ When Kilo starts, it reads the Neon token from your token file or from `NEON_AI_
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir kilo-code-neon && cd kilo-code-neon
 neon link --project-name kilo-code --region-id aws-us-east-2
@@ -83,7 +83,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name kilo-code -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -94,7 +94,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name kilo-code -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -111,7 +111,7 @@ Rotating or revoking this credential doesn't change your other credentials.
 
 Each branch has its own gateway host, so first run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -122,7 +122,7 @@ Branch            main (br-twilight-scene-boyciodl)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -233,7 +233,7 @@ You can also store the key with Kilo. Run `kilo auth login --provider neon` in a
 
 Start Kilo in the project directory:
 
-```bash
+```bash filename="Terminal"
 kilo
 ```
 
@@ -278,7 +278,7 @@ Rotating replaces the token and keeps the same token ID. Find the `kilo-code` cr
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -287,7 +287,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -300,7 +300,7 @@ The `[ -n "$TOKEN" ]` check keeps your saved token if the rotation fails, for ex
 
 To stop Kilo from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 

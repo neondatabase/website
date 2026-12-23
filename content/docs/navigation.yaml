@@ -1055,8 +1055,12 @@
               slug: ai-gateway/coding-agents
             - title: Aider
               slug: /guides/aider-neon-ai-gateway
+            - title: AnythingLLM
+              slug: /guides/anythingllm-neon-ai-gateway
             - title: Chatbox
               slug: /guides/chatbox-neon-ai-gateway
+            - title: Cherry Studio
+              slug: /guides/cherry-studio-neon-ai-gateway
             - title: Claude Code
               slug: /guides/claude-code-neon-ai-gateway
             - title: Cline
@@ -1075,10 +1079,14 @@
               slug: /guides/deepseek-harness-neon-ai-gateway
             - title: Factory Droid
               slug: /guides/factory-droid-neon-ai-gateway
+            - title: fast-agent
+              slug: /guides/fast-agent-neon-ai-gateway
             - title: ForgeCode
               slug: /guides/forgecode-neon-ai-gateway
             - title: fx
               slug: /guides/fx-neon-ai-gateway
+            - title: Gemini CLI
+              slug: /guides/gemini-cli-neon-ai-gateway
             - title: GitHub Copilot CLI
               slug: /guides/github-copilot-cli-neon-ai-gateway
             - title: Goose
@@ -1095,8 +1103,14 @@
               slug: /guides/junie-neon-ai-gateway
             - title: Kilo Code
               slug: /guides/kilo-code-neon-ai-gateway
+            - title: Kimchi
+              slug: /guides/kimchi-neon-ai-gateway
             - title: Kimi Code CLI
               slug: /guides/kimi-code-neon-ai-gateway
+            - title: Letta Code
+              slug: /guides/letta-code-neon-ai-gateway
+            - title: LibreChat
+              slug: /guides/librechat-neon-ai-gateway
             - title: Mistral Vibe
               slug: /guides/mistral-vibe-neon-ai-gateway
             - title: omp
@@ -1109,8 +1123,20 @@
               slug: /guides/openhands-neon-ai-gateway
             - title: Pi
               slug: /guides/pi-neon-ai-gateway
+            - title: Poolside
+              slug: /guides/poolside-neon-ai-gateway
+            - title: ProxyAI
+              slug: /guides/proxyai-neon-ai-gateway
+            - title: Qoder CLI
+              slug: /guides/qoder-cli-neon-ai-gateway
             - title: Qwen Code
               slug: /guides/qwen-code-neon-ai-gateway
+            - title: Stakpak
+              slug: /guides/stakpak-neon-ai-gateway
+            - title: Strix
+              slug: /guides/strix-neon-ai-gateway
+            - title: T3 Code
+              slug: /guides/t3-code-neon-ai-gateway
             - title: ZCode
               slug: /guides/zcode-neon-ai-gateway
             - title: Zed
@@ -1302,6 +1328,10 @@
           slug: introduction/monitor-query-performance
         - title: Logs
           slug: introduction/monitor-logs
+          tag: beta
+        - title: Postgres logs
+          slug: introduction/postgres-logs
+          tag: beta
         - title: Third-party monitoring
           items:
             - title: Datadog

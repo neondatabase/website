@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T00:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [gptme](https://gptme.org) is an open-source terminal agent that runs shell commands, edits files, and works on your code. You start it with the `gptme` command, and it reads its providers and models from `config.toml`.
@@ -66,7 +66,7 @@ gptme reads the token from the `NEON_AI_GATEWAY_TOKEN` environment variable that
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir gptme-neon && cd gptme-neon
 neon link --project-name gptme --region-id aws-us-east-2
@@ -82,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name gptme -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -93,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name gptme -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -110,7 +110,7 @@ A separate credential for gptme lets you rotate or revoke it without affecting t
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -121,7 +121,7 @@ Branch            main (br-royal-boat-bncn01x9)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -211,7 +211,7 @@ nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  gptme                              us
 
 Pass a model with `-m`, or switch inside a session with `/model`. Use the `neon/` prefix followed by a model ID:
 
-```bash
+```bash filename="Terminal"
 gptme -m neon/kimi-k3
 ```
 
@@ -237,7 +237,7 @@ To add a model, use its ID as the value after `neon/`. Output limits and cache p
 
 Rotating replaces the token and keeps the same token ID. Find the `gptme` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -247,7 +247,7 @@ The list also shows revoked credentials, so if more than one has the name `gptme
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -256,7 +256,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -275,7 +275,7 @@ Start a new `gptme` session to pick up the new token. gptme stores conversations
 
 To stop gptme from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -287,7 +287,7 @@ A revoked credential returns the same `invalid or missing credential` error. To 
 
 The stable gptme release, 0.39.0, sends Claude requests to `api.anthropic.com` and ignores `ANTHROPIC_BASE_URL`, so the gateway doesn't receive them. According to gptme's source, the Anthropic provider in [`llm_anthropic.py`](https://github.com/gptme/gptme/blob/master/gptme/llm/llm_anthropic.py) reads `ANTHROPIC_BASE_URL`. That support is in a pre-release build, which can change before a stable release includes it. Install the pre-release build, pinned to version 0.39.1.dev20261217:
 
-```bash
+```bash filename="Terminal"
 uv tool install --force --prerelease=allow "gptme==0.39.1.dev20261217"
 ```
 
@@ -313,13 +313,13 @@ Then run a Claude model with `-m anthropic/claude-sonnet-5-5`. Claude Haiku 5.5 
 
 `-n` (`--non-interactive`) runs one prompt without prompts and exits when the agent finishes. `-y` (`--no-confirm`) skips the approval prompts, so commands and file writes run without asking. Use `-y` only on a runner you can discard:
 
-```bash
+```bash filename="Terminal"
 gptme -n -y -m neon/gpt-5-5 "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output."
 ```
 
 Pass `--output-format json` to print one JSON object per line on stdout, which a script can parse:
 
-```bash
+```bash filename="Terminal"
 gptme -n -y --output-format json -m neon/gpt-5-5 "Reply with the single word ok."
 ```
 
@@ -327,7 +327,7 @@ gptme exits with `0` when the run finishes, and it exits with `76` when a reques
 
 Conversations are stored in `~/.local/share/gptme/logs/<name>/`, with the messages in `conversation.jsonl` and the settings in `config.toml`. Pass `--name` to set the name, and `-r` to continue the most recent conversation in the workspace. Use `-r --name <name>` to pick a conversation:
 
-```bash
+```bash filename="Terminal"
 gptme -r --name primes-run
 ```
 
