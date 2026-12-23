@@ -35,6 +35,8 @@ seo:
 
 ![Neon Realtime now supports query-driven sync: loading the full result upfront sends 100,000 rows, while an on-demand load sends 20 live rows](https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/cover.jpg)
 
+With query-driven sync, the queries you write for your UI also decide which rows get loaded from Postgres. One Neon Realtime subscription keeps everything you've loaded live, so you can build live pagination, filters, and infinite scroll over large datasets without downloading them upfront.
+
 Picture an app with live data, like a project management tool. The data on screen is always changing, and there are two things behind that:
 
 - You asked to see something else, e.g. you went to the next page of tasks
