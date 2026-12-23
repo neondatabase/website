@@ -8,9 +8,10 @@ import getTemplateMetadata from 'utils/get-template-metadata';
 
 export async function generateStaticParams() {
   const slugs = await getPostSlugs(PROGRAMS_DIR_PATH);
-  return slugs.map((slug) => ({
-    slug: slug.slice(1),
-  }));
+  // /programs/open-source has its own route. Its markdown file feeds the .md mirror.
+  return slugs
+    .map((slug) => ({ slug: slug.slice(1) }))
+    .filter(({ slug }) => slug !== 'open-source');
 }
 
 export async function generateMetadata(props) {
