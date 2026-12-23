@@ -3,18 +3,19 @@ title: 'Neon CLI command: logs'
 subtitle: Query the logs a branch's services emit
 summary: >-
   The Neon CLI `neon logs` command reads the logs a branch's services emit.
-  Sources include Neon Functions, Object Storage, Realtime, and Postgres
-  compute where log collection is enabled. Query records over a time
+  Sources include Neon Functions, Object Storage, Realtime, Managed Better
+  Auth, the AI Gateway, and Postgres and PgBouncer where Postgres telemetry is
+  on. Query records over a time
   window, filter by source, severity, or OpenTelemetry attributes, run raw
   LogQL, list which fields and values a branch reports, and call the branch's
   Loki-compatible read API. Logs are
   available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt),
   and Asia Pacific (Singapore).
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:44:51.767Z'
+updatedOn: '2026-12-23T09:36:17.008Z'
 ---
 
-The `logs` command reads the logs a branch's services emit. Sources include Neon Functions, Object Storage, Realtime, and Postgres compute where log collection is enabled. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
+The `logs` command reads the logs a branch's services emit. Sources include Neon Functions, Object Storage, Realtime, Managed Better Auth, the AI Gateway, and Postgres and PgBouncer where [Postgres telemetry](/docs/introduction/monitor-logs#turn-on-postgres-telemetry) is on. Query records over a time window, filter by source, severity, or OpenTelemetry attribute, and list which fields and values a branch reports so you can build precise filters. For output in Loki's format, use [`neon logs loki`](#loki).
 
 Logs are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), so your project must be in one of these regions to use them. Support is expanding toward [all regions](/docs/introduction/regions).
 
