@@ -212,14 +212,24 @@ const renderFeedbackFooter = (slug) =>
   ].join('\n');
 
 const renderFunctionsMarkdown = (links) => {
-  const { hero, backendCompute, branching, faqItems } = functionsPageContent;
-  const { connectedServices, longRunning } = backendCompute;
-  const { backendServices, builtForAgents } = sharedBackendPlatformContent;
+  const {
+    hero,
+    setup,
+    backendCompute,
+    branching,
+    templates,
+    learn,
+    faqTitleLines,
+    faqItems,
+    deepDives,
+  } = functionsPageContent;
+  const { connectedServices, longRunning, triggers } = backendCompute;
 
   const sections = [
     renderPageHeader(functionsPageContent),
     '## Get started',
     renderActionLinks(hero, links),
+    renderAgentSetup(setup),
     `## ${backendCompute.label}`,
     `${backendCompute.title} ${backendCompute.highlightedTitle}`,
     `### ${connectedServices.title}`,
@@ -227,7 +237,11 @@ const renderFunctionsMarkdown = (links) => {
     `### ${longRunning.title}`,
     longRunning.description,
     `### ${backendCompute.workloadsLabel}`,
-    backendCompute.workloads.map(({ label }) => `- ${label}`).join('\n'),
+    backendCompute.workloads.map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
+    ...triggers.flatMap(({ title, url, description }) => [
+      `### ${renderLink(title, url)}`,
+      description,
+    ]),
     `## ${branching.title}`,
     branching.description,
     ...branching.items.flatMap((item) => {
@@ -237,10 +251,14 @@ const renderFunctionsMarkdown = (links) => {
         : item.description;
       return [`### ${title}`, description];
     }),
-    renderFaq(faqItems),
-    renderBackendServices({ ...backendServices, ...functionsPageContent.backendServices }),
-    renderBuiltForAgents(builtForAgents),
-    renderPlatformFooter(links),
+    renderLink(branching.guide.label, branching.guide.url),
+    `## ${templates.title}`,
+    templates.description,
+    renderLink(templates.linkLabel, links.functionsTemplates),
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderSharedSections(links, functionsPageContent.backendServices),
     renderFeedbackFooter(functionsPageContent.slug),
   ];
 
@@ -378,12 +396,16 @@ const renderAuthMarkdown = (links) => {
 const renderLakebaseMarkdown = (links) => {
   const {
     hero,
+    setup,
+    results,
     architecture,
     autoscaling,
-    configuration,
     dynamicDatabases,
-    fromFirstLine,
+    ltap,
+    learn,
     faqItems,
+    faqTitleLines,
+    deepDives,
   } = lakebasePageContent;
   const { backendServices } = sharedBackendPlatformContent;
 
@@ -391,6 +413,14 @@ const renderLakebaseMarkdown = (links) => {
     renderPageHeader(lakebasePageContent),
     '## Get started',
     renderActionLinks(hero, links),
+    renderAgentSetup(setup),
+    `## ${results.title}`,
+    ...results.items.flatMap(({ company, metric, outcome, detail, quote, author, role, url }) => [
+      `### ${company}: ${metric} ${outcome}`,
+      detail,
+      `> “${quote}”\n>\n> ${author}, ${role}, ${company}`,
+      renderLink(`Read the ${company} case study`, url),
+    ]),
     `## ${architecture.title} ${architecture.highlightedTitle} ${architecture.titleAfterHighlight}`,
     `${architecture.description} ${architecture.secondaryDescription}`,
     ...architecture.features.flatMap(({ title, description }) => [
@@ -400,36 +430,29 @@ const renderLakebaseMarkdown = (links) => {
     `## ${autoscaling.label}`,
     autoscaling.title,
     autoscaling.description,
-    ...autoscaling.tabs.flatMap(({ label, prefix = '', number, text }) => [
-      `### ${label}`,
-      `${prefix}${number.toLocaleString('en-US')} ${text}`,
-    ]),
-    autoscaling.caption,
-    ...autoscaling.features.flatMap(({ title, description }) => [`### ${title}`, description]),
-    `## ${dynamicDatabases.title}`,
-    ...dynamicDatabases.capabilities.flatMap(({ label, primary, secondary, benefits = [] }) => [
-      `### ${label}`,
-      `${primary} ${secondary}`,
-      ...benefits.flatMap(({ title, description }) => [`#### ${title}`, description]),
-    ]),
-    `## ${configuration.title}`,
-    `### ${configuration.filename}`,
-    `\`\`\`typescript\n${configuration.code}\n\`\`\``,
-    ...configuration.items.flatMap(({ title, description }) => [
-      `### ${title}`,
-      htmlToMarkdown(description),
-    ]),
-    `## ${fromFirstLine.title}`,
-    fromFirstLine.description,
-    ...fromFirstLine.slides.flatMap(({ title, description, tags, testimonial }) => [
-      `### ${title}`,
+    ...autoscaling.tabs.flatMap(({ label, description }) => [`### ${label}`, description]),
+    ...autoscaling.features.flatMap(({ title, description, url }) => [
+      `### ${renderLink(title, url)}`,
       description,
-      tags.map(({ label }) => `- ${label}`).join('\n'),
-      `> ${testimonial.quote}\n> — ${testimonial.author}, ${testimonial.company}`,
-      renderLink(testimonial.caseStudyLabel, testimonial.caseStudyUrl),
     ]),
-    renderFaq(faqItems, `${sharedBackendPlatformContent.faqTitle}.`),
-    renderBackendServices(backendServices),
+    `## ${dynamicDatabases.title}`,
+    ...dynamicDatabases.capabilities.flatMap(
+      ({ label, primary, secondary, benefits = [], guide }) => [
+        `### ${label}`,
+        `${primary} ${secondary}`,
+        ...benefits.flatMap(({ title, description }) => [`#### ${title}`, description]),
+        renderLink(guide.label, guide.url),
+      ]
+    ),
+    `## ${ltap.title}`,
+    ltap.label,
+    ltap.description,
+    ltap.benchmark,
+    [ltap.docs, ...ltap.posts].map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderBackendServices({ ...backendServices, ...lakebasePageContent.backendServices }),
     renderPlatformFooter(links),
     renderFeedbackFooter(lakebasePageContent.slug),
   ];
