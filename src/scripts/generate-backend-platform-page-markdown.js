@@ -338,13 +338,15 @@ const renderObjectStorageMarkdown = (links) => {
 };
 
 const renderAuthMarkdown = (links) => {
-  const { hero, benefits, identity, branching, setupSteps, faqItems } = authPageContent;
+  const { hero, benefits, identity, branching, setup, learn, faqItems, faqTitleLines, deepDives } =
+    authPageContent;
   const { inspectAuth, identityData } = identity;
 
   const sections = [
     renderPageHeader(authPageContent),
     '## Get started',
     renderActionLinks(hero, links),
+    renderAgentSetup(setup),
     `## ${benefits.title}`,
     benefits.highlightedTitle,
     ...benefits.items.flatMap(({ label, title, description, badges }) => [
@@ -352,25 +354,21 @@ const renderAuthMarkdown = (links) => {
       description,
       badges.map(({ label: badgeLabel }) => `- ${badgeLabel}`).join('\n'),
     ]),
+    `## ${branching.title}`,
+    branching.description,
+    `**Diagram:** ${branching.diagramAlt}`,
+    renderLink(branching.caption, branching.guideUrl),
+    branching.capabilities.map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
     `## ${identity.title}`,
     identity.highlightedTitle,
     `### ${inspectAuth.title}`,
     `${inspectAuth.descriptionBeforeCode} ${renderInlineCode(inspectAuth.code)} ${inspectAuth.descriptionAfterCode}`,
     `### ${identityData.title}`,
     identityData.description,
-    `## ${branching.title}`,
-    branching.description,
-    `**Diagram:** ${branching.diagramAlt}`,
-    branching.caption,
-    branching.capabilities.map(({ label }) => `- ${label}`).join('\n'),
-    `## ${setupSteps.title}`,
-    setupSteps.highlightedTitle,
-    ...setupSteps.items.flatMap(({ title, description }, index) => [
-      `### ${index + 1}. ${title}`,
-      description,
-    ]),
-    renderFaq(faqItems),
-    renderSharedSections(links, { title: authPageContent.backendServicesTitle }),
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderSharedSections(links, authPageContent.backendServices),
     renderFeedbackFooter(authPageContent.slug),
   ];
 

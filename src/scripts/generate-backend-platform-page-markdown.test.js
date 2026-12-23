@@ -4,6 +4,7 @@ import path from 'path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { authPageContent } from '../constants/auth-page-content';
 import {
   lakebasePageContent,
   sharedBackendPlatformContent,
@@ -148,17 +149,38 @@ describe('backend platform page Markdown', () => {
     expect(markdown).not.toMatch(/<\/?(?:p|strong|code|a)(?:\s|>)/);
   });
 
-  it('renders Auth content without confusing it with Claimable Neon', () => {
+  it('renders Auth content without confusing it with Claimable Neon', async () => {
     const markdown = renderAuthMarkdown(LINKS);
+    const { setup, branching, faqItems } = authPageContent;
+    const prompt = await fs.readFile(setup.prompt.src, 'utf8');
 
     expect(markdown).toContain('# Better Auth that branches, managed by Neon');
     expect(markdown).toContain('[Read the docs](https://neon.com/docs/auth/overview)');
     expect(markdown).toContain('Built on Better Auth');
     expect(markdown).toContain('`neon_auth`');
-    expect(markdown).toContain('Build previews you can actually log into');
-    expect(markdown).toContain('### 4. Preview');
-    expect(markdown).toContain('Your auth branches with everything else.');
-    expect(markdown).toContain('What happens to sessions when I branch?');
+    expect(markdown).toContain(`\`\`\`text\n${prompt.trim()}\n\`\`\``);
+    expect(markdown).toContain(`[${branching.caption}](https://neon.com${branching.guideUrl})`);
+    expect(markdown).toContain(
+      '[Password reset](https://neon.com/docs/auth/guides/password-reset)'
+    );
+    expect(markdown).toContain('https://neon.com/examples/realtime-todos');
+    expect(markdown).toContain('https://neon.com/faqs/how-to-test-auth-ci-without-mocking');
+    expect(markdown).toContain('Managed Better Auth works with the rest of the Neon backend:');
+    const headings = [
+      setup.title,
+      authPageContent.benefits.title,
+      branching.title,
+      authPageContent.identity.title,
+      'Resources to get started',
+      'Frequently asked questions',
+      'Deep dives',
+    ];
+    const positions = headings.map((heading) => markdown.indexOf(`## ${heading}`));
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    faqItems.forEach(({ question, answer }) => {
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    });
     expect(markdown).not.toContain('Claimable Neon for agents');
     expect(markdown).not.toMatch(/<\/?(?:p|strong|code|a)(?:\s|>)/);
   });
