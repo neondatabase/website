@@ -4,8 +4,14 @@ import path from 'path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { lakebasePageContent } from '../constants/backend-platform-page-content';
+import { authPageContent } from '../constants/auth-page-content';
+import {
+  functionsPageContent,
+  lakebasePageContent,
+  sharedBackendPlatformContent,
+} from '../constants/backend-platform-page-content';
 import LINKS from '../constants/links';
+import { realtimePageContent } from '../constants/realtime-page-content';
 import { softwareFactoryPageContent } from '../constants/software-factory-page-content';
 
 import {
@@ -16,6 +22,7 @@ import {
   renderFunctionsMarkdown,
   renderObjectStorageMarkdown,
   renderLakebaseMarkdown,
+  renderRealtimeMarkdown,
   renderSoftwareFactoryMarkdown,
 } from './generate-backend-platform-page-markdown';
 
@@ -64,16 +71,54 @@ describe('backend platform page Markdown', () => {
     );
   });
 
-  it('renders Functions unique and shared content from the page data', () => {
+  it('preserves the shared quotes and links the attributions with case studies', () => {
+    for (const render of [renderObjectStorageMarkdown, renderRealtimeMarkdown]) {
+      const markdown = render(LINKS);
+      for (const { text, author, post, source } of sharedBackendPlatformContent.backedBy.quotes) {
+        expect(markdown).toContain(`#### ${author}\n\n> ${text.join('')}`);
+        expect(markdown).toContain(source ? `[${post}](${source})` : post);
+      }
+    }
+  });
+
+  it('mirrors Functions setup, linked workflows, resources and answers in page order', async () => {
     const markdown = renderFunctionsMarkdown(LINKS);
+    const { setup, backendCompute, branching, templates, faqItems } = functionsPageContent;
+    const prompt = await fs.readFile(setup.prompt.src, 'utf8');
 
     expect(markdown).toContain('# Long-running functions, right next to your database');
-    expect(markdown).toContain('## Backend compute');
+    expect(markdown).toContain(`\`\`\`text\n${prompt.trim()}\n\`\`\``);
+    for (const { url } of [
+      setup.quickstart,
+      ...backendCompute.workloads,
+      ...backendCompute.triggers,
+      branching.guide,
+    ]) {
+      expect(markdown).toContain(`](https://neon.com${url})`);
+    }
     expect(markdown).toContain('### Declared in `neon.ts`');
-    expect(markdown).toContain('## Your questions, answered');
+    expect(markdown).toContain('[Browse all templates](https://neon.com/functions/templates)');
+    expect(markdown).toContain('https://neon.com/examples/realtime-chat');
+    expect(markdown).toContain('https://neon.com/faqs/run-code-when-file-uploaded');
+    const headings = [
+      setup.title,
+      backendCompute.label,
+      branching.title,
+      templates.title,
+      'More resources to get started',
+      'Frequently asked questions',
+      'Deep dives',
+      'Backend services',
+    ];
+    const positions = headings.map((heading) => markdown.indexOf(`## ${heading}`));
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    faqItems.forEach(({ question, answer }) => {
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    });
     expect(markdown).toContain('## Built for agents and the developers behind them.');
     expect(markdown).toContain('[Contact us](https://neon.com/contact-sales)');
-    expect(markdown).not.toMatch(/<\/?(?:p|strong|code)>/);
+    expect(markdown).not.toMatch(/<\/?(?:p|strong|code|a)(?:\s|>)/);
   });
 
   it('renders AI Gateway page content and the live model catalog', () => {
@@ -101,59 +146,105 @@ describe('backend platform page Markdown', () => {
     expect(markdown).toContain('## Trusted at scale.');
   });
 
-  it('renders Object Storage config, FAQ, and matching shared content', () => {
+  it('renders Object Storage setup, environments, resources, and FAQ in page order', () => {
     const markdown = renderObjectStorageMarkdown(LINKS);
 
     expect(markdown).toContain('# Files that branch with your Neon database');
+    expect(markdown).toContain('Neon Object Storage is S3-compatible file storage');
     expect(markdown).toContain('[Read the docs](https://neon.com/docs/storage/overview)');
-    expect(markdown).toContain('```typescript\nimport { defineConfig }');
-    expect(markdown).toContain('uploads: {}');
+    expect(markdown).not.toContain('defineConfig');
     expect(markdown).toContain('`neon deploy`');
     expect(markdown).toContain('`.env.local`');
-    expect(markdown).toContain('Your files branch with everything else.');
+    expect(markdown.match(/^## .+$/gm).slice(2, 7)).toEqual([
+      '## Set up Object Storage with your agent',
+      '## Test on real environments.',
+      '## Build with Object Storage',
+      '## Frequently asked questions',
+      '## Deep dives',
+    ]);
+    const guideUrl = 'https://neon.com/guides/safe-file-changes-neon-branching';
+    expect(markdown.split(guideUrl)).toHaveLength(2);
+    expect(markdown.indexOf(guideUrl)).toBeGreaterThan(markdown.indexOf('### Disposable'));
+    expect(markdown.indexOf(guideUrl)).toBeLessThan(
+      markdown.indexOf('## Build with Object Storage')
+    );
+    expect(markdown).toContain('```text\nHelp me get set up with Neon Object Storage');
+    expect(markdown).toContain('(Blog post, 2026-08-06)');
+    expect(markdown).toContain('### How much does Neon Object Storage cost?');
+    expect(markdown).toContain(
+      'Object Storage works with the rest of the Neon backend: Lakebase Postgres, Managed Better Auth, Neon Functions, and AI Gateway.'
+    );
     expect(markdown).not.toContain('Your LLM branches');
-    expect(markdown).toContain('### Is this the same credential I use for Postgres?');
-    expect(markdown).not.toMatch(/<\/?(?:p|strong|code)>/);
+    expect(markdown).not.toMatch(/<\/?(?:p|strong|code|a)(?:\s|>)/);
   });
 
-  it('renders Auth content without confusing it with Claimable Neon', () => {
+  it('renders Auth content without confusing it with Claimable Neon', async () => {
     const markdown = renderAuthMarkdown(LINKS);
+    const { setup, branching, faqItems } = authPageContent;
+    const prompt = await fs.readFile(setup.prompt.src, 'utf8');
 
     expect(markdown).toContain('# Better Auth that branches, managed by Neon');
     expect(markdown).toContain('[Read the docs](https://neon.com/docs/auth/overview)');
     expect(markdown).toContain('Built on Better Auth');
     expect(markdown).toContain('`neon_auth`');
-    expect(markdown).toContain('Build previews you can actually log into');
-    expect(markdown).toContain('### 4. Preview');
-    expect(markdown).toContain('Your auth branches with everything else.');
-    expect(markdown).toContain('What happens to sessions when I branch?');
+    expect(markdown).toContain(`\`\`\`text\n${prompt.trim()}\n\`\`\``);
+    expect(markdown).toContain(`[${branching.caption}](https://neon.com${branching.guideUrl})`);
+    expect(markdown).toContain(
+      '[Password reset](https://neon.com/docs/auth/guides/password-reset)'
+    );
+    expect(markdown).toContain('https://neon.com/examples/realtime-todos');
+    expect(markdown).toContain('https://neon.com/faqs/how-to-test-auth-ci-without-mocking');
+    expect(markdown).toContain('Managed Better Auth works with the rest of the Neon backend:');
+    const headings = [
+      setup.title,
+      authPageContent.benefits.title,
+      branching.title,
+      authPageContent.identity.title,
+      'Resources to get started',
+      'Frequently asked questions',
+      'Deep dives',
+    ];
+    const positions = headings.map((heading) => markdown.indexOf(`## ${heading}`));
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    faqItems.forEach(({ question, answer }) => {
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    });
     expect(markdown).not.toContain('Claimable Neon for agents');
     expect(markdown).not.toMatch(/<\/?(?:p|strong|code|a)(?:\s|>)/);
   });
 
-  it('renders Lakebase unique content and its shared platform footer', () => {
+  it('renders the Lakebase setup prompt, resources, FAQ, and shared platform footer', async () => {
     const markdown = renderLakebaseMarkdown(LINKS);
+    const { setup, faqItems, learn, deepDives, backendServices } = lakebasePageContent;
 
-    expect(markdown).toContain('# The Neon database: Lakebase Postgres');
-    expect(markdown).toContain('### Instant Branching');
-    expect(markdown).toContain(
-      '## Query Postgres directly from browsers, edge runtimes, and serverless functions.'
-    );
-    expect(markdown).toContain('### data-api.ts');
-    expect(markdown).toContain('${DATA_API_URL}/projects');
-    expect(markdown).toContain('### Secure access');
-    expect(markdown.indexOf('### Instant Branching')).toBeLessThan(
-      markdown.indexOf('### data-api.ts')
-    );
-    expect(markdown.indexOf('### data-api.ts')).toBeLessThan(
-      markdown.indexOf("## From your first five users to the world's largest teams")
-    );
-    expect(markdown).toContain('### Restore to any point');
-    expect(markdown).toContain('### A database built for agents');
-    expect(markdown).toContain("## From your first five users to the world's largest teams");
-    expect(markdown).toContain('## Your questions, answered.');
-    expect(markdown).toContain('## Backend services');
-    expect(markdown).toContain('## Trusted at scale.');
+    expect(markdown).toContain('# Lakebase Postgres for apps and agents');
+    expect(markdown).not.toContain('From your first five users');
+    expect(markdown).toContain(LINKS.lakebaseDatabricksQuickstart);
+    expect(markdown).toContain((await fs.readFile(setup.prompt.src, 'utf8')).trim());
+    const positions = [
+      `## ${setup.title}`,
+      '## What teams are achieving with Lakebase',
+      '### Instant branching',
+      '### Point-in-time restore',
+      '### A database built for agents',
+      `## ${lakebasePageContent.ltap.title}`,
+      '## Resources to get started',
+      '## Frequently asked questions',
+      '## Deep dives',
+      '## Backend services',
+      '## Trusted at scale.',
+    ].map((heading) => markdown.indexOf(heading));
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(markdown).not.toContain('### data-api.ts');
+    for (const { items } of [...learn, ...deepDives]) {
+      for (const { url } of items) expect(markdown).toContain(`${url})`);
+    }
+    for (const { question, answer } of faqItems) {
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    }
+    expect(markdown).toContain(`${backendServices.title} ${backendServices.highlightedTitle}`);
     expect(markdown).not.toContain('## Built for agents and the developers behind them.');
   });
 
@@ -180,6 +271,27 @@ describe('backend platform page Markdown', () => {
     }
   });
 
+  it('mirrors the Realtime agent prompt, stack links, resources, and every FAQ answer', async () => {
+    const markdown = renderRealtimeMarkdown(LINKS);
+    const prompt = await fs.readFile(
+      path.resolve(__dirname, '../..', realtimePageContent.setup.prompt.src),
+      'utf8'
+    );
+
+    expect(markdown).toContain(`\`\`\`text\n${prompt.trim()}\n\`\`\``);
+    expect(markdown).toContain('](https://neon.com/docs/realtime/quickstart)');
+    expect(markdown).toContain('- [Next.js](https://neon.com/docs/realtime/examples/nextjs)');
+    expect(markdown).toContain('](https://neon.com/blog/neon-now-has-realtime)');
+    expect(markdown).toContain(
+      '](https://neon.com/faqs/supabase-realtime-alternative-live-sql-joins)'
+    );
+    expect(markdown).not.toContain('<a href=');
+    expect(markdown).not.toMatch(/(^|[^`])``([^`]|$)/m);
+    for (const { question, answer } of realtimePageContent.faqItems) {
+      expect(markdown).toContain(`### ${question}\n\n${htmlToMarkdown(answer)}`);
+    }
+  });
+
   it('writes all mirrors without deleting other generated Markdown', async () => {
     const rootDir = await fs.mkdtemp(path.join(os.tmpdir(), 'neon-platform-markdown-'));
     tempDirs.push(rootDir);
@@ -195,8 +307,9 @@ describe('backend platform page Markdown', () => {
       'ai-gateway.md': '# Call the latest models',
       'object-storage.md': '# Files that branch with your Neon database',
       'auth-page.md': '# Better Auth that branches, managed by Neon',
-      'lakebase.md': '# The Neon database: Lakebase Postgres',
+      'lakebase.md': '# Lakebase Postgres for apps and agents',
       'software-factory.md': '# How to build a software factory with AI coding agents',
+      'realtime.md': '# Live SQL queries, inside Postgres',
     };
 
     expect(files).toEqual(Object.keys(headings).map((filename) => path.join(outputDir, filename)));
@@ -206,32 +319,35 @@ describe('backend platform page Markdown', () => {
     expect(await fs.readFile(sentinelPath, 'utf8')).toBe('keep me');
   });
 
-  it('keeps the new Lakebase sections before branching and mirrors their visible copy', () => {
+  it('mirrors the Lakebase architecture, LTAP sources, scaling examples, and customer results', () => {
     const markdown = renderLakebaseMarkdown(LINKS);
-    const { architecture, autoscaling, dynamicDatabases } = lakebasePageContent;
+    const { architecture, ltap, autoscaling, results, dynamicDatabases } = lakebasePageContent;
 
-    expect(markdown).toContain(`## ${architecture.title} ${architecture.highlightedTitle}`);
+    const positions = [
+      `## ${results.title}`,
+      `## ${architecture.title} ${architecture.highlightedTitle} ${architecture.titleAfterHighlight}`,
+      `## ${autoscaling.label}`,
+      `## ${dynamicDatabases.title}`,
+      `## ${ltap.title}`,
+    ].map((heading) => markdown.indexOf(heading));
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
     expect(markdown).toContain(`${architecture.description} ${architecture.secondaryDescription}`);
-    expect(markdown).toContain(autoscaling.title);
-    expect(markdown).toContain(autoscaling.description);
-    expect(markdown).toContain(autoscaling.caption);
-
-    for (const { title } of [...architecture.features, ...autoscaling.features]) {
-      expect(markdown).toContain(`### ${title}`);
+    expect(markdown).toContain(`${ltap.description}\n\n${ltap.benchmark}`);
+    for (const { url } of [ltap.docs, ...ltap.posts, ...autoscaling.features]) {
+      expect(markdown).toContain(`${url})`);
     }
-
-    expect(markdown).toContain('restarting in \\<1s.');
-    expect(markdown).toContain('13,024 outages prevented by Autoscaling this year');
-    expect(markdown).toContain('$345,966 saved by Autoscaling every day');
-    expect(markdown.indexOf(`## ${architecture.title}`)).toBeLessThan(
-      markdown.indexOf(`## ${autoscaling.label}`)
-    );
-    expect(markdown.indexOf(`## ${autoscaling.label}`)).toBeLessThan(
-      markdown.indexOf(`## ${dynamicDatabases.title}`)
-    );
-    expect(markdown.indexOf('### Save costs')).toBeLessThan(markdown.indexOf(autoscaling.caption));
-    expect(markdown.indexOf(autoscaling.caption)).toBeLessThan(
-      markdown.indexOf(`### ${autoscaling.features[0].title}`)
-    );
+    for (const { label, description } of autoscaling.tabs) {
+      expect(markdown).toContain(`### ${label}\n\n${description}`);
+    }
+    expect(markdown).not.toMatch(/13,024 outages|345,966 saved/);
+    for (const { company, metric, outcome, quote, author, url } of results.items) {
+      expect(markdown).toContain(`### ${company}: ${metric} ${outcome}`);
+      expect(markdown).toContain(`> “${quote}”\n>\n> ${author}`);
+      expect(markdown).toContain(`](${url})`);
+    }
+    for (const { guide } of dynamicDatabases.capabilities) {
+      expect(markdown).toContain(`[${guide.label}](https://neon.com${guide.url})`);
+    }
   });
 });

@@ -1,4 +1,4 @@
-text: 'Just launched: set up spending limits for your organizations'
+text: 'Neon Realtime now supports query-driven sync: build live views over large datasets without loading it all upfront'
 link:
-  url: 'https://neon.com/blog/neon-spending-limits'
+  url: 'https://neon.com/blog/neon-realtime-query-driven-sync'
   target: '_blank'

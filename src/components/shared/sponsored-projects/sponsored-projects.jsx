@@ -4,6 +4,7 @@ import { SPONSORED_PROJECTS } from 'constants/sponsored-projects';
 
 import AlchemyLogo from './images/alchemy.inline.svg';
 import BetterTStackLogo from './images/better-t-stack.inline.svg';
+import ElysiaLogo from './images/elysia.inline.svg';
 import FallowLogo from './images/fallow.inline.svg';
 import FumadocsLogo from './images/fumadocs.inline.svg';
 import HeyApiLogo from './images/hey-api.inline.svg';
@@ -23,6 +24,7 @@ import ZustandLogo from './images/zustand.inline.svg';
 const logos = {
   alchemy: { Logo: AlchemyLogo },
   'better-t-stack': { Logo: BetterTStackLogo },
+  elysia: { Logo: ElysiaLogo },
   fallow: { Logo: FallowLogo },
   fumadocs: { Logo: FumadocsLogo },
   'hey-api': { Logo: HeyApiLogo },

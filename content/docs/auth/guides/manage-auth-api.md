@@ -15,7 +15,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/neon-auth/api
   - /docs/guides/neon-auth-api
-updatedOn: '2026-12-14T12:22:55.100Z'
+updatedOn: '2026-12-23T15:15:41.771Z'
 ---
 
 You can manage Managed Better Auth programmatically using the [Neon API](/docs/reference/api), or from the terminal with the [Neon CLI](/docs/cli/neon-auth) (`neon neon-auth`), which wraps these same operations. You can also enable and configure Managed Better Auth from an AI editor using the [Neon MCP server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_auth`, `update_auth_config`, `add_auth_oauth_provider`, `get_neon_auth_config`). See [Set up with your AI editor](/docs/auth/about#set-up-with-your-ai-editor).
@@ -59,16 +59,16 @@ Response (201 Created):
 
 The response includes:
 
-| Field                      | Description                                                                                               |
-| -------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `auth_provider`            | The configured provider (`better_auth`)                                                                   |
-| `auth_provider_project_id` | Unique ID for the auth provider instance                                                                  |
-| `pub_client_key`           | Public client key (shown once at creation, may be empty for `better_auth`)                                |
-| `secret_server_key`        | Secret server key (shown once at creation, may be empty for `better_auth`)                                |
-| `jwks_url`                 | JWKS endpoint for JWT verification                                                                        |
-| `schema_name`              | Database schema created for auth tables (`neon_auth`)                                                     |
-| `table_name`               | Table name for synced user data (`users_sync`)                                                            |
-| `base_url`                 | Base URL of the auth service, used for SDK configuration and the interactive API reference (`/reference`) |
+| Field                      | Description                                                                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auth_provider`            | The configured provider (`better_auth`)                                                                                                            |
+| `auth_provider_project_id` | Unique ID for the auth provider instance                                                                                                           |
+| `pub_client_key`           | Public client key (shown once at creation, may be empty for `better_auth`)                                                                         |
+| `secret_server_key`        | Secret server key (shown once at creation, may be empty for `better_auth`)                                                                         |
+| `jwks_url`                 | JWKS endpoint for JWT verification                                                                                                                 |
+| `schema_name`              | Database schema created for auth tables (`neon_auth`)                                                                                              |
+| `table_name`               | Returns `users_sync`, a value from legacy Neon Auth. Managed Better Auth doesn't create a `users_sync` table. It stores users in `neon_auth.user`. |
+| `base_url`                 | Base URL of the auth service, used for SDK configuration and the interactive API reference (`/reference`)                                          |
 
 <Admonition type="important">
 The enable response is the only time the API returns `pub_client_key` and `secret_server_key`. Store them securely. Subsequent `GET` requests do not include these fields. For client initialization examples that combine Managed Better Auth and the Data API from a single Neon URL, see [`createClient()` in the JavaScript SDK reference](/docs/reference/javascript-sdk#initializing).
@@ -208,7 +208,7 @@ Or use [`neon logs query`](/docs/cli/logs):
 neon logs query --source neon_auth --since 1h
 ```
 
-Queries cover at most the last 7 days. You can also view these logs on the branch's [Monitoring page](/docs/introduction/monitor-logs), on the **Auth** tab.
+Queries cover at most the last 7 days. You can also view these logs on the branch's [Logs page](/docs/introduction/monitor-logs#logs-page), under the **Better Auth** source.
 
 Each event is a structured JSON record with the route, method, status, duration, outcome, request ID, auth provider, client IP address, user agent, and, for successful requests, the user ID. Secrets in request paths are redacted. For example, a failed sign-in looks like this:
 
@@ -231,6 +231,16 @@ Each event is a structured JSON record with the route, method, status, duration,
 Better Auth's own logs are exported under the `neon.auth.better_auth` scope.
 
 If Managed Better Auth logs aren't available for your project yet, querying `neon_auth` returns `404` with reason `telemetry_not_enabled`. Turning export off doesn't cause this error. It stops new events from being exported, and logs already exported stay readable.
+
+### Common log entries
+
+**Seeing `sign_in` `failure` with `INVALID_EMAIL_OR_PASSWORD`? The sign-in didn't match an account.** A wrong password returns this error with status `401`, and the event logs at `WARN`. The same attempt also writes a `WARN` from `neon.auth.better_auth` with the message `Invalid password`. Read the `sign_in` event, which has the error code. The `neon.auth.better_auth` line is Better Auth's own log of the same attempt.
+
+**Seeing `sign_up` `failure` with `USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL`? The email already has an account.** The event logs at `WARN` with status `422`. Sign in with that account, or use another address.
+
+**Successful events include `user_id`, and failed events don't.** A `sign_up` or `sign_in` success logs at `INFO` with the user's ID, which ties the event to one account. Failed events don't include one.
+
+Events can take a few seconds to appear after the request. Read the `sign_in` and `sign_up` events (scopes `neon.auth.sign_in` and `neon.auth.sign_up`) first. Lines from `neon.auth.better_auth` come from Better Auth itself and appear around sign-up requests and failed sign-ins, not successful sign-ins. Lines from `neon.auth.better_auth_startup` appear once, when the auth service starts, not with each request.
 
 ## Related auth endpoints
 

@@ -3,8 +3,9 @@ title: Use Command Code with Neon AI Gateway
 subtitle: Add Neon AI Gateway to Command Code as a BYOK provider and run Claude, GPT, Gemini, Kimi, and GLM models with one Neon credential, with Claude on Anthropic Messages and GPT on OpenAI Responses.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-20T06:00:00.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [Command Code](https://commandcode.ai) is a coding agent for your terminal that you start with `cmd`. Besides the models in its own plans, it can send requests to any provider you add to `~/.commandcode/providers.json`, which it calls BYOK (bring your own key) providers.
@@ -17,7 +18,7 @@ This guide shows how to save the credential in your keychain or a token file and
 
 ## Demo
 
-The tabs below show Command Code 1.100.1 running through the gateway. The steps work on Linux and macOS 15:
+The tabs below show Command Code 1.100.1 running through the gateway. The steps work on Linux and macOS:
 
 <Tabs labels={["Session", "Models", "Implement"]}>
 
@@ -65,7 +66,7 @@ Before each model request, Command Code runs the key command from `providers.jso
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir command-code-neon && cd command-code-neon
 neon link --project-name command-code --region-id aws-us-east-2
@@ -81,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name command-code -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -92,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name command-code -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -109,7 +110,7 @@ The credential can't access Object Storage or Neon Functions, and it's separate 
 
 Each branch has its own gateway host, so first run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -120,7 +121,7 @@ Branch            main (br-sweet-snow-boqvz7y1)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -151,14 +152,6 @@ Create `~/.commandcode/providers.json` with your own `base_url` in each URL. If 
       "baseURL": "https://br-sweet-snow-boqvz7y1-api.ai.c-11.us-east-2.aws.neon.tech/v1",
       "apiKey": "!cat ~/.neon-ai-gateway-token",
       "models": {
-        "claude-opus-5-5": {
-          "name": "Claude Opus 5.5",
-          "api": "anthropic-messages",
-          "baseURL": "https://br-sweet-snow-boqvz7y1-api.ai.c-11.us-east-2.aws.neon.tech/anthropic",
-          "contextWindow": 1000000,
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"],
-          "options": { "cache_control": { "type": "ephemeral" } }
-        },
         "claude-sonnet-5-5": {
           "name": "Claude Sonnet 5.5",
           "api": "anthropic-messages",
@@ -174,20 +167,10 @@ Create `~/.commandcode/providers.json` with your own `base_url` in each URL. If 
           "contextWindow": 1050000,
           "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
         },
-        "gemini-3-1-pro": {
-          "name": "Gemini 3.1 Pro",
-          "contextWindow": 1048576,
-          "reasoningEfforts": ["low", "medium", "high"]
-        },
         "kimi-k3": {
           "name": "Kimi K3",
           "contextWindow": 1048576,
           "reasoningEfforts": ["low", "medium", "high", "max"]
-        },
-        "glm-5-3": {
-          "name": "GLM-5.3",
-          "contextWindow": 1048576,
-          "reasoningEfforts": ["low", "high", "max"]
         }
       }
     }
@@ -203,10 +186,10 @@ On macOS, where you saved the token in your keychain, use this `apiKey` line ins
 
 In the config above:
 
-- `baseURL` on the provider is the Chat Completions URL, which models without their own `api` use, like Gemini, Kimi, and GLM here.
+- `baseURL` on the provider is the Chat Completions URL, which models without their own `api` use, like Kimi K3 here.
 - `apiKey` starts with `!`, so Command Code runs the rest as a shell command before every request and sends its output as the key. Command Code refuses a raw token in this file, and a key saved for the provider in `/connect` takes precedence over `apiKey`.
 - `api` and `baseURL` on a model override the provider's. Claude models use `anthropic-messages` with the `/anthropic` URL, and GPT models use `openai-responses` with the `/openai/v1` URL.
-- `contextWindow` is the model's context length from the [gateway catalog](/docs/ai-gateway/models), which Command Code uses to decide when to compact the conversation. Without it, Command Code assumes 200,000 tokens.
+- `contextWindow` is the model's context window from the [model catalog](/docs/ai-gateway/overview#available-models), which Command Code uses to decide when to compact the conversation. Without it, Command Code assumes 200,000 tokens.
 - `reasoningEfforts` lists the efforts you can pick for a model, and Command Code only sends an effort from this list.
 - `options` are fields that Command Code adds to the body of every request for that model. Here, `cache_control` turns on prompt caching for Claude, as described in [Choose a model](#choose-a-model).
 
@@ -214,7 +197,7 @@ Command Code reloads `providers.json` when you reopen `/model` or `/connect`.
 
 ## Start Command Code without an account
 
-When you run `cmd` in a project directory without a Command Code login, it opens its login screen. Press `Ctrl+O` there to use your own provider without an account. Command Code then opens `/connect`, which lists **Neon AI Gateway** with `6 models`, and you can press `Esc` to close it. It also saves `"withoutAccount": true` to `~/.commandcode/config.json`, so later sessions start without the login screen.
+When you run `cmd` in a project directory without a Command Code login, it opens its login screen. Press `Ctrl+O` there to use your own provider without an account. Command Code then opens `/connect`, which lists **Neon AI Gateway**, and you can press `Esc` to close it. It also saves `"withoutAccount": true` to `~/.commandcode/config.json`, so later sessions start without the login screen.
 
 If you're already logged in to Command Code, skip this step. Your Neon models show up in `/model` next to Command Code's own models.
 
@@ -241,21 +224,21 @@ nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  command-code                       us
 
 ## Choose a model
 
-Pick a model with `/model` during a session, or start a session on one with `cmd -m neon/kimi-k3`. To change the reasoning effort, use `/effort`, or pass `--effort high` for a single session. The header then shows the effort, like `neon/glm-5-3 with high effort`.
+Pick a model with `/model` during a session, or start a session on one with `cmd -m neon/kimi-k3`. To change the reasoning effort, use `/effort`, or pass `--effort high` for a single session. The header then shows the effort, like `neon/kimi-k3 with high effort`.
 
-To add a model, copy its ID from the [gateway catalog](/docs/ai-gateway/models) into `models`, and set `api` and `baseURL` based on its lab:
+These model families work with tool calls through the gateway. To add a model, copy its ID from the [model catalog](/docs/ai-gateway/overview#available-models) into `models`, and set `api` and `baseURL` for its family:
 
-| Models                                        | `api`                | `baseURL`                        |
-| --------------------------------------------- | -------------------- | -------------------------------- |
-| Claude                                        | `anthropic-messages` | `base_url` + `/anthropic`        |
-| GPT, including GPT-5.3 Codex and GPT-5.5 Pro  | `openai-responses`   | `base_url` + `/openai/v1`        |
-| Gemini, Kimi, GLM, Grok, Qwen, Llama, gpt-oss | leave out            | leave out, to use the provider's |
+| Models                                            | `api`                | `baseURL`                        |
+| ------------------------------------------------- | -------------------- | -------------------------------- |
+| Claude                                            | `anthropic-messages` | `base_url` + `/anthropic`        |
+| GPT                                               | `openai-responses`   | `base_url` + `/openai/v1`        |
+| Gemini, Kimi, GLM, Grok, Qwen, Llama, and gpt-oss | leave out            | leave out, to use the provider's |
 
-GPT models need the Responses endpoint because Command Code sends tools with every request, and on Chat Completions, some GPT models, like GPT-6 Sol, reject tools while reasoning is on.
+GPT models need the Responses endpoint because Command Code sends tools with every request, and on Chat Completions, some GPT models reject tools while reasoning is on. Some GPT models are served only on Responses.
 
-For `reasoningEfforts`, use the efforts that the gateway catalog lists for the model, out of the levels Command Code accepts: `low`, `medium`, `high`, `xhigh`, and `max`.
+For `reasoningEfforts`, use the efforts in the model's `reasoning_options` in [`neon.com/models.json`](https://neon.com/models.json), out of the levels Command Code accepts: `low`, `medium`, `high`, `xhigh`, and `max`.
 
-Command Code asks for up to 32,000 output tokens per request, which is more than some models allow. For those, set `maxOutput` to the model's maximum output from the catalog: `25000` for Qwen3.5 122B and gpt-oss-120b, and `8192` for Llama 4 Maverick. Without it, their requests fail with `Error: 400 Bad Request`.
+Command Code asks for up to 32,000 output tokens per request, which is more than some models allow, including some Qwen, gpt-oss, and Llama models. For those, set `maxOutput` to the model's output limit, the `limit.output` value in [`neon.com/models.json`](https://neon.com/models.json). Without it, their requests fail with `Error: 400 Bad Request`.
 
 The gateway caches requests to GPT, Gemini, Kimi, and GLM models without any setup. Command Code doesn't add cache markers to Claude requests, so the gateway caches them only when the model sets `options.cache_control`. Without it, you pay the full input price for every Claude request. With it, each request after the first one in a task reads the repeated part from the cache, which costs less than uncached input.
 
@@ -263,7 +246,7 @@ The gateway caches requests to GPT, Gemini, Kimi, and GLM models without any set
 
 Rotating replaces the token and keeps the same token ID. Find the `command-code` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -273,7 +256,7 @@ The list also shows revoked credentials, so if more than one has the name `comma
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -282,7 +265,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -295,7 +278,7 @@ Running sessions keep working, because Command Code runs the key command for eac
 
 To stop Command Code from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -316,7 +299,7 @@ In plan mode, which you start with `Shift+Tab`, `/plan`, or `cmd --plan`, Comman
 }
 ```
 
-With these settings, Command Code sends plan mode requests to the planning model and switches to the implementation model after you approve. The status row shows the phase and its model, like `implementing: neon/kimi-k3`, as in the [Implement](#demo) tab. Outside a planning round, Command Code uses the session model, including for subagents and session titles.
+With these settings, Command Code sends plan mode requests to the planning model and switches to the implementation model after you approve. The status row shows the phase and its model, like `implementing: neon/kimi-k3`, as in the [Implement](#demo) tab. Outside a planning round, Command Code uses the session model, including for subagents and session titles. Both models need an entry in `providers.json`, so add `claude-opus-5-5` to `models` with the same settings as the `claude-sonnet-5-5` entry.
 
 ## Run Command Code in scripts and CI
 
@@ -324,7 +307,7 @@ Headless mode, `cmd -p`, needs a Command Code login, even when the model comes f
 
 For the model requests, create a separate Neon credential for each runner, store its token as a CI secret named `NEON_AI_GATEWAY_TOKEN`, and reference that variable in `providers.json`:
 
-```bash
+```bash filename="Terminal"
 mkdir -p ~/.commandcode
 cat > ~/.commandcode/providers.json <<'EOF'
 {
@@ -347,7 +330,7 @@ Headless mode blocks file edits and shell commands unless you pass `--yolo`, whi
 
 ## Usage limits
 
-Each request includes Command Code's system prompt, its tool definitions, and the conversation so far, so even the first request of a task sends more than 15,000 input tokens. A long session can reach the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits).
+Each request includes Command Code's system prompt, its tool definitions, and the conversation so far, so a long session can reach the AI Gateway [usage limits](/docs/ai-gateway/prepaid-credits#usage-limits).
 
 When a request gets a `429`, Command Code retries for a while with longer waits between attempts, then stops with `Error: 429 Too Many Requests`. Type `continue` to try again once the minute resets.
 
@@ -395,14 +378,14 @@ Command Code doesn't show the gateway's message for this error, so check for one
 
 - The model's output limit is lower than the 32,000 tokens that Command Code asks for, so set `maxOutput` as in [Choose a model](#choose-a-model).
 - A GPT model is on Chat Completions, so set its `api` to `openai-responses`.
-- A model that only accepts text got an image. Command Code sends images to every BYOK model, and text-only models like GLM-5.3 reject them, so use Claude, GPT, Gemini, or Kimi K3 for images.
+- A model that only accepts text got an image. Command Code sends images to every BYOK model, and text-only models reject them, so for images use a model whose **Inputs** in the [model catalog](/docs/ai-gateway/overview#available-models) include images.
 
 </details>
 
 <details>
 <summary>Error: 400 unknown model "claude-opus-9-9"</summary>
 
-The gateway doesn't serve that model ID, so use an ID from the [gateway catalog](/docs/ai-gateway/models).
+The gateway doesn't serve that model ID, so use an ID from the [model catalog](/docs/ai-gateway/overview#available-models).
 
 </details>
 
