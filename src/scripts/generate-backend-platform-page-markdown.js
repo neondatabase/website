@@ -162,7 +162,10 @@ const renderBackedBy = ({ label, title, highlightedTitle, trustedByLabel, metric
     highlightedTitle,
     ...metrics.map(({ value, description }) => `- **${value}** ${description}`),
     `### ${trustedByLabel}`,
-    ...quotes.map(({ text, author, post }) => `#### ${author}\n\n> ${text.join('')}\n> — ${post}`),
+    ...quotes.map(({ text, author, post, source }) => {
+      const attribution = source ? renderLink(post, source) : post;
+      return `#### ${author}\n\n> ${text.join('')}\n> — ${attribution}`;
+    }),
   ].join('\n\n');
 
 const renderPlatformFooter = (links) => {
@@ -177,14 +180,11 @@ const renderPlatformFooter = (links) => {
   ].join('\n\n');
 };
 
-const renderSharedSections = (links, backendServicesTitle) => {
+const renderSharedSections = (links, serviceOverrides) => {
   const { backendServices, builtForAgents } = sharedBackendPlatformContent;
 
   return [
-    renderBackendServices({
-      ...backendServices,
-      title: backendServicesTitle ?? backendServices.title,
-    }),
+    renderBackendServices({ ...backendServices, ...serviceOverrides }),
     renderBuiltForAgents(builtForAgents),
     renderPlatformFooter(links),
   ].join('\n\n');
@@ -296,8 +296,17 @@ const renderAiGatewayMarkdown = (links) => {
 };
 
 const renderObjectStorageMarkdown = (links) => {
-  const { hero, storageBenefits, isolatedEnvironments, configuration, faqItems } =
-    objectStoragePageContent;
+  const {
+    hero,
+    storageBenefits,
+    setup,
+    isolatedEnvironments,
+    branchingGuide,
+    learn,
+    deepDives,
+    faqTitleLines,
+    faqItems,
+  } = objectStoragePageContent;
 
   const sections = [
     renderPageHeader(objectStoragePageContent),
@@ -309,21 +318,19 @@ const renderObjectStorageMarkdown = (links) => {
       `### ${label}: ${title}`,
       description,
     ]),
+    renderAgentSetup(setup),
     `## ${isolatedEnvironments.title}`,
     isolatedEnvironments.highlightedTitle,
     ...isolatedEnvironments.items.flatMap(({ title, description }) => [
       `### ${title}`,
       description,
     ]),
-    `## ${configuration.title}`,
-    `### ${configuration.filename}`,
-    `\`\`\`typescript\n${configuration.code}\n\`\`\``,
-    ...configuration.items.flatMap(({ title, description }) => [
-      `### ${title}`,
-      htmlToMarkdown(description),
-    ]),
-    renderFaq(faqItems),
-    renderSharedSections(links, objectStoragePageContent.backendServicesTitle),
+    `### ${renderLink(branchingGuide.title, branchingGuide.url)}`,
+    branchingGuide.description,
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderSharedSections(links, objectStoragePageContent.backendServices),
     renderFeedbackFooter(objectStoragePageContent.slug),
   ];
 
@@ -331,13 +338,15 @@ const renderObjectStorageMarkdown = (links) => {
 };
 
 const renderAuthMarkdown = (links) => {
-  const { hero, benefits, identity, branching, setupSteps, faqItems } = authPageContent;
+  const { hero, benefits, identity, branching, setup, learn, faqItems, faqTitleLines, deepDives } =
+    authPageContent;
   const { inspectAuth, identityData } = identity;
 
   const sections = [
     renderPageHeader(authPageContent),
     '## Get started',
     renderActionLinks(hero, links),
+    renderAgentSetup(setup),
     `## ${benefits.title}`,
     benefits.highlightedTitle,
     ...benefits.items.flatMap(({ label, title, description, badges }) => [
@@ -345,25 +354,21 @@ const renderAuthMarkdown = (links) => {
       description,
       badges.map(({ label: badgeLabel }) => `- ${badgeLabel}`).join('\n'),
     ]),
+    `## ${branching.title}`,
+    branching.description,
+    `**Diagram:** ${branching.diagramAlt}`,
+    renderLink(branching.caption, branching.guideUrl),
+    branching.capabilities.map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
     `## ${identity.title}`,
     identity.highlightedTitle,
     `### ${inspectAuth.title}`,
     `${inspectAuth.descriptionBeforeCode} ${renderInlineCode(inspectAuth.code)} ${inspectAuth.descriptionAfterCode}`,
     `### ${identityData.title}`,
     identityData.description,
-    `## ${branching.title}`,
-    branching.description,
-    `**Diagram:** ${branching.diagramAlt}`,
-    branching.caption,
-    branching.capabilities.map(({ label }) => `- ${label}`).join('\n'),
-    `## ${setupSteps.title}`,
-    setupSteps.highlightedTitle,
-    ...setupSteps.items.flatMap(({ title, description }, index) => [
-      `### ${index + 1}. ${title}`,
-      description,
-    ]),
-    renderFaq(faqItems),
-    renderSharedSections(links, authPageContent.backendServicesTitle),
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderSharedSections(links, authPageContent.backendServices),
     renderFeedbackFooter(authPageContent.slug),
   ];
 
@@ -435,6 +440,28 @@ const renderLakebaseMarkdown = (links) => {
 const renderCollectionItem = ({ type, title, description, url, date, author }) => {
   const details = [type, date, author].filter(Boolean).join(', ');
   return `- ${renderLink(title, url)} (${details}): ${description}`;
+};
+
+const renderCollections = (collections) =>
+  collections
+    .filter(({ items }) => items?.length > 0)
+    .flatMap(({ title, description, hideHeader, items }) => [
+      ...(hideHeader ? [] : [`## ${title.replace(/\.$/, '')}`, description]),
+      items.map(renderCollectionItem).join('\n'),
+    ])
+    .join('\n\n');
+
+const renderAgentSetup = ({ title, description, prompt, quickstart }) => {
+  const promptText = readFileSync(path.resolve(__dirname, '../..', prompt.src), 'utf8').trim();
+
+  return [
+    `## ${title.replace(/\.$/, '')}`,
+    description,
+    `### ${prompt.title}`,
+    prompt.description,
+    `\`\`\`text\n${promptText}\n\`\`\``,
+    renderLink(quickstart.label, quickstart.url),
+  ].join('\n\n');
 };
 
 const renderSoftwareFactoryMarkdown = () => {
@@ -552,6 +579,7 @@ const renderRealtimeMarkdown = (links) => {
       ]),
     renderFaq(faqItems, faqTitleLines.join(' ')),
     renderBackendServices({ ...sharedBackendPlatformContent.backendServices, ...backendServices }),
+    renderBackedBy(sharedBackendPlatformContent.backedBy),
     `## ${cta.title}`,
     cta.description,
     renderLink(cta.buttonText, cta.buttonUrl),

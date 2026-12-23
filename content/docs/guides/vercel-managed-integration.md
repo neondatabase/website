@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-22T13:43:17.485Z'
+updatedOn: '2026-12-22T21:15:58.786Z'
 ---
 
 <InfoBlock>
@@ -24,7 +24,7 @@ updatedOn: '2026-12-22T13:43:17.485Z'
 <a href="#installation-walkthrough">How to install it from the Vercel Marketplace</a>
 <a href="#enable-automated-preview-branching-recommended">How (and why) to enable automated Preview Branching</a>
 <a href="#choose-a-production-branch">How to choose which branch feeds Vercel Production</a>
-<a href="#managing--billing">Where to manage billing and configuration</a>
+<a href="#managing-and-billing">Where to manage billing and configuration</a>
 </DocsList>
 
 <DocsList title="Related topics" theme="docs">
@@ -170,6 +170,8 @@ The production branch is independent of the default branch. If you later change 
 The branch you choose can't be a preview branch or have [branch expiration](/docs/guides/branch-expiration) set, and it needs a read-write compute. Branches created before January 14, 2024 aren't listed.
 
 While the integration is connected, the production branch and its read-write compute can't be deleted. To delete that branch, choose a different production branch first.
+
+By default, Vercel connects to your database as the `neondb_owner` role. Don't delete or rename it, or your Vercel deployments can no longer connect. On Vercel-managed projects created on or after October 21, 2026, Neon blocks deleting or renaming `neondb_owner`.
 
 ---
 

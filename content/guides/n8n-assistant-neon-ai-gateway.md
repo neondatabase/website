@@ -34,7 +34,7 @@ The AI Gateway and Object Storage are currently available in AWS US East (Ohio) 
 </Admonition>
 
 <Admonition type="important" title="AI Gateway model access">
-The AI Gateway is available on any plan with prepaid credits, and any project with credits can use every model in the catalog. This guide uses `glm-5-3-flash`. See [Model access](/docs/ai-gateway/overview#model-access).
+The AI Gateway is available on any plan with prepaid credits, and any project with credits can use every model in the catalog. This guide uses `glm-5-3-flash`. See [Model access](/docs/ai-gateway/models#model-access).
 </Admonition>
 
 <Steps>

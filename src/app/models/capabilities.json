@@ -195,17 +195,6 @@
       "imageGeneration": false
     },
     {
-      "id": "gemini-3-6-flash",
-      "owner": "google",
-      "entitled": true,
-      "chat": "conforms",
-      "deviations": [],
-      "nativeDialect": "gemini",
-      "responses": false,
-      "webSearch": false,
-      "imageGeneration": false
-    },
-    {
       "id": "gemini-3-flash",
       "owner": "google",
       "entitled": true,
@@ -877,6 +866,39 @@
       "responses": false,
       "webSearch": false,
       "imageGeneration": false
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "owner": "openai",
+      "entitled": true,
+      "chat": "conforms",
+      "deviations": [],
+      "nativeDialect": "anthropic",
+      "responses": true,
+      "webSearch": true,
+      "imageGeneration": true
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "owner": "openai",
+      "entitled": true,
+      "chat": "conforms",
+      "deviations": [],
+      "nativeDialect": "anthropic",
+      "responses": true,
+      "webSearch": true,
+      "imageGeneration": true
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "owner": "openai",
+      "entitled": true,
+      "chat": "conforms",
+      "deviations": [],
+      "nativeDialect": "anthropic",
+      "responses": true,
+      "webSearch": true,
+      "imageGeneration": true
     }
   ]
 }

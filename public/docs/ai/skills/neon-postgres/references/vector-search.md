@@ -24,7 +24,7 @@ CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;
 
 ## Prepare Embeddings
 
-Neon's [AI Gateway embeddings endpoint](https://neon.com/docs/ai-gateway/embeddings) is an OpenAI-compatible way to generate vectors for Lakebase Search. This table uses 1024 dimensions as an example; set the column dimension to the output of the model and any `dimensions` parameter you choose:
+Neon's [AI Gateway embeddings endpoint](https://neon.com/docs/ai-gateway/embeddings) is an OpenAI-compatible way to generate vectors for Lakebase Search. Pick an embedding model with the [Choose a Model](https://neon.com/docs/ai/skills/neon-ai-gateway/SKILL.md) command in the `neon-ai-gateway` skill, filtered on `.features.embeddings`; its `dimensions` is the vector size. This table uses 1024 dimensions as an example; set the column dimension to the output of the model and any `dimensions` parameter you choose:
 
 ```sql
 CREATE TABLE documents (
@@ -52,11 +52,9 @@ import "dotenv/config";
 import { neon } from "@neon/ai-sdk-provider";
 import { embed, embedMany } from "ai";
 
-const embeddingModel = neon.embeddingModel("qwen3-embedding-0-6b");
-const providerOptions = { neon: { dimensions: 1024 } };
-// Qwen3 query prompt adapted for Neon documentation search; documents stay unprefixed.
-const queryPrompt =
-  "Instruct: Given a question about Neon, retrieve documentation passages that answer the question\nQuery: ";
+const embeddingModel = neon.embeddingModel("<embedding-model-id>");
+const providerOptions = { neon: { dimensions: 1024 } }; // matches the column
+const queryPrompt = ""; // the query instruction from the model card, if it has one
 
 const { embeddings: documentEmbeddings } = await embedMany({
   model: embeddingModel,
@@ -73,7 +71,7 @@ const { embedding: queryEmbedding } = await embed({
 
 Skip empty imports before calling `embedMany`. It returns vectors in input order and splits requests according to the provider's item limit. For large imports, also split document text within the endpoint's token limits and keep database writes bounded.
 
-For Neon documentation search, the example adapts the task instruction in Qwen3's stored `query` prompt from [config_sentence_transformers.json](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/blob/main/config_sentence_transformers.json). Its `document` prompt is empty, so document text stays unprefixed. Neither SDK applies SentenceTransformers prompts automatically. Keep the original `queryText` for BM25, and use the selected model's own prompt conventions if you switch models.
+Neither SDK adds a model's query instruction, so the examples prepend `queryPrompt` themselves. Keep the original `queryText` for BM25.
 
 ### OpenAI SDK Alternative
 
@@ -97,7 +95,7 @@ const client = new OpenAI({
 async function embedBatch(inputs: string[]): Promise<number[][]> {
   if (inputs.length === 0) return [];
   const response = await client.embeddings.create({
-    model: "qwen3-embedding-0-6b",
+    model: "<embedding-model-id>",
     input: inputs,
     dimensions: 1024,
     encoding_format: "float",
@@ -130,7 +128,7 @@ Choose the operator class and query operator as a matched pair:
 | L2 / Euclidean | Absolute distance matters; vectors do not need normalization | `vector_l2_ops`     | `<->`             |
 | Inner product  | Unit-normalized vectors; matches cosine for unit vectors     | `vector_ip_ops`     | `<#>`             |
 
-Choose the metric recommended for the selected model, and keep its index operator class and query operator aligned. The [Qwen3 Embedding model card](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) demonstrates cosine similarity and normalized dot product for retrieval. For unit-normalized vectors, cosine, inner product, and L2 have the same exact ranking; approximate indexes can still differ in recall and latency, so benchmark on your corpus.
+Choose the metric recommended for the selected model, and keep its index operator class and query operator aligned. The [embeddings docs](https://neon.com/docs/ai-gateway/embeddings#choosing-a-distance-operator) list which models return unit-normalized vectors. For unit-normalized vectors, cosine, inner product, and L2 have the same exact ranking; approximate indexes can still differ in recall and latency, so benchmark on your corpus.
 
 ```sql
 CREATE INDEX documents_embedding_ann ON documents
@@ -164,7 +162,7 @@ For a large table, use `CREATE INDEX CONCURRENTLY` to avoid locking out writes w
 
 ## Query
 
-Generate the query embedding with the same model and dimensions used for stored documents, following the model's query-input conventions (using the Qwen3 query prompt shown above), then bind it as a parameter:
+Generate the query embedding with the same model and dimensions used for stored documents, following the model's query-input conventions (`queryPrompt` above), then bind it as a parameter:
 
 ```sql
 SELECT id, title, embedding <=> $1::vector AS distance
