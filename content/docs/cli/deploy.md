@@ -6,7 +6,7 @@ summary: >-
   is a top-level alias of `neon config apply` with the same options, so you can
   reconcile a branch without the `config` prefix.
 enableTableOfContents: true
-updatedOn: '2026-11-27T01:32:36.472Z'
+updatedOn: '2026-12-23T16:32:58.108Z'
 ---
 
 The `deploy` command applies a `neon.ts` policy to a branch. It is a top-level alias of [`neon config apply`](/docs/cli/config#apply), with the same options.
@@ -26,3 +26,7 @@ Without a terminal, there's no prompt. This covers CI, runs with no TTY, and `-o
 ```bash
 neon deploy --branch feature/auth -y
 ```
+
+When `neon.ts` declares [Managed Better Auth settings](/docs/reference/neon-ts), Neon masks the OAuth client secrets and may hide the SMTP password, so a plan can't tell when you've rotated one. Pass `--update-existing` explicitly to resend every declared secret, even when `neon config plan` shows no changes. `-y` approves the same overrides without forcing that resend.
+
+If an Auth step fails after earlier changes were applied, `deploy` prints the changes it made before the failure (an `applied` array with `-o json` or `-o yaml`), so you can review the rest with `neon config plan` and run it again.

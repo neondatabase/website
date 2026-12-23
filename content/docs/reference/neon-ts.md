@@ -135,6 +135,7 @@ functions: {
     build?: string,      // python314 only: shell command run before packaging
     env?: Record<string, string | FunctionEnvVar>,  // literal or declaration; see below
     bundler?: "esbuild" | "none" | ((fn) => Promise<FunctionBundle>),  // default "esbuild"
+    externalPackages?: (string | { name: string, includeFiles?: boolean })[],  // esbuild bundler only; see below
     dev?: {
       port?: number,    // local port for neon dev; fails if taken; auto-assigned if omitted
     },
@@ -194,6 +195,8 @@ A declaration's value is checked only when `neon deploy`, [`neon dev`](/docs/cli
 A literal `process.env.X!` still works, but it's validated wherever `neon.ts` is evaluated, including app code and each deployed function that calls `parseEnv(config, ...)`. Each of those then needs every function's secrets. A declaration with `required: true` avoids that.
 
 `bundler` controls how `source` becomes the deployed archive. The default, `"esbuild"`, bundles your source (TypeScript is compiled here). Set `"none"` to ship a prebuilt directory or file as-is, in which case the entry must be named `index.mjs` or `index.js`. This is the config form of the CLI's [`--no-bundle`](/docs/compute/functions/deploy#deploy-with-neon-functions-deploy) flag. To use your own build system, set `bundler` to a function that receives the resolved function config and returns the files to deploy (a `FunctionBundle`, a record of path to file contents), so a framework that already emits its own build output can deploy it unchanged.
+
+`externalPackages` lists npm packages that the esbuild bundler leaves unbundled, such as packages with native code. A bare string ships the package's files in the deployed archive, so the import still resolves at runtime. The object form, `{ name, includeFiles: false }`, externalizes the import and ships no files, for a package the function never reaches. It applies only to the default `"esbuild"` bundler. `defineConfig` rejects `externalPackages` with `"none"` or a custom bundler, because those control their own output.
 
 `dev` settings apply only to `neon dev` and never affect deploy.
 

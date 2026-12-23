@@ -14,7 +14,7 @@ summary: >-
   evaluating it, and --allow-protected, --update-existing, or -y to answer
   the apply confirmation prompts in non-interactive use.
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:46:43.398Z'
+updatedOn: '2026-12-23T16:32:58.108Z'
 ---
 
 The `config` command manages a branch declaratively with a `neon.ts` policy file: scaffold a starter config, inspect the branch's live state, preview what an apply would change, and apply the policy. For the `neon.ts` file format, see the [neon.ts reference](/docs/reference/neon-ts).
@@ -296,3 +296,7 @@ Without a terminal, there's no prompt. This covers CI, runs with no TTY, and `-o
 ```bash
 neon config apply --branch feature/auth -y
 ```
+
+When `neon.ts` declares [Managed Better Auth settings](/docs/reference/neon-ts), Neon masks the OAuth client secrets and may hide the SMTP password, so a plan can't tell when you've rotated one. Pass `--update-existing` explicitly to resend every declared secret, even when `neon config plan` shows no changes. `-y` approves the same overrides without forcing that resend.
+
+If an Auth step fails after earlier changes were applied, `apply` prints the changes it made before the failure (an `applied` array with `-o json` or `-o yaml`), so you can review the rest with `neon config plan` and run it again.

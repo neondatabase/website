@@ -885,12 +885,18 @@
               slug: realtime/guides/queries
             - title: 'Subscribing to queries'
               slug: realtime/guides/subscribing
+            - title: 'Loading data on demand'
+              slug: realtime/guides/on-demand
             - title: 'Client-side reactivity'
               slug: realtime/guides/reactivity
+            - title: 'Paginating live queries'
+              slug: realtime/guides/pagination
             - title: 'Optimistic mutations'
               slug: realtime/guides/mutations
             - title: 'Server-side rendering'
               slug: realtime/guides/ssr
+            - title: 'Query-driven sync with TanStack DB'
+              slug: realtime/guides/tanstack-on-demand
         - section: Migrate from
           items:
             - title: 'Convex'
@@ -1328,8 +1334,10 @@
           slug: introduction/monitor-query-performance
         - title: Logs
           slug: introduction/monitor-logs
+          tag: beta
         - title: Postgres logs
           slug: introduction/postgres-logs
+          tag: beta
         - title: Third-party monitoring
           items:
             - title: Datadog
@@ -1740,6 +1748,9 @@
                       slug: guides/vercel-overview
                     - title: Vercel-Managed (Native Integration)
                       slug: guides/vercel-managed-integration
+                    - title: OIDC token authentication
+                      slug: guides/vercel-oidc
+                      tag: beta
                     - title: Neon-Managed (Connectable Account)
                       slug: guides/neon-managed-vercel-integration
                     - title: Managing preview branch cleanup
