@@ -16,7 +16,7 @@ authors:
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/cover.jpg
   alt: 'Build your Python backend on Neon: a Python logo next to a terminal running neon functions new python, neon deploy, and neon functions get python'
-isFeatured: false
+isFeatured: true
 seo:
   title: Neon Functions now supports Python - Neon
   description: >-

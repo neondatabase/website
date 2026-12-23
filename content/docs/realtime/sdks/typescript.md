@@ -6,7 +6,7 @@ enableTableOfContents: true
 updatedOn: '2026-12-21T16:29:06.828Z'
 ---
 
-<Admonition type="important" title="Upgrading from 0.1">
+<Admonition type="important" title="Upgrading the SDK">
 Realtime SDK minor releases can change the Realtime protocol. Upgrade `@neon/realtime` and every Realtime adapter you use (`@neon/realtime-react`, `@neon/realtime-tanstack`, `@neon/realtime-drizzle`, `@neon/realtime-kysely`) to their latest versions together, since current adapters require `@neon/realtime` 0.3 or later.
 </Admonition>
 
