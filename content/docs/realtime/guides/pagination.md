@@ -4,12 +4,12 @@ subtitle: 'Load a live, ordered list one page at a time, and keep every loaded r
 summary: >-
   Use subscribePaginated() and loadNextPage() to load a live query page by page. Covers sealing pages on your backend, declarative and custom ordering, the snapshot, live updates, the end of the list, error recovery, and resets.
 enableTableOfContents: true
-updatedOn: '2026-12-21T15:38:51.602Z'
+updatedOn: '2026-12-23T17:05:45.843Z'
 ---
 
-A feed, an inbox, or an activity log can have far more rows than one screen shows. `client.subscribePaginated()` loads a live query one page at a time, in a fixed order, and keeps every loaded row in sync as the data changes. You call `loadNextPage()` when the user scrolls or asks for more rows.
+`client.subscribePaginated()` keeps one ordered, live list and loads it a page at a time. It opens a single subscription, and each call to `loadNextPage()` extends the loaded range by one page. When a row is inserted or deleted above a page, the rows shift across page boundaries in the same update, so a row never shows on two pages or on none. You'd get those glitches with a separate live query per page, since each page would update on its own.
 
-Pagination needs `@neon/realtime` 0.3.0 or later. It builds on [on-demand sync](./on-demand): the paginated subscription subscribes to the parent query in on-demand mode, and each page is a sealed subset of that parent. Every rule for parent queries and subsets applies here too, including putting all access restrictions in the parent.
+Pagination needs `@neon/realtime` 0.3.0 or later. It's built on [query-driven sync](./on-demand): the paginated subscription subscribes to the parent query in on-demand mode, and each page is a sealed subset of that parent. Every rule for parent queries and subsets applies here too, including putting all access restrictions in the parent. If you use TanStack&nbsp;DB, use [query-driven sync with TanStack&nbsp;DB](./tanstack-on-demand) instead.
 
 ## Seal pages on your backend
 
@@ -36,7 +36,6 @@ const realtime = createRealtime({
   secret: process.env.NEON_REALTIME_SECRET!,
   db: 'neondb',
 });
-
 
 export async function POST(request: Request) {
   const user = await requireUser(request);
