@@ -43,7 +43,11 @@ The first scenario is a regular fetch: someone opens a page of tasks or picks a 
 
 The second one is what makes the app live: when a teammate updates a task, it should change on your screen without you refreshing. You can do this with [Neon Realtime](https://neon.com/docs/realtime/overview), which allows you to subscribe to a SQL query. Realtime sends you the full result, and then it streams changes to that result as they're committed to Postgres.
 
-The hardest part is handling both scenarios at once. What we mean is this:
+The hardest part is handling both scenarios at once.
+
+## Loading data and keeping it live: why we built query-driven sync
+
+What we mean is this:
 
 - A fetch gives you a snapshot: you run a query and Postgres returns the 20 tasks, but these won't update on their own
 - Subscribing to a query via Realtime will make it stay up to date, but since this is tied to one specific query, as soon as someone changes the filter or goes to the next page of tasks, we have a problem: that'll be a different query with a different set of rows to load and keep live
