@@ -4,11 +4,11 @@ subtitle: View, search, and download AI Gateway request logs
 summary: >-
   AI Gateway writes one log line per inference request with a valid
   credential: the HTTP method, the request path, the model, the status code,
-  and the latency. Read the lines on the AI Gateway tab of the Monitoring page
-  in the Neon Console, or with neon logs query --source ai_gateway. Levels come
+  and the latency. Read the lines on the Logs page (Observability > Logs) in
+  the Neon Console, or with neon logs query --source ai_gateway. Levels come
   from the HTTP status, and requests the client closes early log at ERROR.
 enableTableOfContents: true
-updatedOn: '2026-12-22T00:00:24.714Z'
+updatedOn: '2026-12-23T12:49:30.541Z'
 ---
 
 AI Gateway writes one log line for each request to one of its APIs on a branch with a valid credential. Each line gives the HTTP method, the request path, the model, the status code, and how long the request took, so you can see which calls failed and which were slow:
@@ -23,7 +23,7 @@ Requests the gateway rejects after the credential checks out are logged too, suc
 
 ## View logs
 
-AI Gateway logs live on the branch's [Monitoring page, in the **AI Gateway** tab](/docs/introduction/monitor-logs). Go to **Monitoring** and open the **AI Gateway** tab.
+AI Gateway logs appear on the branch's [Logs page](/docs/introduction/monitor-logs#logs-page). Go to **Observability** > **Logs** and select the **AI Gateway** source.
 
 Every line uses the service name `neon-ai-gateway`, so the tab has no service name filter. The scope name tells you which API the request used:
 

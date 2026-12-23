@@ -15,7 +15,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/neon-auth/api
   - /docs/guides/neon-auth-api
-updatedOn: '2026-12-16T14:14:37.763Z'
+updatedOn: '2026-12-23T12:49:30.541Z'
 ---
 
 You can manage Managed Better Auth programmatically using the [Neon API](/docs/reference/api), or from the terminal with the [Neon CLI](/docs/cli/neon-auth) (`neon neon-auth`), which wraps these same operations. You can also enable and configure Managed Better Auth from an AI editor using the [Neon MCP server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_auth`, `update_auth_config`, `add_auth_oauth_provider`, `get_neon_auth_config`). See [Set up with your AI editor](/docs/auth/about#set-up-with-your-ai-editor).
@@ -208,7 +208,7 @@ Or use [`neon logs query`](/docs/cli/logs):
 neon logs query --source neon_auth --since 1h
 ```
 
-Queries cover at most the last 7 days. You can also view these logs on the branch's [Monitoring page](/docs/introduction/monitor-logs), on the **Auth** tab.
+Queries cover at most the last 7 days. You can also view these logs on the branch's [Logs page](/docs/introduction/monitor-logs#logs-page), under the **Better Auth** source.
 
 Each event is a structured JSON record with the route, method, status, duration, outcome, request ID, auth provider, client IP address, user agent, and, for successful requests, the user ID. Secrets in request paths are redacted. For example, a failed sign-in looks like this:
 
