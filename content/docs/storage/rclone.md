@@ -8,7 +8,7 @@ summary: >-
   or Google Cloud Storage, rehearsing destructive syncs on a Neon branch,
   mounting a bucket locally, and tuning multipart uploads and rate limits.
 enableTableOfContents: true
-updatedOn: '2026-12-17T11:51:53.548Z'
+updatedOn: '2026-12-23T18:09:22.758Z'
 ---
 
 [rclone](https://rclone.org/) is an open-source command-line tool for copying, syncing, migrating, inspecting, and mounting cloud storage. Because [Neon Object Storage](/docs/storage/overview) exposes an S3-compatible API, you can point rclone at any branch's storage endpoint.
@@ -169,6 +169,41 @@ rclone copy neon:my-bucket/assets ./downloads --progress
 # Server-side copy between buckets on the same branch (requires storage:read and storage:write)
 rclone copy neon:source-bucket/assets neon:dest-bucket/assets --progress
 ```
+
+### Copy objects from a child branch to its parent
+
+Objects you upload on a child branch stay on that branch (see [Bucket branching](/docs/storage/buckets#bucket-branching)). To get them onto the parent, copy them with rclone.
+
+A credential created on the parent also works on every branch descended from it (see [How branch binding works](/docs/storage/authentication#how-branch-binding-works)), so one parent credential can read the child and write the parent. A credential created on the child can't access the parent. Create the credential on the parent with both scopes:
+
+```bash shouldWrap
+neon credentials create --branch <parent-branch> --scope storage:read --scope storage:write --name copy-from-child
+```
+
+Define two remotes that use this credential and differ only in endpoint. Get each branch's endpoint from the **Connect** dialog's **Storage** tab on that branch, or with `neon env pull --branch <branch> -e AWS_ENDPOINT_URL_S3`. Then copy the bucket and compare the two sides:
+
+```bash shouldWrap
+# Parent credential with the parent branch's endpoint
+export RCLONE_CONFIG_PARENT_TYPE=s3
+export RCLONE_CONFIG_PARENT_PROVIDER=Neon
+export RCLONE_CONFIG_PARENT_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID"
+export RCLONE_CONFIG_PARENT_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY"
+export RCLONE_CONFIG_PARENT_REGION="$AWS_REGION"
+export RCLONE_CONFIG_PARENT_ENDPOINT="https://br-cool-darkness-a1b2c3d4.storage.c-1.us-east-2.aws.neon.tech"
+
+# The same credential with the child branch's endpoint
+export RCLONE_CONFIG_CHILD_TYPE=s3
+export RCLONE_CONFIG_CHILD_PROVIDER=Neon
+export RCLONE_CONFIG_CHILD_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID"
+export RCLONE_CONFIG_CHILD_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY"
+export RCLONE_CONFIG_CHILD_REGION="$AWS_REGION"
+export RCLONE_CONFIG_CHILD_ENDPOINT="https://br-young-sun-e5f6g7h8.storage.c-1.us-east-2.aws.neon.tech"
+
+rclone copy child:my-bucket parent:my-bucket --progress
+rclone check child:my-bucket parent:my-bucket
+```
+
+Because these are two remotes, rclone downloads each object from the child and uploads it to the parent, so the data passes through the machine running rclone. A server-side `CopyObject` can't copy across branches: on the parent's endpoint, a request whose source exists only on the child returns `NoSuchKey`. `rclone copy` leaves the child's objects in place.
 
 ### Sync a directory
 
