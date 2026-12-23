@@ -3,7 +3,7 @@ title: TypeScript SDK
 subtitle: Seal queries, subscribe from clients, and sync with frameworks
 summary: Overview of the Realtime TypeScript SDK modules (backend query sealing, browser client subscriptions, React, TanStack DB, Drizzle and Kysely), with a link to each module's API reference page.
 enableTableOfContents: true
-updatedOn: '2026-12-21T16:29:06.828Z'
+updatedOn: '2026-12-23T17:05:57.472Z'
 ---
 
 <Admonition type="important" title="Upgrading the SDK">
