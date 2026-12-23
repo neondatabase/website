@@ -8,7 +8,7 @@ summary: >-
   account settings, and route protection without writing custom auth UI. User profiles are stored automatically in the `neon_auth.user` table
   in your database.
 enableTableOfContents: true
-updatedOn: '2026-11-26T19:22:59.526Z'
+updatedOn: '2026-12-23T01:24:59.793Z'
 layout: wide
 ---
 
@@ -21,7 +21,7 @@ layout: wide
 
 If you don't have a Neon project yet, create one at [console.neon.tech](https://console.neon.tech).
 
-In the Neon Console, open the **Better Auth** page and click **Enable Auth**.
+In the Neon Console, open the **Better Auth** page and click **Enable Managed Better Auth**.
 
 You can then find your Auth URL under **Settings** > **Better Auth** > **Project Info**. Copy this URL - you'll need it in the next step.
 
