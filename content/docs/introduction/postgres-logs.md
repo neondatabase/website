@@ -10,7 +10,7 @@ summary: >-
   redacted, not the full server log. Covers what each message means, how to
   find the failing query or service, and debugging with a coding agent.
 enableTableOfContents: true
-updatedOn: '2026-12-23T15:54:15.695Z'
+updatedOn: '2026-12-23T15:56:38.365Z'
 ---
 
 The [Logs page](/docs/introduction/monitor-logs) shows Postgres and PgBouncer logs from a branch's computes once Postgres telemetry is on for the project.
@@ -136,7 +136,13 @@ Your coding agent can read Postgres logs and match them to your code:
 
   ![The Ask your agent menu in Log details for a Postgres error, with prompts such as Find what's causing this log](/docs/introduction/postgres-logs-ask-agent.png)
 
-- If your agent has the [Neon CLI](/docs/cli/logs), it can query logs itself, for example `neon logs query --source pg_endpoint --since 1h`. With the [Neon MCP server](/docs/ai/neon-mcp-server), it can use the `query_logs` tool with `source` set to `pg_endpoint`.
+- If your agent has the [Neon CLI](/docs/cli/logs), it can query logs itself:
+
+  ```bash
+  neon logs query --source pg_endpoint --since 1h
+  ```
+
+- With the [Neon MCP server](/docs/ai/neon-mcp-server), it can use the `query_logs` tool with `source` set to `pg_endpoint`.
 
 For example, ask: "On the `preview` branch, `GET /orders/count` fails. Check the branch's Postgres logs for the last hour and find the cause." From a `relation "[REDACTED]" does not exist at character 22` line with your service's `app` name, an agent can find the query in your code, see that `orders` starts at character 22, check that the table is missing from the branch, and point to the migration that creates it.
 
