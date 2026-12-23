@@ -2,16 +2,16 @@
 title: Monitor logs
 subtitle: View, search, and download logs for Postgres, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway
 summary: >-
-  The Logs page (Observability > Logs, in beta) shows a branch's Postgres,
+  The Logs page (Observability > Logs) shows a branch's Postgres,
   PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and AI
   Gateway logs in one table, with search, filters, Go live, export, and Ask your
-  agent. Postgres logs need Postgres telemetry, which is on by default for new
+  agent. Postgres logs need Postgres telemetry (in beta), which is on by default for new
   Free, Launch, and Scale projects; any other project can turn it on under
   Settings > Postgres. They
   include a reviewed set of Postgres errors and warnings with names redacted,
   not the full server log.
 enableTableOfContents: true
-updatedOn: '2026-12-23T14:04:50.967Z'
+updatedOn: '2026-12-23T14:07:54.740Z'
 ---
 
 The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
@@ -21,8 +21,6 @@ Managed Better Auth events appear only while logs export is on for the branch. E
 </Admonition>
 
 ## Logs page
-
-<FeatureBetaProps feature_name="The Logs page" />
 
 The Logs page shows a branch's logs in one table, newest first. Each row has a time, level, source, service, and message. Times are shown in your local time zone, named in the column header, such as **Time (AST)**. The CLI prints them in UTC. The sources are:
 
@@ -69,6 +67,8 @@ Open a log to see **Log details**. It shows the message, on the **Raw** or **Fie
 The Logs page shows Postgres and PgBouncer logs from a branch's computes once Postgres telemetry is on for the project.
 
 ### Turn on Postgres telemetry
+
+<FeatureBetaProps feature_name="Postgres telemetry" />
 
 Postgres telemetry is on by default for new projects on the Free, Launch, and Scale plans. On any other project, including existing projects and projects on the [Agent plan](/docs/introduction/agent-plan) and Enterprise plans, turn it on yourself:
 
