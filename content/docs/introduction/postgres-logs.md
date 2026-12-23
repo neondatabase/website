@@ -11,16 +11,16 @@ summary: >-
   find the failing query or service, and debugging with a coding agent.
 enableTableOfContents: true
 tag: beta
-updatedOn: '2026-12-23T16:31:54.515Z'
+updatedOn: '2026-12-23T16:40:09.945Z'
 ---
 
 The [Logs page](/docs/introduction/monitor-logs) shows Postgres and PgBouncer logs from a branch's computes once Postgres telemetry is on for the project.
 
 ## Turn on Postgres telemetry
 
-<FeatureBetaProps feature_name="Postgres telemetry" />
-
-Like all telemetry on the [Logs page](/docs/introduction/monitor-logs), Postgres telemetry isn't billed during the beta. Neon plans to charge for telemetry after the beta and will announce pricing before charges start.
+<Admonition type="note" title="Beta">
+**Postgres telemetry** is in beta. Like all telemetry on the [Logs page](/docs/introduction/monitor-logs), it isn't billed during the beta. Neon plans to charge for telemetry after the beta and will announce pricing before charges start. Share your feedback on [Discord](https://neon.com/discord) or via the&nbsp;[Neon&nbsp;Console](https://console.neon.tech/app/projects?modal=feedback).
+</Admonition>
 
 Postgres telemetry is on by default for new projects on the Free, Launch, and Scale plans. On any other project, including existing projects and projects on the [Agent plan](/docs/introduction/agent-plan) and Enterprise plans, turn it on yourself:
 

@@ -8,7 +8,7 @@ summary: >-
   agent. Postgres and PgBouncer logs, including how to turn on Postgres telemetry, are covered on the Postgres logs page.
 enableTableOfContents: true
 tag: beta
-updatedOn: '2026-12-23T16:35:36.462Z'
+updatedOn: '2026-12-23T16:40:09.945Z'
 ---
 
 The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
@@ -19,9 +19,9 @@ Managed Better Auth events appear only while logs export is on for the branch. E
 
 ## Logs page
 
-<FeatureBetaProps feature_name="The Logs page" />
-
-Telemetry data isn't billed during the beta. Neon plans to charge for it after the beta and will announce pricing before charges start.
+<Admonition type="note" title="Beta">
+**The Logs page** is in beta. Telemetry data isn't billed during the beta. Neon plans to charge for it after the beta and will announce pricing before charges start. Share your feedback on [Discord](https://neon.com/discord) or via the&nbsp;[Neon&nbsp;Console](https://console.neon.tech/app/projects?modal=feedback).
+</Admonition>
 
 The Logs page shows a branch's logs in one table, newest first. Each row has a time, level, source, service, and message. Times are shown in your local time zone, named in the column header, such as **Time (AST)**. The CLI prints them in UTC. The table shows 50 lines per page by default; change **Items per page** or use the arrows below the table to move between pages.
 
