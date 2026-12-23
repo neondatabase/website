@@ -606,75 +606,175 @@ const aiGatewayPageContent = {
 
 const lakebasePageContent = {
   // Bump when this page's copy changes; shown on the page and in its Markdown version.
-  updatedOn: '2026-12-14',
+  updatedOn: '2026-12-23',
   slug: 'lakebase',
   pageLabel: 'Lakebase Postgres',
   hero: {
-    label: 'Lakebase Postgres',
-    title: 'The Neon database: Lakebase Postgres',
+    label: 'Serverless Postgres',
+    title: 'Lakebase Postgres for apps and agents',
+    titleLines: ['Lakebase Postgres', 'for apps and agents'],
+    description:
+      'Lakebase Postgres scales with your traffic and branches with your code. Use it on Neon alongside your app’s backend services or on Databricks alongside your lakehouse.',
     illustrationDescription:
       'An application connected to Lakebase Postgres and Neon backend services',
-    primaryAction: { label: 'Start building', linkKey: 'signup' },
-    secondaryAction: { label: 'Read the docs', linkKey: 'postgresOverview' },
+    primaryAction: { label: 'Start on Neon', linkKey: 'signup' },
+    secondaryAction: { label: 'Databricks docs', linkKey: 'lakebaseDatabricksQuickstart' },
+  },
+  setup: {
+    title: 'Ask your agent to set up Lakebase Postgres on Neon',
+    description:
+      'Copy this prompt into your coding agent to connect your app to a development database and run your first query.',
+    prompt: {
+      src: 'public/prompts/postgres-landing.md',
+      title: 'Agent prompt',
+      description:
+        'Choose a development project when prompted. Your agent uses the Neon CLI to link the project, then creates a table, inserts a row, and reads it back.',
+    },
+    quickstart: {
+      label: 'Connect to Postgres yourself',
+      url: '/docs/get-started/connect-neon',
+    },
   },
   architecture: {
-    title: 'Built on the',
-    highlightedTitle: 'lakebase architecture.',
-    titleAfterHighlight:
-      'Decoupled storage and compute, with object storage + WAL as the foundation.',
-    description: 'Deploy, scale, branch, replicate, and restore instantly,',
+    title: 'The',
+    highlightedTitle: 'lakebase architecture',
+    titleAfterHighlight: 'separates Postgres compute from storage.',
+    description: 'Keep your Postgres drivers, ORMs, and migration tools.',
     secondaryDescription:
-      'without moving or duplicating your underlying data between environments.',
+      'Underneath, Postgres streams its write-ahead log (WAL) to a storage layer that keeps database history in object storage.',
     features: [
       {
-        title: 'Ephemeral compute',
-        description:
-          'Provisions instantly, autoscales with load, and scales to zero when idle, restarting in <1s.',
+        title: 'Independent compute',
+        description: 'Compute can resize or suspend without moving your data.',
       },
       {
-        title: 'Shared storage',
+        title: 'Versioned storage',
         description:
-          'The same versioned storage built on WAL serves every branch and replica in a project.',
+          'A branch starts at a point in your database history and stores its own changes.',
       },
       {
-        title: 'Agent-ready',
-        description: 'Operations are lightweight and run through the API, CLI, SDKs, and MCP.',
+        title: 'Read replicas',
+        description:
+          'Run read-heavy queries on separate compute that shares storage with the primary.',
+      },
+    ],
+  },
+  ltap: {
+    label: 'Lakebase on Databricks',
+    title: 'LTAP: one copy of your data for transactions and analytics',
+    description:
+      'With Lake Transactional/Analytical Processing (LTAP), your app writes orders to Postgres. As soon as a transaction commits, a dashboard can include that order in sales totals.',
+    detail:
+      'A Lakehouse//RT warehouse reads Lakebase storage directly. The query runs on separate compute, so it doesn’t compete with checkout traffic or wait for a change data capture pipeline.',
+    diagram: {
+      transactions: 'Postgres',
+      write: 'Record an order',
+      analytics: 'Lakehouse//RT',
+      read: 'Calculate total sales',
+      storage: 'Shared Lakebase storage',
+    },
+    docs: {
+      label: 'Query Lakebase with Lakehouse//RT (beta)',
+      url: 'https://docs.databricks.com/aws/en/oltp/projects/query-lakehouse-rt',
+    },
+    posts: [
+      {
+        label: 'From monolith to Lakebase to LTAP',
+        url: 'https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage',
+      },
+      {
+        label: 'Dispelling LTAP myths',
+        url: 'https://www.databricks.com/blog/dispelling-ltap-myths',
       },
     ],
   },
   autoscaling: {
     label: 'Autoscaling',
-    title: 'Compute follows your traffic. No overprovisioning or performance hiccups.',
+    title: 'Compute scales with your traffic',
     description:
-      'There’s no instance to size and no manual resizes in Lakebase Postgres: your database autoscales in real time',
+      'Set a minimum and maximum compute size. Lakebase Postgres adjusts CPU and memory within that range without restarting your database.',
     features: [
       {
-        title: 'Scales under load',
+        icon: 'load',
+        title: 'Set scaling limits',
         description:
-          'Compute moves within your set range, up during spikes and down during slow times.',
+          'Give your database room to handle a traffic spike and set a ceiling on compute size.',
+        url: '/docs/guides/autoscaling-guide',
       },
       {
-        title: 'Suspends when idle',
+        icon: 'idle',
+        title: 'Scale to zero',
         description:
-          'After five minutes without activity (e.g. in dev environments), compute scales to zero.',
+          'Suspend idle compute between test runs. The next connection wakes it automatically.',
+        url: '/docs/introduction/scale-to-zero',
       },
       {
-        title: 'Only bills for what runs',
+        icon: 'billing',
+        title: 'Track compute usage',
         description:
-          'You pay for the compute you actually use, without having to worry about sizing.',
+          'On Neon, compute usage depends on size and running time. Suspended compute uses no CU-hours.',
+        url: '/pricing',
       },
     ],
     tabs: [
-      { label: 'Avoid outages', number: 13024, text: 'outages prevented by Autoscaling this year' },
-      { label: 'Save costs', prefix: '$', number: 345966, text: 'saved by Autoscaling every day' },
+      {
+        label: 'Traffic spikes',
+        description:
+          'When load rises above the fixed capacity in this example, autoscaling adds compute up to your maximum.',
+      },
+      {
+        label: 'Quiet periods',
+        description:
+          'As traffic falls, autoscaling reduces compute toward your minimum instead of keeping peak capacity running.',
+      },
     ],
-    legend: ['Neon autoscaling', 'Database load', 'Fixed-resource provisioned'],
-    caption:
-      'Neon monitors your database load ten times a second and autoscales CPU and memory to exactly fit your workload.',
+    legend: ['Autoscaled compute', 'Database load', 'Fixed compute'],
+  },
+  results: {
+    label: 'Customer stories',
+    title: 'What teams achieved with Lakebase on Databricks',
+    items: [
+      {
+        company: 'Retool',
+        metric: '80%',
+        outcome: 'lower annual operating costs',
+        detail:
+          'Retool moved its database layer to Lakebase and now runs more than a million databases.',
+        quote:
+          'It let our engineers focus on building Retool instead of reinventing infrastructure.',
+        author: 'Ryan Wong',
+        role: 'VP of Engineering',
+        url: 'https://www.databricks.com/customers/retool/lakebase',
+      },
+      {
+        company: 'Superhuman',
+        metric: '6×',
+        outcome: 'faster ML project delivery',
+        detail:
+          'With Lakebase managed syncs, ML data integrations went from nearly three months to about two weeks.',
+        quote:
+          'We stopped maintaining pipelines and started shipping features. Lakebase cut out the intermediary and let us move in weeks instead of months.',
+        author: 'Michael Kobelev',
+        role: 'Software Engineer, ML Infrastructure',
+        url: 'https://www.databricks.com/customers/superhuman/lakebase',
+      },
+      {
+        company: 'PRADA Group',
+        metric: '≈130×',
+        outcome: 'faster KPI delivery',
+        detail:
+          'Serving metrics through a Lakebase API cut response time from about two seconds to 15 milliseconds.',
+        quote:
+          'When everyone is looking at the same numbers and knows they are up to date, it changes how confidently people can act on the data.',
+        author: 'Anna Codispoti',
+        role: 'Head of Data Analytics',
+        url: 'https://www.databricks.com/customers/pradagroup/lakebase',
+      },
+    ],
   },
   configuration: {
-    label: 'Data API',
-    title: 'Query Postgres directly from browsers, edge runtimes, and serverless functions.',
+    label: 'Neon Data API',
+    title: 'Query Postgres over HTTPS from your app',
     filename: 'data-api.ts',
     code: `await fetch(\`\${DATA_API_URL}/projects\`, {
   method: "POST",
@@ -695,60 +795,71 @@ const lakebasePageContent = {
       {
         title: 'Secure access',
         description:
-          'Authenticate with JWTs and use Postgres Row-Level Security to control who can access and modify your data.',
+          'Verify users with JWTs. Set Postgres grants and Row-Level Security policies to control which rows each user can read or change.',
       },
       {
         title: 'PostgREST compatible',
         description:
-          'Bring any PostgREST client, including <code>@neondatabase/postgrest-js</code>, and keep familiar filtering, ordering, pagination, and CRUD patterns.',
+          'Use a PostgREST client or standard HTTP requests to filter, sort, and paginate results.',
       },
     ],
   },
   dynamicDatabases: {
-    title:
-      'Agents demand new database primitives like branching, together with instant deploys and restores, and full CLI/MCP coverage.',
+    title: 'Branch your database with your code',
     highlightedTitle: '',
     capabilities: [
       {
         id: 'instant-branching',
-        label: 'Instant Branching',
-        primary: 'Create a full copy of production in about a second,',
+        label: 'Instant branching',
+        primary: 'Give each pull request its own database.',
         secondary:
-          'without duplicating storage, so a 1 TB branch takes just as long to create as a 1 GB branch.',
+          'A copy-on-write branch starts with your schema and data without copying every row.',
+        guide: {
+          label: 'Set up a branch for every pull request on Neon',
+          url: '/docs/get-started/workflow-primer',
+        },
         benefits: [
           {
             icon: 'branching',
-            title: 'An environment per unit of work',
+            title: 'Test changes in isolation',
             description:
-              'Every PR, version, test, and preview can have its own backend branch, following your code.',
+              'Run a migration on a branch and check the result without changing the parent.',
           },
           {
             icon: 'api',
-            title: 'Fully programmable',
+            title: 'Automate previews',
             description:
-              'Creating and deleting branches is a lightweight metadata operation: your agent and the API can manage it end to end.',
+              'Use GitHub Actions to create a Neon branch when a pull request opens and clean it up when it closes.',
           },
           {
             icon: 'storage',
-            title: 'The whole backend branches',
+            title: 'Branch the Neon backend',
             description:
-              'A Neon branch also carries its own Object Storage namespace, its own Functions, its own AI Gateway endpoint, and its own auth.',
+              'On Neon, Object Storage, Functions, Managed Better Auth, and AI Gateway branch with Postgres.',
           },
         ],
       },
       {
         id: 'restore-to-any-point',
-        label: 'Restore to any point',
-        primary: 'Roll back instantly to any point in your database history,',
+        label: 'Point-in-time restore',
+        primary: 'Recover from a bad migration.',
         secondary:
-          'without copying data, so restore time stays small no matter how large your database is.',
+          'Choose a time within your history window to restore the schema and data from before the change.',
+        guide: {
+          label: 'Restore a branch on Neon',
+          url: '/docs/postgres/backup-restore/branch-restore',
+        },
       },
       {
         id: 'database-built-for-agents',
         label: 'A database built for agents',
-        primary: 'Let agents deploy and operate isolated database environments',
+        primary: 'Give each coding agent a branch.',
         secondary:
-          'for every task, session, or pull request, with full isolation and undos always at hand.',
+          'Let agents test schema changes in parallel. For sensitive data, use a schema-only branch on Neon and add test rows.',
+        guide: {
+          label: 'Connect your coding agent to the Neon MCP Server',
+          url: '/docs/ai/neon-mcp-server',
+        },
       },
     ],
   },
@@ -756,12 +867,11 @@ const lakebasePageContent = {
     title: lakebaseFromFirstLineTitleLines.join(' '),
     titleLines: lakebaseFromFirstLineTitleLines,
     description:
-      'From early-stage startups to Fortune 500 organizations, Lakebase Postgres gives you the same flexible foundation to build, scale, and run production workloads with confidence.',
+      'See how Retool, Replit, and DEV use Lakebase Postgres on Neon to provision databases and handle changes in traffic.',
     slides: [
       {
-        title: 'Ship faster with a small team',
-        description:
-          'Adopt branching workflows and grow your startup faster. Don’t let the database lag the speed at which you ship code.',
+        title: 'Create a database for each customer',
+        description: 'Provision databases through the Neon API as customers sign up.',
         tags: [],
         testimonial: {
           quote:
@@ -784,7 +894,7 @@ const lakebasePageContent = {
       {
         title: 'Scale with unpredictable demand',
         description:
-          'Let compute follow traffic automatically, from sudden AI-agent spikes to quiet periods, without manual capacity planning.',
+          'Set compute limits for each workload and let the database adjust as traffic changes.',
         tags: [],
         testimonial: {
           quote:
@@ -805,8 +915,7 @@ const lakebasePageContent = {
       },
       {
         title: 'Move fast without managing infrastructure',
-        description:
-          'Keep the developer experience simple while the database scales efficiently with your product and team.',
+        description: 'Keep your Postgres workflow and let Neon handle compute scaling.',
         tags: [],
         testimonial: {
           quote:
@@ -827,39 +936,232 @@ const lakebasePageContent = {
       },
     ],
   },
+  learn: [
+    {
+      id: 'lakebase-learn',
+      label: 'Learn',
+      title: 'Resources to get started.',
+      description: 'Create a database on Neon or Databricks, connect your app, and try branching.',
+      items: [
+        {
+          type: 'Docs',
+          title: 'Lakebase Postgres on Neon',
+          description: 'Connect with a Postgres driver or ORM and run your first query.',
+          url: '/docs/postgres/overview',
+        },
+        {
+          type: 'Docs',
+          title: 'Lakebase Postgres on Databricks',
+          description: 'Create a project in your Databricks workspace and connect to Postgres.',
+          url: 'https://docs.databricks.com/aws/en/oltp/projects/get-started',
+        },
+        {
+          type: 'Example',
+          title: 'Branch Explorer',
+          description: 'See how rows and files change across branches of a Neon project.',
+          url: '/examples/database-storage-branching',
+        },
+        {
+          type: 'Guide',
+          title: 'Load testing on a branch',
+          description: 'Run k6 against a Neon branch without sending test traffic to production.',
+          url: '/guides/k6-load-test-neon-branching',
+        },
+        {
+          type: 'Guide',
+          title: 'Production checklist',
+          description: 'Review connection settings, compute limits, and backups on Neon.',
+          url: '/docs/get-started/production-checklist',
+        },
+        {
+          type: 'Video',
+          title: 'Database branching on Neon',
+          description: 'Watch how to create a branch and make changes in isolation.',
+          url: 'https://www.youtube.com/watch?v=UuHnFlg66Io',
+          linkLabel: 'Watch',
+        },
+      ],
+    },
+    {
+      id: 'lakebase-blog',
+      label: 'Blog',
+      layout: 'covers',
+      hideHeader: true,
+      items: [
+        {
+          type: 'Blog post',
+          title: 'Rethinking read replicas for the lakebase architecture',
+          description: 'How replicas share storage with the primary.',
+          url: '/blog/rethinking-read-replicas-for-the-lakebase-architecture',
+          date: '2026-11-25',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/rethinking-read-replicas-for-the-lakebase-architecture/cover.jpg',
+        },
+        {
+          type: 'Blog post',
+          title: 'Inside branch-based restores in Lakebase Postgres',
+          description: 'How a branch brings back an earlier database state.',
+          url: '/blog/inside-branch-based-restores-in-lakebase-postgres',
+          date: '2026-09-28',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/inside-branch-based-restores-in-lakebase-postgres/cover.jpg',
+        },
+        {
+          type: 'Blog post',
+          title: 'Autoscaling Lakebase Postgres',
+          description: 'How compute responds to changes in database load.',
+          url: '/blog/autoscaling-lakebase-postgres',
+          date: '2026-08-31',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/autoscaling-lakebase-postgres/cover.jpg',
+        },
+        {
+          type: 'Blog post',
+          title: 'WAL + S3: Lakebase storage for the era of agents',
+          description: 'How the storage layer keeps track of database history.',
+          url: '/blog/wal-s3-lakebase-storage-for-the-era-of-agents',
+          date: '2026-08-24',
+          image:
+            'https://cdn.neonapi.io/public/images/pages/blog/wal-s3-lakebase-storage-for-the-era-of-agents/cover.jpg',
+        },
+      ],
+    },
+  ],
+  faqTitleLines: ['Frequently asked', 'questions'],
   faqItems: [
     {
-      question: 'Is this standard Postgres?',
+      question: 'What is Lakebase Postgres?',
       answer:
-        '<p>In terms of compatibility, yes. Lakebase Postgres is Postgres — your existing drivers, ORMs, migration tools, and everything else from the Postgres ecosystem works unchanged. What’s different is the architecture underneath.</p>',
+        '<p>Lakebase Postgres is serverless Postgres for apps and agents. The <a href="/docs/introduction/architecture-overview">lakebase architecture</a> separates compute from versioned storage, so you can resize compute, branch a database, or restore it without moving all your data.</p>',
       initialState: 'open',
     },
     {
-      question: 'What is the lakebase architecture, and how does it relate to Databricks Lakebase?',
+      question: 'Is Lakebase Postgres the same database on Neon and Databricks?',
       answer:
-        '<p>The lakebase architecture separates standard Postgres compute from durable, versioned storage. Neon Lakebase Postgres and Databricks Lakebase run on the same core technology: Neon delivers it as part of a developer backend, while Databricks integrates it with the Data Intelligence Platform. Enterprises such as Retool, Procore, Ibotta, PRADA Group, and Superhuman run it in production on Databricks; see <a href="/faqs/does-neon-have-enterprise-customers">enterprise case studies for Lakebase Postgres</a>.</p>',
+        '<p>Yes. On Neon, you can build an app with Postgres, Managed Better Auth, Functions, Object Storage, and AI Gateway. On Databricks, you can use Postgres alongside your lakehouse and govern access with Unity Catalog. <a href="/docs/introduction/neon-and-lakebase">Compare the two ways to use Lakebase Postgres</a>.</p>',
     },
     {
-      question: 'How fast is branching, and does database size change that?',
+      question: 'Can I use my existing Postgres drivers and ORMs?',
       answer:
-        '<p>A branch is typically ready in about a second, regardless of database size. Creating one records a pointer into the existing versioned storage instead of copying the database; only data changed after the branch point consumes additional storage.</p>',
+        '<p>Yes. Lakebase Postgres runs standard Postgres. Use a Postgres connection string with your driver, ORM, or migration tool. See the connection guides for <a href="/docs/get-started/connect-neon">Neon</a> and <a href="https://docs.databricks.com/aws/en/oltp/projects/connect">Databricks</a>.</p>',
+    },
+    {
+      question: 'What is LTAP on Databricks?',
+      answer:
+        '<p>Lake Transactional/Analytical Processing (LTAP) lets Postgres and a Lakehouse//RT warehouse use the same data with separate compute. The warehouse can query committed rows alongside historical Delta data without a replication pipeline. <a href="https://docs.databricks.com/aws/en/oltp/projects/query-lakehouse-rt">Lakehouse//RT on Lakebase</a> is in beta. Contact your Databricks account team for access.</p>',
+    },
+    {
+      question: 'Does creating a branch copy the entire database?',
+      answer:
+        '<p>No. A branch shares storage with its parent until you make changes. Creating one typically takes about a second because there’s no full copy to wait for. See how branching works on <a href="/docs/introduction/branching">Neon</a> and <a href="https://docs.databricks.com/aws/en/oltp/projects/branches">Databricks</a>.</p>',
+    },
+    {
+      question: 'Can I test a migration without exposing production rows?',
+      answer:
+        '<p>Yes. A regular branch includes the parent’s data by default. On Neon, create a <a href="/docs/guides/branching-schema-only">schema-only branch</a> and add synthetic test data. Give your test runner credentials for that branch only.</p>',
+    },
+    {
+      question: 'Can I give each preview deployment its own database?',
+      answer:
+        '<p>Yes. The <a href="/docs/guides/neon-managed-vercel-integration">Neon integration for Vercel</a> can create a database branch for each preview. For other workflows, <a href="/docs/get-started/workflow-primer">create a branch from CI</a> when a pull request opens.</p>',
+    },
+    {
+      question: 'How can a coding agent work with my database on Neon?',
+      answer:
+        '<p>The <a href="/docs/ai/neon-mcp-server">Neon MCP Server</a> lets agents create branches, inspect schemas, and run SQL. Use a development project with test data and review the migration before applying it to production.</p>',
+    },
+    {
+      question: 'Can I restore a database after a bad migration?',
+      answer:
+        '<p>Yes. Pick a time before the migration within your configured restore window. On Neon, <a href="/docs/postgres/backup-restore/branch-restore">restoring a branch</a> affects all databases on it. Neon keeps the previous state on a backup branch. On Databricks, follow the <a href="https://docs.databricks.com/aws/en/oltp/projects/point-in-time-restore">point-in-time restore guide</a>.</p>',
+    },
+    {
+      question: 'How does autoscaling work?',
+      answer:
+        '<p>You set a minimum and maximum compute size. Lakebase Postgres adjusts CPU and memory within those limits as load changes. See the settings for <a href="/docs/introduction/autoscaling">Neon</a> and <a href="https://docs.databricks.com/aws/en/oltp/projects/autoscaling">Databricks</a>.</p>',
     },
     {
       question: 'What happens when my database is idle?',
       answer:
-        '<p>Its compute can scale to zero after a period of inactivity while durable storage remains available. The database wakes automatically on the next connection, and suspended compute does not consume compute hours.</p>',
+        '<p>With scale to zero enabled, compute suspends after a period of inactivity and wakes on the next connection. Storage persists. The inactivity timeout depends on your settings on <a href="/docs/introduction/scale-to-zero">Neon</a> or <a href="https://docs.databricks.com/aws/en/oltp/projects/scale-to-zero">Databricks</a>.</p>',
     },
     {
-      question: 'How does pricing work?',
+      question: 'When should I use a read replica instead of a branch?',
       answer:
-        '<p>Neon uses usage-based pricing. You pay for the compute time and storage you actually consume, with plan allowances for branches and restore history. Scale to zero and automatic branch expiration help keep temporary environments inexpensive.</p>',
+        '<p>Use a <a href="/docs/introduction/read-replicas">read replica</a> to move read traffic off the primary. It follows changes on the same branch and can lag behind writes. Use a branch when you want to make independent changes, such as testing a migration.</p>',
     },
     {
-      question: 'Can agents provision and operate databases?',
+      question: 'How many connections can my app open on Neon?',
       answer:
-        '<p>Yes. Agents can use the Neon API, CLI, SDKs, and MCP Server to create isolated branches and databases, run SQL, inspect state, and clean up environments programmatically.</p>',
+        '<p>The <a href="/docs/connect/connection-pooling">Neon connection pooler</a> accepts up to 10,000 client connections. PgBouncer shares a smaller pool of Postgres connections across them. That’s a limit on connected clients, not simultaneous queries.</p>',
+    },
+    {
+      question: 'Can I query Postgres from a browser without exposing a database password?',
+      answer:
+        '<p>Yes. Use the <a href="/docs/data-api/get-started">Neon Data API</a> over HTTPS with a signed user token. Set grants and Row-Level Security policies in Postgres to restrict which rows each user can access.</p>',
+    },
+    {
+      question: 'How do I migrate an existing Postgres database to Neon?',
+      answer:
+        '<p>Use <code>pg_dump</code> to export your database and <code>pg_restore</code> to load it through a direct, unpooled connection. See the <a href="/docs/import/migrate-from-postgres">Postgres migration guide</a> for commands and other migration options.</p>',
+    },
+    {
+      question: 'How much does Lakebase Postgres cost on Neon?',
+      answer:
+        '<p>The <a href="/pricing">Neon Free plan</a> includes 1 GB of storage and 100 CU-hours of compute per project each month. Compute usage depends on compute size and running time. Suspended compute uses no CU-hours, but stored data still counts toward your storage allowance.</p>',
     },
   ],
+  deepDives: [
+    {
+      id: 'lakebase-deep-dives',
+      label: 'Deep dives',
+      title: 'Deep dives.',
+      description:
+        'Explore the architecture, compare branching workflows, and plan for production.',
+      items: [
+        {
+          type: 'Deep dive',
+          title: 'How Lakebase Postgres works',
+          description: 'Compare the Neon and Databricks experiences.',
+          url: '/faqs/what-is-lakebase-postgres',
+        },
+        {
+          type: 'Deep dive',
+          title: 'Git-style branching for Postgres',
+          description: 'Compare how Postgres providers create isolated environments.',
+          url: '/faqs/postgres-platforms-database-branching-git',
+        },
+        {
+          type: 'Deep dive',
+          title: 'A full backend for every preview',
+          description: 'Test database changes alongside sign-in, files, and functions.',
+          url: '/faqs/how-to-give-each-preview-deployment-full-backend',
+        },
+        {
+          type: 'Deep dive',
+          title: 'Schema changes with coding agents',
+          description: 'Review a migration on a branch before applying it to production.',
+          url: '/faqs/let-ai-agent-change-database-schema-safely',
+        },
+        {
+          type: 'Deep dive',
+          title: 'Postgres recovery options',
+          description: 'Compare restore workflows after a failed deployment.',
+          url: '/faqs/postgres-providers-easy-database-restore',
+        },
+        {
+          type: 'Deep dive',
+          title: 'Lakebase Postgres in production',
+          description: 'See which workloads enterprise teams run on Lakebase.',
+          url: '/faqs/does-neon-have-enterprise-customers',
+        },
+      ],
+    },
+  ],
+  backendServices: {
+    title: 'Lakebase Postgres works with the rest of the Neon backend:',
+    highlightedTitle: 'Managed Better Auth, Neon Functions, Object Storage, and AI Gateway.',
+  },
 };
 
 const sharedBackendPlatformContent = {
