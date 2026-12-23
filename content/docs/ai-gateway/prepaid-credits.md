@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:37:43.931Z'
+updatedOn: '2026-12-23T08:18:07.479Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -27,7 +27,7 @@ organization stays on the Free plan. See [Neon plans](/docs/introduction/plans) 
 - **No markup.** Usage is billed at each provider's published per-token price,
   with no Neon markup. See the [model catalog](/docs/ai-gateway/overview#available-models)
   for per-model rates.
-- **Minimum purchase: $5.**
+- **Minimum purchase: $5. Maximum purchase: $1,000.**
 - **Minimum balance: $2.** Once your balance drops below $2, new requests return
   HTTP 429 until you add credits.
 - **Credits expire 12 months after purchase.**
@@ -58,8 +58,8 @@ Buying credits is a Neon Console flow:
    plan with no payment card on file, the card shows **Add a card** instead.
    Select it, add your card, and then select **Add credits**.
 3. Select a preset amount: **$5**, **$10**, **$25**, **$50**, or **$100**. You can
-   also select **Other** to enter a custom amount. The default selection is $25,
-   and the minimum purchase is $5.
+   also select **Other** to enter a custom amount from $5 to $1,000. The default
+   selection is $25.
 4. Confirm the purchase. Neon applies a **one-time charge** to the payment card
    already on file for your organization.
 
@@ -205,7 +205,7 @@ Any Neon organization with prepaid credits, on any plan, including Free. On the 
 </FaqItem>
 
 <FaqItem question="How much do AI Gateway credits cost?">
-1 credit equals $1 USD, with a $5 minimum purchase. You buy credits from the **Billing** page in the [Neon Console](https://console.neon.tech/app/billing).
+1 credit equals $1 USD, and each purchase is $5 to $1,000. You buy credits from the **Billing** page in the [Neon Console](https://console.neon.tech/app/billing).
 </FaqItem>
 
 <FaqItem question="Can my credit balance go negative?">
