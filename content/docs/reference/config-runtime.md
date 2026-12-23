@@ -8,7 +8,7 @@ summary: >-
   CI step, a deploy script, or another tool that needs to reconcile a branch
   against a neon.ts policy.
 enableTableOfContents: true
-updatedOn: '2026-12-23T20:44:00.682Z'
+updatedOn: '2026-12-23T20:49:59.383Z'
 ---
 
 `@neon/config-runtime` is the package the [`neon` CLI](/docs/cli/config) itself uses to run a [`neon.ts`](/docs/reference/neon-ts) policy: read a branch's live state, diff a policy against it, apply the result, bundle and deploy Neon Functions, and register their custom domains. Import it directly when you're writing your own CI step or script and the CLI commands (`neon config plan`, `neon deploy`) don't fit. For example, a custom GitHub Actions job that applies a policy to a freshly created preview branch.
@@ -254,7 +254,7 @@ Putting the pieces together: a script that plans and applies a policy against a 
 import { loadConfigFromFile, plan, apply } from "@neon/config-runtime/v1";
 
 // Resolve these yourself from CI variables, `neon branches list --output json`,
-// or the Neon API. This package never reads `.neon` or `NEON_*`.
+// or the Neon API. This package never reads `.neon`, and its only `NEON_*` reads are `NEON_FUNCTIONS_POLL_INTERVAL_MS` and `NEON_FUNCTIONS_POLL_TIMEOUT_MS`.
 const projectId = process.env.NEON_PROJECT_ID!;
 const branchId = process.env.NEON_BRANCH_ID!;
 const apiKey = process.env.NEON_API_KEY!;
