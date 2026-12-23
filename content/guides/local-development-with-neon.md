@@ -392,7 +392,7 @@ Driver adapters are generally available in current Prisma versions. The `driverA
 
    ```typescript
    import { neonConfig } from '@neondatabase/serverless';
-   import { PrismaNeon, PrismaNeonHTTP } from '@prisma/adapter-neon';
+   import { PrismaNeon, PrismaNeonHttp } from '@prisma/adapter-neon';
    import { PrismaClient } from '@prisma/client';
    // Node.js 21 and earlier: use the 'ws' package for WebSocket support
    import ws from 'ws';
@@ -417,7 +417,7 @@ Driver adapters are generally available in current Prisma versions. The `driverA
    // HTTP Client:
    // - Ideal for stateless operations and quick queries
    // - Lower overhead for single queries
-   const adapterHttp = new PrismaNeonHTTP(connectionString!, {});
+   const adapterHttp = new PrismaNeonHttp(connectionString!, {});
    export const prismaClientHttp = new PrismaClient({ adapter: adapterHttp });
 
    // WebSocket Client:
