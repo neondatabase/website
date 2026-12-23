@@ -765,8 +765,8 @@ function buildTests() {
 
   // ── 8. Homepage (index.md) — negotiated markdown for agents, HTML for browsers ──
   // getMarkdownPath maps '', 'home', 'index.md' → /index.md (src/utils/ai-agent-detection.js).
-  // The hand-written public/index.md is served to agents at / and /home; browsers get the
-  // marketing homepage HTML. Not the docs markdown pipeline, but it sets x-content-source: markdown.
+  // Agents get public/index.md at / and /home. Browsers get the marketing homepage
+  // HTML at /. The Markdown response sets x-content-source: markdown.
 
   // Browser: the HTML homepage, never index.md markdown.
   add(
