@@ -8,7 +8,7 @@ summary: >-
   CI step, a deploy script, or another tool that needs to reconcile a branch
   against a neon.ts policy.
 enableTableOfContents: true
-updatedOn: '2026-12-23T20:12:12.838Z'
+updatedOn: '2026-12-23T20:44:00.682Z'
 ---
 
 `@neon/config-runtime` is the package the [`neon` CLI](/docs/cli/config) itself uses to run a [`neon.ts`](/docs/reference/neon-ts) policy: read a branch's live state, diff a policy against it, apply the result, bundle and deploy Neon Functions, and register their custom domains. Import it directly when you're writing your own CI step or script and the CLI commands (`neon config plan`, `neon deploy`) don't fit. For example, a custom GitHub Actions job that applies a policy to a freshly created preview branch.
@@ -16,7 +16,7 @@ updatedOn: '2026-12-23T20:12:12.838Z'
 If you just want to run `neon.ts` from the command line, use the [`neon config` / `neon deploy` commands](/docs/cli/config) instead. Reach for this package only when you need to call the same logic from your own Node.js code.
 
 <Admonition type="note">
-`@neon/config-runtime` doesn't read a `.neon` context file, `NEON_*` environment variables, or CLI credential files. Resolve `projectId` and `branchId` yourself, then pass either an API key or a custom `api` adapter. This is different from the `neon` CLI, which resolves project context and credentials for you.
+`@neon/config-runtime` doesn't read a `.neon` context file or CLI credential files. Its own code reads no `NEON_*` environment variables except `NEON_FUNCTIONS_POLL_INTERVAL_MS` and `NEON_FUNCTIONS_POLL_TIMEOUT_MS`, which set how often and how long `pushConfig` waits for function builds. Resolve `projectId` and `branchId` yourself, then pass either an API key or a custom `api` adapter. This is different from the `neon` CLI, which resolves project context and credentials for you.
 </Admonition>
 
 ## Install
