@@ -15,7 +15,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/neon-auth/api
   - /docs/guides/neon-auth-api
-updatedOn: '2026-12-16T14:14:37.763Z'
+updatedOn: '2026-12-23T15:15:41.771Z'
 ---
 
 You can manage Managed Better Auth programmatically using the [Neon API](/docs/reference/api), or from the terminal with the [Neon CLI](/docs/cli/neon-auth) (`neon neon-auth`), which wraps these same operations. You can also enable and configure Managed Better Auth from an AI editor using the [Neon MCP server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_auth`, `update_auth_config`, `add_auth_oauth_provider`, `get_neon_auth_config`). See [Set up with your AI editor](/docs/auth/about#set-up-with-your-ai-editor).
@@ -231,6 +231,16 @@ Each event is a structured JSON record with the route, method, status, duration,
 Better Auth's own logs are exported under the `neon.auth.better_auth` scope.
 
 If Managed Better Auth logs aren't available for your project yet, querying `neon_auth` returns `404` with reason `telemetry_not_enabled`. Turning export off doesn't cause this error. It stops new events from being exported, and logs already exported stay readable.
+
+### Common log entries
+
+**Seeing `sign_in` `failure` with `INVALID_EMAIL_OR_PASSWORD`? The sign-in didn't match an account.** A wrong password returns this error with status `401`, and the event logs at `WARN`. The same attempt also writes a `WARN` from `neon.auth.better_auth` with the message `Invalid password`. Read the `sign_in` event, which has the error code. The `neon.auth.better_auth` line is Better Auth's own log of the same attempt.
+
+**Seeing `sign_up` `failure` with `USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL`? The email already has an account.** The event logs at `WARN` with status `422`. Sign in with that account, or use another address.
+
+**Successful events include `user_id`, and failed events don't.** A `sign_up` or `sign_in` success logs at `INFO` with the user's ID, which ties the event to one account. Failed events don't include one.
+
+Events can take a few seconds to appear after the request. Read the `sign_in` and `sign_up` events (scopes `neon.auth.sign_in` and `neon.auth.sign_up`) first. Lines from `neon.auth.better_auth` come from Better Auth itself and appear around sign-up requests and failed sign-ins, not successful sign-ins. Lines from `neon.auth.better_auth_startup` appear once, when the auth service starts, not with each request.
 
 ## Related auth endpoints
 
