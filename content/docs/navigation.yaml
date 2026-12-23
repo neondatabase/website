@@ -885,6 +885,8 @@
               slug: realtime/guides/queries
             - title: 'Subscribing to queries'
               slug: realtime/guides/subscribing
+            - title: 'Loading data on demand'
+              slug: realtime/guides/on-demand
             - title: 'Client-side reactivity'
               slug: realtime/guides/reactivity
             - title: 'Optimistic mutations'
