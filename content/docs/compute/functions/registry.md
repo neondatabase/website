@@ -6,7 +6,7 @@ summary: >-
   template.json and registry.json fields, layouts, categories, features, limits, local
   testing with NEON_FUNCTION_REGISTRY_DIR, and the review checklist.
 enableTableOfContents: true
-updatedOn: '2026-12-23T11:09:05.360Z'
+updatedOn: '2026-12-23T12:57:20.084Z'
 ---
 
 The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
@@ -174,7 +174,7 @@ A Python template scaffolds one Neon Function that runs a Python 3.14 ASGI app, 
 }
 ```
 
-The CLI copies the files as they are into `functions/<slug>/`, locks the project with `uv lock`, and declares the function in `neon.ts` with `runtime: "python314"` and the `entrypoint`. A Python template:
+The CLI copies the files as they are into `functions/<slug>/`, locks the project with `uv lock`, and declares the function in `neon.ts` with `runtime: "python314"`. It writes `entrypoint` there only when it isn't the default, `main:app`. A Python template:
 
 - Has no `operations` or `dependencies`. Pin its dependencies to exact versions in `pyproject.toml` instead, so users install the versions a reviewer approved.
 - Reads configuration from `os.environ`. Declare every variable it reads in `environment`.
