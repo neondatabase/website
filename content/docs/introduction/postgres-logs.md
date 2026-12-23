@@ -10,7 +10,7 @@ summary: >-
   redacted, not the full server log. Covers what each message means, how to
   find the failing query or service, and debugging with a coding agent.
 enableTableOfContents: true
-updatedOn: '2026-12-23T14:46:20.654Z'
+updatedOn: '2026-12-23T15:52:29.917Z'
 ---
 
 The [Logs page](/docs/introduction/monitor-logs) shows Postgres and PgBouncer logs from a branch's computes once Postgres telemetry is on for the project.
@@ -132,8 +132,10 @@ Because the Logs page shows every service on the branch in one table, you can al
 
 Your coding agent can read Postgres logs and match them to your code:
 
-- On the Logs page, filter to the errors you care about, select **Ask your agent**, and copy a prompt such as **Find what's causing these errors**. Paste it into your coding agent. It names the project and branch and includes the `neon logs query` commands the agent runs to read the same logs. To ask about one error, open it and select **Ask your agent** from **Log details**.
+- On the Logs page, filter to the errors you care about, select **Ask your agent**, and copy a prompt such as **Find what's causing these errors**. Paste it into your coding agent. It names the project and branch and includes the `neon logs query` commands the agent runs to read the same logs. To ask about one error, open it, select **Ask your agent** in **Log details**, and copy **Find what's causing this log**.
 - If your agent has the [Neon CLI](/docs/cli/logs), it can query logs itself, for example `neon logs query --source pg_endpoint --since 1h`. With the [Neon MCP server](/docs/ai/neon-mcp-server), it can use the `query_logs` tool with `source` set to `pg_endpoint`.
+
+![The Ask your agent menu in Log details for a Postgres error, with prompts such as Find what's causing this log](/docs/introduction/postgres-logs-ask-agent.png)
 
 For example, ask: "On the `preview` branch, `GET /orders/count` fails. Check the branch's Postgres logs for the last hour and find the cause." From a `relation "[REDACTED]" does not exist at character 22` line with your service's `app` name, an agent can find the query in your code, see that `orders` starts at character 22, check that the table is missing from the branch, and point to the migration that creates it.
 
