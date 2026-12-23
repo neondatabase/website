@@ -4,7 +4,7 @@ subtitle: 'Load only the rows your TanStack DB queries need, and keep them live.
 summary: >-
   Configure an on-demand TanStack DB collection with @neon/realtime-tanstack. Seal TanStack's loading demand on your backend with createSubsetSealer, and query the collection with local live queries and useLiveInfiniteQuery. Covers caching, filter changes, errors, and resets.
 enableTableOfContents: true
-updatedOn: '2026-12-21T16:23:27.448Z'
+updatedOn: '2026-12-23T17:05:47.624Z'
 ---
 
 A [TanStack DB collection](./reactivity#tanstack-db) syncs a whole live query by default. You seal a broad query, the collection downloads its result, and your local queries filter and sort those rows. That works until the query returns more rows than the client should hold.
@@ -216,7 +216,7 @@ The collection is a cache of every row it has loaded:
 - **Rows stay cached** when a query stops needing them, for example when a component unmounts. The collection doesn't evict them yet.
 - **Changing a filter starts a new query.** In the example above, a new `completed` value gives the query a new filter. TanStack DB plans a new demand, and the collection loads the rows that filter needs. The window starts again at the first page.
 - **Identical demand is reused.** If a query asks for a filter, ordering, and limit the collection has already loaded, the collection doesn't seal or read that subset again.
-- **Loaded rows stay live.** Changes to rows the collection has loaded update them, and deletes remove them. A new row that matches an active query shows up in it. An update to a row the collection never loaded doesn't add that row.
+- **Loaded rows stay live.** Changes to rows the collection has loaded update them, and deletes remove them. A new row that matches an active query shows up in it. Once the collection has started its first subset load, a live insert or update to any row in the parent also adds that row, even one no query loaded. Your local queries filter it like any other row.
 
 ## Match row values to Postgres
 
