@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-22T18:46:43.398Z'
+updatedOn: '2026-12-23T20:40:49.152Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -135,6 +135,7 @@ functions: {
     build?: string,      // python314 only: shell command run before packaging
     env?: Record<string, string | FunctionEnvVar>,  // literal or declaration; see below
     bundler?: "esbuild" | "none" | ((fn) => Promise<FunctionBundle>),  // default "esbuild"
+    externalPackages?: (string | { name: string, includeFiles?: boolean })[],  // esbuild bundler only; see below
     dev?: {
       port?: number,    // local port for neon dev; fails if taken; auto-assigned if omitted
     },
@@ -194,6 +195,8 @@ A declaration's value is checked only when `neon deploy`, [`neon dev`](/docs/cli
 A literal `process.env.X!` still works, but it's validated wherever `neon.ts` is evaluated, including app code and each deployed function that calls `parseEnv(config, ...)`. Each of those then needs every function's secrets. A declaration with `required: true` avoids that.
 
 `bundler` controls how `source` becomes the deployed archive. The default, `"esbuild"`, bundles your source (TypeScript is compiled here). Set `"none"` to ship a prebuilt directory or file as-is, in which case the entry must be named `index.mjs` or `index.js`. This is the config form of the CLI's [`--no-bundle`](/docs/compute/functions/deploy#deploy-with-neon-functions-deploy) flag. To use your own build system, set `bundler` to a function that receives the resolved function config and returns the files to deploy (a `FunctionBundle`, a record of path to file contents), so a framework that already emits its own build output can deploy it unchanged.
+
+`externalPackages` lists npm packages that the esbuild bundler leaves unbundled, such as packages with native code. A bare string ships the package's files in the deployed archive, so the import still resolves at runtime. The object form, `{ name, includeFiles: false }`, externalizes the import and ships no files, for a package the function never reaches. It applies only to the default `"esbuild"` bundler. `defineConfig` rejects `externalPackages` with `"none"` or a custom bundler, because those control their own output.
 
 `dev` settings apply only to `neon dev` and never affect deploy.
 
@@ -367,14 +370,16 @@ When `neon checkout` creates a new branch, the closure runs with `branch.exists 
 
 ### BranchTuning fields
 
-| Field                                            | Type                        | Description                                                                                                                                                      |
-| ------------------------------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `parent`                                         | `string`                    | Parent branch name                                                                                                                                               |
-| `protected`                                      | `boolean`                   | Mark the branch as protected                                                                                                                                     |
-| `ttl`                                            | `string \| number`          | Branch lifetime: `"7d"`, `"2h"`, or seconds as a number. Maximum 30 days, checked at deploy time. A string needs a unit: TypeScript rejects `"7"`                |
-| `postgres.computeSettings.autoscalingLimitMinCu` | `ComputeUnit`               | Minimum compute units. Any size Neon offers: 0.25, 0.5, every integer 1 to 16, and even sizes 18 to 56                                                           |
-| `postgres.computeSettings.autoscalingLimitMaxCu` | `ComputeUnit`               | Maximum compute units. For an autoscaling range, keep both bounds at 16 or below and no more than 8 CU apart; sizes above 16 are fixed-size (`min` equals `max`) |
-| `postgres.computeSettings.suspendTimeout`        | `false \| string \| number` | Idle suspend timeout. `false` disables suspend                                                                                                                   |
+| Field                                            | Type                                         | Description                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parent`                                         | `string`                                     | Parent branch name                                                                                                                                                                                                                                                                            |
+| `protected`                                      | `boolean`                                    | Mark the branch as protected                                                                                                                                                                                                                                                                  |
+| `ttl`                                            | `string \| number`                           | Branch lifetime: `"7d"`, `"2h"`, or seconds as a number. Maximum 30 days, checked at deploy time. A string needs a unit: TypeScript rejects `"7"`                                                                                                                                             |
+| `postgres.computeSettings.autoscalingLimitMinCu` | `ComputeUnit`                                | Minimum compute units. Any size Neon offers: 0.25, 0.5, every integer 1 to 16, and even sizes 18 to 56                                                                                                                                                                                        |
+| `postgres.computeSettings.autoscalingLimitMaxCu` | `ComputeUnit`                                | Maximum compute units. For an autoscaling range, keep both bounds at 16 or below and no more than 8 CU apart; sizes above 16 are fixed-size (`min` equals `max`)                                                                                                                              |
+| `postgres.computeSettings.suspendTimeout`        | `false \| string \| number`                  | Idle suspend timeout. `false` disables suspend                                                                                                                                                                                                                                                |
+| `functions`                                      | `Record<slug, { runtime?, customDomains? }>` | Per-function tuning, keyed by a declared function slug. `customDomains` replaces the static list for this branch, and `[]` registers none. Without it, the default branch keeps the static list and other branches get none. `runtime` can restate the function's runtime but can't change it |
+| `preview.functions`                              | `Record<slug, { runtime?, customDomains? }>` | Same as `functions`, under the deprecated `preview` key. Setting both in one closure is a validation error                                                                                                                                                                                    |
 
 ## Env files (#envfiles)
 

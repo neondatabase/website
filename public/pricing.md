@@ -4,7 +4,7 @@
 >
 > [Monthly backend estimates](#typical-monthly-cost) on Launch: $16 for a side project, $26 for a small SaaS, $94 total for 100 isolated agent backends (excluding model usage), and $577 for a production SaaS with 250,000 monthly active users. The same production SaaS costs $932 on Scale with an uptime SLA. These are examples, not plan fees.
 
-Last updated: 2026-12-14
+Last updated: 2026-12-23
 
 ## How billing works
 
@@ -48,6 +48,7 @@ Invoices under $0.50 are not collected.
 | Realtime (beta)                  | Free during beta                                       | Free during beta                                      | Free during beta                                                 |
 | Monitoring retention             | 1 day                                                  | 3 days                                                | 14 days                                                          |
 | Metrics/logs export              | -                                                      | -                                                     | Yes                                                              |
+| Logs (beta)                      | Free during beta                                       | Free during beta                                      | Free during beta                                                 |
 | Spending notifications           | -                                                      | Yes                                                   | Yes                                                              |
 | Protected branches               | -                                                      | Yes                                                   | Yes                                                              |
 | IP Allow rules                   | -                                                      | -                                                     | Yes                                                              |
@@ -75,6 +76,7 @@ All plans include: multi-AZ storage (high availability without standbys), autosc
 - **HIPAA** is self-serve on Scale (BAA required), currently at no additional cost. See [HIPAA](https://neon.com/docs/security/hipaa.md) for details.
 - **Object Storage** and **Functions**: Object Storage is $0.023/GB-month (stored volume only, no per-operation charge). Functions active compute is $0.10/Capacity-Hour (Launch) or $0.12/Capacity-Hour (Scale), waiting compute is $0.025/Capacity-Hour (Launch) or $0.03/Capacity-Hour (Scale), and invocations are $0.60/M on both plans. Object Storage egress counts toward the shared network transfer allowance.
 - **Realtime** is in beta and free during the beta. Compute and egress it uses are billed as usual.
+- **Logs** (the Logs page and its telemetry data, including Postgres logs) are in beta and free during the beta. Neon plans to charge for telemetry data after the beta and will announce pricing before charges start.
 - **Free plan** for the backend services: 5 GB Object Storage per project and, for Functions, 10 active Capacity-Hours, 400 waiting Capacity-Hours, and 1M invocations per project per month.
 
 See [Plans](https://neon.com/docs/introduction/plans.md) for full details.

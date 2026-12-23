@@ -1,4 +1,4 @@
-text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
+text: 'Neon Realtime now supports query-driven sync: build live views over large datasets without loading it all upfront'
 link:
-  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
+  url: 'https://neon.com/blog/neon-realtime-query-driven-sync'
   target: '_blank'
