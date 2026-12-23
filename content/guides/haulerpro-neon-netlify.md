@@ -1,39 +1,23 @@
 ---
-title: Running a multi-tenant SaaS on Neon and Netlify Functions
-subtitle: How HaulerPro runs a production transportation management system on serverless Postgres and serverless functions
+title: Tenant-scoped queries in Netlify Functions with Neon
+subtitle: Build a Netlify Function that returns only the caller's tenant's rows from Neon, using a session lookup and the Neon serverless driver
 author: william-suthoff
 enableTableOfContents: true
 createdAt: '2026-12-22T00:00:00.000Z'
-updatedOn: '2026-12-22T21:40:08.722Z'
+updatedOn: '2026-12-23T03:21:02.319Z'
 ---
 
-HaulerPro is a transportation management system for independent truckers and small fleets, the owner-operators and small carriers that most freight software overlooks. We're a small family company, and I build and run the product myself, which shaped one early decision more than any other: I couldn't afford to babysit a database server. There's no ops person, no time to tune a Postgres instance at midnight, and no budget for capacity that sits unused.
+In this guide, you'll build a Netlify Function that returns only the calling tenant's rows from a Neon Postgres database. The function looks up the caller's session, takes the tenant from it, and queries with `@neondatabase/serverless`. The pattern comes from HaulerPro, a transportation management system for independent truckers and small fleets, built by a small family company and running this pattern in production.
 
-This guide covers how HaulerPro runs a multi-tenant production workload on Neon serverless Postgres with Netlify Functions, what that pairing does well for a small team, and what we use Neon branches for today.
+## Shared-schema tenancy
 
-## The stack
+This guide uses the shared-schema approach: one database, a table of tenants, and a tenant ID on every row of business data. Every tenant's data lives in the same tables, so there's one schema to migrate, one database to back up, and nothing to create when a new tenant signs up.
 
-HaulerPro's application backend is a set of Netlify Functions. Each function talks to one Neon Postgres database through the `neon()` function from the `@neondatabase/serverless` driver, which sends each query as an HTTP request. The connection string lives in Netlify as the environment variable `NETLIFY_DATABASE_URL`, and the functions read it at runtime. There's no API server to keep warm and no container to patch.
+The tradeoff is that tenant separation lives in your application code. Every query that reads or writes business data has to filter on the caller's tenant, and the tenant has to come from something the caller can't forge, such as a server-side session.
 
-## Why serverless Postgres fits a bootstrapped SaaS
+## Create the schema
 
-Dispatch traffic is spiky. A small carrier books loads in the morning, or late at night for the next day's run, then goes quiet for hours while the trucks are on the road. Paying for a database server sized for the busy minutes and running through the quiet ones never made sense for us.
-
-Three things mattered most:
-
-- **Compute that follows the traffic.** Neon compute [scales to zero](/docs/introduction/scale-to-zero) after 5 minutes without queries and wakes on the next query, so idle hours don't run up compute time. Storage is still billed by data size whether the compute is running or not.
-- **No connection pool to manage.** Serverless functions can exhaust a traditional Postgres connection limit, because each invocation may open its own connection. The `neon()` function sends each query over HTTP instead of holding a connection open, so we never had to run a separate pooler for the functions.
-- **Fast setup.** Creating the database took seconds, so the ten months since have gone into the product, not into running a database.
-
-## How we structure multi-tenancy
-
-HaulerPro serves many carriers from one application. We keep the tenant model simple: one Neon database, a companies table, and a `company_id` on every row of business data, so each carrier's data stays separate inside a shared schema.
-
-This is the single-database, shared-schema approach. At our scale it means one database to reason about, one place to back up, one connection path, and no per-tenant infrastructure to create when a new carrier signs up. The tradeoff is that tenant separation is a core concern in the application code: every query that reads or writes business data filters on the caller's company.
-
-## A tenant-scoped Netlify Function
-
-The example below shows the pattern, with an illustrative schema rather than HaulerPro's. Three tables hold the tenants, their sign-in sessions, and one kind of business data:
+In the example, the tenants are companies and the business data is freight loads. Three tables hold the tenants, their sign-in sessions, and the loads. Run this in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or with `psql`:
 
 ```sql
 CREATE TABLE companies (
@@ -57,7 +41,17 @@ CREATE TABLE loads (
 CREATE INDEX loads_company_pickup ON loads (company_id, pickup_date DESC);
 ```
 
-The function looks up the caller's session, takes the company from it, and returns that company's most recent loads. The company comes from the session, never from the request, so one tenant can't ask for another tenant's rows.
+The `sessions` table stores a SHA-256 hash of each token rather than the token itself, so a leaked copy of the table can't be used to sign in. The index on `(company_id, pickup_date DESC)` matches the query the function runs.
+
+## Write the function
+
+Install the driver in your Netlify site:
+
+```bash
+npm install @neondatabase/serverless
+```
+
+Then create the function. It looks up the caller's session, takes the company from it, and returns that company's most recent loads. The company comes from the session, never from the request, so one tenant can't ask for another tenant's rows.
 
 ```javascript
 // netlify/functions/loads.mjs
@@ -90,42 +84,39 @@ export async function handler(event) {
 }
 ```
 
-The `sql` tagged template sends each `${}` value as a query parameter, not as text spliced into the SQL. Set `NETLIFY_DATABASE_URL` in your Netlify site's environment variables, and keep it out of your repository. For a full walkthrough of creating and deploying a function, see [Use Neon with Netlify Functions](/docs/guides/netlify-functions).
+How it works:
 
-## What Neon holds in production
+- **No token, no query.** A request without a `Bearer` token gets a 401 before the function touches the database.
+- **The session decides the tenant.** The function hashes the token and looks for a session that matches and hasn't expired. An unknown or expired token gets the same 401, so a caller can't tell which one they sent.
+- **Every business query filters on the session's company.** The `loads` query uses `session.company_id`, not anything from the request body or query string.
+- **Values are parameters, not SQL text.** The `sql` tagged template sends each `${}` value as a query parameter, so a token such as `' OR 1=1 --` is just a string that matches no session.
 
-Neon is the source of truth for the application's records. In production it holds:
+The `neon()` function sends each query over HTTP instead of holding a connection open. That suits serverless functions, where each invocation could otherwise open its own Postgres connection and exhaust the connection limit, so you don't need a separate pooler for the functions. See the [Neon serverless driver](/docs/serverless/serverless-driver) docs for more.
 
-- **Accounts and access:** user records, roles, and sign-in sessions.
-- **The core business:** freight loads and dispatch, plus per-load expenses.
-- **Billing:** subscription status and seat counts, kept in sync with Stripe.
-- **Compliance and operations:** fuel-tax rate tables, an audit trail for document scanning, support tickets, and per-company settings.
+For a full walkthrough of creating and deploying a Netlify Function, see [Use Neon with Netlify Functions](/docs/guides/netlify-functions).
 
-Uploaded files, such as receipt photos and documents, live in object storage, and Postgres holds the records that point to them.
+## Manage the connection string
 
-## Managing the connection string
+Store the connection string as the `NETLIFY_DATABASE_URL` environment variable in your Netlify site, and read it at runtime with `process.env.NETLIFY_DATABASE_URL`, as the function above does. Keep it out of your repository and your code.
 
-The connection string is a Netlify environment variable, so deploying a new function that needs the database means reading `process.env.NETLIFY_DATABASE_URL`. Nothing is copied into code or committed. When we rotate the database password, we reset it in the Neon console and update the variable in Netlify.
+When you rotate the database password, reset it in the Neon Console, then update the variable in Netlify and redeploy so the functions pick up the new value.
 
-## Backups are still your job
+If your functions go quiet for a while, Neon compute [scales to zero](/docs/introduction/scale-to-zero) after 5 minutes without queries and wakes on the next one. The first request after an idle period takes a moment longer while the compute starts.
 
-Serverless doesn't mean someone else looks after your data. A scheduled GitHub Actions workflow runs `pg_dump` twice a day and uploads the dump to object storage. Two details matter:
+## Back up the database
+
+A serverless database still needs a backup plan you control. One simple option is a scheduled job, such as a GitHub Actions workflow, that runs `pg_dump` and uploads the dump to object storage. Two details matter:
 
 - Install a `pg_dump` that matches your server's Postgres version. An older client can fail against a newer server.
 - Dump over the direct connection string, not the [pooled one](/docs/connect/connection-pooling).
 
-If the dump or the upload fails, the job fails and sends an alert email, so a broken backup doesn't go unnoticed. It's a small amount of plumbing, and it's easy to skip until the day you need it.
+Make the job fail and alert you if either the dump or the upload fails, so a broken backup doesn't go unnoticed. For step-by-step instructions, see [Backups with pg_dump](/docs/manage/backup-pg-dump) and [Test every nightly pg_dump backup by restoring it](/guides/pg-dump-backup-s3-restore-test).
 
-## How we use branches
+## When shared-schema tenancy isn't enough
 
-Each schema change is a SQL file in the repository, run by hand in the Neon console. The schema is stable and the team is small, so a migration framework would be more process than the work needs right now.
+Filtering in application code works well while every query goes through code you control. Consider a stronger model when it doesn't fit:
 
-We already use [branches](/docs/introduction/branching) for one thing: HaulerPro's demo environment runs on a Neon branch.
-
-## Takeaway
-
-For a solo founder or a small team, pairing serverless Postgres with serverless functions removes a layer of operational work you'd otherwise do instead of building the product. HaulerPro runs a multi-tenant business on Neon and Netlify with no database server to manage, which keeps my attention on the carriers who run their business on the software.
-
-You can see what we built at [haulerpro.app](https://haulerpro.app).
+- **Row-level security.** If more code paths reach the data, or you want the database itself to enforce the tenant filter, Postgres row-level security attaches the filter to the table. See [Row-Level Security with Neon](/docs/guides/row-level-security) and [Adopt Postgres RLS for multi-tenant apps](/guides/rls-multi-tenant-apps) for when it helps and where it hurts.
+- **A database per tenant.** If tenants need full isolation, their own restore points, or their own compute, give each one its own database. Neon recommends a project per tenant rather than a branch per tenant for this; see [Multitenancy with Neon](/docs/guides/multitenancy). For a hands-on walkthrough, see [Creating a multi-tenant application with Laravel and Neon](/guides/laravel-multi-tenant-app).
 
 <NeedHelp/>
