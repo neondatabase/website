@@ -12,7 +12,7 @@ summary: >-
   default, or parent branches, and deletion is permanent and also removes
   associated compute endpoints.
 enableTableOfContents: true
-updatedOn: '2026-11-10T13:11:19.000Z'
+updatedOn: '2026-12-23T13:18:15.418Z'
 ---
 
 ## Overview
@@ -73,7 +73,7 @@ When you set an expiration timestamp on a branch:
 3. If you reset a branch from its parent, the TTL countdown restarts using the original interval
 
 <Admonition type="important">
-Branch deletion is permanent and cannot be recovered. All associated data and compute endpoints are also deleted. Verify expiration times carefully before setting them.
+An expired branch is deleted along with its data and compute endpoints. If your project has the 7-day hold on deleted branches (see [Delete a branch](/docs/manage/branches#delete-a-branch)) when you set the expiration, Neon keeps the expired branch for 7 days, then removes it permanently. Otherwise, the deletion is permanent right away. Verify expiration times carefully before you set them.
 </Admonition>
 
 ## Setting branch expiration
