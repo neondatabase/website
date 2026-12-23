@@ -12,7 +12,7 @@ summary: >-
   not the full server log. Accounts without the Logs page see per-service log
   tabs on the Monitoring page.
 enableTableOfContents: true
-updatedOn: '2026-12-23T09:53:01.664Z'
+updatedOn: '2026-12-23T11:12:05.655Z'
 ---
 
 The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
@@ -92,6 +92,39 @@ To read Postgres logs from the terminal, run [`neon logs query`](/docs/cli/logs)
 ```bash
 neon logs query --source pg_endpoint --since 1h
 ```
+
+### When to check Postgres logs
+
+Open the Logs page when your app reports a database error you can't explain, or when something breaks right after a deploy, a migration, or a new branch. Filter with `source:postgres`, set the time range to when the problem started, and match what you see to a likely cause:
+
+| What you see                                                                          | What it usually means                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `relation "[REDACTED]" does not exist`                                                | Your code queries a table that isn't there for this connection. Either the migration that creates it hasn't run on this branch, for example on a [branch](/docs/introduction/branching) created before the migration ran on its parent, or the table is in a schema that's not on the `search_path`, such as `app.items` queried as `items`. |
+| `canceling statement due to statement timeout`                                        | A query ran longer than `statement_timeout`. The log doesn't say why, so look for a slow query, a missing index, or another session holding a lock on the same table.                                                                                                                                                                        |
+| `canceling statement due to user request`                                             | The client sent a cancel request, for example when someone stopped a running query in `psql`.                                                                                                                                                                                                                                                |
+| `syntax error at or near "[REDACTED]"`                                                | Your app sent invalid SQL. Look for hand-written or generated SQL that changed recently.                                                                                                                                                                                                                                                     |
+| `current transaction is aborted, commands ignored until end of transaction block`     | An earlier statement in the same transaction failed, and the app kept sending statements instead of rolling back. The first error just before these lines, from the same app, is the real cause.                                                                                                                                             |
+| `there is no transaction in progress` or `there is already a transaction in progress` | Your app's transaction handling is out of step: a `COMMIT` or `ROLLBACK` without a `BEGIN`, or a `BEGIN` inside a transaction that's already open.                                                                                                                                                                                           |
+| `division by zero`                                                                    | A query divides by a value that's zero for some rows, often in a report or an aggregate that works on most data.                                                                                                                                                                                                                             |
+
+Names in these messages are redacted, but each line still tells you where to look:
+
+- **Which part of your app:** the `app=[...]` field shows the connection's `application_name`. Set a different `application_name` for each service or job, for example in your driver's connection options, to see which one failed.
+- **Which part of the query:** `at character N` is the position of the failing name or token in the statement. For example, in `select count(*) from orders`, character 22 is where `orders` starts.
+- **Which branch:** Postgres logs belong to the branch whose compute ran the query. If your app connects to a preview or development branch, look at that branch's logs, not your default branch's.
+
+Because the Logs page shows every service on the branch in one table, you can also follow a failure across services. For example, if a function returns errors, select **Functions** and **Postgres** together: each failed request appears as a function log line next to the Postgres error it caused. If your function logs the error message, its line includes the names that Postgres logs redact.
+
+### Debug Postgres errors with an agent
+
+Your coding agent can read Postgres logs and match them to your code:
+
+- On the Logs page, filter to the errors you care about, then select **Ask your agent**. Paste the prompt into your coding agent. It names the project and branch and includes the `neon logs query` commands the agent runs to read the same logs. To ask about one error, open it and select **Ask your agent** from **Log details**.
+- If your agent has the [Neon CLI](/docs/cli/logs), it can query logs itself, for example `neon logs query --source pg_endpoint --since 1h`. With the [Neon MCP server](/docs/ai/neon-mcp-server), it can use the `query_logs` tool with `source` set to `pg_endpoint`.
+
+For example, ask: "On the `preview` branch, `GET /orders/count` fails. Check the branch's Postgres logs for the last hour and find the cause." From a `relation "[REDACTED]" does not exist at character 22` line with your service's `app` name, an agent can find the query in your code, see that `orders` starts at character 22, check that the table is missing from the branch, and point to the migration that creates it.
+
+The logs don't record when or why a table went missing, so ask the agent to propose a fix before applying it, and to try schema changes on a [branch](/docs/introduction/branching) first.
 
 ### Logs page or export
 
