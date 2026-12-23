@@ -6,12 +6,13 @@ summary: >-
   PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and AI
   Gateway logs in one table, with search, filters, Go live, export, and Ask your
   agent. Postgres logs need Postgres telemetry, which is on by default for new
-  projects and turned on under Settings > Postgres for existing ones. They
+  Free, Launch, and Scale projects; any other project can turn it on under
+  Settings > Postgres. They
   include a reviewed set of Postgres errors and warnings with names redacted,
   not the full server log. Accounts without the Logs page see per-service log
   tabs on the Monitoring page.
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:44:27.194Z'
+updatedOn: '2026-12-23T00:51:03.801Z'
 ---
 
 The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
@@ -56,10 +57,12 @@ The Logs page shows Postgres and PgBouncer logs from a branch's computes once Po
 
 ### Turn on Postgres telemetry
 
-Postgres telemetry is on by default for new projects. For an existing project:
+Postgres telemetry is on by default for new projects on the Free, Launch, and Scale plans. On any other project, including existing projects and projects on the [Agent plan](/docs/introduction/agent-plan) and Enterprise plans, turn it on yourself:
 
 1. In the Neon Console, select the project and go to **Settings** > **Postgres**.
 2. Under **Postgres telemetry**, select **Enable**, then confirm.
+
+If Postgres telemetry is off, the Logs page also links to this setting.
 
 The setting applies to every branch in the project. Turning it on or off restarts all of the project's computes, which briefly interrupts database connections, so pick a quiet time. Logs start to appear after the computes restart.
 
