@@ -75,9 +75,9 @@ export default {
     robotsNoindex: 'noindex',
   },
   functions: {
-    title: 'Neon Functions — Long-running serverless functions',
+    title: 'Neon Functions: serverless compute next to Postgres | Neon',
     description:
-      'Run long-running Node.js functions next to Lakebase Postgres, with branch-aware data and Neon service credentials injected automatically.',
+      'Host APIs, long-running AI agents, and webhooks next to Postgres. Call Neon Functions over HTTP, on a cron schedule, or when a file lands in Object Storage.',
     pathname: LINKS.functions,
     markdownPath: `${LINKS.functions}.md`,
   },

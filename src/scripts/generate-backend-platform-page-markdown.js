@@ -212,14 +212,24 @@ const renderFeedbackFooter = (slug) =>
   ].join('\n');
 
 const renderFunctionsMarkdown = (links) => {
-  const { hero, backendCompute, branching, faqItems } = functionsPageContent;
-  const { connectedServices, longRunning } = backendCompute;
-  const { backendServices, builtForAgents } = sharedBackendPlatformContent;
+  const {
+    hero,
+    setup,
+    backendCompute,
+    branching,
+    templates,
+    learn,
+    faqTitleLines,
+    faqItems,
+    deepDives,
+  } = functionsPageContent;
+  const { connectedServices, longRunning, triggers } = backendCompute;
 
   const sections = [
     renderPageHeader(functionsPageContent),
     '## Get started',
     renderActionLinks(hero, links),
+    renderAgentSetup(setup),
     `## ${backendCompute.label}`,
     `${backendCompute.title} ${backendCompute.highlightedTitle}`,
     `### ${connectedServices.title}`,
@@ -227,7 +237,11 @@ const renderFunctionsMarkdown = (links) => {
     `### ${longRunning.title}`,
     longRunning.description,
     `### ${backendCompute.workloadsLabel}`,
-    backendCompute.workloads.map(({ label }) => `- ${label}`).join('\n'),
+    backendCompute.workloads.map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
+    ...triggers.flatMap(({ title, url, description }) => [
+      `### ${renderLink(title, url)}`,
+      description,
+    ]),
     `## ${branching.title}`,
     branching.description,
     ...branching.items.flatMap((item) => {
@@ -237,10 +251,14 @@ const renderFunctionsMarkdown = (links) => {
         : item.description;
       return [`### ${title}`, description];
     }),
-    renderFaq(faqItems),
-    renderBackendServices({ ...backendServices, ...functionsPageContent.backendServices }),
-    renderBuiltForAgents(builtForAgents),
-    renderPlatformFooter(links),
+    renderLink(branching.guide.label, branching.guide.url),
+    `## ${templates.title}`,
+    templates.description,
+    renderLink(templates.linkLabel, links.functionsTemplates),
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderSharedSections(links, functionsPageContent.backendServices),
     renderFeedbackFooter(functionsPageContent.slug),
   ];
 
