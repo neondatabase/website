@@ -8,7 +8,7 @@ summary: >-
   organization's monthly spending limit. Use it to look up an org ID before
   running org-scoped commands, or to manage an organization from the terminal.
 enableTableOfContents: true
-updatedOn: '2026-12-18T10:05:45.760Z'
+updatedOn: '2026-12-23T16:07:46.279Z'
 redirectFrom:
   - /docs/reference/cli-orgs
   - /docs/cli/org
@@ -164,7 +164,7 @@ Lists and sends invitations to join an organization.
 
 ### neon orgs invitations list (#invitations-list)
 
-Lists pending invitations.
+Lists pending and accepted invitations.
 
 <CliUsage command="orgs invitations list" />
 
