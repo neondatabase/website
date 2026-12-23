@@ -4,7 +4,7 @@ subtitle: 'Define live SQL queries that you can subscribe to.'
 summary: >-
   Define live queries in your backend with raw SQL or Drizzle, fill in their parameters from the authenticated request, and seal them so clients can subscribe without being able to read or change them.
 enableTableOfContents: true
-updatedOn: '2026-12-22T23:29:34.350Z'
+updatedOn: '2026-12-23T21:13:20.432Z'
 ---
 
 Realtime works by defining and [subscribing](./subscribing) to live SQL queries. Queries are designed to be [defined&nbsp;securely](#defining-live-queries) in your backend code and [subscribed&#8209;to&nbsp;safely](#exposing-queries) in your frontend.
@@ -243,7 +243,7 @@ export function messagesSinceQuery(userId: string, channelId: number, since: Dat
 
 There are helpers for dates, JSON, `bytea` and arrays, such as `pgParam.array("text", ["a"])`. `pgParam.text()` covers any other named type, for example `pgParam.text("uuid", id)`.
 
-Test date and time parameters in a query that reads your table. For example, `SELECT id FROM events WHERE event_date = $1` accepts `pgParam.date(day)`. A query that reads no table, such as `SELECT $1::date`, rejects date and time literals and parameters with `upstream_rejected` when you subscribe. This also applies to `timestamp`, `timestamptz`, `time`, `interval`, and `date[]`. A `VALUES` list alone doesn't count as a table.
+A query that reads no table, such as `SELECT $1::date`, can't use date or time values: subscribing fails with `upstream_rejected`. This covers literals and parameters of type `date`, `timestamp`, `timestamptz`, `time`, `interval`, and `date[]`, and a `VALUES` list alone doesn't count as a table. The same parameter works in a query that reads a table. For example, `SELECT id FROM events WHERE event_date = $1` accepts `pgParam.date(day)`.
 
 ### Using a query builder or ORM
 
