@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-22T18:46:43.398Z'
+updatedOn: '2026-12-23T10:04:29.398Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -82,7 +82,7 @@ To add any of these to an existing `neon.ts` without editing the file by hand, u
 | ------------------ | -------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `auth`             | `true`, `false`, `{ enabled: bool }`               | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                           |
 | `dataApi`          | `true`, `false`, [`DataApiConfig`](#dataapi)       | `false` | [Neon Data API](/docs/data-api/overview). Injects `NEON_DATA_API_URL`                                                                                                                                                                                    |
-| `search`           | `true`, `false`                                    | (none)  | [Lakebase Search](#search) on Postgres 16 or later                                                                                                                                                                                                       |
+| `search`           | `true`, `false`, `{ enabled: bool }`               | (none)  | [Lakebase Search](#search) on Postgres 16 or later                                                                                                                                                                                                       |
 | `aiGateway`        | `true`, `false`, `{ enabled: bool }`               | `false` | [Neon AI Gateway](/docs/ai-gateway/overview). Injects `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                                                                                                                                                |
 | `functions`        | Record of slug → [function def](#functions)        | (none)  | [Neon Functions](/docs/compute/functions/overview). Long-running Node.js or Python compute. The branch's service variables (`DATABASE_URL` and more) are injected at runtime; see [Environment variables](/docs/compute/functions/environment-variables) |
 | `buckets`          | Record of name → [bucket def](#buckets)            | (none)  | [Neon Object Storage](/docs/storage/overview). S3-compatible object storage, branched with your database. Injects `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`                                                      |
@@ -374,7 +374,7 @@ When `neon checkout` creates a new branch, the closure runs with `branch.exists 
 | `ttl`                                            | `string \| number`          | Branch lifetime: `"7d"`, `"2h"`, or seconds as a number. Maximum 30 days, checked at deploy time. A string needs a unit: TypeScript rejects `"7"`                |
 | `postgres.computeSettings.autoscalingLimitMinCu` | `ComputeUnit`               | Minimum compute units. Any size Neon offers: 0.25, 0.5, every integer 1 to 16, and even sizes 18 to 56                                                           |
 | `postgres.computeSettings.autoscalingLimitMaxCu` | `ComputeUnit`               | Maximum compute units. For an autoscaling range, keep both bounds at 16 or below and no more than 8 CU apart; sizes above 16 are fixed-size (`min` equals `max`) |
-| `postgres.computeSettings.suspendTimeout`        | `false \| string \| number` | Idle suspend timeout. `false` disables suspend                                                                                                                   |
+| `postgres.computeSettings.suspendTimeout`        | `false \| string \| number` | Idle suspend timeout: a duration such as `"5m"` or seconds, from 60 to 604800 seconds (1 week). `false` or `-1` never suspends; `0` uses the default             |
 
 ## Env files (#envfiles)
 
