@@ -7,7 +7,7 @@ summary: >-
   Gateway logs in one table, with search, filters, Go live, export, and Ask your
   agent. Postgres and PgBouncer logs, including how to turn on Postgres telemetry, are covered on the Postgres logs page.
 enableTableOfContents: true
-updatedOn: '2026-12-23T14:46:20.654Z'
+updatedOn: '2026-12-23T14:57:25.075Z'
 ---
 
 The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
@@ -69,7 +69,7 @@ Each service's page covers its levels and the entries that look like problems bu
 | Any other field     | `http_status:500`      | Lines where that field has that value                                                             |
 | `-` before a filter | `-service:pgbouncer`   | Excludes matching lines (not available for `trace:`)                                              |
 
-Write each filter as one word, with no space after the colon. `source: realtime` searches for the text "source:" and "realtime" instead. A typed filter adds to what's selected in the **Filters** panel for the same field, so with **Postgres** selected, `source:realtime` shows Postgres and Realtime lines.
+These filters work in the Logs page search. The CLI uses its own options, such as `--source`, `--severity-text`, and `--service-name`; see [`neon logs query`](/docs/cli/logs). Write each filter as one word, with no space after the colon. `source: realtime` searches for the text "source:" and "realtime" instead. A typed filter adds to what's selected in the **Filters** panel for the same field, so with **Postgres** selected, `source:realtime` shows Postgres and Realtime lines.
 
 ### Log details
 
