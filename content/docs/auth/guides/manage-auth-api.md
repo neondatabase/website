@@ -208,7 +208,7 @@ Or use [`neon logs query`](/docs/cli/logs):
 neon logs query --source neon_auth --since 1h
 ```
 
-Queries cover at most the last 7 days. You can also view these logs on the branch's [Monitoring page](/docs/introduction/monitor-logs), on the **Auth** tab.
+Queries cover at most the last 7 days. You can also view these logs on the branch's [Logs page](/docs/introduction/monitor-logs#logs-page), under the **Better Auth** source.
 
 Each event is a structured JSON record with the route, method, status, duration, outcome, request ID, auth provider, client IP address, user agent, and, for successful requests, the user ID. Secrets in request paths are redacted. For example, a failed sign-in looks like this:
 
