@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
-updatedOn: '2026-12-21T15:48:19.237Z'
+updatedOn: '2026-12-23T11:09:05.360Z'
 ---
 
 The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
@@ -123,7 +123,9 @@ Deploys a function from a local directory or entry file. The `<slug>` is the per
 
 By default, `deploy` waits until the deployment finishes building (`--wait=true`), which is the predictable path for scripts and CI. Use `--no-wait` to return immediately after triggering the deployment.
 
-By default, `deploy` bundles your `--src` with esbuild before uploading. Pass `--no-bundle` to skip bundling and deploy a prebuilt source instead: the directory root (or the file you point at) must be named or contain `index.mjs` or `index.js`. This is useful when you run your own build step and want to ship the output as-is.
+By default, `deploy` bundles a Node.js function's `--src` with esbuild before uploading. Pass `--no-bundle` to skip bundling and deploy a prebuilt source instead: the directory root (or the file you point at) must be named or contain `index.mjs` or `index.js`. This is useful when you run your own build step and want to ship the output as-is.
+
+For a Python function, pass `--runtime python314` and point `--src` at a uv project with `pyproject.toml` and `uv.lock`. The CLI packages the project and its locked dependencies instead of bundling. See [Python functions](/docs/compute/functions/python#deploy).
 
 Deploy a function from an entry file:
 

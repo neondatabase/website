@@ -11,7 +11,7 @@ enableTableOfContents: true
 updatedOn: '2026-12-23T12:49:30.541Z'
 ---
 
-Every deployed function streams its logs to the Neon Console: everything your handler and its dependencies write with `console.log`, `console.info`, `console.warn`, `console.error`, or `console.debug`, plus a platform-emitted `invoke begin` / `invoke end` line around each request:
+Every deployed function streams its logs to the Neon Console: everything your handler and its dependencies write with `console.log`, `console.info`, `console.warn`, `console.error`, or `console.debug` in Node.js, or to stdout, stderr, and the `logging` module in Python, plus a platform-emitted `invoke begin` / `invoke end` line around each request:
 
 ```text
 2026-07-09T19:31:43.902476000Z    INFO    invoke end
@@ -27,11 +27,11 @@ Expand a row to see its full context: `timestamp`, `severity`, `entity_type`, `s
 `scope_name` distinguishes platform-emitted lines from your own output:
 
 - `neon.function.request`: the `invoke begin` / `invoke end` line the platform emits around each request.
-- Your own `console.*` output is scoped to the function's app logs, alongside `console.*` output from your dependencies.
+- Your own output is scoped to the function's app logs, alongside output from your dependencies.
 
 ## Log levels
 
-A function's log level comes from the `console` method used to emit it:
+In a Node.js function, a log's level comes from the `console` method used to emit it:
 
 | Level   | Emitted by                    |
 | ------- | ----------------------------- |
@@ -48,7 +48,7 @@ In a Python function, stdout, stderr, and the `logging` module all reach your lo
 
 ## Common log entries
 
-Most of what shows up in your logs is your own `console.log`/`console.error` output. A few entries look like something's wrong when it isn't, or point you somewhere other than the log itself. Here's what to do when you see them.
+Most of what shows up in your logs is your own output. A few entries look like something's wrong when it isn't, or point you somewhere other than the log itself. Here's what to do when you see them.
 
 **Seeing this SSL warning on cold start? Ignore it, or set `sslmode=verify-full` to silence it.**
 
@@ -62,11 +62,11 @@ It's a `pg` (node-postgres) deprecation warning, not a connection problem: the i
 
 **Requests not showing up in your logs at all? Check the invocation URL and branch, not the logs.** A wrong branch, a typo'd slug, or a momentary control-plane hiccup returns a 404 or 503 straight to the caller and never reaches your function's log stream, because the platform hasn't resolved which function to attribute logs to yet. If you expect traffic and see nothing, the request likely never reached your function.
 
-**Function not starting after a deploy? Read the response body, not the logs.** A missing entry point, an import that throws at load time, or a default export of the wrong shape returns a `function_load_failed` error with your actual error message in the response body of the failed request, not as a log line. Check the response you got back from calling the function, not the Functions tab.
+**Function not starting after a deploy? Read the response body, not the logs.** A missing entry point, an import that throws at load time, a default export of the wrong shape, or a Python `entrypoint` that doesn't name your app returns a `function_load_failed` error with your actual error message in the response body of the failed request, not as a log line. Check the response you got back from calling the function, not the Functions tab.
 
 ## Application instrumentation
 
-A function is a long-lived Node.js process, so standard Node monitoring SDKs like [Sentry](https://sentry.io) and [OpenTelemetry](https://opentelemetry.io) work unchanged. Initialize the SDK once at module load, before your handler starts serving requests, so the whole isolate is instrumented. Gate it on an environment variable (the SDK's DSN or endpoint) so local `neon dev` runs and branches without the secret configured stay a no-op, then pass the SDK's secret at deploy time as a [user-defined variable](/docs/compute/functions/environment-variables#user-defined-variables).
+A Node.js function is a long-lived Node.js process, so standard Node monitoring SDKs like [Sentry](https://sentry.io) and [OpenTelemetry](https://opentelemetry.io) work unchanged. Initialize the SDK once at module load, before your handler starts serving requests, so the whole isolate is instrumented. Gate it on an environment variable (the SDK's DSN or endpoint) so local `neon dev` runs and branches without the secret configured stay a no-op, then pass the SDK's secret at deploy time as a [user-defined variable](/docs/compute/functions/environment-variables#user-defined-variables).
 
 Neon sends `SIGINT`/`SIGTERM` before evicting an idle isolate, so flush buffered telemetry in a shutdown handler or the last events are lost:
 
@@ -87,7 +87,7 @@ attachDatabasePool(pool, {
 });
 ```
 
-`neon deploy` bundles your code with esbuild, which defeats auto-instrumentation that patches modules at import time. If a library's spans are missing from a deployed function, that's the first thing to check.
+`neon deploy` bundles Node.js code with esbuild, which defeats auto-instrumentation that patches modules at import time. If a library's spans are missing from a deployed function, that's the first thing to check.
 
 ## Filter and search
 

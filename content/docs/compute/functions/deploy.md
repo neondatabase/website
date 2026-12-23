@@ -81,7 +81,7 @@ For a deploy that skips bundling and updates only the environment, use [the API]
 
 ## Deploy with the API
 
-Bundle with esbuild, zip the output, then POST to the deploy endpoint.
+Build a ZIP of the function, then POST it to the deploy endpoint. For a Node.js function, bundle with esbuild and zip the output, as shown below. For a Python function, build the archive with [`buildFunctionBundle`](#build-a-python-archive) instead.
 
 **1. Bundle:**
 
@@ -101,7 +101,7 @@ esbuild functions/hello.ts --bundle --platform=node --target=node24 --format=esm
 zip -j function.zip dist/index.mjs
 ```
 
-The archive's entry file must be named `index.mjs` or `index.js`; the runtime looks for those names.
+For a Node.js function, the archive's entry file must be named `index.mjs` or `index.js`; the runtime looks for those names.
 
 From Node.js, `buildFunctionBundle` from [`@neon/config-runtime`](/docs/reference/config-runtime#function-bundling) does both steps in one call and produces exactly the archive the deploy endpoint expects. See the [`@neon/config-runtime` reference](/docs/reference/config-runtime) for the rest of that package's programmatic API (`inspect`, `plan`, `apply`), useful for calling a deploy from a custom CI step instead of the CLI:
 
@@ -115,6 +115,23 @@ const zip = await buildFunctionBundle({
   env: {},
   runtime: "nodejs24",
   bundler: "esbuild",
+});
+```
+
+<a id="build-a-python-archive"></a>
+
+For a Python function, call `buildFunctionBundle` with `runtime: "python314"` and the app's `entrypoint`. It packages the uv project the same way `neon deploy` does: it installs the locked dependencies for Linux arm64 and records the entrypoint in the archive. Send the result with `runtime=python314`:
+
+```ts
+import { buildFunctionBundle } from "@neon/config-runtime/v1";
+
+const zip = await buildFunctionBundle({
+  slug: "api",
+  name: "My Python function",
+  source: "./functions/api",
+  env: {},
+  runtime: "python314",
+  entrypoint: "main:app",
 });
 ```
 
