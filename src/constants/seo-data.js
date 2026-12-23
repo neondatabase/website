@@ -26,7 +26,7 @@ export default {
   lakebase: {
     title: 'Lakebase Postgres: serverless Postgres on Neon and Databricks',
     description:
-      'Build apps and agents with serverless Postgres, instant branching, and autoscaling. See how Lakebase on Databricks connects transactions and analytics with LTAP.',
+      'Build apps with serverless Postgres, instant branching, and autoscaling. See how LTAP runs transactions and real-time analytics on one copy of your data.',
     pathname: LINKS.lakebase,
     markdownPath: `${LINKS.lakebase}.md`,
   },

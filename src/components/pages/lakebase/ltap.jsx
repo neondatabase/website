@@ -30,6 +30,9 @@ const Ltap = () => (
           <p className="mt-4 text-lg leading-normal tracking-extra-tight text-gray-new-60 md:text-base">
             {ltap.detail}
           </p>
+          <p className="mt-6 border-l border-green-45 pl-5 leading-normal tracking-extra-tight text-gray-new-80">
+            {ltap.benchmark}
+          </p>
           <Link
             className="mt-6 gap-2 tracking-extra-tight"
             theme="green"
@@ -61,9 +64,25 @@ const Ltap = () => (
             </div>
             <div className="mx-auto h-8 w-[calc(50%+0.5rem)] rounded-b-lg border-x border-b border-green-45 sm:w-[calc(50%+0.25rem)]" />
             <div className="mx-auto h-6 w-px bg-green-45" />
-            <div className="flex items-center justify-center gap-3 border border-green-45/50 bg-green-45/5 px-2 py-5 text-lg tracking-extra-tight text-green-45 sm:gap-2 sm:text-sm">
-              <LuDatabase className="size-6 shrink-0 sm:size-5" strokeWidth={1.5} />
-              {diagram.storage}
+            <div className="border border-green-45/50 bg-green-45/5 py-5 text-center tracking-extra-tight sm:py-4">
+              <div className="flex items-center justify-center gap-3 text-lg text-green-45 sm:gap-2 sm:text-sm">
+                <LuDatabase className="size-6 shrink-0 sm:size-5" strokeWidth={1.5} />
+                {diagram.storage}
+              </div>
+              <div className="mt-4 grid grid-cols-2 divide-x divide-green-45/30 text-base sm:text-sm">
+                <div>
+                  {diagram.pageservers}
+                  <span className="mt-1 block text-sm text-gray-new-60 sm:text-xs">
+                    {diagram.recent}
+                  </span>
+                </div>
+                <div>
+                  {diagram.objects}
+                  <span className="mt-1 block text-sm text-gray-new-60 sm:text-xs">
+                    {diagram.scans}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
           <ul className="mt-6 divide-y divide-gray-new-20 border-y border-gray-new-20">

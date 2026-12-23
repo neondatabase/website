@@ -325,7 +325,7 @@ describe('backend platform page Markdown', () => {
     const { architecture, ltap, autoscaling, results, dynamicDatabases } = lakebasePageContent;
 
     const positions = [
-      `## ${architecture.title} ${architecture.highlightedTitle}`,
+      `## ${architecture.title} ${architecture.highlightedTitle} ${architecture.titleAfterHighlight}`,
       `## ${ltap.title}`,
       `## ${autoscaling.label}`,
       `## ${results.title}`,
@@ -334,6 +334,7 @@ describe('backend platform page Markdown', () => {
     expect(positions).not.toContain(-1);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
     expect(markdown).toContain(`${architecture.description} ${architecture.secondaryDescription}`);
+    expect(markdown).toContain(`${ltap.description}\n\n${ltap.detail}\n\n${ltap.benchmark}`);
     for (const { url } of [ltap.docs, ...ltap.posts, ...autoscaling.features]) {
       expect(markdown).toContain(`${url})`);
     }

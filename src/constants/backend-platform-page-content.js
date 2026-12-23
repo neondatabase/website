@@ -621,7 +621,7 @@ const lakebasePageContent = {
     secondaryAction: { label: 'Databricks docs', linkKey: 'lakebaseDatabricksQuickstart' },
   },
   setup: {
-    title: 'Ask your agent to set up Lakebase Postgres on Neon',
+    title: 'Ask your agent to set up Lakebase Postgres',
     description:
       'Copy this prompt into your coding agent to connect your app to a development database and run your first query.',
     prompt: {
@@ -636,12 +636,14 @@ const lakebasePageContent = {
     },
   },
   architecture: {
-    title: 'The',
-    highlightedTitle: 'lakebase architecture',
-    titleAfterHighlight: 'separates Postgres compute from storage.',
-    description: 'Keep your Postgres drivers, ORMs, and migration tools.',
+    title: 'It all starts with the',
+    highlightedTitle: 'lakebase architecture.',
+    titleAfterHighlight:
+      'Ephemeral Postgres compute runs independently of a storage engine built on WAL and object storage.',
+    description:
+      'Under the hood, Postgres streams its write-ahead log (WAL) to a storage layer that keeps database history in object storage.',
     secondaryDescription:
-      'Underneath, Postgres streams its write-ahead log (WAL) to a storage layer that keeps database history in object storage.',
+      'You can branch and restore your database instantly. Compute autoscales with traffic and can scale to zero when idle.',
     features: [
       {
         title: 'Independent compute',
@@ -660,24 +662,38 @@ const lakebasePageContent = {
     ],
   },
   ltap: {
-    label: 'Lakebase on Databricks',
-    title: 'LTAP: one copy of your data for transactions and analytics',
+    label: 'A new workload pattern',
+    title: 'LTAP: run transactions and real-time analytics on one copy of your data',
     description:
-      'With Lake Transactional/Analytical Processing (LTAP), your app writes orders to Postgres. As soon as a transaction commits, a dashboard can include that order in sales totals.',
+      'With Lake Transactional/Analytical Processing (LTAP), your sales dashboard can count an order as soon as it commits. There’s no replication pipeline to maintain or second copy to store and pay for.',
     detail:
-      'A Lakehouse//RT warehouse reads Lakebase storage directly. The query runs on separate compute, so it doesn’t compete with checkout traffic or wait for a change data capture pipeline.',
+      'Unlike single-engine HTAP, LTAP runs analytics on separate compute, so large queries don’t compete with checkout for CPU or memory. The analytics engine scans object storage in parallel and reads the latest changes from pageservers.',
+    benchmark:
+      'Databricks ran 22 queries derived from TPC-H in 5.2 seconds on an X-Large analytics cluster. The same queries took 96.4 seconds on a smaller 112 CU Postgres instance.',
     diagram: {
       transactions: 'Postgres',
       write: 'Record an order',
-      analytics: 'Lakehouse//RT',
+      analytics: 'Analytics',
       read: 'Calculate total sales',
       storage: 'Shared Lakebase storage',
+      pageservers: 'Pageservers',
+      recent: 'Latest changes',
+      objects: 'Object storage',
+      scans: 'Parallel scans',
     },
     docs: {
-      label: 'Query Lakebase with Lakehouse//RT (beta)',
+      label: 'Try real-time analytics on Databricks (beta)',
       url: 'https://docs.databricks.com/aws/en/oltp/projects/query-lakehouse-rt',
     },
     posts: [
+      {
+        label: 'LTAP in action: how much can you save?',
+        url: 'https://www.databricks.com/blog/ltap-action-lakebase-postgres-now-supports-real-time-analytics-live-operational-data',
+      },
+      {
+        label: 'Real-time analytics on Postgres storage: benchmarks',
+        url: 'https://www.databricks.com/blog/running-real-time-analytics-directly-postgres-storage',
+      },
       {
         label: 'From monolith to Lakebase to LTAP',
         url: 'https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage',
@@ -1046,9 +1062,9 @@ const lakebasePageContent = {
         '<p>Yes. Lakebase Postgres runs standard Postgres. Use a Postgres connection string with your driver, ORM, or migration tool. See the connection guides for <a href="/docs/get-started/connect-neon">Neon</a> and <a href="https://docs.databricks.com/aws/en/oltp/projects/connect">Databricks</a>.</p>',
     },
     {
-      question: 'What is LTAP on Databricks?',
+      question: 'How does LTAP differ from HTAP?',
       answer:
-        '<p>Lake Transactional/Analytical Processing (LTAP) lets Postgres and a Lakehouse//RT warehouse use the same data with separate compute. The warehouse can query committed rows alongside historical Delta data without a replication pipeline. <a href="https://docs.databricks.com/aws/en/oltp/projects/query-lakehouse-rt">Lakehouse//RT on Lakebase</a> is in beta. Contact your Databricks account team for access.</p>',
+        '<p>Traditional hybrid transactional/analytical processing (HTAP) runs both workloads in one engine. Lake Transactional/Analytical Processing (LTAP) shares storage instead. Postgres handles transactions, and a separate analytics engine reads the same committed data without a replication pipeline. <a href="https://docs.databricks.com/aws/en/oltp/projects/query-lakehouse-rt">Real-time analytics on Lakebase</a> is in beta on Databricks. Contact your Databricks account team for access.</p>',
     },
     {
       question: 'Does creating a branch copy the entire database?',

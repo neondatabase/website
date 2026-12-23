@@ -426,6 +426,7 @@ const renderLakebaseMarkdown = (links) => {
     ltap.label,
     ltap.description,
     ltap.detail,
+    ltap.benchmark,
     [ltap.docs, ...ltap.posts].map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
     `## ${autoscaling.label}`,
     autoscaling.title,
