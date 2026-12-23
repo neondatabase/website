@@ -748,6 +748,13 @@
     "photo": "/apple-touch-icon.png",
     "photoAlt": "Sam Willis"
   },
+  "kevin-de-porre": {
+    "name": "Kevin De Porre",
+    "role": "Engineering at Databricks",
+    "url": "https://github.com/kevin-dp",
+    "photo": "/apple-touch-icon.png",
+    "photoAlt": "Kevin De Porre"
+  },
   "savannah-longoria": {
     "name": "Savannah Longoria",
     "role": "Senior Developer Advocate",
