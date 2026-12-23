@@ -11,7 +11,7 @@ summary: >-
   levels INFO, WARN, or ERROR, and are accessible via the Neon Console or the
   REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-07T16:31:41.173Z'
+updatedOn: '2026-12-23T15:37:55.791Z'
 ---
 
 The Data API Advisors analyze your database schema and configuration to detect security and performance issues for tables and objects exposed by the [Data API](/docs/data-api/overview) feature. They run a set of checks against your database and report issues with severity levels and recommended fixes.
@@ -71,7 +71,8 @@ Optional query parameters:
       "description": "Detects cases where row level security (RLS) has not been enabled on tables in schemas exposed to Data-API",
       "detail": "Table `public.users` is public, but RLS has not been enabled.",
       "remediation": "https://neon.com/docs/data-api/database-advisor#rls-disabled-in-public",
-      "metadata": {}
+      "metadata": {},
+      "cache_key": "rls_disabled_in_public_public_users"
     }
   ]
 }
