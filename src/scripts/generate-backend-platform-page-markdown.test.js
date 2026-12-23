@@ -105,7 +105,7 @@ describe('backend platform page Markdown', () => {
       backendCompute.label,
       branching.title,
       templates.title,
-      'Resources to get started',
+      'More resources to get started',
       'Frequently asked questions',
       'Deep dives',
       'Backend services',

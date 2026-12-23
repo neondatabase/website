@@ -123,7 +123,7 @@ const functionsPageContent = {
     {
       id: 'functions-learn',
       label: 'Learn',
-      title: 'Resources to get started.',
+      title: 'More resources to get started.',
       description:
         'Use these guides and example apps to build an API, run an agent, or process uploads on Neon.',
       items: [
