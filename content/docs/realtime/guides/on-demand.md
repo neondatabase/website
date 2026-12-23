@@ -4,10 +4,17 @@ subtitle: 'Keep a live query in sync without downloading its whole result, and l
 summary: >-
   Subscribe to a live query in on-demand mode so the client gets its change stream without the initial result, then load the rows you need with sealed subset reads. Covers sealing subsets on your backend, readSubset(), result-column metadata, cancellation, and reset handling.
 enableTableOfContents: true
-updatedOn: '2026-12-21T15:12:01.027Z'
+updatedOn: '2026-12-23T17:05:43.837Z'
 ---
 
-By default, [subscribing](./subscribing) to a live query downloads its whole result, then streams changes. That's fine for a short list, but a message history or a large table is more data than one screen needs. With an **on-demand subscription**, the client stays in sync with the query's changes without downloading its result first. Your app then loads the rows it needs, in pieces called **subsets**, when it needs them.
+By default, [subscribing](./subscribing) to a live query sends its whole result, then streams changes. With **query-driven sync**, you subscribe in on-demand mode instead. The client gets the query's changes but none of its rows up front, and loads the rows it needs in **subset reads**, when it needs them. One subscription keeps every row you've loaded live.
+
+This page covers the on-demand primitives in `@neon/realtime`. Two higher-level APIs build on them and handle the subset reads for you:
+
+- [Paginating live queries](./pagination): `subscribePaginated()` loads an ordered list one page at a time.
+- [Query-driven sync with TanStack&nbsp;DB](./tanstack-on-demand): the queries in your components decide which rows load.
+
+Use the primitives directly when neither fits, for example to load rows by a pattern of your own.
 
 On-demand sync needs `@neon/realtime` 0.3.0 or later. The Drizzle, Kysely, and React packages need 0.3.0, and `@neon/realtime-tanstack` needs 0.4.0.
 
@@ -16,9 +23,9 @@ On-demand sync needs `@neon/realtime` 0.3.0 or later. The Drizzle, Kysely, and R
 There are two kinds of query:
 
 - **The parent query** is the live query you [define and seal](./queries) on your backend, as usual. It decides every row the client is allowed to see. It must be an unordered collection: no top-level `ORDER BY`, `LIMIT`, or `OFFSET`. A parent with a top-level `ORDER BY` or `LIMIT` puts an on-demand subscription into the `error` state.
-- **A subset** is a read from the parent. It selects from a reserved relation named `__parent` and can add filtering, ordering, `LIMIT`, and `OFFSET`. Your backend seals each subset too.
+- **A subset** is a read from the parent. It selects from a reserved relation named `__parent` and can add filtering, ordering, `LIMIT`, and `OFFSET`. A subset's filters apply on top of the parent's, so a subset can only return rows the parent already allows. Your backend seals each subset too.
 
-The client subscribes to the parent in on-demand mode and receives every change to it, including changes to rows it hasn't loaded. It calls `readSubset()` with a sealed subset to load rows.
+The client first subscribes to the parent in on-demand mode. From then on, it receives every change to the parent, including changes to rows it hasn't loaded. To load rows, it calls `readSubset()` on that subscription with a sealed subset. You can call `readSubset()` right after subscribing: the read waits until the subscription is admitted.
 
 <Admonition type="important" title="Put access restrictions in the parent query">
 An on-demand subscription receives the parent's complete change stream, including changes to rows that no subset has loaded. Subsets can't narrow what the client receives, so every row access restriction belongs in the parent query.
@@ -163,7 +170,7 @@ The rows arrive through `onUpdate`, as one `changes` batch of upserts. Apply the
 
 A subset only adds rows. A row that's missing from a subset stays in your cache until a change removes it.
 
-`readSubset()` resolves once that batch has been delivered to your `onUpdate` listeners, even when the subset is empty. It waits only for the listeners' synchronous work, not for any asynchronous work they start. The `snapshot` describes the subset's own SQL result, before newer changes were applied:
+`readSubset()` resolves once that batch has been delivered to your `onUpdate` listeners, even when the subset is empty. It doesn't wait for asynchronous work the listeners start. The `snapshot` describes the subset's own SQL result, before newer changes were applied:
 
 - `rowCount` is the number of rows the subset returned.
 - `lastRow` is the last row in SQL result order, or `null` for an empty result. With a deterministic `ORDER BY`, it's the row to continue from when you load the next chunk. An unordered subset has no reliable last row.
@@ -216,6 +223,11 @@ Renew an on-demand subscription the same way as an eager one, with a `sealer` an
 <Admonition type="note" title="Subset filters and parent computations">
 Subset reads use PostgreSQL security-barrier semantics. When a subset uses a leakproof predicate on a computed column, PostgreSQL can evaluate that computation before the parent's access filter. Make sure the parent's functions, casts, and computed outputs can't reveal unauthorized values through errors or side effects.
 </Admonition>
+
+## Next steps
+
+- [Paginating live queries](./pagination) loads an ordered list page by page on one on-demand subscription.
+- [Query-driven sync with TanStack&nbsp;DB](./tanstack-on-demand) loads the rows your TanStack&nbsp;DB queries need.
 
 ## Examples
 
