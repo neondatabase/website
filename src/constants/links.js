@@ -53,6 +53,7 @@ export default {
   api: '/docs/reference/api',
   architecture: '/docs/introduction/architecture-overview',
   postgresOverview: '/docs/postgres/overview',
+  lakebaseDatabricksQuickstart: 'https://docs.databricks.com/aws/en/oltp/projects/get-started',
   auth: '/docs/neon-auth/overview',
   authOverview: '/docs/auth/overview',
   authPage: '/auth',
