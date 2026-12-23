@@ -17,7 +17,7 @@ authors:
   - kevin-de-porre
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/cover.jpg
-  alt: Query-driven sync in Neon Realtime
+  alt: 'Neon Realtime now supports query-driven sync: loading the full result upfront sends 100,000 rows, while an on-demand load sends 20 live rows'
 isFeatured: false
 seo:
   title: Query-driven sync in Neon Realtime - Neon
@@ -33,6 +33,8 @@ seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/social.jpg
 ---
 
+![Neon Realtime now supports query-driven sync: loading the full result upfront sends 100,000 rows, while an on-demand load sends 20 live rows](https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/cover.jpg)
+
 Picture an app with live data, like a project management tool. The data on screen is always changing, and there are two things behind that:
 
 - You asked to see something else, e.g. you went to the next page of tasks
@@ -44,7 +46,7 @@ The second one is what makes the app live: when a teammate updates a task, it sh
 
 The hardest part is handling both scenarios at once.
 
-## Loading data and keeping it live: why we built query-driven sync
+## Build live views over large Postgres datasets without downloading everything upfront
 
 What we mean is this:
 
