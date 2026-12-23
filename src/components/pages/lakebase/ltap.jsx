@@ -12,7 +12,7 @@ const Ltap = () => (
   <section
     id="ltap"
     aria-labelledby="ltap-heading"
-    className="scroll-mt-16 pt-20 safe-paddings pb-40 text-white xl:pt-16 xl:pb-32 lg:pt-12 lg:pb-24 md:pt-10 md:pb-20"
+    className="scroll-mt-16 pt-20 safe-paddings text-white xl:pt-16 lg:pt-12 md:pt-10"
   >
     <Container size="1344">
       <div className="grid grid-cols-2 items-center gap-x-24 xl:gap-x-12 lg:grid-cols-1 lg:gap-y-12">
@@ -26,9 +26,6 @@ const Ltap = () => (
           </h2>
           <p className="mt-6 text-xl leading-normal tracking-extra-tight text-gray-new-80 md:text-lg">
             {ltap.description}
-          </p>
-          <p className="mt-4 text-lg leading-normal tracking-extra-tight text-gray-new-60 md:text-base">
-            {ltap.detail}
           </p>
           <p className="mt-6 border-l border-green-45 pl-5 leading-normal tracking-extra-tight text-gray-new-80">
             {ltap.benchmark}

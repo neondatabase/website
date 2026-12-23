@@ -640,10 +640,9 @@ const lakebasePageContent = {
     highlightedTitle: 'lakebase architecture.',
     titleAfterHighlight:
       'Ephemeral Postgres compute runs independently of a storage engine built on WAL and object storage.',
-    description:
-      'Under the hood, Postgres streams its write-ahead log (WAL) to a storage layer that keeps database history in object storage.',
+    description: 'Postgres streams its write-ahead log (WAL) to versioned storage.',
     secondaryDescription:
-      'You can branch and restore your database instantly. Compute autoscales with traffic and can scale to zero when idle.',
+      'This architecture enables instant branching and restores, autoscaling, and scale to zero.',
     features: [
       {
         title: 'Independent compute',
@@ -665,9 +664,7 @@ const lakebasePageContent = {
     label: 'A new workload pattern',
     title: 'LTAP: run transactions and real-time analytics on one copy of your data',
     description:
-      'With Lake Transactional/Analytical Processing (LTAP), your sales dashboard can count an order as soon as it commits. There’s no replication pipeline to maintain or second copy to store and pay for.',
-    detail:
-      'Unlike single-engine HTAP, LTAP runs analytics on separate compute, so large queries don’t compete with checkout for CPU or memory. The analytics engine scans object storage in parallel and reads the latest changes from pageservers.',
+      'Lake Transactional/Analytical Processing (LTAP) runs analytics on separate compute. Your dashboard can count orders as soon as they commit, without a replication pipeline or extra load on Postgres.',
     benchmark:
       'Databricks ran 22 queries derived from TPC-H in 5.2 seconds on an X-Large analytics cluster. The same queries took 96.4 seconds on a smaller 112 CU Postgres instance.',
     diagram: {
@@ -785,38 +782,6 @@ const lakebasePageContent = {
         author: 'Anna Codispoti',
         role: 'Head of Data Analytics',
         url: 'https://www.databricks.com/customers/pradagroup/lakebase',
-      },
-    ],
-  },
-  configuration: {
-    label: 'Neon Data API',
-    title: 'Query Postgres over HTTPS from your app',
-    filename: 'data-api.ts',
-    code: `await fetch(\`\${DATA_API_URL}/projects\`, {
-  method: "POST",
-  headers: {
-    Authorization: \`Bearer \${token}\`,
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    name: "New project"
-  })
-})`,
-    items: [
-      {
-        title: 'Instant REST API',
-        description:
-          'Turn Postgres tables, views, and functions into REST endpoints you can access directly over HTTPS.',
-      },
-      {
-        title: 'Secure access',
-        description:
-          'Verify users with JWTs. Set Postgres grants and Row-Level Security policies to control which rows each user can read or change.',
-      },
-      {
-        title: 'PostgREST compatible',
-        description:
-          'Use a PostgREST client or standard HTTP requests to filter, sort, and paginate results.',
       },
     ],
   },

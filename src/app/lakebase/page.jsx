@@ -9,7 +9,6 @@ import HeroIllustration from 'components/pages/lakebase/hero/illustration';
 import Ltap from 'components/pages/lakebase/ltap';
 import AgentSetup from 'components/shared/agent-setup';
 import Collections from 'components/shared/collections';
-import Configuration from 'components/shared/configuration';
 import Faq from 'components/shared/faq';
 import JsonLd from 'components/shared/json-ld';
 import { lakebasePageContent } from 'constants/backend-platform-page-content';
@@ -47,7 +46,6 @@ const LakebasePage = () => (
     <Autoscaling content={lakebasePageContent.autoscaling} />
     <DynamicDatabases />
     <Ltap />
-    <Configuration className="py-0!" content={lakebasePageContent.configuration} id="data-api" />
     <Collections items={lakebasePageContent.learn} />
     <Faq
       className="mt-40! xl:mt-32! lg:mt-24! md:mt-20! [&_p_a]:underline [&_p_a]:underline-offset-2"

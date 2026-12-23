@@ -228,8 +228,7 @@ describe('backend platform page Markdown', () => {
       '### Instant branching',
       '### Point-in-time restore',
       '### A database built for agents',
-      '## Query Postgres over HTTPS from your app',
-      '### data-api.ts',
+      `## ${lakebasePageContent.ltap.title}`,
       '## Resources to get started',
       '## Frequently asked questions',
       '## Deep dives',
@@ -238,8 +237,7 @@ describe('backend platform page Markdown', () => {
     ].map((heading) => markdown.indexOf(heading));
     expect(positions).not.toContain(-1);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
-    expect(markdown).toContain('${DATA_API_URL}/projects');
-    expect(markdown).toContain('### Secure access');
+    expect(markdown).not.toContain('### data-api.ts');
     for (const { items } of [...learn, ...deepDives]) {
       for (const { url } of items) expect(markdown).toContain(`${url})`);
     }
@@ -331,12 +329,11 @@ describe('backend platform page Markdown', () => {
       `## ${autoscaling.label}`,
       `## ${dynamicDatabases.title}`,
       `## ${ltap.title}`,
-      `## ${lakebasePageContent.configuration.title}`,
     ].map((heading) => markdown.indexOf(heading));
     expect(positions).not.toContain(-1);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
     expect(markdown).toContain(`${architecture.description} ${architecture.secondaryDescription}`);
-    expect(markdown).toContain(`${ltap.description}\n\n${ltap.detail}\n\n${ltap.benchmark}`);
+    expect(markdown).toContain(`${ltap.description}\n\n${ltap.benchmark}`);
     for (const { url } of [ltap.docs, ...ltap.posts, ...autoscaling.features]) {
       expect(markdown).toContain(`${url})`);
     }
