@@ -1328,8 +1328,10 @@
           slug: introduction/monitor-query-performance
         - title: Logs
           slug: introduction/monitor-logs
+          tag: beta
         - title: Postgres logs
           slug: introduction/postgres-logs
+          tag: beta
         - title: Third-party monitoring
           items:
             - title: Datadog
