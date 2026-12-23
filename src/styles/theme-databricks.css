@@ -1,0 +1,118 @@
+/*
+  Databricks-led brand theme for the /home-databricks mockup.
+
+  Scoped under .theme-databricks so the real homepage is untouched. It swaps the
+  Neon green accent system for Databricks brand colors (Lava red, Navy, Oat) and
+  hue-shifts the green video, Rive, and image assets so they read red without
+  re-rendering any media. Everything here is a mockup aid, not a design system.
+*/
+
+.theme-databricks {
+  --dbx-red: #ff3621;
+  --dbx-red-hover: #e8321e;
+  --dbx-navy: #1b3139;
+  --dbx-oat-light: #f9f7f4;
+  --dbx-oat-medium: #eeede9;
+  /* Rotates Neon green (hue ~160deg) onto Databricks red (hue ~6deg). */
+  --dbx-hue: 195deg;
+}
+
+/* Text selection: Neon green becomes Databricks red. */
+.theme-databricks ::selection {
+  background-color: var(--dbx-red);
+  color: #fff;
+}
+
+.theme-databricks ::-moz-selection {
+  background-color: var(--dbx-red);
+  color: #fff;
+}
+
+/* Hero eyebrow: the Neon mark takes Databricks red, wordmark stays white. */
+.theme-databricks .hero-neon-logo path:first-child {
+  fill: var(--dbx-red);
+}
+
+/* Topbar: the orange-to-green halftone becomes a single warm red ramp. */
+.theme-databricks > a.h-9 img {
+  filter: grayscale(1) sepia(1) saturate(5) hue-rotate(-30deg) brightness(0.9);
+}
+
+/* Header: feature-card accents and the sign-up button pick up the red. */
+.theme-databricks .header .text-green-52 {
+  color: var(--dbx-red);
+}
+
+.theme-databricks .header a[href*='signup'] {
+  background-color: var(--dbx-red);
+  color: #fff;
+}
+
+.theme-databricks .header a[href*='signup']:hover {
+  background-color: var(--dbx-red-hover);
+}
+
+/* Section counters (01 / 02 / 03) carry a faint red instead of near-black. */
+.theme-databricks
+  :is(.build-your-backend, .operate-with-agents, .scale-your-app)
+  span.font-mono[aria-hidden='true'] {
+  color: rgba(255, 54, 33, 0.22);
+}
+
+/* The autoscaling chart stays green on purpose: red in a chart reads as
+   failure. Green media: service videos, the branching illustration, the
+   Lakebase diagram, and the CTA video. */
+.theme-databricks .build-your-backend video,
+.theme-databricks .build-your-backend img,
+.theme-databricks .operate-with-agents img,
+.theme-databricks .architecture canvas,
+.theme-databricks .architecture img,
+.theme-databricks .cta video {
+  filter: hue-rotate(var(--dbx-hue)) saturate(1.15);
+}
+
+/* Pricing section: the mint noise backdrop becomes a warm, muted wash. */
+.theme-databricks .agent-platform > img {
+  filter: hue-rotate(var(--dbx-hue)) saturate(0.45) brightness(1.04);
+}
+
+/* "Scale your app" feature headings: mint on forest green becomes oat on navy. */
+.theme-databricks .scale-your-app .text-\[\#cae6dc\] {
+  color: var(--dbx-oat-light);
+}
+
+.theme-databricks .scale-your-app .bg-\[\#0d221a\] {
+  background-color: var(--dbx-navy);
+}
+
+/* Light sections: mint becomes Databricks oat, highlights become red. */
+.theme-databricks .architecture,
+.theme-databricks .agent-platform {
+  background-color: var(--dbx-oat-light);
+}
+
+.theme-databricks .agent-platform .bg-\[\#CDDFD7\] {
+  background-color: var(--dbx-oat-medium);
+}
+
+.theme-databricks .architecture mark {
+  background-image: linear-gradient(to bottom, transparent 0.15em, rgba(255, 54, 33, 0.35) 0.15em);
+}
+
+.theme-databricks .architecture .border-gray-new-50 {
+  border-color: rgba(27, 49, 57, 0.3);
+}
+
+/* Pricing section button: navy instead of black on the oat background. */
+.theme-databricks .agent-platform a[href*='pricing'] {
+  background-color: var(--dbx-navy) !important;
+}
+
+.theme-databricks .agent-platform a[href*='pricing']:hover {
+  background-color: #2d4a55 !important;
+}
+
+/* Built-by: the Databricks stat gets the red wordmark treatment. */
+.theme-databricks .built-by li:first-child span {
+  color: var(--dbx-red);
+}
