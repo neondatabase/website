@@ -65,6 +65,8 @@ We wanted the simplicity of the second approach without the giant download, so w
 
 We've made query-driven sync available via the [Neon Realtime SDK](https://neon.com/docs/realtime/sdks/typescript). We've also built it into [TanStack DB](https://neon.com/docs/realtime/sdks/typescript/tanstack-db), so if you're using it, this happens directly from the queries in your components.
 
+## Example: live pagination
+
 Live pagination is a good example of where query-driven sync helps. As we hinted earlier, every new page of tasks is a different query, and all of them need to stay live. So to illustrate this in more detail, let's go back to our project management app and build it for the task list.
 
 ## Why live pagination is tricky
