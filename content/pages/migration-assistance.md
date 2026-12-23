@@ -17,7 +17,7 @@ seo:
     Migrate a large or business-critical Postgres database from RDS, Aurora,
     Supabase, Heroku, or Cloud SQL to Neon. Get a migration plan and help with
     a near-zero downtime cutover.
-image: '/images/social-previews/use-cases/large-databases.jpg'
+image: '/images/social-previews/migration-assistance.jpg'
 ---
 
 ## Customer results
