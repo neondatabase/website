@@ -12,7 +12,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/branch-archiving
-updatedOn: '2026-11-10T19:59:44.000Z'
+updatedOn: '2026-12-23T10:30:08.695Z'
 ---
 
 <InfoBlock>
@@ -93,7 +93,7 @@ For Neon projects created in AWS regions, inactive branches are archived in Amaz
 
 Branch archiving thresholds are not configurable. Archiving and unarchiving happen automatically according to the thresholds and conditions described above.
 
-If you know when a branch should be deleted, set an expiration date rather than wait for automatic archiving. This guarantees automatic deletion at the specified time and works well for CI/CD pipelines and temporary environments. See [Branch expiration](/docs/guides/branch-expiration) for details.
+If you know when a branch should be deleted, set an expiration date rather than wait for automatic archiving. A background job deletes the branch once that time passes, though not always at the exact moment. Expiration works well for CI/CD pipelines and temporary environments. See [Branch expiration](/docs/guides/branch-expiration) for details.
 
 ## Disabling branch archiving
 
@@ -116,6 +116,7 @@ You can also monitor branch archiving using the Neon CLI or Neon API.
 The Neon CLI [branches list](/docs/cli/branches#list) command shows a branch's `Current State`. Branch states include:
 
 - `init` - the branch is being created but is not available for querying.
+- `resetting` - the branch is being reset to a specific point in time or LSN and is not yet available for querying.
 - `ready` - the branch is fully operational and ready for querying. Expect normal query response times.
 - `archived` - the branch is stored in cost-effective archive storage. Expect slow query response times.
 
@@ -140,6 +141,7 @@ curl --request GET \
 The response includes a `current_state`, a `state_changed_at` timestamp for when the current state began, and a `pending_state` if the branch is currently transitioning between states. State values include:
 
 - `init` - the branch is being created but is not available for querying.
+- `resetting` - the branch is being reset to a specific point in time or LSN and is not yet available for querying.
 - `ready` - the branch is fully operational and ready for querying. Expect normal query response times.
 - `archived` - the branch is stored in cost-effective archive storage. Expect slow query response times.
 
