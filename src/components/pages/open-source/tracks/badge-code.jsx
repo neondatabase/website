@@ -17,7 +17,12 @@ const BadgeCode = ({ title, code }) => {
   const { isCopied, copy } = useCopyPrompt(2000);
 
   const handleCopy = () =>
-    copy(code, () => sendGtagEvent('Open Source Badge Copied', { badge: title }));
+    copy(code, () =>
+      sendGtagEvent('Button Clicked', {
+        text: `Copy ${title} badge`,
+        tag_name: 'Open Source Program Badge',
+      })
+    );
 
   return (
     <div className="flex h-14 w-full items-center gap-x-3.5 rounded-full border border-white/10 bg-black-pure/50 py-2 pr-2 pl-6 md:gap-x-2 md:pl-5">

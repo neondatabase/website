@@ -53,7 +53,7 @@ No. Any open source project developers rely on can apply, whatever database it u
 </FaqItem>
 
 <FaqItem question="What do you ask in return?">
-Show the [Neon logo](/brand) with a link to neon.com in one place we agree on: your README, docs, or site. Label it "Sponsored by Neon", or "Powered by Neon" if the project runs on Neon. Keep it up for the term, and tell us if it moves or the project changes hands. No exclusivity, endorsements, or say in your roadmap or license.
+Show a [Neon badge](/programs/open-source#badges) in your README or docs: "Sponsored by Neon", or "Powered by Neon" if the project runs on Neon. Keep it up for the term, and tell us if it moves or the project changes hands. No exclusivity, endorsements, or say in your roadmap or license.
 </FaqItem>
 
 <FaqItem question="How do you choose projects and amounts?">
