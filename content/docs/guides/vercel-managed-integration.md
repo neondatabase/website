@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:43:43.171Z'
+updatedOn: '2026-12-23T17:22:08.647Z'
 ---
 
 <InfoBlock>
@@ -132,7 +132,7 @@ Preview branching creates an isolated Neon branch (copy-on-write) for each Git b
 If you've enabled [Managed Better Auth](/docs/auth/overview) on your production branch, it's automatically provisioned on preview branches too. Preview deployments receive `NEON_AUTH_BASE_URL` and `VITE_NEON_AUTH_URL` environment variables, letting you test authentication in isolated environments. Auth data branches with your database, so each preview has its own independent user profiles and sessions.
 </Admonition>
 
-To enable it, select **Preview** under **Create database branch for deployment** when you connect the project (step above). For a project that's already connected, open the database in Vercel, select **Projects**, open the menu (**⋮**) next to the project, select **Update Project Connection**, and select **Preview**.
+To enable it, select **Preview** under **Create database branch for deployment** when you connect the project (step above). For a project that's already connected, open the database in Vercel, select **Projects**, open the menu (**⋮**) next to the project, select **Update Project Connection**, and select **Preview**. If **Preview** can't be selected there, select **Remove Project Connection**, then connect the project again with **Preview** selected.
 
 Once enabled, the flow looks like this:
 
