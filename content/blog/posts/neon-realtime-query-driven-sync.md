@@ -1,9 +1,8 @@
 ---
 title: 'Let your queries decide what to load: Neon Realtime now supports query-driven sync'
 description: >-
-  Build live views over large Postgres datasets without downloading everything
-  upfront. Your queries determine which rows to load as you switch views, change
-  filters, or scroll; Neon Realtime keeps them in sync.
+  Your queries determine which rows to load as you switch views, change filters,
+  or scroll, and Neon Realtime keeps them in sync
 excerpt: >-
   With query-driven sync, the queries you write for your UI also decide which
   rows get loaded from Postgres. One Neon Realtime subscription keeps everything
