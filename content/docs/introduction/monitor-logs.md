@@ -8,10 +8,10 @@ summary: >-
   agent. Postgres logs need Postgres telemetry (in beta), which is on by default for new
   Free, Launch, and Scale projects; any other project can turn it on under
   Settings > Postgres. They
-  include a reviewed set of Postgres errors and warnings with names redacted,
+  include a fixed set of Postgres errors and warnings with names redacted,
   not the full server log.
 enableTableOfContents: true
-updatedOn: '2026-12-23T14:07:54.740Z'
+updatedOn: '2026-12-23T14:16:00.079Z'
 ---
 
 The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
@@ -35,7 +35,7 @@ The **Service** column names the specific function or bucket a line came from, s
 
 | Source             | What it logs                                                                                                            | Use it to                                                               | More                                                                                    |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| **Postgres**       | A reviewed set of Postgres errors and warnings, and PgBouncer stats and auth errors                                     | Find which query or service hit a database error                        | [Postgres logs](#postgres-logs)                                                         |
+| **Postgres**       | A fixed set of Postgres errors and warnings, and PgBouncer stats and auth errors                                        | Find which query or service hit a database error                        | [Postgres logs](#postgres-logs)                                                         |
 | **Functions**      | Your handler's `console.*` output, plus an `invoke begin` and `invoke end` line around each request                     | Trace a request through your code and see whether it finished           | [Function logs](/docs/compute/functions/logs)                                           |
 | **Object storage** | Each S3 request to a bucket, and bucket and object changes made in the Console or API, with levels from the HTTP status | See which requests failed and why, such as access errors or rate limits | [Object Storage logs](/docs/storage/logs)                                               |
 | **Realtime**       | Realtime service events, such as sessions closing                                                                       | Check what the Realtime service did on the branch                       | [Check the service logs](/docs/realtime/guides/subscribing#check-the-service-logs)      |
@@ -86,7 +86,16 @@ To change the setting with the [Neon API](https://api-docs.neon.tech/reference/u
 
 ### What Postgres logs include
 
-Postgres logs on the Logs page aren't the full Postgres server log. To keep your data private, Neon collects only Postgres and PgBouncer messages that it has reviewed and knows are free of query data, and replaces names in them with `[REDACTED]`. Today, that includes these Postgres messages:
+Postgres logs on the Logs page aren't the full Postgres server log. To keep your data out of the logs, Neon collects only a fixed list of messages and checks each one before it's added:
+
+- **Fixed text only.** Each message on the list has fixed wording in the Postgres or PgBouncer source code. Neon checks that the wording can't include your queries, values, or table contents before the message is allowed.
+- **Names redacted on your compute.** A table name or SQL token inside quotes is replaced with `[REDACTED]` before the line leaves your compute.
+- **No SQL statements.** The statement that caused an error isn't logged.
+- **Everything else is dropped,** including any message with extra text.
+
+Each line still shows connection details from the Postgres log prefix: the time, the SQLSTATE code, the role name (`user=`), the database OID, the application name (`app=`), and the process ID.
+
+Today, the list includes these Postgres messages:
 
 | SQLSTATE | Level   | Message                                                                         |
 | -------- | ------- | ------------------------------------------------------------------------------- |
@@ -148,13 +157,13 @@ The logs don't record when or why a table went missing, so ask the agent to prop
 
 The Logs page and export integrations are two separate ways to see Postgres logs, and you can use both:
 
-|                  | Logs page                                        | Export integration                                                                                                                                                |
-| ---------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Where you see it | Neon Console, Neon CLI, and the Neon API         | Your observability platform, through [OpenTelemetry](/docs/guides/opentelemetry), [Datadog](/docs/guides/datadog), or [Grafana Cloud](/docs/guides/grafana-cloud) |
-| Plans            | All plans                                        | Scale                                                                                                                                                             |
-| Setup            | Postgres telemetry on for the project            | An integration on the project. Postgres telemetry isn't needed.                                                                                                   |
-| Postgres content | The reviewed messages above, with names redacted | The full Postgres server log, as set by [logging parameters](/docs/reference/metrics-logs#postgres-logs)                                                          |
-| Retention        | 30 days                                          | Set by your platform                                                                                                                                              |
+|                  | Logs page                                 | Export integration                                                                                                                                                |
+| ---------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where you see it | Neon Console, Neon CLI, and the Neon API  | Your observability platform, through [OpenTelemetry](/docs/guides/opentelemetry), [Datadog](/docs/guides/datadog), or [Grafana Cloud](/docs/guides/grafana-cloud) |
+| Plans            | All plans                                 | Scale                                                                                                                                                             |
+| Setup            | Postgres telemetry on for the project     | An integration on the project. Postgres telemetry isn't needed.                                                                                                   |
+| Postgres content | The fixed list above, with names redacted | The full Postgres server log, as set by [logging parameters](/docs/reference/metrics-logs#postgres-logs)                                                          |
+| Retention        | 30 days                                   | Set by your platform                                                                                                                                              |
 
 ## Log retention
 
