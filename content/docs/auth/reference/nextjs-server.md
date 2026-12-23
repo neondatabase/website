@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-12-15T17:50:34.649Z'
+updatedOn: '2026-12-23T08:55:54.072Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -825,10 +825,10 @@ Ban a user. Available for users with admin role.
 <details>
 <summary>View parameters</summary>
 
-| Parameter       | Type   | Required |
-| --------------- | ------ | -------- |
-| <tt>userId</tt> | string | ✓        |
-| <tt>reason</tt> | string |          |
+| Parameter          | Type   | Required |
+| ------------------ | ------ | -------- |
+| <tt>userId</tt>    | string | ✓        |
+| <tt>banReason</tt> | string |          |
 
 </details>
 
@@ -838,7 +838,7 @@ Ban a user. Available for users with admin role.
 ```typescript
 const { data, error } = await auth.admin.banUser({
   userId: 'user-id',
-  reason: 'Violation of terms',
+  banReason: 'Violation of terms',
 });
 ```
 
