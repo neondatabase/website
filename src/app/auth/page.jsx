@@ -38,10 +38,10 @@ const AuthPage = () => (
       logos={[]}
       testIdPrefix="auth"
     />
+    <AgentSetup id="auth-setup" className="pb-0 lg:pb-0 md:pb-0" {...authPageContent.setup} />
     <Benefits content={authPageContent.benefits} />
-    <Identity content={authPageContent.identity} />
-    <AgentSetup id="auth-setup" {...authPageContent.setup} />
     <Branching content={authPageContent.branching} />
+    <Identity content={authPageContent.identity} />
     <Collections items={authPageContent.learn} />
     <Faq
       className="mt-40! xl:mt-32! lg:mt-24! md:mt-20! [&_p_a]:underline [&_p_a]:underline-offset-2"

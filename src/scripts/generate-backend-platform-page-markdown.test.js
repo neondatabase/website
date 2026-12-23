@@ -168,8 +168,10 @@ describe('backend platform page Markdown', () => {
     expect(markdown).toContain('Managed Better Auth works with the rest of the Neon backend:');
     const headings = [
       setup.title,
+      authPageContent.benefits.title,
       branching.title,
-      'Build with Managed Better Auth',
+      authPageContent.identity.title,
+      'Resources to get started',
       'Frequently asked questions',
       'Deep dives',
     ];

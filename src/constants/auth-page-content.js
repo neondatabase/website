@@ -114,8 +114,9 @@ const authPageContent = {
     },
   },
   benefits: {
-    title: 'Already on Neon?',
-    highlightedTitle: 'Add sign-in without setting up another service or running an auth server.',
+    title: 'Neon hosts Better Auth for you.',
+    highlightedTitle:
+      'Use familiar APIs and choose between prebuilt sign-in forms and your own UI.',
     items: [
       {
         id: 'foundation',
@@ -192,10 +193,10 @@ const authPageContent = {
     },
   },
   branching: {
-    label: 'Branches with your data',
-    title: 'Build previews you can actually log into',
+    label: 'Preview environments',
+    title: 'Auth branches with the rest of your Neon backend',
     description:
-      'Each preview gets its own Auth URL and a copy of your users and settings. Test a password reset or a new OAuth provider without changing production accounts.',
+      'Each branch gets its own Auth URL and a copy of your users and settings. That means you can sign in to a preview, reset a password, or try a new OAuth provider without changing production accounts.',
     diagramAlt:
       'A production branch forks a preview branch with its own users, auth, and sessions. A preview user is verified and their session becomes active. A separate staging branch is deleted after its tests pass.',
     caption: 'Set up a branch for each preview',
@@ -229,9 +230,9 @@ const authPageContent = {
     ],
   },
   setup: {
-    title: 'Set up Managed Better Auth with your agent',
+    title: 'Already on Neon? Ask your agent to add sign-in to your app',
     description:
-      'Copy this prompt into your coding agent to add email and password sign-in to your app and test it with a new account.',
+      'Copy this prompt into your coding agent to set up email and password sign-in and test it with a new account. There’s no separate auth server to run.',
     prompt: {
       src: 'public/prompts/auth-landing.md',
       title: 'Agent prompt',
@@ -247,8 +248,8 @@ const authPageContent = {
     {
       id: 'auth-learn',
       label: 'Learn',
-      title: 'Build with Managed Better Auth.',
-      description: 'Add sign-in to your app, try a working example, or get ready for production.',
+      title: 'Resources to get started.',
+      description: 'Follow these guides and examples to add sign-in to your app on Neon.',
       items: [
         {
           type: 'Docs',
