@@ -7,13 +7,16 @@ import {
   REGISTRY_PARTNER_CATEGORY,
   hasRegistryEnvironmentRequirements,
   isInlineCodeSafe,
+  isPythonRegistryTemplate,
   registryCategoryIds,
   registryCategoryLabel,
   registryEnvironmentRequiredLabel,
+  registryLanguageLabel,
   registryProviderLabel,
   registryTemplateCategories,
   registryTemplateFeatures,
   registryTemplateFilters,
+  registryTemplateLanguage,
   registryTemplatePageHref,
   registryTemplateSource,
   registryTemplateSourceUrl,
@@ -79,6 +82,9 @@ const builtWithLine = (template) =>
     )
     .join(', ');
 
+const languageLine = (template) =>
+  `- Language: ${registryLanguageLabel(registryTemplateLanguage(template))}`;
+
 const installsLine = (totals) =>
   totals?.installs > 0 &&
   `- Installs: ${totals.installs.toLocaleString('en-US')} all time, counted since ${totals.since}`;
@@ -90,6 +96,7 @@ const templateFacts = (template, totals) => {
   const categories = categoriesLine(template);
   return [
     `- Built by: ${builtByLine(template)}`,
+    languageLine(template),
     categories && `- Categories: ${categories}`,
     installsLine(totals),
     `- Install: \`${installCommandFor(template.id)}\``,
@@ -177,6 +184,12 @@ const renderOperation = (operation, installCommand) => {
 
 const RUN_LOCALLY = `run it locally with [\`neon dev\`](${BASE_URL}/docs/cli/dev.md) first, and deploy it to a branch with [\`neon deploy\`](${BASE_URL}/docs/compute/functions/deploy.md) once it works.`;
 
+// `neon dev` doesn't run Python functions, so a Python template runs on its framework's server.
+const RUN_PYTHON_LOCALLY = `run the app locally with your framework's own server, such as uvicorn, because [\`neon dev\`](${BASE_URL}/docs/cli/dev.md) doesn't run [Python functions](${absoluteUrl(LINKS.functionsPython)}.md). Deploy it to a branch with [\`neon deploy\`](${BASE_URL}/docs/compute/functions/deploy.md) to test it on Neon.`;
+
+const runInstructions = (template) =>
+  isPythonRegistryTemplate(template) ? RUN_PYTHON_LOCALLY : RUN_LOCALLY;
+
 const renderOperationList = (operations, installCommand) =>
   operations.map((operation) => renderOperation(operation, installCommand)).join('\n\n');
 
@@ -225,6 +238,7 @@ export const renderTemplateMarkdown = ({
     [
       sourceLine(template),
       `- Built by: ${builtByLine(template)}`,
+      languageLine(template),
       categoriesLine(template) && `- Categories: ${categoriesLine(template)}`,
       builtWithLine(template) && `- Built with: ${builtWithLine(template)}`,
       installsLine(totalInstalls(installs)),
@@ -242,8 +256,8 @@ export const renderTemplateMarkdown = ({
       ].join('\n\n'),
     !renderedReadme &&
       (operations.length === 0
-        ? `## What it does\n\nThis template has a single handler and no named operations, so it's a starting point for your own code. To try it, ${RUN_LOCALLY}`
-        : `## Run it\n\nInstalling a template doesn't deploy it, so ${RUN_LOCALLY}`),
+        ? `## What it does\n\nThis template has a single handler and no named operations, so it's a starting point for your own code. To try it, ${runInstructions(template)}`
+        : `## Run it\n\nInstalling a template doesn't deploy it, so ${runInstructions(template)}`),
     environment.length > 0 &&
       !readmeHas('environment') &&
       [

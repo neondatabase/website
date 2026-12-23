@@ -19,10 +19,13 @@ import GitHubIcon from 'icons/docs/sidebar/github.inline.svg';
 import {
   hasRegistryEnvironmentRequirements,
   isInlineCodeSafe,
+  isPythonRegistryTemplate,
   registryCategoryLabel,
+  registryLanguageLabel,
   registryProviderLabel,
   registryTemplateCategories,
   registryTemplateFeatures,
+  registryTemplateLanguage,
   registryTemplateSourceUrl,
 } from 'utils/function-registry';
 import getRelatedFunctionTemplates from 'utils/get-related-function-templates';
@@ -56,8 +59,47 @@ DetailRow.propTypes = {
   children: PropTypes.node.isRequired,
 };
 
+const inlineLink = 'underline underline-offset-2';
+
+// `neon dev` doesn't run Python functions, so a Python template runs on its framework's server.
+const RunInstructions = ({ isPython }) =>
+  isPython ? (
+    <>
+      run the app locally with your framework&apos;s own server, such as uvicorn, because{' '}
+      <a className={inlineLink} href="/docs/cli/dev">
+        neon dev
+      </a>{' '}
+      doesn&apos;t run{' '}
+      <a className={inlineLink} href={LINKS.functionsPython}>
+        Python functions
+      </a>
+      . Deploy it to a branch with{' '}
+      <a className={inlineLink} href="/docs/compute/functions/deploy">
+        neon deploy
+      </a>{' '}
+      to test it on Neon.
+    </>
+  ) : (
+    <>
+      run it locally with{' '}
+      <a className={inlineLink} href="/docs/cli/dev">
+        neon dev
+      </a>{' '}
+      first, and deploy it to a branch with{' '}
+      <a className={inlineLink} href="/docs/compute/functions/deploy">
+        neon deploy
+      </a>{' '}
+      once it works.
+    </>
+  );
+
+RunInstructions.propTypes = {
+  isPython: PropTypes.bool.isRequired,
+};
+
 const TemplateDetail = async ({ template, templates, readme = null, installs = [] }) => {
   const installCommand = `neon functions new ${template.id}`;
+  const language = registryTemplateLanguage(template);
   const operations = template.operations ?? [];
   const environment = (template.environment ?? []).filter((item) => isInlineCodeSafe(item.name));
   const categories = registryTemplateCategories(template);
@@ -116,6 +158,14 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
                   </FunctionRegistryWebsiteLink>
                 </span>
               </span>
+            </DetailRow>
+            <DetailRow label="Language">
+              <a
+                href={`${LINKS.functionsTemplates}?language=${language}#library`}
+                className="inline-flex h-6 items-center border border-gray-new-20 px-2 font-mono text-[13px] leading-none tracking-tight text-gray-new-70 uppercase hover:border-gray-new-40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-1"
+              >
+                {registryLanguageLabel(language)}
+              </a>
             </DetailRow>
             {features.length > 0 && (
               <DetailRow label="Built with">
@@ -187,15 +237,7 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
                 {operations.length > 0
                   ? "Installing a template doesn't deploy it, so "
                   : "This template has a single handler and no named operations, so it's a starting point for your own code. To try it, "}
-                run it locally with{' '}
-                <a className="underline underline-offset-2" href="/docs/cli/dev">
-                  neon dev
-                </a>{' '}
-                first, and deploy it to a branch with{' '}
-                <a className="underline underline-offset-2" href="/docs/compute/functions/deploy">
-                  neon deploy
-                </a>{' '}
-                once it works.
+                <RunInstructions isPython={isPythonRegistryTemplate(template)} />
               </p>
             </section>
           )}
