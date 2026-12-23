@@ -25,7 +25,7 @@ export default {
             },
             {
               title: 'Realtime',
-              to: LINKS.realtime,
+              to: LINKS.realtimePage,
               description: 'Live SQL queries and reactive DX',
             },
             {
@@ -44,29 +44,34 @@ export default {
           title: 'Features',
           items: [
             {
-              title: 'Lakebase Architecture',
-              to: LINKS.architecture,
-              description: 'Storage-compute separation',
+              title: 'Branching',
+              to: LINKS.branchYourBackend,
+              description: 'Branch your entire backend in seconds',
+            },
+            {
+              title: 'Coding agent tools',
+              to: LINKS.agentSetup,
+              description: 'MCP server, CLI, and agent skills',
+            },
+            {
+              title: 'Backend as code',
+              to: LINKS.backendOverview,
+              description: 'Define your backend in one TypeScript file',
             },
             {
               title: 'Autoscaling',
               to: LINKS.autoscaling,
-              description: 'Automatic instance sizing',
+              description: 'Scale with traffic and to zero when idle',
             },
             {
-              title: 'Branching',
-              to: LINKS.branching,
-              description: 'Faster Postgres workflows',
-            },
-            {
-              title: 'Search',
-              to: LINKS.lakebaseSearch,
-              description: 'Vector, keyword, and hybrid search',
-            },
-            {
-              title: 'Instant Restore',
+              title: 'Instant restore',
               to: LINKS.instantRestore,
-              description: 'Instant recovery when mistakes happen',
+              description: 'Restore Postgres to a point in time',
+            },
+            {
+              title: 'The lakebase architecture',
+              to: LINKS.architecture,
+              description: 'How serverless Postgres works',
             },
           ],
         },

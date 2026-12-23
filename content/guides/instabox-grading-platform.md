@@ -4,7 +4,7 @@ subtitle: Grade each student submission on a fresh InstaBox machine with no cred
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-14T09:28:10.239Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 Auto-grading has grown fast: in [The Rise of Program Auto-grading in Introductory CS Courses](https://peer.asee.org/the-rise-of-program-auto-grading-in-introductory-cs-courses-a-case-study-of-zylabs), the zyLabs auto-grader went from 24,216 to 132,121 students a year between 2016 and 2020. With [InstaBox](https://instabox.sh), you can run each submission on a new machine that can't reach your keys or the internet, and then delete the machine.
@@ -358,7 +358,7 @@ const query = rawSql<{ user_name: string; best: number; total: number; attempts:
    GROUP BY s.user_id, s.user_name`,
   [assignmentId, user.classId, user.id]
 );
-return c.json(await realtime.seal({ query }));
+return c.json(await realtime.query(query).seal());
 ```
 
 Every Managed Better Auth JWT has an `o` claim with the session's active organization and the user's role in it. `requireUser` verifies the JWT and reads the class from that claim, so a user without an active class gets a `401`. The function then [seals](/docs/realtime/guides/queries#sealing-queries) the query with the class and user IDs, which means the client can subscribe to it but can't change it.

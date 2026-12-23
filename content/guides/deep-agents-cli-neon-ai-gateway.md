@@ -3,8 +3,9 @@ title: Use Deep Agents Code with Neon AI Gateway
 subtitle: Add three Neon AI Gateway providers to Deep Agents Code so Claude, GPT, and open-weight models each use their own endpoint, all with one Neon credential.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-21T00:00:00.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
 [Deep Agents Code](https://docs.langchain.com/oss/deepagents/code/overview) is LangChain's terminal coding agent, built on the Deep Agents SDK. You start it with `dcode`, and LangChain first called it Deep Agents CLI.
@@ -147,16 +148,13 @@ display_name = "Neon AI Gateway (Chat Completions)"
 api_key_env = "NEON_AI_GATEWAY_TOKEN"
 base_url = "https://br-lucky-lake-bntc8v5z-api.ai.c-10.us-east-2.aws.neon.tech/v1"
 class_path = "langchain_openai:ChatOpenAI"
-models = ["gemini-3-1-pro", "kimi-k3", "glm-5-3", "gpt-oss-120b"]
+models = ["kimi-k3"]
 
 [models.providers.neon.params]
 use_responses_api = false
 
 [models.providers.neon.profile]
 max_input_tokens = 1048576
-
-[models.providers.neon.profile."gpt-oss-120b"]
-max_input_tokens = 131072
 
 [models.providers.neon.profile."kimi-k3"]
 reasoning_output = true
@@ -167,17 +165,13 @@ display_name = "Neon AI Gateway (Responses)"
 api_key_env = "NEON_AI_GATEWAY_TOKEN"
 base_url = "https://br-lucky-lake-bntc8v5z-api.ai.c-10.us-east-2.aws.neon.tech/openai/v1"
 class_path = "langchain_openai:ChatOpenAI"
-models = ["gpt-6-1-sol", "gpt-5-5"]
+models = ["gpt-5-5"]
 
 [models.providers.neon-responses.params]
 use_responses_api = true
 
 [models.providers.neon-responses.profile]
 max_input_tokens = 922000
-
-[models.providers.neon-responses.profile."gpt-6-1-sol"]
-reasoning_output = true
-reasoning_effort_levels = ["low", "medium", "high", "xhigh", "max"]
 
 [models.providers.neon-responses.profile."gpt-5-5"]
 reasoning_output = true
@@ -188,7 +182,7 @@ display_name = "Neon AI Gateway (Anthropic Messages)"
 api_key_env = "NEON_AI_GATEWAY_TOKEN"
 base_url = "https://br-lucky-lake-bntc8v5z-api.ai.c-10.us-east-2.aws.neon.tech/anthropic"
 class_path = "langchain_anthropic:ChatAnthropic"
-models = ["claude-opus-5-5", "claude-sonnet-5-5"]
+models = ["claude-sonnet-5-5"]
 
 [models.providers.neon-anthropic.params]
 max_tokens = 16000
@@ -201,7 +195,7 @@ The config works like this:
 - `models` lists the models that appear in the `/model` switcher under the provider. It doesn't restrict requests. `-M neon:qwen35-122b-a10b` runs Qwen3.5 122B, which isn't in the list.
 - `params` passes constructor arguments to every model of the provider. `use_responses_api = false` keeps the Chat Completions provider off the Responses API, and `max_tokens = 16000` sets the output limit on Claude requests.
 - `profile` sets model limits and reasoning levels. `max_input_tokens` sets the context size that `/context` shows. According to the [config file reference](https://docs.langchain.com/oss/deepagents/code/config-file), auto-summarization falls back to a fixed trigger near 170,000 tokens when the profile has no `max_input_tokens`. The `reasoning_output` and `reasoning_effort_levels` keys set the levels that `/effort` offers. Without them, `/effort` reports that reasoning effort is not configurable for the model.
-- Claude Sonnet 5.5 and Claude Opus 5.5 have built-in profiles, so they need no profile tables. `max_output_tokens` doesn't change requests, and it only sets the output figure in the switcher, so this config leaves it out.
+- Claude Sonnet 5.5 has a built-in profile, so it needs no profile table. `max_output_tokens` doesn't change requests, and it only sets the output figure in the switcher, so this config leaves it out.
 - `[models].default` sets the model that starts a session when you don't pass `--model`. According to the config file reference, `[models].summarization_default` sets a separate model for conversation summaries.
 
 Deep Agents Code shows the provider's `display_name` in the switcher, but it has no per-model display name key. Models with a built-in profile show the name from that profile, like Claude Sonnet 5.5. Other models show their ID.
@@ -267,13 +261,7 @@ nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  deep-agents                        us
 
 Run `/model` in a session to open the switcher, type `neon` to filter it, and pick a model. Or start with a model with `--model`, like `dcode --model neon:kimi-k3`. The switcher lists the models in `models` under each provider. `-M` also accepts a model ID that isn't in the list.
 
-Each model needs an endpoint that accepts its tool calls. These models work with tool calls through the gateway:
-
-| Provider                               | Models                                                                                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `neon-anthropic:` (Anthropic Messages) | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`                                                                   |
-| `neon-responses:` (Responses)          | `gpt-6-1-sol`, `gpt-6-sol`, `gpt-5-5`, `gpt-5-3-codex`                                                                                           |
-| `neon:` (Chat Completions)             | `kimi-k3`, `glm-5-3`, `qwen35-122b-a10b`, `gpt-oss-120b`, `llama-4-maverick`, `grok-4-7`, `gemini-3-1-pro`, `gemini-3-8-flash`, `gemini-4-argon` |
+Each model needs an endpoint that accepts its tool calls. The table in [Route each model family to its endpoint](#route-each-model-family-to-its-endpoint) lists the model families that work with tool calls through the gateway, and the provider for each. To add a model, copy its ID from the [model catalog](/docs/ai-gateway/overview#available-models) into that provider's `models` list. If the model's context window differs from the provider's `max_input_tokens`, add a profile table for it with the value from the catalog's **Context** column.
 
 The switcher shows `gpt-5-5` only under Neon AI Gateway (Responses), so select it there.
 
@@ -327,7 +315,7 @@ The next request in an open session fails with the same `AnthropicAuthentication
 
 ## Route each model family to its endpoint
 
-Each provider talks to one gateway endpoint, and one credential works for all three:
+Each provider talks to one gateway endpoint, and one credential works for all three. These model families work with tool calls through the gateway:
 
 | Provider         | `class_path`                        | `base_url`                | Endpoint                 | Models                                        |
 | ---------------- | ----------------------------------- | ------------------------- | ------------------------ | --------------------------------------------- |
@@ -355,7 +343,7 @@ model: neon:gpt-oss-120b
 You count words. Reply with the number only.
 ```
 
-With this file, the subagent sends its requests to `gpt-oss-120b` on the Chat Completions endpoint, and the main agent stays on its own model. According to the [subagents reference](https://docs.langchain.com/oss/deepagents/code/subagents), this file format can't set tools, so the subagent gets the main agent's tools. In manual approval mode, Deep Agents Code asks before each `task` call, as in the [Subagents](#demo) tab.
+Add `gpt-oss-120b` to the `neon` provider's `models`, with a profile table for its context window, as described in [Choose a model](#choose-a-model). With this file, the subagent sends its requests to `gpt-oss-120b` on the Chat Completions endpoint, and the main agent stays on its own model. According to the [subagents reference](https://docs.langchain.com/oss/deepagents/code/subagents), this file format can't set tools, so the subagent gets the main agent's tools. In manual approval mode, Deep Agents Code asks before each `task` call, as in the [Subagents](#demo) tab.
 
 Skills are stored in `.deepagents/skills/<name>/SKILL.md`. This skill writes a one-line release note:
 
@@ -473,7 +461,7 @@ The full message is `Unexpected error (MissingCredentialsError): No credentials 
 <details>
 <summary>OpenAIInvalidRequestError: An internal error occurred</summary>
 
-The gateway rejected the request, and Deep Agents Code hides the gateway's message. Check that the model uses the provider shown in the table in [Choose a model](#choose-a-model), and that `[models]` has `openai_prompt_cache_key = false`, as in [Add the gateway as a provider](#add-the-gateway-as-a-provider).
+The gateway rejected the request, and Deep Agents Code hides the gateway's message. Check that the model uses the provider shown in the table in [Route each model family to its endpoint](#route-each-model-family-to-its-endpoint), and that `[models]` has `openai_prompt_cache_key = false`, as in [Add the gateway as a provider](#add-the-gateway-as-a-provider).
 
 </details>
 
@@ -487,7 +475,7 @@ The full message is `` `thinking={"type": "enabled", "budget_tokens": ...}` is n
 <details>
 <summary>AnthropicInvalidRequestError: An internal error occurred</summary>
 
-The gateway doesn't serve the model ID, and its message is `unknown model "<model-id>"`. Pick an ID from the [gateway catalog](/docs/ai-gateway/models).
+The gateway doesn't serve the model ID, and its message is `unknown model "<model-id>"`. Pick an ID from the [model catalog](/docs/ai-gateway/overview#available-models).
 
 </details>
 
@@ -515,7 +503,7 @@ The gateway sees the contents of each model request, which include the messages,
 </FaqItem>
 
 <FaqItem question="Which models can Deep Agents Code use through the gateway?">
-The models in the table in [Choose a model](#choose-a-model) work through the gateway. Claude models use `neon-anthropic`, and GPT models use `neon-responses`. Gemini, Kimi, GLM, and the other open-weight models use `neon`. Gemini needs `openai_prompt_cache_key = false` in `[models]`, which applies to every provider.
+The model families in the table in [Route each model family to its endpoint](#route-each-model-family-to-its-endpoint) work through the gateway. Claude models use `neon-anthropic`, and GPT models use `neon-responses`. Gemini, Kimi, GLM, and the other open-weight models use `neon`. Gemini needs `openai_prompt_cache_key = false` in `[models]`, which applies to every provider.
 </FaqItem>
 
 </Faq>
