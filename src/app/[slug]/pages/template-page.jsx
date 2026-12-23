@@ -15,12 +15,16 @@ export function generateMetadata({ params }) {
   return getTemplateMetadata(params.slug);
 }
 
-const TemplatePage = ({ params }) => {
+const TemplatePage = async ({ params }) => {
   const { slug } = params;
 
   const post = getPostBySlug(slug, TEMPLATE_PAGES_DIR_PATH);
   if (!post) return notFound();
   const { data, content } = post;
+  if (slug === 'migration-assistance') {
+    const { default: MigrationPage } = await import('components/pages/migration-assistance/page');
+    return <MigrationPage data={data} content={content} />;
+  }
   const tableOfContents = getTableOfContents(content);
   const gitHubPath = `${TEMPLATE_PAGES_DIR_PATH}/${slug}.md`;
 

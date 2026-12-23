@@ -74,23 +74,12 @@ const MobileMenuItem = ({ text, to, sections, ...otherProps }) => {
                         </h3>
                       )}
                       {variant === 'cards' ? (
-                        <>
-                          <MenuFeatureCards
-                            items={items}
-                            className="w-full flex-col gap-y-4 md:flex-row md:gap-x-4 sm:max-w-[480px] sm:flex-col sm:gap-y-6"
-                            linkProps={{ tagName: 'MobileMenu' }}
-                          />
-                          {footerLink && (
-                            <Link
-                              className="mt-4 w-fit text-[13px] leading-tight tracking-snug text-gray-new-40 dark:text-gray-new-60"
-                              to={footerLink.to}
-                              tagName="MobileMenu"
-                              tagText={footerLink.text}
-                            >
-                              {footerLink.text} &rarr;
-                            </Link>
-                          )}
-                        </>
+                        <MenuFeatureCards
+                          items={items}
+                          footerLink={footerLink}
+                          className="w-full flex-col gap-y-4 md:flex-row md:gap-x-4 sm:max-w-[480px] sm:flex-col sm:gap-y-6"
+                          linkProps={{ tagName: 'MobileMenu' }}
+                        />
                       ) : (
                         <ul className="flex flex-col gap-5">
                           {items.map(({ title, description, to, isExternal, tag }) => (

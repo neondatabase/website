@@ -625,6 +625,91 @@
     }
   }
 
+  /* Lined FAQ list: regular white questions, chevrons on the right. */
+  .faq-lined {
+    @apply mt-6 border-t border-gray-new-20 md:mt-5;
+
+    .faq-item {
+      @apply border-b border-gray-new-15;
+
+      summary {
+        @apply justify-between gap-6 py-4 md:gap-4 md:py-3.5;
+      }
+
+      summary h3 {
+        @apply text-lg leading-[26px] font-normal tracking-[-0.025em] text-white md:text-[17px] md:leading-6 md:text-pretty;
+      }
+
+      summary > span {
+        @apply top-2.5 order-last mr-2.5 rotate-135 border-gray-new-80 transition duration-300 motion-reduce:transition-none;
+      }
+
+      summary:hover > span {
+        @apply border-white;
+      }
+
+      &[open] summary > span {
+        @apply rotate-[315deg] border-white;
+      }
+
+      .faq-answer {
+        @apply -mt-1 pr-10 pb-5 pl-0 md:pr-0;
+
+        p {
+          @apply my-0 text-base leading-6 text-gray-new-70;
+        }
+      }
+    }
+  }
+
+  .migration-content {
+    .table-wrapper {
+      @apply my-7;
+
+      table {
+        @apply my-0;
+      }
+
+      td {
+        @apply align-top;
+      }
+    }
+
+    table:has(th:nth-child(2):last-child) {
+      @apply min-w-0;
+
+      td:first-child {
+        @apply w-1/4 md:w-1/3;
+      }
+    }
+
+    /* Keep customer names and their results together on narrow screens. */
+    #customer-results + .table-wrapper {
+      thead {
+        @apply sm:sr-only;
+      }
+
+      tbody tr {
+        @apply sm:grid sm:gap-1.5 sm:py-4;
+      }
+
+      td {
+        @apply sm:w-full sm:p-0 sm:text-base sm:leading-normal;
+      }
+
+      td:first-child a {
+        @apply sm:font-medium;
+      }
+    }
+
+    /* The methods table has a 500px minimum width and 16px scroll padding. */
+    @media (max-width: 539px) {
+      .table-wrapper:has(th:nth-child(4)) {
+        mask-image: linear-gradient(to left, transparent, black 16px);
+      }
+    }
+  }
+
   .prose-variable {
     @apply text-lg/normal tracking-extra-tight text-gray-new-70 sm:text-base;
 

@@ -124,7 +124,8 @@ export default {
             },
           ],
           footerLink: {
-            text: 'Moving a large database? Get migration help',
+            prompt: 'Moving a large database?',
+            text: 'Get migration help',
             to: LINKS.migrationAssistance,
           },
         },

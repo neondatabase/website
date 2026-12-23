@@ -7,7 +7,6 @@ import Aside from 'components/pages/blog-post/aside';
 import CodeBlock from 'components/pages/blog-post/code-block';
 import CodeTabs from 'components/pages/blog-post/code-tabs';
 import Content from 'components/pages/blog-post/content';
-import CTA from 'components/pages/blog-post/cta';
 import FunctionRegistryShowcase from 'components/pages/blog-post/function-registry-showcase';
 import Hero from 'components/pages/blog-post/hero';
 import MoreArticles from 'components/pages/blog-post/more-articles';
@@ -19,6 +18,7 @@ import Admonition from 'components/shared/admonition';
 import AnchorHeading from 'components/shared/anchor-heading';
 import BlogQuote from 'components/shared/blog-quote';
 import ChangelogForm from 'components/shared/changelog-form';
+import DocCta from 'components/shared/doc-cta';
 import EmbedTweet from 'components/shared/embed-tweet';
 import ImageZoom from 'components/shared/image-zoom';
 import JsonLd from 'components/shared/json-ld';
@@ -102,7 +102,7 @@ const mdxComponents = {
   Admonition,
   BlogQuote,
   CodeTabs,
-  CTA,
+  CTA: DocCta,
   EmbedTweet,
   FunctionRegistryShowcase,
   RequestForm: renderBlogRequestForm,
