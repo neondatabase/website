@@ -9,7 +9,7 @@ const CustomerResults = () => (
   <section
     id="lakebase-results"
     aria-labelledby="lakebase-results-heading"
-    className="scroll-mt-16 pt-40 safe-paddings text-white xl:pt-32 lg:pt-24 md:pt-20"
+    className="scroll-mt-16 pt-20 safe-paddings pb-40 text-white xl:pt-16 xl:pb-32 lg:pt-12 lg:pb-24 md:pt-10 md:pb-20"
   >
     <Container size="1344">
       <SectionLabel theme="white">{results.label}</SectionLabel>

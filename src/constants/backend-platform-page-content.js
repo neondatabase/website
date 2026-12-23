@@ -748,7 +748,7 @@ const lakebasePageContent = {
   },
   results: {
     label: 'Customer stories',
-    title: 'What teams achieved with Lakebase on Databricks',
+    title: 'What teams are achieving with Lakebase',
     items: [
       {
         company: 'Retool',

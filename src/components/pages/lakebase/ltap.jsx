@@ -12,7 +12,7 @@ const Ltap = () => (
   <section
     id="ltap"
     aria-labelledby="ltap-heading"
-    className="scroll-mt-16 py-40 safe-paddings text-white xl:py-32 lg:py-24 md:py-20"
+    className="scroll-mt-16 pt-20 safe-paddings pb-40 text-white xl:pt-16 xl:pb-32 lg:pt-12 lg:pb-24 md:pt-10 md:pb-20"
   >
     <Container size="1344">
       <div className="grid grid-cols-2 items-center gap-x-24 xl:gap-x-12 lg:grid-cols-1 lg:gap-y-12">

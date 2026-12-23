@@ -5,7 +5,6 @@ import Architecture from 'components/pages/lakebase/architecture';
 import Autoscaling from 'components/pages/lakebase/autoscaling';
 import CustomerResults from 'components/pages/lakebase/customer-results';
 import DynamicDatabases from 'components/pages/lakebase/dynamic-databases';
-import FromFirstLine from 'components/pages/lakebase/from-first-line';
 import HeroIllustration from 'components/pages/lakebase/hero/illustration';
 import Ltap from 'components/pages/lakebase/ltap';
 import AgentSetup from 'components/shared/agent-setup';
@@ -43,13 +42,12 @@ const LakebasePage = () => (
       testIdPrefix="lakebase"
     />
     <AgentSetup id="lakebase-setup" {...lakebasePageContent.setup} />
-    <Architecture />
-    <Ltap />
-    <Autoscaling content={lakebasePageContent.autoscaling} />
     <CustomerResults />
+    <Architecture />
+    <Autoscaling content={lakebasePageContent.autoscaling} />
     <DynamicDatabases />
-    <Configuration content={lakebasePageContent.configuration} id="data-api" />
-    <FromFirstLine />
+    <Ltap />
+    <Configuration className="py-0!" content={lakebasePageContent.configuration} id="data-api" />
     <Collections items={lakebasePageContent.learn} />
     <Faq
       className="mt-40! xl:mt-32! lg:mt-24! md:mt-20! [&_p_a]:underline [&_p_a]:underline-offset-2"

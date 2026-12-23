@@ -219,16 +219,17 @@ describe('backend platform page Markdown', () => {
     const { setup, faqItems, learn, deepDives, backendServices } = lakebasePageContent;
 
     expect(markdown).toContain('# Lakebase Postgres for apps and agents');
+    expect(markdown).not.toContain('From your first five users');
     expect(markdown).toContain(LINKS.lakebaseDatabricksQuickstart);
     expect(markdown).toContain((await fs.readFile(setup.prompt.src, 'utf8')).trim());
     const positions = [
       `## ${setup.title}`,
+      '## What teams are achieving with Lakebase',
       '### Instant branching',
       '### Point-in-time restore',
       '### A database built for agents',
       '## Query Postgres over HTTPS from your app',
       '### data-api.ts',
-      "## From your first five users to the world's largest teams",
       '## Resources to get started',
       '## Frequently asked questions',
       '## Deep dives',
@@ -325,11 +326,12 @@ describe('backend platform page Markdown', () => {
     const { architecture, ltap, autoscaling, results, dynamicDatabases } = lakebasePageContent;
 
     const positions = [
-      `## ${architecture.title} ${architecture.highlightedTitle} ${architecture.titleAfterHighlight}`,
-      `## ${ltap.title}`,
-      `## ${autoscaling.label}`,
       `## ${results.title}`,
+      `## ${architecture.title} ${architecture.highlightedTitle} ${architecture.titleAfterHighlight}`,
+      `## ${autoscaling.label}`,
       `## ${dynamicDatabases.title}`,
+      `## ${ltap.title}`,
+      `## ${lakebasePageContent.configuration.title}`,
     ].map((heading) => markdown.indexOf(heading));
     expect(positions).not.toContain(-1);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
