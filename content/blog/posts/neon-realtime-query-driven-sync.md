@@ -16,8 +16,8 @@ authors:
   - sam-willis
   - kevin-de-porre
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/cover.jpg
+  alt: Query-driven sync in Neon Realtime
 isFeatured: false
 seo:
   title: Query-driven sync in Neon Realtime - Neon
@@ -30,7 +30,7 @@ seo:
   ogDescription: >-
     Neon Realtime query-driven sync loads only the Postgres rows your queries
     need and keeps them live. See how live pagination works in two demos.
-  image: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/social.jpg
 ---
 
 Picture an app with live data, like a project management tool. The data on screen is always changing, and there are two things behind that:
@@ -83,8 +83,6 @@ LIMIT 10;
 
 Say it returns tasks 100 down to 91. You click Next, and page two shows tasks 90 down to 81.
 
-**[IMAGE: page one shows tasks 100 to 91, and page two shows tasks 90 to 81]**
-
 You're halfway down page two when a teammate creates task 101. Since the list is sorted newest first, 101 goes to the top of page one. Everything else moves down by one spot:
 
 - Page one now shows tasks 101 to 92
@@ -92,7 +90,10 @@ You're halfway down page two when a teammate creates task 101. Since the list is
 - Page two now shows tasks 91 to 82
 - Task 81 moves to page three
 
-**[IMAGE: task 101 is added to the top of page one, and task 91 moves to page two]**
+<video autoPlay muted loop playsInline width="708" height="562" aria-label="Inserting task 101 moves task 91 from page one to page two">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/live-pagination-insert.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/live-pagination-insert.mp4" type="video/mp4" />
+</video>
 
 No one edited task 91 in Postgres. It moved to page two only because of a task added above it. To keep your screen correct, the app has to notice that change and move task 91 too.
 
@@ -103,11 +104,17 @@ Now imagine each page is its own live query. Page one has `LIMIT 10`, and page t
 
 These glitches are brief, but you have to handle them. For infinite scrolling, you also need to add a subscription every time someone reaches the bottom of the list.
 
-**[IMAGE: two live queries update at different times, so task 91 shows up twice or not at all]**
+<video autoPlay muted loop playsInline width="708" height="712" aria-label="Independent page updates duplicate or hide task 91, while a single sorted list keeps both pages consistent">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/page-boundary-glitches.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/page-boundary-glitches.mp4" type="video/mp4" />
+</video>
 
 Ideally, we'd work with one ordered set of tasks in the browser, so both pages update together. But we'd still like to load just 10 tasks when someone opens the app. That's where query-driven sync comes in.
 
-**[IMAGE: one ordered set of tasks in the browser, with each page as a slice of it]**
+<video autoPlay muted loop playsInline width="708" height="250" aria-label="Live pagination loads the first 10 tasks instead of all 500">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/loading-first-10-of-500.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/loading-first-10-of-500.mp4" type="video/mp4" />
+</video>
 
 ## Building live pagination with Neon Realtime and query-driven sync
 
@@ -147,7 +154,10 @@ Query-driven sync lets us separate loading rows from keeping them up to date. Fo
 
 Here's how each part works.
 
-**[IMAGE: one subscription for the whole query, with a short read loading each page]**
+<video autoPlay muted loop playsInline width="708" height="472" aria-label="The Realtime SDK uses a single subscription and reads each page on demand">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/query-driven-sync.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/query-driven-sync.mp4" type="video/mp4" />
+</video>
 
 #### One subscription for the whole query
 
@@ -199,13 +209,16 @@ You click Next, and Postgres starts reading page two. Task 88 is on it. While th
 
 If you apply everything in arrival order, the delete has nothing to delete. A moment later the page arrives, and there's task 88, back from the dead. You could sit there with a perfectly healthy WebSocket connection and a task that no longer exists in Postgres. There won't be another delete to fix it.
 
-**[IMAGE: the delete for task 88 arrives before the page that contains it, so task 88 reappears]**
-
 We gave each page a precise starting point in the live change stream. Here's what happens on the wire:
 
 1. Postgres reads the page at a point in time. Each read gets a fresh snapshot. Realtime sends a `subset_start` message. Its `first_sequence` field tells the SDK which change to start applying after the snapshot.
 2. The SDK collects the rows and buffers changes. The page can arrive in several batches, interleaved with live updates on the same WebSocket. The SDK holds on to changes from that sequence number onward, including the delete.
 3. The SDK publishes one update. When `subset_end` arrives, the SDK merges the rows by key and applies the buffered changes in order. By the time your app sees the new page, task 88 is gone.
+
+<video autoPlay muted loop playsInline width="708" height="342" aria-label="The SDK buffers the deletion of task 88 while loading the page and removes it before updating React">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/delete-during-page-load.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/delete-during-page-load.mp4" type="video/mp4" />
+</video>
 
 An empty page gets a `subset_end` too. Otherwise the client couldn't tell the difference between "you've reached the end of the list" and "the rest of the rows haven't arrived yet."
 
@@ -217,7 +230,10 @@ There's one more detail to get right. What if the row your teammate deleted was 
 
 Say the first read returned IDs 100 through 91. This time, someone deletes 91 before you click Next. There are now only nine of the original tasks ahead of 90. If you ask Postgres to skip 10 rows with `OFFSET 10`, you'll skip 90 too.
 
-**[IMAGE: after task 91 is deleted, OFFSET 10 skips task 90]**
+<video autoPlay muted loop playsInline width="708" height="280" aria-label="After task 91 is deleted, OFFSET skips task 90 while a cursor returns it">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/next-page-start.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/next-page-start.mp4" type="video/mp4" />
+</video>
 
 The SDK records where the original read ended before applying any buffered changes. The next read asks for `id < 91` and picks up at 90.
 
@@ -227,7 +243,10 @@ If you're sorting by something several tasks might share, like priority, add a u
 
 To show live pagination in action, we built a [shared task list](https://github.com/neondatabase/examples/tree/main/realtime/with-live-pagination): the task tracker from the start of this post, as a React app with 500 todos and Previous and Next buttons. Open it in two windows and go to page two in one of them. Add a todo in the other, and watch the first task on your page move down one spot as the last task from page one takes its place.
 
-**[CLIP: live pagination demo in two windows]**
+<video autoPlay muted loop playsInline width="708" height="398" aria-label="Two windows show a shared task list updating across pages when a new task is added">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/live-demo.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/live-demo.mp4" type="video/mp4" />
+</video>
 
 The client opens one subscription and asks for 10 rows at a time:
 
@@ -270,7 +289,10 @@ const { data: todos, fetchNextPage } = useLiveInfiniteQuery(
 );
 ```
 
-**[CLIP: TanStack DB demo with infinite scroll and filters in two windows]**
+<video autoPlay muted loop playsInline width="708" height="398" aria-label="Two windows show live updates with TanStack DB filters and infinite scrolling">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/tanstack-demo.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/tanstack-demo.mp4" type="video/mp4" />
+</video>
 
 There's one difference from the SDK demo. There, switching to Active changes the parent query and starts a new subscription. Here, switching filters changes what the collection reads without replacing the workspace subscription. Open the app in two windows, select Active in one and Completed in the other, then add a task and check it off. You'll see it leave one list and land at the top of the other.
 
