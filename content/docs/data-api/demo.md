@@ -10,7 +10,7 @@ summary: >-
   for a working end-to-end example of Data API query patterns, RLS setup, and
   ON DELETE CASCADE.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-22T19:21:49.673Z'
 ---
 
 This tutorial uses a note-taking app to show how Neon's Data API works with the `@neondatabase/neon-js` client library to write queries from your frontend code, with authentication and Row-Level Security (RLS) policies keeping your data secure. The Data API is compatible with PostgREST, so you can use any PostgREST client library.
@@ -141,7 +141,7 @@ export const notes = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow(),
     shared: boolean('shared').default(false),
-  }
+  },
   (table) => [
     // ... RLS policies defined here
   ]
@@ -154,7 +154,7 @@ export const paragraphs = pgTable(
     noteId: uuid('note_id').references(() => notes.id),
     content: text('content').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
-  }
+  },
   (table) => [
     // ... RLS policies defined here
   ]

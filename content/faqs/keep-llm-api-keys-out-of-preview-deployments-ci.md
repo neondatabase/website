@@ -2,7 +2,7 @@
 title: "How do I keep LLM API keys out of preview deployments and CI?"
 subtitle: "Use Neon AI Gateway credentials instead of provider keys: each credential is bound to a branch and its descendants, each branch gets its own gateway host, and Neon Functions receive the credential automatically."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-07T16:00:28.768Z'
+updatedOn: '2026-12-21T15:04:57.098Z'
 isDraft: false
 previousLink:
   title: 'What are the best ways to give preview deployments on Vercel or Netlify their own isolated Postgres database with real data?'
@@ -54,6 +54,8 @@ neon credentials create --scope ai_gateway:invoke --name ci --branch main
 ```
 
 The `api_token` is printed once. Because CI branches descend from `main`, that one token works across them without granting access to any other lineage ([`neon credentials`](/docs/cli/credentials)). Right after `neon deploy` on a new branch, the first gateway call can return a `403` while the credential propagates; it clears within seconds, so retry ([backend overview](/docs/get-started/backend-overview#ai-gateway-the-model-call)).
+
+The same applies to coding agents. Instead of an Anthropic or OpenAI key on every developer's machine, give Claude Code, the Codex CLI, or OpenCode its own Neon credential, which you can revoke without affecting your apps or other agents ([coding agents with AI Gateway](/docs/ai-gateway/coding-agents)).
 
 ## Rotate and revoke
 

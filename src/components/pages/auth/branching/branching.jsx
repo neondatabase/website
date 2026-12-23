@@ -2,6 +2,7 @@ import Image from 'next/image';
 import PropTypes from 'prop-types';
 
 import Container from 'components/shared/container';
+import Link from 'components/shared/link';
 import SectionLabel from 'components/shared/section-label';
 import loginIcon from 'icons/auth/branching/login.svg';
 import oauthIcon from 'icons/auth/branching/oauth.svg';
@@ -44,17 +45,24 @@ const Branching = ({ content }) => (
       </div>
 
       <div className="mt-12 flex items-center justify-between gap-x-8 gap-y-6 xl:flex-col xl:items-start md:mt-8">
-        <p className="text-xl leading-normal tracking-extra-tight text-gray-new-85 md:text-lg">
+        <Link
+          className="gap-2 text-xl leading-normal tracking-extra-tight md:text-lg"
+          theme="green"
+          to={content.guideUrl}
+          withArrow
+        >
           {content.caption}
-        </p>
+        </Link>
         <ul className="flex flex-wrap gap-2.5">
-          {content.capabilities.map(({ id, label }) => (
-            <li
-              className="flex shrink-0 items-center gap-2 border border-gray-new-20 px-3.5 py-3 font-mono text-[0.9375rem] leading-none font-medium text-gray-new-70 uppercase md:px-3 md:py-2.5 md:text-xs"
-              key={id}
-            >
-              <Image className="size-4 shrink-0" src={ICONS[id]} width={16} height={16} alt="" />
-              {label}
+          {content.capabilities.map(({ id, label, url }) => (
+            <li key={id}>
+              <Link
+                className="flex items-center gap-2 border border-gray-new-20 px-3.5 py-3 font-mono text-[0.9375rem] leading-none font-medium text-gray-new-70 uppercase hover:border-gray-new-50 hover:text-white md:px-3 md:py-2.5 md:text-xs"
+                to={url}
+              >
+                <Image className="size-4 shrink-0" src={ICONS[id]} width={16} height={16} alt="" />
+                {label}
+              </Link>
             </li>
           ))}
         </ul>
@@ -70,10 +78,12 @@ Branching.propTypes = {
     description: PropTypes.string.isRequired,
     diagramAlt: PropTypes.string.isRequired,
     caption: PropTypes.string.isRequired,
+    guideUrl: PropTypes.string.isRequired,
     capabilities: PropTypes.arrayOf(
       PropTypes.shape({
         id: PropTypes.oneOf(Object.keys(ICONS)).isRequired,
         label: PropTypes.string.isRequired,
+        url: PropTypes.string.isRequired,
       })
     ).isRequired,
   }).isRequired,

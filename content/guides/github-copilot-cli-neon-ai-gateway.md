@@ -3,8 +3,9 @@ title: Use GitHub Copilot CLI with Neon AI Gateway
 subtitle: Add Neon AI Gateway to GitHub Copilot CLI as bring-your-own-key providers and run Claude, GPT, Kimi, GLM, and Qwen models with one Neon credential, without a GitHub sign-in.
 author: rishi-raj-jain
 enableTableOfContents: true
+excludeFromBlog: true
 createdAt: '2026-12-21T03:00:00.000Z'
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-21T19:37:48.749Z'
 ---
 
 [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) is GitHub's coding agent for your terminal. Along with the models in a Copilot subscription, it can send requests to your own model providers, which GitHub calls bring your own key (BYOK).
@@ -206,11 +207,11 @@ In the file above:
 
 - `apiKeyCommand` runs your shell command before each request to that provider. According to [GitHub's docs](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference), the command must finish within 30 seconds. Copilot CLI uses its output, without the surrounding whitespace, as the key. The key isn't stored in the file.
 - `type` is `anthropic` for Anthropic Messages, and `openai` for the other two. `wireApi: "responses"` selects the Responses API for the GPT provider. The default is `completions`, and Copilot CLI ignores `wireApi` for Anthropic.
-- `maxOutputTokens` is the model's output limit from the [gateway catalog](/docs/ai-gateway/models). `maxPromptTokens` is the context window minus that output limit. Without these fields, Copilot CLI warns that the model isn't in its built-in catalog and uses its defaults.
+- `maxOutputTokens` is the model's output limit, the `limit.output` value in [`neon.com/models.json`](https://neon.com/models.json). `maxPromptTokens` is the context window minus that output limit. Without these fields, Copilot CLI warns that the model isn't in its built-in catalog and uses its defaults.
 - `capabilities.supports.vision` lets the model receive images, which Copilot CLI doesn't send to BYOK models by default. See [Images](#images).
 - `reasoning_effort` lists the levels that the picker and `--effort` accept for the model.
 
-Copilot CLI reads `providers.json` when it starts, so restart `copilot` after you edit it. For another model from the [gateway catalog](/docs/ai-gateway/models), copy its ID, choose the provider for its API family, and set the two token limits with the rule above.
+Copilot CLI reads `providers.json` when it starts, so restart `copilot` after you edit it. For another model from the [model catalog](/docs/ai-gateway/overview#available-models), copy its ID, choose the provider for its family from the table in [Choose a model](#choose-a-model), and set the two token limits with the rule above.
 
 ## Check the connection
 
@@ -251,17 +252,17 @@ To make a model the default for future sessions, run `/model --global` in a sess
 
 With that setting, `copilot` starts on GPT-6.1 Sol without a `--model` flag.
 
-These models work with tool calls in Copilot CLI 1.0.129-0 through the endpoint shown:
+These model families work with tool calls through the gateway. Copy each model ID from the [model catalog](/docs/ai-gateway/overview#available-models):
 
-| Endpoint in `providers.json` | Models                                                                 |
-| ---------------------------- | ---------------------------------------------------------------------- |
-| Anthropic Messages           | Claude Sonnet 5.5, Claude Opus 5.5, Claude Haiku 5.5, Claude Fable 5.2 |
-| OpenAI Responses             | GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, GPT-5.5, and GPT-5.3 Codex         |
-| Chat Completions             | Kimi K3, GLM-5.3, Qwen3.5 122B, Grok 4.7, and gpt-oss-120b             |
+| Models                             | Provider in `providers.json` | Endpoint           |
+| ---------------------------------- | ---------------------------- | ------------------ |
+| Claude                             | `neon-anthropic`             | Anthropic Messages |
+| GPT                                | `neon-responses`             | OpenAI Responses   |
+| Kimi, GLM, Qwen, Grok, and gpt-oss | `neon-chat`                  | Chat Completions   |
 
 Copilot CLI adds `cache_control` markers to every Claude request, so Claude models cache prompts with no setup. Later requests in a session then read most of their input from the cache. That's why this guide routes Claude models through the Anthropic Messages endpoint.
 
-Copilot CLI sends a freeform `apply_patch` tool to GPT models, which requires the Responses endpoint. Use the `neon-responses` provider for GPT-5 and GPT-6 models.
+Copilot CLI sends a freeform `apply_patch` tool to GPT models, which requires the Responses endpoint. Use the `neon-responses` provider for GPT models.
 
 ## Rotate and revoke the credential
 
@@ -353,7 +354,7 @@ copilot-neon() (
 
 Replace `br-broad-pine-bn6341vw` with your branch host. Then run `copilot-neon claude-sonnet-5-5`. The parentheses run the function in a subshell, so the variables don't stay in your shell.
 
-When `providers.json` and these variables are both set, the variables win in Copilot CLI 1.0.129-0, even for a model that `providers.json` declares. GitHub's configuration reference says the opposite, so don't set both.
+When `providers.json` and these variables are both set, the variables win, even for a model that `providers.json` declares. GitHub's configuration reference says the opposite, so don't set both.
 
 Copilot CLI removes the `COPILOT_PROVIDER_*` variables, including an exported `COPILOT_PROVIDER_API_KEY`, from the commands it runs. A command can still read the token file, so keep the file outside your project folders.
 
@@ -426,7 +427,7 @@ Use `--output-format=json` to get one JSON event per line. The last line has `"t
 
 ## Images
 
-BYOK models are text-only unless you turn on vision, with `capabilities.supports.vision` in `providers.json` or `COPILOT_PROVIDER_VISION=true` with environment variables. Without it, an image in a tool result, like a file the agent views, is left out of the request. The model says it can't see the image. Turn on vision only for models whose entry in the [gateway catalog](/docs/ai-gateway/models) lists image input.
+BYOK models are text-only unless you turn on vision, with `capabilities.supports.vision` in `providers.json` or `COPILOT_PROVIDER_VISION=true` with environment variables. Without it, an image in a tool result, like a file the agent views, is left out of the request. The model says it can't see the image. Turn on vision only for models that list image input in the [model catalog](/docs/ai-gateway/overview#available-models)'s **Inputs** column.
 
 ## Offline mode and telemetry
 

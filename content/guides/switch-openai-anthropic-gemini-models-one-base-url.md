@@ -4,7 +4,7 @@ subtitle: 'Point the OpenAI SDK at Neon AI Gateway once, then call GPT, Claude, 
 author: neon-team
 enableTableOfContents: true
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-22T17:34:29.810Z'
 ---
 
 To call OpenAI, Anthropic, and Google Gemini models from the same code, set the OpenAI SDK's base URL to your [Neon AI Gateway](/docs/ai-gateway/overview) endpoint and its API key to your Neon credential. After that one change, switching providers means changing the `model` string: `gpt-5-4-mini`, `claude-sonnet-4-6`, or `gemini-3-flash`. You don't need an Anthropic or Google SDK, and you don't need provider API keys.
@@ -293,7 +293,7 @@ The request format is shared, but a few models behave differently ([switching mo
 
 ## Pricing and limits
 
-Every model is billed at the provider's published per-token rate, with no markup, and usage for all three providers draws down the same credit balance ([pricing](/docs/ai-gateway/models#pricing)). By default, each account has soft limits of 200,000 input and 200,000 output tokens per minute, counted separately, and a $20 per day spend cap. Both may vary by account ([rate limits](/docs/ai-gateway/models#rate-limits)).
+Every model is billed at the provider's published per-token rate, with no markup, and usage for all three providers draws down the same credit balance ([pricing](/docs/ai-gateway/models#pricing)). Unverified accounts have soft limits of 200,000 tokens per minute per model and 400,000 across all models, with input and output counted separately, and a $20 per day spend limit. Verified accounts get higher limits, and limits may vary by account ([rate limits](/docs/ai-gateway/models#rate-limits)).
 
 ## Related resources
 

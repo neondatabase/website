@@ -42,20 +42,16 @@ const ORG_LABELS = {
 };
 
 const MODEL_CATALOG_NOTE =
-  "Prices are per million tokens at each provider's list rate, with no Neon markup. Inference draws down your prepaid AI Gateway credits. Click a model for a copy-paste quickstart.";
+  "Prices are per million tokens at each provider's list rate, with no Neon markup. Inference draws down your prepaid AI Gateway credits. A model shown as Free costs nothing right now, but your organization still needs AI Gateway credits to call it. Click a model for a copy-paste quickstart.";
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const orgLabel = (id) => ORG_LABELS[id] || (id ? id[0].toUpperCase() + id.slice(1) : '—');
 
-// e.g. 200000 -> "200K", 1000000 -> "1M".
+// e.g. 65536 -> "65,536", 1050000 -> "1,050,000".
 const formatContextWindow = (tokens) => {
   if (!tokens) return '—';
-  if (tokens >= 1000000) {
-    const millions = Math.round((tokens / 1000000) * 10) / 10;
-    return `${millions}M`;
-  }
-  return `${Math.round(tokens / 1000)}K`;
+  return tokens.toLocaleString('en-US');
 };
 
 // Price per million tokens: 0.4 -> "$0.40", 15 -> "$15", 0.042 -> "$0.042", 0 -> "Free".

@@ -1,64 +1,100 @@
 ---
 title: Monitor logs
-subtitle: View, search, and download logs for Functions, Object Storage, Realtime, and Managed Better Auth
+subtitle: View, search, and download logs for Postgres, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway
 summary: >-
-  Logs for Functions, Object Storage, Realtime, and Managed Better Auth live on
-  the Monitoring page, split across the Functions, Storage, Realtime, and Auth
-  tabs (one viewer per service, no combined view). Filter by level (DEBUG, INFO, NOTICE, WARN, ERROR, FATAL) or service
-  name, search log bodies, poll for new lines with Go live, and download the
-  current view as a .log file.
+  The Logs page (Observability > Logs) shows a branch's Postgres,
+  PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and AI
+  Gateway logs in one table, with search, filters, Go live, export, and Ask your
+  agent. Postgres and PgBouncer logs, including how to turn on Postgres telemetry, are covered on the Postgres logs page.
 enableTableOfContents: true
-updatedOn: '2026-11-27T00:39:29.985Z'
+updatedOn: '2026-12-23T15:52:29.917Z'
 ---
 
-The Monitoring page shows service logs in four tabs: **Functions**, **Storage**, **Realtime**, and **Auth**. Each tab is a log viewer for that service on the current branch; there is no combined, all-services view. The tabs share the same controls, described below. The **Realtime** tab appears only on branches where [Realtime](/docs/realtime/overview) is available. The **Auth** tab shows [Managed Better Auth](/docs/auth/overview) events, such as sign-ups and sign-ins.
+The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
 
-<Admonition type="note" title="Turn on logs export for the Auth tab">
-Managed Better Auth events appear on the **Auth** tab only while logs export is on for the branch. Export is on by default when you enable Managed Better Auth on a branch, but a branch that had Managed Better Auth before logs export was available may have it off, and its **Auth** tab stays empty. To turn it on, go to **Settings** > **Better Auth**, and under **Logs**, turn on **Enable logs**. You can also use the [Neon API or CLI](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs). Turning export off stops new events, but events already exported stay visible.
+<Admonition type="note" title="Managed Better Auth logs">
+Managed Better Auth events appear only while logs export is on for the branch. Export turns on by default when you enable Managed Better Auth, but older branches may have it off. To check or turn it on, see [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
 </Admonition>
 
-## View logs
+## Logs page
 
-1. In the Neon Console, select a project and branch.
-2. Go to **Monitoring**.
-3. Open the **Functions**, **Storage**, **Realtime**, or **Auth** tab.
+The Logs page shows a branch's logs in one table, newest first. Each row has a time, level, source, service, and message. Times are shown in your local time zone, named in the column header, such as **Time (AST)**. The CLI prints them in UTC. The table shows 50 lines per page by default; change **Items per page** or use the arrows below the table to move between pages.
 
-Each tab shows logs from every function or bucket on the branch. Narrow to a single service with the service name field (see [Scope by service](#scope-by-service)).
+![The Logs page with the Filters panel, the log volume chart, and the log table](/docs/introduction/logs-page.png)
 
-You can also jump straight to a service's tab without visiting Monitoring first:
+The sources are **Postgres** (including PgBouncer), **Functions**, **Object storage**, **Realtime**, **Better Auth** ([Managed Better Auth](/docs/auth/overview)), and **AI Gateway**. Postgres lines need [Postgres telemetry](/docs/introduction/postgres-logs#turn-on-postgres-telemetry), and Realtime and Better Auth lines appear only on branches that use those services. For what each source logs, see [What each source logs](#what-each-source-logs).
 
-- From the **Functions** list, open a function's menu and select **View logs**.
-- From the Object Storage **bucket** list, open a bucket's menu and select **View logs**.
+To open the page, select a project and branch in the Neon Console, then go to **Observability** > **Logs** in the sidebar. **Observability** > **Postgres Metrics** opens the Postgres metrics charts. You can also open the Logs page filtered to one service: select **View logs** on a function's card on the **Functions** page, or from a bucket's menu. The Logs page opens on the last hour, with that source and service already selected.
 
-Both land you on the matching tab.
+The **Service** column names the specific function or bucket a line came from, such as `neonrealtimesocket`. **Log details**, the CLI, and the logs API show the full service name, with a prefix such as `neon-function/<slug>` or `neon-storage/<bucket>`. Managed Better Auth lines use `neon-auth`, and AI Gateway lines use `neon-ai-gateway`. A `service:` search accepts either form. For what each service logs and how it maps its output onto the shared levels, see [Function logs](/docs/compute/functions/logs), [Object Storage logs](/docs/storage/logs), [AI Gateway logs](/docs/ai-gateway/logs), and [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
 
-Each row shows a timestamp, a level, and the log message. Expand a row to see its full context: `timestamp`, `severity`, `entity_type`, `scope_name`, and `service_name`. `entity_type` identifies the kind of service a line came from (`function` or `storage`); `service_name` identifies the specific one (`neon-function/<slug>` or `neon-storage/<bucket>`). Managed Better Auth lines use the service name `neon-auth`, with scope names such as `neon.auth.sign_in` and `neon.auth.sign_up`.
+### What each source logs
 
-For what these fields mean for a given service, and how each service maps its own output onto the shared level set, see [Function logs](/docs/compute/functions/logs), [Object Storage logs](/docs/storage/logs), or [Export Managed Better Auth logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).
+| Source             | What it logs                                                                                                            | Use it to                                                               | More                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Postgres**       | A fixed set of Postgres errors and warnings, and PgBouncer stats and auth errors                                        | Find which query or service hit a database error                        | [Postgres logs](/docs/introduction/postgres-logs)                                       |
+| **Functions**      | Your handler's `console.*` output, plus an `invoke begin` and `invoke end` line around each request                     | Trace a request through your code and see whether it finished           | [Function logs](/docs/compute/functions/logs)                                           |
+| **Object storage** | Each S3 request to a bucket, and bucket and object changes made in the Console or API, with levels from the HTTP status | See which requests failed and why, such as access errors or rate limits | [Object Storage logs](/docs/storage/logs)                                               |
+| **Realtime**       | Realtime service events, such as sessions closing                                                                       | Check what the Realtime service did on the branch                       | [Check the service logs](/docs/realtime/guides/subscribing#check-the-service-logs)      |
+| **Better Auth**    | Authentication events, such as sign-ups and sign-ins                                                                    | Confirm whether a sign-up or sign-in happened                           | [Managed Better Auth log entries](/docs/auth/guides/manage-auth-api#common-log-entries) |
+| **AI Gateway**     | One line per inference request with a valid credential: method, path, model, status, and latency                        | See which model calls failed or ran slowly                              | [AI Gateway log entries](/docs/ai-gateway/logs#common-log-entries)                      |
 
-## Scope by service
+Each service's page covers its levels and the entries that look like problems but aren't. Because all sources share one table, you can also follow a request across them, for example from a function error to the Postgres error it caused. See [When to check Postgres logs](/docs/introduction/postgres-logs#when-to-check-postgres-logs).
 
-Use the service name field to narrow the view to one function or bucket. It matches a substring by default; click the `~`/`=` toggle next to it to switch to an exact match on the full name.
+### Search and filter
 
-## Log levels
+- **Search:** type plain text, `key:value` filters, or both, and press Enter. For example, `timeout source:postgres level:error` finds Postgres errors that contain "timeout". See [Search filters](#search-filters).
+- **Filters:** the **Filters** panel lists levels, sources, services, and scopes, with counts for the time range.
+  - Levels are grouped into **Error** (including `FATAL`), **Warning**, **Info** (including `NOTICE`), and **Debug**.
+  - **Service** and **Scope** list only the values that appear in the range.
+  - Select values to narrow the results, or select **Exclude** to hide them.
+  - Each active filter appears as a chip in the toolbar. To remove filters, select a chip's **×**, select **Clear** in a panel section, or select **Reset filters** to clear them all.
+- **Time range:** the page opens on the last 24 hours.
+  - Presets: **Last 15 minutes**, **Last hour**, **Last 6 hours**, **Last 24 hours**, and **Last 7 days**.
+  - For other windows, choose **Custom range…** and set a start and end time within the last 7 days.
+  - If nothing matches, the page offers to widen the range one step at a time: the last hour, 6 hours, day, and 7 days. The button names the next step, such as **Widen to the last 7 days**. When your filters cause the empty result, it also offers **Clear filters**.
+- **Chart:** the chart above the table shows log volume over the time range, with compute starts and suspends marked. Hover over a bar to see its time window and log count. Click a bar or drag across bars to zoom in, and select **Reset zoom** to step back out.
 
-Every service reports logs on the same shared level set: `DEBUG`, `INFO`, `NOTICE`, `WARN`, `ERROR`, `FATAL`. Not every service emits every level. See the service-specific pages linked above for what each one actually produces.
+![Logs filtered by the search text "division" and the Error level, showing one Postgres error](/docs/introduction/logs-page-filters.png)
 
-## Filter and search
+#### Search filters
 
-Use the level chips to show only the levels you care about, and the search box to match a literal, case-insensitive substring in the log body. Use the time-range chips (`5m`, `15m`, `1h`, `6h`, `24h`, `7d`) to change the query window.
+| Filter              | Example                | Matches                                                                                           |
+| ------------------- | ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `source:`           | `source:postgres`      | One source: `postgres`, `functions`, `storage`, `realtime`, `auth`, or `aigw` (also `ai_gateway`) |
+| `level:`            | `level:error`          | One level                                                                                         |
+| `service:`          | `service:pgbouncer`    | One service, by its short or full name                                                            |
+| `scope:`            | `scope:realtime-proxy` | One scope                                                                                         |
+| `trace:`            | `trace:<trace-id>`     | Lines from one trace                                                                              |
+| Any other field     | `http_status:500`      | Lines where that field has that value                                                             |
+| `-` before a filter | `-service:pgbouncer`   | Excludes matching lines (not available for `trace:`)                                              |
 
-If a query matches more than 1,000 lines, the view shows only the most recent 1,000 and displays a banner telling you to narrow the time range or add a search to see the rest.
+These filters work in the Logs page search. The CLI uses its own options, such as `--source`, `--severity-text`, and `--service-name`; see [`neon logs query`](/docs/cli/logs). Write each filter as one word, with no space after the colon. `source: realtime` searches for the text "source:" and "realtime" instead. A typed filter adds to what's selected in the **Filters** panel for the same field, so with **Postgres** selected, `source:realtime` shows Postgres and Realtime lines.
 
-If no logs match the current filters, the empty state offers a **Widen time range** button that expands the query window in one click.
+### Log details
 
-## Go live
+Open a log to see **Log details**:
 
-**Go live** polls for new log lines every 5 seconds; it isn't a push-based live tail. Toggle it off to stop polling and inspect a static view.
+- **Message:** the log text, on the **Raw** or **Fields** tab.
+- **Details:** time, level, source, full service name (such as `neon-function/neonrealtimesocket`), scope, entity ID, and trace and span IDs when the log has them.
+- **Actions:** copy the log as JSON, filter for or filter out one of its values, or select **Ask your agent**. Use the arrow keys to step to the next or previous log.
 
-## Download
+### Live, export, and agent prompts
 
-**Download** saves the log lines currently loaded in the view, exactly as filtered, to a plain-text `.log` file, newest first. Downloading doesn't re-run the query: it's a snapshot of what's on screen, so narrow your search, levels, and time range first if you want a smaller or more targeted file.
+- **Go live**, the ▶ button next to the time range, checks for new log lines every 5 seconds. While the view is live, the button shows a pulsing lightning-bolt icon. Select it again to stop. While your pointer is over the table or a log is open, new lines wait behind a button such as **Show 3 new logs**. Going live from a range longer than an hour switches the range to the last hour. Live isn't available for a custom range.
+- **Refresh logs**, the button next to **Export logs**, runs the current view's query again to load new lines. While **Go live** is on, the view already updates, so you don't need it.
+- **Export logs** opens a menu: **Download logs** saves the loaded lines as a JSON file, and **Copy logs as JSON** copies them. Both show how many lines they cover. **Copy CLI command** copies the matching `neon logs query` command, and **Copy link** copies a link to the current view. The link keeps the view's exact start and end times, so it opens the same window later.
+- **Ask your agent** opens a menu of prompts to copy into a coding agent. It shows the view the prompts cover, such as `mydatabase / production` with its time range, filters, and search, and offers **Find what's causing these errors**, **Explain what happened in this time range**, and **Check if this is a one-off or a pattern**. Each prompt includes a link to the view, the project, branch, time range, and filters, and the [`neon logs query`](/docs/cli/logs) commands the agent can run to read the same logs, up to 1,000 lines each, newest first. If a command needs a sign-in, the prompt tells the agent to ask you to run `neon login`. The menu also has a prompt that installs [Neon's agent skills](/docs/ai/agent-skills), so your agent can pull logs and query your database in fewer steps. To ask about one log, open it and select **Ask your agent** from **Log details**. Its prompts, **Find what's causing this log**, **Explain what happened around it**, and **Check if this is a one-off or a pattern**, include the log's details and commands for the same service from 5 minutes before to 5 minutes after it.
+
+![The Ask your agent menu, showing the current view's filters and three prompts to copy](/docs/introduction/logs-page-ask-agent.png)
+
+## Postgres logs
+
+Postgres and PgBouncer lines appear once Postgres telemetry is on for the project, and they include a fixed set of messages with names redacted. To turn it on, see what's collected, and use the logs to debug, see [Postgres logs](/docs/introduction/postgres-logs).
+
+## Log retention
+
+Neon keeps the last 30 days of logs. Each query covers at most 7 days, the widest time range the Logs page offers. Logs older than 30 days are no longer available.
 
 ## Query logs from the CLI
 
