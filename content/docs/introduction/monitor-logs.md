@@ -12,7 +12,7 @@ summary: >-
   not the full server log. Accounts without the Logs page see per-service log
   tabs on the Monitoring page.
 enableTableOfContents: true
-updatedOn: '2026-12-23T00:51:03.801Z'
+updatedOn: '2026-12-23T09:53:01.664Z'
 ---
 
 The [Logs page](#logs-page) shows a branch's logs from every service in one table: Postgres and PgBouncer, Functions, Object Storage, Realtime, Managed Better Auth, and the AI Gateway. Open it from **Observability** > **Logs** in the Neon Console sidebar.
@@ -36,9 +36,9 @@ To open the page, select a project and branch in the Neon Console, then go to **
 
 ### Search and filter
 
-- **Search:** type in the search field and press Enter. You can mix plain text with `key:value` filters for `source`, `level`, `service`, `scope`, and `trace`, for example `timeout source:postgres level:error`. Source values are `postgres`, `functions`, `storage`, `realtime`, `auth`, and `aigw`. Put `-` in front of a filter to exclude matches, as in `-service:pgbouncer`. Any other `key:value` pair filters on that log field, such as `http_status:500`.
+- **Search:** type in the search field and press Enter. You can mix plain text with `key:value` filters for `source`, `level`, `service`, `scope`, and `trace`, for example `timeout source:postgres level:error`. Source values are `postgres`, `functions`, `storage`, `realtime`, `auth`, and `aigw` (or `ai_gateway`). Put `-` in front of a filter to exclude matches, as in `-service:pgbouncer`. Any other `key:value` pair filters on that log field, such as `http_status:500`.
 - **Filters:** the **Filters** panel lists levels, sources, services, and scopes, with counts for the whole time range. Levels are grouped into **Error** (including `FATAL`), **Warning**, **Info** (including `NOTICE`), and **Debug**. Select values to narrow the results, or select **Exclude** to hide them.
-- **Time range:** pick a preset from the last 15 minutes to the last 7 days. For other windows, choose **Custom range…** and set a start and end time within the last 7 days.
+- **Time range:** the page opens on the last 24 hours. Pick a preset from the last 15 minutes to the last 7 days. For other windows, choose **Custom range…** and set a start and end time within the last 7 days.
 - **Chart:** the chart above the table shows log volume over the time range, with compute starts and suspends marked. Click a bar or drag across bars to zoom in, and select **Reset zoom** to step back out.
 
 ### Log details
@@ -62,7 +62,7 @@ Postgres telemetry is on by default for new projects on the Free, Launch, and Sc
 1. In the Neon Console, select the project and go to **Settings** > **Postgres**.
 2. Under **Postgres telemetry**, select **Enable**, then confirm.
 
-If Postgres telemetry is off, the Logs page also links to this setting.
+You need permission to edit the project to change the setting. When Postgres telemetry is off and no logs match, project Admins and Editors also see a link to the setting on the Logs page. Viewers can read logs but can't turn telemetry on.
 
 The setting applies to every branch in the project. Turning it on or off restarts all of the project's computes, which briefly interrupts database connections, so pick a quiet time. Logs start to appear after the computes restart.
 
@@ -85,13 +85,25 @@ Postgres logs on the Logs page aren't the full Postgres server log. To keep your
 
 From PgBouncer, it includes the periodic `stats:` line and the client errors `password authentication failed` and `invalid SCRAM response (nonce does not match)`.
 
-Everything else is left out, including errors whose text includes your data (such as duplicate-key and permission errors), messages from `RAISE`, statement and duration logs, connection logs, and multi-line details. An empty Postgres view doesn't mean your database had no errors. For the full Postgres server log, [export Postgres logs](/docs/reference/metrics-logs#postgres-logs) to an observability platform.
+Everything else is left out, including errors whose text includes your data (such as duplicate-key and permission errors), messages from `RAISE`, statement and duration logs, connection logs, and multi-line details. An empty Postgres view doesn't mean your database had no errors. For the full Postgres server log, use an export integration; see [Logs page or export](#logs-page-or-export).
 
 To read Postgres logs from the terminal, run [`neon logs query`](/docs/cli/logs) with `--source pg_endpoint`:
 
 ```bash
 neon logs query --source pg_endpoint --since 1h
 ```
+
+### Logs page or export
+
+The Logs page and export integrations are two separate ways to see Postgres logs, and you can use both:
+
+|                  | Logs page                                        | Export integration                                                                                                                                                |
+| ---------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where you see it | Neon Console, Neon CLI, and the Neon API         | Your observability platform, through [OpenTelemetry](/docs/guides/opentelemetry), [Datadog](/docs/guides/datadog), or [Grafana Cloud](/docs/guides/grafana-cloud) |
+| Plans            | All plans                                        | Scale                                                                                                                                                             |
+| Setup            | Postgres telemetry on for the project            | An integration on the project. Postgres telemetry isn't needed.                                                                                                   |
+| Postgres content | The reviewed messages above, with names redacted | The full Postgres server log, as set by [logging parameters](/docs/reference/metrics-logs#postgres-logs)                                                          |
+| Retention        | 30 days                                          | Set by your platform                                                                                                                                              |
 
 ## View logs on the Monitoring page
 
