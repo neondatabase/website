@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/cloud/tutorials
   - /docs/how-to-guides/import-an-existing-database
   - /docs/import/import-from-postgres
-updatedOn: '2026-12-16T15:25:54.059Z'
+updatedOn: '2026-12-23T01:12:23.552Z'
 ---
 
 This topic describes migrating data from one Postgres database to another using the `pg_dump` and `pg_restore`.
@@ -191,7 +191,7 @@ The `pg_dump` and `pg_restore` commands provide numerous advanced options, some 
 
 - `-c --if-exists`: Drop database objects before creating them if they already exist. If you had a failed migration, you can use these options to drop objects created by the previous migration to avoid errors when retrying the migration.
 - `-j <njobs>`: Consider this option for large databases to run the restore process in parallel. Set `<njobs>` to the number of available CPU cores based on your compute size. Refer to the [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) documentation for more information.
-- `--single-transaction`: Forces the operation to run as an atomic transaction, which ensures that no data is left behind when a restore operation fails. Retrying an import operation after a failed attempt that leaves data behind may result in "duplicate key value" errors.
+- `--single-transaction`: Forces the operation to run as an atomic transaction, which ensures that no data is left behind when a restore operation fails. Retrying an import operation after a failed attempt that leaves data behind may result in "duplicate key value" errors. Any error stops the restore and rolls it back, including errors you could otherwise ignore. If your dump comes from a Neon project, see [Data migration notes](#data-migration-notes).
 - `--no-tablespaces`: Do not output commands to select tablespaces. See [Data migration notes](#data-migration-notes).
 - `-t <table_name>`: Allows you to restore individual tables from a custom-format database dump. Individual tables can also be imported from a CSV file. See [Import from CSV](/docs/import/import-from-csv).
 
@@ -216,7 +216,15 @@ Table-level data migration (using CSV files, for example) does not preserve data
 - You can load data using the `psql` utility, but it only supports plain-text SQL dumps, which you should only consider for small datasets or specific use cases. To create a plain-text SQL dump with `pg_dump` utility, leave out the `-F` format option. Plain-text SQL is the default `pg_dump` output format.
 - `pg_dumpall` is not supported.
 - Use `pg_dump` and `pg_restore` from the same Postgres version as the destination or newer. They can read data from older versions, but an older `pg_restore` refuses to restore into a newer server (`aborting because of server version mismatch`). If your package manager doesn't have the newer version yet, the official `postgres:<version>` Docker image includes the tools.
-- When the source is a Neon project, `pg_restore` can report `permission denied to change default privileges` errors for the `cloud_admin` role. You can ignore them. The destination project already has those privileges.
+- When the source is a Neon project, `pg_restore` can report `permission denied to change default privileges` errors for the `cloud_admin` role. Without `--single-transaction`, you can ignore them. The `neondb` database and databases you add with the Neon CLI or API already have those privileges. With `--single-transaction`, the first of these errors rolls back the whole restore. To keep the restore atomic, skip those entries with a restore list:
+
+  ```bash shouldWrap
+  pg_restore -l <dump_file_name> | grep -v 'DEFAULT ACL .* cloud_admin$' > restore.list
+  pg_restore -v -d <neon_database_connection_string> --single-transaction -L restore.list <dump_file_name>
+  ```
+
+  The list leaves out only the `cloud_admin` default privileges. Your own grants and default privileges are still restored.
+
 - `pg_dump` with the `-C, --create` option is not supported.
 - Some PostgreSQL features, such as tablespaces and large objects, which require access to the local file system are not supported by Neon. To exclude selecting tablespaces, specify the `--no-tablespaces` option with `pg_restore`. To exclude large objects, specify the `--no-blobs` option with `pg_dump`.
 
