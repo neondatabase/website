@@ -8,7 +8,7 @@ summary: >-
   projects, require a personal admin key and reject organization API keys. A
   permission matrix maps each endpoint to its supported key type.
 enableTableOfContents: true
-updatedOn: '2026-12-02T15:49:25.839Z'
+updatedOn: '2026-12-23T13:36:18.169Z'
 ---
 
 Learn how to manage Neon Organizations using the Neon API, including managing organization API keys, working with organization members, and handling member invitations.
@@ -69,7 +69,7 @@ To find your organization's `org_id`, navigate to your Organization's **Settings
 There are two types of organization API keys:
 
 - **Organization API keys**: Provide admin-level access to all organization resources, including projects, members, and settings. Only organization Admins can create these keys.
-- **Project-scoped organization API keys**: Provide [**Editor** access](/docs/manage/user-permissions#per-project-permissions) to a single project within the organization, so they can read and modify project resources but can't delete the project or manage who can access it. Only organization Admins can create these keys.
+- **Project-scoped organization API keys**: Provide [**Editor** access](/docs/manage/user-permissions#per-project-permissions) to a single project within the organization, so they can read and modify project resources but can't delete the project, manage who can access it, or change its [network access settings](/docs/manage/user-permissions#network-access-settings). Only organization Admins can create these keys.
 
 If you're an Editor, Viewer, or Collaborator, create a personal API key instead; it's scoped to your own access.
 
