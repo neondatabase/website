@@ -831,6 +831,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/windsurf.svg',
     darkIconPath: '/images/technology-logos/windsurf-dark.svg',
   },
+  workos: {
+    name: 'workos',
+    lightIconPath: '/images/technology-logos/workos.svg',
+    darkIconPath: '/images/technology-logos/workos-dark.svg',
+  },
   wundergraph: {
     name: 'wundergraph',
     lightIconPath: '/images/technology-logos/wundergraph.svg',
