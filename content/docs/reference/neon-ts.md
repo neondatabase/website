@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-23T20:40:49.152Z'
+updatedOn: '2026-12-24T01:23:38.451Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -80,7 +80,7 @@ To add any of these to an existing `neon.ts` without editing the file by hand, u
 
 | Field              | Values / type                                      | Default | What it enables                                                                                                                                                                                                                                          |
 | ------------------ | -------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `auth`             | `true`, `false`, `{ enabled: bool }`               | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                           |
+| `auth`             | `true`, `false`, [`AuthConfig`](#auth)             | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                           |
 | `dataApi`          | `true`, `false`, [`DataApiConfig`](#dataapi)       | `false` | [Neon Data API](/docs/data-api/overview). Injects `NEON_DATA_API_URL`                                                                                                                                                                                    |
 | `search`           | `true`, `false`                                    | (none)  | [Lakebase Search](#search) on Postgres 16 or later                                                                                                                                                                                                       |
 | `aiGateway`        | `true`, `false`, `{ enabled: bool }`               | `false` | [Neon AI Gateway](/docs/ai-gateway/overview). Injects `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                                                                                                                                                |
@@ -92,6 +92,47 @@ To add any of these to an existing `neon.ts` without editing the file by hand, u
 <Admonition type="note" title="aiGateway, functions, and buckets moved out of preview">
 The `preview` block holds features that are still in preview, currently [`realtime`](#realtime). `aiGateway`, `functions`, and `buckets` used to live there too; `@neon/config` 1.6.0 and later accept them as the top-level keys shown here. Declaring those three under `preview` still works but logs a deprecation warning on `neon deploy`, so keep them there only if you're on a version earlier than 1.6.0. See [Troubleshooting](#troubleshooting) if a top-level config fails to apply on an older install.
 </Admonition>
+
+### auth (#auth)
+
+`auth: true` turns on Managed Better Auth and leaves its settings as they are. To manage the settings in code, pass an object instead. `neon deploy` applies the same settings to each target branch, and `neon config plan` shows what would change. This needs Neon CLI 9.23.0 or later.
+
+The object uses Better Auth's option names and nesting, with durations in seconds. This example requires email verification, adds GitHub sign-in, and makes magic links expire after 10 minutes:
+
+```ts
+import { defineConfig } from '@neon/config/v1';
+
+export default defineConfig({
+  auth: {
+    appName: 'Acme',
+    emailAndPassword: { requireEmailVerification: true },
+    emailVerification: { sendOnSignUp: true },
+    socialProviders: {
+      github: {
+        clientId: 'example-app',
+        clientSecret: process.env.GITHUB_CLIENT_SECRET,
+      },
+    },
+    plugins: { magicLink: { expiresIn: 600 } },
+  },
+});
+```
+
+| Field               | What it sets                                                                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `enabled`           | `false` turns Auth off. It can't be combined with other Auth settings                                                                                                                |
+| `appName`           | App name shown to users, 1 to 256 characters                                                                                                                                         |
+| `allowLocalhost`    | Allow requests from `localhost`                                                                                                                                                      |
+| `trustedOrigins`    | HTTP(S) origins without a trailing slash                                                                                                                                             |
+| `logsExport`        | Send Auth logs to the [Logs page](/docs/introduction/monitor-logs)                                                                                                                   |
+| `emailAndPassword`  | `enabled`, `requireEmailVerification`, `disableSignUp`, `revokeSessionsOnPasswordReset`                                                                                              |
+| `emailVerification` | `sendOnSignUp`, `sendOnSignIn`, `autoSignInAfterVerification`                                                                                                                        |
+| `socialProviders`   | `google` (`true` uses shared credentials), `github`, `discord`, `vercel`, `microsoft`, and `apple`, each with `clientId` and `clientSecret`. `{ enabled: false }` removes a provider |
+| `emailProvider`     | `"shared"`, or your own SMTP server: `host`, `port`, `username`, `password`, `senderEmail`, and optional `senderName`                                                                |
+| `plugins`           | `emailOTP`, `magicLink` (`expiresIn` 300 to 86400 seconds, in multiples of 60), `phoneNumber` (`expiresIn` 60 to 600 seconds), `organization`, and `oauthProvider` or `mcp`          |
+| `webhooks`          | `false`, or `url` (a public HTTPS URL), `events`, and `timeoutSeconds` (1 to 10)                                                                                                     |
+
+Fields you leave out keep the branch's current values. A list you declare, such as `trustedOrigins`, replaces the whole list. Managing settings requires the `better_auth` provider. Read secrets such as `clientSecret` from the environment rather than writing them in `neon.ts`.
 
 ### dataApi (#dataapi)
 
