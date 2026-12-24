@@ -2592,10 +2592,10 @@
           "output": 65536
         },
         "cost": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0,
-          "output_image": 0
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.15,
+          "output_image": 30
         }
       },
       "gemini-helium": {
@@ -2622,9 +2622,9 @@
           "output": 8192
         },
         "cost": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.075
         }
       },
       "kimi-k3-1-pro-fast": {
@@ -2695,9 +2695,9 @@
           "output": 262144
         },
         "cost": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
+          "input": 1.4,
+          "output": 4.4,
+          "cache_read": 0.26
         }
       },
       "deepseek-v4-1-flash-1017": {
@@ -2733,9 +2733,9 @@
           "output": 384000
         },
         "cost": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
+          "input": 0.3,
+          "output": 1.2,
+          "cache_read": 0.01
         }
       },
       "deepseek-v4-1-flash-1017-fast": {
@@ -2771,9 +2771,9 @@
           "output": 384000
         },
         "cost": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
+          "input": 0.6,
+          "output": 2.4,
+          "cache_read": 0.014
         }
       },
       "deepseek-v4-1-flash-1214-fast": {
@@ -2979,6 +2979,95 @@
             "cache_read": 0.8,
             "cache_write": 20
           }
+        }
+      },
+      "claude-opus-5-6": {
+        "id": "claude-opus-5-6",
+        "name": "Claude Opus 5.6",
+        "lab": "anthropic",
+        "provider": "databricks",
+        "family": "claude-opus",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": false,
+        "open_weights": false,
+        "knowledge": "2026-10",
+        "release_date": "2026-12-21",
+        "last_updated": "2026-12-21",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1000000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0
+        }
+      },
+      "claude-sonnet-5-6": {
+        "id": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6",
+        "lab": "anthropic",
+        "provider": "databricks",
+        "family": "claude-sonnet",
+        "released": true,
+        "attachment": true,
+        "reasoning": true,
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": ["low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "tool_call": true,
+        "temperature": false,
+        "structured_output": false,
+        "open_weights": false,
+        "knowledge": "2026-10",
+        "release_date": "2026-12-21",
+        "last_updated": "2026-12-21",
+        "modalities": {
+          "input": ["text", "image"],
+          "output": ["text"]
+        },
+        "limit": {
+          "context": 1000000,
+          "output": 128000
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0
+        }
+      },
+      "typesafeai-jev-1-16-0": {
+        "id": "typesafeai-jev-1-16-0",
+        "name": "Jev 1.16",
+        "lab": "typesafe",
+        "provider": "typesafe",
+        "family": "jev",
+        "released": true,
+        "type": "decision",
+        "open_weights": false,
+        "release_date": "2026-12-16",
+        "last_updated": "2026-12-16",
+        "cost": {
+          "input": 0.042
         }
       }
     }
