@@ -9,14 +9,14 @@ summary: >-
   replication syncs, and to monitor usage via the Console or Consumption API.
   Reduction strategies include scoping SELECT columns, using Neon snapshots,
   adding replication filters, and routing traffic over Private Link.
-updatedOn: '2026-12-07T14:28:44.524Z'
+updatedOn: '2026-12-24T00:39:35.915Z'
 ---
 
 Network transfer is one of the usage metrics that affects your Neon bill. This guide explains what network transfer is, what causes it to increase, how to monitor it, and how to reduce it. For broader cost guidance, see [Cost optimization](/docs/introduction/cost-optimization). For plan allowances and pricing, see [Plans](/docs/introduction/plans).
 
 ## What is network transfer?
 
-Neon measures data sent from your databases through the [Neon proxy](/docs/introduction/architecture-overview) to clients. All PostgreSQL connections pass through the proxy, including pooled and direct connections, primary computes, and [read replicas](/docs/introduction/read-replicas). All outbound client traffic counts toward network transfer, also known as egress.
+Neon measures data sent from your databases through the [Neon proxy](/docs/introduction/architecture-overview) to clients. All PostgreSQL connections pass through the proxy, including pooled and direct connections, primary computes, and [read replicas](/docs/introduction/read-replicas). Queries sent over HTTP also pass through the proxy, so their results count too. That includes queries from the [Neon serverless driver](/docs/serverless/serverless-driver) and the [SQL Editor](/docs/get-started/query-with-neon-sql-editor) in the Neon Console. All outbound client traffic counts toward network transfer, also known as egress.
 
 There are two types of network transfer:
 
@@ -146,6 +146,8 @@ For full details on parameters, pagination, and polling, see [Querying consumpti
 ### Project and branch detail APIs
 
 The `data_transfer_bytes` field on the [Get project details](/docs/reference/api/projects/get-project) and [Get branch details](/docs/reference/api/branches/get-project-branch) endpoints returns a running total of network transfer for the current billing period. Unlike the [Consumption API](#consumption-api-for-paid-plans), which provides time-windowed breakdowns, this value resets at the start of each billing cycle and is not broken down by hour or day. These endpoints are available on all plans.
+
+`data_transfer_bytes` isn't a live counter, and it isn't meant for billing. It can lag behind actual use, so recent transfer may not show up in it yet.
 
 **Get project details:**
 
@@ -282,7 +284,7 @@ For broader cost reduction strategies across all billing metrics, see [Cost opti
 
 **Optimize query results.** Select only the columns you need. Use pagination (`LIMIT`/`OFFSET` or cursor-based) instead of fetching all rows at once. Use SQL aggregations (`SUM`, `COUNT`, `GROUP BY`) to summarize data in the database rather than returning raw rows to your application.
 
-**Reduce pg_dump frequency.** Use [Neon snapshots](/docs/guides/backup-restore) with [scheduled backups](/docs/guides/backup-restore#create-backup-schedules) as a backup alternative that keeps data within Neon. Reserve `pg_dump` for migrations or situations that require an external copy. When you do run `pg_dump`, use `-t` to dump only specific tables, `--exclude-table` to skip large ones, or `--schema-only` if you only need the schema. Note that compression flags (`-Fc`, `-Z`) compress the output file on the client after the data has already been sent from Neon, so they do not reduce your billed network transfer.
+**Reduce pg_dump frequency.** Use [Neon snapshots](/docs/guides/backup-restore) with [scheduled backups](/docs/guides/backup-restore#create-backup-schedules) as a backup alternative that keeps data within Neon. Reserve `pg_dump` for migrations or situations that require an external copy. When you do run `pg_dump`, use `-t` to dump only specific tables, `--exclude-table` to skip large ones, or `--schema-only` if you only need the schema. Note that compression flags (`-Fc`, `-Z`) compress the output file on the client after the data has already been sent from Neon, so they do not reduce your billed network transfer. On the Free plan, check that your project's remaining allowance covers your database size before you run a full `pg_dump`.
 
 **Manage logical replication.** Initial table syncs can produce large spikes in network transfer. Dropping and re-creating a replication slot forces a new full sync, so avoid resetting slots as a troubleshooting step unless necessary. Replicate only the tables or columns you need by using row filters (WHERE clauses) and column lists on [`CREATE PUBLICATION`](https://www.postgresql.org/docs/current/sql-createpublication.html) (PostgreSQL 15+). Monitor replication lag and throughput to understand ongoing transfer volume.
 
