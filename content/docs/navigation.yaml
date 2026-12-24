@@ -1061,6 +1061,10 @@
               slug: ai-gateway/coding-agents
             - title: Aider
               slug: /guides/aider-neon-ai-gateway
+            - title: AionUi
+              slug: /guides/aionui-neon-ai-gateway
+            - title: Android Studio
+              slug: /guides/android-studio-neon-ai-gateway
             - title: AnythingLLM
               slug: /guides/anythingllm-neon-ai-gateway
             - title: Chatbox
@@ -1105,6 +1109,8 @@
               slug: /guides/harbor-neon-ai-gateway
             - title: Hermes Agent
               slug: /guides/hermes-agent-neon-ai-gateway
+            - title: Jan
+              slug: /guides/jan-neon-ai-gateway
             - title: Junie CLI
               slug: /guides/junie-neon-ai-gateway
             - title: Kilo Code
@@ -1117,10 +1123,18 @@
               slug: /guides/letta-code-neon-ai-gateway
             - title: LibreChat
               slug: /guides/librechat-neon-ai-gateway
+            - title: LobeHub
+              slug: /guides/lobehub-neon-ai-gateway
+            - title: mini-swe-agent
+              slug: /guides/mini-swe-agent-neon-ai-gateway
             - title: Mistral Vibe
               slug: /guides/mistral-vibe-neon-ai-gateway
+            - title: nanobot
+              slug: /guides/nanobot-neon-ai-gateway
             - title: omp
               slug: /guides/omp-neon-ai-gateway
+            - title: Open Interpreter
+              slug: /guides/open-interpreter-neon-ai-gateway
             - title: Open WebUI
               slug: /guides/open-webui-neon-ai-gateway
             - title: OpenCode

@@ -11,6 +11,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/aider.svg',
     darkIconPath: '/images/technology-logos/aider-dark.svg',
   },
+  aionui: {
+    name: 'aionui',
+    lightIconPath: '/images/technology-logos/aionui.svg',
+    darkIconPath: '/images/technology-logos/aionui-dark.svg',
+  },
   airbyte: {
     name: 'airbyte',
     lightIconPath: '/images/technology-logos/airbyte.svg',
@@ -20,6 +25,11 @@ const ICONS_CONFIG = {
     name: 'alloydb',
     lightIconPath: '/images/technology-logos/alloydb.svg',
     darkIconPath: null,
+  },
+  'android-studio': {
+    name: 'android-studio',
+    lightIconPath: '/images/technology-logos/android-studio.svg',
+    darkIconPath: '/images/technology-logos/android-studio-dark.svg',
   },
   antigravity: {
     name: 'antigravity',
@@ -416,6 +426,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/instabox.svg',
     darkIconPath: '/images/technology-logos/instabox-dark.svg',
   },
+  jan: {
+    name: 'jan',
+    lightIconPath: '/images/technology-logos/jan.svg',
+    darkIconPath: '/images/technology-logos/jan-dark.svg',
+  },
   java: {
     name: 'java',
     lightIconPath: '/images/technology-logos/java.svg',
@@ -501,6 +516,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/liquibase.svg',
     darkIconPath: '/images/technology-logos/liquibase-dark.svg',
   },
+  lobehub: {
+    name: 'lobehub',
+    lightIconPath: '/images/technology-logos/lobehub.svg',
+    darkIconPath: '/images/technology-logos/lobehub-dark.svg',
+  },
   loops: {
     name: 'loops',
     lightIconPath: '/images/technology-logos/loops.svg',
@@ -536,10 +556,20 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/micronaut.svg',
     darkIconPath: '/images/technology-logos/micronaut-dark.svg',
   },
+  'mini-swe-agent': {
+    name: 'mini-swe-agent',
+    lightIconPath: '/images/technology-logos/mini-swe-agent.svg',
+    darkIconPath: '/images/technology-logos/mini-swe-agent-dark.svg',
+  },
   mistral: {
     name: 'mistral',
     lightIconPath: '/images/technology-logos/mistral.svg',
     darkIconPath: '/images/technology-logos/mistral-dark.svg',
+  },
+  nanobot: {
+    name: 'nanobot',
+    lightIconPath: '/images/technology-logos/nanobot.svg',
+    darkIconPath: '/images/technology-logos/nanobot-dark.svg',
   },
   'neo-tax': {
     name: 'neo-tax',
@@ -590,6 +620,11 @@ const ICONS_CONFIG = {
     name: 'omp',
     lightIconPath: '/images/technology-logos/omp.svg',
     darkIconPath: '/images/technology-logos/omp-dark.svg',
+  },
+  'open-interpreter': {
+    name: 'open-interpreter',
+    lightIconPath: '/images/technology-logos/open-interpreter.svg',
+    darkIconPath: '/images/technology-logos/open-interpreter-dark.svg',
   },
   'open-webui': {
     name: 'open-webui',
