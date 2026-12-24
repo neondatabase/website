@@ -10,7 +10,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/user-permissions-preview
-updatedOn: '2026-11-29T23:30:57.194Z'
+updatedOn: '2026-12-23T13:36:18.169Z'
 ---
 
 In Neon, access works in two layers. Your **organization role** sets a baseline level of access across every project in the org, and **per-project permissions** grant additional access on individual projects. This page explains how the two layers combine and what each role and permission lets you do.
@@ -112,7 +112,7 @@ To grant one, see [Assign project access](#assign-project-access). The following
 | Create, edit, or delete branches, endpoints, databases, and Postgres roles                |   ❌   |   ✅   |  ✅   |
 | Create, restore, delete, or reschedule snapshots                                          |   ❌   |   ✅   |  ✅   |
 | Configure integrations (GitHub, Vercel)                                                   |   ❌   |   ✅   |  ✅   |
-| Change project settings                                                                   |   ❌   |   ✅   |  ✅   |
+| Change project settings, except [network access](#network-access-settings)                |   ❌   |   ✅   |  ✅   |
 | List Object Storage buckets, objects, and credentials                                     |   ✅   |   ✅   |  ✅   |
 | Download objects and create presigned download URLs                                       |   ❌   |   ✅   |  ✅   |
 | Upload or delete objects, create private buckets, and delete buckets                      |   ❌   |   ✅   |  ✅   |
@@ -133,6 +133,18 @@ The Object Storage, AI Gateway, Functions, and Realtime rules above apply to peo
 A credential that someone already copied keeps working after they lose access, until it expires or is rotated or revoked. To limit that window, set `expires_at` when you create a credential. A presigned URL also keeps working until it expires, for up to 7 days. See [Object Storage authentication](/docs/storage/authentication#creating-a-credential).
 
 Per-project permission support for Managed Better Auth is still being added.
+
+### Network access settings (#network-access-settings)
+
+On a project that belongs to an organization, only an organization Admin can change the [IP allowlist](/docs/introduction/ip-allow) or block public internet or [VPC](/docs/guides/neon-private-networking) connections. A per-project grant isn't enough, even at the Admin level. In the API, these are the `allowed_ips`, `block_public_connections`, and `block_vpc_connections` fields in `project.settings`.
+
+To change these settings, use one of these credentials:
+
+- A Console session or personal API key for an organization Admin
+- An OAuth app acting for an organization Admin, with project write access
+- An organization API key that isn't project-scoped
+
+A project-scoped API key can't change these settings. When the caller isn't allowed, Neon rejects the whole project update with `404 Not Found`, even if the network values are unchanged. To update other settings, leave these fields out of the request.
 
 ### Inherited and explicit access (#inherited-and-explicit-access)
 

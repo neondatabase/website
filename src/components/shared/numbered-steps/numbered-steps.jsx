@@ -14,6 +14,8 @@ const NumberedSteps = ({
   title,
   highlightedTitle,
   items,
+  itemVisuals,
+  children,
   columns = 3,
   figmaNodeId,
 }) => (
@@ -45,13 +47,24 @@ const NumberedSteps = ({
             )}
             key={itemId}
           >
-            <span
-              className="font-mono text-lg leading-normal tracking-extra-tight lg:text-base"
-              aria-hidden
+            {itemVisuals?.[itemId] ? (
+              <div className="h-28 lg:h-21" aria-hidden>
+                {itemVisuals[itemId]}
+              </div>
+            ) : (
+              <span
+                className="font-mono text-lg leading-normal tracking-extra-tight lg:text-base"
+                aria-hidden
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            )}
+            <h3
+              className={cn(
+                'text-[1.75rem] leading-tight font-normal tracking-extra-tight text-pretty xl:text-2xl lg:text-xl md:mt-5',
+                itemVisuals?.[itemId] ? 'mt-10 lg:mt-8' : 'mt-40 xl:mt-32 lg:mt-24'
+              )}
             >
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <h3 className="mt-40 text-[1.75rem] leading-tight font-normal tracking-extra-tight text-pretty xl:mt-32 xl:text-2xl lg:mt-24 lg:text-xl md:mt-5">
               {itemTitle}
             </h3>
             <p className="mt-3 text-lg leading-normal tracking-extra-tight text-pretty text-gray-new-70 lg:text-base">
@@ -60,6 +73,7 @@ const NumberedSteps = ({
           </li>
         ))}
       </ol>
+      {children}
     </Container>
   </section>
 );
@@ -76,6 +90,8 @@ NumberedSteps.propTypes = {
       description: PropTypes.node.isRequired,
     })
   ).isRequired,
+  itemVisuals: PropTypes.objectOf(PropTypes.node),
+  children: PropTypes.node,
   columns: PropTypes.oneOf([3, 4]),
   figmaNodeId: PropTypes.string,
 };

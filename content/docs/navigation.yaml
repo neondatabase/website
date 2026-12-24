@@ -885,12 +885,18 @@
               slug: realtime/guides/queries
             - title: 'Subscribing to queries'
               slug: realtime/guides/subscribing
+            - title: 'Loading data on demand'
+              slug: realtime/guides/on-demand
             - title: 'Client-side reactivity'
               slug: realtime/guides/reactivity
+            - title: 'Paginating live queries'
+              slug: realtime/guides/pagination
             - title: 'Optimistic mutations'
               slug: realtime/guides/mutations
             - title: 'Server-side rendering'
               slug: realtime/guides/ssr
+            - title: 'Query-driven sync with TanStack DB'
+              slug: realtime/guides/tanstack-on-demand
         - section: Migrate from
           items:
             - title: 'Convex'
@@ -1055,8 +1061,16 @@
               slug: ai-gateway/coding-agents
             - title: Aider
               slug: /guides/aider-neon-ai-gateway
+            - title: AionUi
+              slug: /guides/aionui-neon-ai-gateway
+            - title: Android Studio
+              slug: /guides/android-studio-neon-ai-gateway
+            - title: AnythingLLM
+              slug: /guides/anythingllm-neon-ai-gateway
             - title: Chatbox
               slug: /guides/chatbox-neon-ai-gateway
+            - title: Cherry Studio
+              slug: /guides/cherry-studio-neon-ai-gateway
             - title: Claude Code
               slug: /guides/claude-code-neon-ai-gateway
             - title: Cline
@@ -1075,10 +1089,14 @@
               slug: /guides/deepseek-harness-neon-ai-gateway
             - title: Factory Droid
               slug: /guides/factory-droid-neon-ai-gateway
+            - title: fast-agent
+              slug: /guides/fast-agent-neon-ai-gateway
             - title: ForgeCode
               slug: /guides/forgecode-neon-ai-gateway
             - title: fx
               slug: /guides/fx-neon-ai-gateway
+            - title: Gemini CLI
+              slug: /guides/gemini-cli-neon-ai-gateway
             - title: GitHub Copilot CLI
               slug: /guides/github-copilot-cli-neon-ai-gateway
             - title: Goose
@@ -1091,16 +1109,32 @@
               slug: /guides/harbor-neon-ai-gateway
             - title: Hermes Agent
               slug: /guides/hermes-agent-neon-ai-gateway
+            - title: Jan
+              slug: /guides/jan-neon-ai-gateway
             - title: Junie CLI
               slug: /guides/junie-neon-ai-gateway
             - title: Kilo Code
               slug: /guides/kilo-code-neon-ai-gateway
+            - title: Kimchi
+              slug: /guides/kimchi-neon-ai-gateway
             - title: Kimi Code CLI
               slug: /guides/kimi-code-neon-ai-gateway
+            - title: Letta Code
+              slug: /guides/letta-code-neon-ai-gateway
+            - title: LibreChat
+              slug: /guides/librechat-neon-ai-gateway
+            - title: LobeHub
+              slug: /guides/lobehub-neon-ai-gateway
+            - title: mini-swe-agent
+              slug: /guides/mini-swe-agent-neon-ai-gateway
             - title: Mistral Vibe
               slug: /guides/mistral-vibe-neon-ai-gateway
+            - title: nanobot
+              slug: /guides/nanobot-neon-ai-gateway
             - title: omp
               slug: /guides/omp-neon-ai-gateway
+            - title: Open Interpreter
+              slug: /guides/open-interpreter-neon-ai-gateway
             - title: Open WebUI
               slug: /guides/open-webui-neon-ai-gateway
             - title: OpenCode
@@ -1109,8 +1143,20 @@
               slug: /guides/openhands-neon-ai-gateway
             - title: Pi
               slug: /guides/pi-neon-ai-gateway
+            - title: Poolside
+              slug: /guides/poolside-neon-ai-gateway
+            - title: ProxyAI
+              slug: /guides/proxyai-neon-ai-gateway
+            - title: Qoder CLI
+              slug: /guides/qoder-cli-neon-ai-gateway
             - title: Qwen Code
               slug: /guides/qwen-code-neon-ai-gateway
+            - title: Stakpak
+              slug: /guides/stakpak-neon-ai-gateway
+            - title: Strix
+              slug: /guides/strix-neon-ai-gateway
+            - title: T3 Code
+              slug: /guides/t3-code-neon-ai-gateway
             - title: ZCode
               slug: /guides/zcode-neon-ai-gateway
             - title: Zed
@@ -1302,6 +1348,10 @@
           slug: introduction/monitor-query-performance
         - title: Logs
           slug: introduction/monitor-logs
+          tag: beta
+        - title: Postgres logs
+          slug: introduction/postgres-logs
+          tag: beta
         - title: Third-party monitoring
           items:
             - title: Datadog
@@ -1684,6 +1734,8 @@
                   slug: guides/auth-clerk
                 - title: Okta
                   slug: guides/auth-okta
+                - title: WorkOS
+                  slug: guides/auth-workos
             - title: Deploy
               items:
                 - title: Cloudflare
@@ -1712,6 +1764,9 @@
                       slug: guides/vercel-overview
                     - title: Vercel-Managed (Native Integration)
                       slug: guides/vercel-managed-integration
+                    - title: OIDC token authentication
+                      slug: guides/vercel-oidc
+                      tag: beta
                     - title: Neon-Managed (Connectable Account)
                       slug: guides/neon-managed-vercel-integration
                     - title: Managing preview branch cleanup

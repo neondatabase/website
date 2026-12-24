@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:05:18.254Z'
+updatedOn: '2026-12-22T23:42:20.296Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -144,6 +144,12 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
 
 </CodeTabs>
 
+## Tool calling
+
+Tool calling uses the standard OpenAI `tools` format, so code written for OpenAI's [function calling](https://developers.openai.com/api/docs/guides/function-calling) works unchanged with your Neon base URL and credential. Send `tools` with the request. When the response has `finish_reason: "tool_calls"`, run each call in `message.tool_calls`, send each result back as a `tool` message with the call's `tool_call_id`, and call the model again. A model can make more than one call in a turn.
+
+Most chat models support tools. To check a model, look for `tools` in its `supported_parameters` from [`GET /v1/models`](/docs/ai-gateway/models#list-available-models).
+
 ## Switching models
 
 Change the `model` field to use a different provider. Everything else stays the same.
@@ -166,6 +172,10 @@ Gemini models don't support `parallel_tool_calls: false`, and a request that set
 `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-nano-banana-2-1` don't support `temperature` or `reasoning_effort` on this endpoint, and a request that sets either returns `400`. Leave both out. If you need to control them, call the model through the [Gemini endpoint](/docs/ai-gateway/gemini) instead, where `temperature` and `thinkingConfig.thinkingLevel` both work. `gemini-4-hydrogen` and `gemini-helium` also reject both, and since this is their only endpoint, they have no way to set them. `gemini-nano-banana-3` rejects both on this endpoint too. On the Gemini endpoint it accepts `thinkingConfig.thinkingLevel` but not `temperature`.
 
 See [Models](/docs/ai-gateway/models) for the full list.
+
+## Reasoning tokens
+
+With `reasoning_effort` set, reasoning tokens count against `max_tokens`, so a small budget can run out before the model answers: the response ends with `finish_reason: "length"` and empty `content`. For example, `gpt-5-4-mini` at `reasoning_effort: "medium"` can spend a 256-token budget entirely on reasoning, so allow 2000 or more. The right budget depends on the task, so watch for `finish_reason: "length"`. `usage.completion_tokens_details.reasoning_tokens` shows how many tokens reasoning used.
 
 ## Rate limiting
 

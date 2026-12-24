@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-22T16:58:35.768Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
@@ -72,7 +72,7 @@ Claude Code gets the token by running the `apiKeyHelper` command in its settings
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir claude-code-neon && cd claude-code-neon
 neon link --project-name claude-code --region-id aws-us-east-2
@@ -88,7 +88,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name claude-code -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -99,7 +99,7 @@ The token is stored in your login keychain as the `neon-ai-gateway` item.
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name claude-code -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -116,7 +116,7 @@ It doesn't have access to Object Storage or Neon Functions, and it's not connect
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -127,7 +127,7 @@ Branch            main (br-divine-art-be75gln2)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -229,7 +229,7 @@ File edits and shell commands, subagents, the WebSearch and WebFetch tools, imag
 
 Rotating replaces the token and keeps the same token ID. Find the `claude-code` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -239,7 +239,7 @@ The list also shows revoked credentials. If more than one is named `claude-code`
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -248,7 +248,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -261,7 +261,7 @@ Running sessions continue to work. When they send the next request, they use the
 
 To stop Claude Code from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -273,7 +273,7 @@ Later requests make Claude Code retry, then fail with `Not logged in · Please r
 
 On a machine without a keychain, such as a CI runner, set the two variables in the environment instead of `settings.json`. Create a separate credential for each runner, store its token as a CI secret named `NEON_AI_GATEWAY_TOKEN`, and pass it as `ANTHROPIC_AUTH_TOKEN`:
 
-```bash
+```bash filename="Terminal"
 export ANTHROPIC_BASE_URL="https://br-divine-art-be75gln2-api.ai.c-9.us-east-2.aws.neon.tech/anthropic"
 export ANTHROPIC_AUTH_TOKEN="$NEON_AI_GATEWAY_TOKEN"
 claude -p "Reply with only the word: pong"

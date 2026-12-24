@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:46:26.111Z'
+updatedOn: '2026-12-24T16:35:49.948Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -78,6 +78,8 @@ You can raise your limits in either of these ways:
 Verifying with LinkedIn is optional, and you can do it any time. Neon is part of Databricks, so LinkedIn's consent screen asks you to share your information with Databricks.
 
 If you're an organization admin and your organization isn't verified, your project's **AI Gateway** page shows a strip that reads "Verify your identity to raise your limits to ..." with a **Verify with LinkedIn** button. If you dismiss the strip, select **Raise limits** next to your limits to bring it back.
+
+![AI Gateway credits bar with unverified limits, and the strip with Verify with LinkedIn](/docs/ai-gateway/ai-gateway-verify-linkedin.png)
 
 The strip doesn't appear when:
 
@@ -155,25 +157,25 @@ Most models work with the [Chat completions](/docs/ai-gateway/chat-completions) 
 
 All paths below are appended to your branch's bare AI Gateway host (`NEON_AI_GATEWAY_BASE_URL`).
 
-| Provider                                | Recommended endpoint     | Notes                                                                                                          |
-| --------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| OpenAI (most models)                    | `/v1/chat/completions`   | Use `/openai/v1/responses` for Responses API features                                                          |
-| OpenAI (`gpt-5-3-codex`, `gpt-5-5-pro`) | `/openai/v1/responses`   | These models require the Responses API and don't work with chat/completions                                    |
-| Anthropic Claude                        | `/v1/chat/completions`   | Use `/anthropic/v1/messages` with the Anthropic SDK for extended thinking                                      |
-| Google Gemini                           | `/v1/chat/completions`   | Use `/gemini/v1beta/models/{model}:generateContent` with the google-genai SDK and set `apiVersion` to `v1beta` |
-| Google Gemini 4 Hydrogen, Gemini Helium | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
-| Google Gemma 3 12B                      | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                 |
-| Meta, Zhipu AI, Moonshot AI, DeepSeek   | `/v1/chat/completions`   | Chat completions only, except `kimi-k3-1-pro-fast`, which also works on `/anthropic/v1/messages`               |
-| Alibaba (chat models)                   | `/v1/chat/completions`   | Chat completions only                                                                                          |
-| Alibaba, BAAI (embedding models)        | `/v1/embeddings`         | No chat completions. Returns a vector, not text                                                                |
-| TypeSafe AI (decision models)           | `/typesafe/v1/systemone` | No chat completions. Returns answers to questions, not text. See [Decisions](/docs/ai-gateway/decisions)       |
+| Provider                                | Recommended endpoint     | Notes                                                                                                                                            |
+| --------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| OpenAI (most models)                    | `/v1/chat/completions`   | Use `/openai/v1/responses` for Responses API features. `gpt-6-3-astra`, `gpt-6-2-astra`, and `gpt-6-2-sol` also work on `/anthropic/v1/messages` |
+| OpenAI (`gpt-5-3-codex`, `gpt-5-5-pro`) | `/openai/v1/responses`   | These models require the Responses API and don't work with chat/completions                                                                      |
+| Anthropic Claude                        | `/v1/chat/completions`   | Use `/anthropic/v1/messages` with the Anthropic SDK for extended thinking                                                                        |
+| Google Gemini                           | `/v1/chat/completions`   | Use `/gemini/v1beta/models/{model}:generateContent` with the google-genai SDK and set `apiVersion` to `v1beta`                                   |
+| Google Gemini 4 Hydrogen, Gemini Helium | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                                                   |
+| Google Gemma 3 12B                      | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                                                   |
+| Meta, Zhipu AI, Moonshot AI, DeepSeek   | `/v1/chat/completions`   | Chat completions only, except `kimi-k3-1-pro-fast`, which also works on `/anthropic/v1/messages`                                                 |
+| Alibaba (chat models)                   | `/v1/chat/completions`   | Chat completions only                                                                                                                            |
+| Alibaba, BAAI (embedding models)        | `/v1/embeddings`         | No chat completions. Returns a vector, not text                                                                                                  |
+| TypeSafe AI (decision models)           | `/typesafe/v1/systemone` | No chat completions. Returns answers to questions, not text. See [Decisions](/docs/ai-gateway/decisions)                                         |
 
 <Admonition type="warning" title="Content shape varies by model">
 On `/v1/chat/completions`, `message.content` is a plain string for most models. For the models below, the gateway returns an array of typed content blocks instead. This is a known gateway issue that we're fixing.
 
 - `gemini-3-7-flash`, `gemini-3-8-flash`, `gemini-4-argon`, `gemini-4-carbon`, and `gemini-helium` return an array on every non-streaming response, even for a trivial prompt. Their streamed `delta.content` values are strings, with `null` on the final chunk.
 - `gemini-3-pro-image`, `gemini-3-1-flash-image`, `gemini-nano-banana-2-1`, and `gemini-nano-banana-3` return an array on every non-streaming response, and some streamed `delta.content` values are arrays too. When the model generates an image, the array includes an `image_url` block with the image as a base64 `data:image/png` URL, or `data:image/jpeg` for `gemini-nano-banana-3`.
-- `claude-opus-5-5`, `claude-haiku-5-5`, `claude-fable-5-1`, and `claude-fable-5-2` return an array whenever the model reasons and a string when it doesn't. They decide on their own when to reason, so even a trivial prompt can return an array. When they reason while streaming, some `delta.content` values are arrays too. A low `max_tokens` value can cut a response off before the `text` block appears, leaving only a `reasoning` block.
+- `claude-opus-5-5`, `claude-sonnet-5-6`, `claude-haiku-5-5`, `claude-fable-5-1`, and `claude-fable-5-2` return an array whenever the model reasons and a string when it doesn't. They decide on their own when to reason, so even a trivial prompt can return an array. When they reason while streaming, some `delta.content` values are arrays too. A low `max_tokens` value can cut a response off before the `text` block appears, leaving only a `reasoning` block.
 
 The arrays have these shapes:
 

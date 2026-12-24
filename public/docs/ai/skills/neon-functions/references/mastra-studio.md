@@ -16,7 +16,7 @@ export const pricingAgent = new Agent({
   id: "pricing-analyst",
   name: "pricing-analyst",
   instructions: "You are a meticulous pricing analyst. …",
-  model: "neon/gpt-5-mini",
+  model: "neon/<model-id>", // look it up: "Choose a Model" in the neon-ai-gateway skill
 });
 ```
 
@@ -65,9 +65,11 @@ const result = await agent.generate(prompt, {
 const data = result.object; // validated against myZodSchema
 ```
 
-For resilience, register a second agent on a different model (e.g. `neon/claude-haiku-4-5`) and fall back to it if the primary attempt throws — both models are reachable on the gateway via the same env vars.
+For resilience, register a second agent on a model from a different provider and fall back to it if the primary attempt throws — both models are reachable on the gateway via the same env vars.
 
 ## 4. Create the Mastra project + token with the CLI
+
+Before the global install and the `-y` deploy below, show the user the commands and wait for confirmation, unless they already said to run without asking.
 
 Install the Mastra CLI (`npm i -g mastra`) and authenticate. Project/token creation needs a **live login session**:
 

@@ -6,7 +6,7 @@ summary: >-
   Gateway by changing only the base URL. Supports streaming, prompt caching,
   and extended thinking on Claude models.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:05:18.254Z'
+updatedOn: '2026-12-24T16:35:49.948Z'
 ---
 
 The Anthropic Messages endpoint exposes the [Anthropic Messages API](https://docs.anthropic.com/en/api/messages) through Neon AI Gateway. Use it when you want the native Anthropic SDK and response shape, for example for extended thinking. For standard completions, the [chat completions](/docs/ai-gateway/chat-completions) endpoint works with all Anthropic models and doesn't require the Anthropic SDK.
@@ -30,12 +30,13 @@ NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aw
 
 ## Supported models
 
-This endpoint accepts Anthropic models and `kimi-k3-1-pro-fast` from Moonshot AI. See the [AI Gateway catalog](/docs/ai-gateway/models) for the full list. Supported models:
+This endpoint accepts Anthropic models and the OpenAI and Moonshot AI models listed below. See the [AI Gateway catalog](/docs/ai-gateway/models) for the full list. Supported models:
 
-- `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`
+- `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`
 - `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-opus-4-5`, `claude-opus-4-1`
 - `claude-sonnet-4-6`, `claude-sonnet-4-5`
 - `claude-haiku-5-5`, `claude-haiku-4-5`
+- `gpt-6-3-astra`, `gpt-6-2-astra`, `gpt-6-2-sol`
 - `kimi-k3-1-pro-fast`
 
 Sending a catalog model that isn't served here returns `400 model "<model-id>" is not available on the anthropic_messages endpoint`, naming whichever model you sent. Use the [chat completions endpoint](/docs/ai-gateway/chat-completions) if you need to call multiple providers from the same code.
