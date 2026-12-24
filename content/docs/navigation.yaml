@@ -1720,6 +1720,8 @@
                   slug: guides/auth-clerk
                 - title: Okta
                   slug: guides/auth-okta
+                - title: WorkOS
+                  slug: guides/auth-workos
             - title: Deploy
               items:
                 - title: Cloudflare
