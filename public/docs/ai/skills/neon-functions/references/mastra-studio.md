@@ -69,6 +69,8 @@ For resilience, register a second agent on a model from a different provider and
 
 ## 4. Create the Mastra project + token with the CLI
 
+Before the global install and the `-y` deploy below, show the user the commands and wait for confirmation, unless they already said to run without asking.
+
 Install the Mastra CLI (`npm i -g mastra`) and authenticate. Project/token creation needs a **live login session**:
 
 ```bash

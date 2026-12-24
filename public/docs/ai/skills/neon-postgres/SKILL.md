@@ -14,7 +14,7 @@ description: >-
   network transfer or egress, Free plan limits or compute suspended over quota
   (SQLSTATE 53000, HTTP 402), SELECT * optimization, query overfetching,
   "semantic search", "vector search", "full-text search", "BM25", or "hybrid
-  search".
+  search". Don't use for SQLite or MySQL.
 metadata:
   parent: neon
   source: https://github.com/neondatabase/agent-skills/tree/main/skills/neon-postgres
@@ -22,7 +22,7 @@ metadata:
 
 **FIRST**: Use the parent `neon` skill for a Neon overview, getting started with Neon, Neon development best practices, and more.
 
-If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or install it with:
+If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or, after the user confirms, install it with:
 
 ```bash
 neon skills -s neon -y
