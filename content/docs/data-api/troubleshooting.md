@@ -6,10 +6,10 @@ summary: >-
   root causes, and fixes. Common failures covered include JWT audience mismatch,
   missing or expired tokens, neon_superuser permission denied, and PostgreSQL
   error 42501 on the authenticated role. Also addresses RLS returning unexpected
-  rows, stale schema cache hiding new tables, and OpenAPI spec "Entry not
-  found" errors.
+  rows, stale schema cache hiding new tables, and OpenAPI spec "Could not find
+  the table" errors.
 enableTableOfContents: true
-updatedOn: '2026-12-09T09:36:13.069Z'
+updatedOn: '2026-12-24T21:07:31.418Z'
 ---
 
 <InfoBlock>
@@ -205,22 +205,23 @@ CREATE POLICY "Users insert own data" ON your_table_name
 
 See [Access control & security](/docs/data-api/access-control) for more examples.
 
-## OpenAPI spec returns "Entry not found"
+## OpenAPI spec returns "Could not find the table"
 
-```bash
-{"message":"Entry 'openapi.json' not found"}
+```json
+{"code":"PGRST205","details":null,"hint":null,"message":"Could not find the table 'public.openapi.json' in the schema cache"}
 ```
 
 ### Why this happens (#why-this-happens-4)
 
-The OpenAPI schema feature is disabled in your Data API configuration.
+Your Data API's **OpenAPI specification** setting is **Disabled**. While it's disabled, a request for `openapi.json` gets this not-found error.
 
 ### Fix (#fix-6)
 
 1. Go to **Postgres database** > **Data API** in the Neon Console
 2. Open the **Settings** tab
-3. Enable the **OpenAPI schema** toggle
-4. Try your request again
+3. Under **Advanced settings**, set **OpenAPI specification** to **Ignore privileges**
+4. Click **Save**
+5. Try your request again
 
 ## Can't access OpenAPI spec
 
