@@ -19,7 +19,7 @@ redirectFrom:
   - /docs/integrations/draxlr
   - /docs/guides/logical-replication-decodable
   - /docs/guides/logical-replication-stacksync
-updatedOn: '2026-12-24T07:45:45.786Z'
+updatedOn: '2026-12-24T12:06:52.929Z'
 ---
 
 ## Authentication
@@ -37,6 +37,8 @@ updatedOn: '2026-12-24T07:45:45.786Z'
 <a href="/docs/guides/auth-okta" title="Okta" description="Authenticate Lakebase Postgres application users with Okta" icon="okta"></a>
 
 <a href="/docs/guides/auth-workos" title="WorkOS" description="Authenticate Lakebase Postgres application users with WorkOS AuthKit" icon="workos"></a>
+
+<a href="/docs/guides/auth-workos-sso" title="WorkOS SSO" description="Implement SAML and OIDC SSO with WorkOS and Lakebase Postgres" icon="workos"></a>
 
 </TechCards>
 
