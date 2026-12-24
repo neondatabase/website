@@ -8,16 +8,12 @@ summary: >-
   price.
 enableTableOfContents: true
 isDraft: true
-updatedOn: '2026-12-24T00:45:31.957Z'
+updatedOn: '2026-12-24T01:38:38.504Z'
 ---
 
 `neon-auto` is a virtual model. Set `"model": "neon-auto"` in a request and Neon AI Gateway picks a catalog model to run it: the cheapest one that should still answer it well. Everyday requests, such as greetings, factual questions, short emails, and single SQL queries, go to a fast, low-cost model. Harder reasoning and coding tasks go to a stronger one. You keep your SDK, base URL, and credential, and change only the model name.
 
 The gateway picks a model for each request, so an agent can move between models as its tasks change. A decision model from TypeSafe AI makes the pick, and it receives a clipped copy of the conversation. Read [Data handling](#data-handling) before you send production traffic to `neon-auto`.
-
-<Admonition type="note" title="Rolling out">
-`neon-auto` is rolling out to selected accounts. If your account doesn't have it yet, a request for `neon-auto` returns `unknown model "neon-auto"`, and `neon-auto` doesn't appear in `/v1/models`.
-</Admonition>
 
 ## Data handling
 
@@ -240,7 +236,6 @@ The entry's input and output modalities cover every model `neon-auto` can pick. 
 
 | Status | When                                                 | Message                                                                                                  |
 | ------ | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `400`  | `neon-auto` isn't on for your account                | `unknown model "neon-auto"`                                                                              |
 | `400`  | The endpoint doesn't support `neon-auto`             | `model "neon-auto" is not available on the <endpoint> endpoint`                                          |
 | `400`  | No model can serve the request                       | `no model on the <endpoint> endpoint can serve this neon-auto request (it needs: <features>)`            |
 | `403`  | Your API key's allowlist doesn't include `neon-auto` | `This API key is not allowed to use this model...`, with `unavailable_reason` set to `model_not_allowed` |
