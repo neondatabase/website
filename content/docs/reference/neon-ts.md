@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-23T20:40:49.152Z'
+updatedOn: '2026-12-24T02:28:39.739Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -95,7 +95,7 @@ The `preview` block holds features that are still in preview, currently [`realti
 
 ### auth (#auth)
 
-Set `auth: true` to enable Managed Better Auth and keep the branch's existing settings. To manage specific settings, pass an object. For example, require email verification for password sign-in, send a code at sign-up and enable Google sign-in:
+Set `auth: true` to enable Managed Better Auth and keep the branch's existing settings. To manage specific settings, pass an object. For example, require email verification for password sign-in, send a code at sign-up, and enable Google sign-in:
 
 ```ts filename="neon.ts"
 import { defineConfig } from "@neon/config/v1";
@@ -115,6 +115,8 @@ export default defineConfig({
 
 `neon deploy` applies the settings when it enables Auth. If the branch already uses Auth, review [`neon config plan`](/docs/cli/config#plan) and confirm changes during deployment or pass `--update-existing`. Settings require the `better_auth` provider.
 
+Auth settings need Neon CLI 9.23.0 or later and `@neon/config` 1.19.0 or later. Older versions accept only `enabled` in the object and reject the other settings as unknown keys.
+
 Omitted fields keep their current values. Each list replaces the entire list on the branch, so include every origin you want to keep in `trustedOrigins`.
 
 <Admonition type="warning" title="Run one initial deployment per branch">
@@ -130,14 +132,14 @@ If the Data API provisions Auth, a concurrent deployment can mistake the first d
 | `trustedOrigins`    | Array of HTTP or HTTPS origins without paths or trailing slashes. A wildcard can replace the leftmost label, as in `https://*.example.com`.                                                |
 | `allowLocalhost`    | Boolean that controls localhost access.                                                                                                                                                    |
 | `logsExport`        | Boolean that controls [export of authentication events to branch logs](/docs/auth/guides/manage-auth-api#export-managed-better-auth-logs).                                                 |
-| `emailAndPassword`  | Boolean options: `enabled`, `requireEmailVerification`, `disableSignUp` and `revokeSessionsOnPasswordReset`.                                                                               |
-| `emailVerification` | Boolean options: `sendOnSignUp`, `sendOnSignIn` and `autoSignInAfterVerification`.                                                                                                         |
-| `emailProvider`     | `"shared"` for Neon's email server or an SMTP object with `host`, `port` (1 to 65,535), `username`, `password`, `senderEmail` and optional `senderName`.                                   |
+| `emailAndPassword`  | Boolean options: `enabled`, `requireEmailVerification`, `disableSignUp`, and `revokeSessionsOnPasswordReset`.                                                                              |
+| `emailVerification` | Boolean options: `sendOnSignUp`, `sendOnSignIn`, and `autoSignInAfterVerification`.                                                                                                        |
+| `emailProvider`     | `"shared"` for Neon's email server or an SMTP object with `host`, `port` (1 to 65,535), `username`, `password`, `senderEmail`, and optional `senderName`.                                  |
 | `webhooks`          | Set `url` and optionally `events` (an array of [event names](/docs/auth/guides/webhooks#supported-events)) and `timeoutSeconds` (1 to 10 seconds). Set `webhooks: false` to stop delivery. |
 
 #### Social providers and credentials
 
-Only Google supports Neon's shared keys (`socialProviders: { google: true }`). To use your own keys, set `clientId` and `clientSecret` for `google`, `github`, `discord`, `vercel`, `microsoft` or `apple` under `auth.socialProviders`:
+Only Google supports Neon's shared keys (`socialProviders: { google: true }`). To use your own keys, set `clientId` and `clientSecret` for `google`, `github`, `discord`, `vercel`, `microsoft`, or `apple` under `auth.socialProviders`:
 
 ```ts
 socialProviders: {
@@ -148,25 +150,25 @@ socialProviders: {
 }
 ```
 
-Microsoft also accepts `tenantId`. For Apple, supply `teamId`, `keyId` and the PEM contents of the `.p8` private key as `clientSecret`. Neon generates the JWT. To remove a provider, use `socialProviders: { github: { enabled: false } }`.
+Microsoft also accepts `tenantId`. For Apple, supply `teamId`, `keyId`, and the PEM contents of the `.p8` private key as `clientSecret`. Neon generates the JWT. To remove a provider, use `socialProviders: { github: { enabled: false } }`.
 
 Supply credentials through environment variables or `neon deploy --env <file>`. Neon masks OAuth secrets and can hide the SMTP password. To rotate a hidden value, run `neon deploy --update-existing`. This resends all declared hidden credentials, even if the plan shows no changes. `--yes` alone approves visible changes without forcing rotation.
 
 #### Plugins
 
-Declare plugins by name under `auth.plugins`. For `magicLink`, `phoneNumber`, `organization` and `oauthProvider`, use `true`, `false` or an object. An object enables the plugin unless you set `enabled: false`.
+Declare plugins by name under `auth.plugins`. For `magicLink`, `phoneNumber`, `organization`, and `oauthProvider`, use `true`, `false`, or an object. An object enables the plugin unless you set `enabled: false`.
 
 | Plugin          | Options                                                                                                                                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `emailOTP`      | Set `overrideDefaultEmailVerification` to `true` for one-time codes or `false` for verification links. Links require SMTP. When switching from links to `emailProvider: "shared"`, set this option to `true` in the same deployment. |
 | `magicLink`     | `expiresIn` (300 to 86,400 seconds in multiples of 60) and `disableSignUp` (boolean).                                                                                                                                                |
 | `phoneNumber`   | `expiresIn` (60 to 600 seconds). For SMS delivery, subscribe a [webhook](/docs/auth/guides/plugins/phone-number) to `send.otp`.                                                                                                      |
-| `organization`  | `organizationLimit` and `membershipLimit` (positive integers), `creatorRole` (`"admin"` or `"owner"`) and `sendInvitationEmail` (a boolean because Neon sends the email).                                                            |
-| `oauthProvider` | `enabled`, `loginPage`, `consentPage` and `resources` (an array of URLs). Include both page origins in `trustedOrigins`.                                                                                                             |
+| `organization`  | `organizationLimit` and `membershipLimit` (positive integers), `creatorRole` (`"admin"` or `"owner"`), and `sendInvitationEmail` (a boolean because Neon sends the email).                                                           |
+| `oauthProvider` | `enabled`, `loginPage`, `consentPage`, and `resources` (an array of URLs). Include both page origins in `trustedOrigins`.                                                                                                            |
 | `mcp`           | An object with a required `resource` URL. Accepts the same options as `oauthProvider` plus `allowDynamicClientRegistration` (boolean).                                                                                               |
 | `cimd`          | Set to `true` or `false` alongside `mcp` to control client ID metadata documents.                                                                                                                                                    |
 
-Choose either `oauthProvider` or `mcp`. The `mcp` plugin includes the OAuth provider. Child branches skip `oauthProvider`, `mcp` and `cimd` and report a notice.
+Choose either `oauthProvider` or `mcp`. The `mcp` plugin includes the OAuth provider. Child branches skip `oauthProvider`, `mcp`, and `cimd`, and report a notice.
 
 ### dataApi (#dataapi)
 
