@@ -8,7 +8,7 @@ summary: >-
   price.
 enableTableOfContents: true
 isDraft: true
-updatedOn: '2026-12-24T00:44:31.073Z'
+updatedOn: '2026-12-24T00:45:31.957Z'
 ---
 
 `neon-auto` is a virtual model. Set `"model": "neon-auto"` in a request and Neon AI Gateway picks a catalog model to run it: the cheapest one that should still answer it well. Everyday requests, such as greetings, factual questions, short emails, and single SQL queries, go to a fast, low-cost model. Harder reasoning and coding tasks go to a stronger one. You keep your SDK, base URL, and credential, and change only the model name.
@@ -247,5 +247,7 @@ The entry's input and output modalities cover every model `neon-auto` can pick. 
 | `429`  | Your account is over a rate or spend limit           | Error code `REQUEST_LIMIT_EXCEEDED`                                                                      |
 
 In the "no model" error, `<features>` names what the request needs, for example `audio_output`, `web_search`, or `tool:file_search`. It's left out when the request is too long for every model.
+
+A `403` can also mean your organization has no AI Gateway credits. See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-no-ai-gateway-credits).
 
 <NeedHelp/>
