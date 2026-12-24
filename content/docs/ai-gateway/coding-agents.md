@@ -8,7 +8,7 @@ summary: >-
   AI Gateway balance. Learn which gateway endpoint an agent needs and how to
   connect it.
 enableTableOfContents: true
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-24T10:38:34.573Z'
 ---
 
 Coding agents usually need a provider API key or a subscription. [Claude Code](/guides/claude-code-neon-ai-gateway) expects an Anthropic API key or a Claude plan, and the [Codex CLI](/guides/codex-neon-ai-gateway) expects an OpenAI API key or a ChatGPT plan. [Neon AI Gateway](/docs/ai-gateway/overview) can be their model provider instead. Each agent sends its model requests to your branch's gateway endpoint with a Neon credential, and the gateway routes them to Claude, GPT, Gemini, and open-weight models like Kimi and GLM.
@@ -26,6 +26,8 @@ Each guide creates a credential for the agent, points the agent at your branch's
 <DetailIconCards cols={3}>
 
 <a href="/guides/aider-neon-ai-gateway" description="Open-source pair programmer that edits and commits files in your git repository." icon="aider">Aider</a>
+
+<a href="/guides/android-studio-neon-ai-gateway" description="Google's Android IDE, with Agent mode on the gateway through a third-party model provider." icon="android-studio">Android Studio</a>
 
 <a href="/guides/claude-code-neon-ai-gateway" description="Anthropic's coding agent, without an Anthropic API key or a Claude plan." icon="claude-code">Claude Code</a>
 
@@ -75,7 +77,11 @@ Each guide creates a credential for the agent, points the agent at your branch's
 
 <a href="/guides/mistral-vibe-neon-ai-gateway" description="Mistral AI's open-source terminal coding agent, started with vibe." icon="mistral">Mistral Vibe</a>
 
+<a href="/guides/nanobot-neon-ai-gateway" description="Self-hosted personal AI assistant with tools and memory, started with nanobot." icon="nanobot">nanobot</a>
+
 <a href="/guides/omp-neon-ai-gateway" description="Open-source fork of Pi, with the gateway as a custom provider in models.yml." icon="omp">omp</a>
+
+<a href="/guides/open-interpreter-neon-ai-gateway" description="Terminal coding agent forked from Codex, with a harness for each model family." icon="open-interpreter">Open Interpreter</a>
 
 <a href="/guides/opencode-neon-ai-gateway" description="Open-source terminal coding agent with a built-in neon provider, for V2 and V1." icon="opencode">OpenCode</a>
 
@@ -158,13 +164,19 @@ These guides connect chat interfaces to the gateway, each with its own credentia
 
 <DetailIconCards>
 
+<a href="/guides/aionui-neon-ai-gateway" description="Open-source desktop cowork app with built-in agents, MCP tools, and scheduled tasks on gateway models." icon="aionui">AionUi</a>
+
 <a href="/guides/anythingllm-neon-ai-gateway" description="Chat and document search app in Docker, with gateway models, MCP tools, and Neon Postgres as its vector store." icon="anythingllm">AnythingLLM</a>
 
 <a href="/guides/cherry-studio-neon-ai-gateway" description="Desktop chat client with a custom provider for Claude, GPT, and other models, each on its own API protocol." icon="cherry-studio">Cherry Studio</a>
 
 <a href="/guides/chatbox-neon-ai-gateway" description="Desktop chat client, with the gateway as a custom provider for Claude, GPT, and other models." icon="chatbox">Chatbox</a>
 
+<a href="/guides/jan-neon-ai-gateway" description="Open-source desktop chat app, with the gateway as a custom provider and MCP tools." icon="jan">Jan</a>
+
 <a href="/guides/librechat-neon-ai-gateway" description="Self-hosted chat app in Docker, with gateway models, agents with MCP tools, and file search on gateway embeddings." icon="librechat">LibreChat</a>
+
+<a href="/guides/lobehub-neon-ai-gateway" description="Self-hosted chat and agent platform in Docker, with Neon Postgres and gateway models on two providers." icon="lobehub">LobeHub</a>
 
 <a href="/guides/open-webui-neon-ai-gateway" description="Self-hosted chat interface, with gateway models, native tool calls, and embeddings for RAG." icon="open-webui">Open WebUI</a>
 
@@ -177,6 +189,8 @@ Run benchmark tasks with coding agents that use the gateway as their model provi
 <DetailIconCards>
 
 <a href="/guides/harbor-neon-ai-gateway" description="Run benchmark tasks with Claude Code and Codex in sandboxes, on gateway models." icon="harbor">Harbor</a>
+
+<a href="/guides/mini-swe-agent-neon-ai-gateway" description="Minimal software engineering agent that runs bash commands, used for SWE-bench runs on gateway models." icon="mini-swe-agent">mini-swe-agent</a>
 
 </DetailIconCards>
 
