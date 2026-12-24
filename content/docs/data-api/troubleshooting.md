@@ -9,7 +9,7 @@ summary: >-
   rows, stale schema cache hiding new tables, and OpenAPI spec "Could not find
   the table" errors.
 enableTableOfContents: true
-updatedOn: '2026-12-24T21:07:31.418Z'
+updatedOn: '2026-12-24T21:34:20.810Z'
 ---
 
 <InfoBlock>
@@ -213,7 +213,7 @@ See [Access control & security](/docs/data-api/access-control) for more examples
 
 ### Why this happens (#why-this-happens-4)
 
-Your Data API's **OpenAPI specification** setting is **Disabled**. While it's disabled, a request for `openapi.json` gets this not-found error.
+The Data API returns this error when its **OpenAPI specification** setting is **Disabled**.
 
 ### Fix (#fix-6)
 
@@ -222,6 +222,8 @@ Your Data API's **OpenAPI specification** setting is **Disabled**. While it's di
 3. Under **Advanced settings**, set **OpenAPI specification** to **Ignore privileges**
 4. Click **Save**
 5. Try your request again
+
+With **Ignore privileges**, the spec lists every table in your exposed schemas, including tables the signed-in role has no grants on.
 
 ## Can't access OpenAPI spec
 
