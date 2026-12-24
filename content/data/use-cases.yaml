@@ -11,7 +11,7 @@
 
 - icon: 'branching-workflows'
   title: 'Branching workflows'
-  description: 'Give every developer, pull request, preview, and test run its own Postgres without copying data, so you can ship faster and safer.'
+  description: 'Give every developer, pull request, preview, test run, and coding agent its own copy of production in seconds, with files, auth, and functions branching alongside the data.'
   link: '/use-cases/branching-workflows'
   linkedCaseStudy: 'mindvalley'
   tags:

@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:25:23.000Z'
+updatedOn: '2026-12-22T19:39:45.507Z'
 ---
 
 <InfoBlock>
@@ -40,7 +40,7 @@ Navigate to **Postgres database** > **Data API** and select the **Settings** tab
 
 - **Add a provider:** If no provider is currently configured, click **Add provider** and enter the JWKS URL supplied by your auth service (for example, Auth0, Clerk, or Firebase). For help finding your provider's JWKS URL, see [Custom authentication providers](/docs/data-api/custom-authentication-providers#supported-providers). Some providers also require a [JWT Audience](/docs/data-api/custom-authentication-providers#what-is-jwt-audience) value.
 - **Replace a provider:** To switch to a different provider, remove the current one first, then add the new one using **Add provider**.
-- **Remove a provider:** Use the provider dropdown menu to remove the current provider.
+- **Remove a provider:** On the provider's card, click **Remove provider**.
 
 </TabItem>
 
@@ -86,7 +86,7 @@ Removing an authentication provider invalidates all tokens issued by that provid
 </Admonition>
 
 <Admonition type="tip" title="Auth API reference">
-If you're using Managed Better Auth, there's an interactive API reference for authentication endpoints at your Auth URL with `/reference` appended (for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`). See [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth) for details.
+If you're using Managed Better Auth, there's an interactive API reference for authentication endpoints at your Auth URL with `/reference` appended (for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`). See [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth) for details.
 </Admonition>
 
 ## Advanced settings
@@ -125,9 +125,13 @@ Enforces a hard limit on the number of rows returned in a single API response. T
 
 ### JWT role claim key
 
-**Default:** `.role`
+**Default:** `$.role`
 
-Specifies the path within the JWT token that contains the database role name. The Data API uses this role to execute queries on behalf of the authenticated user. For example, `.role` extracts the value of the top-level `role` claim from the token. Corresponds to the `jwt_role_claim_key` field in the API settings object. This field is required when updating settings via the API.
+Specifies the path within the JWT token that contains the database role name. The Data API uses this role to execute queries on behalf of the authenticated user. For example, `$.role` extracts the value of the top-level `role` claim from the token. Corresponds to the `jwt_role_claim_key` field in the API settings object. This field is required when updating settings via the API.
+
+The path uses the same JSON Path subset as PostgREST's `jwt-role-claim-key`: it starts with `$`, followed by one or more `.name`, `["key"]`, or `[n]` segments, for example `$.app_metadata.role`, `$.realm_access.roles[0]`, or `$["https://example.com/role"]`. Values that don't start with `$` are rejected, except the legacy `.role`, which is stored as `$.role`. The first match must be a string; if the path doesn't resolve to a string, the request runs as the [anonymous role](#anonymous-role).
+
+You can also edit this setting in the Data API advanced settings in the Neon Console. Dotted paths other than `.role`, such as `.user.role`, are refused with a `400` error, so write them as `$` paths, such as `$.user.role`.
 
 ### JWT cache max lifetime
 
@@ -207,7 +211,7 @@ The empty body enables the Data API without an authentication provider. To confi
 
 - **Managed Better Auth:** `-d '{"auth_provider": "neon_auth", "add_default_grants": true}'`
 
-  If Managed Better Auth is not already enabled on the branch, this automatically provisions it. The optional `add_default_grants` option grants authenticated users permissions on tables in the `public` schema, matching the default Console behavior. See [Managed Better Auth](/docs/auth/overview) to learn more.
+  If Managed Better Auth is not already enabled on the branch, this automatically provisions it. The optional `add_default_grants` option grants authenticated users permissions on the `public` schema, the same grants the Console's **Grant public schema access** checkbox applies. See [Managed Better Auth](/docs/auth/overview) to learn more.
 
 - **External provider:** `-d '{"auth_provider": "external", "jwks_url": "https://your-provider/.well-known/jwks.json"}'`
 
@@ -215,7 +219,7 @@ The empty body enables the Data API without an authentication provider. To confi
 
 Optional fields in the enable request body:
 
-- **`add_default_grants`** (boolean, default `false`): When `true`, grants the `authenticated` role `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on tables in the `public` schema, including tables the database owner creates later. The `anonymous` role gets no grants. Without it, the Data API can't read any table until you grant access yourself.
+- **`add_default_grants`** (boolean, default `false`): When `true`, grants the `authenticated` role `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on tables in the `public` schema, `USAGE` on the schema and its sequences, and `EXECUTE` on its functions. The grants also cover tables, sequences, and functions the database owner creates later. The `anonymous` role gets no grants. Without it, the Data API can't read any table until you grant access yourself.
 - **`settings`**: Include a [settings object](#update-configuration) to configure the Data API in a single request instead of making a separate PATCH call.
 
 ### Get Data API details
@@ -239,7 +243,7 @@ Response (200 OK):
     "db_schemas": [
       "public"
     ],
-    "jwt_role_claim_key": ".role"
+    "jwt_role_claim_key": "$.role"
   },
   "available_schemas": [
     "auth",
@@ -269,7 +273,7 @@ curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{
 
 An empty body refreshes the schema cache without changing settings. To update settings, include a `settings` object in the request body. First retrieve the current settings with a [GET request](#get-data-api-details), then send all fields with your changes:
 
-`-d '{"settings": {"db_max_rows": 100, "db_schemas": ["public"], "jwt_role_claim_key": ".role", "db_anon_role": "anonymous", "db_aggregates_enabled": true}}'`
+`-d '{"settings": {"db_max_rows": 100, "db_schemas": ["public"], "jwt_role_claim_key": "$.role", "db_anon_role": "anonymous", "db_aggregates_enabled": true}}'`
 
 <Admonition type="important">
 The `settings` object replaces the existing settings entirely. It is not merged. Any field you omit is reset to its default. The `jwt_role_claim_key` field is required.

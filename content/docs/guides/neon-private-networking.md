@@ -11,11 +11,11 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-private-access
-updatedOn: '2026-11-18T21:49:53.868Z'
+updatedOn: '2026-12-23T13:36:18.169Z'
 ---
 
 <Admonition type="info" title="Private Networking availability">
-Private Networking is available on Neon's [Scale](/docs/introduction/plans#scale-plan) plan. If you're on a different plan, you can request a trial from the **Network Security** page in your project's settings.
+Private Networking is available on Neon's [Scale](/docs/introduction/plans#scale-plan) plan. If you're on a different plan, you can upgrade from the **Networking** page in your project's settings.
 </Admonition>
 
 The **Neon Private Networking** feature enables secure connections to your Lakebase Postgres databases via [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html), bypassing the open internet for enhanced security.
@@ -72,6 +72,8 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.us-east-1.vpce-svc-02a0abd91f32f1ed7
        com.amazonaws.vpce.us-east-1.vpce-svc-040132f4a2dc43d76
        com.amazonaws.vpce.us-east-1.vpce-svc-0492424e0bf471d59
+       com.amazonaws.vpce.us-east-1.vpce-svc-054056f42663024fc
+       com.amazonaws.vpce.us-east-1.vpce-svc-06702712386b0b5ae
        com.amazonaws.vpce.us-east-1.vpce-svc-074ac4111275eaf07
        com.amazonaws.vpce.us-east-1.vpce-svc-07e0ce252b3a16acc
        com.amazonaws.vpce.us-east-1.vpce-svc-0824666dc46176a87
@@ -90,8 +92,10 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.us-east-2.vpce-svc-010736480bcef5824
        com.amazonaws.vpce.us-east-2.vpce-svc-0125f603817b3d7f7
        com.amazonaws.vpce.us-east-2.vpce-svc-0234a2d750f731a18
+       com.amazonaws.vpce.us-east-2.vpce-svc-035c2f9e652903f11
        com.amazonaws.vpce.us-east-2.vpce-svc-0465c21ce8ba95fb2
        com.amazonaws.vpce.us-east-2.vpce-svc-0a59493ecf790eccf
+       com.amazonaws.vpce.us-east-2.vpce-svc-0bca4f6085332c378
        com.amazonaws.vpce.us-east-2.vpce-svc-0ce57d490de78526a
        com.amazonaws.vpce.us-east-2.vpce-svc-0d421498ff01becac
        com.amazonaws.vpce.us-east-2.vpce-svc-0fcb5fccfc8573aa3
@@ -102,6 +106,7 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.us-west-2.vpce-svc-060e0d5f582365b8e
        com.amazonaws.vpce.us-west-2.vpce-svc-07b750990c172f22f
        com.amazonaws.vpce.us-west-2.vpce-svc-0a7b662960507808f
+       com.amazonaws.vpce.us-west-2.vpce-svc-0adbd21634fb5316f
        com.amazonaws.vpce.us-west-2.vpce-svc-0ed672a4d41b5e687
        ```
 
@@ -110,6 +115,7 @@ To configure Neon Private Networking, perform the following steps:
        <TabItem>
 
        ```text filename="eu-central-1"
+       com.amazonaws.vpce.eu-central-1.vpce-svc-00ae20149559c2087
        com.amazonaws.vpce.eu-central-1.vpce-svc-0165f3a480927c9a0
        com.amazonaws.vpce.eu-central-1.vpce-svc-0260f9dcc9bf59e3e
        com.amazonaws.vpce.eu-central-1.vpce-svc-04bac3120b20929cd
@@ -118,6 +124,7 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.eu-central-1.vpce-svc-05a252e6836f01cfd
        com.amazonaws.vpce.eu-central-1.vpce-svc-05a5b03b56954593a
        com.amazonaws.vpce.eu-central-1.vpce-svc-07617c7fc17794cc7
+       com.amazonaws.vpce.eu-central-1.vpce-svc-08bdb60643f415035
        com.amazonaws.vpce.eu-central-1.vpce-svc-0efb85c929a6ee91f
        com.amazonaws.vpce.eu-central-1.vpce-svc-0fef417ecf84ed325
        ```
@@ -136,6 +143,8 @@ To configure Neon Private Networking, perform the following steps:
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-00eb29496a51d8bee
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-01c64edf7fe936ac7
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-028cc7060eb23ff43
+       com.amazonaws.vpce.ap-southeast-1.vpce-svc-0304a72ba129a982b
+       com.amazonaws.vpce.ap-southeast-1.vpce-svc-052e94f52a058c05f
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-07c68d307f9f05687
        com.amazonaws.vpce.ap-southeast-1.vpce-svc-0d858726de58b2185
        ```
@@ -152,6 +161,7 @@ To configure Neon Private Networking, perform the following steps:
        ```text filename="sa-east-1"
        com.amazonaws.vpce.sa-east-1.vpce-svc-03cf6c871b7ae95e8
        com.amazonaws.vpce.sa-east-1.vpce-svc-061204a851dbd1a47
+       com.amazonaws.vpce.sa-east-1.vpce-svc-0c1d77fb391150734
        ```
 
        </TabItem>
@@ -294,7 +304,7 @@ To configure Neon Private Networking, perform the following steps:
 
     <TabItem>
 
-    To block access via the Neon API, use the [Update project](/docs/reference/api/projects/update-project) endpoint with the `block_public_connections` settings object attribute.
+    To block access via the Neon API, use the [Update project](/docs/reference/api/projects/update-project) endpoint with the `block_public_connections` settings object attribute. Use an organization Admin's personal API key or an organization API key. A project-scoped key gets `404 Not Found`. See [Network access settings](/docs/manage/user-permissions#network-access-settings).
 
     ```bash
     curl --request PATCH \
@@ -420,12 +430,16 @@ If you haven't blocked public internet access, these services connect over the p
 
 ## Private networking limits
 
-The Private Networking feature supports a maximum of **20 private networking configurations per AWS region**. Supported AWS regions are listed [above](#create-an-aws-vpc-endpoint). If you need more, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase-scale-plan) from the console.
+The Private Networking feature supports a maximum of **20 VPC endpoints per Neon organization in each AWS region**. Every VPC endpoint assigned to the organization counts toward this limit until you remove it. If a region has several **Service Names**, you create one endpoint per service name in each VPC, and each of those endpoints counts. Supported AWS regions are listed [above](#create-an-aws-vpc-endpoint). If you need more, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase-scale-plan) from the console.
 
 ## Limitations
+
+A VPC endpoint can be assigned to only one Neon organization. If you try to assign an endpoint that's already assigned to a different organization, the request fails with an error.
 
 If you remove a VPC endpoint from a Neon organization, that VPC endpoint cannot be added back to the same Neon organization. Attempting to do so will result in an error. In this case, you must set up a new VPC endpoint.
 
 Before you remove a VPC endpoint from a Neon organization, remove it from any project-level VPC endpoint restrictions that use it. Neon doesn't let you remove an endpoint from an organization while a project in that organization is still restricted to it.
+
+This also applies to deleted projects. Deleting a project doesn't remove its VPC endpoint restriction, so the endpoint still can't be removed from the organization. To fix this, [recover the project](/docs/manage/projects#recover-a-deleted-project) within the 7-day recovery period, remove its VPC endpoint restriction, and then delete the project again. If you can't recover the project, [open a support ticket](/docs/introduction/support#support-tickets).
 
 <NeedHelp />

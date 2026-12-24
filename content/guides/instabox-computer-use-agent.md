@@ -4,7 +4,7 @@ subtitle: Run a vision-model agent on an InstaBox desktop, reach the model throu
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-04T15:31:20.457Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 In EY's [agentic AI survey](https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator) of senior leaders at companies that use AI agents, only 26% can monitor most or all of their agents live and produce an audit log of each agent's actions. A computer-use agent makes this harder, because it works the way a person does: it looks at a screen, decides what to do, and clicks or types. To run one safely, you need a desktop that isn't your own computer, and a record of each screenshot and action on every run.
@@ -76,7 +76,7 @@ RECORDER_TOKEN=your_recorder_token
 MODEL=claude-haiku-5-5
 ```
 
-Create the token with `openssl rand -hex 32`. `MODEL` picks a vision model from the AI Gateway [catalog](/docs/ai-gateway/overview#available-models). In our test, `claude-haiku-5-5` finished the example task in 4 steps, while `gpt-5-mini` missed its click targets and stopped at `MAX_STEPS`.
+Create the token with `openssl rand -hex 32`. `MODEL` picks a vision model from the AI Gateway [catalog](/docs/ai-gateway/overview#available-models). In our test, `claude-haiku-5-5` finished the example task in 4 steps.
 
 ## Deploy the recorder
 

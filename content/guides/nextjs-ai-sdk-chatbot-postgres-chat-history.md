@@ -4,7 +4,7 @@ subtitle: 'Stream replies from OpenAI, Anthropic, or Gemini models with the Verc
 author: neon-team
 enableTableOfContents: true
 createdAt: '2026-11-13T00:00:00.000Z'
-updatedOn: '2026-11-13T23:25:05.985Z'
+updatedOn: '2026-12-22T17:34:29.810Z'
 ---
 
 To build an AI chatbot with chat history in Next.js, stream the model's reply from a route handler with the [Vercel AI SDK](https://ai-sdk.dev), and save the conversation to Postgres when the stream ends. On the next visit, load the saved messages and pass them to `useChat` so the conversation picks up where it left off.
@@ -132,7 +132,7 @@ export async function POST(req: Request) {
   const messages = [...(await loadChat(id)), message];
 
   const result = streamText({
-    model: neon('gpt-5-mini'),
+    model: neon('gpt-5-4-mini'),
     system: 'You are a helpful assistant. Keep answers short.',
     messages: await convertToModelMessages(messages),
   });
@@ -256,7 +256,7 @@ SELECT position, role, parts FROM messages WHERE chat_id = '<chat-id>' ORDER BY 
 The model is a string. To move the chatbot from an OpenAI model to Anthropic or Google, change one line in the route handler:
 
 ```typescript filename="app/api/chat/route.ts"
-model: neon('gpt-5-mini'), // [!code --]
+model: neon('gpt-5-4-mini'), // [!code --]
 model: neon('claude-sonnet-4-6'), // [!code ++]
 ```
 
@@ -298,7 +298,7 @@ The branch starts with production's chats, and anything you write there stays th
 - **Route timeouts**: replies stream from a route handler, so the host's function duration limit caps how long a reply can run. On Vercel, raise it with the `maxDuration` [route segment config](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config) if long answers get cut off.
 - **Validate messages if you add tools**: when messages include tool calls, custom metadata, or data parts, run them through the AI SDK's `validateUIMessages` before sending them to the model, so stored messages that no longer match your tool schemas fail early ([validating messages](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-message-persistence#validating-messages-on-the-server)).
 - **Unknown chat IDs**: `saveChat` fails with a foreign key error if the chat doesn't exist. Return a `404` from the route handler for unknown or unowned chat IDs instead.
-- **Usage limits**: AI Gateway applies soft limits of 200,000 tokens per minute (input and output counted separately) and $20 of spend per day, which may vary by account. Requests over a limit return `429`, so show a friendly retry message in the UI ([usage limits](/docs/ai-gateway/prepaid-credits)).
+- **Usage limits**: For unverified accounts, AI Gateway applies soft limits of 200,000 tokens per minute per model and 400,000 across all models (input and output counted separately) and $20 of spend per day. Verified accounts get higher limits, and limits may vary by account. Requests over a limit return `429`, so show a friendly retry message in the UI ([rate limits](/docs/ai-gateway/models#rate-limits)).
 
 ## Related resources
 

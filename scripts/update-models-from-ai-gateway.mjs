@@ -2,6 +2,8 @@
 // Refreshes src/app/models.json/data.json from the Neon AI Gateway models listing.
 // Never fails the build: on a missing env, a fetch error or an invalid result it
 // warns and keeps the committed file, exiting 0 (same policy as update-github-stars.js).
+// An invalid entry for one model is skipped on its own (see
+// skipInvalidModels), so it doesn't hold back updates to the rest.
 
 import dotenv from 'dotenv';
 import fs from 'fs';
@@ -9,7 +11,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { isDeepStrictEqual } from 'util';
 
-import { buildCatalog, fetchAiGatewayModels } from './lib/ai-gateway-models.mjs';
+import { buildCatalog, fetchAiGatewayModels, skipInvalidModels } from './lib/ai-gateway-models.mjs';
 import { validateCatalog } from './lib/models-catalog.mjs';
 
 dotenv.config({ path: '.env' });
@@ -53,7 +55,15 @@ async function main() {
     );
   }
 
-  const catalog = buildCatalog(items, committed, servedIds);
+  const { catalog, skipped } = skipInvalidModels(
+    buildCatalog(items, committed, servedIds),
+    committed
+  );
+  for (const { id, reason, kept } of skipped) {
+    console.warn(
+      `${PREFIX} skipped the listing entry for ${id} (${kept ? 'kept as committed' : 'not published'}): ${reason}`
+    );
+  }
   const errors = validateCatalog(catalog);
   if (errors.length > 0) {
     console.warn(`${PREFIX} generated catalog is invalid; keeping committed models data`);

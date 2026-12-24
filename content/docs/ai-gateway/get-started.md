@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-22T23:44:24.361Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -17,21 +17,25 @@ neon skills -s neon -s neon-ai-gateway
 
 Without the Neon CLI, run `npx skills add neondatabase/agent-skills -s neon -s neon-ai-gateway` instead.
 
+To run a coding agent such as Claude Code, Codex CLI, or OpenCode on the gateway's models, set it up with the [coding agent guides](/docs/ai-gateway/coding-agents) instead of this quickstart.
+
 <Steps>
 
 ## Get access
 
 You need a project in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), or AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`). Support is expanding toward [all regions](/docs/introduction/regions). Using the AI Gateway requires prepaid credits, which you can buy on any Neon plan, including Free. Credits give you every model in the catalog. See [Model access](/docs/ai-gateway/models#model-access) for details.
 
-## Create a credential
+## Get a credential
 
-With the [Neon CLI](/docs/cli/credentials), run:
+Every project comes with a default AI Gateway credential. With the [Neon CLI](/docs/cli/env), write it and your branch host to `.env`, where the examples below read them:
 
 ```bash
-neon credentials create --scope ai_gateway:invoke
+neon env pull --service ai-gateway --file .env
 ```
 
-Or, in the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. Click **Reveal credential** to show `NEON_AI_GATEWAY_TOKEN`, or **Copy snippet** to copy it together with `NEON_AI_GATEWAY_BASE_URL`. Use **Rotate credential** to issue a new token.
+This sets `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`, plus `NEON_BRANCH` and `NEON_BRANCH_ID`. If the CLI prints "new credential value", it wrote the token to the file; `neon env pull` reuses your project's existing credential. Run it in a directory linked with [`neon link`](/docs/cli/link), or add `--project-id`. You can skip to [Install dependencies](#install-dependencies). To create a separate, named credential instead, run `neon credentials create --scope ai_gateway:invoke --name <name>` (see [`neon credentials`](/docs/cli/credentials)).
+
+Or, in the Neon Console, click **Connect** at the top of the sidebar and open the **AI Gateway** tab. Click **Reveal credential** to show `NEON_AI_GATEWAY_TOKEN`, or **Copy snippet** to copy it together with `NEON_AI_GATEWAY_BASE_URL`. Use **Rotate credential** to issue a new token. On the Free plan, the Connect dialog has no **AI Gateway** tab. Open your project's **Settings** > **Credentials**, select **Create credential**, and choose the `ai_gateway:invoke` scope instead.
 
 Or use the API:
 
@@ -46,7 +50,7 @@ curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{b
 If your project has a `neon.ts` file, run [`neon config add ai-gateway`](/docs/cli/config#add) (or declare `aiGateway: true` yourself) and then `neon deploy`. Credentials are provisioned and pulled into your local `.env` automatically, with no manual creation step. See [Authentication](/docs/ai-gateway/authentication) for details.
 </Callout>
 
-Store the credential as an environment variable:
+If you didn't use `neon env pull`, store the credential as an environment variable:
 
 ```bash
 export NEON_AI_GATEWAY_TOKEN=nt_live_...
@@ -54,7 +58,7 @@ export NEON_AI_GATEWAY_TOKEN=nt_live_...
 
 ## Find your branch host
 
-Your branch's AI Gateway host is available in the Neon Console from the **Connect** dialog's **AI Gateway** tab, or via the Neon API. It follows this format:
+`neon env pull` writes your branch's AI Gateway host as `NEON_AI_GATEWAY_BASE_URL`. It's also in the Neon Console, in the **Connect** dialog's **AI Gateway** tab (not shown on the Free plan), and in the API as `base_url` from `GET /projects/{project_id}/branches/{branch_id}/ai_gateway`. It follows this format:
 
 ```
 br-<name>-api.ai.<cell>.<region>.aws.neon.tech
@@ -108,7 +112,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Hello!' }],
 });
 
@@ -128,7 +132,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 
@@ -140,7 +144,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
@@ -163,7 +167,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Write a haiku about serverless databases.' }],
   stream: true,
 });
@@ -186,12 +190,13 @@ client = OpenAI(
 )
 
 with client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-5-4-mini",
     messages=[{"role": "user", "content": "Write a haiku about serverless databases."}],
     stream=True,
 ) as stream:
     for chunk in stream:
-        print(chunk.choices[0].delta.content or "", end="", flush=True)
+        if chunk.choices:
+            print(chunk.choices[0].delta.content or "", end="", flush=True)
 ```
 
 ```bash shouldWrap
@@ -199,7 +204,7 @@ curl -X POST "$NEON_AI_GATEWAY_BASE_URL/v1/chat/completions" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5-mini",
+    "model": "gpt-5-4-mini",
     "messages": [{"role": "user", "content": "Write a haiku about serverless databases."}],
     "stream": true
   }'
@@ -213,7 +218,7 @@ Change the `model` field to use a different provider. For most models, no other 
 
 ```typescript
 // OpenAI
-model: 'gpt-5-mini'
+model: 'gpt-5-4-mini'
 
 // Google
 model: 'gemini-3-flash'
@@ -227,7 +232,7 @@ See [Models](/docs/ai-gateway/models) for the full list of available model IDs.
 <Callout title="Using the AI SDK?">
 For TypeScript apps and agents, use [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider) with the Vercel AI SDK. It reads `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN`, then routes each catalog model to the best AI Gateway endpoint for that provider.
 
-Pass every model through the provider, as in `model: neon('gpt-5-mini')`. The AI SDK sends a plain model string such as `'openai/gpt-5-mini'` to Vercel's own AI Gateway, which is a separate product with its own credentials and billing.
+Pass every model through the provider, as in `model: neon('gpt-5-4-mini')`. The AI SDK sends a plain model string such as `'openai/gpt-5-4-mini'` to Vercel's own AI Gateway, which is a separate product with its own credentials and billing.
 </Callout>
 
 </Steps>
@@ -240,6 +245,8 @@ Pass every model through the provider, as in `model: neon('gpt-5-mini')`. The AI
 
 - [Models](/docs/ai-gateway/models): full model catalog and which endpoint to use per provider
 - [Chat completions](/docs/ai-gateway/chat-completions): detailed reference for the unified endpoint
+- [Tool calling](/docs/ai-gateway/chat-completions#tool-calling): let the model call your functions
 - [Authentication](/docs/ai-gateway/authentication): credential scopes, branch binding, and rotation
+- [Coding agents](/docs/ai-gateway/coding-agents): run Claude Code, Codex CLI, and other coding agents on the gateway
 
 <NeedHelp/>

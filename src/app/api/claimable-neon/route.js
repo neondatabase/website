@@ -2,6 +2,7 @@ const DEFAULT_CLAIMABLE_NEON_ORIGIN = 'https://claimable.neon.tech';
 const ALLOWED_SERVICES = new Map([
   ['auth', 'auth'],
   ['data-api', 'data_api'],
+  ['realtime', 'realtime'],
 ]);
 
 class ClaimableResponseError extends Error {
@@ -256,7 +257,7 @@ export async function POST(request) {
       {
         error: {
           code: 'invalid_request',
-          message: 'services may contain only auth and data-api.',
+          message: 'services may contain only auth, data-api, and realtime.',
         },
       },
       400
@@ -266,7 +267,7 @@ export async function POST(request) {
   const requestedServices = new Set(services);
   const capabilities = [
     'postgres',
-    ...['data-api', 'auth']
+    ...['data-api', 'auth', 'realtime']
       .filter((service) => requestedServices.has(service))
       .map((service) => ALLOWED_SERVICES.get(service)),
   ];

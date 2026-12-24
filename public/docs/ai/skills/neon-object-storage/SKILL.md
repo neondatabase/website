@@ -12,7 +12,8 @@ description: >-
   storage", "file storage", "store uploads/images/files", "S3-compatible
   storage", "presigned URL", "where do I put files", "storage logs",
   "bucket logs", "CDN in front of object storage", "Neon Object Storage",
-  "Neon Storage", and "storage that branches with my database".
+  "Neon Storage", and "storage that branches with my database". Don't use
+  for storage providers outside Neon.
 metadata:
   parent: neon
   source: https://github.com/neondatabase/agent-skills/tree/main/skills/neon-object-storage
@@ -20,7 +21,7 @@ metadata:
 
 **FIRST**: Use the parent `neon` skill for a Neon overview, getting started with Neon, Neon development best practices, and more.
 
-If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or install it with:
+If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or, after the user confirms, install it with:
 
 ```bash
 neon skills -s neon -y
@@ -209,7 +210,7 @@ The canonical pattern: an agent generates an image → `PutObject` into the `ima
 neon logs query --branch production --source storage --since 1h
 ```
 
-Storage is one of the two sources branch logs cover today, alongside Neon Functions. Logs are scoped to a single branch, so pass `--branch` when the bucket you're debugging isn't on the branch you're checked out on. Everything else about logs — the required CLI version, filters, the SDK, and the Loki-compatible read API — is in the parent `neon` skill's **Observability** section.
+Logs are scoped to a single branch, so pass `--branch` when the bucket you're debugging isn't on the branch you're checked out on. Everything else about logs — the required CLI version, filters, the SDK, and the Loki-compatible read API — is in the parent `neon` skill's **Observability** section.
 
 ## Neon Documentation
 

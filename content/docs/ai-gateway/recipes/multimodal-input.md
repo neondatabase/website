@@ -6,7 +6,7 @@ summary: >-
   PDFs are supported across Chat Completions, Anthropic Messages, Gemini, and
   the Responses API. Audio input is supported on Gemini models only.
 enableTableOfContents: true
-updatedOn: '2026-12-08T19:58:56.381Z'
+updatedOn: '2026-12-22T16:58:35.768Z'
 ---
 
 Payload formats and model support depend on which API you call: images and PDFs work across multiple endpoints, while audio works on Gemini models through Chat Completions and the Gemini endpoint.
@@ -17,11 +17,11 @@ The examples cover the AI SDK, OpenAI SDKs, provider-native SDKs, and cURL.
 
 The following table shows how each input type is handled across the supported endpoints and which models accept it.
 
-| Input | Chat Completions                                                          | Anthropic Messages | Gemini       | Responses API | Models                                                          |
-| ----- | ------------------------------------------------------------------------- | ------------------ | ------------ | ------------- | --------------------------------------------------------------- |
-| Image | `image_url`                                                               | `image` block      | `inlineData` | `input_image` | OpenAI, Anthropic, Google, Meta, Moonshot AI, xAI, and Zhipu AI |
-| PDF   | `file` block (for example, `gpt-6-sol`, `gpt-6-luna`, `gemini-3-8-flash`) | `document` block   | `inlineData` | `input_file`  | Anthropic, Google, and OpenAI                                   |
-| Audio | `audio_url` (Gemini models)                                               | Not supported      | `inlineData` | Not supported | Gemini only                                                     |
+| Input | Chat Completions                                                          | Anthropic Messages | Gemini       | Responses API | Models                                                                    |
+| ----- | ------------------------------------------------------------------------- | ------------------ | ------------ | ------------- | ------------------------------------------------------------------------- |
+| Image | `image_url`                                                               | `image` block      | `inlineData` | `input_image` | OpenAI, Anthropic, DeepSeek, Google, Meta, Moonshot AI, xAI, and Zhipu AI |
+| PDF   | `file` block (for example, `gpt-6-sol`, `gpt-6-luna`, `gemini-3-8-flash`) | `document` block   | `inlineData` | `input_file`  | Anthropic, Google, and OpenAI                                             |
+| Audio | `audio_url` (Gemini models)                                               | Not supported      | `inlineData` | Not supported | Gemini only                                                               |
 
 The [Neon model catalog](https://neon.com/models.json) lists every model with `released: true` and is updated as new models are added, so check it before choosing a model.
 

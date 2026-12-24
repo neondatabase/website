@@ -156,14 +156,20 @@ describe('GET /models', () => {
       }
     );
 
-    it('has no array-content model without a native dialect to fall back to', async () => {
-      const res = await GET(request());
-      const { models } = await body(res);
-      const stranded = models.filter(
+    it('explains the array on cURL when an array-content model has no native dialect', async () => {
+      const { models } = await body(await GET(request()));
+      const chatOnly = models.filter(
         (m) => m.capabilities.chat === 'array-content' && m.capabilities.native_dialect === 'none'
       );
+      expect(chatOnly.map((m) => m.id)).toContain('gemini-helium');
 
-      expect(stranded.map((m) => m.id)).toEqual([]);
+      for (const { id } of chatOnly) {
+        const { model } = await body(await GET(request(`?model=${id}`)));
+        expect(model.examples.map((e) => e.id)).toEqual(['ai-sdk', 'mastra', 'curl']);
+        const curl = model.examples.find((e) => e.id === 'curl');
+        expect(curl.endpoint).toBe('/v1/chat/completions');
+        expect(curl.variantReason).toMatch(/array/);
+      }
     });
 
     it('points cURL at Anthropic Messages for a Claude model that returns array content', async () => {
@@ -244,35 +250,50 @@ describe('GET /models', () => {
     });
 
     it('returns image examples for a model that supports the tool', async () => {
-      const res = await GET(request('?model=gpt-5-nano&use_case=image-generation'));
+      const res = await GET(request('?model=gpt-5-4-nano&use_case=image-generation'));
       const { model } = await body(res);
 
       expect(model.unsupported).toBeUndefined();
       expect(model.examples.map((e) => e.id)).toEqual(['ai-sdk', 'mastra', 'typescript', 'python']);
     });
 
-    it.each(['gemini-3-pro-image', 'gemini-3-1-flash-image', 'gemini-nano-banana-2-1'])(
-      'returns native image examples for %s, which returns the image itself',
-      async (id) => {
-        const res = await GET(request(`?model=${id}&use_case=image-generation`));
-        const { model } = await body(res);
+    it.each([
+      'gemini-3-pro-image',
+      'gemini-3-1-flash-image',
+      'gemini-nano-banana-2-1',
+      'gemini-nano-banana-3',
+    ])('returns native image examples for %s, which returns the image itself', async (id) => {
+      const res = await GET(request(`?model=${id}&use_case=image-generation`));
+      const { model } = await body(res);
 
-        expect(model.unsupported).toBeUndefined();
-        expect(model.capabilities.image_output).toBe(true);
-        expect(model.examples.map((e) => [e.id, e.endpoint])).toEqual([
-          ['ai-sdk', '/v1/chat/completions (via provider)'],
-          ['typescript', `/gemini/v1beta/models/${id}:generateContent`],
-          ['python', `/gemini/v1beta/models/${id}:generateContent`],
-          ['curl', '/v1/chat/completions'],
-        ]);
-        for (const example of model.examples) {
-          expect(example.files[0].content).not.toContain('image_generation');
-        }
+      expect(model.unsupported).toBeUndefined();
+      expect(model.capabilities.image_output).toBe(true);
+      expect(model.examples.map((e) => [e.id, e.endpoint])).toEqual([
+        ['ai-sdk', '/v1/chat/completions (via provider)'],
+        ['typescript', `/gemini/v1beta/models/${id}:generateContent`],
+        ['python', `/gemini/v1beta/models/${id}:generateContent`],
+        ['curl', '/v1/chat/completions'],
+      ]);
+      for (const example of model.examples) {
+        expect(example.files[0].content).not.toContain('image_generation');
       }
-    );
+    });
+
+    it.each([
+      ['gemini-nano-banana-2-1', 'png'],
+      ['gemini-nano-banana-3', 'jpeg'],
+    ])('saves %s images with the .%s extension it returns', async (id, extension) => {
+      const res = await GET(request(`?model=${id}&use_case=image-generation`));
+      const { model } = await body(res);
+
+      for (const example of model.examples) {
+        const [, saved] = example.files[0].content.match(/image(?:-\$?\{i\})?\.(png|jpeg)/);
+        expect(saved).toBe(extension);
+      }
+    });
 
     it('does not mark tool-only image models as returning images themselves', async () => {
-      const res = await GET(request('?model=gpt-5-nano&use_case=image-generation'));
+      const res = await GET(request('?model=gpt-5-4-nano&use_case=image-generation'));
       const { model } = await body(res);
 
       expect(model.capabilities.image_output).toBe(false);
@@ -280,13 +301,13 @@ describe('GET /models', () => {
 
     it('carries the provider-executed tool in the Mastra tool examples', async () => {
       for (const useCase of ['image-generation', 'web-search']) {
-        const res = await GET(request(`?model=gpt-5-nano&use_case=${useCase}`));
+        const res = await GET(request(`?model=gpt-5-4-nano&use_case=${useCase}`));
         const { model } = await body(res);
         const mastra = model.examples.find((e) => e.id === 'mastra');
 
         // The tool factory lives in the provider package even though the model is a router string.
         expect(mastra.dependencies).toContain('@neon/ai-sdk-provider');
-        expect(mastra.files[0].content).toContain('model: "neon/gpt-5-nano"');
+        expect(mastra.files[0].content).toContain('model: "neon/gpt-5-4-nano"');
         expect(mastra.files[0].content).toContain('neon.tools.');
       }
     });

@@ -4,7 +4,7 @@ subtitle: Grade each student submission on a fresh InstaBox machine with no cred
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-04T16:02:33.370Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 Auto-grading has grown fast: in [The Rise of Program Auto-grading in Introductory CS Courses](https://peer.asee.org/the-rise-of-program-auto-grading-in-introductory-cs-courses-a-case-study-of-zylabs), the zyLabs auto-grader went from 24,216 to 132,121 students a year between 2016 and 2020. With [InstaBox](https://instabox.sh), you can run each submission on a new machine that can't reach your keys or the internet, and then delete the machine.
@@ -21,7 +21,7 @@ Students follow their own submissions, and the class follows a leaderboard, thro
 ## Prerequisites
 
 - Node.js 24 or later
-- A [Neon](https://console.neon.tech/signup) project in a region where both [Neon Functions](/docs/compute/functions/overview) and [Realtime](/docs/realtime/overview#which-regions-is-it-enabled-in) are available, such as `aws-us-east-1`, with Postgres 18
+- A [Neon](https://console.neon.tech/signup) project in a region where both [Neon Functions](/docs/compute/functions/overview) and [Realtime](/docs/realtime/overview#which-regions-is-it-enabled-in) are available, such as `aws-us-east-1`, with Postgres 18 or 19
 - The [Neon CLI](/docs/cli/install), installed with `npm i -g neon`
 - An [InstaBox](https://instabox.sh) account, an [API key](https://instabox.sh/docs/security/api-keys), and the CLI, installed with `npm i -g instabox`. The free plan runs one machine at a time, so use a paid plan to grade several submissions at once.
 
@@ -358,7 +358,7 @@ const query = rawSql<{ user_name: string; best: number; total: number; attempts:
    GROUP BY s.user_id, s.user_name`,
   [assignmentId, user.classId, user.id]
 );
-return c.json(await realtime.seal({ query }));
+return c.json(await realtime.query(query).seal());
 ```
 
 Every Managed Better Auth JWT has an `o` claim with the session's active organization and the user's role in it. `requireUser` verifies the JWT and reads the class from that claim, so a user without an active class gets a `401`. The function then [seals](/docs/realtime/guides/queries#sealing-queries) the query with the class and user IDs, which means the client can subscribe to it but can't change it.

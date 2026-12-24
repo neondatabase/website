@@ -1,0 +1,86 @@
+<svg viewBox="0 40 928 304" width="928" height="304" xmlns="http://www.w3.org/2000/svg" data-name="lobehub-neon-ai-gateway-flow" role="img" aria-label="LobeHub runs in a Docker container next to Postgres, Redis, and S3-compatible storage. Its Anthropic and custom providers hold the Neon AI Gateway token in the database. LobeHub sends Claude requests to the branch's /anthropic path and other chat requests to /v1/chat/completions, along with the agent's tool definitions. When the reply is a tool call, LobeHub runs the tool and sends the result in the next request.">
+<defs><marker id="lobehub-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="lobehub-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="lobehub-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="lobehub-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .code, svg[data-name="lobehub-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="lobehub-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,73.5) scale(1)" style="fill: var(--fg)"><defs><mask id="lobehub-lobehub-cut" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#000"/><path fill="#fff" d="M22.05 12.939c0 5.674-4.458 9.637-10.05 9.637-5.592 0-10.05-4.038-10.05-9.712 0-1.688 0.375-2.411 2.363-2.675 3.563-0.475 5.441-0.287 7.687-0.288 2.247 0 5.442-0.095 7.688 0.288 1.837 0.313 2.25 0.65 2.362 2.75z"/><path fill="#000" d="M11.981 18.188c-2.119 0-2.681 0.263-2.681 0.263s0.263 2.025 2.681 2.025 2.681-2.025 2.681-2.025-0.563-0.263-2.681-0.263z"/><path fill="#fff" d="M10.163 12.001c0.047-1.123-0.036-1.709-0.413-2.733 0 0 0.713-0.904 2.025-0.904s2.25 0.23 2.25 0.229c-0.227 1.259-0.239 2.019-0.187 3.408h-3.675z"/><path fill="#000" d="M8.939 17.572c1.106-0.531 1.861-1.613 1.861-2.945 0-1.905-1.545-3.6-3.45-3.6s-3.525 1.47-3.525 3.375c0 1.049 0.491 2.011 1.25 2.664 0.442-0.168 0.949-0.264 1.488-0.264 0.953 0 1.806 0.299 2.376 0.77zM15.061 17.572c-1.106-0.531-1.861-1.613-1.861-2.945 0-1.905 1.545-3.6 3.45-3.6s3.525 1.47 3.525 3.375c0 1.049-0.491 2.011-1.25 2.664-0.442-0.168-0.949-0.264-1.487-0.264-0.953 0-1.806 0.299-2.377 0.77z"/><path fill="#fff" d="M16.425 16.576c-1.16 0-2.1-0.94-2.1-2.1s0.94-2.1 2.1-2.1 2.1 0.94 2.1 2.1-0.94 2.1-2.1 2.1zM7.575 16.576c1.16 0 2.1-0.94 2.1-2.1s-0.94-2.1-2.1-2.1-2.1 0.94-2.1 2.1 0.94 2.1 2.1 2.1z"/><path fill="#fff" d="M12.975 1.426c-1.052 0-1.462-0.862-3.075-0.825-1.755 0-2.55 0.975-3.413 1.725-0.147 0.128-0.862 0.525-1.2 0.675-1.476 0.656-2.587 1.613-2.587 3.038 0 1.553 1.31 2.813 2.925 2.812 0.265 0 0.522-0.034 0.766-0.097 0.652 0.79 1.663 1.249 2.796 1.297 1.762 0.075 2.325-1.144 3.338-0.637 0.694 0.347 1.037 0.637 2.137 0.637 1.283 0 1.879-0.392 2.25-0.825 0.675-0.787 1.716-0.3 2.363-0.3 1.408 0 2.55-1.091 2.55-2.437 0-1.346-1.142-2.438-2.55-2.438-0.386 0-1.114 0.095-1.275-0.525-0.263-1.012-1.511-2.175-3.3-2.175-0.699 0-1.327 0.075-1.725 0.075z"/><path fill="#fff" d="M9.917 18.308c0.411-0.062 1.064-0.12 2.064-0.12 0.916 0 1.541 0.049 1.955 0.105-0.116 0.44-0.972 0.608-2.011 0.608-1.027 0-1.876-0.164-2.008-0.593z"/><path fill="#fff" d="M12 21.751c1.507 0 1.748-1.537 1.795-1.921 0.036-0.311-0.126-0.468-0.302-0.574-0.176-0.106-0.703-0.205-1.493-0.205-0.79 0-1.314 0.099-1.493 0.205-0.179 0.106-0.341 0.263-0.301 0.574 0.047 0.384 0.287 1.921 1.794 1.921z"/><path fill="#fff" d="M12.877 9.731c-0.429-0.292-1.047-0.319-1.484-0.04-0.579 0.37-1.273 0.585-2.018 0.585-2.03 0-3.675-1.595-3.675-3.562 0-1.968 1.645-3.563 3.675-3.563 1.022 0 1.947 0.404 2.613 1.057 0.371 0.364 0.982 0.468 1.462 0.271a3.188 3.188 0 0 1 1.212-0.237c1.719 0 3.112 1.351 3.113 3.017 0 1.666-1.393 3.017-3.113 3.017-0.664 0-1.28-0.202-1.785-0.545z"/><path fill="#fff" d="M4.125 9.302c0.663 0 1.2-0.537 1.2-1.2 0-0.663-0.537-1.2-1.2-1.2s-1.2 0.537-1.2 1.2c0 0.663 0.537 1.2 1.2 1.2zM15.413 9.002c0.559 0 1.012-0.453 1.012-1.013 0-0.559-0.453-1.012-1.012-1.012s-1.012 0.453-1.013 1.012c0 0.559 0.453 1.012 1.013 1.013z"/></mask></defs><rect x="-2" y="-2" width="28" height="28" mask="url(#lobehub-lobehub-cut)"/></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">LobeHub</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">web app in Docker</text>
+  <rect x="366" y="60" width="250" height="94" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/anthropic/v1/messages</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">Claude</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">anthropic messages</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">GPT, Kimi, others</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">Agent tools</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">built-in tools</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">Provider settings</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">API key in settings</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#lobehub-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">request, tools</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#lobehub-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#lobehub-neon-ai-gateway-flow-g)"/>
+  <path d="M616,130 L684,223" class="ln green" marker-end="url(#lobehub-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#lobehub-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">tool call</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#lobehub-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">output</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#lobehub-neon-ai-gateway-flow-g)"/>
+  <text x="322" y="206" class="small green" text-anchor="start">settings</text>
+</svg>

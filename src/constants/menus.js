@@ -25,7 +25,7 @@ export default {
             },
             {
               title: 'Realtime',
-              to: LINKS.realtime,
+              to: LINKS.realtimePage,
               description: 'Live SQL queries and reactive DX',
             },
             {
@@ -44,29 +44,34 @@ export default {
           title: 'Features',
           items: [
             {
-              title: 'Lakebase Architecture',
-              to: LINKS.architecture,
-              description: 'Storage-compute separation',
+              title: 'Branching',
+              to: LINKS.branchYourBackend,
+              description: 'Branch your entire backend in seconds',
+            },
+            {
+              title: 'Coding agent tools',
+              to: LINKS.agentSetup,
+              description: 'MCP server, CLI, and agent skills',
+            },
+            {
+              title: 'Backend as code',
+              to: LINKS.backendOverview,
+              description: 'Define your backend in one TypeScript file',
             },
             {
               title: 'Autoscaling',
               to: LINKS.autoscaling,
-              description: 'Automatic instance sizing',
+              description: 'Scale with traffic and to zero when idle',
             },
             {
-              title: 'Branching',
-              to: LINKS.branching,
-              description: 'Faster Postgres workflows',
-            },
-            {
-              title: 'Search',
-              to: LINKS.lakebaseSearch,
-              description: 'Vector, keyword, and hybrid search',
-            },
-            {
-              title: 'Instant Restore',
+              title: 'Instant restore',
               to: LINKS.instantRestore,
-              description: 'Instant recovery when mistakes happen',
+              description: 'Restore Postgres to a point in time',
+            },
+            {
+              title: 'The lakebase architecture',
+              to: LINKS.architecture,
+              description: 'How serverless Postgres works',
             },
           ],
         },
@@ -86,17 +91,23 @@ export default {
             {
               title: 'Branching workflows',
               to: `${LINKS.useCases}/branching-workflows`,
-              description: 'Simplify DB ops to ship faster & safer',
+              description: 'A copy of production per PR & preview',
             },
             {
               title: 'Bursty workloads',
               to: `${LINKS.useCases}/bursty-workloads`,
-              description: 'Avoid overprovisioning & optimize performance',
+              description: 'Autoscale with traffic & pay for what you use',
             },
             {
-              title: 'Large databases',
+              title: 'Always-on Postgres',
               to: `${LINKS.useCases}/large-databases`,
-              description: 'Restore & replicate your DB in seconds',
+              description: 'TB-size DBs that feel like GBs',
+            },
+            {
+              title: 'Software factories',
+              to: LINKS.softwareFactory,
+              description: 'Turn issues into PRs with coding agents',
+              tag: 'New',
             },
           ],
         },
@@ -155,6 +166,11 @@ export default {
               description: 'Connect on Discord',
             },
             {
+              title: 'Example apps',
+              to: LINKS.examples,
+              description: 'Live demos and source code',
+            },
+            {
               title: 'Startups',
               to: LINKS.startups,
               description: 'Build with Neon',
@@ -178,6 +194,11 @@ export default {
               title: 'Contact sales',
               to: LINKS.contactSales,
               description: 'Contact sales team',
+            },
+            {
+              title: 'Open source',
+              to: LINKS.programsOpenSource,
+              description: 'Sponsorships for maintainers',
             },
             {
               title: 'Security',
@@ -238,6 +259,10 @@ export default {
         {
           text: 'Community Guides',
           to: LINKS.guides,
+        },
+        {
+          text: 'Example Apps',
+          to: LINKS.examples,
         },
         {
           text: 'FAQs',

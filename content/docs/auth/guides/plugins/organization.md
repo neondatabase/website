@@ -11,7 +11,7 @@ summary: >-
   organizations, inviting and removing members, and checking role permissions
   client-side.
 enableTableOfContents: true
-updatedOn: '2026-11-10T14:15:46.000Z'
+updatedOn: '2026-12-07T16:05:52.169Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and comes with a pre-configured Organization plugin, so your app can support multi-tenancy without additional setup.
@@ -143,7 +143,7 @@ Use the following methods to manage the organization lifecycle.
 
 ### Create an organization
 
-Creates a new organization. The user creating it automatically becomes the **Owner**.
+Creates a new organization. The user creating it gets the [creator role](#configure-the-organization-plugin), which is **Owner** by default.
 
 <details>
 <summary>View parameters</summary>
@@ -605,11 +605,11 @@ const { data, error } = await authClient.organization.leave({
 
 The Organization plugin includes a Role-Based Access Control (RBAC) system.
 
-| Role       | Permissions                                                                                                                                |
-| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Owner**  | Full control. Can delete the organization and manage all roles. The user who creates the organization is automatically assigned this role. |
-| **Admin**  | Can invite members, update roles, and manage organization settings. Cannot delete the organization.                                        |
-| **Member** | Read-only access to organization data. Cannot manage other members.                                                                        |
+| Role       | Permissions                                                                                                                                                    |
+| :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Owner**  | Full control. Can delete the organization and manage all roles. The user who creates the organization gets this role, unless the creator role is set to Admin. |
+| **Admin**  | Can invite members, update roles, and manage organization settings. Cannot delete the organization.                                                            |
+| **Member** | Read-only access to organization data. Cannot manage other members.                                                                                            |
 
 You can check permissions on the client side using `checkRolePermission`:
 

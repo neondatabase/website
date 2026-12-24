@@ -3,13 +3,13 @@ title: 'How do I build a remote MCP server?'
 subtitle: 'A remote MCP server is an HTTPS endpoint that speaks the Streamable HTTP transport and uses OAuth to know which user it acts for. On Neon, you run it as a Neon Function, secure it with Managed Better Auth, and a coding agent with the Neon skills writes most of the code.'
 createdAt: '2026-11-21T00:00:00.000Z'
 isDraft: false
+updatedOn: '2026-12-16T21:23:33.353Z'
 previousLink:
-  title: 'How do I add file uploads to a Postgres app?'
-  slug: how-to-add-file-uploads-postgres-app
+  title: 'How do I build a software factory?'
+  slug: how-to-build-a-software-factory
 nextLink:
   title: 'How do I give each preview deployment its own database, file storage, auth, and API endpoints?'
   slug: how-to-give-each-preview-deployment-full-backend
-updatedOn: '2026-11-30T14:57:29.105Z'
 ---
 
 A remote MCP server is a web service that AI apps like ChatGPT, Claude, and Cursor call over the internet. It needs three things: a public HTTPS URL that speaks the MCP [Streamable HTTP transport](https://modelcontextprotocol.io/specification/latest/basic/transports), tools with clear names, schemas, and annotations, and OAuth sign-in if the tools touch a user's account ([MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)). ChatGPT and Claude both connect to remote servers from their own cloud, so `localhost` won't work ([ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt), [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).

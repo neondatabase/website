@@ -10,7 +10,7 @@ summary: >-
   Includes a quick start with the loops-email Function template and explains
   why Managed Better Auth custom SMTP doesn't work with Loops.
 enableTableOfContents: true
-updatedOn: '2026-11-26T20:10:30.152Z'
+updatedOn: '2026-12-23T12:49:30.541Z'
 ---
 
 [Loops](https://loops.so) is an email platform for SaaS products. It sends transactional emails, marketing campaigns, and [workflows](https://loops.so/docs/workflows): email sequences that start when a contact is added or an event arrives. You design emails in the Loops editor and send them through the Loops API.
@@ -97,13 +97,13 @@ Once you subscribe to `send.otp` or `send.magic_link`, Neon stops sending those 
 
 ## Test it
 
-Sign in to your app with an email code or magic link. Managed Better Auth doesn't send test events, so test it with an actual sign-in. The send appears on the Loops [Transactional](https://app.loops.so/transactional) page. If nothing arrives, check the function logs in the Neon Console under **Monitoring** > **Functions**. Each failure is logged as `[loops-email] <status>: <reason>`.
+Sign in to your app with an email code or magic link. Managed Better Auth doesn't send test events, so test it with an actual sign-in. The send appears on the Loops [Transactional](https://app.loops.so/transactional) page. If nothing arrives, check the function logs in the Neon Console under **Observability** > **Logs**, with the **Functions** source selected. Each failure is logged as `[loops-email] <status>: <reason>`.
 
 </Steps>
 
 If Loops returns an error, the function returns `502`, and Neon retries the delivery up to two more times. The function skips an event it already handled, but a retry that reaches another instance can occasionally send the same code twice.
 
-To write the handler yourself instead, for example as a route in your Next.js app, refer to the Loops tabs in [Customizing Managed Better Auth with webhooks](/guides/neon-auth-webhooks-nextjs).
+If you'd rather write your own webhook handler, for example in a route in your Next.js app, verify each event as shown in the [webhooks reference](/docs/auth/guides/webhooks#nodejs-example), then send the email with the Loops [Send transactional email](https://loops.so/docs/api-reference/send-transactional-email) API.
 
 ### Custom SMTP doesn't work with Loops
 

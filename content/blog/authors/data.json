@@ -666,7 +666,7 @@
   },
   "rodney-sherwin-shibu": {
     "name": "Rodney Sherwin Shibu",
-    "role": "Member of Technical Staff",
+    "role": "Growth Engineer",
     "url": null,
     "photo": "https://cdn.neonapi.io/public/images/pages/blog/authors/rodney-sherwin-shibu.jpg",
     "photoAlt": "Rodney Sherwin Shibu"
@@ -747,6 +747,13 @@
     "url": "https://github.com/samwillis",
     "photo": "/apple-touch-icon.png",
     "photoAlt": "Sam Willis"
+  },
+  "kevin-de-porre": {
+    "name": "Kevin De Porre",
+    "role": "Engineering at Databricks",
+    "url": "https://github.com/kevin-dp",
+    "photo": "https://cdn.neonapi.io/public/images/pages/blog/authors/kevin-de-porre.jpg",
+    "photoAlt": "Kevin De Porre"
   },
   "savannah-longoria": {
     "name": "Savannah Longoria",

@@ -14,7 +14,7 @@ description: >-
   "one API for all
   models", "use Claude/GPT/Gemini", "AI SDK", "Mastra agent", "Neon AI
   Gateway", "generate embeddings", "generate images", and "log/rate-limit AI
-  calls".
+  calls". Don't use for training or hosting models.
 metadata:
   parent: neon
   source: https://github.com/neondatabase/agent-skills/tree/main/skills/neon-ai-gateway
@@ -22,7 +22,7 @@ metadata:
 
 **FIRST**: Use the parent `neon` skill for a Neon overview, getting started with Neon, Neon development best practices, and more.
 
-If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or install it with:
+If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or, after the user confirms, install it with:
 
 ```bash
 neon skills -s neon -y
@@ -32,7 +32,7 @@ neon skills -s neon -y
 
 Currently available in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`.
 
-The Neon AI Gateway brings LLM and embedding inference to your Neon branch. One API and one Neon credential give you access to frontier and open-source models from many providers (Anthropic, OpenAI, Google, Meta, and more), plus embedding models, all hosted and powered by Databricks. The catalog shifts over time, so treat `/v1/models` and the [models.dev Neon page](https://models.dev/providers/neon) as the source of truth rather than a fixed provider list. For embedding model IDs and dimensions, see the [embeddings guide](https://neon.com/docs/ai-gateway/embeddings). Your existing OpenAI/Anthropic/Gemini SDK works by changing only the base URL.
+The Neon AI Gateway brings LLM and embedding inference to your Neon branch. One API and one Neon credential give you access to frontier and open-source models from many providers (Anthropic, OpenAI, Google, Meta, and more), plus embedding models, all hosted and powered by Databricks. Look up model IDs as shown in [Choose a Model](#choose-a-model). Your existing OpenAI/Anthropic/Gemini SDK works by changing only the base URL.
 
 Use this skill to help the user send model calls through the gateway, wire it into the AI SDK or Mastra, and switch providers without rewiring code. Deliver a working inference request, a configured agent, or a precise answer from the official Neon docs.
 
@@ -49,7 +49,7 @@ If the user already has a deep, single-provider integration and no interest in N
 
 ## What It Does
 
-- **One API for all models** — Frontier and open-source models behind a single endpoint, addressed by their catalog ID (e.g. `claude-sonnet-4-6`, `gpt-5-mini`, `gemini-3-flash`).
+- **One API for all models** — Frontier and open-source models behind a single endpoint, addressed by their catalog ID.
 - **Standard SDKs, one URL change** — OpenAI SDK and AI SDK (OpenAI-compatible MLflow/Responses routes), Anthropic SDK (native Messages), google-genai (native Gemini).
 - **Branch-scoped** — Each branch gets its own gateway host; the Neon credential authorizes requests for that branch and its descendants.
 - **Streaming** — Chat generation supports server-sent events with no extra configuration.
@@ -61,15 +61,15 @@ Check these preconditions before setting anything up:
 
 The AI Gateway is currently available in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`. Confirm the user's project is in one of these regions.
 
-The AI Gateway is available on every Neon plan, including Free, and draws down prepaid AI Gateway credits. On the Free plan, the user adds a payment card and buys credits on the **Billing** page; the organization stays on Free. Any account with prepaid credits can call every model in the catalog, with no difference in pricing or model access between plans. See https://neon.com/docs/ai-gateway/prepaid-credits.md.
+The AI Gateway is available on every Neon plan, including Free, and draws down prepaid AI Gateway credits. On the Free plan, the user adds a payment card and buys credits on the **Billing** page; the organization stays on Free. Pricing and model access are the same on every plan. See https://neon.com/docs/ai-gateway/prepaid-credits.md.
 
 ### Enabling the gateway: credits and model access
 
-The AI Gateway is credential-gated rather than a provisioning step. On every plan, `neon env pull` resolves the branch credential and writes `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN` when `neon.ts` declares `aiGateway` or there is no `neon.ts`. With `aiGateway` declared, `neon config apply` / `deploy`, `neon link`, and `neon checkout` write them too. Whether the account can serve a model is decided per request:
+The AI Gateway is credential-gated rather than a provisioning step. On every plan, `neon env pull` resolves the branch credential and writes `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN` when `neon.ts` declares `aiGateway` or there is no `neon.ts`. With `aiGateway` declared, `neon config apply` / `deploy`, `neon link`, and `neon checkout` write them too; without a `neon.ts`, the pulls bundled into `init`, `link`, and `checkout` skip them, so run `neon env pull` yourself. Whether the account can serve a model is decided per request:
 
-- **No card and credits yet → no model is enabled.** An account that hasn't added a card and bought AI Gateway credits, which includes every new Free account, gets every catalog model from `GET /v1/models` with `enabled: false`, `unavailable_reason: "paid_plan_required"`, and a `recovery_url` pointing at the organization's Billing page, and a request returns `403` with the same `unavailable_reason`. Despite the name, the fix is adding a card and buying credits, not upgrading the plan. `neon env pull` (and the env pull bundled into `apply` / `deploy` / `checkout`) warns when no model is enabled, names the reason, and links the `recovery_url`.
-- **Locked models.** `neon env pull` also warns when some models are enabled but no flagship model (e.g. Anthropic Opus, OpenAI Codex / `*-pro`) is among them, and links to the branch's AI Gateway page in the Neon Console (`https://console.neon.tech/app/projects/<project-id>/branches/<branch-id>/ai-gateway`). That page lists locked models under **Some models are restricted**, grouped by reason, each with its fix: **Add a card** and buy credits, **Add credits** for prepaid credits, or Support for an account restriction or a model not available to the account. After the user buys credits, models unlock once Neon confirms access. No CLI warning does not mean every model is enabled; check the model's `enabled` value. See https://neon.com/docs/ai-gateway/troubleshooting.md.
-- **Older CLI.** `neon` 8.23.3 and earlier refuse `aiGateway` on a Free plan with "isn't available on the Free plan". Update with `npm i -g neon@latest` (8.23.4 or later) and re-run.
+- **No card and credits yet → no model is enabled.** An account that hasn't added a card and bought AI Gateway credits, which includes every new Free account, gets models from `GET /v1/models` with `enabled: false`, `unavailable_reason: "paid_plan_required"`, and a `recovery_url` pointing at the organization's Billing page, and a request returns `403` with the same `unavailable_reason`. Despite the name, the fix is adding a card and buying credits, not upgrading the plan. `neon env pull` (and the env pull bundled into `apply` / `deploy` / `checkout`) warns when no model is enabled, names the reason, and links the `recovery_url`.
+- **Locked models.** The branch's AI Gateway page in the Neon Console (`https://console.neon.tech/app/projects/<project-id>/branches/<branch-id>/ai-gateway`) lists locked models under **Some models are restricted**, each with its fix. A model missing from `GET /v1/models` or listed with `enabled: false` isn't callable, whether or not `neon env pull` warned. See https://neon.com/docs/ai-gateway/troubleshooting.md.
+- **Older CLI.** `neon` 8.23.3 and earlier refuse `aiGateway` on a Free plan with "isn't available on the Free plan". After the user confirms, update with `npm i -g neon@latest` (8.23.4 or later) and re-run.
 
 ## Setup
 
@@ -114,7 +114,7 @@ When `aiGateway` is enabled, Neon injects the gateway credentials as **Neon-bran
 `NEON_AI_GATEWAY_BASE_URL` is the **bare host** — you append the dialect path yourself (which is exactly what the `@neon/ai-sdk-provider` does for you). The routes under the host are:
 
 - `/v1` — unified, OpenAI **Chat Completions**-compatible; recommended default, works with every provider (`/v1/chat/completions`).
-- `/openai/v1` — OpenAI **Responses** API (required for `gpt-5-…-codex` variants and `gpt-5-5-pro`); the `@ai-sdk/openai` provider uses the Responses API by default (`/openai/v1/responses`).
+- `/openai/v1` — OpenAI **Responses** API (required for models whose `endpoints` list only `/openai/v1/responses`); the `@ai-sdk/openai` provider uses the Responses API by default (`/openai/v1/responses`).
 - `/anthropic` — native Anthropic Messages (extended thinking, prompt caching). Give the Anthropic SDK this as its base URL and it appends `/v1/messages` itself, so the full request path is `/anthropic/v1/messages`.
 - `/gemini` — native Gemini `generateContent`. Give google-genai this as its base URL and it appends `/v1beta/models/<model>:generateContent` itself, so the full request path is `/gemini/v1beta/models/<model>:generateContent`.
 
@@ -126,18 +126,17 @@ For typed, validated access to the injected credentials, pass the same `neon.ts`
 
 The [Vercel AI SDK](https://ai-sdk.dev) is the recommended way to call the gateway and build agents from TypeScript: one set of primitives (`generateText`, `streamText`, tool calling, structured output) over every catalog model, with first-class streaming for the long agent responses Neon Functions are built to host.
 
-The dedicated `@neon/ai-sdk-provider` reads `NEON_AI_GATEWAY_BASE_URL` + `NEON_AI_GATEWAY_TOKEN` from the injected env with **zero config** and routes each model to the best endpoint (Anthropic → Messages, OpenAI/Codex → Responses, everything else → MLflow). On a Neon Function that streams text and generates images, pick an OpenAI catalog model, since the image tool runs on the Responses route:
+The dedicated `@neon/ai-sdk-provider` reads `NEON_AI_GATEWAY_BASE_URL` + `NEON_AI_GATEWAY_TOKEN` from the injected env with **zero config** and routes each model to the best endpoint (Anthropic → Messages, OpenAI/Codex → Responses, everything else → MLflow). To generate images as well as text, pick a model with `features.image_generation`:
 
 ```typescript
 import { neon } from "@neon/ai-sdk-provider";
 import { streamText } from "ai";
 
 const result = streamText({
-  model: neon("gpt-5-mini"),
+  model: neon("<model-id>"),
   messages,
   tools: {
     image_generation: neon.tools.imageGeneration({
-      model: "gpt-image-2",
       outputFormat: "jpeg",
       size: "1024x1024",
     }),
@@ -153,7 +152,7 @@ import { neon } from "@neon/ai-sdk-provider";
 import { generateText } from "ai";
 
 const { text } = await generateText({
-  model: neon("claude-haiku-4-5"), // or gpt-5-3-codex, gemini-3-flash, ...
+  model: neon("<model-id>"),
   prompt: "Summarize Postgres for me.",
 });
 ```
@@ -168,7 +167,7 @@ import { generateText, tool, stepCountIs } from "ai";
 import { z } from "zod";
 
 const { text } = await generateText({
-  model: neon("claude-sonnet-4-6"),
+  model: neon("<model-id>"),
   prompt: "How many open todos do I have, and what's the oldest one?",
   tools: {
     listTodos: tool({
@@ -185,9 +184,9 @@ For a full AI SDK agent deployed as a Neon Function (streaming, tool calling, im
 
 ## Generate Images
 
-Images come from the OpenAI Responses `image_generation` built-in tool on an OpenAI model, on the `/openai/v1/responses` route. The gateway has no image model endpoint, so the AI SDK's `generateImage()` throws `NoSuchModelError`. Every image request follows two rules:
+Images come from the OpenAI Responses `image_generation` built-in tool on a model with `features.image_generation`, on the `/openai/v1/responses` route. The gateway has no image model endpoint, so the AI SDK's `generateImage()` throws `NoSuchModelError`. Every image request follows two rules:
 
-- **Use a supported image model.** The gateway supports `gpt-image-2`, `gpt-image-1.5`, and `gpt-image-1-mini`. Set `model` explicitly on every tool definition, and use `gpt-image-2` unless the user asks for another.
+- **Leave `model` off the image tool** with `@neon/ai-sdk-provider` 1.3.0+, which sends an image model the gateway supports. With an earlier version or the plain OpenAI SDK, set the image model named in the [image generation docs](https://neon.com/docs/ai-gateway/recipes/image-generation.md).
 - **Always stream.** A non-streaming response whose image is over 655,360 bytes fails with `400: The response content length cannot be greater than 655360 bytes long`, and most images are larger than that. Use `streamText`, never `generateText`, when the image tool is attached. With the plain OpenAI SDK, pass `stream: true` to `client.responses.create()`.
 
 ```typescript
@@ -195,10 +194,10 @@ import { neon } from "@neon/ai-sdk-provider";
 import { streamText } from "ai";
 
 const result = streamText({
-  model: neon("gpt-5-mini"),
+  model: neon("<model-id>"),
   prompt: "Generate an image of a red apple on a wooden table",
   tools: {
-    image_generation: neon.tools.imageGeneration({ model: "gpt-image-2" }),
+    image_generation: neon.tools.imageGeneration(),
   },
 });
 
@@ -222,22 +221,22 @@ Use `@neon/ai-sdk-provider` 1.0.0+ with AI SDK 6+ for embedding calls. `neon.emb
 import { neon } from "@neon/ai-sdk-provider";
 import { embed, embedMany } from "ai";
 
-const model = neon.embeddingModel("qwen3-embedding-0-6b");
-const providerOptions = { neon: { dimensions: 1024 } };
+const model = neon.embeddingModel("<embedding-model-id>");
+const providerOptions = { neon: { dimensions: 1024 } }; // the model's `dimensions`
 const { embeddings } = await embedMany({
   model,
-  values: documentBodies, // unprefixed document text
+  values: documentBodies,
   providerOptions,
   maxParallelCalls: 1,
 });
 const { embedding } = await embed({
   model,
-  value: `Instruct: Given a question about Neon, retrieve documentation passages that answer the question\nQuery: ${queryText}`,
+  value: queryText,
   providerOptions,
 });
 ```
 
-The query instruction is specific to Qwen3 and Neon documentation search; adapt it to the corpus. Documents stay unprefixed. Keep the same model and dimensions for documents and queries, and keep the original query text for BM25. For schema, storage, batch limits, and an OpenAI SDK alternative, follow the `neon-postgres` skill's [vector search guide](https://neon.com/docs/ai/skills/neon-postgres/references/vector-search.md).
+Some embedding models expect an instruction in front of queries or documents; check the model card. Keep the same model and dimensions for documents and queries, and keep the original query text for BM25. For schema, storage, batch limits, and an OpenAI SDK alternative, follow the `neon-postgres` skill's [vector search guide](https://neon.com/docs/ai/skills/neon-postgres/references/vector-search.md).
 
 ## Build Agents with Mastra (Recommended)
 
@@ -255,7 +254,7 @@ export const personalAssistant = new Agent({
   name: "personal-assistant",
   instructions:
     "You are a warm, concise personal assistant with long-term memory.",
-  model: "neon/claude-haiku-4-5",
+  model: "neon/<model-id>",
   memory, // your Mastra memory store, e.g. @mastra/pg on env.postgres.databaseUrl
 });
 ```
@@ -273,7 +272,7 @@ const client = new OpenAI({
 });
 
 const res = await client.responses.create({
-  model: "gpt-5-mini", // swap to claude-sonnet-4-6, gemini-3-flash, ...
+  model: "<model-id>",
   input: "What is Neon?",
 });
 ```
@@ -287,77 +286,40 @@ const client = new OpenAI({
 });
 
 const res = await client.chat.completions.create({
-  model: "claude-sonnet-4-6",
+  model: "<model-id>",
   messages: [{ role: "user", content: "What is Neon?" }],
 });
 ```
 
 The Anthropic SDK and google-genai work the same way for native provider features — point the Anthropic SDK at `${NEON_AI_GATEWAY_BASE_URL}/anthropic` (it appends `/v1/messages` itself) and google-genai at `${NEON_AI_GATEWAY_BASE_URL}/gemini` (it appends `/v1beta/models/...`).
 
-## Model Identifiers
+## Choose a Model
 
-Use a model's catalog ID directly in the `model` field — e.g. `claude-sonnet-4-6`, `gpt-5-mini`, `gemini-3-flash`. No provider prefix is needed. To look up the exact identifiers the gateway serves, which underlying model each maps to, and their context windows, pricing, and capabilities, use any of:
-
-- **models.dev Neon provider page: https://models.dev/providers/neon** — the canonical, always-current list of the Neon provider's model IDs and their underlying models. The machine-readable catalog is at https://models.dev/api.json (the `neon` key).
-- **Models doc:** see Further Reading.
-
-## List Available Models at Runtime (`/v1/models`)
-
-The gateway also exposes the model catalog **live from your own branch endpoint**, so an app or agent can discover exactly which models this branch serves without hard-coding the list. It is an OpenAI-compatible list endpoint, served **only on the unified dialect** (`/v1`):
+Look up the model ID before you write it into code; an ID from memory or an older example can be retired and return `400 unknown model`. `GET /v1/models` lists the models your branch serves, with what each one supports and costs:
 
 ```bash
-curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
-  -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN"
+# Load the variables here (.env or .env.local) instead of printing the file.
+(set -a; . ./.env.local; curl -fsS "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
+  -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN") \
+  | jq -c '.data[] | select(.enabled and .expiration_date == null and .features.tool_call)
+    | {id, owned_by, description, endpoints, context_length, dimensions, release_date, expiration_date, input: .pricing.prompt, output: .pricing.completion}'
 ```
 
-- `GET ${NEON_AI_GATEWAY_BASE_URL}/v1/models` → **200**
-- `GET ${NEON_AI_GATEWAY_BASE_URL}/openai/v1/models` → **404** (not served on the Responses dialect — use `/v1`)
+Replace `.features.tool_call` with the filter for the request. Use the `id` as the `model` value, with no provider prefix.
 
-**Getting the credentials for the request.** Both values come from the same branch-scoped Neon credential the gateway uses everywhere else — you never manage a provider key:
+- **Agents with tools:** `.features.tool_call`. Run one full tool loop before you build on the model; a few models accept the tool call and reject the follow-up request.
+- **Text, structured output, or image generation:** `(.features.chat or .features.responses)`, `.features.structured_output`, or `.features.image_generation`.
+- **Embeddings:** `.features.embeddings`. `dimensions` is the vector size.
+- **Decision models** for classifying or reranking: `(.endpoints | index("/typesafe/v1/systemone"))`.
+- **Plain SDKs and HTTP:** also require the route you call, such as `(.endpoints | index("/openai/v1/responses"))`. `@neon/ai-sdk-provider` and Mastra pick the route for you.
+- **A provider the user named:** also require `.owned_by == "anthropic"`, for example.
+- **A specific model the user named:** replace the whole filter with `.enabled and .id == "<model-id>"`. A model with an `expiration_date` still works until then; tell the user the date.
 
-- **Provision via `neon.ts` (recommended).** Enable `aiGateway` in `neon.ts` and run `neon deploy` (or `neon config apply`). Provisioning, `neon link`, and `neon checkout` pull `NEON_AI_GATEWAY_TOKEN` + `NEON_AI_GATEWAY_BASE_URL` into your local env file (`.env` if it exists, otherwise `.env.local`); inside a deployed Neon Function they're injected automatically. See **Setup** and **Environment Variables** above.
-- **Pull into the environment via CLI.** `neon env pull` writes the two vars to `.env`/`.env.local`. With a `neon.ts`, a bare `neon env pull` includes them only when `aiGateway` is declared. Without a `neon.ts`, a bare `neon env pull` includes them, but the pulls bundled into `init`, `link`, and `checkout` leave them out and remove ones an earlier pull wrote, so run `neon env pull` again after those commands, or declare `aiGateway` in `neon.ts` so every pull keeps them. `neon-env run -- <cmd>` injects the vars at runtime without a file and needs a `neon.ts` that declares `aiGateway`.
-- **Provision via the Console UI.** Enable the AI Gateway on the branch in the Neon Console and copy the branch's gateway base URL and a Neon credential (token) from the project's connection/credentials view.
+If more than one model is left, compare `description`, price, `context_length`, and `release_date`, and tell the user which one you chose. Prices are USD per token. Don't treat a model with `0` for both prices as free.
 
-Any Neon credential (`nt_live_...`) valid for the branch works as the bearer token; `NEON_AI_GATEWAY_BASE_URL` is the bare branch host (no path).
+For model-specific notes, see the [models](https://neon.com/docs/ai-gateway/models.md), [embeddings](https://neon.com/docs/ai-gateway/embeddings.md), and [decision models](https://neon.com/docs/ai-gateway/decisions.md) docs.
 
-**Response shape** — OpenAI/OpenRouter-compatible list:
-
-<!-- prettier-ignore -->
-```jsonc
-{
-  "object": "list",
-  "data": [
-    {
-      "id": "claude-sonnet-4-6",              // catalog model ID — use directly in the `model` field
-      "canonical_slug": "claude-sonnet-4-6",
-      "name": "Claude Sonnet 4.6",            // human-readable display name
-      "object": "model",
-      "owned_by": "anthropic",                // provider slug, e.g. anthropic | openai | google | meta | alibaba | databricks | ... (non-exhaustive; read live)
-      "created": 0,
-      "enabled": true,
-      "context_length": null,
-      "architecture": {
-        "modality": "text->text",
-        "input_modalities": ["text"],
-        "output_modalities": ["text"],
-        "tokenizer": "Claude",                // Claude | Gemini | GPT | "" (empty for open-source)
-        "instruct_type": null
-      },
-      "top_provider": {
-        "is_moderated": false,
-        "context_length": null,
-        "max_completion_tokens": null
-      },
-      "pricing": null,
-      "per_request_limits": null
-    }
-    // ... one entry per model in the branch's catalog
-  ]
-}
-```
-
-> Note: `context_length`, `pricing`, and `per_request_limits` are currently `null` and `created` is `0` for every entry — for context windows, pricing, and capabilities use the models.dev catalog above. Use `/v1/models` when you need the live, branch-scoped list of servable model IDs (e.g. to populate a model picker or validate a `model` before a request), and keep only entries with `enabled: true`.
+A model in https://neon.com/models.json can be missing from `/v1/models` when the organization has no billing address; calling it returns a `403` whose `recovery_url` opens the fix.
 
 ## Neon Documentation
 

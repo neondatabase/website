@@ -24,9 +24,9 @@ export default {
     markdownPath: `${LINKS.aiGateway}.md`,
   },
   lakebase: {
-    title: 'Lakebase Postgres — Postgres for apps and agents | Neon',
+    title: 'Lakebase Postgres: serverless Postgres on Neon and Databricks',
     description:
-      'Build apps and agents on Lakebase Postgres: standard Postgres with instant branching, point-in-time restore, autoscaling, and scale to zero.',
+      'Build apps with serverless Postgres, instant branching, and autoscaling. See how LTAP runs transactions and real-time analytics on one copy of your data.',
     pathname: LINKS.lakebase,
     markdownPath: `${LINKS.lakebase}.md`,
   },
@@ -75,9 +75,9 @@ export default {
     robotsNoindex: 'noindex',
   },
   functions: {
-    title: 'Neon Functions — Long-running serverless functions',
+    title: 'Neon Functions: serverless compute next to Postgres | Neon',
     description:
-      'Run long-running Node.js functions next to Lakebase Postgres, with branch-aware data and Neon service credentials injected automatically.',
+      'Host APIs, long-running AI agents, and webhooks next to Postgres. Call Neon Functions over HTTP, on a cron schedule, or when a file lands in Object Storage.',
     pathname: LINKS.functions,
     markdownPath: `${LINKS.functions}.md`,
   },
@@ -87,19 +87,33 @@ export default {
       "Open-source function templates, built with tools like Vercel's Chat SDK, Mastra, and TanStack AI, that you or your agent add to a Neon project with one command and start from working code.",
     pathname: LINKS.functionsTemplates,
   },
-  auth: {
-    title: 'Neon Auth — Managed Better Auth that branches with your backend',
+  examples: {
+    title: 'Neon example apps: live demos and source code',
     description:
-      'Managed Better Auth built into Neon. Keep users, sessions, and auth configuration in Postgres, and test real login flows in isolated database branches.',
+      'Example apps built on Neon. Try live demos and read the code for Lakebase Postgres, Functions, Object Storage, AI Gateway, Auth and Realtime.',
+    pathname: LINKS.examples,
+  },
+  auth: {
+    title: 'Managed Better Auth: sign-in that branches with Postgres | Neon',
+    description:
+      'Neon runs Better Auth for you. Test sign-in and OAuth on Postgres branches with their own users and sessions. Free for up to 60,000 monthly active users per project.',
     pathname: LINKS.authPage,
     markdownPath: '/md/auth-page.md',
   },
   objectStorage: {
-    title: 'Neon Object Storage — S3-compatible storage that branches',
+    title: 'Neon Object Storage: S3-compatible storage that branches | Neon',
     description:
-      'S3-compatible object storage built into the Neon backend. Branch files alongside Postgres, use your existing S3 tools, and authenticate with a Neon credential.',
+      'Neon Object Storage is S3-compatible file storage built into the Neon backend. Buckets branch copy-on-write with Lakebase Postgres, with no AWS account needed.',
     pathname: LINKS.objectStorage,
     markdownPath: `${LINKS.objectStorage}.md`,
+  },
+  realtime: {
+    title: 'Neon Realtime: live SQL queries inside Postgres | Neon',
+    description:
+      'Neon Realtime turns any SQL query into a live query in Lakebase Postgres. Results update as data changes, joins included, with no separate realtime service.',
+    pathname: LINKS.realtimePage,
+    markdownPath: `${LINKS.realtimePage}.md`,
+    imagePath: '/images/social-previews/realtime.jpg',
   },
   mcpServerStats: {
     title: 'Neon MCP leaderboard: which AI agents use Neon',
@@ -130,9 +144,9 @@ export default {
     robotsNoindex: 'noindex',
   },
   pricing: {
-    title: 'Neon Pricing: Free Plan With 100 Projects, Typical Spend $15/Month',
+    title: 'Neon Pricing: 100 Free Projects and Monthly Backend Cost Examples',
     description:
-      "Neon's Free plan is $0 with no credit card: 100 projects, each with 100 CU-hours, 1 GB of storage, and 5 GB of egress. Paid plans are usage-based with no monthly minimum and no per-project fee; typical spend is about $15/month for a small database on Launch and $701/month for a production workload on Scale.",
+      'Neon has no monthly minimum or per-project fee. Example backend costs: $16/month for a side project on Launch. A SaaS with 250,000 monthly active users costs about $577/month on Launch or $932/month on Scale.',
     imagePath: '/images/social-previews/pricing.jpg',
     pathname: LINKS.pricing,
   },
@@ -150,14 +164,6 @@ export default {
     imagePath: '/images/social-previews/branching.jpg',
     pathname: LINKS.branching,
     type: 'article',
-  },
-  platforms: {
-    title: 'Embedded Postgres for Platforms: A Database per User via API | Neon',
-    description:
-      'Give every user, workspace, or generated app its own Postgres database. Neon projects provision in about a second, scale to zero when idle, and are managed through the API with per-project quotas. Retool manages 300,000+ databases this way.',
-    pathname: LINKS.platforms,
-    type: 'article',
-    imagePath: '/images/social-previews/platforms.jpg',
   },
   storage: {
     title: 'Lakebase Postgres Storage: Bottomless, Copy-on-Write Database Storage',
@@ -177,6 +183,18 @@ export default {
       'Neon is SOC 2 Type II, ISO 27001, and ISO 27701 certified and supports GDPR, CCPA, and HIPAA. Review encryption, access controls, sub-processors, and the Trust Center.',
     imagePath: '/images/social-previews/security.jpg',
     pathname: LINKS.security,
+  },
+  softwareFactory: {
+    title: 'How to build a software factory with AI coding agents | Neon',
+    description:
+      'Build an AI software factory on Neon. Turn GitHub issues into pull requests with a working template, or give each coding agent an isolated Postgres branch.',
+    openGraphTitle: 'Build a software factory with AI coding agents on Neon',
+    openGraphDescription:
+      'See how Neon teams run software factories. Start with a working GitHub and Sentry template or use the starter prompt to build a branch-per-request workflow.',
+    imagePath:
+      'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png',
+    pathname: LINKS.softwareFactory,
+    markdownPath: `${LINKS.softwareFactory}.md`,
   },
   startups: {
     title: 'Neon Credits for Startups',

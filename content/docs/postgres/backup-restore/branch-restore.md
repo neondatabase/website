@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-11-06T19:23:00.000Z'
+updatedOn: '2026-12-22T19:45:47.994Z'
 ---
 
 <InfoBlock>
@@ -70,10 +70,10 @@ Backup branches follow the standard branch deletion rules. See [Deleting backup 
 
 #### How a restore affects root branches
 
-A restore can change whether your branch is a [root branch](/docs/manage/branches#root-branch), which matters because [snapshots and backup schedules](/docs/guides/backup-restore) are only available on root branches.
+A restore can change whether your branch is a [root branch](/docs/manage/branches#root-branch), which matters because [backup schedules](/docs/guides/backup-restore) are only available on root branches, and manual snapshots depend on your account supporting snapshots on child branches.
 
 - **Restore a root branch from its own history:** The branch stays a root branch. The backup branch is also a root branch.
-- **Restore a root branch from another branch:** The branch becomes a child of the source branch, so you can no longer create snapshots or backup schedules for it. The backup branch holds the original data and becomes a root branch.
+- **Restore a root branch from another branch:** The branch becomes a child of the source branch. Scheduled backups on it may stop running, and you may not be able to set or edit its backup schedule. You can create manual snapshots on it only if your account supports snapshots on child branches. The backup branch holds the original data and becomes a root branch.
 - **Restore a child branch:** The branch stays a child branch.
 
 <Admonition type="warning">
@@ -150,7 +150,7 @@ First, select the **Branch to restore**. This is the target branch for the resto
 
 1.  Switch to the **From another branch** tab.
 1.  Select the branch that you want to restore data from. If the branch you're restoring is a root branch, it becomes a child of this source branch. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
-1.  By default, the operation pulls the latest data from the source branch. If you want to pull from an earlier point in time, disable **Restore from latest data (head)**.
+1.  By default, the operation pulls the latest data from the source branch. If you want to pull from an earlier point in time, disable **Restore from the latest data (head)**.
 
     The timestamp selector will appear.
 
@@ -214,12 +214,12 @@ POST /projects/{project_id}/branches/{branch_id_to_restore}/restore
 
 This endpoint lets you restore a branch using the following request parameters:
 
-| Parameter               | Type     | Required | Description                                                                                                                                                                                                                                                                                                                                                                               |
-| ----------------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **source_branch_id**    | `string` | Yes      | The ID of the branch you want to restore from.<br /><br />To restore to the latest data (head), omit `source_timestamp` and `source_lsn`.<br /><br />To restore a branch to its own history (`source_branch_id` equals branch's own Id), you must include:<br />- A time period: `source_timestamp` or `source_lsn`<br />- A backup branch: `preserve_under_name`                         |
-| **source_lsn**          | `string` | No       | A Log Sequence Number (LSN) on the source branch. The branch will be restored with data up to this LSN.                                                                                                                                                                                                                                                                                   |
-| **source_timestamp**    | `string` | No       | A timestamp indicating the point in time on the source branch to restore from. Use RFC 3339 format for the date-time string.                                                                                                                                                                                                                                                              |
-| **preserve_under_name** | `string` | No       | If specified, a backup is created: the latest version of the branch's state is preserved under a new branch using the specified name.<br /><br />**Note:** This field is required if:<br />- The branch has children. All child branches will be moved to the newly created branch.<br />- You are restoring a branch to its own history (`source_branch_id` equals the branch's own ID). |
+| Parameter               | Type     | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ----------------------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **source_branch_id**    | `string` | Yes      | The ID of the branch you want to restore from.<br /><br />To restore to the latest data (head), omit `source_timestamp` and `source_lsn`.<br /><br />To restore a branch to its own history (`source_branch_id` equals branch's own Id), you must include:<br />- A time period: `source_timestamp` or `source_lsn`<br />- A backup branch: `preserve_under_name`                                                                                                                                                                                                                                         |
+| **source_lsn**          | `string` | No       | A Log Sequence Number (LSN) on the source branch. The branch will be restored with data up to this LSN.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **source_timestamp**    | `string` | No       | A timestamp indicating the point in time on the source branch to restore from. Use RFC 3339 format for the date-time string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **preserve_under_name** | `string` | No       | If specified, a backup is created: the latest version of the branch's state is preserved under a new branch using the specified name.<br /><br />**Note:** This field is required if:<br />- The branch has children. All child branches will be moved to the newly created branch.<br />- You are restoring a branch to its own history (`source_branch_id` equals the branch's own ID).<br />- The branch is protected, has a parent, and you're restoring it from a branch other than itself or its parent. A protected branch can't be restored from its own parent, even with `preserve_under_name`. |
 
 #### Restoring a branch to its own history
 
@@ -312,6 +312,6 @@ There are minimal impacts to billing from the instant restore and Time Travel As
 
 ## Limitations
 
-- **Restoring a root branch from another branch makes it a child branch.** The restored branch can no longer use snapshots or backup schedules. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
+- **Restoring a root branch from another branch makes it a child branch.** Scheduled backups on the restored branch may stop running, and you may not be able to set or edit its backup schedule. Manual snapshots depend on your account's support for snapshots on child branches. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
 - Deleting backup branches is only supported in certain cases. See [Deleting backup branches](#deleting-backup-branches) for details.
 - Instant restore (PITR) is currently not supported on branches created from a snapshot restore. If you restore a snapshot to create a new branch, you cannot perform point-in-time restore on that branch at this time. Attempting to do so will return an error: `restore from snapshot on target branch is still ongoing`.
