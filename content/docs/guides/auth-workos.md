@@ -14,7 +14,7 @@ summary: >-
   the JWT template, the RLS policies, and the code that sends the access token
   to the Data API.
 enableTableOfContents: true
-updatedOn: '2026-12-24T07:45:45.786Z'
+updatedOn: '2026-12-24T08:09:52.136Z'
 ---
 
 This guide walks you through scoping data to each user and organization with [WorkOS AuthKit](https://workos.com/docs/authkit) and the [Neon Data API](/docs/data-api/overview). AuthKit signs users in to an [organization](https://workos.com/docs/authkit/users-organizations) and issues an access token with the user's ID, the organization's ID, and the user's organization roles. The Data API accepts that token over HTTP, checks it against WorkOS, and runs each query as the signed-in user, so [row-level security](/docs/guides/row-level-security) (RLS) policies in Lakebase Postgres decide which rows each user can read and change.
@@ -45,8 +45,8 @@ npm install
 
 It installs the following important dependencies:
 
-- `@neon/postgrest-js` sends queries to the Data API with the signed-in user's access token
-- `@workos-inc/authkit-nextjs` ([AuthKit for Next.js](https://workos.com/docs/authkit/nextjs)) signs users in and reads the session in Server Components and Server Actions
+- `@workos-inc/authkit-nextjs` ([AuthKit for Next.js](https://workos.com/docs/authkit/nextjs)) to sign users in and reads the session in Server Components and Server Actions
+- `@neon/postgrest-js` to send queries to the Data API with the signed-in user's access token
 
 Then, copy the environment variable file:
 
@@ -78,9 +78,11 @@ Generate the cookie password with `openssl rand -base64 32`. AuthKit uses it to 
 
 In the WorkOS Dashboard, open your application under **Applications** and go to the **Redirects** tab. Add `http://localhost:3000/callback` as a [redirect URI](https://workos.com/docs/authkit/nextjs#configure-a-redirect-uri) and `http://localhost:3000` as a [sign-out URI](https://workos.com/docs/authkit/sessions#sign-out-uris).
 
+![The Redirects tab of a WorkOS application, with the Redirect URIs and Sign-out URIs rows](/docs/guides/auth-workos-redirects.png)
+
 ### Add pg_role to the JWT template
 
-Go to **Authentication** > **Features** > **JWT Template** and add the `pg_role` claim:
+Go to **Authentication** > **Features**, click **Manage** on the **JWT template** card, and add the `pg_role` claim:
 
 ```json filename="workos/jwt-template.json"
 {
