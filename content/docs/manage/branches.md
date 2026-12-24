@@ -13,7 +13,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/get-started/get-started-branching
-updatedOn: '2026-12-23T13:18:15.418Z'
+updatedOn: '2026-12-28T13:06:39.377Z'
 ---
 
 Data resides in a branch. Each Neon project is created with a [root branch](#root-branch), which is also designated as your [default branch](#default-branch). Projects created in the Neon Console have a root branch named `production`, while projects created via the API or CLI have a root branch named `main`. You can create child branches from your root branch or from previously created branches. A branch can contain multiple databases and roles. Neon's [plan allowances](/docs/introduction/plans) define the number of branches you can create.
@@ -770,6 +770,60 @@ curl 'https://console.neon.tech/api/v2/projects/dry-heart-13671059/branches?incl
 ```
 
 You can still delete the branch without `hard_delete`. Neon then keeps it for 7 days, like the branches below it.
+
+## Recover a deleted branch
+
+<EarlyAccessProps feature_name="Branch recovery" />
+
+When you delete a branch, or a branch expires, Neon keeps it for 7 days before removing it permanently, unless you [delete it immediately](#delete-a-branch-immediately). During those 7 days, you can recover the branch with the Neon API. Recovery brings back the branch and its data, along with the computes that were deleted with it.
+
+Branch recovery isn't on for every project yet. Until it's on for yours, a recover request fails with `branch recovery is not available for this project`.
+
+To recover a branch:
+
+1. List your project's branches with `include_deleted=true` to find the deleted branch's ID:
+
+   ```bash
+   curl 'https://console.neon.tech/api/v2/projects/dry-heart-13671059/branches?include_deleted=true' \
+     -H 'accept: application/json' \
+     -H "Authorization: Bearer $NEON_API_KEY"
+   ```
+
+   Each deleted branch in the response has a `recovery` object:
+   - `deleted_at`: when the branch was deleted.
+   - `recoverable_until`: when Neon removes the branch permanently. Recover it before this time.
+   - `deletion_method`: `user` if someone deleted the branch, or `ttl` if it expired.
+
+2. Recover the branch with the [Recover branch](/docs/reference/api/branches/recover-project-branch) endpoint:
+
+   ```bash
+   curl -X 'POST' \
+     'https://console.neon.tech/api/v2/projects/dry-heart-13671059/branches/br-curly-wave-123456/recover' \
+     -H 'accept: application/json' \
+     -H "Authorization: Bearer $NEON_API_KEY"
+   ```
+
+   The response contains the recovered branch and its computes.
+
+After recovery:
+
+- The branch's computes are idle. Your existing connection strings still work.
+- Computes removed before the branch was deleted don't come back.
+- If the branch had an expiration date, recovery removes it. [Set a new one](#set-a-branch-expiration) if you still want the branch to expire.
+- If another branch now uses the branch's name, Neon renames the recovered branch to `<name>-recovered-<timestamp>`, where `<timestamp>` is the recovery time in Unix seconds.
+
+If a recovery is blocked, the API returns one of these errors:
+
+- `branch not found`: check the project ID and branch ID.
+- `branch is not deleted`: the branch is still active, so there's nothing to recover.
+- `purge time has passed, can not restore`: the branch's 7 days are over, and Neon is removing it. It can't be recovered.
+- `branch storage has been permanently deleted`: the branch's data is already gone, for example because the branch was [deleted immediately](#delete-a-branch-immediately) with `hard_delete=true`. It can't be recovered.
+- `cannot recover branch: parent branch is scheduled for deletion, recover the parent branch first`: the parent branch was deleted too. Recover the parent first, then this branch.
+- `cannot recover branch: parent branch has an expiration date, remove it first`: remove the expiration date from the parent branch, then try again.
+- `project is deleted; recover the project first`: [recover the project](/docs/manage/projects#recover-a-deleted-project), then the branch.
+- `there were canceled operations for the branch, contact support to recover the branch`: contact [Neon Support](/docs/introduction/support) to recover it.
+- `branch storage state transition in progress; retry recovery when it finishes`: the branch uses [Neon Realtime](/docs/realtime/overview) and a storage change is still running. Wait a moment, then try again.
+- `cannot recover Neon Realtime branch: free an unarchived branch slot and retry`: the branch uses Neon Realtime, and recovering it needs a free slot for an unarchived branch in your project. Free a slot, then try again.
 
 ## Check the data size
 
