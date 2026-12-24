@@ -8,7 +8,7 @@ summary: >-
   price.
 enableTableOfContents: true
 isDraft: true
-updatedOn: '2026-12-21T16:52:54.479Z'
+updatedOn: '2026-12-24T00:44:31.073Z'
 ---
 
 `neon-auto` is a virtual model. Set `"model": "neon-auto"` in a request and Neon AI Gateway picks a catalog model to run it: the cheapest one that should still answer it well. Everyday requests, such as greetings, factual questions, short emails, and single SQL queries, go to a fast, low-cost model. Harder reasoning and coding tasks go to a stronger one. You keep your SDK, base URL, and credential, and change only the model name.
@@ -23,16 +23,22 @@ The gateway picks a model for each request, so an agent can move between models 
 
 To pick a model, the gateway sends one request to the decision model, [Jev](/docs/ai-gateway/decisions#models). TypeSafe AI hosts Jev and processes requests on its own infrastructure, under its own terms. Jev isn't a zero data retention (ZDR) model.
 
-**What's sent.** A clip of the conversation, capped at about 8,000 tokens:
+### What the decision model receives
+
+A clip of the conversation, capped at about 8,000 tokens:
 
 - The latest user message, with long text cut to its start and end
 - The system prompt
 - Recent turns, newest first, including earlier assistant replies and tool results as text. A tool call appears as the tool's name.
 - A one-line summary of the request's shape, such as how many attachments and tools it has, whether the answer must follow a JSON schema, and its output limit
 
-**What isn't sent.** Tool definitions (only their count), attachment contents (an attachment appears only as a placeholder such as `[image attached]`), and the picked model's response.
+### What it doesn't receive
 
-**When nothing is sent.** The gateway doesn't call the decision model when:
+Tool definitions (only their count), attachment contents (an attachment appears only as a placeholder such as `[image attached]`), and the picked model's response.
+
+### When nothing is sent
+
+The gateway doesn't call the decision model when:
 
 - Only one model can serve the request
 - Your API key's model allowlist excludes Jev
@@ -41,8 +47,6 @@ To pick a model, the gateway sends one request to the decision model, [Jev](/doc
 In the last two cases, the request runs on a fallback model. See [Decision values](#decision-values).
 
 The picked model then handles the request under its own provider's terms and retention, the same as if you'd named it. See [Data retention](/docs/ai-gateway/data-retention).
-
-{/_ TODO: confirm with Legal whether to link TypeSafe AI's terms directly here. _/}
 
 ## Supported endpoints
 
@@ -138,7 +142,7 @@ A hard request can go to a reasoning model, which can spend a low `max_tokens` e
 For each request, the gateway:
 
 1. **Reads what the request needs:** image, PDF, audio, or video input, tools, structured output, reasoning, web search, image output, stored OpenAI state, and the output limit.
-2. **Filters the candidates.** A model stays only if it serves the endpoint you called, supports everything the request needs, fits the request in its context window and output limit, and is allowed for your API key and your billing country.
+2. **Filters the candidates.** A model stays only if it serves the endpoint you called and supports everything the request needs. It must also fit the request in its context window and output limit, and be allowed for your API key and billing country.
 3. **Builds a ladder** of up to one model per tier: fast, balanced, strong, and frontier. On the Responses API, a coding model can be added as well.
 4. **Asks the decision model** to pick from the ladder, with the cheapest model that should still answer well as its default. See [Data handling](#data-handling) for what it receives.
 5. **Runs the request on the picked model.** From here, the request runs exactly as if you'd named that model. Rate limits, usage, and billing all apply to the picked model.
@@ -192,7 +196,10 @@ The `model` field in the response body, and in each streamed chunk, is the picke
 
 - **`jev`:** the decision model picked the model.
 - **`single_candidate`:** only one model could serve the request, so no decision was made.
-- **`fallback`:** the request ran on a fallback model because no decision was made. This happens when the decision call fails, times out, or returns an answer that isn't a candidate, when your API key's allowlist excludes Jev, or when your account or key is over its tokens-per-minute limit.
+- **`fallback`:** the request ran on a fallback model because no decision was made. This happens when:
+  - the decision call fails, times out, or returns an answer that isn't a candidate
+  - your API key's allowlist excludes Jev
+  - your account or key is over its tokens-per-minute limit
 
 The fallback model is the first available of the balanced, strong, fast, and frontier candidates, in that order.
 
@@ -200,9 +207,7 @@ The fallback model is the first available of the balanced, strong, fast, and fro
 
 You pay the picked model's per-token price for each request, the same as if you'd named it. The routing decision isn't billed to your account. Your usage records show `neon-auto` as the requested model.
 
-In a prototype measured in December 2026 on 20 tasks across four APIs, routing cost 33% less than always using a strong model and 65% less than always using a frontier model, with the cost of routing included. Results depend on your mix of requests, and everyday requests save the most.
-
-{/_ TODO: confirm final pricing and the savings wording before launch. _/}
+We measured a prototype in December 2026 on 20 tasks across four APIs. Routing cost 33% less than always using a strong model and 65% less than always using a frontier model, with the cost of routing included. Results depend on your mix of requests, and everyday requests save the most.
 
 ## Limits
 
@@ -218,8 +223,6 @@ If an API key is limited to a list of models, `neon-auto` is treated like any ot
 - If the list doesn't include `neon-auto`, requests return `403` with `model_not_allowed`.
 - If it does, the gateway picks only from models that are also on the list.
 - If the list excludes Jev, requests still run, on the fallback model, and nothing is sent to TypeSafe AI.
-
-{/_ TODO: the Console's allowlist editor can't add neon-auto yet. Document how to add it, or update when the Console supports it. _/}
 
 ## List neon-auto
 
