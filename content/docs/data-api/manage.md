@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-22T19:39:45.507Z'
+updatedOn: '2026-12-24T16:26:08.272Z'
 ---
 
 <InfoBlock>
@@ -117,7 +117,7 @@ Specifies the database role used for requests whose JWT has no `role` claim. Req
 
 Neon Auth [anonymous tokens](/docs/data-api/access-control#2-the-anonymous-role) include `"role": "anonymous"`, so requests that use them run as the `anonymous` role. This setting doesn't apply to them.
 
-### Maximum rows per request
+### Maximum rows
 
 **Default:** `Empty`
 
