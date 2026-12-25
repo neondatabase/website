@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/compute/functions/limits
   - /docs/functions/runtime-limits
   - /docs/functions/limits
-updatedOn: '2026-12-22T09:25:41.072Z'
+updatedOn: '2026-12-23T14:27:39.383Z'
 ---
 
 Neon Functions run on Node.js 24 (`nodejs24`) or Python 3.14 (`python314`). Python functions run an ASGI app; see [Python functions](/docs/compute/functions/python).
@@ -85,6 +85,10 @@ Neon rejects a ZIP over 256 MiB with HTTP 413 and the message `compressed ZIP ex
 An archive that exceeds the extracted size, entry, or directory limits fails the build with an error code such as `too_many_entries` or `zip_bomb`. An archive close to the entry limit can also make the build time out.
 
 A build fails with `image_too_large` when the compressed image doesn't fit the build's 256 MiB of scratch space. That's most likely for an archive near 256 MiB made mostly of large, highly compressible files. Remove files the function doesn't need, or split the code across functions.
+
+## Request bodies
+
+A request body up to 10 MiB is accepted. A larger body gets an HTTP 413 response. WebSocket and other upgrade requests aren't subject to this limit.
 
 ## Network controls
 
