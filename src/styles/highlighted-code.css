@@ -71,6 +71,7 @@
     width: 1rem;
     margin-right: 1.25rem;
     text-align: right;
+    white-space: nowrap;
     color: gray;
   }
 
