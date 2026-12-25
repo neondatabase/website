@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-12-22T14:07:19.158Z'
+updatedOn: '2026-12-25T08:35:40.488Z'
 ---
 
 ## Authentication errors
@@ -116,7 +116,22 @@ The `{modelAction}` segment in the Gemini URL path is malformed. It must follow 
 
 ### `429`: upstream provider rate limit
 
-The request hit the upstream Databricks/provider rate limit.
+The request hit the upstream Databricks/provider rate limit. Upstream `429` responses use the same `REQUEST_LIMIT_EXCEEDED` error code as your Neon account limits, so check the message to tell them apart. For an upstream token limit, or an upstream `429` the gateway can't classify:
+
+```json
+{
+  "error_code": "REQUEST_LIMIT_EXCEEDED",
+  "message": "The model is busy or rate limited. We're continually adding capacity, so try again shortly. If this continues, contact Neon support: <support URL>"
+}
+```
+
+For an upstream request-rate limit, the message is:
+
+```text
+The model is temporarily rate limited. Try again shortly, or contact Neon support if this continues: <support URL>
+```
+
+These limits are separate from your Neon account limits, so raising your [Neon limits](/docs/ai-gateway/models#raise-your-limits) doesn't prevent them.
 
 **Fix:** Implement exponential backoff. The response includes a `Retry-After` header and provider-specific rate limit headers (`X-Ratelimit-*`). See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting) and [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback) for automatic backoff and cross-provider fallback patterns.
 
