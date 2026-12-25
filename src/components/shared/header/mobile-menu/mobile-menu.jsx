@@ -6,8 +6,10 @@ import { useContext, useState } from 'react';
 
 import StatusTag from 'components/pages/doc/tag';
 import Button from 'components/shared/button';
-import InkeepTrigger from 'components/shared/inkeep-trigger';
+import CommandPaletteTrigger from 'components/shared/command-palette/command-palette-trigger';
+import { isCommandPaletteEnabled } from 'components/shared/command-palette/is-command-palette-enabled';
 import Link from 'components/shared/link';
+import InkeepTrigger from 'components/shared/site-search';
 import LINKS from 'constants/links';
 import MENUS from 'constants/menus';
 import { TopbarContext } from 'contexts/topbar-context';
@@ -194,7 +196,9 @@ const MobileMenu = ({
   return (
     <>
       <div className="absolute top-3 right-7 z-50 hidden gap-5 lg:flex lg:items-center lg:gap-x-4 sm:right-4">
+        {/* Docs pages keep InkeepTrigger: it carries the section's default filters and Ask AI. */}
         {isDocPage && <InkeepTrigger className="mobile-search" docPageType={docPageType} />}
+        {!isDocPage && isCommandPaletteEnabled() && <CommandPaletteTrigger variant="mobile" />}
         <Burger
           className="relative flex text-black dark:text-white"
           dataTest="mobile-menu-toggle"
