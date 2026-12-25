@@ -10,7 +10,7 @@ summary: >-
   any two branches or historical states, expiration timestamps, or adding
   read replica computes.
 enableTableOfContents: true
-updatedOn: '2026-12-15T21:25:48.581Z'
+updatedOn: '2026-12-23T09:25:34.514Z'
 redirectFrom:
   - /docs/reference/cli-branches
   - /docs/cli/branch
@@ -379,7 +379,11 @@ Compares the latest schemas of any two branches, or compares against a specific 
 
 For a git-style shortcut that defaults to comparing a branch against its parent, see [`neon diff`](/docs/cli/diff).
 
-The `[base-branch]` is the branch to compare against. It's optional; if omitted, the command uses the branch from your `set-context` file, or the project's default branch if no context is configured.
+The `[base-branch]` is the branch to compare against. How the command reads its arguments depends on how many you pass:
+
+- **Two arguments:** the first is the base branch and the second is the compare source.
+- **One argument:** the argument is the compare source, not the base branch. The base branch is the branch from your `set-context` file, or the project's default branch if no context is configured. For example, `neon branches schema-diff development` compares your context branch to `development`.
+- **No arguments:** the command compares the branch from your `set-context` file, or the project's default branch if no context is configured, to its parent.
 
 The `[compare-source]` specifies the branch or state to compare against. Options are:
 
