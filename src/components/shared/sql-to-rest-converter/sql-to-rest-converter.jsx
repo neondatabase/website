@@ -19,7 +19,7 @@ import CodeBlockWrapper from 'components/shared/code-block-wrapper';
 import highlight from 'lib/shiki';
 
 const neonImportLibrary = `
-import { createClient } from "@neondatabase/neon-js";
+import { createClient } from "@neon/neon-js";
 
 // An example of how to use the data api with neon auth can be found here:
 // https://github.com/neondatabase-labs/neon-data-api-neon-auth
@@ -34,7 +34,7 @@ const client = createClient<Database>('NEON-DATABASE-URL');
 const { data, error } = await client`;
 
 const neonImportLibraryOwnAuth = `
-import { fetchWithToken, NeonPostgrestClient } from '@neondatabase/postgrest-js';
+import { fetchWithToken, NeonPostgrestClient } from '@neon/postgrest-js';
 
 const client = new NeonPostgrestClient({
   dataApiUrl: 'DATA-API-URL',
