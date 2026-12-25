@@ -19,7 +19,7 @@ redirectFrom:
   - /docs/guides/partner-billing
   - /docs/guides/partner-consumption-limits
 isDraft: false
-updatedOn: '2026-12-02T15:19:32.339Z'
+updatedOn: '2026-12-23T19:19:52.974Z'
 ---
 
 When setting up your integration's billing solution with Neon, you may want to impose some hard limits on how much storage or compute resources a given project can consume. For example, you may want to cap how much usage your free plan users can consume versus pro or enterprise users. With the Neon API, you can use the `quota` key to set usage limits for a variety of consumption metrics. These limits act as thresholds after which all active computes for a project are [suspended](#suspending-active-computes). The `logical_size_bytes` quota works differently and applies to a single branch. See [Branch size quota](#branch-size-quota).
@@ -166,6 +166,8 @@ curl --request POST \
 }
 ' | jq
 ```
+
+When Neon creates the project, it saves the quota on the project. It also applies any `default_endpoint_settings` (compute size and `suspend_timeout_seconds`) to the first compute, so that compute starts with those settings. You can't create a project without a compute: the request always creates one on the default branch and starts it. The response shows the quota under `project.settings.quota`, the compute's settings under `endpoints`, and a `start_compute` operation. If nothing connects, the compute suspends once `suspend_timeout_seconds` passes, like any other compute. See [Scale to zero](/docs/introduction/scale-to-zero).
 
 ### Update an existing project
 
