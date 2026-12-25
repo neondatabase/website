@@ -13,7 +13,7 @@ categories:
 authors:
   - andre-landgraf
 cover:
-  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover.png'
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover-v3.jpg'
   alt: Dark blog cover graphic with the Neon logo and the headline "Build your first software factory on Neon".
 isFeatured: true
 seo:
@@ -25,7 +25,7 @@ seo:
   ogTitle: 'Build your first software factory on Neon - Neon'
   ogDescription: >-
     Software factory template for Neon Functions: one function, a Postgres jobs table, and AI Gateway run coding agents that open PRs from Sentry and GitHub.
-  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social-v3.jpg'
 ---
 
 <Admonition type="tip" title="More on software factories">
