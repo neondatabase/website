@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-25T08:35:40.488Z'
+updatedOn: '2026-12-25T08:50:41.879Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -83,7 +83,8 @@ Neon reviews every increase request. To help support review yours, include:
 - Your peak input and output TPM for each model, and requests per minute
 - How many sessions or agents run in parallel
 - Whether the traffic is development or production
-- The `x-request-id` response header from one or more recent `429` responses
+- The error message from recent `429` responses, which names the limit you hit
+- For `429` responses that say the model is busy or rate limited, the `x-request-id` response header and the time of the request, so support can trace which [upstream limit](/docs/ai-gateway/troubleshooting#429-upstream-provider-rate-limit) applied
 
 #### Verify with LinkedIn
 
