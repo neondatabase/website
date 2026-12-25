@@ -219,6 +219,36 @@ describe('function template installs in Markdown', () => {
   });
 });
 
+describe('function template language in Markdown', () => {
+  const pythonTemplate = {
+    ...template,
+    id: 'python-demo',
+    title: 'Python demo',
+    runtime: 'python314',
+    operations: [],
+    environment: [],
+  };
+
+  it('labels each template with its language on its page and in the catalog', () => {
+    expect(renderTemplateMarkdown({ template })).toContain('- Language: TypeScript');
+    expect(renderTemplateMarkdown({ template: pythonTemplate })).toContain('- Language: Python');
+
+    const index = renderTemplatesIndexMarkdown([template, pythonTemplate]);
+    expect(index.match(/- Language: TypeScript/g)).toHaveLength(1);
+    expect(index.match(/- Language: Python/g)).toHaveLength(1);
+  });
+
+  it("points Python templates at their framework's server instead of neon dev", () => {
+    const python = section(renderTemplateMarkdown({ template: pythonTemplate }), '## What it does');
+    expect(python).toContain("run the app locally with your framework's own server");
+    expect(python).toContain("doesn't run [Python functions]");
+    expect(python).not.toContain('run it locally with');
+
+    const node = section(renderTemplateMarkdown({ template }), '## Run it');
+    expect(node).toContain('run it locally with [`neon dev`]');
+  });
+});
+
 describe('registry-backed template content', () => {
   const template = {
     id: 'future-template',

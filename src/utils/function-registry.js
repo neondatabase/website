@@ -222,6 +222,42 @@ export const registryTemplateSourceUrl = (template) => {
   return template?.source == null ? EXAMPLES_REGISTRY_TREE : null;
 };
 
+// A template's `runtime` from template.json: `nodejs24` (the default when left out) or
+// `python314`. Node templates are written in TypeScript, so that's the language they show.
+const REGISTRY_RUNTIME_PATTERN = /^[a-z]+[0-9]*$/;
+
+export const REGISTRY_TYPESCRIPT_LANGUAGE = 'typescript';
+export const REGISTRY_PYTHON_LANGUAGE = 'python';
+
+const REGISTRY_LANGUAGE_LABELS = {
+  [REGISTRY_TYPESCRIPT_LANGUAGE]: 'TypeScript',
+  [REGISTRY_PYTHON_LANGUAGE]: 'Python',
+};
+
+export const REGISTRY_LANGUAGE_IDS = Object.keys(REGISTRY_LANGUAGE_LABELS);
+
+const normalizeRegistryRuntime = (value) =>
+  typeof value === 'string' && value.length <= 32 && REGISTRY_RUNTIME_PATTERN.test(value)
+    ? value
+    : null;
+
+// Any `python*` runtime is Python, so a later Python version needs no change here.
+export const registryTemplateLanguage = (template) =>
+  normalizeRegistryRuntime(template?.runtime)?.startsWith('python')
+    ? REGISTRY_PYTHON_LANGUAGE
+    : REGISTRY_TYPESCRIPT_LANGUAGE;
+
+export const isPythonRegistryTemplate = (template) =>
+  registryTemplateLanguage(template) === REGISTRY_PYTHON_LANGUAGE;
+
+export const registryLanguageLabel = (id) => REGISTRY_LANGUAGE_LABELS[id] ?? id;
+
+// The languages the catalog uses, in a fixed order.
+export const registryLanguageIds = (templates) =>
+  REGISTRY_LANGUAGE_IDS.filter((id) =>
+    templates.some((template) => registryTemplateLanguage(template) === id)
+  );
+
 export const matchesRegistryTemplateQuery = (template, query) => {
   if (!query) return true;
   const haystack = [
@@ -229,6 +265,7 @@ export const matchesRegistryTemplateQuery = (template, query) => {
     template.title,
     template.description,
     template.provider,
+    registryLanguageLabel(registryTemplateLanguage(template)),
     ...registryTemplateCategories(template).map(registryCategoryLabel),
     ...registryTemplateServices(template).map((id) => registryService(id).label),
   ]
@@ -384,13 +421,20 @@ export const registryTemplateFilters = (
 
 export const filterRegistryTemplates = (
   templates,
-  { query = '', filter = REGISTRY_ALL_FILTER, categories = [filter], services = [] } = {}
+  {
+    query = '',
+    filter = REGISTRY_ALL_FILTER,
+    categories = [filter],
+    services = [],
+    languages = [],
+  } = {}
 ) => {
   const q = query.trim().toLowerCase();
   const categoryIds = categories.filter((id) => id && id !== REGISTRY_ALL_FILTER);
   const selectedSources = categoryIds.filter((id) => REGISTRY_SOURCE_CATEGORIES.includes(id));
   const selectedTopics = categoryIds.filter((id) => !REGISTRY_SOURCE_CATEGORIES.includes(id));
   const selectedServices = services.filter(Boolean);
+  const selectedLanguages = languages.filter(Boolean);
 
   return templates.filter((template) => {
     if (!matchesRegistryTemplateQuery(template, q)) return false;
@@ -401,6 +445,8 @@ export const filterRegistryTemplates = (
         selectedSources.some((id) => templateCategories.includes(id))) &&
       (selectedTopics.length === 0 ||
         selectedTopics.some((id) => templateCategories.includes(id))) &&
+      (selectedLanguages.length === 0 ||
+        selectedLanguages.includes(registryTemplateLanguage(template))) &&
       // Unlike the other groups, a template must use every selected service.
       (selectedServices.length === 0 ||
         selectedServices.every((id) => registryTemplateServices(template).includes(id)))
@@ -424,6 +470,7 @@ export const normalizeRegistryTemplates = (data) => {
     .map((template) => ({
       ...template,
       categories: normalizeRegistryCategories(template.categories),
+      runtime: normalizeRegistryRuntime(template.runtime),
       website: registryWebsiteUrl(template.website),
       featured: template.featured === true,
     }))
@@ -509,7 +556,8 @@ const withTemplateJsonMetadata = async (entry) => {
     );
     const categories = normalizeRegistryCategories([...entry.categories, ...topicalCategories]);
     const features = normalizeRegistryFeatures(data.features ?? entry.features);
-    return { ...entry, categories, features };
+    const runtime = normalizeRegistryRuntime(data.runtime) ?? entry.runtime;
+    return { ...entry, categories, features, runtime };
   } catch {
     return entry;
   }
@@ -621,6 +669,8 @@ const pickTemplateJsonFields = (data) => {
     );
   }
   if (typeof data.provider === 'string' && data.provider) picked.provider = data.provider;
+  const runtime = normalizeRegistryRuntime(data.runtime);
+  if (runtime) picked.runtime = runtime;
   const features = normalizeRegistryFeatures(data.features);
   if (features.length > 0) picked.features = features;
   return picked;

@@ -20,6 +20,8 @@ import {
   filterRegistryTemplates,
   registryCategoryIds,
   registryCategoryLabel,
+  registryLanguageIds,
+  registryLanguageLabel,
   registryService,
   registryServiceIds,
   registryTemplatePageHref,
@@ -31,6 +33,7 @@ const catalogParams = {
   category: parseAsArrayOf(parseAsString).withDefault(EMPTY_SELECTION),
   // Separate from `category`: a service id can match a category id (`auth` is both).
   service: parseAsArrayOf(parseAsString).withDefault(EMPTY_SELECTION),
+  language: parseAsArrayOf(parseAsString).withDefault(EMPTY_SELECTION),
 };
 
 const INITIAL_VISIBLE_TEMPLATES = 18;
@@ -299,6 +302,7 @@ export const CatalogView = ({
   q = '',
   category = EMPTY_SELECTION,
   service = EMPTY_SELECTION,
+  language = EMPTY_SELECTION,
   setParams = null,
 }) => {
   const searchId = useId();
@@ -318,14 +322,24 @@ export const CatalogView = ({
     () => serviceIds.filter((id) => service.includes(id)),
     [serviceIds, service]
   );
+  // The group only shows when the catalog has more than one language to choose from.
+  const languageIds = useMemo(() => {
+    const ids = registryLanguageIds(templates);
+    return ids.length > 1 ? ids : EMPTY_SELECTION;
+  }, [templates]);
+  const selectedLanguages = useMemo(
+    () => languageIds.filter((id) => language.includes(id)),
+    [languageIds, language]
+  );
   const matchingTemplates = useMemo(
     () =>
       filterRegistryTemplates(templates, {
         query: q,
         categories: category,
         services: selectedServices,
+        languages: selectedLanguages,
       }),
-    [templates, q, category, selectedServices]
+    [templates, q, category, selectedServices, selectedLanguages]
   );
 
   useEffect(() => {
@@ -345,13 +359,14 @@ export const CatalogView = ({
   };
   const toggleCategory = toggleParam('category');
   const toggleService = toggleParam('service');
+  const toggleLanguage = toggleParam('language');
 
   const clearFilters = () => {
-    setParams?.({ q: null, category: null, service: null });
+    setParams?.({ q: null, category: null, service: null, language: null });
     searchInputRef.current?.focus();
   };
 
-  const clearCategories = () => setParams?.({ category: null, service: null });
+  const clearCategories = () => setParams?.({ category: null, service: null, language: null });
 
   if (templates.length === 0) {
     return (
@@ -373,10 +388,12 @@ export const CatalogView = ({
     );
   }
 
-  const hasFilters = sourceIds.length > 0 || topicIds.length > 0 || serviceIds.length > 0;
+  const hasFilters =
+    sourceIds.length > 0 || topicIds.length > 0 || serviceIds.length > 0 || languageIds.length > 0;
   const selectedCount =
     [...sourceIds, ...topicIds].filter((id) => category.includes(id)).length +
-    selectedServices.length;
+    selectedServices.length +
+    selectedLanguages.length;
   const filters = (
     <>
       <FilterGroup
@@ -384,6 +401,13 @@ export const CatalogView = ({
         categories={sourceIds}
         selected={category}
         onToggle={toggleCategory}
+      />
+      <FilterGroup
+        title="Language"
+        categories={languageIds}
+        selected={selectedLanguages}
+        getLabel={registryLanguageLabel}
+        onToggle={toggleLanguage}
       />
       <FilterGroup
         title="Neon services"
@@ -470,7 +494,7 @@ export const CatalogView = ({
               {getStatusText(matchingTemplates.length)}
             </p>
             <CatalogResults
-              key={JSON.stringify([q, category, selectedServices])}
+              key={JSON.stringify([q, category, selectedServices, selectedLanguages])}
               templates={matchingTemplates}
               onClear={clearFilters}
             />
@@ -486,11 +510,12 @@ CatalogView.propTypes = {
   q: PropTypes.string,
   category: PropTypes.arrayOf(PropTypes.string),
   service: PropTypes.arrayOf(PropTypes.string),
+  language: PropTypes.arrayOf(PropTypes.string),
   setParams: PropTypes.func,
 };
 
 const CatalogClient = ({ templates }) => {
-  const [{ q, category, service }, setParams] = useQueryStates(catalogParams);
+  const [{ q, category, service, language }, setParams] = useQueryStates(catalogParams);
 
   return (
     <CatalogView
@@ -498,6 +523,7 @@ const CatalogClient = ({ templates }) => {
       q={q}
       category={category}
       service={service}
+      language={language}
       setParams={setParams}
     />
   );
