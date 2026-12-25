@@ -9,7 +9,7 @@ summary: >-
   reference when you need custom sign-up and sign-in forms. Requires Next.js
   App Router.
 enableTableOfContents: true
-updatedOn: '2026-12-06T11:28:25.732Z'
+updatedOn: '2026-12-23T01:33:59.517Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/nextjs
@@ -23,12 +23,12 @@ This guide shows you how to integrate Managed Better Auth into a [Next.js](https
 
 <TwoColumnLayout>
 
-<TwoColumnLayout.Step title="Enable Auth in your Neon project">
+<TwoColumnLayout.Step title="Enable Managed Better Auth in your Neon project">
 <TwoColumnLayout.Block>
 
 If you don't have a Neon project yet, create one at [console.neon.tech](https://console.neon.tech).
 
-In the Neon Console, open the **Better Auth** page and click **Enable Auth**, then copy your Auth URL from **Settings** > **Better Auth** > **Project Info**.
+In the Neon Console, open the **Better Auth** page and click **Enable Managed Better Auth**, then copy your Auth URL from **Settings** > **Better Auth** > **Project Info**.
 
 **Console path:** **Settings** > **Better Auth** > **Project Info**
 
