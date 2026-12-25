@@ -9,7 +9,7 @@ summary: >-
 redirectFrom:
   - /docs/cli/profiles
 enableTableOfContents: true
-updatedOn: '2026-12-15T22:23:31.139Z'
+updatedOn: '2026-12-23T09:44:55.576Z'
 ---
 
 A profile is a pointer to a credentials file, so one machine can hold logins for several Neon accounts and pick between them per command.
@@ -35,7 +35,7 @@ Authentication  OAuth (profile work)
 
 Naming a profile that doesn't exist is an error, not a silent fall back to `DEFAULT`.
 
-Credentials resolve from `--profile`, then `NEON_PROFILE`, then a profile named `DEFAULT`. Nothing persists between commands, so set `NEON_PROFILE` to avoid repeating the flag. `DEFAULT` is what a plain `neon login` gives you, with or without profiles.
+Credentials resolve from `--api-key`, then `--profile`, then `NEON_API_KEY`, then `NEON_PROFILE`, then a profile named `DEFAULT`. An explicit flag beats an environment variable, so `--profile` wins over `NEON_API_KEY`, but `NEON_API_KEY` wins over `NEON_PROFILE`, and the CLI warns that it ignored the profile. Passing both `--api-key` and `--profile` is an error. Nothing persists between commands, so set `NEON_PROFILE` to avoid repeating the flag. `DEFAULT` is what a plain `neon login` gives you, with or without profiles.
 
 Profiles live in `profiles.json` in the config directory, which is `~/.config/neon` by default (`XDG_CONFIG_HOME` moves it) and `--config-dir` overrides per command. That file maps each profile name to the credentials file that holds its token. The CLI manages it for you, so create and remove profiles with the commands below rather than editing it by hand.
 
