@@ -13,7 +13,7 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-12-14T12:18:14.460Z'
+updatedOn: '2026-12-23T17:13:22.886Z'
 ---
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
@@ -439,11 +439,23 @@ export async function POST(request) {
 In production, cache the JWKS response and refresh it when you encounter an unknown key ID. Rate-limit refresh attempts to avoid excessive requests to the JWKS endpoint.
 </Admonition>
 
+### Request the JWKS before the first sign-up
+
+On a new branch, the webhook for the first email and password sign-up can fail verification with `Key <kid> not found in JWKS`. A `401` from your receiver [isn't retried](#retry-behavior), and retries after a `5xx` fail the same way, so the user never gets the first code or link. With `user.before_create`, the sign-up is rejected.
+
+To avoid this, request the JWKS once per branch, after you enable Managed Better Auth and before the first sign-up. For example, add this to your deploy script, with `NEON_AUTH_BASE_URL` set to the value `neon env pull` writes for your branch:
+
+```bash filename="Terminal" shouldWrap
+curl -fsS "$NEON_AUTH_BASE_URL/.well-known/jwks.json" > /dev/null
+```
+
+If the first code was already lost, request a new one for the same address. If the sign-up was rejected, sign up again.
+
 ### Use a Neon Function as the receiver
 
 A [Neon Function](/docs/compute/functions/overview) on the same branch can receive webhooks. Configure the function's invocation URL (`https://br-<branch>-<slug>.compute.c-<N>.<region>.aws.neon.tech/<path>`, shown by `neon functions get <slug>`) as the webhook URL. It is the only Neon-hosted URL the [URL rules](#webhook-url-requirements) accept.
 
-Neon strips `X-Neon-*` request headers before they reach a function, so the function sees only the `Neon-Better-Auth-*` set. When Managed Better Auth is enabled on the branch, the function also gets `NEON_AUTH_BASE_URL` injected at runtime (see [Functions environment variables](/docs/compute/functions/environment-variables)), which is the variable `verifyWebhook` reads for the JWKS fetch. Nothing else needs configuring.
+Neon strips `X-Neon-*` request headers before they reach a function, so the function sees only the `Neon-Better-Auth-*` set. When Managed Better Auth is enabled on the branch, the function also gets `NEON_AUTH_BASE_URL` injected at runtime (see [Functions environment variables](/docs/compute/functions/environment-variables)), which is the variable `verifyWebhook` reads for the JWKS fetch. Before the first sign-up, [request the JWKS once](#request-the-jwks-before-the-first-sign-up). Nothing else needs configuring.
 
 Save the [Node.js example](#nodejs-example) as `functions/verify-webhook.js` next to the handler. `neon functions deploy` bundles the import with esbuild.
 
