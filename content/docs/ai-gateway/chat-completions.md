@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-22T23:42:20.296Z'
+updatedOn: '2026-12-25T08:35:40.488Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -182,7 +182,7 @@ With `reasoning_effort` set, reasoning tokens count against `max_tokens`, so a s
 There are two separate rate limit tiers:
 
 - **Neon account quota:** enforced by Neon. Returns `429` with error code `REQUEST_LIMIT_EXCEEDED`. See [Rate limits](/docs/ai-gateway/models#rate-limits) for current limits.
-- **Upstream provider limit:** enforced by the Databricks workspace serving the model. Returns `429` with forwarded rate limit headers.
+- **Upstream provider limit:** enforced by the Databricks workspace serving the model. Returns `429` with the same `REQUEST_LIMIT_EXCEEDED` error code and forwarded rate limit headers. The message says the model is busy or rate limited. See [Troubleshooting](/docs/ai-gateway/troubleshooting#429-upstream-provider-rate-limit).
 
 When the upstream provider rate-limits a request, AI Gateway forwards the relevant headers so your client can back off correctly:
 
