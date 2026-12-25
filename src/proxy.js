@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
 
-import { checkCookie, getReferer } from 'app/actions';
 import { SITEMAP_MD } from 'constants/agent-discovery';
 import { CONTENT_ROUTES, GENERATED_PAGE_MARKDOWN_PATHS } from 'constants/content';
-import LINKS from 'constants/links';
 import { NON_AGENT_FETCH_HEADERS } from 'constants/llm-analytics';
 import { STATIC_MD_PATHS } from 'constants/static-md-manifest';
 
@@ -22,11 +20,6 @@ import {
   markdownNotFoundResponse,
   markdownResponse,
 } from './utils/markdown-response';
-
-const SITE_URL =
-  process.env.VERCEL_ENV === 'preview'
-    ? `https://${process.env.VERCEL_BRANCH_URL}`
-    : process.env.NEXT_PUBLIC_DEFAULT_SITE_URL;
 
 const IMAGE_EXTENSION = /\.(?:avif|gif|ico|jpe?g|png|svg|webp)$/i;
 const GUIDE_AUTHOR_PATH = /^\/guides\/authors\/[^/]+$/;
@@ -576,37 +569,8 @@ async function handleProxy(req, analytics) {
       return applyNegotiationVary(response);
     }
 
-    // Check if the user is logged in. Only / and /home use it, and the proxy
-    // runs on every page, so skip the cookie read everywhere else.
-    if (pathname !== '/' && pathname !== '/home') {
-      const response = NextResponse.next();
-      return getMarkdownPath(pathname) ? applyNegotiationVary(response) : response;
-    }
-
-    try {
-      const isLoggedIn = await checkCookie('neon_login_indicator');
-      if (pathname === '/' && isLoggedIn) {
-        try {
-          const referer = await getReferer();
-          // If user is already browsing the site, show them the homepage
-          if (
-            referer.includes(process.env.VERCEL_BRANCH_URL) ||
-            referer.includes(process.env.NEXT_PUBLIC_DEFAULT_SITE_URL)
-          ) {
-            return NextResponse.redirect(new URL('/home', req.url));
-          }
-        } catch (error) {
-          console.error('Error getting referer:', error);
-        }
-        // If user came from external source, redirect to console
-        return NextResponse.redirect(LINKS.console);
-      }
-      // If not logged in but on /home, redirect to main homepage
-      if (pathname === '/home' && !isLoggedIn) {
-        return NextResponse.redirect(new URL(SITE_URL));
-      }
-    } catch (error) {
-      console.error('Error checking login indicator:', error);
+    if (pathname === '/home') {
+      return NextResponse.redirect(new URL('/', req.url));
     }
 
     const response = NextResponse.next();
@@ -614,14 +578,14 @@ async function handleProxy(req, analytics) {
   } catch (error) {
     console.error('Middleware execution error:', error);
     // General error fallback
-    return NextResponse.redirect(new URL(SITE_URL));
+    return NextResponse.redirect(new URL('/', req.url));
   }
 }
 
 export const config = {
   matcher: [
-    '/', // Check if the user is logged in
-    '/home', // Check if the user is logged in
+    '/', // Homepage markdown negotiation
+    '/home', // Legacy homepage URL
     '/pricing', // Agent-friendly pricing page
     '/functions', // Agent-friendly Functions page
     '/functions/templates', // Agent-friendly Function Registry catalog

@@ -56,8 +56,8 @@
 //   with a ChatGPT-User UA and must get HTML, while .md URLs still serve markdown.
 //   agent-ua-html-only and agent-axios-html-only cover a bare Accept: text/html.
 //   browser-any (browser UA, Accept: */*) is the control: it must get HTML.
-// - Root / and /home: assert index.md markdown is served to agents (Accept: markdown / agent
-//   UA) and HTML to browsers; login redirects for /home are not exercised.
+// - Root / and /home serve index.md to agents. Browsers get HTML at / and redirect from
+//   /home to /. The browser redirect is covered by the middleware unit tests.
 // - Changelog entry date is pinned; update if that file is removed from content/changelog/.
 // - Top-level hub .md URLs (/guides.md, /branching.md): dot-md tests require markdown 404
 //   (md-404). Fails on hosts without middleware + rewrite fixes for those paths.
@@ -765,8 +765,8 @@ function buildTests() {
 
   // ── 8. Homepage (index.md) — negotiated markdown for agents, HTML for browsers ──
   // getMarkdownPath maps '', 'home', 'index.md' → /index.md (src/utils/ai-agent-detection.js).
-  // The hand-written public/index.md is served to agents at / and /home; browsers get the
-  // marketing homepage HTML. Not the docs markdown pipeline, but it sets x-content-source: markdown.
+  // Agents get public/index.md at / and /home. Browsers get the marketing homepage
+  // HTML at /. The Markdown response sets x-content-source: markdown.
 
   // Browser: the HTML homepage, never index.md markdown.
   add(
