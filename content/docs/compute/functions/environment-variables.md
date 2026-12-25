@@ -7,12 +7,12 @@ summary: >-
   readable config variables, with --env and --config-var at deploy time or in
   neon.ts, and pull branch variables locally with neon env pull.
 enableTableOfContents: true
-updatedOn: '2026-12-18T11:06:49.573Z'
+updatedOn: '2026-12-23T11:09:05.360Z'
 ---
 
 ## Neon-injected variables
 
-Neon injects connection strings, credentials, and service URLs automatically at runtime. You don't declare these in `neon.ts` or pass them at deploy time. They're resolved from the branch the function is deployed to. This is why a function doesn't configure Postgres, the AI Gateway, or Object Storage itself: enable the service, and its credentials are there in `process.env`.
+Neon injects connection strings, credentials, and service URLs automatically at runtime. You don't declare these in `neon.ts` or pass them at deploy time. They're resolved from the branch the function is deployed to. This is why a function doesn't configure Postgres, the AI Gateway, or Object Storage itself: enable the service, and its credentials are there in the process environment: `process.env` in Node.js, `os.environ` in Python.
 
 Each variable is present only when its service is enabled on the branch. `DATABASE_URL` and `DATABASE_URL_UNPOOLED`, for example, are undefined on a functions-only branch with no Postgres database.
 
@@ -40,10 +40,10 @@ These variables are branch-scoped: each branch injects its own values. A functio
 </Admonition>
 
 <Admonition type="note" title="Local pull vs. deployed runtime">
-A deployed function gets credentials injected automatically for every service enabled on its branch, so you don't ship a `.env`. For local development, `neon env pull` writes the branch's core variables plus credentials for any services you **declare in `neon.ts`**, which can be a subset. Declare a service (`auth: true`, `dataApi: true`, `aiGateway: true`, `buckets: { ... }`) to pull its credentials locally and to get type-safe access. (Outside a `neon.ts` workflow, `neon env pull` still writes the branch's core variables — see the [`env` command](/docs/cli/env).)
+A deployed function gets credentials injected automatically for every service enabled on its branch, so you don't ship a `.env`. For local development, `neon env pull` writes the branch's core variables plus credentials for any services you **declare in `neon.ts`**, which can be a subset. Declare a service (`auth: true`, `dataApi: true`, `aiGateway: true`, `buckets: { ... }`) to pull its credentials locally and to get type-safe access. (Outside a `neon.ts` workflow, `neon env pull` still writes the branch's core variables. See the [`env` command](/docs/cli/env).)
 </Admonition>
 
-For type-safe access, the [`@neon/env`](https://www.npmjs.com/package/@neon/env) package ships `parseEnv`. It takes your `neon.ts` config and returns a typed env object validated against the services the config declares:
+For type-safe access in a Node.js function, the [`@neon/env`](https://www.npmjs.com/package/@neon/env) package ships `parseEnv`. A Python function reads the same variables from `os.environ` (see [Read environment variables](/docs/compute/functions/python#read-environment-variables)). It takes your `neon.ts` config and returns a typed env object validated against the services the config declares:
 
 ```ts
 import { parseEnv } from '@neon/env';
@@ -182,7 +182,7 @@ To pull from a different branch, switch with `neon checkout`; it pulls the new b
 
 ## Call another function
 
-Every function on a branch answers at `https://<NEON_BRANCH_ID>-<slug><NEON_FUNCTION_HOST_SUFFIX>`. Neon injects both variables into every deployed function. Locally, `neon env pull` writes them, and `neon dev` sets them for the functions it serves. `functionBaseUrl` from `@neon/env` 2.0.0 or later builds the URL for you, without a trailing slash:
+Every function on a branch answers at `https://<NEON_BRANCH_ID>-<slug><NEON_FUNCTION_HOST_SUFFIX>`. Neon injects both variables into every deployed function. Locally, `neon env pull` writes them, and `neon dev` sets them for the functions it serves. In Node.js, `functionBaseUrl` from `@neon/env` 2.0.0 or later builds the URL for you, without a trailing slash:
 
 ```ts
 import { functionBaseUrl } from '@neon/env';
@@ -196,6 +196,14 @@ Under [`neon dev`](/docs/cli/dev), `functionBaseUrl` returns `http://localhost:<
 
 ```ts
 functionBaseUrl('hello', { NEON_BRANCH_ID: branchId, NEON_FUNCTION_HOST_SUFFIX: hostSuffix });
+```
+
+In Python, build the URL from the two variables:
+
+```python
+import os
+
+url = f"https://{os.environ['NEON_BRANCH_ID']}-hello{os.environ['NEON_FUNCTION_HOST_SUFFIX']}"
 ```
 
 Browser code can't read these variables. Build the URL on the server with `functionBaseUrl` and pass it to the client.

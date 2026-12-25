@@ -7,10 +7,12 @@ summary: >-
   with neon dev, and deploy with neon deploy. The function gets a public HTTPS
   URL with DATABASE_URL injected from the branch's Postgres database.
 enableTableOfContents: true
-updatedOn: '2026-11-18T08:58:28.881Z'
+updatedOn: '2026-12-23T11:09:05.360Z'
 ---
 
-A function takes a request and returns a web response, running on long-lived Node.js compute next to your database. The request can come over HTTP, or from a [Function Trigger](/docs/compute/functions/triggers/overview) on a schedule or object upload.
+A function takes a request and returns a web response, running on long-lived compute next to your database. The request can come over HTTP, or from a [Function Trigger](/docs/compute/functions/triggers/overview) on a schedule or object upload.
+
+This quickstart uses TypeScript on Node.js 24. To write a function in Python, see [Python functions](/docs/compute/functions/python).
 
 <Callout title="Prefer to start from a working example?">
 Browse the [function templates](/functions/templates) for ready-made APIs, MCP servers, AI agents, and bots, then add one to your project with `neon functions new`. See [Use function templates](/docs/compute/functions/templates). To scaffold a complete app instead, use [`neon bootstrap`](/docs/cli/bootstrap).
@@ -199,7 +201,7 @@ The terminal prints the URL for each running function:
 neon deploy
 ```
 
-The CLI bundles each function with esbuild, uploads it, and waits for the deployment to complete.
+The CLI bundles each Node.js function with esbuild, uploads it, and waits for the deployment to complete.
 
 To deploy a single file without a `neon.ts`, deploy it by slug instead:
 

@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/functions
   - /docs/functions/overview
   - /docs/compute/functions
-updatedOn: '2026-12-22T19:21:21.067Z'
+updatedOn: '2026-12-23T11:09:05.360Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -36,6 +36,8 @@ hideCopyPage: true
 <DetailIconCards>
 
 <a href="/docs/compute/functions/get-started" description="Deploy your first function and call it over HTTP in under 5 minutes." icon="code">Quickstart</a>
+
+<a href="/docs/compute/functions/python" description="Deploy a FastAPI, Django, or other ASGI app as a function on Python 3.14." icon="code">Python functions</a>
 
 <a href="/docs/compute/functions/templates" description="Add a ready-made API, MCP server, AI agent, or bot to your project with one command." icon="cli">Function templates</a>
 
@@ -120,7 +122,7 @@ A function always runs in response to a request and returns a web response: JSON
 
 Functions fit request/response work, including scheduled runs with [Function Triggers](/docs/compute/functions/triggers/overview). They aren't a job queue. Queued, retryable, cancellable work with its own lifecycle, like sending a welcome email after signup, still needs a queue or workflow engine to own that lifecycle. You can pair a function with a third-party queue like [Upstash QStash](https://upstash.com/docs/qstash) or [Inngest](https://www.inngest.com), which owns the queue and retries and invokes your function over HTTP. A native Neon job queue and workflow engine is a separate, upcoming offering.
 
-Any module whose default export provides a `fetch(request)` method that returns a `Response` is a function. It embraces the web platform standards: the Fetch API's `Request` and `Response` interface, the same handler shape used by other serverless runtimes and standardized by [WinterTC](https://wintertc.org/). That can be an object with a `fetch` method, assigned to a name before it is exported so that Next.js's ESLint config (`import/no-anonymous-default-export`) accepts it:
+In a Node.js function, any module whose default export provides a `fetch(request)` method that returns a `Response` is a function. It embraces the web platform standards: the Fetch API's `Request` and `Response` interface, the same handler shape used by other serverless runtimes and standardized by [WinterTC](https://wintertc.org/). That can be an object with a `fetch` method, assigned to a name before it is exported so that Next.js's ESLint config (`import/no-anonymous-default-export`) accepts it:
 
 ```ts
 const handler = {
@@ -140,9 +142,11 @@ export default async function handler(request: Request) {
 
 A [Hono](https://hono.dev) app exports the object shape, so `export default app` works directly. Hono is the recommended framework. Other frameworks with a built-in `fetch` method work the same way: see [Run an h3 app on Neon Functions](/guides/h3-neon-functions).
 
+In a Python function, the function is an ASGI app, such as a FastAPI or Django app, and its `entrypoint` names it as `module:attr` (for example, `main:app`). See [Python functions](/docs/compute/functions/python).
+
 ## Starter templates
 
-Each example is a complete, runnable build. Read the source on GitHub, or scaffold one with `neon bootstrap --template <id>` (it copies the files, links a Neon project, and pulls env vars). You can also browse them at [build-on-neon.vercel.app](https://build-on-neon.vercel.app/). To add one function to an existing project, use a [function template](/docs/compute/functions/templates) instead of bootstrap.
+Each example is a complete, runnable build. Read the source on GitHub, or scaffold one with `neon bootstrap --template <id>` (it copies the files, links a Neon project, and pulls env vars). You can also browse them at [build-on-neon.vercel.app](https://build-on-neon.vercel.app/). To add one function to an existing project, use a [function template](/docs/compute/functions/templates) instead of bootstrap. These examples are Node.js. For Python, start from a [Python function template](/docs/compute/functions/python#start-from-a-template).
 
 | Example                  | `--template`        | Source                                                                                                                  | Neon services                                   | Stack                 |
 | ------------------------ | ------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------- |

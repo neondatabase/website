@@ -6,7 +6,7 @@ summary: >-
   template.json and registry.json fields, layouts, categories, features, limits, local
   testing with NEON_FUNCTION_REGISTRY_DIR, and the review checklist.
 enableTableOfContents: true
-updatedOn: '2026-12-14T17:19:13.072Z'
+updatedOn: '2026-12-23T12:57:20.084Z'
 ---
 
 The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
@@ -28,13 +28,15 @@ registry/
         └── <operation>.ts   # one module per operation
 ```
 
+A [Python template](#python-templates) keeps a uv project in `functions/` instead, such as `pyproject.toml` and `main.py`.
+
 The CLI lists templates from `registry.json`, and installing one copies the files in `registry/<id>/` into the project. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
 
 <Steps>
 
 ## Write the modules
 
-Each module default-exports a fetch handler:
+In a Node.js template, each module default-exports a fetch handler. For Python, see [Python templates](#python-templates).
 
 ```ts filename="functions/send-email.ts"
 const handler = {
@@ -114,9 +116,12 @@ Run the [local test](#test-your-template-locally), go through the [review checkl
 | `layout`               | yes      | `router` or `separate`. See [Layouts](#layouts).                                                                                                        |
 | `categories`           | no       | Topical listing labels, such as `ai` or `email`. The source label goes in the index entry. See [Categories](#categories).                               |
 | `provider`             | no       | Shown in listings. Defaults to `Neon`.                                                                                                                  |
-| `dependencies`         | no       | Exact `name@version` pins, scoped packages included. No ranges and no `latest`, so users install the version a reviewer approved.                       |
+| `runtime`              | no       | `nodejs24` (the default) or `python314`. See [Python templates](#python-templates).                                                                     |
+| `entrypoint`           | Python   | `python314` only, and required there. The ASGI app as `module:attr`, such as `main:app`.                                                                |
+| `files`                | Python   | `python314` only. The project's files, relative to `functions/`. Must include `pyproject.toml`.                                                         |
+| `dependencies`         | no       | Node.js only. Exact `name@version` pins, scoped packages included. No ranges and no `latest`, so users install the version a reviewer approved.         |
 | `environment`          | no       | `UPPER_SNAKE` names, each with a description. The CLI declares them in `neon.ts` and adds them to `.env.example`, using the description as the comment. |
-| `operations`           | no       | 1 to 40 entries. Leave them out for a single-module template.                                                                                           |
+| `operations`           | no       | Node.js only. 1 to 40 entries. Leave them out for a single-module template.                                                                             |
 | `features`             | no       | 1 to 16 Neon products the template uses, shown under **Built with** on its neon.com page. See [Features](#features).                                    |
 
 Each operation takes these fields:
@@ -148,6 +153,33 @@ A `router` template scaffolds one Neon Function. The CLI copies the selected mod
 A `separate` template scaffolds one Neon Function per selected operation, each under its own `slug`. Use it when operations should scale, fail, or receive secrets independently.
 
 If you leave out `operations`, the template ships exactly one module at `functions/index.ts`. Set `layout` to `router`.
+
+## Python templates
+
+A Python template scaffolds one Neon Function that runs a Python 3.14 ASGI app, such as a FastAPI app. Set `runtime` to `python314`, name the app in `entrypoint`, and list the project's files in `files`:
+
+```json filename="python/template.json"
+{
+  "$schema": "https://neon.com/functions/registry/schemas/template.schema.json",
+  "id": "python",
+  "provider": "Neon",
+  "title": "Python function",
+  "description": "A minimal Python Neon Function built with FastAPI.",
+  "categories": ["api"],
+  "layout": "router",
+  "runtime": "python314",
+  "entrypoint": "main:app",
+  "files": ["pyproject.toml", "main.py"],
+  "environment": []
+}
+```
+
+The CLI copies the files as they are into `functions/<slug>/`, locks the project with `uv lock`, and declares the function in `neon.ts` with `runtime: "python314"`. It writes `entrypoint` there only when it isn't the default, `main:app`. A Python template:
+
+- Has no `operations` or `dependencies`. Pin its dependencies to exact versions in `pyproject.toml` instead, so users install the versions a reviewer approved.
+- Reads configuration from `os.environ`. Declare every variable it reads in `environment`.
+- Can't ship a `neon.ts` next to its code, so the CLI doesn't declare the services or triggers it uses. Say in the README which ones to add with [`neon config add`](/docs/cli/config#add).
+- Needs dependencies with Linux arm64 wheels. See [Python functions](/docs/compute/functions/python#deploy).
 
 ## Categories
 
@@ -225,14 +257,21 @@ neon functions new <id> -y --dir /tmp/<id> --no-add-to-config --no-install
 
 The last command prints a `neon dev --source …` line for each function it created. Run each one with [`neon dev`](/docs/cli/dev) and call every route or function once.
 
+`neon dev` doesn't run Python functions. To test a Python template, scaffold it without `--no-install`, so the CLI locks its dependencies into the scratch directory. Then deploy that directory to a test branch and call every route:
+
+```bash shouldWrap
+neon functions new <id> -y --dir /tmp/<id> --no-add-to-config
+neon functions deploy <slug> --src /tmp/<id> --runtime python314 --entrypoint main:app
+```
+
 <p className="mt-2! text-[13px] leading-snug text-gray-new-50 dark:text-gray-new-60">Registry commands need Neon CLI 8.11.0 or later.</p>
 
 ## Review checklist
 
 - The template is listed, and `neon functions new <id> -y` succeeds against a local checkout.
-- Every operation was run once with `neon dev`.
+- Every operation was run once with `neon dev`. For a Python template, every route was called once on a test branch.
 - Dependencies are pinned and come from the provider's official SDK.
-- Every `process.env` read is declared in `environment`, and no secret or default key is hard-coded.
+- Every `process.env` or `os.environ` read is declared in `environment`, and no secret or default key is hard-coded.
 - There are no network calls at import time and no telemetry the user didn't ask for.
 - The recommended operations are the ones most users want on day one.
 - `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. With Neon CLI 9.14.0 or later, `neon functions new` also declares the services listed in a `neon.ts` that the template ships next to a function module (`<module>.neon.ts`). Users on an older CLI rely on the README for those services.

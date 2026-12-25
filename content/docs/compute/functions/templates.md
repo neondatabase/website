@@ -8,7 +8,7 @@ summary: >-
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-12-16T21:23:33.353Z'
+updatedOn: '2026-12-23T11:09:05.360Z'
 ---
 
 Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for [software factories](/software-factory), REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
@@ -40,6 +40,14 @@ image-generation   AI image generation API                              Neon    
 ```
 
 The `ID` column is what you pass to `neon functions new`.
+
+## Node.js and Python templates
+
+Most templates are TypeScript functions that run on Node.js 24. Python templates run on Python 3.14. They differ in a few ways:
+
+- **Dependencies:** a Python template is a uv project. `neon functions new` locks its dependencies with `uv lock` instead of printing `npm install` lines. See [Python functions](/docs/compute/functions/python#start-from-a-template).
+- **Services:** the CLI can't declare the services a Python template uses, such as AI Gateway or a bucket. The template's README says which ones to add with [`neon config add`](/docs/cli/config#add).
+- **Local runs:** `neon dev` doesn't run Python functions. Run the app with its framework's server, or deploy it to a branch to try it.
 
 ## Before you start
 
