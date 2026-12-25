@@ -10,7 +10,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/orgs-auto-provision-domain
-updatedOn: '2026-11-27T16:54:51.982Z'
+updatedOn: '2026-11-28T16:16:44.342Z'
 ---
 
 Organization admins can add verified email domains so that users whose email matches one of those domains are automatically added as members when they sign up or log in. No manual invite is required for those users.
@@ -59,11 +59,11 @@ You can delete the TXT record from your domain after verification. Neon only use
 
 ## Turn automatic joining on or off
 
-Below your domains, the **Auto-add new users** setting controls whether verified domains add users to the organization. It's on by default and shows its current state as **On** or **Off**. Click **Turn off** to stop adding new users automatically while keeping your domains verified, or **Turn on** to resume. Existing members are not affected either way.
+Below your domains, the **Auto-add new users** setting controls whether verified domains add users to the organization. It's on by default and shows its current state as **On** or **Off**. Click **Turn off** to stop adding new users automatically while keeping your domains verified, or **Turn on** to resume. Existing members are not affected either way. You can't turn automatic joining on while SSO is enabled or SCIM is on, because those manage membership instead. Turn them off first.
 
 ## Remove a domain
 
-Only organization admins can remove a domain. In the **Verified domains** section on the organization **Settings** page, open the actions menu (⋮) for the domain and choose **Remove**. Confirm in the dialog. After removal, new users with that email domain will no longer be automatically added to the organization. Existing members are not affected.
+Only organization admins can remove a domain. In the **Verified domains** section on the organization **Settings** page, open the actions menu (⋮) for the domain and choose **Remove**. Confirm in the dialog. After removal, new users with that email domain will no longer be automatically added to the organization. Existing members are not affected. If SSO or SCIM is on, you can't remove the last verified domain.
 
 ## Behavior details
 
